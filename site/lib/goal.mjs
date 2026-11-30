@@ -6,7 +6,7 @@
 // The goal text is exactly the `text` field Lean printed; this file only adds markup around it
 // (case tags, hypothesis names, ✝ names, ?_ holes) and the spoken readings of glyphs.
 
-import { glyphs, escapeHtml, highlightLean } from './lean-highlight.mjs';
+import { glyphs, escapeHtml, highlightLean, stripLabels, labelBadge, splitHtmlLines } from './lean-highlight.mjs';
 import { stepDelta } from './state-parse.mjs';
 
 export const EXPLAIN = {
@@ -112,23 +112,28 @@ export function inlineGoalsHtml(step) {
   return step.after.map((g) => `<code class="goal-inline">${glyphs(`⊢ ${g.target}`)}</code>`).join(' and ');
 }
 
-/** The source panel of Proof Theater: highlighted, one span per line, so the lab can mark a step's lines. */
-export function sourceHtml(src, firstLine = 1) {
-  const lines = splitLines(highlightLean(String(src).replace(/\s+$/, '')));
-  return `<pre class="pt-src" tabindex="0"><code>${lines.map((l, k) => `<span class="ln" data-line="${k + firstLine}">${l || ' '}</span>`).join('\n')}</code></pre>`;
+/**
+ * The source panel of Proof Theater: highlighted, one span per line (numbered as in the file), so
+ * the lab can mark a step's lines. Course labels become badges (§3.5); `opts.hide` is a set of
+ * line numbers left out of the pane (the `#guard_msgs` pins that would answer the lab's
+ * prediction), shown as one elision row per run.
+ */
+export function sourceHtml(src, firstLine = 1, opts = {}) {
+  const { text, labels } = stripLabels(String(src).replace(/\s+$/, ''));
+  const lines = splitLines(highlightLean(text));
+  const hide = opts.hide || new Set();
+  const out = [];
+  lines.forEach((l, k) => {
+    const n = k + firstLine;
+    if (hide.has(n)) {
+      if (!hide.has(n - 1)) out.push(`<span class="ln elided" data-elided="${n}"><span class="c">${escapeHtml(opts.hideNote || '…')}</span></span>`);
+      return;
+    }
+    const b = labels[k]?.label ? ` ${labelBadge(labels[k].label, labels[k].anchor)}` : '';
+    out.push(`<span class="ln" data-line="${n}">${l || ' '}${b}</span>`);
+  });
+  return `<pre class="pt-src" tabindex="0"><code>${out.join('\n')}</code></pre>`;
 }
 
 /** Split highlighted HTML into lines, closing and reopening spans that cross a line break. */
-export function splitLines(html) {
-  const lines = [];
-  const stack = [];
-  let cur = '';
-  for (const tok of html.split(/(<[^>]+>|\n)/)) {
-    if (!tok) continue;
-    if (tok === '\n') { lines.push(cur + '</span>'.repeat(stack.length)); cur = stack.join(''); continue; }
-    if (tok.startsWith('</')) stack.pop(); else if (tok.startsWith('<')) stack.push(tok);
-    cur += tok;
-  }
-  lines.push(cur);
-  return lines;
-}
+export const splitLines = splitHtmlLines;

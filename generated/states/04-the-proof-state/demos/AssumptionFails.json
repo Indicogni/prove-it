@@ -1,0 +1,93 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "apply viewRule",
+   "range": [12, 2, 12, 16],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "apply",
+   "failed": false,
+   "decl": "AssumptionFails.may_view",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "member canView : Prop\nviewRule : member → canView\nhMember : member\n⊢ canView",
+     "target": "canView",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["member", "canView"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null, "type": "member", "names": ["hMember"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "member canView : Prop\nviewRule : member → canView\nhMember : member\n⊢ member",
+     "target": "member",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["member", "canView"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null, "type": "member", "names": ["hMember"]}],
+     "case": null}]},
+  {"tactic": "assumption",
+   "range": [13, 2, 13, 12],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "assumption",
+   "failed": false,
+   "decl": "AssumptionFails.may_view",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "member canView : Prop\nviewRule : member → canView\nhMember : member\n⊢ member",
+     "target": "member",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["member", "canView"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null, "type": "member", "names": ["hMember"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "assumption",
+   "range": [26, 2, 26, 12],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "assumption",
+   "failed": false,
+   "decl": "AssumptionFails.may_view_too_soon",
+   "closed": [],
+   "before":
+   [{"text":
+     "member canView : Prop\nviewRule : member → canView\nhMember : member\n⊢ canView",
+     "target": "canView",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["member", "canView"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null, "type": "member", "names": ["hMember"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "member canView : Prop\nviewRule : member → canView\nhMember : member\n⊢ canView",
+     "target": "canView",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["member", "canView"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null, "type": "member", "names": ["hMember"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "04-the-proof-state/demos/AssumptionFails",
+ "decl": "AssumptionFails.may_view"}

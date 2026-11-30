@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "review: the fix is in but the shipped region keeps its `-- GAP` marker"
+item    = "05-review"
+file    = "Shipped.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "markers"
+message = 'g1 still has its GAP marker'
+owner   = "CLI"

@@ -93,19 +93,20 @@ def cmdGoals (c : Ctx) (args : List String) : IO UInt32 := do
 /-- The axiom allow-list for a file: its item's (`check.toml` next to it, red-team round 2: a
 constructive gate was told `Classical.choice` is "within the allow-list"), else the sidecar's
 `<Stem>.check.toml`, else the standard list. -/
-def allowListFor (p : FilePath) : IO (Array String × String) := do
+def allowListFor (p : FilePath) : IO ((String → Array String) × String) := do
   let item := (p.parent.getD ".") / "check.toml"
   let side := p.withExtension "check.toml"
   for (h, what) in [(item, "this item's allow-list"), (side, "this file's allow-list")] do
     if ← h.pathExists then
-      if let .ok cfg ← CheckConfig.load h then return (cfg.allowedAxioms, what)
-  return (standardAxioms, "the allow-list")
+      if let .ok cfg ← CheckConfig.load h then return (cfg.allowedAxiomsFor, what)
+  return (fun _ => standardAxioms, "the allow-list")
 
 /-- `./prove axioms <file|Name>`: each declaration's axiom closure against the allow-list. -/
 def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
   let [arg] := args | throw <| IO.userError "usage: ./prove axioms <file|Name>"
   let p ← absPath arg
-  let (allowed, listName) ← if ← p.pathExists then allowListFor p else pure (standardAxioms, "the allow-list")
+  let (allowedFor, listName) ← if ← p.pathExists then allowListFor p
+    else pure ((fun _ => standardAxioms), "the allow-list")
   let (decls, probe) ← if ← p.pathExists then
       pure ((← checkPlainFile c p).2.learnerDecls, false)
     else do
@@ -117,6 +118,8 @@ def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
       pure (w.learnerDecls.map ({ · with name := arg }), true)
   let mut code := exitPass
   for d in decls do
+    -- a theorem named in `axioms_by_name` is held to its own list
+    let allowed := allowedFor d.name
     let bad := d.axioms.filter fun a => !allowed.contains a
     let shown := if d.axioms.isEmpty then "none" else ", ".intercalate d.axioms.toList
     let list := if allowed.isEmpty then "none" else ", ".intercalate allowed.toList

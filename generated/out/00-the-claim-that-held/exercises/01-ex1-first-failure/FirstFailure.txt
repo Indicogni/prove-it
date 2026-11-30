@@ -1,0 +1,4 @@
+00-01-ex1  FirstFailure.lean
+elaborated: no errors
+chapters/00-the-claim-that-held/exercises/01-ex1-first-failure/FirstFailure.lean:25:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry FirstFailure.firstFailure); fill the GAP regions next

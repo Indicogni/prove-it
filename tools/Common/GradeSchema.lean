@@ -12,7 +12,7 @@ the request; tools/Grade reads it and writes the report. FROZEN (tools/ARCHITECT
 namespace Common
 open Lean (Json ToJson FromJson toJson fromJson?)
 
-def gradeSchemaVersion : Nat := 1
+def gradeSchemaVersion : Nat := 2
 
 /-- The checks of §8.5, in order. -/
 inductive CheckId where
@@ -114,9 +114,19 @@ structure GradeRequest where
   allowedImports : Array String
   /-- Allowed axioms (check 9). -/
   allowedAxioms : Array String
+  /-- Per-theorem allow-lists (`axioms_by_name`): header name, allowed axioms. They replace
+  `allowedAxioms` for that theorem. -/
+  axiomsByName : Array (String × Array String) := #[]
   hypothesesAllUsed : Bool
+  /-- Locked theorems whose unused hypotheses are not reported (`hypotheses` table form). -/
+  hypothesesOff : Array String := #[]
+  /-- `(witness, theorem)`: the witness's proof term must apply the theorem (`witness_applies`). -/
+  witnessApplies : Array (String × String) := #[]
   /-- Graded declarations whose remediation lesson is known (`-- @lesson NN-LL`), as pairs. -/
   lessons : Array (String × String)
+  /-- `((first, last), lesson)`: hidden-fragment lines (1-based, in the fragment) that a
+  `-- @lesson NN-LL` tag covers, for checks that are not declarations (`#guard_msgs`, `#guard`). -/
+  lessonSpans : Array ((Nat × Nat) × String) := #[]
   /-- The checks to run, in order. -/
   checks : Array CheckId
   heartbeats : Nat

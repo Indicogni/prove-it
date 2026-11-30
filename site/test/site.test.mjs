@@ -39,15 +39,21 @@ test('build: the fixture builds with zero lint errors, and every block renders',
       'learn/prove-it/assets/course.css', 'learn/prove-it/assets/figures.css', 'learn/prove-it/assets/theme.js', 'learn/prove-it/assets/course.js',
       'learn/prove-it/assets/labs/runtime.js', 'learn/prove-it/assets/labs/state-parse.js', 'learn/prove-it/assets/labs/prop.js', 'learn/prove-it/assets/labs/lean-highlight.js',
       `learn/prove-it/assets/data/proof-theater/${CH}/examples/OrSwap.json`, `learn/prove-it/assets/data/tactic-predictor/${CH}/examples/OrSwap.json`,
-      `learn/prove-it/assets/data/truth-table/${CH}/connectives.json`, 'learn/prove-it/assets/data/course.json', 'learn/prove-it/assets/data/cards.json']) assert.ok(existsSync(join(d, f)), f);
+      `learn/prove-it/assets/data/truth-table/${CH}/connectives.json`, 'learn/prove-it/assets/data/course.json', 'learn/prove-it/assets/data/cards.json',
+      `learn/prove-it/assets/data/evaluation-stepper/${CH}/double.json`, `learn/prove-it/assets/data/plausible-proof/${CH}/demos/SwapClaim.json`,
+      'learn/prove-it/assets/labs/goal-tree.js', 'learn/prove-it/assets/labs/evaluation-stepper.js', 'learn/prove-it/assets/labs/plausible-proof.js',
+      'learn/prove-it/assets/pages.css', 'learn/prove-it/assets/fonts/prove-it-mono-regular.woff2', 'learn/prove-it/assets/fonts/OFL.txt',
+      'learn/prove-it/paths/index.html', 'learn/prove-it/paths/essentials/index.html', 'learn/prove-it/paths/fixture/index.html']) assert.ok(existsSync(join(d, f)), f);
     const html = readFileSync(join(d, PAGE), 'utf8');
     const blocks = [
       'class="commit"', 'data-kind="number"', 'data-answer="2"', 'class="reveal"', 'class="fold"', 'callout math', 'callout lean', 'callout paper', 'callout misc', 'callout np"', 'callout np system',
       'class="rte"', 'class="built-but"', 'class="familiar" data-lens="code"', 'class="familiar" data-lens="math"', 'class="pair"', 'fold side from-code', 'fold side from-math',
       'fold side deeper', 'fold side preview', 'data-lab="proof-theater"', 'data-lab="tactic-predictor"', 'data-lab="truth-table"', 'class="state"', 'class="steps"',
-      'class="fig goal-tree"', 'id="fig-i900"', 'class="misread"', 'class="exercises"', 'class="lens-pair"', 'class="out"', 'class="tactic-ref"', 'class="name-ref"',
+      'class="fig goal-tree layered"', 'class="fig goal-tree indented"', 'id="fig-i900"', 'class="misread"', 'class="exercises"', 'class="lens-pair"', 'class="out"', 'class="tactic-ref"', 'class="name-ref"',
       'class="goal-inline"', 'class="live"', 'https://live.lean-lang.org/#project=mathlib-stable&amp;codez=', 'class="lesson"', 'class="strip"', 'Tactics so far',
       'class="badge safe"', 'class="badge choice"', 'data-lang="lean"', 'data-lang="sh"', 'data-lang="toml"', 'data-lang="text"', '<table>', '<blockquote>',
+      'data-lab="goal-tree"', 'data-lab="evaluation-stepper"', 'data-lab="plausible-proof"', 'class="badge safe ln-badge"', 'class="fig-card failed dead"',
+      'class="tree-wide"', 'class="tree-narrow"', 'class="ex-live"', 'Try it in your browser', 'data-browser-for="98-01-ex2m"', 'class="es-stuck"', 'Tactic `rfl` failed',
     ];
     for (const b of blocks) assert.ok(html.includes(b), b);
     // Facts, versions and generated goals, never hand-typed.
@@ -55,6 +61,12 @@ test('build: the fixture builds with zero lint errors, and every block renders',
     assert.match(html, /Lean <span class="fact">4\.36\.0<\/span>, Mathlib <span class="fact">v4\.36\.0<\/span>, facts from <span class="fact">\d{4}-\d{2}-\d{2}<\/span>/);
     assert.match(html, /<span class="iv-l iv-case"><span title="[^"]*">case inl<\/span><\/span>/);
     assert.match(html, /✗ error<\/span>: Type mismatch/);
+    // Course labels are badges: no `-- @at`/`@safe` comment reaches a page, a copy button or the theater's data.
+    assert.doesNotMatch(html.replace(/<[^>]+>/g, ''), /--\s*@(at|safe|choice)\b/);
+    for (const m of html.matchAll(/data-src="([^"]*)"/g)) assert.doesNotMatch(m[1], /@(at|safe|choice)\b/);
+    // Browser versions of Essentials practice: lean4web links that decode to the starter.
+    const links = [...html.matchAll(/href="(https:\/\/live\.lean-lang\.org\/[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+    assert.ok(links.length >= 4, `${links.length} live links`);
     // Proof Theater's static fallback: highlighted source lines and every step.
     assert.match(html, /<span class="ln" data-line="12">/);
     assert.equal((html.match(/<li class="step/g) || []).length, 18, 'six steps each in the theater fallback, :::steps and {{steps}}');
@@ -77,6 +89,25 @@ test('build: the fixture builds with zero lint errors, and every block renders',
     // The lab data carries the source and the exact goal text.
     const pt = JSON.parse(readFileSync(join(d, `learn/prove-it/assets/data/proof-theater/${CH}/examples/OrSwap.json`), 'utf8'));
     assert.match(pt.source, /theorem or_swap/);
+    assert.doesNotMatch(pt.source, /@safe|@at /);
+    // Goal Tree data: nodes with Lean's text, a dead branch, the step that made each node.
+    const gtFile = readdirSync(join(d, `learn/prove-it/assets/data/goal-tree/${CH}/examples`)).find((f) => f.startsWith('OrSwap'));
+    const gt = JSON.parse(readFileSync(join(d, `learn/prove-it/assets/data/goal-tree/${CH}/examples`, gtFile), 'utf8'));
+    assert.ok(gt.nodes.some((n) => n.dead) && gt.nodes.every((n) => typeof n.text === 'string' && n.text.includes('⊢')));
+    // The Evaluation Stepper ships Lean's real failure for the stuck trace.
+    const es = JSON.parse(readFileSync(join(d, `learn/prove-it/assets/data/evaluation-stepper/${CH}/double.json`), 'utf8'));
+    assert.match(es.traces.find((t) => t.stuck).stuck.text, /Tactic `rfl` failed/);
+    // The front door: way-in form, persona cards, path cards with per-lens times, the path filter.
+    const home = readFileSync(join(d, 'learn/prove-it/index.html'), 'utf8');
+    for (const b of ['class="way-in"', 'class="persona"', 'class="path-card"', 'class="lt3"', 'data-filter="path"', 'data-paths="essentials fixture"', 'Start in your browser', 'id="way-in"']) assert.ok(home.includes(b), b);
+    // {{time NN lens}} in a chapter README (DECISIONS/open-05-readme-times).
+    assert.match(readFileSync(join(d, `learn/prove-it/${CH}/index.html`), 'utf8'), /Its core time is <span class="fact" data-time="98 both">\d+ min<\/span>/);
+    const pathPage = readFileSync(join(d, 'learn/prove-it/paths/essentials/index.html'), 'utf8');
+    assert.match(pathPage, /data-use-path="essentials"/);
+    assert.match(pathPage, /98-01/);
+    const course = JSON.parse(readFileSync(join(d, 'learn/prove-it/assets/data/course.json'), 'utf8'));
+    assert.deepEqual(course.paths.map((p) => p.name), ['essentials', 'fixture']);
+    assert.equal(course.paths[0].lens.both.written, 1);
     assert.equal(pt.steps[1].after[0].text, 'case inl\np q : Prop\nhp : p\n⊢ q ∨ p');
   } finally { rmSync(r.dir, { recursive: true, force: true }); }
 });
@@ -118,7 +149,7 @@ test('build: figure rules and lab data are enforced', () => {
   } finally { rmSync(r.dir, { recursive: true, force: true }); }
 });
 
-test('build: the course repository builds, old URLs redirect to the course map until chapters ship', () => {
+test('build: the course repository builds; old URLs go to built chapters, or to the course map until they ship', () => {
   const out = mkdtempSync(join(tmpdir(), 'prove-it-repo-'));
   try {
     const r = spawnSync(process.execPath, [join(SITE, 'build.mjs'), '--out', out], { encoding: 'utf8' });
@@ -126,10 +157,49 @@ test('build: the course repository builds, old URLs redirect to the course map u
     const red = readFileSync(join(out, '_redirects'), 'utf8');
     const old = JSON.parse(readFileSync(join(REPO, 'site', 'redirects.old.json'), 'utf8'));
     const want = Object.entries(old).filter(([a, b]) => b !== null && a !== b && !a.startsWith('_'));
-    for (const [from] of want) assert.match(red, new RegExp(`^${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} /learn/prove-it/\\S* 301$`, 'm'), from);
-    assert.match(red, /^\/learn\/prove-it\/chapters\/05 \/learn\/prove-it\/#ch-05 301$/m);
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let shipped = 0, waiting = 0;
+    for (const [from, to] of want) {
+      const m = new RegExp(`^${esc(from)} (/learn/prove-it/\\S*) 301$`, 'm').exec(red);
+      assert.ok(m, from);
+      const page = to.split('#')[0];
+      const built = existsSync(join(out, page, 'index.html'));
+      // §10.1: a released chapter gets its own page; an unreleased one, its course-map anchor.
+      if (built) { shipped++; assert.equal(m[1].split('#')[0], page, from); } else { waiting++; assert.match(m[1], /^\/learn\/prove-it\/(#ch-\d\d)?$/, from); }
+    }
+    assert.ok(shipped > 0 && waiting > 0, `${shipped} redirects to built pages, ${waiting} to the map`);
+    assert.match(red, /^\/learn\/prove-it\/chapters\/05 \/learn\/prove-it\/05-connectives\/ 301$/m);
     const index = readFileSync(join(out, 'learn/prove-it/index.html'), 'utf8');
     for (const d of readdirSync(join(REPO, 'chapters'))) assert.match(index, new RegExp(`id="ch-${d.slice(0, 2)}"`), d);
     assert.match(index, /Lean checks the proof\. You own the statement\./);
+    // {{tactic}} and {{name}} links land on reference entries keyed by the registries' ids (DECISIONS/open-05-04).
+    const ref = readFileSync(join(out, 'learn/prove-it/reference/index.html'), 'utf8');
+    for (const a of ['tactic-then-all', 'tactic-obtain', 'tactic-cdot', 'name-Iff.mp', 'name-Or.inl', 'name-Nat.dvd_trans', 'name-Classical.em']) assert.match(ref, new RegExp(`id="${a.replace('.', '\\.')}"`), a);
+    assert.match(ref, /id="tactic-then-all"><p class="reg-h"><code>&lt;;&gt;<\/code>/);
   } finally { rmSync(out, { recursive: true, force: true }); }
+});
+
+test('build: {{tactic}} and {{name}} resolve against engine registries, aliases included, and link to reference anchors', () => {
+  const reg = (entries) => JSON.stringify({ v: 1, package: 'core', entries });
+  const r = buildFixture((root) => {
+    writeFileSync(join(root, 'generated', 'tactics.core.json'), reg([
+      { id: 'rcases', kind: 'Lean.Parser.Tactic.rcases', meaning: 'splits a hypothesis', introducedBy: [{ path: '*', lesson: '98-01' }] },
+      { id: 'left', kind: 'Lean.Parser.Tactic.left', introducedBy: [{ path: '*', lesson: '98-01' }] },
+      { id: 'right', kind: 'Lean.Parser.Tactic.right', introducedBy: [{ path: '*', lesson: '98-01' }] },
+      { id: 'then-all', kind: 'Lean.Parser.Tactic.«tactic_<;>_»', introducedBy: [{ path: '*', lesson: '98-01' }] },
+    ]));
+    writeFileSync(join(root, 'generated', 'constructs.core.json'), reg([
+      { id: 'or', constant: null, reading: 'or', introducedBy: [{ path: '*', lesson: '98-01' }] },
+      { id: 'Or.inl', constant: 'Or.inl', meaning: 'proves p ∨ q from p', introducedBy: [{ path: '*', lesson: '98-01' }] },
+      { id: 'Or.inr', constant: 'Or.inr', introducedBy: [{ path: '*', lesson: '98-01' }] },
+    ]));
+    edit(root, L1, (s) => s.replace('## REASON\n', '## REASON\n\nThe combinator {{tactic <;>}} and {{name Or.inr}} both resolve.\n'));
+  });
+  try {
+    assert.equal(r.status, 0, r.stdout);
+    const html = readFileSync(join(r.dir, 'dist', PAGE), 'utf8');
+    assert.match(html, /<a class="tactic-ref" href="\/learn\/prove-it\/reference\/#tactic-then-all"[^>]*><code>&lt;;&gt;<\/code><\/a>/);
+    assert.match(html, /<a class="name-ref" href="\/learn\/prove-it\/reference\/#name-Or\.inr"/);
+    assert.match(html, /<a class="name-ref" href="[^"]*#name-Or\.inl" title="proves p ∨ q from p">/);
+  } finally { rmSync(r.dir, { recursive: true, force: true }); }
 });

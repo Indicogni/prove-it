@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-11",
+  "notes": "Written by the course for lesson 04-06. The summary reads the application type mismatch correctly (hab has type a ∣ b where a proof that something divides d was wanted), then blames the correct `have` line, claims that b ∣ d can never give a ∣ d, and proposes a new hypothesis. Elaboration reveals the flaw: the proof with the `have` line kept and the arguments of the last line in the other order builds."
+}

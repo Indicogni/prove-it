@@ -1,0 +1,4 @@
+04-04-ex1  NameTheMiddle.lean  (theorem dvd_chain_four)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/04-ex1-name-the-middle/NameTheMiddle.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_chain_four dvd_chain_four_witness); fill the GAP regions next

@@ -22,4 +22,4 @@ editor canEdit : Prop
 editRule : editor → canEdit
 hNoEdit : ¬canEdit
 ⊢ ¬editor
-goal met: error type-mismatch  (got an error in your file (type mismatch, see above))
+as expected: error type-mismatch

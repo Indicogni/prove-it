@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# The demo's second bullet splits `verified ∧ member` and closes only `verified`; Lean reports the
+# goal `member` (case right.right) as left open at that bullet, the line `· constructor`. The starter
+# supplies both splits and every bullet (round 2); g1 and g2 close one goal each.
+expect     = "sorry all_three_checks all_three_checks_witness"
+goal       = "pass"
+locked     = ["all_three_checks"]
+witness    = ["all_three_checks_witness"]
+witness_applies = { all_three_checks_witness = "all_three_checks" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

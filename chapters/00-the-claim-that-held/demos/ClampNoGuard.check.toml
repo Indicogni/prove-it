@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-02: omega fails in the first branch (x < lo), where the goal is lo ≤ hi, and lists
+# the constraints lo > x and lo > hi. The other two branches close. Keep the docstrings free of
+# this: it is what the 00-02 lab and commit ask the learner to find.
+expect = "error omega-failed"

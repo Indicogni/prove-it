@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`witness_applies`: a witness that proves its closed statement without applying the theorem (chapter 05 round 2)"
+item    = "05-06-ex1"
+file    = "PerTheorem.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "witnesses"
+message = 'the witness `split_witness` must apply `not_or_split`'
+owner   = "GRADE"

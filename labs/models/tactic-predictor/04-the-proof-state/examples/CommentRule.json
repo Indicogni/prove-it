@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 04-03: the first move on the goal of may_comment, anchor c1. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/04-the-proof-state/examples/CommentRule.json.",
+  "anchors": [
+    {
+      "anchor": "c1",
+      "prompt": "The goal is canComment. Which first move keeps it provable and makes progress?",
+      "candidates": ["exact commentRule", "apply commentRule", "apply viewRule", "assumption", "exact hVerified", "intro h"]
+    }
+  ]
+}

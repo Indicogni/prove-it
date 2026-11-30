@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 344" role="img">
+  <title>A test settles only the inputs it tried; a proof covers every input inside the fence its statement draws</title>
+  <desc>Two panels show a row of inputs, which goes on past the edge of the picture. Top panel, a test samples: the first four inputs each hold a dot and are marked tried. The fifth input is drawn dashed with a cross and marked fails. The rest are plain and marked never tried. Notes under the row: each dot settles its own input only, and one cross is enough to refute the claim. Bottom panel, a proof covers, about the statement for every n below 40: the inputs are numbered 0, 1, 2, and so on up to 39, and a shaded, dashed fence labelled n &lt; 40 holds exactly those, each with a check mark. The input 40, dashed with a cross, and every input after it, 41, 42 and on past the edge, sit outside the fence, under a bracket labelled statement says nothing here. Notes: inside, covered, tried or not; the statement draws the fence.</desc>
+  <text class="fig-label" x="16" y="20">A TEST SAMPLES</text>
+  <g class="fig-card"><rect x="16" y="34" width="22" height="22" rx="3"/></g>
+  <circle class="fig-ink" cx="27" cy="45" r="4"/>
+  <g class="fig-card"><rect x="42" y="34" width="22" height="22" rx="3"/></g>
+  <circle class="fig-ink" cx="53" cy="45" r="4"/>
+  <g class="fig-card"><rect x="68" y="34" width="22" height="22" rx="3"/></g>
+  <circle class="fig-ink" cx="79" cy="45" r="4"/>
+  <g class="fig-card"><rect x="94" y="34" width="22" height="22" rx="3"/></g>
+  <circle class="fig-ink" cx="105" cy="45" r="4"/>
+  <g class="fig-card failed"><rect x="120" y="34" width="22" height="22" rx="3"/></g>
+  <path class="fig-line" d="M126 39 L136 51 M136 39 L126 51"/>
+  <g class="fig-card"><rect x="146" y="34" width="22" height="22" rx="3"/></g>
+  <g class="fig-card"><rect x="172" y="34" width="22" height="22" rx="3"/></g>
+  <g class="fig-card"><rect x="198" y="34" width="22" height="22" rx="3"/></g>
+  <g class="fig-card"><rect x="224" y="34" width="22" height="22" rx="3"/></g>
+  <g class="fig-card"><rect x="250" y="34" width="22" height="22" rx="3"/></g>
+  <text class="fig-muted" x="284" y="50" text-anchor="middle">…</text>
+  <path class="fig-arrow" d="M16 60 L16 64 L114 64 L114 60"/>
+  <text class="fig-ink" x="65" y="80" text-anchor="middle">tried</text>
+  <path class="fig-arrow" d="M120 60 L120 64 L142 64 L142 60"/>
+  <text class="fig-failed" x="131" y="80" text-anchor="middle">fails</text>
+  <path class="fig-arrow" d="M146 60 L146 64 L270 64 L270 60"/>
+  <text class="fig-muted" x="208" y="80" text-anchor="middle">never tried</text>
+  <text class="fig-ink" x="150" y="106" text-anchor="middle">each dot settles its own input only</text>
+  <text class="fig-ink" x="150" y="122" text-anchor="middle">one cross is enough to refute the claim</text>
+  <path class="fig-arrow" d="M6 140 L294 140"/>
+  <text class="fig-label" x="16" y="162">A PROOF COVERS</text>
+  <text class="fig-label" x="16" y="186">n &lt; 40</text>
+  <rect class="fig-fill" x="10" y="192" width="136" height="40" rx="8"/>
+  <rect class="fig-fence" x="10" y="192" width="136" height="40" rx="8"/>
+  <g class="fig-card"><rect x="16" y="201" width="22" height="22" rx="3"/></g>
+  <path class="fig-line-accent" d="M21 212 L25 217 L33 206"/>
+  <g class="fig-card"><rect x="42" y="201" width="22" height="22" rx="3"/></g>
+  <path class="fig-line-accent" d="M47 212 L51 217 L59 206"/>
+  <g class="fig-card"><rect x="68" y="201" width="22" height="22" rx="3"/></g>
+  <path class="fig-line-accent" d="M73 212 L77 217 L85 206"/>
+  <text class="fig-ink" x="105" y="216" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="120" y="201" width="22" height="22" rx="3"/></g>
+  <path class="fig-line-accent" d="M125 212 L129 217 L137 206"/>
+  <g class="fig-card failed"><rect x="154" y="201" width="22" height="22" rx="3"/></g>
+  <path class="fig-line" d="M160 206 L170 218 M170 206 L160 218"/>
+  <g class="fig-card"><rect x="180" y="201" width="22" height="22" rx="3"/></g>
+  <g class="fig-card"><rect x="206" y="201" width="22" height="22" rx="3"/></g>
+  <g class="fig-card"><rect x="232" y="201" width="22" height="22" rx="3"/></g>
+  <g class="fig-card"><rect x="258" y="201" width="22" height="22" rx="3"/></g>
+  <text class="fig-muted" x="290" y="216" text-anchor="middle">…</text>
+  <text class="fig-muted" x="27" y="246" text-anchor="middle">0</text>
+  <text class="fig-muted" x="53" y="246" text-anchor="middle">1</text>
+  <text class="fig-muted" x="79" y="246" text-anchor="middle">2</text>
+  <text class="fig-muted" x="131" y="246" text-anchor="middle">39</text>
+  <text class="fig-muted" x="165" y="246" text-anchor="middle">40</text>
+  <text class="fig-muted" x="191" y="246" text-anchor="middle">41</text>
+  <text class="fig-muted" x="217" y="246" text-anchor="middle">42</text>
+  <text class="fig-muted" x="243" y="246" text-anchor="middle">43</text>
+  <text class="fig-muted" x="269" y="246" text-anchor="middle">44</text>
+  <path class="fig-arrow" d="M154 254 L154 258 L280 258 L280 254"/>
+  <text class="fig-failed" x="217" y="274" text-anchor="middle">statement says</text>
+  <text class="fig-failed" x="217" y="288" text-anchor="middle">nothing here</text>
+  <path class="fig-line-accent" d="M16 304 L21 310 L31 298"/>
+  <text class="fig-closed" x="38" y="309">inside: covered, tried or not</text>
+  <text class="fig-muted" x="150" y="334" text-anchor="middle">the statement draws the fence</text>
+</svg>

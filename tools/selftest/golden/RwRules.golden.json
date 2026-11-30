@@ -1,8 +1,8 @@
 {
   "constants": [
-    {"decl":"rw_rules","name":"Nat","part":"learner","range":[3,26,3,29]},
-    {"decl":"rw_rules","name":"Nat.add_zero","part":"learner","range":[4,6,4,18]},
-    {"decl":"rw_at","name":"Nat","part":"learner","range":[6,21,6,24]}
+    {"decl":"rw_rules","inFile":false,"name":"Nat","part":"learner","range":[3,26,3,29]},
+    {"decl":"rw_rules","inFile":false,"name":"Nat.add_zero","part":"learner","range":[4,6,4,18]},
+    {"decl":"rw_at","inFile":false,"name":"Nat","part":"learner","range":[6,21,6,24]}
   ],
   "decls": [
     {

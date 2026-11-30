@@ -27,7 +27,9 @@ theorem not_or_join (p q : Prop) (h : ¬p ∧ ¬q) : ¬(p ∨ q) := by
 
 -- >>> GAP g3 (core): assume `p ∧ q`; whichever side `h` refutes, one half of it is a contradiction.
 theorem not_and_of_not_or_not (p q : Prop) (h : ¬p ∨ ¬q) : ¬(p ∧ q) :=
-  fun hpq => h.elim (· hpq.1) (· hpq.2)
+  fun hpq => match h with
+    | Or.inl hnp => (· hpq.1) hnp
+    | Or.inr hnq => (· hpq.2) hnq
 -- <<< GAP g3
 
 end DeMorgan

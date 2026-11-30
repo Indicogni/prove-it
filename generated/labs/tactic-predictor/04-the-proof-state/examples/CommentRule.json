@@ -1,0 +1,96 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "04-the-proof-state/examples/CommentRule",
+ "decl": "CommentRule.may_comment",
+ "anchors":
+ [{"prompt":
+   "The goal is canComment. Which first move keeps it provable and makes progress?",
+   "line": 17,
+   "decl": "CommentRule.may_comment",
+   "candidates":
+   [{"tactic": "exact commentRule",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  commentRule\nhas type\n  canView → verified → canComment\nbut is expected to have type\n  canComment",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "apply commentRule",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "case a\nmember canView verified canComment : Prop\nviewRule : member → canView\ncommentRule : canView → verified → canComment\nhMember : member\nhVerified : verified\n⊢ canView",
+       "target": "canView",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null,
+         "type": "Prop",
+         "names": ["member", "canView", "verified", "canComment"]},
+        {"value": null, "type": "member → canView", "names": ["viewRule"]},
+        {"value": null,
+         "type": "canView → verified → canComment",
+         "names": ["commentRule"]},
+        {"value": null, "type": "member", "names": ["hMember"]},
+        {"value": null, "type": "verified", "names": ["hVerified"]}],
+       "case": "a"},
+      {"text":
+       "case a\nmember canView verified canComment : Prop\nviewRule : member → canView\ncommentRule : canView → verified → canComment\nhMember : member\nhVerified : verified\n⊢ verified",
+       "target": "verified",
+       "mvar": "g3",
+       "hyps":
+       [{"value": null,
+         "type": "Prop",
+         "names": ["member", "canView", "verified", "canComment"]},
+        {"value": null, "type": "member → canView", "names": ["viewRule"]},
+        {"value": null,
+         "type": "canView → verified → canComment",
+         "names": ["commentRule"]},
+        {"value": null, "type": "member", "names": ["hMember"]},
+        {"value": null, "type": "verified", "names": ["hVerified"]}],
+       "case": "a"}]},
+    {"tactic": "apply viewRule",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `apply` failed: could not unify the conclusion of `viewRule`\n  canView\nwith the goal\n  canComment\n\nNote: The full type of `viewRule` is\n  member → canView\n\nmember canView verified canComment : Prop\nviewRule : member → canView\ncommentRule : canView → verified → canComment\nhMember : member\nhVerified : verified\n⊢ canComment",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "assumption",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `assumption` failed\n\nmember canView verified canComment : Prop\nviewRule : member → canView\ncommentRule : canView → verified → canComment\nhMember : member\nhVerified : verified\n⊢ canComment",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact hVerified",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  hVerified\nhas type\n  verified\nbut is expected to have type\n  canComment",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "intro h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nmember canView verified canComment : Prop\nviewRule : member → canView\ncommentRule : canView → verified → canComment\nhMember : member\nhVerified : verified\n⊢ canComment",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text":
+     "member canView verified canComment : Prop\nviewRule : member → canView\ncommentRule : canView → verified → canComment\nhMember : member\nhVerified : verified\n⊢ canComment",
+     "target": "canComment",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null,
+       "type": "Prop",
+       "names": ["member", "canView", "verified", "canComment"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null,
+       "type": "canView → verified → canComment",
+       "names": ["commentRule"]},
+      {"value": null, "type": "member", "names": ["hMember"]},
+      {"value": null, "type": "verified", "names": ["hVerified"]}],
+     "case": null}],
+   "anchor": "c1"}]}

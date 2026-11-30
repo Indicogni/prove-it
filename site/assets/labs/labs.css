@@ -25,6 +25,8 @@
 .pt-src { max-height: 26rem; overflow: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--code); padding: .6rem 0; }
 .pt-src .ln { display: inline-block; min-width: 100%; padding: 0 .9rem 0 .6rem; border-left: 3px solid transparent; }
 .pt-src .ln.cur { background: var(--mark); border-left-color: var(--accent); }
+.pt-src .ln.elided { font-style: italic; }
+.pt-src .ln.elided::before { content: "⋮"; }
 .pt-src .ln::before { content: attr(data-line); display: inline-block; width: 2.2em; margin-right: .6em; text-align: right; color: var(--muted); user-select: none; }
 .pt-tac { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: 0 0 .4rem; }
 .pt-tac code { font-weight: 600; white-space: pre-wrap; }
@@ -74,3 +76,59 @@
 .tt-table .tv-f { color: var(--muted); }
 .tt-table .row-f td:last-child { background: var(--wash); }
 .tt-verdict { margin: .25rem 0 .5rem; }
+
+/* Goal Tree: the server-rendered tree, grown one tactic at a time */
+.gt-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1000px) { .gt-grid { grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr); } }
+.gt-tac { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; min-height: 2.75rem; margin: 0 0 .5rem; }
+.gt-tac code { font-weight: 600; }
+.gt-panel { min-width: 0; }
+.gt-panel .prompt { font-size: 1.05rem; }
+.gt-via { margin: 0 0 .4rem; }
+.gt-how { margin: .6rem 0 0; font-size: .9rem; }
+.gt-how.ok { color: var(--good); }
+.gt-how.bad, .gt-dead { color: var(--bad); }
+.gt-live .gt-later { visibility: hidden; }
+.gt-live g.fig-card[data-node] { cursor: pointer; }
+.gt-live g.fig-card:focus { outline: none; }
+.gt-live g.fig-card:focus rect, .gt-live g.fig-card.gt-sel rect { stroke: var(--accent); stroke-width: 2.5; }
+.gt-live g.fig-card.gt-on rect { fill: var(--mark); }
+.gt-live .gt-now.fig-arrow { stroke: var(--accent); stroke-width: 2; }
+.gt-live .fig-arrow.dead.gt-now { stroke: var(--bad); }
+
+/* Evaluation Stepper */
+.es-defs pre { border: 1px solid var(--rule); border-radius: 8px; background: var(--code); margin: 0 0 1rem; }
+.es-title { margin: 0 0 .5rem; }
+.es-frames { list-style: none; margin: 0; padding: 0; }
+.es-frame { padding: .15rem 0; }
+.es-expr { display: inline-block; font-size: 1rem; padding: .3rem .6rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--code); }
+.es-frame.cur .es-expr { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.es-why { margin: .3rem 0 .3rem .9rem; font-size: .88rem; color: var(--muted); }
+.es-why .g { font-family: var(--mono); color: var(--accent); margin-right: .25rem; }
+.es-stuck { margin-top: .75rem; }
+.es-stuck > .es-why .g { color: var(--bad); }
+.es-static + .es-static { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.es-live .es-static + .es-static { margin-top: 0; padding-top: 0; border-top: 0; }
+.es-ask { margin: 1rem 0 0; }
+.es-form { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+.es-form .prompt { display: flex; flex-direction: column; gap: .4rem; margin: 0; font-size: 1rem; flex: 1 1 14rem; }
+.es-in { width: 100%; font-size: 1rem; min-height: 2.75rem; }
+
+/* Spot the Plausible Proof */
+.pp-claim { font: 1.1rem/1.4 var(--serif); margin: 0 0 .25rem; }
+.pp-src .ln[role="button"] { cursor: pointer; }
+.pp-src .ln[role="button"]:hover { background: var(--wash); }
+.pp-src .ln.flagged { background: var(--mark); border-left-color: var(--warn); }
+.pp-src .ln.pp-hit { border-left-color: var(--good); }
+.pp-src .ln.pp-miss, .pp-src .ln.pp-extra { border-left-color: var(--bad); }
+.pp-src .ln[data-mark]::after { content: "  " attr(data-mark); font: 600 .7rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.pp-src .ln.pp-hit[data-mark]::after { color: var(--good); }
+.pp-src .ln.pp-miss[data-mark]::after, .pp-src .ln.pp-extra[data-mark]::after { color: var(--bad); }
+.pp-form { margin-top: 1rem; }
+.pp-tags .opt code { background: none; border: 0; }
+.pp-verdicts li { padding: .6rem 0; }
+.pp-verdicts .lbl { margin: 0 0 .3rem; }
+.pp-verdicts .flag .g { color: var(--bad); }
+.pp-verdicts .clear .g { color: var(--good); }
+.pp-verdicts pre { border: 1px solid var(--rule); border-radius: 6px; background: var(--code); padding: .5rem .8rem; font-size: .8rem; white-space: pre-wrap; }
+.pp-tag { margin-top: .75rem; }

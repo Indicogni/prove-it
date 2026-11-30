@@ -67,9 +67,13 @@ def failingSlugs (out : String) : Array String :=
   (out.splitOn "\n").toArray.filterMap fun l => do
     let rest ← Text.dropPrefix? l "  "
     guard (!rest.startsWith " ")
+    if rest.startsWith "engine incomplete" then return "engine incomplete"
     let slug := (rest.splitOn ":").headD ""
-    guard (slug != "advice" && !slug.isEmpty && slug.all fun ch => ch.isAlphanum || ch == '-' || ch == ' ')
-    return if slug.contains ' ' then "engine incomplete" else slug
+    -- only a check's own slug: the indented lines of a Lean message (`  hNoEdit`) are not findings
+    guard (slug != "advice" && (CheckId.ofSlug? slug).isSome && rest.startsWith (slug ++ ": "))
+    return slug
+
+#guard failingSlugs "x\n  policy: `grind` is not\n  hNoEdit\n  advice: a\n  engine incomplete: w" == #["policy", "engine incomplete"]
 
 /-- An engine copy inside a row's scratch course (`iso = true`): the `lakefile.toml`, links to the
 engine's `tools`, `site`, `chapters` and `math`, a copy of `generated/`, and copies of the two
@@ -114,10 +118,16 @@ def runVariant (c : Ctx) (k : Corpus) (dir : FilePath) : IO (Option String) := d
   -- `remove = ["A.lean"]`: delete files from the item folder (a deleted or renamed learner file)
   for n in ((get "remove").map parseList).getD #[] do
     if ← (f.dir / n).pathExists then IO.FS.removeFile (f.dir / n)
+  -- `dest = "<folder>"`: the row's files go to that folder of the scratch course (a new example
+  -- file) instead of the item's folder
+  let destDir := match get "dest" with
+    | some d => root / d
+    | none => f.dir
+  IO.FS.createDirAll destDir
   for n in ← listDir dir do
     if n != "variant.toml" then
       let bytes ← IO.FS.readBinFile (dir / n)
-      IO.FS.writeBinFile (f.dir / n) bytes
+      IO.FS.writeBinFile (destDir / n) bytes
       if reference && n.endsWith ".lean" then IO.FS.writeBinFile (f.solutionDir / n) bytes
   -- `empty = [".prove-out/progress.json"]`: empty files at course-relative paths (an
   -- interrupted write); `symlink = "<link> <target>"`: a symbolic link in the scratch course
@@ -148,7 +158,10 @@ def runVariant (c : Ctx) (k : Corpus) (dir : FilePath) : IO (Option String) := d
     let w := (exe.parent.getD ".") / (c.workerExe.fileName.getD "prove-worker")
     discard <| IO.Process.spawn { cmd := "sh", args := #["-c",
       s!"i=0; while [ $i -lt 60 ]; do [ -e '{w}' ] && touch '{w}' 2>/dev/null; sleep 0.05; i=$((i+1)); done"] }
-  let r ← runWithTimeout exe.toString (#["--root", root.toString, "--no-color"] ++ cmd.push ((get "target").getD item))
+  -- `target = "none"`: the command takes no item argument (`my-proofs init`, `dev labs`)
+  let tgt := (get "target").getD item
+  let r ← runWithTimeout exe.toString (#["--root", root.toString, "--no-color"] ++
+      (if tgt == "none" then cmd else cmd.push tgt))
     cwd #[("NO_COLOR", some "1")] 600
   let out := r.stdout ++ r.stderr
   let code := r.exitCode.getD 99

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 04-03-ex2: reference `intro hVerified`, `apply commentRule`, then `· apply viewRule`,
+# `apply inviteRule`, `exact hInvited` and `· exact hVerified`. `trivial` is denied (it tries
+# `assumption`). Wrong answers the learner walk tried: `exact commentRule` (type mismatch) and
+# `apply viewRule` as the first move after the intro (apply-failed).
+expect     = "sorry comment_of_invite comment_of_invite_witness"
+goal       = "pass"
+locked     = ["comment_of_invite", "comment_of_invite_witness"]
+witness    = ["comment_of_invite_witness"]
+witness_applies = { comment_of_invite_witness = "comment_of_invite" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

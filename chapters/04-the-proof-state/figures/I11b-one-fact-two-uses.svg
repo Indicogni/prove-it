@@ -1,0 +1,81 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 468" role="img">
+  <title>Worked backward, a proof can derive the same fact twice; worked forward, it names the fact once and uses the name twice</title>
+  <desc>Two panels with placeholder statements A, B, C and D and rules r1 (A gives B), r2 (B gives C) and r3 (C and B give D); no Lean output. A key at the top reads: r1: A → B, r2: B → C, r3: C → B → D. Top panel, backward: the goal D is at the top. An arrow, with the label apply r3 beside the goal, splits it into two cards, C and B. Under C, apply r2 leads to a card B, and under that apply r1 leads to A, marked with a check and the word given. Under the other B, apply r1 leads to A, also given. Both B cards have an accent outline and the badge ×2, and the line under the panel says the outlined B is the same fact, derived twice. Bottom panel, forward: A, then an arrow r1 to a card hB : B in an accent outline labelled named once, then an arrow r2 to a card hC : C. Two arrows, one from hB and one from hC, meet at D, marked with a check and the word closed, with the label r3. The note says hB feeds r2 and r3: one derivation, two uses. The last two lines say both panels use the same rules for the same goal, only the order of work differs, and both orders are correct.</desc>
+  <defs>
+    <marker id="i11bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-ink" x="8" y="14">r1: A → B; r2: B → C; r3: C → B → D</text>
+  <g transform="translate(0 22)">
+  <!-- Backward: from the goal down -->
+  <text class="fig-muted" x="8" y="14">backward: start at the goal D</text>
+  <g class="fig-card"><rect x="110" y="24" width="80" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="41" text-anchor="middle">D</text>
+  <path class="fig-arrow" d="M135 50 L79 76" marker-end="url(#i11bah)"/>
+  <path class="fig-arrow" d="M165 50 L221 76" marker-end="url(#i11bah)"/>
+  <text class="fig-label" x="196" y="41">apply r3</text>
+
+  <g class="fig-card"><rect x="40" y="78" width="70" height="26" rx="6"/></g>
+  <text class="fig-goal" x="75" y="95" text-anchor="middle">C</text>
+  <rect class="fig-line-accent" x="184" y="73" width="82" height="36" rx="8"/>
+  <text class="fig-accent" x="272" y="95">×2</text>
+  <g class="fig-card"><rect x="190" y="78" width="70" height="26" rx="6"/></g>
+  <text class="fig-goal" x="225" y="95" text-anchor="middle">B</text>
+
+  <path class="fig-arrow" d="M75 104 V130" marker-end="url(#i11bah)"/>
+  <text class="fig-label" x="83" y="121">apply r2</text>
+  <path class="fig-arrow" d="M225 109 V130" marker-end="url(#i11bah)"/>
+  <text class="fig-label" x="233" y="123">apply r1</text>
+
+  <rect class="fig-line-accent" x="34" y="127" width="82" height="36" rx="8"/>
+  <text class="fig-accent" x="10" y="149">×2</text>
+  <g class="fig-card"><rect x="40" y="132" width="70" height="26" rx="6"/></g>
+  <text class="fig-goal" x="75" y="149" text-anchor="middle">B</text>
+  <g class="fig-card closed"><rect x="190" y="132" width="70" height="26" rx="6"/></g>
+  <text class="fig-closed" x="225" y="149" text-anchor="middle">A ✓ given</text>
+
+  <path class="fig-arrow" d="M75 163 V184" marker-end="url(#i11bah)"/>
+  <text class="fig-label" x="83" y="178">apply r1</text>
+  <g class="fig-card closed"><rect x="40" y="186" width="70" height="26" rx="6"/></g>
+  <text class="fig-closed" x="75" y="203" text-anchor="middle">A ✓ given</text>
+
+  <text class="fig-ink" x="130" y="192">outlined, ×2: the same</text>
+  <text class="fig-ink" x="130" y="206">fact B, derived</text>
+  <text class="fig-ink" x="130" y="220">twice</text>
+
+  <line class="fig-line" x1="8" y1="236" x2="292" y2="236"/>
+
+  <!-- Forward: from the facts up -->
+  <text class="fig-muted" x="8" y="256">forward: name B once, use it twice</text>
+  <g class="fig-card closed"><rect x="10" y="268" width="62" height="26" rx="6"/></g>
+  <text class="fig-closed" x="41" y="285" text-anchor="middle">A ✓</text>
+  <path class="fig-arrow" d="M72 281 H112" marker-end="url(#i11bah)"/>
+  <text class="fig-label" x="92" y="274" text-anchor="middle">r1</text>
+
+  <rect class="fig-line-accent" x="112" y="262" width="76" height="38" rx="8"/>
+  <text class="fig-accent" x="108" y="314" text-anchor="end">named once</text>
+  <g class="fig-card"><rect x="118" y="268" width="64" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="285" text-anchor="middle">hB : B</text>
+  <path class="fig-arrow" d="M188 281 H224" marker-end="url(#i11bah)"/>
+  <text class="fig-label" x="206" y="274" text-anchor="middle">r2</text>
+
+  <g class="fig-card"><rect x="226" y="268" width="64" height="26" rx="6"/></g>
+  <text class="fig-goal" x="258" y="285" text-anchor="middle">hC : C</text>
+
+  <path class="fig-arrow" d="M150 300 L184 338" marker-end="url(#i11bah)"/>
+  <path class="fig-arrow" d="M258 294 L218 338" marker-end="url(#i11bah)"/>
+  <text class="fig-label" x="201" y="328" text-anchor="middle">r3</text>
+  <g class="fig-card closed"><rect x="160" y="340" width="82" height="26" rx="6"/></g>
+  <text class="fig-closed" x="201" y="357" text-anchor="middle">D ✓ closed</text>
+
+  <text class="fig-ink" x="10" y="352">hB feeds r2</text>
+  <text class="fig-ink" x="10" y="366">and r3: one</text>
+  <text class="fig-ink" x="10" y="380">derivation,</text>
+  <text class="fig-ink" x="10" y="394">two uses</text>
+
+  <!-- Legend -->
+  <text class="fig-ink" x="8" y="420">Same rules, same goal: only the order of</text>
+  <text class="fig-ink" x="8" y="436">work differs. Both orders are correct.</text>
+  </g>
+</svg>

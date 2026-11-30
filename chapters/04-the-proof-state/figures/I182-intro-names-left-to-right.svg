@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>Several names on one intro line go to the conditions from left to right; intro checks nothing about the names</title>
+  <desc>A strip with placeholder statements A, B and C and no Lean output. Top row: the goal A → B → C, with the two conditions A and B in boxes. Middle row: the line intro first second, with the two names in boxes. Arrows join the first name to A and the second name to B, left to right. Bottom row: the context after the line, first : A and second : B, and the goal C, below a line. A note says the names are labels: intro gives the first name to the first condition whatever the name says, so a name that says the wrong thing is not an error on this line.</desc>
+  <defs>
+    <marker id="i11dah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="8" y="16">THE GOAL</text>
+  <g class="fig-card"><rect x="8" y="22" width="284" height="32" rx="7"/></g>
+  <rect class="fig-line-accent" x="64" y="27" width="40" height="22" rx="5"/>
+  <text class="fig-goal" x="84" y="43" text-anchor="middle">A</text>
+  <text class="fig-goal" x="122" y="43" text-anchor="middle">→</text>
+  <rect class="fig-line-accent" x="140" y="27" width="40" height="22" rx="5"/>
+  <text class="fig-goal" x="160" y="43" text-anchor="middle">B</text>
+  <text class="fig-goal" x="198" y="43" text-anchor="middle">→</text>
+  <text class="fig-goal" x="226" y="43" text-anchor="middle">C</text>
+
+  <path class="fig-arrow" d="M85 118 V58" marker-end="url(#i11dah)"/>
+  <path class="fig-arrow" d="M160 118 V58" marker-end="url(#i11dah)"/>
+  <text class="fig-label" x="226" y="80">1st to 1st,</text>
+  <text class="fig-label" x="226" y="94">2nd to 2nd</text>
+
+  <text class="fig-tag" x="8" y="108">THE LINE</text>
+  <g class="fig-card"><rect x="8" y="114" width="284" height="32" rx="7"/></g>
+  <text class="fig-goal" x="30" y="135" text-anchor="middle">intro</text>
+  <g class="fig-card"><rect x="56" y="119" width="58" height="22" rx="5"/></g>
+  <text class="fig-goal" x="85" y="135" text-anchor="middle">first</text>
+  <g class="fig-card"><rect x="128" y="119" width="64" height="22" rx="5"/></g>
+  <text class="fig-goal" x="160" y="135" text-anchor="middle">second</text>
+
+  <text class="fig-tag" x="8" y="166">AFTER IT</text>
+  <g class="fig-card"><rect x="8" y="172" width="138" height="58" rx="7"/></g>
+  <text class="fig-goal" x="18" y="190">first : A</text>
+  <text class="fig-goal" x="18" y="204">second : B</text>
+  <path class="fig-line" d="M14 210 H140"/>
+  <text class="fig-goal" x="18" y="224">goal: C</text>
+  <text class="fig-ink" x="156" y="190">Names are labels.</text>
+  <text class="fig-ink" x="156" y="206">A misleading name</text>
+  <text class="fig-ink" x="156" y="222">is no error here.</text>
+</svg>

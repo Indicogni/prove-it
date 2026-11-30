@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 04-01-ex1: the skill is choosing, among three hypotheses, the one whose type is the goal; the
+# other two are distractors, so each theorem leaves two hypotheses unused on purpose.
+expect     = "sorry member_user member_user_witness verified_user_again verified_user_again_witness"
+goal       = "pass"
+locked     = ["member_user", "verified_user_again", "member_user_witness", "verified_user_again_witness"]
+witness    = ["member_user_witness", "verified_user_again_witness"]
+witness_applies = { member_user_witness = "member_user", verified_user_again_witness = "verified_user_again" }
+hypotheses = { off = ["member_user", "verified_user_again"], reason = "choosing the one hypothesis that matches the goal is the skill; the others are distractors" }
+tactics_deny = ["trivial"]

@@ -1,0 +1,9 @@
+04-the-proof-state/demos/CommentWrongRule  CommentWrongRule.lean
+elaborated: 1 error (line 18: Type mismatch)
+chapters/04-the-proof-state/demos/CommentWrongRule.lean:18:4: error: Type mismatch
+  hInvited
+has type
+  invited
+but is expected to have type
+  linkUser
+as expected: error type-mismatch

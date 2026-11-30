@@ -1,3 +1,6 @@
 05-connectives/demos/OrLikeAnd  OrLikeAnd.lean
-elaborated: no errors
-goal met: sorry or_swap  (got a proof that still has `sorry` (or_swap))
+elaborated: 1 error (line 14: Invalid `⟨...⟩` notation: The expected type `q ∨ p` has more than one constructor)
+chapters/05-connectives/demos/OrLikeAnd.lean:14:8: error: Invalid `⟨...⟩` notation: The expected type `q ∨ p` has more than one constructor
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+as expected: error anonymous-constructor

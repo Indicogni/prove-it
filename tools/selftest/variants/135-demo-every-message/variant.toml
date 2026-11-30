@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a demo: the terminal prints every message as generated/out does, and the verdict says `as expected` (chapter 05 integration)"
+item    = "05-01-ex1"
+command = "check"
+cwd     = "."
+target  = "chapters/05-selftest/demos/WrongSide.lean"
+exit    = 0
+message = 'elaborated: 2 errors \(line \d+: .*\)\nchapters/05-selftest/demos/WrongSide.lean:\d+:\d+: error: (.|\n)*as expected: error'
+absent  = 'goal met'
+owner   = "CLI"

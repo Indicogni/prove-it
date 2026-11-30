@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: Tactic Predictor candidates run where the anchored step starts (chapter 05 blocker)"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/examples/OrSwap"
+exit    = 0
+message = 's2 \(line 12\): `rcases h with hp \| hq` progress, `left` progress, `exact h` error, `assumption` error, `skip` no-change\nwrote generated/labs/tactic-predictor/05-selftest/examples/OrSwap.json'
+owner   = "CLI"

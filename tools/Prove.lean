@@ -15,6 +15,8 @@ import Prove.Cmd.Hint
 import Prove.Cmd.Goals
 import Prove.Cmd.Mutate
 import Prove.Cmd.MyProofs
+import Prove.LiveLink
+import Prove.Cmd.Live
 import Prove.Dev.Registry
 import Prove.Dev.Facts
 import Prove.Dev.Gen

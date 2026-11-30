@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
-# Lesson 05-03 LAB (a static stand-in for the Tactic Predictor until its data generator lands).
+# Lesson 05-03: the states at t1 and t2 and the generated output; the Tactic Predictor runs its
+# candidates at anchor t1 (labs/models/tactic-predictor/05-connectives/demos/NotGoalMoves.json).
 # Five first moves on the same goal. Only `intro` keeps everything (anchor t1, finished). `exfalso`
 # drops the premise that `¬editor` would have given (anchor t2, a dead end left as `sorry`).
 # `exact`, `contradiction` and `apply` fail; the generated output lists their errors in file order.

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-04: the `show` failure is pinned by #guard_msgs; error recovery closes share_ready_misread with
+# `sorry`. (No `show-failed` kind exists yet; DECISIONS/open-04-engine-requests.md.)
+expect = "sorry share_ready_misread"

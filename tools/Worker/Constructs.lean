@@ -14,7 +14,7 @@ Construct data (AUTHORING §3.7 rules 5 and 6, §8.4), consumed by the construct
 * `collectConstants`: every identifier written in the source that resolved to a constant
   (InfoTree `TermInfo` on original `ident`, `x.f` and `.c` syntax, so the `And.intro` behind
   `⟨a, b⟩` is not listed; binders and tactic config items such as `+kernel` excluded), one
-  per range.
+  per range, each marked `inFile` when this file added the constant (not imported).
 Owner: WORKER builder.
 -/
 
@@ -42,8 +42,8 @@ partial def configSpans (stx : Syntax) : Array Span :=
   let here := if stx.getKind == ``Lean.Parser.Tactic.configItem then (spanOf? stx).toArray else #[]
   stx.getArgs.foldl (fun acc c => acc ++ configSpans c) here
 
-def collectConstants (cmds : Array CmdIndex) (fileMap : FileMap) (learnerEnd : Nat) :
-    Array WConstant := Id.run do
+def collectConstants (env : Environment) (cmds : Array CmdIndex) (fileMap : FileMap)
+    (learnerEnd : Nat) : Array WConstant := Id.run do
   let mut out : Array WConstant := #[]
   for idx in cmds do
     let configs := configSpans idx.stx
@@ -55,7 +55,8 @@ def collectConstants (cmds : Array CmdIndex) (fileMap : FileMap) (learnerEnd : N
       let range := t.span.range fileMap
       unless out.any (fun c => c.range == range && c.name == n.toString) do
         out := out.push { name := n.toString, range, decl := idx.declAt t.span,
-                          part := Part.ofLine learnerEnd range.line }
+                          part := Part.ofLine learnerEnd range.line,
+                          inFile := (env.getModuleIdxFor? n).isNone }
   return out.qsort fun a b => !posLE b.range.line b.range.col a.range.line a.range.col
 
 end Worker

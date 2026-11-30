@@ -41,6 +41,8 @@
 .badge.safe .shape { border-radius: 50%; }
 .badge.choice { color: var(--hl-k); }
 .badge.choice .shape { transform: rotate(45deg) scale(.85); }
+/* A course label beside a line of Lean (`-- @at s1 -- @safe` in the file): the badge, never the comment. */
+pre .ln-badge { margin-left: .9em; padding: 0 .4rem; font-size: .6rem; line-height: 1.5; vertical-align: .12em; font-style: normal; user-select: none; }
 
 /* :::state */
 .state { margin: 0 0 1.5rem; border: 1px solid var(--rule); border-radius: 10px; padding: .75rem .9rem .9rem; min-width: 0; }
@@ -79,7 +81,12 @@
 .figure { margin: 0 0 1.75rem; min-width: 0; }
 .fig-art { border: 1px solid var(--rule); border-radius: 10px; padding: .75rem; background: var(--paper); overflow-x: auto; }
 .fig-art svg { display: block; width: 100%; height: auto; max-height: 34rem; }
-.tree-art svg { min-width: 26rem; }
+.tree-wide svg { min-width: 26rem; }
+.tree-narrow { display: none; }
+.tree-narrow svg { max-width: 24rem; max-height: none; margin: 0 auto; }
+@media (max-width: 760px) { .tree-wide { display: none; } .tree-narrow { display: block; } }
+/* Wide content that scrolls sideways shows a shadow at the edge that hides more (no colour of its own). */
+.fig-art, .table-wrap { background: linear-gradient(to right, var(--paper) 40%, transparent) left / 1.5rem 100% no-repeat local, linear-gradient(to left, var(--paper) 40%, transparent) right / 1.5rem 100% no-repeat local, linear-gradient(to right, var(--rule), transparent) left / .6rem 100% no-repeat scroll, linear-gradient(to left, var(--rule), transparent) right / .6rem 100% no-repeat scroll, var(--paper); }
 .figure figcaption { font-size: .9rem; margin-top: .6rem; }
 .figure .misread { display: block; margin-top: .35rem; color: var(--muted); }
 .figure .misread .lbl { margin-right: .4rem; }
@@ -88,6 +95,7 @@
 .fig-step { display: flex; align-items: center; gap: .6rem; margin: .6rem 0 0; }
 .tree-text, .tree-text ul { margin: .25rem 0; padding-left: 1.2rem; font-size: .9rem; }
 .tree-text .ok { color: var(--good); }
+.tree-text .bad { color: var(--bad); }
 
 /* Shared SVG classes */
 svg.fig { font-family: var(--mono); }
@@ -98,6 +106,8 @@ svg.fig { font-family: var(--mono); }
 .fig .fig-goal { fill: var(--ink); font-weight: 600; }
 .fig .fig-muted, .fig-muted { fill: var(--muted); }
 .fig-arrow { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.fig-arrow.dead { stroke: var(--bad); stroke-dasharray: 5 3; }
+.fig .fig-delta { fill: var(--accent); font-size: 10px; }
 .fig-arrowhead path, .fig-arrowhead { fill: var(--muted); }
 .fig .fig-label { fill: var(--accent); font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
 .fig .fig-tag { font-size: 9.5px; letter-spacing: .06em; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }

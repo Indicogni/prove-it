@@ -4,31 +4,6 @@
 namespace AccessRules.Hidden
 open AccessRules
 
-/-! The twin allows the standard axioms because the classical law needs `Classical.choice`. The
-three constructive laws and their iff must need no axiom at all; each block below pins that, so
-a proof of one of them by `by_cases` or `Classical.byContradiction` fails here, with the theorem
-named. -/
-
--- @lesson 05-06
-/-- info: 'AccessRules.not_either_split' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_either_split
-
--- @lesson 05-06
-/-- info: 'AccessRules.not_either_join' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_either_join
-
--- @lesson 05-06
-/-- info: 'AccessRules.not_either_iff' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_either_iff
-
--- @lesson 05-06
-/-- info: 'AccessRules.not_both_of_one_denied' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_both_of_one_denied
-
 /-- Witness: in the shipped table a viewer may neither deploy a service nor delete the cluster,
 so the hypotheses of laws 1, 2, 4 and 5 all hold at once for that table, that role and those two
 actions. Each denial is a proof of `shippedTable Role.viewer _ → False`; the table reduces that

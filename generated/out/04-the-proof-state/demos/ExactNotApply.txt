@@ -1,0 +1,9 @@
+04-the-proof-state/demos/ExactNotApply  ExactNotApply.lean
+elaborated: 1 error (line 14: Type mismatch)
+chapters/04-the-proof-state/demos/ExactNotApply.lean:14:2: error: Type mismatch
+  commentRule
+has type
+  canView → verified → canComment
+but is expected to have type
+  canComment
+as expected: error type-mismatch

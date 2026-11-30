@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry dvd_chain_four dvd_chain_four_witness"
+goal       = "pass"
+locked     = ["dvd_chain_four"]
+witness    = ["dvd_chain_four_witness"]
+witness_applies = { dvd_chain_four_witness = "dvd_chain_four" }
+hypotheses = "all-used"

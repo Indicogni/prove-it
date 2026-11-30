@@ -12,4 +12,4 @@ has type
   q
 but is expected to have type
   p
-goal met: error type-mismatch  (got error type-mismatch)
+goal met: error type-mismatch  (got an error in your file (type mismatch, see above))

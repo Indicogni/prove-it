@@ -1,0 +1,4 @@
+04-06-ex1  FixTheNames.lean  (theorem may_comment, theorem may_share)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/06-ex1-fix-the-names/FixTheNames.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry may_share may_share_witness); fill the GAP regions next

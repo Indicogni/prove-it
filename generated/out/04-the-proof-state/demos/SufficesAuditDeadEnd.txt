@@ -1,0 +1,4 @@
+04-the-proof-state/demos/SufficesAuditDeadEnd  SufficesAuditDeadEnd.lean
+elaborated: no errors
+chapters/04-the-proof-state/demos/SufficesAuditDeadEnd.lean:12:8: warning: declaration uses `sorry`
+as expected: sorry release_ok

@@ -1,4 +1,4 @@
 05-connectives/demos/InverseError  InverseError.lean
 elaborated: no errors
 chapters/05-connectives/demos/InverseError.lean:13:8: warning: declaration uses `sorry`
-goal met: sorry not_edit_of_not_editor  (got a proof that still has `sorry` (not_edit_of_not_editor))
+as expected: sorry not_edit_of_not_editor

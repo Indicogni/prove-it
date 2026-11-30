@@ -1,5 +1,5 @@
 {
-  "constants": [{"decl":"with_sorry","name":"Nat","part":"learner","range":[3,24,3,27]}],
+  "constants": [{"decl":"with_sorry","inFile":false,"name":"Nat","part":"learner","range":[3,24,3,27]}],
   "decls": [
     {
       "axioms": ["sorryAx"],

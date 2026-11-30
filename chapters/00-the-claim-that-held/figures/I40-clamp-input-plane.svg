@@ -1,0 +1,89 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 430" role="img">
+  <title>clamp's tests drew inputs only where lo is at most hi; the failed proof points to the other half, where lo is greater than hi</title>
+  <desc>A square plane of input pairs: lo runs across, hi runs up, larger upward. Each point is a pair (lo, hi); the third input, x, is not drawn. A diagonal line marks lo equal to hi. Above and to the left of it, where hi is at least lo, the plane is scattered with dots and labelled: tests drew inputs here, lo at most hi. Below and to the right of the diagonal, where lo is greater than hi, the plane is hatched, has no dots, and is labelled: no test drew an input here, lo greater than hi. One point inside the hatched half is marked with a circled cross, and a leader line joins it to the label: a failing input, for example lo = 10, hi = 5, x = 3, below lo. Muted notes under the plane say that each point is a pair (lo, hi) with x not drawn, and that in the hatched half, inputs with x at least lo still pass. A panel underneath, titled Lean's message in plain words, gives the two lines of the failed proof's message: first line, lo is greater than x; second line, lo is greater than hi. Both lines together describe inputs in the hatched half with x below lo, which no test produced.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="150" y="16" text-anchor="middle">THE INPUTS lo AND hi</text>
+  <path class="fig-fill" d="M44 260 L264 260 L264 40 Z"/>
+  <path class="fig-arrow" d="M58 246 L72 260"/>
+  <path class="fig-arrow" d="M72 232 L100 260"/>
+  <path class="fig-arrow" d="M86 218 L128 260"/>
+  <path class="fig-arrow" d="M100 204 L156 260"/>
+  <path class="fig-arrow" d="M114 190 L184 260"/>
+  <path class="fig-arrow" d="M128 176 L212 260"/>
+  <path class="fig-arrow" d="M142 162 L240 260"/>
+  <path class="fig-arrow" d="M156 148 L264 256"/>
+  <path class="fig-arrow" d="M170 134 L264 228"/>
+  <path class="fig-arrow" d="M184 120 L264 200"/>
+  <path class="fig-arrow" d="M198 106 L264 172"/>
+  <path class="fig-arrow" d="M212 92 L264 144"/>
+  <path class="fig-arrow" d="M226 78 L264 116"/>
+  <path class="fig-arrow" d="M240 64 L264 88"/>
+  <path class="fig-arrow" d="M254 50 L264 60"/>
+  <path class="fig-line-accent" d="M44 260 L264 40"/>
+  <text class="fig-muted" x="264" y="34" text-anchor="end">line where lo = hi</text>
+  <circle class="fig-ink" cx="185" cy="61" r="2.4"/>
+  <circle class="fig-ink" cx="62" cy="152" r="2.4"/>
+  <circle class="fig-ink" cx="58" cy="136" r="2.4"/>
+  <circle class="fig-ink" cx="88" cy="167" r="2.4"/>
+  <circle class="fig-ink" cx="164" cy="59" r="2.4"/>
+  <circle class="fig-ink" cx="115" cy="168" r="2.4"/>
+  <circle class="fig-ink" cx="82" cy="148" r="2.4"/>
+  <circle class="fig-ink" cx="58" cy="185" r="2.4"/>
+  <circle class="fig-ink" cx="62" cy="206" r="2.4"/>
+  <circle class="fig-ink" cx="108" cy="132" r="2.4"/>
+  <circle class="fig-ink" cx="99" cy="147" r="2.4"/>
+  <circle class="fig-ink" cx="173" cy="101" r="2.4"/>
+  <circle class="fig-ink" cx="132" cy="129" r="2.4"/>
+  <circle class="fig-ink" cx="72" cy="178" r="2.4"/>
+  <circle class="fig-ink" cx="63" cy="60" r="2.4"/>
+  <circle class="fig-ink" cx="121" cy="57" r="2.4"/>
+  <circle class="fig-ink" cx="50" cy="77" r="2.4"/>
+  <circle class="fig-ink" cx="55" cy="228" r="2.4"/>
+  <circle class="fig-ink" cx="178" cy="77" r="2.4"/>
+  <circle class="fig-ink" cx="147" cy="147" r="2.4"/>
+  <circle class="fig-ink" cx="85" cy="207" r="2.4"/>
+  <circle class="fig-ink" cx="104" cy="190" r="2.4"/>
+  <circle class="fig-ink" cx="201" cy="81" r="2.4"/>
+  <circle class="fig-ink" cx="77" cy="49" r="2.4"/>
+  <circle class="fig-ink" cx="124" cy="141" r="2.4"/>
+  <circle class="fig-ink" cx="72" cy="163" r="2.4"/>
+  <circle class="fig-ink" cx="200" cy="50" r="2.4"/>
+  <circle class="fig-ink" cx="54" cy="115" r="2.4"/>
+  <circle class="fig-ink" cx="102" cy="49" r="2.4"/>
+  <circle class="fig-ink" cx="68" cy="221" r="2.4"/>
+  <circle class="fig-ink" cx="51" cy="101" r="2.4"/>
+  <g class="fig-card"><rect x="54" y="66" width="114" height="56" rx="6"/></g>
+  <text class="fig-goal" x="111" y="84" text-anchor="middle">tests drew</text>
+  <text class="fig-goal" x="111" y="98" text-anchor="middle">inputs here</text>
+  <text class="fig-muted" x="111" y="114" text-anchor="middle">lo at most hi</text>
+  <circle class="fig-line" cx="226" cy="120" r="7"/>
+  <path class="fig-line" d="M222 116 L230 124 M222 124 L230 116"/>
+  <path class="fig-line" d="M226 127 V150"/>
+  <g class="fig-card"><rect x="156" y="150" width="138" height="50" rx="6"/></g>
+  <text class="fig-failed" x="225" y="165" text-anchor="middle">a failing input</text>
+  <text class="fig-muted" x="225" y="179" text-anchor="middle">lo = 10, hi = 5,</text>
+  <text class="fig-muted" x="225" y="193" text-anchor="middle">x = 3, below lo</text>
+  <g class="fig-card"><rect x="132" y="206" width="132" height="48" rx="6"/></g>
+  <text class="fig-goal" x="198" y="221" text-anchor="middle">no test drew</text>
+  <text class="fig-goal" x="198" y="235" text-anchor="middle">an input here</text>
+  <text class="fig-muted" x="198" y="249" text-anchor="middle">lo greater than hi</text>
+  <path class="fig-line" d="M44 260 L278 260" marker-end="url(#ah)"/>
+  <path class="fig-line" d="M44 260 L44 28" marker-end="url(#ah)"/>
+  <text class="fig-goal" x="276" y="278" text-anchor="end">lo</text>
+  <text class="fig-muted" x="252" y="278" text-anchor="end">larger to the right</text>
+  <text class="fig-goal" x="36" y="38" text-anchor="end">hi</text>
+  <text class="fig-muted" x="38" y="52" text-anchor="end">larger</text>
+  <text class="fig-muted" x="38" y="66" text-anchor="end">upward</text>
+  <text class="fig-muted" x="150" y="296" text-anchor="middle">each point is a pair (lo, hi); x is not drawn</text>
+  <text class="fig-muted" x="150" y="312" text-anchor="middle">hatched half: x at least lo still passes</text>
+  <rect class="fig-fill" x="6" y="326" width="288" height="98" rx="10"/>
+  <text class="fig-label" x="16" y="344">LEAN'S MESSAGE IN PLAIN WORDS</text>
+  <text class="fig-goal" x="16" y="366">first line:</text>
+  <text class="fig-ink" x="100" y="366">lo is greater than x</text>
+  <text class="fig-goal" x="16" y="386">second line:</text>
+  <text class="fig-ink" x="100" y="386">lo is greater than hi</text>
+  <text class="fig-muted" x="16" y="410">both: the hatched half, with x below lo</text>
+</svg>

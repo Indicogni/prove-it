@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+expect          = "sorry not_or_split em_here keeps_extra split_witness"
+goal            = "pass"
+locked          = ["not_or_split", "em_here", "keeps_extra"]
+witness         = ["split_witness"]
+witness_applies = { split_witness = "not_or_split" }
+axioms          = "standard"
+axioms_by_name  = { not_or_split = "constructive" }
+hypotheses      = { off = ["keeps_extra"], reason = "the planted evidence keeps `extra` unused" }

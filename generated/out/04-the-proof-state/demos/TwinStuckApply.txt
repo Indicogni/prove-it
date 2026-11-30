@@ -1,0 +1,4 @@
+04-the-proof-state/demos/TwinStuckApply  TwinStuckApply.lean
+elaborated: no errors
+chapters/04-the-proof-state/demos/TwinStuckApply.lean:12:8: warning: declaration uses `sorry`
+as expected: sorry dvd_sum_now

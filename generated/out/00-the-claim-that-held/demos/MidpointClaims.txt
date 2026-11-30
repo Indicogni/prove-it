@@ -1,0 +1,12 @@
+00-the-claim-that-held/demos/MidpointClaims  MidpointClaims.lean
+elaborated: 1 error (line 34: omega could not prove the goal:)
+chapters/00-the-claim-that-held/demos/MidpointClaims.lean:34:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b - c ≥ 0
+  a - b ≥ 1
+  0 ≤ a + b - 2*c ≤ 1
+where
+ a := hi
+ b := lo
+ c := (lo + hi) / 2
+as expected: error omega-failed

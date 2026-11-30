@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 04-06-st: the teammate's attempt is demos/NestedByEndsEarly.lean; its tactic block closes canView
+# and leaves verified (case a). Lean reports "unsolved goals" at the `by` on the line `⟨by`; the
+# missing step, `exact hVerified`, belongs after `exact viewRule hMember`.
+expect     = "sorry comment_and_signed comment_and_signed_witness"
+goal       = "pass"
+locked     = ["comment_and_signed"]
+witness    = ["comment_and_signed_witness"]
+witness_applies = { comment_and_signed_witness = "comment_and_signed" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

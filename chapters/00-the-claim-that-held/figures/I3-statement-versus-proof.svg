@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 312" role="img">
+  <title>A theorem has two parts with two auditors: you check that the statement says what you meant, and Lean checks that the proof proves that statement</title>
+  <desc>One card split in two by a line. The top half is labelled statement, with a badge that reads you audit. It says: what is claimed, and for which inputs. Below that, a dashed fence encloses the words the inputs it allows. The question in this half is: does it say what you meant? The bottom half is labelled proof, with a badge that reads Lean audits. It says: the steps, and shows three small step boxes joined by arrows. The question in this half is: does it prove that statement? Under the card a muted note says that a checked proof says nothing about whether the statement is the right one.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g class="fig-card"><rect x="8" y="8" width="284" height="254" rx="10"/></g>
+  <text class="fig-label" x="20" y="31">STATEMENT</text>
+  <rect class="fig-line-accent" x="190" y="18" width="92" height="20" rx="10"/>
+  <text class="fig-tag" x="236" y="32" text-anchor="middle">YOU AUDIT</text>
+  <text class="fig-goal" x="20" y="56">what is claimed, and</text>
+  <text class="fig-goal" x="20" y="71">for which inputs</text>
+  <rect class="fig-fence" x="20" y="82" width="260" height="26" rx="6"/>
+  <text class="fig-muted" x="150" y="99" text-anchor="middle">the inputs it allows</text>
+  <text class="fig-ink" x="150" y="128" text-anchor="middle">Does it say what you meant?</text>
+  <path class="fig-line" d="M8 142 H292"/>
+  <text class="fig-label" x="20" y="165">PROOF</text>
+  <rect class="fig-line-accent" x="182" y="152" width="100" height="20" rx="10"/>
+  <text class="fig-tag" x="232" y="166" text-anchor="middle">LEAN AUDITS</text>
+  <text class="fig-goal" x="20" y="190">the steps</text>
+  <g class="fig-card"><rect x="20" y="200" width="70" height="22" rx="5"/></g>
+  <text class="fig-muted" x="55" y="215" text-anchor="middle">step</text>
+  <path class="fig-arrow" d="M92 211 H110" marker-end="url(#ah)"/>
+  <g class="fig-card"><rect x="115" y="200" width="70" height="22" rx="5"/></g>
+  <text class="fig-muted" x="150" y="215" text-anchor="middle">step</text>
+  <path class="fig-arrow" d="M187 211 H205" marker-end="url(#ah)"/>
+  <g class="fig-card"><rect x="210" y="200" width="70" height="22" rx="5"/></g>
+  <text class="fig-muted" x="245" y="215" text-anchor="middle">step</text>
+  <text class="fig-ink" x="150" y="248" text-anchor="middle">Does it prove that statement?</text>
+  <text class="fig-muted" x="150" y="284" text-anchor="middle">a checked proof says nothing about</text>
+  <text class="fig-muted" x="150" y="299" text-anchor="middle">whether the statement is the right one</text>
+</svg>

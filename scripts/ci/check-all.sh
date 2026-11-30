@@ -7,6 +7,7 @@
 #
 #   scripts/ci/check-all.sh            every step; exit 1 if any step failed
 #   scripts/ci/check-all.sh --quick    skip `./prove check --all` and the generated-data checks
+#                                      (facts, gen, labs)
 #
 # Needs lake and lean on PATH (scripts/get-tools.sh) and Node 20 or newer. Each step prints its
 # own output; a summary at the end lists the steps that failed.
@@ -18,7 +19,7 @@ quick=0
 for arg in "$@"; do
   case "$arg" in
     --quick) quick=1 ;;
-    -h|--help) sed -n '5,12p' "$0"; exit 0 ;;
+    -h|--help) sed -n '5,13p' "$0"; exit 0 ;;
     *) echo "check-all: unknown option $arg" >&2; exit 2 ;;
   esac
 done
@@ -54,7 +55,9 @@ if [ "$quick" = 0 ]; then
   step "./prove dev facts --check" ./prove dev facts --check
   step "./prove dev facts --only engine --check" ./prove dev facts --only engine --check
   step "./prove dev gen --check" ./prove dev gen --check
+  step "./prove dev labs --check" ./prove dev labs --check
 fi
+step "Truth Table cross-check (verdicts by decide)" scripts/ci/truth-table-check.sh
 step "./prove dev selftest" ./prove dev selftest
 step "site build" node site/build.mjs
 step "site tests" node --test site/test/*.test.mjs

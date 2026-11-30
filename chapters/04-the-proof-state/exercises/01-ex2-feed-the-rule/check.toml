@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 04-01-ex2: read each rule's arrow type and feed it. may_view_link: viewRule is the tempting rule
+# whose input (member) the context cannot supply, so it stays unused. Answers:
+# exact linkRule hLink; exact commentRule (viewRule hMember) hVerified.
+expect     = "sorry may_comment may_comment_witness may_view_link may_view_link_witness"
+goal       = "pass"
+locked     = ["may_view_link", "may_comment", "may_view_link_witness", "may_comment_witness"]
+witness    = ["may_view_link_witness", "may_comment_witness"]
+witness_applies = { may_view_link_witness = "may_view_link", may_comment_witness = "may_comment" }
+hypotheses = { off = ["may_view_link"], reason = "viewRule is the rule the context cannot feed; choosing the other one is the skill" }
+tactics_deny = ["trivial"]

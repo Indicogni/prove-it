@@ -1,0 +1,9 @@
+04-the-proof-state/examples/ShareCheck  ShareCheck.lean
+elaborated: no errors
+chapters/04-the-proof-state/examples/ShareCheck.lean:14:50: warning: Variable name `hSigned` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSigned
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+goal met: pass  (no sorry; axioms: none)

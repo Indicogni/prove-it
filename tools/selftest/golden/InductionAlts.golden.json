@@ -1,21 +1,21 @@
 {
   "constants": [
-    {"decl":"double","name":"Nat","part":"learner","range":[3,13,3,16]},
-    {"decl":"double","name":"Nat","part":"learner","range":[3,19,3,22]},
-    {"decl":"double_eq","name":"Nat","part":"learner","range":[7,23,7,26]},
-    {"decl":"double_eq","name":"double","part":"learner","range":[7,30,7,36]},
-    {"decl":"double_eq","name":"Nat.zero","part":"learner","range":[9,4,9,8]},
-    {"decl":"double_eq","name":"Nat.succ","part":"learner","range":[10,4,10,8]},
-    {"decl":"double_eq","name":"double","part":"learner","range":[11,8,11,14]},
-    {"decl":"Ev","name":"Nat","part":"learner","range":[14,15,14,18]},
-    {"decl":"Ev","name":"Nat","part":"learner","range":[16,14,16,17]},
-    {"decl":"ev_cases","name":"Nat","part":"learner","range":[18,22,18,25]},
-    {"decl":"ev_cases","name":"Ev","part":"learner","range":[18,32,18,34]},
-    {"decl":"ev_cases","name":"Ev.zero","part":"learner","range":[20,4,20,8]},
-    {"decl":"ev_cases","name":"Or.inl","part":"learner","range":[20,18,20,24]},
-    {"decl":"ev_cases","name":"rfl","part":"learner","range":[20,25,20,28]},
-    {"decl":"ev_cases","name":"Ev.step","part":"learner","range":[21,4,21,8]},
-    {"decl":"ev_cases","name":"Or.inr","part":"learner","range":[21,23,21,29]}
+    {"decl":"double","inFile":false,"name":"Nat","part":"learner","range":[3,13,3,16]},
+    {"decl":"double","inFile":false,"name":"Nat","part":"learner","range":[3,19,3,22]},
+    {"decl":"double_eq","inFile":false,"name":"Nat","part":"learner","range":[7,23,7,26]},
+    {"decl":"double_eq","inFile":true,"name":"double","part":"learner","range":[7,30,7,36]},
+    {"decl":"double_eq","inFile":false,"name":"Nat.zero","part":"learner","range":[9,4,9,8]},
+    {"decl":"double_eq","inFile":false,"name":"Nat.succ","part":"learner","range":[10,4,10,8]},
+    {"decl":"double_eq","inFile":true,"name":"double","part":"learner","range":[11,8,11,14]},
+    {"decl":"Ev","inFile":false,"name":"Nat","part":"learner","range":[14,15,14,18]},
+    {"decl":"Ev","inFile":false,"name":"Nat","part":"learner","range":[16,14,16,17]},
+    {"decl":"ev_cases","inFile":false,"name":"Nat","part":"learner","range":[18,22,18,25]},
+    {"decl":"ev_cases","inFile":true,"name":"Ev","part":"learner","range":[18,32,18,34]},
+    {"decl":"ev_cases","inFile":true,"name":"Ev.zero","part":"learner","range":[20,4,20,8]},
+    {"decl":"ev_cases","inFile":false,"name":"Or.inl","part":"learner","range":[20,18,20,24]},
+    {"decl":"ev_cases","inFile":false,"name":"rfl","part":"learner","range":[20,25,20,28]},
+    {"decl":"ev_cases","inFile":true,"name":"Ev.step","part":"learner","range":[21,4,21,8]},
+    {"decl":"ev_cases","inFile":false,"name":"Or.inr","part":"learner","range":[21,23,21,29]}
   ],
   "decls": [
     {

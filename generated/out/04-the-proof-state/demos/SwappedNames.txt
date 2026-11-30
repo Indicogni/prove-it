@@ -1,0 +1,15 @@
+04-the-proof-state/demos/SwappedNames  SwappedNames.lean
+elaborated: 2 errors (line 16: Type mismatch)
+chapters/04-the-proof-state/demos/SwappedNames.lean:16:4: error: Type mismatch
+  hView
+has type
+  verified
+but is expected to have type
+  canView
+chapters/04-the-proof-state/demos/SwappedNames.lean:17:4: error: Type mismatch
+  hVerified
+has type
+  canView
+but is expected to have type
+  verified
+as expected: error type-mismatch

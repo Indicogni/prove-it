@@ -1,16 +1,22 @@
 {
   "constants": [
-    {"decl":"shapes","name":"List","part":"learner","range":[11,21,11,25]},
-    {"decl":"shapes","name":"Nat","part":"learner","range":[11,26,11,29]},
-    {"decl":"shapes","name":"List.length","part":"learner","range":[11,39,11,45]},
-    {"decl":"shapes","name":"List.length_eq_zero_iff","part":"learner","range":[12,13,12,36]},
-    {"decl":"have_demo","name":"Nat","part":"learner","range":[15,23,15,26]},
-    {"decl":"sq","name":"Nat","part":"learner","range":[19,12,19,15]},
-    {"decl":"sq","name":"Nat","part":"learner","range":[19,19,19,22]},
-    {"decl":"_eval","name":"sq","part":"learner","range":[20,6,20,8]},
-    {"decl":"_eval","name":"IO.println","part":"learner","range":[21,6,21,16]},
-    {"decl":"_eval","name":"Pure.pure","part":"learner","range":[21,25,21,29]},
-    {"decl":"_eval","name":"sq","part":"learner","range":[21,31,21,33]}
+    {"decl":"shapes","inFile":false,"name":"List","part":"learner","range":[11,21,11,25]},
+    {"decl":"shapes","inFile":false,"name":"Nat","part":"learner","range":[11,26,11,29]},
+    {"decl":"shapes","inFile":false,"name":"List.length","part":"learner","range":[11,39,11,45]},
+    {
+      "decl": "shapes",
+      "inFile": false,
+      "name": "List.length_eq_zero_iff",
+      "part": "learner",
+      "range": [12,13,12,36]
+    },
+    {"decl":"have_demo","inFile":false,"name":"Nat","part":"learner","range":[15,23,15,26]},
+    {"decl":"sq","inFile":false,"name":"Nat","part":"learner","range":[19,12,19,15]},
+    {"decl":"sq","inFile":false,"name":"Nat","part":"learner","range":[19,19,19,22]},
+    {"decl":"_eval","inFile":true,"name":"sq","part":"learner","range":[20,6,20,8]},
+    {"decl":"_eval","inFile":false,"name":"IO.println","part":"learner","range":[21,6,21,16]},
+    {"decl":"_eval","inFile":false,"name":"Pure.pure","part":"learner","range":[21,25,21,29]},
+    {"decl":"_eval","inFile":true,"name":"sq","part":"learner","range":[21,31,21,33]}
   ],
   "decls": [
     {

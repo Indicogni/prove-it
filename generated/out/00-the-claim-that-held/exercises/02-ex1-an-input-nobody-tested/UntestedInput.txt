@@ -1,0 +1,6 @@
+00-02-ex1  UntestedInput.lean
+elaborated: no errors
+chapters/00-the-claim-that-held/exercises/02-ex1-an-input-nobody-tested/UntestedInput.lean:20:4: warning: declaration uses `sorry`
+chapters/00-the-claim-that-held/exercises/02-ex1-an-input-nobody-tested/UntestedInput.lean:26:4: warning: declaration uses `sorry`
+chapters/00-the-claim-that-held/exercises/02-ex1-an-input-nobody-tested/UntestedInput.lean:32:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry UntestedInput.lo UntestedInput.hi UntestedInput.x); fill the GAP regions next

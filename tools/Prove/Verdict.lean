@@ -78,8 +78,9 @@ def findingWhere (f : Finding) : String :=
   let parts := (f.line.map (s!"line {·}")).toList ++ (f.decl.map (s!"{·}")).toList
   if parts.isEmpty then "" else s!" ({", ".intercalate parts})"
 
-/-- The "elaborated:" line. With `detail`, a first error longer than one line is printed in full
-below it, indented (at most 16 lines), as `lean` prints it. -/
+/-- The "elaborated:" line: the error count and the error to read first, on one line (every message
+follows it in full, `messageLines`). With `detail`, a first error longer than one line is printed
+in full below it, indented (at most 16 lines); `./prove goals` uses that form. -/
 def summaryOfErrors (r : ItemResult) (detail : Bool := true) : String :=
   if let some why := r.stopped then s!"not elaborated: {why}" else
   let es := r.errors.filter (·.severity == "error")
@@ -113,7 +114,9 @@ def passDetails (r : ItemResult) : String :=
   let parts := #["no sorry", s!"axioms: {ax}"] ++
     (if ran .statementLock then #["statement matches"] else #[]) ++
     (if ran .definitionBodies then #["definitions unchanged"] else #[]) ++
-    (if ran .hypothesesUsed then #["every hypothesis used"] else #[]) ++
+    (match r.findings.find? fun f => f.check == .hypothesesUsed && f.status == .pass with
+      | some f => #[f.message]
+      | none => #[]) ++
     (if ran .witnesses then #["witnesses proved"] else #[]) ++
     (if ran .hiddenChecks then #["hidden checks pass"] else #[]) ++
     (if ran .policy then #[s!"tactics within the {r.lesson.getD ""} policy"] else #[])
@@ -137,13 +140,26 @@ def gotWords (o : Outcome) : String :=
 #guard gotWords (.error "type-mismatch" none) == "an error in your file (type mismatch, see above)"
 #guard gotWords .timeout == "timeout"
 
-/-- The text of one result in the §8.9 format (no trailing newline). `detail = false` keeps the
-"elaborated:" line to one line (`generated/out/` lists every message in full itself). -/
-def renderText (c : Ctx) (r : ItemResult) (detail : Bool := true) : String := Id.run do
+/-- Every learner error and warning in full, as `lean` prints it (`<file>:<line>:<col>: <severity>:
+<text>`), in file order: the terminal and `generated/out/` show the same lines (chapter 05
+integration: the terminal used to show only the first error). Information messages (`#eval`
+output) are left out. -/
+def messageLines (r : ItemResult) : Array String :=
+  (r.errors.filter (·.severity != "information")).map fun m =>
+    s!"{r.file}:{m.range.line}:{m.range.col}: {m.severity}: {m.text}"
+
+/-- Is this the result of a plain course file (a demo or an example), not of an item? -/
+def ItemResult.plain (r : ItemResult) : Bool := (ItemId.parse? r.id).isNone
+
+/-- The text of one result in the §8.9 format (no trailing newline): the header, the one-line
+"elaborated:" summary, every learner message in full (`messageLines`), the verdict, the findings,
+the hints and the raw log. `generated/out/` is this text without the last two lines. -/
+def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
   let declPart := if r.decls.isEmpty then "" else s!"  ({", ".intercalate r.decls.toList})"
   let fileName := (r.file.splitOn "/").getLastD r.file
   let head := if r.id == r.file then r.file else s!"{r.id}  {fileName}"
-  let mut ls := #[bold c s!"{head}{declPart}", summaryOfErrors r detail]
+  let mut ls := #[bold c s!"{head}{declPart}", summaryOfErrors r (detail := false)]
+  if r.stopped.isNone then ls := ls ++ messageLines r
   let o := r.observed
   let fails := r.findings.filter (·.status == .fail)
   let got := if (o.describe == .pass || o.describe matches .policy _ || o.describe matches .linter _) && !fails.isEmpty then
@@ -165,6 +181,10 @@ def renderText (c : Ctx) (r : ItemResult) (detail : Bool := true) : String := Id
       | none => s!"expected {r.target}, got {got}"
     ls := ls.push (if r.met then green c s!"starter state: {what}"
       else red c s!"starter state not as expected: {why}")
+  else if r.met && r.plain && r.target != .pass then
+    -- a demo that shows an error, a `sorry` or an axiom does what it is for; "goal met: error"
+    -- read as a pass to a first-time learner (chapter 05 round 1)
+    ls := ls.push (green c s!"as expected: {r.target}")
   else if r.met then
     let wording := if r.target == .pass && r.findings.any (·.check == .statementLock)
       then s!", {kernelVerdictWording}" else ""

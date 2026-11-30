@@ -12,10 +12,6 @@ out how a request is authenticated and how rules change over time.
 -/
 namespace AccessRules
 
--- `genCtorIdx false` stops Lean from generating the helpers `Role.ctorIdx` and `Action.ctorIdx`.
--- Their compiled form looks to the grader's hidden-check guard like a learner's
--- `@[implemented_by]`, and nothing in this file uses them.
-set_option genCtorIdx false in
 /-- The roles of a small cluster-management service. -/
 inductive Role where
   | viewer
@@ -23,7 +19,6 @@ inductive Role where
   | auditor
   | admin
 
-set_option genCtorIdx false in
 /-- The actions a request can ask for. -/
 inductive Action where
   | readMetrics

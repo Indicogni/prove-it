@@ -8,7 +8,7 @@ import Prove.Check
 # Prove.Cmd.Path
 Paths and navigation (AUTHORING §4.2, §8.2, §10.1, §10.6): `path` sets or shows the learner's path
 and lens (`.prove-out/path.json`), `next` prints the lesson after the furthest one with a recorded
-result, `url` prints a short URL, `live` prints a live.lean-lang.org link with the version caveat.
+result, `url` prints a short URL. `live` is `Prove.Cmd.Live`.
 Owner: CLI builder.
 -/
 
@@ -77,29 +77,6 @@ def cmdUrl (c : Ctx) (args : List String) : IO UInt32 := do
     let (cmd, xs) := if System.Platform.isWindows then ("cmd", #["/c", "start", u])
       else if System.Platform.isOSX then ("open", #[u]) else ("xdg-open", #[u])
     discard <| IO.Process.output { cmd, args := xs }
-  return exitPass
-
-/-- `encodeURIComponent` with `(` and `)` escaped too, as lean4web does (R5). -/
-def uriEncode (s : String) : String :=
-  let keep := fun (b : UInt8) => (b ≥ 65 && b ≤ 90) || (b ≥ 97 && b ≤ 122) || (b ≥ 48 && b ≤ 57) ||
-    "-_.!~*'".toList.any (·.toNat == b.toNat)
-  let hex := "0123456789ABCDEF".toList
-  s.toUTF8.foldl (fun acc b => if keep b then acc.push (Char.ofNat b.toNat)
-    else acc ++ s!"%{hex[b.toNat / 16]!}{hex[b.toNat % 16]!}") ""
-
-#guard uriEncode "theorem t (p : Prop) : p ∧ q" == "theorem%20t%20%28p%20%3A%20Prop%29%20%3A%20p%20%E2%88%A7%20q"
-
-/-- `./prove live <file>[:decl]`: a live.lean-lang.org link to the whole file (§10.6). -/
-def cmdLive (c : Ctx) (args : List String) : IO UInt32 := do
-  let [arg] := args | throw <| IO.userError "usage: ./prove live <file>[:decl]"
-  let file := (arg.splitOn ":").headD arg
-  let p ← absPath file
-  unless ← p.pathExists do throw <| IO.userError s!"usage: {file} does not exist"
-  let url := "https://live.lean-lang.org/#project=mathlib-stable&code=" ++ uriEncode (← IO.FS.readFile p)
-  IO.println url
-  IO.println "Runs the playground's current stable Lean, not this course's pinned 4.36.0; messages may differ."
-  IO.println s!"Verdicts come from ./prove check.{if url.length > 8000 then " This link is long; some browsers cut long links." else ""}"
-  let _ := c
   return exitPass
 
 end Prove

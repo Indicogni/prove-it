@@ -1,0 +1,6 @@
+04-01-ex2m  MatchTheLemma.lean  (theorem dvd_self_of, theorem dvd_link_of, theorem dvd_link_three, theorem dvd_link_of_witness, theorem dvd_link_three_witness)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/01-ex2m-match-the-lemma/MatchTheLemma.lean:13:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/01-ex2m-match-the-lemma/MatchTheLemma.lean:19:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/01-ex2m-match-the-lemma/MatchTheLemma.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_link_of dvd_link_of_witness dvd_link_three dvd_link_three_witness dvd_self_of); fill the GAP regions next

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: Evaluation Stepper frames checked by `rfl`, and the stuck `0 + n` step with Lean's message"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/examples/ZeroAdd"
+exit    = 0
+message = '1 steps: stuck\nwrote generated/labs/evaluation-stepper/05-selftest/examples/ZeroAdd.json'
+owner   = "CLI"

@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 422" role="img">
+  <title>The swap in four stages: the goal "q and p" is there from the first step and stays the same until the last move builds it from the two pieces</title>
+  <desc>Four stages from top to bottom, joined by arrows. Each stage is a card with what you may assume above a line and what you must show below it. Stage 0, start: nothing above the line; below it, p and q implies q and p. Stage 1, assume the pair: above the line, one pair holding p and q; below it, q and p. Stage 2, take it apart: above the line, p and q as two separate pieces; below it, q and p, marked unchanged. Stage 3, build the goal: above the line, the same two pieces; below it, one pair holding q and p, built from the pieces, and the card is marked closed. No stage looks at what p or q says.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="16" y="20">0. START</text>
+  <g class="fig-card"><rect x="36" y="28" width="238" height="70" rx="8"/></g>
+  <text class="fig-muted" x="44" y="49">may assume</text>
+  <path class="fig-arrow" d="M42 63 H268"/>
+  <text class="fig-muted" x="44" y="85">must show</text>
+  <text class="fig-muted" x="124" y="49">nothing yet</text>
+  <text class="fig-goal" x="124" y="85">p and q → q and p</text>
+  <path class="fig-arrow" d="M150 100 V118" marker-end="url(#ah)"/>
+  <text class="fig-label" x="16" y="124">1. ASSUME THE PAIR</text>
+  <g class="fig-card"><rect x="36" y="132" width="238" height="70" rx="8"/></g>
+  <text class="fig-muted" x="44" y="153">may assume</text>
+  <path class="fig-arrow" d="M42 167 H268"/>
+  <text class="fig-muted" x="44" y="189">must show</text>
+  <g class="fig-card"><rect x="124" y="137" width="84" height="22" rx="5"/></g>
+  <text class="fig-goal" x="166" y="152" text-anchor="middle">p and q</text>
+  <text class="fig-goal" x="124" y="189">q and p</text>
+  <path class="fig-arrow" d="M150 204 V222" marker-end="url(#ah)"/>
+  <text class="fig-label" x="16" y="228">2. TAKE IT APART</text>
+  <g class="fig-card"><rect x="36" y="236" width="238" height="70" rx="8"/></g>
+  <text class="fig-muted" x="44" y="257">may assume</text>
+  <path class="fig-arrow" d="M42 271 H268"/>
+  <text class="fig-muted" x="44" y="293">must show</text>
+  <g class="fig-card"><rect x="124" y="241" width="26" height="22" rx="4"/></g>
+  <text class="fig-goal" x="137" y="256" text-anchor="middle">p</text>
+  <g class="fig-card"><rect x="170" y="241" width="26" height="22" rx="4"/></g>
+  <text class="fig-goal" x="183" y="256" text-anchor="middle">q</text>
+  <text class="fig-goal" x="124" y="293">q and p</text>
+  <text class="fig-muted" x="184" y="293">unchanged</text>
+  <path class="fig-arrow" d="M150 308 V326" marker-end="url(#ah)"/>
+  <text class="fig-label" x="16" y="332">3. BUILD THE GOAL</text>
+  <g class="fig-card closed"><rect x="36" y="340" width="238" height="70" rx="8"/></g>
+  <text class="fig-muted" x="44" y="361">may assume</text>
+  <path class="fig-arrow" d="M42 375 H268"/>
+  <text class="fig-muted" x="44" y="397">must show</text>
+  <g class="fig-card"><rect x="124" y="345" width="26" height="22" rx="4"/></g>
+  <text class="fig-goal" x="137" y="360" text-anchor="middle">p</text>
+  <g class="fig-card"><rect x="170" y="345" width="26" height="22" rx="4"/></g>
+  <text class="fig-goal" x="183" y="360" text-anchor="middle">q</text>
+  <g class="fig-card"><rect x="124" y="381" width="84" height="22" rx="5"/></g>
+  <text class="fig-goal" x="166" y="396" text-anchor="middle">q and p</text>
+  <text class="fig-closed" x="212" y="397">✓ closed</text>
+</svg>

@@ -11,8 +11,9 @@ graded worker output (learner part only), against the generated registries and p
   listed) that is `availableOnEveryPath` at the item's lesson, after `tactics_deny`; structural
   kinds are always allowed; an unknown kind fails "unknown to the course registry"; an unlisted
   config item fails "this option is not available yet";
-* every `WSyntaxNode` kind and every `WConstant` with a construct entry is introduced on every
-  path through the lesson, unless `search = true` (library constants only);
+* every `WSyntaxNode` kind and every library constant (`WConstant` the file does not declare) has
+  a construct entry introduced on every path through the lesson, unless `search = true` (library
+  constants only); an unregistered library constant fails "not introduced in the course yet";
 * a lesson on no path is an authoring error;
 * only the lines the learner writes are policed (`ranges`, from `learnerRanges`): supplied
   definitions and the statement headers the starter keeps are course text.
@@ -121,6 +122,13 @@ def tacticProblem (inp : PolicyInput) (t : WTactic) : Option String :=
     some s!"`{t.text}` {notYet inp (entries.flatMap (·.introducedBy))}"
   else some s!"this form of `{t.text}` is not available yet"
 
+/-- Did the file itself add `k` (a supplied definition, a locked theorem, the learner's own
+helper, a constructor or recursor of a supplied type), rather than import it? Decided by the
+worker from the environment (`WConstant.inFile`), never by name: a learner declaration
+`theorem _root_.Classical …` is a prefix of every `Classical.*` library lemma (regression red
+team). -/
+def localConstant (k : WConstant) : Bool := k.inFile
+
 /-- Check 12 on the learner part of `w`. -/
 def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run do
   if (pathsThrough inp.paths inp.lesson).isEmpty then
@@ -190,7 +198,16 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
   unless inp.cfg.search do
     for k in w.constants.filter (fun k => mine k.part k.range) do
       let es := inp.constructs.entries.filter (·.constant == some k.name)
-      unless es.isEmpty || es.any (avail ·.introducedBy) do
+      if es.isEmpty then
+        -- a constant the file declares (a supplied definition, a locked theorem, the learner's
+        -- own helper, a constructor of a supplied type) is not a library constant, and the
+        -- `And.left` behind `(e).1` is the projection construct, policed by its own kind
+        if localConstant k then continue
+        if w.syntaxNodes.any fun n => n.kind == "fieldIdx" && n.range == k.range then continue
+        -- a library lemma the course has not introduced (chapter 05: `not_or`, `and_or_left`
+        -- proved gate laws in one line, open-05-library-constants)
+        raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced")
+      else unless es.any (avail ·.introducedBy) do
         raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is not available yet at lesson {inp.lesson}; it is introduced later")
   let mut fs := #[]
   for (d, l, m) in raw do

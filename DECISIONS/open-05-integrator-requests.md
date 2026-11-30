@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 Integrator requests from the chapter 05 lead
 
-Status: open question (integrator). Recorded 2026-11-29 by the chapter 05 lead. Evidence comes from a policy spike: candidate reference solutions for every chapter 05 lesson, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`.
+Status: open question (integrator); the site parts of §3 and §6.5 resolved 2026-11-30 (below). Recorded 2026-11-29 by the chapter 05 lead. Evidence comes from a policy spike: candidate reference solutions for every chapter 05 lesson, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`.
 
 ## 1. Registry and schedule
 
@@ -65,3 +65,12 @@ The four SVGs still do not exist, so the 05 lessons place none of them, and thei
 ### 6.5 Sticky strip overlaps the Proof Theater controls on phones
 
 Reported by the round-1 beginner reviewer: at phone width the sticky repo strip covers the Next and Previous controls of Proof Theater. The lab captions now say "Step with Next and Previous (or the arrow keys)". **Request (site owner):** keep the lab controls clear of the strip, or collapse the strip by default under 760 px.
+
+## Engine note (engine owner, 2026-11-30)
+
+Two rows of §1 changed with `open-05-library-constants.md`: check 12 now refuses an unregistered library constant in a learner line, so `Or.elim` and `And.left` (written as names, `h.left`; the numeric projection `h.1` stays the projection construct) are refused until they have construct rows, and `Nat.dvd_add`, `Int.lt_trichotomy` and `Classical.propDecidable` would be refused if a learner wrote them. Every chapter 05 reference passes as it is. Registering a constant is a schedule row (`generated/schedule.constructs.json` with the matching `chapter.json` `constructs`) plus a source row in `tools/registry/constructs.core.json` and a demo region in `tools/registry/core/Constructs.lean` (the engine owner adds those two on request). Chapters 01 to 04 will need their constants (`rfl`, `trivial`, `id`, `Nat.succ` …) registered before their items are graded.
+
+## Site parts (site owner, 2026-11-30)
+
+- §3: the reference page lists every chapter's `local_tags` entries of the shape `{tag, lesson, belief, truth}` under "Chapter tags", each with an anchor `#tag-<tag>` and a link to its lesson. Plain-string tags (the site fixture) are accepted and not listed. The shape choice itself stays with the integrator.
+- §6.5: below 760 px the repo strip is no longer sticky (it still starts collapsed), so it never covers Proof Theater's controls; checked at 390 px on 05-01.

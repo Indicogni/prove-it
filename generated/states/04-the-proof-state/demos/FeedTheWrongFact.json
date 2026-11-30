@@ -1,0 +1,36 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact viewRule hInvited",
+   "range": [15, 2, 15, 25],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Application type mismatch: The argument\n  hInvited\nhas type\n  invited\nbut is expected to have type\n  member\nin the application\n  viewRule hInvited",
+     "severity": "error",
+     "range": [15, 17, 15, 25]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "FeedTheWrongFact.may_view_invited",
+   "closed": [],
+   "before":
+   [{"text":
+     "invited member canView : Prop\ninviteRule : invited → member\nviewRule : member → canView\nhInvited : invited\n⊢ canView",
+     "target": "canView",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null,
+       "type": "Prop",
+       "names": ["invited", "member", "canView"]},
+      {"value": null, "type": "invited → member", "names": ["inviteRule"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null, "type": "invited", "names": ["hInvited"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "04-the-proof-state/demos/FeedTheWrongFact",
+ "decl": "FeedTheWrongFact.may_view_invited"}

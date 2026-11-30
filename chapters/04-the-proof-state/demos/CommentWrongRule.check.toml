@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 04-06-ex2 (the teammate's version): `apply linkRule` chose the share-link rule, and nothing in the
+# context proves `linkUser` (the invitation came by email, not through a share link). The error
+# appears one line later, at `exact hInvited`, and names the goal `linkUser`. The statement is
+# provable through the member rule: `exact commentRule (viewRule (inviteRule hInvited)) hVerified`.
+# viewRule and inviteRule are unused here because the attempt took the other rule.
+expect = "error type-mismatch"

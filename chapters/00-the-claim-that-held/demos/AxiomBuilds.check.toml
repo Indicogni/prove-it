@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-04 (condition 3 of "Lean accepted it"): a file-level `axiom` builds with no error and
+# no warning, and only the axiom list shows it. `#print axioms` (pinned by #guard_msgs) names the
+# declared axiom, and the course's check reports it outside the allow-list. Keep the docstrings
+# free of this answer: 00-04 asks the learner to look for the sign.
+expect = "axioms AxiomBuilds.clamp_never_above"

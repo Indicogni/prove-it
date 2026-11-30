@@ -1,0 +1,4 @@
+00-05-ex1  Workbench.lean
+elaborated: no errors
+chapters/00-the-claim-that-held/exercises/05-ex1-your-workbench/Workbench.lean:22:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Workbench.infoviewAnswer); fill the GAP regions next

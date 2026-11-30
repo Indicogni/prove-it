@@ -1,0 +1,5 @@
+04-01-ex2  FeedTheRule.lean  (theorem may_view_link, theorem may_comment, theorem may_view_link_witness, theorem may_comment_witness)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/01-ex2-feed-the-rule/FeedTheRule.lean:14:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/01-ex2-feed-the-rule/FeedTheRule.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry may_comment may_comment_witness may_view_link may_view_link_witness); fill the GAP regions next

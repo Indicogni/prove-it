@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-03: `assumption` closes `a ∣ ?b` with `had`, which fills the shared hole with `d`; the second
+# goal becomes `d ∣ c`, and `exact hbc` fails there. Closing a goal that shares a hole is a CHOICE.
+# hab is unused on purpose: it is the hypothesis the author meant.
+expect = "error type-mismatch"

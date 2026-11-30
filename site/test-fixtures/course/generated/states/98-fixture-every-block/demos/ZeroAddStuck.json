@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rfl",
+   "range": [11, 36, 11, 39],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `rfl` failed: The left-hand side\n  0 + n\nis not definitionally equal to the right-hand side\n  n\n\nn : Nat\n⊢ 0 + n = n",
+     "severity": "error",
+     "range": [11, 36, 11, 39]}],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": true,
+   "decl": "ZeroAddStuck._example",
+   "closed": [],
+   "before":
+   [{"text": "n : Nat\n⊢ 0 + n = n",
+     "target": "0 + n = n",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "98-fixture-every-block/demos/ZeroAddStuck",
+ "decl": "ZeroAddStuck._example"}

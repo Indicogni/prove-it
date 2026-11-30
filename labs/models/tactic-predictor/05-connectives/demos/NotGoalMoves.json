@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 05-03 (DECISIONS/open-05-engine-requests.md section 2): the first move on the goal of try_intro, anchor t1. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/05-connectives/demos/NotGoalMoves.json.",
+  "anchors": [
+    {
+      "anchor": "t1",
+      "prompt": "The goal is to show the user is not an editor. Which first move keeps it provable?",
+      "candidates": ["intro hEditor", "exfalso", "exact hNoEdit", "contradiction", "apply hNoEdit", "assumption"]
+    }
+  ]
+}

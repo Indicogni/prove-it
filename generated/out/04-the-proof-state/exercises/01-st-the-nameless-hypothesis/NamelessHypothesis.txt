@@ -1,0 +1,4 @@
+04-01-st  NamelessHypothesis.lean  (theorem keep_signed)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/01-st-the-nameless-hypothesis/NamelessHypothesis.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry keep_signed); fill the GAP regions next

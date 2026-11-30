@@ -3,9 +3,10 @@
 // Copyright (c) 2026 Indicogni LLC
 //
 // Truth Table cross-check (AUTHORING §7.13, Tier B): prints one Lean `example` per shipped
-// formula, stating the verdict the browser computes, closed by `decide`. CI (labs.yml) pipes the
-// output to a file and elaborates it with the pinned `lean`; any formula whose browser verdict
-// Lean does not confirm fails the job.
+// formula, stating the verdict the browser computes, closed by `decide`. Elaborated with the
+// pinned `lean`, any formula whose browser verdict Lean does not confirm fails. It is written for
+// CI's labs job, which does not exist yet: no workflow calls it today (DECISIONS/open-05-engine-
+// requests §6.4); run it by hand, as below, beside site/tools/evaluation-stepper-lean.mjs --run.
 //
 //   node site/tools/truth-table-lean.mjs [--root <repo>] > TruthTables.lean && lean TruthTables.lean
 

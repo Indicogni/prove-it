@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: a Stepper frame that does not follow by `rfl` fails the build"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/examples/WrongFrame"
+dest    = "labs/models/evaluation-stepper/05-selftest/examples"
+exit    = 1
+message = 'step 1 \(`double 2` to `5`\) does not hold by `rfl`'
+owner   = "CLI"

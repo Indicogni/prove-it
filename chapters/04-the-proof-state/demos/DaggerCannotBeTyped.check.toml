@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-01: `x✝` is how Lean displays a hypothesis that has no usable name. Typed in, Lean reads the
+# identifier `x` and stops at the dagger: "Unknown identifier `x`", then a parse error.
+expect = "error unknown-identifier"

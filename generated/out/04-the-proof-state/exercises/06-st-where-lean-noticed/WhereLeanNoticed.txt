@@ -1,0 +1,4 @@
+04-06-st  WhereLeanNoticed.lean  (theorem comment_and_signed)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/06-st-where-lean-noticed/WhereLeanNoticed.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry comment_and_signed comment_and_signed_witness); fill the GAP regions next

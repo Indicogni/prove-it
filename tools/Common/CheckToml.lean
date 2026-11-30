@@ -25,6 +25,9 @@ inductive AxiomPolicy where
 inductive Hypotheses where
   | allUsed
   | off (reason : String)
+  /-- Every hypothesis used, except in the named locked theorems (an AI item's evidence):
+  `hypotheses = { off = ["a", "b"], reason = "…" }`. -/
+  | offFor (names : Array String) (reason : String)
   deriving Repr, BEq, Inhabited
 
 inductive MetaMode where
@@ -67,6 +70,12 @@ structure CheckConfig where
   metaMode : MetaMode := .none
   search : Bool := false
   axioms : AxiomPolicy := .standard
+  /-- Per-theorem allow-lists that replace `axioms` for the named graded theorems
+  (`axioms_by_name = { not_or_split = "constructive" }`). -/
+  axiomsByName : Array (String × AxiomPolicy) := #[]
+  /-- `witness_applies = { w = "thm" }`: the proof term of witness `w` must apply theorem `thm`
+  (its head constant, after `by` blocks and `id` are unfolded). -/
+  witnessApplies : Array (String × String) := #[]
   /-- `none`: the package default (`Package.defaultImports`). -/
   imports : Option (Array String) := none
   forbidConstants : Array String := #[]
@@ -85,9 +94,9 @@ structure CheckConfig where
 /-- Every key §7.8 defines. Anything else is rejected. -/
 def checkTomlKeys : Array String := #[
   "expect", "goal", "locked", "either", "learner_defs", "learner_statements", "kills", "witness",
-  "hypotheses", "meta", "search", "axioms", "imports", "forbid_constants", "vocabulary",
-  "tactics_deny", "tactics_allow", "banned", "mutation", "libs", "hidden", "timeout",
-  "heartbeats", "lab"]
+  "witness_applies", "hypotheses", "meta", "search", "axioms", "axioms_by_name", "imports",
+  "forbid_constants", "vocabulary", "tactics_deny", "tactics_allow", "banned", "mutation", "libs",
+  "hidden", "timeout", "heartbeats", "lab"]
 
 namespace CheckToml
 
@@ -156,9 +165,25 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
       | v => WitnessSpec.names <$> strArray "witness" v
     c := { c with witness := w }
   if let some v := get? "hypotheses" then
-    let s ← str "hypotheses" v
-    let h ← if Text.trim s == "all-used" then pure Hypotheses.allUsed
-      else Hypotheses.off <$> reasonAfter "hypotheses" "off" s
+    let h ← match v with
+      | .table' _ ht =>
+        for key in ht.keys do
+          unless #["default", "off", "reason"].contains key.toString do
+            throw s!"unknown key `hypotheses.{key}` (the keys are default, off and reason)"
+        if let some d := ht.find? `default then
+          unless (← str "hypotheses.default" d) == "all-used" do
+            throw "`hypotheses.default` can only be \"all-used\"; write `hypotheses = \"off reason=…\"` to turn the check off for the whole item"
+        let some o := ht.find? `off | throw "`hypotheses.off` is required in the table form"
+        let names ← strArray "hypotheses.off" o
+        if names.isEmpty then throw "`hypotheses.off` names at least one locked theorem"
+        let some r := ht.find? `reason | throw "`hypotheses.reason` is required: say why those theorems keep a hypothesis unused"
+        let r ← str "hypotheses.reason" r
+        if (Text.trim r).isEmpty then throw "`hypotheses.reason` is empty"
+        pure (Hypotheses.offFor names (Text.trim r))
+      | v =>
+        let s ← str "hypotheses" v
+        if Text.trim s == "all-used" then pure Hypotheses.allUsed
+        else Hypotheses.off <$> reasonAfter "hypotheses" "off" s
     c := { c with hypotheses := h }
   if let some v := get? "meta" then
     let m ← match ← str "meta" v with
@@ -175,6 +200,24 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
       | .string _ s => throw s!"`axioms` must be standard, constructive or a list, found `{s}`"
       | v => AxiomPolicy.explicit <$> strArray "axioms" v
     c := { c with axioms := a }
+  if let some v := get? "axioms_by_name" then
+    let .table' _ at_ := v | throw s!"`axioms_by_name` must be an inline table, found {typeName v}"
+    let mut out := #[]
+    for (key, x) in at_.items do
+      let k := s!"axioms_by_name.{key}"
+      let a ← match x with
+        | .string _ "standard" => pure AxiomPolicy.standard
+        | .string _ "constructive" => pure .constructive
+        | .string _ s => throw s!"`{k}` must be standard or constructive, found `{s}`"
+        | v => throw s!"`{k}` must be standard or constructive, found {typeName v}"
+      out := out.push (key.toString, a)
+    c := { c with axiomsByName := out }
+  if let some v := get? "witness_applies" then
+    let .table' _ wt := v | throw s!"`witness_applies` must be an inline table, found {typeName v}"
+    let mut out := #[]
+    for (key, x) in wt.items do
+      out := out.push (key.toString, ← str s!"witness_applies.{key}" x)
+    c := { c with witnessApplies := out }
   if let some v := get? "imports" then c := { c with imports := some (← strArray "imports" v) }
   if let some v := get? "forbid_constants" then
     c := { c with forbidConstants := ← strArray "forbid_constants" v }
@@ -235,12 +278,29 @@ def load (path : System.FilePath) : IO (Except String CheckConfig) := do
   unless (← path.pathExists) do return .error s!"{path}: missing check.toml"
   parse (← IO.FS.readFile path) path.toString
 
-/-- The axioms graded theorems may depend on. -/
-def allowedAxioms (c : CheckConfig) : Array String :=
-  match c.axioms with
+def _root_.Common.AxiomPolicy.allowed : AxiomPolicy → Array String
   | .standard => standardAxioms
   | .constructive => constructiveAxioms
   | .explicit ns => standardAxioms ++ ns
+
+/-- The axioms graded theorems may depend on. -/
+def allowedAxioms (c : CheckConfig) : Array String := c.axioms.allowed
+
+/-- The axioms one graded theorem may depend on: its `axioms_by_name` entry (matched like header
+names, by suffix), else the item's `axioms`. -/
+def allowedAxiomsFor (c : CheckConfig) (decl : String) : Array String :=
+  match c.axiomsByName.find? fun (n, _) => nameMatches n decl with
+  | some (_, a) => a.allowed
+  | none => c.allowedAxioms
+
+/-- The locked theorems whose unused hypotheses are not reported (`hypotheses` table form). -/
+def hypothesesOff (c : CheckConfig) : Array String :=
+  match c.hypotheses with
+  | .offFor ns _ => ns
+  | _ => #[]
+
+/-- Is the hypotheses check on for at least some locked theorem? -/
+def hypothesesChecked (c : CheckConfig) : Bool := !(c.hypotheses matches .off _)
 
 /-- Import roots the learner file may use. -/
 def importRoots (c : CheckConfig) (pkg : Package) : Array String :=
@@ -266,6 +326,19 @@ def authoringProblems (c : CheckConfig) : Array String := Id.run do
     ps := ps.push "an explicit `axioms` list is for demos with `expect` only"
   if !c.tacticsAllow.isEmpty && c.goal.isSome then
     ps := ps.push "`tactics_allow` is only for teaching demos"
+  let graded := c.locked ++ c.kills
+  for (n, _) in c.axiomsByName do
+    unless graded.contains n do
+      ps := ps.push s!"`axioms_by_name.{n}` names no theorem in `locked` or `kills`"
+  for n in c.hypothesesOff do
+    unless c.locked.contains n do
+      ps := ps.push s!"`hypotheses.off` names `{n}`, which is not in `locked`"
+  let witnesses := match c.witness with | .names ns => ns | _ => #[]
+  for (w, t) in c.witnessApplies do
+    unless witnesses.contains w do
+      ps := ps.push s!"`witness_applies.{w}` names no witness in `witness`"
+    unless c.locked.contains t do
+      ps := ps.push s!"`witness_applies.{w}` must name a theorem in `locked`, found `{t}`"
   return ps
 
 end CheckConfig
@@ -321,5 +394,22 @@ lab         = \"proof-theater\"
   let some c ← (CheckConfig.parse "expect = \"sorry\"\ngoal = \"pass\"\n").map (·.toOption)
     | throw (IO.userError "minimal check.toml rejected")
   unless c.authoringProblems.size == 1 do throw (IO.userError "missing witness not reported")
+  -- per-theorem tables: axioms_by_name, the hypotheses table, witness_applies
+  let some c ← (CheckConfig.parse "expect = \"sorry\"\ngoal = \"pass\"\nlocked = [\"a\", \"b\"]\nwitness = [\"w\"]\naxioms = \"standard\"\naxioms_by_name = { a = \"constructive\" }\nhypotheses = { off = [\"b\"], reason = \"evidence\" }\nwitness_applies = { w = \"a\" }\n").map (·.toOption)
+    | throw (IO.userError "per-theorem tables rejected")
+  unless c.allowedAxiomsFor "M.a" == constructiveAxioms && c.allowedAxiomsFor "M.b" == standardAxioms &&
+      c.hypothesesOff == #["b"] && c.hypothesesChecked && c.witnessApplies == #[("w", "a")] &&
+      c.authoringProblems.isEmpty do
+    throw (IO.userError s!"per-theorem tables decoded wrongly: {repr c}")
+  for bad in ["expect = \"pass\"\naxioms_by_name = { a = \"loose\" }",
+              "expect = \"pass\"\nhypotheses = { off = [\"a\"] }",
+              "expect = \"pass\"\nhypotheses = { off = [], reason = \"x\" }",
+              "expect = \"pass\"\nhypotheses = { default = \"off\", off = [\"a\"], reason = \"x\" }",
+              "expect = \"pass\"\nwitness_applies = { w = 1 }"] do
+    if let .ok _ ← CheckConfig.parse bad then
+      throw (IO.userError s!"check.toml should have been rejected:\n{bad}")
+  let some c ← (CheckConfig.parse "expect = \"pass\"\nlocked = [\"a\"]\naxioms_by_name = { z = \"constructive\" }\n").map (·.toOption)
+    | throw (IO.userError "axioms_by_name with an unknown name rejected by the decoder")
+  unless c.authoringProblems.size == 1 do throw (IO.userError "axioms_by_name on an unknown theorem not reported")
 
 end Common

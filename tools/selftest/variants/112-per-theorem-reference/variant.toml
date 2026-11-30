@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "per-theorem keys: the reference passes with `axioms_by_name`, the `hypotheses` table and `witness_applies` (chapter 05 requests)"
+item    = "05-06-ex1"
+file    = "PerTheorem.lean"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'every hypothesis used \(except in `keeps_extra`'
+owner   = "GRADE"

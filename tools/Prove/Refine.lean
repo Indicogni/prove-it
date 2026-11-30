@@ -119,9 +119,12 @@ def waitingHiddenLine : String :=
   "the hidden checks use your theorems and definitions, so they are judged once the problems above are fixed"
 
 /-- Refine one file's findings (see the module doc). `starter` is "a GAP marker is left";
-`learnerLines` are the learner file's lines. Returns the findings and the progress line. -/
+`learnerLines` are the learner file's lines; `shippedPass` is "the item's `expect` is `pass`", under which
+a clean file whose only markers are in `-- @shipped` regions is in its starter state. Returns the
+findings and the progress line. -/
 def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines : Array String)
-    (starter : Bool) (findings : Array Finding) : Array Finding × Option String := Id.run do
+    (starter : Bool) (findings : Array Finding) (shippedPass : Bool := false) :
+    Array Finding × Option String := Id.run do
   let errDecls := declsWithErrors w
   let errLines := (w.errors .learner).map (·.range.line)
   let errRanges := w.learnerDecls.filterMap fun d =>
@@ -153,9 +156,11 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
       let left := scan.regions.filter fun r => r.kind != .helpers && scan.hasMarker r
       let clean := errLines.isEmpty && !hasLearnerSorry && !fs.any (·.status == .fail)
       if clean then
-        -- every answer is in and works, but a marker is left (§7.6)
+        -- every answer is in and works, but a marker is left (§7.6); a `-- @shipped` region of an
+        -- item whose starter is meant to pass (a correct AI item) is the item as shipped
         for r in left do
-          fs := fs.push (Finding.mk' .markers .fail (Gap.markerLeftMessage r.id) (line := some r.openLine))
+          unless shippedPass && r.shipped do
+            fs := fs.push (Finding.mk' .markers .fail (Gap.markerLeftMessage r.id) (line := some r.openLine))
       else
         progress := progressLine scan ((fs.filter fun f => f.check == .statementLock && f.status == .fail).filterMap (·.line))
         -- the `sorry` of a gap that still has its marker is the starter's, not a finding

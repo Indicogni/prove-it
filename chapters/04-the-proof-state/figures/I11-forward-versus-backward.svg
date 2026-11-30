@@ -1,0 +1,34 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" role="img">
+  <title>A proof can grow backward from the goal or forward from the context; it is finished where the two meet, and neither direction is the correct one</title>
+  <desc>Two cards, one at each end of the picture, with no Lean text. The top card is the goal: what you must show. The bottom card is the context: what you may use. From the goal, an arrow points down, labelled BACKWARD, from the goal; the moves beside it are apply a rule and intro. It leads to a card of smaller goals, the conditions of the rule. From the context, an arrow points up, labelled FORWARD, from the context; the move beside it is have. It leads to a card of new facts, built from what you have. Between the two middle cards a check mark says: they meet, a fact fits a goal, closed, with the moves exact and assumption. The text at the bottom says that neither end is the right one, and that most proofs use both.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">Two ends, one proof</text>
+  <g class="fig-card"><rect x="80" y="26" width="140" height="40" rx="8"/></g>
+  <text class="fig-goal" x="150" y="43" text-anchor="middle">goal</text>
+  <text class="fig-muted" x="150" y="58" text-anchor="middle">what you must show</text>
+  <path class="fig-arrow" d="M105 66 V118" marker-end="url(#ah)"/>
+  <text class="fig-ink" x="97" y="88" text-anchor="end">apply a rule</text>
+  <text class="fig-ink" x="97" y="102" text-anchor="end">intro</text>
+  <text class="fig-label" x="113" y="88">BACKWARD</text>
+  <text class="fig-muted" x="113" y="102">from the goal</text>
+  <g class="fig-card"><rect x="30" y="122" width="150" height="40" rx="8"/></g>
+  <text class="fig-goal" x="105" y="139" text-anchor="middle">smaller goals</text>
+  <text class="fig-muted" x="105" y="154" text-anchor="middle">the rule's conditions</text>
+  <text class="fig-closed" x="150" y="184" text-anchor="middle">✓ they meet: a fact fits a goal</text>
+  <text class="fig-muted" x="150" y="198" text-anchor="middle">exact, assumption: closed</text>
+  <g class="fig-card"><rect x="120" y="210" width="160" height="40" rx="8"/></g>
+  <text class="fig-goal" x="200" y="227" text-anchor="middle">new facts</text>
+  <text class="fig-muted" x="200" y="242" text-anchor="middle">from what you have</text>
+  <path class="fig-arrow" d="M230 302 V254" marker-end="url(#ah)"/>
+  <text class="fig-label" x="222" y="274" text-anchor="end">FORWARD</text>
+  <text class="fig-muted" x="222" y="288" text-anchor="end">from the context</text>
+  <text class="fig-ink" x="238" y="281">have</text>
+  <g class="fig-card"><rect x="80" y="304" width="140" height="40" rx="8"/></g>
+  <text class="fig-goal" x="150" y="321" text-anchor="middle">context</text>
+  <text class="fig-muted" x="150" y="336" text-anchor="middle">what you may use</text>
+  <text class="fig-goal" x="150" y="362" text-anchor="middle">Neither end is the right one.</text>
+  <text class="fig-muted" x="150" y="377" text-anchor="middle">Most proofs use both.</text>
+</svg>

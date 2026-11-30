@@ -1,0 +1,9 @@
+04-the-proof-state/demos/WrongHypothesis  WrongHypothesis.lean
+elaborated: 1 error (line 13: Type mismatch)
+chapters/04-the-proof-state/demos/WrongHypothesis.lean:13:2: error: Type mismatch
+  hSigned
+has type
+  signedIn
+but is expected to have type
+  verified
+as expected: error type-mismatch

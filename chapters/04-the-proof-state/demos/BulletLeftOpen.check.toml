@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-02: a `·` block must close the goal it focuses on; the leftover goal (member) is reported as
+# unsolved at the bullet that owns it, not at the last line. hMember is unused on purpose.
+expect = "unsolved"

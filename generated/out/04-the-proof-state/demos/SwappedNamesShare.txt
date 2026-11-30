@@ -1,0 +1,15 @@
+04-the-proof-state/demos/SwappedNamesShare  SwappedNamesShare.lean
+elaborated: 2 errors (line 16: Type mismatch)
+chapters/04-the-proof-state/demos/SwappedNamesShare.lean:16:4: error: Type mismatch
+  hComment
+has type
+  signedIn
+but is expected to have type
+  canComment
+chapters/04-the-proof-state/demos/SwappedNamesShare.lean:17:4: error: Type mismatch
+  hSigned
+has type
+  canComment
+but is expected to have type
+  signedIn
+as expected: error type-mismatch

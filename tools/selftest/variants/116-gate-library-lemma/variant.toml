@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a law proved by the library lemma `not_or`, which the course never introduces (open-05-library-constants)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`not_or` is not introduced in the course yet'
+owner   = "GRADE"

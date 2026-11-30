@@ -1,0 +1,4 @@
+04-02-ex2  ThreeChecks.lean  (theorem ready_to_comment)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/02-ex2-three-checks/ThreeChecks.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ready_to_comment ready_to_comment_witness); fill the GAP regions next

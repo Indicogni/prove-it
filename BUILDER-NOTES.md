@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# Builder notes
+
+What building chapter 05 (the reference chapter) taught, for every later chapter builder (AUTHORING §16.1 step 8). Sources: `AUDIT-LOG/05.md`, `DECISIONS/open-05-*.md` and the chapter files. AUTHORING wins where the two differ. Chapters 04 and 00 add their own sections when they are built.
+
+## Standing rules
+
+1. **Every starter outcome teaches something.** Each starter fails for the reason its `expect` names (`sorry …`, `unsolved`, a real error kind), never for a typo or a missing import.
+2. **Every graded theorem has a witness or a stated reason.** Write the witness as an application of the theorem (`thm True False True (by decide) …`), never a bare `decide`. A vacuous or bare answer must fail.
+3. **Nothing about Lean is typed by hand:** goals, messages, axiom lists, counts, line numbers, starter verdicts. If no generated source exists, write a demo first.
+4. **No claim before its file compiles.** Elaborate every term, alternative solution and "this also works" in a scratch file before writing the sentence.
+5. **Stay in your lane.** Never edit `tools/`, `site/`, global data or another chapter. Record what you need in `DECISIONS/open-NN-<slug>.md` and work around it without gaming a lint.
+
+## Workflow that works
+
+Run everything from the repository root. Timings are from the build machine, chapter 05 size.
+
+| Step | Command | Time |
+|---|---|---|
+| Scratch copy for spikes, mutants, learner walks | `rsync -a --exclude .lake --exclude .git --exclude dist --exclude .prove-out ./ <scratch>/` | seconds |
+| Grade on the scratch copy | `./prove --root <scratch> check <ID>` | ~1 s |
+| Demos, examples, facts, states | `./prove dev facts --only NN` (then `--check`) | ~40 s |
+| One lesson's starters | `./prove check NN-LL` → "4 in starter state, 0 passed, 0 not met" | ~1–2 s |
+| One protected solution | `./prove check <ID> --reference` → "goal met: pass" | ~1 s |
+| Whole chapter folder | `./prove check chapters/NN-slug` | ~12 s |
+| Starters vs solutions, PREDICT, cards, output lints | `./prove dev gen --check` | <1 s |
+| Lab data | `./prove dev labs --check` | <1 s |
+| Site | `node site/build.mjs` (must say `lint: 0 errors`), `npm test` | <1 s |
+| Look at it | `npm run serve`, then Chromium at 1280 and 390 px, light and dark | minutes |
+| Everything CI runs locally | `scripts/ci/check-all.sh` (`--quick` skips the slow steps) | ~2 min 15 s |
+
+Order:
+
+1. **Policy spike first.** Before any prose, write a candidate reference for every planned exercise on a scratch copy and run `--reference`. It finds the tactics, constants and syntax your lesson budget refuses (05 found `nomatch h`, `+`/`<`, `Or.elim`, `.inl`). Move or change exercises then, not after the prose exists.
+2. **Lead builds the shared base:** README, every demo with its `.check.toml`, `chapter.json` (`local_tags`), HINTS and CONCEPTS skeletons, facts. Lesson builders then work in parallel, one lesson each, plus one gate builder (gate, twin, review) and the AI items.
+3. **Each lesson:** examples with anchors → `dev facts` → exercises (starter, `solutions/` mirror, `check.toml`, README, `EXPLAIN.md`, HINTS section) → lesson prose quoting only generated data → figure → AUDIT-LOG entry.
+4. **Learner walk on a scratch copy for every exercise:** the solution as the learner file passes; the same file with one `-- GAP` left reports the marker; two plausible wrong answers fail with the error the lesson teaches.
+5. **Integrator pass** across lessons (consistent EXPLAIN IT, cards, front matter vs `chapter.json`, IN YOUR EDITOR lines), then adversarial reader passes as programmer, mathematician and student, then a fixer round. Chapter 05 needed two review rounds and a third round to apply engine and site fixes. Plan for three.
+6. **AUDIT-LOG entry per item**, with the exact commands run and their verdict lines, deviations from the brief, and what is still open.
+
+## Patterns to copy
+
+**COMMIT.** `chapters/05-connectives/lessons/03-false-has-no-constructors-not-p.md`, commits a and b.
+- Choice: every wrong choice has `misc=` and a `feedback:` that explains the belief, not only "wrong".
+- Number: `answer: {{fact <key>#<anchor> goals_after}}`; `other` band leads with the likeliest wrong count.
+- Choices render as A–D, so a reveal names a choice by its text, never by its key.
+- Remove giveaway words and the "longest answer is right" pattern. Vary the answer of number commits (not always two).
+- Answerable from earlier lessons only. Use `misc=` local tags (`chapter.json` `local_tags`, shape `{tag, lesson, belief, truth}`) when no M-ID fits.
+
+**Read the error.** Demo `chapters/05-connectives/demos/WrongSide.lean` with `WrongSide.check.toml` (`expect = "error type-mismatch"`), shown in 05-02 by `:::read-the-error 05-connectives/demos/WrongSide`. Four bullets: where Lean underlines (line from `{{fact <key> first_error_line}}`), what each phrase of the message means, the real cause (often a line earlier), the fix. A message kind missing from `generated/lean-kinds.json` is an engine request (05 got `anonymous-constructor`, `function-expected`, `rcases-failed`, `apply-failed`).
+
+**Proof Theater with SAFE/CHOICE.** `chapters/05-connectives/examples/OrSwap.lean`: each step ends `-- @at s3 -- @choice` or `-- @safe`; the page shows badges and strips the labels from copied code. One `:::lab proof-theater` per lesson, equal to `lab_model`. Define SAFE and CHOICE on kinds of move, over every state ("keeps any provable goal provable"), and call a correct choice "a CHOICE that is harmless here". Contrast `right` (CHOICE) with `exact Or.inr hp` (SAFE: a wrong side fails on that line). Show a wrong branch with `:::tree <key> dead=<demo>@<anchor>` (05-02).
+
+**Tactic Predictor.** Model `labs/models/tactic-predictor/05-connectives/demos/NotGoalMoves.json` (anchor plus candidates), data by `./prove dev labs`, embedded in 05-03 LAB.
+
+**Lens blocks.** `:::two-handed math name="the divisor fork"` and `:::two-handed code name="the edit rule"` (05-02). Refer to each by its name only. Core comes in two variants of the same skill, `NN-LL-ex2` (code) and `NN-LL-ex2m` (math). Use `:::familiar code|math` around trunk paragraphs a lens may skim.
+
+**Witness tied to its theorem.** `exercises/05-ex2-catch-the-clash/PolicyClash.lean`: the `apply locked_not_owner False False True` line is supplied outside the GAPs, each remaining hypothesis is its own GAP under a `·`, and `check.toml` sets `witness_applies = { locked_not_owner_witness = "locked_not_owner" }`.
+
+**Exercise README.** Front matter (`id`, `tier`, `minutes`, `lesson`), the task in numbered steps, the file path, and a last line `Done when: ./prove check <ID> prints "goal met: pass".` Put doc comments above the GAP open marker, never inside the region. GAP comments are one-line goals; recipes go in hint 2.
+
+**Gate and hidden fragment.** `chapters/05-connectives/gate/check.toml` (`axioms_by_name` for per-theorem allow-lists, `hidden = "Hidden.lean"`, `banned = "gate"`); `solutions/chapters/05-connectives/gate/Hidden.lean` starts `-- @fragment` and tags each check `-- @lesson NN-LL` for remediation. Six hand mutants under `solutions/…/gate/mutants/M1`–`M6`, each with `WHAT.md`, one per way to cheat (classical shortcut, extra hypothesis, `sorry`, declared `axiom`, out-of-budget tactic, library lemma). Copy each over the starter on a scratch copy; each must fail for its stated reason, and the reference must still pass. Never prove a gate statement, renamed or permuted, in any lesson, example or demo (`./prove dev facts` now flags it; mark a deliberate exception `-- @gate-leak-ok reason=…`).
+
+**Review.** `chapters/05-connectives/review/`: exactly one flaw; `PR.md` confident and about 150 words; untrusted-fixture banner on the `.lean` file and `PR.md`; the flawed proof inside the GAP with ` -- @shipped` at the end of the open line (starter and solution); `expect = "unsolved"`.
+
+**AI items.** `chapters/05-connectives/ai/2-vacuous/` (flawed) and `ai/1-needless-classical/` (correct; aim for 25–30 % correct across the course). README front matter `kind`, `verdict`, `tags`, `revealed_by`, `provenance`; the first prose line says the README is task text. Every file under `output/` opens with the banner in its own comment syntax and holds no URL, shell command, `IO` or `#eval`. No vendor or model names, including in `provenance.json`. Keep the assistant's theorem outside the GAPs (the overlay rule locks it) and have the learner prove a named copy. Turn off unused-hypothesis advice per name with `hypotheses = { off = [...], reason = "…" }`.
+
+**Ends of REASON.** `:::not-proved` (40–120 words, its axiom list a `{{fact … axioms}}`), `:::paper`, and in chapters listed by §3.1 a `:::built-but` (05-05, `demos/Vacuous`).
+
+**Overflow.** Depth that does not fit goes to `CONCEPTS.md` under "More from the lesson" (05-03, 05-05, 05-06), or into folds, which no longer count toward REASON.
+
+## Frequent review findings, and how to avoid them
+
+| Finding | What happened in 05 | Do this up front |
+|---|---|---|
+| Hand-typed output | Line numbers ("line 15, the `rcases` line"), "neither proof uses any axiom", "4 met" verdicts, output in CONCEPTS fences | Name lines by content or `{{fact <key>#<anchor> line}}`; axioms by `{{fact … axioms}}`; messages by `{{output}}`, `:::expected`, `:::read-the-error`; CONCEPTS/HINTS `text` fences must be substrings of `generated/out/` (`dev gen` lints it) |
+| Terms before definitions | Course labels, starter-state wording, "atom", "witness", `a ∣ b`, `propext`, SAFE/CHOICE used before being defined | Define at first use, in one sentence. Give every symbol its reading and input on first use ("`∣` is read divides, typed `\mid`"). Run a student-reader pass that lists every undefined word |
+| Missing illustrations | Review added I165, I166, I167, I168 after round 1 and 2 | Plan one concept figure per new connective or move before writing; every lesson with `introduces` or `constructs` needs an S or F figure (§3.6) |
+| Exercise closable by an untaught move | `trivial` skipped the skill; `simp_all`, `not_or.mp`, `And.symm` closed gate laws; a bare `decide` passed a witness | `tactics_deny = ["trivial"]` where it hides the move (05-01-ex1, 03-ex1, 03-ex2m, 05-ex1); `witness_applies`; attack your own items with library lemmas and later tactics; check 12 now refuses unregistered constants (`Or.elim`, `And.left`, `h.left`; `h.1` is fine) |
+| Too-long sections | All six REASONs ended at 1,583–1,599 words (cap 1,600); README 751 words (target 250–550); twin requirements 400 words | Draft REASON at 1,200. Move depth to CONCEPTS. Count with the build lint, not `wc` |
+| Positional back-references | "the example above" next to lens pairs | Name each example; the lint (`site/lib/lint.mjs`, `POSITIONAL`) rejects "the first example", "the former" and similar |
+| Prediction answered by the page | Proof Theater showed docstrings with the answer and maintainer notes | Write example and demo docstrings in learner voice: goal and question, no answer. Maintainer notes go in `.check.toml` comments |
+| Imprecise mathematics | Modus tollens vs contraposition; "constructive" vs decidable excluded middle; soundness stated loosely | Have a mathematician pass check every logic claim; cite primary sources; read a source before quoting it |
+
+Check reviewer suggestions before applying them: one suggested phrase in 05 held a banned phrase (§2.8), and a suggested two-world Kripke countermodel cannot work (three worlds needed). Record each deviation and its reason in the AUDIT-LOG.
+
+## Figure craft that worked in both themes and at phone width
+
+- Draw on a `viewBox` 300 units wide; 11 px text stays readable at 1:1 on a 360 px phone. Taller is fine; wider is not.
+- Use only classes from `site/assets/figures.css` (`fig-card`, `fig-goal`, `fig-label`, `fig-muted`, `fig-ink`, `fig-accent`, `fig-line`, `fig-fence`, `fig-safe-shape`, `fig-choice-shape`, `fig-arrow`, …). No `style=`, no `<style>`, no colours, no `fill=`. The inliner themes them.
+- `role="img"`, `<title>` stating the claim (not the picture), a full `<desc>`, SPDX comment first. Under 30 KB; 05's are 3–7 KB.
+- Colour is never the only signal: SAFE is circle plus word, CHOICE diamond plus word, failure is dashed plus a word ("dead end", "needs a classical principle").
+- Draw concepts, not Lean behaviour. Goal states, trees, axiom lists and counts come from `:::state`, `:::tree`, `:::steps`; I12 was redrawn without Lean text for this reason. No figure prints a count.
+- Centre labels with `text-anchor="middle"`; keep a label off arrows (I12's `rcases` label had to move beside its card). Keep text lines at least one font size apart; the build's `figureWarnings` now flags overprints (I165 had two lines 4 units apart).
+- Every `:::figure` has `caption="What you're looking at: …"` (≤ 40 words) and a `misread=` taken from `figures/figures.json`. Register new figures in `figures.json` and `chapter.json` in the same change; a variant takes a new number or an `I<n>b` id.
+- Check in the built page, not the raw SVG: Chromium at 390 and 1280 px, with `prefers-color-scheme` light and dark and with `data-theme` set; no sideways page scroll.
+- Borrowed figures that do not exist yet (05 waits on I9 in 03, I21 in 02, I7 in 04, I149 in 03): leave the directive out and record the directive text and insertion point in DECISIONS. **Builders of 02, 03 and 04: draw these first**; `DECISIONS/open-05-integrator-requests.md` §4 holds the directives for 05.
+
+## Lean and engine facts that cost time
+
+- `Nat.dvd_trans`, `Nat.dvd_add` and `decide` on numeral divisibility depend on `propext`. Never write "uses no axiom" without the generated list.
+- A `match` with a catch-all row after overlapping rows depends on `propext`; list the cases one by one in axiom-free gate definitions.
+- `#guard_msgs` cannot capture `show_term`; pin `#print` of the proof instead.
+- `nomatch h` is a term: write `exact nomatch h`. Write `Or.inl`, never `.inl`.
+- Directives never nest: no `:::state` inside `:::reveal`; use `{{goals <key>@<anchor>}}` inline instead.
+- `cases h with` and its alternatives are one step for the extractor; take states from the `rcases` version.
+- `-- @readonly` demos (any tactic) may appear only in a hook, `:::preview` or `:::deeper`.
+- `:::steps` warns unless a Proof Theater with the same model is on the page.
+- `{{name}}` and `{{tactic}}` resolve only for registered entries; write unregistered names as code spans. New constants are proposals in `chapter.json` for the integrator. Chapters 01–04 need `rfl`, `trivial`, `id`, `Nat.succ` and similar registered before their items can be graded.
+
+## Requests to the engine, site and integrator
+
+- One file per topic, `DECISIONS/open-NN-<slug>.md`, with a `Status:` line and three parts: **Evidence** (command, output, file), **What the chapter does now**, **Request**. The owner appends a resolution; you append "Chapter applied" when you use it.
+- Mark a request **blocking** only when it stops the definition of done (§16.2), and say so in the AUDIT-LOG.
+- Expect turnaround within the round: 05 filed 16 files and got every engine and site item resolved in about a day. Do not wait idle; ship the workaround, keep a restore table (`open-05-integration.md` §1), apply it when the fix lands.
+
+## Time budget realities
+
+- Authored minutes: `ceil(core words / 140) + 13` (Warm-up and Core) `+ 5` (EXPLAIN IT) `+ 3` (commit and lab). 05 lands at 36–41 per lesson, 225 for the chapter; core prose 2,038–2,715 words. 05-01 (41) is the first split candidate. No pilot has measured them yet; the 45-minute cap is on measured time.
+- Prose fills to the cap. Every 05 REASON grew to the 1,600-word limit through review fixes; leave 300 words of headroom at first draft.
+- The chapter took two days of parallel agent work: build, integration, two review rounds with fixes, and an engine-and-site follow-up round. Each round touched every lesson. Budget a full fixer pass per review round.
+- Verification is cheap: a reference check takes about a second, `check-all.sh` about two minutes. Run it before every hand-off.

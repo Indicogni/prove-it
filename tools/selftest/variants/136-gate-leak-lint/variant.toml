@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev facts`: an example that proves a gate law, renamed and with its binders swapped, is a problem (open-05-gate-leak-lint)"
+item    = "05-01-ex1"
+command = "dev facts --check"
+target  = "none"
+dest    = "chapters/05-selftest/examples"
+exit    = 1
+message = 'Leak.lean:\d+: `Leak.split_neither` proves the statement of gate theorem `DeMorgan.not_or_split`'
+absent  = 'allowed_copy'
+owner   = "CLI"

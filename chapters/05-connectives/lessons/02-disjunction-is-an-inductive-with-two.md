@@ -60,19 +60,9 @@ Before each step, say how many goals you expect after it, or turn on predict mod
 :::
 
 :::reveal a
-Lean refuses. The demo file locks in its message with `#guard_msgs`, so the text below is exactly what Lean prints in the Lean version this course uses:
+Lean refuses. Here is what `./prove check` prints for the demo file `demos/OrLikeAnd.lean`, generated in the Lean version this course uses:
 
-```lean
-/--
-error: Invalid `⟨...⟩` notation: The expected type `q ∨ p` has more than one constructor
-
-Note: This notation can only be used when the expected type is an inductive type with a single constructor
--/
-#guard_msgs in
-theorem or_swap (p q : Prop) : p ∨ q → q ∨ p := by
-  intro h
-  exact ⟨h.2, h.1⟩
-```
+{{output 05-connectives/demos/OrLikeAnd}}
 
 A *constructor* is one way to build a value of a type. The angle brackets `⟨ ⟩` (typed `\<` and `\>`) mean "build this with the type's only constructor, and here are its fields". In {{lesson 05-01}} that worked, because a conjunction has exactly one constructor. A disjunction has two, so "the only constructor" names nothing, and Lean stops at the brackets. REASON shows the two constructors.
 :::
@@ -119,7 +109,7 @@ Or.inr : ∀ {a b : Prop}, b → a ∨ b
 #check Or.inr
 ```
 
-`Or.inl` is read "or, in left": give it a proof of `a` and it gives back a proof of `a ∨ b`, built on the left. `Or.inr` takes a proof of `b` and gives a proof of `a ∨ b`, built on the right.
+{{name Or.inl}} is read "or, in left": give it a proof of `a` and it gives back a proof of `a ∨ b`, built on the left. {{name Or.inr}} takes a proof of `b` and gives a proof of `a ∨ b`, built on the right.
 
 :::familiar math
 An inductive type is the type-theory form of an inductively defined set: the smallest collection closed under its constructors. Here the "collection" is the proofs of `a ∨ b`, and the two closure rules are the two ways to build one.
@@ -129,22 +119,22 @@ An inductive type is the type-theory form of an inductively defined set: the sma
 
 | Connective | Constructors | A proof of it is built from |
 |---|---|---|
-| `p ∧ q` | one: `And.intro` | a proof of `p` and a proof of `q` |
-| `p ∨ q` | two: `Or.inl` and `Or.inr` | a proof of `p` by `Or.inl`, or a proof of `q` by `Or.inr` |
+| `p ∧ q` | one: {{name And.intro}} | a proof of `p` and a proof of `q` |
+| `p ∨ q` | two: {{name Or.inl}} and {{name Or.inr}} | a proof of `p` by {{name Or.inl}}, or a proof of `q` by {{name Or.inr}} |
 
 That table answers the chapter's opening question. The swap for "and" takes a pair apart and builds a pair. The swap for "or" cannot know which constructor built `h`, so it must be ready for both. (Why you cannot read that constructor out as data: `CONCEPTS.md`, 05-02.)
 
 ### Using an or: one goal per constructor
 
-Somebody handed you `h : p ∨ q`. It was built by `Or.inl` or by `Or.inr`, and you cannot look inside to see which. So a proof that uses `h` must work in both situations: once assuming `h` came from a proof `hp : p`, once assuming it came from a proof `hq : q`. That is all a proof by cases is.
+Somebody handed you `h : p ∨ q`. It was built by {{name Or.inl}} or by {{name Or.inr}}, and you cannot look inside to see which. So a proof that uses `h` must work in both situations: once assuming `h` came from a proof `hp : p`, once assuming it came from a proof `hq : q`. That is all a proof by cases is.
 
 :::fold Write something before opening: the proof that uses h covers a case that may not have happened. Why is that not wasted work?
 Because you do not know which case happened, and the theorem must hold whichever it was. A proof is a recipe that has to work for every possible `h`. If it skipped the `inr` case, it would fail on the proofs of `p ∨ q` that were built from a proof of `q`.
 :::
 
-The tactic `rcases` does the split. In `rcases h with hp | hq`, the bar `|` separates the alternatives, one per constructor, in the order `#print Or` lists them: `hp` names the proof inside an `Or.inl`, and `hq` the proof inside an `Or.inr`. Each case becomes its own goal, tagged with the constructor's short name, and you work on each under its own focus dot `·` (typed `\.`), as in 04-02.
+The tactic {{tactic rcases}} does the split. In `rcases h with hp | hq`, the bar `|` separates the alternatives, one per constructor, in the order `#print Or` lists them: `hp` names the proof inside an {{name Or.inl}}, and `hq` the proof inside an {{name Or.inr}}. Each case becomes its own goal, tagged with the constructor's short name, and you work on each under its own focus dot `·` (typed `\.`), as in 04-02.
 
-The tactic `cases` does the same split and names each constructor: `|`, the constructor's short name, the name for its proof, and `=>`:
+The tactic {{tactic cases}} does the same split and names each constructor: `|`, the constructor's short name, the name for its proof, and `=>`:
 
 ```lean
 theorem or_swap_cases (p q : Prop) : p ∨ q → q ∨ p := by
@@ -176,7 +166,7 @@ The pattern must match the connective. `⟨hp, hq⟩` is the pattern for a pair,
 
 ### Proving an or: you choose
 
-When the goal is `p ∨ q`, you build it with one of the two constructors, and you must pick which. The tactic `left` picks `Or.inl` and leaves the goal `p`; `right` picks `Or.inr` and leaves the goal `q`. You can also make the choice and supply the proof in one term: `exact Or.inr hp` proves `q ∨ p` from `hp : p`.
+When the goal is `p ∨ q`, you build it with one of the two constructors, and you must pick which. The tactic {{tactic left}} picks {{name Or.inl}} and leaves the goal `p`; {{tactic right}} picks {{name Or.inr}} and leaves the goal `q`. You can also make the choice and supply the proof in one term: `exact Or.inr hp` proves `q ∨ p` from `hp : p`.
 
 Using an or involves no choice: you get every case. Proving an or is a choice, and Lean accepts a wrong one; nothing at that line tells you.
 
@@ -238,7 +228,7 @@ theorem dvd_of_dvd_or (a b c d : Nat) (h : a ∣ b ∨ a ∣ c) (hb : b ∣ d) (
   · exact Nat.dvd_trans hac hc -- @at f3 -- @safe
 ```
 
-`rcases` splits `h`, and in each case one use of `Nat.dvd_trans`, the divisibility chain of lesson 04-04, closes the goal. No step is a choice: the goal `a ∣ d` has no "or" in it.
+`rcases` splits `h`, and in each case one use of {{name Nat.dvd_trans}}, the divisibility chain of lesson 04-04, closes the goal. No step is a choice: the goal `a ∣ d` has no "or" in it.
 :::
 
 :::two-handed code name="the edit rule"
@@ -255,14 +245,12 @@ theorem edit_of_role (owner editor canEdit : Prop) (ownerRule : owner → canEdi
 Each case is closed by the rule for its role. Every step is SAFE: the goal `canEdit` has no "or" in it, so nothing needs choosing.
 :::
 
-The whole of `or_swap` as Lean steps through it, and the same proof as a tree of goals. The tree's nodes leave the hypotheses out, so `rcases` looks like a fork with nothing added; the state directly above the tree shows what it adds, `hp` in one branch and `hq` in the other.
+The whole of `or_swap` as Lean steps through it, and the same proof as a tree of goals. The small line under each goal lists the hypotheses its step added (+) and removed (−), so the fork at `rcases` shows `hp` arriving in one branch and `hq` in the other. The dashed branch is the wrong `left` of `demos/DeadEnd.lean`, grafted at the goal where it was made: it ends in `sorry`, a dead end drawn from Lean's own states.
 
 :::steps 05-connectives/examples/OrSwap
 :::
 
-:::state 05-connectives/examples/OrSwap@s2 after
-
-:::tree 05-connectives/examples/OrSwap
+:::tree 05-connectives/examples/OrSwap dead=05-connectives/demos/DeadEnd@s3
 :::
 
 The row of the grid this lesson fills, with the badges:

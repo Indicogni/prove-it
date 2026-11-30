@@ -1,0 +1,9 @@
+04-the-proof-state/demos/WrongRuleApplied  WrongRuleApplied.lean
+elaborated: 1 error (line 16: Type mismatch)
+chapters/04-the-proof-state/demos/WrongRuleApplied.lean:16:2: error: Type mismatch
+  hLink
+has type
+  linkUser
+but is expected to have type
+  invited
+as expected: error type-mismatch

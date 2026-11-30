@@ -3,4 +3,4 @@ expect     = "sorry fixed_witness session_hyps_clash suspended_never_writes_fixe
 goal       = "pass"
 locked     = ["suspended_never_writes", "session_hyps_clash", "suspended_never_writes_fixed"]
 witness    = ["fixed_witness"]
-hypotheses = "off reason=the assistant's theorem and its clash copy carry writeRule unused on purpose; that unused rule is part of the evidence"
+hypotheses = { off = ["suspended_never_writes", "session_hyps_clash"], reason = "the assistant's theorem and its clash copy carry writeRule unused on purpose; that unused rule is part of the evidence" }

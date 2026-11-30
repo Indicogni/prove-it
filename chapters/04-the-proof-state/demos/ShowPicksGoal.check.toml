@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-04: `show t` picks the first open goal that matches t and moves it to the front (s2: q comes
+# before p), and replaces the displayed goal with t when the two are equal only up to computation
+# (s5: `2 ∣ 1 + 1` becomes `2 ∣ 2`).
+expect = "pass"

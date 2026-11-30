@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 322" role="img">
+  <title>The dev container keeps code away from your machine's other files, but code inside it can still reach the network, and the repository and credentials it shares with your machine</title>
+  <desc>A large box labelled dev container holds a card at the top: a Lean file you did not write, whose macros and #eval lines run while Lean reads it. Two more cards sit inside the container, below it: the repository with its .git folder, and credentials forwarded from your editor. Each is marked shared with your machine, and an arrow from the Lean file reaches each one, with the words not isolated. A third arrow leaves the Lean file to the right and crosses the container's edge to the network, outside, also marked not isolated. Below the container, a dashed fence holds your machine's other files, marked kept away; a dashed arrow from the container toward it is barred by a stroke. A muted note at the bottom: read the code before Lean runs it.</desc>
+  <text class="fig-label" x="16" y="20">WHAT THE CONTAINER DOES NOT ISOLATE</text>
+  <g class="fig-card"><rect x="10" y="32" width="200" height="200" rx="8"/></g>
+  <text class="fig-label" x="22" y="52">DEV CONTAINER</text>
+  <g class="fig-card"><rect x="22" y="62" width="176" height="44" rx="4"/></g>
+  <text class="fig-ink" x="110" y="80" text-anchor="middle">a file you did not write</text>
+  <text class="fig-muted" x="110" y="96" text-anchor="middle">macros and #eval run</text>
+  <path class="fig-line-accent" d="M64 106 V124"/>
+  <path class="fig-arrowhead" d="M59 122 L64 130 L69 122 Z"/>
+  <path class="fig-line-accent" d="M156 106 V124"/>
+  <path class="fig-arrowhead" d="M151 122 L156 130 L161 122 Z"/>
+  <g class="fig-card"><rect x="22" y="130" width="84" height="74" rx="4"/></g>
+  <text class="fig-ink" x="64" y="148" text-anchor="middle">the repo</text>
+  <text class="fig-ink" x="64" y="162" text-anchor="middle">and .git/</text>
+  <text class="fig-muted" x="64" y="180" text-anchor="middle">shared with</text>
+  <text class="fig-muted" x="64" y="194" text-anchor="middle">your machine</text>
+  <g class="fig-card"><rect x="114" y="130" width="84" height="74" rx="4"/></g>
+  <text class="fig-ink" x="156" y="148" text-anchor="middle">forwarded</text>
+  <text class="fig-ink" x="156" y="162" text-anchor="middle">credentials</text>
+  <text class="fig-muted" x="156" y="180" text-anchor="middle">shared with</text>
+  <text class="fig-muted" x="156" y="194" text-anchor="middle">your machine</text>
+  <text class="fig-failed" x="64" y="222" text-anchor="middle">not isolated</text>
+  <text class="fig-failed" x="156" y="222" text-anchor="middle">not isolated</text>
+  <path class="fig-line-accent" d="M198 84 H226"/>
+  <path class="fig-arrowhead" d="M224 79 L232 84 L224 89 Z"/>
+  <text class="fig-ink" x="294" y="72" text-anchor="end">the network</text>
+  <text class="fig-failed" x="294" y="100" text-anchor="end">not isolated</text>
+  <path class="fig-arrow dead" d="M110 232 V258"/>
+  <path class="fig-line" d="M100 240 L120 250"/>
+  <rect class="fig-fill" x="10" y="262" width="280" height="36" rx="6"/>
+  <rect class="fig-fence" x="10" y="262" width="280" height="36" rx="6"/>
+  <text class="fig-ink" x="150" y="278" text-anchor="middle">your machine's other files</text>
+  <text class="fig-closed" x="150" y="292" text-anchor="middle">kept away</text>
+  <text class="fig-muted" x="150" y="316" text-anchor="middle">read the code before Lean runs it</text>
+</svg>

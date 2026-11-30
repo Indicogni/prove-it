@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-06 error 2, and the source of the AI item 04-ai1: the first `apply` chose the member rule, and
+# no hypothesis can ever prove `member` here. The error appears two lines later, at `exact hLink`,
+# with the goal `invited`. The statement is provable (`exact linkRule hLink`); linkRule is unused.
+expect = "error type-mismatch"

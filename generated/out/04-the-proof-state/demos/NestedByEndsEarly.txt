@@ -1,0 +1,12 @@
+04-the-proof-state/demos/NestedByEndsEarly  NestedByEndsEarly.lean
+elaborated: 1 error (line 14: unsolved goals)
+chapters/04-the-proof-state/demos/NestedByEndsEarly.lean:14:3: error: unsolved goals
+case a
+member canView verified canComment signedIn : Prop
+viewRule : member → canView
+commentRule : canView → verified → canComment
+hMember : member
+hVerified : verified
+hSigned : signedIn
+⊢ verified
+as expected: unsolved

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "AI item with a correct proof in a `-- @shipped` region: as shipped it is the starter state, with the neutral AI line (open-05-06 §2)"
+item    = "05-ai1"
+file    = "Correct.lean"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: the AI item as shipped; judge it before you change anything'
+absent  = 'GAP markers are left'
+owner   = "CLI"

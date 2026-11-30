@@ -38,10 +38,119 @@
   "figures_home": [
     "I4",
     "I6",
+    "I6b",
     "I7",
+    "I7b",
     "I8",
     "I11",
-    "I30"
+    "I11b",
+    "I30",
+    "I181",
+    "I182"
+  ],
+  "local_tags": [
+    {
+      "tag": "prop-means-true",
+      "lesson": "04-01",
+      "belief": "The line `p q : Prop` in the context says that p and q hold.",
+      "truth": "It says that p and q are propositions: statements that may or may not hold. A line `hp : p` is what says p holds (hp is a proof of p)."
+    },
+    {
+      "tag": "hyp-is-goal",
+      "lesson": "04-01",
+      "belief": "The lines above the turnstile are more things to prove.",
+      "truth": "They are what you may use: each is a name with its type. Only the line after the turnstile is to be proved (figure I8)."
+    },
+    {
+      "tag": "dagger-is-gone",
+      "lesson": "04-01",
+      "belief": "A hypothesis you did not name (`fun _ =>`, a bare `intro`) is thrown away.",
+      "truth": "Lean keeps it and shows it with a dagger (`x✝`, `a✝`). You cannot type that name, but a tactic such as `assumption` can still use the hypothesis."
+    },
+    {
+      "tag": "dagger-typeable",
+      "lesson": "04-01",
+      "belief": "`x✝` is a name you can type to use the hypothesis.",
+      "truth": "The dagger marks a name you cannot refer to. Typed in, Lean reads the identifier `x` and stops at the dagger (`demos/DaggerCannotBeTyped.lean`); give the hypothesis a name instead."
+    },
+    {
+      "tag": "tactic-finds-its-goal",
+      "lesson": "04-02",
+      "belief": "A tactic looks through the open goals for the one it fits.",
+      "truth": "The tactics of this chapter work on the first goal only. If that goal does not fit, the tactic fails, even when a later goal would have fitted (`demos/FirstGoalOnly.lean`). The one exception, `show` (lesson 04-04), picks the first goal that matches the statement you write."
+    },
+    {
+      "tag": "constructor-splits-all",
+      "lesson": "04-02",
+      "belief": "`constructor` on `p ∧ q ∧ r` gives three goals.",
+      "truth": "`∧` groups to the right, so `p ∧ q ∧ r` is `p ∧ (q ∧ r)`. `constructor` splits once and gives two goals, `p` and `q ∧ r`."
+    },
+    {
+      "tag": "constructor-closes",
+      "lesson": "04-02",
+      "belief": "`constructor` proves a conjunction by itself.",
+      "truth": "It only replaces the goal by one goal per part; each part still needs its own proof."
+    },
+    {
+      "tag": "apply-one-goal",
+      "lesson": "04-03",
+      "belief": "`apply h` with `h : A → B → C` leaves one goal, the whole condition.",
+      "truth": "On the goal C it leaves one goal per condition, A and then B, each tagged with a case name. (On an arrow goal such as `B → C`, the match uses the end of the chain and leaves fewer goals, here only A: `demos/ApplyOnArrowGoal.lean`.)"
+    },
+    {
+      "tag": "apply-keeps-goal",
+      "lesson": "04-03",
+      "belief": "`apply h` adds the conditions of `h` as goals and keeps the old goal open too.",
+      "truth": "`apply` replaces the goal: once the conclusion of `h` matches it, only the conditions of `h` are left (`examples/CommentRule.lean`, `may_publish`)."
+    },
+    {
+      "tag": "have-changes-goal",
+      "lesson": "04-04",
+      "belief": "`have h : T := proof` replaces the goal with T.",
+      "truth": "It adds `h : T` to the context; the goal stays as it was."
+    },
+    {
+      "tag": "suffices-safe",
+      "lesson": "04-04",
+      "belief": "`suffices h : T` can never make a provable goal unprovable.",
+      "truth": "It is a CHOICE: if T does not follow from the context, the new goal T is unprovable, even though the old goal was provable."
+    },
+    {
+      "tag": "suffices-two-goals",
+      "lesson": "04-04",
+      "belief": "After `suffices h : t by tac`, both `t` and the old goal are left to prove.",
+      "truth": "`tac` has already proved the old goal from `h`; only `t` is left."
+    },
+    {
+      "tag": "fact-closes-goal",
+      "lesson": "04-04",
+      "belief": "Naming a fact that leads to the goal (with `have` or `suffices`) closes the goal.",
+      "truth": "A named fact only sits in the context, and a fact assumed by `suffices` still has to be proved. The goal closes when a step such as `exact` hands over a term whose type is the goal, as Lean computes it."
+    },
+    {
+      "tag": "print-shows-script",
+      "lesson": "04-05",
+      "belief": "`#print` on a theorem shows the tactic script that proved it.",
+      "truth": "It shows the term the script built. A script, a term and a mix that build the same term print the same (`demos/PrintProofs.lean`)."
+    },
+    {
+      "tag": "later-apply-wraps",
+      "lesson": "04-05",
+      "belief": "Each later `apply` wraps the term that the lines before it built, so the last rule applied is the outermost.",
+      "truth": "A tactic fills the hole of the goal it works on. `apply viewRule` in the first bullet of `may_comment` writes `viewRule _` into the first hole of `commentRule _ _`, so the term is `commentRule (viewRule hMember) hVerified` (`demos/PrintProofs.lean`)."
+    },
+    {
+      "tag": "error-means-false",
+      "lesson": "04-06",
+      "belief": "An error in a proof means the statement is false.",
+      "truth": "It means this attempt failed at that step. The statement may still be provable: `demos/WrongRuleApplied.lean` fails, and `exact linkRule hLink` proves the same statement."
+    },
+    {
+      "tag": "open-goal-at-maker",
+      "lesson": "04-06",
+      "belief": "A goal left open is reported at the step that made it.",
+      "truth": "It is reported at the `by` or `·` whose block had to close it: an unfinished proof at the theorem's `by` (`demos/ProofEndsEarly.lean`), an unfinished bullet at its `·` (`demos/BulletLeftOpen.lean`)."
+    }
   ],
   "lessons": [
     {
@@ -87,13 +196,16 @@
       "figures": [
         {
           "id": "I7"
+        },
+        {
+          "id": "I7b"
         }
       ],
       "milestone": 0
     },
     {
       "id": "04-03",
-      "title": "Working backward: `intro` and `apply`",
+      "title": "Working backward: intro and apply",
       "slug": "working-backward-intro-and-apply",
       "track": "essentials",
       "branch": "spine",
@@ -118,13 +230,19 @@
       "figures": [
         {
           "id": "I11"
+        },
+        {
+          "id": "I181"
+        },
+        {
+          "id": "I182"
         }
       ],
       "milestone": 0
     },
     {
       "id": "04-04",
-      "title": "Working forward: `have`, `show` and `suffices`",
+      "title": "Working forward: have, show and suffices",
       "slug": "working-forward-have-show-and-suffices",
       "track": "essentials",
       "branch": "spine",
@@ -142,6 +260,9 @@
       "figures": [
         {
           "id": "I11"
+        },
+        {
+          "id": "I11b"
         }
       ],
       "milestone": 0
@@ -179,6 +300,9 @@
         },
         {
           "id": "I6"
+        },
+        {
+          "id": "I6b"
         }
       ],
       "milestone": 0

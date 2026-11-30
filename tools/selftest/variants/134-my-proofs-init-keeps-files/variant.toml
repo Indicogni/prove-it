@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`my-proofs init` never overwrites a file the learner already has"
+item    = "05-01-ex1"
+command = "my-proofs init"
+target  = "none"
+empty   = ["my-proofs/Mine.lean"]
+exit    = 0
+message = 'copied 1 file from my-proofs-template/core/ to my-proofs/: TEMPLATE.md\nkept your own Mine.lean'
+owner   = "CLI"

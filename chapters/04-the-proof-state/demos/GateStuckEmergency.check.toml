@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Gate 04 read-the-state item (announce_now). Answer: the goal became unprovable after the
+# `suffices hEm : emergency by …` line (e1). Its `by` part is correct (emergencyRule hEm proves
+# canAnnounce), but it leaves the goal `emergency`, and nothing in the context proves emergency.
+# The repair: `suffices hDeploy : canDeploy by exact announceRule hMerge hDeploy`, then
+# `exact deployRule hMerge hStaged`. No SAFE/CHOICE labels: they would point at the answer. Proved
+# here only with `sorry`, so the gate-leak lint does not apply.
+expect = "sorry announce_now"

@@ -1,0 +1,4 @@
+04-02-st  AllThreeChecks.lean  (theorem all_three_checks)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/02-st-the-bullet-left-open/AllThreeChecks.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry all_three_checks all_three_checks_witness); fill the GAP regions next

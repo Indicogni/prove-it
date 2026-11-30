@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry guest_cannot decide_any"
+goal       = "pass"
+locked     = ["guest_cannot", "decide_any"]
+witness    = ["hyps_sat"]
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"

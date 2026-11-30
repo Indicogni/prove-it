@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-03: a CHOICE step that turns a true goal into two false ones (2 ∣ 1, twice). The sorries mark
+# where no proof can continue. For `:::tree <success> dead=04-the-proof-state/demos/SumSplitDeadEnd@s1`
+# the success tree is the 04-03 builder's example proving the same goal `2 ∣ 1 + 1` another way.
+expect = "sorry two_dvd_one_add_one"

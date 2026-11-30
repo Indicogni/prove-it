@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "twin gate: a `#guard_msgs` axiom pin fails with the printed and expected lines and its `-- @lesson` (chapter 05 requests)"
+item    = "05-gate-twin"
+file    = "Access.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = "Lean printed `'Access.guest_cannot' depends on axioms: \[.*\]` where the course expects `'Access.guest_cannot' does not depend on any axioms`\n    revisit 05-06"
+absent  = 'keep each statement'
+owner   = "GRADE"

@@ -1,0 +1,6 @@
+00-03-ex1  MidpointCheck.lean
+elaborated: no errors
+chapters/00-the-claim-that-held/exercises/03-ex1-four-claims-about-a-midpoint/MidpointCheck.lean:29:4: warning: declaration uses `sorry`
+chapters/00-the-claim-that-held/exercises/03-ex1-four-claims-about-a-midpoint/MidpointCheck.lean:35:4: warning: declaration uses `sorry`
+chapters/00-the-claim-that-held/exercises/03-ex1-four-claims-about-a-midpoint/MidpointCheck.lean:41:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry MidpointCheck.failingClaim MidpointCheck.lo MidpointCheck.hi); fill the GAP regions next

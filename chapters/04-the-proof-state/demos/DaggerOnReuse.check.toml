@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-04: a second `have hFits` hides the first one; the state lists it as `hFits✝ : feeFits`
+# (pinned by #guard_msgs as the unsolved state). Lean's error recovery fills the proof with
+# `sorry`. The point is the dagger, so the proof stops after the second `have`.
+expect = "sorry release_reused_name"

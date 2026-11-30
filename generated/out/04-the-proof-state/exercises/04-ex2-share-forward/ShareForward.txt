@@ -1,0 +1,6 @@
+04-04-ex2  ShareForward.lean  (theorem may_share, theorem may_export, theorem may_comment_first)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/04-ex2-share-forward/ShareForward.lean:13:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/04-ex2-share-forward/ShareForward.lean:31:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/04-ex2-share-forward/ShareForward.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry may_share may_export may_comment_first may_share_witness may_export_witness may_comment_first_witness); fill the GAP regions next

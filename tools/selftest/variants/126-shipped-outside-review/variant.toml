@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`-- @shipped` in an ordinary exercise is an authoring error (`dev gen --check`)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "dev gen --check"
+target  = "none"
+exit    = 1
+message = '`-- @shipped` is for review and AI items only'
+owner   = "CLI"

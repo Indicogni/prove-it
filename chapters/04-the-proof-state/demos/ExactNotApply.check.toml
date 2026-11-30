@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-03, misconception M28: `exact` must close the goal now, so it wants a term of type canComment;
+# `commentRule` is a function still waiting for two arguments. hView and hVerified are unused here.
+expect = "error type-mismatch"

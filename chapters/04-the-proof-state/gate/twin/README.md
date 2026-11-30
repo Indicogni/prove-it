@@ -1,0 +1,68 @@
+---
+id: 04-gate-twin
+tier: twin
+minutes: 40
+lesson: 04-06
+---
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+
+# Gate 04 twin: divisor facts
+
+## Requirement
+
+The same six kinds of proof as Gate 04, over divisibility on the natural numbers. `a ∣ b` is read
+"a divides b" and typed `\mid` (a different character from the ASCII bar `|`); on `Nat` it means
+`b = a * k` for some natural number `k` (`chapters/04-the-proof-state/demos/DvdMeaning.lean`).
+`a b c d e : Nat` are natural numbers. Two library facts are available: `Nat.dvd_refl a : a ∣ a`
+(every number divides itself) and `Nat.dvd_trans`, which turns `a ∣ b` and `b ∣ c` into `a ∣ c`
+(Lean fills in `a`, `b` and `c`).
+
+Prove six statements: close the goals of a split (lesson 04-02); work backward from a hypothesis
+that carries divisibility from one number to another (04-03); use the supplied fact `hac` in both
+halves of a pair (04-04); write a term (04-05); and the two read-the-proof-state items, where a
+teammate got stuck. The first moves of the first three proofs and the helper name are supplied;
+the GAP comments of `DivisorFacts.lean` say what each region is for. No line you write needs `+`.
+
+## Required interface
+
+| File | Namespace | Name | Statement | Axioms |
+|---|---|---|---|---|
+| `DivisorFacts.lean` | `DivisorFacts` | `refl_and_links` | `(a b c : Nat) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ a ∧ a ∣ c ∧ b ∣ c` | standard |
+| `DivisorFacts.lean` | `DivisorFacts` | `dvd_backward` | `(a b c d : Nat) (hcarry : a ∣ c → a ∣ d) : a ∣ b → b ∣ c → a ∣ d` | standard |
+| `DivisorFacts.lean` | `DivisorFacts` | `dvd_forward` | `(a b c d e : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) (hce : c ∣ e) : a ∣ d ∧ a ∣ e` | standard |
+| `DivisorFacts.lean` | `DivisorFacts` | `dvd_term` | `(a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) : a ∣ d ∧ b ∣ d` | standard |
+| `DivisorFacts.lean` | `DivisorFacts` | `dvd_sum_now` | `(a b c d : Nat) (hab : a ∣ b) (hb : b ∣ c + d) : a ∣ c + d` | standard |
+| `DivisorFacts.lean` | `DivisorFacts` | `dvd_end_now` | `(a b c d e : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) (hed : e ∣ d) : a ∣ d` | standard |
+
+Axioms, witnesses and the tactic policy are as in Gate 04 (`chapters/04-the-proof-state/gate/README.md`),
+with `Nat.dvd_refl` and `Nat.dvd_trans` as the library facts. The witnesses apply each theorem to
+concrete numbers and prove every hypothesis there with `decide`.
+
+## The two read-the-proof-state items
+
+- `chapters/04-the-proof-state/demos/TwinStuckApply.lean` (for `dvd_sum_now`): the teammate starts
+  with `apply Nat.dvd_add`, the sum rule "if `a ∣ b` and `a ∣ c`, then `a ∣ b + c`".
+- `chapters/04-the-proof-state/demos/TwinStuckSuffices.lean` (for `dvd_end_now`): the teammate
+  starts with `suffices hae : a ∣ e by exact Nat.dvd_trans hae hed`.
+
+For each one:
+
+1. Step through it in the editor, or run `./prove goals <file>`.
+2. Find the first step after which some open goal can no longer be proved. To be sure, give
+   numbers that make every hypothesis true and that goal false.
+3. In `NOTES.md`, under "04-gate-twin", name that step and the missing fact; grade yourself
+   against "04-gate read-the-state rubric" in `HINTS.md`.
+4. Prove `dvd_sum_now` and `dvd_end_now` without that step. Your proof of `dvd_end_now` may leave
+   `hed` unused: it belongs to the route that gets stuck.
+
+## What the grader checks
+
+The same checks as Gate 04. The supplied splits fix the structure of `refl_and_links` and
+`dvd_forward`; which moves you use in `dvd_backward`, and whether `dvd_term` is a term, are on your
+honour, as "What is graded, and what is on your honour" in
+`chapters/04-the-proof-state/gate/README.md` explains.
+
+The paper item is `PAPER.md` in this folder; its rubric is "04-gate-twin paper rubric" in
+`chapters/04-the-proof-state/HINTS.md`.
+
+Done when: `./prove check --gate 04 --twin` prints "goal met: pass".

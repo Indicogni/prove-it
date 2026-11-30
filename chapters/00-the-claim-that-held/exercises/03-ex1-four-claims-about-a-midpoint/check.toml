@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 00-03-ex1: the learner gives a claim number and one input, values only. Reference: claim 4 at
+# lo = 3, hi = 4 (midpoint rounds 7/2 down to 3, which is not above 3). Any pair of neighbours
+# lo, lo + 1 works for claim 4. Claims 1 to 3 hold for every input, so no input passes for them.
+# Non-negative numerals only: a negative numeral fails check 12 before 01-02
+# (DECISIONS/open-00-requests.md §7).
+expect  = "sorry MidpointCheck.failingClaim MidpointCheck.lo MidpointCheck.hi"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a claim number and an input by evaluation"

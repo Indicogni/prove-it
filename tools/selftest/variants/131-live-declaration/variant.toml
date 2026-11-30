@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`live <file>:<decl>`: a live.lean-lang.org link (lz-string, as the site builds it) with the version caveat (§10.6)"
+item    = "05-01-ex1"
+command = "live"
+cwd     = "."
+target  = "chapters/05-selftest/examples/OrSwap.lean:or_swap"
+exit    = 0
+message = 'chapters/05-selftest/examples/OrSwap.lean:or_swap\nhttps://live.lean-lang.org/#project=mathlib-stable&codez=[A-Za-z0-9%]+\nRuns the playground'
+owner   = "CLI"

@@ -329,8 +329,17 @@ function initPractice() {
     }
     const cb = h('input', { type: 'checkbox' });
     cb.checked = !!st.exercises[id]?.self;
-    cb.addEventListener('change', () => update((s) => { s.exercises[id] = { self: cb.checked, at: Date.now() }; }));
+    cb.addEventListener('change', () => update((s) => { s.exercises[id] = { ...(s.exercises[id] || {}), self: cb.checked, at: Date.now() }; }));
     p.replaceChildren(h('label', {}, cb, 'I finished this ', h('span', { class: 'muted', text: '(self-reported)' })));
+  });
+  // Browser versions of Essentials practice (§10.6): ungraded, so only ever self-reported.
+  $$('[data-browser-for]').forEach((p) => {
+    const id = p.dataset.browserFor;
+    const cb = h('input', { type: 'checkbox' });
+    cb.checked = !!st.exercises[id]?.browser;
+    cb.addEventListener('change', () => update((s) => { s.exercises[id] = { ...(s.exercises[id] || {}), browser: cb.checked, at: Date.now() }; }));
+    p.replaceChildren(h('label', {}, cb, 'I worked it in the browser ', h('span', { class: 'muted', text: '(self-reported, ungraded)' })));
+    p.hidden = false;
   });
   const btn = $('.mark-done');
   if (btn) {
@@ -512,6 +521,7 @@ async function initProgress() {
     const exIds = course.exercises.map((e) => e.id);
     const imported = exIds.filter((id) => latestImport(st, id) && verdictOk(latestImport(st, id).verdict)).length;
     const self = exIds.filter((id) => st.exercises[id]?.self && !latestImport(st, id)).length;
+    const browser = exIds.filter((id) => st.exercises[id]?.browser).length;
     const hintsL3 = Object.values(st.hints).filter((r) => (r.levels || []).some((l) => l >= 3)).length;
     const stat = (label, value, note) => h('div', {}, h('span', { class: 'lbl', text: label }), h('b', { text: value }), note ? h('span', { class: 'muted small', text: note }) : null);
     const meter = (k, n) => { const m = h('span', { class: 'meter', 'aria-hidden': 'true' }, h('i')); m.firstChild.style.width = `${n ? (100 * k) / n : 0}%`; return m; };
@@ -519,7 +529,8 @@ async function initProgress() {
       h('div', { class: 'pgrid' },
         stat('Lessons done', `${done} of ${L.length}`),
         stat('Predictions', String(keys.length), keys.length ? `${firstRight} right on the first attempt` : 'none yet'),
-        stat('Exercises', `${imported + self}`, `${imported} imported from ./prove progress, ${self} self-reported`)),
+        stat('Exercises', `${imported + self}`, `${imported} imported from ./prove progress, ${self} self-reported`),
+        stat('In the browser', String(browser), 'Essentials practice worked in the Lean playground; self-reported, ungraded')),
       meter(done, L.length),
       h('h3', { text: 'Mastery, measurably' }),
       h('ul', { class: 'checklist' },
@@ -586,11 +597,120 @@ function initMapFilter() {
   const box = $('.map-filter');
   if (!box) return;
   box.hidden = false;
-  const cb = $('input[data-filter="essentials"]', box);
-  const st = load();
-  const set = (on) => { document.body.classList.toggle('only-ess', on); cb.checked = on; };
-  set(st.path === 'essentials');
-  cb.addEventListener('change', () => { update((s) => { s.path = cb.checked ? 'essentials' : null; }); set(cb.checked); announce(cb.checked ? 'Showing only Essentials lessons' : 'Showing every lesson'); });
+  const sel = $('select[data-filter="path"]', box);
+  const set = (name) => {
+    sel.value = [...sel.options].some((o) => o.value === name) ? name : '';
+    const v = sel.value;
+    const on = (el) => !v || (el.dataset.paths || '').split(' ').includes(v);
+    $$('li[data-paths]').forEach((li) => { li.hidden = !on(li); });
+    $$('.chapters > li.ch').forEach((li) => { if (!li.hidden) li.hidden = !!v && !$$('li[data-paths]', li).some((x) => !x.hidden) && !on(li); });
+    $$('section.part').forEach((sec) => { sec.hidden = !!v && !$$('.chapters > li.ch', sec).some((li) => !li.hidden); });
+  };
+  set(load().path || '');
+  sel.addEventListener('change', () => {
+    update((s) => { s.path = sel.value || null; });
+    set(sel.value);
+    announce(sel.value ? `Showing the ${sel.selectedOptions[0].textContent} path` : 'Showing every lesson');
+  });
+}
+
+/* ---------------- choose your way in, and "make this my path" ---------------- */
+
+const LENS_WORD = { code: 'Code', math: 'Math', both: 'Both' };
+const hours = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+
+/** §10.3: four questions recommend a path, a lens and the fast lane; only the choice is stored. */
+function recommend(a) {
+  const why = [];
+  let path = 'essentials';
+  if (a.goal === 'code') { path = 'software'; why.push('you want to verify code, and the Software branch is about exactly that'); }
+  else if (a.goal === 'math') {
+    path = a.proof === 'lots' ? 'math-express' : 'math';
+    why.push(a.proof === 'lots' ? 'you write proofs already, so the express road reaches Mathlib sooner' : 'you want to formalize mathematics, and the Mathematics branch builds up to Mathlib');
+  } else if (a.goal === 'master') {
+    path = a.proof === 'lots' && a.code !== 'daily' ? 'mastery-math' : 'mastery-software';
+    why.push('Mastery goes past using Lean to how it works: dependent types, the kernel, macros and tactics');
+  } else why.push('Essentials is the shortest complete route, with a real ending');
+  let lens = 'both';
+  if (a.code === 'daily' && a.proof !== 'lots') lens = 'code';
+  else if (a.proof === 'lots' && a.code !== 'daily') lens = 'math';
+  why.push(lens === 'both' ? 'the Both lens keeps code and math examples in their written order' : `the ${LENS_WORD[lens]} lens puts the ${lens} example first and opens the matching side notes`);
+  const fast = a.proof === 'lots' && a.code !== 'daily';
+  if (fast) why.push('the math fast lane (lessons 01-00 and 02-00) replaces the programming basics of chapters 01 and 02');
+  if (a.code === 'none' && a.proof === 'none') why.push('the course assumes some programming or some proofs; chapter 00 needs neither, so start there and see how it feels');
+  return { path, lens, fast, why };
+}
+
+async function initWayIn() {
+  const form = $('form.way-in');
+  if (!form) return;
+  const out = $('.way-out');
+  let course;
+  try { course = await getJson(`${BASE}assets/data/course.json`); } catch { return; }
+  form.hidden = false;
+  const answers = () => Object.fromEntries($$('fieldset[data-q]', form).map((f) => [f.dataset.q, $('input:checked', f)?.value || null]));
+  const show = () => {
+    const a = answers();
+    if (Object.values(a).some((v) => !v)) { out.hidden = true; return; }
+    const r = recommend(a);
+    const p = course.paths.find((x) => x.name === r.path);
+    if (!p) return;
+    const L = p.lens[r.lens];
+    const maxH = Math.ceil((L.lessons * course.cap) / 60);
+    const weeks = Math.ceil(maxH / Number(a.hours));
+    const st = load();
+    const mine = st.path === r.path && st.lens === r.lens;
+    const use = h('button', { type: 'button', class: 'btn primary', text: mine ? 'This is your path and lens' : 'Make this my path and lens', disabled: mine });
+    use.addEventListener('click', () => {
+      update((s) => { s.path = r.path; s.lens = r.lens; });
+      applyLens(r.lens, false);
+      use.textContent = 'This is your path and lens';
+      use.disabled = true;
+      announce(`Saved in this browser: ${p.title}, ${LENS_WORD[r.lens]} lens. The course map now shows this path.`);
+      const sel = $('select[data-filter="path"]');
+      if (sel) { sel.value = r.path; sel.dispatchEvent(new Event('change')); }
+    });
+    out.replaceChildren(
+      h('p', { class: 'lbl', text: 'Suggested' }),
+      h('p', { class: 'way-pick' }, h('a', { href: p.href, text: p.title }), `, ${LENS_WORD[r.lens]} lens${r.fast ? ', with the math fast lane' : ''}`),
+      h('ul', { class: 'way-why' }, r.why.map((w) => h('li', { text: w.charAt(0).toUpperCase() + w.slice(1) + '.' }))),
+      h('p', {}, `${L.lessons} lessons on this route, each at most ${course.cap} minutes of core time: at most ${maxH} hours of lessons, plus checkpoints and a capstone. At about ${a.hours} hours a week, that is at most ${weeks} weeks.`),
+      h('p', { class: 'muted small', text: `Written so far: ${L.written} of these lessons, ${hours(L.minutes)} on this lens.` }),
+      h('p', { class: 'way-act' }, use, ' ', h('a', { href: p.href, text: 'See the whole path' })));
+    out.hidden = false;
+  };
+  form.addEventListener('change', show);
+  show();
+}
+
+function initUsePath() {
+  $$('[data-use-path]').forEach((b) => {
+    const name = b.dataset.usePath;
+    const state = b.parentElement.querySelector('.use-state');
+    const paint = () => {
+      const mine = load().path === name;
+      b.textContent = mine ? 'This is your path' : 'Make this my path';
+      b.disabled = mine;
+      if (state) state.textContent = mine ? 'Saved in this browser.' : '';
+    };
+    b.hidden = false;
+    b.addEventListener('click', () => { update((s) => { s.path = name; }); paint(); announce('Saved in this browser as your path.'); });
+    paint();
+  });
+}
+
+/** The strip's "Tactics so far" card follows the viewer's path when the build knows it (§10.2). */
+function initSoFar() {
+  const d = $('.sofar[data-by-path]');
+  if (!d) return;
+  const path = load().path;
+  let map;
+  try { map = JSON.parse(d.dataset.byPath); } catch { return; }
+  if (!path || !map[path]) return;
+  const p = $('p', d);
+  const note = $('.muted', d);
+  p.replaceChildren(...map[path].tactics.flatMap((t, k) => [k ? ' ' : '', h('code', { text: t })]));
+  if (note) note.textContent = `On your path, ${map[path].title}.`;
 }
 
 // Stepped figures (§3.6): frames stack without JS; with JS, Previous/Next show one at a time.
@@ -628,6 +748,9 @@ function boot() {
   initMap();
   initProgress();
   initMapFilter();
+  initWayIn();
+  initUsePath();
+  initSoFar();
   initFrames();
   if ($('.lab[data-src]')) import('./labs/runtime.js').then((m) => m.init()).catch(() => {});
 }

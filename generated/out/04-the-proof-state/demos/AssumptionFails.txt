@@ -1,0 +1,3 @@
+04-the-proof-state/demos/AssumptionFails  AssumptionFails.lean
+elaborated: no errors
+as expected: sorry may_view_too_soon

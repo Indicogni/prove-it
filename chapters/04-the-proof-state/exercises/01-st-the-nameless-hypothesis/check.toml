@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 04-01-st: the demo errs at `exact x✝` (Unknown identifier `x`, then a parse error at the dagger);
+# the cause is that `_` gave the hypothesis no name you can type. Answer: fun hSigned _ => hSigned.
+expect     = "sorry keep_signed"
+goal       = "pass"
+locked     = ["keep_signed"]
+witness    = "none reason=no hypotheses before the colon: the statement quantifies over propositions only"
+hypotheses = { off = ["keep_signed"], reason = "the second condition, verified, is received and not needed: the statement repeats the first condition" }
+tactics_deny = ["trivial"]

@@ -1,0 +1,15 @@
+04-the-proof-state/examples/FixedErrors  FixedErrors.lean
+elaborated: no errors
+chapters/04-the-proof-state/examples/FixedErrors.lean:24:5: warning: Variable name `inviteRule` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _inviteRule
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+chapters/04-the-proof-state/examples/FixedErrors.lean:24:37: warning: Variable name `memberRule` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _memberRule
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+goal met: pass  (no sorry; axioms: propext)

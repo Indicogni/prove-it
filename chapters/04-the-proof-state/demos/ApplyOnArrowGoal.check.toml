@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 04-03: `apply h` lines up the goal with the END of h's type. On the arrow goal
+# `verified → canComment` it matches the last two links of `canView → verified → canComment` and
+# leaves one goal, `canView` (pinned by #guard_msgs as the unsolved state of
+# comment_if_verified_open; Lean's error recovery fills that proof with `sorry`). On
+# `a ∣ b → b ∣ c → a ∣ c`, `apply Nat.dvd_trans` matches the whole type and leaves no goal.
+expect = "sorry comment_if_verified_open"

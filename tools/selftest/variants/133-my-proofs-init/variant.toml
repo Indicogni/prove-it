@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "`my-proofs init`: the template is copied to the gitignored `my-proofs/`"
+item    = "05-01-ex1"
+command = "my-proofs init"
+target  = "none"
+exit    = 0
+message = 'copied 2 files from my-proofs-template/core/ to my-proofs/: Mine.lean, TEMPLATE.md'
+owner   = "CLI"

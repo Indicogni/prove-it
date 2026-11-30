@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 00-05-ex1: the learner reads the value of the supplied #eval line in the Infoview and writes it
+# into the gap; no proof. The hidden fragment compares the answer with the same expression.
+# The reference answer is in the solution file only; no README, hint or lesson prints it.
+# Learner walk (AUDIT-LOG/00.md, 00-05): the solution passes; the answer one higher or one lower
+# fails the hidden check; the right answer with the `-- GAP` marker left is reported.
+expect  = "sorry Workbench.infoviewAnswer"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks one value by evaluation"

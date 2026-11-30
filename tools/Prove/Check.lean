@@ -80,6 +80,27 @@ def fragmentLessons (text : String) : Array (String × String) := Id.run do
 #guard fragmentLessons "namespace A.Hidden\n-- @lesson 05-03\ntheorem t : True := trivial\nend A.Hidden\n" ==
   #[("A.Hidden.t", "05-03")]
 
+/-- `((first, last), lesson)` for each `-- @lesson NN-LL` line of a hidden fragment that is not
+followed by a declaration (a `#guard_msgs` pin, a `#guard`): the lines from the one after the tag
+to the last line before the next blank line or tag (1-based, in the fragment). Check 16 puts the
+lesson on a failure inside the span. -/
+def fragmentLessonSpans (text : String) : Array ((Nat × Nat) × String) := Id.run do
+  let lines := Text.splitLines text
+  let mut out := #[]
+  for h : i in [0:lines.size] do
+    let some l := Text.dropPrefix? (Text.trim lines[i]) "-- @lesson " | continue
+    let next := Grade.codeTokens (lines[i + 1]?.getD "")
+    if ["theorem", "lemma", "def", "abbrev"].contains (next[0]?.getD "") then continue
+    let mut last := i + 1
+    while last + 1 < lines.size && !Text.isBlank lines[last + 1]! &&
+        !(Text.trim lines[last + 1]!).startsWith "-- @lesson " do
+      last := last + 1
+    out := out.push ((i + 2, last + 1), Text.trim l)
+  return out
+
+#guard fragmentLessonSpans "x\n-- @lesson 05-06\n/-- info: a -/\n#guard_msgs in\n#print axioms t\n\n-- @lesson 05-03\ntheorem u : True := trivial\n" ==
+  #[((3, 5), "05-06")]
+
 /-- The lines the learner wrote (check 12 polices only these): each GAP body of the learner file
 minus the header lines the challenge keeps. `none` (police every learner line) when a scan fails;
 the text checks have already reported that. -/
@@ -193,7 +214,8 @@ def graderChangedMessage : String :=
 before it starts (after the learner's code has finished) and the report comes back on its standard
 output. `lessons` were read from the hidden fragment before any learner code ran. -/
 def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (role : String)
-    (lessons : Array (String × String)) : IO (ProcResult × Option GradeReport) := do
+    (lessons : Array (String × String)) (lessonSpans : Array ((Nat × Nat) × String)) :
+    IO (ProcResult × Option GradeReport) := do
   let req : GradeRequest := {
     v := gradeSchemaVersion, itemId := toString f.id, role, wsDir := ws.dir.toString,
     searchPath := #[], challengeModule, gradedModule,
@@ -203,7 +225,9 @@ def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (r
     learnerDefs := cfg.learnerDefs, learnerStatements := cfg.learnerStatements,
     forbidConstants := cfg.forbidConstants, vocabulary := cfg.vocabulary,
     allowedImports := cfg.importRoots f.pkg, allowedAxioms := cfg.allowedAxioms,
-    hypothesesAllUsed := cfg.hypotheses == .allUsed, lessons,
+    axiomsByName := cfg.axiomsByName.map fun (n, a) => (n, a.allowed),
+    hypothesesAllUsed := cfg.hypothesesChecked, hypothesesOff := cfg.hypothesesOff,
+    witnessApplies := cfg.witnessApplies, lessons, lessonSpans,
     checks := cleanChecks cfg, heartbeats := cfg.heartbeats }
   req.write ws.requestJson
   let (exe, _) ← graderExe c
@@ -439,7 +463,9 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
   -- everything course-controlled that is read after the learner's code runs is read now
   let ranges := policedRanges learner solution
   let pol ← policyFor c k cfg f lesson learner ranges
-  let lessons := (← appendedFragments cfg f).flatMap fragmentLessons
+  let frags ← appendedFragments cfg f
+  let lessons := frags.flatMap fragmentLessons
+  let lessonSpans := frags.flatMap fragmentLessonSpans
   let (grader, selfGrader) ← graderExe c
   -- only where the worker binary also grades (not Linux) does its content matter to this run
   let digest ← if selfGrader then pure 0 else fileDigest grader
@@ -484,7 +510,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     if graderChanged && !wsChanges.isEmpty then try IO.FS.removeFile c.workerExe catch _ => pure ()
     -- a file whose header did not parse has no `.olean` to grade; the parse error says why
     let (rr, report) ← if graded.headerOk && !graderChanged then
-        gradeClean c ws cfg f (if opts.reference then "reference" else "learner") lessons
+        gradeClean c ws cfg f (if opts.reference then "reference" else "learner") lessons lessonSpans
       else pure ({ exitCode := some 0, stdout := "", stderr := "", elapsedMs := 0 }, none)
     let changedAfter ← restorePinned pinned
     let cleanFs := match report with
@@ -504,7 +530,9 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     let cliFs := nodeFs ++ cliChecks pol graded
     let rows := (report.map (·.axioms)).getD #[]
     let axs := rows.foldl (fun acc r => acc ++ r.axioms.filter (!acc.contains ·)) #[]
-    let extra := axs.filter fun a => a != "sorryAx" && !cfg.allowedAxioms.contains a
+    -- each theorem against its own allow-list (`axioms_by_name`)
+    let extra := rows.foldl (fun acc r => acc ++ r.axioms.filter fun a =>
+      a != "sorryAx" && !(cfg.allowedAxiomsFor r.decl).contains a && !acc.contains a) #[]
     -- `sorry` comes from the clean process too, not only from the worker's output (red-team round
     -- 2: a forged worker output said "no sorry" while the clean process found `sorryAx`)
     let graded_ := (cfg.locked ++ cfg.kills)
@@ -530,6 +558,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
       shadowFs ++ cleanFs.filter fun f => !((f.check == .hiddenChecks || f.check == .witnesses) && f.status == .fail)
     let (findings, progress) :=
       refineFindings scan? graded (Text.splitLines learner) starter (textFs ++ cleanFs ++ cliFs ++ anonFs ++ spaceFs)
+        (shippedPass := cfg.expect == .pass)
     -- a line of the appended checks means nothing in the learner's file; their messages say where
     let findings := findings.map fun f => if f.line.any (· > learnerEnd) then { f with line := none } else f
     let obs := observe kinds graded findings rr.timedOut extra
@@ -597,7 +626,8 @@ def checkPlainFile (c : Ctx) (path : FilePath) (states : Bool := false) (pkg? : 
     let r ← runWorker c pkg a.toArgs cfg.timeout
     let w ← if r.timedOut then pure default else liftExceptStr "worker" (← WorkerOutput.load (ws.dir / "file.worker.json"))
     let axs := (w.learnerDecls.foldl (fun acc d => acc ++ d.axioms.filter (!acc.contains ·)) #[])
-    let extra := axs.filter fun a => a != "sorryAx" && !cfg.allowedAxioms.contains a
+    let extra := w.learnerDecls.foldl (fun acc d => acc ++ d.axioms.filter fun a =>
+      a != "sorryAx" && !(cfg.allowedAxiomsFor d.name).contains a && !acc.contains a) #[]
     let obs : Observed := if r.timedOut then { timedOut := true } else observe kinds w #[] false extra
     let res : ItemResult := {
       id, file := rel, starter := false, target := cfg.expect, observed := obs,
@@ -763,7 +793,9 @@ def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO UInt32 := do
     | .file p => return #[(← checkPlainFile c p).1]
     | .skipped _ => return #[]
   let mut code := exitPass
-  let mut met := 0
+  let mut starters := 0
+  let mut passed := 0
+  let mut expected := 0
   let mut notMet := 0
   for (j, r) in jobs.zip rs do
     match r with
@@ -777,13 +809,20 @@ def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO UInt32 := do
       for x in results do
         let rc ← render c x
         if code != exitSetup then code := max code rc
-        if x.met then met := met + 1 else notMet := notMet + 1
+        if !x.met then notMet := notMet + 1
+        else if x.starter then starters := starters + 1
+        else if x.target == .pass then passed := passed + 1
+        else expected := expected + 1
         if (ItemId.parse? x.id).isSome && !opts.reference then
           -- progress is the learner's convenience: a problem with its file never changes the verdict
           try recordProgress c x.id (some (if !x.met then "fail" else if x.starter then "starter" else "pass"))
           catch e => IO.eprintln s!"note: your progress was not recorded ({e})"
       if results.size > 0 && jobs.size > 1 then IO.println ""
-  if jobs.size > 1 then IO.println s!"{met} met, {notMet} not met"
+  -- a starter in its starter state and a demo that shows its error are not passes (chapter 05
+  -- round 1: "4 met, 0 not met" on untouched starters read as four passes)
+  if jobs.size > 1 then
+    let exp := if expected == 0 then "" else s!", {expected} as expected"
+    IO.println s!"{starters} in starter state, {passed} passed{exp}, {notMet} not met"
   return code
 
 /-- `./prove check <ID|file|dir> [--keep] [--reference]`, `--gate NN [--twin]`. `--reference`

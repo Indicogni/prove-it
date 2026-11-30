@@ -113,9 +113,9 @@ constructor:
 
 `Iff` is a **structure**, the same kind of type as `And` in {{lesson 05-01}}: a record with named fields and one constructor. Its fields are two implications. `mp` goes left to right, from `a` to `b`. `mpr` goes right to left, from `b` to `a`. The names abbreviate *modus ponens*, the old name for using an implication, and *modus ponens reversed*. Read the three cards in plain words:
 
-- `Iff.intro`: give both directions, get the iff.
-- `Iff.mp`: from an iff, its left-to-right direction.
-- `Iff.mpr`: from an iff, its right-to-left direction.
+- {{name Iff.intro}}: give both directions, get the iff.
+- {{name Iff.mp}}: from an iff, its left-to-right direction.
+- {{name Iff.mpr}}: from an iff, its right-to-left direction.
 
 Why is it tempting to read `↔` as `=`? Look at truth values. The lab below is a truth table ({{lesson 05-05}} says more). Each row is one way to make `p` and `q` true or false, and the last column is the formula's value there. An iff holds exactly when both arrows hold, and that happens when `p` and `q` are both true or both false.
 
@@ -137,7 +137,7 @@ If you write proofs: this is the usual way to prove an "iff". You prove (⇒), t
 So the two moves of {{lesson 05-01}} apply to `↔` as they did to `∧`. **To prove** an iff, build the record: `constructor`, then one goal per field, or the term `Iff.intro hpq hqp`. **To use** an iff, take one field out: `h.mp` or `h.mpr`. The dot works much as `h.1` did in {{lesson 05-01}}: `h.mpr` is short for `Iff.mpr h`, because `h` has an `Iff` type.
 
 :::lean src=chapters/05-connectives/demos/IffGoals.lean
-On a goal `p ↔ q`, `constructor` applies `Iff.intro` and leaves one goal per field, tagged with the field names `mp` and `mpr` (the state after the first `constructor` in the file).
+On a goal `p ↔ q`, `constructor` applies {{name Iff.intro}} and leaves one goal per field, tagged with the field names `mp` and `mpr` (the state after the first `constructor` in the file).
 :::
 
 ### Using an iff: take one arrow out
@@ -152,23 +152,17 @@ What if you hand over the iff itself? `demos/IffNotAnArrow.lean` tries `exact hP
 - The real cause: an iff is neither of its directions; it holds both. The fix hands over the one direction the goal asks for: `exact hPolicy.mpr`.
 :::
 
-The other way to make the same mistake is to apply the iff to an argument, as if it were a function. `demos/IffApplied.lean` pins what Lean says:
+The other way to make the same mistake is to apply the iff to an argument, as if it were a function, in `demos/IffApplied.lean`:
 
 ```lean
-/--
-error: Function expected at
-  hPolicy
-but this term has type
-  canEdit ↔ owner ∨ editor
-
-Note: Expected a function because this term is being applied to the argument
-  (Or.inl hOwner)
--/
-#guard_msgs in
 theorem edit_of_owner (owner editor canEdit : Prop)
     (hPolicy : canEdit ↔ owner ∨ editor) (hOwner : owner) : canEdit := by
   exact hPolicy (Or.inl hOwner)
 ```
+
+`./prove check` on that file prints Lean's message:
+
+{{output 05-connectives/demos/IffApplied}}
 
 Lean expected a function at `hPolicy`, because you gave it an argument. The fix is the same: take the function out first, `hPolicy.mpr (Or.inl hOwner)`.
 
@@ -182,10 +176,10 @@ It is the wrong function. `hPolicy.mp` goes from `canEdit` to `owner ∨ editor`
 
 Four tactics use those names, or the order of the goal list. They manage goals, so they work on any goals, not only an iff's. Like `<;>`, they are combinators: tactics that run other tactics.
 
-- `case mp => tac` finds the goal named `mp`, wherever it sits in the list, and runs `tac` on that goal alone. Write the block so that it closes the goal.
-- `next => tac` takes the first goal, whatever its name, and runs `tac` on it. It does the job of the focus dot `·` from 04-02, typed `\.`; you will meet both in other people's proofs.
-- `all_goals tac` runs `tac` on every open goal, one after another.
-- `t1 <;> t2` runs `t1`, then runs `t2` on every goal that `t1` produced. `constructor <;> intro h` splits an iff and introduces a hypothesis in both directions, in one line.
+- `case mp => tac` ({{tactic case}}) finds the goal named `mp`, wherever it sits in the list, and runs `tac` on that goal alone. Write the block so that it closes the goal.
+- `next => tac` ({{tactic next}}) takes the first goal, whatever its name, and runs `tac` on it. It does the job of the focus dot `·` from 04-02, typed `\.`; you will meet both in other people's proofs.
+- `all_goals tac` ({{tactic all_goals}}) runs `tac` on every open goal, one after another.
+- `t1 <;> t2` ({{tactic <;>}}) runs `t1`, then runs `t2` on every goal that `t1` produced. `constructor <;> intro h` splits an iff and introduces a hypothesis in both directions, in one line.
 
 `edit_policy'` in the edit policy file takes `case mpr` first, although `mpr` is second in the list. After that line, only `case mp` is left:
 
@@ -212,7 +206,7 @@ None of this changes the rule from 04-02: **a tactic on its own line acts on the
 When are the combinators worth it? When both directions have the same shape. Compare two examples.
 
 :::two-handed math name="the mutual divisors"
-Read `a ∣ b` as "a divides b" (typed `\mid`; {{lesson 05-01}} shows what it means). Suppose `a ∣ b` and `b ∣ a`. Then `a` and `b` divide the same numbers: for every `c`, `a ∣ c ↔ b ∣ c`. Both directions have one shape, "assume one divisibility, chain it with a hypothesis", so one line sets up both, and each bullet chains with `Nat.dvd_trans` (lesson 04-04):
+Read `a ∣ b` as "a divides b" (typed `\mid`; {{lesson 05-01}} shows what it means). Suppose `a ∣ b` and `b ∣ a`. Then `a` and `b` divide the same numbers: for every `c`, `a ∣ c ↔ b ∣ c`. Both directions have one shape, "assume one divisibility, chain it with a hypothesis", so one line sets up both, and each bullet chains with {{name Nat.dvd_trans}} (lesson 04-04):
 
 ```lean
 theorem dvd_iff_of_mutual (a b c : Nat) (hab : a ∣ b) (hba : b ∣ a) : a ∣ c ↔ b ∣ c := by
@@ -273,7 +267,7 @@ Suppose a divides b and b divides a. If a divides c, then b divides a and a divi
 :::
 
 :::not-proved
-`dvd_iff_of_mutual` assumes `a ∣ b` and `b ∣ a`. It does not prove `a = b`, which holds for `Nat` but plays no part. Its only library fact is `Nat.dvd_trans`, so its axioms, {{fact 05-connectives/examples/MutualDivisors axioms}}, came with that lemma. `edit_policy` takes both directions of the policy as hypotheses, so it says nothing about whether deployed code grants edit access to exactly these roles; it only shows that the two rules and the iff say the same thing. `edit_of_owner` assumes the policy holds.
+`dvd_iff_of_mutual` assumes `a ∣ b` and `b ∣ a`. It does not prove `a = b`, which holds for `Nat` but plays no part. Its only library fact is {{name Nat.dvd_trans}}, so its axioms, {{fact 05-connectives/examples/MutualDivisors axioms}}, came with that lemma. `edit_policy` takes both directions of the policy as hypotheses, so it says nothing about whether deployed code grants edit access to exactly these roles; it only shows that the two rules and the iff say the same thing. `edit_of_owner` assumes the policy holds.
 :::
 
 :::from-code
@@ -333,6 +327,6 @@ a: `h.mp hp`. `h` itself is not a function; take out the left-to-right direction
 
 ```card
 id: 05-04-b
-q: Lean says "Function expected at hPolicy" (pinned in `demos/IffApplied.lean`). An assistant summarises: "hPolicy is the wrong hypothesis; use another one." Is the summary accurate?
+q: Lean says "Function expected at hPolicy" (`demos/IffApplied.lean`). An assistant summarises: "hPolicy is the wrong hypothesis; use another one." Is the summary accurate?
 a: No. `hPolicy` is the right fact, but an iff holds two functions and is not one itself. Take one out: `hPolicy.mpr`.
 ```

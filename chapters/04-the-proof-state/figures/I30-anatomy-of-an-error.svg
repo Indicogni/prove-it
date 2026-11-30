@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440" role="img">
+  <title>An error message has a fixed anatomy, and the underline marks where Lean noticed the problem, which is often below the step that caused it</title>
+  <desc>Two panels, no Lean output. Top panel, the file: a statement followed by three proof steps, step A, step B and step C. Step C is underlined with a dashed zigzag and labelled "the squiggle: Lean noticed here". Step A is labelled "the cause". A curved arrow on the right runs from step C up to step A and is labelled "step back": to find the cause, read the proof states backwards from the underlined step until you reach the first state you did not intend. Under the panel, three notes: Lean underlines where it noticed; the cause is often a step above, or the statement itself; an unfinished proof is reported at its by. Bottom panel, the message, in four parts from top to bottom. The header, a placeholder file name, line and column followed by the severity word: where Lean noticed, and whether it is an error or a warning. The first line: the kind of error. The body: what you gave and what was expected, or the goals left open. The trailers: Note and Hint lines with extra facts and suggestions. A line at the bottom says: read the parts top to bottom.</desc>
+  <defs>
+    <marker id="i30ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">the file</text>
+  <g class="fig-card"><rect x="8" y="24" width="284" height="120" rx="8"/></g>
+  <text class="fig-muted" x="20" y="46">the statement … by</text>
+  <text class="fig-goal" x="32" y="70">step A</text>
+  <text class="fig-accent" x="96" y="70">← the cause</text>
+  <text class="fig-goal" x="32" y="94">step B</text>
+  <text class="fig-goal" x="32" y="118">step C</text>
+  <path class="fig-arrow dead" d="M30 125 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4 l4 4 l4 -4"/>
+  <text class="fig-failed" x="96" y="118">← the squiggle:</text>
+  <text class="fig-failed" x="96" y="132">Lean noticed here</text>
+  <path class="fig-arrow" d="M276 114 C 290 104, 290 80, 278 72" marker-end="url(#i30ah)"/>
+  <text class="fig-ink" x="268" y="96" text-anchor="end">step back</text>
+  <text class="fig-ink" x="8" y="166">Lean underlines where it noticed.</text>
+  <text class="fig-ink" x="8" y="182">The cause is often a step above,</text>
+  <text class="fig-ink" x="8" y="198">or the statement itself.</text>
+  <text class="fig-ink" x="8" y="214">An unfinished proof is reported at its by.</text>
+  <text class="fig-label" x="8" y="244">the message</text>
+  <g class="fig-card"><rect x="8" y="252" width="284" height="160" rx="8"/></g>
+  <text class="fig-goal" x="20" y="274">File.lean:L:C: error:</text>
+  <text class="fig-muted" x="20" y="288">where it noticed; error or warning</text>
+  <text class="fig-goal" x="20" y="310">&lt;the kind&gt;</text>
+  <text class="fig-muted" x="20" y="324">first line: the kind of error</text>
+  <text class="fig-goal" x="20" y="346">&lt;what you gave&gt; &lt;what it wanted&gt;</text>
+  <text class="fig-muted" x="20" y="360">body: two types, or the goals left</text>
+  <text class="fig-goal" x="20" y="382">Note: …   Hint: …</text>
+  <text class="fig-muted" x="20" y="396">trailers: extra facts, suggestions</text>
+  <text class="fig-ink" x="150" y="432" text-anchor="middle">Read the parts top to bottom.</text>
+</svg>

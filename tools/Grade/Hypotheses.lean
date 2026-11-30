@@ -9,7 +9,8 @@ Check 13 (AUTHORING §8.5, §7.8 `hypotheses`): for a learner, an unused hypothe
 theorem is advice (`Status.advice`); for `role = "reference"` it fails. Decided on the proof term
 after removing dead `have`/`let` bindings (so `have _ := h` does not count as a use): a
 hypothesis is a binder whose type is a proposition, and it is used when the body or a later
-binder's type mentions it. Theorems whose proof still has `sorry` get no advice.
+binder's type mentions it. Theorems whose proof still has `sorry` get no advice, and theorems
+named in the `hypotheses` table's `off` list are skipped.
 Owner: GRADE builder.
 -/
 
@@ -49,6 +50,8 @@ def checkHypotheses : Check := fun c => do
   let reference := c.req.role == "reference"
   let mut fs := #[]
   for name in c.req.locked do
+    -- `hypotheses = { off = [...] }`: these theorems keep a hypothesis unused on purpose
+    if c.req.hypothesesOff.contains name then continue
     let some n := c.resolveInChallenge name | continue
     if !c.graded.contains n || (axiomsOf c.graded n).contains ``sorryAx then continue
     for h in ← unusedHypotheses c.graded n do
@@ -57,7 +60,10 @@ def checkHypotheses : Check := fun c => do
         else s!"your proof of `{name}` did not use hypothesis `{h}`; that is fine if your proof is right, but check whether the statement needed it"
       fs := fs.push (Finding.mk' .hypothesesUsed (if reference then .fail else .advice) msg
         (decl := name) (line := lineOf c.gradedOut n))
-  if fs.isEmpty then fs := #[Finding.mk' .hypothesesUsed .pass "every hypothesis used"]
+  if fs.isEmpty then
+    let except := if c.req.hypothesesOff.isEmpty then "" else
+      s!" (except in {", ".intercalate (c.req.hypothesesOff.toList.map (s!"`{·}`"))}, which keep{if c.req.hypothesesOff.size == 1 then "s" else ""} one unused on purpose)"
+    fs := #[Finding.mk' .hypothesesUsed .pass s!"every hypothesis used{except}"]
   return fs
 
 end Grade

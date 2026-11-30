@@ -1,0 +1,38 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "apply downloadRule",
+   "range": [12, 2, 12, 20],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `apply` failed: could not unify the conclusion of `downloadRule`\n  canDownload\nwith the goal\n  canView\n\nNote: The full type of `downloadRule` is\n  member → canDownload\n\nmember canView canDownload : Prop\nviewRule : member → canView\ndownloadRule : member → canDownload\nhMember : member\n⊢ canView",
+     "severity": "error",
+     "range": [12, 2, 12, 20]}],
+   "label": null,
+   "kind": "apply",
+   "failed": true,
+   "decl": "ApplyWrongConclusion.may_view",
+   "closed": [],
+   "before":
+   [{"text":
+     "member canView canDownload : Prop\nviewRule : member → canView\ndownloadRule : member → canDownload\nhMember : member\n⊢ canView",
+     "target": "canView",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null,
+       "type": "Prop",
+       "names": ["member", "canView", "canDownload"]},
+      {"value": null, "type": "member → canView", "names": ["viewRule"]},
+      {"value": null,
+       "type": "member → canDownload",
+       "names": ["downloadRule"]},
+      {"value": null, "type": "member", "names": ["hMember"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "04-the-proof-state/demos/ApplyWrongConclusion",
+ "decl": "ApplyWrongConclusion.may_view"}

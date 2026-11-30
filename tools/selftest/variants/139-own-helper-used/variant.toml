@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "an honest helper theorem the learner declares and uses: a constant of the file, not a library constant (regression red team)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+absent  = 'not introduced in the course'
+owner   = "GRADE"

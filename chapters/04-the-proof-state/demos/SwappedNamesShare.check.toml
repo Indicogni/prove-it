@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 04-06-ex1 (the teammate's version): the statement lists `signedIn` first, the rule lists
+# `canComment` first, and the teammate named the conditions in the rule's order. `intro` succeeds
+# (names are labels), so the errors appear at the two `exact` lines, two and three lines below
+# the cause. The fix is `intro hSigned hComment`.
+expect = "error type-mismatch"

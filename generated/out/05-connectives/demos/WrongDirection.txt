@@ -8,4 +8,4 @@ but is expected to have type
   canEdit
 in the application
   hPolicy.mp hRole
-goal met: error app-type-mismatch  (got an error in your file (app type mismatch, see above))
+as expected: error app-type-mismatch

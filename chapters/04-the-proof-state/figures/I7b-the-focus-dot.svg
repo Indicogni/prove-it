@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" role="img">
+  <title>The focus dot fences off the first goal: the block under it sees only that goal and must close it</title>
+  <desc>Placeholder goals A, B and C, with no Lean output. On the left, a dashed fence labelled with the focus dot holds one card, A, the first goal. On the right, cards B and C, each marked hidden: a tactic inside the fence cannot see them. Two arrows leave the fence. The left arrow ends at a card with a check mark: A closed, the block ends, and B becomes the first goal. The right arrow ends at a dashed card with a cross: A still open, and the error is reported at the dot that opened the block. The line at the bottom says: one dot, one goal, closed inside its block.</desc>
+  <defs>
+    <marker id="i7bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-ink" x="150" y="14" text-anchor="middle">the block under · sees one goal</text>
+
+  <!-- The fence: the focused block -->
+  <rect class="fig-fence" x="8" y="26" width="150" height="76" rx="8"/>
+  <text class="fig-label" x="18" y="44">· focus</text>
+  <g class="fig-card"><rect x="22" y="56" width="122" height="32" rx="7"/></g>
+  <text class="fig-goal" x="83" y="76" text-anchor="middle">A</text>
+
+  <!-- The goals outside the fence -->
+  <g class="fig-card"><rect x="176" y="30" width="116" height="30" rx="7"/></g>
+  <text class="fig-goal" x="196" y="49" text-anchor="middle">B</text>
+  <text class="fig-muted" x="250" y="49" text-anchor="middle">hidden</text>
+  <g class="fig-card"><rect x="176" y="68" width="116" height="30" rx="7"/></g>
+  <text class="fig-goal" x="196" y="87" text-anchor="middle">C</text>
+  <text class="fig-muted" x="250" y="87" text-anchor="middle">hidden</text>
+
+  <!-- Two ways the block can end -->
+  <path class="fig-arrow" d="M60 102 L60 136" marker-end="url(#i7bah)"/>
+  <path class="fig-arrow" d="M110 102 L210 136" marker-end="url(#i7bah)"/>
+
+  <g class="fig-card closed"><rect x="8" y="140" width="136" height="62" rx="8"/></g>
+  <text class="fig-closed" x="76" y="160" text-anchor="middle">✓ A closed</text>
+  <text class="fig-muted" x="76" y="176" text-anchor="middle">the block ends;</text>
+  <text class="fig-muted" x="76" y="191" text-anchor="middle">B is first now</text>
+
+  <g class="fig-card failed"><rect x="156" y="140" width="136" height="62" rx="8"/></g>
+  <text class="fig-failed" x="224" y="160" text-anchor="middle">✗ A still open</text>
+  <text class="fig-muted" x="224" y="176" text-anchor="middle">error reported</text>
+  <text class="fig-muted" x="224" y="191" text-anchor="middle">at the ·</text>
+
+  <text class="fig-ink" x="150" y="230" text-anchor="middle">one dot, one goal, closed in its block</text>
+</svg>

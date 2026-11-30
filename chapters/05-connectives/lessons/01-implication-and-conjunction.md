@@ -130,7 +130,7 @@ theorem edit_of_signed_editor (signedIn editor canEdit : Prop)
   exact ⟨hSigned, hEditor⟩ -- @at e4 -- @safe
 ```
 
-The comments at the end of each line are course labels, and Lean ignores them: `@at e3` names the line, so the page can show the proof state there, and `@choice` or `@safe` is its badge. `apply rule` works backwards: it replaces the goal `canEdit` by the rule's condition.
+On this page each line carries a badge. In the file, the line ends in a course label, a comment that Lean ignores: `@at e3` names the line, so the page can show the proof state there, and `@choice` or `@safe` gives the badge. `apply rule` works backwards: it replaces the goal `canEdit` by the rule's condition.
 
 :::state 05-connectives/examples/EditCheck@e3 both
 
@@ -149,7 +149,7 @@ How can you be sure no tactic proves the demo's statement? Find a case where its
 
 :::figure I168 caption="What you're looking at: the chapter's map, with this lesson's two blocks filled: the moves that prove each connective in the goal, and the moves that use it in a hypothesis." misread="the use tactic is the same as the prove tactic"
 
-The grid is this chapter's map. This lesson fills the first two blocks; the dashed blocks name the lesson that fills each, and {{lesson 05-06}} shows the grid complete. To **prove** `p → q`, use `intro hp`: assume p under the name `hp`, then prove q. To **use** `h : p → q`, give it a proof of p, `h hp`, or work backwards with `apply h`. To prove `p ∧ q`, give both halves: `constructor`, `⟨hp, hq⟩` or `And.intro`. To use `h : p ∧ q`, take the halves out: `h.1` and `h.2`, or `obtain`. Nothing you type to prove a conjunction takes one apart.
+The grid is this chapter's map. This lesson fills the first two blocks; the dashed blocks name the lesson that fills each, and {{lesson 05-06}} shows the grid complete. To **prove** `p → q`, use `intro hp`: assume p under the name `hp`, then prove q. To **use** `h : p → q`, give it a proof of p, `h hp`, or work backwards with `apply h`. To prove `p ∧ q`, give both halves: `constructor`, `⟨hp, hq⟩` or {{name And.intro}}. To use `h : p ∧ q`, take the halves out: `h.1` and `h.2`, or {{tactic obtain}}. Nothing you type to prove a conjunction takes one apart.
 
 ### A conjunction is a pair
 
@@ -171,13 +171,13 @@ constructor:
 
 `#print And` asks Lean what `And` is. The comment between `/--` and `-/` is what Lean printed, and `#guard_msgs in` locks it in: the build fails if Lean ever prints something else. Every Lean output this course quotes is recorded that way or generated.
 
-`And` is a **structure**: a type whose values each hold a fixed list of named parts, its **fields**. A value of `p ∧ q` holds a proof of `p` in the field `left` and a proof of `q` in the field `right`. The only way to build one is the **constructor** `And.intro`, which takes both. There is no constructor that takes one half, so there is no way to build `p ∧ q` from `p` alone.
+`And` is a **structure**: a type whose values each hold a fixed list of named parts, its **fields**. A value of `p ∧ q` holds a proof of `p` in the field `left` and a proof of `q` in the field `right`. The only way to build one is the **constructor** {{name And.intro}}, which takes both. There is no constructor that takes one half, so there is no way to build `p ∧ q` from `p` alone.
 
 :::familiar code
 A structure is a record, like a struct with two members; the fields are its members. Here the members are proofs.
 :::
 
-For a mathematician, the printout is a definition: a proof of `p ∧ q` is a proof of p together with a proof of q. Logicians call building one ∧-introduction (`And.intro`) and taking it apart the two ∧-eliminations (the fields `left` and `right`). Nothing here is new mathematics; what is new is that Lean needs each step named.
+For a mathematician, the printout is a definition: a proof of `p ∧ q` is a proof of p together with a proof of q. Logicians call building one ∧-introduction ({{name And.intro}}) and taking it apart the two ∧-eliminations (the fields `left` and `right`). Nothing here is new mathematics; what is new is that Lean needs each step named.
 
 The `#check` cards for the two library names this lesson uses:
 
@@ -222,20 +222,18 @@ A conjunction is a structure with two fields, so `h.1` and `h.2` are its project
 :::
 
 :::math src=https://doi.org/10.1007/BF01201353
-Natural deduction gives `∧` one introduction rule (from A and B, conclude A ∧ B) and two elimination rules (from A ∧ B, conclude A; from A ∧ B, conclude B). `And.intro`, `h.1` and `h.2` are those three rules. Source: G. Gentzen, "Untersuchungen über das logische Schließen I", Mathematische Zeitschrift 39 (1935).
+Natural deduction gives `∧` one introduction rule (from A and B, conclude A ∧ B) and two elimination rules (from A ∧ B, conclude A; from A ∧ B, conclude B). {{name And.intro}}, `h.1` and `h.2` are those three rules. Source: G. Gentzen, "Untersuchungen über das logische Schließen I", Mathematische Zeitschrift 39 (1935).
 :::
 
 ### `obtain` takes the pair apart
 
-`h.1` and `h.2` reach into the pair each time you need a half. The tactic `obtain`, new in this lesson, takes the pair apart once and names both halves: `obtain ⟨hp, hq⟩ := h` removes `h : p ∧ q` from the context and adds `hp : p` and `hq : q`.
+`h.1` and `h.2` reach into the pair each time you need a half. {{tactic obtain}} takes the pair apart once and names both halves: `obtain ⟨hp, hq⟩ := h` removes `h : p ∧ q` from the context and adds `hp : p` and `hq : q`.
 
 `obtain` on a conjunction is SAFE: in every state the two halves say exactly what `h` said, and `⟨hp, hq⟩` rebuilds it. After `obtain`, `constructor` splits the goal into its two halves and the two `exact` lines close them. Here is the state before and after `constructor`:
 
 :::state 05-connectives/examples/AndSwap@s3 both
 
-The tags `left` and `right` above the two goals are the names of the constructor's two arguments. Then Lean's own tree of goals for the whole proof. Its nodes leave the hypotheses out, so the `obtain` step adds nothing you can see there; the state after `obtain`, directly above the tree, shows what it adds:
-
-:::state 05-connectives/examples/AndSwap@s2 after
+The tags `left` and `right` above the two goals are the names of the constructor's two arguments. Then Lean's own tree of goals for the whole proof. The small line under a goal lists the hypotheses its step added (+) and removed (−), so the `obtain` step shows the two halves arriving and `h` leaving:
 
 :::tree 05-connectives/examples/AndSwap
 :::
@@ -259,7 +257,7 @@ theorem edit_curried (signedIn editor canEdit : Prop)
 :::
 
 :::two-handed math name="the divisor chain"
-Divisibility is transitive, written with one conjunction of hypotheses and then with two arrows. Both use the core lemma `Nat.dvd_trans`, the divisibility chain of lesson 04-04:
+Divisibility is transitive, written with one conjunction of hypotheses and then with two arrows. Both use the core lemma {{name Nat.dvd_trans}}, the divisibility chain of lesson 04-04:
 
 ```lean
 theorem dvd_chain (a b c : Nat) : a ∣ b ∧ b ∣ c → a ∣ c := by
@@ -304,7 +302,7 @@ Let a, b and c be natural numbers. Assume that a divides b and that b divides c.
 :::
 
 :::not-proved
-`edit_curried` shows that the paired rule gives the curried rule, for any three propositions. It does not say that any user is signed in or is an editor, and it says nothing about the code of a real access check: here the atoms (the letters standing for whole propositions, such as `signedIn`) are bare propositions, not facts about a request. Its axioms: {{fact 05-connectives/examples/EditCheck axioms}}. `dvd_chain` is about `Nat` only, not `Int`; it rests on the core library lemma `Nat.dvd_trans`, and its axioms are {{fact 05-connectives/examples/DivisorChain axioms}}. That one comes with the library's divisibility, not from anything classical; {{lesson 05-06}} says why.
+`edit_curried` shows that the paired rule gives the curried rule, for any three propositions. It does not say that any user is signed in or is an editor, and it says nothing about the code of a real access check: here the atoms (the letters standing for whole propositions, such as `signedIn`) are bare propositions, not facts about a request. Its axioms: {{fact 05-connectives/examples/EditCheck axioms}}. `dvd_chain` is about `Nat` only, not `Int`; it rests on the core library lemma {{name Nat.dvd_trans}}, and its axioms are {{fact 05-connectives/examples/DivisorChain axioms}}. That one comes with the library's divisibility, not from anything classical; {{lesson 05-06}} says why.
 :::
 
 :::from-code
@@ -323,7 +321,7 @@ Check this lesson's exercises from the repository root:
 ./prove check 05-01
 ```
 
-Before you fill any GAP, each exercise reports "starter state": the file is as shipped, and that is the expected outcome, so the summary counts it as met. It turns into "goal met: pass" only when you have filled every GAP and every check passes. Demo files that show an error report "goal met: error …": the error is the point of the demo, and "met" means Lean printed the error the demo promises.
+Before you fill any GAP, each exercise reports "starter state": the file is as shipped, which is what a new exercise should report, and the last line counts it under "in starter state", apart from "passed" and "not met". An exercise turns into "goal met: pass" only when you have filled every GAP and every check passes. Demo files that show an error report "as expected: error …": the error is the point of the demo, and Lean printed the error the demo promises.
 
 For the example file itself, `./prove check chapters/05-connectives/examples/AndSwap.lean` prints:
 

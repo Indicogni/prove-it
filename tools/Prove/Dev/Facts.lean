@@ -15,7 +15,9 @@ selected chapters and writes `generated/facts/<NN>.json` (one shard per chapter)
 (the normalised `./prove` output of each file) and `generated/states/<key>.json` (§9.2, from the
 worker's steps). `--only engine` runs the selftest course into `facts/engine.json`. `--check`
 compares verdicts, kinds, counts and normalised text (never `seconds` or the build date).
-`--env` (§9.6) runs on a clean CI runner and lands with the CI workflows.
+`--env` (§9.6) runs on a clean CI runner and lands with the CI workflows. Each chapter's examples and
+demos are also checked against its gate and twin (`gateLeaks`): none may prove a locked gate
+statement up to renaming and the order of hypotheses.
 Owner: CLI builder.
 -/
 
@@ -60,7 +62,9 @@ def verdictWord (o : Observed) : String :=
 
 /-- The fact entries of one file (§9.1): `<key>` with the verdict, counts and the axiom list
 (the union over the file's declarations), and `<key>#<anchor>` with `goals_after` and `cases` at
-each anchored step and `eval` at each anchored `#eval`. `w` carries the steps of a plain file. -/
+each anchored step and `eval` at each anchored `#eval`, with the anchor's `line` (for "put the
+cursor on line N" instructions, `{{fact <key>#<anchor> line}}`). `w` carries the steps of a plain
+file. -/
 def factsOf (key : String) (r : ItemResult) (w? : Option WorkerOutput) (versionScoped : Bool) :
     Array (String × Json) := Id.run do
   let errs := r.errors.filter (·.severity == "error")
@@ -82,34 +86,143 @@ def factsOf (key : String) (r : ItemResult) (w? : Option WorkerOutput) (versionS
   for s in ((w?.map (·.steps)).getD #[]) do
     if let some a := s.anchor then
       unless anchors.any (·.1 == a) do
-        anchors := anchors.push (a, [("goals_after", toJson s.after.size), ("cases", toJson s.new.size)])
+        anchors := anchors.push (a, [("goals_after", toJson s.after.size), ("cases", toJson s.new.size),
+          ("line", toJson s.range.line)])
   for e in ((w?.map (·.evals)).getD #[]) do
     if let some a := e.anchor then
       anchors := match anchors.findIdx? (·.1 == a) with
         | some i => anchors.modify i fun (a, kv) => (a, kv ++ [("eval", toJson e.text)])
-        | none => anchors.push (a, [("eval", toJson e.text)])
+        | none => anchors.push (a, [("eval", toJson e.text), ("line", toJson e.range.line)])
   for (a, kv) in anchors do out := out.push (s!"{key}#{a}", Json.mkObj kv)
   return out
 
-/-- The abridged output for `generated/out/<key>.txt` (§9.1): the result without its hints and
-raw-log lines, with each learner error and warning as `<file>:<line>:<col>: <severity>: <text>`
-after the "elaborated" line. -/
+/-- The abridged output for `generated/out/<key>.txt` (§9.1): exactly what `./prove check` prints
+for the file (`renderText`, every learner error and warning in full), without its hints and
+raw-log lines. -/
 def outText (c : Ctx) (r : ItemResult) : String :=
-  let ls := (renderText { c with color := false } r (detail := false)).splitOn "\n" |>.filter fun l =>
+  let ls := (renderText { c with color := false } r).splitOn "\n" |>.filter fun l =>
     !l.startsWith "hints: " && !l.startsWith "raw log: "
-  let msgs := (r.errors.filter (·.severity != "information")).toList.map fun m =>
-    s!"{r.file}:{m.range.line}:{m.range.col}: {m.severity}: {m.text}"
-  "\n".intercalate (ls.take 2 ++ msgs ++ ls.drop 2) ++ "\n"
+  "\n".intercalate ls ++ "\n"
 
 /-- `seconds` is advisory and never diffed (§8.10). -/
 partial def stripSeconds : Json → Json
   | .obj kvs => Json.mkObj ((kvs.toList.filter (·.1 != "seconds")).map fun (k, v) => (k, stripSeconds v))
   | x => x
 
-/-- The facts of one chapter folder of the course `c`; with `writeAux`, also its
-`generated/out/` and `generated/states/` files. -/
-def chapterFacts (c : Ctx) (dir : FilePath) (writeAux : Bool) : IO (Array (String × Json)) := do
+/-! ## Gate statements proved in lessons (open-05-gate-leak-lint) -/
+
+/-- Split at the top level (outside `()`, `[]`, `{}`, `⟨⟩`) on a separator. -/
+def splitTop (s : String) (sep : String) : Array String := Id.run do
+  let cs := s.toList.toArray
+  let sp := sep.toList
   let mut out := #[]
+  let mut cur : Array Char := #[]
+  let mut depth : Int := 0
+  let mut i := 0
+  while i < cs.size do
+    let ch := cs[i]!
+    if "([{⟨".toList.contains ch then depth := depth + 1
+    if ")]}⟩".toList.contains ch then depth := depth - 1
+    if depth == 0 && (cs.extract i (i + sp.length)).toList == sp then
+      out := out.push (Text.trim (String.ofList cur.toList)); cur := #[]; i := i + sp.length
+    else cur := cur.push ch; i := i + 1
+  return out.push (Text.trim (String.ofList cur.toList))
+
+#guard splitTop "¬(p → q) → r → s" " → " == #["¬(p → q)", "r", "s"]
+
+/-- The leading binders `(a b : T) {c : U}` of a pretty-printed type and the rest after `, `. -/
+def leadingBinders (t : String) : Array (String × String) × String := Id.run do
+  let some rest := Text.dropPrefix? t "∀ " | return (#[], t)
+  let parts := splitTop rest ", "
+  let some binders := parts[0]? | return (#[], t)
+  let body := ", ".intercalate (parts.extract 1 parts.size).toList
+  let mut out := #[]
+  for g in splitTop binders " " |>.foldl (fun (acc : Array String) w =>
+      -- re-join the words of one bracketed group
+      if acc.isEmpty || "([{".toList.contains (w.toList.headD ' ') then acc.push w
+      else acc.modify (acc.size - 1) (· ++ " " ++ w)) #[] do
+    let inner := (String.ofList ((g.toList.drop 1).dropLast))
+    match inner.splitOn " : " with
+    | names :: ty => for n in names.splitOn " " do
+        unless n.isEmpty do out := out.push (n, " : ".intercalate ty)
+    | [] => pure ()
+  return (out, body)
+
+#guard leadingBinders "∀ (p q : Prop), ¬(p ∨ q) → ¬p ∧ ¬q" == (#[("p", "Prop"), ("q", "Prop")], "¬(p ∨ q) → ¬p ∧ ¬q")
+
+/-- Rename whole identifier tokens of `s` by `f`. -/
+def renameIdents (s : String) (f : String → Option String) : String := Id.run do
+  let isId := fun (ch : Char) => ch.isAlphanum || ch == '_' || ch == '\'' || ch == '.'
+  let mut out := ""
+  let mut word := ""
+  for ch in s.toList do
+    if isId ch then word := word.push ch
+    else
+      out := out ++ (f word).getD word ++ ch.toString; word := ""
+  return out ++ (f word).getD word
+
+/-- Every order of a list (`n!` of them; callers keep `n` small). -/
+partial def perms : List Nat → List (List Nat)
+  | [] => [[]]
+  | xs => xs.flatMap fun x => (perms (xs.erase x)).map (x :: ·)
+
+#guard (perms [0, 1, 2]).length == 6
+
+/-- A statement's shape, the same for every renaming of its bound variables and every order of
+its hypotheses: binder types, the sorted premises and the conclusion, with the binders named by
+position, minimised over the orders of the binders (at most six). `none` for no statement. -/
+def statementKey (type : String) : String := Id.run do
+  let (bs, body) := leadingBinders type
+  let parts := if (splitTop body " ↔ ").size > 1 then #[body] else splitTop body " → "
+  let concl := parts.back?.getD body
+  let prems := parts.pop
+  let n := bs.size
+  let orders : List (List Nat) := if n ≤ 6 then perms (List.range n) else [List.range n]
+  let mut best : Option String := none
+  for σ in orders do
+    let ren := fun (w : String) => (bs.findIdx? (·.1 == w)).map fun i => s!"#{σ[i]!}"
+    let tys := (bs.map fun (_, t) => renameIdents t ren).qsort (· < ·)
+    let ps := (prems.map (renameIdents · ren)).qsort (· < ·)
+    let key := s!"{" ".intercalate tys.toList} | {" ; ".intercalate ps.toList} ⊢ {renameIdents concl ren}"
+    best := some (match best with | some b => if key < b then key else b | none => key)
+  return best.getD type
+
+#guard statementKey "∀ (p q : Prop), ¬(p ∨ q) → ¬p ∧ ¬q" == statementKey "∀ (b a : Prop), ¬(a ∨ b) → ¬a ∧ ¬b"
+#guard statementKey "∀ (p q : Prop), p → q → p ∧ q" == statementKey "∀ (p q : Prop), q → p → p ∧ q"
+#guard statementKey "∀ (p q : Prop), ¬(p ∨ q) → ¬p ∧ ¬q" != statementKey "∀ (p q : Prop), ¬p ∧ ¬q → ¬(p ∨ q)"
+
+/-- Theorems of the chapter's examples and demos that prove a locked statement of its gate or
+twin, up to renaming and the order of hypotheses (a gate law printed in full in a lesson, chapter
+05 round 1). A theorem with `sorry` proves nothing; `-- @gate-leak-ok reason=…` on its line or the
+line above allows a deliberate exception. -/
+def gateLeaks (c : Ctx) (dir : FilePath) (plain : Array (FilePath × WorkerOutput)) : IO (Array String) := do
+  let mut gates : Array (String × String × String) := #[]   -- (key, gate decl, gate file)
+  for sub in ["gate", "gate/twin"] do
+    let d := dir / sub
+    unless ← (d / "check.toml").pathExists do continue
+    let .ok cfg ← CheckConfig.load (d / "check.toml") | continue
+    for n in (← listDir d).filter (·.endsWith ".lean") do
+      let (_, w) ← checkPlainFile c (d / n)
+      for dcl in w.learnerDecls do
+        if dcl.kind == "theorem" && cfg.locked.any (nameMatches · dcl.name) then
+          gates := gates.push (statementKey dcl.type, dcl.name, relOf c (d / n))
+  let mut out := #[]
+  for (p, w) in plain do
+    let lines := Text.splitLines (← IO.FS.readFile p)
+    for dcl in w.learnerDecls do
+      unless dcl.kind == "theorem" && !dcl.usesSorry do continue
+      let ln := (dcl.range.map (·.line)).getD 0
+      let allowed := [ln, ln - 1].any fun l => ((lines[l - 1]?.getD "").splitOn "@gate-leak-ok").length > 1
+      if allowed then continue
+      if let some (_, g, gf) := gates.find? (·.1 == statementKey dcl.type) then
+        out := out.push s!"{relOf c p}:{ln}: `{dcl.name}` proves the statement of gate theorem `{g}` ({gf}), up to names and the order of hypotheses; a lesson must not give a gate law away. Change the example, or mark a deliberate exception `-- @gate-leak-ok reason=…`"
+  return out
+
+/-- The facts of one chapter folder of the course `c`; with `writeAux`, also its
+`generated/out/` and `generated/states/` files. Also returns the gate-leak problems. -/
+def chapterFacts (c : Ctx) (dir : FilePath) (writeAux : Bool) : IO (Array (String × Json) × Array String) := do
+  let mut out := #[]
+  let mut plain := #[]
   for j in ← jobsUnder c dir do
     match j with
     | .item f =>
@@ -120,12 +233,13 @@ def chapterFacts (c : Ctx) (dir : FilePath) (writeAux : Bool) : IO (Array (Strin
     | .file p =>
       let text ← IO.FS.readFile p
       let (r, w) ← checkPlainFile c p (states := true)
+      plain := plain.push (p, w)
       out := out ++ factsOf r.id r (some w) ((text.splitOn "-- @version-scoped").length > 1)
       if writeAux then
         writeFileIn (c.layout.outFile r.id) (outText c r)
         unless w.steps.isEmpty do writeJson (c.layout.statesFile r.id) (statesDoc r.id w)
     | .skipped _ => pure ()
-  return out
+  return (out, ← gateLeaks c dir plain)
 where
   writeFileIn (p : FilePath) (t : String) : IO Unit := do
     if let some d := p.parent then IO.FS.createDirAll d
@@ -156,7 +270,12 @@ def cmdDevFacts (c : Ctx) (args : List String) : IO UInt32 := do
         if only.all (n.startsWith ·) then shards := shards.push (String.ofList (n.toList.take 2), c, #[c.layout.chaptersDir p / n], true)
   let mut ok := true
   for (name, cc, dirs, aux) in shards do
-    let facts ← dirs.foldlM (fun acc d => return acc ++ (← chapterFacts cc d (aux && !check))) #[]
+    let mut facts := #[]
+    for d in dirs do
+      let (fs, leaks) ← chapterFacts cc d (aux && !check)
+      facts := facts ++ fs
+      for l in leaks do IO.eprintln s!"problem: {l}"
+      unless leaks.isEmpty do ok := false
     let body := Json.mkObj (facts.toList.map fun (k, v) => (k, v))
     let file := c.layout.factsFile name
     if facts.isEmpty && !(← file.pathExists) then continue

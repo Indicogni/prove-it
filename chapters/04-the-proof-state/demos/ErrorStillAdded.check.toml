@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-06: the error is pinned by #guard_msgs. Lean still adds `verified_user`, filled with `sorry`
+# (error recovery), so `#check` finds it and `#print axioms` lists `sorryAx`.
+expect = "sorry verified_user"

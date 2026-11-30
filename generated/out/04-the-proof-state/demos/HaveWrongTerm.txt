@@ -1,0 +1,9 @@
+04-the-proof-state/demos/HaveWrongTerm  HaveWrongTerm.lean
+elaborated: 1 error (line 11: Type mismatch)
+chapters/04-the-proof-state/demos/HaveWrongTerm.lean:11:22: error: Type mismatch
+  hbc
+has type
+  b ∣ c
+but is expected to have type
+  a ∣ c
+as expected: error type-mismatch

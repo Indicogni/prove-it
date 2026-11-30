@@ -7,4 +7,4 @@ hSuspended : suspended
 suspendRule : suspended → ¬canEdit
 hEdit : canEdit
 ⊢ False
-goal met: error contradiction-failed  (got an error in your file (contradiction failed, see above))
+as expected: error contradiction-failed

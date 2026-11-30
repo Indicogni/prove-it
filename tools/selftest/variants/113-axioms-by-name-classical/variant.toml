@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`axioms_by_name`: the law held to `constructive` is proved classically while the item allows `standard`"
+item    = "05-06-ex1"
+file    = "PerTheorem.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'allowed: propext, Quot.sound\): `by_cases` on a proposition with no decision procedure.*not_or_split'
+owner   = "GRADE"

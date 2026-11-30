@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-05 (M13 preview): Lean 4 reads this Lean 3 text as Lean 4 and reports three errors.
+# The first is an elaboration error, "Unknown identifier `begin`": Lean 4 takes the Lean 3 keyword
+# for a name it does not know. A parse error at the first comma follows, then a refusal of the
+# bare `end`, because this file opens `namespace Lean3Snippet` and Lean 4 wants that name after
+# `end`. No message says "this is Lean 3". The engine classifies a file with any parse error as
+# `parse-error`. Keep the docstring free of this: 00-05 commit a asks it.
+expect = "parse-error"

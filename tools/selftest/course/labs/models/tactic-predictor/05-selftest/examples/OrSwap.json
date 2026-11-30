@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "_comment": "Selftest Tactic Predictor model: the first move after intro h.",
+  "anchors": [
+    { "anchor": "s2", "prompt": "Which move takes the hypothesis apart?", "candidates": ["rcases h with hp | hq", "left", "exact h", "assumption", "skip"] }
+  ]
+}

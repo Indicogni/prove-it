@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry dvd_chain dvd_chain_witness"
+goal       = "pass"
+locked     = ["dvd_chain"]
+witness    = ["dvd_chain_witness"]
+witness_applies = { dvd_chain_witness = "dvd_chain" }
+hypotheses = { off = ["dvd_chain"], reason = "hae is the tempting wrong first link this item is about; a correct proof leaves it unused" }
+tactics_deny = ["trivial"]

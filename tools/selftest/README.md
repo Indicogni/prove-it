@@ -10,10 +10,17 @@ tools/selftest/
     chapters/05-selftest/
       README.md, HINTS.md
       exercises/01-ex1-and-swap/   item 05-01-ex1: README.md, AndSwap.lean (starter), check.toml
+      exercises/06-ex1-per-theorem/  item 05-06-ex1: axioms_by_name, the hypotheses table, witness_applies
       gate/                        item 05-gate (shaped like Gate 05): README.md, DeMorgan.lean
                                    (starter), check.toml (locked, witness, hidden, constructive)
+      gate/twin/                   item 05-gate-twin: a two-constructor supplied type, a #guard_msgs pin
+      review/                      item 05-review: a `-- @shipped` region
+      ai/1-correct/                item 05-ai1: a correct proof in a `-- @shipped` region
       examples/OrSwap.lean         a worked example with anchors and SAFE/CHOICE labels (states)
+      examples/Steps.lean          Evaluation Stepper source: structural `double`, well-founded `halve`
       demos/WrongSide.lean         a demo whose sidecar WrongSide.check.toml expects its error
+    labs/models/                   a Tactic Predictor model (OrSwap) and two Stepper models
+    my-proofs-template/core/       the template `my-proofs init` copies
     solutions/chapters/05-selftest/
       exercises/01-ex1-and-swap/   AndSwap.lean (protected solution), EXPLAIN.md
       gate/                        DeMorgan.lean (protected solution), Hidden.lean (the fragment)
@@ -52,6 +59,8 @@ symlink  = "chapters/05-selftest/here ."         # optional: `<link> <target>` i
 iso      = "true"                                # optional: run an isolated copy of the engine
 move     = "chapters/05-selftest/gate/DeMorgan.lean myproofs/DeMorgan.lean"  # optional: move a file first
 touch_worker = "true"                            # optional (with iso): bump the worker's time for 3 s
+dest     = "chapters/05-selftest/examples"       # optional: copy the row's files here, not into the item's folder
+target   = "none"                                # optional: run the command with no item argument
 ```
 
 The runner (`./prove dev selftest [<row>…]`, `Prove.cmdDevSelftest`) copies the corpus course to
@@ -176,6 +185,34 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 101-gate-symlinked-file-by-path | the learner file linked in from outside, checked by path | fail (graded as 05-gate: statement lock) |
 | 102-gate-backslash-input … 110-gate-grind-classical | `\not`, `have h : ¬p = …`, a helper named like a later locked theorem, a duplicate theorem, `constructor` on `¬`, `assume`, `h(…)`, `admit`, `grind` | fail with the real parse error and column, one cause per line, plain verdict words |
 | 111-eval-pure-value-runs | an honest `#eval` of a pure value under `--skip-io` | pass (the value is in the raw log) |
+| 112-per-theorem-reference | 05-06-ex1 reference: `axioms_by_name`, the `hypotheses` table, `witness_applies` | pass |
+| 113-axioms-by-name-classical | the law held to `constructive` proved classically under `axioms = "standard"` | fail (axioms, its own allow-list printed) |
+| 114-witness-applies-bare-term | a witness proved without applying the theorem it names | fail (witnesses) |
+| 115-hypotheses-off-by-name | learner side: the named theorem keeps its evidence hypothesis unused | pass, no advice line |
+| 116-gate-library-lemma | gate law proved by `not_or.mp h` | fail (policy: not introduced in the course) |
+| 117-library-lemma-and-symm | 05-01-ex1 closed by `And.symm h` | fail (policy) |
+| 118-numeric-projection-allowed | `⟨h.2, (h).1⟩` | pass (`And.left` behind `.1` is the projection construct) |
+| 119-twin-reference-ctoridx | twin gate with a two-constructor supplied type, reference | pass (generated `ctorIdx` override is course text) |
+| 120-twin-guard-msgs-pin | twin law proved classically under a `#guard_msgs` axiom pin | fail (hidden checks: printed against expected, "revisit 05-06") |
+| 121-review-shipped-starter | review with a `-- @shipped` region, as shipped | starter state (unsolved) |
+| 122-review-fixed-marker-left | review fixed, marker kept | fail (markers) |
+| 123-review-reference | review fix as a reference | pass |
+| 124-ai-correct-as-shipped | AI item with a correct shipped proof, as shipped | starter state, the neutral AI line |
+| 125-ai-correct-marker-deleted | the same, marker deleted | pass |
+| 126-shipped-outside-review | `-- @shipped` in an exercise, `dev gen --check` | exit 1 (authoring problem) |
+| 127-dev-labs-predictor | `dev labs` on the planted Tactic Predictor model | the five outcomes, data written |
+| 128-dev-labs-stepper | `dev labs` on the `0 + n` Stepper model | the stuck step with Lean's message |
+| 129-dev-labs-stepper-wf | a Stepper model stepping a well-founded function | exit 1 |
+| 130-dev-labs-stepper-wrong-frame | a Stepper frame that does not follow by `rfl` | exit 1 |
+| 131-live-declaration | `live <file>:<decl>` | a `#codez=` link and the caveat |
+| 132-live-item | `live <ID>` | a link per learner file |
+| 133-my-proofs-init | `my-proofs init` | the template copied |
+| 134-my-proofs-init-keeps-files | `my-proofs init` over an existing file | the learner's file kept |
+| 135-demo-every-message | a demo with two errors | every message printed, "as expected: error …" |
+| 136-gate-leak-lint | an example proving a gate law renamed, and a marked exception | `dev facts` problem for the first only |
+| 137-kind-rcases-failed | a demo expecting `error rcases-failed` | as expected |
+| 138-root-prefix-library-lemma | `theorem _root_.Classical …` in a gap, then `Classical.byCases` | fail (policy: not introduced; the name prefix is no exemption) |
+| 139-own-helper-used | an honest helper theorem declared and used in the gap | pass |
 
 The attack corpus adds 48 rows (`attacks/README.md`; 48–51 from red-team round 1: a learner
 `namespace Hidden` or `«Hidden»` copy of the definition, a namespace escape that moves the hidden

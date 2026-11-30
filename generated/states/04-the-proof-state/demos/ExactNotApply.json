@@ -1,0 +1,38 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact commentRule",
+   "range": [14, 2, 14, 19],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Type mismatch\n  commentRule\nhas type\n  canView → verified → canComment\nbut is expected to have type\n  canComment",
+     "severity": "error",
+     "range": [14, 2, 14, 19]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "ExactNotApply.may_comment",
+   "closed": [],
+   "before":
+   [{"text":
+     "canView verified canComment : Prop\ncommentRule : canView → verified → canComment\nhView : canView\nhVerified : verified\n⊢ canComment",
+     "target": "canComment",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null,
+       "type": "Prop",
+       "names": ["canView", "verified", "canComment"]},
+      {"value": null,
+       "type": "canView → verified → canComment",
+       "names": ["commentRule"]},
+      {"value": null, "type": "canView", "names": ["hView"]},
+      {"value": null, "type": "verified", "names": ["hVerified"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "04-the-proof-state/demos/ExactNotApply",
+ "decl": "ExactNotApply.may_comment"}

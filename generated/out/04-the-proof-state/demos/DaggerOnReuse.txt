@@ -1,0 +1,3 @@
+04-the-proof-state/demos/DaggerOnReuse  DaggerOnReuse.lean
+elaborated: no errors
+as expected: sorry release_reused_name

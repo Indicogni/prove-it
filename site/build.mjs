@@ -9,6 +9,7 @@
 //   node site/build.mjs --root <dir>       build another repo-shaped tree (test fixtures)
 //   node site/build.mjs --out <dir>        write somewhere other than <repo>/dist
 //   node site/build.mjs --quiet            no report (exit code only)
+//   node site/build.mjs --times <file>     also write the per-lens minutes of every built lesson
 //
 // Output: <out>/learn/prove-it/** (asset paths equal request paths), plus <out>/404.html,
 // <out>/_headers and <out>/_redirects. Exit code 1 on any lint error.
@@ -21,15 +22,17 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSy
 import { join, dirname, relative, resolve, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { parseFrontMatter, render, splitBeats, escapeHtml, slugify, renderInline, BEATS } from './lib/md.mjs';
-import { highlightLean, UNICODE, glyphs } from './lib/lean-highlight.mjs';
+import { parseFrontMatter, render, splitBeats, escapeHtml, slugify, stripInline, renderInline, BEATS } from './lib/md.mjs';
+import { highlightLean, highlightLabelled, splitHtmlLines, UNICODE, glyphs, stripLabels } from './lib/lean-highlight.mjs';
 import { parseStates, stepAt } from './lib/state-parse.mjs';
 import { goalsHtml, goalHtml, stateHtml, stepsHtml, inlineGoalsHtml, sourceHtml, messagesHtml } from './lib/goal.mjs';
-import { validateFigure, inlineFigure, goalTreeSvg } from './lib/figgen.mjs';
-import { liveLink, liveSource, MAX_CODE, CAVEAT } from './lib/livelink.mjs';
+import { validateFigure, figureWarnings, inlineFigure, goalTreeSvg, deltaText } from './lib/figgen.mjs';
+import { liveLink, liveUrlLink, decodeLiveLink, liveSource, MAX_CODE, CAVEAT, PRACTICE_CAVEAT } from './lib/livelink.mjs';
 import { toLean, show as showProp } from './lib/prop.mjs';
 import * as lint from './lib/lint.mjs';
-import { checkPredictor, checkTruthModel } from './lib/labdata.mjs';
+import { checkPredictor, checkTruthModel, checkStepperModel, checkPlausible, defBlock } from './lib/labdata.mjs';
+import { tacticIndex, constructIndex, introducedBy } from './lib/registry.mjs';
+import { expandPath, onLens, lensRoute } from './lib/paths.mjs';
 
 const SITE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(SITE, '..');
@@ -43,6 +46,9 @@ const arg = (name, dflt) => { const k = args.indexOf(`--${name}`); return k >= 0
 const ROOT = resolve(arg('root', REPO));
 const OUT = resolve(arg('out', join(REPO, 'dist')));
 const QUIET = args.includes('--quiet');
+// --times <file>: also write every built lesson's generated minutes per lens, for the engine's
+// TIMES.md (DECISIONS/open-05-readme-times.md). The build never writes outside <out> unless asked.
+const TIMES_OUT = arg('times', null);
 
 const report = new lint.Report();
 const rel = (p) => relative(ROOT, p).split('\\').join('/');
@@ -69,7 +75,7 @@ for (const f of ls(join(ROOT, 'site', 'misconceptions')).filter((x) => /^M\d+\.j
 /* Generated data: facts, outputs, states, versions                    */
 /* ------------------------------------------------------------------ */
 
-const FACT_FIELDS = ['verdict', 'first_error_kind', 'first_error_line', 'errors', 'warnings', 'sorries', 'axioms', 'goals_after', 'cases', 'eval', 'version_scoped'];
+const FACT_FIELDS = ['verdict', 'first_error_kind', 'first_error_line', 'errors', 'warnings', 'sorries', 'axioms', 'goals_after', 'cases', 'eval', 'version_scoped', 'line'];
 const FACTS = {};
 const FACT_HEADER = {};
 for (const f of ls(join(ROOT, 'generated', 'facts')).filter((x) => x.endsWith('.json'))) {
@@ -193,18 +199,19 @@ const versionOf = (what) => (what === 'lean' ? leanVersion() : what === 'mathlib
 /* Registries: tactics, constructs, figures                            */
 /* ------------------------------------------------------------------ */
 
-function loadRegistry(kind) {
-  for (const f of [`${kind}.core.json`, `schedule.${kind}.json`]) {
-    const p = join(ROOT, 'generated', f);
-    if (existsSync(p)) return { file: `generated/${f}`, data: readJson(p) };
-  }
-  return null;
-}
-const TACTIC_REG = loadRegistry('tactics');
-const CONSTRUCT_REG = loadRegistry('constructs');
-const TACTIC_NAMES = new Set((TACTIC_REG?.data.entries || []).map((e) => e.name));
-const CONSTRUCT_NAMES = new Set((CONSTRUCT_REG?.data.rows || CONSTRUCT_REG?.data.entries || []).flatMap((r) => r.items || [r.name]).filter(Boolean));
+// The engine registries (keyed by `id`, constants by `constant`) win; the schedule seeds supply
+// display names (`<;>`, `·`) and stand in where no registry has been generated (site/lib/registry.mjs).
+const genJson = (f) => { const p = join(ROOT, 'generated', f); return existsSync(p) ? { file: `generated/${f}`, data: readJson(p) } : null; };
+const TACTICS = tacticIndex({ regs: ['tactics.core.json', 'tactics.math.json'].map(genJson).filter(Boolean), schedule: genJson('schedule.tactics.json') });
+const CONSTRUCTS = constructIndex({ regs: ['constructs.core.json', 'constructs.math.json'].map(genJson).filter(Boolean), schedule: genJson('schedule.constructs.json') });
 const anchorOf = (prefix, s) => `${prefix}-${String(s).replace(/[^\p{L}\p{N}_.-]+/gu, '-').replace(/^-|-$/g, '')}`;
+/** {{tactic …}} and {{name …}}: the link, plus a warning when the lesson comes before every introducing lesson. */
+function registryLink(kind, name, where, lessonId) {
+  const e = kind === 'tactic' ? TACTICS.resolve(name) : CONSTRUCTS.resolve(name);
+  if (!e) return null;
+  if (lessonId && !introducedBy(e, lessonId)) report.warn(where.file, where.line, `{{${kind} ${name}}} is first introduced in ${e.firsts.map((f) => f.lesson).join(', ')}, after ${lessonId} (§3.7)`);
+  return { href: `${url('reference')}#${anchorOf(kind === 'tactic' ? 'tactic' : 'name', kind === 'tactic' ? e.id : name)}`, title: e.meaning || '' };
+}
 
 const FIGURES = new Map(); // id -> { row, chapter }
 const chapterJsonFiles = [
@@ -294,6 +301,12 @@ for (const ch of chapters.filter((c) => c.built)) {
   }
 }
 const lessonById = new Map(lessons.map((l) => [l.id, l]));
+const LENSES = ['code', 'math', 'both'];
+const LENS_NAME = { code: 'Code', math: 'Math', both: 'Both' };
+const PATH_CHAPTERS = chapters.map((c) => ({ n: c.n, lessons: [...c.entries.values()] }));
+const ENTRY = new Map(PATH_CHAPTERS.flatMap((c) => c.lessons.map((l) => [l.id, { ...l, ch: c.n }])));
+const LESSON_CAP = 45; // §3.1: the core of a lesson is at most 45 minutes
+
 const cardById = new Map(lessons.flatMap((l) => l.cards.map((c) => [c.id, { ...c, lesson: l }])));
 
 /* ------------------------------------------------------------------ */
@@ -343,6 +356,8 @@ function resolveLink(href, fromFile, opts = {}) {
 /* ------------------------------------------------------------------ */
 
 const LAYOUT = readFileSync(join(SITE, 'templates', 'layout.html'), 'utf8');
+/** Course-level pages (map, paths, start, reference, labs, progress) share one stylesheet; lessons never load it. */
+const pageCss = `<link rel="stylesheet" href="${BASE}assets/pages.css">\n`;
 const pages = []; // { path, html }
 
 function page({ path, title, description, main, bodyClass = '', strip = '', head = '' }) {
@@ -399,7 +414,48 @@ function theaterData(key, where) {
   const srcPath = leanSourcePath(key);
   if (!srcPath) report.error(where.file, where.line, `no Lean source for states key ${key} (chapters/${key}.lean)`);
   const source = srcPath ? readRepo(srcPath).replace(/\r\n?/g, '\n') : '';
-  return { st, d, srcPath, source };
+  return { st, d, srcPath, source, hide: guardedLines(source) };
+}
+
+/**
+ * Lines of `#guard_msgs` pins (the expected-message doc comment, the `#guard_msgs in` line and the
+ * command it guards), which Proof Theater's source pane leaves out: a pinned axiom list or
+ * message would answer the prediction the lab asks for (DECISIONS/open-05-lab-source-docstrings).
+ */
+function guardedLines(src) {
+  const lines = src.split('\n');
+  const hide = new Set();
+  lines.forEach((l, k) => {
+    if (!/^\s*#guard_msgs\b/.test(l)) return;
+    let a = k;
+    // The expected messages sit in the doc comment directly above.
+    if (k > 0 && /-\/\s*$/.test(lines[k - 1])) { a = k - 1; while (a > 0 && !/^\s*\/--/.test(lines[a])) a--; }
+    let b = k;
+    if (/\bin\s*$/.test(l)) { b = k + 1; while (b + 1 < lines.length && lines[b + 1].trim() && /^\s/.test(lines[b + 1])) b++; }
+    for (let n = a; n <= b; n++) hide.add(n + 1);
+  });
+  return hide;
+}
+
+/**
+ * A generated Goal Tree in both layouts: layered for wide screens, indented for phones (CSS picks
+ * one at 760 px). `dead` is "key@anchor[,key@anchor]": wrong choices grafted as dead ends.
+ */
+function treeFigure(key, deadSpec, where, id) {
+  const st = loadStates(key, where);
+  if (!st) return null;
+  const dead = [];
+  for (const d of String(deadSpec || '').split(/[\s,]+/).filter(Boolean)) {
+    const m = /^(.+)@([A-Za-z][\w-]*)$/.exec(d);
+    if (!m) { report.error(where.file, where.line, `:::tree dead=${d}: write dead=<key>@<anchor>`); continue; }
+    const ds = loadStates(m[1], where);
+    if (ds) dead.push({ decl: decl0(ds), anchor: m[2] });
+  }
+  const wide = goalTreeSvg(decl0(st), { id, dead });
+  const narrow = goalTreeSvg(decl0(st), { id: `${id}n`, dead, layout: 'indented' });
+  wide.problems.forEach((x) => report.error(where.file, where.line, `:::tree ${key}: ${x}`));
+  const hasDelta = /class="fig-delta"/.test(wide.svg);
+  return { art: `<div class="fig-art tree-art" tabindex="0" role="group" aria-label="Goal tree; scrolls sideways if it is wider than the screen"><div class="tree-wide">${wide.svg}</div><div class="tree-narrow">${narrow.svg}</div></div>`, text: wide.text, dead: dead.length > 0, hasDelta, model: wide };
 }
 
 function renderLab(L, id, kv, line, bodyHtml, labN) {
@@ -416,13 +472,14 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
   if (id === 'proof-theater') {
     const t = theaterData(model, where);
     if (!t) return '';
-    const data = { v: 1, key: model, file: t.st.raw.file || model, decl: t.d.decl, toolchain: t.st.raw.toolchain || null, source: t.source, steps: t.st.raw.steps };
+    const data = { v: 1, key: model, file: t.st.raw.file || model, decl: t.d.decl, toolchain: t.st.raw.toolchain || null, source: stripLabels(t.source).text, steps: t.st.raw.steps };
     const lines = t.st.decls[0].steps.map((s) => (s.range ? s.range[2] - s.range[0] + 1 : 1));
     for (const s of t.d.steps) for (const g of [...s.before, ...s.after]) if (g.text.split('\n').length > 12) report.warn(L.file, line, `step ${s.n} of ${model} shows a goal longer than 12 lines; choose a more readable anchor (§10.4)`);
     void lines;
     const target = `assets/data/proof-theater/${model}.json`;
     dataFiles.set(target, JSON.stringify(data));
-    const stat = `<div class="pt-static"><div class="pt-srcwrap"><p class="lbl">Source <code class="path">${escapeHtml(t.srcPath || model)}</code></p>${sourceHtml(t.source)}</div>${stepsHtml(t.d)}</div>`;
+    const note = t.hide.size ? '<p class="muted small">Lines that pin Lean’s messages with <code>#guard_msgs</code> are left out here; they are in the file.</p>' : '';
+    const stat = `<div class="pt-static"><div class="pt-srcwrap"><p class="lbl">Source <code class="path">${escapeHtml(t.srcPath || model)}</code></p>${sourceHtml(t.source, 1, { hide: t.hide, hideNote: '-- a #guard_msgs check, left out here' })}${note}</div>${stepsHtml(t.d)}</div>`;
     const text = '<details class="lab-text pt-open"><summary>Open your own proof</summary><p>Run <code>./prove goals &lt;file&gt; --json</code>, then choose <code>.prove-out/proof-states.json</code> here. The file is read in your browser and never uploaded. This needs JavaScript.</p></details>';
     return labFrame(id, n, target, cap, capHtml, stat, text, { intro });
   }
@@ -453,8 +510,79 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
       `<details class="lab-text"><summary>The truth table (open after you predict)</summary>${truthTableHtml(t, parsed, data.skin)}<p class="muted small">Lean checks the verdict with <code>${glyphs(toLean(parsed, t.verdict))}</code>.</p></details></div>`).join('');
     return labFrame(id, n, target, cap, capHtml, stat, '', { intro });
   }
+  if (id === 'goal-tree') {
+    // Tier A: the same generated states as Proof Theater, drawn as a tree that grows step by step.
+    const t = treeFigure(model, kv.dead, where, `${n}-t`);
+    if (!t) return '';
+    const d = decl0(loadStates(model, where));
+    const first = (x) => String(x || '').split('\n')[0];
+    const data = {
+      v: 1, key: model, decl: d.decl, dead: kv.dead || null,
+      steps: d.steps.map((s, k) => ({ n: k + 1, tactic: s.tactic, label: s.label, line: s.range ? s.range[0] : null, on: s.before[0]?.mvar || null, failed: s.failed, messages: s.messages })),
+      nodes: t.model.nodes.map((x) => ({
+        id: x.id, text: x.goal.text, born: x.born, closedAt: x.closedAt, closedBy: x.closedBy ? first(x.closedBy.tactic) : null, failedBy: x.failedBy ? first(x.failedBy) : null,
+        sorry: x.sorry, dead: x.dead, delta: deltaText(x.delta), via: x.via ? { tactic: first(x.via.tactic), label: x.via.label } : null,
+      })),
+    };
+    const target = `assets/data/goal-tree/${model}${kv.dead ? `.${kv.dead.replace(/[^\w.-]+/g, '_')}` : ''}.json`;
+    dataFiles.set(target, JSON.stringify(data));
+    const stat = `<div class="gt-static">${t.art}<details class="lab-text"><summary>Text view of the tree</summary>${t.text}</details></div>`;
+    return labFrame(id, n, target, cap, capHtml, stat, '', { intro });
+  }
+  if (id === 'evaluation-stepper') {
+    // Tier B: author-written frames; CI proves each consecutive pair equal by rfl (site/tools/evaluation-stepper-lean.mjs).
+    const p = join(ROOT, 'labs', 'models', 'evaluation-stepper', `${model}.json`);
+    if (!existsSync(p)) { report.error(L.file, line, `no lab model labs/models/evaluation-stepper/${model}.json`); return ''; }
+    const data = readJson(p);
+    const srcOk = typeof data.source === 'string' && exists(data.source);
+    const probs = checkStepperModel(data, srcOk ? { source: readRepo(data.source) } : {});
+    if (!srcOk) probs.push(`source ${data.source} is not a file in the repository`);
+    probs.forEach((x) => report.error(rel(p), 0, x));
+    if (probs.length) return '';
+    const src = stripLabels(readRepo(data.source)).text;
+    const defs = data.defs.map((d2) => defBlock(src, d2).replace(/\s+$/, '')).join('\n\n');
+    const traces = data.traces.map((t) => {
+      const stuck = t.stuck ? { ...t.stuck, text: readOutput(t.stuck.out, where) } : null;
+      if (stuck && stuck.text !== null && !/\berror\b/.test(stuck.text)) report.error(rel(p), 0, `trace ${t.id}: generated/out/${t.stuck.out}.txt has no error; a stuck trace shows Lean's real failure`);
+      return { ...t, stuck };
+    });
+    const out = { v: 1, key: model, source: data.source, defs, traces };
+    const target = `assets/data/evaluation-stepper/${model}.json`;
+    dataFiles.set(target, JSON.stringify(out));
+    const defsHtml = `<div class="es-defs"><p class="lbl">The definitions <code class="path">${escapeHtml(data.source)}</code></p><pre tabindex="0"><code>${highlightLabelled(defs).html}</code></pre></div>`;
+    const stat = defsHtml + traces.map((t) => `<div class="es-static"><p class="es-title"><span class="lbl">Trace</span> ${glyphs(t.title)}${t.binders ? ` <code>${glyphs(t.binders)}</code>` : ''}</p>` +
+      `<ol class="es-frames">${t.frames.map((f, k) => `<li class="es-frame">${k && f.why ? `<p class="es-why"><span class="g" aria-hidden="true">↓</span> ${glyphs(f.why)}</p>` : ''}<code class="es-expr">${highlightLean(f.expr)}</code></li>`).join('')}</ol>` +
+      `${t.stuck ? `<div class="es-stuck"><p class="es-why"><span class="g" aria-hidden="true">✗</span> Stuck: ${glyphs(t.stuck.why)}</p>${t.stuck.text !== null ? outBlock(t.stuck.text, t.stuck.out, `Lean on ${t.stuck.claim}`) : ''}</div>` : ''}</div>`).join('');
+    const text = '<p class="muted small">Each step is one unfolding or one computation. CI checks every pair of neighbouring frames with <code>rfl</code>, so no frame here is a guess.</p>';
+    return labFrame(id, n, target, cap, capHtml, stat, text, { intro });
+  }
+  if (id === 'plausible-proof') {
+    // Tier A: the fixture's lines, the tool verdicts and the tag, written by the engine.
+    const p = join(ROOT, 'generated', 'labs', 'plausible-proof', `${model}.json`);
+    if (!existsSync(p)) { report.error(L.file, line, `no lab data generated/labs/plausible-proof/${model}.json`); return ''; }
+    const data = readJson(p);
+    const probs = checkPlausible(data, cfg.ai_tags);
+    probs.forEach((x) => report.error(rel(p), 0, x));
+    if (probs.length) return '';
+    const target = `assets/data/plausible-proof/${model}.json`;
+    dataFiles.set(target, JSON.stringify(data));
+    const suspect = new Set(data.suspect.flatMap((x) => x.lines));
+    const code = data.lines.map((l) => `<span class="ln" data-line="${l.n}">${highlightLean(l.text) || ' '}</span>`).join('\n');
+    const stat = `<div class="pp-static"><p class="pp-claim"><span class="lbl">The claim</span> ${renderInline(data.claim, { file: rel(p) })}</p>` +
+      `<p class="muted small"><code class="path">${escapeHtml(data.file || '')}</code></p><pre class="pt-src pp-src" tabindex="0"><code>${code}</code></pre>` +
+      `<details class="lab-text"><summary>The tool verdicts and the tag (open after you judge)</summary>${verdictsHtml(data, suspect)}</details></div>`;
+    return labFrame(id, n, target, cap, capHtml, stat, '', { intro });
+  }
   report.error(L.file, line, `lab "${id}" has no renderer yet`);
   return '';
+}
+
+/** Spot the Plausible Proof: what the tools said, the flagged lines and the tag (static view and reveal). */
+function verdictsHtml(data, suspect) {
+  const v = `<ul class="plain pp-verdicts">${data.verdicts.map((x) => `<li class="${x.flag ? 'flag' : 'clear'}"><p class="lbl"><span class="g" aria-hidden="true">${x.flag ? '✗' : '✓'}</span> ${escapeHtml(x.tool)} <span class="vh">${x.flag ? '(flags a problem)' : '(no problem found)'}</span></p><pre tabindex="0">${glyphs(x.says)}</pre></li>`).join('')}</ul>`;
+  const lines = data.suspect.length ? `<p class="lbl">Lines that carry the flaw</p><ul class="plain">${data.suspect.map((x) => `<li><span class="lid">line ${x.lines.join(', ')}</span> ${renderInline(x.why, {})}</li>`).join('')}</ul>` : '<p>No line carries a flaw: the proof is correct as stated.</p>';
+  return `${v}${lines}<p class="pp-tag"><span class="lbl">Tag</span> <code>${escapeHtml(data.tag)}</code></p>`;
+  void suspect;
 }
 
 const RESULT_WORD = { progress: ['→', 'progress'], closed: ['✓', 'closes the goal'], error: ['✗', 'error'], 'no-change': ['=', 'no change'] };
@@ -486,6 +614,7 @@ function renderFigure(L, fid, kv, where, figUses) {
     const svg = readFileSync(join(dir, f), 'utf8');
     const probs = validateFigure(svg);
     probs.forEach((x) => report.error(`${reg.folder}/figures/${f}`, 0, x));
+    figureWarnings(svg).forEach((x) => report.warn(`${reg.folder}/figures/${f}`, 0, x));
     if (probs.length) return '';
     figUses.count++;
     frames.push(inlineFigure(svg, `${fid}-${figUses.count}`).svg);
@@ -508,6 +637,9 @@ function renderDoc(md, file, line0, opts = {}) {
     file, line0, link: resolveLink, highlight: highlightLean, base: BASE,
     error: (m, l) => report.warn(file, l, m), warn: (m, l) => report.warn(file, l, m),
     lesson: (id) => lessonById.get(id) ? { href: lessonById.get(id).href, title: lessonById.get(id).title } : null,
+    tactic: (name, o) => registryLink('tactic', name, { file, line: o?.line }, opts.lessonId),
+    name: (c, o) => registryLink('name', c, { file, line: o?.line }, opts.lessonId),
+    time: (n, lens, o) => chapterTime(n, lens, { file, line: o?.line }),
     fact: (k, f, o) => factValue(k, f, { file, line: o?.line }, o),
     output: (k, o) => renderOutput(k, { file, line: o?.line }, o?.expected),
     version: (w) => versionOf(w),
@@ -547,7 +679,7 @@ function renderExercises(L, line) {
     return `<article class="ex" id="${e.id}" data-ex="${e.id}"${lens ? ` data-lens="${lens}"` : ''}>` +
       `<p class="ex-k"><span class="lid">${e.id}</span><span class="tier t-${escapeHtml(e.fm.tier)}">${escapeHtml(TIER_NAME[e.fm.tier] || e.fm.tier)}</span>${lens ? `<span class="tier">${lens === 'math' ? 'Math variant' : 'Code variant'}</span>` : ''}<span>${e.fm.minutes} min${OFF_CLOCK.includes(e.fm.tier) ? ' · mastery path' : ''}</span></p>` +
       `<h3 class="ex-h">${renderInline(title, { file: e.file })}</h3><div class="ex-body">${html}</div>` +
-      `<p class="ex-run"><code>./prove check ${e.id}</code><button type="button" class="copy" data-copy="./prove check ${e.id}" hidden>Copy</button></p>` +
+      `<p class="ex-run"><code>./prove check ${e.id}</code><button type="button" class="copy" data-copy="./prove check ${e.id}" hidden>Copy</button></p>` + browserVersion(L, e) +
       `<p class="ex-path"><span class="lbl">Repo</span> <code class="path">${escapeHtml(e.path)}/</code></p>` +
       `<div class="hints"><p class="lbl">Hints</p>${hintLadder(L.ch, e.id)}</div>` +
       `<p class="ex-status" data-status-for="${e.id}"></p></article>`;
@@ -561,6 +693,26 @@ function renderExercises(L, line) {
     out.push(twin ? `<div class="lens-pair">${card(e)}${card(twin)}</div>` : card(e));
   }
   return `<div class="exercises">${out.join('')}</div>`;
+}
+
+/**
+ * §10.6: every Essentials Warm-up and Core item (both lens variants) gets a live link to an
+ * ungraded browser version of its starter, so Essentials can be worked in the browser. The
+ * starter is the item's .lean file as shipped (course labels removed); a long one is fetched by URL.
+ */
+function browserVersion(L, e) {
+  if (!ESSENTIALS.has(L.id) || !['warm-up', 'core'].includes(e.fm.tier)) return '';
+  const files = ls(join(ROOT, e.path)).filter((f) => f.endsWith('.lean'));
+  if (!files.length) { report.warn(e.file, 0, `${e.id} is an Essentials ${e.fm.tier} item but has no .lean starter for its browser version (§10.6)`); return ''; }
+  const links = files.map((f) => {
+    const src = stripLabels(readRepo(`${e.path}/${f}`)).text;
+    const href = src.length <= MAX_CODE ? liveLink(src) : cfg.repo_raw ? liveUrlLink(`${cfg.repo_raw}${e.path}/${f}`) : null;
+    if (!href) { report.error(e.file, 0, `${f} is over ${MAX_CODE} characters and site.json has no repo_raw for a #url= link (§10.6)`); return ''; }
+    if (src.length <= MAX_CODE && decodeLiveLink(href).source !== src) report.error(e.file, 0, `the live link for ${f} does not decode to its source (§10.6)`);
+    return `<a class="ext live-a" href="${escapeHtml(href)}" rel="noopener noreferrer">Try ${files.length > 1 ? `<code>${escapeHtml(f)}</code>` : 'it'} in your browser</a>`;
+  }).join(' ');
+  return `<div class="ex-live"><p>${links} <span class="live-cap muted">${escapeHtml(PRACTICE_CAVEAT)}</span></p>` +
+    `<p class="ex-browser" data-browser-for="${e.id}" hidden></p></div>`;
 }
 
 function renderCard(c, cls = '') {
@@ -600,6 +752,20 @@ function tacticsSoFar(L) {
   return out;
 }
 
+/** Per path: the tactics introduced on that path up to this lesson (only for paths that include it). */
+function tacticsByPath(L) {
+  const out = {};
+  for (const [name, def] of Object.entries(PATHS.paths || {})) {
+    const ex = expandPath(PATHS, PATH_CHAPTERS, name);
+    const route = ex.lessons.includes(L.id) ? ex.lessons : ex.fast && ex.fast.includes(L.id) ? ex.fast : null;
+    if (!route) continue;
+    const tactics = [];
+    for (const id of route.slice(0, route.indexOf(L.id) + 1)) for (const t of ENTRY.get(id)?.introduces || []) if (!tactics.includes(t)) tactics.push(t);
+    out[name] = { title: def.title || name, tactics };
+  }
+  return out;
+}
+
 function buildLesson(L, k) {
   const perBeat = {};
   const used = new Set();
@@ -631,24 +797,22 @@ function buildLesson(L, k) {
       return stepsHtml(decl0(st), { theaterHref: t ? `#${t.n}` : null });
     },
     tree: (key, o) => {
-      const st = loadStates(key, where(o));
-      if (!st) return '';
-      const r = goalTreeSvg(decl0(st), { id: `tree-${++treeN}` });
-      r.problems.forEach((x) => report.error(L.file, o.line, `:::tree ${key}: ${x}`));
-      return `<figure class="figure tree"><div class="fig-art tree-art" tabindex="0">${r.svg}</div><figcaption><span class="lbl">Goal tree</span> <code class="path">${escapeHtml(key)}</code>, generated from Lean’s proof states.</figcaption>` +
-        `<details class="lab-text"><summary>Text view of the tree</summary>${r.text}</details></figure>`;
+      const t = treeFigure(key, o?.kv?.dead, where(o), `tree-${++treeN}`);
+      return t ? `<figure class="figure tree">${t.art}<figcaption><span class="lbl">Goal tree</span> <code class="path">${escapeHtml(key)}</code>, generated from Lean’s proof states.${t.dead ? ' The dashed branch is a wrong choice from another run of the same proof, drawn from its own generated states.' : ''}${t.hasDelta ? ' The small line on a card lists the hypotheses the step added (+) or removed (−).' : ''}</figcaption>` +
+        `<details class="lab-text"><summary>Text view of the tree</summary>${t.text}</details></figure>` : '';
     },
     goals: (key, anchor, o) => { const s = findStep(key, anchor, where(o)); return s ? inlineGoalsHtml(s) : ''; },
     figure: (fid, kv, o) => renderFigure(L, fid, kv, where(o), figUses),
     misconception: (id) => MISCONCEPTIONS.get(id) || null,
-    tactic: (name) => (TACTIC_NAMES.has(name) ? { href: `${url('reference')}#${anchorOf('tactic', name)}` } : null),
-    name: (c) => (CONSTRUCT_NAMES.has(c) ? { href: `${url('reference')}#${anchorOf('name', c)}` } : null),
+    tactic: (name, o) => registryLink('tactic', name, where(o), L.id),
+    name: (c, o) => registryLink('name', c, where(o), L.id),
     live: (key, decl, o) => {
       const p = leanSourcePath(key);
       if (!p) { report.error(L.file, o.line, `{{live ${key}}}: no file chapters/${key}.lean`); return ''; }
-      const src = liveSource(readRepo(p), decl);
+      const src = liveSource(stripLabels(readRepo(p)).text, decl);
       if (src === null) { report.error(L.file, o.line, `{{live ${key}#${decl}}}: no declaration ${decl} in ${p}`); return ''; }
       if (src.length > MAX_CODE) { report.error(L.file, o.line, `{{live ${key}}}: the source is over ${MAX_CODE} characters; link the raw file with #url= instead (§10.6)`); return ''; }
+      if (decodeLiveLink(liveLink(src)).source !== src) report.error(L.file, o.line, `{{live ${key}}}: the link does not decode to its source (§10.6)`);
       const a = `<a class="ext live-a" href="${escapeHtml(liveLink(src))}" rel="noopener noreferrer">Open <code>${escapeHtml(decl || p.split('/').pop())}</code> in the Lean playground</a> <span class="live-cap muted">${escapeHtml(CAVEAT)}</span>`;
       return o.block ? `<p class="live">${a}</p>` : `<span class="live">${a}</span>`;
     },
@@ -707,7 +871,7 @@ function buildLesson(L, k) {
     `<span class="cmd"><code>${cmd}</code><button type="button" class="copy" data-copy="${cmd}" hidden>Copy</button></span>` +
     `${sum ? `<span class="exp"><span class="lbl">Expect</span><code>${escapeHtml(sum)}</code></span>` : ''}` +
     `${pt ? `<a class="strip-pt" href="#${pt.n}">Open this state in Proof Theater</a>` : ''}` +
-    `${sofar.length ? `<details class="sofar"><summary>Tactics so far</summary><p>${sofar.map((t) => `<code>${glyphs(t)}</code>`).join(' ')}</p><p class="muted small">On the course order; your path may differ.</p></details>` : ''}` +
+    `${sofar.length ? `<details class="sofar" data-by-path="${escapeHtml(JSON.stringify(tacticsByPath(L)))}"><summary>Tactics so far</summary><p>${sofar.map((t) => `<code>${glyphs(t)}</code>`).join(' ')}</p><p class="muted small">In course order; choose a path and this card follows it.</p></details>` : ''}` +
     `</div><button type="button" class="strip-toggle" aria-expanded="true" hidden>Hide</button></div></aside>`;
 
   const prev = lessons[k - 1], next = lessons[k + 1];
@@ -746,6 +910,15 @@ function buildLesson(L, k) {
 /* ------------------------------------------------------------------ */
 
 const minutesOf = (ls2) => ls2.reduce((n, l) => n + (Number.isInteger(l.fm.minutes) ? l.fm.minutes : 0), 0);
+const lensOf = (l) => ({ lane: l.fm.lane, branch: l.fm.branch });
+/** Generated minutes of some built lessons for one lens (§2.7: minutes minus familiar passages). */
+const lensMinutesOf = (ls2, lens) => ls2.filter((l) => onLens(lensOf(l), lens)).reduce((n, l) => n + (l.lensMinutes ? l.lensMinutes[lens] : Number(l.fm.minutes) || 0), 0);
+/** {{time NN lens}} in a chapter README, exercise README or HINTS (DECISIONS/open-05-readme-times). */
+function chapterTime(n, lens, where) {
+  const c = chapters.find((x) => x.n === n);
+  if (!c || !c.built || !c.lessons.length) { report.warn(where.file, where.line, `{{time ${n} ${lens}}}: chapter ${n} has no built lessons`); return null; }
+  return fmtMinutes(lensMinutesOf(c.lessons, lens));
+}
 const sec = (label, html, id) => `<section class="sec"${id ? ` id="${id}"` : ''}><h2 class="label">${escapeHtml(label)}</h2><div class="body">${html}</div></section>`;
 
 function lessonRow(l) {
@@ -755,45 +928,31 @@ function lessonRow(l) {
     `<span class="ld" data-done-for="${l.id}"></span></a></li>`;
 }
 
-function buildIndex() {
-  const ess = lessons.filter((l) => ESSENTIALS.has(l.id));
-  const core = minutesOf(lessons);
-  const stats = `<dl class="stats"><div><dt>Chapters</dt><dd>${chapters.length}</dd></div><div><dt>Lessons built</dt><dd>${lessons.length}</dd></div>` +
-    `<div><dt>Essentials built</dt><dd>${ess.length ? about(minutesOf(ess)) : '—'}</dd></div><div><dt>All built lessons</dt><dd>${lessons.length ? about(core) : '—'}</dd></div></dl>`;
-  const first = lessons[0];
-  const resume = `<div class="resume" data-resume><p class="lbl">Where you are</p><p class="resume-line">${first ? `Start with <a href="${first.href}"><span class="lid">${first.id}</span> ${glyphs(first.title)}</a>.` : 'The first lessons are being written.'}</p>` +
-    `<p class="muted small">Progress stays in this browser. Nothing is sent anywhere. <a href="${url('start')}">Set up Lean</a> before chapter 01 asks you to run it.</p></div>`;
-  let parts = '';
-  for (const p of PARTS) {
-    const chs = chapters.filter((c) => c.part === p.id);
-    const rows = chs.map((c) => {
-      const title = c.built ? `<a href="${c.href}">${glyphs(c.title)}</a>` : `${glyphs(c.title)} <span class="prep">in preparation</span>`;
-      const planned = c.entries.size;
-      const ls2 = c.built ? c.lessons : [];
-      return `<li class="ch${c.built ? '' : ' unbuilt'}" id="ch-${c.n}" data-lessons="${ls2.map((l) => l.id).join(' ')}"><div class="ch-row"><span class="num">${c.n}</span><div class="main">` +
-        `<h3>${title}</h3>${ls2.length ? `<ol class="lessons">${ls2.map(lessonRow).join('')}</ol>` : ''}</div>` +
-        `<ul class="facts"><li>${c.built ? `${ls2.length} lesson${ls2.length === 1 ? '' : 's'}` : `${planned} lesson${planned === 1 ? '' : 's'} planned`}</li>${c.built ? `<li>${fmtMinutes(minutesOf(ls2))} core</li>` : ''}<li>${escapeHtml(c.block || c.branch || '')}</li><li class="prog" data-prog></li></ul></div></li>`;
-    }).join('');
-    parts += `<section class="sec part"><h2 class="label">Part ${escapeHtml(p.id)}<span class="sub">${escapeHtml(p.title)}</span></h2><div class="body"><ol class="chapters">${rows}</ol></div></section>`;
-  }
-  const filter = `<section class="sec"><h2 class="label">Map</h2><div class="body"><p>Every chapter is listed; chapters still being written say so. <span class="trk"><span aria-hidden="true">◆</span> Essentials</span> marks the lessons of the shortest path. Every time shown here is a sum of the lessons’ own estimates.</p>` +
-    `<p class="map-filter" hidden><label class="tt-check"><input type="checkbox" data-filter="essentials"> Show only Essentials lessons</label></p></div></section>`;
-  const main = `<section class="hero"><p class="kicker">A course by ${escapeHtml(cfg.publisher)}</p><h1>Prove <em>It</em></h1><p class="subtitle">Hands-On Mastery of Theorem Proving in Lean 4</p>` +
-    `<p class="tagline">${escapeHtml(cfg.tagline)}</p><p class="lede">${escapeHtml(cfg.sentence)}</p>${stats}${resume}</section>${filter}${parts}`;
-  page({ path: BASE, title: cfg.title, description: cfg.blurb, bodyClass: 'is-index', main });
+let outTexts = null;
+function generatedOutputs() {
+  if (outTexts) return outTexts;
+  const walk = (d) => ls(d).flatMap((e) => (isDir(join(d, e)) ? walk(join(d, e)) : e.endsWith('.txt') ? [join(d, e)] : []));
+  outTexts = walk(join(ROOT, 'generated', 'out')).map((f) => lint.normOutput(readFileSync(f, 'utf8')));
+  return outTexts;
 }
 
 function buildChapter(c) {
+  for (const f of ['CONCEPTS.md', 'HINTS.md']) {
+    const p = join(ROOT, c.folder, f);
+    if (existsSync(p)) lint.lintCopiedOutput(`${c.folder}/${f}`, readFileSync(p, 'utf8'), generatedOutputs(), report);
+  }
   const core = minutesOf(c.lessons);
   const lessonsHtml = `<ol class="lessons big">${c.lessons.map(lessonRow).join('')}</ol>`;
   const body = c.body.replace(/^##\s+Lessons?\b[\s\S]*?(?=^##\s|(?![\s\S]))/im, '');
   const readme = renderDoc(body, c.file, c.bodyLine);
   lint.lintProse(c.file, c.body, c.bodyLine, report);
   const extra = [];
-  if (isDir(join(ROOT, c.folder, 'review'))) extra.push(`<li id="${c.n}-review"><span class="lid">${c.n}-review</span> Review a teammate’s proof · <code class="path">${c.folder}/review/</code> · <code>./prove check ${c.n}-review</code></li>`);
+  // Reviews and AI items get the same four-level ladder as gates when HINTS.md has one (§5.7).
+  const ladder = (id) => (c.hints.has(`${id} hint 1`) ? `<div class="hints"><p class="lbl">Hints</p>${hintLadder(c, id)}</div>` : '');
+  if (isDir(join(ROOT, c.folder, 'review'))) extra.push(`<li id="${c.n}-review"><span class="lid">${c.n}-review</span> Review a teammate’s proof · <code class="path">${c.folder}/review/</code> · <code>./prove check ${c.n}-review</code>${ladder(`${c.n}-review`)}</li>`);
   for (const d of ls(join(ROOT, c.folder, 'ai')).filter((x) => isDir(join(ROOT, c.folder, 'ai', x)))) {
     const k = d.split('-')[0];
-    extra.push(`<li id="${c.n}-ai${k}"><span class="lid">${c.n}-ai${k}</span> AI item · <code class="path">${c.folder}/ai/${d}/</code> · <code>./prove check ${c.n}-ai${k}</code></li>`);
+    extra.push(`<li id="${c.n}-ai${k}"><span class="lid">${c.n}-ai${k}</span> AI item · <code class="path">${c.folder}/ai/${d}/</code> · <code>./prove check ${c.n}-ai${k}</code>${ladder(`${c.n}-ai${k}`)}</li>`);
   }
   if (isDir(join(ROOT, c.folder, 'gate'))) extra.push(`<li id="${c.n}-gate"><span class="lid">${c.n}-gate</span> Gate · <code>./prove check ${c.n}-gate</code><div class="hints"><p class="lbl">Hints</p>${hintLadder(c, `${c.n}-gate`)}</div></li>`);
   if (isDir(join(ROOT, c.folder, 'gate', 'twin'))) extra.push(`<li id="${c.n}-gate-twin"><span class="lid">${c.n}-gate-twin</span> Gate twin, another domain · <code>./prove check ${c.n}-gate-twin</code><div class="hints"><p class="lbl">Hints</p>${hintLadder(c, `${c.n}-gate-twin`)}</div></li>`);
@@ -802,52 +961,287 @@ function buildChapter(c) {
     `<p class="kicker">Part ${escapeHtml(c.part)} · ${escapeHtml(c.part_title || '')}</p><ul class="meta"><li>${c.lessons.length} lesson${c.lessons.length === 1 ? '' : 's'}</li><li>${fmtMinutes(core)} of core lessons</li>` +
     `<li>Skills: ${(c.fm.skills || []).map(escapeHtml).join(', ')}</li></ul></div></header>` +
     sec('Lessons', lessonsHtml) + sec('About', readme) + (extra.length ? sec('Beyond the lessons', `<ul class="plain">${extra.join('')}</ul>`) : '');
-  page({ path: c.href, title: `${c.n} · ${c.title} · ${cfg.short}`, description: `Chapter ${c.n} of ${cfg.title}: ${c.title}.`, bodyClass: 'is-chapter', main });
+  page({ path: c.href, title: `${c.n} · ${c.title} · ${cfg.short}`, description: `Chapter ${c.n} of ${cfg.title}: ${c.title}.`, bodyClass: 'is-chapter', main, head: `<link rel="stylesheet" href="${BASE}assets/figures.css">\n` });
 }
 
 function simplePage(path, label, title, bodyHtml, opts = {}) {
   const main = `<header class="sec hero-c"><p class="label">${escapeHtml(label)}</p><div><h1>${escapeHtml(title)}</h1>${opts.lede ? `<p class="lede">${opts.lede}</p>` : ''}</div></header>${bodyHtml}`;
-  page({ path, title: `${title} · ${cfg.short}`, description: opts.description, bodyClass: opts.bodyClass || 'is-page', main, head: opts.head || '' });
+  page({ path, title: `${title} · ${cfg.short}`, description: opts.description, bodyClass: opts.bodyClass || 'is-page', main, head: pageCss + (opts.head || '') });
+}
+
+/* ------------------------------------------------------------------ */
+/* Paths, lenses and generated hours (§3.4, §4.2, §10.3)               */
+/* ------------------------------------------------------------------ */
+
+
+let pathCache = null;
+/** Every path in site/paths.json, expanded as the engine expands it, with per-lens counts and generated minutes. */
+function pathData() {
+  if (pathCache) return pathCache;
+  pathCache = Object.entries(PATHS.paths || {}).map(([name, def]) => {
+    const ex = expandPath(PATHS, PATH_CHAPTERS, name);
+    const lens = Object.fromEntries(LENSES.map((k) => {
+      const route = lensRoute(ex, k, ENTRY);
+      const built = route.filter((id) => lessonById.has(id));
+      const minutes = built.reduce((n, id) => n + (lessonById.get(id).lensMinutes?.[k] ?? lessonById.get(id).fm.minutes), 0);
+      return [k, { route, built, minutes }];
+    }));
+    const all = new Set([...ex.lessons, ...(ex.fast || [])]);
+    return { name, title: def.title || name, info: cfg.paths_info?.[name] || {}, ex, lens, all, href: url('paths', name) };
+  });
+  return pathCache;
+}
+const pathsOf = (id) => pathData().filter((p) => p.all.has(id)).map((p) => p.name);
+
+/** Three small figures: the generated minutes of the written lessons, per lens. */
+function lensTimes(p) {
+  return `<table class="lt3"><caption class="vh">Lessons written so far on ${escapeHtml(p.title)}, and their generated core time, per lens</caption><thead class="vh"><tr><th scope="col">Lens</th><th scope="col">Core time written</th><th scope="col">Lessons written</th></tr></thead><tbody>` +
+    LENSES.map((k) => `<tr class="l-${k}"><th scope="row">${LENS_NAME[k]} lens</th><td class="lt-t">${p.lens[k].built.length ? fmtMinutes(p.lens[k].minutes) : '—'}</td><td class="lt-n">${p.lens[k].built.length} of ${p.lens[k].route.length}</td></tr>`).join('') + '</tbody></table>';
+}
+
+function pathCard(p) {
+  const n = p.lens.both.route.length;
+  const caps = p.ex.steps.filter((s) => s.kind === 'capstone').map((s) => (s.choice || [s.id]).map((c) => `<code>${escapeHtml(c)}</code>`).join(' or ')).join(', then ');
+  const cps = p.ex.steps.filter((s) => s.kind === 'checkpoint').map((s) => s.id).join(', ');
+  return `<li class="path-card" id="path-${escapeHtml(p.name)}" data-path="${escapeHtml(p.name)}"><h3><a href="${p.href}">${escapeHtml(p.title)}</a></h3>` +
+    `<p>${escapeHtml(p.info.line || '')}</p>${p.info.for ? `<p class="muted small">${escapeHtml(p.info.for)}</p>` : ''}` +
+    `<ul class="facts"><li>${n} lessons</li>${cps ? `<li>checkpoints ${escapeHtml(cps)}</li>` : ''}${caps ? `<li>capstone ${caps}</li>` : ''}</ul>` +
+    `<p class="lbl">Written so far</p>${lensTimes(p)}<p class="path-go"><a href="${p.href}">See the whole path</a></p></li>`;
+}
+
+/** "Start in your browser": chapter 00 when it is written, else the first written lesson. */
+function browserStart() {
+  const first = lessonById.get('00-01');
+  if (first) return { href: first.href, label: 'Start in your browser', note: `Chapter 00 runs in your browser, with nothing to install.` };
+  const l = lessons[0];
+  if (!l) return null;
+  return { href: l.href, label: 'Start in your browser', note: `Chapter 00, which needs no install, is being written. Lesson ${l.id} is ready: its labs run in this browser, and each practice item opens in the Lean playground.` };
+}
+
+function wayIn() {
+  const q = (name, legend, opts) => `<fieldset class="wq" data-q="${name}"><legend>${legend}</legend>${opts.map(([v, t]) => `<label class="opt"><input type="radio" name="wq-${name}" value="${v}"> ${t}</label>`).join('')}</fieldset>`;
+  const form = `<form class="way-in" hidden novalidate>` +
+    q('code', 'How much do you program?', [['none', 'Rarely or never'], ['some', 'Now and then'], ['daily', 'Most days']]) +
+    q('proof', 'How much do you write proofs?', [['none', 'Rarely or never'], ['some', 'I have taken a proofs course'], ['lots', 'It is my work or my study']]) +
+    q('goal', 'What do you want most?', [['code', 'To verify code'], ['math', 'To formalize mathematics'], ['fuss', 'To understand what the fuss is about'], ['master', 'To master Lean itself']]) +
+    q('hours', 'How many hours a week can you give it?', [['2', 'About 2'], ['4', 'About 4'], ['8', '8 or more']]) +
+    `<p class="form-msg" role="status" aria-live="polite"></p></form><div class="way-out" aria-live="polite" hidden></div>`;
+  const rows = [
+    ['You program and want to verify code', 'software', 'Code'],
+    ['You write proofs and want Mathlib soon', 'math-express', 'Math, with the fast lane'],
+    ['You want to formalize mathematics from the ground up', 'math', 'Math or Both'],
+    ['You want the idea, or you are new to both', 'essentials', 'Both'],
+    ['You want to master Lean itself', 'mastery-software', 'your core path first'],
+  ];
+  const table = `<div class="table-wrap"><table class="way-table"><thead><tr><th scope="col">If</th><th scope="col">Take</th><th scope="col">Lens</th></tr></thead><tbody>` +
+    rows.map(([a, p, l]) => { const d = pathData().find((x) => x.name === p); return `<tr><td>${escapeHtml(a)}</td><td>${d ? `<a href="${d.href}">${escapeHtml(d.title)}</a>` : escapeHtml(p)}</td><td>${escapeHtml(l)}</td></tr>`; }).join('') + '</tbody></table></div>';
+  return `<p>Answer four questions and the page suggests a path and a lens. Nothing you answer leaves this page; only a path and lens you choose to keep are saved, in this browser. The switch at the top of every page changes the lens at any time.</p>${form}` +
+    `<details class="fold way-short"><summary><span class="fold-q">The short version, as a table</span></summary><div class="fold-body">${table}</div></details>` +
+    `<p class="muted small">The lens changes which side notes open first and the order of the code and math examples. It never hides anything. Math lens times assume the fast lane where a path offers it.</p>`;
+}
+
+function personas() {
+  return `<ul class="persona-grid">${(cfg.personas || []).map((x) => {
+    const p = pathData().find((y) => y.name === x.path);
+    return `<li class="persona" id="for-${escapeHtml(x.id)}"><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.line)}</p>` +
+      (p ? `<p class="persona-go"><span class="lbl">Suggested</span> <a href="${p.href}">${escapeHtml(p.title)}</a>, ${LENS_NAME[x.lens]} lens <span class="muted small">· ${p.lens[x.lens].route.length} lessons</span></p>` : '') + '</li>';
+  }).join('')}</ul>`;
+}
+
+function loopHtml() {
+  const beats = [
+    ['Predict', 'Commit to an answer and say how sure you are. A wrong guess is the point: the lesson starts from it.'],
+    ['See', 'A lab or a real Lean run settles the question, with Lean’s own goals and messages.'],
+    ['Reason', 'Why it happened, with one code example and one math example of the same idea.'],
+    ['Prove', 'Exercises in the repository, checked by ./prove: Warm-up, Core, and more if you want it.'],
+    ['Explain', 'Three short questions in your own words, including what your proof does not show.'],
+  ];
+  return `<ol class="loop">${beats.map(([a, b], k) => `<li><span class="loop-n" aria-hidden="true">${k + 1}</span><h3>${a}</h3><p>${escapeHtml(b)}</p></li>`).join('')}</ol>`;
+}
+
+function mapParts(opts = {}) {
+  let parts = '';
+  for (const p of PARTS) {
+    const chs = chapters.filter((c) => c.part === p.id && (!opts.only || [...c.entries.keys()].some((id) => opts.only.has(id))));
+    if (!chs.length) continue;
+    const rows = chs.map((c) => {
+      const ids = [...c.entries.keys()].filter((id) => !opts.only || opts.only.has(id));
+      const title = c.built ? `<a href="${c.href}">${glyphs(c.title)}</a>` : `${glyphs(c.title)} <span class="prep">in preparation</span>`;
+      const built = c.built ? c.lessons.filter((l) => ids.includes(l.id)) : [];
+      const planned = ids.filter((id) => !lessonById.has(id)).map((id) => ENTRY.get(id));
+      const chPaths = [...new Set(ids.flatMap(pathsOf))];
+      const plannedHtml = planned.length ? `<details class="planned"><summary>${built.length ? 'Lessons still planned' : 'The planned lessons'}</summary><ol class="lessons">${planned.map((l) =>
+        `<li data-lesson="${l.id}" data-paths="${pathsOf(l.id).join(' ')}"${ESSENTIALS.has(l.id) ? ' data-essentials=""' : ''}><span class="row"><span class="lid">${l.id}</span><span class="lt">${glyphs(l.title)}</span><span class="lm">${ESSENTIALS.has(l.id) ? '<span class="trk" title="Essentials"><span aria-hidden="true">◆</span><span class="vh">Essentials</span></span>' : ''}${l.lane && l.lane !== 'none' ? ` ${escapeHtml(l.lane)}` : ''}</span></span></li>`).join('')}</ol></details>` : '';
+      return `<li class="ch${c.built ? '' : ' unbuilt'}" id="ch-${c.n}" data-paths="${chPaths.join(' ')}" data-lessons="${built.map((l) => l.id).join(' ')}"><div class="ch-row"><span class="num">${c.n}</span><div class="main">` +
+        `<h3>${title}</h3>${built.length ? `<ol class="lessons">${built.map(lessonRow).join('')}</ol>` : ''}${plannedHtml}</div>` +
+        `<ul class="facts"><li>${built.length ? `${built.length} of ${ids.length} written` : `${ids.length} planned`}</li>${built.length ? `<li>${fmtMinutes(minutesOf(built))} core</li>` : ''}<li>${escapeHtml(c.block || c.branch || '')}</li><li class="prog" data-prog></li></ul></div></li>`;
+    }).join('');
+    parts += `<section class="sec part"><h2 class="label">Part ${escapeHtml(p.id)}<span class="sub">${escapeHtml(p.title)}</span></h2><div class="body"><ol class="chapters">${rows}</ol></div></section>`;
+  }
+  return parts;
+}
+
+/**
+ * The home page's picture of the course: one real proof and the goals Lean shows after one of its
+ * steps, both from generated data (site.json hero_example: { key, decl, anchor, lesson }).
+ */
+function heroExample() {
+  const h = cfg.hero_example;
+  if (!h) return '';
+  const where = { file: 'site/site.json', line: 0 };
+  const srcPath = leanSourcePath(h.key);
+  const st = srcPath && existsSync(join(ROOT, 'generated', 'states', `${h.key}.json`)) ? loadStates(h.key, where) : null;
+  const step = st ? stepAt(st.decls, h.anchor) : null;
+  if (!step) return '';
+  const lines = readRepo(srcPath).replace(/\r\n?/g, '\n').split('\n');
+  const at = lines.findIndex((l) => new RegExp(`^theorem\\s+${h.decl}\\b`).test(l));
+  if (at < 0) { report.error(where.file, 0, `hero_example: no theorem ${h.decl} in ${srcPath}`); return ''; }
+  let end = at + 1;
+  while (end < lines.length && lines[end].trim()) end++;
+  const hl = highlightLabelled(lines.slice(at, end).join('\n'));
+  const k = hl.labels.findIndex((x) => x && x.anchor === h.anchor);
+  const code = splitHtmlLines(hl.html).map((l, i) => (i === k ? `<mark class="hx-cur">${l}</mark>` : l)).join('\n');
+  const l = lessonById.get(h.lesson);
+  return `<figure class="hero-x" aria-labelledby="hero-x-cap"><div class="code" data-lang="lean"><div class="codebar"><span class="code-lang">Lean</span><span class="code-src">${escapeHtml(srcPath)}</span></div><pre tabindex="0"><code>${code}</code></pre></div>` +
+    `${goalsHtml(step.after, { label: `After ${step.tactic.split('\n')[0]}` })}` +
+    `<figcaption id="hero-x-cap" class="muted small">A proof from ${l ? `<a href="${l.href}">lesson ${l.id}</a>` : 'the course'} and the goals Lean shows after the marked line, generated from Lean’s own output. Every proof state on this site is made that way.</figcaption></figure>`;
+}
+
+function buildIndex() {
+  const written = lessons.length;
+  const planned = ENTRY.size;
+  const labsBuilt = cfg.labs.filter((l) => l.phase === 0).length;
+  const stats = `<dl class="stats"><div><dt>Chapters</dt><dd>${chapters.length}</dd></div><div><dt>Lessons written</dt><dd>${written}<span class="of"> of ${planned}</span></dd></div>` +
+    `<div><dt>Core time written</dt><dd>${written ? about(minutesOf(lessons)) : '—'}</dd></div><div><dt>Labs in your browser</dt><dd>${labsBuilt}</dd></div></dl>`;
+  const start = browserStart();
+  const first = lessons[0];
+  const resume = `<div class="resume" data-resume><p class="lbl">Where you are</p><p class="resume-line">${first ? `Start with <a href="${first.href}"><span class="lid">${first.id}</span> ${glyphs(first.title)}</a>.` : 'The first lessons are being written.'}</p>` +
+    `<p class="muted small">Progress stays in this browser. Nothing is sent anywhere. <a href="${url('progress')}">Your progress</a>.</p></div>`;
+  const cta = `<p class="cta">${start ? `<a class="btn primary big" href="${start.href}">${start.label}</a>` : ''}<a class="btn big" href="#way-in">Choose your way in</a><a class="btn big" href="${url('start')}">Set up Lean</a></p>` +
+    `<p class="cta-note muted small">${start ? `${escapeHtml(start.note)} ` : ''}Free, with no account. Lean runs on your machine or in Codespaces from chapter 01 on.</p>`;
+  const opts = `<option value="">Every lesson</option>${pathData().map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.title)}</option>`).join('')}`;
+  const mapIntro = `<p>Every chapter is listed. Chapters still being written say so and list their planned lessons. <span class="trk"><span aria-hidden="true">◆</span> Essentials</span> marks the lessons of the shortest path. Every time shown is a sum of the written lessons’ own estimates; no lesson’s core is planned for more than ${LESSON_CAP} minutes.</p>${stats}` +
+    `<p class="map-filter" hidden><label class="mf-l" for="map-path">Show one path</label> <select id="map-path" class="btn tt-sel" data-filter="path">${opts}</select></p>`;
+  const main = `<section class="hero"><div class="hero-t"><p class="kicker">A free course by ${escapeHtml(cfg.publisher)}</p><h1>Prove <em>It</em></h1><p class="subtitle">Hands-On Mastery of Theorem Proving in Lean 4</p>` +
+    `<p class="tagline">${escapeHtml(cfg.tagline)}</p><p class="lede">${escapeHtml(cfg.sentence)}</p>${cta}${resume}</div>${heroExample()}</section>` +
+    sec('How a lesson works', `<p>Every lesson follows the same loop, and none asks for more than ${LESSON_CAP} minutes of core work.</p>${loopHtml()}`, 'how') +
+    sec('Who it is for', `<p>You need some programming in any language, or some proof-based mathematics. Not both: everything else is taught from zero, and every lesson explains its ideas for both backgrounds.</p>${personas()}`, 'who') +
+    sec('Choose your way in', wayIn(), 'way-in') +
+    sec('Paths', `<p>Every learner takes the spine, chapters 00 to 12. Then one branch, then Mastery if you want it. Lesson counts are generated from the course data, and no lesson’s core is planned for more than ${LESSON_CAP} minutes; times count only the lessons written so far.</p><ol class="path-grid">${pathData().map(pathCard).join('')}</ol>`, 'paths') +
+    sec('Course map', mapIntro, 'map') + mapParts();
+  page({ path: BASE, title: cfg.title, description: cfg.blurb, bodyClass: 'is-index', main, head: pageCss + `<link rel="stylesheet" href="${BASE}assets/figures.css">\n` });
+}
+
+/** /paths/ and /paths/<name>/: one path, its lessons in order, other branches hidden (§10.1). */
+function buildPaths() {
+  for (const p of pathData()) {
+    const only = new Set(p.all);
+    const steps = p.ex.steps.filter((s) => s.kind !== 'lesson').map((s) => `<li><span class="lbl">${s.kind === 'checkpoint' ? 'Checkpoint' : s.kind === 'capstone' ? (s.choice ? 'Capstone, one of' : 'Capstone') : 'Drills'}</span> ${escapeHtml(s.choice ? s.choice.join(' or ') : s.id)}${s.kind === 'checkpoint' && PATHS.checkpoints?.[s.id]?.after ? ` <span class="muted">after chapter ${escapeHtml(PATHS.checkpoints[s.id].after)}</span>` : ''}</li>`).join('');
+    const fast = p.ex.fast ? `<aside class="callout"><p class="callout-h"><span class="g" aria-hidden="true">»</span>Math fast lane</p><p>On the Math lens, lessons ${PATHS.math_fast_lane.with.map((id) => `<span class="lid">${id}</span>`).join(' and ')} replace ${PATHS.math_fast_lane.replaces.map((id) => `<span class="lid">${id}</span>`).join(', ')}. Their predictions double as a placement check.</p></aside>` : '';
+    const lensOnly = [...p.all].filter((id) => !LENSES.every((k) => p.lens[k].route.includes(id)));
+    const lensNote = lensOnly.length ? `<p class="muted small">Not on every lens: ${lensOnly.map((id) => `<span class="lid">${id}</span> (${LENSES.filter((k) => p.lens[k].route.includes(id)).map((k) => LENS_NAME[k]).join(', ')})`).join('; ')}.</p>` : '';
+    const head = `<p class="lede">${escapeHtml(p.info.line || '')}</p>${p.info.for ? `<p>${escapeHtml(p.info.for)}</p>` : ''}` +
+      `<p class="cta"><button type="button" class="btn primary" data-use-path="${escapeHtml(p.name)}" hidden>Make this my path</button> <span class="use-state muted" aria-live="polite"></span></p>`;
+    const body = sec('This path', `${head}<p class="lbl">Lessons on the path, written so far, per lens</p>${lensTimes(p)}${lensNote}${fast}` +
+      (steps ? `<p class="lbl">Beyond the lessons</p><ul class="plain">${steps}</ul>` : ''), 'about') + mapParts({ only });
+    page({ path: p.href, title: `${p.title} · Paths · ${cfg.short}`, description: `${p.title}: ${p.info.line || ''}`, bodyClass: 'is-page is-path', head: pageCss,
+      main: `<header class="sec hero-c"><p class="label">Path</p><div><p class="kicker"><a href="${url('paths')}">All paths</a></p><h1>${escapeHtml(p.title)}</h1></div></header>${body}` });
+  }
+  simplePage(url('paths'), 'Paths', 'Paths', sec('Choose', `<p>Every path starts with the spine. The ones below differ in where they go after it. Counts and times are generated from the course data.</p><ol class="path-grid">${pathData().map(pathCard).join('')}</ol>`) +
+    sec('Not sure?', `<p>The <a href="${BASE}#way-in">four questions on the home page</a> suggest a path and a lens.</p>`), { description: 'The paths through the course, with generated lesson counts and times per lens.' });
 }
 
 function buildStart() {
   const p = join(ROOT, 'START.md');
   const src = existsSync(p) ? readFileSync(p, 'utf8') : readFileSync(join(SITE, 'pages', 'start.md'), 'utf8');
   const fm = parseFrontMatter(src);
-  const html = renderDoc(fm.body.replace(/^<!--.*-->\s*$/gm, ''), existsSync(p) ? 'START.md' : 'site/pages/start.md', fm.bodyLine);
-  simplePage(url('start'), 'Start', 'Set up Lean', sec('Setup', html), { description: 'Codespaces, the dev container, or a local install, then ./prove doctor.' });
+  const body = fm.body.replace(/^<!--.*-->\s*$/gm, '');
+  const html = renderDoc(body, existsSync(p) ? 'START.md' : 'site/pages/start.md', fm.bodyLine);
+  // The three ways in, read off START.md's own "## Option N: …" sections, so the cards never drift from the guide.
+  const options = [...body.matchAll(/^##\s+(Option\s+\d+:\s*(.+?))\s*\n+([^\n#][^\n]*)/gm)].map((m) => ({ id: slugify(stripInline(m[1])), title: m[2].charAt(0).toUpperCase() + m[2].slice(1), first: m[3] }));
+  const cards = options.length ? `<ol class="path-grid ways">${options.map((o, k) => `<li class="path-card"><p class="lbl">Way ${k + 1}</p><h3><a href="#${escapeHtml(o.id)}">${renderInline(o.title, {})}</a></h3><p>${renderInline(o.first.replace(/^\d+\.\s*/, ''), { link: resolveLink, file: 'START.md' })}</p></li>`).join('')}</ol>` : '';
+  const start = browserStart();
+  const before = `<p>${start ? `${escapeHtml(start.note)} <a href="${start.href}">Open it</a>.` : ''} Every Essentials practice item also has an ungraded browser version in the Lean playground, so you can install Lean only when a gate asks for <code>./prove</code>.</p>` +
+    `<p>From chapter 01 on, pick one way in. Each ends with <code>./prove doctor</code> printing “Ready.”</p>${cards}`;
+  simplePage(url('start'), 'Start', 'Set up Lean', sec('Before you install', before, 'before') + sec('The guide', html, 'guide'),
+    { description: 'Codespaces, the dev container, or a local install, then ./prove doctor.', lede: 'Chapter 00 needs nothing installed. From chapter 01 on, Lean runs on your machine or in Codespaces, pinned to one exact version.' });
+}
+
+/** "first in 05-04" with links to built lessons and the path that introduces it, if only one does. */
+function firstsHtml(firsts) {
+  if (!firsts.length) return '<span class="muted">not scheduled yet</span>';
+  return 'first in ' + firsts.map((f) => {
+    const l = lessonById.get(f.lesson);
+    const id = l ? `<a href="${l.href}">${f.lesson}</a>` : `<span class="lid">${f.lesson}</span>`;
+    return f.paths.length ? `${id} <span class="muted">(${f.paths.map(escapeHtml).join(', ')})</span>` : id;
+  }).join(', ');
+}
+
+/** Registry entries grouped under the chapter of their earliest introducing lesson. */
+function byChapter(entries, row) {
+  const groups = new Map();
+  for (const e of entries) {
+    const n = e.firsts[0]?.lesson.slice(0, 2) || '—';
+    if (!groups.has(n)) groups.set(n, []);
+    groups.get(n).push(e);
+  }
+  return [...groups].sort((a, b) => a[0].localeCompare(b[0])).map(([n, es]) => {
+    const c = chapters.find((x) => x.n === n);
+    const h = c ? `${c.built ? `<a href="${c.href}">` : ''}Chapter ${n} · ${glyphs(c.title)}${c.built ? '</a>' : ''}` : 'Not scheduled yet';
+    return `<h3 class="reg-ch">${h}</h3><ul class="plain reg">${es.map(row).join('')}</ul>`;
+  }).join('');
+}
+
+/** Registry text is prose a learner reads on the reference page: the prose lint reads it too (warnings). */
+function lintRegistryProse() {
+  const seen = new Set();
+  for (const e of [...TACTICS.entries.values(), ...CONSTRUCTS.notation, ...CONSTRUCTS.constants.values()]) {
+    const r = new lint.Report();
+    lint.lintProse(e.source, ['meaning', 'territory', 'fails', 'reading'].map((k) => e[k] || '').filter(Boolean).join('\n\n'), 1, r);
+    for (const x of r.errors) { const msg = `entry ${e.id}: ${x.msg}`; if (!seen.has(msg)) { seen.add(msg); report.warn(e.source, 0, msg); } }
+  }
 }
 
 function buildReference() {
+  lintRegistryProse();
   const uni = `<div class="table-wrap"><table class="ops"><caption>Glyph, what to type in the editor, and how to read it aloud</caption><thead><tr><th scope="col">Glyph</th><th scope="col">Type</th><th scope="col">Read aloud as</th></tr></thead><tbody>` +
     UNICODE.map(([g, ab, say]) => `<tr><td class="glyph" aria-hidden="true">${escapeHtml(g)}</td><td><code>${escapeHtml(ab)}</code></td><td>${escapeHtml(say)}</td></tr>`).join('') + '</tbody></table></div>';
-  const tacs = (TACTIC_REG?.data.entries || []);
-  const tacHtml = tacs.length ? `<p class="muted small">From <code class="path">${escapeHtml(TACTIC_REG.file)}</code>. The full registry entry (plain meaning, territory, how it fails) arrives with <code>./prove dev tactics</code>.</p><ul class="plain reg">` +
-    [...new Map(tacs.map((e) => [e.name, e])).values()].map((e) => {
-      const firsts = tacs.filter((x) => x.name === e.name).flatMap((x) => (x.introduced_in || []).map((i) => i.lesson));
-      return `<li id="${anchorOf('tactic', e.name)}"><code>${escapeHtml(e.name)}</code> <span class="taught">first in ${[...new Set(firsts)].map((id) => lessonById.get(id) ? `<a href="${lessonById.get(id).href}">${id}</a>` : `<span class="lid">${id}</span>`).join(', ')}</span></li>`;
-    }).join('') + '</ul>' : '<p class="muted">The tactic registry has not been generated yet.</p>';
-  const rows = CONSTRUCT_REG?.data.rows || [];
-  const seen = new Set();
-  const conHtml = rows.length ? `<ul class="plain reg">${rows.flatMap((r) => (r.items || []).filter((it) => !seen.has(it) && seen.add(it)).map((it) =>
-    `<li id="${anchorOf('name', it)}"><code>${glyphs(it)}</code> <span class="taught">first in ${lessonById.get(r.lesson) ? `<a href="${lessonById.get(r.lesson).href}">${r.lesson}</a>` : `<span class="lid">${r.lesson}</span>`}</span></li>`)).join('')}</ul>` : '<p class="muted">The construct registry has not been generated yet.</p>';
-  const mis = `<ol class="mis">${[...MISCONCEPTIONS.values()].sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1))).map((m) => {
-    const links = (m.placements || []).map((p) => lessonById.get(p.lesson) ? `<a href="${lessonById.get(p.lesson).href}">${p.lesson}</a>` : `<span class="lid">${p.lesson}</span>`).join(', ');
-    return `<li id="${m.id.toLowerCase()}"><span class="lid">${m.id}</span> ${glyphs(m.belief)} <span class="taught">${glyphs(m.truth)} · ${links}</span></li>`;
-  }).join('')}</ol>`;
+  const tacs = [...TACTICS.entries.values()];
+  const sources = (xs) => [...new Set(xs.map((e) => e.source))].map((f) => `<code class="path">${escapeHtml(f)}</code>`).join(' and ');
+  const tacHtml = tacs.length ? `<p class="muted small">Generated from ${sources(tacs)} and the schedule. Each entry says what the tactic does, where it works, the lesson that introduces it on each path, and how it usually fails. A tactic may be used from its first lesson on (§3.7).</p>` +
+    byChapter(tacs, (e) => `<li class="reg-e" id="${anchorOf('tactic', e.id)}"><p class="reg-h"><code>${glyphs(e.display)}</code>${e.forms.length ? ` <span class="muted small">forms: ${e.forms.map((f) => `<code>${glyphs(f)}</code>`).join(', ')}</span>` : ''} <span class="taught">${firstsHtml(e.firsts)}</span></p>` +
+      `${e.meaning ? `<p class="reg-m">${glyphs(e.meaning)}</p>` : ''}${e.territory || e.fails ? `<p class="reg-x">${e.territory ? `<span class="lbl">Works on</span> ${glyphs(e.territory)}` : ''}${e.territory && e.fails ? '<br>' : ''}${e.fails ? `<span class="lbl">Fails with</span> ${glyphs(e.fails)}` : ''}</p>` : ''}</li>`)
+    : '<p class="muted">The tactic registry has not been generated yet.</p>';
+  const conRow = (anchor, e) => `<li class="reg-e" id="${anchor}"><p class="reg-h"><code>${glyphs(e.display)}</code>${e.reading ? ` <span class="reg-r">read “${glyphs(e.reading)}”</span>` : ''} <span class="taught">${firstsHtml(e.firsts)}</span></p>` +
+    `${e.meaning ? `<p class="reg-m">${glyphs(e.meaning)}</p>` : ''}${e.type ? `<p class="reg-x"><code>${glyphs(e.type)}</code></p>` : ''}</li>`;
+  const notation = CONSTRUCTS.notation;
+  const consts = [...CONSTRUCTS.constants.entries()];
+  const conHtml = notation.length + consts.length
+    ? `<p class="muted small">Generated from ${sources([...notation, ...consts.map(([, e]) => e)])} and the schedule.</p>` +
+      `<h3 id="notation">Notation, binders and commands</h3>${byChapter(notation, (e) => conRow(anchorOf('construct', e.id), e))}` +
+      `<h3 id="library-names">Library names</h3><p class="muted small">Each name is checked against the pinned Lean when its registry entry is generated. The <code>#check</code> card that shows its type is in the lesson that introduces it.</p>` +
+      byChapter(consts.map(([name, e]) => ({ ...e, display: name })), (e) => conRow(anchorOf('name', e.display), e))
+    : '<p class="muted">The construct registry has not been generated yet.</p>';
+  const lessonLinks = (ids) => ids.map((id) => lessonById.get(id) ? `<a href="${lessonById.get(id).href}">${id}</a>` : `<span class="lid">${id}</span>`).join(', ');
+  const mis = `<ol class="mis">${[...MISCONCEPTIONS.values()].sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1))).map((m) =>
+    `<li id="${m.id.toLowerCase()}"><span class="lid">${m.id}</span> ${glyphs(m.belief)} <span class="taught">${glyphs(m.truth)} · ${lessonLinks((m.placements || []).map((p) => p.lesson))}</span></li>`).join('')}</ol>`;
+  // Chapter-local tags (chapter.json local_tags: { tag, lesson, belief, truth }).
+  const local = chapters.flatMap((c) => (c.local_tags || []).filter((t) => t && typeof t === 'object').map((t) => ({ ...t, ch: c })));
+  const localHtml = local.length ? `<h3 id="local-tags">Chapter tags</h3><p class="muted small">Narrower beliefs a single chapter tests in its predictions.</p><ul class="plain">${local.map((t) =>
+    `<li id="tag-${escapeHtml(t.tag)}"><code>${escapeHtml(t.tag)}</code> ${renderInline(t.belief || '', { file: `${t.ch.folder}/chapter.json` })} <span class="taught">${renderInline(t.truth || '', { file: `${t.ch.folder}/chapter.json` })}${t.lesson ? ` · ${lessonLinks([String(t.lesson)])}` : ''}</span></li>`).join('')}</ul>` : '';
   const tax = `<ul class="tags">${cfg.ai_tags.map((t) => `<li><code>${t}</code></li>`).join('')}</ul>`;
   const toc = `<nav class="toc" aria-label="On this page"><a href="#unicode">Unicode</a><a href="#tactics">Tactics</a><a href="#constructs">Constructs</a><a href="#misconceptions">Misconceptions</a><a href="#taxonomy">AI taxonomy</a></nav>`;
   simplePage(url('reference'), 'Reference', 'Reference', sec('Contents', toc) + sec('Unicode', uni, 'unicode') + sec('Tactics', tacHtml, 'tactics') + sec('Constructs', conHtml, 'constructs') +
-    sec('Misconceptions', mis, 'misconceptions') + sec('AI taxonomy', tax, 'taxonomy'),
+    sec('Misconceptions', mis + localHtml, 'misconceptions') + sec('AI taxonomy', tax, 'taxonomy'),
   { description: 'Unicode input and readings, tactics, constructs, misconceptions and the AI taxonomy.', lede: escapeHtml(cfg.sentence) });
 }
 
 function buildLabsPage() {
   const rows = cfg.labs.map((l) => {
-    const used = lessons.filter((x) => x.fm.lab === l.id);
+    const used = lessons.filter((x) => x.fm.lab === l.id || (x.directives || []).some((d) => d.name === 'lab' && d.args.pos[0] === l.id));
     const parts = String(l.tier).split('+').map((t) => t.trim());
     const said = [parts.includes('A') && 'shows data Lean produced at build time', parts.includes('B') && 'computes in your browser, and every shipped example is checked by Lean in CI', parts.includes('local file') && 'reads a proof-state file you choose, in your browser'].filter(Boolean);
-    return `<li id="${l.id}"><h3>${escapeHtml(l.name)}</h3><p class="muted small">${escapeHtml(said.join('; ').replace(/^./, (c) => c.toUpperCase()))}.${l.phase > 0 ? ' In preparation.' : ''}</p>` +
+    return `<li id="${l.id}"><h3>${escapeHtml(l.name)}</h3>${l.line ? `<p>${glyphs(l.line)}</p>` : ''}<p class="muted small">${escapeHtml(said.join('; ').replace(/^./, (c) => c.toUpperCase()))}.${l.phase > 0 ? ' In preparation.' : ''}</p>` +
       `<p>${used.length ? used.map((x) => `<a href="${x.href}"><span class="lid">${x.id}</span> ${glyphs(x.title)}</a>`).join(' · ') : '<span class="muted">Not used by a built lesson yet.</span>'}</p></li>`;
   }).join('');
   simplePage(url('labs'), 'Labs', 'Labs', sec('All labs', `<p>Every lab shows data that Lean produced at build time, or computes something small that CI checks against Lean. ${LAB_NOTE}</p><ul class="labs-list">${rows}</ul>`),
@@ -885,6 +1279,7 @@ function build404() {
 lessons.forEach(buildLesson);
 chapters.filter((c) => c.built).forEach(buildChapter);
 buildIndex();
+buildPaths();
 buildStart();
 buildReference();
 buildLabsPage();
@@ -916,7 +1311,8 @@ copyFileSync(join(SITE, 'lib', 'state-parse.mjs'), join(DIST, 'assets', 'labs', 
 copyFileSync(join(SITE, 'lib', 'prop.mjs'), join(DIST, 'assets', 'labs', 'prop.js'));
 copyFileSync(join(SITE, 'lib', 'lean-highlight.mjs'), join(DIST, 'assets', 'labs', 'lean-highlight.js'));
 // Stylesheets ship minified: comments and whitespace only, nothing semantic.
-for (const f of ['course.css', 'figures.css', 'labs/labs.css']) {
+const STYLESHEETS = ['course.css', 'pages.css', 'figures.css', 'labs/labs.css'];
+for (const f of STYLESHEETS) {
   const src = readFileSync(join(SITE, 'assets', f), 'utf8');
   writeFileSync(join(DIST, 'assets', f), '/* SPDX-License-Identifier: MIT */\n' + minifyCss(src) + '\n');
 }
@@ -933,7 +1329,16 @@ write(join(DIST, 'assets', 'data', 'course.json'), JSON.stringify({
   lessons: lessons.map((l) => ({ id: l.id, title: l.title, href: l.href, chapter: l.ch.n, track: l.fm.track, essentials: ESSENTIALS.has(l.id), minutes: l.fm.minutes, lens: l.lensMinutes })),
   chapters: chapters.map((c) => ({ n: c.n, title: c.title, href: c.built ? c.href : `${BASE}#ch-${c.n}`, built: c.built, gate: !!c.gate })),
   exercises: chapters.flatMap((c) => c.exercises.map((e) => ({ id: e.id, tier: e.fm.tier, lesson: String(e.fm.lesson) }))),
+  // Per path and lens: lessons on the route, how many are written, their generated minutes (§3.4).
+  cap: LESSON_CAP,
+  paths: pathData().map((p) => ({ name: p.name, title: p.title, href: p.href, fast: !!p.ex.fast,
+    lens: Object.fromEntries(LENSES.map((k) => [k, { lessons: p.lens[k].route.length, written: p.lens[k].built.length, minutes: p.lens[k].minutes }])) })),
 }));
+
+if (TIMES_OUT) {
+  const times = Object.fromEntries(lessons.map((l) => [l.id, l.lensMinutes]));
+  writeFileSync(resolve(TIMES_OUT), JSON.stringify({ v: 1, _comment: 'Generated by node site/build.mjs --times: core minutes per lesson and lens (AUTHORING §2.7, §3.4).', lessons: times }, null, 1) + '\n');
+}
 
 // _headers (§10.8), copied from the TLA course.
 write(join(OUT, '_headers'), `${BASE}*
@@ -1006,7 +1411,7 @@ write(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlse
 for (const pg of pages) lint.lintHtml(`dist${pg.path}`, pg.html, report, BASE);
 const jsWalk = (d) => ls(d).flatMap((e) => (isDir(join(d, e)) ? jsWalk(join(d, e)) : e.endsWith('.js') ? [join(d, e)] : []));
 for (const f of jsWalk(join(DIST, 'assets'))) lint.lintJs(relative(OUT, f), readFileSync(f, 'utf8'), report);
-for (const f of ['course.css', 'figures.css', 'labs/labs.css']) {
+for (const f of STYLESHEETS) {
   const t = readFileSync(join(DIST, 'assets', f), 'utf8');
   if (/url\(\s*['"]?(https?:|data:)/i.test(t) || /@import/i.test(t)) report.error(`assets/${f}`, 0, 'CSS may not load external or data: resources');
   if (f !== 'course.css' && /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(/i.test(t.replace(/\/\*[\s\S]*?\*\//g, ''))) report.error(`assets/${f}`, 0, 'this stylesheet must take colours from the course tokens (var(--…)), not set its own');

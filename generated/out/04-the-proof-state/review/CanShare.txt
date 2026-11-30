@@ -1,0 +1,20 @@
+04-review  CanShare.lean  (theorem can_share)
+elaborated: 2 errors (line 21: unsolved goals)
+chapters/04-the-proof-state/review/CanShare.lean:21:4: error: unsolved goals
+case a.a
+invited member verified signedIn canView canComment canShare : Prop
+inviteRule : invited → member
+viewRule : member → canView
+commentRule : canView → verified → canComment
+shareRule : canComment → signedIn → canShare
+hInvited : invited
+hVerified : verified
+hSigned : signedIn
+⊢ member
+chapters/04-the-proof-state/review/CanShare.lean:22:4: error: Type mismatch
+  inviteRule hInvited
+has type
+  member
+but is expected to have type
+  verified
+starter state: as shipped, as expected (unsolved); fill the GAP regions next

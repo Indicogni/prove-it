@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "review: the protected fix passes as a reference, and `dev gen`'s lint accepts the shipped region"
+item    = "05-review"
+file    = "Shipped.lean"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+owner   = "CLI"

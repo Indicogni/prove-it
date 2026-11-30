@@ -6,4 +6,4 @@ has type
   signedIn ∧ editor → canEdit
 but is expected to have type
   canEdit
-goal met: error type-mismatch  (got an error in your file (type mismatch, see above))
+as expected: error type-mismatch

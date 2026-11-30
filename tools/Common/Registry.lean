@@ -55,6 +55,9 @@ structure Intro where
 structure TacticEntry where
   /-- Stable id: `simp`, `simp-only`, `decide-kernel`, … -/
   id : String
+  /-- The name prose uses (`{{tactic <;>}}`), from the schedule seed: `<;>` for `then-all`, `cases`
+  for every `cases` form. `none` only in files written before it existed. -/
+  name : Option String := none
   /-- Syntax kind, for example `Lean.Parser.Tactic.simp`. -/
   kind : String
   predicate : TacticPredicate
@@ -71,6 +74,9 @@ structure TacticEntry where
 
 structure ConstructEntry where
   id : String
+  /-- The name prose uses (`{{name Iff.mp}}`): the constant for a library constant, else the
+  schedule token (`∧`, `⟨…⟩`). `none` only in files written before it existed. -/
+  name : Option String := none
   /-- A syntax kind, when the construct is syntax. -/
   kind : Option String
   /-- A constant name, when the construct is a library constant. -/

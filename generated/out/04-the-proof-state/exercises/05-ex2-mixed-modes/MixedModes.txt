@@ -1,0 +1,5 @@
+04-05-ex2  MixedModes.lean  (theorem view_and_comment, theorem may_share)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/05-ex2-mixed-modes/MixedModes.lean:13:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/05-ex2-mixed-modes/MixedModes.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry view_and_comment view_and_comment_witness may_share may_share_witness); fill the GAP regions next

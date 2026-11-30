@@ -23,7 +23,8 @@
 //   goals(key, anchor, o)          -> html       ({{goals}})
 //   figure(id, kv, o)              -> html       (:::figure)
 //   misconception(id, o)           -> { belief, truth } | null
-//   tactic(name, o) / name(c, o)   -> { href } | null       ({{tactic}}, {{name}})
+//   tactic(name, o) / name(c, o)   -> { href, title } | null  ({{tactic}}, {{name}})
+//   time(chapter, lens, o)         -> string     ({{time NN code|math|both}})
 //   live(key, decl, o)             -> html       ({{live}})
 //   version(what, o)               -> string     ({{version}}, {{date build}})
 //   lesson(id)                     -> { href, title } | null
@@ -31,11 +32,10 @@
 //   lab(id, args, line)            -> html       (:::lab)
 //   exercises(line)                -> html       (:::exercises)
 //   lessonId                       data-lesson on commit blocks
-//   highlight(code)                -> html       (```lean)
 //   base                           the site base path, default /learn/prove-it/
 //   collect                        object that receives commits, cards, fences, directives, allows, subs
 
-import { highlightLean, escapeHtml, glyphs } from './lean-highlight.mjs';
+import { escapeHtml, glyphs, highlightLabelled } from './lean-highlight.mjs';
 
 export { escapeHtml };
 
@@ -234,7 +234,7 @@ function renderLink(text, href, ctx, line) {
 const BASE = '/learn/prove-it/';
 
 /** Substitution kinds (§3.2). An unknown kind or key fails the build. */
-export const SUBSTITUTIONS = ['fact', 'output', 'goals', 'steps', 'lesson', 'tactic', 'name', 'live', 'version', 'date'];
+export const SUBSTITUTIONS = ['fact', 'output', 'goals', 'steps', 'lesson', 'tactic', 'name', 'live', 'version', 'date', 'time'];
 
 function substitute(expr, ctx, line, block) {
   const err = ctx.error || NOOP;
@@ -275,13 +275,21 @@ function substitute(expr, ctx, line, block) {
       const bad = need(2, 'one tactic name'); if (bad) return bad;
       const r = ctx.tactic ? ctx.tactic(key, { line }) : null;
       if (!r) return fail(`unknown tactic in {{tactic ${key}}}`);
-      return `<a class="tactic-ref" href="${escapeHtml(r.href)}"><code>${glyphs(key)}</code></a>`;
+      return `<a class="tactic-ref" href="${escapeHtml(r.href)}"${r.title ? ` title="${escapeHtml(r.title)}"` : ''}><code>${glyphs(key)}</code></a>`;
     }
     case 'name': {
       const bad = need(2, 'one constant name'); if (bad) return bad;
       const r = ctx.name ? ctx.name(key, { line }) : null;
       if (!r) return fail(`unknown constant in {{name ${key}}}`);
-      return `<a class="name-ref" href="${escapeHtml(r.href)}"><code>${glyphs(key)}</code></a>`;
+      return `<a class="name-ref" href="${escapeHtml(r.href)}"${r.title ? ` title="${escapeHtml(r.title)}"` : ''}><code>${glyphs(key)}</code></a>`;
+    }
+    case 'time': {
+      // {{time NN code|math|both}}: the generated core time of a chapter for one lens (§3.4).
+      const bad = need(3, 'a chapter number and a lens (code, math or both)'); if (bad) return bad;
+      if (!/^\d\d$/.test(key) || !['code', 'math', 'both'].includes(field)) return fail(`{{time}} takes a chapter number and code, math or both: {{${expr}}}`);
+      const v = ctx.time ? ctx.time(key, field, { line }) : null;
+      if (v === null || v === undefined) return fail(`no generated time for chapter ${key}`);
+      return `<span class="fact" data-time="${escapeHtml(key + ' ' + field)}">${escapeHtml(v)}</span>`;
     }
     case 'live': {
       const bad = need(2, 'key or key#decl'); if (bad) return bad;
@@ -533,10 +541,10 @@ function renderDirective(name, argStr, bodyLines, line, ctx) {
       if (!pos[0]) { err(`:::${name} needs a states key`, line); return ''; }
       if (!ctx[name]) { err('proof states are not available here', line); return ''; }
       const intro = bodyLines.some((l) => l.trim()) ? inner() : '';
-      return intro + (ctx[name](pos[0], o) || '');
+      return intro + (ctx[name](pos[0], { ...o, kv }) || '');
     }
     case 'figure': {
-      if (!pos[0] || !/^I\d+$/.test(pos[0])) { err(':::figure needs a figure ID (I<n>)', line); return ''; }
+      if (!pos[0] || !/^I\d+b?$/.test(pos[0])) { err(':::figure needs a figure ID (I<n>, or I<n>b for a variant)', line); return ''; }
       if (!ctx.figure) { err('figures are not available here', line); return ''; }
       return ctx.figure(pos[0], kv, o) || '';
     }
@@ -645,8 +653,10 @@ function renderBlocks(lines, ctx) {
         if (lang && !FENCES.includes(lang)) err(`code fence language "${lang}" is not one of ${FENCES.join(', ')}, commit, card`, L(start));
         if (!lang) err(`code fence needs a language (${FENCES.join(', ')})`, L(start));
         const isLean = lang === 'lean';
-        const text = isLean || lang === 'toml' ? code : substituteData(code, ctx, L(start));
-        const html = isLean ? (ctx.highlight || highlightLean)(text) : escapeHtml(text);
+        // Lean: course labels (-- @at s1 -- @safe) become SAFE/CHOICE badges and never reach the copy text.
+        const hl = isLean ? highlightLabelled(code) : null;
+        const text = isLean ? hl.text : lang === 'toml' ? code : substituteData(code, ctx, L(start));
+        const html = isLean ? hl.html : escapeHtml(text);
         const label = { lean: 'Lean', toml: 'toml', sh: 'shell', text: 'text' }[lang] || lang;
         const src = info.kv.src ? `<span class="code-src">${escapeHtml(info.kv.src)}</span>` : '';
         out += `<div class="code" data-lang="${escapeHtml(lang)}"><div class="codebar"><span class="code-lang">${label}</span>${src}` +

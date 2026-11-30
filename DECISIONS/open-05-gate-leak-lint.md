@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 A lint against gate statements proved in lessons
 
-Status: open question (tools owner: site lint and `./prove dev gen`). Recorded 2026-11-29 by the chapter 05 fixer, round 1.
+Status: resolved for examples and demos 2026-11-30 by the engine owner (below); theorems that live only in a lesson fence are not covered. Recorded 2026-11-29 by the chapter 05 fixer, round 1.
 
 ## Evidence
 
@@ -14,3 +14,11 @@ Rule applied by hand: no gate statement, renamed or permuted, is proved in full 
 ## Request
 
 A lint, run by the site build or `./prove dev gen --check`, that fails when a theorem in a lesson fence, an example or a demo cited by a lesson has the same statement as a locked gate or twin theorem, up to renaming of bound variables and of propositional atoms (alpha-equivalence of the elaborated type, after abstracting `Prop`-typed parameters), and that also checks the permutations of hypotheses. The elaborated types are in the worker's declaration records, so the comparison can run on `Expr`s rather than text. A whitelist entry with a reason covers a deliberate exception.
+
+## Resolution (engine owner, 2026-11-30)
+
+`./prove dev facts [--check]` (which elaborates every example and demo anyway) compares each theorem of a chapter's `examples/` and `demos/` that has no `sorry` with every locked theorem of its gate and twin (`Prove.gateLeaks`, `tools/Prove/Dev/Facts.lean`). The comparison is on the elaborated types the worker prints, normalised: leading binders renamed by position, top-level hypotheses sorted, and the minimum taken over every order of the binders (at most six), so renamed atoms, renamed variables and permuted hypotheses all match. A match is a problem: "`Leak.split_neither` proves the statement of gate theorem `DeMorgan.not_or_split` (…), up to names and the order of hypotheses". A deliberate exception carries `-- @gate-leak-ok reason=…` on the theorem's line or the line above. Chapter 05 has no match today (`./prove dev facts --only 05`). Not covered: a theorem written only inside a lesson's `lean` fence (it is not elaborated); a fence that copies a demo is covered through the demo. Selftest row `variants/136-gate-leak-lint`.
+
+## Site owner note (2026-11-30)
+
+No site change. The engine's check above compares elaborated types, which the site build does not have; a text comparison in the site would miss the renamed and permuted statements the request is about. On the case the engine does not cover, a theorem written only in a lesson's `lean` fence: the site build refuses a `lean` fence that is not a verbatim part of a committed `.lean` file (§3.2), so a fence theorem always lives in some file. The engine check covers it when that file is an example or a demo; a fence copied from an exercise or a solution is not covered, and the engine check could extend to those files if the integrator wants it.

@@ -11,16 +11,16 @@
   "sentence": "A statement is a type, a proof is a value of that type, and Lean's small kernel checks only that the value fits the type. Whether the statement says what you meant is your job.",
   "blurb": "Learn to state what you mean as a theorem, build a proof a machine checks, and say exactly what it does not establish. For programmers and mathematicians. A free course in a Git repository: Lean on your machine or in Codespaces, proof states in your browser, solutions included.",
   "labs": [
-    { "id": "proof-theater", "name": "Proof Theater", "tier": "A + local file", "height": "lg", "phase": 0 },
-    { "id": "tactic-predictor", "name": "Tactic Predictor", "tier": "A", "height": "md", "phase": 0 },
-    { "id": "truth-table", "name": "Truth Table", "tier": "B", "height": "md", "phase": 0 },
-    { "id": "goal-tree", "name": "Goal Tree", "tier": "A", "height": "md", "phase": 1 },
-    { "id": "evaluation-stepper", "name": "Evaluation Stepper", "tier": "B", "height": "md", "phase": 1 },
-    { "id": "quantifier-game", "name": "Quantifier Game", "tier": "B", "height": "md", "phase": 2 },
-    { "id": "mutation-arena", "name": "Mutation Arena", "tier": "A", "height": "lg", "phase": 2 },
-    { "id": "plausible-proof", "name": "Spot the Plausible Proof", "tier": "A", "height": "md", "phase": 1 },
-    { "id": "name-forge", "name": "Name Forge", "tier": "A", "height": "md", "phase": 3 },
-    { "id": "blueprint-viewer", "name": "Blueprint Viewer", "tier": "A", "height": "lg", "phase": 3 }
+    { "id": "proof-theater", "name": "Proof Theater", "line": "Step through a proof with Lean's own goals at every line, predict the goal count first, or open your own proof's states.", "tier": "A + local file", "height": "lg", "phase": 0 },
+    { "id": "tactic-predictor", "name": "Tactic Predictor", "line": "Pick the tactic you would try at a goal, then see what Lean recorded for each candidate.", "tier": "A", "height": "md", "phase": 0 },
+    { "id": "truth-table", "name": "Truth Table", "line": "Build a proposition and see its truth table; every formula the course ships is checked in Lean.", "tier": "B", "height": "md", "phase": 0 },
+    { "id": "goal-tree", "name": "Goal Tree", "line": "A proof as a tree of goals that grows one tactic at a time; a wrong choice shows as a dead end.", "tier": "A", "height": "md", "phase": 0 },
+    { "id": "evaluation-stepper", "name": "Evaluation Stepper", "line": "An expression computed one rule at a time, every step checked by rfl; where computing stops, Lean's own message.", "tier": "B", "height": "md", "phase": 0 },
+    { "id": "quantifier-game", "name": "Quantifier Game", "line": "∀ picks, ∃ answers: play a statement over a small domain.", "tier": "B", "height": "md", "phase": 2 },
+    { "id": "mutation-arena", "name": "Mutation Arena", "line": "Which statements kill which wrong implementations.", "tier": "A", "height": "lg", "phase": 2 },
+    { "id": "plausible-proof", "name": "Spot the Plausible Proof", "line": "A proof that reads well: mark the lines you doubt, pick a tag, then read what the tools said.", "tier": "A", "height": "md", "phase": 0 },
+    { "id": "name-forge", "name": "Name Forge", "line": "Guess a Mathlib name and check it against the pinned library, with its type.", "tier": "A", "height": "md", "phase": 3 },
+    { "id": "blueprint-viewer", "name": "Blueprint Viewer", "line": "A formalization plan as a graph of declarations, with what is still sorry.", "tier": "A", "height": "lg", "phase": 3 }
   ],
   "ai_tags": [
     "sorry-hidden", "axiom-smuggled", "native-decide-trust", "hallucinated-lemma", "hallucinated-tactic", "deprecated-name",
@@ -33,5 +33,22 @@
   "accent_waivers": [
     { "other": "#0B6B5C", "ruling": "DECISIONS/0000-owner-rulings.md #28: waiver granted, the accent is already live on the indicogni.com course index" }
   ],
-  "repo_strip_command": "./prove check"
+  "repo_strip_command": "./prove check",
+  "repo": "https://github.com/Indicogni/prove-it",
+  "repo_raw": "https://raw.githubusercontent.com/Indicogni/prove-it/main/",
+  "paths_info": {
+    "essentials": { "line": "The shortest complete route through the spine: statements as types, proof states, connectives, quantifiers, equality, induction, automation, and auditing a proof someone else wrote, with a capstone at the end.", "for": "Anyone who wants the whole idea in the fewest hours." },
+    "software": { "line": "The whole spine, then verified functions, invariants in types, Hoare triples, bits, round trips, refinement and state machines, ending in a software capstone.", "for": "Programmers who want to prove things about code they could ship." },
+    "math": { "line": "The whole spine, then Mathlib: numbers and casts, sets and functions, number theory, combinatorics, limits, and algebraic structures with a blueprint, ending in a formalization you plan.", "for": "Mathematicians and students who want to formalize mathematics." },
+    "math-express": { "line": "A shorter road to Mathlib for people who already write proofs: two fast-lane lessons in place of the programming chapters, the proof chapters of the spine, then the Mathematics branch.", "for": "People who write proofs and want Mathlib soon." },
+    "mastery-software": { "line": "The Software path, then dependent types, the kernel and its axioms, proof engineering, macros, writing tactics, and proofs in an AI world.", "for": "Engineers who want to own the tool, not only use it." },
+    "mastery-math": { "line": "A Mathematics path, then the same Mastery chapters plus Mathlib in depth.", "for": "Mathematicians who want to own the tool, not only use it." }
+  },
+  "hero_example": { "key": "05-connectives/examples/AndSwap", "decl": "and_swap", "anchor": "s3", "lesson": "05-01" },
+  "personas": [
+    { "id": "se", "title": "You write software", "line": "Start from programs you can run, then see a test pass beside a proof that covers every input. Logic arrives as a type system.", "path": "software", "lens": "code" },
+    { "id": "ma", "title": "You do mathematics", "line": "You are an expert in proof and a beginner in type theory. A fast lane skips the programming basics, and graded math exercises start in chapter 03.", "path": "math-express", "lens": "math" },
+    { "id": "st", "title": "You are a student", "line": "Small wins every few minutes, paper proofs beside Lean proofs, and every worked step labelled as a safe step or a choice.", "path": "essentials", "lens": "both" },
+    { "id": "cu", "title": "You are curious", "line": "You have read about AI provers or a big formalization and want to know what was checked. Essentials is a complete short course with a real ending.", "path": "essentials", "lens": "both" }
+  ]
 }

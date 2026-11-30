@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-02 read-the-error and the M25 callout source. A tactic works on the first goal (p); hq proves
+# q, so Lean reports a type mismatch at `exact hq`, and the block stops there (one error).
+expect = "error type-mismatch"

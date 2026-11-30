@@ -456,7 +456,7 @@ The reference file is `solutions/chapters/05-connectives/ai/1-needless-classical
 The assistant claims that a suspended session can never write, and its theorem builds. Your job is not to find an error in the proof; there is none. It is to decide whether the theorem says anything about any session at all.
 
 ### 05-ai2 hint 2
-Look for a witness, as in 05-05: values for `active`, `suspended` and `canWrite` that make all four hypotheses true. `hActive` and `hSuspended` fix two of the values. Put them into `activeRule` and see what happens. Then read Lean's warnings: the editor shows them, and so does `.prove-out/05-ai2.log`, the raw log whose path the check prints. Which hypothesis does the assistant's proof never use?
+Look for a witness, as in 05-05: values for `active`, `suspended` and `canWrite` that make all four hypotheses true. `hActive` and `hSuspended` fix two of the values. Put them into `activeRule` and see what happens. Then read Lean's warnings: `./prove check 05-ai2` prints them under its "elaborated:" line, and the editor shows them too. Which hypothesis does the assistant's proof never use?
 
 ### 05-ai2 hint 3
 `session_hyps_clash` needs one line, and the assistant's own proof already contains it. `suspended_never_writes_fixed` starts `intro hWrite`; then ask what `writeRule hWrite` is a proof of.
@@ -465,7 +465,7 @@ Look for a witness, as in 05-05: values for `active`, `suspended` and `canWrite`
 The solved file is `solutions/chapters/05-connectives/ai/2-vacuous/SuspendedNeverWrites.lean`, and the verdict with its evidence is `solutions/chapters/05-connectives/ai/2-vacuous/ANSWER.md`. Write your own verdict in `NOTES.md` before you open the answer.
 
 ### 05-gate hint 1
-The gate asks for five proofs about "not", "or" and "and". `not_or_split`: neither `p` nor `q` holds, so show that each one fails. `not_or_join`: the converse. `not_or_iff`: both directions at once, built from the first two. `not_and_of_not_or_not`: if one of them fails, they do not both hold. `not_or_not_of_not_and`: if they do not both hold, one of them fails. Only this last law may use a classical step; the hidden checks hold the others to no axiom at all.
+The gate asks for five proofs about "not", "or" and "and". `not_or_split`: neither `p` nor `q` holds, so show that each one fails. `not_or_join`: the converse. `not_or_iff`: both directions at once, built from the first two. `not_and_of_not_or_not`: if one of them fails, they do not both hold. `not_or_not_of_not_and`: if they do not both hold, one of them fails. Only this last law may use a classical step; the grader holds the others to the constructive axiom list, which refuses `Classical.choice`.
 
 ### 05-gate hint 2
 Read `¬X` as `X → False` (lesson 05-03). One plan per law:

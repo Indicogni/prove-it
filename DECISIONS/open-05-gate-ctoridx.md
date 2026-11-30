@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 Gate twin: generated `ctorIdx` helpers fail the hidden-check guard
 
-Status: open question (engine owner: GRADE builder). Recorded 2026-11-29 by the chapter 05 gate builder. Nothing here blocks the chapter; the workaround below is in place.
+Status: resolved 2026-11-30 by the engine owner (below). Recorded 2026-11-29 by the chapter 05 gate builder. Nothing here blocks the chapter; the workaround below is in place.
 
 ## Evidence
 
@@ -21,3 +21,11 @@ A second, separate finding from the same file: a definition by pattern matching 
 ## Request
 
 In `checkHidden`, skip an `@[implemented_by]` entry when its declaration is a generated constructor-index helper (`Lean.isCtorIdxCore? env n` holds and the target is `n` followed by `_impl`), or more generally when the same entry is present in the challenge environment, which is built from course-controlled text only. Chapter 05 then drops the two `set_option genCtorIdx false in` lines; later chapters never need them.
+
+## Resolution (engine owner, 2026-11-30)
+
+The general form: `Grade.checkHidden` skips an `@[implemented_by]` entry of the graded module when the challenge module records the same entry (same declaration, same implementation), because the challenge is built from course text only and the definition-body check already locks the supplied types (`tools/Grade/Witness.lean`, `compiledOverrides` now returns the implementation name too). A learner's own `@[implemented_by]`, `@[extern]` or `@[csimp]` is still refused (attack case 51). Selftest row `variants/119-twin-reference-ctoridx` plants a twin gate with a supplied two-constructor type and a hidden fragment: the reference passes and no `ctorIdx` line appears. Chapter 05 may now drop the two `set_option genCtorIdx false in` lines.
+
+## Chapter applied (chapter 05, 2026-11-30)
+
+The twin, its solution and its six mutants no longer carry `set_option genCtorIdx false in`; the reference passes and all six mutants are still rejected. Nothing is committed.

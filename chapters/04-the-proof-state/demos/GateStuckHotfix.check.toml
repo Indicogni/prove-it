@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Gate 04 read-the-state item (deploy_now). Answer: the goal became unprovable after
+# `apply hotfixRule` (h1). It replaced the provable goal canDeploy by two goals, hotfix and onCall;
+# nothing in the context proves onCall (no hypothesis has it as its type or its conclusion), so the
+# second goal is a dead end. `exact hHotfix` (h2) is fine. The repair: apply deployRule, or
+# `exact deployRule (mergeRule hTests hReview) hStaged`. No SAFE/CHOICE labels: they would point
+# at the answer. The statement is the gate's, proved here only with `sorry`, so the gate-leak lint
+# does not apply (a theorem with `sorry` proves nothing).
+expect = "sorry deploy_now"

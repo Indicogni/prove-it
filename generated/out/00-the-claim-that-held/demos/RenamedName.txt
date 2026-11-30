@@ -1,0 +1,9 @@
+00-the-claim-that-held/demos/RenamedName  RenamedName.lean
+elaborated: no errors
+chapters/00-the-claim-that-held/demos/RenamedName.lean:11:47: warning: `Nat.lt_succ` has been deprecated: Use `Nat.lt_succ_iff` instead
+
+Note: `Nat.lt_succ_iff` is protected. References to this constant must include its prefix `Nat` even when inside its namespace.
+
+Hint: Replace the deprecated name:
+  Nat.lt_succ_̲i̲f̲f̲
+goal met: pass  (no sorry; axioms: none)

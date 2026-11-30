@@ -1,0 +1,33 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact hSigned",
+   "range": [13, 2, 13, 15],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Type mismatch\n  hSigned\nhas type\n  signedIn\nbut is expected to have type\n  verified",
+     "severity": "error",
+     "range": [13, 2, 13, 15]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "WrongHypothesis.verified_user",
+   "closed": [],
+   "before":
+   [{"text":
+     "signedIn verified : Prop\nhSigned : signedIn\nhVerified : verified\n⊢ verified",
+     "target": "verified",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["signedIn", "verified"]},
+      {"value": null, "type": "signedIn", "names": ["hSigned"]},
+      {"value": null, "type": "verified", "names": ["hVerified"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "04-the-proof-state/demos/WrongHypothesis",
+ "decl": "WrongHypothesis.verified_user"}

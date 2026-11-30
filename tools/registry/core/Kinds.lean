@@ -61,6 +61,23 @@ theorem noGoals : True := by
 theorem contradictionFailed (p : Prop) (hp : p) : p ∧ True := by
   contradiction
 
+-- @kind anonymous-constructor | Invalid `⟨...⟩` notation
+theorem anonymousConstructor (p q : Prop) (h : p ∧ q) : q ∨ p := by
+  exact ⟨h.2, h.1⟩
+
+-- @kind function-expected | Function expected
+theorem functionExpected (p q : Prop) (h : p ↔ q) (hp : p) : q := by
+  exact h hp
+
+-- @kind rcases-failed | Tactic `rcases` failed
+theorem rcasesFailed (p q : Prop) (h : p ∨ q) : q ∨ p := by
+  obtain ⟨hp, hq⟩ := h
+  exact Or.inl hq
+
+-- @kind apply-failed | Tactic `apply` failed
+theorem applyFailed (p q : Prop) (hnq : ¬q) : ¬p := by
+  apply hnq
+
 end Kinds
 
 -- @kind parse-error | unexpected

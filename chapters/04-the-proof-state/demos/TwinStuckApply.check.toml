@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Gate 04 twin read-the-state item (dvd_sum_now). Answer: after `apply Nat.dvd_add` (t1). The
+# goal a ∣ c + d was provable (Nat.dvd_trans hab hb), but the split asks for a ∣ c and a ∣ d,
+# and neither follows from the context: with a = b = 2 and c = d = 1 every hypothesis holds
+# (2 ∣ 2, 2 ∣ 1 + 1) while 2 ∣ 1 is false. Same dead end as demos/SumSplitDeadEnd.lean. No
+# SAFE/CHOICE labels: they would point at the answer. Proved only with `sorry`, so the gate-leak
+# lint does not apply.
+expect = "sorry dvd_sum_now"

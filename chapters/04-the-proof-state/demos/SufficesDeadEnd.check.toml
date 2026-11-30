@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 04-04-st: `suffices hHand : approvedByHand by exact manualRule hHand` (anchor d2) is the CHOICE
+# that loses the proof. The `by` block closes releaseOk from hHand, and the goal left is
+# approvedByHand, which no hypothesis proves (take approvedByHand := False and every other atom
+# := True: all hypotheses hold and the goal is false). The `have hFits` step before it is safe and
+# is never used; the `sorry` marks where no tactic can continue. The fix is in
+# exercises/04-st-the-claim-that-cannot-be-shown (exact releaseRule (fitsSums hFits) hFits).
+expect = "sorry release_ok"

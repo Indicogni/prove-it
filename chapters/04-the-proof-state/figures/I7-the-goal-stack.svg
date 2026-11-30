@@ -1,0 +1,82 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 700" role="img">
+  <title>A tactic acts on the first goal of the list only; the goals after it wait their turn</title>
+  <desc>Four panels, top to bottom, with placeholder statements A and B and no Lean output. The top panel, start: a single card, A and B, with the cursor, a filled triangle and the word first, pointing at it. An arrow labelled constructor leads to the next panel: two cards in a column, A on top with the cursor and the word first, B below it with the word waits. An arrow labelled exact hA leads to the third panel: the card A now has a check mark and the word closed, and the cursor with the word first has moved down to B. The fourth panel goes back to the state right after constructor (A first, B waits) and runs exact hB instead: the arrow for exact hB points at the first card, A, which is drawn dashed with a cross and the words hB does not fit A; the card B below says not reached, because the tactic never looks past the first card. The legend says: the triangle marks the first goal, the only goal these tactics see. Below a rule, a last panel shows that new goals go on top: for (A and B) and C, the first constructor leaves A and B first and C waiting; constructor on that first card puts A and B on top of C, so the list reads A, B, C.</desc>
+  <defs>
+    <marker id="i7ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <!-- Panel: the start -->
+  <text class="fig-muted" x="8" y="14">start</text>
+  <text class="fig-label" x="70" y="42" text-anchor="end">first</text>
+  <polygon class="fig-accent" points="76,32 86,38 76,44"/>
+  <g class="fig-card"><rect x="92" y="22" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="172" y="42" text-anchor="middle">A ∧ B</text>
+
+  <path class="fig-arrow" d="M172 54 V86" marker-end="url(#i7ah)"/>
+  <text class="fig-label" x="180" y="74">constructor</text>
+
+  <!-- Panel: after constructor -->
+  <text class="fig-muted" x="8" y="104">after constructor: A first, B waits</text>
+  <text class="fig-label" x="70" y="132" text-anchor="end">first</text>
+  <polygon class="fig-accent" points="76,122 86,128 76,134"/>
+  <g class="fig-card"><rect x="92" y="112" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="172" y="132" text-anchor="middle">A</text>
+  <g class="fig-card"><rect x="92" y="150" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="172" y="170" text-anchor="middle">B</text>
+  <text class="fig-muted" x="258" y="170">waits</text>
+
+  <path class="fig-arrow" d="M172 182 V214" marker-end="url(#i7ah)"/>
+  <text class="fig-label" x="180" y="202">exact hA</text>
+
+  <!-- Panel: after exact hA -->
+  <text class="fig-muted" x="8" y="232">after exact hA: B is first now</text>
+  <g class="fig-card closed"><rect x="92" y="240" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="130" y="260" text-anchor="middle">A</text>
+  <text class="fig-closed" x="196" y="260" text-anchor="middle">✓ closed</text>
+  <text class="fig-label" x="70" y="298" text-anchor="end">first</text>
+  <polygon class="fig-accent" points="76,288 86,294 76,300"/>
+  <g class="fig-card"><rect x="92" y="278" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="172" y="298" text-anchor="middle">B</text>
+
+  <!-- Panel: the wrong line, from the state after constructor -->
+  <text class="fig-muted" x="8" y="340">or, right after constructor (A first, B waits):</text>
+  <text class="fig-label" x="70" y="368" text-anchor="end">first</text>
+  <polygon class="fig-accent" points="76,358 86,364 76,370"/>
+  <g class="fig-card failed"><rect x="92" y="348" width="160" height="32" rx="7"/></g>
+  <text class="fig-failed" x="172" y="368" text-anchor="middle">✗ hB does not fit A</text>
+  <g class="fig-card"><rect x="92" y="386" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="130" y="406" text-anchor="middle">B</text>
+  <text class="fig-muted" x="198" y="406" text-anchor="middle">not reached</text>
+  <text class="fig-label" x="292" y="356" text-anchor="end">exact hB</text>
+  <path class="fig-arrow" d="M284 360 Q284 366 255 366" marker-end="url(#i7ah)"/>
+
+  <!-- Panel: new goals go on top -->
+  <path class="fig-line" d="M8 450 H292"/>
+  <text class="fig-muted" x="8" y="470">new goals go on top: (A ∧ B) ∧ C</text>
+  <text class="fig-muted" x="8" y="490">after the first constructor:</text>
+  <text class="fig-label" x="70" y="518" text-anchor="end">first</text>
+  <polygon class="fig-accent" points="76,508 86,514 76,520"/>
+  <g class="fig-card"><rect x="92" y="498" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="172" y="518" text-anchor="middle">A ∧ B</text>
+  <g class="fig-card"><rect x="92" y="536" width="160" height="32" rx="7"/></g>
+  <text class="fig-goal" x="172" y="556" text-anchor="middle">C</text>
+  <text class="fig-muted" x="258" y="556">waits</text>
+
+  <path class="fig-arrow" d="M40 530 V580" marker-end="url(#i7ah)"/>
+
+  <text class="fig-label" x="8" y="594">constructor on A ∧ B: A, B go on top of C</text>
+  <text class="fig-label" x="70" y="622" text-anchor="end">first</text>
+  <polygon class="fig-accent" points="76,612 86,618 76,624"/>
+  <g class="fig-card"><rect x="92" y="602" width="160" height="28" rx="7"/></g>
+  <text class="fig-goal" x="172" y="620" text-anchor="middle">A</text>
+  <g class="fig-card"><rect x="92" y="634" width="160" height="28" rx="7"/></g>
+  <text class="fig-goal" x="172" y="652" text-anchor="middle">B</text>
+  <g class="fig-card"><rect x="92" y="666" width="160" height="28" rx="7"/></g>
+  <text class="fig-goal" x="172" y="684" text-anchor="middle">C</text>
+  <text class="fig-muted" x="258" y="684">waits</text>
+
+  <!-- Legend -->
+  <polygon class="fig-accent" points="8,426 18,432 8,438"/>
+  <text class="fig-ink" x="24" y="436">first: the only goal these tactics see</text>
+</svg>

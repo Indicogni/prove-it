@@ -62,7 +62,7 @@ Step through all four theorems of `ClassicalMoves.lean`. At each step, note whic
 :::
 
 :::reveal a
-Yes. The library proves excluded middle for every proposition. The `#check` card of `Classical.em`, from `demos/PrintConnectives.lean`:
+Yes. The library proves excluded middle for every proposition. The `#check` card of {{name Classical.em}}, from `demos/PrintConnectives.lean`:
 
 ```lean
 /-- info: Classical.em (p : Prop) : p ∨ ¬p -/
@@ -128,7 +128,7 @@ If you picked "No: Lean is constructive", you had half of the story. Lean also p
 
 Here is each move with its card from `demos/PrintConnectives.lean`.
 
-**Proof by cases on a proposition.** The tactic `by_cases` takes a proposition and a name: `by_cases hp : p` reads "split on whether `p` holds, and call the evidence `hp`". It splits the goal into {{fact 05-connectives/examples/ClassicalMoves#s1 goals_after}} goals, one for each answer to that question:
+**Proof by cases on a proposition.** The tactic {{tactic by_cases}} takes a proposition and a name: `by_cases hp : p` reads "split on whether `p` holds, and call the evidence `hp`". It splits the goal into {{fact 05-connectives/examples/ClassicalMoves#s1 goals_after}} goals, one for each answer to that question:
 
 :::state 05-connectives/examples/ClassicalMoves@s1 after
 
@@ -318,7 +318,7 @@ The undecided split:
 
 ### The contrapositive is not the inverse
 
-A rule `p → q` has three relatives: its **converse** `q → p` swaps the sides, its **inverse** `¬p → ¬q` negates both, and its **contrapositive** `¬q → ¬p` does both. Only the contrapositive follows from the rule (by `mt`, no axiom); the rule follows back from it only classically.
+A rule `p → q` has three relatives: its **converse** `q → p` swaps the sides, its **inverse** `¬p → ¬q` negates both, and its **contrapositive** `¬q → ¬p` does both. Only the contrapositive follows from the rule (by {{name mt}}, no axiom); the rule follows back from it only classically.
 
 :::figure I167 caption="What you're looking at: the edit rule with its converse, inverse and contrapositive; only the contrapositive follows, and the inverse fails for an owner who is not an editor." misread="negating both sides of a rule gives a rule that follows from it"
 
@@ -389,7 +389,7 @@ Before you go on, predict which of the file's four theorems list `Classical.choi
 #print axioms not_not_elim
 ```
 
-`cases_on_p` splits on an arbitrary `p`, so `by_cases` uses `Classical.propDecidable`. `not_not_elim` and `of_contrapositive` call `Classical.byContradiction`. `modus_tollens` proves a negation, so `intro` does all the work.
+`cases_on_p` splits on an arbitrary `p`, so `by_cases` uses `Classical.propDecidable`. `not_not_elim` and `of_contrapositive` call {{name Classical.byContradiction}}. `modus_tollens` proves a negation, so `intro` does all the work.
 :::
 
 Try the same command on `examples/DecidedSplit.lean` and `examples/UndecidedSplit.lean` and compare.

@@ -5,16 +5,20 @@ This file is the map of the `./prove` engine: its module boundaries, its process
 grading pipeline step by step, and who owns which file. The binding rules are AUTHORING §6, §7.5–§7.10,
 §8 and §9 (today in `DECISIONS/AUTHORING.full-design.md`); this file says where each rule lives in code.
 
-Status: **Phase 0 vertical slice, integrated** (§16.1 steps 3–5, 2026-11-29). `lake build` succeeds
-with no warnings; `./prove check` runs the whole §8.3 pipeline (text stage, two worker processes,
-the clean grading process, the CLI stage) on the planted items; `./prove dev selftest` passes 159
-planted rows (111 CLI rows on `tools/selftest/course/`, the grader's 48-case attack corpus; rows
-17–53 and attack cases 48–51 come from red-team round 1, rows 54–90 and attack cases 52–53 from
-round 2, rows 91–111 and attack cases 54–56 from round 3, see AUDIT-LOG/engine.md), the
+Status: **Phase 0 vertical slice, integrated** (§16.1 steps 3–5, 2026-11-29), **plus the chapter 05
+engine requests and the features §16.1 schedules before chapters 00–04** (2026-11-30: `dev labs`
+with the Tactic Predictor and the Evaluation Stepper, `live` and the browser versions of practice
+items, `my-proofs init`; see AUDIT-LOG/engine.md). `lake build` succeeds with no warnings;
+`./prove check` runs the whole §8.3 pipeline (text stage, two worker processes, the clean grading
+process, the CLI stage) on the planted items; `./prove dev selftest` passes 185 planted rows (137
+CLI rows on `tools/selftest/course/`, the grader's 48-case attack corpus; rows 17–53 and attack
+cases 48–51 come from red-team round 1, rows 54–90 and attack cases 52–53 from round 2, rows
+91–111 and attack cases 54–56 from round 3, rows 112–137 from the chapter 05 requests), the
 authoring lints on both planted courses and the extractor golden cases; the site renders states
 the engine wrote ("Generated data", section 5). What is still a stub fails with `not implemented yet: …` and exit
 code 2; a stub grader check (11 vocabulary, 17 mutation) returns a failing finding with the same
-text, so nothing can pass by accident. `scripts/ci/check-all.sh` runs every local CI step.
+text, so nothing can pass by accident. `scripts/ci/check-all.sh` runs every local CI step,
+including `dev labs --check` and the Truth Table cross-check (`scripts/ci/truth-table-check.sh`).
 
 ## 1. Package and libraries
 
@@ -128,14 +132,14 @@ section 9 below and works around it in their own files until it is merged.
 | `Common.Basic` | `ProveError`, exit codes, `notImplementedIO`/`notImplemented`, `Package`, axiom allow-lists, heartbeat cap, timeouts, `nameMatches`, `pad2` | §8.2, §7.8 |
 | `Common.Text` | line splitting with newline normalisation, trimming, `blankCommentsAndStrings` (comments and strings to spaces, positions kept) | §7.6 |
 | `Common.Regex` | a backtracking regex engine (Lean core has none) for the outcome grammar and the GAP regex cross-checks | §7.8 |
-| `Common.Gap` | GAP marker scanners (checked against the §7.6 regexes), `scan`, `markersLeft`, `placeholdersOutside`, the overlay rule, `reconstructChallenge` | §7.6, §8.3 step 2 |
+| `Common.Gap` | GAP marker scanners (checked against the §7.6 regexes), `scan`, `markersLeft`, `placeholdersOutside`, the overlay rule, `reconstructChallenge`, `-- @shipped` regions and `expectedStarter` | §7.6, §8.3 step 2 |
 | `Common.Outcome` | the outcome grammar, `Observed`, `Outcome.satisfiedBy`, `Observed.describe` | §7.8 |
-| `Common.CheckToml` | `CheckConfig`, the strict decoder on Lake's TOML parser, `allowedAxioms`, `importRoots`, `authoringProblems` | §7.8 |
+| `Common.CheckToml` | `CheckConfig`, the strict decoder on Lake's TOML parser, `allowedAxioms`, `allowedAxiomsFor` (`axioms_by_name`), `hypothesesOff` (the `hypotheses` table), `witnessApplies`, `importRoots`, `authoringProblems` | §7.8 |
 | `Common.Id` | item IDs and lesson/chapter targets, the folder of each item kind | §7.1 |
 | `Common.Paths` | `Layout` (every engine path; `statesFile`/`outFile` are `generated/{states,out}/<key>`, the key's `/` as folders), fact keys, solution mirror paths, workspace names, `findCourseRoot`, `resolveItem` | §6, §7.1, §7.2, §9.1, §9.2 |
-| `Common.WorkerSchema` | `WorkerOutput` and its parts (`WMessage`, `WDecl`, `WTactic`, `TacticShape`, `WSyntaxNode`, `WConstant`, `WStep`, `WGoal`, `WEval`), the worker command line `WorkerCommand` | §8.4, §9.2 |
+| `Common.WorkerSchema` | `WorkerOutput` and its parts (`WMessage`, `WDecl`, `WTactic`, `TacticShape`, `WSyntaxNode`, `WConstant`, `WStep`, `WGoal`, `WEval`, `WPrediction`, `WCandidate`), the worker command line `WorkerCommand` | §8.4, §9.2, §7.13 |
 | `Common.GradeSchema` | `CheckId` (the 19 checks of §8.5, numbered), `Finding`, `GradeRequest`, `GradeReport` | §8.5, §8.3 |
-| `Common.Registry` | tactic and construct registry schemas, `TacticPredicate.admits`, `PathList`, `availableOnEveryPath` | §3.7, §9.4 |
+| `Common.Registry` | tactic and construct registry schemas (each entry with the `name` prose uses), `TacticPredicate.admits`, `PathList`, `availableOnEveryPath` | §3.7, §9.4 |
 | `Common.Kinds` | `generated/lean-kinds.json` schema, `LeanKinds.classify`, `linterName?` | §9.3 |
 | `Common.Normalize` | the §8.10 normaliser | §8.10 |
 | `Common.FrontMatter` | the §7.3 restricted YAML subset | §7.3 |
@@ -157,9 +161,13 @@ Conventions every component follows:
 ```
 prove-worker <file.lean> --out <json> [--module <Name>] [--olean <path>] [--learner-end <N>]
              [--heartbeats <N>] [--root <dir>] [--no-states] [--deny-io] [--skip-io]
+             [--predict <model.json>]
 prove-worker --grade <request.json> --out <report.json|->
 prove        --grade <request.json> --out <report.json|->     (the same grading mode)
 ```
+
+`--predict` (course files only, never a learner's graded file) runs the Tactic Predictor
+candidates of a lab model (`Worker.Predict`) and fills `WorkerOutput.predictions`.
 
 Exit code 0 when the JSON document was written (whatever the file's own errors), 2 on a worker failure.
 
@@ -192,14 +200,14 @@ Exit code 0 when the JSON document was written (whatever the file's own errors),
 | 6 | kernel replay | clean | `Grade.checkReplay` | Grade/Replay.lean | working (per-constant attribution) |
 | 7 | statement lock | clean | `Grade.checkStatements`, `Grade.lockOne` | Grade/Statement.lean | working (ported, strict) |
 | 8 | definition bodies (E1) | clean | `Grade.checkDefBodies` | Grade/DefBody.lean | working (auxiliary theorems by type) |
-| 9 | axioms | clean | `Grade.checkAxioms`, `Common.axiomsOf` | Grade/Axioms.lean | working (prints the item's allow-list) |
+| 9 | axioms | clean | `Grade.checkAxioms`, `Common.axiomsOf` | Grade/Axioms.lean | working (prints the allow-list; `axioms_by_name` gives one theorem its own) |
 | 10 | forbidden constants | clean | `Grade.checkForbidden` | Grade/Forbid.lean | working |
 | 11 | vocabulary | clean | `Grade.checkVocabulary` | Grade/Vocabulary.lean | stub (lands before 11) |
-| 12 | tactic and construct policy | cli | `Grade.checkPolicy` (called by `Prove.cliChecks`, lines from `Prove.policedRanges`) | Grade/Policy.lean | working |
-| 13 | hypotheses used | clean | `Grade.checkHypotheses` | Grade/Hypotheses.lean | working (advice; a gate with `--reference`) |
-| 14 | witnesses | clean | `Grade.checkWitnesses` | Grade/Witness.lean | working |
+| 12 | tactic and construct policy | cli | `Grade.checkPolicy` (called by `Prove.cliChecks`, lines from `Prove.policedRanges`) | Grade/Policy.lean | working (an unregistered library constant is refused unless `search = true`) |
+| 13 | hypotheses used | clean | `Grade.checkHypotheses` | Grade/Hypotheses.lean | working (advice; a gate with `--reference`; the `hypotheses` table exempts named theorems) |
+| 14 | witnesses | clean | `Grade.checkWitnesses`, `Grade.appliesFindings` | Grade/Witness.lean | working (`witness_applies`: the proof's head constant is the named theorem) |
 | 15 | kills | clean | `Grade.checkKills` | Grade/Witness.lean | working |
-| 16 | hidden checks | clean | `Grade.checkHidden` | Grade/Witness.lean | working (remediation lesson on each failure) |
+| 16 | hidden checks | clean | `Grade.checkHidden` | Grade/Witness.lean | working (remediation lesson on each failure, also on a `#guard_msgs` pin through `GradeRequest.lessonSpans`; an override the challenge records too, such as `T.ctorIdx`'s `@[implemented_by]`, is course text) |
 | 17 | mutation | clean | `Grade.checkMutation` | Grade/Mutation.lean | stub (lands before 11) |
 | 18 | `either` slots | cli | not started | — | later (before 06) |
 | 19 | library variants | cli | not started | — | later (before 42) |
@@ -224,9 +232,33 @@ Which clean checks an item runs is decided by `Prove.cleanChecks` from its `chec
   `facts/engine.json`; `--root <course>` runs a fixture course into that course's `generated/`
   (the site fixture is regenerated this way by `site/test-fixtures/regen.mjs`). `lean-kinds.json`
   is always written to the engine checkout.
-* **Outputs.** `generated/out/<key>.txt`: the result without its hints and raw-log lines, with each
-  learner error and warning as `<file>:<line>:<col>: <severity>: <text>` (what `:::expected` and
-  `:::read-the-error` show).
+* **Outputs.** `generated/out/<key>.txt` is exactly what `./prove check` prints for the file
+  (`Prove.renderText`) without its hints and raw-log lines: the one-line "elaborated:" summary,
+  then every learner error and warning in full as `<file>:<line>:<col>: <severity>: <text>`, then
+  the verdict (what `:::expected` and `:::read-the-error` show). A demo or example whose outcome is
+  not `pass` prints "as expected: <outcome>"; a run of several files ends "N in starter state, M
+  passed[, J as expected], K not met".
+* **Facts per anchor** carry the anchor's `line` (`{{fact <key>#<anchor> line}}`).
+* **Lab data (`./prove dev labs`, `Prove.Dev.Labs`).** Models live in `labs/models/<lab>/<key>.json`,
+  data in `generated/labs/<lab>/<key>.json`. *Tactic Predictor*: the model names anchors of the
+  course file `chapters/<key>.lean` and candidate tactics; the worker runs each candidate in the
+  anchored step's own context with error recovery off (`Worker.Predict`) and records `progress`,
+  `closed`, `error` or `no-change`, the goals after it and Lean's messages (the format
+  `site/lib/labdata.mjs` checks). *Evaluation Stepper*: the model lists frames (and `stuck: true`
+  on a step that must fail); the engine elaborates one `example … := rfl` per step after the
+  model's source file, records Lean's message for each stuck step and the first frame's `#eval`
+  value, and refuses a stepped function defined by well-founded recursion. Goal Tree and Proof
+  Theater need nothing beyond `generated/states/`.
+* **Live links (`./prove live`, `Prove.LiveLink`, `Prove.Cmd.Live`).** lz-string `compressToBase64`
+  and `liveSource` are ported from `site/lib/livelink.mjs`, byte for byte (a `#guard` pins the R5
+  vector). `./prove dev gen` writes `generated/live.json`: the browser version of every Essentials
+  Warm-up and Core exercise (its starter under an "ungraded" first line).
+* **Lints in `dev gen` and `dev facts`.** `dev gen`: a `-- @shipped` region is for review and AI
+  items, carries a `-- GAP` marker, and its body is taken from the starter (`Gap.expectedStarter`);
+  every ```` ```text ```` fence of `CONCEPTS.md` and `HINTS.md` that quotes Lean output is a
+  substring of a file under `generated/out/`. `dev facts`: no example or demo proves a locked gate
+  or twin statement up to renaming and the order of hypotheses (`gateLeaks`; `-- @gate-leak-ok
+  reason=…` marks an exception).
 
 ## 6. Ownership
 
@@ -235,7 +267,10 @@ Which clean checks an item runs is decided by `Prove.cleanChecks` from its `chec
 | engine architect | `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `tools/Common/**`, `tools/Common.lean`, this file | — |
 | WORKER builder | `tools/Worker/**`, `tools/Worker.lean`, `tools/selftest/golden/**` | `Worker/Main.lean`'s `--grade` branch stays a one-line hand-off |
 | GRADE builder | `tools/Grade/**`, `tools/Grade.lean` | — |
-| CLI builder | `tools/Prove/**`, `tools/Prove.lean`, the registries (`generated/tactics.*.json`, `generated/constructs.*.json`, `generated/structural-kinds.json` and their generation), `generated/lean-kinds.json`, `tools/selftest/README.md`, `tools/selftest/course/**` | — |
+| CLI builder | `tools/Prove/**`, `tools/Prove.lean`, the registries (`generated/tactics.*.json`, `generated/constructs.*.json`, `generated/structural-kinds.json` and their generation), `generated/lean-kinds.json`, `generated/labs/**`, `generated/live.json`, `tools/selftest/README.md`, `tools/selftest/course/**` | — |
+
+Since 2026-11-30 one **engine owner** holds all four rows and `scripts/**`; the rows stay as the
+map of who touches what inside `tools/`.
 
 Shared rules:
 
@@ -355,10 +390,21 @@ Each was run during Phase 0; re-run them on a toolchain bump.
   no such line and is reported as an authoring error. Authors write `:= fun | … ` or `:= match … with`
   instead, or the rule is extended through section 9.
 * **Message kinds** are read from the engine checkout's `generated/lean-kinds.json` (toolchain facts),
-  also for fixture courses; `dev facts --root <course>` writes them there too.
+  also for fixture courses; `dev facts --root <course>` writes them there too. Since 2026-11-30 the
+  probes include `anonymous-constructor`, `function-expected`, `rcases-failed` and `apply-failed`.
 * **Construct registry coverage.** About 100 construct tokens from 01-06 on are not registered yet
   (`./prove dev constructs --check` lists them), among them `+` and `<`; a learner who writes one
-  fails check 12 with "unknown to the course registry". Chapter 05's planted gate uses none.
+  fails check 12 with "unknown to the course registry". Chapter 05's planted gate uses none. Since
+  2026-11-30 an unregistered **library constant** in a learner line fails too ("not introduced in
+  the course yet"), unless the item sets `search = true`; constants the file itself added (the
+  worker's `WConstant.inFile`, read from the environment, never from a name prefix: a learner
+  `theorem _root_.Classical` once exempted every `Classical.*` lemma) and the constant behind a
+  numeric projection (`(e).1`) are exempt. Every chapter 05 reference passes;
+  later chapters need their constants registered (the schedule seeds, integrator).
+* **Lesson fences and the gate-leak lint.** `gateLeaks` reads elaborated examples and demos; a
+  theorem written only in a lesson's `lean` fence is not elaborated, so it is not covered.
+* **Per-lens times in a README** (open-05-readme-times) are computed by the site from rendered
+  lessons; the engine has nothing to render them from until the site writes them out.
 * **Comparator** (`--sandbox`, CI) is not started; the challenge format (`theorem n : S := by sorry`)
   already matches comparator's. The CI job exists, non-blocking (owner ruling 6).
 * **`check --all` sharding** by chapter and the math package job land with the chapters.
@@ -369,6 +415,26 @@ Each was run during Phase 0; re-run them on a toolchain bump.
 ## 9. Change requests to `Common`
 
 Add a dated entry: who, which module, what change, why. The architect merges or answers here.
+
+* 2026-11-30, engine owner (chapter 05 requests), merged; every caller updated, `lake build` and
+  `./prove dev selftest` green:
+  * `Common.CheckToml`: keys `axioms_by_name` (inline table of `standard`/`constructive` per locked
+    or kills theorem), `witness_applies` (witness → locked theorem) and the table form of
+    `hypotheses` (`{ off = [...], reason = "…" }`); `allowedAxiomsFor`, `hypothesesOff`,
+    `hypothesesChecked`; authoring problems for names that are not in `locked`/`witness`. Why:
+    Gate 05 needs constructive and classical laws in one item; `05-ai2` keeps one theorem's
+    hypothesis unused as evidence; a witness proved by `decide` showed nothing about the theorem.
+  * `Common.GradeSchema` (version 2): `GradeRequest.axiomsByName`, `hypothesesOff`,
+    `witnessApplies`, `lessonSpans`. Why: the same three keys, and remediation lessons for hidden
+    `#guard_msgs` pins.
+  * `Common.Gap`: `GapRegion.shipped` (an open marker ending `-- @shipped`), `reconstructWith`,
+    `expectedStarter`. Why: a review ships the teammate's flawed proof in the region the learner
+    edits, and `dev gen --check` blocked chapter 05.
+  * `Common.WorkerSchema` (version 2): `WorkerArgs.predict` (`--predict`), `WorkerOutput.predictions`
+    with `WPrediction`/`WCandidate`. Why: Tactic Predictor data, run by the worker in the anchored
+    step's context.
+  * `Common.Registry`: `TacticEntry.name`, `ConstructEntry.name` (optional, the name prose uses).
+    Why: the site keys `{{tactic …}}` and `{{name …}}` by name; the registries had only ids.
 
 * 2026-11-29, integrator, `Common.Paths`: `statesFile` writes `generated/states/<key>.json` with the
   key's `/` as folders (it flattened them to `__` before), and `outFile` was added for

@@ -6,15 +6,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { brotliDecompressSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { highlightLean, glyphs } from '../lib/lean-highlight.mjs';
+import { highlightLean, glyphs, UNICODE } from '../lib/lean-highlight.mjs';
 import { parseFrontMatter, render, parseCommit, splitBeats } from '../lib/md.mjs';
 import { parseStates, stepDelta, stepAt } from '../lib/state-parse.mjs';
 import { parse, table, show, toLean } from '../lib/prop.mjs';
 import { liveLink, decodeLiveLink, liveSource } from '../lib/livelink.mjs';
 import { validateFigure, inlineFigure, goalTreeSvg } from '../lib/figgen.mjs';
-import { goalHtml, stateHtml, splitLines } from '../lib/goal.mjs';
+import { goalHtml, stateHtml, splitLines, sourceHtml } from '../lib/goal.mjs';
 import { checkPredictor, checkTruthModel } from '../lib/labdata.mjs';
 import * as lint from '../lib/lint.mjs';
 
@@ -294,4 +295,221 @@ test('figures: the quality rules, inlining, and the generated Goal Tree', () => 
   assert.equal((t.svg.match(/✓ closed by/g) || []).length, 2);
   assert.match(t.svg, /rcases h with hp \| hq/);
   assert.match(t.text, /<ul class="tree-text">/);
+});
+
+/* ---------------- registries: {{tactic}}, {{name}} and the reference anchors ---------------- */
+
+test('registry: engine ids, display names, aliases and forms; the schedule stands in when no registry exists', async () => {
+  const { tacticIndex, constructIndex, introducedBy, kindToken } = await import('../lib/registry.mjs');
+  const reg = { file: 'generated/tactics.core.json', data: { package: 'core', entries: [
+    { id: 'rcases', kind: 'Lean.Parser.Tactic.rcases', meaning: 'splits a hypothesis', introducedBy: [{ path: '*', lesson: '05-02' }] },
+    { id: 'then-all', kind: 'Lean.Parser.Tactic.«tactic_<;>_»', meaning: 'runs a tactic on every goal', introducedBy: [{ path: '*', lesson: '05-04' }] },
+    { id: 'cdot', kind: 'Lean.cdot', introducedBy: [{ path: '*', lesson: '04-02' }] },
+    { id: 'rw', kind: 'Lean.Parser.Tactic.rwSeq', introducedBy: [{ path: '*', lesson: '07-02' }] },
+    { id: 'rw-at', kind: 'Lean.Parser.Tactic.rwSeq', introducedBy: [{ path: '*', lesson: '07-03' }] },
+  ] } };
+  const sched = { file: 'generated/schedule.tactics.json', data: { entries: [
+    { key: '<;>', name: '<;>', form: null, introduced_in: [{ lesson: '05-04' }] },
+    { key: '·', name: '·', form: null, introduced_in: [{ lesson: '04-02' }] },
+    { key: 'rw (at-location)', name: 'rw', form: 'at-location', introduced_in: [{ lesson: '07-03' }] },
+  ] } };
+  assert.equal(kindToken('Lean.Parser.Tactic.«tactic_<;>_»'), '<;>');
+  const t = tacticIndex({ regs: [reg], schedule: sched });
+  assert.equal(t.resolve('<;>').id, 'then-all');
+  assert.equal(t.resolve('<;>').display, '<;>');
+  assert.equal(t.resolve('·').id, 'cdot');
+  assert.equal(t.resolve('rcases').meaning, 'splits a hypothesis');
+  assert.equal(t.resolve('rw-at').display, 'rw (at-location)');
+  assert.equal(t.resolve('rw').id, 'rw');
+  assert.equal(t.resolve('simp'), null);
+  assert.ok(introducedBy(t.resolve('rcases'), '05-02') && !introducedBy(t.resolve('rcases'), '05-01'));
+  // Constants are keyed by `constant`; notation by id.
+  const c = constructIndex({ regs: [{ file: 'generated/constructs.core.json', data: { package: 'core', entries: [
+    { id: 'Iff.mp', constant: 'Iff.mp', meaning: 'the forward direction', introducedBy: [{ path: '*', lesson: '05-04' }] },
+    { id: 'iff', constant: null, reading: 'if and only if', introducedBy: [{ path: '*', lesson: '05-04' }] },
+  ] } }], schedule: null });
+  assert.equal(c.resolve('Iff.mp').meaning, 'the forward direction');
+  assert.equal(c.resolve('iff'), null);
+  assert.equal(c.notation[0].reading, 'if and only if');
+  // The fixture has only the schedule seeds.
+  const fx = (f) => ({ file: f, data: JSON.parse(fixture(`generated/${f}`)) });
+  assert.ok(tacticIndex({ schedule: fx('schedule.tactics.json') }).resolve('rcases'));
+  assert.ok(constructIndex({ schedule: fx('schedule.constructs.json') }).resolve('Or.inl'));
+});
+
+/* ---------------- course labels: badges, never comments, never copied ---------------- */
+
+test('course labels: -- @at s1 -- @safe becomes a badge; the copy text and live links never carry it', async () => {
+  const { stripLabels, highlightLabelled } = await import('../lib/lean-highlight.mjs');
+  const src = 'theorem t (p : Prop) (h : p) : p := by\n  intro x -- @at s1 -- @safe\n  apply h -- @choice\n  exact h -- @at s3\n  rfl -- GAP';
+  const s = stripLabels(src);
+  assert.equal(s.text, 'theorem t (p : Prop) (h : p) : p := by\n  intro x\n  apply h\n  exact h\n  rfl -- GAP');
+  assert.deepEqual(s.labels[1], { anchor: 's1', label: 'safe' });
+  assert.deepEqual(s.labels[2], { anchor: null, label: 'choice' });
+  assert.deepEqual(s.labels[3], { anchor: 's3', label: null });
+  const hl = highlightLabelled(src);
+  assert.equal((hl.html.match(/class="badge safe ln-badge"/g) || []).length, 1);
+  assert.equal((hl.html.match(/class="badge choice ln-badge"/g) || []).length, 1);
+  assert.doesNotMatch(hl.html, /@at|@safe|@choice/);
+  const html = render('```lean\n' + src + '\n```', {});
+  assert.match(html, /data-src="theorem t[^"]*rfl -- GAP"/);
+  assert.doesNotMatch(html.match(/data-src="[^"]*"/)[0], /@/);
+  // Proof Theater's source pane: badges, original line numbers, #guard_msgs pins left out.
+  const pane = sourceHtml(src, 1, { hide: new Set([4]), hideNote: '-- left out' });
+  assert.match(pane, /<span class="ln" data-line="2">.*class="badge safe ln-badge"/);
+  assert.match(pane, /<span class="ln elided" data-elided="4">/);
+  assert.doesNotMatch(pane, /data-line="4"|@safe/);
+});
+
+/* ---------------- Goal Tree: hypothesis deltas, dead ends, phone layout ---------------- */
+
+test('goal tree: hypothesis deltas on nodes, a grafted dead end, and an indented layout for phones', async () => {
+  const { hypDelta, deltaText, figureWarnings } = await import('../lib/figgen.mjs');
+  const g = (hyps, target) => ({ hyps: hyps.map(([n, t]) => ({ names: [n], type: t })), target });
+  assert.equal(deltaText(hypDelta(g([['h', 'p ∧ q']], 'q ∧ p'), g([['hp', 'p'], ['hq', 'q']], 'q ∧ p'))), '+ hp : p, + hq : q, − h');
+  const ok = parseStates(fixture(`generated/states/${CH}/examples/OrSwap.json`)).decls[0];
+  const wrong = parseStates(fixture(`generated/states/${CH}/demos/WrongSide.json`)).decls[0];
+  for (const layout of ['layered', 'indented']) {
+    const t = goalTreeSvg(ok, { id: `t-${layout}`, dead: [{ decl: wrong, anchor: 's3' }], layout });
+    assert.deepEqual(t.problems, [], layout);
+    assert.deepEqual(validateFigure(t.svg).filter((x) => !/KB/.test(x)), [], layout);
+    assert.match(t.svg, new RegExp(`class="fig goal-tree ${layout}"`));
+    assert.match(t.svg, /class="fig-card failed dead"/);
+    assert.match(t.svg, /class="fig-arrow dead"/);
+    assert.match(t.svg, /class="fig-delta"[^>]*>\+ hp : p, − h</);
+    assert.ok(t.nodes.some((n) => n.dead));
+  }
+  const narrow = goalTreeSvg(ok, { id: 'n', layout: 'indented' });
+  assert.ok(Number(/viewBox="0 0 (\d+)/.exec(narrow.svg)[1]) <= 360, 'the indented tree fits a phone');
+  assert.match(goalTreeSvg(ok, { id: 'x', dead: [{ decl: wrong, anchor: 'nope' }] }).problems[0], /no step with anchor "nope"/);
+  // Overprinting text lines are reported (warnings, DECISIONS/open-05-06-engine-and-site §4.1).
+  assert.equal(figureWarnings('<svg><text x="10" y="284">first line here</text><text x="10" y="288">second line</text></svg>').length, 1);
+  assert.deepEqual(figureWarnings('<svg><text x="10" y="284">one</text><text x="10" y="300">two</text></svg>'), []);
+  assert.deepEqual(figureWarnings(fixture(`chapters/${CH}/figures/I900-two-doors.svg`)), []);
+});
+
+/* ---------------- lints added for chapter 05 ---------------- */
+
+test('lints: fold bodies are off the core clock but still linted; copied Lean output must be generated; variant figure IDs', () => {
+  const { blocks } = lint.extractProse('Core words here.\n\n:::deeper A title\nFold body words.\n:::\n\nMore core.');
+  assert.deepEqual(blocks.map((b) => b.kind || 'core'), ['core', 'fold', 'fold', 'core']);
+  const r = new lint.Report();
+  lint.lintProse('f.md', ':::deeper\nThis simply works.\n:::', 1, r);
+  assert.match(r.errors[0].msg, /banned word "simply"/);
+  const outs = [lint.normOutput('F.lean:3:2: error: Type mismatch\n  h\nhas type\n  p\n')];
+  const c = new lint.Report();
+  lint.lintCopiedOutput('CONCEPTS.md', '```text\nerror: Type mismatch\n  h\nhas type\n  p\n```\n\n```text\nerror: Type mismatch\n  k\n```\n\n```text\nplain words\n```', outs, c);
+  assert.equal(c.errors.length, 1);
+  assert.equal(c.errors[0].line, 8);
+  assert.ok(lint.FIGURE_ID.test('I19b') && lint.FIGURE_ID.test('I10') && !lint.FIGURE_ID.test('I10a'));
+});
+
+/* ---------------- Evaluation Stepper and Spot the Plausible Proof data ---------------- */
+
+test('lab data: Evaluation Stepper models and Spot the Plausible Proof data', async () => {
+  const { checkStepperModel, checkPlausible, defBlock } = await import('../lib/labdata.mjs');
+  const model = JSON.parse(fixture(`labs/models/evaluation-stepper/${CH}/double.json`));
+  const source = fixture(model.source);
+  assert.deepEqual(checkStepperModel(model, { source }), []);
+  assert.match(defBlock(source, 'sumTo'), /^def sumTo : Nat → Nat\n {2}\| 0 => 0/);
+  const wf = 'def f : Nat → Nat\n  | 0 => 0\n  | n + 1 => f n\ntermination_by n => n\n';
+  assert.match(checkStepperModel({ ...model, defs: ['f'] }, { source: wf }).join('\n'), /well-founded recursion/);
+  assert.match(checkStepperModel({ ...model, traces: [{ id: 'X', frames: [{ expr: 'sorry' }] }] }).join('\n'), /lowercase|title|without sorry/);
+  const cfg = JSON.parse(readFileSync(join(SITE, 'site.json'), 'utf8'));
+  const pp = JSON.parse(fixture(`generated/labs/plausible-proof/${CH}/demos/SwapClaim.json`));
+  assert.deepEqual(checkPlausible(pp, cfg.ai_tags), []);
+  assert.match(checkPlausible({ ...pp, tag: 'correct' }, cfg.ai_tags).join('\n'), /correct item has no suspect lines/);
+  assert.match(checkPlausible({ ...pp, tags: ['made-up', 'sorry-hidden'] }, cfg.ai_tags).join('\n'), /not in the AI taxonomy/);
+  assert.ok(pp.verdicts.every((v) => v.says.length > 0), 'every verdict quotes a real tool run');
+});
+
+/* ---------------- paths and lenses ---------------- */
+
+test('paths: expansion follows the engine; lens routes take the fast lane and the first-time lessons', async () => {
+  const { expandPath, replaceLane, lensRoute, onLens } = await import('../lib/paths.mjs');
+  assert.deepEqual(replaceLane(['a', '01-01', '01-02', '01-06', '02-01', 'b'], ['01-01', '01-02', '02-01'], ['01-00', '02-00']), ['a', '01-00', '01-06', '02-00', 'b']);
+  const chapters = [
+    { n: '01', lessons: [{ id: '01-00', lane: 'math-fast' }, { id: '01-01', lane: 'none' }, { id: '01-02', lane: 'none' }] },
+    { n: '23', lessons: [{ id: '23-00', lane: 'first-time', branch: 'software' }, { id: '23-01', lane: 'none', branch: 'software' }] },
+    { n: '35', lessons: [{ id: '35-00', lane: 'first-time', branch: 'math' }, { id: '35-01', lane: 'none', branch: 'math' }] },
+  ];
+  const pj = {
+    essentials_lessons: ['01-01', '01-02'], math_fast_lane: { replaces: ['01-01', '01-02'], with: ['01-00'] }, checkpoints: { CP1: { after: '01' } },
+    paths: {
+      e: { steps: [{ lessons: '@essentials_lessons', alternative: 'math_fast_lane' }, { checkpoint: 'CP1' }, { capstone: 'essentials' }] },
+      s: { steps: [{ chapters: ['01', '23'], exclude_lanes: ['math-fast'], lens_lessons: ['23-00'] }] },
+      m: { steps: [{ chapters: ['35'], lens_lessons: ['35-00'] }] },
+      x: { steps: [{ path: 's' }, { drills: true }] },
+    },
+  };
+  const e = expandPath(pj, chapters, 'e');
+  assert.deepEqual(e.lessons, ['01-01', '01-02']);
+  assert.deepEqual(e.fast, ['01-00']);
+  assert.deepEqual(e.steps.map((x) => x.kind), ['lesson', 'lesson', 'checkpoint', 'capstone']);
+  const byId = new Map(chapters.flatMap((c) => c.lessons.map((l) => [l.id, l])));
+  assert.deepEqual(lensRoute(e, 'math', byId), ['01-00']);
+  assert.deepEqual(lensRoute(e, 'code', byId), ['01-01', '01-02']);
+  const s = expandPath(pj, chapters, 's');
+  assert.deepEqual(lensRoute(s, 'code', byId), ['01-01', '01-02', '23-01'], 'software first-time lessons are not on the Code lens');
+  assert.deepEqual(lensRoute(s, 'math', byId), ['01-01', '01-02', '23-00', '23-01']);
+  assert.deepEqual(lensRoute(expandPath(pj, chapters, 'm'), 'math', byId), ['35-01'], 'math first-time lessons are not on the Math lens');
+  assert.deepEqual(expandPath(pj, chapters, 'x').steps.map((x) => x.id), ['01-01', '01-02', '23-00', '23-01', 'drills']);
+  assert.ok(onLens({ lane: 'first-time', branch: 'software' }, 'both'));
+});
+
+/* ---------------- the code font ---------------- */
+
+/** The cmap of a WOFF2 file: the code points it maps (enough of the format to read one table). */
+function woff2Cmap(buf) {
+  let o = 48;
+  const num = buf.readUInt16BE(12);
+  const b128 = () => { let v = 0; for (let k = 0; k < 5; k++) { const b = buf[o++]; v = v * 128 + (b & 127); if (!(b & 128)) return v; } return v; };
+  const TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post', 'cvt ', 'fpgm', 'glyf', 'loca', 'prep'];
+  const dir = [];
+  for (let k = 0; k < num; k++) {
+    const flags = buf[o++];
+    let tag = TAGS[flags & 63] || '?';
+    if ((flags & 63) === 63) { tag = buf.toString('latin1', o, o + 4); o += 4; }
+    const orig = b128();
+    const tv = flags >> 6;
+    const transformed = tag === 'glyf' || tag === 'loca' ? tv === 0 : tv !== 0;
+    dir.push({ tag, len: transformed ? b128() : orig });
+  }
+  const data = brotliDecompressSync(buf.subarray(o, o + buf.readUInt32BE(20)));
+  let at = 0;
+  for (const d of dir) { if (d.tag === 'cmap') break; at += d.len; }
+  const cm = data.subarray(at);
+  const cps = new Set();
+  for (let k = 0; k < cm.readUInt16BE(2); k++) {
+    const sub = cm.subarray(cm.readUInt32BE(4 + k * 8 + 4));
+    const fmt = sub.readUInt16BE(0);
+    if (fmt === 4) {
+      const seg = sub.readUInt16BE(6) / 2;
+      for (let s = 0; s < seg; s++) { const end = sub.readUInt16BE(14 + s * 2), start = sub.readUInt16BE(16 + seg * 2 + s * 2); for (let c = start; c <= end && c < 0xffff; c++) cps.add(c); }
+    } else if (fmt === 12) {
+      for (let g = 0; g < sub.readUInt32BE(12); g++) { const a = sub.readUInt32BE(16 + g * 12), b = sub.readUInt32BE(20 + g * 12); for (let c = a; c <= b; c++) cps.add(c); }
+    }
+  }
+  return cps;
+}
+
+test('font: Prove It Mono covers every glyph of the reading table, and ⟨ ⟩ come from it', () => {
+  for (const f of ['prove-it-mono-regular.woff2', 'prove-it-mono-semibold.woff2']) {
+    const buf = readFileSync(join(SITE, 'assets', 'fonts', f));
+    assert.equal(buf.toString('latin1', 0, 4), 'wOF2');
+    assert.ok(buf.length <= 64 * 1024, `${f} is ${buf.length} bytes`);
+    const cps = woff2Cmap(buf);
+    const missing = UNICODE.flatMap(([g]) => [...g]).filter((ch) => !cps.has(ch.codePointAt(0)));
+    assert.deepEqual(missing, [], f);
+    for (const ch of '⟨⟩∀∃→↔∧∨¬⊢ℕℝ✓✗◆●') assert.ok(cps.has(ch.codePointAt(0)), `${ch} in ${f}`);
+  }
+  assert.match(readFileSync(join(SITE, 'assets', 'fonts', 'OFL.txt'), 'utf8'), /SIL OPEN FONT LICENSE Version 1\.1/);
+  assert.match(readFileSync(join(SITE, 'assets', 'course.css'), 'utf8'), /--mono: "Prove It Mono"/);
+});
+
+test('livelink: a #url= link for long sources', async () => {
+  const { liveUrlLink } = await import('../lib/livelink.mjs');
+  const u = liveUrlLink('https://raw.githubusercontent.com/x/y/main/a (b).lean');
+  assert.equal(u, 'https://live.lean-lang.org/#project=mathlib-stable&url=https%3A%2F%2Fraw.githubusercontent.com%2Fx%2Fy%2Fmain%2Fa%20%28b%29.lean');
+  assert.equal(decodeLiveLink(u).url, 'https://raw.githubusercontent.com/x/y/main/a (b).lean');
 });

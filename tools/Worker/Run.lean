@@ -12,6 +12,7 @@ import Worker.Constructs
 import Worker.Evals
 import Worker.Info
 import Worker.EvalGuard
+import Worker.Predict
 /-!
 # Worker.Run
 The elaboration mode of `prove-worker`: elaborate one file, optionally write its `.olean`, and
@@ -43,16 +44,19 @@ unsafe def run (a : WorkerArgs) : IO UInt32 := do
   let decls ← collectDecls r.env opts a.learnerEnd norm
   let tactics ← collectTactics r.env cmds r.input fileMap a.learnerEnd
   let syntaxNodes := collectSyntaxNodes r.env cmds fileMap a.learnerEnd
-  let constants := collectConstants cmds fileMap a.learnerEnd
-  let steps ← if a.states then collectSteps r.trees r.input fileMap a.learnerEnd norm messages else pure #[]
+  let constants := collectConstants r.env cmds fileMap a.learnerEnd
+  let steps ← if a.states || a.predict.isSome then collectSteps r.trees r.input fileMap a.learnerEnd norm messages else pure #[]
   let evals := collectEvals cmds messages r.input fileMap a.learnerEnd
+  let predictions ← match a.predict with
+    | some m => collectPredictions r.trees fileMap norm steps (← loadPredictModel m)
+    | none => pure #[]
   if let some o := a.olean then
     if r.headerOk then writeOlean r.env o
   let out : WorkerOutput := {
     v := workerSchemaVersion, file := a.file, moduleName := modName.toString,
     toolchain := Lean.githash, learnerEndLine := a.learnerEnd,
     imports := r.imports.map toString, headerOk := r.headerOk, messages, decls, tactics,
-    syntaxNodes, constants, steps, evals,
+    syntaxNodes, constants, steps, evals, predictions,
     olean := if r.headerOk then a.olean else none,
     heartbeats := a.heartbeats, elapsedMs := r.elapsedMs, incomplete := #[] }
   out.write a.out

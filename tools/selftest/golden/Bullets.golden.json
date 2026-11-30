@@ -1,7 +1,7 @@
 {
   "constants": [
-    {"decl":"cases_next","name":"Or.inr","part":"learner","range":[18,23,18,29]},
-    {"decl":"cases_next","name":"Or.inl","part":"learner","range":[19,19,19,25]}
+    {"decl":"cases_next","inFile":false,"name":"Or.inr","part":"learner","range":[18,23,18,29]},
+    {"decl":"cases_next","inFile":false,"name":"Or.inl","part":"learner","range":[19,19,19,25]}
   ],
   "decls": [
     {

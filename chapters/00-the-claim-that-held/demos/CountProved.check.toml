@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-04 (math half of the clamp pair, built by the 00-04 lesson builder): the guarded
+# theorem passes, and `count 7 3` evaluates to a negative number. Both hold: the theorem covers
+# every input with m ≤ n, and (7, 3) is not one of them. Keep the docstring free of this answer.
+expect = "pass"

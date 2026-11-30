@@ -12,7 +12,7 @@ introduces: [exfalso, contradiction]
 constructs: [¬, False, absurd, nomatch, False.elim]
 requires: []
 lens: both
-lab: proof-theater
+lab: tactic-predictor
 lab_model: 05-connectives/demos/NotGoalMoves
 figures: [I49]
 recall: [05-02-a, 05-01-b, 04-03-a]
@@ -59,12 +59,12 @@ band: other | If you said two, you split only the outer "or", `owner` against `e
 
 ## LAB
 
-:::lab proof-theater model=05-connectives/demos/NotGoalMoves caption="What you're looking at: five first moves on the same goal ¬editor, covering commit a's answers (choice z tried two ways) and one more, apply hNoEdit, each tried by Lean, with the goal or the error each one leaves."
-Step through the five theorems of `demos/NotGoalMoves.lean`: one per first move. Before each, say whether it keeps the goal provable, fails with an error, or leaves a goal nothing can prove.
+:::lab tactic-predictor model=05-connectives/demos/NotGoalMoves caption="What you're looking at: the goal ¬editor and six first moves, covering commit a's answers (choice z two ways); Lean ran each one on this goal, and the lab shows what it did."
+Pick the move you chose in commit a first, then try the others. Before each, say whether it keeps the goal provable, fails with an error, or leaves a goal nothing can prove.
 :::
 
 :::reveal a
-"Assume the user is an editor" is `intro hEditor`. "Give up on the goal and prove False" is the tactic `exfalso`, which replaces the goal by `False`. "Point out that `hNoEdit` already contradicts the goal" is `exact hNoEdit`, or the tactic `contradiction`. The lab ran each of them as the first move on this exact goal.
+"Assume the user is an editor" is `intro hEditor`. "Give up on the goal and prove False" is the tactic {{tactic exfalso}}, which replaces the goal by `False`. "Point out that `hNoEdit` already contradicts the goal" is `exact hNoEdit`, or the tactic {{tactic contradiction}}. The lab ran each of them as the first move on this exact goal.
 
 After `intro hEditor` the goal is {{goals 05-connectives/demos/NotGoalMoves@t1}}, with `hEditor : editor` in the context, and the proof finishes in one more line. After `exfalso` the goal is {{goals 05-connectives/demos/NotGoalMoves@t2}} too, but nothing in the context says the user is an editor, so no proof of it exists. The remaining moves fail with an error.
 :::
@@ -112,7 +112,7 @@ As in {{lesson 05-01}}, the comment is Lean's output, locked in by `#guard_msgs`
 
 ### False: the proposition with no proofs
 
-In {{lesson 05-02}} you met `Or` as an inductive type: a type defined by listing its constructors, the only ways to build a value of it. `Or` has two, `Or.inl` and `Or.inr`, and splitting a proof of `p ∨ q` (read "p or q") gave one goal per constructor. Here is `False`:
+In {{lesson 05-02}} you met `Or` as an inductive type: a type defined by listing its constructors, the only ways to build a value of it. `Or` has two, {{name Or.inl}} and {{name Or.inr}}, and splitting a proof of `p ∨ q` (read "p or q") gave one goal per constructor. Here is `False`:
 
 ```lean
 /--
@@ -134,7 +134,7 @@ The list after `constructors:` is empty. That one fact has two consequences, the
 A `match` must handle every way its subject could have been built. For `h : p ∨ q` that is two ways, so two arms. For `h : False` it is zero ways, so zero arms, and a match with zero arms has nothing left to prove, whatever the goal. Lean accepts it because there is no case it could have missed.
 :::
 
-The library names the same step `False.elim`:
+The library names the same step {{name False.elim}}:
 
 ```lean
 /-- info: False.elim.{u} {C : Sort u} (h : False) : C -/
@@ -154,7 +154,7 @@ Put the two halves together and you have the blocks for `¬` and `False` in the 
 
 **To prove `¬p`:** it is an arrow, so `intro hp`, then build a proof of `False`. You are writing a function that would turn any proof of `p` into a proof of `False`; since `False` has no proofs, `p` can have none either.
 
-**To use `hnp : ¬p`:** it is a function, so apply it to a proof of `p`: `hnp hp` is a proof of `False`. The library packages "a proof of `a` and a proof of `¬a` give anything" as `absurd`:
+**To use `hnp : ¬p`:** it is a function, so apply it to a proof of `p`: `hnp hp` is a proof of `False`. The library packages "a proof of `a` and a proof of `¬a` give anything" as {{name absurd}}:
 
 ```lean
 /-- info: absurd.{v} {a : Prop} {b : Sort v} (h₁ : a) (h₂ : ¬a) : b -/
@@ -217,9 +217,9 @@ If you program, it is a pipeline of two function calls, and its type `editor →
 
 ### Two tactics: exfalso and contradiction
 
-`exfalso` replaces any goal with `False`. That is always allowed, since `False.elim` turns a proof of `False` into a proof of the old goal. But it is a CHOICE: `False` is provable only when the hypotheses already clash, so in a state where they do not, `exfalso` turns a provable goal into an unprovable one. If you picked "give up on the goal and prove False", you treated `exfalso` as free. In the lab, `exfalso` came before `intro`, so the context held only `editRule` and `hNoEdit`, which do not clash. Use `exfalso` when you can point at the clash.
+{{tactic exfalso}} replaces any goal with `False`. That is always allowed, since {{name False.elim}} turns a proof of `False` into a proof of the old goal. But it is a CHOICE: `False` is provable only when the hypotheses already clash, so in a state where they do not, `exfalso` turns a provable goal into an unprovable one. If you picked "give up on the goal and prove False", you treated `exfalso` as free. In the lab, `exfalso` came before `intro`, so the context held only `editRule` and `hNoEdit`, which do not clash. Use `exfalso` when you can point at the clash.
 
-`contradiction` closes any goal when the clash is already in the context: a hypothesis of type `False`, or some `P` beside `¬P`, among a few other shapes of that kind. It never applies a rule to produce the clash:
+{{tactic contradiction}} closes any goal when the clash is already in the context: a hypothesis of type `False`, or some `P` beside `¬P`, among a few other shapes of that kind. It never applies a rule to produce the clash:
 
 ```lean
 theorem clash_closes (p q : Prop) (hp : p) (hnp : ¬p) : q := by
@@ -236,7 +236,7 @@ If you picked "`hNoEdit` already contradicts the goal", you expected `contradict
 :::
 
 :::deeper
-`trivial` (lesson 03-02) has a list of closing moves: `assumption`, `rfl`, `contradiction`, `decide`, `True.intro`, and `And.intro` followed by `trivial` on each half. It tries them from the end of that list to the start (Lean tries the newest first) and keeps the first that succeeds. `demos/TrivialOrder.lean` shows the order: on `1 = 1`, with `h : 1 = 1` in the context, the proof `trivial` built uses `decide`, not `h`:
+`trivial` (lesson 03-02) has a list of closing moves: `assumption`, `rfl`, `contradiction`, `decide`, `True.intro`, and {{name And.intro}} followed by `trivial` on each half. It tries them from the end of that list to the start (Lean tries the newest first) and keeps the first that succeeds. `demos/TrivialOrder.lean` shows the order: on `1 = 1`, with `h : 1 = 1` in the context, the proof `trivial` built uses `decide`, not `h`:
 
 ```lean
 /--
@@ -308,7 +308,7 @@ fun {α} a b => ¬a = b
 #print Ne
 ```
 
-So `x ≠ 0` is `¬(x = 0)`, which is the arrow `x = 0 → False`. In the zero case, `absurd` takes `hzero` and `hne` and returns the goal in one step.
+So `x ≠ 0` is `¬(x = 0)`, which is the arrow `x = 0 → False`. In the zero case, {{name absurd}} takes `hzero` and `hne` and returns the goal in one step.
 
 ```lean
 theorem neg_or_pos_of_ne_zero (x : Int) (hne : x ≠ 0) : x < 0 ∨ 0 < x := by

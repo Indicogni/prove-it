@@ -1,0 +1,9 @@
+04-gate  ReleasePipeline.lean  (theorem merge_and_sign, theorem deploy_backward, theorem announce_forward, theorem merge_term, theorem deploy_now, theorem announce_now)
+elaborated: no errors
+chapters/04-the-proof-state/gate/ReleasePipeline.lean:12:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/ReleasePipeline.lean:29:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/ReleasePipeline.lean:38:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/ReleasePipeline.lean:52:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/ReleasePipeline.lean:59:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/ReleasePipeline.lean:69:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry merge_and_sign deploy_backward announce_forward merge_term deploy_now announce_now); fill the GAP regions next

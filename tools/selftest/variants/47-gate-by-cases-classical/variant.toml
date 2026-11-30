@@ -6,5 +6,5 @@ command = "check"
 verdict = "fail"
 exit    = 1
 check   = "axioms"
-message = '`by_cases`, `Classical.em`'
+message = '`by_cases` on a proposition with no decision procedure, `Classical.em`'
 owner   = "GRADE"

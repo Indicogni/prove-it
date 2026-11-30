@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "AI item: the learner judges the shipped proof correct and deletes the marker"
+item    = "05-ai1"
+file    = "Correct.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+owner   = "CLI"

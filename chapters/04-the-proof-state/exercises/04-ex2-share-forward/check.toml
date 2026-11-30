@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry may_share may_export may_comment_first may_share_witness may_export_witness may_comment_first_witness"
+goal       = "pass"
+locked     = ["may_share", "may_export", "may_comment_first"]
+witness    = ["may_share_witness", "may_export_witness", "may_comment_first_witness"]
+witness_applies = { may_share_witness = "may_share", may_export_witness = "may_export", may_comment_first_witness = "may_comment_first" }
+hypotheses = "all-used"

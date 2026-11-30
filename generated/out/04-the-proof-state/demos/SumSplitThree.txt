@@ -1,0 +1,4 @@
+04-the-proof-state/demos/SumSplitThree  SumSplitThree.lean
+elaborated: no errors
+chapters/04-the-proof-state/demos/SumSplitThree.lean:11:8: warning: declaration uses `sorry`
+as expected: sorry three_dvd_sum

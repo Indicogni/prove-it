@@ -98,6 +98,65 @@ export function glyphs(text) {
   return out + escapeHtml(s.slice(last));
 }
 
+/* ------------------------------------------------------------------ */
+/* Course labels                                                       */
+/* ------------------------------------------------------------------ */
+
+// `-- @at s1 -- @safe` ends a line of a worked proof: `@at` names the line for the generated
+// states, `@safe` / `@choice` is its SAFE or CHOICE label (§3.5). Pages show the label as a badge
+// beside the line and never show or copy the comments themselves (DECISIONS/open-05-engine-requests §5.3).
+const LABEL_TAIL = /(?:\s*--\s*@(?:at\s+[A-Za-z][\w-]*|safe|choice)\b)+\s*$/;
+
+/** Split course labels off the end of each line. Returns the clean text and, per line, { anchor, label }. */
+export function stripLabels(src) {
+  const labels = [];
+  const text = String(src).replace(/\r\n?/g, '\n').split('\n').map((line, k) => {
+    const m = LABEL_TAIL.exec(line);
+    if (!m) return line;
+    const tail = m[0];
+    const anchor = (/@at\s+([A-Za-z][\w-]*)/.exec(tail) || [])[1] || null;
+    const label = /@safe\b/.test(tail) ? 'safe' : /@choice\b/.test(tail) ? 'choice' : null;
+    labels[k] = { anchor, label };
+    return line.slice(0, m.index).replace(/\s+$/, '');
+  }).join('\n');
+  return { text, labels };
+}
+
+/** The SAFE / CHOICE badge (word plus shape, never colour alone); same markup as the proof states. */
+export function labelBadge(label, anchor) {
+  if (label !== 'safe' && label !== 'choice') return '';
+  const what = label === 'safe' ? 'SAFE: a reversible step; it cannot make the goal unprovable' : 'CHOICE: a creative step; a different choice can lead to a dead end';
+  return `<span class="badge ${label} ln-badge" title="${escapeHtml(what)}${anchor ? ` (course label at anchor ${escapeHtml(anchor)})` : ''}"><span class="shape" aria-hidden="true"></span>${label === 'safe' ? 'SAFE' : 'CHOICE'}</span>`;
+}
+
+/**
+ * Highlight Lean source whose lines may end in course labels: returns { html, text }, where `text`
+ * is the source without the labels (for copy buttons and live links) and `html` carries a badge
+ * at the end of each labelled line.
+ */
+export function highlightLabelled(src) {
+  const { text, labels } = stripLabels(src);
+  if (!labels.length) return { html: highlightLean(text), text, labels };
+  const lines = splitHtmlLines(highlightLean(text));
+  const html = lines.map((l, k) => (labels[k]?.label ? `${l} ${labelBadge(labels[k].label, labels[k].anchor)}` : l)).join('\n');
+  return { html, text, labels };
+}
+
+/** Split highlighted HTML into lines, closing and reopening spans that cross a line break. */
+export function splitHtmlLines(html) {
+  const lines = [];
+  const stack = [];
+  let cur = '';
+  for (const tok of html.split(/(<[^>]+>|\n)/)) {
+    if (!tok) continue;
+    if (tok === '\n') { lines.push(cur + '</span>'.repeat(stack.length)); cur = stack.join(''); continue; }
+    if (tok.startsWith('</')) stack.pop(); else if (tok.startsWith('<')) stack.push(tok);
+    cur += tok;
+  }
+  lines.push(cur);
+  return lines;
+}
+
 const ID_START = /[\p{L}_«]/u;
 const ID_CHAR = /[\p{L}\p{N}_'!?.₀-₉ₐ-ₜ«»]/u;
 

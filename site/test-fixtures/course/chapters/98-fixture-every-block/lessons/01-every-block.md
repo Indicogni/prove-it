@@ -78,6 +78,16 @@ The split at `s2` is labelled SAFE: it cannot make the goal unprovable. The CHOI
 :::
 
 :::lab truth-table model=98-fixture-every-block/connectives caption="What you're looking at: each formula's truth table, computed in your browser. CI checks every shipped verdict in Lean with decide."
+
+:::
+
+:::lab goal-tree model=98-fixture-every-block/examples/OrSwap dead=98-fixture-every-block/demos/WrongSide@s3 caption="What you're looking at: the goals of or_swap as a tree that grows one tactic at a time, with a wrong choice drawn as a dead end."
+:::
+
+:::lab evaluation-stepper model=98-fixture-every-block/double caption="What you're looking at: double 3 and sumTo 3 computed one rule at a time, and 0 + n, where computing stops."
+:::
+
+:::lab plausible-proof model=98-fixture-every-block/demos/SwapClaim caption="What you're looking at: an assistant's proof that reads well. Mark the lines you doubt and pick a tag before the tools speak."
 :::
 
 ## REASON
@@ -111,7 +121,7 @@ The whole proof, as Lean steps through it:
 
 The same proof as a tree of goals, one arrow per tactic:
 
-:::tree 98-fixture-every-block/examples/OrSwap
+:::tree 98-fixture-every-block/examples/OrSwap dead=98-fixture-every-block/demos/WrongSide@s3
 :::
 
 :::figure I900 caption="What you're looking at: proving an or means picking one door; using an or means walking through both." misread="you must open both doors to prove p ∨ q"

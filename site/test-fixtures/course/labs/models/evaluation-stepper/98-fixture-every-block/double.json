@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "_comment": "Evaluation Stepper fixture. Frames are written by hand; site/tools/evaluation-stepper-lean.mjs proves each neighbouring pair equal by rfl.",
+  "source": "chapters/98-fixture-every-block/examples/Double.lean",
+  "defs": ["double", "sumTo"],
+  "open": "Double",
+  "traces": [
+    {
+      "id": "double-3",
+      "title": "double 3",
+      "type": "Nat",
+      "frames": [
+        { "expr": "double 3" },
+        { "expr": "3 + 3", "why": "unfold double: its body is n + n, with n := 3" },
+        { "expr": "6", "why": "addition of two numerals computes" }
+      ]
+    },
+    {
+      "id": "sum-to-3",
+      "title": "sumTo 3",
+      "type": "Nat",
+      "frames": [
+        { "expr": "sumTo 3" },
+        { "expr": "3 + sumTo 2", "why": "3 matches n + 1 with n := 2" },
+        { "expr": "3 + (2 + sumTo 1)", "why": "the same rule on sumTo 2" },
+        { "expr": "3 + (2 + (1 + sumTo 0))", "why": "and on sumTo 1" },
+        { "expr": "3 + (2 + (1 + 0))", "why": "sumTo 0 matches the first rule" },
+        { "expr": "6", "why": "the additions compute" }
+      ]
+    },
+    {
+      "id": "zero-add",
+      "title": "0 + n, for a variable n",
+      "binders": "(n : Nat)",
+      "type": "Nat",
+      "frames": [
+        { "expr": "0 + n" }
+      ],
+      "stuck": {
+        "claim": "0 + n = n",
+        "why": "addition recurses on its second argument, and n is a variable, so no rule applies",
+        "out": "98-fixture-every-block/demos/ZeroAddStuck"
+      }
+    }
+  ]
+}

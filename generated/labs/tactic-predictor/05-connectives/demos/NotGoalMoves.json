@@ -1,0 +1,76 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "05-connectives/demos/NotGoalMoves",
+ "decl": "NotGoalMoves.try_intro",
+ "anchors":
+ [{"prompt":
+   "The goal is to show the user is not an editor. Which first move keeps it provable?",
+   "line": 14,
+   "decl": "NotGoalMoves.try_intro",
+   "candidates":
+   [{"tactic": "intro hEditor",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "editor canEdit : Prop\neditRule : editor → canEdit\nhNoEdit : ¬canEdit\nhEditor : editor\n⊢ False",
+       "target": "False",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Prop", "names": ["editor", "canEdit"]},
+        {"value": null, "type": "editor → canEdit", "names": ["editRule"]},
+        {"value": null, "type": "¬canEdit", "names": ["hNoEdit"]},
+        {"value": null, "type": "editor", "names": ["hEditor"]}],
+       "case": null}]},
+    {"tactic": "exfalso",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "editor canEdit : Prop\neditRule : editor → canEdit\nhNoEdit : ¬canEdit\n⊢ False",
+       "target": "False",
+       "mvar": "g3",
+       "hyps":
+       [{"value": null, "type": "Prop", "names": ["editor", "canEdit"]},
+        {"value": null, "type": "editor → canEdit", "names": ["editRule"]},
+        {"value": null, "type": "¬canEdit", "names": ["hNoEdit"]}],
+       "case": null}]},
+    {"tactic": "exact hNoEdit",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  hNoEdit\nhas type\n  ¬canEdit\nbut is expected to have type\n  ¬editor",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "contradiction",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `contradiction` failed\n\neditor canEdit : Prop\neditRule : editor → canEdit\nhNoEdit : ¬canEdit\n⊢ ¬editor",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "apply hNoEdit",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `apply` failed: could not unify the type of `hNoEdit`\n  ¬canEdit\nwith the goal\n  ¬editor\n\neditor canEdit : Prop\neditRule : editor → canEdit\nhNoEdit : ¬canEdit\n⊢ ¬editor",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "assumption",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `assumption` failed\n\neditor canEdit : Prop\neditRule : editor → canEdit\nhNoEdit : ¬canEdit\n⊢ ¬editor",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text":
+     "editor canEdit : Prop\neditRule : editor → canEdit\nhNoEdit : ¬canEdit\n⊢ ¬editor",
+     "target": "¬editor",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["editor", "canEdit"]},
+      {"value": null, "type": "editor → canEdit", "names": ["editRule"]},
+      {"value": null, "type": "¬canEdit", "names": ["hNoEdit"]}],
+     "case": null}],
+   "anchor": "t1"}]}

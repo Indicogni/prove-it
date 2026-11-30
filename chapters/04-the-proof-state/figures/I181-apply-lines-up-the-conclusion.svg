@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 386" role="img">
+  <title>apply lines up the rule's conclusion with the goal; the rule's conditions become the new goals, filled in by that match</title>
+  <desc>Two panels with placeholder statements, no Lean output. Top panel, a rule as a machine: a card for a rule with two input slots, A and B, and an output, C. The output C is joined by a line, labelled lines up, to the goal card C on the right. Under the rule, two new cards, A and then B, each a goal, appear where the inputs were: after apply, the goal C is gone and A and B are owed; a label says new goals, in the order the rule takes them. A note says that the arrow groups to the right: A → B → C is A → (B → C), read give A, then B, get C. Bottom panel, the divisor of a sum: the rule's conclusion, a divides b + c, is lined up with the goal 2 divides 4 + 6, so a stands for 2, b for 4 and c for 6. The two conditions of the rule, a divides b and a divides c, become two new goal cards: 2 divides 4, and 2 divides 6, each with a check mark and the words true here.</desc>
+  <defs>
+    <marker id="i11cah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <!-- Panel 1: the rule as a machine -->
+  <text class="fig-muted" x="8" y="14">a rule A → B → C, applied to the goal C</text>
+  <g class="fig-card"><rect x="8" y="26" width="170" height="40" rx="8"/></g>
+  <text class="fig-tag" x="16" y="40">RULE</text>
+  <text class="fig-goal" x="38" y="58" text-anchor="middle">A</text>
+  <text class="fig-goal" x="70" y="58" text-anchor="middle">B</text>
+  <text class="fig-muted" x="106" y="58" text-anchor="middle">gives</text>
+  <rect class="fig-line-accent" x="134" y="42" width="36" height="22" rx="5"/>
+  <text class="fig-goal" x="152" y="58" text-anchor="middle">C</text>
+  <path class="fig-line-accent" d="M170 53 H232"/>
+  <text class="fig-label" x="201" y="46" text-anchor="middle">lines up</text>
+  <g class="fig-card"><rect x="232" y="38" width="60" height="30" rx="7"/></g>
+  <text class="fig-goal" x="262" y="58" text-anchor="middle">C</text>
+  <text class="fig-tag" x="236" y="32">GOAL</text>
+
+  <path class="fig-arrow" d="M38 66 V102" marker-end="url(#i11cah)"/>
+  <path class="fig-arrow" d="M70 66 L118 102" marker-end="url(#i11cah)"/>
+  <text class="fig-label" x="128" y="88">apply rule</text>
+  <g class="fig-card"><rect x="8" y="104" width="62" height="30" rx="7"/></g>
+  <text class="fig-goal" x="39" y="124" text-anchor="middle">A</text>
+  <g class="fig-card"><rect x="90" y="104" width="62" height="30" rx="7"/></g>
+  <text class="fig-goal" x="121" y="124" text-anchor="middle">B</text>
+  <text class="fig-muted" x="162" y="112">new goals, in</text>
+  <text class="fig-muted" x="162" y="126">the order the</text>
+  <text class="fig-muted" x="162" y="140">rule takes them</text>
+
+  <text class="fig-ink" x="8" y="160">→ groups to the right: A → B → C is</text>
+  <text class="fig-ink" x="8" y="176">A → (B → C). Give A, then B, get C.</text>
+
+  <path class="fig-line" d="M8 190 H292"/>
+
+  <!-- Panel 2: the divisor of a sum -->
+  <text class="fig-muted" x="8" y="208">the sum rule on the goal 2 divides 4 + 6</text>
+  <g class="fig-card"><rect x="8" y="226" width="130" height="30" rx="7"/></g>
+  <text class="fig-goal" x="73" y="246" text-anchor="middle">a ∣ b + c</text>
+  <text class="fig-tag" x="12" y="222">CONCLUSION</text>
+  <path class="fig-line-accent" d="M138 241 H162"/>
+  <g class="fig-card"><rect x="162" y="226" width="130" height="30" rx="7"/></g>
+  <text class="fig-goal" x="227" y="246" text-anchor="middle">2 ∣ 4 + 6</text>
+  <text class="fig-tag" x="166" y="222">GOAL</text>
+  <text class="fig-accent" x="150" y="276" text-anchor="middle">a stands for 2, b for 4, c for 6</text>
+
+  <path class="fig-arrow" d="M100 284 L68 312" marker-end="url(#i11cah)"/>
+  <path class="fig-arrow" d="M200 284 L232 312" marker-end="url(#i11cah)"/>
+  <text class="fig-label" x="150" y="304" text-anchor="middle">apply</text>
+  <g class="fig-card closed"><rect x="8" y="314" width="126" height="62" rx="7"/></g>
+  <text class="fig-muted" x="71" y="332" text-anchor="middle">a ∣ b becomes</text>
+  <text class="fig-goal" x="71" y="348" text-anchor="middle">2 divides 4</text>
+  <text class="fig-closed" x="71" y="366" text-anchor="middle">✓ true here</text>
+  <g class="fig-card closed"><rect x="166" y="314" width="126" height="62" rx="7"/></g>
+  <text class="fig-muted" x="229" y="332" text-anchor="middle">a ∣ c becomes</text>
+  <text class="fig-goal" x="229" y="348" text-anchor="middle">2 divides 6</text>
+  <text class="fig-closed" x="229" y="366" text-anchor="middle">✓ true here</text>
+</svg>

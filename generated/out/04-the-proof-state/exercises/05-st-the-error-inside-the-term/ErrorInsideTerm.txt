@@ -1,0 +1,4 @@
+04-05-st  ErrorInsideTerm.lean  (theorem view_and_comment)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/05-st-the-error-inside-the-term/ErrorInsideTerm.lean:11:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry view_and_comment view_and_comment_witness); fill the GAP regions next

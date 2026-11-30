@@ -1,0 +1,4 @@
+04-06-ex2  RuleThatFits.lean  (theorem may_comment)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/06-ex2-the-rule-that-fits/RuleThatFits.lean:16:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry may_comment may_comment_witness); fill the GAP regions next

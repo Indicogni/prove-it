@@ -45,6 +45,10 @@ structure GapRegion where
   openLine : Nat
   /-- Line of the `<<<` marker. The body is the lines strictly between. -/
   closeLine : Nat
+  /-- The open marker ends with `-- @shipped`: the starter ships content in this region (a
+  review's flawed proof, an AI item's proof), so the authoring lint takes the region's body from
+  the starter instead of `sorry -- GAP` (review and AI items only). -/
+  shipped : Bool := false
   deriving Repr, BEq, Inhabited
 
 def GapRegion.kind (r : GapRegion) : GapKind :=
@@ -139,6 +143,19 @@ private def sampleLines : List String := [
 
 /-! ## Scanning a file -/
 
+/-- The marker that ends a region's open line in a review or AI item whose starter ships content
+in the region. -/
+def shippedMarker : String := "-- @shipped"
+
+/-- A task text without a trailing `-- @shipped`, and whether it had one. -/
+def splitShipped (task : String) : String × Bool :=
+  let t := trimRight task
+  if t.endsWith shippedMarker then (trimRight (String.ofList (t.toList.take (t.length - shippedMarker.length))), true)
+  else (task, false)
+
+#guard splitShipped "fix the proof. -- @shipped" == ("fix the proof.", true)
+#guard splitShipped "fix the proof." == ("fix the proof.", false)
+
 /-- Find every region; reject unclosed, nested, mismatched, duplicate or invalid ids. -/
 def scan (text : String) : Except GapError GapScan := do
   let lines := splitLines text
@@ -161,7 +178,8 @@ def scan (text : String) : Except GapError GapScan := do
       | some (oid, tier, task, oln) =>
         unless oid == id do
           throw { line := ln, msg := s!"GAP {id} closes, but the open region is GAP {oid}" }
-        regions := regions.push { id, tier, task, openLine := oln, closeLine := ln }
+        let (task, shipped) := splitShipped task
+        regions := regions.push { id, tier, task, openLine := oln, closeLine := ln, shipped }
         cur := none
   if let some (id, _, _, oln) := cur then
     throw { line := oln, msg := s!"GAP {id} is never closed (add `-- <<< GAP {id}`)" }
@@ -328,17 +346,33 @@ def placeholderBody (r : GapRegion) (body : Array String) : Except GapError (Arr
   else
     return #[indentOf body[start]! ++ placeholderText]
 
-/-- Replace every region body of the solution by its placeholder body. -/
-def reconstructChallenge (solution : String) : Except GapError String := do
+/-- Replace every region body of the solution by its placeholder body; with `shipped`, a region
+marked `-- @shipped` takes the body `shipped` gives for its id instead. -/
+def reconstructWith (solution : String) (shipped : String → Option (Array String)) :
+    Except GapError String := do
   let f ← scan solution
   let mut out : Array String := #[]
   let mut next := 0   -- 0-based index of the next line to copy
   for r in f.regions do
     out := out ++ f.lines.extract next r.openLine         -- up to and including the open marker
-    out := out ++ (← placeholderBody r (f.body r))
+    out := out ++ (← match (if r.shipped then shipped r.id else none) with
+      | some body => pure body
+      | none => placeholderBody r (f.body r))
     next := r.closeLine - 1                               -- the close marker line
   out := out ++ f.lines.extract next f.lines.size
   return joinLines out
+
+/-- Replace every region body of the solution by its placeholder body (§8.3 step 2). A
+`-- @shipped` region also becomes its placeholder here: the challenge needs only the statements. -/
+def reconstructChallenge (solution : String) : Except GapError String :=
+  reconstructWith solution fun _ => none
+
+/-- The starter as shipped, rebuilt from the solution: `reconstructChallenge`, except that each
+`-- @shipped` region keeps the starter's own body (the content a review or AI item ships). The
+authoring lint compares the starter with this. -/
+def expectedStarter (solution starter : String) : Except GapError String := do
+  let st ← scan starter
+  reconstructWith solution fun id => (st.regions.find? (·.id == id)).map st.body
 
 /-! ## Tests -/
 
@@ -414,5 +448,13 @@ end AndSwap
   .ok "-- >>> GAP s2 (core): x\ntheorem t : False := by\n  sorry -- GAP\n-- <<< GAP s2"
 -- a declaration without a `:=` header is an authoring error
 #guard (reconstructChallenge "-- >>> GAP s1 (core): x\ndef f : Nat → Nat\n  | n => n\n-- <<< GAP s1").toBool == false
+-- a `-- @shipped` region: the challenge gets the placeholder, the expected starter keeps the
+-- starter's body, and the marker is not part of the task
+private def solR : String := "theorem t (p : Prop) (hp : p) : p ∧ p := by\n  -- >>> GAP g1 (review): fix it. -- @shipped\n  exact ⟨hp, hp⟩\n  -- <<< GAP g1\n"
+private def startR : String := "theorem t (p : Prop) (hp : p) : p ∧ p := by\n  -- >>> GAP g1 (review): fix it. -- @shipped\n  constructor\n  exact hp -- GAP\n  -- <<< GAP g1\n"
+#guard reconstructChallenge solR == .ok "theorem t (p : Prop) (hp : p) : p ∧ p := by\n  -- >>> GAP g1 (review): fix it. -- @shipped\n  sorry -- GAP\n  -- <<< GAP g1\n"
+#guard expectedStarter solR startR == .ok startR
+#guard (scan startR).toOption.map (·.regions.map fun r => (r.task, r.shipped)) == some #[("fix it.", true)]
+#guard overlay solR startR == .ok ()
 
 end Common.Gap

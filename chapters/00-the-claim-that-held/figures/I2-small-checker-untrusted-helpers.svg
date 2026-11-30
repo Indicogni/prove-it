@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 462" role="img">
+  <title>Lean trusts a small checker, not the large helpers: every finished proof the helpers build must pass the checker, while an #eval answer and code a file runs itself go around it</title>
+  <desc>A large shaded box at the top is labelled helpers, not trusted. Inside it four smaller cards: tactics, automation, reading your text, and AI assistants; a note says they are large and change often. An arrow labelled a finished proof leads down out of the box into a small box labelled a small checker. A second arrow, labelled the statement, from your text, comes out of the card reading your text, runs down the left side and into the small checker. A third arrow leaves the helper box on the right and goes straight down to a card beside the checker, never through it: an #eval answer, printed, not checked. Two arrows leave the checker. The left one, solid, ends at a card with a check mark and the word accepted: fits the statement. The right one, dashed, ends at a dashed card with a cross and the word rejected: you get an error. At the bottom left, a dashed card: code a file runs itself, with import Lean. Two dashed arrows leave it. One goes up into the accepted card without passing the checker, labelled skip the checker. The other goes right to a card, the list of basic principles, labelled add one. A muted note at the bottom says what is trusted: the small checker and a few basic principles.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="6" y="8" width="288" height="130" rx="10"/>
+  <text class="fig-label" x="16" y="28">HELPERS, NOT TRUSTED</text>
+  <g class="fig-card"><rect x="16" y="40" width="128" height="28" rx="6"/></g>
+  <text class="fig-ink" x="80" y="58" text-anchor="middle">tactics</text>
+  <g class="fig-card"><rect x="156" y="40" width="128" height="28" rx="6"/></g>
+  <text class="fig-ink" x="220" y="58" text-anchor="middle">automation</text>
+  <g class="fig-card"><rect x="16" y="76" width="128" height="28" rx="6"/></g>
+  <text class="fig-ink" x="80" y="94" text-anchor="middle">reading your text</text>
+  <g class="fig-card"><rect x="156" y="76" width="128" height="28" rx="6"/></g>
+  <text class="fig-ink" x="220" y="94" text-anchor="middle">AI assistants</text>
+  <text class="fig-muted" x="150" y="126" text-anchor="middle">large, and they change often</text>
+  <path class="fig-arrow" d="M150 138 V178" marker-end="url(#ah)"/>
+  <text class="fig-label" x="156" y="154">a finished</text>
+  <text class="fig-label" x="156" y="168">proof</text>
+  <path class="fig-arrow" d="M36 104 V204 H96" marker-end="url(#ah)"/>
+  <text class="fig-label" x="42" y="152">the statement</text>
+  <text class="fig-muted" x="42" y="166">from your text</text>
+  <rect class="fig-line-accent" x="100" y="182" width="100" height="44" rx="8"/>
+  <text class="fig-goal" x="150" y="200" text-anchor="middle">a small</text>
+  <text class="fig-goal" x="150" y="215" text-anchor="middle">checker</text>
+  <path class="fig-arrow" d="M264 138 V178" marker-end="url(#ah)"/>
+  <g class="fig-card"><rect x="208" y="182" width="88" height="52" rx="8"/></g>
+  <text class="fig-ink" x="252" y="198" text-anchor="middle">#eval answer</text>
+  <text class="fig-muted" x="252" y="212" text-anchor="middle">printed,</text>
+  <text class="fig-muted" x="252" y="226" text-anchor="middle">not checked</text>
+  <path class="fig-arrow" d="M128 226 L80 262" marker-end="url(#ah)"/>
+  <path class="fig-arrow dead" d="M172 226 L220 262" marker-end="url(#ah)"/>
+  <g class="fig-card closed"><rect x="8" y="266" width="136" height="46" rx="8"/></g>
+  <text class="fig-closed" x="76" y="285" text-anchor="middle">✓ accepted</text>
+  <text class="fig-muted" x="76" y="302" text-anchor="middle">fits the statement</text>
+  <g class="fig-card failed"><rect x="156" y="266" width="136" height="46" rx="8"/></g>
+  <text class="fig-failed" x="224" y="285" text-anchor="middle">✗ rejected</text>
+  <text class="fig-muted" x="224" y="302" text-anchor="middle">you get an error</text>
+  <g class="fig-card failed"><rect x="8" y="356" width="136" height="54" rx="8"/></g>
+  <text class="fig-ink" x="76" y="373" text-anchor="middle">code a file</text>
+  <text class="fig-ink" x="76" y="387" text-anchor="middle">runs itself</text>
+  <text class="fig-muted" x="76" y="401" text-anchor="middle">(import Lean)</text>
+  <path class="fig-arrow dead" d="M60 356 V318" marker-end="url(#ah)"/>
+  <text class="fig-failed" x="68" y="342">skip the checker</text>
+  <path class="fig-arrow dead" d="M144 384 H198" marker-end="url(#ah)"/>
+  <text class="fig-failed" x="172" y="376" text-anchor="middle">add one</text>
+  <g class="fig-card"><rect x="202" y="360" width="94" height="46" rx="8"/></g>
+  <text class="fig-ink" x="249" y="379" text-anchor="middle">list of basic</text>
+  <text class="fig-ink" x="249" y="394" text-anchor="middle">principles</text>
+  <text class="fig-muted" x="150" y="436" text-anchor="middle">trusted: the small checker</text>
+  <text class="fig-muted" x="150" y="451" text-anchor="middle">and a few basic principles</text>
+</svg>

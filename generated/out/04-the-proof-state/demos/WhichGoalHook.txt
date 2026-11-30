@@ -1,0 +1,9 @@
+04-the-proof-state/demos/WhichGoalHook  WhichGoalHook.lean
+elaborated: 1 error (line 14: Type mismatch)
+chapters/04-the-proof-state/demos/WhichGoalHook.lean:14:2: error: Type mismatch
+  hq
+has type
+  q
+but is expected to have type
+  p
+as expected: error type-mismatch

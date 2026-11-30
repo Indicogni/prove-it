@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "review: the teammate's proof ships in a `-- @shipped` region; as shipped it is the starter state (chapter 05 blocker)"
+item    = "05-review"
+file    = "Shipped.lean"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: as shipped, as expected \(unsolved\)'
+owner   = "CLI"

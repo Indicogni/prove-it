@@ -21,7 +21,7 @@ Conventions:
 namespace Common
 open Lean (Json ToJson FromJson toJson fromJson?)
 
-def workerSchemaVersion : Nat := 1
+def workerSchemaVersion : Nat := 2
 
 structure Range where
   line : Nat
@@ -126,6 +126,11 @@ structure WConstant where
   range : Range
   decl : String
   part : Part
+  /-- The constant was added by this file (its own declarations and the companions Lean generates
+  for them), not imported. Check 12 exempts only these from the library-constant rule: a name
+  prefix is not evidence (regression red team: `theorem _root_.Classical …` in a gap made every
+  `Classical.*` library lemma look like the file's own). -/
+  inFile : Bool
   deriving Repr, BEq, Inhabited, ToJson, FromJson
 
 structure WHyp where
@@ -179,6 +184,29 @@ structure WEval where
   part : Part
   deriving Repr, BEq, Inhabited, ToJson, FromJson
 
+/-- One candidate tactic run on the goals before an anchored step (Tactic Predictor, §7.13). -/
+structure WCandidate where
+  /-- The candidate as the lab model writes it. -/
+  tactic : String
+  /-- `progress` (goals changed), `closed` (no goal left), `error`, or `no-change` (the same goals,
+  as text, as before). -/
+  result : String
+  /-- The goals after it (empty for `error` and `closed`). -/
+  after : Array WGoal
+  /-- What Lean said: the error that stopped it, and anything it logged. -/
+  messages : Array WMessage
+  deriving Repr, BEq, Inhabited, ToJson, FromJson
+
+/-- The candidates of one anchor, run where the file's own step at that anchor starts. -/
+structure WPrediction where
+  anchor : String
+  decl : String
+  /-- The anchored step's range. -/
+  range : Range
+  before : Array WGoal
+  candidates : Array WCandidate
+  deriving Repr, BEq, Inhabited, ToJson, FromJson
+
 /-- The whole document for one file. -/
 structure WorkerOutput where
   v : Nat
@@ -200,6 +228,8 @@ structure WorkerOutput where
   /-- Empty when the worker ran with `--no-states`. -/
   steps : Array WStep
   evals : Array WEval
+  /-- Tactic Predictor runs (`--predict <model.json>`); empty otherwise. -/
+  predictions : Array WPrediction
   /-- The `.olean` written with `--olean`, absolute. -/
   olean : Option String
   heartbeats : Nat
@@ -247,7 +277,8 @@ end WorkerOutput
 
 ```
 prove-worker <file.lean> --out <json> [--module <Name>] [--olean <path>] [--learner-end <N>]
-             [--heartbeats <N>] [--root <dir>] [--no-states]
+             [--heartbeats <N>] [--root <dir>] [--no-states] [--deny-io] [--skip-io]
+             [--predict <model.json>]
 prove-worker --grade <request.json> --out <report.json>
 ```
 
@@ -272,6 +303,10 @@ structure WorkerArgs where
   graded item, where §7.9 makes `#eval` with `IO` a warning (red-team round 2: such code rewrote the
   grader binary and the worker's own output). -/
   skipIO : Bool := false
+  /-- A Tactic Predictor model (`--predict <model.json>`, `{anchors: [{anchor, candidates}]}`):
+  run each candidate on the goals before the step at each anchor (`WorkerOutput.predictions`).
+  Course files only; never set for a learner's graded file. -/
+  predict : Option String := none
   deriving Repr, BEq, Inhabited
 
 /-- The grader mode of the same executable: a clean process (§8.3 step 6). -/
@@ -295,6 +330,7 @@ def WorkerArgs.toArgs (a : WorkerArgs) : Array String := Id.run do
   if !a.states then xs := xs.push "--no-states"
   if a.denyIO then xs := xs.push "--deny-io"
   if a.skipIO then xs := xs.push "--skip-io"
+  if let some p := a.predict then xs := xs ++ #["--predict", p]
   return xs
 
 def GradeArgs.toArgs (a : GradeArgs) : Array String := #["--grade", a.request, "--out", a.out]
@@ -323,6 +359,7 @@ def WorkerCommand.parse (args : List String) : Except String WorkerCommand := do
       | "--no-states" :: r => a := { a with states := false }; rest := r
       | "--deny-io" :: r => a := { a with denyIO := true }; rest := r
       | "--skip-io" :: r => a := { a with skipIO := true }; rest := r
+      | "--predict" :: v :: r => a := { a with predict := some v }; rest := r
       | x :: _ => throw s!"unknown worker argument {x}"
     if a.out.isEmpty then throw "--out <json> is required"
     return .elab a
@@ -330,7 +367,8 @@ def WorkerCommand.parse (args : List String) : Except String WorkerCommand := do
 
 private def sampleArgs : WorkerArgs :=
   { file := "/w/G.lean", out := "/w/g.json", moduleName := some "Graded",
-    olean := some "/w/Graded.olean", learnerEnd := 12, states := false, denyIO := true, skipIO := true }
+    olean := some "/w/Graded.olean", learnerEnd := 12, states := false, denyIO := true, skipIO := true,
+    predict := some "/m/model.json" }
 #guard WorkerCommand.parse sampleArgs.toArgs.toList == .ok (.elab sampleArgs)
 #guard (WorkerCommand.parse ({ request := "r.json", out := "o.json" } : GradeArgs).toArgs.toList) ==
   .ok (.grade { request := "r.json", out := "o.json" })

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-06 error 1: the cause is the `intro` line (names in the wrong order), two lines above the
+# first error. `intro` itself succeeds: names are labels, and Lean cannot know which you meant.
+expect = "error type-mismatch"

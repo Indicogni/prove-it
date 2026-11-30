@@ -1,0 +1,5 @@
+04-the-proof-state/demos/DaggerCannotBeTyped  DaggerCannotBeTyped.lean
+elaborated: 2 errors (line 12: Unknown identifier `x`)
+chapters/04-the-proof-state/demos/DaggerCannotBeTyped.lean:12:10: error: Unknown identifier `x`
+chapters/04-the-proof-state/demos/DaggerCannotBeTyped.lean:12:11: error: expected token
+as expected: error unknown-identifier

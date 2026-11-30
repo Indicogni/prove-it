@@ -1,0 +1,4 @@
+04-03-ex2  CommentChain.lean  (theorem comment_of_invite, theorem comment_of_invite_witness)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/03-ex2-the-comment-chain/CommentChain.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry comment_of_invite comment_of_invite_witness); fill the GAP regions next

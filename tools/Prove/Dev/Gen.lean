@@ -5,6 +5,7 @@ import Prove.Ctx
 import Prove.Course
 import Prove.Check
 import Prove.Dev.Registry
+import Prove.Cmd.Live
 /-!
 # Prove.Dev.Gen
 Generated course files (AUTHORING §3.2, §7.7, §10.1) and the authoring lints that compare files
@@ -13,7 +14,10 @@ with rules. From each chapter's `lessons/*.md`: `PREDICT.md` (every `commit` blo
 and the item folders: `generated/short-urls.json`. Lints: lesson front matter parses and agrees
 with `chapter.json` (id, `introduces`, `constructs`); every starter equals
 `Gap.reconstructChallenge` of its solution; no solution has a placeholder outside an `either` slot;
-every `check.toml` passes `CheckConfig.authoringProblems`. `--check` writes nothing and fails when a
+every `check.toml` passes `CheckConfig.authoringProblems`; every ```` ```text ```` fence of
+`CONCEPTS.md` and `HINTS.md` that quotes Lean output is a substring of a file under
+`generated/out/` (`lintOutputFences`); `generated/live.json` holds the browser versions of the
+Essentials practice items (`Prove.browserVersions`). `--check` writes nothing and fails when a
 file is stale or a lint fails. NOTES.md templates are written by `./prove notes NN`;
 `chapter.json` keeps being the source until the lessons exist (integrator's split).
 Owner: CLI builder.
@@ -87,6 +91,53 @@ def genChapter (c : Ctx) (k : Course) (dir : FilePath) (pkg : Package) (g : GenO
     g := { g with files := g.files.push (solDir / "PREDICT-ANSWERS.md", head ++ s!"# Prediction answers, chapter {ch.take 2}\n\n" ++ "\n".intercalate answers.toList) }
   return (g, cards)
 
+/-- The bodies of the ```` ```<kind> ```` fences of a markdown text, with the line each starts on. -/
+def fenceBodies (text kind : String) : Array (Nat × String) := Id.run do
+  let mut out := #[]
+  let mut cur : Option (Nat × Array String) := none
+  let ls := Text.splitLines text
+  for h : i in [0:ls.size] do
+    let t := Text.trim ls[i]
+    match cur with
+    | none => if t == "```" ++ kind then cur := some (i + 1, #[])
+    | some (start, b) =>
+      if t == "```" then out := out.push (start, "\n".intercalate b.toList); cur := none
+      else cur := some (start, b.push ls[i])
+  return out
+
+#guard fenceBodies "a\n```text\nerror: x\n  y\n```\n" "text" == #[(2, "error: x\n  y")]
+
+/-- Does a fence hold Lean output (a message header, a goal)? -/
+def looksLikeLeanOutput (body : String) : Bool :=
+  (Text.splitLines body).any fun l =>
+    let t := Text.trim l
+    t.startsWith "⊢ " || ["error: ", "warning: ", "info: "].any fun h =>
+      t.startsWith h || (t.splitOn s!": {h}").length > 1
+
+/-- Every `.txt` file under a folder (`generated/out/<chapter>/`). -/
+partial def outFilesUnder (d : FilePath) : IO (Array FilePath) := do
+  if !(← d.isDir) then return #[]
+  let mut out := #[]
+  for n in ← listDir d do
+    if ← (d / n).isDir then out := out ++ (← outFilesUnder (d / n))
+    else if n.endsWith ".txt" then out := out.push (d / n)
+  return out
+
+/-- `CONCEPTS.md` and `HINTS.md` are not rendered with substitutions, so a ```` ```text ```` fence
+that quotes Lean output there must be a substring of one file under `generated/out/<chapter>/`
+(§9.7: never hand-typed; chapter 05 checked its six by script). -/
+def lintOutputFences (c : Ctx) (dir : FilePath) : IO (Array String) := do
+  let ch := dir.fileName.getD ""
+  let outs ← (← outFilesUnder (c.layout.generatedDir / "out" / ch)).mapM fun f => IO.FS.readFile f
+  let mut ps := #[]
+  for n in ["CONCEPTS.md", "HINTS.md"] do
+    let p := dir / n
+    unless ← p.pathExists do continue
+    for (line, body) in fenceBodies (Text.normalizeNewlines (← IO.FS.readFile p)) "text" do
+      if looksLikeLeanOutput body && !outs.any (fun o => (o.splitOn (Text.trim body)).length > 1) then
+        ps := ps.push s!"{relOf c p}:{line}: this text block quotes Lean output that is in no file under generated/out/{ch}/; quote it from there (run ./prove dev facts after changing a demo)"
+  return ps
+
 /-- Authoring lints on every item under a chapter folder. -/
 def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
   let mut ps := #[]
@@ -100,10 +151,21 @@ def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
       let sol := f.solutionFor p
       unless ← sol.pathExists do ps := ps.push s!"{relOf c p}: no solution at {relOf c sol}"; continue
       let solText ← IO.FS.readFile sol
-      match Gap.reconstructChallenge solText with
+      let starter := Text.normalizeNewlines (← IO.FS.readFile p)
+      -- a `-- @shipped` region keeps the starter's body (a review's flawed proof, an AI item's
+      -- proof); every other region must be the placeholder the solution rebuilds to
+      match Gap.expectedStarter solText starter with
       | .error e => ps := ps.push s!"{relOf c sol}: {e.msg} (line {e.line})"
-      | .ok ch => if ch != Text.normalizeNewlines (← IO.FS.readFile p) then
+      | .ok ch => if ch != starter then
           ps := ps.push s!"{relOf c p}: the starter differs from the challenge rebuilt from its solution"
+      if let .ok scan := Gap.scan starter then
+        for r in scan.regions.filter (·.shipped) do
+          unless f.id.kind matches .review | .ai _ do
+            ps := ps.push s!"{relOf c p}:{r.openLine}: `-- @shipped` is for review and AI items only (GAP {r.id})"
+          unless scan.hasMarker r do
+            ps := ps.push s!"{relOf c p}:{r.openLine}: the shipped region GAP {r.id} needs a `-- GAP` marker on one of its lines, so the item starts in its starter state"
+          if (scan.body r).all Text.isBlank then
+            ps := ps.push s!"{relOf c p}:{r.openLine}: the shipped region GAP {r.id} ships nothing; drop `-- @shipped`"
       if let .ok scan := Gap.scan solText then
         for ln in scan.placeholdersOutside do ps := ps.push s!"{relOf c sol}:{ln}: a GAP placeholder in a solution"
   return ps
@@ -122,7 +184,7 @@ def cmdDevGen (c : Ctx) (args : List String) : IO UInt32 := do
     for n in ← listDir (c.layout.chaptersDir pkg) do
       let dir := c.layout.chaptersDir pkg / n
       let (g', cs) ← genChapter c k dir pkg g
-      g := { g' with problems := g'.problems ++ (← lintItems c dir) }
+      g := { g' with problems := g'.problems ++ (← lintItems c dir) ++ (← lintOutputFences c dir) }
       cards := cards ++ cs
       for j in ← jobsUnder c dir do
         if let .item f := j then
@@ -137,11 +199,18 @@ def cmdDevGen (c : Ctx) (args : List String) : IO UInt32 := do
   for (p, t) in g.files do
     let rel := relOf c p
     if check then
-      unless (← p.pathExists) && (← IO.FS.readFile p) == t do IO.println s!"STALE: {rel}"; ok := false
+      let same ← if ← p.pathExists then pure ((← IO.FS.readFile p) == t) else pure false
+      unless same do IO.println s!"STALE: {rel}"; ok := false
     else
       if let some d := p.parent then IO.FS.createDirAll d
       IO.FS.writeFile p t; IO.println s!"wrote {rel}"
   ok := (← writeOrCheck c (c.layout.generatedDir / "short-urls.json") (Json.mkObj urls.toList) check) && ok
+  -- browser versions of Essentials Warm-up and Core practice (§10.6)
+  let (live, liveProblems) ← browserVersions c k
+  g := { g with problems := g.problems ++ liveProblems }
+  ok := (← writeOrCheck c (c.layout.generatedDir / "live.json") (Json.mkObj [
+    ("_comment", "Generated by ./prove dev gen: a live.lean-lang.org link to the starter of every Essentials Warm-up and Core exercise (AUTHORING 10.6). Never edited by hand."),
+    ("caveat", Live.caveat), ("items", Json.mkObj live.toList)]) check) && ok
   for p in g.problems do IO.eprintln s!"problem: {p}"
   return if ok && g.problems.isEmpty then exitPass else exitFail
 

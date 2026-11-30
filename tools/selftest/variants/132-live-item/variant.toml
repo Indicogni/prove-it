@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+row     = "`live <ID>`: a link to each of the item's files"
+item    = "05-01-ex1"
+command = "live"
+exit    = 0
+message = 'chapters/05-selftest/exercises/01-ex1-and-swap/AndSwap.lean\nhttps://live.lean-lang.org/#project=mathlib-stable&codez='
+owner   = "CLI"

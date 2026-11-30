@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry release_ok release_ok_witness"
+goal       = "pass"
+locked     = ["release_ok"]
+witness    = ["release_ok_witness"]
+witness_applies = { release_ok_witness = "release_ok" }
+hypotheses = { off = ["release_ok"], reason = "auditRule is the tempting distractor this item is about" }

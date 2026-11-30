@@ -8,7 +8,8 @@ import Grade.Ctx
 Check 9 (AUTHORING §8.5): each graded theorem's axiom closure, computed by walking terms in the
 clean environment (`Common.axiomsOf`, never the olean's table), stays within the allow-list.
 `sorryAx` reads "the proof still contains `sorry`"; native axioms are never allowed and are
-named as such; any other axiom fails by exact name, so a forged name gains nothing.
+named as such; any other axiom fails by exact name, so a forged name gains nothing. A theorem named
+in `axioms_by_name` is held to its own allow-list (`allowedFor`).
 `axiomFindings` is the same rule for witnesses (14), kills (15) and hidden theorems (16), each
 reported under its own check. Owner: GRADE builder.
 -/
@@ -37,7 +38,7 @@ def axiomMessage (a : Name) (allowed : Array String) : String :=
   else
     let list := if allowed.isEmpty then "none" else ", ".intercalate allowed.toList
     if a == ``Classical.choice then
-      s!"the proof uses classical reasoning (axiom `Classical.choice`), which this exercise does not allow (allowed: {list}): `by_cases`, `Classical.em`, `Classical.byContradiction` and `by_contra` bring it in. Prove it constructively, by cases on the hypotheses you have"
+      s!"the proof uses classical reasoning (axiom `Classical.choice`), which this exercise does not allow (allowed: {list}): `by_cases` on a proposition with no decision procedure, `Classical.em`, `Classical.byContradiction` and `by_contra` bring it in. Prove it constructively, by cases on the hypotheses you have"
     else
       s!"the proof depends on axiom `{a}`, which is not allowed here (allowed: {list}); prove the fact instead of assuming it"
 
@@ -61,6 +62,12 @@ def sorrySources (c : GradeCtx) (n : Name) : Array Name := Id.run do
       unless out.contains u do out := out.push u
   return out
 
+/-- The axioms theorem `n` may use: its `axioms_by_name` entry, else the item's allow-list. -/
+def allowedFor (c : GradeCtx) (n : Name) : Array String :=
+  match c.req.axiomsByName.find? fun (h, _) => nameMatches h (privateToUserName n).toString with
+  | some (_, a) => a
+  | none => c.req.allowedAxioms
+
 /-- Check 9's rule for one theorem, reported under `check`. `what` names the theorem's role in a
 failure (`""` for a locked theorem); `passWhat` in a pass. A theorem that does not exist is left to
 the check that looks it up (statement lock, witnesses, kills). A `sorry` that sits in another
@@ -69,7 +76,8 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
     (passWhat : String := "") : Array Finding :=
   if !c.graded.contains n then #[] else
   let line := lineOf c.gradedOut n
-  let bad := (axiomsOf c.graded n).filter (!c.req.allowedAxioms.contains ·.toString)
+  let allowed := allowedFor c n
+  let bad := (axiomsOf c.graded n).filter (!allowed.contains ·.toString)
   if bad.isEmpty then
     #[Finding.mk' check .pass s!"{passWhat}axioms within the allow-list" (decl := n.toString) (line := line)]
   else bad.map fun a =>
@@ -78,7 +86,7 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
     match other[0]? with
     | some h =>
       if srcs.contains (userDecl n) then
-        Finding.mk' check .fail (what ++ axiomMessage a c.req.allowedAxioms) (decl := n.toString)
+        Finding.mk' check .fail (what ++ axiomMessage a allowed) (decl := n.toString)
           (line := line) (lesson := c.lessonOf? n)
       else
         let hl := lineOf c.gradedOut h
@@ -86,7 +94,7 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
         Finding.mk' check .fail
           s!"{what}`{shortName h}`{at_} still contains `sorry`, and `{shortName n}` uses it"
           (decl := h.toString) (line := hl.orElse fun _ => line) (lesson := c.lessonOf? n)
-    | none => Finding.mk' check .fail (what ++ axiomMessage a c.req.allowedAxioms) (decl := n.toString)
+    | none => Finding.mk' check .fail (what ++ axiomMessage a allowed) (decl := n.toString)
         (line := line) (lesson := c.lessonOf? n)
 
 /-- The axiom rows of the report: every graded theorem that `Graded.lean` declares (a locked

@@ -1,0 +1,4 @@
+00-the-claim-that-held/demos/SorryBuilds  SorryBuilds.lean
+elaborated: no errors
+chapters/00-the-claim-that-held/demos/SorryBuilds.lean:16:8: warning: declaration uses `sorry`
+as expected: sorry SorryBuilds.clamp_le_hi

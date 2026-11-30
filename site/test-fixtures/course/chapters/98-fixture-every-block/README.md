@@ -10,7 +10,7 @@ gate: false
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Fixture: every block
 
-This chapter exists for the site generator's tests. It has one lesson that uses every block, directive and substitution the generator knows, on one small proof about `∨`.
+This chapter exists for the site generator's tests. It has one lesson that uses every block, directive and substitution the generator knows, on one small proof about `∨`. Its core time is {{time 98 both}} ({{time 98 code}} on the Code lens), generated from the lesson's estimate.
 
 ## Lessons
 

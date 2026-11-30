@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-02: the goals a tactic makes go to the front of the list. After the second constructor the
+# list is p, q, r (cases left.left, left.right, right), so the three exact lines in that order pass.
+expect = "pass"

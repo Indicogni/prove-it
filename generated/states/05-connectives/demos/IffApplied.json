@@ -2,16 +2,20 @@
  "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
  "steps":
  [{"tactic": "exact hPolicy (Or.inl hOwner)",
-   "range": [23, 2, 23, 31],
+   "range": [13, 2, 13, 31],
    "part": "learner",
    "new": [],
    "n": 1,
-   "messages": [],
+   "messages":
+   [{"text":
+     "Function expected at\n  hPolicy\nbut this term has type\n  canEdit ↔ owner ∨ editor\n\nNote: Expected a function because this term is being applied to the argument\n  (Or.inl hOwner)",
+     "severity": "error",
+     "range": [13, 8, 13, 31]}],
    "label": null,
    "kind": "exact",
-   "failed": false,
+   "failed": true,
    "decl": "IffApplied.edit_of_owner",
-   "closed": ["g1"],
+   "closed": [],
    "before":
    [{"text":
      "owner editor canEdit : Prop\nhPolicy : canEdit ↔ owner ∨ editor\nhOwner : owner\n⊢ canEdit",

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "_comment": "Selftest Evaluation Stepper model: 0 + n does not reduce, because Nat.add recurses on its second argument.",
+  "binders": "(n : Nat)",
+  "frames": [
+    { "expr": "0 + n" },
+    { "expr": "n", "stuck": true, "note": "Nat.add recurses on its second argument, which is a variable here" }
+  ]
+}

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# ∧ groups to the right: after the supplied constructor the second bullet holds
+# `verified ∧ signedIn`; its constructor and two nested bullets are supplied too (round 2, so that a
+# one-line `exact ⟨…, …⟩` cannot replace the split), one GAP per goal (g1–g3). `trivial` is denied.
+expect     = "sorry ready_to_comment ready_to_comment_witness"
+goal       = "pass"
+locked     = ["ready_to_comment"]
+witness    = ["ready_to_comment_witness"]
+witness_applies = { ready_to_comment_witness = "ready_to_comment" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

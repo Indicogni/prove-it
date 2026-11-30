@@ -1,0 +1,4 @@
+04-02-ex2m  CommonDivisorCore.lean  (theorem common_divisor_three)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/02-ex2m-common-divisor/CommonDivisorCore.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry common_divisor_three common_divisor_three_witness); fill the GAP regions next

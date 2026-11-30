@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-03 read-the-error: `apply` needs the rule's conclusion to match the goal. viewRule and hMember
+# are unused on purpose: the honest proof is `apply viewRule` then `exact hMember`.
+expect = "error apply-failed"

@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" role="img">
+  <title>Frame 5: the finished term, not the script, is what the kernel checks</title>
+  <desc>Stepped figure, frame 5. On the left, the script, drawn as a list of three moves: constructor, exact, exact. A dashed line marked not sent leads nowhere: the script is not checked by the kernel. On the right, the finished term: a pair of the proof of p and the proof of q. A solid arrow leads from the term down to a box labelled kernel, which checks the term against the statement p and q.</desc>
+  <defs>
+    <marker id="ah5" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="18">THE SCRIPT</text>
+  <g class="fig-card"><rect x="12" y="24" width="120" height="70" rx="8"/></g>
+  <text class="fig-muted" x="22" y="44">constructor</text>
+  <text class="fig-muted" x="22" y="62">exact …</text>
+  <text class="fig-muted" x="22" y="80">exact …</text>
+  <text class="fig-tag" x="156" y="18">THE TERM IT BUILT</text>
+  <g class="fig-card closed"><rect x="156" y="24" width="132" height="70" rx="8"/></g>
+  <text class="fig-ink" x="222" y="44" text-anchor="middle">pair of</text>
+  <text class="fig-ink" x="222" y="62" text-anchor="middle">proof of p,</text>
+  <text class="fig-ink" x="222" y="80" text-anchor="middle">proof of q</text>
+  <path class="fig-arrow dead" d="M72 94 V130"/>
+  <text class="fig-failed" x="72" y="146" text-anchor="middle">✗ not sent</text>
+  <text class="fig-muted" x="72" y="162" text-anchor="middle">to the kernel</text>
+  <path class="fig-arrow" d="M222 94 V170" marker-end="url(#ah5)"/>
+  <text class="fig-label" x="230" y="128">sent</text>
+  <g class="fig-card"><rect x="112" y="174" width="176" height="62" rx="8"/></g>
+  <text class="fig-goal" x="200" y="194" text-anchor="middle">kernel</text>
+  <text class="fig-muted" x="200" y="210" text-anchor="middle">checks the term against</text>
+  <text class="fig-muted" x="200" y="226" text-anchor="middle">the statement p and q</text>
+</svg>

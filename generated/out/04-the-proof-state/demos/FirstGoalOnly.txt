@@ -1,0 +1,9 @@
+04-the-proof-state/demos/FirstGoalOnly  FirstGoalOnly.lean
+elaborated: 1 error (line 12: Type mismatch)
+chapters/04-the-proof-state/demos/FirstGoalOnly.lean:12:2: error: Type mismatch
+  hq
+has type
+  q
+but is expected to have type
+  p
+as expected: error type-mismatch

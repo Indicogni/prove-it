@@ -1,5 +1,5 @@
 {
-  "constants": [{"decl":"calc_demo","name":"Nat","part":"learner","range":[3,29,3,32]}],
+  "constants": [{"decl":"calc_demo","inFile":false,"name":"Nat","part":"learner","range":[3,29,3,32]}],
   "decls": [
     {
       "axioms": [],

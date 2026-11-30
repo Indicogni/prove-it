@@ -1,0 +1,9 @@
+04-the-proof-state/demos/DivisorWrongLink  DivisorWrongLink.lean
+elaborated: 1 error (line 15: Type mismatch)
+chapters/04-the-proof-state/demos/DivisorWrongLink.lean:15:2: error: Type mismatch
+  hbd
+has type
+  b ∣ d
+but is expected to have type
+  e ∣ d
+as expected: error type-mismatch

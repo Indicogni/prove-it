@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 Chapter 05 integration: what the integrator changed, and what still waits on the engine or the site
 
-Status: open question (site generator owner; engine owner). Recorded 2026-11-29 by the chapter 05 integrator. Evidence for every item is in `AUDIT-LOG/05.md`, entry "05 chapter integration".
+Status: resolved 2026-11-30: engine items by the engine owner (§2, §3, the data half of §1), site items by the site owner (§1 anchors, §4, §5; below); the §1 restore table is a chapter change. Recorded 2026-11-29 by the chapter 05 integrator. Evidence for every item is in `AUDIT-LOG/05.md`, entry "05 chapter integration".
 
 ## 1. `{{name …}}` and `{{tactic …}}` are written as code spans in all six lessons
 
@@ -33,6 +33,8 @@ Status: open question (site generator owner; engine owner). Recorded 2026-11-29 
 
 **Request.** Site owner: key the registries by their real fields, alias `<;>` to `then-all`, and emit `#name-<Const>` and `#tactic-<id>` anchors on the reference page. Then apply this table and the two tables named above in one change and rebuild.
 
+**Engine side resolved (2026-11-30).** Every registry entry now has the `name` prose uses (`"then-all"` → `"<;>"`, `"Iff.mp"` → `"Iff.mp"`), so the site's existing `e.name`/`r.name` keys resolve; the anchors remain the site's.
+
 ## 2. `generated/out/` and `./prove check` print error files differently
 
 **Evidence.** For every passing example the generated output equals the terminal output line for line. For the nine error demos the lessons quote (`ArrowIsNotHence`, `ClassicalStuck`, `ContradictionFails`, `IffNotAnArrow`, `NoDecisionForProp`, `NotGoalMoves`, `WitnessFails`, `WrongSide`, and `Vacuous`, which passes and matches), `generated/out/<key>.txt` holds every Lean message in `file:line:col: error:` form, while `./prove check <file>` prints "elaborated: N errors, the first at line L:" and only the first message, indented. A learner who runs `./prove check chapters/05-connectives/demos/NotGoalMoves.lean` sees one of the three errors that 05-03 shows.
@@ -41,9 +43,13 @@ Status: open question (site generator owner; engine owner). Recorded 2026-11-29 
 
 **Request.** Engine owner: make `./prove dev facts` write the same rendering `./prove check` prints (or give `check` a flag that prints every message, and name it in the lessons).
 
+**Resolved (2026-11-30).** `./prove check` now prints exactly what `generated/out/<key>.txt` holds, plus the hints and raw-log lines: a one-line "elaborated:" summary (the error to read first, a parse error before its follow-ons), then every learner error and warning in full as `<file>:<line>:<col>: <severity>: <text>`, then the verdict (`Prove.renderText`; `outText` is the same text). `./prove check chapters/05-connectives/demos/NotGoalMoves.lean` shows all three errors that 05-03 quotes, and its last line now reads "as expected: error type-mismatch". The lessons can present these blocks as terminal output too. `generated/out/05-connectives/` was regenerated (only the verdict line of the error demos changed). Selftest row `variants/135-demo-every-message`.
+
 ## 3. Known `./prove dev gen --check` problems
 
 `./prove dev gen --check` reports "the starter differs from the challenge rebuilt from its solution" for `review/NoDeleteWhenSuspended.lean` and `ai/1-needless-classical/NotEditorProof.lean`. Both ship a proof inside their GAP region on purpose (the teammate's flawed proof; the assistant's correct proof). Recorded in `open-05-engine-requests.md` §4 and `open-05-06-engine-and-site.md` §2; no chapter change can remove it without losing the item.
+
+**Resolved on the engine side (2026-11-30)** by the `-- @shipped` marker (`open-05-engine-requests.md` §4); today only the review line remains, and it goes when the review's GAP open line (starter and solution) ends with ` -- @shipped`.
 
 ## 4. Generator rendering notes (site/lib, not chapter files)
 
@@ -53,3 +59,13 @@ Status: open question (site generator owner; engine owner). Recorded 2026-11-29 
 ## 5. A site test assumes chapter 05 is unreleased
 
 `node --test site/test/*.test.mjs`: 21 pass, 1 fails. The failing test ("build: the course repository builds, old URLs redirect to the course map until chapters ship", `site/test/site.test.mjs`) asserts `/learn/prove-it/chapters/05 /learn/prove-it/#ch-05 301`. Now that chapter 05 builds, `dist/_redirects` has `/learn/prove-it/chapters/05 /learn/prove-it/05-connectives/ 301`, which is what AUTHORING §10.1 asks for once a chapter is released. **Request:** site owner, point the assertion at an unreleased chapter or at `05-connectives/`.
+
+## Resolution of the site items (site owner, 2026-11-30)
+
+- §1: both generator fixes have landed. `site/build.mjs` now reads the registries through `site/lib/registry.mjs`: tactics by the engine's `id` (`generated/tactics.{core,math}.json`), with the schedule's display names as aliases (`{{tactic <;>}}` resolves to `then-all`, `{{tactic ·}}` to `cdot`, a form such as `rw (at-location)` to `rw-at`); constants by `constant` (`generated/constructs.{core,math}.json`). The schedule seeds stand in only where no registry exists (the site fixture). The reference page emits `#tactic-<id>` and `#name-<Const>` anchors, with each entry's meaning, territory, failure, reading and first lessons per path, grouped by chapter. A substitution in a lesson that comes before every introducing lesson is a warning. `{{name}}` and `{{tactic}}` also resolve in chapter READMEs, exercise READMEs and HINTS (the AUDIT-LOG 05-05 note). Verified on 2026-11-30: on a scratch copy of the repository, replacing the backticked names of all six chapter 05 lessons by `{{name …}}` / `{{tactic …}}` (114 substitutions, including `{{tactic <;>}}`, `{{name Iff.mp}}`, `{{name Iff.mpr}}`) builds with 0 errors and no new warnings, and the link check finds every `reference/#…` anchor. Tests: `site/test/lib.test.mjs` ("registry: …") and `site/test/site.test.mjs` ("build: {{tactic}} and {{name}} resolve against engine registries …", and the repository build's reference anchors). The restore table above is now a chapter change.
+- §4: the Copy button no longer wraps ("COP" over "Y"): buttons in a code or output header do not shrink. The `AndSwap` tree has a phone layout (`open-05-tree-hypotheses.md`).
+- §5: the test now checks the rule, not a release state: an old URL whose chapter is built redirects to its page, one whose chapter is not yet built redirects to the course-map anchor, and `/chapters/05` goes to `/learn/prove-it/05-connectives/`. `node --test site/test/*.test.mjs`: 31 pass, 0 fail.
+
+## Chapter applied (chapter 05, 2026-11-30)
+
+§1: the restore table and the two tables it names are applied (57 reference links across the six lessons, every anchor present). §3: `./prove dev gen --check` reports no problem. Nothing is committed.

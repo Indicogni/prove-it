@@ -20,7 +20,8 @@ then `r` may not do both. The last law goes the other way: if `r` may not do bot
 the two is denied.
 
 The three constructive laws, and the iff built from two of them, follow from the introduction and
-elimination moves of lessons 05-01 to 05-04, and their proofs must use no axiom at all. The
+elimination moves of lessons 05-01 to 05-04, and their proofs must not use
+`Classical.choice`. The
 classical law needs a classical principle (excluded middle is enough): knowing that a role may
 not do both actions does not say which one is denied. The proof first asks whether `a` is
 allowed, with `by_cases` (05-06). Nothing in the file decides `allowed r a` for an unknown table,
@@ -46,11 +47,14 @@ proof bodies. You never need to look inside `allowed r a`: every proof treats it
 |---|---|---|---|---|
 | `AccessRules.lean` | `AccessRules` | `Role`, `Action` | supplied inductive types | |
 | `AccessRules.lean` | `AccessRules` | `shippedTable` | `Role → Action → Prop` (supplied; used by the hidden checks only) | |
-| `AccessRules.lean` | `AccessRules` | `not_either_split` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) (h : ¬(allowed r a ∨ allowed r b)) : ¬allowed r a ∧ ¬allowed r b` | none |
-| `AccessRules.lean` | `AccessRules` | `not_either_join` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) (h : ¬allowed r a ∧ ¬allowed r b) : ¬(allowed r a ∨ allowed r b)` | none |
-| `AccessRules.lean` | `AccessRules` | `not_either_iff` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) : ¬(allowed r a ∨ allowed r b) ↔ ¬allowed r a ∧ ¬allowed r b` (skeleton supplied) | none |
-| `AccessRules.lean` | `AccessRules` | `not_both_of_one_denied` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) (h : ¬allowed r a ∨ ¬allowed r b) : ¬(allowed r a ∧ allowed r b)` | none |
+| `AccessRules.lean` | `AccessRules` | `not_either_split` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) (h : ¬(allowed r a ∨ allowed r b)) : ¬allowed r a ∧ ¬allowed r b` | constructive |
+| `AccessRules.lean` | `AccessRules` | `not_either_join` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) (h : ¬allowed r a ∧ ¬allowed r b) : ¬(allowed r a ∨ allowed r b)` | constructive |
+| `AccessRules.lean` | `AccessRules` | `not_either_iff` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) : ¬(allowed r a ∨ allowed r b) ↔ ¬allowed r a ∧ ¬allowed r b` (skeleton supplied) | constructive |
+| `AccessRules.lean` | `AccessRules` | `not_both_of_one_denied` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) (h : ¬allowed r a ∨ ¬allowed r b) : ¬(allowed r a ∧ allowed r b)` | constructive |
 | `AccessRules.lean` | `AccessRules` | `one_denied_of_not_both` | `(allowed : Role → Action → Prop) (r : Role) (a b : Action) (h : ¬(allowed r a ∧ allowed r b)) : ¬allowed r a ∨ ¬allowed r b` (the `by_cases ha : allowed r a` split is supplied) | standard |
+
+Axioms: "constructive" allows `propext` and `Quot.sound` and refuses `Classical.choice`;
+"standard" allows all three.
 
 Witness: the hidden theorem `AccessRules.Hidden.hyps_sat` shows that, in the shipped table, the
 hypotheses of the four laws that have one all hold for a viewer asking to deploy a service or
@@ -58,7 +62,7 @@ delete the cluster. You do not write it.
 
 Tactic policy: the tactics and constructs of chapters 03 to 05, at lesson 05-06 on every path, as
 in the primary gate. No Mathlib tactics (none are available in this core file), and no library
-lemma that already states one of the laws (see "Not refused yet" below).
+lemma the course has not introduced, such as one that already states a law.
 
 ## What the grader checks
 
@@ -67,19 +71,17 @@ kernel against the locked statement, and in detail:
 
 - Each statement is locked, and the supplied definitions must stay unchanged. Only the proof
   bodies inside the GAP regions are yours.
-- No `sorry` remains, and every theorem's axioms are within the standard list, which allows
-  `Classical.choice` for the classical law.
-- A hidden check confirms that the three constructive laws and their iff use no axiom at all.
+- No `sorry` remains. The three constructive laws and their iff are held to the constructive
+  axiom list, so a proof of one of them by `by_cases` fails, with the theorem and the axiom
+  named. The classical law is held to the standard list, which allows `Classical.choice`.
+- The tactic policy of lesson 05-06: a tactic, construct or library lemma the course has not
+  introduced by then is refused in your regions.
 - Hidden checks apply the laws to the shipped table at concrete roles and actions: at an admin,
   who may do both, and at an auditor.
 - The witness shows the hypotheses can hold, so no law is true only because its hypothesis is
   impossible.
 - In a gate, `axiom`, `set_option`, `macro` and the other constructs of AUTHORING §7.9 are refused
   in your regions.
-
-Not refused yet: the grader does not yet refuse library lemmas that already state a de Morgan
-law; such a proof passes but practises nothing, and the paper item will expose it.
-The course has asked for the grader to refuse them (`DECISIONS/open-05-library-constants.md`).
 
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
 kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system

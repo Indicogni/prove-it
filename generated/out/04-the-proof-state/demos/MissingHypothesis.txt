@@ -1,0 +1,4 @@
+04-the-proof-state/demos/MissingHypothesis  MissingHypothesis.lean
+elaborated: 1 error (line 11: Unknown identifier `hbc`)
+chapters/04-the-proof-state/demos/MissingHypothesis.lean:11:40: error: Unknown identifier `hbc`
+as expected: error unknown-identifier

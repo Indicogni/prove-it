@@ -1,0 +1,16 @@
+04-the-proof-state/demos/ApplyWrongConclusion  ApplyWrongConclusion.lean
+elaborated: 1 error (line 12: Tactic `apply` failed: could not unify the conclusion of `downloadRule`)
+chapters/04-the-proof-state/demos/ApplyWrongConclusion.lean:12:2: error: Tactic `apply` failed: could not unify the conclusion of `downloadRule`
+  canDownload
+with the goal
+  canView
+
+Note: The full type of `downloadRule` is
+  member → canDownload
+
+member canView canDownload : Prop
+viewRule : member → canView
+downloadRule : member → canDownload
+hMember : member
+⊢ canView
+as expected: error apply-failed

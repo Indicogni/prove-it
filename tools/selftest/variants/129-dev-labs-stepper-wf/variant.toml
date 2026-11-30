@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: a Stepper model that steps a function defined by well-founded recursion is refused (§7.5)"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/examples/HalveWf"
+dest    = "labs/models/evaluation-stepper/05-selftest/examples"
+exit    = 1
+message = '`Steps.halve` is defined by well-founded recursion'
+owner   = "CLI"

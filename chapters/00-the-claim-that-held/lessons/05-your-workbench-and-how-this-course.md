@@ -1,0 +1,267 @@
+---
+id: 00-05
+title: Your workbench and how this course works
+minutes: 29
+track: essentials
+branch: spine
+lane: none
+for_paths: []
+experimental: false
+explain: program
+introduces: []
+constructs: []
+requires: []
+lens: both
+lab: proof-theater
+lab_model: 00-the-claim-that-held/demos/ClampGuarded
+figures: [I38, I39, I169]
+recall: [00-04-a, 00-03-b, 00-02-a]
+skills: [evidence]
+milestone: 0
+---
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+
+## RECALL
+
+Three cards come back: what "Lean accepted it" checks and what stays your job ({{lesson 00-04}}), why one proof of the swap covers every p and q ({{lesson 00-03}}), and what to do with the inputs a failed proof describes ({{lesson 00-02}}). Answer each one in your head before you reveal it, then rate yourself: got it, partly, or missed. Your rating decides when the card comes back.
+
+## COMMIT
+
+So far everything ran in your browser. This lesson moves you to your own workbench: Lean on a machine you control, an editor, and the course's checking command. Two predictions first. Both are about material from outside the course: a proof you found on the web, and proofs of your own.
+
+Chapter 00's predictions never count toward your calibration, the record of how often your confidence matched your results. Commit anyway: only a guess you wrote down can surprise you.
+
+```commit
+id: a
+kind: choice
+prompt: An old web page shows a proof of the swap from lesson 00-03, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
+choice: x | Lean rejects it, and the messages complain about words like begin, not about versions. | correct
+choice: y | It works: a proof that Lean accepted once stays correct in every later version. | misc=M13
+choice: z | It works, and Lean prints a warning that the syntax is out of date. | misc=old-syntax-warns
+choice: w | Lean rejects it with a message saying the proof is for an older version. | misc=error-names-version
+feedback: x | Right. A Lean proof is text written for one version of Lean, and keywords, commands and library names change between versions. The LAB shows what Lean prints for this exact snippet.
+feedback: y | The mathematics does not change, but the text of a proof is instructions to one version of Lean. When a keyword or a library name changes, the same text no longer reads as a proof at all.
+feedback: z | Lean 4 has no rules for Lean 3 syntax, so it reads old text as Lean 4: an error, not a warning, and the messages are about words it could not use. Names renamed within Lean 4 are different: they often still work for a while, with a warning that they are deprecated.
+feedback: w | It is rejected, but no message names an older version. Lean reads the file as the version it is, and complains about the words it cannot use. Recognising the old style is your job.
+```
+
+```commit
+id: b
+kind: choice
+prompt: You want to keep your own proofs, from your work or your coursework, next to the course files, in a copy of the course stored online. Which copy should hold them?
+choice: x | A copy that only you, and people you choose, can read. | correct
+choice: y | A copy anyone can read, so others can follow your progress. | misc=public-fork-ok
+choice: z | A folder inside the dev container, the course's ready-made Linux setup: it keeps them private. | misc=container-isolates
+feedback: x | Right. Proofs about your employer's code or about results you have not published should be readable only by the people you choose. The last section of REASON has the steps.
+feedback: y | Anyone could then read every file in it, including proofs about your employer's code or results you have not published. Work you want to show can go public later, on purpose.
+feedback: z | The dev container decides where code runs, not who can read your files. Anyone who can read the copy you send your files to can read your proofs, wherever you wrote them.
+```
+
+## LAB
+
+Open the old snippet in the Lean playground, with nothing installed. `demos/Lean3Snippet.lean` holds the swap you read in {{lesson 00-03}}, written the way proofs were written for Lean 3, the version before Lean 4:
+
+{{live 00-the-claim-that-held/demos/Lean3Snippet}}
+
+Here is everything the course's checker printed for it, on the course's own Lean version:
+
+:::expected 00-the-claim-that-held/demos/Lean3Snippet
+
+:::reveal a
+Lean rejected it. Lean 4 reads the snippet as Lean 4 and reports {{fact 00-the-claim-that-held/demos/Lean3Snippet errors}} errors; it takes `begin` for an unknown name. None of the messages mentions Lean 3. Many old web pages still use that style, and so do some answers from AI assistants that learned from those pages. REASON reads the messages one at a time.
+:::
+
+:::reveal b
+In a copy that only you and people you choose can read. On GitHub that is a private repository; a public fork is readable by anyone. The dev container does not change that: it decides where code runs, not who can read what you push. The last section of REASON gives the steps, and says what the container does and does not isolate.
+:::
+
+## REASON
+
+:::misconception M13 src=chapters/00-the-claim-that-held/demos/Lean3Snippet.lean
+If you picked "it works", you treated a proof as timeless. The mathematics is; the text is not. A Lean proof is written in one version's syntax, against one version's library, and both change. Old snippets, and AI answers learned from them, fail often, and the error rarely says why. Before you paste, ask which version a snippet was written for. When Lean rejects one, suspect the version before you suspect yourself.
+:::
+
+### Words for this lesson
+
+| Word | Meaning |
+|---|---|
+| terminal | the window where you type commands |
+| repository | the course's folder of files, kept with git, a tool that records every change; its top folder, the one that holds `START.md`, is the **repository root** |
+| push | send your recorded changes from your machine to the copy stored online |
+| fork | a copy of someone's repository under your account; a fork of a public repository is public |
+| private repository | a repository only you, and people you invite, can read |
+| container | a self-contained Linux system that Docker builds from a recipe in the repository; the **dev container** is the course's |
+| extension | an add-on for VS Code, such as the Lean 4 extension |
+| gate | the graded test that ends a chapter |
+
+### Set up, one of three ways
+
+From chapter 01 on you write Lean, so you need a workbench: Lean, pinned to one exact build; an editor that shows Lean's view of your file as you type; and `./prove`, the course's command that checks your work.
+
+| Way | What you need | Choose it when | The wait |
+|---|---|---|---|
+| GitHub Codespaces | a GitHub account and a browser | you want nothing installed | minutes, while the container builds; the engine comes built |
+| The dev container | Docker, and VS Code with its Dev Containers extension | you want the same setup on your own machine | minutes, while the container builds; the engine comes built |
+| A local install | a terminal | you also want Lean for your own projects | the downloads, then minutes while the first `./prove` command builds the engine |
+
+Codespaces runs the dev container on a GitHub machine, with VS Code in your browser. These waits are outside the lesson's minutes. [START.md](../../../START.md) has the steps, and these design-time measurements:
+
+| Part | Disk | Memory | When |
+|---|---|---|---|
+| Core: the Lean toolchain, the engine and the chapters | about 3.5 GB | a few GB | from chapter 01 |
+| Mathlib, the mathematics library | about 7.3 GB more | up to several GB for one file | from chapter 30 |
+
+### Check the workbench
+
+Every way ends at the same command, at the repository root:
+
+```sh
+./prove doctor
+```
+
+It prints one line per check (the Lean build, Mathlib, disk space, a tiny Lean file, the sandboxed check, your editor) and a last line that says the workbench is ready. If a line names a problem, fix it first; `START.md` ends with the usual ones. The lines differ between machines, so this page quotes none. Two lines are expected before chapter 30: Mathlib's cache is not downloaded, and, in Codespaces and the dev container, the sandboxed check is unavailable (a sandbox is defined at the end of REASON).
+
+Then run your first check:
+
+```sh
+./prove check 00-05-ex1
+```
+
+It reports the *starter state*: the file is as shipped, and its gap, the part that is yours to fill, is still open. PRACTICE fills it.
+
+### The editor workbench card
+
+The course uses VS Code with the official Lean 4 extension. Three moves cover chapter 01; `CONCEPTS.md` has the full card (pinning, filters, documentation, inspection commands).
+
+| What | How | When you need it |
+|---|---|---|
+| The Infoview | the panel beside every `.lean` file; from the command palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac), **Lean 4: InfoView: Toggle InfoView** | always: the state, messages and `#eval` results at the cursor |
+| Hover | rest the mouse on a name | what a name is, and the statement Lean built |
+| **Lean 4: Server: Restart File** | from the command palette | a note at the top of a file says its imports are out of date |
+
+Whatever the editor shows, verdicts come from `./prove`.
+
+### How this course works
+
+| Part | In one line |
+|---|---|
+| The loop | RECALL, COMMIT (predict, say how sure you are), LAB, REASON, IN YOUR EDITOR, PRACTICE, EXPLAIN IT |
+| Calibration | the [progress page](/learn/prove-it/progress/) compares your confidence with your results; it never grades you |
+| Hints | four per exercise; opening hint 3 or 4 marks the item "passed with help", on your machine only |
+| Cards | two per lesson join your review queue and come back after 1, 3, 7, then 21 days |
+| Paths | `./prove path` shows or switches your path; `./prove next` names your next lesson |
+| Lenses | Code, Math or Both: which examples come first, and which side notes open |
+
+A *path* is the list of lessons you take. Every path starts with the same spine; after it, the paths branch:
+
+| Part of the course | Chapters | Who takes it |
+|---|---|---|
+| The spine | 00 to 12 | every path; **Essentials** is its shortest complete route |
+| The software branch | 20 to 26 | **Core: Software**: proofs about programs |
+| The mathematics branch | 30 to 36 | **Core: Mathematics** and **Mathematics express**: proofs with Mathlib |
+| Mastery | 40 to 46 | **Mastery (software)** and **Mastery (mathematics)**, after a branch: how Lean itself works |
+
+The *lens* is separate from the path. `CONCEPTS.md` explains each part, and the [path pages](/learn/prove-it/paths/) list every lesson.
+
+### Versions matter
+
+The course pins Lean {{version lean}}: the file `lean-toolchain` names it, and `./prove` and your editor both read it. Every goal, message and number on these pages came from that version. Material from elsewhere may fail, as commit a showed, and the playground runs its own Lean, so its messages may differ. When the two disagree, `./prove` decides.
+
+:::read-the-error 00-the-claim-that-held/demos/Lean3Snippet
+- Lean underlines `begin` on line {{fact 00-the-claim-that-held/demos/Lean3Snippet first_error_line}}, the first word of the proof. It calls it an `Unknown identifier`: Lean 4 has no keyword `begin`, so it reads the word as the name of something, and nothing in the file has that name. The course's label, parse-error, names the parse error that follows, at the first comma; the first message is this one.
+- Nothing in the output says "this is Lean 3". Lean 4 has no rules for Lean 3 syntax, so it reads every file as Lean 4.
+- Next, the first comma is an `unexpected token`: Lean 3 ended each step with a comma, and Lean 4 does not. Last, the bare `end` is refused: this file opens `namespace Lean3Snippet`, so Lean 4 wants that name after `end`.
+- Do not repair the snippet word by word: use material written for Lean {{version lean}}. The Lean 4 form of this proof is the one in {{lesson 00-03}}.
+:::
+
+:::lean src=chapters/00-the-claim-that-held/demos/RenamedName.lean
+Inside Lean 4, change is gentler: a renamed library name often keeps working for a while, with a warning that it is deprecated and the new name to use. A later release removes it.
+:::
+
+:::deeper
+Why does `./prove doctor` compare a commit and not the version number? A version number is a label, and two builds can carry the same label. The commit identifies the exact source the toolchain was built from. `tools.lock` records it, together with a SHA-256 checksum of the toolchain download, so `scripts/get-tools.sh` can refuse a download that was damaged or replaced, and `./prove doctor` can confirm that the Lean you run is the one every page was generated with.
+:::
+
+### AI in this course
+
+You may use AI assistants for explanations and for Warm-up and Core practice, but not for gate proofs or statements, checkpoints or mastery drills: the graded tests that end chapters and parts of the course. If an AI writes your gate statements, the only thing you have practised is reading Lean's output. No exercise needs an API key, an account or a network call; every "AI output" here, such as the item `00-ai1`, is a committed file.
+
+:::fold Write something before opening: a classmate says assistants may write gate statements, because Lean checks the proofs anyway. What is wrong with that?
+Lean checks that a proof proves the statement as written ({{lesson 00-04}}). It never checks that the statement says what the task meant. That part is yours, and it is what a gate measures. If an assistant writes the statements, a green check says the assistant's statement has a proof. It says nothing about whether you can state a claim precisely, which is the skill the course is for.
+:::
+
+The checklist:
+
+1. Read every change before you run code an assistant wrote. When Lean reads a file, it runs code in it: macros (code that rewrites code) and `#eval` lines run while Lean reads the file.
+2. An assistant that makes checks pass by editing the checks has failed the task.
+3. An AI summary of Lean's output is a claim; check it against the raw output.
+4. A proof is only as good as its statement: compare the statement with the one you meant, and run `./prove axioms` to list the basic principles the proof relied on.
+5. Do not paste proprietary code, unpublished research, customer data or credentials into a third-party AI tool without your organization's approval; for sensitive work, prefer a model on hardware you control.
+
+### Your own work, and what the container does not isolate
+
+From lesson 01-05 on, milestones ask you to prove something from your own work or coursework. Keep it in a private repository: on GitHub, create your copy with **Use this template** and make it private (`START.md`). Never use a public fork: a fork of a public repository is public. From 01-05, `./prove my-proofs init` will give your work a folder that git ignores, `my-proofs/`.
+
+A **sandbox** is a walled-off place where code you do not trust cannot reach your files, your network or your passwords. `./prove check --sandbox` runs a check in one, but only on a local install on Linux (`START.md`). The dev container is not a sandbox. Open code you did not write there or in a codespace, after reading it, away from your other files, and know what the container does not isolate:
+
+- the network: code inside can reach the internet;
+- the repository, including `.git/`, which it shares with your machine: code can change any file, and a planted git hook (a script git runs by itself) would run at your next commit;
+- credentials forwarded into it: VS Code passes in your git credentials by default, and a codespace holds a GitHub token.
+
+:::figure I169 caption="What you're looking at: a Lean file you did not write, running inside the dev container; it reaches the network outside, and the repository and credentials the container shares; only your other files stay out of reach." misread="the dev container is a sandbox for untrusted code"
+
+So run code you do not trust in a throwaway copy, and check `git status` afterwards.
+
+:::not-proved
+A ready workbench is a fact about your setup, not about any proof: `./prove doctor` confirms the pinned Lean build and one tiny file. A green `./prove check` on the guarded clamp proof, in IN YOUR EDITOR, is the verdict this page shows, from the same version. It covers what {{lesson 00-04}} said: the statement as written, using the basic principles its output lists ({{fact 00-the-claim-that-held/demos/ClampGuarded axioms}}). Whether `clamp_le_hi` is the claim you wanted is still yours to judge.
+:::
+
+## IN YOUR EDITOR
+
+With your workbench set up, step through the `clamp` proof from {{lesson 00-02}} that went through once the assumption `h : lo ≤ hi` was added, then compare it with your own run.
+
+:::lab proof-theater model=00-the-claim-that-held/demos/ClampGuarded caption="What you're looking at: the guarded clamp proof from lesson 00-02, one step at a time; open your own run of the same file to compare it with this page."
+Step through it with Predict mode on. Then run `./prove goals chapters/00-the-claim-that-held/demos/ClampGuarded.lean --json` from the repository root. It writes the file `.prove-out/proof-states.json`. Open that file with "Open your own proof" under the theater: your machine's states should match this page step for step, because both come from the same version of Lean.
+:::
+
+Now open `chapters/00-the-claim-that-held/demos/ClampGuarded.lean` and put the cursor at the end of the first `split` line (line {{fact 00-the-claim-that-held/demos/ClampGuarded#s2 line}}). The Infoview shows the same state as the theater after that step:
+
+:::state 00-the-claim-that-held/demos/ClampGuarded@s2 after
+
+Move the cursor up to the `unfold clamp` line and back: the goal list grows from {{fact 00-the-claim-that-held/demos/ClampGuarded#s1 goals_after}} to {{fact 00-the-claim-that-held/demos/ClampGuarded#s2 goals_after}}. Then check the file from the repository root:
+
+```sh
+./prove check chapters/00-the-claim-that-held/demos/ClampGuarded.lean
+```
+
+You should see:
+
+:::expected 00-the-claim-that-held/demos/ClampGuarded
+
+The last line lists the basic principles the proof relied on; {{lesson 00-04}} says more. Until your workbench is ready, the same file opens in the Lean playground: {{live 00-the-claim-that-held/demos/ClampGuarded}}
+
+## PRACTICE
+
+**Warm-up** (`00-05-ex1`): your first file in the editor. `Workbench.lean` supplies `isPrime` and `euler` from {{lesson 00-01}}, and one `#eval` line that asks Lean to compute a number. Open the file with the Infoview visible, put the cursor at the end of the `#eval` line, read the number, and type it into the gap. Then run `./prove check 00-05-ex1`. You write no proof. In the browser: {{live 00-the-claim-that-held/exercises/05-ex1-your-workbench/Workbench}}
+
+:::exercises
+
+## EXPLAIN IT
+
+Answer the three EXPLAIN IT prompts about the `#eval` line in `Workbench.lean`, under 00-05 in your notes. Run `./prove notes 00` once: it writes `chapters/00-the-claim-that-held/NOTES.md`, with a section for each lesson of this chapter, and never overwrites your answers after that. For now its headings are the ones meant for lessons that prove a theorem; write your three answers under them, in the order of the prompts, and do the same for the answers you wrote for 00-01 to 00-04.
+
+Then open "Check your explanation" below; it is also "00-05 check your explanation" in `chapters/00-the-claim-that-held/HINTS.md`.
+
+## CARDS
+
+```card
+id: 00-05-a
+q: Which command checks that your Lean setup matches the course, and how do you know it is happy?
+a: `./prove doctor`; its last line says the workbench is ready.
+```
+
+```card
+id: 00-05-b
+q: Where should your own proofs live, and why not in a public fork?
+a: In a private repository; a public fork publishes everything in it.
+```

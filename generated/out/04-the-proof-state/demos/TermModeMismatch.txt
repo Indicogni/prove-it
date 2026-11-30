@@ -1,0 +1,11 @@
+04-the-proof-state/demos/TermModeMismatch  TermModeMismatch.lean
+elaborated: 1 error (line 12: Application type mismatch: The argument)
+chapters/04-the-proof-state/demos/TermModeMismatch.lean:12:3: error: Application type mismatch: The argument
+  hq
+has type
+  q
+but is expected to have type
+  p
+in the application
+  And.intro hq
+as expected: error app-type-mismatch

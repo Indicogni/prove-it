@@ -12,7 +12,7 @@ namespace NoDeleteWhenSuspended
 theorem no_delete_when_suspended (suspended canEdit canDelete : Prop)
     (suspendRule : suspended → ¬canEdit) (deleteRule : canDelete → canEdit)
     (hSuspended : suspended) : ¬canDelete := by
-  -- >>> GAP g1 (review): the teammate's proof, as submitted. Fix it, then delete the GAP marker.
+  -- >>> GAP g1 (review): the teammate's proof, as submitted. Fix it, then delete the GAP marker. -- @shipped
   intro hDelete
   apply suspendRule
   · exact hSuspended

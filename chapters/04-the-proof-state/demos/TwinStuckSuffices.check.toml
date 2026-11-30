@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Gate 04 twin read-the-state item (dvd_end_now). Answer: after the `suffices hae : a ∣ e by …`
+# line (u1). Its `by` part is correct (a ∣ e and e ∣ d give a ∣ d), but it leaves the goal a ∣ e,
+# and nothing in the context relates a to e: with a = b = c = d = 2 and e = 1 every hypothesis
+# holds while 2 ∣ 1 is false. The repair goes through c: `suffices hac : a ∣ c by exact
+# Nat.dvd_trans hac hcd`, then `exact Nat.dvd_trans hab hbc`. No SAFE/CHOICE labels. Proved only
+# with `sorry`, so the gate-leak lint does not apply.
+expect = "sorry dvd_end_now"

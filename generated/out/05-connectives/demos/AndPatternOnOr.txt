@@ -1,3 +1,4 @@
 05-connectives/demos/AndPatternOnOr  AndPatternOnOr.lean
-elaborated: no errors
-goal met: sorry or_swap  (got a proof that still has `sorry` (or_swap))
+elaborated: 1 error (line 14: Tactic `rcases` failed: `h✝ : p` is not an inductive datatype)
+chapters/05-connectives/demos/AndPatternOnOr.lean:14:9: error: Tactic `rcases` failed: `h✝ : p` is not an inductive datatype
+as expected: error rcases-failed

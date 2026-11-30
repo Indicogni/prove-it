@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-01 read-the-error: the expected type in the message is the goal under the turnstile.
+# hVerified is deliberately unused: the wrong hypothesis is the point.
+expect = "error type-mismatch"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-04-st: the `have` (a1) is SAFE; the `suffices` (a2) turns the goal into `auditPassed`, which no
+# hypothesis proves (countermodel: auditPassed false, every other atom true). The block (a3) is
+# correct. fitsSums is unused on purpose: it is the route that works.
+expect = "sorry release_ok"

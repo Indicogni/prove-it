@@ -1,0 +1,11 @@
+04-the-proof-state/demos/ProofEndsEarly  ProofEndsEarly.lean
+elaborated: 1 error (line 12: unsolved goals)
+chapters/04-the-proof-state/demos/ProofEndsEarly.lean:12:18: error: unsolved goals
+case a
+member canView verified canComment : Prop
+viewRule : member → canView
+commentRule : canView → verified → canComment
+hMember : member
+hVerified : verified
+⊢ verified
+as expected: unsolved

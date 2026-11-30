@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 04-01: the state before k1 (inside the first bullet) is one card with every part: the case tag
+# `left`, the objects `p q r : Prop`, the hypotheses `hp`, `hq`, the dagger name `x✝ : r`, and the
+# goal `p`. Shown with :::state and labelled in prose; figure I8 draws the same parts with
+# placeholders. Uses `constructor` and `·` (04-02) only to make the case tag appear.
+expect = "pass"

@@ -1,3 +1,10 @@
 05-connectives/demos/IffApplied  IffApplied.lean
-elaborated: no errors
-goal met: sorry edit_of_owner  (got a proof that still has `sorry` (edit_of_owner))
+elaborated: 1 error (line 13: Function expected at)
+chapters/05-connectives/demos/IffApplied.lean:13:8: error: Function expected at
+  hPolicy
+but this term has type
+  canEdit ↔ owner ∨ editor
+
+Note: Expected a function because this term is being applied to the argument
+  (Or.inl hOwner)
+as expected: error function-expected

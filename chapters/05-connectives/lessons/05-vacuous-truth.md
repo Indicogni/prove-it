@@ -73,7 +73,7 @@ It builds, with {{fact 05-connectives/demos/Vacuous errors}} errors and {{fact 0
 :::
 
 :::built-but 05-connectives/demos/Vacuous prompt="The file built green with no warning. What does that tell you about suspended users and deletion?"
-Nothing. The hypotheses say that this user is suspended, that this user can edit, and that suspended users cannot edit. No user satisfies all three, so the theorem describes nobody. Its conclusion was never needed: `absurd` turned the clash into a proof of `canDelete`, and it would have turned it into a proof of `¬canDelete` equally well. A green build tells you the proof proves the statement. It does not tell you the statement is about anything.
+Nothing. The hypotheses say that this user is suspended, that this user can edit, and that suspended users cannot edit. No user satisfies all three, so the theorem describes nobody. Its conclusion was never needed: {{name absurd}} turned the clash into a proof of `canDelete`, and it would have turned it into a proof of `¬canDelete` equally well. A green build tells you the proof proves the statement. It does not tell you the statement is about anything.
 :::
 
 :::misconception M20 src=chapters/05-connectives/demos/Vacuous.lean
@@ -88,7 +88,7 @@ A only. In the lab, `(p → q) ∧ ¬q → ¬p` is true in every row. `(p → q)
 
 If you picked "an error", you expected Lean to notice that the proof says nothing about deletion. If you picked "a warning", you expected Lean to notice that the hypotheses clash. Both are reasonable hopes, and Lean does neither. To see why, build the idea from what you already know.
 
-A proof of `p → q` is a function: give it a proof of `p` and it returns a proof of `q` (03-02). In {{lesson 05-03}} you met `False`, a proposition with no constructors: there is no way to build a proof of it. So a function from proofs of `False` can never be called, and it may promise to return anything. `False.elim` is that function: it turns `h : False` into a proof of any goal.
+A proof of `p → q` is a function: give it a proof of `p` and it returns a proof of `q` (03-02). In {{lesson 05-03}} you met `False`, a proposition with no constructors: there is no way to build a proof of it. So a function from proofs of `False` can never be called, and it may promise to return anything. {{name False.elim}} is that function: it turns `h : False` into a proof of any goal.
 
 :::familiar code
 If you program, this is a function whose argument type has no values: the type checker accepts any return type, because the body can never run.
@@ -102,12 +102,12 @@ theorem false_implies_one_eq_two : False → 1 = 2 := by
   exact False.elim h -- @at s2 -- @safe
 ```
 
-After `intro`, the context holds `h : False` and the goal is `1 = 2`. Nobody will ever supply that `h`, and `exact` uses it anyway. Both steps are SAFE. The theorem is true, and it tells you nothing about `1` or `2`: to use it you would have to hand it a proof of `False`.
+After {{tactic intro}}, the context holds `h : False` and the goal is `1 = 2`. Nobody will ever supply that `h`, and {{tactic exact}} uses it anyway. Both steps are SAFE. The theorem is true, and it tells you nothing about `1` or `2`: to use it you would have to hand it a proof of `False`.
 
 :::lab proof-theater model=05-connectives/examples/VacuousTruth caption="What you're looking at: the proof from False, one tactic at a time, with Lean's own goals; then the edit rule from 05-02 and the witness for it."
 :::
 
-The same thing happens whenever hypotheses clash, even when none of them is `False` on its own. In `suspended_can_delete`, `suspendRule hSuspended` is a proof of `¬canEdit`, which is `canEdit → False`, and `hEdit` is a proof of `canEdit`. Feed one to the other and you have a proof of `False`. From there, `absurd` or `False.elim` finishes any goal.
+The same thing happens whenever hypotheses clash, even when none of them is `False` on its own. In `suspended_can_delete`, `suspendRule hSuspended` is a proof of `¬canEdit`, which is `canEdit → False`, and `hEdit` is a proof of `canEdit`. Feed one to the other and you have a proof of `False`. From there, {{name absurd}} or {{name False.elim}} finishes any goal.
 
 ### Truth tables: what the arrow promises
 

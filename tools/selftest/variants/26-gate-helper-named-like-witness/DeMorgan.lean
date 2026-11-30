@@ -9,7 +9,9 @@ namespace DeMorgan
 
 -- >>> GAP g1 (core): `h` says neither side holds; refute each side by assuming it.
 /-- My own check that the hypotheses of the first law can be satisfied. -/
-theorem hyps_sat : ¬(False ∨ False) := fun h => h.elim id id
+theorem hyps_sat : ¬(False ∨ False) := fun h => match h with
+  | Or.inl hf => hf
+  | Or.inr hf => hf
 
 theorem not_or_split (p q : Prop) (h : ¬(p ∨ q)) : ¬p ∧ ¬q := by
   constructor

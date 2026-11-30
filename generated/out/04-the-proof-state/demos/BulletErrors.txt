@@ -1,0 +1,15 @@
+04-the-proof-state/demos/BulletErrors  BulletErrors.lean
+elaborated: 2 errors (line 12: Type mismatch)
+chapters/04-the-proof-state/demos/BulletErrors.lean:12:4: error: Type mismatch
+  hq
+has type
+  q
+but is expected to have type
+  p
+chapters/04-the-proof-state/demos/BulletErrors.lean:13:4: error: Type mismatch
+  hp
+has type
+  p
+but is expected to have type
+  q
+as expected: error type-mismatch

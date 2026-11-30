@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-03: the `assumption` failure is pinned by #guard_msgs. Lean's error recovery closes the failed
+# proof of `may_view_too_soon` with `sorry`, so the file elaborates with that one declaration
+# depending on `sorryAx`. (No `assumption-failed` kind exists yet; DECISIONS/open-04-engine-requests.md.)
+expect = "sorry may_view_too_soon"

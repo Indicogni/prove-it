@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry view_and_comment view_and_comment_witness"
+goal       = "pass"
+locked     = ["view_and_comment"]
+witness    = ["view_and_comment_witness"]
+witness_applies = { view_and_comment_witness = "view_and_comment" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-05 deeper fold: the elaborator postpones a `by` block inside a term until the term around it is
+# elaborated, so the plain-term error comes first. Pinned by #guard_msgs; error recovery leaves
+# `both` with sorry.
+expect = "sorry both"

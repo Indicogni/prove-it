@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`dvd_of_links` says that divisibility on `Nat` chains: if a divides b and b divides c, then a divides c. After two `intro` lines, `apply Nat.dvd_trans hab` supplies the first link, so Lean knows the middle number is b and leaves only `b ∣ c`, which `assumption` finds. `dvd_sum_of` says that a common divisor of b and c divides b + c: `apply Nat.dvd_add` leaves the goals tagged `h₁` and `h₂`, `a ∣ b` and `a ∣ c`, and the two assumed hypotheses close them. Both theorems rest on core library lemmas and say nothing about `Int`.

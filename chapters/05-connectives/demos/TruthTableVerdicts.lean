@@ -6,8 +6,9 @@ Every verdict the chapter's Truth Table labs show, re-computed in Lean with `dec
 A tautology becomes `∀ p q : Bool, …`; a formula that is not a tautology becomes "true in some
 row and false in some row". It states the same formulas as the output of
 `site/tools/truth-table-lean.mjs` over `labs/models/truth-table/05-connectives/` (one section per
-model), and must change whenever a model changes; once CI runs that tool, its generated file is
-authoritative and this file can go (`DECISIONS/open-05-engine-requests.md` §6.4). It checks
+model), and must change whenever a model changes. `scripts/ci/truth-table-check.sh` elaborates
+that tool's output locally; once a CI workflow runs it, this file can go (§6.4 of
+`DECISIONS/open-05-engine-requests.md`). It checks
 the tables, not proofs: `decide` on `Bool` evaluates rows, and says nothing about which laws Lean
 proves for arbitrary propositions without an axiom (lesson 05-06).
 -/

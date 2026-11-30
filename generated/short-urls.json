@@ -44,6 +44,67 @@
  "/learn/prove-it/05-connectives/01-implication-and-conjunction/#05-01-ex2",
  "x/05-01-ex1":
  "/learn/prove-it/05-connectives/01-implication-and-conjunction/#05-01-ex1",
+ "x/04-review": "/learn/prove-it/04-the-proof-state/#04-review",
+ "x/04-gate-twin": "/learn/prove-it/04-the-proof-state/#04-gate-twin",
+ "x/04-gate": "/learn/prove-it/04-the-proof-state/#04-gate",
+ "x/04-ai1": "/learn/prove-it/04-the-proof-state/#04-ai1",
+ "x/04-06-st": "/learn/prove-it/04-the-proof-state/06-reading-errors/#04-06-st",
+ "x/04-06-ex2m":
+ "/learn/prove-it/04-the-proof-state/06-reading-errors/#04-06-ex2m",
+ "x/04-06-ex2":
+ "/learn/prove-it/04-the-proof-state/06-reading-errors/#04-06-ex2",
+ "x/04-06-ex1":
+ "/learn/prove-it/04-the-proof-state/06-reading-errors/#04-06-ex1",
+ "x/04-05-st":
+ "/learn/prove-it/04-the-proof-state/05-tactics-build-terms/#04-05-st",
+ "x/04-05-ex3":
+ "/learn/prove-it/04-the-proof-state/05-tactics-build-terms/#04-05-ex3",
+ "x/04-05-ex2m":
+ "/learn/prove-it/04-the-proof-state/05-tactics-build-terms/#04-05-ex2m",
+ "x/04-05-ex2":
+ "/learn/prove-it/04-the-proof-state/05-tactics-build-terms/#04-05-ex2",
+ "x/04-05-ex1":
+ "/learn/prove-it/04-the-proof-state/05-tactics-build-terms/#04-05-ex1",
+ "x/04-04-st":
+ "/learn/prove-it/04-the-proof-state/04-working-forward-have-show-and-suffices/#04-04-st",
+ "x/04-04-ex2m":
+ "/learn/prove-it/04-the-proof-state/04-working-forward-have-show-and-suffices/#04-04-ex2m",
+ "x/04-04-ex2":
+ "/learn/prove-it/04-the-proof-state/04-working-forward-have-show-and-suffices/#04-04-ex2",
+ "x/04-04-ex1":
+ "/learn/prove-it/04-the-proof-state/04-working-forward-have-show-and-suffices/#04-04-ex1",
+ "x/04-03-st":
+ "/learn/prove-it/04-the-proof-state/03-working-backward-intro-and-apply/#04-03-st",
+ "x/04-03-ex2m":
+ "/learn/prove-it/04-the-proof-state/03-working-backward-intro-and-apply/#04-03-ex2m",
+ "x/04-03-ex2":
+ "/learn/prove-it/04-the-proof-state/03-working-backward-intro-and-apply/#04-03-ex2",
+ "x/04-03-ex1":
+ "/learn/prove-it/04-the-proof-state/03-working-backward-intro-and-apply/#04-03-ex1",
+ "x/04-02-st": "/learn/prove-it/04-the-proof-state/02-the-goal-stack/#04-02-st",
+ "x/04-02-ex2m":
+ "/learn/prove-it/04-the-proof-state/02-the-goal-stack/#04-02-ex2m",
+ "x/04-02-ex2":
+ "/learn/prove-it/04-the-proof-state/02-the-goal-stack/#04-02-ex2",
+ "x/04-02-ex1":
+ "/learn/prove-it/04-the-proof-state/02-the-goal-stack/#04-02-ex1",
+ "x/04-01-st":
+ "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/#04-01-st",
+ "x/04-01-ex2m":
+ "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/#04-01-ex2m",
+ "x/04-01-ex2":
+ "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/#04-01-ex2",
+ "x/04-01-ex1":
+ "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/#04-01-ex1",
+ "x/00-ai1": "/learn/prove-it/00-the-claim-that-held/#00-ai1",
+ "x/00-05-ex1":
+ "/learn/prove-it/00-the-claim-that-held/05-your-workbench-and-how-this-course/#00-05-ex1",
+ "x/00-03-ex1":
+ "/learn/prove-it/00-the-claim-that-held/03-your-first-proof-step-by-step/#00-03-ex1",
+ "x/00-02-ex1":
+ "/learn/prove-it/00-the-claim-that-held/02-a-failed-proof-names-the-input/#00-02-ex1",
+ "x/00-01-ex1":
+ "/learn/prove-it/00-the-claim-that-held/01-forty-tests-and-a-counterexample/#00-01-ex1",
  "46-02": "/learn/prove-it/46-mathlib-in-depth/02-your-first-mathlib-pr/",
  "46-01":
  "/learn/prove-it/46-mathlib-in-depth/01-entering-an-unfamiliar-mathlib-area/",

@@ -1,0 +1,10 @@
+98-fixture-every-block/demos/ZeroAddStuck  ZeroAddStuck.lean
+elaborated: 1 error (line 11: Tactic `rfl` failed: The left-hand side)
+chapters/98-fixture-every-block/demos/ZeroAddStuck.lean:11:36: error: Tactic `rfl` failed: The left-hand side
+  0 + n
+is not definitionally equal to the right-hand side
+  n
+
+n : Nat
+⊢ 0 + n = n
+goal met: error rfl-failed  (got an error in your file (rfl failed, see above))

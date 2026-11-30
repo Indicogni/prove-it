@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520" role="img">
+  <title>The elaborator reports almost every error you meet; the kernel re-checks the finished term at the end</title>
+  <desc>A pipeline drawn top to bottom. Your text goes into the parser, which reads the characters and reports parse errors. Its output, syntax, goes into the elaborator. The elaborator fills in what you left out, runs your tactics, and reports type mismatches and goals left open: the label beside it says almost every error in this chapter comes from here. Its output is a term with no holes. The term goes into the kernel, a small checker that re-checks the term against the statement; the label beside it says this is the final check. Below the kernel, the theorem is accepted. The parser and the elaborator are drawn as helpers the kernel does not trust; the kernel is drawn with a thicker outline.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-muted" x="80" y="20" text-anchor="middle">your text</text>
+  <path class="fig-arrow" d="M80 26 V46" marker-end="url(#ah)"/>
+  <g class="fig-card"><rect x="12" y="50" width="136" height="44" rx="8"/></g>
+  <text class="fig-goal" x="80" y="68" text-anchor="middle">parser</text>
+  <text class="fig-muted" x="80" y="84" text-anchor="middle">reads characters</text>
+  <text class="fig-tag" x="160" y="68">ERRORS HERE:</text>
+  <text class="fig-muted" x="160" y="84">parse errors</text>
+  <path class="fig-arrow" d="M80 94 V122" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="90" y="112">syntax</text>
+  <g class="fig-card"><rect x="12" y="126" width="136" height="104" rx="8"/></g>
+  <text class="fig-goal" x="80" y="146" text-anchor="middle">elaborator</text>
+  <text class="fig-muted" x="80" y="166" text-anchor="middle">fills in what</text>
+  <text class="fig-muted" x="80" y="180" text-anchor="middle">you left out,</text>
+  <text class="fig-muted" x="80" y="198" text-anchor="middle">runs your</text>
+  <text class="fig-muted" x="80" y="212" text-anchor="middle">tactics</text>
+  <text class="fig-tag" x="160" y="146">ERRORS HERE:</text>
+  <text class="fig-muted" x="160" y="162">type mismatches,</text>
+  <text class="fig-muted" x="160" y="176">goals left open,</text>
+  <text class="fig-muted" x="160" y="190">tactics that fail</text>
+  <text class="fig-label" x="160" y="214">almost every error</text>
+  <text class="fig-label" x="160" y="228">in this chapter</text>
+  <path class="fig-arrow" d="M80 230 V258" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="90" y="248">a term, no holes left</text>
+  <rect class="fig-fence" x="6" y="44" width="148" height="192" rx="10"/>
+  <g class="fig-card"><rect x="12" y="276" width="136" height="88" rx="8"/></g>
+  <rect class="fig-line" x="12" y="276" width="136" height="88" rx="8"/>
+  <text class="fig-goal" x="80" y="296" text-anchor="middle">kernel</text>
+  <text class="fig-muted" x="80" y="314" text-anchor="middle">a small checker:</text>
+  <text class="fig-muted" x="80" y="328" text-anchor="middle">re-checks the term</text>
+  <text class="fig-muted" x="80" y="342" text-anchor="middle">against the</text>
+  <text class="fig-muted" x="80" y="356" text-anchor="middle">statement</text>
+  <text class="fig-tag" x="160" y="296">FINAL CHECK</text>
+  <text class="fig-muted" x="160" y="312">a term that does not</text>
+  <text class="fig-muted" x="160" y="326">fit is refused here,</text>
+  <text class="fig-muted" x="160" y="340">whatever wrote it</text>
+  <path class="fig-arrow" d="M80 364 V392" marker-end="url(#ah)"/>
+  <g class="fig-card closed"><rect x="12" y="396" width="136" height="36" rx="8"/></g>
+  <text class="fig-closed" x="80" y="418" text-anchor="middle">✓ accepted</text>
+  <rect class="fig-fence" x="12" y="448" width="22" height="12" rx="3"/>
+  <text class="fig-accent" x="40" y="458">dashed: helpers the kernel</text>
+  <text class="fig-accent" x="40" y="472">does not trust</text>
+  <text class="fig-muted" x="12" y="496">the statement is yours: the kernel</text>
+  <text class="fig-muted" x="12" y="510">checks the term against it as written</text>
+</svg>

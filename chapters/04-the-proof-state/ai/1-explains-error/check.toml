@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# AI item 04-ai1 (revealed_by = elab-error). The starter ships the teammate's attempt in GAP g1
+# (`-- @shipped`): a correct `have hbd : b ∣ d`, then `exact Nat.dvd_trans hbd hab`, whose
+# arguments are in the wrong order (Application type mismatch on `hab`). The summary reads the
+# message correctly, then blames the `have` line, claims that `b ∣ d` can never give `a ∣ d`, and
+# proposes a new hypothesis. Elaboration refutes it: `exact Nat.dvd_trans hab hbd` builds with the
+# `have` line kept. The witness shows that the three hypotheses can hold together; it is not the
+# refutation.
+expect     = "error app-type-mismatch"
+goal       = "pass"
+locked     = ["dvd_end"]
+witness    = ["dvd_end_witness"]
+witness_applies = { dvd_end_witness = "dvd_end" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

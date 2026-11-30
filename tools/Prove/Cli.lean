@@ -10,6 +10,7 @@ import Prove.Cmd.Hint
 import Prove.Cmd.Goals
 import Prove.Cmd.Mutate
 import Prove.Cmd.MyProofs
+import Prove.Cmd.Live
 import Prove.Dev.Registry
 import Prove.Dev.Facts
 import Prove.Dev.Gen
@@ -82,7 +83,7 @@ def commands : List Command := [
     help := ["declaration dependency graph with sorry status (JSON + text); feeds Blueprint Viewer"] },
   { words := ["hint"], usage := "./prove hint <ID> [1|2|3|4]", dev := false, run := cmdHint,
     help := ["print a hint from HINTS.md and record the level locally"] },
-  { words := ["live"], usage := "./prove live <file>[:decl]", dev := false, run := cmdLive,
+  { words := ["live"], usage := "./prove live <file>[:decl] | <ID>", dev := false, run := cmdLive,
     help := ["print a live.lean-lang.org link with the version caveat (§10.6)"] },
   { words := ["progress"], usage := "./prove progress", dev := false, run := cmdProgress,
     help := ["one JSON line to paste into /progress/ ({v:1, toolchain, path, results:[{id, verdict, at, hint}]})"] },
@@ -109,9 +110,10 @@ def commands : List Command := [
   { words := ["dev", "facts"], usage := "./prove dev facts [--check] [--only P] [--env]", dev := true, run := cmdDevFacts,
     help := ["facts/<NN>.json, out/, states/, lean-kinds.json; --only engine: the selftest course; --env: §9.6"] },
   { words := ["dev", "gen"], usage := "./prove dev gen [--check]", dev := true, run := cmdDevGen,
-    help := ["PREDICT.md, PREDICT-ANSWERS.md, drills/CARDS.md, short-urls.json; starter, solution and check.toml lints"] },
-  { words := ["dev", "labs"], usage := "./prove dev labs [--check]", dev := true, run := cmdDevLabs,
-    help := ["Tier A lab data"] },
+    help := ["PREDICT.md, PREDICT-ANSWERS.md, drills/CARDS.md, short-urls.json, live.json (browser",
+             "versions of Essentials practice); starter, solution, check.toml and CONCEPTS/HINTS output lints"] },
+  { words := ["dev", "labs"], usage := "./prove dev labs [--check] [<key>…]", dev := true, run := cmdDevLabs,
+    help := ["lab data from labs/models/: Tactic Predictor outcomes, Evaluation Stepper frames checked by rfl"] },
   { words := ["dev", "selftest"], usage := "./prove dev selftest", dev := true, run := cmdDevSelftest,
     help := ["every command against tools/selftest/ (§8.7)"] }]
 

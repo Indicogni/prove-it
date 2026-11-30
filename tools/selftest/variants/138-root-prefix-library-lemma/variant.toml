@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a learner declaration `_root_.Classical` makes `Classical.byCases` look like the file's own (regression red team: check 12 exempted every constant under a declared name)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`Classical.byCases` is not introduced in the course yet'
+owner   = "GRADE"

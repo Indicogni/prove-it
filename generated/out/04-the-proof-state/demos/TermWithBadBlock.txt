@@ -1,0 +1,9 @@
+04-the-proof-state/demos/TermWithBadBlock  TermWithBadBlock.lean
+elaborated: 1 error (line 17: Type mismatch)
+chapters/04-the-proof-state/demos/TermWithBadBlock.lean:17:6: error: Type mismatch
+  hMember
+has type
+  member
+but is expected to have type
+  canView
+as expected: error type-mismatch

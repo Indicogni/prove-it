@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-01 REASON (rules in the context): an argument of the wrong type gives "Application type
+# mismatch"; the expected type is the rule's input, member. inviteRule is deliberately unused.
+# The fix nests the calls: exact viewRule (inviteRule hInvited).
+expect = "error app-type-mismatch"

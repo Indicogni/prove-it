@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`h.2` and `(h).1`: a numeric projection is the projection construct, not the library constant `And.left`"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+absent  = 'And.left'
+owner   = "GRADE"

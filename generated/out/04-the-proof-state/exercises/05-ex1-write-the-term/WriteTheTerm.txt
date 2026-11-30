@@ -1,0 +1,4 @@
+04-05-ex1  WriteTheTerm.lean  (theorem may_comment)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/05-ex1-write-the-term/WriteTheTerm.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry may_comment may_comment_witness); fill the GAP regions next

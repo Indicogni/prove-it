@@ -1,0 +1,4 @@
+00-ai1  EulerClaim.lean  (theorem euler_always_prime)
+elaborated: no errors
+chapters/00-the-claim-that-held/ai/1-forty-tests/EulerClaim.lean:27:4: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

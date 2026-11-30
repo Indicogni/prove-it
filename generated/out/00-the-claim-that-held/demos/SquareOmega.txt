@@ -1,0 +1,8 @@
+00-the-claim-that-held/demos/SquareOmega  SquareOmega.lean
+elaborated: 1 error (line 14: omega could not prove the goal:)
+chapters/00-the-claim-that-held/demos/SquareOmega.lean:14:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≤ -1
+where
+ a := x * x
+as expected: error omega-failed

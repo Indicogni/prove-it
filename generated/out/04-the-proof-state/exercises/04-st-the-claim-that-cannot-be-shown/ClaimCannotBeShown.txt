@@ -1,0 +1,4 @@
+04-04-st  ClaimCannotBeShown.lean  (theorem release_ok)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/04-st-the-claim-that-cannot-be-shown/ClaimCannotBeShown.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry release_ok release_ok_witness); fill the GAP regions next

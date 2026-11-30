@@ -24,10 +24,19 @@ export function liveLink(code, { project = PROJECT } = {}) {
   return LIVE + '#' + args.map(([k, v]) => `${k}=${enc(v)}`).join('&');
 }
 
+/** A link that makes the playground fetch a raw file (for sources longer than MAX_CODE). */
+export function liveUrlLink(rawUrl, { project = PROJECT } = {}) {
+  return LIVE + '#' + [...(project ? [['project', project]] : []), ['url', rawUrl]].map(([k, v]) => `${k}=${enc(v)}`).join('&');
+}
+
+/** The caption on a browser version of a practice item (§10.6): ungraded, and why. */
+export const PRACTICE_CAVEAT = 'Ungraded: the playground does not apply this item’s rules (the locked statement, the allowed axioms and tactics). Its stable Lean may differ from the course’s. Verdicts come from ./prove.';
+
 /** Decode a link the way lean4web does (used by the round-trip test). */
 export function decodeLiveLink(url) {
   const hash = String(url).split('#')[1] ?? '';
   const args = Object.fromEntries(hash.split('&').map((s) => s.split('=')).filter((x) => x[0]).map(([k, v]) => [k, decodeURIComponent(v ?? '')]));
+  if (args.url !== undefined) return { ...args, source: null };
   if (args.code !== undefined) return { ...args, source: args.code };
   return { ...args, source: args.codez !== undefined ? decompressFromBase64(args.codez) : '' };
 }

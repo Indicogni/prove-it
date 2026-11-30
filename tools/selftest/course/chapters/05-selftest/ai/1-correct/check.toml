@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "pass"
+goal       = "pass"
+locked     = ["swap"]
+witness    = ["swap_witness"]
+hypotheses = "all-used"

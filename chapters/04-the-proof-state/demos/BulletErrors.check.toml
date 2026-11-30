@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-02: Lean checks each `·` block on its own, so each wrong bullet gets its own error; compare
+# the `errors` fact of this file with demos/FirstGoalOnly (no bullets: the block stops at the first).
+expect = "error type-mismatch"

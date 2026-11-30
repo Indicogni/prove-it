@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Chapter 00 hook, code half. The last two evaluations (anchors `untested`, `untestedHolds`) show
+# that lo = 10, hi = 5, x = 3 breaks the claim; lesson 00-02 asks the learner to find such an
+# input, so 00-01 shows this file's generator and pinned checks only, never those two lines.
+expect = "pass"

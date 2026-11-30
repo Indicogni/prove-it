@@ -1,0 +1,5 @@
+04-03-st  SumSplit.lean  (theorem three_dvd_sum, theorem dvd_double)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/03-st-the-sum-that-splits-wrong/SumSplit.lean:12:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/03-st-the-sum-that-splits-wrong/SumSplit.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_double three_dvd_sum); fill the GAP regions next

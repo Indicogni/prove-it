@@ -41,7 +41,156 @@
     "I38",
     "I39",
     "I40",
-    "I41"
+    "I41",
+    "I41b",
+    "I169",
+    "I170"
+  ],
+  "local_tags": [
+    {
+      "tag": "pattern-proves",
+      "lesson": "00-01",
+      "belief": "A regular pattern in the values you checked, such as gaps that grow by two each time, will keep holding for the next input.",
+      "truth": "A pattern in checked values is evidence about those values only; n² + n + 41 keeps its pattern of gaps and still fails at n = 40."
+    },
+    {
+      "tag": "tests-worthless",
+      "lesson": "00-01",
+      "belief": "Since tests cannot prove a claim about every input, they are not evidence at all.",
+      "truth": "A test settles exactly the inputs it tries, and one failing test refutes a claim; it is real evidence, about those inputs only."
+    },
+    {
+      "tag": "failures-isolated",
+      "lesson": "00-01",
+      "belief": "A claim that fails at one input fails only there; the next inputs are back to normal.",
+      "truth": "A failure has a reason, and the reason often repeats: n² + n + 41 fails at 40 and at 41 because 41 divides both values."
+    },
+    {
+      "tag": "must-evaluate",
+      "lesson": "00-01",
+      "belief": "The only way to know a formula's value at an input is to evaluate it there.",
+      "truth": "An argument about the formula's shape can settle inputs nobody evaluated: 41 ⋅ 41 + 41 + 41 = 41 ⋅ 43, so n = 41 fails without running anything."
+    },
+    {
+      "tag": "extremes-break",
+      "lesson": "00-02",
+      "belief": "Bugs hide at very large or very small values, so extreme inputs are the ones to try next.",
+      "truth": "Here the failure lies in a region the tests never visit, lo greater than hi, and needs no extreme value; an edge case can be a relation between inputs, not a size."
+    },
+    {
+      "tag": "coverage-means-tested",
+      "lesson": "00-02",
+      "belief": "If every branch of a function ran during the tests, every kind of input was tested.",
+      "truth": "A branch can run on many inputs and never meet the combination that breaks the claim; all three branches of clamp ran, never with lo greater than hi."
+    },
+    {
+      "tag": "split-picks-branch",
+      "lesson": "00-02",
+      "belief": "Splitting a proof on an if keeps only the branch that applies.",
+      "truth": "A proof covers every input, so a split keeps one case per branch, each with its condition as a new assumption."
+    },
+    {
+      "tag": "split-all-branches",
+      "lesson": "00-02",
+      "belief": "One split handles every branch of a function at once.",
+      "truth": "A split handles one if; clamp's second if gets its own split later, inside the case where the first condition is false."
+    },
+    {
+      "tag": "split-count-off",
+      "lesson": "00-02",
+      "belief": "One split makes some other number of cases than one per outcome of its test: one case, for the branch that applies, or one case per branch of the whole function.",
+      "truth": "A split looks at one if and keeps one case per outcome of its test, each with its condition as an assumption; clamp's second if is split later, inside one of those cases."
+    },
+    {
+      "tag": "boundary-breaks",
+      "lesson": "00-02",
+      "belief": "The failure must sit at a boundary value such as x equal to lo, where off-by-one mistakes live.",
+      "truth": "At x = lo, clamp returns lo or hi, and neither is above hi; the failure needs lo greater than hi, a relation between the two bounds."
+    },
+    {
+      "tag": "split-closes",
+      "lesson": "00-02",
+      "belief": "Splitting a proof on a test settles that part of the claim, so nothing is left to show right after the split.",
+      "truth": "A split only divides the work: each outcome of the test becomes a case that still has to be proved."
+    },
+    {
+      "tag": "and-means-then",
+      "lesson": "00-03",
+      "belief": "'p and q' says p came first and then q, so 'q and p' can be a different claim.",
+      "truth": "In logic and in Lean, p ∧ q says both hold, with no order in time; q ∧ p says the same thing."
+    },
+    {
+      "tag": "needs-facts-about-p",
+      "lesson": "00-03",
+      "belief": "To prove something about any statements p and q, you need to know what p and q say.",
+      "truth": "The swap uses only the shape 'p and q'; that is why one proof covers every choice of p and q."
+    },
+    {
+      "tag": "and-goal-is-two",
+      "lesson": "00-03",
+      "belief": "A goal 'q and p' counts as two things left to show.",
+      "truth": "Lean shows it as one goal, one card, until a step splits it; the last step of the swap builds both halves at once."
+    },
+    {
+      "tag": "unpacking-proves",
+      "lesson": "00-03",
+      "belief": "Once you hold proofs of p and of q, nothing is left to show.",
+      "truth": "Holding the pieces is not the same as having built the goal; one more step puts them together as q ∧ p."
+    },
+    {
+      "tag": "and-same-moment",
+      "lesson": "00-03",
+      "belief": "'p and q' can be swapped only when both facts are about the same moment; for facts about different times the swap can fail.",
+      "truth": "∧ carries no time at all: p ∧ q → q ∧ p holds for any two statements, whatever they are about."
+    },
+    {
+      "tag": "facts-are-goals",
+      "lesson": "00-03",
+      "belief": "Each fact you hold after unpacking counts as one more thing left to show.",
+      "truth": "Facts above the line are what you may assume; only the goal after ⊢ is left to show, and 'q and p' is one goal."
+    },
+    {
+      "tag": "warning-is-style",
+      "lesson": "00-04",
+      "belief": "A warning is a style note: a file that builds with a warning still has a checked proof.",
+      "truth": "The warning 'declaration uses sorry' means a proof is missing; Lean accepted the theorem without one, and the file says so only in that warning."
+    },
+    {
+      "tag": "sorry-unused-name",
+      "lesson": "00-04",
+      "belief": "The `sorry` warning is about a placeholder name nobody used, like an unused variable, so the theorem's proof was still checked.",
+      "truth": "`sorry` is the proof: it closes the goal without one, and the warning says the theorem has no proof."
+    },
+    {
+      "tag": "old-syntax-warns",
+      "lesson": "00-05",
+      "belief": "Lean recognises proofs written for an older version and accepts them with a warning that the syntax is old.",
+      "truth": "Lean 4 has no rules for Lean 3 syntax: it reads old Lean 3 text as Lean 4 and rejects it with errors. Only names renamed within Lean 4 get a deprecation warning for a while."
+    },
+    {
+      "tag": "error-names-version",
+      "lesson": "00-05",
+      "belief": "When Lean rejects old text, its message says which older version the text was written for.",
+      "truth": "No message names a version: Lean 4 reads the text as Lean 4, and the first error says `begin` is an unknown identifier. Recognising the old style is your job."
+    },
+    {
+      "tag": "public-fork-ok",
+      "lesson": "00-05",
+      "belief": "A public fork of the course is a fine place to keep your own proofs and notes.",
+      "truth": "A public fork publishes everything in it; keep your own work in a private repository."
+    },
+    {
+      "tag": "container-isolates",
+      "lesson": "00-05",
+      "belief": "The dev container isolates the code it runs from everything outside it.",
+      "truth": "It does not isolate the network, the repository (including .git) or credentials you forward into it; read code before Lean runs it."
+    },
+    {
+      "tag": "ai-gates-ok",
+      "lesson": "00-05",
+      "belief": "An AI assistant may write your gate statements, because Lean checks the proofs anyway.",
+      "truth": "AI is allowed for explanations and practice, not for gates, checkpoints or drills: if it writes your statements, you have practised only reading Lean's output."
+    }
   ],
   "lessons": [
     {
@@ -112,6 +261,12 @@
         {
           "id": "I41",
           "note": "reading"
+        },
+        {
+          "id": "I41b"
+        },
+        {
+          "id": "I170"
         }
       ],
       "milestone": 0
@@ -172,6 +327,9 @@
         },
         {
           "id": "I39"
+        },
+        {
+          "id": "I169"
         }
       ],
       "milestone": 0

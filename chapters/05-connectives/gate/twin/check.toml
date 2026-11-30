@@ -5,5 +5,6 @@ locked     = ["not_either_split", "not_either_join", "not_either_iff", "not_both
 witness    = ["hyps_sat"]
 hypotheses = "all-used"
 axioms     = "standard"
+axioms_by_name = { not_either_split = "constructive", not_either_join = "constructive", not_either_iff = "constructive", not_both_of_one_denied = "constructive" }
 hidden     = "Hidden.lean"
 banned     = "gate"

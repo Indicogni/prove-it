@@ -113,7 +113,7 @@ Inside a proof you may reason as if each proof of `p ∨ q` carried a tag, `inl`
 
 - *Three tactics for taking things apart.* `rcases h with …` and `obtain … := h` (05-01) are one tactic with the words in a different order: both read a pattern, `⟨hp, hq⟩` for a pair and `hp | hq` for an "or". `cases` names each constructor instead (`| inl hp => …`). The course uses `rcases` for an "or" and `obtain` for a pair; you will meet all three in other people's proofs.
 - *The tag is not data.* Inside a proof you may reason as if each proof of `p ∨ q` carried a tag, `inl` or `inr`: a case split licenses exactly that. You cannot read the tag out, because Lean treats any two proofs of the same proposition as equal (proof irrelevance, chapter 41).
-- *The term behind the tactic.* The term for `or_swap_cases` is `fun h => match h with | Or.inl hp => Or.inr hp | Or.inr hq => Or.inl hq`: a `match` on a proof of an "or" needs one arm per constructor, the rule `rcases` and `cases` follow. The library also packages the rule as `Or.elim`: given `p ∨ q`, a function from `p` to `r` and one from `q` to `r`, it returns `r`.
+- *The term behind the tactic.* The term for `or_swap_cases` is `fun h => match h with | Or.inl hp => Or.inr hp | Or.inr hq => Or.inl hq`: a `match` on a proof of an "or" needs one arm per constructor, the rule `rcases` and `cases` follow. The library also packages the rule as `Or.elim`: given `p ∨ q`, a function from `p` to `r` and one from `q` to `r`, it returns `r`. The course does not introduce `Or.elim`, so the exercises refuse it; use `rcases`.
 - *Why the pair pattern names a hidden hypothesis.* In `demos/AndPatternOnOr.lean`, `obtain ⟨hp, hq⟩ := h` on `h : p ∨ q` reads the pattern against the first constructor of `Or`, whose only field is a proof of `p`, and then tries to take that proof apart as a pair. `h✝` is the name Lean made up for it (the mark `✝` means you cannot refer to it); a proof of a bare `p` has no parts, so the split fails.
 
 **Worked example** (`examples/EditRule.lean`, the edit rule): two routes to one conclusion. No step is a choice, because the goal has no "or" in it.
@@ -128,8 +128,8 @@ theorem edit_of_role (owner editor canEdit : Prop) (ownerRule : owner → canEdi
 
 **The real mistakes.**
 
-- Building an "or" with angle brackets, as if it were a pair. `demos/OrLikeAnd.lean` pins the message: ``Invalid `⟨...⟩` notation: The expected type `q ∨ p` has more than one constructor``.
-- Splitting an "or" with a pair pattern, `obtain ⟨hp, hq⟩ := h`. `demos/AndPatternOnOr.lean` pins ``Tactic `rcases` failed: `h✝ : p` is not an inductive datatype``. The pattern for an "or" has a bar: `hp | hq`.
+- Building an "or" with angle brackets, as if it were a pair. Lean's message for `demos/OrLikeAnd.lean` (`generated/out/`) starts: ``Invalid `⟨...⟩` notation: The expected type `q ∨ p` has more than one constructor``.
+- Splitting an "or" with a pair pattern, `obtain ⟨hp, hq⟩ := h`. Lean's message for `demos/AndPatternOnOr.lean` is ``Tactic `rcases` failed: `h✝ : p` is not an inductive datatype``. The pattern for an "or" has a bar: `hp | hq`.
 - Choosing the wrong side. `left` succeeds, and the error appears one line later, at the `exact` that cannot fill the chosen side (`generated/out/05-connectives/demos/WrongSide.txt`):
 
 ```text
@@ -269,7 +269,7 @@ but is expected to have type
 ```
 
   The fix is `exact hPolicy.mpr`.
-- Applying the iff as if it were a function, `hPolicy (Or.inl hOwner)`. `demos/IffApplied.lean` pins the message, which starts "Function expected at". Take the arrow out first.
+- Applying the iff as if it were a function, `hPolicy (Or.inl hOwner)`. Lean's message for `demos/IffApplied.lean` starts "Function expected at". Take the arrow out first.
 - Taking the wrong arrow, `hPolicy.mp hRole` with `hRole : owner ∨ editor` (`demos/WrongDirection.lean`): Lean underlines `hRole`, because `hPolicy.mp` starts from `canEdit`.
 - Expecting `intro` after `constructor` to act on both goals. It acts on `case mp` only (`demos/IffGoals.lean`, the theorem `first_goal_only`); `constructor <;> intro h` acts on both. And `constructor <;> exact needRule` fails on the `mpr` goal, because `<;>` runs the same step on both (`same_step_both` in the same file).
 

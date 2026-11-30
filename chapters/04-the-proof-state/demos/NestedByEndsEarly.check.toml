@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-06-st: the block closes `canView` and leaves `verified` (case a) open. Lean reports "unsolved
+# goals" at the `by` that opened the block, on the line `⟨by`, above the missing step, which
+# belongs after `exact viewRule hMember`. hVerified is unused because that step is missing.
+expect = "unsolved"

@@ -1,5 +1,12 @@
 {
   "v": 1,
-  "_comment": "Fixture paths: only the Essentials list is read by the site build.",
-  "essentials_lessons": ["98-01"]
+  "_comment": "Fixture paths for the site generator: the Essentials list, and two paths so the path pages, the map filter and the per-lens hours have something to show.",
+  "lenses": ["code", "math", "both"],
+  "essentials_lessons": ["98-01"],
+  "checkpoints": {},
+  "capstones": { "essentials": "capstones/essentials" },
+  "paths": {
+    "essentials": { "title": "Essentials", "steps": [{ "lessons": "@essentials_lessons" }, { "capstone": "essentials" }] },
+    "fixture": { "title": "Every fixture chapter", "steps": [{ "chapters": ["98"] }] }
+  }
 }

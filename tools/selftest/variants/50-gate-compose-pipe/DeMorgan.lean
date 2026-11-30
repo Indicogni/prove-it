@@ -14,7 +14,9 @@ theorem not_or_split (p q : Prop) (h : ¬(p ∨ q)) : ¬p ∧ ¬q :=
 
 -- >>> GAP g2 (core): assume `p ∨ q`, split it, and use the matching half of `h` in each case.
 theorem not_or_join (p q : Prop) (h : ¬p ∧ ¬q) : ¬(p ∨ q) :=
-  fun hpq => Or.elim hpq (fun hp => hp |> h.1) (fun hq => hq |> h.2)
+  fun hpq => match hpq with
+    | Or.inl hp => hp |> h.1
+    | Or.inr hq => hq |> h.2
 -- <<< GAP g2
 
 -- >>> GAP g3 (core): assume `p ∧ q`; whichever side `h` refutes, one half of it is a contradiction.

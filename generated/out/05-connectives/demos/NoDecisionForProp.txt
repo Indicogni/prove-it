@@ -5,4 +5,4 @@ chapters/05-connectives/demos/NoDecisionForProp.lean:14:34: error: failed to syn
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 chapters/05-connectives/demos/NoDecisionForProp.lean:17:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'propDecidable', which is 'noncomputable'
-goal met: error failed-to-synthesize  (got an error in your file (failed to synthesize, see above))
+as expected: error failed-to-synthesize

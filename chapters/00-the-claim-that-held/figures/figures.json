@@ -17,7 +17,7 @@
           "lesson": "01-05"
         }
       ],
-      "misread": "\"covers\" means covers the statement as written"
+      "misread": "a proof covers every input you had in mind, whatever its statement says"
     },
     {
       "id": "I2",
@@ -33,7 +33,7 @@
           "lesson": "41-05"
         }
       ],
-      "misread": "the kernel is bug-free / axioms are not trusted"
+      "misread": "the small checker cannot have bugs / nothing else is trusted"
     },
     {
       "id": "I3",
@@ -120,6 +120,45 @@
         }
       ],
       "misread": "you must type Unicode by hand"
+    },
+    {
+      "id": "I41b",
+      "title": "Spoken-reading card, reading only (glyph, spoken reading); the variant of I41 without the input column",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-03"
+        }
+      ],
+      "misread": "you must find these symbols on your keyboard"
+    },
+    {
+      "id": "I169",
+      "title": "What the dev container does not isolate (network, repository, forwarded credentials)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-05"
+        }
+      ],
+      "misread": "the dev container is a sandbox for untrusted code"
+    },
+    {
+      "id": "I170",
+      "title": "The swap in four stages (start, assume the pair, take it apart, build the goal)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-03"
+        }
+      ],
+      "misread": "the proof needs to know what p and q say"
     }
   ]
 }

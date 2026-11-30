@@ -6,4 +6,4 @@ has type
   canEdit ↔ owner ∨ editor
 but is expected to have type
   owner ∨ editor → canEdit
-goal met: error type-mismatch  (got an error in your file (type mismatch, see above))
+as expected: error type-mismatch

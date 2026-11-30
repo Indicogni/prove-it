@@ -1,0 +1,4 @@
+04-the-proof-state/demos/GateStuckHotfix  GateStuckHotfix.lean
+elaborated: no errors
+chapters/04-the-proof-state/demos/GateStuckHotfix.lean:12:8: warning: declaration uses `sorry`
+as expected: sorry deploy_now

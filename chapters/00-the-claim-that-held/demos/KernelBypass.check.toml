@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-04 (:::deeper and the trust paragraph): file-level code with `import Lean` adds a
+# declaration with `debug.skipKernelTC`, so the kernel never checks it, and a theorem of `1 = 2`
+# uses it. The file elaborates with no error or warning, `#print axioms` (pinned) says the theorem
+# depends on no axioms, and the course's free-file check passes it: only the graded path (check 5
+# refuses `import Lean` in core items; check 6 replays every learner constant in a clean process)
+# catches it. DECISIONS/open-00-kernel-bypass-free-file.md asks the engine to warn on free files.
+expect = "pass"

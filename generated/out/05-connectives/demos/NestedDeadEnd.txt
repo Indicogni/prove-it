@@ -1,4 +1,4 @@
 05-connectives/demos/NestedDeadEnd  NestedDeadEnd.lean
 elaborated: no errors
 chapters/05-connectives/demos/NestedDeadEnd.lean:12:8: warning: declaration uses `sorry`
-goal met: sorry sign_reverse  (got a proof that still has `sorry` (sign_reverse))
+as expected: sorry sign_reverse

@@ -1,0 +1,5 @@
+04-04-ex2m  FactUsedTwice.lean  (theorem dvd_both, theorem dvd_far)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/04-ex2m-a-fact-used-twice/FactUsedTwice.lean:13:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/04-ex2m-a-fact-used-twice/FactUsedTwice.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_both dvd_far dvd_both_witness dvd_far_witness); fill the GAP regions next

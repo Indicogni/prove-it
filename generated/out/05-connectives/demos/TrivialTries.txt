@@ -1,3 +1,3 @@
 05-connectives/demos/TrivialTries  TrivialTries.lean
 elaborated: no errors
-goal met: sorry rule_not_applied  (got a proof that still has `sorry` (rule_not_applied))
+as expected: sorry rule_not_applied

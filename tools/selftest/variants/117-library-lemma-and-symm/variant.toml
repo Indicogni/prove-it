@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a whole exercise closed by the library lemma `And.symm` (open-05-library-constants)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`And.symm` is not introduced in the course yet'
+owner   = "GRADE"

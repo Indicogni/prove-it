@@ -1,0 +1,9 @@
+00-the-claim-that-held/demos/Lean3Snippet  Lean3Snippet.lean
+elaborated: 3 errors (line 13: Unknown identifier `begin`)
+chapters/00-the-claim-that-held/demos/Lean3Snippet.lean:13:0: error: Unknown identifier `begin`
+chapters/00-the-claim-that-held/demos/Lean3Snippet.lean:14:9: error: unexpected token ','; expected command
+chapters/00-the-claim-that-held/demos/Lean3Snippet.lean:17:0: error: Missing name after `end`: Expected the current scope name `Lean3Snippet`
+
+Hint: To end the current scope `Lean3Snippet`, specify its name:
+  end ̲L̲e̲a̲n̲3̲S̲n̲i̲p̲p̲e̲t̲
+as expected: parse-error

@@ -59,7 +59,8 @@ def writeOrCheck (c : Ctx) (p : FilePath) (j : Json) (check : Bool) : IO Bool :=
   let text := j.pretty ++ "\n"
   let rel := relativeTo? c.layout.root p |>.getD p.toString
   if check then
-    let same := (← p.pathExists) && (← IO.FS.readFile p) == text
+    -- `(← a) && (← b)` runs both reads first, so a missing file is tested on its own
+    let same ← if ← p.pathExists then pure ((← IO.FS.readFile p) == text) else pure false
     IO.println s!"{if same then "up to date" else "STALE"}: {rel}"
     return same
   writeJson p j
@@ -107,7 +108,8 @@ def cmdDevTactics (c : Ctx) (args : List String) : IO UInt32 := do
     let some s := sched.find? (jStr · "key" == key) | problems := problems.push s!"{id}: schedule key `{key}` not found"
     if jStr s "package" != "core" then problems := problems.push s!"{id}: `{key}` is a {jStr s "package"} tactic"
     entries := entries.push <| toJson ({
-      id, kind, predicate := pred, package := "core", introducedBy := introsOf k (jArr s "introduced_in"),
+      id, name := some (if (jStr s "name").isEmpty then key else jStr s "name"),
+      kind, predicate := pred, package := "core", introducedBy := introsOf k (jArr s "introduced_in"),
       meaning := jStr e "meaning", territory := jStr e "territory", fails := jStr e "fails",
       versionScoped := (e.getObjValAs? Bool "version_scoped").toOption.getD false,
       demo := s!"tools/registry/core/Tactics.lean#{id}" } : TacticEntry)
@@ -142,7 +144,7 @@ def cmdDevConstructs (c : Ctx) (args : List String) : IO UInt32 := do
     let intros := rows.filter fun r => (jStrs r "items").contains key && jStr r "package" == "core"
     if intros.isEmpty then problems := problems.push s!"{id}: `{key}` is in no core schedule row"
     entries := entries.push <| toJson ({
-      id, kind, constant, introducedBy := introsOf k intros,
+      id, name := some (constant.getD key), kind, constant, introducedBy := introsOf k intros,
       reading := (e.getObjValAs? String "reading").toOption, meaning := jStr e "meaning",
       demo := if kind.isSome || constant.isSome then s!"tools/registry/core/Constructs.lean#{id}" else "",
       counts := (e.getObjValAs? Bool "counts").toOption.getD kind.isSome } : ConstructEntry)

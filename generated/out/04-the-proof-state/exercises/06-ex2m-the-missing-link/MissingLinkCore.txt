@@ -1,0 +1,4 @@
+04-06-ex2m  MissingLinkCore.lean  (theorem dvd_chain)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/06-ex2m-the-missing-link/MissingLinkCore.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_chain dvd_chain_witness); fill the GAP regions next

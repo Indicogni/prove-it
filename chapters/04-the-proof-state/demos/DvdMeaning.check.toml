@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-01 fold: `a ∣ b` on Nat means `∃ c, b = a * c`. Every number divides 0 (c := 0), and 0 divides
+# only 0. The chapter uses `∣` only through library facts; chapter 06 opens the ∃.
+expect = "pass"

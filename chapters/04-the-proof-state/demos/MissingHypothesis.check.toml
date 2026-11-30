@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-06 error 3: the statement never names `hbc : b ∣ c`, so the proof refers to a hypothesis that
+# does not exist. The squiggle is on `hbc`; the cause is the theorem's statement, lines above.
+expect = "error unknown-identifier"

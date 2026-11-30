@@ -1,0 +1,30 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact x",
+   "range": [12, 4, 12, 11],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text": "Unknown identifier `x`",
+     "severity": "error",
+     "range": [12, 10, 12, 11]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "DaggerCannotBeTyped.keep_it",
+   "closed": [],
+   "before":
+   [{"text": "p : Prop\nx✝ : p\n⊢ p",
+     "target": "p",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["p"]},
+      {"value": null, "type": "p", "names": ["x✝"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "04-the-proof-state/demos/DaggerCannotBeTyped",
+ "decl": "DaggerCannotBeTyped.keep_it"}

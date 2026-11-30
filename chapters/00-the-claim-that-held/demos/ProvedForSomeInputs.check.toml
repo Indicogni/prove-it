@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-04: the guarded theorem passes, and `clamp 10 5 3` evaluates to 10, above hi. Both
+# hold: the theorem covers every input with lo ≤ hi, and (10, 5, 3) is not one of them. Keep the
+# docstring free of this answer: 00-04 commit a asks it.
+expect = "pass"

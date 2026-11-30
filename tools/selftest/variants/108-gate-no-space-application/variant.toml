@@ -6,5 +6,5 @@ command = "check"
 verdict = "fail"
 exit    = 1
 message = 'the parse error, line 14, column 12: unexpected token(.|\n)*write `h \(…\)`, not `h\(…\)`'
-absent  = 'Type mismatch|got parse-error'
+absent  = 'elaborated: [^\n]*Type mismatch|got parse-error'
 owner   = "CLI"

@@ -1,0 +1,11 @@
+04-the-proof-state/demos/FeedTheWrongFact  FeedTheWrongFact.lean
+elaborated: 1 error (line 15: Application type mismatch: The argument)
+chapters/04-the-proof-state/demos/FeedTheWrongFact.lean:15:17: error: Application type mismatch: The argument
+  hInvited
+has type
+  invited
+but is expected to have type
+  member
+in the application
+  viewRule hInvited
+as expected: error app-type-mismatch

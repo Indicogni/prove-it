@@ -1,9 +1,9 @@
 {
   "constants": [
-    {"decl":"with_error","name":"Nat","part":"learner","range":[4,24,4,27]},
-    {"decl":"rw_fails","name":"Nat","part":"learner","range":[7,24,7,27]},
-    {"decl":"rw_fails","name":"Nat.mul_comm","part":"learner","range":[8,6,8,18]},
-    {"decl":"have_fails","name":"Nat","part":"learner","range":[21,24,21,27]}
+    {"decl":"with_error","inFile":false,"name":"Nat","part":"learner","range":[4,24,4,27]},
+    {"decl":"rw_fails","inFile":false,"name":"Nat","part":"learner","range":[7,24,7,27]},
+    {"decl":"rw_fails","inFile":false,"name":"Nat.mul_comm","part":"learner","range":[8,6,8,18]},
+    {"decl":"have_fails","inFile":false,"name":"Nat","part":"learner","range":[21,24,21,27]}
   ],
   "decls": [
     {

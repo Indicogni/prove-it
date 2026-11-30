@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-02 warm-up. The learner writes three values; the hidden check evaluates
+# `decide (hi < clamp lo hi x)`, which holds exactly when x < lo and hi < lo (reference 10, 5, 3).
+# Learner walk: (5, 10, 3) fails (lo ≤ hi); (10, 5, 12) fails (x is not below lo); a negative
+# numeral fails the 00-02 policy (unary minus arrives in 01-02), so the README asks for 0 and up.
+expect  = "sorry UntestedInput.lo UntestedInput.hi UntestedInput.x"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks three values by evaluation"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Review 04. The flaw: `exact inviteRule hInvited` sits one level too far left. It belongs inside the bullet
+# `· apply viewRule` (whose goal is `member`); outdented, it runs on the next goal of the
+# `· apply commentRule` block, `verified`. Lean reports the bullet's open goal `member` (case a.a)
+# first, then a type mismatch at the outdented line. Fix: indent it one level.
+expect     = "unsolved"
+goal       = "pass"
+locked     = ["can_share"]
+witness    = ["can_share_witness"]
+witness_applies = { can_share_witness = "can_share" }
+hypotheses = "all-used"

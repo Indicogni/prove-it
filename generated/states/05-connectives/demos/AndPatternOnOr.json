@@ -2,16 +2,19 @@
  "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
  "steps":
  [{"tactic": "obtain ⟨hp, hq⟩ := h",
-   "range": [18, 2, 18, 22],
+   "range": [14, 2, 14, 22],
    "part": "learner",
    "new": [],
    "n": 1,
-   "messages": [],
+   "messages":
+   [{"text": "Tactic `rcases` failed: `h✝ : p` is not an inductive datatype",
+     "severity": "error",
+     "range": [14, 9, 14, 17]}],
    "label": null,
    "kind": "obtain",
-   "failed": false,
+   "failed": true,
    "decl": "AndPatternOnOr.or_swap",
-   "closed": ["g1"],
+   "closed": [],
    "before":
    [{"text": "p q : Prop\nh : p ∨ q\n⊢ q ∨ p",
      "target": "q ∨ p",

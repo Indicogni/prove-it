@@ -34,6 +34,19 @@
       "misread": "the script is what the kernel checks"
     },
     {
+      "id": "I6b",
+      "title": "The holes of may_comment, filled one move at a time",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "04-05"
+        }
+      ],
+      "misread": "apply proves the rule's conditions"
+    },
+    {
       "id": "I7",
       "title": "The goal stack (cursor on the first card)",
       "form": [
@@ -51,6 +64,19 @@
       "misread": "a tactic acts on every goal"
     },
     {
+      "id": "I7b",
+      "title": "The focus dot: a fence around the first goal",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "04-02"
+        }
+      ],
+      "misread": "the dot is only indentation, and Lean ignores it"
+    },
+    {
       "id": "I8",
       "title": "Anatomy of a proof state",
       "form": [
@@ -62,7 +88,7 @@
           "lesson": "04-01"
         }
       ],
-      "misread": "hypotheses below `⊢` are goals"
+      "misread": "the lines above `⊢` are more goals to prove"
     },
     {
       "id": "I11",
@@ -81,6 +107,19 @@
       "misread": "one direction is the correct one"
     },
     {
+      "id": "I11b",
+      "title": "One fact, two uses: backward derives it twice, forward names it once",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "04-04"
+        }
+      ],
+      "misread": "the backward proof is wrong because it repeats a step"
+    },
+    {
       "id": "I30",
       "title": "Anatomy of an error",
       "form": [
@@ -93,6 +132,32 @@
         }
       ],
       "misread": "the squiggle marks the cause"
+    },
+    {
+      "id": "I181",
+      "title": "apply lines up a rule's conclusion with the goal",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "04-03"
+        }
+      ],
+      "misread": "apply checks that the new goals can be proved"
+    },
+    {
+      "id": "I182",
+      "title": "intro hands out names from left to right",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "04-03"
+        }
+      ],
+      "misread": "intro reads the names and gives each to the condition it describes"
     }
   ]
 }

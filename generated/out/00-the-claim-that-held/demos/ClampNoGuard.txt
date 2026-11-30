@@ -1,0 +1,11 @@
+00-the-claim-that-held/demos/ClampNoGuard  ClampNoGuard.lean
+elaborated: 1 error (line 21: omega could not prove the goal:)
+chapters/00-the-claim-that-held/demos/ClampNoGuard.lean:21:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a - b ≥ 1
+  a - c ≥ 1
+where
+ a := lo
+ b := x
+ c := hi
+as expected: error omega-failed

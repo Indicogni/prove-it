@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 04-01-ex2m: match the goal with Nat.dvd_refl or Nat.dvd_trans. Answers: exact Nat.dvd_refl a;
+# exact Nat.dvd_trans hab hbc; exact Nat.dvd_trans (Nat.dvd_trans hab hbc) hcd (04-04 names the
+# middle link with `have`). dvd_self_of has no hypotheses, so it needs no witness.
+expect     = "sorry dvd_link_of dvd_link_of_witness dvd_link_three dvd_link_three_witness dvd_self_of"
+goal       = "pass"
+locked     = ["dvd_self_of", "dvd_link_of", "dvd_link_three", "dvd_link_of_witness", "dvd_link_three_witness"]
+witness    = ["dvd_link_of_witness", "dvd_link_three_witness"]
+witness_applies = { dvd_link_of_witness = "dvd_link_of", dvd_link_three_witness = "dvd_link_three" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

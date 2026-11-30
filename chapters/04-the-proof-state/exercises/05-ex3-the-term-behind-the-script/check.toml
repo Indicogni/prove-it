@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry release_ok release_ok_witness share_chain share_chain_witness"
+goal       = "pass"
+locked     = ["release_ok", "share_chain"]
+witness    = ["release_ok_witness", "share_chain_witness"]
+witness_applies = { release_ok_witness = "release_ok", share_chain_witness = "share_chain" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

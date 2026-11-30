@@ -2,7 +2,7 @@
  "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
  "steps":
  [{"tactic": "intro h",
-   "range": [19, 2, 19, 9],
+   "range": [13, 2, 13, 9],
    "part": "learner",
    "new": ["g2"],
    "n": 1,
@@ -28,16 +28,20 @@
       {"value": null, "type": "p ∨ q", "names": ["h"]}],
      "case": null}]},
   {"tactic": "exact ⟨h.2, h.1⟩",
-   "range": [20, 2, 20, 18],
+   "range": [14, 2, 14, 18],
    "part": "learner",
    "new": [],
    "n": 2,
-   "messages": [],
+   "messages":
+   [{"text":
+     "Invalid `⟨...⟩` notation: The expected type `q ∨ p` has more than one constructor\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+     "severity": "error",
+     "range": [14, 8, 14, 18]}],
    "label": null,
    "kind": "exact",
-   "failed": false,
+   "failed": true,
    "decl": "OrLikeAnd.or_swap",
-   "closed": ["g2"],
+   "closed": [],
    "before":
    [{"text": "p q : Prop\nh : p ∨ q\n⊢ q ∨ p",
      "target": "q ∨ p",

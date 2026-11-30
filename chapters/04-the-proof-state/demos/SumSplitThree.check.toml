@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-03-st: after `apply Nat.dvd_add` (t1) the goals are `3 ∣ 1` and `3 ∣ 2`, both false, so the
+# goal became unprovable at t1. Lean reports nothing there; the two `sorry` lines mark the stuck
+# goals. No SAFE/CHOICE labels: the item asks the learner to find the step.
+expect = "sorry three_dvd_sum"

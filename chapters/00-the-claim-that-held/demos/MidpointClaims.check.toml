@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-03 practice (00-03-ex1): claims 1 to 3 close; claim 4 fails (lo = 0, hi = 1 gives
+# midpoint 0). Do not quote which claim fails in a learner-facing docstring: the exercise asks for it.
+expect = "error omega-failed"

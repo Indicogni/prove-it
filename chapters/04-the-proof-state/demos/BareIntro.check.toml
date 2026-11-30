@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 04-03: a bare `intro` names the assumed condition `a✝` (a dagger name: shown, not typeable, lesson
+# 04-01). `assumption` still finds it, so the proof passes.
+expect = "pass"

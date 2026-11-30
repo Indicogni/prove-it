@@ -12,6 +12,8 @@
 // 2. Tactic Predictor outcomes: each candidate tactic is elaborated at an anchor with
 //    `./prove --root <fixture> goals <file> --json`, the same states writer learners use.
 //    `./prove dev labs` replaces this step when it lands.
+// 3. Spot the Plausible Proof: the lines of demos/SwapClaim.lean and the verdicts Lean and
+//    `./prove axioms` give on it; the flagged line and the tag are the fixture's own answer.
 
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -23,7 +25,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..', '..');
 const COURSE = join(HERE, 'course');
 const CH = '98-fixture-every-block';
-const PROVE = join(REPO, 'prove');
+// PROVE=<path to a prove shim> runs another engine build (for example one built from a clean checkout).
+const PROVE = process.env.PROVE || join(REPO, 'prove');
 
 const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, s); };
 const json = (x) => JSON.stringify(x, null, 1) + '\n';
@@ -68,3 +71,27 @@ write(join(COURSE, 'generated', 'labs', 'tactic-predictor', CH, 'examples', 'OrS
 }));
 const version = execFileSync('lean', ['--version'], { encoding: 'utf8' }).trim();
 console.log(`wrote ${candidates.length} predictor outcomes with ./prove goals --json; ${version}`);
+
+// 3. Spot the Plausible Proof
+const spot = `${CH}/demos/SwapClaim`;
+const spotFile = join(COURSE, 'chapters', `${spot}.lean`);
+const spotLines = readFileSync(spotFile, 'utf8').split('\n');
+const from = spotLines.findIndex((l) => /^theorem /.test(l));
+const to = spotLines.findIndex((l, k) => k > from && !l.trim());
+const lines = spotLines.slice(from, to).map((text, k) => ({ n: from + k + 1, text }));
+const sorryLine = lines.find((l) => /\bsorry\b/.test(l.text)).n;
+const leanSays = readFileSync(join(COURSE, 'generated', 'out', `${spot}.txt`), 'utf8').split('\n').filter((l) => /: (warning|error):/.test(l)).map((l) => l.replace(/^.*?chapters\//, 'chapters/')).join('\n');
+const ax = prove('axioms', spotFile);
+write(join(COURSE, 'generated', 'labs', 'plausible-proof', `${spot}.json`), json({
+  v: 1, toolchain: doc.toolchain, item: null, file: `chapters/${spot}.lean`,
+  claim: 'The assistant says: "Here is a complete proof that ∨ is symmetric."',
+  lines,
+  suspect: [{ lines: [sorryLine], why: 'The second case is never proved: `sorry` stands in for it. Lean accepts the file with a warning, so the build looks green.' }],
+  tags: ['correct', 'sorry-hidden', 'statement-weakened', 'hallucinated-lemma'],
+  tag: 'sorry-hidden',
+  verdicts: [
+    { tool: 'Lean (the build)', says: leanSays, flag: /sorry/.test(leanSays) },
+    { tool: './prove axioms', says: ax.stdout.trim().replace(/^.*?(theorem )/m, '$1'), flag: /sorryAx/.test(ax.stdout) },
+  ],
+}));
+console.log(`wrote the Spot the Plausible Proof data for ${spot} from Lean's output and ./prove axioms`);

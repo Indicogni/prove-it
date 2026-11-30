@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>Above the line: what you may use. Below it: the one thing to prove.</title>
+  <desc>A conceptual drawing of one goal card, with placeholder boxes instead of Lean text. Inside the card, from top to bottom: a box for the case tag, labelled "case tag: a label for this goal, when the step that made it gave one; tags can repeat". A box "names : a type", labelled "object: a thing the statement is about". A box "name : a statement", labelled "hypothesis: a proof you may use". A box "made-up name : a statement", labelled "a name Lean made: shown with a dagger, cannot be typed". Then a horizontal line across the card. Below the line, a box "⊢ statement", the turnstile followed by the statement, labelled "goal: the one thing still to prove". Under the card, the legend: above the line is the context, the names you may use, never more goals to prove; below the line, after the turnstile, read "the goal is", is the one statement still to prove; a theorem's first goal has no case tag, and a goal gets one only when the step that made it gave it one.</desc>
+  <g class="fig-card"><rect x="8" y="8" width="146" height="206" rx="8"/></g>
+  <g class="fig-card"><rect x="18" y="18" width="126" height="24" rx="5"/></g>
+  <text class="fig-muted" x="81" y="34" text-anchor="middle">case tag</text>
+  <g class="fig-card"><rect x="18" y="56" width="126" height="24" rx="5"/></g>
+  <text class="fig-goal" x="81" y="72" text-anchor="middle">names : a type</text>
+  <g class="fig-card"><rect x="18" y="94" width="126" height="24" rx="5"/></g>
+  <text class="fig-goal" x="81" y="110" text-anchor="middle">name : a statement</text>
+  <g class="fig-card"><rect x="18" y="132" width="126" height="24" rx="5"/></g>
+  <text class="fig-goal" x="81" y="148" text-anchor="middle">made-up name : …</text>
+  <path class="fig-line" d="M16 170 H146"/>
+  <g class="fig-card"><rect x="18" y="180" width="126" height="24" rx="5"/></g>
+  <text class="fig-goal" x="81" y="196" text-anchor="middle">⊢ statement</text>
+  <path class="fig-arrow" d="M154 30 H164"/>
+  <text class="fig-label" x="168" y="30">case tag</text>
+  <text class="fig-muted" x="168" y="44">set by a step</text>
+  <path class="fig-arrow" d="M154 68 H164"/>
+  <text class="fig-label" x="168" y="68">object</text>
+  <text class="fig-muted" x="168" y="82">a thing it is about</text>
+  <path class="fig-arrow" d="M154 106 H164"/>
+  <text class="fig-label" x="168" y="106">hypothesis</text>
+  <text class="fig-muted" x="168" y="120">a proof you may use</text>
+  <path class="fig-arrow" d="M154 144 H164"/>
+  <text class="fig-label" x="168" y="144">a name Lean made</text>
+  <text class="fig-muted" x="168" y="158">has a dagger mark</text>
+  <path class="fig-arrow" d="M154 192 H164"/>
+  <text class="fig-label" x="168" y="192">goal</text>
+  <text class="fig-muted" x="168" y="206">still to prove</text>
+  <text class="fig-ink" x="8" y="238">Above the line: the context. Names you</text>
+  <text class="fig-ink" x="8" y="252">may use, never more goals to prove.</text>
+  <text class="fig-ink" x="8" y="274">Below it, after the turnstile (read "the</text>
+  <text class="fig-ink" x="8" y="288">goal is"): the one statement still owed.</text>
+  <text class="fig-muted" x="8" y="308">A theorem's first goal has no tag; a step</text>
+  <text class="fig-muted" x="8" y="322">may tag each goal it makes.</text>
+</svg>

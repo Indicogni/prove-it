@@ -1,0 +1,10 @@
+04-the-proof-state/demos/BulletLeftOpen  BulletLeftOpen.lean
+elaborated: 1 error (line 15: unsolved goals)
+chapters/04-the-proof-state/demos/BulletLeftOpen.lean:15:2: error: unsolved goals
+case right.right
+signedIn verified member : Prop
+hSigned : signedIn
+hVerified : verified
+hMember : member
+⊢ member
+as expected: unsolved

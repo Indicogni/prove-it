@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 04-01: both pass. `exact` checks types up to definitional equality: `1 + 1` computes to `2`, so
+# `2 ∣ 2` and `2 ∣ 1 + 1` are the same type to Lean. Contrast demos/ShowChecksTheGoal.lean, where
+# `verified ∧ signedIn` against `signedIn ∧ verified` fails: Lean computes, it does not reason
+# about logical equivalence.
+expect = "pass"

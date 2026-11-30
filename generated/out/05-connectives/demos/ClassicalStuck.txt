@@ -6,4 +6,4 @@ p q : Prop
 h : ¬(p ∧ q)
 hp : p
 ⊢ q
-goal met: unsolved  (got unsolved goals (see the error above))
+as expected: unsolved

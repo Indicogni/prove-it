@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "twin gate with a supplied two-constructor type: the generated `ctorIdx` `@[implemented_by]` is course text (open-05-gate-ctoridx)"
+item    = "05-gate-twin"
+file    = "Access.lean"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'hidden checks pass'
+absent  = 'ctorIdx'
+owner   = "GRADE"

@@ -1,0 +1,2 @@
+{"v": 1, "source": "05-selftest/examples/Steps", "open": ["Steps"], "functions": ["Steps.double"],
+ "frames": [{"expr": "double 2"}, {"expr": "5"}]}

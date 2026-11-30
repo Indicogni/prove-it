@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# The skill is the order of the goals after `constructor`: the goal is `verified ∧ member`, the
+# hypotheses come member first, so `exact hMember` in the first bullet is a type mismatch.
+# `trivial` would split the pair and find both hypotheses by itself, hiding the skill.
+expect     = "sorry member_and_verified member_and_verified_witness"
+goal       = "pass"
+locked     = ["member_and_verified"]
+witness    = ["member_and_verified_witness"]
+witness_applies = { member_and_verified_witness = "member_and_verified" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

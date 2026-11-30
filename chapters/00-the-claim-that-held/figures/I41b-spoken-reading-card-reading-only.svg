@@ -1,0 +1,21 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 246" role="img">
+  <title>Each of six symbols in a proof state has a spoken reading: ⊢ the goal is, ∧ and, → implies, ∀ for all, ∃ there exists, ¬ not</title>
+  <desc>A reference card with two columns: the symbol, and how to read it aloud. Row 1: the turnstile ⊢ is read "the goal is". Row 2: the wedge ∧ is read "and". Row 3: the arrow → is read "implies", or "if … then". Row 4: the turned A ∀ is read "for all". Row 5: the turned E ∃ is read "there exists". Row 6: the hook ¬ is read "not". The card is for reading only; how to type the symbols comes later.</desc>
+  <g class="fig-card"><rect x="4" y="4" width="292" height="238" rx="8"/></g>
+  <text class="fig-label" x="48" y="26" text-anchor="middle">symbol</text>
+  <text class="fig-label" x="100" y="26">read aloud</text>
+  <path class="fig-line" d="M14 36 H286"/>
+  <text class="fig-goal" x="48" y="61" text-anchor="middle"><tspan font-size="17">⊢</tspan></text>
+  <text class="fig-ink" x="100" y="60">the goal is</text>
+  <text class="fig-goal" x="48" y="95" text-anchor="middle"><tspan font-size="17">∧</tspan></text>
+  <text class="fig-ink" x="100" y="94">and</text>
+  <text class="fig-goal" x="48" y="129" text-anchor="middle"><tspan font-size="17">→</tspan></text>
+  <text class="fig-ink" x="100" y="128">implies, or if … then</text>
+  <text class="fig-goal" x="48" y="163" text-anchor="middle"><tspan font-size="17">∀</tspan></text>
+  <text class="fig-ink" x="100" y="162">for all</text>
+  <text class="fig-goal" x="48" y="197" text-anchor="middle"><tspan font-size="17">∃</tspan></text>
+  <text class="fig-ink" x="100" y="196">there exists</text>
+  <text class="fig-goal" x="48" y="231" text-anchor="middle"><tspan font-size="17">¬</tspan></text>
+  <text class="fig-ink" x="100" y="230">not</text>
+</svg>

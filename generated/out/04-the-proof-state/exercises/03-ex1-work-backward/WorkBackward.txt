@@ -1,0 +1,4 @@
+04-03-ex1  WorkBackward.lean  (theorem view_of_invite, theorem comment_of_view, theorem view_of_invite_witness, theorem comment_of_view_witness)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/03-ex1-work-backward/WorkBackward.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry comment_of_view comment_of_view_witness); fill the GAP regions next

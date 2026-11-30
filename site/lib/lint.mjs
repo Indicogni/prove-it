@@ -44,6 +44,9 @@ function keysCheck(data, spec, file, report) {
   for (const [k, req] of Object.entries(spec)) if (req && !(k in data)) report.error(file, 1, `missing front-matter key "${k}"`);
 }
 
+/** Figure IDs: I<n>, or I<n>b for a variant of a registered figure (as scripts/ci/split-check.mjs accepts). */
+export const FIGURE_ID = /^I\d+b?$/;
+
 /** A library constant (Or.inl, Nat.dvd_add) is listed in `constructs` but does not count toward the six (§3.7). */
 export const isLibraryConstant = (c) => /^[A-Z][\w'!?]*(\.[\w'!?]+)+$/.test(String(c));
 
@@ -72,7 +75,7 @@ export function lintLessonFrontMatter(fm, file, expectId, cfg, entry, report) {
   if (!list(fm.skills).length) report.error(file, 1, 'skills must be a non-empty list');
   for (const r of list(fm.recall)) if (!/^\d\d-\d\d-[a-z]$/.test(r)) report.error(file, 1, `recall id "${r}" is not a card id (NN-LL-x)`);
   for (const r of list(fm.requires)) if (!/^\d\d-\d\d$/.test(r)) report.error(file, 1, `requires entry "${r}" is not a lesson ID`);
-  for (const f of list(fm.figures)) if (!/^I\d+$/.test(f)) report.error(file, 1, `figures entry "${f}" is not a figure ID (I<n>)`);
+  for (const f of list(fm.figures)) if (!FIGURE_ID.test(f)) report.error(file, 1, `figures entry "${f}" is not a figure ID (I<n>, or I<n>b for a variant)`);
   if (!Number.isInteger(fm.milestone) || fm.milestone < 0 || fm.milestone > 8) report.error(file, 1, 'milestone must be 0, or 1 to 8 on a milestone lesson');
   // The schedule data is the source; front matter must agree with it (§9.4).
   if (!entry) { report.error(file, 1, `${expectId} is not in this chapter's chapter.json`); return; }
@@ -116,6 +119,8 @@ export function lintExerciseFrontMatter(fm, file, expectId, report) {
  * { line, text } with code, data blocks, {{…}}, comments and URLs removed, plus
  * the lint-allow markers found.
  */
+const FOLDS = ['fold', 'from-code', 'from-math', 'deeper', 'preview'];
+
 export function extractProse(src, line0 = 1) {
   const lines = String(src).replace(/\r\n?/g, '\n').split('\n');
   const blocks = [];
@@ -123,6 +128,7 @@ export function extractProse(src, line0 = 1) {
   let cur = null;
   let fence = null;
   let inComment = false;
+  let inFold = false;
   const flush = () => { if (cur) blocks.push(cur); cur = null; };
   lines.forEach((raw, k) => {
     const line = line0 + k;
@@ -133,10 +139,13 @@ export function extractProse(src, line0 = 1) {
     if (inComment) { if (text.includes('-->')) { inComment = false; text = text.slice(text.indexOf('-->') + 3); } else return; }
     text = text.replace(/<!--([\s\S]*?)-->/g, (all, body) => { if (/^\s*lint-allow:/.test(body)) allows.push({ line, text: body.trim() }); return ' '; });
     if (text.includes('<!--')) { const b = text.slice(text.indexOf('<!--') + 4); if (/^\s*lint-allow:/.test(b)) allows.push({ line, text: b.trim() }); text = text.slice(0, text.indexOf('<!--')); inComment = true; }
+    if (inFold && /^:::\s*$/.test(text)) { flush(); inFold = false; return; }
     const d = /^:::([a-z-]+)\s*(.*)$/.exec(text);
     if (d) {
       flush();
-      if (['fold', 'from-code', 'from-math', 'deeper', 'preview'].includes(d[1]) && d[2]) blocks.push({ line, text: d[2], kind: 'fold' });
+      // Folds are off the core clock (§3.2): their bodies are prose (and linted), but kind "fold".
+      inFold = FOLDS.includes(d[1]);
+      if (FOLDS.includes(d[1]) && d[2]) blocks.push({ line, text: d[2], kind: 'fold' });
       for (const attr of ['caption', 'misread', 'prompt', 'name']) {
         const cap = new RegExp(`${attr}="([^"]*)"`).exec(d[2]);
         if (cap) blocks.push({ line, text: cap[1], kind: attr });
@@ -145,7 +154,7 @@ export function extractProse(src, line0 = 1) {
     }
     if (!text.trim()) { flush(); return; }
     text = text.replace(/`+[^`]*`+/g, ' ').replace(/\{\{[^}]*\}\}/g, ' ').replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ');
-    if (!cur) cur = { line, text: '' };
+    if (!cur) cur = inFold ? { line, text: '', kind: 'fold' } : { line, text: '' };
     cur.text += (cur.text ? '\n' : '') + text;
   });
   flush();
@@ -205,7 +214,7 @@ export function lintProse(file, src, line0, report, extra = []) {
       words.forEach((w, k) => {
         if (!/\d/.test(w)) return;
         const bare = w.replace(/[^\w%.-]/g, '');
-        if (/^\d\d-\d\d(-[\w-]+)?$/.test(bare) || /^(CP\d(-[SM])?|M\d+|D\d|I\d+|g\d+|s\d+)$/i.test(bare) || /^\d\d-(mx|gate|review|ai\d)/.test(bare)) return;
+        if (/^\d\d-\d\d(-[\w-]+)?$/.test(bare) || /^(CP\d(-[SM])?|M\d+|D\d|I\d+b?|g\d+|s\d+)$/i.test(bare) || /^\d\d-(mx|gate|review|ai\d)/.test(bare)) return;
         if (/^(chapters?|lessons?|part|milestone|level|hint|line|Lean|CP|Mathlib)$/i.test((words[k - 1] || '').replace(/\W/g, ''))) return;
         const digits = bare.match(/\d+/g) || [];
         if (digits.every((d) => constants.has(d))) return;
@@ -249,6 +258,26 @@ export function lintHandTyped(file, src, line0, report, extra = []) {
       report.error(file, line, 'hand-typed Lean message; quote it from generated/out/ with :::read-the-error or :::expected (§9.7)');
     }
   });
+}
+
+/**
+ * CONCEPTS.md and HINTS.md are read in the terminal and are not rendered with substitutions, so
+ * they quote Lean output in `text` fences. Each such fence must be a verbatim part of a file under
+ * generated/out/ (DECISIONS/open-05-engine-requests §5.6). `outs` is the normalised text of those files.
+ */
+const LOOKS_LIKE_OUTPUT = /\b(error|warning):|unsolved goals|Type mismatch|depends on axioms|does not depend on any axioms|⊢/;
+export const normOutput = (t) => String(t).replace(/\r\n?/g, '\n').split('\n').map((l) => l.replace(/\s+$/, '')).join('\n').replace(/^\n+|\n+$/g, '');
+export function lintCopiedOutput(file, src, outs, report) {
+  const text = String(src).replace(/\r\n?/g, '\n');
+  for (const m of text.matchAll(/^(`{3,}|~{3,})text[^\n]*\n([\s\S]*?)^\1\s*$/gm)) {
+    const body = normOutput(m[2]);
+    if (!body || !LOOKS_LIKE_OUTPUT.test(body)) continue;
+    if (/<!--\s*lint-allow:\s*message\s+reason=\S/.test(text.slice(Math.max(0, m.index - 300), m.index))) continue;
+    if (!outs.some((o) => o.includes(body))) {
+      const line = text.slice(0, m.index).split('\n').length;
+      report.error(file, line, 'this text fence looks like Lean output but is not a verbatim part of any file under generated/out/; copy it from there (§9.7)');
+    }
+  }
 }
 
 export function wordCount(s) {
@@ -544,6 +573,10 @@ export function checkBudgets(assetsDir, report) {
   out.labModules = existsSync(labsDir) ? readdirSync(labsDir).filter((f) => /\.(js|css)$/.test(f) && !RUNTIME.includes(f)).sort()
     .map((f) => ({ file: f, gz: gzipSync(readFileSync(join(labsDir, f))).length })) : [];
   for (const m of out.labModules) if (out.runtimeGz + m.gz > 30 * 1024) report.error(`assets/labs/${m.file}`, 0, `runtime plus ${m.file} is ${((out.runtimeGz + m.gz) / 1024).toFixed(1)} KB gzipped (budget 30 KB)`);
+  // The code font (§10.8 has no font line; 64 KB per weight keeps a phone's first lesson light).
+  const fonts = join(assetsDir, 'fonts');
+  out.fonts = existsSync(fonts) ? readdirSync(fonts).filter((f) => f.endsWith('.woff2')).map((f) => ({ file: f, size: statSync(join(fonts, f)).size })) : [];
+  for (const f of out.fonts) if (f.size > 64 * 1024) report.error(`assets/fonts/${f.file}`, 0, `font is ${(f.size / 1024).toFixed(1)} KB (budget 64 KB)`);
   out.models = [];
   const data = join(assetsDir, 'data');
   if (existsSync(data)) {

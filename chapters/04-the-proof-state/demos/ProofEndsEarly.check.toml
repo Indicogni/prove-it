@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-06: the reverse case for misconception M30. The proof ends with the second goal (verified)
+# open, and Lean reports "unsolved goals" at the theorem's `by`, above the missing step.
+# hVerified is unused because the missing step is `· exact hVerified`.
+expect = "unsolved"

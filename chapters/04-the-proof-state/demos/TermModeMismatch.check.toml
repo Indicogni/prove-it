@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 04-05 read-the-error: in term mode the elaborator reports the same check as an "Application type
+# mismatch" and names the application it was building (the pair's constructor). One error: the
+# first argument fails, and Lean stops at that application.
+expect = "error app-type-mismatch"

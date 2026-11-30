@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "item": null,
+ "file": "chapters/98-fixture-every-block/demos/SwapClaim.lean",
+ "claim": "The assistant says: \"Here is a complete proof that ∨ is symmetric.\"",
+ "lines": [
+  {
+   "n": 12,
+   "text": "theorem or_swap (p q : Prop) : p ∨ q → q ∨ p := by"
+  },
+  {
+   "n": 13,
+   "text": "  intro h"
+  },
+  {
+   "n": 14,
+   "text": "  rcases h with hp | hq"
+  },
+  {
+   "n": 15,
+   "text": "  · exact Or.inr hp"
+  },
+  {
+   "n": 16,
+   "text": "  · sorry"
+  }
+ ],
+ "suspect": [
+  {
+   "lines": [
+    16
+   ],
+   "why": "The second case is never proved: `sorry` stands in for it. Lean accepts the file with a warning, so the build looks green."
+  }
+ ],
+ "tags": [
+  "correct",
+  "sorry-hidden",
+  "statement-weakened",
+  "hallucinated-lemma"
+ ],
+ "tag": "sorry-hidden",
+ "verdicts": [
+  {
+   "tool": "Lean (the build)",
+   "says": "chapters/98-fixture-every-block/demos/SwapClaim.lean:12:8: warning: declaration uses `sorry`",
+   "flag": true
+  },
+  {
+   "tool": "./prove axioms",
+   "says": "theorem SwapClaim.or_swap: axioms: sorryAx (uses sorry)",
+   "flag": true
+  }
+ ]
+}

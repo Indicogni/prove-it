@@ -4,30 +4,6 @@
 namespace DeMorgan.Hidden
 open DeMorgan
 
-/-! The gate allows the standard axioms because law 5 needs `Classical.choice`. Laws 1 to 4
-must need no axiom at all; each block below pins that, so a proof of one of them by `by_cases`
-or `Classical.byContradiction` fails here, with the theorem named. -/
-
--- @lesson 05-06
-/-- info: 'DeMorgan.not_or_split' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_or_split
-
--- @lesson 05-06
-/-- info: 'DeMorgan.not_or_join' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_or_join
-
--- @lesson 05-06
-/-- info: 'DeMorgan.not_or_iff' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_or_iff
-
--- @lesson 05-06
-/-- info: 'DeMorgan.not_and_of_not_or_not' does not depend on any axioms -/
-#guard_msgs in
-#print axioms not_and_of_not_or_not
-
 /-- Witness: the hypotheses of laws 1, 2, 4 and 5 hold at once when `p` and `q` are both
 `False`, so none of the laws is true only because its hypothesis can never hold. -/
 -- @lesson 05-03

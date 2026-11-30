@@ -1,0 +1,5 @@
+04-03-ex2m  DivisorOfSumCore.lean  (theorem dvd_of_links, theorem dvd_sum_of, theorem dvd_of_links_witness, theorem dvd_sum_of_witness)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/03-ex2m-divisor-of-a-sum/DivisorOfSumCore.lean:12:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/03-ex2m-divisor-of-a-sum/DivisorOfSumCore.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_of_links dvd_of_links_witness dvd_sum_of dvd_sum_of_witness); fill the GAP regions next

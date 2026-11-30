@@ -1,0 +1,9 @@
+04-the-proof-state/demos/SharedHole  SharedHole.lean
+elaborated: 1 error (line 15: Type mismatch)
+chapters/04-the-proof-state/demos/SharedHole.lean:15:4: error: Type mismatch
+  hbc
+has type
+  b ∣ c
+but is expected to have type
+  d ∣ c
+as expected: error type-mismatch

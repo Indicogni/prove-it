@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Gate 04. Policy lesson 04-06 (every tactic of chapters 03 and 04). `trivial` is denied: it splits
+# `∧` and tries `assumption`, so it would close g1 without the goal-stack skill.
+# deploy_now and announce_now are the read-the-state items: the teammate's attempts are
+# demos/GateStuckHotfix.lean (apply hotfixRule: onCall can never be proved) and
+# demos/GateStuckEmergency.lean (suffices hEm : emergency: emergency can never be proved). The
+# reference proves both statements without those routes, so hotfixRule, hHotfix and emergencyRule
+# stay unused on purpose.
+expect     = "sorry merge_and_sign deploy_backward announce_forward merge_term deploy_now announce_now"
+goal       = "pass"
+locked     = ["merge_and_sign", "deploy_backward", "announce_forward", "merge_term", "deploy_now", "announce_now"]
+witness    = ["merge_and_sign_witness", "deploy_backward_witness", "announce_forward_witness", "merge_term_witness", "deploy_now_witness", "announce_now_witness"]
+witness_applies = { merge_and_sign_witness = "merge_and_sign", deploy_backward_witness = "deploy_backward", announce_forward_witness = "announce_forward", merge_term_witness = "merge_term", deploy_now_witness = "deploy_now", announce_now_witness = "announce_now" }
+hypotheses = { off = ["deploy_now", "announce_now"], reason = "hotfixRule, hHotfix and emergencyRule are the tempting wrong choices of the two read-the-state items" }
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"
+tactics_deny = ["trivial"]

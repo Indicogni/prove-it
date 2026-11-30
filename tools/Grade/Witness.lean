@@ -15,10 +15,15 @@ inside `Graded.lean` (the learner's environment was needed there) and re-check c
   that name makes the fragment fail). Either way it must be a theorem whose axioms pass check 9,
   so a witness left with `sorry` or an error fails;
 * 15 kills: every `kills` theorem is locked (`lockOne` with `CheckId.kills`) and proved;
+* 14 also checks `witness_applies`: the witness's proof term applies the named theorem
+  (`proofHead?`);
 * 16 hidden checks: the appended fragment produced no error, and its theorems pass check 9; each
-  failure names its `-- @lesson NN-LL` (`GradeRequest.lessons`) when the CLI supplied one. The
-  fragment must also have run: every declaration `lessons` names exists, and no `#exit` stopped
-  the file early (its warning text is the pinned toolchain's, verified on 4.36.0).
+  failure names its `-- @lesson NN-LL` (`GradeRequest.lessons`, or `lessonSpans` for a command
+  that is not a declaration, such as a `#guard_msgs` pin, whose failure is printed as "Lean
+  printed … where the course expects …") when the CLI supplied one. The fragment must also have
+  run: every declaration `lessons` names exists, and no `#exit` stopped the file early (its warning
+  text is the pinned toolchain's, verified on 4.36.0). A compiled-code override is refused unless
+  the challenge records the same one (Lean's generated `T.ctorIdx` `@[implemented_by]`).
 Owner: GRADE builder.
 -/
 
@@ -40,16 +45,59 @@ def appendedErrorIn (c : GradeCtx) (n : Name) : Bool :=
   (c.gradedOut.errors .appended).any fun m =>
     (appendedDeclAt? c m.range.line).any (·.name == (privateToUserName n).toString)
 
+/-- The head constant of a proof term once `by` blocks, `id`, `have`/`let`, type ascriptions,
+metadata, beta-redexes and leading `fun` binders are unfolded (`witness_applies`). -/
+partial def proofHead? (e : Expr) : Option Name :=
+  let e := e.consumeMData
+  match e with
+  | .lam _ _ b _ => proofHead? b
+  | .letE _ _ v b _ => proofHead? (b.instantiate1 v)
+  | _ =>
+    let f := e.getAppFn.consumeMData
+    let args := e.getAppArgs
+    match f with
+    | .lam .. => proofHead? (f.beta args)
+    | .const n _ =>
+      if n == ``id && args.size ≥ 2 then proofHead? args[1]!
+      else if n == ``letFun && args.size ≥ 4 then proofHead? (args[3]!.beta #[args[2]!])
+      else some n
+    | _ => none
+
+/-- `witness_applies`: the witness's proof term applies the named locked theorem, so the witness
+says something about that theorem's hypotheses rather than about a closed truth that `decide`
+proves alone (chapter 05 round 2). -/
+def appliesFindings (c : GradeCtx) (w : String) (n : Name) : Array Finding :=
+  match c.req.witnessApplies.find? (·.1 == w) with
+  | none => #[]
+  | some (_, t) =>
+    match c.resolveInChallenge t with
+    | none => #[Finding.mk' .witnesses .fail s!"course problem: `witness_applies` names `{t}`, which the challenge does not declare" (decl := w)]
+    | some tn =>
+    let head := match c.graded.find? n with
+      | some (.thmInfo i) => proofHead? i.value
+      | _ => none
+    if head.map privateToUserName == some (privateToUserName tn) then
+      #[Finding.mk' .witnesses .pass s!"the witness `{w}` applies `{t}`" (decl := w)]
+    else
+      let found := match head with
+        | some h => s!" (it is built from `{privateToUserName h}`)"
+        | none => ""
+      #[Finding.mk' .witnesses .fail
+        s!"the witness `{w}` must apply `{t}` to values and to proofs of its hypotheses, so that it shows those hypotheses can hold together{found}; write it as `{t} …`"
+        (decl := w) (line := lineOf c.gradedOut n)]
+
 def checkWitnesses : Check := fun c => do
   let what (w : String) := s!"the witness `{w}` (which shows the hypotheses can all hold at once) is not proved: "
   let proved (w : String) := s!"the witness `{w}` is proved ("
   let close := fun (fs : Array Finding) => fs.map fun f =>
     if f.status == .pass then { f with message := f.message ++ ")" } else f
+  let withApplies := fun (w : String) (n : Name) (fs : Array Finding) =>
+    if fs.any (·.status == .fail) then fs else fs ++ appliesFindings c w n
   return c.req.witness.flatMap fun w =>
     match c.resolveInChallenge w, c.resolveWitness w with
     | some n, _ =>
       let lock := lockOne c .witnesses w
-      if lock.any (·.status == .fail) then lock else close (axiomFindings c .witnesses n (what w) (proved w))
+      if lock.any (·.status == .fail) then lock else withApplies w n (close (axiomFindings c .witnesses n (what w) (proved w)))
     | none, none => #[Finding.mk' .witnesses .fail
         s!"the course's witness `{w}` did not run, so it is not proved; see the hidden-check lines for why" (decl := w)]
     | none, some n =>
@@ -59,7 +107,7 @@ def checkWitnesses : Check := fun c => do
       else if appendedErrorIn c n then
         #[Finding.mk' .witnesses .fail s!"the course's witness `{w}` did not elaborate; the hidden-check line for it says why"
             (decl := n.toString) (line := lineOf c.gradedOut n)]
-      else close (axiomFindings c .witnesses n (what w) (proved w))
+      else withApplies w n (close (axiomFindings c .witnesses n (what w) (proved w)))
 
 def checkKills : Check := fun c => do
   let (folded, one) := foldDefCaused c .kills c.req.kills
@@ -93,7 +141,7 @@ kernel checked: `(attribute, declaration)` for each `@[implemented_by]`, `@[exte
 `@[csimp]` entry (read from the module data, so no extension is activated). Hidden `#guard`
 checks and `#eval` run compiled code, so such an attribute could make them pass for a wrong
 definition (red-team round 1). -/
-unsafe def compiledOverridesImpl (env : Environment) (idx : ModuleIdx) : Array (String × Name) := Id.run do
+unsafe def compiledOverridesImpl (env : Environment) (idx : ModuleIdx) : Array (String × Name × Name) := Id.run do
   let some md := env.header.moduleData[idx.toNat]? | return #[]
   let mut out := #[]
   for (ext, es) in md.entries do
@@ -101,16 +149,39 @@ unsafe def compiledOverridesImpl (env : Environment) (idx : ModuleIdx) : Array (
       else if ext == `Lean.externAttr then "extern"
       else if ext == `Lean.Compiler.CSimp.ext then "csimp" else ""
     if attr.isEmpty then continue
-    -- each entry's first field is the declaration (`(decl, param)` pairs; `CSimp.Entry.fromDeclName`)
-    for e in es do out := out.push (attr, (unsafeCast e : Name × Name).1)
+    -- each entry's first field is the declaration (`(decl, param)` pairs; `CSimp.Entry.fromDeclName`);
+    -- the second is the implementation's name only for `implemented_by`
+    for e in es do
+      let p := (unsafeCast e : Name × Name)
+      out := out.push (attr, p.1, if attr == "implemented_by" then p.2 else .anonymous)
   return out
 
+/-- `(attribute, declaration, implementation)` for each compiled-code override a module records;
+the implementation is `.anonymous` except for `@[implemented_by]`. -/
 @[implemented_by compiledOverridesImpl]
-opaque compiledOverrides (env : Environment) (idx : ModuleIdx) : Array (String × Name)
+opaque compiledOverrides (env : Environment) (idx : ModuleIdx) : Array (String × Name × Name)
+
+/-- The expected and the printed text of a failed `#guard_msgs` (the `-` and `+` lines of Lean's
+diff, each on one line), or `none` for any other message. -/
+def guardMsgsDiff? (text : String) : Option (String × String) := do
+  guard (text.startsWith "❌️ Docstring on `#guard_msgs` does not match generated message")
+  let ls := (text.splitOn "\n").map Text.trim
+  let side := fun (p : String) => " ".intercalate (ls.filterMap fun l =>
+    (Text.dropPrefix? l p).map fun r => ((Text.dropPrefix? r "info: ").orElse (fun _ => Text.dropPrefix? r "error: ")).getD r)
+  return (side "- ", side "+ ")
+
+#guard guardMsgsDiff? "❌️ Docstring on `#guard_msgs` does not match generated message:\n\n- info: 'A.x' does not depend on any axioms\n+ info: 'A.x' depends on axioms: [Classical.choice]" ==
+  some ("'A.x' does not depend on any axioms", "'A.x' depends on axioms: [Classical.choice]")
+#guard guardMsgsDiff? "Type mismatch" == none
 
 def checkHidden : Check := fun c => do
   let mut fs := #[]
-  for (attr, n) in compiledOverrides c.graded c.gradedIdx do
+  -- an override the challenge records too is course text, not the learner's: Lean adds
+  -- `@[implemented_by T.ctorIdx._impl]` to every inductive with two or more constructors
+  -- (`genCtorIdx`), and the definition-body check already locks the supplied types
+  let course := compiledOverrides c.challenge c.challengeIdx
+  for (attr, n, impl) in compiledOverrides c.graded c.gradedIdx do
+    if course.contains (attr, n, impl) && attr == "implemented_by" then continue
     fs := fs.push (Finding.mk' .hiddenChecks .fail
       s!"`{privateToUserName n}` carries `@[{attr}]`, so compiled code (which the hidden `#guard` checks run) would not be the definition the kernel checks; remove the attribute"
       (decl := some (privateToUserName n).toString) (line := lineOf c.gradedOut n))
@@ -144,10 +215,19 @@ def checkHidden : Check := fun c => do
       if failed.contains d.name then continue
       failed := failed.push d.name
     let about := (d?.map fun d => s!" (`{d.name}`)").getD ""
+    let fl := fragmentLine c m.range.line
+    -- a `#guard_msgs` pin: what Lean printed against what the course expects; the advice about
+    -- statements and binders does not apply to it (chapter 05 gate)
+    let text := match guardMsgsDiff? m.text with
+      | some (want, got) => s!"Lean printed `{got}` where the course expects `{want}`"
+      | none => s!"{oneLine m.text 400}. {why}"
     fs := fs.push (Finding.mk' .hiddenChecks .fail
-      s!"a hidden check failed{about} at line {fragmentLine c m.range.line} of the hidden checks: {oneLine m.text 400}. {why}"
+      s!"a hidden check failed{about} at line {fl} of the hidden checks: {text}"
       (decl := d?.map (·.name)) (line := some m.range.line)
-      (lesson := (d?.bind fun d => c.lessonOf? d.name.toName).orElse fun _ =>
+      (lesson := (d?.bind fun d => c.lessonOf? d.name.toName).orElse (fun _ =>
+        -- a command that is not a declaration (`#guard_msgs`, `#guard`): the `-- @lesson` tag
+        -- above it in the fragment
+        (c.req.lessonSpans.find? fun ((a, b), _) => a ≤ fl && fl ≤ b).map (·.2)) |>.orElse fun _ =>
         -- a declaration that could not be added (already declared) holds no range: use the
         -- `-- @lesson` of the hidden check the message names
         (c.req.lessons.find? fun (n, _) => (m.text.splitOn s!"`{n}`").length > 1).map (·.2)))

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 00-04: the file builds with one "declaration uses `sorry`" warning; the theorem is not proved.
+expect = "sorry SorryBuilds.clamp_le_hi"
+# `sorry` stands in for a missing proof: Lean accepts the file, warns once, and `#print axioms`
+# lists `sorryAx`. Keep the docstring free of this answer: 00-04 commit b asks it.

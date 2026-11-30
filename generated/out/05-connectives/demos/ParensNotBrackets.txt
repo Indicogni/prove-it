@@ -1,4 +1,4 @@
 05-connectives/demos/ParensNotBrackets  ParensNotBrackets.lean
 elaborated: 1 error (line 27, column 13: unexpected token ','; expected ')')
 chapters/05-connectives/demos/ParensNotBrackets.lean:27:12: error: unexpected token ','; expected ')'
-goal met: parse-error unexpected token ','  (got a parse error: Lean could not read part of your file (see the error above))
+as expected: parse-error unexpected token ','

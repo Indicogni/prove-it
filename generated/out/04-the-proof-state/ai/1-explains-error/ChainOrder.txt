@@ -1,0 +1,11 @@
+04-ai1  ChainOrder.lean  (theorem dvd_end)
+elaborated: 1 error (line 14: Application type mismatch: The argument)
+chapters/04-the-proof-state/ai/1-explains-error/ChainOrder.lean:14:26: error: Application type mismatch: The argument
+  hab
+has type
+  a ∣ b
+but is expected to have type
+  ?m ∣ d
+in the application
+  Nat.dvd_trans ?m hab
+starter state: the AI item as shipped; judge it before you change anything
