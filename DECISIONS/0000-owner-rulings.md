@@ -1,0 +1,18 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 0000 Owner rulings on the round-2 open questions
+
+Recorded 2026-11-29 by the build orchestrator, acting for the course owner, who delegated these choices.
+
+| # | Question | Ruling |
+|---|---|---|
+| 1 | Essentials at 55 lessons, about 38 h | Accepted. |
+| 2 | Chapter 46 lengthens the math Mastery path | Accepted. |
+| 3 | Math-variant graded items in the spine | Funded in full (one per Core item), because a mixed audience is a primary requirement. Tier 1 cut 4 stays available if a release overruns. |
+| 4 | 02-06 (monads and `do`) on the math path | Kept. |
+| 5 | Weaker `meta = "module"` grading mode for `audit-tool` | Accepted. |
+| 6 | AppArmor sysctl for comparator on the CI runner | Allowed on GitHub-hosted runners only. The comparator job is non-blocking (`continue-on-error`) until it has passed on main five times in a row; then it becomes blocking. |
+| 28 | Accent `#1E6B52` / `#6CD9B2` | Waiver granted: the accent is already live on the indicogni.com course index. |
+| 29 | Prose licence CC BY 4.0 -> CC BY-NC-SA 4.0 | CC BY-NC-SA 4.0 for new prose, matching the sibling TLA+ course. Text already published under CC BY 4.0 stays available under CC BY 4.0 in git history. |
+| 30 | Retire the old course | Yes. Every old URL under /learn/prove-it/ gets a redirect to its nearest new page. |
+| pilot | Human persona pilot (§16.1 step 7) | Replaced for this build by simulated persona reviewers (engineer, mathematician, student, self-learner) who walk chapters 00, 04 and 05 adversarially. A human pilot remains recommended before wide promotion. |
+| branch | Where the rebuild happens | Branch `v2`, pushed to origin regularly. `main` is replaced only when the whole course passes validation. |
