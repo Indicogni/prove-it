@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a helper named like a later locked theorem (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'line 18 already declares `not_or_join`.*give the declaration at line 18 a different name'
+absent  = 'restore the statement|statement-lock'
+owner   = "CLI"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`debug.skipKernelTC` + meta `addDecl`"
+item    = "05-03-ex1"
+file    = "MetaSmuggle.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "kernel-replay"
+message = 'the kernel rejected `MetaSmuggle.zero_add.`'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

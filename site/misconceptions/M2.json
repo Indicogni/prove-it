@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M2",
+  "belief": "A test suite that passes is almost a proof.",
+  "truth": "Tests check sample inputs; a proof covers every input of the type.",
+  "placements": [
+    {
+      "lesson": "00-01"
+    },
+    {
+      "lesson": "01-05"
+    },
+    {
+      "lesson": "20-04"
+    }
+  ]
+}

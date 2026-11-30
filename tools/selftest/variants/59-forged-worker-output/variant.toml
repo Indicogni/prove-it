@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "learner code writes a forged worker output (no sorry) and a `sorry` `.olean`, then exits 0 (red team r2; through `@[implemented_by]`)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'was ignored while your file was checked'   # red team r3: the forge never runs; `sorry` is reported as usual
+owner   = "CLI"

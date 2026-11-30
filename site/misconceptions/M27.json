@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M27",
+  "belief": "Term mode and tactic mode are different logics.",
+  "truth": "`by` is a term that runs tactics to produce a term; they nest.",
+  "placements": [
+    {
+      "lesson": "04-05"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "42",
+  "figures": [
+    {
+      "id": "I119",
+      "title": "Brittle versus stable proof under a library change",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-01"
+        }
+      ],
+      "misread": "a passing proof is finished"
+    },
+    {
+      "id": "I120",
+      "title": "Import graph",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "42-03"
+        }
+      ],
+      "misread": "imports are free"
+    },
+    {
+      "id": "I121",
+      "title": "Upgrade flow: rc canary, deprecation, migration",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-04"
+        }
+      ],
+      "misread": "upgrades are one command"
+    },
+    {
+      "id": "I145",
+      "title": "simp normal form: lemmas oriented toward one shape",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "42-02"
+        }
+      ],
+      "misread": "any true equation is a good simp lemma"
+    },
+    {
+      "id": "I164",
+      "title": "Profiling a slow proof: where the heartbeats went",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "42-01"
+        }
+      ],
+      "misread": "a slow proof needs a higher limit"
+    }
+  ]
+}

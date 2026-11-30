@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a proof that leaves a case open (unsolved goals in the learner part)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'unsolved'
+owner   = "CLI"

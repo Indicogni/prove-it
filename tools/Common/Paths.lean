@@ -1,0 +1,208 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Common.Basic
+import Common.Text
+import Common.Id
+/-!
+# Common.Paths
+The course layout (AUTHORING §6, §7.1, §7.2): where chapters, solutions, generated files and
+the engine's scratch space live; fact keys; and resolving an item ID to its files.
+
+All paths handed between processes are absolute. Relative paths in JSON and output use `/`.
+FROZEN (tools/ARCHITECTURE.md).
+-/
+
+namespace Common
+open System (FilePath)
+
+/-- The folder names the engine writes to or reads from, relative to the course root. -/
+def outDirName : String := ".prove-out"
+def wsDirName : String := "ws"
+def generatedDirName : String := "generated"
+
+/-- A course checkout (the real course, or a fixture course given with `--root`). -/
+structure Layout where
+  /-- Absolute path of the course root (the folder with `lakefile.toml`, or a fixture root). -/
+  root : FilePath
+  deriving Repr, Inhabited
+
+namespace Layout
+
+/-- The root of a package: the course root, or `math/` under it. -/
+def pkgRoot (l : Layout) : Package → FilePath
+  | .core => l.root
+  | .math => l.root / "math"
+
+def chaptersDir (l : Layout) (p : Package) : FilePath := l.pkgRoot p / "chapters"
+
+/-- `solutions/` mirrors the package's paths: `solutions/<path>` solves `<path>` (§6). -/
+def solutionsDir (l : Layout) (p : Package) : FilePath := l.pkgRoot p / "solutions"
+
+def outDir (l : Layout) : FilePath := l.root / outDirName
+def wsRoot (l : Layout) : FilePath := l.outDir / wsDirName
+def generatedDir (l : Layout) : FilePath := l.root / generatedDirName
+def logFile (l : Layout) (id : String) : FilePath := l.outDir / s!"{id}.log"
+def progressFile (l : Layout) : FilePath := l.outDir / "progress.json"
+def leanKindsFile (l : Layout) : FilePath := l.generatedDir / "lean-kinds.json"
+def tacticsFile (l : Layout) (p : Package) : FilePath := l.generatedDir / s!"tactics.{p}.json"
+def constructsFile (l : Layout) (p : Package) : FilePath := l.generatedDir / s!"constructs.{p}.json"
+def structuralKindsFile (l : Layout) : FilePath := l.generatedDir / "structural-kinds.json"
+def factsFile (l : Layout) (shard : String) : FilePath := l.generatedDir / "facts" / s!"{shard}.json"
+/-- `generated/states/<key>.json` (§9.2); the key's `/` are folders, as the site reads them. -/
+def statesFile (l : Layout) (key : String) : FilePath :=
+  l.generatedDir / "states" / s!"{key}.json"
+/-- `generated/out/<key>.txt` (§9.1): abridged, normalised `./prove` output. -/
+def outFile (l : Layout) (key : String) : FilePath :=
+  l.generatedDir / "out" / s!"{key}.txt"
+
+end Layout
+
+/-- `a/b/c` from path components, with `/` on every OS. -/
+def slashPath (p : FilePath) : String :=
+  "/".intercalate (p.components.filter (· != "."))
+
+/-- `p` relative to `base`, with `/`, when `p` is under `base`. -/
+def relativeTo? (base p : FilePath) : Option String := do
+  let bs := base.components.filter (· != "")
+  let ps := p.components.filter (· != "")
+  guard (ps.take bs.length == bs)
+  return "/".intercalate (ps.drop bs.length)
+
+#guard relativeTo? "/r/course" "/r/course/chapters/05-x/A.lean" == some "chapters/05-x/A.lean"
+#guard relativeTo? "/r/course" "/r/other/A.lean" == none
+
+/-- The fact key of a course file (§7.1): its path without `chapters/` (or `math/chapters/`)
+and without `.lean`, e.g. `05-connectives/examples/OrSwap`. -/
+def factKeyOf? (relPath : String) : Option String := do
+  let p ← (Text.dropPrefix? relPath "math/chapters/") <|> (Text.dropPrefix? relPath "chapters/")
+  guard (p.endsWith ".lean")
+  return String.ofList (p.toList.take (p.length - 5))
+
+#guard factKeyOf? "chapters/05-connectives/examples/OrSwap.lean" == some "05-connectives/examples/OrSwap"
+#guard factKeyOf? "math/chapters/30-meeting-mathlib/demos/Use.lean" == some "30-meeting-mathlib/demos/Use"
+#guard factKeyOf? "tools/X.lean" == none
+
+/-- The facts shard of a fact key: its chapter number (`05`), §9.1. -/
+def factShardOf (key : String) : String := String.ofList (key.toList.take 2)
+
+/-- The solution path of a course file: `solutions/<path>` in its package (§6). -/
+def solutionRelPath? (relPath : String) : Option String :=
+  match Text.dropPrefix? relPath "math/" with
+  | some rest => if rest.startsWith "solutions/" then none else some s!"math/solutions/{rest}"
+  | none => if relPath.startsWith "solutions/" then none else some s!"solutions/{relPath}"
+
+#guard solutionRelPath? "chapters/05-c/exercises/02-ex1-or/OrSwap.lean" == some "solutions/chapters/05-c/exercises/02-ex1-or/OrSwap.lean"
+#guard solutionRelPath? "math/chapters/31-n/x/A.lean" == some "math/solutions/chapters/31-n/x/A.lean"
+
+/-- The scratch workspace folder name of one check: `<ID>-<unique>`, so parallel checks of the
+same item never share a folder (tools/ARCHITECTURE.md, "Process model"). -/
+def wsFolderName (id : String) (pid : UInt32) (counter : Nat) (nanos : Nat) : String :=
+  s!"{id}-{pid}-{counter}-{nanos % 1000000007}"
+
+/-- Is this the root `lakefile.toml` of the course? -/
+def isCourseLakefile (text : String) : Bool :=
+  (Text.splitLines text).any fun l => Text.trim l == "name = \"proveit\""
+
+/-- Walk up from `start` to the folder whose `lakefile.toml` names package `proveit`. -/
+partial def findCourseRoot (start : FilePath) : IO (Option FilePath) := do
+  let lf := start / "lakefile.toml"
+  if ← lf.pathExists then
+    if isCourseLakefile (← IO.FS.readFile lf) then return some start
+  match start.parent with
+  | some p => if p == start then return none else findCourseRoot p
+  | none => return none
+
+/-- Sorted names of the entries of a directory (empty when it does not exist). -/
+def listDir (dir : FilePath) : IO (Array String) := do
+  unless (← dir.isDir) do return #[]
+  let es ← dir.readDir
+  return (es.map (·.fileName)).qsort (· < ·)
+
+/-- The folders of one package whose names start with chapter `nn`'s prefix (dot-folders
+skipped). -/
+def chapterCandidates (l : Layout) (p : Package) (nn : Nat) : IO (Array String) := do
+  return (← listDir (l.chaptersDir p)).filter fun n => n.startsWith (chapterDirPrefix nn) && !n.startsWith "."
+
+/-- The folder of chapter `nn` in one package, if it exists. When several folders start with the
+chapter's prefix (a learner's backup copy such as `05-backup`), the one with a solution mirror
+wins; with no single such folder, none is chosen (`resolveItem` names the folders). -/
+def findChapterDirIn (l : Layout) (p : Package) (nn : Nat) : IO (Option FilePath) := do
+  let names ← chapterCandidates l p nn
+  if h : names.size = 1 then return some (l.chaptersDir p / names[0])
+  let mut mirrored := #[]
+  for n in names do
+    let rel := (relativeTo? l.root (l.chaptersDir p / n)).getD ""
+    if let some sol := solutionRelPath? rel then
+      if ← (l.root / sol).isDir then mirrored := mirrored.push n
+  if h : mirrored.size = 1 then return some (l.chaptersDir p / mirrored[0]) else return none
+
+/-- The folder of chapter `nn`: its default package first, then the other one. -/
+def findChapterDir (l : Layout) (nn : Nat) : IO (Option (Package × FilePath)) := do
+  let first := chapterPackage nn
+  let second := if first == .core then Package.math else .core
+  if let some d ← findChapterDirIn l first nn then return some (first, d)
+  if let some d ← findChapterDirIn l second nn then return some (second, d)
+  return none
+
+/-- Everything the engine needs to grade one item. All paths absolute. -/
+structure ItemFiles where
+  id : ItemId
+  pkg : Package
+  /-- The item folder (`…/exercises/02-ex1-or-swap`). -/
+  dir : FilePath
+  /-- `dir` relative to the course root, with `/`. -/
+  relDir : String
+  checkToml : FilePath
+  /-- The `.lean` files directly in `dir`, sorted (subfolders such as `twin/` and dot-files
+  excluded). Which of them are graded is decided against the solution mirror (`Prove.checkItem`). -/
+  leanFiles : Array FilePath
+  /-- The protected mirror folder under `solutions/`. -/
+  solutionDir : FilePath
+  /-- Other folders whose names also start with the item's prefix (a learner's copy such as
+  `01-ex1-AndSwap-old`), relative to the course root; they are not graded. -/
+  copies : Array String := #[]
+  deriving Repr, Inhabited
+
+/-- The solution file for one learner file of the item. -/
+def ItemFiles.solutionFor (f : ItemFiles) (learner : FilePath) : FilePath :=
+  f.solutionDir / (learner.fileName.getD "")
+
+/-- Resolve an item ID to its files. `Except` carries a learner-facing message. -/
+def resolveItem (l : Layout) (id : ItemId) : IO (Except String ItemFiles) := do
+  let some (pkg, chDir) ← findChapterDir l id.chapter
+    | let names ← chapterCandidates l (chapterPackage id.chapter) id.chapter
+      if names.size > 1 then
+        return .error s!"usage: several folders start with {chapterDirPrefix id.chapter} ({", ".intercalate names.toList}); keep only the course's folder in chapters/ and move your copy somewhere else"
+      return .error s!"no chapter folder for {id} (looked for chapters/{chapterDirPrefix id.chapter}…)"
+  let (sub, name, exact) := id.location
+  let parent := if sub.isEmpty then chDir else chDir / sub
+  -- several folders can start with the prefix (a learner's copy `01-ex1-AndSwap-old`, which sorts
+  -- before the course's folder): the one with a solution mirror wins, as for chapter folders
+  let mut cands : Array String := #[]
+  if exact then
+    if ← (parent / name).isDir then cands := #[name]
+  else
+    for n in ← listDir parent do
+      if n.startsWith name && !n.startsWith "." && (← (parent / n).isDir) then cands := cands.push n
+  let mut mirrored : Array String := #[]
+  for n in cands do
+    let rel := (relativeTo? l.root (parent / n)).getD ""
+    if let some sol := solutionRelPath? rel then
+      if ← (l.root / sol).isDir then mirrored := mirrored.push n
+  let chosen := if h : cands.size = 1 then some cands[0] else if h : mirrored.size = 1 then some mirrored[0] else none
+  let some dirName := chosen
+    | if cands.isEmpty then return .error s!"no folder for {id} under {parent}"
+      let rels := cands.map fun (n : String) => (relativeTo? l.root (parent / n)).getD n
+      return .error s!"usage: several folders could be {id} ({", ".intercalate rels.toList}); keep the course's folder and move your copies out of {(relativeTo? l.root parent).getD parent.toString}"
+  let dir := parent / dirName
+  let copies := (cands.filter (· != dirName)).map fun (n : String) => (relativeTo? l.root (parent / n)).getD n
+  let some rel := relativeTo? l.root dir | return .error s!"{dir} is outside the course root"
+  let names ← listDir dir
+  -- dot-files (editor lock files such as `.#A.lean`) are never learner files
+  let leanFiles : Array FilePath :=
+    (names.filter fun n => n.endsWith ".lean" && !n.startsWith ".").map fun (n : String) => dir / n
+  let some solRel := solutionRelPath? rel | return .error s!"{rel} has no solution mirror"
+  return .ok { id, pkg, dir, relDir := rel, checkToml := dir / "check.toml", leanFiles,
+               solutionDir := l.root / solRel, copies }
+
+end Common

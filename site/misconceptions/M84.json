@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "M84",
+  "belief": "If I can do it in Lean, I can write it on paper.",
+  "truth": "Transfer is not automatic; practise both directions.",
+  "placements": [
+    {
+      "lesson": "03-04"
+    },
+    {
+      "checkpoint": "CP1",
+      "note": "paper item"
+    }
+  ]
+}

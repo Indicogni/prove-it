@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M86",
+  "belief": "`f(x, y)` passes two arguments, as in most languages.",
+  "truth": "It passes one pair; Lean applies by juxtaposition: `f x y`.",
+  "placements": [
+    {
+      "lesson": "01-03"
+    }
+  ]
+}

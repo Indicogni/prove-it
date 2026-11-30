@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M59",
+  "belief": "`Fin n` and `UInt64` are machine words / are `Nat`.",
+  "truth": "`Fin n` is a `Nat` with a bound proof; `UInt64` wraps.",
+  "placements": [
+    {
+      "lesson": "21-03"
+    },
+    {
+      "lesson": "23-01"
+    }
+  ]
+}

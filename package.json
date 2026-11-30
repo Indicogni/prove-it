@@ -2,9 +2,15 @@
   "name": "indicogni-prove-it",
   "private": true,
   "type": "module",
+  "description": "Prove It: Hands-On Mastery of Theorem Proving in Lean 4. The site build has zero npm runtime dependencies (AUTHORING §10.8).",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
   "scripts": {
-    "build": "python3 scripts/build_site.py",
-    "dev": "python3 scripts/build_site.py && npx --yes wrangler dev --local --port 8788",
-    "deploy": "python3 scripts/build_site.py && npx --yes wrangler deploy"
+    "build": "node site/build.mjs",
+    "build:fixture": "node site/build.mjs --root site/test-fixtures/course --out dist/fixture",
+    "test": "node --test site/test/*.test.mjs",
+    "serve": "node site/serve.mjs",
+    "serve:fixture": "node site/serve.mjs --dir dist/fixture --port 8791",
+    "preview": "node site/build.mjs && node site/serve.mjs"
   }
 }

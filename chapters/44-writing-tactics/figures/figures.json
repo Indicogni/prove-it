@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "44",
+  "figures": [
+    {
+      "id": "I126",
+      "title": "The metaprogramming monad stack",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-01"
+        }
+      ],
+      "misread": "all monads are the same"
+    },
+    {
+      "id": "I127",
+      "title": "The `Expr` tree of a goal",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "44-02"
+        }
+      ],
+      "misread": "the goal is text"
+    },
+    {
+      "id": "I128",
+      "title": "A tactic's life: get goal, assign, replace",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-03"
+        }
+      ],
+      "misread": "a tactic edits the proof text"
+    },
+    {
+      "id": "I129",
+      "title": "Proof by reflection: reify, decide, soundness, kernel",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "44-04"
+        }
+      ],
+      "misread": "reflection skips the kernel"
+    }
+  ]
+}

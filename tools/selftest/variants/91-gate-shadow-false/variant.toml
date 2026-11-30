@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `def False` after the last theorem becomes the `False` of the hidden witness (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'write `False`, and inside the file.s namespace that name now means your `False` \(line 36\)'
+absent  = 'line 47|line 50|revisit 05-03|keep each statement and its binders'
+owner   = "CLI"

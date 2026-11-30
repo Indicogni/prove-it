@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M55",
+  "belief": "Typeclasses are OOP classes.",
+  "truth": "A class is a structure; instances are found by search at elaboration time.",
+  "placements": [
+    {
+      "lesson": "02-05"
+    },
+    {
+      "lesson": "30-04"
+    },
+    {
+      "lesson": "36-02"
+    }
+  ]
+}

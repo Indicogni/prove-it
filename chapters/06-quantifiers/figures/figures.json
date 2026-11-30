@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "06",
+  "figures": [
+    {
+      "id": "I13",
+      "title": "`∃` as a sealed box (`obtain` opens, a witness packs)",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "06-03"
+        }
+      ],
+      "misread": "you can take the witness out inside a program"
+    },
+    {
+      "id": "I14",
+      "title": "Quantifier dependency arrows",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "06-05"
+        },
+        {
+          "lesson": "35-01"
+        },
+        {
+          "lesson": "35-05"
+        }
+      ],
+      "misread": "swapping quantifiers is harmless"
+    },
+    {
+      "id": "I52",
+      "title": "`∀` as a machine: any `n` in, a proof out",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "06-01"
+        }
+      ],
+      "misread": "`∀` checks many cases one by one"
+    },
+    {
+      "id": "I53",
+      "title": "Bound versus free names with `x✝`",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "06-02"
+        }
+      ],
+      "misread": "`x✝` is a bug"
+    },
+    {
+      "id": "I54",
+      "title": "A witness as a hole filled later",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "06-04"
+        }
+      ],
+      "misread": "`refine` avoids giving a witness"
+    },
+    {
+      "id": "I150",
+      "title": "A negation moving through alternating quantifiers, step by step",
+      "form": [
+        "S",
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "06-06"
+        }
+      ],
+      "misread": "`¬ ∀` means \"for all, not\""
+    }
+  ]
+}

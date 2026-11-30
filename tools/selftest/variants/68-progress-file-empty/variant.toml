@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "an empty `.prove-out/progress.json` left by an interrupted write (red team r2)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+empty   = [".prove-out/progress.json"]
+message = 'progress.json was damaged'
+absent  = 'course problem'
+owner   = "CLI"

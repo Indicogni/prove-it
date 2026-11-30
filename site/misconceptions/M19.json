@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M19",
+  "belief": "Bound and free variables with the same name are the same thing.",
+  "truth": "They are unrelated; Lean shows shadowed names as `x✝`.",
+  "placements": [
+    {
+      "lesson": "06-02"
+    },
+    {
+      "lesson": "32-01"
+    }
+  ]
+}

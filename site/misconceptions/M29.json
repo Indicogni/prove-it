@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M29",
+  "belief": "`rw [h] at v` edits `v` in place.",
+  "truth": "It makes a new hypothesis; the old one may stay as `v✝`.",
+  "placements": [
+    {
+      "lesson": "07-03"
+    },
+    {
+      "lesson": "21-05"
+    },
+    {
+      "lesson": "40-03"
+    }
+  ]
+}

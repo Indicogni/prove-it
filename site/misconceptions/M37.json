@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M37",
+  "belief": "A lemma that looks identical to my goal will apply.",
+  "truth": "Hidden casts, implicit types, instances, `≥`/`≤`, `Set`/`Finset`.",
+  "placements": [
+    {
+      "lesson": "30-05"
+    },
+    {
+      "lesson": "31-02"
+    },
+    {
+      "lesson": "34-01"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M83",
+  "belief": "A tactic name from the web or an AI is current.",
+  "truth": "`push_neg` is deprecated for `push Not` on this pin [V]; check the pin.",
+  "placements": [
+    {
+      "lesson": "30-01"
+    },
+    {
+      "lesson": "42-04"
+    }
+  ]
+}

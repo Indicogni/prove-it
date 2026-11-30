@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "a learner `namespace Hidden` copy of `swapPair` shadows the name the hidden checks use (red team r1)"
+item    = "05-gate"
+file    = "SwapGate.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = '`SwapGate.Hidden.swapPair` is under `Hidden`'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

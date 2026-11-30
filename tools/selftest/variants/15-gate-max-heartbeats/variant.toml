@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `set_option maxHeartbeats 0` in a gate region"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+owner   = "GRADE"

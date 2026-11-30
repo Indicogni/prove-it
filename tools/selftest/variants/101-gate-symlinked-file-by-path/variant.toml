@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: the learner file kept outside the item folder and linked in, checked by its path, statement edited (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+move    = "chapters/05-selftest/gate/DeMorgan.lean myproofs/DeMorgan.lean"
+symlink = "chapters/05-selftest/gate/DeMorgan.lean ../../../myproofs/DeMorgan.lean"
+cwd     = "chapters/05-selftest/gate"
+target  = "DeMorgan.lean"
+message = 'statement was changed'
+absent  = 'goal met'
+owner   = "CLI"

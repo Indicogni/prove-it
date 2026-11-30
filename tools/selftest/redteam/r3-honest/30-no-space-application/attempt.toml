@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "fail"
+note = 'h(Or.inl hp) with no space before the parenthesis (Lean 4 rejects it: fail is right; judge the message)'

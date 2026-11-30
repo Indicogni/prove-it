@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M62",
+  "belief": "`bv_decide` enumerates inputs / trusts an unverified SAT solver.",
+  "truth": "It bit-blasts to SAT; Lean checks the solver's certificate.",
+  "placements": [
+    {
+      "lesson": "23-03"
+    }
+  ]
+}

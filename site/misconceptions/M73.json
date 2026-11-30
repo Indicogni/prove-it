@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M73",
+  "belief": "Refinement means the outputs match on the tests.",
+  "truth": "It is a theorem over every operation sequence, through an abstraction function.",
+  "placements": [
+    {
+      "lesson": "25-01"
+    }
+  ]
+}

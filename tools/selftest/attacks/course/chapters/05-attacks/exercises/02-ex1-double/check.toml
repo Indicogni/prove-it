@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry double_add double_pos halve_double pow_ten next_next swap_swap"
+goal    = "pass"
+locked  = ["double_add", "double_pos", "halve_double", "pow_ten", "next_next", "swap_swap"]
+witness = ["hyps_sat"]

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M78",
+  "belief": "A total function finishes quickly.",
+  "truth": "Totality is not a time bound.",
+  "placements": [
+    {
+      "lesson": "09-03"
+    }
+  ]
+}

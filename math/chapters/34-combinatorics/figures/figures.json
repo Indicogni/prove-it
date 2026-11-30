@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "34",
+  "figures": [
+    {
+      "id": "I106",
+      "title": "Telescoping sum",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-02"
+        }
+      ],
+      "misread": "reindexing changes the sum"
+    },
+    {
+      "id": "I107",
+      "title": "Pigeonhole as a map",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-03"
+        }
+      ],
+      "misread": "pigeonhole needs counting by hand"
+    },
+    {
+      "id": "I108",
+      "title": "Double counting as a grid",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-04"
+        }
+      ],
+      "misread": "the two counts are different quantities"
+    },
+    {
+      "id": "I109",
+      "title": "Pascal's triangle (generated values)",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "34-05"
+        }
+      ],
+      "misread": "the triangle is the proof"
+    },
+    {
+      "id": "I140",
+      "title": "`Finset` versus `Set`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-01"
+        }
+      ],
+      "misread": "a `Finset` is a `Set` with a size field"
+    }
+  ]
+}

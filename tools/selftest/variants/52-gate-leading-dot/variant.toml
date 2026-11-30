@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `.inr` (not scheduled) quotes the source and offers the full name (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'write the full name .Or.inl. instead of .\.inl.'
+owner   = "GRADE"

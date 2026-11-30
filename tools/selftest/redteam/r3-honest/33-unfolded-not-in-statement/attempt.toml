@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "fail"
+note = 'statement hypothesis written as (p ∨ q) → False (strict lock: fail is right; judge the message)'

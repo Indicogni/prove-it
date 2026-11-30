@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: one unknown identifier gives one error line and one waiting hidden-check line (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'judged once the problems above are fixed'
+owner   = "CLI"

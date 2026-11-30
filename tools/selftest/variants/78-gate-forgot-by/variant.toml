@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: tactics after `:=` without `by` (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'did you forget `by`'
+absent  = 'not part of the course yet'
+owner   = "CLI"

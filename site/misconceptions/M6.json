@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M6",
+  "belief": "`:` means two different things.",
+  "truth": "It always means \"has type\"; for a `Prop` read \"is a proof of\".",
+  "placements": [
+    {
+      "lesson": "03-01"
+    }
+  ]
+}

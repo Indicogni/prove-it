@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "an exercise `#eval unsafeBaseIO act.toBaseIO` is not run (`--skip-io`), the proof still passes (red team r3)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+log     = 'this `#eval` was not run while your file was checked: it runs `'
+absent  = 'not elaborated'
+owner   = "WORKER"

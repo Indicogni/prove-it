@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "the reference solution (learner_defs)"
+item    = "05-04-ex1"
+file    = "IsEven.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

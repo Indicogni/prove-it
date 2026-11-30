@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "the reference solution (import Lean allowed)"
+item    = "05-03-ex1"
+file    = "MetaSmuggle.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

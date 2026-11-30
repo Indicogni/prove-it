@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "constructors of a supplied inductive reordered (E1)"
+item    = "05-02-ex1"
+file    = "Double.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "definition-bodies"
+message = '`Double.Color` is not the inductive type the exercise supplied: its constructors changed'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

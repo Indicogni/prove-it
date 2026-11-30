@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "M43",
+  "belief": "Matching on `n` refines everything that mentions `n`.",
+  "truth": "Dependents must be matched together or generalized.",
+  "placements": [
+    {
+      "lesson": "21-05",
+      "note": "preview"
+    },
+    {
+      "lesson": "40-02"
+    }
+  ]
+}

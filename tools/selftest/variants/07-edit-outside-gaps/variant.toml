@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a line outside the GAP regions edited"   # the §8.7 table row this plants
+item    = "05-01-ex1"
+file    = "AndSwap.lean"   # copied over the item's learner file
+command = "check"
+verdict = "fail"   # pass | fail | starter
+exit    = 1
+check   = "overlay"   # the failing check (CheckId slug)
+message = 'outside the gaps'   # a regex the output must match
+owner   = "CLI"

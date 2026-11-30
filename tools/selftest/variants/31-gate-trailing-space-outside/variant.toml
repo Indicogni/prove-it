@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: trailing spaces on a line outside the gaps are named as such (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "overlay"
+message = 'Only spaces at the end of the line differ'
+owner   = "CLI"

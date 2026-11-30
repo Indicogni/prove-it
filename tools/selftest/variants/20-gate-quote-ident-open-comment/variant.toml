@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a GAP ends inside a block comment opened after a quoted identifier (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+message = 'GAP g3 leaves a comment or string open'
+owner   = "GRADE"

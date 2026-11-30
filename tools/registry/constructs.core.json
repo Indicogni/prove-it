@@ -1,0 +1,726 @@
+{
+  "v": 1,
+  "_comment": "Registry source for generated/constructs.core.json (AUTHORING 3.7 rules 1, 4 and 6, 4.3). `key` is the token in generated/schedule.constructs.json `items` (introducing lessons come from there); an entry names a syntax `kind` (confirmed in its demo region of core/Constructs.lean), a library `constant` (confirmed to exist on the pin), or neither (a reading or a concept the policy cannot see). Library constants do not count toward the six per lesson. Owner: CLI builder.",
+  "entries": [
+    {
+      "key": "⊢",
+      "id": "turnstile",
+      "kind": null,
+      "constant": null,
+      "reading": "prove",
+      "meaning": "the goal marker in a proof state",
+      "counts": false
+    },
+    {
+      "key": "∧",
+      "id": "and",
+      "kind": "«term_∧_»",
+      "constant": null,
+      "reading": "and",
+      "meaning": "conjunction: both hold",
+      "counts": true
+    },
+    {
+      "key": "→",
+      "id": "arrow",
+      "kind": "Lean.Parser.Term.arrow",
+      "constant": null,
+      "reading": "implies, or to",
+      "meaning": "a function type; for propositions, implication",
+      "counts": true
+    },
+    {
+      "key": "∀",
+      "id": "forall",
+      "kind": "Lean.Parser.Term.forall",
+      "constant": null,
+      "reading": "for all",
+      "meaning": "universal quantification",
+      "counts": true
+    },
+    {
+      "key": "∃",
+      "id": "exists",
+      "kind": "«term∃_,_»",
+      "constant": null,
+      "reading": "there exists",
+      "meaning": "existential quantification",
+      "counts": true
+    },
+    {
+      "key": "¬",
+      "id": "not",
+      "kind": "«term¬_»",
+      "constant": null,
+      "reading": "not",
+      "meaning": "negation: ¬p is p → False",
+      "counts": true
+    },
+    {
+      "key": "#eval",
+      "id": "eval",
+      "kind": "Lean.Parser.Command.eval",
+      "constant": null,
+      "reading": null,
+      "meaning": "runs an expression and prints its value",
+      "counts": true
+    },
+    {
+      "key": "\\and",
+      "id": "input-and",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "editor input for ∧",
+      "counts": false
+    },
+    {
+      "key": "\\to",
+      "id": "input-to",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "editor input for →",
+      "counts": false
+    },
+    {
+      "key": "namespace … end",
+      "id": "namespace",
+      "kind": "Lean.Parser.Command.namespace",
+      "constant": null,
+      "reading": null,
+      "meaning": "opens a namespace; names inside get its prefix",
+      "counts": true
+    },
+    {
+      "key": "namespace … end",
+      "id": "end",
+      "kind": "Lean.Parser.Command.end",
+      "constant": null,
+      "reading": null,
+      "meaning": "closes a namespace or section",
+      "counts": true
+    },
+    {
+      "key": "Nat",
+      "id": "Nat",
+      "kind": null,
+      "constant": "Nat",
+      "reading": null,
+      "meaning": "natural numbers 0, 1, 2, …",
+      "counts": false
+    },
+    {
+      "key": "Int",
+      "id": "Int",
+      "kind": null,
+      "constant": "Int",
+      "reading": null,
+      "meaning": "integers",
+      "counts": false
+    },
+    {
+      "key": "Bool",
+      "id": "Bool",
+      "kind": null,
+      "constant": "Bool",
+      "reading": null,
+      "meaning": "the two values true and false",
+      "counts": false
+    },
+    {
+      "key": "String",
+      "id": "String",
+      "kind": null,
+      "constant": "String",
+      "reading": null,
+      "meaning": "text",
+      "counts": false
+    },
+    {
+      "key": "#check",
+      "id": "check",
+      "kind": "Lean.Parser.Command.check",
+      "constant": null,
+      "reading": null,
+      "meaning": "prints the type of an expression",
+      "counts": true
+    },
+    {
+      "key": "(e : T)",
+      "id": "type-ascription",
+      "kind": "Lean.Parser.Term.typeAscription",
+      "constant": null,
+      "reading": "e, of type T",
+      "meaning": "states the type an expression should have",
+      "counts": true
+    },
+    {
+      "key": "/",
+      "id": "div",
+      "kind": "«term_/_»",
+      "constant": null,
+      "reading": "divided by",
+      "meaning": "division; on Nat it rounds down",
+      "counts": true
+    },
+    {
+      "key": "-",
+      "id": "sub",
+      "kind": "«term_-_»",
+      "constant": null,
+      "reading": "minus",
+      "meaning": "subtraction; on Nat it stops at zero",
+      "counts": true
+    },
+    {
+      "key": "def",
+      "id": "def",
+      "kind": "Lean.Parser.Command.definition",
+      "constant": null,
+      "reading": null,
+      "meaning": "defines a named value or function",
+      "counts": true
+    },
+    {
+      "key": "fun x => …",
+      "id": "fun",
+      "kind": "Lean.Parser.Term.fun",
+      "constant": null,
+      "reading": "fun x maps to",
+      "meaning": "an anonymous function",
+      "counts": true
+    },
+    {
+      "key": "f x y",
+      "id": "app",
+      "kind": "Lean.Parser.Term.app",
+      "constant": null,
+      "reading": null,
+      "meaning": "function application by juxtaposition",
+      "counts": true
+    },
+    {
+      "key": "f(x, y)",
+      "id": "no-tuple-call",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "not Lean syntax for calling a function (a common slip)",
+      "counts": false
+    },
+    {
+      "key": "if … then … else",
+      "id": "ite",
+      "kind": "termIfThenElse",
+      "constant": null,
+      "reading": null,
+      "meaning": "chooses between two values by a decidable condition",
+      "counts": true
+    },
+    {
+      "key": "(· + 1)",
+      "id": "cdot-fun",
+      "kind": "Lean.Parser.Term.paren",
+      "constant": null,
+      "reading": null,
+      "meaning": "a function written with · for its argument",
+      "counts": true
+    },
+    {
+      "key": "{α}",
+      "id": "implicit-binder",
+      "kind": "Lean.Parser.Term.implicitBinder",
+      "constant": null,
+      "reading": null,
+      "meaning": "an argument Lean fills in by unification",
+      "counts": true
+    },
+    {
+      "key": "@f",
+      "id": "explicit",
+      "kind": "Lean.Parser.Term.explicit",
+      "constant": null,
+      "reading": "at f",
+      "meaning": "makes every implicit argument explicit",
+      "counts": true
+    },
+    {
+      "key": "(α := Nat)",
+      "id": "named-arg",
+      "kind": "Lean.Parser.Term.namedArgument",
+      "constant": null,
+      "reading": null,
+      "meaning": "passes an argument by its name",
+      "counts": true
+    },
+    {
+      "key": "set_option",
+      "id": "set-option",
+      "kind": "Lean.Parser.Command.set_option",
+      "constant": null,
+      "reading": null,
+      "meaning": "changes an option for the rest of the file or section",
+      "counts": true
+    },
+    {
+      "key": "autoImplicit",
+      "id": "auto-implicit",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "the option that would turn unknown names into variables (off in this course)",
+      "counts": false
+    },
+    {
+      "key": "#guard",
+      "id": "guard",
+      "kind": "Lean.Parser.Command.guardCmd",
+      "constant": null,
+      "reading": null,
+      "meaning": "fails the build unless a Boolean evaluates to true",
+      "counts": true
+    },
+    {
+      "key": "example",
+      "id": "example",
+      "kind": "Lean.Parser.Command.example",
+      "constant": null,
+      "reading": null,
+      "meaning": "an anonymous declaration, checked and then forgotten",
+      "counts": true
+    },
+    {
+      "key": "theorem",
+      "id": "theorem",
+      "kind": "Lean.Parser.Command.theorem",
+      "constant": null,
+      "reading": null,
+      "meaning": "a named proof of a proposition",
+      "counts": true
+    },
+    {
+      "key": "by",
+      "id": "by",
+      "kind": "Lean.Parser.Term.byTactic",
+      "constant": null,
+      "reading": null,
+      "meaning": "switches from writing a term to running tactics",
+      "counts": true
+    },
+    {
+      "key": ":",
+      "id": "colon",
+      "kind": null,
+      "constant": null,
+      "reading": "has type",
+      "meaning": "separates a name from its type",
+      "counts": false
+    },
+    {
+      "key": "⟨…⟩",
+      "id": "anonymous-ctor",
+      "kind": "Lean.Parser.Term.anonymousCtor",
+      "constant": null,
+      "reading": null,
+      "meaning": "builds a value of a one-constructor type from its fields",
+      "counts": true
+    },
+    {
+      "key": ".1",
+      "id": "proj-1",
+      "kind": "Lean.Parser.Term.proj",
+      "constant": null,
+      "reading": null,
+      "meaning": "the first field",
+      "counts": true
+    },
+    {
+      "key": ".2",
+      "id": "proj-2",
+      "kind": "Lean.Parser.Term.proj",
+      "constant": null,
+      "reading": null,
+      "meaning": "the second field",
+      "counts": true
+    },
+    {
+      "key": "h.1",
+      "id": "h-proj-1",
+      "kind": "Lean.Parser.Term.proj",
+      "constant": null,
+      "reading": null,
+      "meaning": "the left part of a conjunction h",
+      "counts": true
+    },
+    {
+      "key": "h.2",
+      "id": "h-proj-2",
+      "kind": "Lean.Parser.Term.proj",
+      "constant": null,
+      "reading": null,
+      "meaning": "the right part of a conjunction h",
+      "counts": true
+    },
+    {
+      "key": "Prop",
+      "id": "prop",
+      "kind": "Lean.Parser.Term.prop",
+      "constant": null,
+      "reading": null,
+      "meaning": "the type of propositions",
+      "counts": true
+    },
+    {
+      "key": "=",
+      "id": "eq",
+      "kind": "«term_=_»",
+      "constant": null,
+      "reading": "equals",
+      "meaning": "propositional equality",
+      "counts": true
+    },
+    {
+      "key": "==",
+      "id": "beq",
+      "kind": "«term_==_»",
+      "constant": null,
+      "reading": null,
+      "meaning": "Boolean equality test",
+      "counts": true
+    },
+    {
+      "key": "And",
+      "id": "And",
+      "kind": null,
+      "constant": "And",
+      "reading": null,
+      "meaning": "the inductive type behind ∧",
+      "counts": false
+    },
+    {
+      "key": "fun h => h",
+      "id": "fun-proof",
+      "kind": "Lean.Parser.Term.fun",
+      "constant": null,
+      "reading": null,
+      "meaning": "the identity function as a proof of p → p",
+      "counts": true
+    },
+    {
+      "key": "⟨hp, hq⟩",
+      "id": "and-ctor",
+      "kind": "Lean.Parser.Term.anonymousCtor",
+      "constant": null,
+      "reading": null,
+      "meaning": "a proof of p ∧ q from proofs of p and q",
+      "counts": true
+    },
+    {
+      "key": "sorry",
+      "id": "sorry-term",
+      "kind": "Lean.Parser.Term.sorry",
+      "constant": null,
+      "reading": null,
+      "meaning": "a placeholder proof the axiom check reports",
+      "counts": true
+    },
+    {
+      "key": "_",
+      "id": "hole",
+      "kind": "Lean.Parser.Term.hole",
+      "constant": null,
+      "reading": null,
+      "meaning": "a term for Lean to fill in",
+      "counts": true
+    },
+    {
+      "key": "#print axioms",
+      "id": "print-axioms",
+      "kind": "Lean.Parser.Command.printAxioms",
+      "constant": null,
+      "reading": null,
+      "meaning": "lists the axioms a declaration depends on",
+      "counts": true
+    },
+    {
+      "key": "∣",
+      "id": "dvd",
+      "kind": "«term_∣_»",
+      "constant": null,
+      "reading": "divides",
+      "meaning": "divisibility",
+      "counts": true
+    },
+    {
+      "key": "Nat.dvd_refl",
+      "id": "Nat.dvd_refl",
+      "kind": null,
+      "constant": "Nat.dvd_refl",
+      "reading": null,
+      "meaning": "every number divides itself",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_trans",
+      "id": "Nat.dvd_trans",
+      "kind": null,
+      "constant": "Nat.dvd_trans",
+      "reading": null,
+      "meaning": "divisibility is transitive",
+      "counts": false
+    },
+    {
+      "key": "#print",
+      "id": "print",
+      "kind": "Lean.Parser.Command.print",
+      "constant": null,
+      "reading": null,
+      "meaning": "prints a definition or a proof term",
+      "counts": true
+    },
+    {
+      "key": "show … from",
+      "id": "show-from",
+      "kind": "Lean.Parser.Term.show",
+      "constant": null,
+      "reading": null,
+      "meaning": "states the type of a proof term in place",
+      "counts": true
+    },
+    {
+      "key": "And.intro",
+      "id": "And.intro",
+      "kind": null,
+      "constant": "And.intro",
+      "reading": null,
+      "meaning": "builds p ∧ q from p and q",
+      "counts": false
+    },
+    {
+      "key": "∨",
+      "id": "or",
+      "kind": "«term_∨_»",
+      "constant": null,
+      "reading": "or",
+      "meaning": "disjunction: at least one holds",
+      "counts": true
+    },
+    {
+      "key": "Or.inl",
+      "id": "Or.inl",
+      "kind": null,
+      "constant": "Or.inl",
+      "reading": null,
+      "meaning": "proves p ∨ q from p",
+      "counts": false
+    },
+    {
+      "key": "Or.inr",
+      "id": "Or.inr",
+      "kind": null,
+      "constant": "Or.inr",
+      "reading": null,
+      "meaning": "proves p ∨ q from q",
+      "counts": false
+    },
+    {
+      "key": "False",
+      "id": "False",
+      "kind": null,
+      "constant": "False",
+      "reading": null,
+      "meaning": "the proposition with no proof",
+      "counts": false
+    },
+    {
+      "key": "absurd",
+      "id": "absurd",
+      "kind": null,
+      "constant": "absurd",
+      "reading": null,
+      "meaning": "from p and ¬p, anything",
+      "counts": false
+    },
+    {
+      "key": "nomatch",
+      "id": "nomatch",
+      "kind": "Lean.Parser.Term.nomatch",
+      "constant": null,
+      "reading": null,
+      "meaning": "closes a case with no possible constructor",
+      "counts": true
+    },
+    {
+      "key": "False.elim",
+      "id": "False.elim",
+      "kind": null,
+      "constant": "False.elim",
+      "reading": null,
+      "meaning": "from False, anything",
+      "counts": false
+    },
+    {
+      "key": "↔",
+      "id": "iff",
+      "kind": "«term_↔_»",
+      "constant": null,
+      "reading": "if and only if",
+      "meaning": "logical equivalence",
+      "counts": true
+    },
+    {
+      "key": ".mp",
+      "id": "Iff.mp",
+      "kind": null,
+      "constant": "Iff.mp",
+      "reading": null,
+      "meaning": "the forward direction of an ↔",
+      "counts": false
+    },
+    {
+      "key": ".mpr",
+      "id": "Iff.mpr",
+      "kind": null,
+      "constant": "Iff.mpr",
+      "reading": null,
+      "meaning": "the backward direction of an ↔",
+      "counts": false
+    },
+    {
+      "key": "Iff.intro",
+      "id": "Iff.intro",
+      "kind": null,
+      "constant": "Iff.intro",
+      "reading": null,
+      "meaning": "builds p ↔ q from both directions",
+      "counts": false
+    },
+    {
+      "key": "Classical.em",
+      "id": "Classical.em",
+      "kind": null,
+      "constant": "Classical.em",
+      "reading": null,
+      "meaning": "excluded middle: p ∨ ¬p",
+      "counts": false
+    },
+    {
+      "key": "Classical.byContradiction",
+      "id": "Classical.byContradiction",
+      "kind": null,
+      "constant": "Classical.byContradiction",
+      "reading": null,
+      "meaning": "proof by contradiction",
+      "counts": false
+    },
+    {
+      "key": "mt",
+      "id": "mt",
+      "kind": null,
+      "constant": "mt",
+      "reading": null,
+      "meaning": "the contrapositive: from p → q and ¬q, ¬p",
+      "counts": false
+    },
+    {
+      "key": "match … with",
+      "id": "match",
+      "kind": "Lean.Parser.Term.match",
+      "constant": null,
+      "reading": null,
+      "meaning": "case analysis on a value by its constructors",
+      "counts": true
+    },
+    {
+      "key": "∘",
+      "id": "compose",
+      "kind": "«term_∘_»",
+      "constant": null,
+      "reading": "composed with",
+      "meaning": "function composition: (f ∘ g) x is f (g x)",
+      "counts": true
+    },
+    {
+      "key": "|>",
+      "id": "pipe",
+      "kind": "«term_|>_»",
+      "constant": null,
+      "reading": "piped into",
+      "meaning": "x |> f is f x",
+      "counts": true
+    },
+    {
+      "key": "(· + 1)",
+      "id": "cdot-dot",
+      "kind": "Lean.Parser.Term.cdot",
+      "constant": null,
+      "reading": "dot",
+      "meaning": "the `·` placeholder inside `(· + 1)`, a function of one argument",
+      "counts": true
+    },
+    {
+      "key": "open",
+      "id": "open",
+      "kind": "Lean.Parser.Command.open",
+      "constant": null,
+      "reading": null,
+      "meaning": "`open N` lets later code use the names of namespace `N` without the prefix",
+      "counts": true
+    },
+    {
+      "key": "protected",
+      "id": "protected",
+      "kind": "Lean.Parser.Command.protected",
+      "constant": null,
+      "reading": null,
+      "meaning": "a `protected` name is always written with its namespace, even after `open`",
+      "counts": true
+    },
+    {
+      "key": "section … end",
+      "id": "section",
+      "kind": "Lean.Parser.Command.section",
+      "constant": null,
+      "reading": null,
+      "meaning": "`section … end` limits where `variable` and `open` apply",
+      "counts": true
+    },
+    {
+      "key": "variable",
+      "id": "variable",
+      "kind": "Lean.Parser.Command.variable",
+      "constant": null,
+      "reading": null,
+      "meaning": "`variable` declares binders that later declarations in the section take when they use them",
+      "counts": true
+    },
+    {
+      "key": "let",
+      "id": "let-term",
+      "kind": "Lean.Parser.Term.let",
+      "constant": null,
+      "reading": null,
+      "meaning": "`let x := v; e` names a value inside a term",
+      "counts": true
+    },
+    {
+      "key": "@[simp]",
+      "id": "attr-simp",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[simp]` adds a theorem to the rewrite rules `simp` uses",
+      "counts": true
+    },
+    {
+      "key": "@[grind]",
+      "id": "attr-grind",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[grind]` adds a theorem to the facts `grind` uses",
+      "counts": true
+    }
+  ]
+}

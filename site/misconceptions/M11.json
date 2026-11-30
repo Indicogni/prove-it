@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M11",
+  "belief": "A misspelled variable in my statement will be caught.",
+  "truth": "With `autoImplicit` on, it becomes a new implicit variable [V]; the course turns it off.",
+  "placements": [
+    {
+      "lesson": "01-04"
+    }
+  ]
+}

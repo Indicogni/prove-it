@@ -1,0 +1,597 @@
+{
+  "v": 1,
+  "_comment": "Seed for generated/constructs.{core,math}.json (spec 3.7, 4.3). One row per introducing lesson: `items` are the code tokens of the schedule cell, `text` the full cell. Must agree with the `constructs` lists in every chapter.json; scripts/ci/split-check.mjs checks both directions.",
+  "rows": [
+    {
+      "lesson": "00-03",
+      "package": "core",
+      "items": [
+        "⊢",
+        "∧",
+        "→",
+        "∀",
+        "∃",
+        "¬"
+      ],
+      "text": "the spoken-reading card (I41): `⊢`, `∧`, `→`, `∀`, `∃`, `¬` read aloud (reading only)"
+    },
+    {
+      "lesson": "01-01",
+      "package": "core",
+      "items": [
+        "#eval",
+        "\\and",
+        "\\to",
+        "namespace … end"
+      ],
+      "text": "`#eval`; the input card (`\\and`, `\\to`, …); the file header and `namespace … end` (first meeting; 01-06 explains)"
+    },
+    {
+      "lesson": "01-02",
+      "package": "core",
+      "items": [
+        "Nat",
+        "Int",
+        "Bool",
+        "String",
+        "Nat",
+        "#check",
+        "(e : T)",
+        "/",
+        "-"
+      ],
+      "text": "`Nat`, `Int`, `Bool`, `String` literals; numerals default to `Nat`; `#check`; type ascription `(e : T)`; ℕ `/` floors and `-` truncates"
+    },
+    {
+      "lesson": "01-03",
+      "package": "core",
+      "items": [
+        "def",
+        "fun x => …",
+        "→",
+        "f x y",
+        "f(x, y)",
+        "if … then … else",
+        "(· + 1)"
+      ],
+      "text": "`def`, `fun x => …`, `→` in types, application by juxtaposition (`f x y`, never `f(x, y)`), `if … then … else`, `(· + 1)` sugar"
+    },
+    {
+      "lesson": "01-04",
+      "package": "core",
+      "items": [
+        "{α}",
+        "@f",
+        "(α := Nat)",
+        "set_option",
+        "autoImplicit"
+      ],
+      "text": "implicit binders `{α}`, `@f`, named arguments `(α := Nat)`, `set_option` (the `autoImplicit` demo)"
+    },
+    {
+      "lesson": "01-05",
+      "package": "core",
+      "items": [
+        "#guard",
+        "example",
+        "theorem",
+        "by",
+        ":"
+      ],
+      "text": "`#guard`, `example`, `theorem` and `by` (first meeting: \"read `:` here as *has type*; chapter 03 explains why an equation is a type\")"
+    },
+    {
+      "lesson": "01-06",
+      "package": "core",
+      "items": [
+        "open",
+        "open … in",
+        "protected",
+        "private",
+        "section … end",
+        "variable",
+        "export",
+        ":::deeper"
+      ],
+      "text": "`open` (core paths; Essentials meets it in 02-01), `open … in`, `protected`, `private` (and why graded files never use it, §7.5), `section … end`, `variable`; `export` only in a `:::deeper` fold"
+    },
+    {
+      "lesson": "02-01",
+      "package": "core",
+      "items": [
+        "structure",
+        "{ x := … }",
+        "⟨…⟩",
+        "s.f",
+        ".1",
+        ".2",
+        "open"
+      ],
+      "text": "`structure`, structure instances `{ x := … }`, the anonymous constructor `⟨…⟩` for structures, projections (`s.f`, `.1`, `.2`), generalized field (dot) notation resolved through the namespace of the head type; `open` on the Essentials path (01-06 is not on it)"
+    },
+    {
+      "lesson": "02-02",
+      "package": "core",
+      "items": [
+        "inductive",
+        "Option",
+        "List",
+        "[a, b]",
+        "::",
+        "++",
+        "mutual",
+        ":::deeper"
+      ],
+      "text": "`inductive`, `Option`, `List`, `[a, b]`, `::`, `++`; `mutual` only in a `:::deeper` fold"
+    },
+    {
+      "lesson": "02-03",
+      "package": "core",
+      "items": [
+        "match … with",
+        "|",
+        "_",
+        "∘",
+        "|>"
+      ],
+      "text": "`match … with`, `|` alternatives, the `_` wildcard, `∘`, `|>`"
+    },
+    {
+      "lesson": "02-05",
+      "package": "core",
+      "items": [
+        "class",
+        "instance",
+        "deriving Repr, BEq, DecidableEq, Hashable",
+        "[C α]",
+        "#synth",
+        "OfNat"
+      ],
+      "text": "`class`, `instance`, `deriving Repr, BEq, DecidableEq, Hashable`, instance binders `[C α]`, `#synth`; numerals through `OfNat` explained"
+    },
+    {
+      "lesson": "02-06",
+      "package": "core",
+      "items": [
+        "do",
+        "←",
+        "return",
+        "let",
+        "do",
+        "Id.run",
+        "Option",
+        "Except",
+        "StateM",
+        "StateT σ (Except ε)",
+        ">>="
+      ],
+      "text": "`do`, `←`, `return`, `let` inside `do`, `Id.run`, `Option` and `Except` as monads, `StateM`, `StateT σ (Except ε)`, `>>=`"
+    },
+    {
+      "lesson": "03-01",
+      "package": "core",
+      "items": [
+        "Prop",
+        "=",
+        "==",
+        "decide",
+        "Decidable",
+        "h : P"
+      ],
+      "text": "`Prop`, `=` versus `==`, `decide` as the bridge (needs a `Decidable` instance, a class from 02-05), `h : P` read aloud"
+    },
+    {
+      "lesson": "03-02",
+      "package": "core",
+      "items": [
+        "→",
+        "∧",
+        "⟨hp, hq⟩",
+        "And",
+        "fun h => h"
+      ],
+      "text": "`→` and `∧` (first-meeting definitions), `⟨hp, hq⟩` for `And`, `fun h => h` as a proof"
+    },
+    {
+      "lesson": "03-03",
+      "package": "core",
+      "items": [
+        "sorry",
+        "_",
+        "#print axioms"
+      ],
+      "text": "`sorry`, `_` holes, `#print axioms`"
+    },
+    {
+      "lesson": "03-04",
+      "package": "core",
+      "items": [
+        "∣",
+        "\\mid",
+        "|",
+        "Nat.dvd_refl",
+        "Nat.dvd_trans",
+        "#check"
+      ],
+      "text": "`∣` (`\\mid`, \"divides\") versus ASCII `|`; `Nat.dvd_refl` and `Nat.dvd_trans` with `#check` cards"
+    },
+    {
+      "lesson": "04-05",
+      "package": "core",
+      "items": [
+        "#print",
+        "show … from",
+        "by"
+      ],
+      "text": "`#print` on a proof, `show … from`, `by` nested inside a term"
+    },
+    {
+      "lesson": "05-01",
+      "package": "core",
+      "items": [
+        "h.1",
+        "h.2",
+        "∧",
+        "And.intro"
+      ],
+      "text": "`h.1`/`h.2` on `∧`, `And.intro`"
+    },
+    {
+      "lesson": "05-02",
+      "package": "core",
+      "items": [
+        "∨",
+        "Or.inl",
+        "Or.inr"
+      ],
+      "text": "`∨`, `Or.inl`, `Or.inr`"
+    },
+    {
+      "lesson": "05-03",
+      "package": "core",
+      "items": [
+        "¬",
+        "False",
+        "absurd",
+        "nomatch",
+        "False.elim"
+      ],
+      "text": "`¬`, `False`, `absurd`, `nomatch`, `False.elim`"
+    },
+    {
+      "lesson": "05-04",
+      "package": "core",
+      "items": [
+        "↔",
+        ".mp",
+        ".mpr",
+        "Iff.intro"
+      ],
+      "text": "`↔`, `.mp`/`.mpr`, `Iff.intro`"
+    },
+    {
+      "lesson": "05-06",
+      "package": "core",
+      "items": [
+        "Classical.em",
+        "Classical.byContradiction",
+        "mt"
+      ],
+      "text": "`Classical.em`, `Classical.byContradiction`, `mt` (the contrapositive; core [V])"
+    },
+    {
+      "lesson": "06-01",
+      "package": "core",
+      "items": [
+        "∀",
+        "∀ n ≥ N,",
+        "∀ x ∈ xs,",
+        "intro"
+      ],
+      "text": "`∀`; binder sugar `∀ n ≥ N,` and `∀ x ∈ xs,` (each gives two hypotheses after `intro`, shown in a generated state)"
+    },
+    {
+      "lesson": "06-03",
+      "package": "core",
+      "items": [
+        "∃",
+        "∃ x > 0,"
+      ],
+      "text": "`∃`; binder sugar `∃ x > 0,`"
+    },
+    {
+      "lesson": "06-04",
+      "package": "core",
+      "items": [
+        "⟨w, h⟩",
+        "∃",
+        "?_"
+      ],
+      "text": "`⟨w, h⟩` for `∃`; `?_` holes"
+    },
+    {
+      "lesson": "06-06",
+      "package": "core",
+      "items": [
+        "Classical.not_forall",
+        "not_exists",
+        "#check"
+      ],
+      "text": "`Classical.not_forall`, `not_exists` (core [V]), and the other negation lemmas the lesson uses, each with a `#check` card"
+    },
+    {
+      "lesson": "07-01",
+      "package": "core",
+      "items": [
+        "#reduce",
+        "#print"
+      ],
+      "text": "`#reduce`; `#print` on a definition"
+    },
+    {
+      "lesson": "07-02",
+      "package": "core",
+      "items": [
+        "▸",
+        "congrArg",
+        "Eq.symm",
+        "Eq.trans",
+        "Nat.add_zero",
+        "Nat.zero_add",
+        "Nat.add_comm",
+        "Nat.succ_eq_add_one",
+        "#check",
+        "_comm",
+        "_assoc",
+        "_left",
+        "_right",
+        "succ"
+      ],
+      "text": "`▸`, `congrArg`, `Eq.symm`, `Eq.trans`; the first library lemmas (`Nat.add_zero`, `Nat.zero_add`, `Nat.add_comm`, `Nat.succ_eq_add_one`) with `#check` cards; the core naming convention (`_comm`, `_assoc`, `_left`/`_right`, `succ`)"
+    },
+    {
+      "lesson": "08-06",
+      "package": "core",
+      "items": [
+        "inductive Ev : Nat → Prop"
+      ],
+      "text": "indexed inductive families of propositions (`inductive Ev : Nat → Prop`)"
+    },
+    {
+      "lesson": "09-02",
+      "package": "core",
+      "items": [
+        "List.Perm",
+        "~",
+        "open List"
+      ],
+      "text": "`List.Perm` and its notation `~` (scoped: needs `open List` [V])"
+    },
+    {
+      "lesson": "09-03",
+      "package": "core",
+      "items": [
+        "termination_by",
+        "decreasing_by"
+      ],
+      "text": "`termination_by`, `decreasing_by` (33-02 on math-express)",
+      "also_introduced_in": [
+        {
+          "lesson": "33-02",
+          "paths": [
+            "math-express"
+          ],
+          "items": [
+            "termination_by",
+            "decreasing_by"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "09-04",
+      "package": "core",
+      "items": [
+        "partial",
+        "partial_fixpoint"
+      ],
+      "text": "`partial`, `partial_fixpoint` [V]"
+    },
+    {
+      "lesson": "09-06",
+      "package": "core",
+      "items": [
+        "def main : IO Unit",
+        "IO.println",
+        "Array",
+        "#[…]",
+        "a[i]?",
+        "a[i]!",
+        "lake new",
+        "lake build",
+        "lake exe"
+      ],
+      "text": "`def main : IO Unit`, `IO.println`, standard input, `Array`, `#[…]`, `a[i]?`, `a[i]!`; `lake new`, `lake build`, `lake exe`"
+    },
+    {
+      "lesson": "10-01",
+      "package": "core",
+      "items": [
+        "@[simp]"
+      ],
+      "text": "`@[simp]`"
+    },
+    {
+      "lesson": "10-03",
+      "package": "core",
+      "items": [
+        "@[grind]"
+      ],
+      "text": "`@[grind]`"
+    },
+    {
+      "lesson": "12-01",
+      "package": "core",
+      "items": [
+        "List.Pairwise"
+      ],
+      "text": "`List.Pairwise`"
+    },
+    {
+      "lesson": "20-01",
+      "package": "core",
+      "items": [
+        "let mut",
+        "for … in … do"
+      ],
+      "text": "`let mut`, `for … in … do`"
+    },
+    {
+      "lesson": "21-01",
+      "package": "core",
+      "items": [
+        "xs[i]",
+        "if h : … then … else"
+      ],
+      "text": "`xs[i]` with a bound proof, `if h : … then … else`"
+    },
+    {
+      "lesson": "21-02",
+      "package": "core",
+      "items": [
+        "{x : α // p x}",
+        ".val",
+        ".property"
+      ],
+      "text": "subtypes `{x : α // p x}`, `.val`, `.property`"
+    },
+    {
+      "lesson": "21-03",
+      "package": "core",
+      "items": [
+        "Fin n",
+        "↑",
+        "Coe",
+        "CoeFun",
+        "CoeSort",
+        "Fin.ext",
+        "Fin.val_inj"
+      ],
+      "text": "`Fin n`, the coercion arrow `↑`, a note on `Coe`, `CoeFun`, `CoeSort`; `Fin.ext`, `Fin.val_inj`"
+    },
+    {
+      "lesson": "40-00",
+      "package": "core",
+      "items": [
+        "Fin n"
+      ],
+      "text": "subtypes and `Fin n` (bridge for math paths)"
+    },
+    {
+      "lesson": "41-00",
+      "package": "core",
+      "items": [
+        "Setoid",
+        "Quotient",
+        "Quotient.mk",
+        "Quotient.lift",
+        "Quotient.sound"
+      ],
+      "text": "`Setoid`, `Quotient`, `Quotient.mk`, `Quotient.lift`, `Quotient.sound` (bridge for software paths)"
+    },
+    {
+      "lesson": "30-01",
+      "package": "math",
+      "items": [
+        "ℕ",
+        "ℤ",
+        "ℚ",
+        "ℝ",
+        "ℕ",
+        "Nat",
+        "#check",
+        "Type*",
+        "Sort*",
+        "variable {G : Type*} [Group G]",
+        "import Mathlib.…"
+      ],
+      "text": "`ℕ`, `ℤ`, `ℚ`, `ℝ` as notation (`ℕ` is notation for `Nat`, shown by a generated `#check`); `Type*`, `Sort*`; reading `variable {G : Type*} [Group G]`; `import Mathlib.…`"
+    },
+    {
+      "lesson": "31-01",
+      "package": "math",
+      "items": [
+        "pp.numericTypes",
+        "ℝ",
+        "#eval"
+      ],
+      "text": "`pp.numericTypes` [V]; `ℝ` is not computable (`#eval` on a real fails; generated)"
+    },
+    {
+      "lesson": "32-01",
+      "package": "math",
+      "items": [
+        "Set α",
+        "{x | p x}",
+        "∈",
+        "⊆"
+      ],
+      "text": "`Set α`, `{x | p x}`, `∈`, `⊆`"
+    },
+    {
+      "lesson": "32-04",
+      "package": "math",
+      "items": [
+        "noncomputable",
+        "Classical.choose"
+      ],
+      "text": "`noncomputable`, `Classical.choose`"
+    },
+    {
+      "lesson": "32-05",
+      "package": "math",
+      "items": [
+        "Setoid",
+        "Quotient"
+      ],
+      "text": "`Setoid`, `Quotient`"
+    },
+    {
+      "lesson": "33-04",
+      "package": "math",
+      "items": [
+        "ZMod n"
+      ],
+      "text": "`ZMod n`"
+    },
+    {
+      "lesson": "34-01",
+      "package": "math",
+      "items": [
+        "Finset",
+        "Finset.card"
+      ],
+      "text": "`Finset`, `Finset.card`"
+    },
+    {
+      "lesson": "34-02",
+      "package": "math",
+      "items": [
+        "∑ x ∈ s, f x",
+        "∏ x ∈ s, f x"
+      ],
+      "text": "`∑ x ∈ s, f x`, `∏ x ∈ s, f x`"
+    },
+    {
+      "lesson": "35-04",
+      "package": "math",
+      "items": [
+        "Filter.Tendsto",
+        "Filter.atTop",
+        "nhds",
+        "∀ᶠ"
+      ],
+      "text": "`Filter.Tendsto`, `Filter.atTop`, `nhds`, `∀ᶠ`"
+    }
+  ]
+}

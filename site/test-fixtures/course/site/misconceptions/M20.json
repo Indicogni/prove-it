@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M20",
+  "belief": "Statements with a false hypothesis are edge cases Lean gets wrong.",
+  "truth": "Vacuous truth is correct logic; it is why witnesses matter.",
+  "placements": [
+    {
+      "lesson": "05-05"
+    },
+    {
+      "lesson": "12-02"
+    }
+  ]
+}

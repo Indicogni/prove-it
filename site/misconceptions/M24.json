@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M24",
+  "belief": "`¬P` is primitive, separate from `→`.",
+  "truth": "`¬P` is defined as `P → False`.",
+  "placements": [
+    {
+      "lesson": "05-03"
+    }
+  ]
+}

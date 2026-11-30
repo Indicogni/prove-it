@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = 'gate: `Classical.byContradiction` in a gate with `axioms = "constructive"`'
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+check   = "axioms"
+verdict = "fail"
+exit    = 1
+message = 'Classical.choice.*allowed: propext, Quot.sound'
+owner   = "GRADE"

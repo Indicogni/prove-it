@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "the term `unsafe (…)` in a definition that a `#guard` runs is not run (red team r3)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`unsafe` was not run while your file was checked'
+absent  = 'not elaborated'
+owner   = "WORKER"

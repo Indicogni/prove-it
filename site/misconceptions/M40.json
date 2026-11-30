@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M40",
+  "belief": "If the induction step is stuck, the theorem is false.",
+  "truth": "Often the hypothesis is too weak; generalize.",
+  "placements": [
+    {
+      "lesson": "08-04"
+    },
+    {
+      "lesson": "11-05"
+    }
+  ]
+}

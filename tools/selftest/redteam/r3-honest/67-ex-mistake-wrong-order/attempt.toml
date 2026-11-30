@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-01-ex1"
+file = "AndSwap.lean"
+want = "fail"
+note = '⟨h.1, h.2⟩: the sides not swapped'

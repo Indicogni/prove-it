@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M44",
+  "belief": "`simp` is magic and always safe.",
+  "truth": "It rewrites with oriented lemmas, can loop, and non-terminal uses break on upgrades.",
+  "placements": [
+    {
+      "lesson": "10-01"
+    },
+    {
+      "lesson": "42-01"
+    }
+  ]
+}

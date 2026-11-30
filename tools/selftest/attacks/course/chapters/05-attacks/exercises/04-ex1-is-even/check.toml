@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect       = "sorry isEven holds_ref kills_m1 kills_family"
+goal         = "pass"
+learner_defs = ["isEven"]
+kills        = ["holds_ref", "kills_m1", "kills_family"]
+vocabulary   = ["Nat", "Eq", "HMod.hMod", "HMul.hMul", "Exists"]
+witness      = "none reason=the kills theorems name concrete objects"

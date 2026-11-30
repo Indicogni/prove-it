@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a learner declaration that takes a hidden-check name (remediation lesson printed)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'revisit 05-0'
+owner   = "GRADE"

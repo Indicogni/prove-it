@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a scratch `.lean` file next to a correct solution (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'Scratch.lean is not part of 05-gate'
+owner   = "CLI"

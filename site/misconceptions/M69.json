@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M69",
+  "belief": "A proof that passes today is finished.",
+  "truth": "Non-terminal automation and names break on upgrade.",
+  "placements": [
+    {
+      "lesson": "42-01"
+    },
+    {
+      "lesson": "42-04"
+    }
+  ]
+}

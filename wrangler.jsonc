@@ -1,8 +1,11 @@
-// Cloudflare Worker for https://indicogni.com/learn/prove-it/
-// Static assets only: no Worker script, no bindings. `python3 scripts/build_site.py` writes
-// `dist/learn/prove-it/**` (matching the full request path), `dist/404.html`, and `dist/_headers`.
+// SPDX-License-Identifier: MIT
+// Cloudflare Worker for https://indicogni.com/learn/prove-it/ (AUTHORING §1, §10.1).
+// Static assets only: no Worker script, no bindings, no secrets. `node site/build.mjs` writes
+// `dist/learn/prove-it/**` (matching the full request path), `dist/_headers` and `dist/_redirects`.
+// The root site's catch-all route never sees this traffic: this more specific route wins.
 //
-// Build first: `npm run build`. Preview locally: `npm run dev`. Deploy: `npm run deploy`.
+// Build: `node site/build.mjs`. Preview: `npx wrangler dev --local --port 8790`.
+// Deploy (owner only, not part of the build): `node site/build.mjs && npx wrangler deploy`.
 {
   "name": "indicogni-prove-it",
   "compatibility_date": "2026-10-01",

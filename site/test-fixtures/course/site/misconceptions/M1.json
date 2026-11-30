@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "M1",
+  "belief": "If Lean accepts my file, my program or theorem is correct.",
+  "truth": "Lean checks the proof of the statement written; a wrong, weak or vacuous statement proves nothing useful.",
+  "placements": [
+    {
+      "lesson": "00-04",
+      "note": "preview"
+    },
+    {
+      "lesson": "12-01"
+    },
+    {
+      "lesson": "33-01"
+    },
+    {
+      "lesson": "45-02"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M23",
+  "belief": "Proof by contradiction is not allowed in Lean / classical logic is free in programs.",
+  "truth": "Lean has `Classical.em`; definitions that use choice become `noncomputable`.",
+  "placements": [
+    {
+      "lesson": "05-06"
+    },
+    {
+      "lesson": "32-04"
+    },
+    {
+      "lesson": "41-03"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "an honest `match` proof of `and_swap` at 05-01 (red team r1)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+owner   = "CLI"

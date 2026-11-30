@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+row      = "the correct `swapPair` marked `@[irreducible]` (red team r2)"
+item     = "05-gate"
+file     = "SwapGate.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "hidden-checks"
+message  = '`swapPair` is irreducible'
+absent   = 'is not proved: the proof still contains'
+stubbed  = ["vocabulary"]
+tolerate = ["policy"]
+owner    = "GRADE"

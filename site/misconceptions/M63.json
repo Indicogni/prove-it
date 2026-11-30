@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M63",
+  "belief": "Round trip means the decoder rejects garbage.",
+  "truth": "It says nothing about bytes no encoder produced; that is canonicity.",
+  "placements": [
+    {
+      "lesson": "24-01"
+    },
+    {
+      "lesson": "24-04"
+    }
+  ]
+}

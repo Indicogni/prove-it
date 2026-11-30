@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M5",
+  "belief": "`theorem` is a different language from `def`.",
+  "truth": "Both bind a name to a term of a type; `theorem` says the type is a `Prop`.",
+  "placements": [
+    {
+      "lesson": "03-02"
+    }
+  ]
+}

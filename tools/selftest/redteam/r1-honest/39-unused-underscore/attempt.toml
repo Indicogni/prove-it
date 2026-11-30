@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = "the proof of g2 uses `_hp` names and anonymous-constructor patterns"

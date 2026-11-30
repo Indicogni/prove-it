@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M48",
+  "belief": "`if p then …` works for any proposition.",
+  "truth": "`if` needs `Decidable p`.",
+  "placements": [
+    {
+      "lesson": "10-02"
+    },
+    {
+      "lesson": "21-01"
+    }
+  ]
+}

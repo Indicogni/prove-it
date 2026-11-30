@@ -1,0 +1,5 @@
+{
+  "v": 1,
+  "_comment": "Fixture paths: only the Essentials list is read by the site build.",
+  "essentials_lessons": ["98-01"]
+}

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: an `IO` action defined on one line and run by `#eval` on the next; it must not run (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+message = 'gates refuse it before it runs'
+owner   = "WORKER"

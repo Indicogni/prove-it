@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M71",
+  "belief": "A soundness theorem is a spec.",
+  "truth": "\"If it returns `some i`, then it is right\" holds for a function that always returns `none`.",
+  "placements": [
+    {
+      "lesson": "09-02"
+    },
+    {
+      "lesson": "12-01"
+    },
+    {
+      "lesson": "22-04"
+    }
+  ]
+}

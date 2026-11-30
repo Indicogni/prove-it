@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Indicogni LLC
+//
+// The math dev container (AUTHORING §13.10): the core container plus the Mathlib build cache for
+// math/ (scripts/get-tools.sh --math runs `lake exe cache get` there). Use it for chapters 30-36 and 46.
+// Machine size: the design-time measurements are about 7.3 GB for math/.lake after the cache download
+// and up to about 6.9 GB peak memory for one `import Mathlib` file (AUTHORING §2.5). These
+// hostRequirements are set from those figures and must be re-set from generated/env.json once
+// `./prove dev facts --env` has measured them on a clean runner (AUTHORING §9.6).
+// No added capabilities, no seccomp changes, no forwarded ports, no `curl | bash`.
+{
+  "name": "Prove It (Lean 4 + Mathlib)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-22-bookworm@sha256:48796309693b0f696394668b323afb5fb0b6907d31e20e1f8db19488659d4f65",
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:HOME}/.elan/bin:${containerEnv:PATH}"
+  },
+  "forwardPorts": [],
+  "postCreateCommand": "scripts/get-tools.sh --math && PATH=\"$HOME/.elan/bin:$PATH\" lake build && PATH=\"$HOME/.elan/bin:$PATH\" ./prove doctor",
+  "customizations": {
+    "vscode": {
+      "extensions": ["leanprover.lean4@0.0.242"]
+    },
+    "codespaces": {
+      "openFiles": ["START.md"]
+    }
+  }
+}

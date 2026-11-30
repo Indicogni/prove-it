@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M42",
+  "belief": "`partial def` is fine; I can still prove things about it.",
+  "truth": "`partial` functions are opaque to proofs; for `Option`-valued or monadic definitions, `partial_fixpoint` gives equations you can use [V].",
+  "placements": [
+    {
+      "lesson": "09-04"
+    }
+  ]
+}

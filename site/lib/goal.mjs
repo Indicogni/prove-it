@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Indicogni LLC
+//
+// Server-side rendering of generated proof states (AUTHORING §3.5, §9.2, §10.4) in the Infoview
+// look: `:::state`, `:::steps`, `{{goals}}`, `{{steps}}` and the Proof Theater's static fallback.
+// The goal text is exactly the `text` field Lean printed; this file only adds markup around it
+// (case tags, hypothesis names, ✝ names, ?_ holes) and the spoken readings of glyphs.
+
+import { glyphs, escapeHtml, highlightLean } from './lean-highlight.mjs';
+import { stepDelta } from './state-parse.mjs';
+
+export const EXPLAIN = {
+  dagger: 'A name with ✝ was made up by Lean (for example by intro without a name). You cannot type it; name it yourself with intro, rename_i or next.',
+  case: 'The case tag says which branch this goal came from. Use case or next to work on it by name.',
+  hole: '?_ is a hole: a part of the term still to be filled, shown as a new goal.',
+  inst: 'An instance-implicit hypothesis: Lean found it by type class search.',
+};
+
+function markLine(line) {
+  let html = glyphs(line);
+  html = html.replace(/\?_/g, `<span class="iv-hole" title="${escapeHtml(EXPLAIN.hole)}">?_</span>`);
+  // Names ending in ✝ (the glyph is already wrapped; match the wrapped form).
+  html = html.replace(/([\p{L}\p{N}_']+)(<span class="u"><span aria-hidden="true">✝<\/span>.*?<\/span><\/span>)/gu,
+    (all, name, dag) => `<span class="iv-dag" title="${escapeHtml(EXPLAIN.dagger)}">${name}${dag}</span>`);
+  return html;
+}
+
+/** One goal as the Infoview shows it, from its exact `text`. */
+export function goalHtml(g) {
+  const lines = String(g.text).split('\n');
+  const out = [];
+  let inTarget = false;
+  for (const line of lines) {
+    let cls = 'iv-l';
+    let html;
+    if (/^case\s/.test(line) && !inTarget) {
+      cls += ' iv-case';
+      html = `<span title="${escapeHtml(EXPLAIN.case)}">${markLine(line)}</span>`;
+    } else if (/^⊢/.test(line) || inTarget) {
+      if (/^⊢/.test(line)) inTarget = true;
+      cls += ' iv-tgt';
+      html = markLine(line);
+    } else if (/^\s/.test(line) && out.length) {
+      cls = out[out.length - 1].cls;
+      html = markLine(line);
+    } else {
+      const m = /^(.*?)( : )([\s\S]*)$/.exec(line);
+      if (m) {
+        if (/^inst/.test(m[1])) cls += ' iv-inst';
+        html = `<span class="iv-hn">${markLine(m[1])}</span>${m[2]}${markLine(m[3])}`;
+      } else html = markLine(line);
+    }
+    out.push({ cls, html });
+  }
+  return `<pre class="iv-text" tabindex="0">${out.map((l) => `<span class="${l.cls}">${l.html}</span>`).join('\n')}</pre>`;
+}
+
+const countWord = (n) => (n === 1 ? '1 goal' : `${n} goals`);
+
+/** A goal list: a count badge, then one card per goal; the first card is the one tactics act on. */
+export function goalsHtml(goals, opts = {}) {
+  if (!goals.length) {
+    return `<div class="iv iv-empty"><p class="iv-none"><span class="g" aria-hidden="true">✓</span> No goals <span class="muted">· closed</span></p></div>`;
+  }
+  return `<div class="iv"><p class="iv-count"><span class="lbl">${escapeHtml(opts.label || 'Goals')}</span> <span class="badge count">${countWord(goals.length)}</span></p>` +
+    `<ol class="iv-goals">${goals.map((g, k) => `<li class="iv-goal${k === 0 ? ' main' : ''}">${goalHtml(g)}</li>`).join('')}</ol></div>`;
+}
+
+export function badgeHtml(label) {
+  if (label === 'safe') return '<span class="badge safe" title="A reversible step: it cannot make the goal unprovable."><span class="shape" aria-hidden="true"></span>SAFE</span>';
+  if (label === 'choice') return '<span class="badge choice" title="A creative step: a choice that can lead to a dead end."><span class="shape" aria-hidden="true"></span>CHOICE</span>';
+  return '';
+}
+
+export function messagesHtml(msgs) {
+  if (!msgs.length) return '';
+  return `<div class="msgs">${msgs.map((m) => `<div class="msg sev-${escapeHtml(m.severity)}"><p class="lbl"><span class="g" aria-hidden="true">${m.severity === 'error' ? '✗' : m.severity === 'warning' ? '!' : 'i'}</span> ${escapeHtml(m.severity)}</p><pre tabindex="0">${glyphs(m.text)}</pre></div>`).join('')}</div>`;
+}
+
+function deltaHtml(step) {
+  const d = stepDelta(step);
+  if (!d.words.length) return '';
+  return `<span class="delta">${d.words.map((w) => `<span>${glyphs(w)}</span>`).join('')}</span>`;
+}
+
+/** Render a :::state panel. which: before | after | both. */
+export function stateHtml(step, { key, which = 'after', anchor }) {
+  const parts = [];
+  if (which === 'before' || which === 'both') parts.push(goalsHtml(step.before, { label: which === 'both' ? 'Before' : 'Goals' }));
+  if (which === 'after' || which === 'both') parts.push(goalsHtml(step.after, { label: which === 'both' ? 'After' : 'Goals' }));
+  const where = step.range ? ` · line ${step.range[0]}` : '';
+  return `<figure class="state" data-key="${escapeHtml(key)}" data-anchor="${escapeHtml(anchor)}">` +
+    `<figcaption><span class="lbl">Infoview</span> <span class="state-at">${which === 'before' ? 'before' : which === 'after' ? 'after' : 'around'} <code>${glyphs(step.tactic.split('\n')[0])}</code></span> ${badgeHtml(step.label)}` +
+    `<code class="path">${escapeHtml(key)}@${escapeHtml(anchor)}${where}</code></figcaption>` +
+    `<div class="state-body${which === 'both' ? ' two' : ''}">${parts.join('')}</div>${messagesHtml(step.messages)}</figure>`;
+}
+
+/** An ordered list of every step, before and after (static Proof Theater, :::steps, {{steps}}). */
+export function stepsHtml(decl, opts = {}) {
+  const items = decl.steps.map((s, k) => `<li class="step${s.failed ? ' failed' : ''}" data-k="${k}"${s.anchor ? ` data-anchor="${escapeHtml(s.anchor)}"` : ''}>` +
+    `<p class="step-h"><span class="lbl">Step ${k + 1}${s.range ? ` · line ${s.range[0]}` : ''}</span> <code class="step-t">${highlightLean(s.tactic)}</code> ${badgeHtml(s.label)} ${deltaHtml(s)}</p>` +
+    `<div class="step-ba"><div class="step-b">${goalsHtml(s.before, { label: 'Before' })}</div>` +
+    `<div class="step-a">${s.failed ? '<p class="iv-fail"><span class="g" aria-hidden="true">✗</span> This step failed; the goals stay as they were.</p>' : goalsHtml(s.after, { label: 'After' })}</div></div>` +
+    `${messagesHtml(s.messages)}</li>`).join('');
+  const link = opts.theaterHref ? `<p class="steps-link"><a href="${escapeHtml(opts.theaterHref)}">Open this proof in Proof Theater</a></p>` : '';
+  return `<div class="steps-wrap"><p class="steps-h"><span class="lbl">Steps</span> <code>${escapeHtml(decl.decl)}</code></p><ol class="steps">${items}</ol>${link}</div>`;
+}
+
+/** {{goals key@anchor}}: the goals after the anchored step, inline. */
+export function inlineGoalsHtml(step) {
+  if (!step.after.length) return '<span class="goal-inline none">no goals</span>';
+  return step.after.map((g) => `<code class="goal-inline">${glyphs(`⊢ ${g.target}`)}</code>`).join(' and ');
+}
+
+/** The source panel of Proof Theater: highlighted, one span per line, so the lab can mark a step's lines. */
+export function sourceHtml(src, firstLine = 1) {
+  const lines = splitLines(highlightLean(String(src).replace(/\s+$/, '')));
+  return `<pre class="pt-src" tabindex="0"><code>${lines.map((l, k) => `<span class="ln" data-line="${k + firstLine}">${l || ' '}</span>`).join('\n')}</code></pre>`;
+}
+
+/** Split highlighted HTML into lines, closing and reopening spans that cross a line break. */
+export function splitLines(html) {
+  const lines = [];
+  const stack = [];
+  let cur = '';
+  for (const tok of html.split(/(<[^>]+>|\n)/)) {
+    if (!tok) continue;
+    if (tok === '\n') { lines.push(cur + '</span>'.repeat(stack.length)); cur = stack.join(''); continue; }
+    if (tok.startsWith('</')) stack.pop(); else if (tok.startsWith('<')) stack.push(tok);
+    cur += tok;
+  }
+  lines.push(cur);
+  return lines;
+}

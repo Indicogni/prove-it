@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: term-mode `let` (02-06, which the Essentials path skips) (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'is introduced in 02-06, which the essentials, mastery-math and math-express paths through lesson 05-06 do not include, so it cannot be used here; a term `have
+owner   = "GRADE"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `#eval unsafeBaseIO act.toBaseIO` (a pure type) is refused before it runs (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+message = 'gates refuse it before it runs \(it runs `'
+absent  = 'not elaborated|goal met'
+owner   = "WORKER"

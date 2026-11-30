@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "an `#eval` loop past a `timeout = 3` header names the limit (red team r1; ships its own check.toml)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "builds"
+message = 'checking stopped after 3 s, the item.s time limit'
+owner   = "CLI"

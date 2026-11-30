@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M16",
+  "belief": "Having `h : ∃ x, P x`, I can use `x`.",
+  "truth": "You must open the box first (`obtain ⟨x, hx⟩ := h`).",
+  "placements": [
+    {
+      "lesson": "06-03"
+    },
+    {
+      "lesson": "35-01"
+    }
+  ]
+}

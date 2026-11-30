@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = 'an intermediate def in the g1 region, used through definitional unfolding'

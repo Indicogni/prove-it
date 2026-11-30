@@ -1,0 +1,102 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Lean
+import Common
+import Grade.Ctx
+/-!
+# Grade.Axioms
+Check 9 (AUTHORING §8.5): each graded theorem's axiom closure, computed by walking terms in the
+clean environment (`Common.axiomsOf`, never the olean's table), stays within the allow-list.
+`sorryAx` reads "the proof still contains `sorry`"; native axioms are never allowed and are
+named as such; any other axiom fails by exact name, so a forged name gains nothing.
+`axiomFindings` is the same rule for witnesses (14), kills (15) and hidden theorems (16), each
+reported under its own check. Owner: GRADE builder.
+-/
+
+namespace Grade
+open Lean Common
+
+/-- Theorems the appended part declares (hidden checks and appended witnesses). -/
+def hiddenTheorems (c : GradeCtx) : Array Name :=
+  (c.gradedOut.appendedDecls.filter (·.kind == "theorem")).filterMap fun d =>
+    let n := d.name.toName
+    if c.graded.contains n then some n else none
+
+/-- Every theorem whose axioms are graded: locked, kills, witnesses and hidden theorems. -/
+def gradedTheorems (c : GradeCtx) : Array Name :=
+  (c.req.locked ++ c.req.kills).filterMap c.resolveInChallenge ++
+    c.req.witness.filterMap c.resolveWitness ++ hiddenTheorems c
+
+def axiomMessage (a : Name) (allowed : Array String) : String :=
+  if a == ``sorryAx then "the proof still contains `sorry`"
+  else if isNativeAxiom a then
+    s!"the proof uses native code evaluation (`native_decide` or `decide +native`, axiom `{a}`), which trusts the compiler instead of the kernel; it is never allowed in graded work"
+  else if a matches .str _ "<missing>" then
+    -- `Common.missingConstName`; `Name.toString` writes it as `A.b.«<missing>»` (red-team round 2)
+    s!"the proof depends on `{a.getPrefix}`, which cannot be found, so its axioms cannot be checked"
+  else
+    let list := if allowed.isEmpty then "none" else ", ".intercalate allowed.toList
+    if a == ``Classical.choice then
+      s!"the proof uses classical reasoning (axiom `Classical.choice`), which this exercise does not allow (allowed: {list}): `by_cases`, `Classical.em`, `Classical.byContradiction` and `by_contra` bring it in. Prove it constructively, by cases on the hypotheses you have"
+    else
+      s!"the proof depends on axiom `{a}`, which is not allowed here (allowed: {list}); prove the fact instead of assuming it"
+
+/-- The last component of a name (`DeMorgan.not_or_join` gives `not_or_join`). -/
+def shortName (n : Name) : String := match n with
+  | .str _ s => s
+  | _ => n.toString
+
+/-- The declarations of `Graded.lean` whose own body holds `sorry`, among those `n` reaches
+(proofs included), by user-facing name. -/
+def sorrySources (c : GradeCtx) (n : Name) : Array Name := Id.run do
+  let mut out := #[]
+  for m in reach c.graded c.gradedIdx #[n] (proofs := true) do
+    let body := match c.graded.find? m with
+      | some (.defnInfo d) => some d.value
+      | some (.thmInfo t) => some t.value
+      | some (.opaqueInfo o) => some o.value
+      | _ => none
+    if (body.map (·.getUsedConstants.contains ``sorryAx)).getD false then
+      let u := userDecl m
+      unless out.contains u do out := out.push u
+  return out
+
+/-- Check 9's rule for one theorem, reported under `check`. `what` names the theorem's role in a
+failure (`""` for a locked theorem); `passWhat` in a pass. A theorem that does not exist is left to
+the check that looks it up (statement lock, witnesses, kills). A `sorry` that sits in another
+declaration (a helper) is reported there, with its line (red-team round 2). -/
+def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := "")
+    (passWhat : String := "") : Array Finding :=
+  if !c.graded.contains n then #[] else
+  let line := lineOf c.gradedOut n
+  let bad := (axiomsOf c.graded n).filter (!c.req.allowedAxioms.contains ·.toString)
+  if bad.isEmpty then
+    #[Finding.mk' check .pass s!"{passWhat}axioms within the allow-list" (decl := n.toString) (line := line)]
+  else bad.map fun a =>
+    let srcs := if a == ``sorryAx then sorrySources c n else #[]
+    let other := srcs.filter (· != userDecl n)
+    match other[0]? with
+    | some h =>
+      if srcs.contains (userDecl n) then
+        Finding.mk' check .fail (what ++ axiomMessage a c.req.allowedAxioms) (decl := n.toString)
+          (line := line) (lesson := c.lessonOf? n)
+      else
+        let hl := lineOf c.gradedOut h
+        let at_ := (hl.map (s!" (line {·})")).getD ""
+        Finding.mk' check .fail
+          s!"{what}`{shortName h}`{at_} still contains `sorry`, and `{shortName n}` uses it"
+          (decl := h.toString) (line := hl.orElse fun _ => line) (lesson := c.lessonOf? n)
+    | none => Finding.mk' check .fail (what ++ axiomMessage a c.req.allowedAxioms) (decl := n.toString)
+        (line := line) (lesson := c.lessonOf? n)
+
+/-- The axiom rows of the report: every graded theorem that `Graded.lean` declares (a locked
+theorem the learner renamed has no row: the statement lock names it, red-team round 2). -/
+def axiomRows (c : GradeCtx) : Array AxiomRow :=
+  ((gradedTheorems c).filter c.graded.contains).map fun n =>
+    { decl := n.toString, axioms := (axiomsOf c.graded n).map toString }
+
+/-- Check 9 on the locked theorems (kills, witnesses and hidden theorems: checks 15, 14, 16). -/
+def checkAxioms : Check := fun c =>
+  return (c.req.locked.filterMap c.resolveInChallenge).flatMap (axiomFindings c .axioms)
+
+end Grade

@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "_comment": "Fixture copy of the construct schedule seed shape.",
+  "rows": [
+    { "lesson": "98-01", "package": "core", "items": ["∨", "Or.inl", "Or.inr"], "text": "`∨`, `Or.inl`, `Or.inr`" }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "05",
+  "figures": [
+    {
+      "id": "I10",
+      "title": "State / prove / use grid",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-01",
+          "note": "reference card"
+        }
+      ],
+      "misread": "the \"use\" tactic is the same as the \"prove\" tactic"
+    },
+    {
+      "id": "I12",
+      "title": "SAFE steps and CHOICE steps, with a greyed dead end",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "05-02"
+        }
+      ],
+      "misread": "every step can go wrong"
+    },
+    {
+      "id": "I48",
+      "title": "Truth table beside a proof of the same formula",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-05"
+        }
+      ],
+      "misread": "a truth table is a Lean proof"
+    },
+    {
+      "id": "I49",
+      "title": "`¬P` as an arrow into the empty box",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-03"
+        }
+      ],
+      "misread": "negation is a separate primitive"
+    },
+    {
+      "id": "I50",
+      "title": "`↔` as two arrows",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-04"
+        }
+      ],
+      "misread": "`↔` is `=` on propositions"
+    },
+    {
+      "id": "I51",
+      "title": "The de Morgan square: which corner needs excluded middle",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-06"
+        }
+      ],
+      "misread": "all four laws need classical logic"
+    }
+  ]
+}

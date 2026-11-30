@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M7",
+  "belief": "`sorry` is a harmless placeholder.",
+  "truth": "It is an axiom that proves anything; `#print axioms` shows `sorryAx` [V].",
+  "placements": [
+    {
+      "lesson": "03-03"
+    },
+    {
+      "lesson": "12-05"
+    },
+    {
+      "lesson": "41-03"
+    }
+  ]
+}

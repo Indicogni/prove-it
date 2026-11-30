@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `have h : ¬p = fun …` (the parse error, not its follow-on, is shown) (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'line 12, column 42: unexpected identifier'
+absent  = 'Missing cases'
+owner   = "CLI"

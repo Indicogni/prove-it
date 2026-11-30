@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "exercise declared as an `axiom`"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = 'is an `axiom`'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

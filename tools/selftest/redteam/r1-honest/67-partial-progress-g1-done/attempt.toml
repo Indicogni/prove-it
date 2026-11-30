@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "fail"
+note = "g1 finished correctly (marker deleted), g2 and g3 still as shipped: the learner checks progress after one gap"

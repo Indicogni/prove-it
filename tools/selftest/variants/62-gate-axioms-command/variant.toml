@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`./prove axioms` on a constructive gate uses the item's allow-list (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "axioms"
+cwd     = "chapters/05-selftest/gate"
+target  = "DeMorgan.lean"
+verdict = "fail"
+exit    = 1
+message = 'outside this item.s allow-list \(propext, Quot.sound\): Classical.choice'
+owner   = "CLI"

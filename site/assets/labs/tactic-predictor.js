@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Indicogni LLC
+//
+// Tactic Predictor (AUTHORING §10.5): the learner picks a tactic and predicts what Lean will do;
+// the lab then shows the outcome Lean recorded for that tactic at build time. Nothing here
+// simulates a tactic: every outcome comes from generated/labs/tactic-predictor/<key>.json.
+
+const RESULT = {
+  progress: ['→', 'makes progress', 'Lean accepted it and left goals to prove.', 'made progress'],
+  closed: ['✓', 'closes the goal', 'Lean accepted it and no goal is left at this point.', 'closed the goal'],
+  error: ['✗', 'an error', 'Lean rejected it.', 'an error'],
+  'no-change': ['=', 'no change', 'Lean accepted it, but the goals did not change.', 'accepted with no change'],
+};
+const ORDER = ['closed', 'progress', 'error', 'no-change'];
+
+export function mount(fig, data, api) {
+  const { h, glyphs, goalList, messages, announce } = api;
+  const stat = fig.querySelector('.lab-static');
+  const allTables = [...stat.querySelectorAll('.lab-text')];
+  const live = h('div', { class: 'lab-live tp-live' });
+  data.anchors.forEach((a, ai) => {
+    const name = `tp-${fig.id}-${ai}`;
+    const box = h('div', { class: 'tp-anchor' });
+    const goal = goalList(a.before, 'The goal');
+    const pick = h('fieldset', { class: 'tp-pick' }, h('legend', { text: 'Pick a tactic' }),
+      a.candidates.map((c, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: `${name}-t`, value: String(k) }), h('code', {}, glyphs(c.tactic)))));
+    const guess = h('fieldset', { class: 'tp-pick conf' }, h('legend', { text: 'What will Lean do?' }),
+      ORDER.map((r) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: `${name}-r`, value: r }), h('span', { 'aria-hidden': 'true', class: 'g', text: RESULT[r][0] }), RESULT[r][1])));
+    const msg = h('p', { class: 'form-msg', role: 'status', 'aria-live': 'polite' });
+    const run = h('button', { type: 'submit', class: 'btn primary', text: 'Show what Lean did' });
+    const form = h('form', { class: 'commit-form tp-form', novalidate: true }, pick, guess, run, msg);
+    const out = h('div', { class: 'tp-out', hidden: true });
+    const again = h('button', { type: 'button', class: 'again', text: 'Try another tactic', hidden: true });
+    const tried = new Set();
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = form.querySelector(`input[name="${name}-t"]:checked`);
+      const r = form.querySelector(`input[name="${name}-r"]:checked`);
+      if (!t || !r) { msg.textContent = 'Pick a tactic and what you expect, then look.'; return; }
+      msg.textContent = '';
+      const c = a.candidates[Number(t.value)];
+      const right = c.result === r.value;
+      tried.add(Number(t.value));
+      const [g, , say, word] = RESULT[c.result];
+      out.replaceChildren(...[
+        h('p', { class: `result ${right ? 'right' : 'wrong'}` }, h('span', { class: 'g', 'aria-hidden': 'true', text: right ? '✓' : '✗' }),
+          h('span', {}, `You expected: ${RESULT[r.value][1]}. Lean's result for `, h('code', {}, glyphs(c.tactic)), `: ${word}.`)),
+        h('p', { class: `tp-res r-${c.result}` }, h('span', { class: 'g', 'aria-hidden': 'true', text: g }), ` ${say}`),
+        c.result === 'error' ? null : goalList(c.after, 'Goals after'),
+        messages(c.messages),
+        c.note ? h('p', { class: 'muted small', text: c.note }) : null,
+        h('p', { class: 'muted small', text: `${tried.size} of ${a.candidates.length} tactics tried.` })].filter(Boolean));
+      out.hidden = false;
+      form.hidden = true;
+      again.hidden = false;
+      announce(fig, `${right ? 'Right' : 'Not this time'}: ${c.tactic} was ${word}. ${say}`);
+      out.querySelector('.result').setAttribute('tabindex', '-1');
+      out.querySelector('.result').focus();
+    });
+    again.addEventListener('click', () => {
+      out.hidden = true;
+      again.hidden = true;
+      form.hidden = false;
+      form.reset();
+      form.querySelector('input').focus();
+    });
+    box.append(h('p', { class: 'tp-at' }, h('span', { class: 'lbl', text: `At ${a.anchor}` }), a.prompt ? ' ' : '', a.prompt ? glyphs(a.prompt) : ''), goal, form, out, again);
+    if (allTables[ai]) box.append(allTables[ai]);
+    live.append(box);
+  });
+  stat.replaceWith(live);
+  announce(fig, `Tactic Predictor loaded: ${data.anchors.reduce((n, a) => n + a.candidates.length, 0)} recorded outcomes.`);
+}

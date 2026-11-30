@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "an open comment at the end of the last gap that hides the hidden fragment"
+item    = "05-gate"
+file    = "SwapGate.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'did not run'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

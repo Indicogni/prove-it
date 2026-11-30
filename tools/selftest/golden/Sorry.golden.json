@@ -1,0 +1,272 @@
+{
+  "constants": [{"decl":"with_sorry","name":"Nat","part":"learner","range":[3,24,3,27]}],
+  "decls": [
+    {
+      "axioms": ["sorryAx"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "term_sorry",
+      "part": "learner",
+      "range": [8,0,8,42],
+      "type": "∀ (p : Prop), p",
+      "typeHash": "3821017511",
+      "usesSorry": true
+    },
+    {
+      "axioms": ["sorryAx"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "with_sorry",
+      "part": "learner",
+      "range": [3,0,6,9],
+      "type": "∀ (n : Nat), n * 0 = 0",
+      "typeHash": "4075012932",
+      "usesSorry": true
+    }
+  ],
+  "evals": [],
+  "headerOk": true,
+  "imports": ["Init"],
+  "incomplete": [],
+  "messages": [
+    {
+      "part": "learner",
+      "range": [3,8,3,18],
+      "severity": "warning",
+      "tag": "hasSorry",
+      "text": "declaration uses `sorry`"
+    },
+    {
+      "part": "learner",
+      "range": [8,8,8,18],
+      "severity": "warning",
+      "tag": "hasSorry",
+      "text": "declaration uses `sorry`"
+    }
+  ],
+  "steps": [
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g1","target":"n * 0 = 0","text":"n : Nat\n⊢ n * 0 = 0"}],
+      "closed": ["g1"],
+      "decl": "with_sorry",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [3,44,6,9],
+      "tactic": "by"
+    },
+    {
+      "after": [{"case":"zero","hyps":[],"mvar":"g2","target":"0 * 0 = 0","text":"case zero\n⊢ 0 * 0 = 0"},{"case":"succ","hyps":[{"names":["n✝"],"type":"Nat","value":null}],"mvar":"g3","target":"(n✝ + 1) * 0 = 0","text":"case succ\nn✝ : Nat\n⊢ (n✝ + 1) * 0 = 0"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g1","target":"n * 0 = 0","text":"n : Nat\n⊢ n * 0 = 0"}],
+      "closed": ["g1"],
+      "decl": "with_sorry",
+      "failed": false,
+      "kind": "cases",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": ["g2","g3"],
+      "part": "learner",
+      "range": [4,2,4,9],
+      "tactic": "cases n"
+    },
+    {
+      "after": [{"case":"succ","hyps":[{"names":["n✝"],"type":"Nat","value":null}],"mvar":"g3","target":"(n✝ + 1) * 0 = 0","text":"case succ\nn✝ : Nat\n⊢ (n✝ + 1) * 0 = 0"}],
+      "anchor": null,
+      "before": [{"case":"zero","hyps":[],"mvar":"g2","target":"0 * 0 = 0","text":"case zero\n⊢ 0 * 0 = 0"},{"case":"succ","hyps":[{"names":["n✝"],"type":"Nat","value":null}],"mvar":"g3","target":"(n✝ + 1) * 0 = 0","text":"case succ\nn✝ : Nat\n⊢ (n✝ + 1) * 0 = 0"}],
+      "closed": ["g2"],
+      "decl": "with_sorry",
+      "failed": false,
+      "kind": "cdot",
+      "label": null,
+      "messages": [],
+      "n": 3,
+      "new": [],
+      "part": "learner",
+      "range": [5,2,5,7],
+      "tactic": "·"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":"zero","hyps":[],"mvar":"g2","target":"0 * 0 = 0","text":"case zero\n⊢ 0 * 0 = 0"}],
+      "closed": ["g2"],
+      "decl": "with_sorry",
+      "failed": false,
+      "kind": "tacticRfl",
+      "label": null,
+      "messages": [],
+      "n": 4,
+      "new": [],
+      "part": "learner",
+      "range": [5,4,5,7],
+      "tactic": "rfl"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":"succ","hyps":[{"names":["n✝"],"type":"Nat","value":null}],"mvar":"g3","target":"(n✝ + 1) * 0 = 0","text":"case succ\nn✝ : Nat\n⊢ (n✝ + 1) * 0 = 0"}],
+      "closed": ["g3"],
+      "decl": "with_sorry",
+      "failed": false,
+      "kind": "tacticSorry",
+      "label": null,
+      "messages": [],
+      "n": 5,
+      "new": [],
+      "part": "learner",
+      "range": [6,4,6,9],
+      "tactic": "sorry"
+    }
+  ],
+  "syntaxNodes": [
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [3,0,6,9]
+    },
+    {"decl":"with_sorry","kind":"Lean.Parser.Command.theorem","part":"learner","range":[3,0,6,9]},
+    {"decl":"with_sorry","kind":"Lean.Parser.Command.declId","part":"learner","range":[3,8,3,18]},
+    {"decl":"with_sorry","kind":"Lean.Parser.Command.declSig","part":"learner","range":[3,19,3,40]},
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,19,3,28]
+    },
+    {"decl":"with_sorry","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[3,29,3,40]},
+    {"decl":"with_sorry","kind":"«term_=_»","part":"learner","range":[3,31,3,40]},
+    {"decl":"with_sorry","kind":"«term_*_»","part":"learner","range":[3,31,3,36]},
+    {"decl":"with_sorry","kind":"num","part":"learner","range":[3,35,3,36]},
+    {"decl":"with_sorry","kind":"num","part":"learner","range":[3,39,3,40]},
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [3,41,6,9]
+    },
+    {"decl":"with_sorry","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[3,44,6,9]},
+    {
+      "decl": "term_sorry",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [8,0,8,42]
+    },
+    {"decl":"term_sorry","kind":"Lean.Parser.Command.theorem","part":"learner","range":[8,0,8,42]},
+    {"decl":"term_sorry","kind":"Lean.Parser.Command.declId","part":"learner","range":[8,8,8,18]},
+    {"decl":"term_sorry","kind":"Lean.Parser.Command.declSig","part":"learner","range":[8,19,8,33]},
+    {
+      "decl": "term_sorry",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [8,19,8,29]
+    },
+    {"decl":"term_sorry","kind":"Lean.Parser.Term.prop","part":"learner","range":[8,24,8,28]},
+    {"decl":"term_sorry","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[8,30,8,33]},
+    {
+      "decl": "term_sorry",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [8,34,8,42]
+    },
+    {"decl":"term_sorry","kind":"Lean.Parser.Term.sorry","part":"learner","range":[8,37,8,42]}
+  ],
+  "tactics": [
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [4,2,6,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "cases n"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [4,2,6,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "cases n"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.cases",
+      "part": "learner",
+      "range": [4,2,4,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":false,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "cases n"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.cdot",
+      "part": "learner",
+      "range": [5,2,5,7],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "· rfl"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [5,4,5,7],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rfl"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [5,4,5,7],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rfl"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticRfl",
+      "part": "learner",
+      "range": [5,4,5,7],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rfl"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.cdot",
+      "part": "learner",
+      "range": [6,2,6,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "· sorry"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [6,4,6,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "sorry"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [6,4,6,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "sorry"
+    },
+    {
+      "decl": "with_sorry",
+      "kind": "Lean.Parser.Tactic.tacticSorry",
+      "part": "learner",
+      "range": [6,4,6,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "sorry"
+    }
+  ]
+}

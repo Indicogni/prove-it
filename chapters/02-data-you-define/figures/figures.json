@@ -1,0 +1,125 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "02",
+  "figures": [
+    {
+      "id": "I18",
+      "title": "The universe tower",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "02-05",
+          "note": "`:::deeper` only"
+        },
+        {
+          "lesson": "41-01"
+        }
+      ],
+      "misread": "you need universes to write ordinary proofs"
+    },
+    {
+      "id": "I21",
+      "title": "Inductive types as trees (`List`, `Nat`, `Or`, `False`)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "02-02"
+        },
+        {
+          "lesson": "05-02"
+        },
+        {
+          "lesson": "05-03"
+        },
+        {
+          "lesson": "08-03"
+        }
+      ],
+      "misread": "only data types are inductive"
+    },
+    {
+      "id": "I34",
+      "title": "Instance search tree (core skin in 02-05, Mathlib skin later)",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "02-05"
+        },
+        {
+          "lesson": "30-04"
+        },
+        {
+          "lesson": "36-02"
+        }
+      ],
+      "misread": "instances are inherited like OOP classes"
+    },
+    {
+      "id": "I43",
+      "title": "Counting inhabitants: boolean soup versus a sum type",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "02-01"
+        },
+        {
+          "lesson": "02-04"
+        }
+      ],
+      "misread": "more fields means more safety"
+    },
+    {
+      "id": "I44",
+      "title": "Structural recursion as a call tree on a list",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "02-03"
+        }
+      ],
+      "misread": "recursion needs a loop counter"
+    },
+    {
+      "id": "I134",
+      "title": "Errors as values: `Option`/`Except` as forked paths",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "02-06"
+        }
+      ],
+      "misread": "errors need exceptions"
+    },
+    {
+      "id": "I148",
+      "title": "Effects as values: `bind` passes a result on or stops",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "02-06"
+        },
+        {
+          "lesson": "20-01"
+        }
+      ],
+      "misread": "monads are about input and output"
+    }
+  ]
+}

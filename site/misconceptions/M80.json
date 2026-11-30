@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M80",
+  "belief": "Experimental tooling output is stable.",
+  "truth": "`vcgen` behaviour and case names change between releases.",
+  "placements": [
+    {
+      "lesson": "22-05"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry not_or_split not_or_join not_and_of_not_or_not"
+goal       = "pass"
+locked     = ["not_or_split", "not_or_join", "not_and_of_not_or_not"]
+witness    = ["hyps_sat"]
+hypotheses = "all-used"
+axioms     = "constructive"
+hidden     = "Hidden.lean"
+banned     = "gate"

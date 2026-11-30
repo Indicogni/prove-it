@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = "a helper def (01-03) and a @[simp] helper theorem in the GAP region"

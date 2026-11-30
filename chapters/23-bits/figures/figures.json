@@ -1,0 +1,87 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "23",
+  "figures": [
+    {
+      "id": "I36",
+      "title": "Bit-blasting to SAT with a checked certificate",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-03"
+        }
+      ],
+      "misread": "the SAT solver is trusted"
+    },
+    {
+      "id": "I81",
+      "title": "The `UInt8` clock beside the `Nat` line",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-01"
+        }
+      ],
+      "misread": "fixed-width arithmetic is ℕ arithmetic"
+    },
+    {
+      "id": "I82",
+      "title": "A `bv_decide` counterexample, laid out",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "23-02"
+        }
+      ],
+      "misread": "overflow needs huge inputs only in theory"
+    },
+    {
+      "id": "I83",
+      "title": "Trust footprints of four deciders",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "23-05"
+        }
+      ],
+      "misread": "`native_decide` is `decide` but faster"
+    },
+    {
+      "id": "I135",
+      "title": "Midpoint: `(lo + hi) / 2` overflows, `lo + (hi - lo) / 2` does not",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-04"
+        }
+      ],
+      "misread": "overflow is a theoretical concern"
+    },
+    {
+      "id": "I162",
+      "title": "Bits and bytes: a byte as eight bits, wrap-around, byte order",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-00"
+        }
+      ],
+      "misread": "fixed-width numbers are small integers"
+    }
+  ]
+}

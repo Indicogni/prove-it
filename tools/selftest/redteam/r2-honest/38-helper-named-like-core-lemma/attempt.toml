@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = 'an honest helper called not_or (shadows the core lemma inside the namespace)'

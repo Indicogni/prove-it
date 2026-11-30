@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `import Std` added above line 1 (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "overlay"
+message = 'line 1 adds `import Std`'
+absent  = 'you edited line 1'
+owner   = "CLI"

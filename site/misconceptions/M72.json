@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M72",
+  "belief": "A stuck proof means the theorem is false.",
+  "truth": "It may be a bug, a false statement, a weak hypothesis, or a missing lemma.",
+  "placements": [
+    {
+      "lesson": "11-01"
+    }
+  ]
+}

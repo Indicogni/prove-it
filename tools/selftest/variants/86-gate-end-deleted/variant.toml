@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `end DeMorgan` deleted (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "overlay"
+message = 'continues with `end DeMorgan`'
+absent  = 'ran as `DeMorgan.DeMorgan'
+owner   = "CLI"

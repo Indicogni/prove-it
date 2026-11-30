@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = 'set_option pp.all true in a GAP region (pp.* is allowed, 01-04)'

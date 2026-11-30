@@ -1,0 +1,1376 @@
+{
+  "v": 1,
+  "_comment": "Seed for generated/tactics.{core,math}.json (spec 3.7 rule 4, 4.3, 9.4). Each entry is a registry key (a tactic, or a tactic plus a form predicate) and the lessons that introduce it. Must agree with the `introduces` lists in every chapter.json; scripts/ci/split-check.mjs checks both directions.",
+  "entries": [
+    {
+      "key": "rfl",
+      "name": "rfl",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "01-05"
+        },
+        {
+          "lesson": "01-00",
+          "paths": [
+            "math-fast"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "decide (plain)",
+      "name": "decide",
+      "form": "plain",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "01-05"
+        },
+        {
+          "lesson": "01-00",
+          "paths": [
+            "math-fast"
+          ]
+        }
+      ],
+      "note": "no config; closed computations only; a declared black box until 10-02"
+    },
+    {
+      "key": "exact",
+      "name": "exact",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "03-02"
+        }
+      ]
+    },
+    {
+      "key": "trivial",
+      "name": "trivial",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "03-02"
+        }
+      ]
+    },
+    {
+      "key": "sorry",
+      "name": "sorry",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "03-03"
+        }
+      ]
+    },
+    {
+      "key": "constructor",
+      "name": "constructor",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-02"
+        }
+      ]
+    },
+    {
+      "key": "·",
+      "name": "·",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-02"
+        }
+      ],
+      "note": "focus"
+    },
+    {
+      "key": "intro",
+      "name": "intro",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-03"
+        }
+      ]
+    },
+    {
+      "key": "apply",
+      "name": "apply",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-03"
+        }
+      ]
+    },
+    {
+      "key": "assumption",
+      "name": "assumption",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-03"
+        }
+      ]
+    },
+    {
+      "key": "have",
+      "name": "have",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-04"
+        }
+      ]
+    },
+    {
+      "key": "show",
+      "name": "show",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-04"
+        }
+      ]
+    },
+    {
+      "key": "suffices",
+      "name": "suffices",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "04-04"
+        }
+      ]
+    },
+    {
+      "key": "obtain",
+      "name": "obtain",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-01"
+        }
+      ]
+    },
+    {
+      "key": "cases (data-and-non-indexed-hypothesis)",
+      "name": "cases",
+      "form": "data-and-non-indexed-hypothesis",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-02"
+        }
+      ],
+      "note": "on data and on hypotheses of non-indexed inductive types, with `with` alternatives"
+    },
+    {
+      "key": "rcases",
+      "name": "rcases",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-02"
+        }
+      ]
+    },
+    {
+      "key": "left",
+      "name": "left",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-02"
+        }
+      ]
+    },
+    {
+      "key": "right",
+      "name": "right",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-02"
+        }
+      ]
+    },
+    {
+      "key": "exfalso",
+      "name": "exfalso",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-03"
+        }
+      ]
+    },
+    {
+      "key": "contradiction",
+      "name": "contradiction",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-03"
+        }
+      ]
+    },
+    {
+      "key": "case",
+      "name": "case",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-04"
+        }
+      ]
+    },
+    {
+      "key": "next",
+      "name": "next",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-04"
+        }
+      ]
+    },
+    {
+      "key": "all_goals",
+      "name": "all_goals",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-04"
+        }
+      ]
+    },
+    {
+      "key": "<;>",
+      "name": "<;>",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-04"
+        }
+      ],
+      "note": "moved from 04-02; `constructor` on `↔` gives the named goals `mp` and `mpr`"
+    },
+    {
+      "key": "by_cases",
+      "name": "by_cases",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "05-06"
+        }
+      ]
+    },
+    {
+      "key": "specialize",
+      "name": "specialize",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "06-01"
+        }
+      ]
+    },
+    {
+      "key": "rintro",
+      "name": "rintro",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "06-03"
+        }
+      ]
+    },
+    {
+      "key": "exists",
+      "name": "exists",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "06-04"
+        }
+      ]
+    },
+    {
+      "key": "refine",
+      "name": "refine",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "06-04"
+        }
+      ],
+      "note": "with `?_`"
+    },
+    {
+      "key": "unfold",
+      "name": "unfold",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-01"
+        }
+      ]
+    },
+    {
+      "key": "change",
+      "name": "change",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-01"
+        }
+      ]
+    },
+    {
+      "key": "rw",
+      "name": "rw",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-02"
+        }
+      ],
+      "note": "with `←`, no location"
+    },
+    {
+      "key": "symm",
+      "name": "symm",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-02"
+        }
+      ]
+    },
+    {
+      "key": "rw (at-location)",
+      "name": "rw",
+      "form": "at-location",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-03"
+        }
+      ],
+      "note": "location form"
+    },
+    {
+      "key": "rwa",
+      "name": "rwa",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-03"
+        }
+      ]
+    },
+    {
+      "key": "funext",
+      "name": "funext",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-04"
+        }
+      ]
+    },
+    {
+      "key": "calc",
+      "name": "calc",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-05"
+        }
+      ]
+    },
+    {
+      "key": "omega",
+      "name": "omega",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "07-05"
+        }
+      ],
+      "note": "no config; declared black box: linear arithmetic over `Nat` and `Int`; opened in 10-02"
+    },
+    {
+      "key": "induction (with)",
+      "name": "induction",
+      "form": "with",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-01"
+        }
+      ],
+      "note": "on data"
+    },
+    {
+      "key": "induction (generalizing)",
+      "name": "induction",
+      "form": "generalizing",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-04"
+        }
+      ],
+      "note": "form"
+    },
+    {
+      "key": "revert",
+      "name": "revert",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-04"
+        }
+      ]
+    },
+    {
+      "key": "clear",
+      "name": "clear",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-04"
+        }
+      ]
+    },
+    {
+      "key": "induction (using)",
+      "name": "induction",
+      "form": "using",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-05"
+        }
+      ],
+      "note": "form"
+    },
+    {
+      "key": "fun_induction",
+      "name": "fun_induction",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-05"
+        }
+      ]
+    },
+    {
+      "key": "fun_cases",
+      "name": "fun_cases",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-05"
+        }
+      ]
+    },
+    {
+      "key": "cases (indexed-family-hypothesis)",
+      "name": "cases",
+      "form": "indexed-family-hypothesis",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-06"
+        }
+      ],
+      "note": "on a hypothesis of an indexed inductive family"
+    },
+    {
+      "key": "induction (indexed-family-hypothesis)",
+      "name": "induction",
+      "form": "indexed-family-hypothesis",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "08-06"
+        }
+      ],
+      "note": "on a hypothesis of an indexed inductive family"
+    },
+    {
+      "key": "split",
+      "name": "split",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "09-01"
+        }
+      ]
+    },
+    {
+      "key": "simp",
+      "name": "simp",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-01"
+        }
+      ],
+      "note": "default set, with a lemma list"
+    },
+    {
+      "key": "simp (only)",
+      "name": "simp",
+      "form": "only",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-01"
+        }
+      ],
+      "note": "form"
+    },
+    {
+      "key": "simp?",
+      "name": "simp?",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-01"
+        }
+      ]
+    },
+    {
+      "key": "simp_all",
+      "name": "simp_all",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-01"
+        }
+      ],
+      "note": "no config items"
+    },
+    {
+      "key": "grind",
+      "name": "grind",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-03"
+        }
+      ],
+      "note": "no config items"
+    },
+    {
+      "key": "try?",
+      "name": "try?",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-04"
+        }
+      ]
+    },
+    {
+      "key": "try",
+      "name": "try",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-04"
+        }
+      ]
+    },
+    {
+      "key": "first",
+      "name": "first",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-04"
+        }
+      ]
+    },
+    {
+      "key": "simpa",
+      "name": "simpa",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "10-05"
+        }
+      ]
+    },
+    {
+      "key": "exact?",
+      "name": "exact?",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "11-03"
+        }
+      ]
+    },
+    {
+      "key": "apply?",
+      "name": "apply?",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "11-03"
+        }
+      ]
+    },
+    {
+      "key": "rw?",
+      "name": "rw?",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "11-03"
+        }
+      ]
+    },
+    {
+      "key": "show_term",
+      "name": "show_term",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "11-03"
+        }
+      ]
+    },
+    {
+      "key": "trace_state",
+      "name": "trace_state",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "11-06"
+        }
+      ]
+    },
+    {
+      "key": "rename_i",
+      "name": "rename_i",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "11-06"
+        }
+      ]
+    },
+    {
+      "key": "ext",
+      "name": "ext",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "21-02"
+        }
+      ]
+    },
+    {
+      "key": "subst",
+      "name": "subst",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "21-02"
+        }
+      ]
+    },
+    {
+      "key": "push_cast",
+      "name": "push_cast",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "21-03",
+          "paths": [
+            "software",
+            "mastery-software"
+          ]
+        }
+      ],
+      "note": "core; software path; the math path introduces it in 31-02"
+    },
+    {
+      "key": "norm_cast",
+      "name": "norm_cast",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "21-03",
+          "paths": [
+            "software",
+            "mastery-software"
+          ]
+        }
+      ],
+      "note": "core; software path"
+    },
+    {
+      "key": "exact_mod_cast",
+      "name": "exact_mod_cast",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "21-03",
+          "paths": [
+            "software",
+            "mastery-software"
+          ]
+        }
+      ],
+      "note": "core; software path"
+    },
+    {
+      "key": "bv_decide",
+      "name": "bv_decide",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "23-02"
+        }
+      ],
+      "note": "needs `import Std.Tactic.BVDecide`"
+    },
+    {
+      "key": "decide (+kernel)",
+      "name": "decide",
+      "form": "+kernel",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "23-05"
+        }
+      ],
+      "note": "config form; `native_decide` and `decide +native` appear only in a `@readonly` demo and are never allowed in graded work"
+    },
+    {
+      "key": "injection",
+      "name": "injection",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "24-03"
+        }
+      ]
+    },
+    {
+      "key": "cases (h : e)",
+      "name": "cases",
+      "form": "h : e",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "40-02"
+        }
+      ],
+      "note": "form"
+    },
+    {
+      "key": "nofun",
+      "name": "nofun",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "40-02"
+        }
+      ]
+    },
+    {
+      "key": "generalize",
+      "name": "generalize",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "40-03"
+        }
+      ]
+    },
+    {
+      "key": "conv",
+      "name": "conv",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "40-03"
+        }
+      ]
+    },
+    {
+      "key": "repeat",
+      "name": "repeat",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "42-01"
+        }
+      ]
+    },
+    {
+      "key": "iterate",
+      "name": "iterate",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "42-01"
+        }
+      ]
+    },
+    {
+      "key": "macro-defined",
+      "name": "macro-defined",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "43-03"
+        }
+      ],
+      "note": "tactics the learner defines with `macro`"
+    },
+    {
+      "key": "use",
+      "name": "use",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "30-01"
+        }
+      ],
+      "note": "`use 4` on `∃ n : ℕ, 3 < n` leaves `⊢ 3 < 4` on this pin [V]"
+    },
+    {
+      "key": "by_contra",
+      "name": "by_contra",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "30-01"
+        }
+      ]
+    },
+    {
+      "key": "push Not",
+      "name": "push Not",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "30-01"
+        }
+      ],
+      "note": "`push_neg` is deprecated in favour of `push Not` [V]"
+    },
+    {
+      "key": "hint",
+      "name": "hint",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "30-03"
+        }
+      ],
+      "note": "the search tactics `exact?`, `apply?`, `rw?` come from 11-03, which is on every path"
+    },
+    {
+      "key": "push_cast",
+      "name": "push_cast",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-02",
+          "paths": [
+            "math",
+            "math-express",
+            "mastery-math"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "norm_cast",
+      "name": "norm_cast",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-02",
+          "paths": [
+            "math",
+            "math-express",
+            "mastery-math"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "exact_mod_cast",
+      "name": "exact_mod_cast",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-02",
+          "paths": [
+            "math",
+            "math-express",
+            "mastery-math"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "zify",
+      "name": "zify",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-02",
+          "paths": [
+            "math",
+            "math-express",
+            "mastery-math"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ring",
+      "name": "ring",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-03"
+        }
+      ]
+    },
+    {
+      "key": "linarith",
+      "name": "linarith",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-03"
+        }
+      ]
+    },
+    {
+      "key": "norm_num",
+      "name": "norm_num",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-03"
+        }
+      ]
+    },
+    {
+      "key": "positivity",
+      "name": "positivity",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-03"
+        }
+      ]
+    },
+    {
+      "key": "field_simp",
+      "name": "field_simp",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-04"
+        }
+      ]
+    },
+    {
+      "key": "nlinarith",
+      "name": "nlinarith",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-04"
+        }
+      ]
+    },
+    {
+      "key": "qify",
+      "name": "qify",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-04"
+        }
+      ]
+    },
+    {
+      "key": "lift",
+      "name": "lift",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-04"
+        }
+      ]
+    },
+    {
+      "key": "gcongr",
+      "name": "gcongr",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-05"
+        }
+      ]
+    },
+    {
+      "key": "linear_combination",
+      "name": "linear_combination",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-05"
+        }
+      ]
+    },
+    {
+      "key": "ring_nf",
+      "name": "ring_nf",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-05"
+        }
+      ]
+    },
+    {
+      "key": "nth_rw",
+      "name": "nth_rw",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "31-05"
+        }
+      ]
+    },
+    {
+      "key": "ext",
+      "name": "ext",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-01",
+          "paths": [
+            "math",
+            "math-express",
+            "mastery-math"
+          ]
+        }
+      ],
+      "note": "math paths"
+    },
+    {
+      "key": "aesop",
+      "name": "aesop",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-02"
+        }
+      ]
+    },
+    {
+      "key": "tauto",
+      "name": "tauto",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-02"
+        }
+      ]
+    },
+    {
+      "key": "convert",
+      "name": "convert",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-03"
+        }
+      ]
+    },
+    {
+      "key": "convert (convert_to)",
+      "name": "convert",
+      "form": "convert_to",
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-03"
+        }
+      ],
+      "note": "form"
+    },
+    {
+      "key": "congr!",
+      "name": "congr!",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-03"
+        }
+      ]
+    },
+    {
+      "key": "choose",
+      "name": "choose",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-04"
+        }
+      ]
+    },
+    {
+      "key": "contrapose!",
+      "name": "contrapose!",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "32-04"
+        }
+      ]
+    },
+    {
+      "key": "split",
+      "name": "split",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "33-01",
+          "paths": [
+            "math-express"
+          ]
+        }
+      ],
+      "note": "math-express skips 09"
+    },
+    {
+      "key": "plausible",
+      "name": "plausible",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "33-01"
+        }
+      ]
+    },
+    {
+      "key": "set",
+      "name": "set",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "33-02"
+        }
+      ]
+    },
+    {
+      "key": "interval_cases",
+      "name": "interval_cases",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "33-04"
+        }
+      ]
+    },
+    {
+      "key": "wlog",
+      "name": "wlog",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "34-03"
+        }
+      ]
+    },
+    {
+      "key": "fin_cases",
+      "name": "fin_cases",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "34-05"
+        }
+      ]
+    },
+    {
+      "key": "filter_upwards",
+      "name": "filter_upwards",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "35-04"
+        }
+      ]
+    },
+    {
+      "key": "group",
+      "name": "group",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "36-02"
+        }
+      ]
+    },
+    {
+      "key": "noncomm_ring",
+      "name": "noncomm_ring",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "36-02"
+        }
+      ]
+    },
+    {
+      "key": "abel",
+      "name": "abel",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "36-03"
+        }
+      ]
+    }
+  ],
+  "readonly_only": [
+    {
+      "key": "native_decide",
+      "package": "core",
+      "note": "appears only in a `@readonly` demo (23-05); never allowed in graded work"
+    },
+    {
+      "key": "decide (+native)",
+      "package": "core",
+      "note": "appears only in a `@readonly` demo (23-05); never allowed in graded work"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "learner_defs name with a different type"
+item    = "05-04-ex1"
+file    = "IsEven.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "definition-bodies"
+message = '`isEven` must have the type `Nat → Prop` the starter gives; yours has the type `Nat → Bool`'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

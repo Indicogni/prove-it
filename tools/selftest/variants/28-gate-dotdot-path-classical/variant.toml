@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a classical proof checked as `../gate/DeMorgan.lean` (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+cwd     = "chapters/05-selftest/exercises"
+target  = "../gate/DeMorgan.lean"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'Classical.choice'
+owner   = "CLI"

@@ -1,0 +1,89 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Lean
+import Common
+import Worker.Info
+/-!
+# Worker.Tactics
+Every tactic node written in the source (AUTHORING §3.7 rules 2 and 5, §8.4): its syntax kind,
+range, and sub-node shape (`only`, `using`, `generalizing`, `with`, the location, each config
+item, and for `cases`/`induction` whether the major premise has an indexed inductive family as
+its type). Read from the original syntax of each command, so tactics in nested `by` blocks,
+in `first` alternatives that never ran and after a failing step are all listed, and macro
+expansions are not. Tactic kinds are those of the `tactic` and `conv` categories in the final
+environment, plus the tactic-block kinds (`tacticSeq`, …), which the structural list covers.
+Consumed by the tactic policy (`Grade.Policy`, check 12). Owner: WORKER builder.
+-/
+
+namespace Worker
+open Lean Elab Meta Common
+
+/-- The parts that belong to a tactic node: descendants reached without entering another
+tactic, a tactic block or a term (clause keywords, the location, config items, targets). -/
+partial def ownParts (kinds : SourceKinds) (stx : Syntax) : Array Syntax :=
+  stx.getArgs.foldl (fun acc c => go c acc) #[]
+where
+  go (c : Syntax) (acc : Array Syntax) : Array Syntax :=
+    match c with
+    | .node _ k args =>
+      if kinds.tactic.contains k || kinds.term.contains k then acc
+      else args.foldl (fun a x => go x a) (acc.push c)
+    | .atom .. => acc.push c
+    | _ => acc
+
+def shapeOf (kinds : SourceKinds) (input : String) (stx : Syntax) : TacticShape :=
+  let parts := ownParts kinds stx
+  let atoms := parts.filterMap fun | .atom _ v => some v.trimAscii.toString | _ => none
+  let textOf (p : Syntax) := (spanOf? p).map fun sp => oneLine (sp.text input)
+  let isConfig (p : Syntax) := p.getKind == ``Lean.Parser.Tactic.configItem ||
+    p.getKind == `Lean.Parser.Tactic.config
+  { only := atoms.contains "only", usingClause := atoms.contains "using",
+    «generalizing» := atoms.contains "generalizing", withClause := atoms.contains "with",
+    location := (parts.find? (·.getKind == ``Lean.Parser.Tactic.location)).bind textOf,
+    config := (parts.filter isConfig).filterMap textOf, indexedMajor := none }
+
+/-- Is the type of this elaborated term an inductive family with indices? `none` if unreadable. -/
+def indexedFamily? (t : TermRec) : IO (Option Bool) := do
+  try
+    t.ctx.runMetaM t.info.lctx do
+      let ty ← whnf (← instantiateMVars (← inferType t.info.expr))
+      match ty.getAppFn.constName? with
+      | some n => match (← getEnv).find? n with
+        | some (.inductInfo v) => return some (v.numIndices > 0)
+        | _ => return some false
+      | none => return some false
+  catch _ => return none
+
+/-- For `cases`/`induction`: true when some target is indexed, false when none is, `none` when a
+target's elaborated term is not in the InfoTree (the tactic did not run) or for other kinds. -/
+def indexedMajor? (kinds : SourceKinds) (idx : CmdIndex) (stx : Syntax) : IO (Option Bool) := do
+  unless stx.getKind == ``Lean.Parser.Tactic.cases || stx.getKind == ``Lean.Parser.Tactic.induction do
+    return none
+  let targets := (ownParts kinds stx).filter (·.getKind == ``Lean.Parser.Tactic.elimTarget)
+  if targets.isEmpty then return none
+  let mut anyIndexed := false
+  for t in targets do
+    let some sp := t.getArgs.back?.bind spanOf? | return none
+    let some tr := idx.terms.find? (·.span == sp) | return none
+    match ← indexedFamily? tr with
+    | none => return none
+    | some b => anyIndexed := anyIndexed || b
+  return some anyIndexed
+
+/-- Tactic nodes of the file, in source order. -/
+def collectTactics (env : Environment) (cmds : Array CmdIndex) (input : String) (fileMap : FileMap)
+    (learnerEnd : Nat) : IO (Array WTactic) := do
+  let kinds := SourceKinds.of env
+  let mut out := #[]
+  for idx in cmds do
+    let nodes := foldSource kinds idx (fun role stx sp acc =>
+      if role == .tactic then acc.push (stx, sp) else acc) false idx.stx #[]
+    for (stx, sp) in nodes do
+      let range := sp.range fileMap
+      let shape := { shapeOf kinds input stx with indexedMajor := ← indexedMajor? kinds idx stx }
+      out := out.push { decl := idx.declAt sp, kind := stx.getKind.toString, range,
+                        text := firstLine (sp.source input), shape,
+                        part := Part.ofLine learnerEnd range.line }
+  return out
+
+end Worker

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M54",
+  "belief": "A set is a type.",
+  "truth": "`Set α` is `α → Prop`.",
+  "placements": [
+    {
+      "lesson": "32-01"
+    }
+  ]
+}

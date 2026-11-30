@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "always-true learner definition (a kill cannot be proved)"
+item    = "05-04-ex1"
+file    = "IsEven.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "kills"
+message = 'kills_m1. about your definition is not proved yet'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

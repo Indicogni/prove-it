@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "fail"
+note = "simp (introduced in 10-01) on a 05 gate"

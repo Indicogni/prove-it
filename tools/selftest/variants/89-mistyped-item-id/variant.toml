@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "a mistyped item ID (`05-gat`) (red team r2)"
+item    = "05-gate"
+target  = "05-gat"
+command = "check"
+exit    = 2
+message = 'did you mean 05-gate'
+owner   = "CLI"

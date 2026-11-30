@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M61",
+  "belief": "The loop invariant is the loop condition.",
+  "truth": "It holds before and after each pass, including at exit.",
+  "placements": [
+    {
+      "lesson": "22-03"
+    }
+  ]
+}

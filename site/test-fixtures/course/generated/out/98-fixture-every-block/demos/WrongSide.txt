@@ -1,0 +1,15 @@
+98-fixture-every-block/demos/WrongSide  WrongSide.lean
+elaborated: 2 errors (line 14: Type mismatch)
+chapters/98-fixture-every-block/demos/WrongSide.lean:14:4: error: Type mismatch
+  hp
+has type
+  p
+but is expected to have type
+  q
+chapters/98-fixture-every-block/demos/WrongSide.lean:16:4: error: Type mismatch
+  hq
+has type
+  q
+but is expected to have type
+  p
+goal met: error type-mismatch  (got error type-mismatch)

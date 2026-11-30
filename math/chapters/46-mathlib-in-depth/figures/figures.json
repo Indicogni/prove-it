@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "46",
+  "figures": [
+    {
+      "id": "I160",
+      "title": "A Mathlib area map: folder, hierarchy, API lemmas, bridge lemmas",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "46-01"
+        }
+      ],
+      "misread": "you must read the whole area first"
+    },
+    {
+      "id": "I161",
+      "title": "The review loop of a Mathlib pull request",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "46-02"
+        }
+      ],
+      "misread": "a green build means the PR is ready"
+    }
+  ]
+}

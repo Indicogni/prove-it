@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "the reference solution (gate with a hidden fragment)"
+item    = "05-gate"
+file    = "SwapGate.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

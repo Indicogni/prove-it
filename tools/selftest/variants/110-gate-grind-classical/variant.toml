@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `grind` in every gap (axiom named once, after the policy lines) (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'policy: `grind`.*\n.*\n.*\n  axioms: `grind` \(not available yet, see above\) also brings in classical reasoning.*\(lines 11, 16, 21\)'
+absent  = 'by_cases'
+owner   = "CLI"

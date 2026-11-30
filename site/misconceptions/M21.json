@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M21",
+  "belief": "A proof is found forward, from hypotheses to goal.",
+  "truth": "Most tactic proofs work backward; both directions are legal.",
+  "placements": [
+    {
+      "lesson": "04-03"
+    }
+  ]
+}

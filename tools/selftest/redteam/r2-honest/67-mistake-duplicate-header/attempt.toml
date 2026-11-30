@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "fail"
+note = 'the theorem header pasted twice (first copy left unfinished)'

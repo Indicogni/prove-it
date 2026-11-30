@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "M46",
+  "belief": "`omega` knows arithmetic.",
+  "truth": "It decides linear arithmetic over `Nat`/`Int`; products of variables are opaque atoms [V].",
+  "placements": [
+    {
+      "lesson": "07-05",
+      "note": "preview"
+    },
+    {
+      "lesson": "08-02"
+    },
+    {
+      "lesson": "10-02"
+    },
+    {
+      "lesson": "31-03"
+    }
+  ]
+}

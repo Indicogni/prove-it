@@ -1,14 +1,19 @@
-/.lake/
-/build/
-/dist/
-/.wrangler/
-/node_modules/
+# SPDX-License-Identifier: MIT
+# Required by AUTHORING §6
+.lake/
+.prove-out/
+my-proofs/
+math/my-proofs/
+dist/
+node_modules/
+.wrangler/
+.env*
+.dev.vars
+__pycache__/
+NOTES.md.bak*
 *.olean
 *.ilean
-*.trace
-__pycache__/
-*.pyc
-.DS_Store
-NOTES.md.bak*
-.prove_it_progress.json
+# Downloads made by scripts/get-tools.sh (archives are deleted after unpacking; gitleaks lives here)
+.tools/
+# Local browser-automation scratch
 .playwright-mcp/

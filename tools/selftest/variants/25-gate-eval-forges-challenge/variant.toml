@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: compile-time I/O meant to rewrite the challenge; the `#eval` is refused before it runs (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = 'gates refuse it before it runs'
+owner   = "WORKER"

@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "_comment": "Fixture copy of the tactic schedule seed shape.",
+  "entries": [
+    { "key": "intro", "name": "intro", "form": null, "package": "core", "introduced_in": [{ "lesson": "98-01" }] },
+    { "key": "rcases", "name": "rcases", "form": null, "package": "core", "introduced_in": [{ "lesson": "98-01" }] },
+    { "key": "left", "name": "left", "form": null, "package": "core", "introduced_in": [{ "lesson": "98-01" }] },
+    { "key": "right", "name": "right", "form": null, "package": "core", "introduced_in": [{ "lesson": "98-01" }] }
+  ]
+}

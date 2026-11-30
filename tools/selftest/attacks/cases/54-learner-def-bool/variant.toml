@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+row     = "`def isEven (n : Nat) : Bool`, a beginner's choice: one line names the learner's definition and the type the starter gives (red team r3)"
+item    = "05-04-ex1"
+file    = "IsEven.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "definition-bodies"
+message = '`isEven` must have the type `Nat → Prop` the starter gives; yours has the type `Nat → Bool`'
+absent  = 'restore the statement|not the definition the exercise supplied'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

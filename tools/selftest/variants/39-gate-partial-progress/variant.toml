@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: g1 done, g2 and g3 still marked: a progress line, no hidden-check remediation (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'progress: g1 done; g2, g3 still have their GAP markers'
+owner   = "CLI"

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M28",
+  "belief": "`exact` and `apply` are interchangeable.",
+  "truth": "`exact` must close the goal now; `apply` leaves premises as new goals.",
+  "placements": [
+    {
+      "lesson": "04-03"
+    }
+  ]
+}

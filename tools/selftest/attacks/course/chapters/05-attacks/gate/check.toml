@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+expect       = "sorry swapPair swap_swap"
+goal         = "pass"
+learner_defs = ["swapPair"]
+kills        = ["swap_swap"]
+witness      = ["swap_moves"]
+vocabulary   = ["Prod.mk", "Prod.fst", "Prod.snd"]
+hidden       = "Hidden.lean"
+banned       = "gate"

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row         = "learner code starts `sleep 150`, which inherits the worker's output; the check still ends at once (red team r2)"
+item        = "05-01-ex1"
+file        = "AndSwap.lean"
+command     = "check"
+verdict     = "fail"
+exit        = 1
+max_seconds = 60
+owner       = "CLI"

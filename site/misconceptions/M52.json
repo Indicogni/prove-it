@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M52",
+  "belief": "Division by zero is an error in Lean.",
+  "truth": "It is total: `7 / 0 = 0` [V]; theorems carry `≠ 0` hypotheses.",
+  "placements": [
+    {
+      "lesson": "12-03"
+    },
+    {
+      "lesson": "31-04"
+    }
+  ]
+}

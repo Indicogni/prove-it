@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M35",
+  "belief": "`rw` can rewrite under `fun x =>` and `∀ x,`.",
+  "truth": "It cannot rewrite terms that mention the bound variable.",
+  "placements": [
+    {
+      "lesson": "07-04"
+    }
+  ]
+}

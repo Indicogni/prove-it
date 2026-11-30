@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "implicit binders and renamed bound variables"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

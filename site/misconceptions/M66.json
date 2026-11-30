@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M66",
+  "belief": "A bounded search that found nothing means safe.",
+  "truth": "It may have run out of fuel; the result type must say which.",
+  "placements": [
+    {
+      "lesson": "09-04"
+    },
+    {
+      "lesson": "26-02"
+    }
+  ]
+}

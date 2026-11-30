@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: implicit binders still match the lock, and the advice says the hidden checks need them explicit (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'so keep \(p q\)'
+owner   = "GRADE"

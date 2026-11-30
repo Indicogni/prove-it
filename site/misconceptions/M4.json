@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "M4",
+  "belief": "`=` in Lean is `==`.",
+  "truth": "`a = b` is a `Prop`; `a == b` is a `Bool` from `BEq`.",
+  "placements": [
+    {
+      "lesson": "01-05",
+      "note": "preview"
+    },
+    {
+      "lesson": "03-01"
+    },
+    {
+      "lesson": "20-02"
+    }
+  ]
+}

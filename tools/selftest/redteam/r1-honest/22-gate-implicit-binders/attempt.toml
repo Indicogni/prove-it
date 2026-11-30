@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = "implicit binders {p q} on the gate (binder info is ignored by the strict lock)"

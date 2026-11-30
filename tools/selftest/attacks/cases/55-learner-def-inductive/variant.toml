@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+row     = "`isEven` written as an inductive predicate (red team r3)"
+item    = "05-04-ex1"
+file    = "IsEven.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "definition-bodies"
+message = '`isEven` must be a `def` with the type `Nat → Prop`, as the starter declares it; yours is an `inductive` type'
+absent  = 'a inductive|not the definition the exercise supplied'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

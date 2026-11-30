@@ -1,64 +1,55 @@
-# Contributing to Prove It
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# Contributing
 
-Thank you for helping improve **Prove It: Formally Verified Software in Lean 4**, maintained by **Indicogni LLC** (`https://github.com/indicogni/prove-it`).
+Thank you for helping. Corrections to prose, proofs and the engine are welcome as pull requests, or by email to feedback@indicogni.com. Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
----
+Version 2 of the course is being built on the `v2` branch. Until it is released, pull requests against chapter content may wait until that chapter's builder has finished.
 
-## 1. Issues-First Workflow
+[`AUTHORING.md`](AUTHORING.md) is the binding specification for everything in this repository; [`CURRICULUM.md`](CURRICULUM.md) describes each chapter. If a rule looks wrong, do not work around it: add a file under [`DECISIONS/`](DECISIONS/) marked "open question", with the evidence (a Lean message from a committed demo file, a timing, a failing `./prove` run), run `node scripts/ci/decisions-index.mjs` to update [`DECISIONS.md`](DECISIONS.md), and carry on with the rest.
 
-Before spending time on a non-trivial pull request, **please open an issue first** (or write to `feedback@indicogni.com` for general course feedback):
+## Ground rules
 
-- **Bug reports & errata:** Open an issue describing the chapter, Lean file, or interactive lab, along with exact reproduction steps and Lean toolchain output (`leanprover/lean4:v4.36.0`).
-- **Security & VeriGate bypasses:** **Do not open a public issue.** Follow [`SECURITY.md`](SECURITY.md) (`feedback@indicogni.com` with `SECURITY` in the subject, or GitHub Private Vulnerability Reporting).
-- **Curriculum or feature proposals:** Open an issue first so we can verify alignment with the course's zero-Mathlib dependency constraint, Socratic pedagogy, and Trusted Computing Base scope. Small typo fixes may be submitted directly.
+- **Machine-checked or absent.** Every `.lean` file elaborates and meets the outcome its `check.toml` declares; every solution meets its starter's goal. Run `./prove check --all`.
+- **No hand-typed results.** Goals, Lean messages, axiom lists, counts, versions and sizes in prose come from `generated/` through `{{…}}` directives, `:::state`, `:::expected` or `:::read-the-error` (AUTHORING §9.7). Run `./prove dev facts` after changing any Lean file, and commit `generated/`.
+- **Data before prose.** Lessons, paths, tactic and construct schedules, misconception and figure placements live in data files (`chapters/*/chapter.json`, `math/chapters/*/chapter.json`, `site/paths.json`, `site/misconceptions/`, `*/figures/figures.json`, `generated/schedule.*.json`). After changing one, run `node scripts/ci/split-check.mjs`.
+- **Check a file only with `./prove`, the editor, or `lake lean`.** Plain `lake env lean <file>` ignores the package options the course relies on (AUTHORING §6).
+- **Original writing only.** Never paste someone else's text or examples into an AI tool and ask for a rewrite.
+- **No personal data.** No personal names, handles, home paths or personal emails anywhere, including commit messages. The author is Indicogni LLC (`Indicogni LLC <noreply@indicogni.com>`); the contact is feedback@indicogni.com.
+- **Licences by path** are in [NOTICE.md](NOTICE.md). Every new file whose format allows a comment starts with its SPDX header.
+- **Protected paths.** Changes to `**/check.toml`, `solutions/**`, `math/solutions/**`, `**/Hidden.lean`, gate skeleton statements, `tools/**`, `scripts/**`, `.github/**`, the shims (`prove`, `prove.ps1`, `prove.cmd`), `AGENTS.md`, `site/**`, `labs/**`, `generated/lean-kinds.json`, `generated/tactics.*.json`, `tools.lock`, `lean-toolchain`, `lakefile.toml`, `math/lakefile.toml`, `lake-manifest.json` and `.devcontainer/**` need a maintainer's review (`.github/CODEOWNERS`). CI re-runs witnesses, kills and hidden checks on them.
 
----
+## Who edits what during the build
 
-## 2. Strict Zero-PII & Privacy Rules
+- A **chapter builder** edits only its chapter folder, its `solutions/` mirror, its `chapter.json` and `figures/figures.json`, its fact shard `generated/facts/<NN>.json` and its states, its `AUDIT-LOG/<NN>.md`, and new files it creates under `DECISIONS/`. New construct rows, misconception rows and path changes go into its `chapter.json` as proposals.
+- The **integrator** owns the global files: `site/paths.json`, `site/misconceptions/`, the registry schedules in `generated/schedule.*.json`, `generated/lean-kinds.json`, `DECISIONS.md` and `CURRICULUM.md`. It promotes proposals and regenerates global artefacts.
+- The **engine owner** owns `tools/`, the root `lakefile.toml` and the selftest. Builders never edit the engine, the site generator or another chapter's files.
 
-Indicogni repositories enforce a strict **Zero-PII** invariant across all tracked files, test fixtures, comments, HTML/JS assets, and git history:
-
-1. **No personal paths or machine metadata:** Never commit local filesystem paths (such as Linux/macOS user home directories or Windows user profile paths), machine hostnames, usernames, editor state, or local logs. Use repository-relative paths (`ProveIt/Ch01.lean`) or generic placeholders (`~/prove-it`) when explaining CLI commands.
-2. **No personal emails or personal GitHub URLs in repository files:** Use RFC 2606 example domains (`alice@example.com`) in test fixtures and `Indicogni LLC` (`noreply@indicogni.com` / `feedback@indicogni.com`) in repository metadata. External GitHub links in repository code and docs are restricted to official project/upstream organizations (`indicogni`, `leanprover`, `leanprover-community`, `devcontainers`, `actions`).
-3. **No external trackers, CDN dependencies, or inline scripts in `site/`:** All static site assets must work offline under strict Content Security Policy headers (`default-src 'self'`), use `rel="noopener noreferrer"` on `target="_blank"` links, and render untrusted/user inputs via safe DOM APIs (`textContent`).
-4. **Git hooks & repository identity:** Enable the repository pre-commit hook immediately after cloning:
-   ```sh
-   git config core.hooksPath .githooks
-   ```
-   Official repository commits use `Indicogni LLC <noreply@indicogni.com>`, enforced by `.githooks/pre-commit` and `scripts/audit_security.py`.
-
----
-
-## 3. Pre-Submission Verification Checklist
-
-Every pull request must pass the full local verification suite cleanly with zero external network dependencies:
+## Commands builders use most
 
 ```sh
-# 1. Security, Zero-PII, git identity, and HTML/CSP audit
-python3 scripts/audit_security.py
-
-# 2. Full Lean 4 build (Core/Std v4.36.0 only — zero external Lake packages)
-lake build
-
-# 3. Verify all model solutions have zero `sorry` and clean kernel axioms
-lake exe check --solutions
-
-# 4. Run VeriGate soundness & RedTeam regression suite
-lake exe verigate --self-test
-
-# 5. Run 200-workload polyglot differential fuzzing suite against Lean oracle
-python3 scripts/fuzz_against_oracle.py
+./prove check 05-02-ex1            # an exercise as a learner sees it
+./prove check chapters/05-connectives/examples/OrSwap.lean
+./prove check --gate 05            # grade the gate folder as a learner would
+./prove check --all                # everything CI checks
+./prove goals <file> --json        # proof states, as the site reads them
+./prove axioms <file>              # each theorem's axiom closure
+./prove dev facts [--check]        # generated/facts/, out/, states/
+./prove dev gen [--check]          # PREDICT.md, CARDS.md, short URLs, chapter.json
+./prove dev tactics [--check]      # the tactic registry
+./prove dev constructs [--check]   # the construct registry
+./prove dev selftest               # the engine's own tests
+node scripts/ci/split-check.mjs    # the data files agree with each other
 ```
 
----
+Exit codes: 0 passed or expected outcome met, 1 the file does not do what its header says, 2 a setup or authoring problem.
 
-## 4. Architectural Invariants
+## Repository settings checklist (for the owner, at publish)
 
-- **Zero External Lake Dependencies:** Do not add Mathlib or third-party Lake packages to `lakefile.toml`. Every chapter in `ProveIt/` must compile standalone in `leanprover/lean4:v4.36.0` (including one-click runs on `live.lean-lang.org`) in seconds.
-- **1-to-1 Starter / Solution Parity:** Any change to an exercise signature or theorem statement in `ProveIt/` must be mirrored identically in `Solutions/` and locked appropriately if covered by `Tools/VeriGate.lean`.
-
----
-
-## 5. Contributor License Agreement (Inbound = Outbound)
-
-By submitting a contribution to this repository, you certify that you have the right to submit it and agree that your code contributions are licensed under the **MIT License** ([`LICENSE`](LICENSE)) and your prose/diagram contributions are licensed under **CC BY 4.0** ([`LICENSE-TEXT`](LICENSE-TEXT)), consistent with [`NOTICE.md`](NOTICE.md).
+- [ ] Private vulnerability reporting on.
+- [ ] Secret scanning with push protection on.
+- [ ] Branch protection on `main`, requiring the `integrity`, `proofs`, `math`, `labs` and `site` checks.
+- [ ] Branch protection on `main`: "Require review from Code Owners" on. Without it, `.github/CODEOWNERS` does not bind.
+- [ ] The `@Indicogni/maintainers` team exists and owns the protected paths in `.github/CODEOWNERS`.
+- [ ] Dependabot version updates for GitHub Actions.
+- [ ] Environment `name-denylist` created, with deployment branches limited to `main`, holding the secret `NAME_DENYLIST` for the weekly scan. No repository secret of that name (any branch could read it). The list is never committed.
+- [ ] Tag protection and immutable releases on.

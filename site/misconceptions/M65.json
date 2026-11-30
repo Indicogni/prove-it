@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M65",
+  "belief": "An invariant true on every state I have seen is inductive.",
+  "truth": "Induction also checks unreachable states; a CTI forces strengthening.",
+  "placements": [
+    {
+      "lesson": "26-03"
+    }
+  ]
+}

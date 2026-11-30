@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "an `#eval` of a pure-typed value whose `@[implemented_by]` code does `IO` (exits the worker if it runs) (red team r3)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`@\[implemented_by\]` was ignored while your file was checked'
+absent  = 'not elaborated|goal met'
+owner   = "WORKER"

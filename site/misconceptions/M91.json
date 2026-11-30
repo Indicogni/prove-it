@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M91",
+  "belief": "`xs.length` is a method call on an object.",
+  "truth": "It is `List.length xs`: dot notation finds the function in the namespace of the value's type.",
+  "placements": [
+    {
+      "lesson": "02-01"
+    }
+  ]
+}

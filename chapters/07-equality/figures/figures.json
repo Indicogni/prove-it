@@ -1,0 +1,94 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "07",
+  "figures": [
+    {
+      "id": "I15",
+      "title": "`rw` as find-and-replace with highlighted matches",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "07-02"
+        }
+      ],
+      "misread": "`rw` matches by meaning"
+    },
+    {
+      "id": "I16",
+      "title": "Why `n + 0` reduces and `0 + n` is stuck",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "07-01"
+        }
+      ],
+      "misread": "Lean \"knows\" one fact and not the other"
+    },
+    {
+      "id": "I17",
+      "title": "The binder fence",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "07-04"
+        }
+      ],
+      "misread": "`rw` is broken under `fun`"
+    },
+    {
+      "id": "I46",
+      "title": "A `calc` chain with one reason per link, beside paper",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "07-05"
+        }
+      ],
+      "misread": "`calc` checks only the first and last line"
+    },
+    {
+      "id": "I47",
+      "title": "What `omega` sees: atoms in a goal",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "07-05"
+        },
+        {
+          "chapter": "08",
+          "item": "stretch"
+        }
+      ],
+      "misread": "`omega` knows multiplication"
+    },
+    {
+      "id": "I55",
+      "title": "The dagger after `rw … at`",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "07-03"
+        }
+      ],
+      "misread": "the old hypothesis was edited"
+    }
+  ]
+}

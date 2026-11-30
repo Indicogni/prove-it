@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: the reference solution while another process rebuilds the worker (its time bumped); no accusation, nothing deleted (red team r3; isolated engine copy)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+iso     = "true"
+touch_worker = "true"
+absent  = 'changed on disk|code in your file'
+owner   = "CLI"

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M31",
+  "belief": "Error messages are noise.",
+  "truth": "They have a fixed anatomy and can be read in under a minute.",
+  "placements": [
+    {
+      "lesson": "04-06"
+    }
+  ]
+}

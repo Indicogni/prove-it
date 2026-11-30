@@ -1,0 +1,325 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Lake.Toml
+import Common.Basic
+import Common.Text
+import Common.Outcome
+/-!
+# Common.CheckToml
+The protected `check.toml` header of every graded item (AUTHORING §7.8): its schema, a strict
+decoder on top of Lake's TOML parser (unknown keys, wrong types and out-of-range values are
+rejected before anything the learner wrote is elaborated), and the context-free authoring rules.
+FROZEN (tools/ARCHITECTURE.md).
+-/
+
+namespace Common
+open Lake.Toml (Value Table loadToml)
+
+inductive AxiomPolicy where
+  | standard
+  | constructive
+  /-- An explicit list (demos with `expect` only). -/
+  | explicit (names : Array String)
+  deriving Repr, BEq, Inhabited
+
+inductive Hypotheses where
+  | allUsed
+  | off (reason : String)
+  deriving Repr, BEq, Inhabited
+
+inductive MetaMode where
+  | none
+  | sameFile
+  | module
+  deriving Repr, BEq, Inhabited
+
+inductive BannedMode where
+  | default
+  | gate
+  deriving Repr, BEq, Inhabited
+
+inductive WitnessSpec where
+  /-- Not given. Allowed only when the goal is not `pass` (see `authoringProblems`). -/
+  | unspecified
+  | names (ns : Array String)
+  | none (reason : String)
+  deriving Repr, BEq, Inhabited
+
+structure MutationSpec where
+  spec : String
+  impl : String
+  inputs : String
+  max : Nat := 12
+  deriving Repr, BEq, Inhabited
+
+/-- One `check.toml`. Field names are the camelCase of the TOML keys (`meta` is `metaMode`,
+because `meta` is a keyword). -/
+structure CheckConfig where
+  expect : Outcome
+  goal : Option Outcome := none
+  locked : Array String := #[]
+  either : Array (String × String) := #[]
+  learnerDefs : Array String := #[]
+  learnerStatements : Array String := #[]
+  kills : Array String := #[]
+  witness : WitnessSpec := .unspecified
+  hypotheses : Hypotheses := .allUsed
+  metaMode : MetaMode := .none
+  search : Bool := false
+  axioms : AxiomPolicy := .standard
+  /-- `none`: the package default (`Package.defaultImports`). -/
+  imports : Option (Array String) := none
+  forbidConstants : Array String := #[]
+  vocabulary : Array String := #[]
+  tacticsDeny : Array String := #[]
+  tacticsAllow : Array String := #[]
+  banned : BannedMode := .default
+  mutation : Option MutationSpec := none
+  libs : Array String := #[]
+  hidden : Option String := none
+  timeout : Nat := defaultTimeout
+  heartbeats : Nat := heartbeatCap
+  lab : Option String := none
+  deriving Repr, BEq, Inhabited
+
+/-- Every key §7.8 defines. Anything else is rejected. -/
+def checkTomlKeys : Array String := #[
+  "expect", "goal", "locked", "either", "learner_defs", "learner_statements", "kills", "witness",
+  "hypotheses", "meta", "search", "axioms", "imports", "forbid_constants", "vocabulary",
+  "tactics_deny", "tactics_allow", "banned", "mutation", "libs", "hidden", "timeout",
+  "heartbeats", "lab"]
+
+namespace CheckToml
+
+private def typeName : Value → String
+  | .string .. => "a string"
+  | .integer .. => "an integer"
+  | .float .. => "a float"
+  | .boolean .. => "a boolean"
+  | .dateTime .. => "a date-time"
+  | .array .. => "an array"
+  | .table' .. => "a table"
+
+private def str (k : String) : Value → Except String String
+  | .string _ s => .ok s
+  | v => .error s!"`{k}` must be a string, found {typeName v}"
+
+private def strArray (k : String) : Value → Except String (Array String)
+  | .array _ xs => xs.mapM fun
+    | .string _ s => .ok s
+    | v => .error s!"`{k}` must be an array of strings, found {typeName v} inside"
+  | v => .error s!"`{k}` must be an array of strings, found {typeName v}"
+
+private def nat (k : String) : Value → Except String Nat
+  | .integer _ n => if n ≥ 0 then .ok n.toNat else .error s!"`{k}` must not be negative"
+  | v => .error s!"`{k}` must be an integer, found {typeName v}"
+
+private def bool (k : String) : Value → Except String Bool
+  | .boolean _ b => .ok b
+  | v => .error s!"`{k}` must be true or false, found {typeName v}"
+
+private def outcome (k : String) (v : Value) : Except String Outcome := do
+  match Outcome.parse (← str k v) with
+  | .ok o => .ok o
+  | .error e => .error s!"`{k}`: {e}"
+
+/-- `"none reason=…"` / `"off reason=…"` with a non-empty reason. -/
+private def reasonAfter (k word s : String) : Except String String :=
+  match Text.dropPrefix? (Text.trim s) (word ++ " reason=") with
+  | some r => if (Text.trim r).isEmpty then .error s!"`{k}`: the reason is empty" else .ok (Text.trim r)
+  | none => .error s!"`{k}` must be an array or \"{word} reason=…\""
+
+private def decodeTable (t : Table) : Except String CheckConfig := do
+  for key in t.keys do
+    unless checkTomlKeys.contains key.toString do
+      throw s!"unknown key `{key}` (the keys are listed in AUTHORING §7.8)"
+  let get? (k : String) : Option Value := t.find? (Lean.Name.mkSimple k)
+  let some ev := get? "expect" | throw "`expect` is required"
+  let mut c : CheckConfig := { expect := ← outcome "expect" ev }
+  if let some v := get? "goal" then c := { c with goal := some (← outcome "goal" v) }
+  if let some v := get? "locked" then c := { c with locked := ← strArray "locked" v }
+  if let some v := get? "either" then
+    let pairs ← match v with
+      | .array _ xs => xs.mapM fun x => do
+          let ys ← strArray "either" x
+          if h : ys.size = 2 then pure (ys[0], ys[1])
+          else throw "`either` must be an array of [true_slot, false_slot] pairs"
+      | v => throw s!"`either` must be an array of pairs, found {typeName v}"
+    c := { c with either := pairs }
+  if let some v := get? "learner_defs" then c := { c with learnerDefs := ← strArray "learner_defs" v }
+  if let some v := get? "learner_statements" then
+    c := { c with learnerStatements := ← strArray "learner_statements" v }
+  if let some v := get? "kills" then c := { c with kills := ← strArray "kills" v }
+  if let some v := get? "witness" then
+    let w ← match v with
+      | .string _ s => WitnessSpec.none <$> reasonAfter "witness" "none" s
+      | v => WitnessSpec.names <$> strArray "witness" v
+    c := { c with witness := w }
+  if let some v := get? "hypotheses" then
+    let s ← str "hypotheses" v
+    let h ← if Text.trim s == "all-used" then pure Hypotheses.allUsed
+      else Hypotheses.off <$> reasonAfter "hypotheses" "off" s
+    c := { c with hypotheses := h }
+  if let some v := get? "meta" then
+    let m ← match ← str "meta" v with
+      | "none" => pure MetaMode.none
+      | "same-file" => pure .sameFile
+      | "module" => pure .module
+      | s => throw s!"`meta` must be none, same-file or module, found `{s}`"
+    c := { c with metaMode := m }
+  if let some v := get? "search" then c := { c with search := ← bool "search" v }
+  if let some v := get? "axioms" then
+    let a ← match v with
+      | .string _ "standard" => pure AxiomPolicy.standard
+      | .string _ "constructive" => pure .constructive
+      | .string _ s => throw s!"`axioms` must be standard, constructive or a list, found `{s}`"
+      | v => AxiomPolicy.explicit <$> strArray "axioms" v
+    c := { c with axioms := a }
+  if let some v := get? "imports" then c := { c with imports := some (← strArray "imports" v) }
+  if let some v := get? "forbid_constants" then
+    c := { c with forbidConstants := ← strArray "forbid_constants" v }
+  if let some v := get? "vocabulary" then c := { c with vocabulary := ← strArray "vocabulary" v }
+  if let some v := get? "tactics_deny" then c := { c with tacticsDeny := ← strArray "tactics_deny" v }
+  if let some v := get? "tactics_allow" then c := { c with tacticsAllow := ← strArray "tactics_allow" v }
+  if let some v := get? "banned" then
+    let b ← match ← str "banned" v with
+      | "default" => pure BannedMode.default
+      | "gate" => pure .gate
+      | s => throw s!"`banned` must be default or gate, found `{s}`"
+    c := { c with banned := b }
+  if let some v := get? "mutation" then
+    let .table' _ mt := v | throw s!"`mutation` must be an inline table, found {typeName v}"
+    for key in mt.keys do
+      unless #["spec", "impl", "inputs", "max"].contains key.toString do
+        throw s!"unknown key `mutation.{key}`"
+    let field (k : String) : Except String String := do
+      let some x := mt.find? (Lean.Name.mkSimple k) | throw s!"`mutation.{k}` is required"
+      str s!"mutation.{k}" x
+    let mx ← match mt.find? `max with
+      | some x => nat "mutation.max" x
+      | none => pure 12
+    if mx > 12 then throw "`mutation.max` is at most 12 (§8.8)"
+    c := { c with mutation := some { spec := ← field "spec", impl := ← field "impl",
+                                     inputs := ← field "inputs", max := mx } }
+  if let some v := get? "libs" then c := { c with libs := ← strArray "libs" v }
+  if let some v := get? "hidden" then c := { c with hidden := some (← str "hidden" v) }
+  if let some v := get? "timeout" then
+    let n ← nat "timeout" v
+    unless 0 < n && n ≤ maxTimeout do throw s!"`timeout` must be between 1 and {maxTimeout} seconds"
+    c := { c with timeout := n }
+  if let some v := get? "heartbeats" then
+    let n ← nat "heartbeats" v
+    unless 0 < n && n ≤ heartbeatCap do
+      throw s!"`heartbeats` may be lowered, never raised above the course cap {heartbeatCap}"
+    c := { c with heartbeats := n }
+  if let some v := get? "lab" then c := { c with lab := some (← str "lab" v) }
+  return c
+
+end CheckToml
+
+namespace CheckConfig
+
+/-- Decode a parsed TOML table. -/
+def ofTable (t : Table) : Except String CheckConfig := CheckToml.decodeTable t
+
+/-- Parse `check.toml` text. Errors carry `fileName` and the TOML position. -/
+def parse (text : String) (fileName : String := "check.toml") : IO (Except String CheckConfig) := do
+  let ictx := Lean.Parser.mkInputContext text fileName
+  match (← (loadToml ictx).toBaseIO) with
+  | .ok t => return (ofTable t).mapError (s!"{fileName}: " ++ ·)
+  | .error log =>
+    let msgs ← log.toList.mapM (·.toString)
+    return .error (Text.trim ("\n".intercalate msgs))
+
+def load (path : System.FilePath) : IO (Except String CheckConfig) := do
+  unless (← path.pathExists) do return .error s!"{path}: missing check.toml"
+  parse (← IO.FS.readFile path) path.toString
+
+/-- The axioms graded theorems may depend on. -/
+def allowedAxioms (c : CheckConfig) : Array String :=
+  match c.axioms with
+  | .standard => standardAxioms
+  | .constructive => constructiveAxioms
+  | .explicit ns => standardAxioms ++ ns
+
+/-- Import roots the learner file may use. -/
+def importRoots (c : CheckConfig) (pkg : Package) : Array String :=
+  c.imports.getD pkg.defaultImports
+
+/-- Every declaration name the header mentions (for existence checks against the challenge). -/
+def headerNames (c : CheckConfig) : Array String :=
+  c.locked ++ c.kills ++ c.learnerDefs ++ c.learnerStatements ++
+  (match c.witness with | .names ns => ns | _ => #[]) ++
+  c.either.flatMap (fun (a, b) => #[a, b])
+
+/-- Context-free authoring rules of §7.8. Item-kind rules (a starter needs `goal`, …) are the
+CLI's `dev` lints. -/
+def authoringProblems (c : CheckConfig) : Array String := Id.run do
+  let mut ps := #[]
+  if c.goal == some .pass && c.witness == .unspecified then
+    ps := ps.push "a `pass` goal needs `witness = [...]` or `witness = \"none reason=…\"`"
+  if !c.learnerDefs.isEmpty && c.kills.isEmpty then
+    ps := ps.push "an item with `learner_defs` needs `kills`"
+  if !(c.learnerDefs.isEmpty && c.learnerStatements.isEmpty) && c.vocabulary.isEmpty then
+    ps := ps.push "an item with `learner_defs` or `learner_statements` needs `vocabulary`"
+  if (c.axioms matches .explicit _) && c.goal.isSome then
+    ps := ps.push "an explicit `axioms` list is for demos with `expect` only"
+  if !c.tacticsAllow.isEmpty && c.goal.isSome then
+    ps := ps.push "`tactics_allow` is only for teaching demos"
+  return ps
+
+end CheckConfig
+
+-- Build-time tests (they run whenever this module is compiled).
+#eval show IO Unit from do
+  let full := "expect      = \"sorry\"
+goal        = \"pass\"
+locked      = [\"and_swap\", \"or_swap\"]
+either      = [[\"s1\", \"s1_neg\"]]
+learner_defs       = [\"EventuallyPositive\"]
+learner_statements = [\"spec\"]
+kills       = [\"holds_ref\", \"kills_m1\"]
+witness     = [\"hyps_sat\"]
+hypotheses  = \"all-used\"
+meta        = \"none\"
+search      = false
+axioms      = \"constructive\"
+imports     = [\"Init\", \"Std\"]
+forbid_constants = [\"Nat.exists_infinite_primes\"]
+vocabulary  = [\"Sorted\", \"List.Perm\"]
+tactics_deny  = [\"omega\"]
+tactics_allow = []
+banned      = \"gate\"
+mutation    = { spec = \"spec\", impl = \"insertImpl\", inputs = \"Hidden.inputs\", max = 12 }
+libs        = [\"Lib.v1\", \"Lib.v2\"]
+hidden      = \"Hidden.lean\"
+timeout     = 60
+heartbeats  = 200000
+lab         = \"proof-theater\"
+"
+  let c ← match ← CheckConfig.parse full with
+    | .ok c => pure c
+    | .error e => throw (IO.userError e)
+  unless c.goal == some .pass && c.locked == #["and_swap", "or_swap"] && c.either == #[("s1", "s1_neg")]
+      && c.axioms == .constructive && c.banned == .gate && c.witness == .names #["hyps_sat"]
+      && c.mutation == some { spec := "spec", impl := "insertImpl", inputs := "Hidden.inputs" }
+      && c.allowedAxioms == constructiveAxioms do
+    throw (IO.userError s!"check.toml decode mismatch: {repr c}")
+  -- each of these must be rejected
+  for bad in ["goal = \"pass\"",                        -- no expect
+              "expect = \"pass\"\nextra = 1",           -- unknown key
+              "expect = \"pass\"\nlocked = \"x\"",      -- wrong type
+              "expect = \"pass\"\ntimeout = 500",       -- above the maximum
+              "expect = \"pass\"\nheartbeats = 400000", -- above the cap
+              "expect = \"bogus\"",                     -- outcome grammar
+              "expect = \"pass\"\nwitness = \"none\"",  -- reason missing
+              "expect = \"pass\"\neither = [[\"a\"]]",  -- not a pair
+              "expect = \"pass\"\nmutation = { spec = \"s\" }",
+              "expect = "] do
+    if let .ok _ ← CheckConfig.parse bad then
+      throw (IO.userError s!"check.toml should have been rejected:\n{bad}")
+  let some c ← (CheckConfig.parse "expect = \"sorry\"\ngoal = \"pass\"\n").map (·.toOption)
+    | throw (IO.userError "minimal check.toml rejected")
+  unless c.authoringProblems.size == 1 do throw (IO.userError "missing witness not reported")
+
+end Common

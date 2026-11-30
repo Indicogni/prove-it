@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M33",
+  "belief": "Lean is inconsistent: `n + 0 = n` by `rfl` but not `0 + n = n`.",
+  "truth": "`Nat.add` recurses on its second argument [V].",
+  "placements": [
+    {
+      "lesson": "07-01"
+    },
+    {
+      "lesson": "08-01"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M50",
+  "belief": "Finding lemma names means memorizing Mathlib.",
+  "truth": "Names follow a convention; search finds the rest.",
+  "placements": [
+    {
+      "lesson": "30-02"
+    }
+  ]
+}

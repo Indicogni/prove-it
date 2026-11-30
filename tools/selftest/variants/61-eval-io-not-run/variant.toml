@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "an exercise `#eval` with `IO` that would replace the grader is not run; the axiom proof fails (red team r2; isolated engine copy)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+iso     = "true"
+check   = "axioms"
+message = 'checker does not run it'
+absent  = 'goal met'
+owner   = "WORKER"

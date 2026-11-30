@@ -1,0 +1,125 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "00",
+  "figures": [
+    {
+      "id": "I1",
+      "title": "Tests sample, proofs cover (input grid; dots; shaded grid)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-01"
+        },
+        {
+          "lesson": "01-05"
+        }
+      ],
+      "misread": "\"covers\" means covers the statement as written"
+    },
+    {
+      "id": "I2",
+      "title": "The de Bruijn criterion (big untrusted box, small kernel)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-04"
+        },
+        {
+          "lesson": "41-05"
+        }
+      ],
+      "misread": "the kernel is bug-free / axioms are not trusted"
+    },
+    {
+      "id": "I3",
+      "title": "Statement versus proof card (\"you audit\" / \"Lean audits\")",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-04"
+        },
+        {
+          "lesson": "12-01"
+        }
+      ],
+      "misread": "a checked proof makes the statement right"
+    },
+    {
+      "id": "I38",
+      "title": "The course map (generated from front matter)",
+      "form": [
+        "L",
+        "G"
+      ],
+      "placements": [
+        {
+          "page": "home"
+        },
+        {
+          "lesson": "00-05"
+        }
+      ],
+      "misread": "the order is fixed for everyone"
+    },
+    {
+      "id": "I39",
+      "title": "Spine and branches (generated from `course.json`)",
+      "form": [
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "00-05"
+        },
+        {
+          "lesson": "12-06"
+        },
+        {
+          "page": "home"
+        }
+      ],
+      "misread": "the branches are separate courses"
+    },
+    {
+      "id": "I40",
+      "title": "`clamp`'s input plane with the untested region `lo > hi`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-02"
+        }
+      ],
+      "misread": "the tests were badly written"
+    },
+    {
+      "id": "I41",
+      "title": "Spoken-reading and Unicode input card (glyph, `\\abbrev`, spoken reading)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-03",
+          "note": "reading"
+        },
+        {
+          "lesson": "01-01",
+          "note": "input"
+        },
+        {
+          "lesson": "03-04"
+        }
+      ],
+      "misread": "you must type Unicode by hand"
+    }
+  ]
+}

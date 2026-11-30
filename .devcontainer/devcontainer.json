@@ -1,42 +1,29 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Indicogni LLC
+//
+// The core dev container (AUTHORING §13.10). The base image is pinned by digest (the same
+// image and digest as the sibling TLA+ course: Debian 12 with Node 22 for the site build).
+// elan and the Lean toolchain come from scripts/get-tools.sh, checked against the SHA-256 values in
+// tools.lock (the image has no zstd, so get-tools uses the toolchain's .zip archive).
+// The engine is built once here (lake build), so ./prove starts at once.
+// No added capabilities, no seccomp changes, no forwarded ports, no `curl | bash`.
+// Consequently `./prove check --sandbox` cannot run in this container; ./prove doctor says so and
+// the sandboxed verdict comes from CI (AUTHORING §8.2, §13.10).
 {
-  "name": "Prove It — Lean 4 Verification Environment",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "containerUser": "vscode",
-  "remoteUser": "vscode",
-  "updateRemoteUserUID": true,
-  "mounts": [],
+  "name": "Prove It (Lean 4, core)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:5.2.7-22-bookworm@sha256:48796309693b0f696394668b323afb5fb0b6907d31e20e1f8db19488659d4f65",
   "remoteEnv": {
-    "PATH": "${containerEnv:HOME}/.elan/bin:${containerEnv:PATH}",
-    "ELAN_HOME": "${containerEnv:HOME}/.elan"
+    "PATH": "${containerEnv:HOME}/.elan/bin:${containerEnv:PATH}"
   },
-  "onCreateCommand": [
-    "/bin/bash",
-    "-c",
-    "set -euo pipefail; tmp_installer=\"$(mktemp)\"; trap 'rm -f \"$tmp_installer\"' EXIT; curl --proto '=https' --tlsv1.2 -sSfL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh -o \"$tmp_installer\"; sh \"$tmp_installer\" -y --no-modify-path --default-toolchain leanprover/lean4:v4.36.0; \"$HOME/.elan/bin/elan\" --version; \"$HOME/.elan/bin/lean\" --version; \"$HOME/.elan/bin/lake\" build"
-  ],
-  "postCreateCommand": [
-    "/bin/bash",
-    "-c",
-    "set -euo pipefail; git config --local core.hooksPath .githooks || true"
-  ],
-  "forwardPorts": [8000],
-  "portsAttributes": {
-    "8000": {
-      "label": "Prove It Web Course (127.0.0.1)",
-      "onAutoForward": "notify"
-    }
-  },
+  "forwardPorts": [],
+  "postCreateCommand": "scripts/get-tools.sh && PATH=\"$HOME/.elan/bin:$PATH\" lake build && PATH=\"$HOME/.elan/bin:$PATH\" ./prove doctor",
   "customizations": {
     "vscode": {
-      "extensions": [
-        "leanprover.lean4"
-      ],
-      "settings": {
-        "files.eol": "\n",
-        "files.trimTrailingWhitespace": true,
-        "telemetry.telemetryLevel": "off",
-        "lean4.toolchainPath": "${containerEnv:HOME}/.elan/toolchains/leanprover--lean4---v4.36.0"
-      }
+      // The official Lean 4 extension, pinned to the release whose settings .vscode/settings.json uses.
+      "extensions": ["leanprover.lean4@0.0.242"]
+    },
+    "codespaces": {
+      "openFiles": ["START.md"]
     }
   }
 }

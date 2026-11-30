@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M57",
+  "belief": "A structure value has identity, like an object.",
+  "truth": "It is a value; equal fields mean equal structures.",
+  "placements": [
+    {
+      "lesson": "02-01"
+    }
+  ]
+}

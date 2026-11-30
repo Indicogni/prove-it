@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M93",
+  "belief": "A definition Lean accepted computes under `rfl` and `decide`.",
+  "truth": "A definition by well-founded recursion is irreducible: `rfl` and `decide` fail even on closed inputs [V]; test it with `#guard`, prove with its equations.",
+  "placements": [
+    {
+      "lesson": "09-03"
+    },
+    {
+      "lesson": "41-04"
+    }
+  ]
+}

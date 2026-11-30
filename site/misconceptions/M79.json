@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "M79",
+  "belief": "A theorem about the Lean function covers the compiled program.",
+  "truth": "`implemented_by`, `@[extern]` and `Float` break that link.",
+  "placements": [
+    {
+      "lesson": "24-05",
+      "note": "preview"
+    },
+    {
+      "lesson": "25-04"
+    },
+    {
+      "lesson": "41-05"
+    }
+  ]
+}

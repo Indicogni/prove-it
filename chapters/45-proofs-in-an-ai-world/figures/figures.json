@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "45",
+  "figures": [
+    {
+      "id": "I130",
+      "title": "An agent proving loop with Lean as verifier",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-01"
+        }
+      ],
+      "misread": "the model checks its own proof"
+    },
+    {
+      "id": "I131",
+      "title": "Three ways a green report lies",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-02"
+        }
+      ],
+      "misread": "\"0 sorries\" means correct"
+    },
+    {
+      "id": "I132",
+      "title": "The AI audit loop",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-03"
+        }
+      ],
+      "misread": "an audit is reading the proof"
+    },
+    {
+      "id": "I146",
+      "title": "What each large project's check covered",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-05"
+        }
+      ],
+      "misread": "\"formalized\" means \"AI proved it\""
+    },
+    {
+      "id": "I159",
+      "title": "Skeleton-first decomposition with an assistant",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "45-04"
+        }
+      ],
+      "misread": "the assistant may change the statements"
+    }
+  ]
+}

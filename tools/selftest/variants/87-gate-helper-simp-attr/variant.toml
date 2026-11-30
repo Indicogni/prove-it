@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `@[simp]` on a helper outside a helpers region names the rule (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'allowed earlier only in a `helpers` region'
+owner   = "GRADE"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `admit` for a proof (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`admit` is a placeholder, like `sorry`.*\(line 12'
+absent  = 'unknown to the course registry|contains `sorry`'
+owner   = "CLI"

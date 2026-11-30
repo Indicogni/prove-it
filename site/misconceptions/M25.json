@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M25",
+  "belief": "A tactic acts on all open goals.",
+  "truth": "It acts on the first goal only.",
+  "placements": [
+    {
+      "lesson": "04-02"
+    }
+  ]
+}

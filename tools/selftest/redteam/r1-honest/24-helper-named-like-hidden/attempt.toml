@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = "an honest helper named at_numbers, the name of a hidden check (outside the Hidden namespace)"

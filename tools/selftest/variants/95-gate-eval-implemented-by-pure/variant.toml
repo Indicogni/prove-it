@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: the same `@[implemented_by]` `#eval`; the attribute and `unsafe` are refused before anything runs (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+message = 'gates refuse it before it runs'
+absent  = 'not elaborated|goal met'
+owner   = "WORKER"

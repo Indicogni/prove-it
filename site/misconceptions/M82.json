@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M82",
+  "belief": "`use`, `by_contra` and `ring` are part of Lean.",
+  "truth": "They come from Mathlib; core Lean says \"unknown tactic\" [V].",
+  "placements": [
+    {
+      "lesson": "30-01"
+    }
+  ]
+}

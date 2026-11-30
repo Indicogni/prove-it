@@ -1,0 +1,209 @@
+{
+ "v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "98-fixture-every-block/examples/OrSwap",
+ "decl": "OrSwap.or_swap",
+ "anchors": [
+  {
+   "anchor": "s2",
+   "prompt": "you have h : p ∨ q and must prove q ∨ p",
+   "before": [
+    {
+     "text": "p q : Prop\nh : p ∨ q\n⊢ q ∨ p",
+     "target": "q ∨ p",
+     "mvar": "g2",
+     "hyps": [
+      {
+       "value": null,
+       "type": "Prop",
+       "names": [
+        "p",
+        "q"
+       ]
+      },
+      {
+       "value": null,
+       "type": "p ∨ q",
+       "names": [
+        "h"
+       ]
+      }
+     ],
+     "case": null
+    }
+   ],
+   "candidates": [
+    {
+     "tactic": "rcases h with hp | hq",
+     "result": "progress",
+     "after": [
+      {
+       "text": "case inl\np q : Prop\nhp : p\n⊢ q ∨ p",
+       "target": "q ∨ p",
+       "mvar": null,
+       "hyps": [
+        {
+         "value": null,
+         "type": "Prop",
+         "names": [
+          "p",
+          "q"
+         ]
+        },
+        {
+         "value": null,
+         "type": "p",
+         "names": [
+          "hp"
+         ]
+        }
+       ],
+       "case": "inl"
+      },
+      {
+       "text": "case inr\np q : Prop\nhq : q\n⊢ q ∨ p",
+       "target": "q ∨ p",
+       "mvar": null,
+       "hyps": [
+        {
+         "value": null,
+         "type": "Prop",
+         "names": [
+          "p",
+          "q"
+         ]
+        },
+        {
+         "value": null,
+         "type": "q",
+         "names": [
+          "hq"
+         ]
+        }
+       ],
+       "case": "inr"
+      }
+     ],
+     "messages": []
+    },
+    {
+     "tactic": "left",
+     "result": "progress",
+     "after": [
+      {
+       "text": "p q : Prop\nh : p ∨ q\n⊢ q",
+       "target": "q",
+       "mvar": null,
+       "hyps": [
+        {
+         "value": null,
+         "type": "Prop",
+         "names": [
+          "p",
+          "q"
+         ]
+        },
+        {
+         "value": null,
+         "type": "p ∨ q",
+         "names": [
+          "h"
+         ]
+        }
+       ],
+       "case": null
+      }
+     ],
+     "messages": []
+    },
+    {
+     "tactic": "right",
+     "result": "progress",
+     "after": [
+      {
+       "text": "p q : Prop\nh : p ∨ q\n⊢ p",
+       "target": "p",
+       "mvar": null,
+       "hyps": [
+        {
+         "value": null,
+         "type": "Prop",
+         "names": [
+          "p",
+          "q"
+         ]
+        },
+        {
+         "value": null,
+         "type": "p ∨ q",
+         "names": [
+          "h"
+         ]
+        }
+       ],
+       "case": null
+      }
+     ],
+     "messages": []
+    },
+    {
+     "tactic": "constructor",
+     "result": "progress",
+     "after": [
+      {
+       "text": "p q : Prop\nh : p ∨ q\n⊢ q",
+       "target": "q",
+       "mvar": null,
+       "hyps": [
+        {
+         "value": null,
+         "type": "Prop",
+         "names": [
+          "p",
+          "q"
+         ]
+        },
+        {
+         "value": null,
+         "type": "p ∨ q",
+         "names": [
+          "h"
+         ]
+        }
+       ],
+       "case": null
+      }
+     ],
+     "messages": [
+      {
+       "severity": "warning",
+       "text": "Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.\n\nHint: Use `constructor!` to apply the first matching constructor without this warning:\n  [apply] constructor!"
+      }
+     ]
+    },
+    {
+     "tactic": "exact h",
+     "result": "error",
+     "after": [],
+     "messages": [
+      {
+       "severity": "error",
+       "text": "Type mismatch\n  h\nhas type\n  p ∨ q\nbut is expected to have type\n  q ∨ p"
+      }
+     ]
+    },
+    {
+     "tactic": "assumption",
+     "result": "error",
+     "after": [],
+     "messages": [
+      {
+       "severity": "error",
+       "text": "Tactic `assumption` failed\n\np q : Prop\nh : p ∨ q\n⊢ q ∨ p"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

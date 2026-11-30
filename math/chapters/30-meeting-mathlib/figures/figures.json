@@ -1,0 +1,64 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "30",
+  "figures": [
+    {
+      "id": "I27",
+      "title": "Decoding a Mathlib name",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-02"
+        }
+      ],
+      "misread": "names are arbitrary"
+    },
+    {
+      "id": "I68",
+      "title": "Version-smell checklist (Lean 3, old names, Mathlib-only tactics)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-01"
+        }
+      ],
+      "misread": "every snippet online fits your pin"
+    },
+    {
+      "id": "I95",
+      "title": "A slice of Mathlib's algebraic hierarchy",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "30-04"
+        },
+        {
+          "lesson": "36-02"
+        }
+      ],
+      "misread": "the hierarchy is OOP inheritance"
+    },
+    {
+      "id": "I96",
+      "title": "Hidden differences under `pp.all`",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "30-05"
+        }
+      ],
+      "misread": "identical printing means identical terms"
+    }
+  ]
+}

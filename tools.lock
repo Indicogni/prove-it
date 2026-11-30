@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT
+# Pinned tools for the course (AUTHORING §13.9). Read by scripts/get-tools.{sh,ps1} and by ./prove doctor.
+# Format: `key = value`, one per line. The control is the commit hash and the SHA-256 values:
+# every download is checked against them before anything in it runs, and ./prove doctor compares
+# the commit that `lean --version` prints with lean.commit, never the version string.
+# Provenance and upgrade steps: TOOLS-PROVENANCE.md. Upgrades go through a pull request that
+# re-runs everything and regenerates generated/ (at most once per stable release, after rc-canary).
+
+# --- Lean 4 toolchain (core and math packages; both lean-toolchain files must equal lean.toolchain) ---
+lean.toolchain = leanprover/lean4:v4.36.0
+lean.version = 4.36.0
+lean.commit = 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+# elan's directory name for this toolchain, under $ELAN_HOME/toolchains/
+lean.elan-dir = leanprover--lean4---v4.36.0
+# Release archives of github.com/leanprover/lean4, tag v4.36.0. Each archive holds one top-level folder.
+lean.linux-x64.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+lean.linux-x64.sha256 = 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+lean.linux-x64.zip.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.zip
+lean.linux-x64.zip.sha256 = 92a996be487b48e1c2f2985be6b150490475c94d02f5a5e26665a9dab780902a
+lean.linux-aarch64.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux_aarch64.tar.zst
+lean.linux-aarch64.sha256 = 35471998152191ef809418ce5bf61f8fc5f209e5e3be05b48bdc4949fdb3e726
+lean.linux-aarch64.zip.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux_aarch64.zip
+lean.linux-aarch64.zip.sha256 = 3f738f79418929e215b69661c7cc34dba193ee1db648cb9b5020efbd9118bab6
+lean.mac-x64.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-darwin.tar.zst
+lean.mac-x64.sha256 = 476f9dcf7bee6a070e39a6b15cab7ada48b0086bd91d6e61aa1a454d3da409ce
+lean.mac-x64.zip.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-darwin.zip
+lean.mac-x64.zip.sha256 = 39d519550cc574ff8814f5a7d3da9bcc8fd8e27c37ac79ef75a23b66b18fa5e2
+lean.mac-aarch64.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-darwin_aarch64.tar.zst
+lean.mac-aarch64.sha256 = 49acada8749ad1343eff1224a3d2510ac61ed53363d37b5e738e8c587e7deabd
+lean.mac-aarch64.zip.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-darwin_aarch64.zip
+lean.mac-aarch64.zip.sha256 = 35ea8a8eba3d014feb16414610454322f6aad7679f8f0d9f09fb63754bb16e39
+lean.windows-x64.zip.url = https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-windows.zip
+lean.windows-x64.zip.sha256 = 5af5f955df6cfe37082d71c56c7d47fe620faa9f59e14b917b43976c08dc676b
+
+# --- elan, the Lean toolchain manager (installed from its release archive, never `curl | sh`) ---
+elan.version = 4.4.0
+elan.commit = 3cc76985a1becb3c03cd65c1c5007e6f186ae474
+elan.linux-x64.url = https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz
+elan.linux-x64.sha256 = 0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2
+elan.linux-aarch64.url = https://github.com/leanprover/elan/releases/download/v4.4.0/elan-aarch64-unknown-linux-gnu.tar.gz
+elan.linux-aarch64.sha256 = 45cde3006f82f98804c94cf2ca4949d117060a5f3cc8afa62f523759947ee21f
+elan.mac-x64.url = https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-apple-darwin.tar.gz
+elan.mac-x64.sha256 = a5123096d662216ceaf69d68d6bbabb118c024d20d270bf0d639a830dd4ff97e
+elan.mac-aarch64.url = https://github.com/leanprover/elan/releases/download/v4.4.0/elan-aarch64-apple-darwin.tar.gz
+elan.mac-aarch64.sha256 = 27af24edeace839730e8c9119783f12d5f694327d4771605021ca09db1ab0a87
+elan.windows-x64.url = https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-pc-windows-msvc.zip
+elan.windows-x64.sha256 = 63f50605424284927799702347e2bdbd99d017b9d80ae083c65ee2189c4caf75
+
+# --- Mathlib (math package only; math/lake-manifest.json must record this rev) ---
+mathlib.tag = v4.36.0
+mathlib.rev = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+# --- gitleaks (CI only: scripts/get-tools.sh --gitleaks) ---
+gitleaks.version = 8.30.1
+gitleaks.linux-x64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+gitleaks.linux-x64.sha256 = 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+gitleaks.linux-aarch64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_arm64.tar.gz
+gitleaks.linux-aarch64.sha256 = e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+gitleaks.mac-x64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_x64.tar.gz
+gitleaks.mac-x64.sha256 = dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709
+gitleaks.mac-aarch64.url = https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz
+gitleaks.mac-aarch64.sha256 = b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5

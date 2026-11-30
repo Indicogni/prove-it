@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a tactic used before its introducing lesson (`simp_all` at 05-01; registry policy)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"   # copied over the item's learner file
+command = "check"
+verdict = "fail"   # pass | fail | starter
+exit    = 1
+check   = "policy"   # the failing check (CheckId slug)
+message = 'simp_all'   # a regex the output must match
+owner   = "CLI"

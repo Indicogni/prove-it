@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "id": "M75",
+  "belief": "A contract checks the code against what I meant.",
+  "truth": "It checks against what you wrote; a weak postcondition passes.",
+  "placements": [
+    {
+      "lesson": "22-01",
+      "note": "preview"
+    },
+    {
+      "lesson": "22-02"
+    },
+    {
+      "lesson": "22-05"
+    }
+  ]
+}

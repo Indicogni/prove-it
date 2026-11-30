@@ -1,0 +1,254 @@
+{
+  "constants": [{"decl":"calc_demo","name":"Nat","part":"learner","range":[3,29,3,32]}],
+  "decls": [
+    {
+      "axioms": [],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "calc_demo",
+      "part": "learner",
+      "range": [3,0,6,15],
+      "type": "∀ (a b c d : Nat), a = b → b = c → c = d → a = d",
+      "typeHash": "359565295",
+      "usesSorry": false
+    }
+  ],
+  "evals": [],
+  "headerOk": true,
+  "imports": ["Init"],
+  "incomplete": [],
+  "messages": [],
+  "steps": [
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c","d"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null},{"names":["h3"],"type":"c = d","value":null}],"mvar":"g1","target":"a = d","text":"a b c d : Nat\nh1 : a = b\nh2 : b = c\nh3 : c = d\n⊢ a = d"}],
+      "closed": ["g1"],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [3,84,6,15],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c","d"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null},{"names":["h3"],"type":"c = d","value":null}],"mvar":"g1","target":"a = d","text":"a b c d : Nat\nh1 : a = b\nh2 : b = c\nh3 : c = d\n⊢ a = d"}],
+      "closed": ["g1"],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "calcTactic",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": [],
+      "part": "learner",
+      "range": [4,2,6,15],
+      "tactic": "calc a = b := h1\n    _ = c := by rw [h2]\n    _ = d := h3"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [],
+      "closed": [],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "calcStep",
+      "label": null,
+      "messages": [],
+      "n": 3,
+      "new": [],
+      "part": "learner",
+      "range": [4,7,4,18],
+      "tactic": "a = b := h1"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [],
+      "closed": [],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "calcStep",
+      "label": null,
+      "messages": [],
+      "n": 4,
+      "new": [],
+      "part": "learner",
+      "range": [5,4,5,23],
+      "tactic": "_ = c := by rw [h2]"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c","d"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null},{"names":["h3"],"type":"c = d","value":null}],"mvar":"g2","target":"b = c","text":"a b c d : Nat\nh1 : a = b\nh2 : b = c\nh3 : c = d\n⊢ b = c"}],
+      "closed": ["g2"],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 5,
+      "new": [],
+      "part": "learner",
+      "range": [5,13,5,23],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c","d"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null},{"names":["h3"],"type":"c = d","value":null}],"mvar":"g2","target":"b = c","text":"a b c d : Nat\nh1 : a = b\nh2 : b = c\nh3 : c = d\n⊢ b = c"}],
+      "closed": ["g2"],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "rwSeq",
+      "label": null,
+      "messages": [],
+      "n": 6,
+      "new": [],
+      "part": "learner",
+      "range": [5,16,5,23],
+      "tactic": "rw [h2]"
+    },
+    {
+      "after": [{"case":null,"hyps":[{"names":["a","b","c","d"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null},{"names":["h3"],"type":"c = d","value":null}],"mvar":"g3","target":"c = c","text":"a b c d : Nat\nh1 : a = b\nh2 : b = c\nh3 : c = d\n⊢ c = c"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c","d"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null},{"names":["h3"],"type":"c = d","value":null}],"mvar":"g2","target":"b = c","text":"a b c d : Nat\nh1 : a = b\nh2 : b = c\nh3 : c = d\n⊢ b = c"}],
+      "closed": ["g2"],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "rwRule",
+      "label": null,
+      "messages": [],
+      "n": 7,
+      "new": ["g3"],
+      "part": "learner",
+      "range": [5,20,5,22],
+      "tactic": "h2"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [],
+      "closed": [],
+      "decl": "calc_demo",
+      "failed": false,
+      "kind": "calcStep",
+      "label": null,
+      "messages": [],
+      "n": 8,
+      "new": [],
+      "part": "learner",
+      "range": [6,4,6,15],
+      "tactic": "_ = d := h3"
+    }
+  ],
+  "syntaxNodes": [
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [3,0,6,15]
+    },
+    {"decl":"calc_demo","kind":"Lean.Parser.Command.theorem","part":"learner","range":[3,0,6,15]},
+    {"decl":"calc_demo","kind":"Lean.Parser.Command.declId","part":"learner","range":[3,8,3,17]},
+    {"decl":"calc_demo","kind":"Lean.Parser.Command.declSig","part":"learner","range":[3,18,3,80]},
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,18,3,33]
+    },
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,34,3,46]
+    },
+    {"decl":"calc_demo","kind":"«term_=_»","part":"learner","range":[3,40,3,45]},
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,47,3,59]
+    },
+    {"decl":"calc_demo","kind":"«term_=_»","part":"learner","range":[3,53,3,58]},
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,60,3,72]
+    },
+    {"decl":"calc_demo","kind":"«term_=_»","part":"learner","range":[3,66,3,71]},
+    {"decl":"calc_demo","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[3,73,3,80]},
+    {"decl":"calc_demo","kind":"«term_=_»","part":"learner","range":[3,75,3,80]},
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [3,81,6,15]
+    },
+    {"decl":"calc_demo","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[3,84,6,15]},
+    {"decl":"calc_demo","kind":"«term_=_»","part":"learner","range":[4,7,4,12]},
+    {"decl":"calc_demo","kind":"«term_=_»","part":"learner","range":[5,4,5,9]},
+    {"decl":"calc_demo","kind":"Lean.Parser.Term.hole","part":"learner","range":[5,4,5,5]},
+    {"decl":"calc_demo","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[5,13,5,23]},
+    {"decl":"calc_demo","kind":"«term_=_»","part":"learner","range":[6,4,6,9]},
+    {"decl":"calc_demo","kind":"Lean.Parser.Term.hole","part":"learner","range":[6,4,6,5]}
+  ],
+  "tactics": [
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [4,2,6,15],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "calc a = b := h1"
+    },
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [4,2,6,15],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "calc a = b := h1"
+    },
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.calcTactic",
+      "part": "learner",
+      "range": [4,2,6,15],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "calc a = b := h1"
+    },
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [5,16,5,23],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [h2]"
+    },
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [5,16,5,23],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [h2]"
+    },
+    {
+      "decl": "calc_demo",
+      "kind": "Lean.Parser.Tactic.rwSeq",
+      "part": "learner",
+      "range": [5,16,5,23],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [h2]"
+    }
+  ]
+}

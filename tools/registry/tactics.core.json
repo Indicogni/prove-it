@@ -1,0 +1,818 @@
+{
+  "v": 1,
+  "_comment": "Registry source for generated/tactics.core.json (AUTHORING 3.7 rules 2 and 4, 9.4). `key` is the schedule key in generated/schedule.tactics.json (introducing lessons come from there); `kind` and `predicate` are the (syntax kind, sub-node predicate) entry; each `id` has a demo region `-- @entry <id>` in core/Tactics.lean. `./prove dev tactics` elaborates the demos, confirms each kind in its region, and writes the registry. Owner: CLI builder.",
+  "entries": [
+    {
+      "key": "rfl",
+      "id": "rfl",
+      "kind": "Lean.Parser.Tactic.tacticRfl",
+      "predicate": {},
+      "meaning": "closes a goal whose two sides compute to the same term",
+      "territory": "equations that hold by computation",
+      "fails": "\"The left-hand side is not definitionally equal to the right-hand side\"",
+      "version_scoped": false
+    },
+    {
+      "key": "decide (plain)",
+      "id": "decide",
+      "kind": "Lean.Parser.Tactic.decide",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "evaluates a decidable proposition to true",
+      "territory": "closed, small, decidable statements",
+      "fails": "\"proved that the proposition is false\", or it cannot evaluate",
+      "version_scoped": false
+    },
+    {
+      "key": "exact",
+      "id": "exact",
+      "kind": "Lean.Parser.Tactic.exact",
+      "predicate": {},
+      "meaning": "closes the goal with a term of exactly its type",
+      "territory": "any goal you can name a proof for",
+      "fails": "\"Type mismatch\" when the term proves something else",
+      "version_scoped": false
+    },
+    {
+      "key": "trivial",
+      "id": "trivial",
+      "kind": "Lean.Parser.Tactic.tacticTrivial",
+      "predicate": {},
+      "meaning": "tries a few closing moves (rfl, True.intro, assumption)",
+      "territory": "goals closed by rfl, True.intro or a hypothesis",
+      "fails": "fails when none of its moves applies",
+      "version_scoped": false
+    },
+    {
+      "key": "sorry",
+      "id": "sorry",
+      "kind": "Lean.Parser.Tactic.tacticSorry",
+      "predicate": {},
+      "meaning": "closes any goal without a proof and marks the declaration",
+      "territory": "unfinished work only",
+      "fails": "never fails; the axiom check reports it",
+      "version_scoped": false
+    },
+    {
+      "key": "constructor",
+      "id": "constructor",
+      "kind": "Lean.Parser.Tactic.constructor",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "applies the first matching constructor of the goal's type",
+      "territory": "goals like p ∧ q, p ↔ q",
+      "fails": "fails when the goal is not an inductive type",
+      "version_scoped": false
+    },
+    {
+      "key": "·",
+      "id": "cdot",
+      "kind": "Lean.cdot",
+      "predicate": {},
+      "meaning": "focuses on the first goal; the block must close it",
+      "territory": "one goal of several",
+      "fails": "\"unsolved goals\" when the block leaves the goal open",
+      "version_scoped": false
+    },
+    {
+      "key": "intro",
+      "id": "intro",
+      "kind": "Lean.Parser.Tactic.intro",
+      "predicate": {},
+      "meaning": "moves a hypothesis or variable from the goal into the context",
+      "territory": "goals of the form p → q or ∀ x, p x",
+      "fails": "fails when the goal is not a function type",
+      "version_scoped": false
+    },
+    {
+      "key": "apply",
+      "id": "apply",
+      "kind": "Lean.Parser.Tactic.apply",
+      "predicate": {},
+      "meaning": "works backwards: uses a lemma whose conclusion matches the goal",
+      "territory": "goals that a lemma concludes",
+      "fails": "\"could not unify\" when the conclusions differ",
+      "version_scoped": false
+    },
+    {
+      "key": "assumption",
+      "id": "assumption",
+      "kind": "Lean.Parser.Tactic.assumption",
+      "predicate": {},
+      "meaning": "closes the goal with a hypothesis of the same type",
+      "territory": "a goal that is already in the context",
+      "fails": "fails when no hypothesis matches",
+      "version_scoped": false
+    },
+    {
+      "key": "have",
+      "id": "have",
+      "kind": "Lean.Parser.Tactic.tacticHave__",
+      "predicate": {},
+      "meaning": "proves an intermediate fact and adds it to the context",
+      "territory": "forward reasoning",
+      "fails": "fails when its own proof fails",
+      "version_scoped": false
+    },
+    {
+      "key": "show",
+      "id": "show",
+      "kind": "Lean.Parser.Tactic.show",
+      "predicate": {},
+      "meaning": "restates the goal in a form that is definitionally equal",
+      "territory": "making the goal readable",
+      "fails": "fails when the new form is not definitionally equal",
+      "version_scoped": false
+    },
+    {
+      "key": "suffices",
+      "id": "suffices",
+      "kind": "Lean.Parser.Tactic.tacticSuffices_",
+      "predicate": {},
+      "meaning": "reduces the goal to a new statement that implies it",
+      "territory": "backward reasoning in two steps",
+      "fails": "fails when the stated fact does not close the goal",
+      "version_scoped": false
+    },
+    {
+      "key": "obtain",
+      "id": "obtain",
+      "kind": "Lean.Parser.Tactic.obtain",
+      "predicate": {},
+      "meaning": "takes a hypothesis apart by a pattern",
+      "territory": "∧ and ∃ hypotheses",
+      "fails": "fails when the pattern does not fit the type",
+      "version_scoped": false
+    },
+    {
+      "key": "cases (data-and-non-indexed-hypothesis)",
+      "id": "cases",
+      "kind": "Lean.Parser.Tactic.cases",
+      "predicate": {
+        "usingClause": false,
+        "indexedMajor": false
+      },
+      "meaning": "splits a value or hypothesis into one goal per constructor",
+      "territory": "data and hypotheses of non-indexed inductive types",
+      "fails": "fails on a type that is not inductive",
+      "version_scoped": false
+    },
+    {
+      "key": "rcases",
+      "id": "rcases",
+      "kind": "Lean.Parser.Tactic.rcases",
+      "predicate": {},
+      "meaning": "splits a hypothesis by a nested pattern",
+      "territory": "∧, ∨ and ∃ hypotheses",
+      "fails": "fails when the pattern does not fit the type",
+      "version_scoped": false
+    },
+    {
+      "key": "left",
+      "id": "left",
+      "kind": "Lean.Parser.Tactic.left",
+      "predicate": {},
+      "meaning": "chooses the first of two constructors",
+      "territory": "goals of the form p ∨ q",
+      "fails": "fails when the goal has not exactly two constructors",
+      "version_scoped": false
+    },
+    {
+      "key": "right",
+      "id": "right",
+      "kind": "Lean.Parser.Tactic.right",
+      "predicate": {},
+      "meaning": "chooses the second of two constructors",
+      "territory": "goals of the form p ∨ q",
+      "fails": "fails when the goal has not exactly two constructors",
+      "version_scoped": false
+    },
+    {
+      "key": "exfalso",
+      "id": "exfalso",
+      "kind": "Lean.Parser.Tactic.tacticExfalso",
+      "predicate": {},
+      "meaning": "replaces the goal with False",
+      "territory": "when the hypotheses are contradictory",
+      "fails": "never fails; the new goal may be unprovable",
+      "version_scoped": false
+    },
+    {
+      "key": "contradiction",
+      "id": "contradiction",
+      "kind": "Lean.Parser.Tactic.contradiction",
+      "predicate": {},
+      "meaning": "closes the goal from a contradictory context (h : False, or h and ¬h)",
+      "territory": "h : False, or h and ¬h together",
+      "fails": "\"Tactic `contradiction` failed\"",
+      "version_scoped": false
+    },
+    {
+      "key": "case",
+      "id": "case",
+      "kind": "Lean.Parser.Tactic.case",
+      "predicate": {},
+      "meaning": "focuses on the goal with a given case tag",
+      "territory": "named goals such as mp and mpr",
+      "fails": "fails when no goal has that tag",
+      "version_scoped": false
+    },
+    {
+      "key": "next",
+      "id": "next",
+      "kind": "Lean.Parser.Tactic.«tacticNext_=>_»",
+      "predicate": {},
+      "meaning": "focuses on the next goal and names its inaccessible variables",
+      "territory": "the next goal of several",
+      "fails": "\"unsolved goals\" when the block leaves it open",
+      "version_scoped": false
+    },
+    {
+      "key": "all_goals",
+      "id": "all_goals",
+      "kind": "Lean.Parser.Tactic.allGoals",
+      "predicate": {},
+      "meaning": "runs a tactic on every open goal",
+      "territory": "the same step on parallel goals",
+      "fails": "fails when the tactic fails on any goal",
+      "version_scoped": false
+    },
+    {
+      "key": "<;>",
+      "id": "then-all",
+      "kind": "Lean.Parser.Tactic.«tactic_<;>_»",
+      "predicate": {},
+      "meaning": "runs the second tactic on every goal the first one creates",
+      "territory": "the same step after a split",
+      "fails": "fails when the second tactic fails on any new goal",
+      "version_scoped": false
+    },
+    {
+      "key": "by_cases",
+      "id": "by_cases",
+      "kind": "«tacticBy_cases_:_»",
+      "predicate": {},
+      "meaning": "splits into the case where p holds and the case where it does not",
+      "territory": "any proposition p",
+      "fails": "never fails for a well-formed proposition",
+      "version_scoped": false
+    },
+    {
+      "key": "specialize",
+      "id": "specialize",
+      "kind": "Lean.Parser.Tactic.specialize",
+      "predicate": {},
+      "meaning": "instantiates a ∀ or → hypothesis in place",
+      "territory": "hypotheses of the form ∀ x, p x",
+      "fails": "fails when the arguments have the wrong type",
+      "version_scoped": false
+    },
+    {
+      "key": "rintro",
+      "id": "rintro",
+      "kind": "Lean.Parser.Tactic.rintro",
+      "predicate": {},
+      "meaning": "intro and rcases in one step",
+      "territory": "goals of the form p ∧ q → r",
+      "fails": "fails when a pattern does not fit",
+      "version_scoped": false
+    },
+    {
+      "key": "exists",
+      "id": "exists",
+      "kind": "Lean.Parser.Tactic.«tacticExists_,,»",
+      "predicate": {},
+      "meaning": "gives a witness for an ∃ goal and tries to close the rest",
+      "territory": "∃ goals with an easy remainder",
+      "fails": "leaves the remainder when it cannot close it",
+      "version_scoped": false
+    },
+    {
+      "key": "refine",
+      "id": "refine",
+      "kind": "Lean.Parser.Tactic.refine",
+      "predicate": {},
+      "meaning": "closes the goal with a term that has ?_ holes left as new goals",
+      "territory": "building a proof term in pieces",
+      "fails": "fails when the term does not fit the goal",
+      "version_scoped": false
+    },
+    {
+      "key": "unfold",
+      "id": "unfold",
+      "kind": "Lean.Parser.Tactic.unfold",
+      "predicate": {},
+      "meaning": "replaces a defined name by its definition",
+      "territory": "goals mentioning your own definitions",
+      "fails": "fails when the name does not occur",
+      "version_scoped": false
+    },
+    {
+      "key": "change",
+      "id": "change",
+      "kind": "Lean.Parser.Tactic.change",
+      "predicate": {},
+      "meaning": "replaces the goal by a definitionally equal one",
+      "territory": "making a computation visible",
+      "fails": "fails when the forms are not definitionally equal",
+      "version_scoped": false
+    },
+    {
+      "key": "rw",
+      "id": "rw",
+      "kind": "Lean.Parser.Tactic.rwSeq",
+      "predicate": {
+        "location": false,
+        "config": []
+      },
+      "meaning": "rewrites the goal with an equation, left to right (or ← for right to left)",
+      "territory": "goals containing one side of a known equation",
+      "fails": "\"did not find instance of the pattern\"",
+      "version_scoped": false
+    },
+    {
+      "key": "symm",
+      "id": "symm",
+      "kind": "Lean.Parser.Tactic.symm",
+      "predicate": {},
+      "meaning": "swaps the two sides of a symmetric relation",
+      "territory": "goals of the form b = a",
+      "fails": "fails when the relation is not marked symmetric",
+      "version_scoped": false
+    },
+    {
+      "key": "rw (at-location)",
+      "id": "rw-at",
+      "kind": "Lean.Parser.Tactic.rwSeq",
+      "predicate": {
+        "location": true,
+        "config": []
+      },
+      "meaning": "rewrites a hypothesis instead of the goal",
+      "territory": "hypotheses containing one side of an equation",
+      "fails": "\"did not find instance of the pattern\"",
+      "version_scoped": false
+    },
+    {
+      "key": "rwa",
+      "id": "rwa",
+      "kind": "Lean.Parser.Tactic.rwaAt",
+      "predicate": {},
+      "meaning": "rewrites, then closes the goal with assumption",
+      "territory": "a rewrite that leaves a hypothesis",
+      "fails": "fails when assumption fails afterwards",
+      "version_scoped": false
+    },
+    {
+      "key": "funext",
+      "id": "funext",
+      "kind": "tacticFunext___",
+      "predicate": {},
+      "meaning": "proves two functions equal by proving them equal at every input",
+      "territory": "goals of the form f = g",
+      "fails": "fails when the goal is not an equation of functions",
+      "version_scoped": false
+    },
+    {
+      "key": "calc",
+      "id": "calc",
+      "kind": "Lean.calcTactic",
+      "predicate": {},
+      "meaning": "chains equations or inequalities step by step",
+      "territory": "multi-step equational reasoning",
+      "fails": "fails when a step does not compose",
+      "version_scoped": false
+    },
+    {
+      "key": "omega",
+      "id": "omega",
+      "kind": "Lean.Parser.Tactic.omega",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "decides linear arithmetic over Nat and Int",
+      "territory": "linear (in)equalities with + and constants",
+      "fails": "\"omega could not prove the goal\" with a counterexample",
+      "version_scoped": false
+    },
+    {
+      "key": "induction (with)",
+      "id": "induction",
+      "kind": "Lean.Parser.Tactic.induction",
+      "predicate": {
+        "usingClause": false,
+        "generalizing": false,
+        "indexedMajor": false
+      },
+      "meaning": "proves a statement for every value by one case per constructor",
+      "territory": "statements about Nat, lists and other data",
+      "fails": "fails on a type that is not inductive",
+      "version_scoped": false
+    },
+    {
+      "key": "induction (generalizing)",
+      "id": "induction-generalizing",
+      "kind": "Lean.Parser.Tactic.induction",
+      "predicate": {
+        "usingClause": false,
+        "generalizing": true,
+        "indexedMajor": false
+      },
+      "meaning": "induction with chosen variables kept general in the hypothesis",
+      "territory": "when the induction hypothesis needs other variables free",
+      "fails": "fails when a generalized variable is fixed by others",
+      "version_scoped": false
+    },
+    {
+      "key": "revert",
+      "id": "revert",
+      "kind": "Lean.Parser.Tactic.revert",
+      "predicate": {},
+      "meaning": "moves a hypothesis back into the goal",
+      "territory": "before induction, or to generalize",
+      "fails": "fails when other hypotheses depend on it",
+      "version_scoped": false
+    },
+    {
+      "key": "clear",
+      "id": "clear",
+      "kind": "Lean.Parser.Tactic.clear",
+      "predicate": {},
+      "meaning": "removes a hypothesis from the context",
+      "territory": "tidying the context",
+      "fails": "fails when something depends on it",
+      "version_scoped": false
+    },
+    {
+      "key": "induction (using)",
+      "id": "induction-using",
+      "kind": "Lean.Parser.Tactic.induction",
+      "predicate": {
+        "usingClause": true,
+        "indexedMajor": false
+      },
+      "meaning": "induction with a chosen induction principle",
+      "territory": "strong induction and custom principles",
+      "fails": "fails when the principle does not fit",
+      "version_scoped": false
+    },
+    {
+      "key": "fun_induction",
+      "id": "fun_induction",
+      "kind": "Lean.Parser.Tactic.funInduction",
+      "predicate": {},
+      "meaning": "induction that follows the recursion of a function",
+      "territory": "statements about recursive functions",
+      "fails": "fails when the function has no induction principle",
+      "version_scoped": false
+    },
+    {
+      "key": "fun_cases",
+      "id": "fun_cases",
+      "kind": "Lean.Parser.Tactic.funCases",
+      "predicate": {},
+      "meaning": "case split that follows the branches of a function",
+      "territory": "statements about a non-recursive split",
+      "fails": "fails when the function has no cases principle",
+      "version_scoped": false
+    },
+    {
+      "key": "cases (indexed-family-hypothesis)",
+      "id": "cases-indexed",
+      "kind": "Lean.Parser.Tactic.cases",
+      "predicate": {
+        "usingClause": false,
+        "indexedMajor": true
+      },
+      "meaning": "splits a hypothesis of an indexed family, solving the indices",
+      "territory": "hypotheses such as h : Ev n",
+      "fails": "fails when the indices cannot be unified",
+      "version_scoped": false
+    },
+    {
+      "key": "induction (indexed-family-hypothesis)",
+      "id": "induction-indexed",
+      "kind": "Lean.Parser.Tactic.induction",
+      "predicate": {
+        "usingClause": false,
+        "indexedMajor": true
+      },
+      "meaning": "induction on a derivation of an indexed family",
+      "territory": "hypotheses such as h : Ev n",
+      "fails": "fails when the motive cannot be built",
+      "version_scoped": false
+    },
+    {
+      "key": "split",
+      "id": "split",
+      "kind": "Lean.Parser.Tactic.split",
+      "predicate": {},
+      "meaning": "splits a goal on the branches of an if or match",
+      "territory": "goals mentioning if-then-else or match",
+      "fails": "fails when there is nothing to split",
+      "version_scoped": false
+    },
+    {
+      "key": "simp",
+      "id": "simp",
+      "kind": "Lean.Parser.Tactic.simp",
+      "predicate": {
+        "only": false,
+        "config": []
+      },
+      "meaning": "rewrites with the default simp set and the lemmas you list",
+      "territory": "routine simplification",
+      "fails": "\"simp made no progress\"",
+      "version_scoped": false
+    },
+    {
+      "key": "simp (only)",
+      "id": "simp-only",
+      "kind": "Lean.Parser.Tactic.simp",
+      "predicate": {
+        "only": true,
+        "config": []
+      },
+      "meaning": "rewrites with exactly the lemmas you list",
+      "territory": "predictable, stable simplification",
+      "fails": "\"simp made no progress\"",
+      "version_scoped": false
+    },
+    {
+      "key": "simp?",
+      "id": "simp?",
+      "kind": "Lean.Parser.Tactic.simpTrace",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "runs simp and suggests the simp only call that reproduces it",
+      "territory": "turning a simp into a simp only",
+      "fails": "as simp",
+      "version_scoped": false
+    },
+    {
+      "key": "simp_all",
+      "id": "simp_all",
+      "kind": "Lean.Parser.Tactic.simpAll",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "simplifies the goal and every hypothesis with each other",
+      "territory": "contexts full of equations",
+      "fails": "\"simp_all made no progress\"",
+      "version_scoped": false
+    },
+    {
+      "key": "grind",
+      "id": "grind",
+      "kind": "Lean.Parser.Tactic.grind",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "searches for a proof by congruence closure and case analysis",
+      "territory": "goals that follow from facts by equational reasoning",
+      "fails": "\"grind failed\" with the facts it tried",
+      "version_scoped": false
+    },
+    {
+      "key": "try?",
+      "id": "try?",
+      "kind": "Lean.Parser.Tactic.tryTrace",
+      "predicate": {},
+      "meaning": "tries several automation tactics and suggests one that works",
+      "territory": "finding which automation closes a goal",
+      "fails": "fails when none works",
+      "version_scoped": false
+    },
+    {
+      "key": "try",
+      "id": "try",
+      "kind": "Lean.Parser.Tactic.tacticTry_",
+      "predicate": {},
+      "meaning": "runs a tactic and continues even if it fails",
+      "territory": "optional steps",
+      "fails": "never fails",
+      "version_scoped": false
+    },
+    {
+      "key": "first",
+      "id": "first",
+      "kind": "Lean.Parser.Tactic.first",
+      "predicate": {},
+      "meaning": "runs the first alternative that succeeds",
+      "territory": "choosing between tactics",
+      "fails": "fails when every alternative fails",
+      "version_scoped": false
+    },
+    {
+      "key": "simpa",
+      "id": "simpa",
+      "kind": "Lean.Parser.Tactic.simpa",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "simplifies, then closes the goal with a term or assumption",
+      "territory": "finishing after a simplification",
+      "fails": "fails when the simplified forms do not match",
+      "version_scoped": false
+    },
+    {
+      "key": "exact?",
+      "id": "exact?",
+      "kind": "Lean.Parser.Tactic.exact?",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "searches the library for a term that closes the goal",
+      "territory": "finding a lemma by its statement",
+      "fails": "\"could not close the goal\"",
+      "version_scoped": false
+    },
+    {
+      "key": "apply?",
+      "id": "apply?",
+      "kind": "Lean.Parser.Tactic.apply?",
+      "predicate": {},
+      "meaning": "searches the library for lemmas whose conclusion fits the goal",
+      "territory": "finding a lemma to work backwards from",
+      "fails": "fails when nothing fits",
+      "version_scoped": false
+    },
+    {
+      "key": "rw?",
+      "id": "rw?",
+      "kind": "Lean.Parser.Tactic.rewrites?",
+      "predicate": {},
+      "meaning": "searches the library for rewrites that apply to the goal",
+      "territory": "finding an equation to rewrite with",
+      "fails": "fails when nothing applies",
+      "version_scoped": false
+    },
+    {
+      "key": "show_term",
+      "id": "show_term",
+      "kind": "Lean.Parser.Tactic.showTerm",
+      "predicate": {},
+      "meaning": "runs a tactic and prints the proof term it built",
+      "territory": "seeing what a tactic produced",
+      "fails": "as the tactic it runs",
+      "version_scoped": false
+    },
+    {
+      "key": "trace_state",
+      "id": "trace_state",
+      "kind": "Lean.Parser.Tactic.traceState",
+      "predicate": {},
+      "meaning": "prints the current goals as a message",
+      "territory": "debugging a proof",
+      "fails": "never fails",
+      "version_scoped": false
+    },
+    {
+      "key": "rename_i",
+      "id": "rename_i",
+      "kind": "Lean.Parser.Tactic.renameI",
+      "predicate": {},
+      "meaning": "names inaccessible hypotheses (the ones shown with a dagger)",
+      "territory": "after cases or intro without names",
+      "fails": "fails when there are fewer inaccessible names",
+      "version_scoped": false
+    },
+    {
+      "key": "ext",
+      "id": "ext",
+      "kind": "Lean.Elab.Tactic.Ext.ext",
+      "predicate": {},
+      "meaning": "proves two functions or structures equal by their values or fields",
+      "territory": "goals of the form f = g on functions, sets or structures",
+      "fails": "fails when no extensionality lemma applies",
+      "version_scoped": false
+    },
+    {
+      "key": "subst",
+      "id": "subst",
+      "kind": "Lean.Parser.Tactic.subst",
+      "predicate": {},
+      "meaning": "replaces a variable everywhere using an equation h : x = e",
+      "territory": "equations with a variable on one side",
+      "fails": "fails when neither side is a free variable",
+      "version_scoped": false
+    },
+    {
+      "key": "push_cast",
+      "id": "push_cast",
+      "kind": "Lean.Parser.Tactic.pushCast",
+      "predicate": {},
+      "meaning": "moves casts towards the leaves of an expression",
+      "territory": "goals mixing Nat and Int",
+      "fails": "\"simp made no progress\"",
+      "version_scoped": false
+    },
+    {
+      "key": "norm_cast",
+      "id": "norm_cast",
+      "kind": "Lean.Parser.Tactic.tacticNorm_cast__",
+      "predicate": {},
+      "meaning": "normalises casts so both sides use the same type",
+      "territory": "equations that differ only by casts",
+      "fails": "fails when casts cannot be removed",
+      "version_scoped": false
+    },
+    {
+      "key": "exact_mod_cast",
+      "id": "exact_mod_cast",
+      "kind": "Lean.Parser.Tactic.tacticExact_mod_cast_",
+      "predicate": {},
+      "meaning": "exact, up to normalising casts",
+      "territory": "a hypothesis that matches the goal after casts",
+      "fails": "fails when the cast-normal forms differ",
+      "version_scoped": false
+    },
+    {
+      "key": "bv_decide",
+      "id": "bv_decide",
+      "kind": "Lean.Parser.Tactic.bvDecide",
+      "predicate": {},
+      "meaning": "decides a bit-vector statement with a SAT solver and a checked certificate",
+      "territory": "fixed-width BitVec goals",
+      "fails": "prints a counterexample when the statement is false",
+      "version_scoped": false
+    },
+    {
+      "key": "decide (+kernel)",
+      "id": "decide-kernel",
+      "kind": "Lean.Parser.Tactic.decide",
+      "predicate": {
+        "config": [
+          "+kernel"
+        ]
+      },
+      "meaning": "decide, with the evaluation done by the kernel",
+      "territory": "larger closed decidable statements",
+      "fails": "fails as decide, or times out",
+      "version_scoped": false
+    },
+    {
+      "key": "injection",
+      "id": "injection",
+      "kind": "Lean.Parser.Tactic.injection",
+      "predicate": {},
+      "meaning": "derives equal arguments from an equation of constructors",
+      "territory": "h : succ a = succ b",
+      "fails": "fails when the sides are not constructor applications",
+      "version_scoped": false
+    },
+    {
+      "key": "nofun",
+      "id": "nofun",
+      "kind": "Lean.Parser.Tactic.tacticNofun",
+      "predicate": {},
+      "meaning": "closes a goal of function type whose argument has no cases",
+      "territory": "goals such as ¬ False",
+      "fails": "fails when some case remains",
+      "version_scoped": false
+    },
+    {
+      "key": "generalize",
+      "id": "generalize",
+      "kind": "Lean.Parser.Tactic.generalize",
+      "predicate": {},
+      "meaning": "replaces an expression by a new variable",
+      "territory": "before induction on a compound term",
+      "fails": "never fails for a well-typed expression",
+      "version_scoped": false
+    },
+    {
+      "key": "conv",
+      "id": "conv",
+      "kind": "Lean.Parser.Tactic.Conv.conv",
+      "predicate": {},
+      "meaning": "rewrites inside a chosen part of the goal",
+      "territory": "targeted rewriting",
+      "fails": "fails when the navigation does not fit the goal",
+      "version_scoped": false
+    },
+    {
+      "key": "repeat",
+      "id": "repeat",
+      "kind": "Lean.Parser.Tactic.tacticRepeat_",
+      "predicate": {},
+      "meaning": "runs a tactic until it fails",
+      "territory": "repetitive steps",
+      "fails": "never fails",
+      "version_scoped": false
+    },
+    {
+      "key": "iterate",
+      "id": "iterate",
+      "kind": "Lean.Parser.Tactic.tacticIterate____",
+      "predicate": {},
+      "meaning": "runs a tactic a given number of times",
+      "territory": "a known number of repetitions",
+      "fails": "fails when an iteration fails",
+      "version_scoped": false
+    }
+  ]
+}

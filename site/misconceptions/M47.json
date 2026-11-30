@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "M47",
+  "belief": "If automation closed the goal, I understood it.",
+  "truth": "Automation hides the reasoning; explain every automated close.",
+  "placements": [
+    {
+      "lesson": "10-05"
+    },
+    {
+      "lesson": "11-03",
+      "note": "revisit"
+    }
+  ]
+}

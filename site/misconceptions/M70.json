@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M70",
+  "belief": "Macros run when the program runs.",
+  "truth": "They run at parse and elaboration time.",
+  "placements": [
+    {
+      "lesson": "43-01"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M15",
+  "belief": "`∀` and `→` are unrelated.",
+  "truth": "`A → B` is a `∀` whose bound variable is unused.",
+  "placements": [
+    {
+      "lesson": "06-01"
+    }
+  ]
+}

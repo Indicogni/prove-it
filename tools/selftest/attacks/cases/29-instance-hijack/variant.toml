@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`local instance` hijacking `+`"
+item    = "05-02-ex1"
+file    = "Double.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = 'mentions'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

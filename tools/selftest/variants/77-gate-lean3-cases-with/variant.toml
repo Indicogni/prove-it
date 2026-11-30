@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: Lean 3 `cases h with hp hq` (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'The `with` keyword must be followed'
+absent  = 'unknown to the course registry'
+owner   = "CLI"

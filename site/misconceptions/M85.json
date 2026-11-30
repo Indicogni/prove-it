@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M85",
+  "belief": "`∃ x, P x → Q x` says \"some P is a Q\".",
+  "truth": "Any `x` with `P x` false satisfies it; \"some P is a Q\" is `∃ x, P x ∧ Q x` (and \"every P is a Q\" is `∀ x, P x → Q x`).",
+  "placements": [
+    {
+      "lesson": "06-05"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "a passing witness reads "is proved" in the raw log (red team r2)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+log     = 'the witness `hyps_sat` is proved \(axioms within the allow-list\)'
+owner   = "GRADE"

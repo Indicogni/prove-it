@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `theorem _root_.not_or_split` (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = 'outside the file.s namespace'
+absent  = 'missing>'
+owner   = "GRADE"

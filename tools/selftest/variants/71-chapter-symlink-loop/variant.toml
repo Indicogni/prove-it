@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "`check 05` with a symbolic link `here -> .` in the chapter folder (red team r2)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+symlink = "chapters/05-selftest/here ."
+target  = "05"
+verdict = "pass"
+exit    = 0
+message = '2 met, 0 not met'
+absent  = 'usage:'
+owner   = "CLI"

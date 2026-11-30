@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry zero_add'"
+goal    = "pass"
+locked  = ["zero_add'"]
+witness = "none reason=the statement has no hypotheses"
+imports = ["Init", "Std", "Lean"]

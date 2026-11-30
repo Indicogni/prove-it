@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a `sorry` inside an `example` (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'this `example` still contains `sorry`'
+absent  = 'no sorry'
+owner   = "CLI"

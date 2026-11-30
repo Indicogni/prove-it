@@ -1,0 +1,108 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "09",
+  "figures": [
+    {
+      "id": "I23",
+      "title": "Termination as a decreasing measure",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-03"
+        }
+      ],
+      "misread": "the measure must be the argument itself"
+    },
+    {
+      "id": "I24",
+      "title": "Spec and implementation, bridged by a theorem",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-01"
+        }
+      ],
+      "misread": "the spec must be efficient"
+    },
+    {
+      "id": "I61",
+      "title": "`Sorted` as an inductive predicate: a derivation tree",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "09-02"
+        }
+      ],
+      "misread": "an inductive predicate is a function returning `Bool`"
+    },
+    {
+      "id": "I62",
+      "title": "Soundness versus completeness (the always-`none` function)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-02"
+        }
+      ],
+      "misread": "soundness alone is a full spec"
+    },
+    {
+      "id": "I63",
+      "title": "Bounded exploration: frontier versus out of fuel",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-04"
+        },
+        {
+          "lesson": "26-02"
+        }
+      ],
+      "misread": "no violation found means safe"
+    },
+    {
+      "id": "I69",
+      "title": "A proved core inside an unproved shell",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-06"
+        },
+        {
+          "lesson": "20-04"
+        }
+      ],
+      "misread": "the program is verified"
+    },
+    {
+      "id": "I158",
+      "title": "Your own project: toolchain file, lakefile, manifest, cache",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-06"
+        },
+        {
+          "lesson": "30-01"
+        }
+      ],
+      "misread": "any Lean version works with any Mathlib"
+    }
+  ]
+}

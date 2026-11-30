@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M90",
+  "belief": "`do` is imperative code / monads are about I/O.",
+  "truth": "`do` is notation for chains of `bind`; `Option`, `Except` and `StateM` are monads with no I/O at all.",
+  "placements": [
+    {
+      "lesson": "02-06"
+    },
+    {
+      "lesson": "20-01"
+    }
+  ]
+}

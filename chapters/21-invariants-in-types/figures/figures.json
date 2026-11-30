@@ -1,0 +1,87 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "21",
+  "figures": [
+    {
+      "id": "I33",
+      "title": "Types, sets, subtypes",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-02"
+        },
+        {
+          "lesson": "32-01"
+        },
+        {
+          "lesson": "40-00"
+        }
+      ],
+      "misread": "a set is a smaller type"
+    },
+    {
+      "id": "I73",
+      "title": "Bounds as propositions: an index with a proof attached",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-01"
+        }
+      ],
+      "misread": "`xs[i]!` is safe because it compiles"
+    },
+    {
+      "id": "I74",
+      "title": "A smart constructor as a gate into a fenced region",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-04"
+        }
+      ],
+      "misread": "invariants are checked at run time"
+    },
+    {
+      "id": "I75",
+      "title": "`Fin n` is a `Nat` plus a proof, not a machine word",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-03"
+        },
+        {
+          "lesson": "40-00"
+        }
+      ],
+      "misread": "`Fin` values are small integers in memory"
+    },
+    {
+      "id": "I76",
+      "title": "Intrinsic versus extrinsic invariants",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-05"
+        },
+        {
+          "lesson": "40-00"
+        },
+        {
+          "lesson": "40-05"
+        }
+      ],
+      "misread": "one style is always better"
+    }
+  ]
+}

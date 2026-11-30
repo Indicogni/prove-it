@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "24",
+  "figures": [
+    {
+      "id": "I84",
+      "title": "The stream round trip with `rest`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-02"
+        }
+      ],
+      "misread": "the weak round trip composes"
+    },
+    {
+      "id": "I85",
+      "title": "Two byte strings, one message: canonicity",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-04"
+        }
+      ],
+      "misread": "round trip rejects garbage"
+    },
+    {
+      "id": "I86",
+      "title": "The model gap: proved model versus deployed decoder",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-05"
+        },
+        {
+          "lesson": "25-05"
+        }
+      ],
+      "misread": "proving the model proves the binary"
+    },
+    {
+      "id": "I136",
+      "title": "The weak round trip and the bytes it ignores",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-01"
+        }
+      ],
+      "misread": "decode accepts only encoder output"
+    }
+  ]
+}

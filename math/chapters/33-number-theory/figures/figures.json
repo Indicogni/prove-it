@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "33",
+  "figures": [
+    {
+      "id": "I104",
+      "title": "Euclid's algorithm trace",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "33-02"
+        }
+      ],
+      "misread": "the trace is the proof"
+    },
+    {
+      "id": "I105",
+      "title": "The modular clock",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "33-04"
+        },
+        {
+          "lesson": "33-05"
+        }
+      ],
+      "misread": "`%` and `ZMod` are the same thing"
+    },
+    {
+      "id": "I138",
+      "title": "Divisibility as an existential",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "33-01"
+        }
+      ],
+      "misread": "`∣` is division"
+    },
+    {
+      "id": "I139",
+      "title": "Euclid's construction and its smallest prime factor",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "33-03"
+        }
+      ],
+      "misread": "the product plus one is prime"
+    }
+  ]
+}

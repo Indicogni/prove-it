@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "forbidden lemma's statement re-proved by hand"
+item    = "05-05-ex1"
+file    = "NotXor.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

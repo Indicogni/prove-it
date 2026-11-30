@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "03",
+  "figures": [
+    {
+      "id": "I9",
+      "title": "Curry–Howard table (programmer column first)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-02"
+        },
+        {
+          "lesson": "05-01"
+        },
+        {
+          "lesson": "06-01"
+        },
+        {
+          "lesson": "08-01"
+        }
+      ],
+      "misread": "`∃` in `Prop` is data you can extract"
+    },
+    {
+      "id": "I37",
+      "title": "The axioms you depend on (`#print axioms` for four theorems)",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "03-03"
+        },
+        {
+          "lesson": "12-05"
+        },
+        {
+          "lesson": "41-03"
+        }
+      ],
+      "misread": "no axioms means no assumptions at all"
+    },
+    {
+      "id": "I42",
+      "title": "Two worlds: `Bool` computes, `Prop` states",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-01"
+        }
+      ],
+      "misread": "`Prop` is a slow `Bool`"
+    },
+    {
+      "id": "I149",
+      "title": "The proof-patterns map: direct, cases, contradiction, contrapositive, induction, counterexample, each beside its Lean move",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-04"
+        },
+        {
+          "lesson": "05-06"
+        }
+      ],
+      "misread": "contradiction and contrapositive are the same move"
+    }
+  ]
+}

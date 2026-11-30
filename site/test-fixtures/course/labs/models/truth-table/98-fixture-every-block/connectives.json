@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "skin": "logic",
+  "formulas": [
+    { "id": "swap", "text": "p ∨ q → q ∨ p", "note": "The statement of or_swap, read as a formula about two truth values." },
+    { "id": "one-side", "text": "p ∨ q → p", "note": "Picking the left side every time." },
+    { "id": "excluded", "text": "p ∧ ¬p", "note": "A proposition and its negation together." },
+    { "id": "vacuous", "text": "False → q" }
+  ]
+}

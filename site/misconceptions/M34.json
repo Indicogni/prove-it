@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M34",
+  "belief": "`rw` understands meaning.",
+  "truth": "It replaces syntactic instances, left to right, then tries `rfl`.",
+  "placements": [
+    {
+      "lesson": "07-02"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M10",
+  "belief": "Implicit arguments are optional defaults.",
+  "truth": "`{α}` is filled by unification; with nothing to go on you get an error.",
+  "placements": [
+    {
+      "lesson": "01-04"
+    },
+    {
+      "lesson": "30-04"
+    },
+    {
+      "lesson": "36-02"
+    }
+  ]
+}

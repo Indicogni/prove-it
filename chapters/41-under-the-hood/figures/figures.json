@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "41",
+  "figures": [
+    {
+      "id": "I116",
+      "title": "What `inductive` generates: the recursor shape",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-02"
+        }
+      ],
+      "misread": "recursion is primitive in the kernel"
+    },
+    {
+      "id": "I117",
+      "title": "ℤ as a quotient of ℕ × ℕ",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-03"
+        }
+      ],
+      "misread": "a quotient forgets nothing"
+    },
+    {
+      "id": "I118",
+      "title": "Proof irrelevance",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-04"
+        }
+      ],
+      "misread": "two proofs of the same `Prop` can be told apart"
+    },
+    {
+      "id": "I157",
+      "title": "Transparency levels: what `rfl`, `exact`, `rw`, `simp` and `decide` may unfold",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "41-04"
+        },
+        {
+          "lesson": "42-02"
+        }
+      ],
+      "misread": "if `rfl` fails the terms are different"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `swapPair` made polymorphic; the kill is folded into one line naming the cause (red team r3)"
+item    = "05-gate"
+file    = "SwapGate.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "kills"
+message = '`swap_swap` is stated about `swapPair`, so its statement changed with the type of `swapPair`'
+absent  = 'print the same|restore the statement'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

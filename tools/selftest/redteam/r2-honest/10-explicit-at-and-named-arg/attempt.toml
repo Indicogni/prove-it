@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = '@Or.inl p q and Or.inr (a := p) (01-04 constructs)'

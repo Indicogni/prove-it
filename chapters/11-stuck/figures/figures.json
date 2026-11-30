@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "11",
+  "figures": [
+    {
+      "id": "I28",
+      "title": "The search ladder",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "11-03"
+        },
+        {
+          "lesson": "30-03"
+        }
+      ],
+      "misread": "`exact?` failing means no lemma exists"
+    },
+    {
+      "id": "I58",
+      "title": "Four-way triage flowchart",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "11-01"
+        }
+      ],
+      "misread": "stuck means false"
+    },
+    {
+      "id": "I155",
+      "title": "Shrinking a failing proof to a minimal working example",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "11-06"
+        }
+      ],
+      "misread": "more context helps the helper"
+    }
+  ]
+}

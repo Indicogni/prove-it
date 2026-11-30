@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: an `#eval` with a 100,000-character value; the message is capped (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+log     = 'characters cut'
+owner   = "WORKER"

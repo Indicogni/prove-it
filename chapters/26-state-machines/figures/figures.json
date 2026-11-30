@@ -1,0 +1,68 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "26",
+  "figures": [
+    {
+      "id": "I91",
+      "title": "A transition system and `Reachable`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-01"
+        }
+      ],
+      "misread": "reachable states are all states"
+    },
+    {
+      "id": "I92",
+      "title": "A CTI inside the invariant but outside the reachable set",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-03"
+        }
+      ],
+      "misread": "an invariant true on reachable states is inductive"
+    },
+    {
+      "id": "I93",
+      "title": "Fencing tokens on a timeline",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-00"
+        },
+        {
+          "lesson": "26-04"
+        }
+      ],
+      "misread": "a lease alone prevents stale writes"
+    },
+    {
+      "id": "I94",
+      "title": "Spec-first with an agent: statements, proofs, audit gate",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-05"
+        },
+        {
+          "lesson": "36-05"
+        },
+        {
+          "lesson": "45-04"
+        }
+      ],
+      "misread": "the agent may edit the statements"
+    }
+  ]
+}

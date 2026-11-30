@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M14",
+  "belief": "`A → B` means \"A, hence B\".",
+  "truth": "It is a statement: a function from proofs of A to proofs of B.",
+  "placements": [
+    {
+      "lesson": "05-01"
+    }
+  ]
+}

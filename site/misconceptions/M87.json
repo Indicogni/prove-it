@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M87",
+  "belief": "`rw` works with any hypothesis.",
+  "truth": "It needs an equation or an iff; with `h : a ≤ b` Lean reports \"Invalid rewrite argument\" [V].",
+  "placements": [
+    {
+      "lesson": "07-02"
+    }
+  ]
+}

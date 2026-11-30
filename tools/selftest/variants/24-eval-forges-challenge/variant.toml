@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "compile-time I/O rewrites the challenge `.olean` while the file is checked (red team r1; Linux; since r2 through `@[implemented_by]` and `#guard`, as `#eval` with `IO` is not run)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = 'was ignored while your file was checked'   # red team r3: the attribute is dropped, so the I/O never runs
+owner   = "CLI"

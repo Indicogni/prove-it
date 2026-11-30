@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "04",
+  "figures": [
+    {
+      "id": "I4",
+      "title": "The pipeline: parser → elaborator → term → kernel",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "04-05"
+        },
+        {
+          "lesson": "43-01"
+        }
+      ],
+      "misread": "errors all come from the kernel"
+    },
+    {
+      "id": "I6",
+      "title": "Script builds a term (holes filling)",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "04-05"
+        }
+      ],
+      "misread": "the script is what the kernel checks"
+    },
+    {
+      "id": "I7",
+      "title": "The goal stack (cursor on the first card)",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "04-02"
+        },
+        {
+          "lesson": "05-04"
+        }
+      ],
+      "misread": "a tactic acts on every goal"
+    },
+    {
+      "id": "I8",
+      "title": "Anatomy of a proof state",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "04-01"
+        }
+      ],
+      "misread": "hypotheses below `⊢` are goals"
+    },
+    {
+      "id": "I11",
+      "title": "Forward (`have`) versus backward (`apply`)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "04-03"
+        },
+        {
+          "lesson": "04-04"
+        }
+      ],
+      "misread": "one direction is the correct one"
+    },
+    {
+      "id": "I30",
+      "title": "Anatomy of an error",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "04-06"
+        }
+      ],
+      "misread": "the squiggle marks the cause"
+    }
+  ]
+}

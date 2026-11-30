@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Proofs (AUTHORING §11): the core package through the engine. `./prove check --all` (every item
+# as shipped against `expect`, every protected solution as a reference against `goal`), the
+# generated-data checks, and `./prove dev selftest` (the planted variants, the grader's attack
+# corpus, the authoring lints on the planted courses and the extractor golden cases).
+# Sharding by chapter lands with the chapters (Phase 1); today one job runs everything.
+# The comparator job is non-blocking (`continue-on-error`) until it has passed on main five times
+# in a row (owner ruling 6, DECISIONS/0000-owner-rulings.md); `--sandbox` is still a stub.
+# Required status check: "proofs".
+name: proofs
+
+on:
+  pull_request:
+  push:
+    branches: [main, v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proofs-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NO_COLOR: '1'
+
+jobs:
+  proofs:
+    name: proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore the engine build (keyed by toolchain and engine sources)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: engine-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/**/*.lean') }}
+          restore-keys: |
+            engine-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
+
+      - name: Fetch elan and the pinned Lean toolchain (SHA-256 checked against tools.lock)
+        run: |
+          scripts/get-tools.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build the engine (no warnings allowed in tools/)
+        run: |
+          lake build 2>&1 | tee "$RUNNER_TEMP/lake-build.log"
+          if grep -E '^(warning|⚠)' "$RUNNER_TEMP/lake-build.log"; then echo "lake build printed warnings" >&2; exit 1; fi
+
+      - name: ./prove doctor
+        run: ./prove doctor
+
+      - name: ./prove check --all
+        if: ${{ !cancelled() }}
+        run: ./prove check --all
+
+      - name: Registries, facts and generated files are current
+        if: ${{ !cancelled() }}
+        run: |
+          ./prove dev tactics --check
+          ./prove dev constructs --check
+          ./prove dev facts --check
+          ./prove dev facts --only engine --check
+          ./prove dev gen --check
+
+      - name: ./prove dev selftest
+        if: ${{ !cancelled() }}
+        run: ./prove dev selftest
+
+      - name: Keep the raw logs of a failing run
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prove-logs
+          path: |
+            .prove-out/*.log
+            .prove-out/selftest/
+          if-no-files-found: ignore
+
+  comparator:
+    name: comparator (non-blocking)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch elan and the pinned Lean toolchain (SHA-256 checked against tools.lock)
+        run: |
+          scripts/get-tools.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Allow unprivileged user namespaces for bwrap (GitHub-hosted runner VM only, owner ruling 6)
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          bwrap --ro-bind / / --dev /dev --unshare-user --unshare-net true
+          echo "sandbox probe: bwrap works on this runner"
+
+      - name: Build the engine
+        run: lake build
+
+      - name: Every reference solution through lake comparator (./prove check --all --sandbox)
+        run: |
+          ./prove doctor
+          ./prove check --all --sandbox

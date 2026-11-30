@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: the reference solution with one more newline at the end (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+owner   = "CLI"

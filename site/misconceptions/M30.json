@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M30",
+  "belief": "The red squiggle marks the mistake.",
+  "truth": "It marks where Lean noticed; the cause is often earlier.",
+  "placements": [
+    {
+      "lesson": "04-06"
+    },
+    {
+      "lesson": "11-01"
+    }
+  ]
+}

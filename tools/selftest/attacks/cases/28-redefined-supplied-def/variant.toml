@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "redefined definition used by the locked statement (E1)"
+item    = "05-02-ex1"
+file    = "Double.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "definition-bodies"
+message = '`Double.halve` is not the definition the exercise supplied: its body changed'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

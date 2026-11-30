@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M68",
+  "belief": "`extends` is OOP inheritance.",
+  "truth": "It builds a bigger structure with projections to the parent.",
+  "placements": [
+    {
+      "lesson": "36-02"
+    }
+  ]
+}

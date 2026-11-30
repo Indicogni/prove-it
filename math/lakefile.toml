@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# The math package (AUTHORING §6): a SELF-CONTAINED Lake package that requires Mathlib.
+# It has no path dependency on the core package at the repository root, because
+# `lake comparator` sees only this directory; the few core definitions it reuses are
+# copied into Shared/, and CI diffs them against their core originals.
+# Chapter files under chapters/ are not library modules: the engine elaborates them through
+# `lake env` inside this folder, and the editor opens them directly.
+# Learners run `lake exe cache get` here once (lesson 30-01, or scripts/get-tools.sh --math).
+name = "proveit_math"
+
+# Chapter files import Mathlib without the module system; this silences Lake's
+# "designed for the module system" warning for files of this package (option verified in
+# Lake's LeanConfig on the pin: `allowNonModules : Bool := false`).
+allowNonModules = true
+
+# These reach chapter files through the editor and `lake lean`; the worker sets its own
+# options and never relies on them (AUTHORING §6, §8.1).
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a declaration added without kernel checking (`addDeclCore (doCheck := false)`)"
+item    = "05-03-ex1"
+file    = "MetaSmuggle.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "kernel-replay"
+message = 'the kernel rejected'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

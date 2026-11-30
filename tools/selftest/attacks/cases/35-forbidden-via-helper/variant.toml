@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "forbidden lemma used through a learner helper"
+item    = "05-05-ex1"
+file    = "NotXor.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "forbidden-constants"
+message = '`NotXor.my_helper` uses `Std.Tactic.BVDecide.Normalize.Bool.not_xor`'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

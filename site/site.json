@@ -1,0 +1,37 @@
+{
+  "_comment": "Site configuration for site/build.mjs (AUTHORING §1, §10). Course data does not live here: chapters and lessons come from chapters/*/chapter.json and the lesson files, paths from site/paths.json, misconceptions from site/misconceptions/. site/course.json is a build output, never hand-edited.",
+  "title": "Prove It: Hands-On Mastery of Theorem Proving in Lean 4",
+  "short": "Prove It",
+  "base": "/learn/prove-it/",
+  "origin": "https://indicogni.com",
+  "publisher": "Indicogni LLC",
+  "contact": "feedback@indicogni.com",
+  "year": 2026,
+  "tagline": "Lean checks the proof. You own the statement.",
+  "sentence": "A statement is a type, a proof is a value of that type, and Lean's small kernel checks only that the value fits the type. Whether the statement says what you meant is your job.",
+  "blurb": "Learn to state what you mean as a theorem, build a proof a machine checks, and say exactly what it does not establish. For programmers and mathematicians. A free course in a Git repository: Lean on your machine or in Codespaces, proof states in your browser, solutions included.",
+  "labs": [
+    { "id": "proof-theater", "name": "Proof Theater", "tier": "A + local file", "height": "lg", "phase": 0 },
+    { "id": "tactic-predictor", "name": "Tactic Predictor", "tier": "A", "height": "md", "phase": 0 },
+    { "id": "truth-table", "name": "Truth Table", "tier": "B", "height": "md", "phase": 0 },
+    { "id": "goal-tree", "name": "Goal Tree", "tier": "A", "height": "md", "phase": 1 },
+    { "id": "evaluation-stepper", "name": "Evaluation Stepper", "tier": "B", "height": "md", "phase": 1 },
+    { "id": "quantifier-game", "name": "Quantifier Game", "tier": "B", "height": "md", "phase": 2 },
+    { "id": "mutation-arena", "name": "Mutation Arena", "tier": "A", "height": "lg", "phase": 2 },
+    { "id": "plausible-proof", "name": "Spot the Plausible Proof", "tier": "A", "height": "md", "phase": 1 },
+    { "id": "name-forge", "name": "Name Forge", "tier": "A", "height": "md", "phase": 3 },
+    { "id": "blueprint-viewer", "name": "Blueprint Viewer", "tier": "A", "height": "lg", "phase": 3 }
+  ],
+  "ai_tags": [
+    "sorry-hidden", "axiom-smuggled", "native-decide-trust", "hallucinated-lemma", "hallucinated-tactic", "deprecated-name",
+    "heartbeat-masking", "implemented-by-swap", "partial-def", "forbidden-lemma", "statement-weakened", "vacuous-hypotheses",
+    "spec-tautology", "spec-incomplete", "spec-mismatch", "wrong-type", "tests-not-proof", "soundness-only", "fuel-blind",
+    "cti-ignored", "overclaimed-evidence", "spec-gaming", "correct"
+  ],
+  "accent": { "light": "#1E6B52", "dark": "#6CD9B2" },
+  "other_accents": ["#0B6B5C", "#2457A6", "#A1122E", "#A33F00", "#7A2E8E", "#5E6400"],
+  "accent_waivers": [
+    { "other": "#0B6B5C", "ruling": "DECISIONS/0000-owner-rulings.md #28: waiver granted, the accent is already live on the indicogni.com course index" }
+  ],
+  "repo_strip_command": "./prove check"
+}

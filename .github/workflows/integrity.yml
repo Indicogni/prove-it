@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Integrity (AUTHORING §11): workflow lint, secret scan, and the data-file consistency checks of
+# the Phase 0 split. No Lean needed; fast. The remaining §11 integrity lints (PII scan, SPDX by
+# path, prose lint, AI-fixture lint, front matter and directives, figure and misconception
+# coverage) are ported from the TLA+ course as the content they check lands; the GAP, overlay,
+# `private`, `initialize` and hidden-fragment lints run in the engine (`./prove dev gen --check`
+# and `./prove dev selftest`, proofs.yml).
+# Required status check: "integrity".
+name: integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main, v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integrity-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  integrity:
+    name: integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EVENT_NAME: ${{ github.event_name }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out (full history, for the secret scan)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Fetch pinned tools (SHA-256 checked against tools.lock and scripts/ci/ci-tools.lock)
+        id: tools
+        run: |
+          scripts/get-tools.sh --gitleaks
+          scripts/ci/get-ci-tools.sh actionlint zizmor
+
+      - name: actionlint
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: .tools/bin/actionlint -color
+
+      - name: zizmor
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: .tools/bin/zizmor --offline --no-progress .github/workflows
+
+      - name: Workflow shared settings (AUTHORING §11)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/workflow-lint.mjs
+
+      - name: gitleaks (pinned binary)
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          if [ "$EVENT_NAME" = pull_request ]; then
+            .tools/bin/gitleaks git --redact --no-banner --exit-code 1 --log-opts="${BASE_SHA}..${HEAD_SHA}" .
+          else
+            .tools/bin/gitleaks git --redact --no-banner --exit-code 1 .
+          fi
+
+      - name: Split data files agree (chapter.json, paths, misconceptions, figures, schedules)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/split-check.mjs
+
+      - name: DECISIONS.md index is current
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/decisions-index.mjs --check

@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M18",
+  "belief": "Quantifier order does not matter much.",
+  "truth": "`∀ε ∃δ` and `∃δ ∀ε` are different theorems; a witness may depend only on earlier variables.",
+  "placements": [
+    {
+      "lesson": "06-05"
+    },
+    {
+      "lesson": "35-01"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M67",
+  "belief": "`n / 2` in ℕ is real division.",
+  "truth": "It floors: `7 / 2 = 3`.",
+  "placements": [
+    {
+      "lesson": "01-02"
+    },
+    {
+      "lesson": "12-03"
+    },
+    {
+      "lesson": "33-01"
+    }
+  ]
+}

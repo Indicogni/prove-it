@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M38",
+  "belief": "Induction assumes what you want to prove.",
+  "truth": "The hypothesis is for `n`, the goal for `n+1`; it is recursion.",
+  "placements": [
+    {
+      "lesson": "08-01"
+    },
+    {
+      "lesson": "34-02"
+    }
+  ]
+}

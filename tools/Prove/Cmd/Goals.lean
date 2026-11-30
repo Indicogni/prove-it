@@ -1,0 +1,133 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Common
+import Prove.Ctx
+import Prove.Course
+import Prove.Check
+/-!
+# Prove.Cmd.Goals
+Inspection commands (AUTHORING §8.2, §10.4): `goals` runs the worker with states on a file and
+prints the real proof state at a line, or every step (`--json` writes `.prove-out/proof-states.json`
+in the §9.2 format); `axioms` prints each declaration's axiom closure (the worker's term walk)
+against the item's allow-list (the standard one for a file outside an item); `deps` lands before
+chapter 36.
+Owner: CLI builder.
+-/
+
+namespace Prove
+open Common System Lean
+
+/-- Position `(l1, c1)` is at or before `(l2, c2)`. -/
+def posLe (l1 c1 l2 c2 : Nat) : Bool := l1 < l2 || (l1 == l2 && c1 ≤ c2)
+
+/-- `a` lies inside `b` (and is not `b` itself). -/
+def _root_.Common.Range.inside (a b : Range) : Bool :=
+  a != b && posLe b.line b.col a.line a.col && posLe a.endLine a.endCol b.endLine b.endCol
+
+/-- The steps a stepper shows (§9.2, §10.4): a `by` block or a `·` bullet that holds other steps
+is left out, because its children show the same goals one at a time; its messages (an
+"unsolved goals" error sits on the `by`) move to its last child. Steps are renumbered per
+declaration, and each message index is replaced by the message (`severity`, `text`, `range`). -/
+def stepperSteps (w : WorkerOutput) : Array Json := Id.run do
+  let isContainer := fun (s : WStep) => (s.kind == "by" || s.kind == "cdot") &&
+    w.steps.any fun t => t.decl == s.decl && t.range.inside s.range
+  let keep := w.steps.filter (!isContainer ·)
+  let moved := fun (s : WStep) => Id.run do
+    let mut ms := s.messages
+    for p in w.steps.filter isContainer do
+      if p.decl == s.decl && s.range.inside p.range &&
+          (keep.filter fun t => t.decl == p.decl && t.range.inside p.range).back? == some s then
+        ms := ms ++ p.messages.filter (!ms.contains ·)
+    return ms
+  let mut out := #[]
+  let mut n := 0
+  let mut decl := ""
+  for s in keep do
+    if s.decl != decl then decl := s.decl; n := 0
+    n := n + 1
+    let msgs := (moved s).filterMap fun i => w.messages[i]?.map fun m =>
+      Json.mkObj [("severity", m.severity), ("text", m.text), ("range", toJson m.range)]
+    out := out.push (((toJson { s with n }).setObjVal! "messages" (Json.arr msgs)))
+  return out
+
+/-- The §9.2 document (`generated/states/<key>.json`, `.prove-out/proof-states.json`). -/
+def statesDoc (file : String) (w : WorkerOutput) : Json :=
+  let steps := stepperSteps w
+  Json.mkObj [("v", 1), ("toolchain", Lean.githash), ("mathlib", Json.null), ("file", file),
+    ("decl", (w.steps[0]?.map (·.decl)).getD ""), ("steps", Json.arr steps)]
+
+def goalsText (gs : Array WGoal) : String :=
+  if gs.isEmpty then "    no goals" else
+    "\n\n".intercalate (gs.toList.map fun g => "\n".intercalate ((g.text.splitOn "\n").map ("    " ++ ·)))
+
+/-- `./prove goals <file>[:line] [--json]`. -/
+def cmdGoals (c : Ctx) (args : List String) : IO UInt32 := do
+  let [arg] := args.filter (· != "--json") | throw <| IO.userError "usage: ./prove goals <file>[:line] [--json]"
+  let parts := arg.splitOn ":"
+  let (file, line?) := match parts.getLast?.bind String.toNat? with
+    | some n => (":".intercalate parts.dropLast, some n)
+    | none => (arg, none)
+  let p ← absPath file
+  unless ← p.pathExists do throw <| IO.userError s!"usage: {file} does not exist"
+  let (r, w) ← checkPlainFile c p (states := true)
+  IO.println (summaryOfErrors r)
+  if args.contains "--json" then
+    let out := c.layout.outDir / "proof-states.json"
+    let doc := statesDoc r.id w
+    writeJson out doc
+    IO.println s!"wrote {relOf c out} ({(doc.getObjValAs? (Array Json) "steps").toOption.getD #[] |>.size} steps); open it in Proof Theater"
+  match line? with
+  | some ln =>
+    let here := w.steps.filter fun s => s.range.line ≤ ln && ln ≤ s.range.endLine
+    let some s := here.back? <|> (w.steps.filter (·.range.line ≤ ln)).back?
+      | IO.println s!"no tactic step at or before line {ln}"; return exitPass
+    IO.println s!"line {s.range.line}: {s.tactic}  ({s.decl})\n  before:\n{goalsText s.before}"
+    IO.println (if s.failed then "  after: this step failed" else s!"  after:\n{goalsText s.after}")
+  | none =>
+    unless args.contains "--json" do
+      for s in w.steps do
+        let tag := (s.anchor.map (s!"  @{·}")).getD "" ++ (s.label.map (s!"  [{·}]")).getD ""
+        IO.println s!"{s.n}. line {s.range.line}: {s.tactic}{tag}  ->  {if s.failed then "failed" else s!"{s.after.size} goals"}"
+  return exitPass
+
+/-- The axiom allow-list for a file: its item's (`check.toml` next to it, red-team round 2: a
+constructive gate was told `Classical.choice` is "within the allow-list"), else the sidecar's
+`<Stem>.check.toml`, else the standard list. -/
+def allowListFor (p : FilePath) : IO (Array String × String) := do
+  let item := (p.parent.getD ".") / "check.toml"
+  let side := p.withExtension "check.toml"
+  for (h, what) in [(item, "this item's allow-list"), (side, "this file's allow-list")] do
+    if ← h.pathExists then
+      if let .ok cfg ← CheckConfig.load h then return (cfg.allowedAxioms, what)
+  return (standardAxioms, "the allow-list")
+
+/-- `./prove axioms <file|Name>`: each declaration's axiom closure against the allow-list. -/
+def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
+  let [arg] := args | throw <| IO.userError "usage: ./prove axioms <file|Name>"
+  let p ← absPath arg
+  let (allowed, listName) ← if ← p.pathExists then allowListFor p else pure (standardAxioms, "the allow-list")
+  let (decls, probe) ← if ← p.pathExists then
+      pure ((← checkPlainFile c p).2.learnerDecls, false)
+    else do
+      IO.FS.createDirAll c.layout.outDir
+      let f := c.layout.outDir / "AxiomsProbe.lean"
+      IO.FS.writeFile f s!"set_option linter.defProp false in\nnoncomputable def axiomsProbe := @{arg}\n"
+      let (r, w) ← checkPlainFile c f
+      unless r.errors.all (·.severity != "error") do throw <| IO.userError s!"usage: no constant {arg} in Init or Std"
+      pure (w.learnerDecls.map ({ · with name := arg }), true)
+  let mut code := exitPass
+  for d in decls do
+    let bad := d.axioms.filter fun a => !allowed.contains a
+    let shown := if d.axioms.isEmpty then "none" else ", ".intercalate d.axioms.toList
+    let list := if allowed.isEmpty then "none" else ", ".intercalate allowed.toList
+    let verdict := if bad.isEmpty then s!"within {listName}" else
+      if bad.contains "sorryAx" then "uses sorry" else s!"outside {listName} ({list}): {", ".intercalate bad.toList}"
+    unless bad.isEmpty do code := exitFail
+    IO.println s!"{if probe then "" else d.kind ++ " "}{d.name}: axioms: {shown} ({verdict})"
+  return code
+
+/-- `./prove deps <file>`: declaration graph with sorry status (lands before chapter 36). -/
+def cmdDeps (_c : Ctx) (_args : List String) : IO UInt32 :=
+  notImplementedIO "Prove.cmdDeps (lands before chapter 36)"
+
+end Prove

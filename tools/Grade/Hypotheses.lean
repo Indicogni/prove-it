@@ -1,0 +1,63 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Lean
+import Common
+import Grade.Ctx
+/-!
+# Grade.Hypotheses
+Check 13 (AUTHORING §8.5, §7.8 `hypotheses`): for a learner, an unused hypothesis of a locked
+theorem is advice (`Status.advice`); for `role = "reference"` it fails. Decided on the proof term
+after removing dead `have`/`let` bindings (so `have _ := h` does not count as a use): a
+hypothesis is a binder whose type is a proposition, and it is used when the body or a later
+binder's type mentions it. Theorems whose proof still has `sorry` get no advice.
+Owner: GRADE builder.
+-/
+
+namespace Grade
+open Lean Meta Common
+
+/-- Remove `let`/`have` bindings whose variable the body never uses, innermost first. -/
+def dropDeadLets (e : Expr) : CoreM Expr :=
+  Core.transform e (post := fun e => return match e with
+    | .letE _ _ _ b _ => if b.hasLooseBVar 0 then .done e else .done (b.lowerLooseBVars 1 1)
+    | _ => .done e)
+
+def runMeta {α : Type} (env : Environment) (x : MetaM α) : IO α := do
+  let ctx : Core.Context := { fileName := "<grader>", fileMap := default, maxHeartbeats := 0 }
+  let (a, _) ← (x.run' {} {}).toIO ctx { env }
+  return a
+
+/-- The names of the hypotheses of theorem `n` that its proof does not use. -/
+def unusedHypotheses (env : Environment) (n : Name) : IO (Array String) := do
+  let some (.thmInfo t) := env.find? n | return #[]
+  runMeta env do
+    let value ← dropDeadLets t.value
+    lambdaBoundedTelescope value t.type.getForallBinderNames.length fun xs body => do
+      let mut out := #[]
+      for h : i in [0:xs.size] do
+        let x := xs[i]
+        let d ← x.fvarId!.getDecl
+        if d.binderInfo.isInstImplicit || !(← isProp d.type) then continue
+        let laterUse ← (xs.extract (i + 1) xs.size).anyM fun y => return (← y.fvarId!.getType).containsFVar x.fvarId!
+        unless body.containsFVar x.fvarId! || laterUse do
+          out := out.push d.userName.eraseMacroScopes.toString
+      return out
+
+def checkHypotheses : Check := fun c => do
+  unless c.req.hypothesesAllUsed do
+    return #[Finding.mk' .hypothesesUsed .skipped "this item does not ask for every hypothesis to be used"]
+  let reference := c.req.role == "reference"
+  let mut fs := #[]
+  for name in c.req.locked do
+    let some n := c.resolveInChallenge name | continue
+    if !c.graded.contains n || (axiomsOf c.graded n).contains ``sorryAx then continue
+    for h in ← unusedHypotheses c.graded n do
+      let msg := if reference then
+          s!"the reference proof of `{name}` does not use hypothesis `{h}`; drop it from the statement or use it (AUTHORING §7.8)"
+        else s!"your proof of `{name}` did not use hypothesis `{h}`; that is fine if your proof is right, but check whether the statement needed it"
+      fs := fs.push (Finding.mk' .hypothesesUsed (if reference then .fail else .advice) msg
+        (decl := name) (line := lineOf c.gradedOut n))
+  if fs.isEmpty then fs := #[Finding.mk' .hypothesesUsed .pass "every hypothesis used"]
+  return fs
+
+end Grade

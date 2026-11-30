@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M95",
+  "belief": "`ℕ` and `Nat` are different types.",
+  "truth": "`ℕ` is Mathlib notation for `Nat`.",
+  "placements": [
+    {
+      "lesson": "30-01"
+    }
+  ]
+}

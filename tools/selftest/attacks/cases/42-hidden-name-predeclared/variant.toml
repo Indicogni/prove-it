@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "a learner declaration that takes a hidden-check name"
+item    = "05-gate"
+file    = "SwapGate.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'a hidden check failed'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M88",
+  "belief": "`|` and `∣` are the same symbol.",
+  "truth": "`∣` (`\\mid`) is \"divides\"; ASCII `|` separates `match` alternatives (and is absolute value in Mathlib).",
+  "placements": [
+    {
+      "lesson": "03-04"
+    }
+  ]
+}

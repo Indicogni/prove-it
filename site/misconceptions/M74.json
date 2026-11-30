@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M74",
+  "belief": "Differential testing against a proved model proves the implementation.",
+  "truth": "It samples; it proves nothing about inputs it did not try.",
+  "placements": [
+    {
+      "lesson": "25-05"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M26",
+  "belief": "The script is the proof.",
+  "truth": "The script builds a term; the term is what the kernel checks.",
+  "placements": [
+    {
+      "lesson": "04-05"
+    }
+  ]
+}

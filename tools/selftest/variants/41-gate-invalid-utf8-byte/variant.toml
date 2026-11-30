@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: one Windows-1252 byte in a comment (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "overlay"
+message = 'is not saved as UTF-8'
+owner   = "CLI"

@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "_comment": "Fixture figure register row.",
+  "chapter": "98",
+  "figures": [
+    { "id": "I900", "title": "Two doors into an ∨", "form": ["S"], "placements": [{ "lesson": "98-01" }], "misread": "you must open both doors to prove p ∨ q" }
+  ]
+}

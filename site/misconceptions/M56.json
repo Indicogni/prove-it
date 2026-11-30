@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "M56",
+  "belief": "Mathlib definitions are the textbook definitions.",
+  "truth": "They are often more general (filters, `Finset`); bridge lemmas connect them.",
+  "placements": [
+    {
+      "lesson": "30-05",
+      "note": "preview"
+    },
+    {
+      "lesson": "32-05"
+    },
+    {
+      "lesson": "34-01"
+    },
+    {
+      "lesson": "35-04"
+    }
+  ]
+}

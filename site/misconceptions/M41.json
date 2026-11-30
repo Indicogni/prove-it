@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M41",
+  "belief": "Recursion that I can see ends will be accepted.",
+  "truth": "Lean needs structural recursion or a decreasing measure.",
+  "placements": [
+    {
+      "lesson": "09-03"
+    }
+  ]
+}

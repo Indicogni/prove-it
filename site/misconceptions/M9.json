@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "M9",
+  "belief": "Numerals are untyped.",
+  "truth": "Elaboration picks a type, defaulting to `Nat`; `(0 : Nat) < 1` does not prove `(0 : Int) < 1` [V].",
+  "placements": [
+    {
+      "lesson": "01-02",
+      "note": "preview"
+    },
+    {
+      "lesson": "02-05"
+    },
+    {
+      "lesson": "31-01"
+    },
+    {
+      "lesson": "35-01"
+    }
+  ]
+}

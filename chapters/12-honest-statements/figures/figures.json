@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "12",
+  "figures": [
+    {
+      "id": "I19b",
+      "title": "Junk values and guard hypotheses",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-03"
+        },
+        {
+          "lesson": "31-04"
+        }
+      ],
+      "misread": "Lean \"allows dividing by zero\" in theorems"
+    },
+    {
+      "id": "I59",
+      "title": "A statement as a sieve: keeps the reference, drops the mutants",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-04"
+        }
+      ],
+      "misread": "a statement that passes is a good statement"
+    },
+    {
+      "id": "I60",
+      "title": "The trust ladder",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-05"
+        },
+        {
+          "lesson": "41-05"
+        }
+      ],
+      "misread": "the top rung means \"correct\""
+    },
+    {
+      "id": "I64",
+      "title": "The PR audit pipeline",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-06"
+        }
+      ],
+      "misread": "a green CI is an audit"
+    }
+  ]
+}

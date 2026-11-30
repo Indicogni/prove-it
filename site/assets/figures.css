@@ -1,0 +1,113 @@
+/* SPDX-License-Identifier: MIT */
+/* The Lean visual grammar (AUTHORING §3.5) and figures (§3.6, §7.14). Every colour is a course
+   token from course.css, so an inlined SVG themes itself in light and dark. Shared figure classes:
+   .fig-card .fig-goal .fig-arrow .fig-safe .fig-choice .fig-fence .fig-muted (plus .fig-label,
+   .fig-closed, .fig-failed, .fig-tag, .fig-ink, .fig-accent, .fig-fill for hand-drawn figures). */
+
+/* Lesson-only components: skim markers, two-handed pairs and lens variants (§2.7).
+   The lens switch puts its own side first and highlights its own skim markers. */
+.familiar { border-left: 2px dotted var(--rule); padding-left: 1rem; margin: 0 0 1rem; }
+.fam-k { margin: 0 0 .25rem; }
+[data-lens="code"] .familiar[data-lens="code"], [data-lens="math"] .familiar[data-lens="math"] { border-left: 2px solid var(--accent); }
+[data-lens="code"] .familiar[data-lens="code"] .lbl, [data-lens="math"] .familiar[data-lens="math"] .lbl { color: var(--accent); }
+
+.pair, .lens-pair { display: flex; flex-direction: column; gap: 1rem; margin: 0 0 1.5rem; }
+.hand { border-top: 2px solid var(--rule); padding-top: .6rem; min-width: 0; }
+.hand-n { font: italic 1.05rem var(--serif); }
+[data-lens="math"] .pair > [data-lens="math"], [data-lens="math"] .lens-pair > [data-lens="math"], [data-lens="code"] .pair > [data-lens="code"], [data-lens="code"] .lens-pair > [data-lens="code"] { order: -1; border-top-color: var(--accent); }
+@media (min-width: 1100px) { .pair { display: grid; grid-template-columns: 1fr 1fr; max-width: 72rem; } }
+
+
+/* Infoview look: a goal is a card, hypotheses above the turnstile line, the target below. */
+.iv { margin: 0; min-width: 0; }
+.iv-count { display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem; }
+.iv-goals { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr); }
+.iv-goal { border: 1px solid var(--rule); border-radius: 8px; background: var(--iv); position: relative; min-width: 0; }
+.iv-goal.main { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.iv-goals > .iv-goal.main:not(:only-child)::after { content: "first goal: tactics act here"; position: absolute; right: .5rem; top: -.65rem; padding: 0 .35rem; background: var(--paper); font: .62rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+.iv-text { padding: .55rem .8rem .65rem; font-size: .84rem; line-height: 1.55; white-space: pre; }
+.iv-l { display: inline; }
+.iv-case { color: var(--muted); }
+.iv-hn { font-weight: 600; }
+.iv-tgt { font-weight: 600; }
+.iv-dag, .iv-hole, .iv-case > span { text-decoration: underline dotted var(--muted); text-underline-offset: .2em; cursor: help; }
+.iv-none, .iv-fail { margin: 0; padding: .5rem .8rem; border: 1px dashed var(--rule); border-radius: 8px; font: .85rem var(--mono); }
+.iv-none .g { color: var(--good); font-weight: 700; }
+.iv-fail .g { color: var(--bad); font-weight: 700; }
+.badge { display: inline-flex; align-items: center; gap: .35rem; padding: 0 .5rem; border: 1px solid currentColor; border-radius: 999px; font: 600 .66rem/1.7 var(--mono); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+.badge.count { color: var(--ink); border-color: var(--rule); }
+.badge .shape { width: .6rem; height: .6rem; border: 1.5px solid currentColor; display: inline-block; }
+.badge.safe { color: var(--good); }
+.badge.safe .shape { border-radius: 50%; }
+.badge.choice { color: var(--hl-k); }
+.badge.choice .shape { transform: rotate(45deg) scale(.85); }
+
+/* :::state */
+.state { margin: 0 0 1.5rem; border: 1px solid var(--rule); border-radius: 10px; padding: .75rem .9rem .9rem; min-width: 0; }
+.state figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin: 0 0 .75rem; font-size: .85rem; }
+.state figcaption .path { margin-left: auto; font-size: .75rem; color: var(--muted); background: none; border: 0; }
+.state-body.two { display: grid; gap: .9rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .state-body.two { grid-template-columns: 1fr 1fr; } }
+
+/* Steps: an ordered list of tactic steps, before and after */
+.steps-wrap { margin: 0 0 1.5rem; min-width: 0; }
+.steps-h { margin: 0 0 .5rem; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: st; }
+.step { border-top: 1px solid var(--rule); padding: .75rem 0 1rem; min-width: 0; }
+.step.failed .step-t { text-decoration: underline wavy var(--bad); text-underline-offset: .25em; }
+.step-h { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin: 0 0 .6rem; }
+.step-t { font-size: .9rem; font-weight: 600; }
+.delta { display: inline-flex; flex-wrap: wrap; gap: .25rem .5rem; font: .78rem var(--mono); color: var(--accent); }
+.delta span + span::before { content: "· "; color: var(--muted); }
+.step-ba { display: grid; gap: .75rem; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .step-ba { grid-template-columns: 1fr 1fr; } }
+.steps-link { margin: .5rem 0 0; }
+.goal-inline { white-space: nowrap; }
+
+/* Messages and engine output */
+.msgs { display: grid; gap: .5rem; margin: .6rem 0 0; }
+.msg { border: 1px solid var(--rule); border-left: 3px solid var(--muted); border-radius: 6px; background: var(--code); min-width: 0; }
+.msg .lbl { margin: 0; padding: .3rem .8rem 0; }
+.msg pre { padding: .3rem .8rem .6rem; font-size: .82rem; }
+.msg.sev-error { border-left-color: var(--bad); }
+.msg.sev-error .lbl, .ol.error .ow { color: var(--bad); }
+.msg.sev-warning { border-left-color: var(--warn); }
+.msg.sev-warning .lbl, .ol.warning .ow { color: var(--warn); }
+.ow { font-weight: 700; }
+
+/* Figures */
+.figure { margin: 0 0 1.75rem; min-width: 0; }
+.fig-art { border: 1px solid var(--rule); border-radius: 10px; padding: .75rem; background: var(--paper); overflow-x: auto; }
+.fig-art svg { display: block; width: 100%; height: auto; max-height: 34rem; }
+.tree-art svg { min-width: 26rem; }
+.figure figcaption { font-size: .9rem; margin-top: .6rem; }
+.figure .misread { display: block; margin-top: .35rem; color: var(--muted); }
+.figure .misread .lbl { margin-right: .4rem; }
+.fig-frames { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.fig-frame[hidden] { display: none; }
+.fig-step { display: flex; align-items: center; gap: .6rem; margin: .6rem 0 0; }
+.tree-text, .tree-text ul { margin: .25rem 0; padding-left: 1.2rem; font-size: .9rem; }
+.tree-text .ok { color: var(--good); }
+
+/* Shared SVG classes */
+svg.fig { font-family: var(--mono); }
+.fig text { fill: var(--ink); font-size: 11px; }
+.fig-card rect { fill: var(--iv); stroke: var(--muted); stroke-width: 1; }
+.fig-card.closed rect { stroke: var(--good); stroke-width: 1.5; }
+.fig-card.failed rect { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 4 2; }
+.fig .fig-goal { fill: var(--ink); font-weight: 600; }
+.fig .fig-muted, .fig-muted { fill: var(--muted); }
+.fig-arrow { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.fig-arrowhead path, .fig-arrowhead { fill: var(--muted); }
+.fig .fig-label { fill: var(--accent); font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.fig .fig-tag { font-size: 9.5px; letter-spacing: .06em; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.fig .fig-safe, .fig-safe { fill: var(--good); }
+.fig .fig-choice, .fig-choice { fill: var(--hl-k); }
+.fig .fig-closed { fill: var(--good); font-weight: 600; }
+.fig .fig-failed { fill: var(--bad); font-weight: 600; }
+.fig-fence { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 6 3; }
+.fig-ink { fill: var(--ink); } .fig-accent { fill: var(--accent); } .fig-fill { fill: var(--wash); }
+.fig-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.fig-line-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+.fig-safe-shape { fill: none; stroke: var(--good); stroke-width: 1.6; }
+.fig-choice-shape { fill: none; stroke: var(--hl-k); stroke-width: 1.6; }

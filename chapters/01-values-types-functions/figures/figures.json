@@ -1,0 +1,98 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "01",
+  "figures": [
+    {
+      "id": "I5",
+      "title": "Evaluation as rewriting (`double (1 + 2)` to `6`)",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "01-01"
+        },
+        {
+          "lesson": "01-00"
+        }
+      ],
+      "misread": "Lean runs programs like a CPU executes statements"
+    },
+    {
+      "id": "I19",
+      "title": "Truncated subtraction on the ℕ and ℤ lines",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-02"
+        },
+        {
+          "lesson": "31-01"
+        }
+      ],
+      "misread": "ℕ subtraction is an error at 0"
+    },
+    {
+      "id": "I45",
+      "title": "Filling `{α}` by unification",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-04"
+        }
+      ],
+      "misread": "implicit arguments have defaults"
+    },
+    {
+      "id": "I133",
+      "title": "Currying: `α → β → γ` as a box that returns a box",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-03"
+        }
+      ],
+      "misread": "multi-argument functions are primitive"
+    },
+    {
+      "id": "I147",
+      "title": "Names live in namespaces: `open` and dot notation resolve through them",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-06"
+        },
+        {
+          "lesson": "02-01"
+        }
+      ],
+      "misread": "dot notation is a method call on an object"
+    },
+    {
+      "id": "I153",
+      "title": "Binder kinds `( )`, `{ }`, `[ ]` and who fills each",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-04"
+        },
+        {
+          "lesson": "02-05"
+        }
+      ],
+      "misread": "implicit means optional"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `section` and `variable` in a GAP region (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+message = '`section` and `variable` change the binders'
+absent  = 'not part of the course yet|namespaces the file opens'
+owner   = "GRADE"

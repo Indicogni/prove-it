@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M92",
+  "belief": "`==` from a `BEq` instance behaves like `=` in proofs.",
+  "truth": "It is a function someone wrote or derived; lemmas that move between `==` and `=` need `LawfulBEq` (which `DecidableEq` provides).",
+  "placements": [
+    {
+      "lesson": "20-02"
+    }
+  ]
+}

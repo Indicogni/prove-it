@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `\not p` typed as text (an editor input sequence) (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'line 12, column 13: unexpected token(.|\n)*`\\not` is how an editor with Lean support types `¬`'
+absent  = 'Missing cases|got parse-error'
+owner   = "CLI"

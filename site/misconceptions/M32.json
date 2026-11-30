@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M32",
+  "belief": "If two things are equal, `rfl` proves it.",
+  "truth": "Only when both sides compute to the same term.",
+  "placements": [
+    {
+      "lesson": "07-01"
+    }
+  ]
+}

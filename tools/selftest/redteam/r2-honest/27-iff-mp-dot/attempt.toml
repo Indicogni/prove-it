@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = 'Iff.mp via .mp on a library iff (05-04 on a 05-06 gate)'

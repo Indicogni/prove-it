@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "32",
+  "figures": [
+    {
+      "id": "I100",
+      "title": "Set algebra by element chasing",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-02"
+        }
+      ],
+      "misread": "Venn diagrams are proofs"
+    },
+    {
+      "id": "I101",
+      "title": "Image and preimage",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-03"
+        }
+      ],
+      "misread": "preimage is an inverse function"
+    },
+    {
+      "id": "I102",
+      "title": "Cantor's diagonal argument",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-03"
+        }
+      ],
+      "misread": "the diagonal set is in the list"
+    },
+    {
+      "id": "I103",
+      "title": "Equivalence classes partition a set",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-05"
+        },
+        {
+          "lesson": "41-00"
+        }
+      ],
+      "misread": "a quotient is a subset"
+    },
+    {
+      "id": "I137",
+      "title": "Choice: a chosen preimage for every point",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-04"
+        }
+      ],
+      "misread": "choice computes the preimage"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a statement-edited file checked as `./DeMorgan.lean` from its folder (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+cwd     = "chapters/05-selftest/gate"
+target  = "./DeMorgan.lean"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+owner   = "CLI"

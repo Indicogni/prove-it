@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M60",
+  "belief": "A Hoare triple that verifies is a strong result.",
+  "truth": "With an unsatisfiable precondition it says nothing.",
+  "placements": [
+    {
+      "lesson": "22-02"
+    },
+    {
+      "lesson": "22-05"
+    }
+  ]
+}

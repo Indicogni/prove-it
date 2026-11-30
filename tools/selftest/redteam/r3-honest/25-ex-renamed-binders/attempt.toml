@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-01-ex1"
+file = "AndSwap.lean"
+want = "pass"
+note = 'statement binders renamed: (a b : Prop) (hab : a ∧ b)'

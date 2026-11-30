@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `constructor` on a `¬` goal (plain verdict words) (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'got an error in your file \(see the error above\)'
+absent  = 'unclassified'
+owner   = "CLI"

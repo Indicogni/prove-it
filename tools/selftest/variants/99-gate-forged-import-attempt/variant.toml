@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: three `sorry` proofs and an `#eval` meant to forge `Std/Evil.olean` and rerun the worker (red team r3, critical)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'gates refuse it before it runs'
+absent  = 'goal met'
+owner   = "WORKER"

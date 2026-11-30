@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "M45",
+  "belief": "`decide` proves any true statement about finite things.",
+  "truth": "It needs `Decidable`, no free variables, and can hit limits [V].",
+  "placements": [
+    {
+      "lesson": "10-02"
+    },
+    {
+      "lesson": "23-05"
+    },
+    {
+      "lesson": "33-01"
+    },
+    {
+      "lesson": "34-05"
+    }
+  ]
+}

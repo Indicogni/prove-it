@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = 'intro h shadows the hypothesis h; rcases clears the new h, so h.1 is the original again (a correct proof)'

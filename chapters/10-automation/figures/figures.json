@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "10",
+  "figures": [
+    {
+      "id": "I25",
+      "title": "`simp` as a rewriting system with a loop",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "10-01"
+        }
+      ],
+      "misread": "`simp` always terminates"
+    },
+    {
+      "id": "I26",
+      "title": "Map of decision procedures (typical territory)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "10-02"
+        },
+        {
+          "lesson": "23-05"
+        },
+        {
+          "lesson": "31-03"
+        }
+      ],
+      "misread": "the boundaries are exact"
+    },
+    {
+      "id": "I65",
+      "title": "Before and after `simp` (the residue)",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "10-05"
+        }
+      ],
+      "misread": "`simp` either closes a goal or does nothing"
+    },
+    {
+      "id": "I66",
+      "title": "`grind`'s congruence closure, sketched",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "10-03"
+        }
+      ],
+      "misread": "`grind` tries every lemma"
+    },
+    {
+      "id": "I67",
+      "title": "The suggestion workflow: `try?` → read → shrink",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "10-04"
+        }
+      ],
+      "misread": "accept suggestions unread"
+    }
+  ]
+}

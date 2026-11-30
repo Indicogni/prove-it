@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: tactics written at column 0 (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'the parse error, line 12'
+absent  = 'unsolved goals'
+owner   = "CLI"

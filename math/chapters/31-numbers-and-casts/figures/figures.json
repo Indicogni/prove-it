@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "31",
+  "figures": [
+    {
+      "id": "I29",
+      "title": "The cast ladder (ℕ → ℤ → ℚ → ℝ)",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "31-02"
+        }
+      ],
+      "misread": "`↑` is decoration"
+    },
+    {
+      "id": "I97",
+      "title": "Numerals and their types",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-01"
+        }
+      ],
+      "misread": "`2` means the same thing everywhere"
+    },
+    {
+      "id": "I98",
+      "title": "Algebra toolbox territories",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-03"
+        }
+      ],
+      "misread": "`linarith` proves any inequality"
+    },
+    {
+      "id": "I99",
+      "title": "AM–GM and monotonicity for `gcongr`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-05"
+        }
+      ],
+      "misread": "`gcongr` works on any inequality"
+    }
+  ]
+}

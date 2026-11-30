@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: Lean 3 `assume` (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`assume` is Lean 3; in Lean 4 write `intro`'
+absent  = 'unclassified'
+owner   = "CLI"

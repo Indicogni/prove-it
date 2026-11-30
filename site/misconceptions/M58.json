@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M58",
+  "belief": "`mut` in `do` is real mutation.",
+  "truth": "It is notation for pure rebinding; the proof sees folds.",
+  "placements": [
+    {
+      "lesson": "20-01"
+    }
+  ]
+}

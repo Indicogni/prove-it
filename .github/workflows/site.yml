@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Site (AUTHORING §10, §11): the generator's build with its own lint (front matter, prose, CSP,
+# token contrast, accent hue distance, links, byte budgets), the library and whole-build tests,
+# and the fixture course that uses every block with data the engine generated.
+# Still to port from the TLA+ course: the independent built-HTML scan, headers on a local serve,
+# axe-core in both themes, the state-parser fuzz test and the live-link round trip.
+# Required status check: "site".
+name: site
+
+on:
+  pull_request:
+  push:
+    branches: [main, v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  site:
+    name: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Build (site lint fails the build)
+        run: node site/build.mjs
+
+      - name: Site unit and whole-build tests
+        if: ${{ !cancelled() }}
+        run: node --test site/test/*.test.mjs
+
+      - name: Build the fixture course (every block, engine-generated states)
+        if: ${{ !cancelled() }}
+        run: node site/build.mjs --root site/test-fixtures/course --out dist/fixture

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M94",
+  "belief": "An inductive predicate is a `Bool` function in disguise that Lean evaluates.",
+  "truth": "It is a set of rules; a proof is a derivation built from them, and `cases` asks which rule built it.",
+  "placements": [
+    {
+      "lesson": "08-06"
+    }
+  ]
+}

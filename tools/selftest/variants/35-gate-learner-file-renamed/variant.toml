@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: the learner file renamed to `demorgan.lean` (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+remove  = ["DeMorgan.lean"]
+verdict = "fail"
+exit    = 1
+check   = "overlay"
+message = 'rename it back to DeMorgan.lean'
+owner   = "CLI"

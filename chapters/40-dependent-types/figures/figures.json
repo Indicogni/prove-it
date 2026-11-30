@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "40",
+  "figures": [
+    {
+      "id": "I31",
+      "title": "The motive (a dependent string snapping)",
+      "form": [
+        "F",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "40-03"
+        }
+      ],
+      "misread": "the rewrite equation is wrong"
+    },
+    {
+      "id": "I32",
+      "title": "Dependent pattern matching (`v : Fin n` travelling with `n`)",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "40-02"
+        }
+      ],
+      "misread": "matching `n` updates everything"
+    },
+    {
+      "id": "I114",
+      "title": "An indexed family: `Vec n`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-01"
+        }
+      ],
+      "misread": "the length is checked at run time"
+    },
+    {
+      "id": "I115",
+      "title": "`cast` and `HEq`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "40-04"
+        }
+      ],
+      "misread": "`cast` is free"
+    }
+  ]
+}

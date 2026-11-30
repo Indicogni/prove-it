@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M89",
+  "belief": "`intro n` lets me pick a convenient `n`.",
+  "truth": "It names an arbitrary `n` you cannot choose; choosing happens when you *use* a `∀` or *prove* an `∃`.",
+  "placements": [
+    {
+      "lesson": "06-01"
+    }
+  ]
+}

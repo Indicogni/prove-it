@@ -1,0 +1,238 @@
+{"46-02": "/learn/prove-it/46-mathlib-in-depth/02-your-first-mathlib-pr/",
+ "46-01":
+ "/learn/prove-it/46-mathlib-in-depth/01-entering-an-unfamiliar-mathlib-area/",
+ "45-05":
+ "/learn/prove-it/45-proofs-in-an-ai-world/05-what-large-ai-assisted-formalizations-show/",
+ "45-04":
+ "/learn/prove-it/45-proofs-in-an-ai-world/04-proving-with-an-assistant/",
+ "45-03": "/learn/prove-it/45-proofs-in-an-ai-world/03-auditing-an-ai-proof/",
+ "45-02":
+ "/learn/prove-it/45-proofs-in-an-ai-world/02-the-specification-problem/",
+ "45-01": "/learn/prove-it/45-proofs-in-an-ai-world/01-how-ai-provers-work/",
+ "44-05": "/learn/prove-it/44-writing-tactics/05-extending-automation-safely/",
+ "44-04": "/learn/prove-it/44-writing-tactics/04-proof-by-reflection/",
+ "44-03": "/learn/prove-it/44-writing-tactics/03-a-first-tactic/",
+ "44-02":
+ "/learn/prove-it/44-writing-tactics/02-inspecting-and-building-terms/",
+ "44-01": "/learn/prove-it/44-writing-tactics/01-the-monad-stack/",
+ "43-05": "/learn/prove-it/43-macros/05-what-macros-can-hide/",
+ "43-04": "/learn/prove-it/43-macros/04-syntax-categories/",
+ "43-03": "/learn/prove-it/43-macros/03-macro-and-macro-rules/",
+ "43-02": "/learn/prove-it/43-macros/02-notation-and-infix/",
+ "43-01": "/learn/prove-it/43-macros/01-how-lean-reads-a-file/",
+ "42-05": "/learn/prove-it/42-proof-engineering/05-working-at-community-scale/",
+ "42-04": "/learn/prove-it/42-proof-engineering/04-upgrades/",
+ "42-03": "/learn/prove-it/42-proof-engineering/03-projects/",
+ "42-02": "/learn/prove-it/42-proof-engineering/02-designing-a-lemma-api/",
+ "42-01": "/learn/prove-it/42-proof-engineering/01-stable-and-fast-proofs/",
+ "41-05": "/learn/prove-it/41-under-the-hood/05-the-trust-ladder-in-full/",
+ "41-04":
+ "/learn/prove-it/41-under-the-hood/04-proof-irrelevance-decidable-transparency-computability/",
+ "41-03": "/learn/prove-it/41-under-the-hood/03-the-three-axioms/",
+ "41-02": "/learn/prove-it/41-under-the-hood/02-what-inductive-generates/",
+ "41-01": "/learn/prove-it/41-under-the-hood/01-universes/",
+ "41-00":
+ "/learn/prove-it/41-under-the-hood/00-equivalence-relations-and-quotients-from-zero/",
+ "40-05": "/learn/prove-it/40-dependent-types/05-choosing-a-design/",
+ "40-04": "/learn/prove-it/40-dependent-types/04-cast-and-equality-of-types/",
+ "40-03": "/learn/prove-it/40-dependent-types/03-motives/",
+ "40-02": "/learn/prove-it/40-dependent-types/02-dependent-pattern-matching/",
+ "40-01": "/learn/prove-it/40-dependent-types/01-indexed-families/",
+ "40-00":
+ "/learn/prove-it/40-dependent-types/00-values-that-carry-proofs-subtypes-and/",
+ "36-05":
+ "/learn/prove-it/36-structures-and-blueprints/05-formalizing-a-paper-result/",
+ "36-04":
+ "/learn/prove-it/36-structures-and-blueprints/04-subgroups-and-lagrange-as-a-tool/",
+ "36-03":
+ "/learn/prove-it/36-structures-and-blueprints/03-maps-that-respect-structure/",
+ "36-02":
+ "/learn/prove-it/36-structures-and-blueprints/02-instances-and-mathlibs-hierarchy/",
+ "36-01":
+ "/learn/prove-it/36-structures-and-blueprints/01-structures-with-axioms/",
+ "36-00":
+ "/learn/prove-it/36-structures-and-blueprints/00-groups-on-paper-from-zero/",
+ "35-05": "/learn/prove-it/35-limits/05-continuity-and-big-theorems-as-tools/",
+ "35-04": "/learn/prove-it/35-limits/04-mathlibs-limits/",
+ "35-03": "/learn/prove-it/35-limits/03-uniqueness-and-boundedness/",
+ "35-02": "/learn/prove-it/35-limits/02-limit-laws-by-hand/",
+ "35-01": "/learn/prove-it/35-limits/01-your-own-definition-of-a-limit/",
+ "35-00": "/learn/prove-it/35-limits/00-limits-on-paper-from-zero/",
+ "34-05": "/learn/prove-it/34-combinatorics/05-binomial-coefficients/",
+ "34-04": "/learn/prove-it/34-combinatorics/04-double-counting/",
+ "34-03": "/learn/prove-it/34-combinatorics/03-pigeonhole/",
+ "34-02": "/learn/prove-it/34-combinatorics/02-big-operators/",
+ "34-01": "/learn/prove-it/34-combinatorics/01-finite-sets-and-their-sizes/",
+ "33-05":
+ "/learn/prove-it/33-number-theory/05-fermats-little-theorem-and-a-toy/",
+ "33-04": "/learn/prove-it/33-number-theory/04-modular-arithmetic/",
+ "33-03":
+ "/learn/prove-it/33-number-theory/03-euclids-theorem-in-your-own-words/",
+ "33-02": "/learn/prove-it/33-number-theory/02-gcd-and-bezout/",
+ "33-01": "/learn/prove-it/33-number-theory/01-divisibility-is-an-existential/",
+ "32-05":
+ "/learn/prove-it/32-sets-and-functions/05-finset-versus-set-relations-and-quotients/",
+ "32-04": "/learn/prove-it/32-sets-and-functions/04-choice-and-noncomputable/",
+ "32-03": "/learn/prove-it/32-sets-and-functions/03-functions/",
+ "32-02":
+ "/learn/prove-it/32-sets-and-functions/02-set-algebra-by-element-chasing/",
+ "32-01": "/learn/prove-it/32-sets-and-functions/01-a-set-is-a-predicate/",
+ "31-05":
+ "/learn/prove-it/31-numbers-and-casts/05-inequalities-and-targeted-algebra/",
+ "31-04": "/learn/prove-it/31-numbers-and-casts/04-junk-values-in-fields/",
+ "31-03": "/learn/prove-it/31-numbers-and-casts/03-the-algebra-toolbox-part-1/",
+ "31-02": "/learn/prove-it/31-numbers-and-casts/02-casts-are-functions/",
+ "31-01":
+ "/learn/prove-it/31-numbers-and-casts/01-four-number-systems-one-notation/",
+ "30-05": "/learn/prove-it/30-meeting-mathlib/05-hidden-differences/",
+ "30-04": "/learn/prove-it/30-meeting-mathlib/04-how-lean-knows-real-is-a/",
+ "30-03":
+ "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/",
+ "30-02": "/learn/prove-it/30-meeting-mathlib/02-names-you-can-guess/",
+ "30-01":
+ "/learn/prove-it/30-meeting-mathlib/01-setting-up-the-math-package-and/",
+ "26-05": "/learn/prove-it/26-state-machines/05-spec-first-with-an-agent/",
+ "26-04": "/learn/prove-it/26-state-machines/04-safety-on-real-data/",
+ "26-03":
+ "/learn/prove-it/26-state-machines/03-inductive-invariants-and-counterexamples-to-induction/",
+ "26-02": "/learn/prove-it/26-state-machines/02-your-own-model-checker/",
+ "26-01": "/learn/prove-it/26-state-machines/01-transition-systems/",
+ "26-00":
+ "/learn/prove-it/26-state-machines/00-distributed-systems-words-from-zero/",
+ "25-05": "/learn/prove-it/25-refinement/05-lean-as-an-oracle/",
+ "25-04": "/learn/prove-it/25-refinement/04-fast-code-slow-spec/",
+ "25-03": "/learn/prove-it/25-refinement/03-stuttering-steps/",
+ "25-02": "/learn/prove-it/25-refinement/02-ring-buffer-refines-list/",
+ "25-01":
+ "/learn/prove-it/25-refinement/01-abstraction-functions-and-the-commuting-square/",
+ "24-05": "/learn/prove-it/24-round-trips/05-what-the-proof-does-not-model/",
+ "24-04": "/learn/prove-it/24-round-trips/04-injectivity-and-canonicity/",
+ "24-03": "/learn/prove-it/24-round-trips/03-proving-codec-lemmas/",
+ "24-02": "/learn/prove-it/24-round-trips/02-the-stream-form/",
+ "24-01": "/learn/prove-it/24-round-trips/01-round-trip-the-weak-form/",
+ "23-05": "/learn/prove-it/23-bits/05-what-each-decider-trusts/",
+ "23-04": "/learn/prove-it/23-bits/04-safe-midpoint-safe-compare/",
+ "23-03": "/learn/prove-it/23-bits/03-how-bv-decide-is-trusted/",
+ "23-02": "/learn/prove-it/23-bits/02-find-the-overflow/",
+ "23-01": "/learn/prove-it/23-bits/01-fixed-width/",
+ "23-00": "/learn/prove-it/23-bits/00-bits-bytes-and-sat-from-zero/",
+ "22-05": "/learn/prove-it/22-hoare-triples/05-leans-shipped-tools/",
+ "22-04": "/learn/prove-it/22-hoare-triples/04-sound-and-complete/",
+ "22-03": "/learn/prove-it/22-hoare-triples/03-loop-invariants/",
+ "22-02":
+ "/learn/prove-it/22-hoare-triples/02-hoare-triples-and-weakest-preconditions/",
+ "22-01": "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-what-its/",
+ "21-05":
+ "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/",
+ "21-04":
+ "/learn/prove-it/21-invariants-in-types/04-structures-that-carry-invariants/",
+ "21-03": "/learn/prove-it/21-invariants-in-types/03-fin-and-indices/",
+ "21-02": "/learn/prove-it/21-invariants-in-types/02-subtypes/",
+ "21-01": "/learn/prove-it/21-invariants-in-types/01-bounds-are-propositions/",
+ "20-05":
+ "/learn/prove-it/20-programs-that-do-things/05-proving-loops-by-equivalence/",
+ "20-04": "/learn/prove-it/20-programs-that-do-things/04-io-and-executables/",
+ "20-03":
+ "/learn/prove-it/20-programs-that-do-things/03-arrays-hash-maps-and-the-cost/",
+ "20-02":
+ "/learn/prove-it/20-programs-that-do-things/02-beq-versus-eq-in-proofs/",
+ "20-01":
+ "/learn/prove-it/20-programs-that-do-things/01-mut-and-for-are-notation/",
+ "12-06":
+ "/learn/prove-it/12-honest-statements/06-audit-someone-elses-proof-then-choose/",
+ "12-05": "/learn/prove-it/12-honest-statements/05-the-trust-ladder/",
+ "12-04": "/learn/prove-it/12-honest-statements/04-mutants-and-kills/",
+ "12-03": "/learn/prove-it/12-honest-statements/03-junk-values/",
+ "12-02": "/learn/prove-it/12-honest-statements/02-vacuity-and-witnesses/",
+ "12-01": "/learn/prove-it/12-honest-statements/01-a-proof-is-only-as-good/",
+ "11-06": "/learn/prove-it/11-stuck/06-shrink-the-problem-long-goals-fragile/",
+ "11-05": "/learn/prove-it/11-stuck/05-strengthen-the-statement/",
+ "11-04": "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/",
+ "11-03": "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/",
+ "11-02": "/learn/prove-it/11-stuck/02-find-the-counterexample-first/",
+ "11-01": "/learn/prove-it/11-stuck/01-four-reasons-a-proof-is-stuck/",
+ "10-05": "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/",
+ "10-04": "/learn/prove-it/10-automation/04-try-and-the-suggestion-workflow/",
+ "10-03": "/learn/prove-it/10-automation/03-grind/",
+ "10-02": "/learn/prove-it/10-automation/02-deciders-decide-decidable-omega/",
+ "10-01": "/learn/prove-it/10-automation/01-simp-is-rw-in-a-loop/",
+ "09-06":
+ "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/",
+ "09-05": "/learn/prove-it/09-recursion-and-specs/05-verifying-insert/",
+ "09-04":
+ "/learn/prove-it/09-recursion-and-specs/04-partial-fuel-and-partial-fixpoint/",
+ "09-03": "/learn/prove-it/09-recursion-and-specs/03-termination/",
+ "09-02": "/learn/prove-it/09-recursion-and-specs/02-specifying-a-sort/",
+ "09-01": "/learn/prove-it/09-recursion-and-specs/01-a-short-spec-and-a-fast/",
+ "08-06":
+ "/learn/prove-it/08-induction/06-inductive-predicates-rules-that-build-proofs/",
+ "08-05": "/learn/prove-it/08-induction/05-strong-and-functional-induction/",
+ "08-04": "/learn/prove-it/08-induction/04-when-the-hypothesis-is-too-weak/",
+ "08-03": "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/",
+ "08-02": "/learn/prove-it/08-induction/02-nat-and-list-in-the-same/",
+ "08-01": "/learn/prove-it/08-induction/01-dominoes-and-the-recursion-mirror/",
+ "07-05": "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/",
+ "07-04": "/learn/prove-it/07-equality/04-the-binder-fence/",
+ "07-03": "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/",
+ "07-02": "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/",
+ "07-01": "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/",
+ "06-06": "/learn/prove-it/06-quantifiers/06-negating-quantified-statements/",
+ "06-05": "/learn/prove-it/06-quantifiers/05-order-matters/",
+ "06-04": "/learn/prove-it/06-quantifiers/04-building-witnesses/",
+ "06-03": "/learn/prove-it/06-quantifiers/03-exists-is-a-sealed-box/",
+ "06-02": "/learn/prove-it/06-quantifiers/02-bound-and-free-names/",
+ "06-01": "/learn/prove-it/06-quantifiers/01-forall-is-a-function/",
+ "05-06":
+ "/learn/prove-it/05-connectives/06-contradiction-contrapositive-and-classical-reasoning/",
+ "05-05": "/learn/prove-it/05-connectives/05-vacuous-truth/",
+ "05-04": "/learn/prove-it/05-connectives/04-if-and-only-if/",
+ "05-03": "/learn/prove-it/05-connectives/03-false-has-no-constructors-not-p/",
+ "05-02":
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/",
+ "05-01": "/learn/prove-it/05-connectives/01-implication-and-conjunction/",
+ "04-06": "/learn/prove-it/04-the-proof-state/06-reading-errors/",
+ "04-05": "/learn/prove-it/04-the-proof-state/05-tactics-build-terms/",
+ "04-04":
+ "/learn/prove-it/04-the-proof-state/04-working-forward-have-show-and-suffices/",
+ "04-03":
+ "/learn/prove-it/04-the-proof-state/03-working-backward-intro-and-apply/",
+ "04-02": "/learn/prove-it/04-the-proof-state/02-the-goal-stack/",
+ "04-01": "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/",
+ "03-04":
+ "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/",
+ "03-03":
+ "/learn/prove-it/03-statements-are-types/03-holes-and-what-they-cost/",
+ "03-02": "/learn/prove-it/03-statements-are-types/02-a-proof-is-a-value/",
+ "03-01": "/learn/prove-it/03-statements-are-types/01-prop-is-not-bool/",
+ "02-06":
+ "/learn/prove-it/02-data-you-define/06-effects-as-values-option-except-state/",
+ "02-05": "/learn/prove-it/02-data-you-define/05-how-lean-finds-and-a-printer/",
+ "02-04":
+ "/learn/prove-it/02-data-you-define/04-make-illegal-states-unrepresentable/",
+ "02-03":
+ "/learn/prove-it/02-data-you-define/03-pattern-matching-and-structural-recursion/",
+ "02-02": "/learn/prove-it/02-data-you-define/02-inductive-types-are-trees/",
+ "02-01":
+ "/learn/prove-it/02-data-you-define/01-structures-and-counting-inhabitants/",
+ "02-00":
+ "/learn/prove-it/02-data-you-define/00-lean-for-people-who-write-proofs/",
+ "01-06":
+ "/learn/prove-it/01-values-types-functions/06-names-and-where-they-live/",
+ "01-05":
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/",
+ "01-04": "/learn/prove-it/01-values-types-functions/04-implicit-arguments/",
+ "01-03": "/learn/prove-it/01-values-types-functions/03-functions-and-arrows/",
+ "01-02":
+ "/learn/prove-it/01-values-types-functions/02-every-value-has-a-type/",
+ "01-01": "/learn/prove-it/01-values-types-functions/01-expressions-and-eval/",
+ "01-00":
+ "/learn/prove-it/01-values-types-functions/00-lean-for-people-who-write-proofs/",
+ "00-05":
+ "/learn/prove-it/00-the-claim-that-held/05-your-workbench-and-how-this-course/",
+ "00-04": "/learn/prove-it/00-the-claim-that-held/04-who-checks-the-checker/",
+ "00-03":
+ "/learn/prove-it/00-the-claim-that-held/03-your-first-proof-step-by-step/",
+ "00-02":
+ "/learn/prove-it/00-the-claim-that-held/02-a-failed-proof-names-the-input/",
+ "00-01":
+ "/learn/prove-it/00-the-claim-that-held/01-forty-tests-and-a-counterexample/"}

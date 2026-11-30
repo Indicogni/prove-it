@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "a different proof of each theorem (term mode, other lemmas)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

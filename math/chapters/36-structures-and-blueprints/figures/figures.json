@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "36",
+  "figures": [
+    {
+      "id": "I112",
+      "title": "Cosets partition a group",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-04"
+        }
+      ],
+      "misread": "cosets overlap"
+    },
+    {
+      "id": "I113",
+      "title": "Blueprint: declaration graph with `sorry` status",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "36-05"
+        },
+        {
+          "lesson": "42-05"
+        }
+      ],
+      "misread": "a node with no `sorry` is finished mathematics"
+    },
+    {
+      "id": "I143",
+      "title": "A structure as operations plus proof fields",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-01"
+        }
+      ],
+      "misread": "axioms are comments"
+    },
+    {
+      "id": "I144",
+      "title": "The kernel of a homomorphism",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-03"
+        }
+      ],
+      "misread": "the kernel is the image of zero"
+    },
+    {
+      "id": "I163",
+      "title": "Groups on paper: a Cayley table",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-00"
+        }
+      ],
+      "misread": "every table with an identity is a group"
+    }
+  ]
+}

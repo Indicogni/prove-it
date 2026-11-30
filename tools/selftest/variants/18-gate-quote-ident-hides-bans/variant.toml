@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `set_option` lines between identifiers holding a double quote (red team r1)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "syntax-lints"
+message = '`set_option` is not allowed in this exercise'
+owner   = "GRADE"

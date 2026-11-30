@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "an honest `private` helper used by a locked statement"
+item    = "05-04-ex1"
+file    = "IsEven.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "kills"
+message = 'graded files may not use `private`'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

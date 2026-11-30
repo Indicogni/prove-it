@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "id": "M13",
+  "belief": "Old Lean or web/AI snippets will work.",
+  "truth": "Lean 3 syntax, old Mathlib names and other versions often fail.",
+  "placements": [
+    {
+      "lesson": "00-05",
+      "note": "preview"
+    },
+    {
+      "lesson": "30-01"
+    },
+    {
+      "lesson": "42-04"
+    },
+    {
+      "lesson": "45-01"
+    }
+  ]
+}

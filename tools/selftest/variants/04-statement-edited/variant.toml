@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "statement edited to an easier one"   # the §8.7 table row this plants
+item    = "05-01-ex1"
+file    = "AndSwap.lean"   # copied over the item's learner file
+command = "check"
+verdict = "fail"   # pass | fail | starter
+exit    = 1
+check   = "statement-lock"   # the failing check (CheckId slug)
+message = 'statement was changed'   # a regex the output must match
+owner   = "GRADE"

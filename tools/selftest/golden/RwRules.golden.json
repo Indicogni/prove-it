@@ -1,0 +1,292 @@
+{
+  "constants": [
+    {"decl":"rw_rules","name":"Nat","part":"learner","range":[3,26,3,29]},
+    {"decl":"rw_rules","name":"Nat.add_zero","part":"learner","range":[4,6,4,18]},
+    {"decl":"rw_at","name":"Nat","part":"learner","range":[6,21,6,24]}
+  ],
+  "decls": [
+    {
+      "axioms": [],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "rw_at",
+      "part": "learner",
+      "range": [6,0,8,9],
+      "type": "∀ (a b : Nat), a = b → b = 3 → a = 3",
+      "typeHash": "525855510",
+      "usesSorry": false
+    },
+    {
+      "axioms": [],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "rw_rules",
+      "part": "learner",
+      "range": [3,0,4,27],
+      "type": "∀ (a b c : Nat), a = b → b = c → a + 0 = c",
+      "typeHash": "3031865826",
+      "usesSorry": false
+    }
+  ],
+  "evals": [],
+  "headerOk": true,
+  "imports": ["Init"],
+  "incomplete": [],
+  "messages": [],
+  "steps": [
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g1","target":"a + 0 = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ a + 0 = c"}],
+      "closed": ["g1"],
+      "decl": "rw_rules",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [3,72,4,27],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g1","target":"a + 0 = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ a + 0 = c"}],
+      "closed": ["g1"],
+      "decl": "rw_rules",
+      "failed": false,
+      "kind": "rwSeq",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": [],
+      "part": "learner",
+      "range": [4,2,4,27],
+      "tactic": "rw [Nat.add_zero, h1, h2]"
+    },
+    {
+      "after": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g2","target":"a = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ a = c"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g1","target":"a + 0 = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ a + 0 = c"}],
+      "closed": ["g1"],
+      "decl": "rw_rules",
+      "failed": false,
+      "kind": "rwRule",
+      "label": null,
+      "messages": [],
+      "n": 3,
+      "new": ["g2"],
+      "part": "learner",
+      "range": [4,6,4,19],
+      "tactic": "Nat.add_zero"
+    },
+    {
+      "after": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g3","target":"b = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ b = c"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g2","target":"a = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ a = c"}],
+      "closed": ["g2"],
+      "decl": "rw_rules",
+      "failed": false,
+      "kind": "rwRule",
+      "label": null,
+      "messages": [],
+      "n": 4,
+      "new": ["g3"],
+      "part": "learner",
+      "range": [4,20,4,23],
+      "tactic": "h1"
+    },
+    {
+      "after": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g4","target":"c = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ c = c"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b","c"],"type":"Nat","value":null},{"names":["h1"],"type":"a = b","value":null},{"names":["h2"],"type":"b = c","value":null}],"mvar":"g3","target":"b = c","text":"a b c : Nat\nh1 : a = b\nh2 : b = c\n⊢ b = c"}],
+      "closed": ["g3"],
+      "decl": "rw_rules",
+      "failed": false,
+      "kind": "rwRule",
+      "label": null,
+      "messages": [],
+      "n": 5,
+      "new": ["g4"],
+      "part": "learner",
+      "range": [4,24,4,26],
+      "tactic": "h2"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = b","value":null},{"names":["hb"],"type":"b = 3","value":null}],"mvar":"g5","target":"a = 3","text":"a b : Nat\nh : a = b\nhb : b = 3\n⊢ a = 3"}],
+      "closed": ["g5"],
+      "decl": "rw_at",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [6,62,8,9],
+      "tactic": "by"
+    },
+    {
+      "after": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = 3","value":null},{"names":["hb"],"type":"b = 3","value":null}],"mvar":"g6","target":"a = 3","text":"a b : Nat\nh : a = 3\nhb : b = 3\n⊢ a = 3"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = b","value":null},{"names":["hb"],"type":"b = 3","value":null}],"mvar":"g5","target":"a = 3","text":"a b : Nat\nh : a = b\nhb : b = 3\n⊢ a = 3"}],
+      "closed": ["g5"],
+      "decl": "rw_at",
+      "failed": false,
+      "kind": "rwSeq",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": ["g6"],
+      "part": "learner",
+      "range": [7,2,7,14],
+      "tactic": "rw [hb] at h"
+    },
+    {
+      "after": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = 3","value":null},{"names":["hb"],"type":"b = 3","value":null}],"mvar":"g6","target":"a = 3","text":"a b : Nat\nh : a = 3\nhb : b = 3\n⊢ a = 3"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = b","value":null},{"names":["hb"],"type":"b = 3","value":null}],"mvar":"g5","target":"a = 3","text":"a b : Nat\nh : a = b\nhb : b = 3\n⊢ a = 3"}],
+      "closed": ["g5"],
+      "decl": "rw_at",
+      "failed": false,
+      "kind": "rwRule",
+      "label": null,
+      "messages": [],
+      "n": 3,
+      "new": ["g6"],
+      "part": "learner",
+      "range": [7,6,7,8],
+      "tactic": "hb"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = 3","value":null},{"names":["hb"],"type":"b = 3","value":null}],"mvar":"g6","target":"a = 3","text":"a b : Nat\nh : a = 3\nhb : b = 3\n⊢ a = 3"}],
+      "closed": ["g6"],
+      "decl": "rw_at",
+      "failed": false,
+      "kind": "exact",
+      "label": null,
+      "messages": [],
+      "n": 4,
+      "new": [],
+      "part": "learner",
+      "range": [8,2,8,9],
+      "tactic": "exact h"
+    }
+  ],
+  "syntaxNodes": [
+    {"decl":"rw_rules","kind":"Lean.Parser.Command.declaration","part":"learner","range":[3,0,4,27]},
+    {"decl":"rw_rules","kind":"Lean.Parser.Command.theorem","part":"learner","range":[3,0,4,27]},
+    {"decl":"rw_rules","kind":"Lean.Parser.Command.declId","part":"learner","range":[3,8,3,16]},
+    {"decl":"rw_rules","kind":"Lean.Parser.Command.declSig","part":"learner","range":[3,17,3,68]},
+    {
+      "decl": "rw_rules",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,17,3,30]
+    },
+    {
+      "decl": "rw_rules",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,31,3,43]
+    },
+    {"decl":"rw_rules","kind":"«term_=_»","part":"learner","range":[3,37,3,42]},
+    {
+      "decl": "rw_rules",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [3,44,3,56]
+    },
+    {"decl":"rw_rules","kind":"«term_=_»","part":"learner","range":[3,50,3,55]},
+    {"decl":"rw_rules","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[3,57,3,68]},
+    {"decl":"rw_rules","kind":"«term_=_»","part":"learner","range":[3,59,3,68]},
+    {"decl":"rw_rules","kind":"«term_+_»","part":"learner","range":[3,59,3,64]},
+    {"decl":"rw_rules","kind":"num","part":"learner","range":[3,63,3,64]},
+    {
+      "decl": "rw_rules",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [3,69,4,27]
+    },
+    {"decl":"rw_rules","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[3,72,4,27]},
+    {"decl":"rw_at","kind":"Lean.Parser.Command.declaration","part":"learner","range":[6,0,8,9]},
+    {"decl":"rw_at","kind":"Lean.Parser.Command.theorem","part":"learner","range":[6,0,8,9]},
+    {"decl":"rw_at","kind":"Lean.Parser.Command.declId","part":"learner","range":[6,8,6,13]},
+    {"decl":"rw_at","kind":"Lean.Parser.Command.declSig","part":"learner","range":[6,14,6,58]},
+    {"decl":"rw_at","kind":"Lean.Parser.Term.explicitBinder","part":"learner","range":[6,14,6,25]},
+    {"decl":"rw_at","kind":"Lean.Parser.Term.explicitBinder","part":"learner","range":[6,26,6,37]},
+    {"decl":"rw_at","kind":"«term_=_»","part":"learner","range":[6,31,6,36]},
+    {"decl":"rw_at","kind":"Lean.Parser.Term.explicitBinder","part":"learner","range":[6,38,6,50]},
+    {"decl":"rw_at","kind":"«term_=_»","part":"learner","range":[6,44,6,49]},
+    {"decl":"rw_at","kind":"num","part":"learner","range":[6,48,6,49]},
+    {"decl":"rw_at","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[6,51,6,58]},
+    {"decl":"rw_at","kind":"«term_=_»","part":"learner","range":[6,53,6,58]},
+    {"decl":"rw_at","kind":"num","part":"learner","range":[6,57,6,58]},
+    {"decl":"rw_at","kind":"Lean.Parser.Command.declValSimple","part":"learner","range":[6,59,8,9]},
+    {"decl":"rw_at","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[6,62,8,9]}
+  ],
+  "tactics": [
+    {
+      "decl": "rw_rules",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [4,2,4,27],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [Nat.add_zero, h1, h2]"
+    },
+    {
+      "decl": "rw_rules",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [4,2,4,27],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [Nat.add_zero, h1, h2]"
+    },
+    {
+      "decl": "rw_rules",
+      "kind": "Lean.Parser.Tactic.rwSeq",
+      "part": "learner",
+      "range": [4,2,4,27],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [Nat.add_zero, h1, h2]"
+    },
+    {
+      "decl": "rw_at",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [7,2,8,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [hb] at h"
+    },
+    {
+      "decl": "rw_at",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [7,2,8,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [hb] at h"
+    },
+    {
+      "decl": "rw_at",
+      "kind": "Lean.Parser.Tactic.rwSeq",
+      "part": "learner",
+      "range": [7,2,7,14],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":"at h","only":false,"usingClause":false,"withClause":false},
+      "text": "rw [hb] at h"
+    },
+    {
+      "decl": "rw_at",
+      "kind": "Lean.Parser.Tactic.exact",
+      "part": "learner",
+      "range": [8,2,8,9],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact h"
+    }
+  ]
+}

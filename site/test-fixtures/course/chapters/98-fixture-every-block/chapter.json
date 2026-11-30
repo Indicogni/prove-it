@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "_comment": "Site-generator fixture: one lesson that uses every block type. Not course content.",
+  "chapter": "98",
+  "title": "Fixture: every block",
+  "slug": "98-fixture-every-block",
+  "folder": "chapters/98-fixture-every-block",
+  "package": "core",
+  "block": "fixture",
+  "part": "F",
+  "part_title": "Site fixtures",
+  "tags": ["fixture"],
+  "skills": ["reading-goals"],
+  "gate": false,
+  "local_tags": ["picks-the-wrong-side"],
+  "lessons": [
+    {
+      "id": "98-01",
+      "title": "Every block, one disjunction",
+      "slug": "every-block",
+      "track": "essentials",
+      "branch": "spine",
+      "lane": "none",
+      "for_paths": [],
+      "experimental": false,
+      "introduces": ["rcases", "left", "right"],
+      "constructs": ["∨", "Or.inl", "Or.inr"],
+      "requires": [],
+      "misconceptions": [{ "id": "M22" }],
+      "figures": [{ "id": "I900" }],
+      "milestone": 0
+    }
+  ]
+}

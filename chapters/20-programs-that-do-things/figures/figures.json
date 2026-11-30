@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "20",
+  "figures": [
+    {
+      "id": "I70",
+      "title": "`do`-block desugaring pipeline",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-01"
+        }
+      ],
+      "misread": "`mut` is mutation"
+    },
+    {
+      "id": "I71",
+      "title": "Array sharing: in place versus copy",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-03"
+        }
+      ],
+      "misread": "`Array.set` is always O(1)"
+    },
+    {
+      "id": "I72",
+      "title": "A `for` loop as a fold",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-05"
+        }
+      ],
+      "misread": "proofs about loops need special logic"
+    },
+    {
+      "id": "I156",
+      "title": "`==` versus `=`: `BEq`, `LawfulBEq`, `DecidableEq`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-02"
+        }
+      ],
+      "misread": "`deriving BEq` gives lemmas about `==`"
+    }
+  ]
+}

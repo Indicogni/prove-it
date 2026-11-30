@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M53",
+  "belief": "The `↑` arrow is decoration.",
+  "truth": "It is a function (a cast); `↑(a + b)` and `↑a + ↑b` are different terms.",
+  "placements": [
+    {
+      "lesson": "31-02"
+    },
+    {
+      "lesson": "35-01"
+    }
+  ]
+}

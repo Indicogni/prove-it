@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "pass"
+note = 'not_or_join moved up into g1 (both regions belong to the learner) and used by not_or_split; g2 left with a comment'

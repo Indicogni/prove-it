@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "25",
+  "figures": [
+    {
+      "id": "I87",
+      "title": "The refinement square with a stuttering edge",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-01"
+        },
+        {
+          "lesson": "25-03"
+        }
+      ],
+      "misread": "refinement means equal outputs on tests"
+    },
+    {
+      "id": "I88",
+      "title": "Ring-buffer indices wrapping",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-02"
+        }
+      ],
+      "misread": "the ring buffer needs its own spec"
+    },
+    {
+      "id": "I89",
+      "title": "The `implemented_by` trust gap",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-04"
+        }
+      ],
+      "misread": "the fast function inherits the proof"
+    },
+    {
+      "id": "I90",
+      "title": "Lean as an oracle: the differential-testing loop",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-05"
+        }
+      ],
+      "misread": "many passing cases make a proof"
+    }
+  ]
+}

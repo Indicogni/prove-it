@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+item = "05-gate"
+file = "DeMorgan.lean"
+want = "fail"
+note = 'open Or in, for a helper in the g2 region (open is banned in helper regions by §7.6: fail is right)'

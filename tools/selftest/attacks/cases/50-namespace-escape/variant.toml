@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "`end SwapGate` in a gap moves the hidden fragment into a decoy namespace (red team r1)"
+item    = "05-gate"
+file    = "SwapGate.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'ran as `Decoy.SwapGate.Hidden.swap_fst`'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

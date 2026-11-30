@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: g1 proved against a weakened statement, g2 and g3 still marked (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = 'progress: g1 not done: its statement was changed'
+absent  = 'g1 done'
+owner   = "CLI"

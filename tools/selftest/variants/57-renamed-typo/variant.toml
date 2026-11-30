@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a locked theorem renamed by a typo (`and_swp`) in an exercise (red team r2)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = 'your file declares `and_swp`'
+absent  = 'missing>|got axioms'
+owner   = "GRADE"

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "unused hypothesis on a locked theorem, reference solution in CI"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hypotheses-used"
+message = 'does not use hypothesis `hq`'
+role    = "reference"
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

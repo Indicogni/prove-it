@@ -1,0 +1,91 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "08",
+  "figures": [
+    {
+      "id": "I20",
+      "title": "Dominoes beside the recursion mirror",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "08-01"
+        }
+      ],
+      "misread": "induction is a physical process, not a function"
+    },
+    {
+      "id": "I22",
+      "title": "Weak versus generalized induction hypothesis",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "08-04"
+        }
+      ],
+      "misread": "the theorem is false when the step is stuck"
+    },
+    {
+      "id": "I56",
+      "title": "Tree induction: one hypothesis per child",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "08-03"
+        }
+      ],
+      "misread": "induction gives one hypothesis"
+    },
+    {
+      "id": "I57",
+      "title": "`fun_induction` cases mirror the function's branches",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "08-05"
+        }
+      ],
+      "misread": "functional induction is a different logic"
+    },
+    {
+      "id": "I151",
+      "title": "Strong induction: every earlier domino holds",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "08-05"
+        }
+      ],
+      "misread": "strong induction needs a stronger axiom"
+    },
+    {
+      "id": "I152",
+      "title": "Rules that build proofs: an `Ev` derivation tree, and `cases` reading it backwards",
+      "form": [
+        "S",
+        "G"
+      ],
+      "placements": [
+        {
+          "lesson": "08-06"
+        },
+        {
+          "lesson": "09-02"
+        }
+      ],
+      "misread": "an inductive predicate is computed like a `Bool`"
+    }
+  ]
+}

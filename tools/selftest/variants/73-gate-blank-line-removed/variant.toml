@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a blank line removed outside the gaps (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "overlay"
+message = 'a blank line is missing after line 17'
+absent  = '``'
+owner   = "CLI"

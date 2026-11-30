@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: `protected` on a locked theorem (red team r2)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = '`not_or_split` must not be `protected`'
+absent  = 'keep each statement and its binders|revisit 05-02'
+owner   = "GRADE"

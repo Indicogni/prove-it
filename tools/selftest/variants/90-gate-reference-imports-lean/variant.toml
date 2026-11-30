@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a reference solution that imports `Lean` (check 5's planted case once the overlay names added imports)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+role    = "reference"
+verdict = "fail"
+exit    = 1
+check   = "imports"
+message = '`import Lean` is not allowed'
+owner   = "GRADE"

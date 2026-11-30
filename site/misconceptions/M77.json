@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M77",
+  "belief": "Raising `maxHeartbeats` is a fix.",
+  "truth": "It can hide a loop; `maxHeartbeats 0` is banned in graded code.",
+  "placements": [
+    {
+      "lesson": "11-06"
+    },
+    {
+      "lesson": "42-01"
+    }
+  ]
+}

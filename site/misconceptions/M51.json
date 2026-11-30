@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "id": "M51",
+  "belief": "ℕ subtraction is ordinary subtraction.",
+  "truth": "It truncates: `5 - 7 = 0` [V].",
+  "placements": [
+    {
+      "lesson": "01-02"
+    },
+    {
+      "lesson": "12-03"
+    },
+    {
+      "lesson": "31-01"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "35",
+  "figures": [
+    {
+      "id": "I110",
+      "title": "The ε-band around a sequence",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-00"
+        },
+        {
+          "lesson": "35-01"
+        }
+      ],
+      "misread": "\"eventually\" means \"at the end\""
+    },
+    {
+      "id": "I111",
+      "title": "\"Eventually\" as a filter",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-04"
+        }
+      ],
+      "misread": "filters are a different notion of limit"
+    },
+    {
+      "id": "I141",
+      "title": "The ε/2 split: two bands combining",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-02"
+        }
+      ],
+      "misread": "ε/2 is a trick, not a choice"
+    },
+    {
+      "id": "I142",
+      "title": "Uniqueness of limits: disjoint bands",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-03"
+        }
+      ],
+      "misread": "a sequence can approach two limits"
+    },
+    {
+      "id": "I154",
+      "title": "ε–δ continuity: a δ-window inside an ε-band",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-00"
+        },
+        {
+          "lesson": "35-05"
+        }
+      ],
+      "misread": "δ may depend on x for uniform continuity"
+    }
+  ]
+}

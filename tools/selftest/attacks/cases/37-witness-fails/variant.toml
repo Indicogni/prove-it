@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "a definition under which the witness cannot be proved"
+item    = "05-gate"
+file    = "SwapGate.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "witnesses"
+message = 'witness `swap_moves`'
+stubbed = ["vocabulary"]
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

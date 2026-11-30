@@ -1,0 +1,847 @@
+{
+  "constants": [
+    {"decl":"with_error","name":"Nat","part":"learner","range":[4,24,4,27]},
+    {"decl":"rw_fails","name":"Nat","part":"learner","range":[7,24,7,27]},
+    {"decl":"rw_fails","name":"Nat.mul_comm","part":"learner","range":[8,6,8,18]},
+    {"decl":"have_fails","name":"Nat","part":"learner","range":[21,24,21,27]}
+  ],
+  "decls": [
+    {
+      "axioms": ["propext","sorryAx","Quot.sound"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "have_fails",
+      "part": "learner",
+      "range": [21,0,23,7],
+      "type": "∀ (n : Nat), n + 0 = n",
+      "typeHash": "720014397",
+      "usesSorry": true
+    },
+    {
+      "axioms": ["sorryAx"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "nested_fail",
+      "part": "learner",
+      "range": [18,0,19,23],
+      "type": "∀ (p : Prop), p → p ∧ 1 = 2",
+      "typeHash": "1949963490",
+      "usesSorry": true
+    },
+    {
+      "axioms": ["sorryAx"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "rw_fails",
+      "part": "learner",
+      "range": [7,0,9,6],
+      "type": "∀ (a b : Nat), a = b → b + 0 = a",
+      "typeHash": "3470917385",
+      "usesSorry": true
+    },
+    {
+      "axioms": ["sorryAx"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "unknown",
+      "part": "learner",
+      "range": [15,0,16,11],
+      "type": "∀ (p : Prop), p",
+      "typeHash": "3821017511",
+      "usesSorry": true
+    },
+    {
+      "axioms": ["sorryAx"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "unsolved",
+      "part": "learner",
+      "range": [11,0,13,10],
+      "type": "∀ (p q : Prop), p → p ∧ q",
+      "typeHash": "528744710",
+      "usesSorry": true
+    },
+    {
+      "axioms": ["sorryAx"],
+      "isPrivate": false,
+      "kind": "theorem",
+      "name": "with_error",
+      "part": "learner",
+      "range": [4,0,5,5],
+      "type": "∀ (n : Nat), n + 1 = 1 + n",
+      "typeHash": "2500121087",
+      "usesSorry": true
+    }
+  ],
+  "evals": [],
+  "headerOk": true,
+  "imports": ["Init"],
+  "incomplete": [],
+  "messages": [
+    {
+      "part": "learner",
+      "range": [5,2,5,5],
+      "severity": "error",
+      "tag": "",
+      "text": "Tactic `rfl` failed: The left-hand side\n  n + 1\nis not definitionally equal to the right-hand side\n  1 + n\n\nn : Nat\n⊢ n + 1 = 1 + n"
+    },
+    {
+      "part": "learner",
+      "range": [8,6,8,18],
+      "severity": "error",
+      "tag": "",
+      "text": "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?n * ?m\nin the target expression\n  b + 0 = a\n\na b : Nat\nh : a = b\n⊢ b + 0 = a"
+    },
+    {
+      "part": "learner",
+      "range": [11,50,13,10],
+      "severity": "error",
+      "tag": "Tactic.unsolvedGoals",
+      "text": "unsolved goals\ncase right\np q : Prop\nhp : p\n⊢ q"
+    },
+    {
+      "part": "learner",
+      "range": [16,8,16,11],
+      "severity": "error",
+      "tag": "lean.unknownIdentifier._namedError",
+      "text": "Unknown identifier `foo`"
+    },
+    {
+      "part": "learner",
+      "range": [19,16,19,22],
+      "severity": "error",
+      "tag": "",
+      "text": "Tactic `decide` proved that the proposition\n  1 = 2\nis false"
+    },
+    {
+      "part": "learner",
+      "range": [22,27,22,32],
+      "severity": "error",
+      "tag": "",
+      "text": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 0\nwhere\n a := ↑n"
+    }
+  ],
+  "steps": [
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g1","target":"n + 1 = 1 + n","text":"n : Nat\n⊢ n + 1 = 1 + n"}],
+      "closed": [],
+      "decl": "with_error",
+      "failed": true,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [4,48,5,5],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g1","target":"n + 1 = 1 + n","text":"n : Nat\n⊢ n + 1 = 1 + n"}],
+      "closed": [],
+      "decl": "with_error",
+      "failed": true,
+      "kind": "tacticRfl",
+      "label": null,
+      "messages": [0],
+      "n": 2,
+      "new": [],
+      "part": "learner",
+      "range": [5,2,5,5],
+      "tactic": "rfl"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = b","value":null}],"mvar":"g2","target":"b + 0 = a","text":"a b : Nat\nh : a = b\n⊢ b + 0 = a"}],
+      "closed": [],
+      "decl": "rw_fails",
+      "failed": true,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [7,56,9,6],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = b","value":null}],"mvar":"g2","target":"b + 0 = a","text":"a b : Nat\nh : a = b\n⊢ b + 0 = a"}],
+      "closed": [],
+      "decl": "rw_fails",
+      "failed": true,
+      "kind": "rwSeq",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": [],
+      "part": "learner",
+      "range": [8,2,8,19],
+      "tactic": "rw [Nat.mul_comm]"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["a","b"],"type":"Nat","value":null},{"names":["h"],"type":"a = b","value":null}],"mvar":"g2","target":"b + 0 = a","text":"a b : Nat\nh : a = b\n⊢ b + 0 = a"}],
+      "closed": [],
+      "decl": "rw_fails",
+      "failed": true,
+      "kind": "rwRule",
+      "label": null,
+      "messages": [1],
+      "n": 3,
+      "new": [],
+      "part": "learner",
+      "range": [8,6,8,18],
+      "tactic": "Nat.mul_comm"
+    },
+    {
+      "after": [{"case":"right","hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g4","target":"q","text":"case right\np q : Prop\nhp : p\n⊢ q"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g3","target":"p ∧ q","text":"p q : Prop\nhp : p\n⊢ p ∧ q"}],
+      "closed": ["g3"],
+      "decl": "unsolved",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [2],
+      "n": 1,
+      "new": ["g4"],
+      "part": "learner",
+      "range": [11,50,13,10],
+      "tactic": "by"
+    },
+    {
+      "after": [{"case":"left","hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g5","target":"p","text":"case left\np q : Prop\nhp : p\n⊢ p"},{"case":"right","hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g4","target":"q","text":"case right\np q : Prop\nhp : p\n⊢ q"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g3","target":"p ∧ q","text":"p q : Prop\nhp : p\n⊢ p ∧ q"}],
+      "closed": ["g3"],
+      "decl": "unsolved",
+      "failed": false,
+      "kind": "constructor",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": ["g5","g4"],
+      "part": "learner",
+      "range": [12,2,12,13],
+      "tactic": "constructor"
+    },
+    {
+      "after": [{"case":"right","hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g4","target":"q","text":"case right\np q : Prop\nhp : p\n⊢ q"}],
+      "anchor": null,
+      "before": [{"case":"left","hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g5","target":"p","text":"case left\np q : Prop\nhp : p\n⊢ p"},{"case":"right","hyps":[{"names":["p","q"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g4","target":"q","text":"case right\np q : Prop\nhp : p\n⊢ q"}],
+      "closed": ["g5"],
+      "decl": "unsolved",
+      "failed": false,
+      "kind": "exact",
+      "label": null,
+      "messages": [],
+      "n": 3,
+      "new": [],
+      "part": "learner",
+      "range": [13,2,13,10],
+      "tactic": "exact hp"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p"],"type":"Prop","value":null}],"mvar":"g6","target":"p","text":"p : Prop\n⊢ p"}],
+      "closed": ["g6"],
+      "decl": "unknown",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [15,34,16,11],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p"],"type":"Prop","value":null}],"mvar":"g6","target":"p","text":"p : Prop\n⊢ p"}],
+      "closed": [],
+      "decl": "unknown",
+      "failed": true,
+      "kind": "exact",
+      "label": null,
+      "messages": [3],
+      "n": 2,
+      "new": [],
+      "part": "learner",
+      "range": [16,2,16,11],
+      "tactic": "exact foo"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g7","target":"p ∧ 1 = 2","text":"p : Prop\nhp : p\n⊢ p ∧ 1 = 2"}],
+      "closed": ["g7"],
+      "decl": "nested_fail",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [18,55,19,23],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g7","target":"p ∧ 1 = 2","text":"p : Prop\nhp : p\n⊢ p ∧ 1 = 2"}],
+      "closed": ["g7"],
+      "decl": "nested_fail",
+      "failed": false,
+      "kind": "exact",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": [],
+      "part": "learner",
+      "range": [19,2,19,23],
+      "tactic": "exact ⟨hp, by decide⟩"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g8","target":"1 = 2","text":"p : Prop\nhp : p\n⊢ 1 = 2"}],
+      "closed": [],
+      "decl": "nested_fail",
+      "failed": true,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 3,
+      "new": [],
+      "part": "learner",
+      "range": [19,13,19,22],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["p"],"type":"Prop","value":null},{"names":["hp"],"type":"p","value":null}],"mvar":"g8","target":"1 = 2","text":"p : Prop\nhp : p\n⊢ 1 = 2"}],
+      "closed": [],
+      "decl": "nested_fail",
+      "failed": true,
+      "kind": "decide",
+      "label": null,
+      "messages": [4],
+      "n": 4,
+      "new": [],
+      "part": "learner",
+      "range": [19,16,19,22],
+      "tactic": "decide"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g9","target":"n + 0 = n","text":"n : Nat\n⊢ n + 0 = n"}],
+      "closed": ["g9"],
+      "decl": "have_fails",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 1,
+      "new": [],
+      "part": "learner",
+      "range": [21,44,23,7],
+      "tactic": "by"
+    },
+    {
+      "after": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null},{"names":["h"],"type":"n = n + 1","value":null}],"mvar":"g10","target":"n + 0 = n","text":"n : Nat\nh : n = n + 1\n⊢ n + 0 = n"}],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g9","target":"n + 0 = n","text":"n : Nat\n⊢ n + 0 = n"}],
+      "closed": ["g9"],
+      "decl": "have_fails",
+      "failed": false,
+      "kind": "tacticHave__",
+      "label": null,
+      "messages": [],
+      "n": 2,
+      "new": ["g10"],
+      "part": "learner",
+      "range": [22,2,22,32],
+      "tactic": "have h : n = n + 1 := by omega"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g11","target":"n = n + 1","text":"n : Nat\n⊢ n = n + 1"}],
+      "closed": ["g11"],
+      "decl": "have_fails",
+      "failed": false,
+      "kind": "by",
+      "label": null,
+      "messages": [],
+      "n": 3,
+      "new": [],
+      "part": "learner",
+      "range": [22,24,22,26],
+      "tactic": "by"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null}],"mvar":"g11","target":"n = n + 1","text":"n : Nat\n⊢ n = n + 1"}],
+      "closed": [],
+      "decl": "have_fails",
+      "failed": true,
+      "kind": "omega",
+      "label": null,
+      "messages": [5],
+      "n": 4,
+      "new": [],
+      "part": "learner",
+      "range": [22,27,22,32],
+      "tactic": "omega"
+    },
+    {
+      "after": [],
+      "anchor": null,
+      "before": [{"case":null,"hyps":[{"names":["n"],"type":"Nat","value":null},{"names":["h"],"type":"n = n + 1","value":null}],"mvar":"g10","target":"n + 0 = n","text":"n : Nat\nh : n = n + 1\n⊢ n + 0 = n"}],
+      "closed": ["g10"],
+      "decl": "have_fails",
+      "failed": false,
+      "kind": "omega",
+      "label": null,
+      "messages": [],
+      "n": 5,
+      "new": [],
+      "part": "learner",
+      "range": [23,2,23,7],
+      "tactic": "omega"
+    }
+  ],
+  "syntaxNodes": [
+    {
+      "decl": "with_error",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [4,0,5,5]
+    },
+    {"decl":"with_error","kind":"Lean.Parser.Command.theorem","part":"learner","range":[4,0,5,5]},
+    {"decl":"with_error","kind":"Lean.Parser.Command.declId","part":"learner","range":[4,8,4,18]},
+    {"decl":"with_error","kind":"Lean.Parser.Command.declSig","part":"learner","range":[4,19,4,44]},
+    {
+      "decl": "with_error",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [4,19,4,28]
+    },
+    {"decl":"with_error","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[4,29,4,44]},
+    {"decl":"with_error","kind":"«term_=_»","part":"learner","range":[4,31,4,44]},
+    {"decl":"with_error","kind":"«term_+_»","part":"learner","range":[4,31,4,36]},
+    {"decl":"with_error","kind":"num","part":"learner","range":[4,35,4,36]},
+    {"decl":"with_error","kind":"«term_+_»","part":"learner","range":[4,39,4,44]},
+    {"decl":"with_error","kind":"num","part":"learner","range":[4,39,4,40]},
+    {
+      "decl": "with_error",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [4,45,5,5]
+    },
+    {"decl":"with_error","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[4,48,5,5]},
+    {"decl":"rw_fails","kind":"Lean.Parser.Command.declaration","part":"learner","range":[7,0,9,6]},
+    {"decl":"rw_fails","kind":"Lean.Parser.Command.theorem","part":"learner","range":[7,0,9,6]},
+    {"decl":"rw_fails","kind":"Lean.Parser.Command.declId","part":"learner","range":[7,8,7,16]},
+    {"decl":"rw_fails","kind":"Lean.Parser.Command.declSig","part":"learner","range":[7,17,7,52]},
+    {
+      "decl": "rw_fails",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [7,17,7,28]
+    },
+    {
+      "decl": "rw_fails",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [7,29,7,40]
+    },
+    {"decl":"rw_fails","kind":"«term_=_»","part":"learner","range":[7,34,7,39]},
+    {"decl":"rw_fails","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[7,41,7,52]},
+    {"decl":"rw_fails","kind":"«term_=_»","part":"learner","range":[7,43,7,52]},
+    {"decl":"rw_fails","kind":"«term_+_»","part":"learner","range":[7,43,7,48]},
+    {"decl":"rw_fails","kind":"num","part":"learner","range":[7,47,7,48]},
+    {
+      "decl": "rw_fails",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [7,53,9,6]
+    },
+    {"decl":"rw_fails","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[7,56,9,6]},
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [11,0,13,10]
+    },
+    {"decl":"unsolved","kind":"Lean.Parser.Command.theorem","part":"learner","range":[11,0,13,10]},
+    {"decl":"unsolved","kind":"Lean.Parser.Command.declId","part":"learner","range":[11,8,11,16]},
+    {"decl":"unsolved","kind":"Lean.Parser.Command.declSig","part":"learner","range":[11,17,11,46]},
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [11,17,11,29]
+    },
+    {"decl":"unsolved","kind":"Lean.Parser.Term.prop","part":"learner","range":[11,24,11,28]},
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [11,30,11,38]
+    },
+    {"decl":"unsolved","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[11,39,11,46]},
+    {"decl":"unsolved","kind":"«term_∧_»","part":"learner","range":[11,41,11,46]},
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [11,47,13,10]
+    },
+    {"decl":"unsolved","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[11,50,13,10]},
+    {
+      "decl": "unknown",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [15,0,16,11]
+    },
+    {"decl":"unknown","kind":"Lean.Parser.Command.theorem","part":"learner","range":[15,0,16,11]},
+    {"decl":"unknown","kind":"Lean.Parser.Command.declId","part":"learner","range":[15,8,15,15]},
+    {"decl":"unknown","kind":"Lean.Parser.Command.declSig","part":"learner","range":[15,16,15,30]},
+    {
+      "decl": "unknown",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [15,16,15,26]
+    },
+    {"decl":"unknown","kind":"Lean.Parser.Term.prop","part":"learner","range":[15,21,15,25]},
+    {"decl":"unknown","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[15,27,15,30]},
+    {
+      "decl": "unknown",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [15,31,16,11]
+    },
+    {"decl":"unknown","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[15,34,16,11]},
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [18,0,19,23]
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Command.theorem",
+      "part": "learner",
+      "range": [18,0,19,23]
+    },
+    {"decl":"nested_fail","kind":"Lean.Parser.Command.declId","part":"learner","range":[18,8,18,19]},
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Command.declSig",
+      "part": "learner",
+      "range": [18,20,18,51]
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [18,20,18,30]
+    },
+    {"decl":"nested_fail","kind":"Lean.Parser.Term.prop","part":"learner","range":[18,25,18,29]},
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [18,31,18,39]
+    },
+    {"decl":"nested_fail","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[18,40,18,51]},
+    {"decl":"nested_fail","kind":"«term_∧_»","part":"learner","range":[18,42,18,51]},
+    {"decl":"nested_fail","kind":"«term_=_»","part":"learner","range":[18,46,18,51]},
+    {"decl":"nested_fail","kind":"num","part":"learner","range":[18,46,18,47]},
+    {"decl":"nested_fail","kind":"num","part":"learner","range":[18,50,18,51]},
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [18,52,19,23]
+    },
+    {"decl":"nested_fail","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[18,55,19,23]},
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Term.anonymousCtor",
+      "part": "learner",
+      "range": [19,8,19,23]
+    },
+    {"decl":"nested_fail","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[19,13,19,22]},
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Command.declaration",
+      "part": "learner",
+      "range": [21,0,23,7]
+    },
+    {"decl":"have_fails","kind":"Lean.Parser.Command.theorem","part":"learner","range":[21,0,23,7]},
+    {"decl":"have_fails","kind":"Lean.Parser.Command.declId","part":"learner","range":[21,8,21,18]},
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Command.declSig",
+      "part": "learner",
+      "range": [21,19,21,40]
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Term.explicitBinder",
+      "part": "learner",
+      "range": [21,19,21,28]
+    },
+    {"decl":"have_fails","kind":"Lean.Parser.Term.typeSpec","part":"learner","range":[21,29,21,40]},
+    {"decl":"have_fails","kind":"«term_=_»","part":"learner","range":[21,31,21,40]},
+    {"decl":"have_fails","kind":"«term_+_»","part":"learner","range":[21,31,21,36]},
+    {"decl":"have_fails","kind":"num","part":"learner","range":[21,35,21,36]},
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Command.declValSimple",
+      "part": "learner",
+      "range": [21,41,23,7]
+    },
+    {"decl":"have_fails","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[21,44,23,7]},
+    {"decl":"have_fails","kind":"«term_=_»","part":"learner","range":[22,11,22,20]},
+    {"decl":"have_fails","kind":"«term_+_»","part":"learner","range":[22,15,22,20]},
+    {"decl":"have_fails","kind":"num","part":"learner","range":[22,19,22,20]},
+    {"decl":"have_fails","kind":"Lean.Parser.Term.byTactic","part":"learner","range":[22,24,22,32]}
+  ],
+  "tactics": [
+    {
+      "decl": "with_error",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [5,2,5,5],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rfl"
+    },
+    {
+      "decl": "with_error",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [5,2,5,5],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rfl"
+    },
+    {
+      "decl": "with_error",
+      "kind": "Lean.Parser.Tactic.tacticRfl",
+      "part": "learner",
+      "range": [5,2,5,5],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rfl"
+    },
+    {
+      "decl": "rw_fails",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [8,2,9,6],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [Nat.mul_comm]"
+    },
+    {
+      "decl": "rw_fails",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [8,2,9,6],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [Nat.mul_comm]"
+    },
+    {
+      "decl": "rw_fails",
+      "kind": "Lean.Parser.Tactic.rwSeq",
+      "part": "learner",
+      "range": [8,2,8,19],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "rw [Nat.mul_comm]"
+    },
+    {
+      "decl": "rw_fails",
+      "kind": "Lean.Parser.Tactic.simp",
+      "part": "learner",
+      "range": [9,2,9,6],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "simp"
+    },
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [12,2,13,10],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "constructor"
+    },
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [12,2,13,10],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "constructor"
+    },
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Tactic.constructor",
+      "part": "learner",
+      "range": [12,2,12,13],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "constructor"
+    },
+    {
+      "decl": "unsolved",
+      "kind": "Lean.Parser.Tactic.exact",
+      "part": "learner",
+      "range": [13,2,13,10],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact hp"
+    },
+    {
+      "decl": "unknown",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [16,2,16,11],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact foo"
+    },
+    {
+      "decl": "unknown",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [16,2,16,11],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact foo"
+    },
+    {
+      "decl": "unknown",
+      "kind": "Lean.Parser.Tactic.exact",
+      "part": "learner",
+      "range": [16,2,16,11],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact foo"
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [19,2,19,23],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact ⟨hp, by decide⟩"
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [19,2,19,23],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact ⟨hp, by decide⟩"
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Tactic.exact",
+      "part": "learner",
+      "range": [19,2,19,23],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "exact ⟨hp, by decide⟩"
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [19,16,19,22],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "decide"
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [19,16,19,22],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "decide"
+    },
+    {
+      "decl": "nested_fail",
+      "kind": "Lean.Parser.Tactic.decide",
+      "part": "learner",
+      "range": [19,16,19,22],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "decide"
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [22,2,23,7],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "have h : n = n + 1 := by omega"
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [22,2,23,7],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "have h : n = n + 1 := by omega"
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Tactic.tacticHave__",
+      "part": "learner",
+      "range": [22,2,22,32],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "have h : n = n + 1 := by omega"
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Tactic.tacticSeq",
+      "part": "learner",
+      "range": [22,27,22,32],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "omega"
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
+      "part": "learner",
+      "range": [22,27,22,32],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "omega"
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Tactic.omega",
+      "part": "learner",
+      "range": [22,27,22,32],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "omega"
+    },
+    {
+      "decl": "have_fails",
+      "kind": "Lean.Parser.Tactic.omega",
+      "part": "learner",
+      "range": [23,2,23,7],
+      "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
+      "text": "omega"
+    }
+  ]
+}

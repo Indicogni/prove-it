@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a working answer that kept its `-- GAP` marker (red team r1, AUTHORING 7.6)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "markers"
+message = 'g1 still has its GAP marker; delete it when you have written your answer'
+owner   = "CLI"

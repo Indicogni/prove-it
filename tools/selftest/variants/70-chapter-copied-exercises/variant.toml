@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "`check 05` with a copied `exercises-original` folder (red team r2)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+copy    = "chapters/05-selftest/exercises chapters/05-selftest/exercises-original"
+target  = "05"
+verdict = "pass"
+exit    = 0
+message = 'exercises-original/01-ex1-and-swap looks like a copy of 05-01-ex1'
+absent  = 'usage:'
+owner   = "CLI"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "gate: a locked theorem written twice (red team r3)"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`not_or_split` is declared twice, at line 11 and at line 14'
+absent  = 'contains `sorry`|unclassified'
+owner   = "CLI"

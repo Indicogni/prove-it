@@ -1,0 +1,17 @@
+---
+chapter: 98
+title: Fixture: every block
+part: F
+branch: spine
+package: core
+skills: [reading-goals]
+gate: false
+---
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# Fixture: every block
+
+This chapter exists for the site generator's tests. It has one lesson that uses every block, directive and substitution the generator knows, on one small proof about `∨`.
+
+## Lessons
+
+The generated list replaces this section.

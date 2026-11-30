@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "id": "M12",
+  "belief": "`Type : Type`.",
+  "truth": "`Type : Type 1 : Type 2 …`; `Prop : Type`.",
+  "placements": [
+    {
+      "lesson": "36-01",
+      "note": "math paths"
+    },
+    {
+      "lesson": "41-01",
+      "note": "02-05's `:::deeper` fold previews it without a callout"
+    }
+  ]
+}

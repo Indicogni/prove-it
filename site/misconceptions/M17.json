@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M17",
+  "belief": "To prove `∃`, I must find the witness at the start.",
+  "truth": "You may delay with a hole (`refine ⟨?_, ?_⟩`), but a witness is required.",
+  "placements": [
+    {
+      "lesson": "06-04"
+    }
+  ]
+}

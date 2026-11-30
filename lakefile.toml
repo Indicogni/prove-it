@@ -1,29 +1,44 @@
-name = "prove_it"
-version = "0.1.0"
-defaultTargets = ["ProveIt", "Solutions", "check", "verigate", "oracle"]
+# SPDX-License-Identifier: MIT
+# Root Lake package of the core course. It has NO dependencies (AUTHORING §6).
+# The engine lives in tools/: four libraries and two executables (tools/ARCHITECTURE.md).
+# Chapter files are not library modules; the engine elaborates them through prove-worker.
+name = "proveit"
+defaultTargets = ["Common", "Worker", "Grade", "Prove", "prove", "prove-worker"]
 
+# These reach chapter files only through the editor and `lake lean`. The worker sets
+# its own options and never relies on them (AUTHORING §6, §8.1).
 [leanOptions]
 autoImplicit = false
+relaxedAutoImplicit = false
 
+# Frozen data types and pure rules shared by every component (owner: engine architect).
 [[lean_lib]]
-name = "ProveIt"
+name = "Common"
+srcDir = "tools"
 
+# Elaboration of one file per process, JSON output (owner: WORKER builder).
 [[lean_lib]]
-name = "Solutions"
+name = "Worker"
+srcDir = "tools"
 
+# Layer A grader checks (owner: GRADE builder).
 [[lean_lib]]
-name = "RedTeam"
+name = "Grade"
+srcDir = "tools"
+
+# Orchestrator and CLI (owner: CLI builder).
+[[lean_lib]]
+name = "Prove"
+srcDir = "tools"
 
 [[lean_exe]]
-name = "check"
-root = "Tools.Check"
+name = "prove"
+root = "Prove.Main"
+srcDir = "tools"
 supportInterpreter = true
 
 [[lean_exe]]
-name = "verigate"
-root = "Tools.VeriGate"
+name = "prove-worker"
+root = "Worker.Main"
+srcDir = "tools"
 supportInterpreter = true
-
-[[lean_exe]]
-name = "oracle"
-root = "Tools.Oracle"

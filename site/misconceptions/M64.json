@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M64",
+  "belief": "`Array.set` always mutates in place.",
+  "truth": "Only when the array is not shared.",
+  "placements": [
+    {
+      "lesson": "20-03"
+    }
+  ]
+}

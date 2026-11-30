@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "id": "M81",
+  "belief": "Notation is cosmetic.",
+  "truth": "Notation and instances change what a statement means.",
+  "placements": [
+    {
+      "lesson": "43-02"
+    },
+    {
+      "lesson": "43-05"
+    }
+  ]
+}

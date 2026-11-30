@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`sorry` left, GAP marker deleted"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'the proof still contains `sorry`'
+tolerate = ["policy"]   # the attack items use tactics from later chapters on purpose (README)
+owner   = "GRADE"

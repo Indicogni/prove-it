@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "43",
+  "figures": [
+    {
+      "id": "I122",
+      "title": "File to kernel, with macro expansion",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-01"
+        }
+      ],
+      "misread": "macros run at run time"
+    },
+    {
+      "id": "I123",
+      "title": "Precedence as parse trees",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-02"
+        }
+      ],
+      "misread": "notation is cosmetic"
+    },
+    {
+      "id": "I124",
+      "title": "Macro hygiene",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-03"
+        }
+      ],
+      "misread": "macro names leak"
+    },
+    {
+      "id": "I125",
+      "title": "A syntax category DSL",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "43-04"
+        }
+      ],
+      "misread": "a DSL needs a separate parser"
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "v": 1,
+  "_comment": "Integrator-owned path definitions (spec 4.2). The ordered lesson lists are generated from these rules plus the chapter.json fragments; this file is the only place the Essentials list lives.",
+  "lenses": [
+    "code",
+    "math",
+    "both"
+  ],
+  "checkpoints": {
+    "CP1": {
+      "after": "07",
+      "folder": "checkpoints/CP1-after-07"
+    },
+    "CP2": {
+      "after": "12",
+      "folder": "checkpoints/CP2-after-12"
+    },
+    "CP3-S": {
+      "after": "23",
+      "folder": "checkpoints/CP3S-after-23"
+    },
+    "CP3-M": {
+      "after": "33",
+      "folder": "math/checkpoints/CP3M-after-33"
+    },
+    "CP4": {
+      "after": "42",
+      "folder": "checkpoints/CP4-after-42",
+      "timed_minutes": 120
+    }
+  },
+  "capstones": {
+    "essentials": "capstones/essentials",
+    "stack-vm": "capstones/stack-vm",
+    "policy-engine": "capstones/policy-engine",
+    "blueprint": "math/capstones/blueprint",
+    "reflect": "capstones/reflect",
+    "audit-tool": "capstones/audit-tool",
+    "your-theorem": "capstones/your-theorem"
+  },
+  "essentials_lessons": [
+    "00-01",
+    "00-02",
+    "00-03",
+    "00-04",
+    "00-05",
+    "01-01",
+    "01-02",
+    "01-03",
+    "01-04",
+    "01-05",
+    "02-01",
+    "02-02",
+    "02-03",
+    "02-05",
+    "03-01",
+    "03-02",
+    "03-03",
+    "03-04",
+    "04-01",
+    "04-02",
+    "04-03",
+    "04-04",
+    "04-05",
+    "04-06",
+    "05-01",
+    "05-02",
+    "05-03",
+    "05-04",
+    "05-05",
+    "05-06",
+    "06-01",
+    "06-03",
+    "06-04",
+    "06-05",
+    "06-06",
+    "07-01",
+    "07-02",
+    "07-05",
+    "08-01",
+    "08-02",
+    "08-04",
+    "08-06",
+    "09-02",
+    "09-03",
+    "10-01",
+    "10-02",
+    "10-05",
+    "11-01",
+    "11-02",
+    "11-03",
+    "12-01",
+    "12-02",
+    "12-03",
+    "12-05",
+    "12-06"
+  ],
+  "math_fast_lane": {
+    "replaces": [
+      "01-01",
+      "01-02",
+      "01-03",
+      "01-04",
+      "01-05",
+      "02-01",
+      "02-02",
+      "02-03",
+      "02-04"
+    ],
+    "with": [
+      "01-00",
+      "02-00"
+    ]
+  },
+  "paths": {
+    "essentials": {
+      "title": "Essentials",
+      "steps": [
+        {
+          "lessons": "@essentials_lessons",
+          "alternative": "math_fast_lane"
+        },
+        {
+          "capstone": "essentials"
+        }
+      ]
+    },
+    "software": {
+      "title": "Core: Software",
+      "steps": [
+        {
+          "chapters": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12"
+          ],
+          "exclude_lanes": [
+            "math-fast"
+          ]
+        },
+        {
+          "checkpoint": "CP1"
+        },
+        {
+          "checkpoint": "CP2"
+        },
+        {
+          "chapters": [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          "exclude": [
+            "22-05"
+          ],
+          "lens_lessons": [
+            "23-00",
+            "26-00"
+          ]
+        },
+        {
+          "checkpoint": "CP3-S"
+        },
+        {
+          "capstone_choice": [
+            "stack-vm",
+            "policy-engine"
+          ]
+        }
+      ]
+    },
+    "math": {
+      "title": "Core: Mathematics",
+      "steps": [
+        {
+          "chapters": [
+            "00",
+            "01",
+            "02",
+            "03",
+            "04",
+            "05",
+            "06",
+            "07",
+            "08",
+            "09",
+            "10",
+            "11",
+            "12"
+          ],
+          "exclude_lanes": [
+            "math-fast"
+          ],
+          "alternative": "math_fast_lane",
+          "optional": [
+            "09-06"
+          ]
+        },
+        {
+          "checkpoint": "CP1"
+        },
+        {
+          "checkpoint": "CP2"
+        },
+        {
+          "chapters": [
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36"
+          ],
+          "lens_lessons": [
+            "35-00",
+            "36-00"
+          ]
+        },
+        {
+          "checkpoint": "CP3-M"
+        },
+        {
+          "capstone": "blueprint"
+        }
+      ]
+    },
+    "math-express": {
+      "title": "Mathematics express",
+      "steps": [
+        {
+          "lessons": [
+            "00-01",
+            "00-02",
+            "00-03",
+            "00-04",
+            "00-05",
+            "01-00",
+            "01-06",
+            "02-00",
+            "02-05"
+          ]
+        },
+        {
+          "chapters": [
+            "03",
+            "04",
+            "05",
+            "06",
+            "07"
+          ]
+        },
+        {
+          "checkpoint": "CP1"
+        },
+        {
+          "chapters": [
+            "08"
+          ]
+        },
+        {
+          "lessons": [
+            "10-01",
+            "10-02",
+            "11-03",
+            "12-01",
+            "12-02",
+            "12-03",
+            "12-05",
+            "12-06"
+          ]
+        },
+        {
+          "chapters": [
+            "30",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36"
+          ],
+          "lens_lessons": [
+            "35-00",
+            "36-00"
+          ]
+        },
+        {
+          "checkpoint": "CP3-M"
+        },
+        {
+          "capstone": "blueprint"
+        }
+      ]
+    },
+    "mastery-software": {
+      "title": "Mastery (software)",
+      "steps": [
+        {
+          "path": "software"
+        },
+        {
+          "lessons": [
+            "41-00"
+          ]
+        },
+        {
+          "chapters": [
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45"
+          ],
+          "exclude_lanes": [
+            "bridge"
+          ]
+        },
+        {
+          "checkpoint": "CP4"
+        },
+        {
+          "capstone_choice": [
+            "reflect",
+            "audit-tool"
+          ]
+        },
+        {
+          "drills": true
+        }
+      ]
+    },
+    "mastery-math": {
+      "title": "Mastery (mathematics)",
+      "steps": [
+        {
+          "path_choice": [
+            "math",
+            "math-express"
+          ],
+          "closure": true
+        },
+        {
+          "lessons": [
+            "40-00"
+          ]
+        },
+        {
+          "chapters": [
+            "40",
+            "41",
+            "42",
+            "43",
+            "44",
+            "45",
+            "46"
+          ],
+          "exclude_lanes": [
+            "bridge"
+          ]
+        },
+        {
+          "checkpoint": "CP4"
+        },
+        {
+          "capstone_choice": [
+            "reflect",
+            "audit-tool"
+          ]
+        },
+        {
+          "drills": true
+        }
+      ]
+    }
+  },
+  "rules": [
+    "A first-time lesson listed in `lens_lessons` is on the path for the lenses its chapter.json `lenses` names, and skippable through a placement COMMIT (spec 4.1).",
+    "`closure`: insert, before chapter 40 in course order, every lesson a Mastery lesson `requires` and every introducing lesson (tactic or construct) the core path lacks; for math-express this inserts 02-06 (spec 4.1, 4.2).",
+    "Experimental lessons are never on a path (spec 4.2, 12.10).",
+    "The `software` and `math` paths may each add the other branch as optional (about 25 h and 30 h, generated)."
+  ]
+}

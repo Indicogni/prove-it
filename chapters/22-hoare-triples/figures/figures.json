@@ -1,0 +1,75 @@
+{
+  "v": 1,
+  "_comment": "Figure register rows whose first placement is in this chapter (spec 4.10). Other chapters reference them by ID in chapter.json.",
+  "chapter": "22",
+  "figures": [
+    {
+      "id": "I35",
+      "title": "Hoare triple as a contract",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "22-02"
+        }
+      ],
+      "misread": "a verified triple is always a strong result"
+    },
+    {
+      "id": "I77",
+      "title": "Evaluation of a `Cmd` program, then `wp` flowing backward through it",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "22-01"
+        },
+        {
+          "lesson": "22-02"
+        }
+      ],
+      "misread": "Hoare logic runs the program"
+    },
+    {
+      "id": "I78",
+      "title": "The loop invariant circle (before, each pass, exit)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-03"
+        }
+      ],
+      "misread": "the invariant is the loop condition"
+    },
+    {
+      "id": "I79",
+      "title": "Binary search: soundness and completeness regions",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-04"
+        }
+      ],
+      "misread": "\"found means correct\" is enough"
+    },
+    {
+      "id": "I80",
+      "title": "Version firewall banner",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-05"
+        }
+      ],
+      "misread": "experimental output is stable"
+    }
+  ]
+}

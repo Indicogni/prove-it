@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "M36",
+  "belief": "\"motive is not type correct\" means Lean is broken.",
+  "truth": "Something else in the goal has a type that mentions the rewritten term.",
+  "placements": [
+    {
+      "lesson": "40-03"
+    }
+  ]
+}
