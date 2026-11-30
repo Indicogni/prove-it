@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry cases_on_q cases_on_q_witness of_contrapositive of_contrapositive_witness"
+goal       = "pass"
+locked     = ["cases_on_p", "cases_on_q", "not_not_elim", "of_contrapositive"]
+witness    = ["cases_on_p_witness", "cases_on_q_witness", "not_not_elim_witness", "of_contrapositive_witness"]
+hypotheses = "all-used"

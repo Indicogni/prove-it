@@ -1,0 +1,3 @@
+05-connectives/demos/OrLikeAnd  OrLikeAnd.lean
+elaborated: no errors
+goal met: sorry or_swap  (got a proof that still has `sorry` (or_swap))

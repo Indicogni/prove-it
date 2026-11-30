@@ -1,0 +1,34 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "contradiction",
+   "range": [14, 2, 14, 15],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `contradiction` failed\n\nsuspended canEdit : Prop\nhSuspended : suspended\nsuspendRule : suspended → ¬canEdit\nhEdit : canEdit\n⊢ False",
+     "severity": "error",
+     "range": [14, 2, 14, 15]}],
+   "label": null,
+   "kind": "contradiction",
+   "failed": true,
+   "decl": "ContradictionFails.suspended_cannot_edit",
+   "closed": [],
+   "before":
+   [{"text":
+     "suspended canEdit : Prop\nhSuspended : suspended\nsuspendRule : suspended → ¬canEdit\nhEdit : canEdit\n⊢ False",
+     "target": "False",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["suspended", "canEdit"]},
+      {"value": null, "type": "suspended", "names": ["hSuspended"]},
+      {"value": null, "type": "suspended → ¬canEdit", "names": ["suspendRule"]},
+      {"value": null, "type": "canEdit", "names": ["hEdit"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "05-connectives/demos/ContradictionFails",
+ "decl": "ContradictionFails.suspended_cannot_edit"}

@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>A proof of p ↔ q is one box holding two arrows; .mp and .mpr each take one arrow out</title>
+  <desc>A dashed fence labelled Iff surrounds two cards, p on the left and q on the right. Inside the fence an arrow labelled mp runs from p to q, and an arrow labelled mpr runs from q to p. To build it, give both arrows. Below the fence, two panels show what you can take out: h.mp, a single arrow from p to q, left to right, and h.mpr, a single arrow from q to p, right to left. A note at the bottom says the box holds two arrows and is not an equation p = q.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="8" y="10" width="284" height="150" rx="12"/>
+  <rect class="fig-fence" x="8" y="10" width="284" height="150" rx="12"/>
+  <text class="fig-label" x="18" y="30">Iff</text>
+  <text class="fig-muted" x="46" y="30">h : p <tspan font-size="14">↔</tspan> q holds both</text>
+  <g class="fig-card"><rect x="24" y="60" width="52" height="56" rx="8"/></g>
+  <text class="fig-goal" x="50" y="93" text-anchor="middle">p</text>
+  <g class="fig-card"><rect x="224" y="60" width="52" height="56" rx="8"/></g>
+  <text class="fig-goal" x="250" y="93" text-anchor="middle">q</text>
+  <path class="fig-arrow" d="M80 76 L218 76" marker-end="url(#ah)"/>
+  <text class="fig-label" x="150" y="68" text-anchor="middle">mp : p <tspan font-size="14">→</tspan> q</text>
+  <path class="fig-arrow" d="M220 102 L82 102" marker-end="url(#ah)"/>
+  <text class="fig-label" x="150" y="122" text-anchor="middle">mpr : q <tspan font-size="14">→</tspan> p</text>
+  <text class="fig-muted" x="150" y="150" text-anchor="middle">to build it, give both arrows</text>
+  <text class="fig-label" x="150" y="180" text-anchor="middle">TO USE IT, TAKE ONE OUT</text>
+  <rect class="fig-line" x="8" y="192" width="136" height="70" rx="8"/>
+  <text class="fig-goal" x="76" y="210" text-anchor="middle">h.mp</text>
+  <text class="fig-ink" x="26" y="236" text-anchor="middle">p</text>
+  <path class="fig-arrow" d="M36 232 L112 232" marker-end="url(#ah)"/>
+  <text class="fig-ink" x="126" y="236" text-anchor="middle">q</text>
+  <text class="fig-muted" x="76" y="254" text-anchor="middle">left to right</text>
+  <rect class="fig-line" x="156" y="192" width="136" height="70" rx="8"/>
+  <text class="fig-goal" x="224" y="210" text-anchor="middle">h.mpr</text>
+  <text class="fig-ink" x="174" y="236" text-anchor="middle">q</text>
+  <path class="fig-arrow" d="M184 232 L260 232" marker-end="url(#ah)"/>
+  <text class="fig-ink" x="274" y="236" text-anchor="middle">p</text>
+  <text class="fig-muted" x="224" y="254" text-anchor="middle">right to left</text>
+  <text class="fig-muted" x="150" y="288" text-anchor="middle">two arrows in a box, not p = q</text>
+</svg>

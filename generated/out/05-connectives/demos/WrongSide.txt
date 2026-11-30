@@ -1,0 +1,9 @@
+05-connectives/demos/WrongSide  WrongSide.lean
+elaborated: 1 error (line 15: Type mismatch)
+chapters/05-connectives/demos/WrongSide.lean:15:4: error: Type mismatch
+  hp
+has type
+  p
+but is expected to have type
+  q
+goal met: error type-mismatch  (got an error in your file (type mismatch, see above))

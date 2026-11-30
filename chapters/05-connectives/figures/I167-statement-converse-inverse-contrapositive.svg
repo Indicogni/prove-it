@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 370" role="img">
+  <title>From p → q only the contrapositive ¬q → ¬p follows; the converse and the inverse can fail</title>
+  <desc>A two by two grid for the edit rule, editor → canEdit. Top left, the statement p → q: editor → canEdit. Top right, the converse q → p: canEdit → editor, marked can fail. Bottom left, the inverse ¬p → ¬q: ¬editor → ¬canEdit, marked can fail, with the example: an owner who is not an editor can still edit. Bottom right, the contrapositive ¬q → ¬p: ¬canEdit → ¬editor, marked follows, by mt. A note says the diagonals have the same truth table: the statement and the contrapositive, and the converse and the inverse. A last note says that going back from the contrapositive to the rule needs a classical step.</desc>
+  <g class="fig-card closed"><rect x="6" y="8" width="140" height="100" rx="8"/></g>
+  <text class="fig-label" x="76" y="25" text-anchor="middle">statement</text>
+  <text class="fig-goal" x="76" y="43" text-anchor="middle">p <tspan font-size="14">→</tspan> q</text>
+  <text class="fig-ink" x="76" y="62" text-anchor="middle">editor <tspan font-size="14">→</tspan></text>
+  <text class="fig-ink" x="76" y="76" text-anchor="middle">canEdit</text>
+  <text class="fig-closed" x="76" y="96" text-anchor="middle">given</text>
+  <g class="fig-card"><rect x="154" y="8" width="140" height="100" rx="8"/></g>
+  <text class="fig-label" x="224" y="25" text-anchor="middle">converse</text>
+  <text class="fig-goal" x="224" y="43" text-anchor="middle">q <tspan font-size="14">→</tspan> p</text>
+  <text class="fig-ink" x="224" y="62" text-anchor="middle">canEdit <tspan font-size="14">→</tspan></text>
+  <text class="fig-ink" x="224" y="76" text-anchor="middle">editor</text>
+  <text class="fig-failed" x="224" y="96" text-anchor="middle">✗ can fail</text>
+  <g class="fig-card"><rect x="6" y="136" width="140" height="100" rx="8"/></g>
+  <text class="fig-label" x="76" y="153" text-anchor="middle">inverse</text>
+  <text class="fig-goal" x="76" y="171" text-anchor="middle">¬p <tspan font-size="14">→</tspan> ¬q</text>
+  <text class="fig-ink" x="76" y="190" text-anchor="middle">¬editor <tspan font-size="14">→</tspan></text>
+  <text class="fig-ink" x="76" y="204" text-anchor="middle">¬canEdit</text>
+  <text class="fig-failed" x="76" y="224" text-anchor="middle">✗ can fail</text>
+  <g class="fig-card closed"><rect x="154" y="136" width="140" height="100" rx="8"/></g>
+  <text class="fig-label" x="224" y="153" text-anchor="middle">contrapositive</text>
+  <text class="fig-goal" x="224" y="171" text-anchor="middle">¬q <tspan font-size="14">→</tspan> ¬p</text>
+  <text class="fig-ink" x="224" y="190" text-anchor="middle">¬canEdit <tspan font-size="14">→</tspan></text>
+  <text class="fig-ink" x="224" y="204" text-anchor="middle">¬editor</text>
+  <text class="fig-closed" x="224" y="224" text-anchor="middle">✓ follows (mt)</text>
+  <text class="fig-muted" x="150" y="124" text-anchor="middle">diagonals: same truth table</text>
+  <text class="fig-ink" x="150" y="256" text-anchor="middle">the inverse fails for an owner</text>
+  <text class="fig-ink" x="150" y="270" text-anchor="middle">who is not an editor: such a</text>
+  <text class="fig-ink" x="150" y="284" text-anchor="middle">user can still edit</text>
+  <text class="fig-muted" x="150" y="310" text-anchor="middle">negate both sides and swap them;</text>
+  <text class="fig-muted" x="150" y="324" text-anchor="middle">negating without swapping fails</text>
+  <text class="fig-muted" x="150" y="350" text-anchor="middle">going back from the contrapositive</text>
+  <text class="fig-muted" x="150" y="364" text-anchor="middle">to the rule needs a classical step</text>
+</svg>

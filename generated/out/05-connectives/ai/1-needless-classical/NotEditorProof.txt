@@ -1,0 +1,4 @@
+05-ai1  NotEditorProof.lean  (theorem not_editor_of_not_edit_constructive, theorem kills_m1, theorem kills_m2)
+elaborated: no errors
+chapters/05-connectives/ai/1-needless-classical/NotEditorProof.lean:23:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry not_dvd_of_dvd_of_not_dvd not_dvd_of_dvd_of_not_dvd_witness pos_of_nonzero_case pos_of_nonzero_case_witness"
+goal       = "pass"
+locked     = ["pos_of_nonzero_case", "not_dvd_of_dvd_of_not_dvd"]
+witness    = ["pos_of_nonzero_case_witness", "not_dvd_of_dvd_of_not_dvd_witness"]
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

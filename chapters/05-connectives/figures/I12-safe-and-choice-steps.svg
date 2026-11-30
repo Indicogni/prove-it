@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>A SAFE move never turns a provable goal into an unprovable one; a CHOICE can, and the wrong choice is a dead end</title>
+  <desc>A conceptual proof tree with no Lean text. At the top, a card for a provable goal. A solid edge marked with a circle and the word SAFE (for example intro or rcases) leads to a second card, a goal that is provable whenever the first one was. From it, an edge marked with a diamond and the word CHOICE (for example left, right or apply) forks into two cards. The left card is provable and ends with a check mark and the word closed. The right card is drawn dashed and says unprovable, a dead end: no later move can recover it. The legend says: SAFE means the move cannot, in any state, make a provable goal unprovable; CHOICE means that in some state it loses a provable goal, and the badge stays on even when this choice was harmless.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g class="fig-card"><rect x="80" y="8" width="140" height="40" rx="8"/></g>
+  <text class="fig-goal" x="150" y="25" text-anchor="middle">goal</text>
+  <text class="fig-muted" x="150" y="40" text-anchor="middle">provable</text>
+  <path class="fig-arrow" d="M150 48 V86" marker-end="url(#ah)"/>
+  <circle class="fig-safe-shape" cx="160" cy="60" r="4.5"/>
+  <text x="170" y="64">SAFE</text>
+  <text class="fig-muted" x="170" y="78">intro, rcases</text>
+  <g class="fig-card"><rect x="80" y="90" width="140" height="40" rx="8"/></g>
+  <text class="fig-goal" x="150" y="107" text-anchor="middle">goal</text>
+  <text class="fig-muted" x="150" y="122" text-anchor="middle">still provable</text>
+  <path class="fig-arrow" d="M150 130 V150"/>
+  <polygon class="fig-choice-shape" points="150,152.5 155.5,158 150,163.5 144.5,158"/>
+  <text x="162" y="162">CHOICE</text>
+  <text class="fig-muted" x="212" y="162">left, right,</text>
+  <text class="fig-muted" x="212" y="176">apply h</text>
+  <path class="fig-arrow" d="M146 164 L78 196" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M154 164 L222 196" marker-end="url(#ah)"/>
+  <g class="fig-card closed"><rect x="8" y="200" width="136" height="56" rx="8"/></g>
+  <text class="fig-goal" x="76" y="219" text-anchor="middle">provable</text>
+  <text class="fig-closed" x="76" y="236" text-anchor="middle">✓ closed</text>
+  <text class="fig-muted" x="76" y="250" text-anchor="middle">right choice</text>
+  <g class="fig-card failed"><rect x="156" y="200" width="136" height="56" rx="8"/></g>
+  <text class="fig-goal" x="224" y="219" text-anchor="middle">unprovable</text>
+  <text class="fig-failed" x="224" y="236" text-anchor="middle">✗ dead end</text>
+  <text class="fig-muted" x="224" y="250" text-anchor="middle">wrong choice</text>
+  <text class="fig-muted" x="224" y="272" text-anchor="middle">no later move</text>
+  <text class="fig-muted" x="224" y="286" text-anchor="middle">recovers it</text>
+  <circle class="fig-safe-shape" cx="12" cy="306" r="4.5"/>
+  <text class="fig-ink" x="22" y="310">SAFE: cannot, in any state, make</text>
+  <text class="fig-ink" x="22" y="324">a provable goal unprovable</text>
+  <polygon class="fig-choice-shape" points="12,334.5 17.5,340 12,345.5 6.5,340"/>
+  <text class="fig-ink" x="22" y="344">CHOICE: in some state it loses</text>
+  <text class="fig-ink" x="22" y="358">a provable goal</text>
+</svg>

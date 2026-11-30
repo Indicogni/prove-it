@@ -1,0 +1,5 @@
+05-03-ex2m  SignAndDivisors.lean  (theorem pos_of_nonzero_case, theorem not_dvd_of_dvd_of_not_dvd)
+elaborated: no errors
+chapters/05-connectives/exercises/03-ex2m-sign-and-divisors/SignAndDivisors.lean:12:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/03-ex2m-sign-and-divisors/SignAndDivisors.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_dvd_of_dvd_of_not_dvd not_dvd_of_dvd_of_not_dvd_witness pos_of_nonzero_case pos_of_nonzero_case_witness); fill the GAP regions next

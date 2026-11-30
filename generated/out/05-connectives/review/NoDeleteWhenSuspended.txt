@@ -1,0 +1,11 @@
+05-review  NoDeleteWhenSuspended.lean  (theorem no_delete_when_suspended)
+elaborated: 1 error (line 14: unsolved goals)
+chapters/05-connectives/review/NoDeleteWhenSuspended.lean:14:45: error: unsolved goals
+case a
+suspended canEdit canDelete : Prop
+suspendRule : suspended → ¬canEdit
+deleteRule : canDelete → canEdit
+hSuspended : suspended
+hDelete : canDelete
+⊢ canEdit
+starter state: as shipped, as expected (unsolved); fill the GAP regions next

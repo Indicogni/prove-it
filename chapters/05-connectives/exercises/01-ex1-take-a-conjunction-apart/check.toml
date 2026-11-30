@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry and_pick"
+goal       = "pass"
+locked     = ["and_swap", "and_pick"]
+witness    = "none reason=no hypotheses: both statements quantify over propositions only"
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

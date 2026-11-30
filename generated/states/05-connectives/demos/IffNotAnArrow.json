@@ -1,0 +1,34 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact hPolicy",
+   "range": [14, 2, 14, 15],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Type mismatch\n  hPolicy\nhas type\n  canEdit ↔ owner ∨ editor\nbut is expected to have type\n  owner ∨ editor → canEdit",
+     "severity": "error",
+     "range": [14, 2, 14, 15]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "IffNotAnArrow.edit_of_role",
+   "closed": [],
+   "before":
+   [{"text":
+     "owner editor canEdit : Prop\nhPolicy : canEdit ↔ owner ∨ editor\n⊢ owner ∨ editor → canEdit",
+     "target": "owner ∨ editor → canEdit",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["owner", "editor", "canEdit"]},
+      {"value": null,
+       "type": "canEdit ↔ owner ∨ editor",
+       "names": ["hPolicy"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "05-connectives/demos/IffNotAnArrow",
+ "decl": "IffNotAnArrow.edit_of_role"}

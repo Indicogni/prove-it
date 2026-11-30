@@ -1,0 +1,4 @@
+05-04-ex2m  MutualDivisorsCore.lean  (theorem dvd_left_iff_of_mutual)
+elaborated: no errors
+chapters/05-connectives/exercises/04-ex2m-mutual-divisors/MutualDivisorsCore.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_left_iff_of_mutual mutual_witness); fill the GAP regions next

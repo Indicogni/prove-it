@@ -1,0 +1,25 @@
+05-connectives/demos/NotGoalMoves  NotGoalMoves.lean
+elaborated: 3 errors (line 24: Type mismatch)
+chapters/05-connectives/demos/NotGoalMoves.lean:17:8: warning: declaration uses `sorry`
+chapters/05-connectives/demos/NotGoalMoves.lean:24:2: error: Type mismatch
+  hNoEdit
+has type
+  ¬canEdit
+but is expected to have type
+  ¬editor
+chapters/05-connectives/demos/NotGoalMoves.lean:28:2: error: Tactic `contradiction` failed
+
+editor canEdit : Prop
+editRule : editor → canEdit
+hNoEdit : ¬canEdit
+⊢ ¬editor
+chapters/05-connectives/demos/NotGoalMoves.lean:32:2: error: Tactic `apply` failed: could not unify the type of `hNoEdit`
+  ¬canEdit
+with the goal
+  ¬editor
+
+editor canEdit : Prop
+editRule : editor → canEdit
+hNoEdit : ¬canEdit
+⊢ ¬editor
+goal met: error type-mismatch  (got an error in your file (type mismatch, see above))

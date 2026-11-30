@@ -1,0 +1,4 @@
+05-01-ex1  AndPick.lean  (theorem and_swap, theorem and_pick)
+elaborated: no errors
+chapters/05-connectives/exercises/01-ex1-take-a-conjunction-apart/AndPick.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry and_pick); fill the GAP regions next

@@ -1,0 +1,4 @@
+05-04-st  EditOfOwner.lean  (theorem edit_of_owner)
+elaborated: no errors
+chapters/05-connectives/exercises/04-st-the-wrong-direction/EditOfOwner.lean:11:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry edit_of_owner edit_of_owner_witness); fill the GAP regions next

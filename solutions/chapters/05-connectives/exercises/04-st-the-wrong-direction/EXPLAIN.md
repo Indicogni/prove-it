@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+In `demos/WrongDirection.lean`, Lean blames the `exact` line and underlines `hRole`, the argument: it has type `owner ∨ editor`, but `hPolicy.mp` expects a `canEdit`. The cause is the choice of direction: `hPolicy.mp` goes from `canEdit` to the roles, the opposite of what the proof needs. The fix takes the direction that ends in `canEdit`: `exact hPolicy.mpr (Or.inl hOwner)`. The `have` line was fine; only the direction was wrong. The proof assumes the policy; it does not show that any deployed service follows it.

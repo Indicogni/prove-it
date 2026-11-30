@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" role="img">
+  <title>¬P is not a new primitive: it is an arrow from P into False, a type with no proofs</title>
+  <desc>Top line: ¬P is defined as P → False, a definition built from the arrow. Panel 1, what ¬P is: a fenced region for the proposition P, an arrow labelled ¬P leading to a second fenced region labelled False, drawn empty, with the words no constructors, so no proofs. To prove ¬P: intro hp, then reach False. Panel 2, using ¬P: a proof hp sits inside P; the arrow, now labelled hnp, carries it into the False region, where it arrives as hnp hp, a proof of False. The conclusion: if hp and hnp are both in the context, the context is impossible, and from hnp hp any goal follows.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">¬P  is defined as  P <tspan font-size="14">→</tspan> False</text>
+  <text class="fig-muted" x="150" y="35" text-anchor="middle">built from <tspan font-size="14">→</tspan>, not a new primitive</text>
+  <rect class="fig-fill" x="6" y="46" width="288" height="128" rx="10"/>
+  <text class="fig-label" x="16" y="64">WHAT ¬P IS</text>
+  <rect class="fig-fence" x="14" y="76" width="92" height="66" rx="8"/>
+  <text class="fig-goal" x="60" y="98" text-anchor="middle">P</text>
+  <text class="fig-muted" x="60" y="118" text-anchor="middle">proofs of P,</text>
+  <text class="fig-muted" x="60" y="132" text-anchor="middle">if any</text>
+  <path class="fig-arrow" d="M110 109 L174 109" marker-end="url(#ah)"/>
+  <text class="fig-label" x="142" y="100" text-anchor="middle">¬P</text>
+  <text class="fig-muted" x="142" y="126" text-anchor="middle">function</text>
+  <rect class="fig-fence" x="178" y="76" width="114" height="66" rx="8"/>
+  <text class="fig-goal" x="235" y="98" text-anchor="middle">False</text>
+  <text class="fig-muted" x="235" y="118" text-anchor="middle">no constructors</text>
+  <text class="fig-muted" x="235" y="132" text-anchor="middle">so no proofs</text>
+  <text class="fig-muted" x="150" y="164" text-anchor="middle">prove ¬P: intro hp, reach False</text>
+  <rect class="fig-fill" x="6" y="184" width="288" height="120" rx="10"/>
+  <text class="fig-label" x="16" y="202">USING ¬P</text>
+  <rect class="fig-fence" x="14" y="212" width="92" height="66" rx="8"/>
+  <text class="fig-goal" x="60" y="232" text-anchor="middle">P</text>
+  <circle class="fig-accent" cx="60" cy="251" r="5"/>
+  <text class="fig-ink" x="60" y="270" text-anchor="middle">hp : P</text>
+  <path class="fig-arrow" d="M68 251 L174 251" marker-end="url(#ah)"/>
+  <text class="fig-label" x="140" y="242" text-anchor="middle">hnp : ¬P</text>
+  <rect class="fig-fence" x="178" y="212" width="114" height="66" rx="8"/>
+  <text class="fig-goal" x="235" y="232" text-anchor="middle">False</text>
+  <circle class="fig-accent" cx="235" cy="251" r="5"/>
+  <text class="fig-ink" x="235" y="270" text-anchor="middle">hnp hp</text>
+  <text class="fig-muted" x="150" y="296" text-anchor="middle">a proof lands in a box that has none</text>
+  <text class="fig-goal" x="150" y="320" text-anchor="middle">if both are in the context, the</text>
+  <text class="fig-goal" x="150" y="334" text-anchor="middle">context is impossible: from hnp hp,</text>
+  <text class="fig-goal" x="150" y="348" text-anchor="middle">any goal follows</text>
+</svg>

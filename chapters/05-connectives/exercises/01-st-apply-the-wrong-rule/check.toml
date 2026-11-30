@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry editor_can_edit editor_can_edit_witness"
+goal       = "pass"
+locked     = ["editor_can_edit"]
+witness    = ["editor_can_edit_witness"]
+hypotheses = "off reason=ownerRule is the tempting wrong rule this item is about"

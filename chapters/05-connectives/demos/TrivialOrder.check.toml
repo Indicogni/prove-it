@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Both #print outputs are pinned by #guard_msgs; the dropped warnings say `h` is unused,
+# which is the point: `trivial` closed each goal without it.
+expect = "pass"

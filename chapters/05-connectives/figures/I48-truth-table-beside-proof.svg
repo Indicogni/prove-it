@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>A truth table checks rows of true and false; a proof of False → q is one function the kernel checks once, for every q</title>
+  <desc>Top panel: the truth table of False → q, with columns q, False and False → q. In the row where q is true, False is false and the implication is true; in the row where q is false, False is false and the implication is true. A note says every row is true, because the premise column is false in every row. Bottom panel: a fenced, empty box labelled False, with no proofs inside, and an arrow from it to a box labelled q. The arrow is the proof: a function from proofs of False to proofs of q. It is never called, because nothing can hand it a proof of False, and the kernel checks it once for every proposition q, including statements no table can evaluate. The Lean proof itself is shown beside the figure.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">THE TABLE: check every row</text>
+  <rect class="fig-fill" x="8" y="26" width="284" height="22" rx="4"/>
+  <text class="fig-goal" x="40" y="41" text-anchor="middle">q</text>
+  <text class="fig-goal" x="128" y="41" text-anchor="middle">False</text>
+  <text class="fig-goal" x="232" y="41" text-anchor="middle">False <tspan font-size="14">→</tspan> q</text>
+  <text class="fig-ink" x="40" y="66" text-anchor="middle">true</text>
+  <text class="fig-ink" x="128" y="66" text-anchor="middle">false</text>
+  <text class="fig-closed" x="232" y="66" text-anchor="middle">true</text>
+  <text class="fig-ink" x="40" y="88" text-anchor="middle">false</text>
+  <text class="fig-ink" x="128" y="88" text-anchor="middle">false</text>
+  <text class="fig-closed" x="232" y="88" text-anchor="middle">true</text>
+  <path class="fig-line" d="M8 100 H292"/>
+  <text class="fig-muted" x="150" y="118" text-anchor="middle">every row true: the premise is</text>
+  <text class="fig-muted" x="150" y="132" text-anchor="middle">false in every row</text>
+  <text class="fig-label" x="8" y="162">THE PROOF: one function</text>
+  <rect class="fig-fence" x="16" y="176" width="96" height="60" rx="8"/>
+  <text class="fig-goal" x="64" y="198" text-anchor="middle">False</text>
+  <text class="fig-muted" x="64" y="216" text-anchor="middle">no proofs</text>
+  <path class="fig-arrow" d="M116 206 L186 206" marker-end="url(#ah)"/>
+  <text class="fig-label" x="151" y="196" text-anchor="middle">proof</text>
+  <g class="fig-card"><rect x="192" y="176" width="92" height="60" rx="8"/></g>
+  <text class="fig-goal" x="238" y="210" text-anchor="middle">q</text>
+  <text class="fig-muted" x="150" y="258" text-anchor="middle">never called; checked once</text>
+  <text class="fig-muted" x="150" y="272" text-anchor="middle">for every proposition q</text>
+  <text class="fig-muted" x="150" y="292" text-anchor="middle">code: beside this figure</text>
+</svg>

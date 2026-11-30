@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry lock_rules_clash locked_not_owner_witness"
+goal       = "pass"
+locked     = ["lock_rules_clash", "locked_not_owner", "locked_not_owner_witness"]
+witness    = ["locked_not_owner_witness"]
+hypotheses = "all-used"

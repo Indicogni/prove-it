@@ -1,0 +1,5 @@
+05-06-ex2m  DecidedDivisibility.lean  (theorem dvd_or_not_dvd, theorem not_dvd_of_not_both)
+elaborated: no errors
+chapters/05-connectives/exercises/06-ex2m-deciding-divisibility/DecidedDivisibility.lean:11:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/06-ex2m-deciding-divisibility/DecidedDivisibility.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_or_not_dvd not_dvd_of_not_both not_dvd_of_not_both_witness); fill the GAP regions next

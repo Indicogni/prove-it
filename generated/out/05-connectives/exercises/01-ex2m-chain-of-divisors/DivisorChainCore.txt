@@ -1,0 +1,5 @@
+05-01-ex2m  DivisorChainCore.lean  (theorem dvd_chain_paired, theorem dvd_chain_four)
+elaborated: no errors
+chapters/05-connectives/exercises/01-ex2m-chain-of-divisors/DivisorChainCore.lean:13:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/01-ex2m-chain-of-divisors/DivisorChainCore.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_chain_four dvd_chain_four_witness dvd_chain_paired dvd_chain_paired_witness); fill the GAP regions next

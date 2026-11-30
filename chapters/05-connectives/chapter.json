@@ -52,7 +52,85 @@
     "I48",
     "I49",
     "I50",
-    "I51"
+    "I51",
+    "I165",
+    "I166",
+    "I167",
+    "I168"
+  ],
+  "local_tags": [
+    {
+      "tag": "and-one-side",
+      "lesson": "05-01",
+      "belief": "One half of `p ∧ q` is enough: proving one side proves the conjunction, or a proof of it can be used before it is split.",
+      "truth": "A proof of `p ∧ q` is a pair; building one needs both halves, and using one means taking a half out (`h.1`, `h.2`, `obtain`)."
+    },
+    {
+      "tag": "prove-use-same",
+      "lesson": "05-01",
+      "belief": "The move that proves a connective in the goal is the move that uses it in a hypothesis.",
+      "truth": "Each connective has an introduction move (goal side) and a different elimination move (hypothesis side); figures I168 and I10."
+    },
+    {
+      "tag": "or-holds-both",
+      "lesson": "05-02",
+      "belief": "A proof of `p ∨ q` contains proofs of both sides, so splitting it gives one goal with both.",
+      "truth": "A proof of `p ∨ q` is built by one of two constructors, from a proof of one side; splitting it gives one goal per side."
+    },
+    {
+      "tag": "lean-warns-half-right",
+      "lesson": "05-02",
+      "belief": "Lean accepts a half-right proof with a warning instead of refusing it.",
+      "truth": "A proof either checks or it does not; Lean gives no partial credit, and a warning never means \"almost proved\"."
+    },
+    {
+      "tag": "split-loses-info",
+      "lesson": "05-02",
+      "belief": "Splitting a hypothesis `p ∨ q` with `rcases` forgets which side was true, so it can lose a provable goal.",
+      "truth": "The split forgets nothing usable: in each case the proof inside (`hp` or `hq`) rebuilds `p ∨ q` with `Or.inl` or `Or.inr`, so `rcases` on an or is SAFE."
+    },
+    {
+      "tag": "exfalso-always-safe",
+      "lesson": "05-03",
+      "belief": "Switching the goal to `False` never loses anything.",
+      "truth": "`exfalso` is a CHOICE: in some states it turns a provable goal into an unprovable one, because `False` is provable only when the hypotheses already clash."
+    },
+    {
+      "tag": "contradiction-searches",
+      "lesson": "05-03",
+      "belief": "`contradiction` finds any contradiction that follows from the hypotheses.",
+      "truth": "It closes the goal only when the clash is already in the context (`False`, or some `P` beside `¬P`, among a few other shapes); it does not apply rules for you."
+    },
+    {
+      "tag": "iff-is-function",
+      "lesson": "05-04",
+      "belief": "A proof of `p ↔ q` can be applied to a proof of `p` like a function.",
+      "truth": "It is a structure holding two functions; take one out with `.mp` or `.mpr` first."
+    },
+    {
+      "tag": "contrapositive-is-inverse",
+      "lesson": "05-05",
+      "belief": "From `p → q` you may conclude `¬p → ¬q`.",
+      "truth": "That is the inverse, and it can be false (p false, q true). `p → q` gives its contrapositive `¬q → ¬p` (modus tollens, `mt`, no axiom); going back from the contrapositive to the rule is classical."
+    },
+    {
+      "tag": "lean-warns-on-clash",
+      "lesson": "05-05",
+      "belief": "Lean warns when a theorem's hypotheses contradict each other.",
+      "truth": "Lean checks only that the proof proves the statement; a vacuous theorem builds with no warning, so the witness check is yours."
+    },
+    {
+      "tag": "by-cases-always-classical",
+      "lesson": "05-06",
+      "belief": "Every case split on a proposition uses classical logic.",
+      "truth": "`by_cases` uses a decision procedure when the proposition has one (`3 ∣ n`, `n = 0`) and needs `Classical.choice` only for an arbitrary proposition; `#print axioms` shows which."
+    },
+    {
+      "tag": "by-cases-only-bool",
+      "lesson": "05-06",
+      "belief": "`by_cases` can split only on a Boolean test, not on a statement about numbers.",
+      "truth": "`by_cases` splits on any proposition; for a decidable one such as `2 ∣ n` it uses the decision procedure, otherwise `Classical.propDecidable`."
+    }
   ],
   "lessons": [
     {
@@ -84,8 +162,8 @@
           "id": "I9"
         },
         {
-          "id": "I10",
-          "note": "reference card"
+          "id": "I168",
+          "note": "reference card: the blocks for → and ∧ filled, the others named by the lesson that fills them"
         }
       ],
       "milestone": 0
@@ -122,6 +200,9 @@
         },
         {
           "id": "I21"
+        },
+        {
+          "id": "I165"
         }
       ],
       "milestone": 0
@@ -248,6 +329,16 @@
         },
         {
           "id": "I149"
+        },
+        {
+          "id": "I10",
+          "note": "the complete grid"
+        },
+        {
+          "id": "I166"
+        },
+        {
+          "id": "I167"
         }
       ],
       "milestone": 0

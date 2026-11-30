@@ -1,0 +1,11 @@
+05-connectives/demos/WrongDirection  WrongDirection.lean
+elaborated: 1 error (line 15: Application type mismatch: The argument)
+chapters/05-connectives/demos/WrongDirection.lean:15:19: error: Application type mismatch: The argument
+  hRole
+has type
+  owner ∨ editor
+but is expected to have type
+  canEdit
+in the application
+  hPolicy.mp hRole
+goal met: error app-type-mismatch  (got an error in your file (app type mismatch, see above))

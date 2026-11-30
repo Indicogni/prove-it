@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 05-05-ex2 · Model answer
+
+The clash runs through both rules: `ownerRule hOwner` says the user is signed in, and `lockRule hLocked` says they are not, so applying the second to the first gives `False`. That proof uses all four facts, which is the point: no single fact is wrong, but together they describe an account that cannot exist, so every theorem built on them is vacuous. The corrected theorem `locked_not_owner` drops the stray fact `hOwner` and proves that the account's user is not its owner. The witness `locked_not_owner_witness` applies it at `owner := False`, `signedIn := False`, `locked := True` (the `apply` line is supplied), and each `decide` proves one hypothesis at those values. It shows the corrected facts are consistent for one account; it does not show they are the policy anyone wanted.

@@ -1,0 +1,4 @@
+05-connectives/demos/ApplyWrongRule  ApplyWrongRule.lean
+elaborated: no errors
+chapters/05-connectives/demos/ApplyWrongRule.lean:12:8: warning: declaration uses `sorry`
+goal met: sorry editor_can_edit  (got a proof that still has `sorry` (editor_can_edit))

@@ -1,0 +1,4 @@
+05-02-st  SignReverse.lean  (theorem sign_reverse)
+elaborated: no errors
+chapters/05-connectives/exercises/02-st-two-choices-deep/SignReverse.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sign_reverse sign_reverse_witness); fill the GAP regions next

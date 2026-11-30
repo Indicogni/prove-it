@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry dvd_or_not_dvd not_dvd_of_not_both not_dvd_of_not_both_witness"
+goal       = "pass"
+locked     = ["dvd_or_not_dvd", "not_dvd_of_not_both"]
+witness    = ["not_dvd_of_not_both_witness"]
+hypotheses = "all-used"
+axioms     = "constructive"

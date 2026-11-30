@@ -1,0 +1,5 @@
+05-05-ex1  FromNothing.lean  (theorem false_implies, theorem from_clash, theorem from_false_pair)
+elaborated: no errors
+chapters/05-connectives/exercises/05-ex1-proofs-from-nothing/FromNothing.lean:17:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/05-ex1-proofs-from-nothing/FromNothing.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry from_clash from_false_pair); fill the GAP regions next

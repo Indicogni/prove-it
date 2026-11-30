@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "skin": "logic",
+  "formulas": [
+    { "id": "imp", "text": "p → q", "note": "The promise \"if p, then q\". Find the one row that breaks it." },
+    { "id": "rule-trap", "text": "(p → q) → q", "note": "Having the rule p → q: does it hand you q? Find the row that says no (misconception M14, 05-01)." },
+    { "id": "false-premise", "text": "False → q", "note": "The premise is the constant False. Read its column before you predict the last one." },
+    { "id": "clash-premise", "text": "p ∧ ¬p → q", "note": "Can the premise p ∧ ¬p ever be true? Decide that first; the last column follows from it." },
+    { "id": "weakening", "text": "p → (q → p)", "note": "Split on p. When p is false, what does the outer arrow need? When p is true, what does the inner arrow return?" },
+    { "id": "curry", "text": "(p ∧ q → r) ↔ (p → q → r)", "note": "A rule with one paired condition against the same rule as two arrows (05-01): the same value in every row." },
+    { "id": "modus-tollens", "text": "(p → q) ∧ ¬q → ¬p", "note": "You know the rule p → q and you know q fails. Commit b of 05-05 asks about this formula." },
+    { "id": "inverse-teaser", "text": "(p → q) ∧ ¬p → ¬q", "note": "You know the rule p → q and you know p fails. Do you know anything about q? Find the row that breaks this formula: p false, q true. Lesson 05-06 names that row." }
+  ]
+}

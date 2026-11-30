@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# The assistant's `not_editor_of_not_edit` sits outside the GAP regions (the overlay rule locks its
+# text) and is not in `locked`, so its classical axiom is evidence, not a failure. The learner's
+# `not_editor_of_not_edit_constructive` carries the same statement and must use no axiom.
+expect     = "sorry not_editor_of_not_edit_constructive needless_classical_witness"
+goal       = "pass"
+locked     = ["not_editor_of_not_edit_constructive", "kills_m1", "kills_m2"]
+witness    = ["needless_classical_witness"]
+kills      = ["kills_m1", "kills_m2"]
+hypotheses = "all-used"
+axioms     = "constructive"

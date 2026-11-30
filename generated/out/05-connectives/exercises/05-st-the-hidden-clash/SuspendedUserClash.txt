@@ -1,0 +1,4 @@
+05-05-st  SuspendedUserClash.lean  (theorem suspended_user_clash)
+elaborated: no errors
+chapters/05-connectives/exercises/05-st-the-hidden-clash/SuspendedUserClash.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry suspended_user_clash); fill the GAP regions next

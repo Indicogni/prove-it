@@ -1,0 +1,4 @@
+05-connectives/demos/DeadEnd  DeadEnd.lean
+elaborated: no errors
+chapters/05-connectives/demos/DeadEnd.lean:12:8: warning: declaration uses `sorry`
+goal met: sorry or_swap  (got a proof that still has `sorry` (or_swap))

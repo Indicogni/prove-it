@@ -1,0 +1,5 @@
+05-03-ex1  NotBasics.lean  (theorem not_not_intro, theorem not_of_to_false, theorem anything_of_clash)
+elaborated: no errors
+chapters/05-connectives/exercises/03-ex1-negation-is-an-arrow/NotBasics.lean:17:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/03-ex1-negation-is-an-arrow/NotBasics.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry anything_of_clash not_of_to_false not_of_to_false_witness); fill the GAP regions next

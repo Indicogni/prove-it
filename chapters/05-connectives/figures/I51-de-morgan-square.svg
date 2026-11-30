@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img">
+  <title>Three of de Morgan's laws need no axiom; the fourth, from ¬(p ∧ q) to ¬p ∨ ¬q, needs a classical principle</title>
+  <desc>Four cards at the corners of a square. Top left: ¬(p ∨ q) → ¬p ∧ ¬q, tagged no axiom, proved with constructor, intro and Or.inl or Or.inr. Top right, its converse: ¬p ∧ ¬q → ¬(p ∨ q), tagged no axiom, proved with intro, obtain and rcases. Bottom left: ¬p ∨ ¬q → ¬(p ∧ q), tagged no axiom, proved with intro, obtain and rcases. Bottom right, its converse: ¬(p ∧ q) → ¬p ∨ ¬q, drawn as a dashed fenced card tagged needs a classical principle, proved by splitting on p first with by_cases. Arrows labelled converse join the two top cards and the two bottom cards. A footer says a truth table marks all four as tautologies, because it assumes every atom is true or false.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">de Morgan's laws for p and q</text>
+  <g class="fig-card"><rect x="8" y="30" width="134" height="104" rx="8"/></g>
+  <text class="fig-goal" x="75" y="48" text-anchor="middle">¬(p ∨ q)</text>
+  <text class="fig-goal" x="75" y="64" text-anchor="middle"><tspan font-size="14">→</tspan> ¬p ∧ ¬q</text>
+  <text class="fig-muted" x="75" y="84" text-anchor="middle">no axiom</text>
+  <text class="fig-ink" x="75" y="114" text-anchor="middle">constructor, intro,</text>
+  <text class="fig-ink" x="75" y="127" text-anchor="middle">Or.inl / Or.inr</text>
+  <g class="fig-card"><rect x="158" y="30" width="134" height="104" rx="8"/></g>
+  <text class="fig-goal" x="225" y="48" text-anchor="middle">¬p ∧ ¬q</text>
+  <text class="fig-goal" x="225" y="64" text-anchor="middle"><tspan font-size="14">→</tspan> ¬(p ∨ q)</text>
+  <text class="fig-muted" x="225" y="84" text-anchor="middle">no axiom</text>
+  <text class="fig-ink" x="225" y="114" text-anchor="middle">intro, obtain,</text>
+  <text class="fig-ink" x="225" y="127" text-anchor="middle">rcases</text>
+  <g class="fig-card"><rect x="8" y="174" width="134" height="104" rx="8"/></g>
+  <text class="fig-goal" x="75" y="192" text-anchor="middle">¬p ∨ ¬q</text>
+  <text class="fig-goal" x="75" y="208" text-anchor="middle"><tspan font-size="14">→</tspan> ¬(p ∧ q)</text>
+  <text class="fig-muted" x="75" y="228" text-anchor="middle">no axiom</text>
+  <text class="fig-ink" x="75" y="258" text-anchor="middle">intro, obtain,</text>
+  <text class="fig-ink" x="75" y="271" text-anchor="middle">rcases</text>
+  <rect class="fig-fence" x="158" y="174" width="134" height="104" rx="8"/>
+  <text class="fig-goal" x="225" y="192" text-anchor="middle">¬(p ∧ q)</text>
+  <text class="fig-goal" x="225" y="208" text-anchor="middle"><tspan font-size="14">→</tspan> ¬p ∨ ¬q</text>
+  <text class="fig-label" x="225" y="228" text-anchor="middle">needs a classical</text>
+  <text class="fig-label" x="225" y="241" text-anchor="middle">principle</text>
+  <text class="fig-ink" x="225" y="258" text-anchor="middle">by_cases on p</text>
+  <text class="fig-ink" x="225" y="271" text-anchor="middle">first</text>
+  <text class="fig-muted" x="150" y="86" text-anchor="middle"><tspan font-size="14">↔</tspan></text>
+  <text class="fig-muted" x="150" y="230" text-anchor="middle"><tspan font-size="14">↔</tspan></text>
+  <text class="fig-muted" x="150" y="156" text-anchor="middle">each row: a law and its converse</text>
+  <text class="fig-muted" x="150" y="298" text-anchor="middle">a truth table marks all four true</text>
+  <text class="fig-muted" x="150" y="314" text-anchor="middle">in every row: it assumes each atom</text>
+  <text class="fig-muted" x="150" y="330" text-anchor="middle">is true or false</text>
+</svg>

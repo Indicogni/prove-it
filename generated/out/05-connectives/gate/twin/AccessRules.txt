@@ -1,0 +1,8 @@
+05-gate-twin  AccessRules.lean  (theorem not_either_split, theorem not_either_join, theorem not_either_iff, theorem not_both_of_one_denied, theorem one_denied_of_not_both)
+elaborated: no errors
+chapters/05-connectives/gate/twin/AccessRules.lean:55:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/twin/AccessRules.lean:61:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/twin/AccessRules.lean:66:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/twin/AccessRules.lean:79:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/twin/AccessRules.lean:84:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_either_split not_either_join not_either_iff not_both_of_one_denied one_denied_of_not_both); fill the GAP regions next

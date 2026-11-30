@@ -1,0 +1,3 @@
+05-connectives/demos/IffApplied  IffApplied.lean
+elaborated: no errors
+goal met: sorry edit_of_owner  (got a proof that still has `sorry` (edit_of_owner))

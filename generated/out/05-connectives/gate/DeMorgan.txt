@@ -1,0 +1,8 @@
+05-gate  DeMorgan.lean  (theorem not_or_split, theorem not_or_join, theorem not_or_iff, theorem not_and_of_not_or_not, theorem not_or_not_of_not_and)
+elaborated: no errors
+chapters/05-connectives/gate/DeMorgan.lean:14:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/DeMorgan.lean:19:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/DeMorgan.lean:23:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/DeMorgan.lean:35:8: warning: declaration uses `sorry`
+chapters/05-connectives/gate/DeMorgan.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_or_split not_or_join not_or_iff not_and_of_not_or_not not_or_not_of_not_and); fill the GAP regions next

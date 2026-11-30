@@ -1,0 +1,5 @@
+05-06-st  NotEditorOfNotEdit.lean  (theorem inverse_counterexample, theorem not_editor_of_not_edit)
+elaborated: no errors
+chapters/05-connectives/exercises/06-st-the-inverse-error/NotEditorOfNotEdit.lean:13:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/06-st-the-inverse-error/NotEditorOfNotEdit.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inverse_counterexample not_editor_of_not_edit not_editor_witness); fill the GAP regions next

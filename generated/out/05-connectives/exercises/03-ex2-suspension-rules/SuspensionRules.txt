@@ -1,0 +1,5 @@
+05-03-ex2  SuspensionRules.lean  (theorem cannot_edit_of_suspended, theorem not_editor_of_suspended)
+elaborated: no errors
+chapters/05-connectives/exercises/03-ex2-suspension-rules/SuspensionRules.lean:13:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/03-ex2-suspension-rules/SuspensionRules.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cannot_edit_of_suspended cannot_edit_of_suspended_witness not_editor_of_suspended not_editor_of_suspended_witness); fill the GAP regions next

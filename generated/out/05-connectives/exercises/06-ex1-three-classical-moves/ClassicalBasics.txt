@@ -1,0 +1,5 @@
+05-06-ex1  ClassicalBasics.lean  (theorem cases_on_p, theorem cases_on_q, theorem not_not_elim, theorem of_contrapositive)
+elaborated: no errors
+chapters/05-connectives/exercises/06-ex1-three-classical-moves/ClassicalBasics.lean:19:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/06-ex1-three-classical-moves/ClassicalBasics.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cases_on_q cases_on_q_witness of_contrapositive of_contrapositive_witness); fill the GAP regions next

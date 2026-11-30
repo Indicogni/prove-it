@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The `exact (hp, hq)` error is pinned by #guard_msgs. The parenthesised `obtain` pattern does not
+# parse, so the file's first unpinned message is that parse error.
+expect = "parse-error unexpected token ','"

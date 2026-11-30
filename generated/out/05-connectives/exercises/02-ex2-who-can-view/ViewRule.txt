@@ -1,0 +1,4 @@
+05-02-ex2  ViewRule.lean  (theorem view_rule)
+elaborated: no errors
+chapters/05-connectives/exercises/02-ex2-who-can-view/ViewRule.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry view_rule view_rule_witness); fill the GAP regions next

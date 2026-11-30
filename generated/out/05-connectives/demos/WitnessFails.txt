@@ -1,0 +1,9 @@
+05-connectives/demos/WitnessFails  WitnessFails.lean
+elaborated: 2 errors (line 24: Tactic `decide` proved that the proposition)
+chapters/05-connectives/demos/WitnessFails.lean:24:66: error: Tactic `decide` proved that the proposition
+  True → ¬True
+is false
+chapters/05-connectives/demos/WitnessFails.lean:28:33: error: Tactic `decide` proved that the proposition
+  ¬2 ∣ 4
+is false
+goal met: error decide-failed  (got an error in your file (decide failed, see above))

@@ -1,0 +1,9 @@
+05-connectives/demos/ClassicalStuck  ClassicalStuck.lean
+elaborated: 1 error (line 12: unsolved goals)
+chapters/05-connectives/demos/ClassicalStuck.lean:12:63: error: unsolved goals
+case right
+p q : Prop
+h : ¬(p ∧ q)
+hp : p
+⊢ q
+goal met: unsolved  (got unsolved goals (see the error above))

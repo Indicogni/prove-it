@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 05-05-ex2m · Model answer
+
+`Nat.dvd_trans h2 hn` chains `2 ∣ n` and `n ∣ 3` into `2 ∣ 3`, and `decide` proves that `2 ∣ 3` is false, so `absurd` turns the two into `False`. No even number divides 3, so a theorem with these hypotheses could conclude anything about `n` and still say nothing. The clash came from pinning the multiple at 3. The corrected theorem `two_dvd_of_dvd` lets it vary: from `n ∣ m` and `2 ∣ n`, the same chain gives `2 ∣ m`, and its conclusion now depends on `m`. The witness `two_dvd_of_dvd_witness` applies it at `n := 4`, `m := 12`, and `decide` proves both hypotheses there, `4 ∣ 12` and `2 ∣ 4`. It covers that one pair of values; it is enough to show the corrected facts are satisfiable, and says nothing about other values.

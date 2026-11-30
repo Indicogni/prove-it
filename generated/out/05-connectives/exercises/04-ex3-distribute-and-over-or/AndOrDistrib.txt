@@ -1,0 +1,4 @@
+05-04-ex3  AndOrDistrib.lean  (theorem and_or_distrib)
+elaborated: no errors
+chapters/05-connectives/exercises/04-ex3-distribute-and-over-or/AndOrDistrib.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry and_or_distrib); fill the GAP regions next

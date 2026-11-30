@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+In `pos_of_nonzero_case`, the zero case holds `hzero : x = 0` and `hne : x ≠ 0`, and `x ≠ 0` unfolds to `x = 0 → False`, so `absurd hzero hne` closes the goal; in the positive case `hpos` is the goal. `not_dvd_of_dvd_of_not_dvd` proves a negation, so it starts with `intro hbc` and must reach `False`. `Nat.dvd_trans hab hbc` is a proof of `a ∣ c`, and `hac` applied to it is that proof of `False`. On paper: if `b` divided `c`, then `a`, which divides `b`, would divide `c`, which it does not.

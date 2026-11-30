@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry from_clash from_false_pair"
+goal       = "pass"
+locked     = ["false_implies", "from_clash", "from_false_pair"]
+witness    = "none reason=the hypotheses contradict each other on purpose; the lesson is about such statements"
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

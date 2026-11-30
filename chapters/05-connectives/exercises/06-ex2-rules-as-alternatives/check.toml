@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry or_of_rule or_of_rule_witness rule_of_or rule_of_or_witness"
+goal       = "pass"
+locked     = ["or_of_rule", "rule_of_or"]
+witness    = ["or_of_rule_witness", "rule_of_or_witness"]
+hypotheses = "all-used"

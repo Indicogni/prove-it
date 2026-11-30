@@ -1,0 +1,5 @@
+05-05-ex2  PolicyClash.lean  (theorem lock_rules_clash, theorem locked_not_owner, theorem locked_not_owner_witness)
+elaborated: no errors
+chapters/05-connectives/exercises/05-ex2-catch-the-clash/PolicyClash.lean:16:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/05-ex2-catch-the-clash/PolicyClash.lean:31:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry lock_rules_clash locked_not_owner_witness); fill the GAP regions next

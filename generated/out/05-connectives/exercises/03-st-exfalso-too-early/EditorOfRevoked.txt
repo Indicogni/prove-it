@@ -1,0 +1,4 @@
+05-03-st  EditorOfRevoked.lean  (theorem editor_of_revoked)
+elaborated: no errors
+chapters/05-connectives/exercises/03-st-exfalso-too-early/EditorOfRevoked.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry editor_of_revoked editor_of_revoked_witness); fill the GAP regions next

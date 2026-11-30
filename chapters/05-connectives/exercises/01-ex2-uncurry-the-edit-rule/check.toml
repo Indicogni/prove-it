@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry signed_in_of_edit signed_in_of_edit_witness uncurry_rule uncurry_rule_witness"
+goal       = "pass"
+locked     = ["uncurry_rule", "signed_in_of_edit"]
+witness    = ["uncurry_rule_witness", "signed_in_of_edit_witness"]
+hypotheses = "all-used"

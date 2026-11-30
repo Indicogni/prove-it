@@ -1,4 +1,50 @@
-{"46-02": "/learn/prove-it/46-mathlib-in-depth/02-your-first-mathlib-pr/",
+{"x/05-review": "/learn/prove-it/05-connectives/#05-review",
+ "x/05-gate-twin": "/learn/prove-it/05-connectives/#05-gate-twin",
+ "x/05-gate": "/learn/prove-it/05-connectives/#05-gate",
+ "x/05-ai2": "/learn/prove-it/05-connectives/#05-ai2",
+ "x/05-ai1": "/learn/prove-it/05-connectives/#05-ai1",
+ "x/05-06-st":
+ "/learn/prove-it/05-connectives/06-contradiction-contrapositive-and-classical-reasoning/#05-06-st",
+ "x/05-06-ex2m":
+ "/learn/prove-it/05-connectives/06-contradiction-contrapositive-and-classical-reasoning/#05-06-ex2m",
+ "x/05-06-ex2":
+ "/learn/prove-it/05-connectives/06-contradiction-contrapositive-and-classical-reasoning/#05-06-ex2",
+ "x/05-06-ex1":
+ "/learn/prove-it/05-connectives/06-contradiction-contrapositive-and-classical-reasoning/#05-06-ex1",
+ "x/05-05-st": "/learn/prove-it/05-connectives/05-vacuous-truth/#05-05-st",
+ "x/05-05-ex2m": "/learn/prove-it/05-connectives/05-vacuous-truth/#05-05-ex2m",
+ "x/05-05-ex2": "/learn/prove-it/05-connectives/05-vacuous-truth/#05-05-ex2",
+ "x/05-05-ex1": "/learn/prove-it/05-connectives/05-vacuous-truth/#05-05-ex1",
+ "x/05-04-st": "/learn/prove-it/05-connectives/04-if-and-only-if/#05-04-st",
+ "x/05-04-ex3": "/learn/prove-it/05-connectives/04-if-and-only-if/#05-04-ex3",
+ "x/05-04-ex2m": "/learn/prove-it/05-connectives/04-if-and-only-if/#05-04-ex2m",
+ "x/05-04-ex2": "/learn/prove-it/05-connectives/04-if-and-only-if/#05-04-ex2",
+ "x/05-04-ex1": "/learn/prove-it/05-connectives/04-if-and-only-if/#05-04-ex1",
+ "x/05-03-st":
+ "/learn/prove-it/05-connectives/03-false-has-no-constructors-not-p/#05-03-st",
+ "x/05-03-ex2m":
+ "/learn/prove-it/05-connectives/03-false-has-no-constructors-not-p/#05-03-ex2m",
+ "x/05-03-ex2":
+ "/learn/prove-it/05-connectives/03-false-has-no-constructors-not-p/#05-03-ex2",
+ "x/05-03-ex1":
+ "/learn/prove-it/05-connectives/03-false-has-no-constructors-not-p/#05-03-ex1",
+ "x/05-02-st":
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-st",
+ "x/05-02-ex2m":
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-ex2m",
+ "x/05-02-ex2":
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-ex2",
+ "x/05-02-ex1":
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-ex1",
+ "x/05-01-st":
+ "/learn/prove-it/05-connectives/01-implication-and-conjunction/#05-01-st",
+ "x/05-01-ex2m":
+ "/learn/prove-it/05-connectives/01-implication-and-conjunction/#05-01-ex2m",
+ "x/05-01-ex2":
+ "/learn/prove-it/05-connectives/01-implication-and-conjunction/#05-01-ex2",
+ "x/05-01-ex1":
+ "/learn/prove-it/05-connectives/01-implication-and-conjunction/#05-01-ex1",
+ "46-02": "/learn/prove-it/46-mathlib-in-depth/02-your-first-mathlib-pr/",
  "46-01":
  "/learn/prove-it/46-mathlib-in-depth/01-entering-an-unfamiliar-mathlib-area/",
  "45-05":

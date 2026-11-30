@@ -1,0 +1,4 @@
+05-01-st  EditorCanEdit.lean  (theorem editor_can_edit)
+elaborated: no errors
+chapters/05-connectives/exercises/01-st-apply-the-wrong-rule/EditorCanEdit.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry editor_can_edit editor_can_edit_witness); fill the GAP regions next

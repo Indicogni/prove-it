@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "skin": "logic",
+  "formulas": [
+    { "id": "imp", "text": "p → q", "note": "The direction mp promises: from p to q." },
+    { "id": "converse", "text": "q → p", "note": "The direction mpr promises: from q to p." },
+    { "id": "iff", "text": "p ↔ q", "note": "True exactly in the rows where both arrows are true: p and q both true, or both false." },
+    { "id": "iff-is-two-arrows", "text": "(p ↔ q) ↔ (p → q) ∧ (q → p)", "note": "An iff and its two arrows agree in every row. A Lean proof of p ↔ q is that pair of arrows, not a comparison of values." }
+  ]
+}

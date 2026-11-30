@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry inverse_counterexample not_editor_of_not_edit not_editor_witness"
+goal       = "pass"
+locked     = ["inverse_counterexample", "not_editor_of_not_edit"]
+witness    = ["not_editor_witness"]
+hypotheses = "all-used"

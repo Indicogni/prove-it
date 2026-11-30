@@ -1,0 +1,4 @@
+05-connectives/demos/EarlyExfalso  EarlyExfalso.lean
+elaborated: no errors
+chapters/05-connectives/demos/EarlyExfalso.lean:12:8: warning: declaration uses `sorry`
+goal met: sorry editor_of_revoked  (got a proof that still has `sorry` (editor_of_revoked))

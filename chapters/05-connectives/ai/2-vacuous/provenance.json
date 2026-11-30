@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-11",
+  "notes": "Written by the course for lesson 05-05. The flaw is one extra hypothesis (hActive) that contradicts the others (hSuspended with activeRule), so the theorem is vacuous; its proof never uses writeRule. Revealed by a failed witness hunt and by proving the clash."
+}

@@ -1,0 +1,5 @@
+05-06-ex2  RuleAsOr.lean  (theorem or_of_rule, theorem rule_of_or)
+elaborated: no errors
+chapters/05-connectives/exercises/06-ex2-rules-as-alternatives/RuleAsOr.lean:12:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/06-ex2-rules-as-alternatives/RuleAsOr.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry or_of_rule or_of_rule_witness rule_of_or rule_of_or_witness); fill the GAP regions next

@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "obtain ⟨hp, hq⟩ := h",
+   "range": [18, 2, 18, 22],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "obtain",
+   "failed": false,
+   "decl": "AndPatternOnOr.or_swap",
+   "closed": ["g1"],
+   "before":
+   [{"text": "p q : Prop\nh : p ∨ q\n⊢ q ∨ p",
+     "target": "q ∨ p",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["p", "q"]},
+      {"value": null, "type": "p ∨ q", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "05-connectives/demos/AndPatternOnOr",
+ "decl": "AndPatternOnOr.or_swap"}

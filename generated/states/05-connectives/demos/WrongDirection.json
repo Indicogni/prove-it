@@ -1,0 +1,67 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "have hRole : owner ∨ editor := Or.inl hOwner",
+   "range": [14, 2, 14, 46],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "WrongDirection.edit_of_owner",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "owner editor canEdit : Prop\nhPolicy : canEdit ↔ owner ∨ editor\nhOwner : owner\n⊢ canEdit",
+     "target": "canEdit",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["owner", "editor", "canEdit"]},
+      {"value": null, "type": "canEdit ↔ owner ∨ editor", "names": ["hPolicy"]},
+      {"value": null, "type": "owner", "names": ["hOwner"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "owner editor canEdit : Prop\nhPolicy : canEdit ↔ owner ∨ editor\nhOwner : owner\nhRole : owner ∨ editor\n⊢ canEdit",
+     "target": "canEdit",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["owner", "editor", "canEdit"]},
+      {"value": null, "type": "canEdit ↔ owner ∨ editor", "names": ["hPolicy"]},
+      {"value": null, "type": "owner", "names": ["hOwner"]},
+      {"value": null, "type": "owner ∨ editor", "names": ["hRole"]}],
+     "case": null}]},
+  {"tactic": "exact hPolicy.mp hRole",
+   "range": [15, 2, 15, 24],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages":
+   [{"text":
+     "Application type mismatch: The argument\n  hRole\nhas type\n  owner ∨ editor\nbut is expected to have type\n  canEdit\nin the application\n  hPolicy.mp hRole",
+     "severity": "error",
+     "range": [15, 19, 15, 24]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "WrongDirection.edit_of_owner",
+   "closed": [],
+   "before":
+   [{"text":
+     "owner editor canEdit : Prop\nhPolicy : canEdit ↔ owner ∨ editor\nhOwner : owner\nhRole : owner ∨ editor\n⊢ canEdit",
+     "target": "canEdit",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["owner", "editor", "canEdit"]},
+      {"value": null, "type": "canEdit ↔ owner ∨ editor", "names": ["hPolicy"]},
+      {"value": null, "type": "owner", "names": ["hOwner"]},
+      {"value": null, "type": "owner ∨ editor", "names": ["hRole"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "05-connectives/demos/WrongDirection",
+ "decl": "WrongDirection.edit_of_owner"}

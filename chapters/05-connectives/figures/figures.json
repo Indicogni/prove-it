@@ -11,15 +11,15 @@
       ],
       "placements": [
         {
-          "lesson": "05-01",
-          "note": "reference card"
+          "lesson": "05-06",
+          "note": "the complete grid"
         }
       ],
       "misread": "the \"use\" tactic is the same as the \"prove\" tactic"
     },
     {
       "id": "I12",
-      "title": "SAFE steps and CHOICE steps, with a greyed dead end",
+      "title": "SAFE moves and CHOICE moves, with a dead end",
       "form": [
         "S",
         "G"
@@ -72,7 +72,7 @@
     },
     {
       "id": "I51",
-      "title": "The de Morgan square: which corner needs excluded middle",
+      "title": "The de Morgan square: which corner needs a classical principle",
       "form": [
         "S"
       ],
@@ -81,7 +81,60 @@
           "lesson": "05-06"
         }
       ],
-      "misread": "all four laws need classical logic"
+      "misread": "all four laws need classical logic, or the circle and diamond mark constructive and classical"
+    },
+    {
+      "id": "I165",
+      "title": "`∧` fills two slots; `∨` fills one slot from one of two constructors",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-02"
+        }
+      ],
+      "misread": "a proof of `p ∨ q` holds proofs of both sides"
+    },
+    {
+      "id": "I166",
+      "title": "Assume the opposite: proving `¬p` versus proving `p` from `¬p → False`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-06"
+        }
+      ],
+      "misread": "both ways of assuming the opposite cost a classical axiom"
+    },
+    {
+      "id": "I167",
+      "title": "Statement, converse, inverse, contrapositive",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-06"
+        }
+      ],
+      "misread": "negating both sides of a rule gives a rule that follows from it"
+    },
+    {
+      "id": "I168",
+      "title": "State / prove / use grid, first two blocks (the 05-01 preview of I10)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "05-01",
+          "note": "reference card: the blocks for → and ∧ filled, the others named by the lesson that fills them"
+        }
+      ],
+      "misread": "the chapter has only two connectives, or the use tactic is the same as the prove tactic"
     }
   ]
 }

@@ -1,0 +1,5 @@
+05-01-ex2  EditRuleShapes.lean  (theorem uncurry_rule, theorem signed_in_of_edit)
+elaborated: no errors
+chapters/05-connectives/exercises/01-ex2-uncurry-the-edit-rule/EditRuleShapes.lean:12:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/01-ex2-uncurry-the-edit-rule/EditRuleShapes.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry signed_in_of_edit signed_in_of_edit_witness uncurry_rule uncurry_rule_witness); fill the GAP regions next

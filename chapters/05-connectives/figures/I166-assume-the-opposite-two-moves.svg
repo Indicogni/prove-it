@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 356" role="img">
+  <title>Proving ¬p by assuming p needs no axiom; proving p from ¬p → False needs a classical principle</title>
+  <desc>Two panels. Top panel, prove ¬p: the goal ¬p is the arrow p → False. The move intro hp puts hp : p into the context and leaves the goal False. No axiom is needed; this is ordinary function writing. Bottom panel, prove p from h : ¬p → False: the goal p is not an arrow, so intro does nothing. The hypothesis h turns a refutation of p into False; it holds no proof of p to hand over. A dashed fenced box says this step needs a classical principle: excluded middle, p ∨ ¬p, then rule out ¬p with h. Classical.byContradiction packages it, and its axiom list shows Classical.choice.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">PROVE ¬p   (assume p)</text>
+  <g class="fig-card"><rect x="8" y="26" width="130" height="48" rx="8"/></g>
+  <text class="fig-muted" x="73" y="46" text-anchor="middle">goal</text>
+  <text class="fig-goal" x="73" y="64" text-anchor="middle">¬p is p <tspan font-size="14">→</tspan> False</text>
+  <path class="fig-arrow" d="M142 50 L160 50" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="151" y="42" text-anchor="middle"></text>
+  <g class="fig-card"><rect x="164" y="26" width="128" height="48" rx="8"/></g>
+  <text class="fig-ink" x="228" y="46" text-anchor="middle">hp : p</text>
+  <text class="fig-goal" x="228" y="64" text-anchor="middle">goal: False</text>
+  <circle class="fig-safe-shape" cx="14" cy="92" r="4.5"/>
+  <text class="fig-ink" x="24" y="96">intro hp: an arrow goal</text>
+  <text class="fig-muted" x="24" y="110">no axiom; ordinary function</text>
+  <text class="fig-muted" x="24" y="124">writing</text>
+  <path class="fig-line" d="M8 142 H292"/>
+  <text class="fig-label" x="8" y="164">PROVE p   from h : ¬p <tspan font-size="14">→</tspan> False</text>
+  <g class="fig-card"><rect x="8" y="174" width="130" height="48" rx="8"/></g>
+  <text class="fig-muted" x="73" y="194" text-anchor="middle">goal</text>
+  <text class="fig-goal" x="73" y="212" text-anchor="middle">p</text>
+  <text class="fig-failed" x="150" y="202" text-anchor="middle">✗</text>
+  <g class="fig-card failed"><rect x="164" y="174" width="128" height="48" rx="8"/></g>
+  <text class="fig-ink" x="228" y="194" text-anchor="middle">intro?</text>
+  <text class="fig-muted" x="228" y="212" text-anchor="middle">p is no arrow</text>
+  <text class="fig-ink" x="8" y="244">h turns a refutation of p into</text>
+  <text class="fig-ink" x="8" y="258">False; it holds no proof of p</text>
+  <rect class="fig-fence" x="8" y="270" width="284" height="78" rx="8"/>
+  <text class="fig-label" x="150" y="290" text-anchor="middle">needs a classical principle</text>
+  <text class="fig-ink" x="150" y="308" text-anchor="middle">excluded middle: p ∨ ¬p,</text>
+  <text class="fig-ink" x="150" y="322" text-anchor="middle">then rule out ¬p with h</text>
+  <text class="fig-muted" x="150" y="338" text-anchor="middle">Classical.byContradiction</text>
+</svg>

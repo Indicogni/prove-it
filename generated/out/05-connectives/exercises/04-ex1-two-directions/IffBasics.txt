@@ -1,0 +1,5 @@
+05-04-ex1  IffBasics.lean  (theorem iff_of_both, theorem of_iff_left, theorem of_iff_right)
+elaborated: no errors
+chapters/05-connectives/exercises/04-ex1-two-directions/IffBasics.lean:11:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/04-ex1-two-directions/IffBasics.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry iff_of_both iff_of_both_witness of_iff_right of_iff_right_witness); fill the GAP regions next

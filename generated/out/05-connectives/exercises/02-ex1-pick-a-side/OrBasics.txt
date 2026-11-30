@@ -1,0 +1,5 @@
+05-02-ex1  OrBasics.lean  (theorem or_of_left, theorem or_of_right, theorem of_or_self)
+elaborated: no errors
+chapters/05-connectives/exercises/02-ex1-pick-a-side/OrBasics.lean:17:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/02-ex1-pick-a-side/OrBasics.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry of_or_self of_or_self_witness or_of_right or_of_right_witness); fill the GAP regions next

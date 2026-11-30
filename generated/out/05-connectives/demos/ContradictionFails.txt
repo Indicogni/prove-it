@@ -1,0 +1,10 @@
+05-connectives/demos/ContradictionFails  ContradictionFails.lean
+elaborated: 1 error (line 14: Tactic `contradiction` failed)
+chapters/05-connectives/demos/ContradictionFails.lean:14:2: error: Tactic `contradiction` failed
+
+suspended canEdit : Prop
+hSuspended : suspended
+suspendRule : suspended → ¬canEdit
+hEdit : canEdit
+⊢ False
+goal met: error contradiction-failed  (got an error in your file (contradiction failed, see above))

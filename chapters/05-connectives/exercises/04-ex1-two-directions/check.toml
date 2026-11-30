@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry iff_of_both iff_of_both_witness of_iff_right of_iff_right_witness"
+goal       = "pass"
+locked     = ["iff_of_both", "of_iff_left", "of_iff_right"]
+witness    = ["iff_of_both_witness", "of_iff_left_witness", "of_iff_right_witness"]
+hypotheses = "all-used"

@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 336" role="img">
+  <title>A proof of p ∧ q fills two slots; a proof of p ∨ q fills one slot, built by one of two constructors</title>
+  <desc>Top panel, p ∧ q: one box built by the one constructor And.intro, with two slots side by side, left holding a proof of p and right holding a proof of q; both slots are filled. Below it: to use it, take both halves out, which leaves one goal. Bottom panel, p ∨ q: two alternative boxes joined by the word or. The first is built by Or.inl and has a single slot holding a proof of p; the second is built by Or.inr and has a single slot holding a proof of q. A proof of p ∨ q is one of the two boxes, never both. Below it: to use it, split it, one goal for each constructor, because the proof must work whichever one built it.</desc>
+  <text class="fig-label" x="8" y="16">p ∧ q   one constructor, And.intro</text>
+  <rect class="fig-line" x="8" y="26" width="284" height="70" rx="10"/>
+  <g class="fig-card"><rect x="22" y="38" width="120" height="46" rx="8"/></g>
+  <text class="fig-muted" x="82" y="56" text-anchor="middle">left</text>
+  <text class="fig-goal" x="82" y="74" text-anchor="middle">hp : p</text>
+  <g class="fig-card"><rect x="158" y="38" width="120" height="46" rx="8"/></g>
+  <text class="fig-muted" x="218" y="56" text-anchor="middle">right</text>
+  <text class="fig-goal" x="218" y="74" text-anchor="middle">hq : q</text>
+  <text class="fig-muted" x="150" y="114" text-anchor="middle">two slots, both filled</text>
+  <text class="fig-ink" x="150" y="128" text-anchor="middle">use it: take both out, one goal</text>
+  <text class="fig-label" x="8" y="160">p ∨ q   two constructors</text>
+  <rect class="fig-line" x="8" y="170" width="126" height="84" rx="10"/>
+  <text class="fig-goal" x="71" y="188" text-anchor="middle">Or.inl</text>
+  <g class="fig-card"><rect x="20" y="198" width="102" height="44" rx="8"/></g>
+  <text class="fig-goal" x="71" y="225" text-anchor="middle">hp : p</text>
+  <text class="fig-accent" x="150" y="216" text-anchor="middle">or</text>
+  <rect class="fig-line" x="166" y="170" width="126" height="84" rx="10"/>
+  <text class="fig-goal" x="229" y="188" text-anchor="middle">Or.inr</text>
+  <g class="fig-card"><rect x="178" y="198" width="102" height="44" rx="8"/></g>
+  <text class="fig-goal" x="229" y="225" text-anchor="middle">hq : q</text>
+  <text class="fig-muted" x="150" y="280" text-anchor="middle">one slot, never both</text>
+  <text class="fig-ink" x="150" y="306" text-anchor="middle">use it: split it, one goal per</text>
+  <text class="fig-ink" x="150" y="320" text-anchor="middle">constructor (inl, inr)</text>
+</svg>

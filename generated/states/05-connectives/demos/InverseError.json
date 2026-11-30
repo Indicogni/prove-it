@@ -1,0 +1,63 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "intro hEdit",
+   "range": [15, 2, 15, 13],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": "safe",
+   "kind": "intro",
+   "failed": false,
+   "decl": "InverseError.not_edit_of_not_editor",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "editor canEdit : Prop\neditRule : editor → canEdit\nhNotEditor : ¬editor\n⊢ ¬canEdit",
+     "target": "¬canEdit",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["editor", "canEdit"]},
+      {"value": null, "type": "editor → canEdit", "names": ["editRule"]},
+      {"value": null, "type": "¬editor", "names": ["hNotEditor"]}],
+     "case": null}],
+   "anchor": "v1",
+   "after":
+   [{"text":
+     "editor canEdit : Prop\neditRule : editor → canEdit\nhNotEditor : ¬editor\nhEdit : canEdit\n⊢ False",
+     "target": "False",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["editor", "canEdit"]},
+      {"value": null, "type": "editor → canEdit", "names": ["editRule"]},
+      {"value": null, "type": "¬editor", "names": ["hNotEditor"]},
+      {"value": null, "type": "canEdit", "names": ["hEdit"]}],
+     "case": null}]},
+  {"tactic": "sorry",
+   "range": [16, 2, 16, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "InverseError.not_edit_of_not_editor",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "editor canEdit : Prop\neditRule : editor → canEdit\nhNotEditor : ¬editor\nhEdit : canEdit\n⊢ False",
+     "target": "False",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["editor", "canEdit"]},
+      {"value": null, "type": "editor → canEdit", "names": ["editRule"]},
+      {"value": null, "type": "¬editor", "names": ["hNotEditor"]},
+      {"value": null, "type": "canEdit", "names": ["hEdit"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "05-connectives/demos/InverseError",
+ "decl": "InverseError.not_edit_of_not_editor"}

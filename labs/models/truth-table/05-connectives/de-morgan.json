@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "skin": "logic",
+  "formulas": [
+    { "id": "not-or-split", "text": "¬(p ∨ q) → ¬p ∧ ¬q", "note": "De Morgan: neither side holds, so each side fails. Lean proves it with no axiom." },
+    { "id": "split-not-or", "text": "¬p ∧ ¬q → ¬(p ∨ q)", "note": "Its converse. No axiom in Lean." },
+    { "id": "or-not-and", "text": "¬p ∨ ¬q → ¬(p ∧ q)", "note": "One side fails, so both together fail. No axiom in Lean." },
+    { "id": "not-and-split", "text": "¬(p ∧ q) → ¬p ∨ ¬q", "note": "Its converse: the corner that needs a classical principle in Lean (excluded middle is enough)." },
+    { "id": "non-contradiction", "text": "¬(p ∧ ¬p)", "note": "Non-contradiction. No axiom in Lean." },
+    { "id": "em", "text": "p ∨ ¬p", "note": "Excluded middle: Classical.em, which rests on Classical.choice." },
+    { "id": "dne", "text": "¬¬p → p", "note": "Double negation elimination: the shape of Classical.byContradiction. Classical." },
+    { "id": "modus-tollens", "text": "(p → q) ∧ ¬q → ¬p", "note": "Modus tollens (mt). No axiom in Lean." },
+    { "id": "contraposition", "text": "(¬q → ¬p) → (p → q)", "note": "Proof by contraposition. Classical in Lean, although the table shows the same column as modus tollens." }
+  ]
+}

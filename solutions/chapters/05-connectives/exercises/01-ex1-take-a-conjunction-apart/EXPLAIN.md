@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`p ∧ q ∧ r` is read `p ∧ (q ∧ r)`, so the supplied pattern `⟨hp, _, hr⟩` takes all three parts out and throws the middle one away. The goal `r ∧ p` is a pair, and a pair is proved by giving both halves in order: `⟨hr, hp⟩`. No other fact is needed, and the theorem holds for every three propositions. It says nothing about `q`: the proof never uses it, which is why the pattern names it `_`.

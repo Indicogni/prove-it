@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry anything_of_clash not_of_to_false not_of_to_false_witness"
+goal       = "pass"
+locked     = ["not_not_intro", "not_of_to_false", "anything_of_clash"]
+witness    = ["not_not_intro_witness", "not_of_to_false_witness"]
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

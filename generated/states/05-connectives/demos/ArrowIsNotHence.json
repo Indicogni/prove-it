@@ -1,0 +1,36 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact rule",
+   "range": [14, 2, 14, 12],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Type mismatch\n  rule\nhas type\n  signedIn ∧ editor → canEdit\nbut is expected to have type\n  canEdit",
+     "severity": "error",
+     "range": [14, 2, 14, 12]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "ArrowIsNotHence.edit_from_rule",
+   "closed": [],
+   "before":
+   [{"text":
+     "signedIn editor canEdit : Prop\nrule : signedIn ∧ editor → canEdit\n⊢ canEdit",
+     "target": "canEdit",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null,
+       "type": "Prop",
+       "names": ["signedIn", "editor", "canEdit"]},
+      {"value": null,
+       "type": "signedIn ∧ editor → canEdit",
+       "names": ["rule"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "05-connectives/demos/ArrowIsNotHence",
+ "decl": "ArrowIsNotHence.edit_from_rule"}
