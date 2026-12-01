@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-03 (M86).
+# average (4, 7) passes one argument, a pair; Lean reports an application type mismatch and names
+# the pair type with ?m placeholders.
+expect = "pass"

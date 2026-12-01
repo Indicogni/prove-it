@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-01.
+# Multiplication before addition (14 vs 20); a chain of subtractions groups to the left (5 vs 9).
+# Anchors noParens, parens, leftFirst, rightFirst give {{fact}} values for number commits.
+expect = "pass"

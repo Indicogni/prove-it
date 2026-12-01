@@ -1,0 +1,68 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 386" role="img">
+  <title>Division counts whole blocks and rounds down; the remainder is what is left, and quotient times divisor plus remainder gives back the number exactly</title>
+  <desc>Two number lines. Top, on the natural numbers: a line from 0 to 8 with 7 marked. Above it, the stretch from 0 to 7 is cut into blocks of length 2: three whole blocks, from 0 to 6, labelled quotient q, the whole blocks, and a shorter piece from 6 to 7 that is not a whole block, labelled remainder r. A note says that division counts the whole blocks, the remainder is what is left, and 2 times q plus r is 7 exactly, so nothing is approximated. The lesson gives Lean's values of q and r. Bottom, on the integers: a line from minus 8 to 0 with minus 7 marked. Above it, four blocks of length 2 run left from 0 to minus 8, labelled q is negative: blocks counted below 0. Below the line, a short arrow from minus 8 to minus 7 is labelled remainder r. A note says that q is negative: minus 3.5 rounded down, not toward 0, which would give minus 3; that 2 times q plus r is minus 7; and that the remainder is never negative. The lesson gives Lean's value of q.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">DIVISION: WHOLE BLOCKS, THEN A REMAINDER</text>
+
+  <!-- 7 / 2 on Nat -->
+  <text class="fig-goal" x="12" y="36">7 / 2 and 7 % 2, on Nat</text>
+  <text class="fig-label" x="120" y="62" text-anchor="middle">quotient q: the whole blocks</text>
+  <g class="fig-card"><rect x="30" y="72" width="60" height="24" rx="4"/></g>
+  <g class="fig-card"><rect x="90" y="72" width="60" height="24" rx="4"/></g>
+  <g class="fig-card"><rect x="150" y="72" width="60" height="24" rx="4"/></g>
+  <rect class="fig-fill" x="210" y="72" width="30" height="24"/>
+  <path class="fig-line" d="M210 72 H240 V96 H210"/>
+  <text class="fig-ink" x="60" y="88" text-anchor="middle">2</text>
+  <text class="fig-ink" x="120" y="88" text-anchor="middle">2</text>
+  <text class="fig-ink" x="180" y="88" text-anchor="middle">2</text>
+  <text class="fig-ink" x="225" y="88" text-anchor="middle">1</text>
+  <path class="fig-line" d="M24 108 H280"/>
+  <path class="fig-line" d="M30 104 V112 M60 104 V112 M90 104 V112 M120 104 V112 M150 104 V112 M180 104 V112 M210 104 V112 M240 104 V112 M270 104 V112"/>
+  <circle class="fig-ink" cx="240" cy="108" r="4"/>
+  <text class="fig-ink" x="30" y="125" text-anchor="middle">0</text>
+  <text class="fig-ink" x="60" y="125" text-anchor="middle">1</text>
+  <text class="fig-ink" x="90" y="125" text-anchor="middle">2</text>
+  <text class="fig-ink" x="120" y="125" text-anchor="middle">3</text>
+  <text class="fig-ink" x="150" y="125" text-anchor="middle">4</text>
+  <text class="fig-ink" x="180" y="125" text-anchor="middle">5</text>
+  <text class="fig-ink" x="210" y="125" text-anchor="middle">6</text>
+  <text class="fig-goal" x="240" y="125" text-anchor="middle">7</text>
+  <text class="fig-ink" x="270" y="125" text-anchor="middle">8</text>
+  <text class="fig-label" x="225" y="142" text-anchor="middle">remainder r</text>
+  <text class="fig-muted" x="150" y="164" text-anchor="middle">/ counts whole blocks; % is what is left</text>
+  <text class="fig-muted" x="150" y="178" text-anchor="middle">2 · q + r = 7, exactly</text>
+
+  <path class="fig-line" d="M12 194 H288"/>
+
+  <!-- -7 / 2 on Int -->
+  <text class="fig-goal" x="12" y="216">−7 / 2 and −7 % 2, on Int</text>
+  <text class="fig-label" x="150" y="242" text-anchor="middle">q is negative: blocks counted below 0</text>
+  <g class="fig-card"><rect x="30" y="252" width="60" height="24" rx="4"/></g>
+  <g class="fig-card"><rect x="90" y="252" width="60" height="24" rx="4"/></g>
+  <g class="fig-card"><rect x="150" y="252" width="60" height="24" rx="4"/></g>
+  <g class="fig-card"><rect x="210" y="252" width="60" height="24" rx="4"/></g>
+  <text class="fig-ink" x="60" y="268" text-anchor="middle">2</text>
+  <text class="fig-ink" x="120" y="268" text-anchor="middle">2</text>
+  <text class="fig-ink" x="180" y="268" text-anchor="middle">2</text>
+  <text class="fig-ink" x="240" y="268" text-anchor="middle">2</text>
+  <path class="fig-line" d="M20 288 H280"/>
+  <path class="fig-line" d="M30 284 V292 M60 284 V292 M90 284 V292 M120 284 V292 M150 284 V292 M180 284 V292 M210 284 V292 M240 284 V292 M270 284 V292"/>
+  <circle class="fig-ink" cx="60" cy="288" r="4"/>
+  <text class="fig-ink" x="30" y="305" text-anchor="middle">−8</text>
+  <text class="fig-goal" x="60" y="305" text-anchor="middle">−7</text>
+  <text class="fig-ink" x="90" y="305" text-anchor="middle">−6</text>
+  <text class="fig-ink" x="120" y="305" text-anchor="middle">−5</text>
+  <text class="fig-ink" x="150" y="305" text-anchor="middle">−4</text>
+  <text class="fig-ink" x="180" y="305" text-anchor="middle">−3</text>
+  <text class="fig-ink" x="210" y="305" text-anchor="middle">−2</text>
+  <text class="fig-ink" x="240" y="305" text-anchor="middle">−1</text>
+  <text class="fig-ink" x="270" y="305" text-anchor="middle">0</text>
+  <path class="fig-arrow" d="M30 316 H56" marker-end="url(#ah)"/>
+  <text class="fig-label" x="68" y="320">remainder r</text>
+  <text class="fig-muted" x="150" y="344" text-anchor="middle">q is −3.5 rounded down, not toward 0,</text>
+  <text class="fig-muted" x="150" y="358" text-anchor="middle">which would give −3; 2 · q + r = −7;</text>
+  <text class="fig-muted" x="150" y="372" text-anchor="middle">the remainder is never negative</text>
+</svg>

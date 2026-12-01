@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-02 (M9 preview).
+# A bare numeral is a Nat; -5 is an Int (the minus sign needs Neg, which Nat lacks, and Lean picks
+# Int); #check true prints Bool.true; 2.5 is a Float (from-code fold only).
+expect = "pass"

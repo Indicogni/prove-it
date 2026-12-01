@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-02: [1, 2, 3] is List.cons 1 (List.cons 2 (List.cons 3 List.nil)) (rfl); 3 is
+# succ (succ (succ zero)) (rfl); some/none are Option's two constructors. Choice commit candidate:
+# "which is [1, 2, 3] written with constructors?" (distractor: List.cons 1 (List.cons 2 3)).
+expect = "pass"

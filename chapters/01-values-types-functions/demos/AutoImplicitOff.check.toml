@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-04 (M11).
+# With the course setting the same slip is "Unknown identifier `a`", and the note names the
+# autoImplicit option.
+# After the pinned error Lean keeps `firstOf` with `sorry` in place of the bad part, so the file ends in the sorry state.
+expect = "sorry AutoImplicitOff.firstOf"

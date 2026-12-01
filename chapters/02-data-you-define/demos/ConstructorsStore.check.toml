@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 02-02 (lesson builder's demo): a constructor stores its arguments and computes nothing, so the
+# tree for 2 + 3 is not the value `Expr.num 5`, and `rfl` refuses the equation (ctor-computes; "no
+# confusion"). Lean prints `Expr.add a b` with dot notation, `a.add b` (02-01). Second pin: `#eval`
+# prints a constructor of a course type on its own (PhaseEnum) but has no printer for `Option Phase`
+# before 02-05 (`deriving Repr`); the message is the MonadEval one, not the Repr one of ReprMissing.
+# Exercise 02-02-ex2 tells learners to test `decode` with `example … := rfl` for this reason.
+expect = "pass"

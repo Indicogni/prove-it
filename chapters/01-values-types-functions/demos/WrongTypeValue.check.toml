@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-02.
+# Lean refuses (-3 : Nat) and (5 : String) with "failed to synthesize": no conversion happens.
+# Kinds: failed-to-synthesize.
+expect = "pass"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 02-04-ex1: the learner writes the body of `bearerToken`, a `match` on the three constructors.
+# Reference: signedOut and revoked give none; active gives `some token` when `now < expiresAt`.
+# `expiresAt` is the first moment the session is invalid, so at now = expiresAt the answer is none
+# (the starter's doc comment says so). Learner walk: `now ≤ expiresAt` fails the check at 200;
+# dropping the clock test fails the same check; `some 0` for revoked fails the revoked check.
+expect  = "sorry BearerToken.bearerToken"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

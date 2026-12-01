@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 458" role="img">
+  <title>A proof of p ∧ q is a pair of proofs, one of p and one of q in that order; a proof of p → q is a function that turns any proof of p into a proof of q, and it does not say that p holds</title>
+  <desc>Two panels. The pair panel, labelled a proof of p ∧ q: a pair. One box with two slots side by side: the slot named left holds a proof of p, the slot named right holds a proof of q. Under it: both slots filled, in this order; build it with angle brackets, hp then hq. The function panel, labelled a proof of p → q: a function. A card on the left reads any proof of p; an arrow leads into a machine box marked f; a second arrow leads out to a card that reads a proof of q. Under it: use it by applying it, f hp is a proof of q; write it with fun. In a dashed box: the machine does not say that p holds. It only promises what it does when it gets a proof of p. At the bottom, a third panel, why fun h => h fits the even step: IsEven (n + 2) has an arrow to IsEven n and a check mark, h fits; IsEven (2 + n) has a dashed arrow that stops at a cross, does not unfold. Under them: n + 2 matches the third equation of IsEven; 2 + n is stuck on the variable n.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">a proof of p ∧ q: a pair</text>
+  <rect class="fig-line" x="8" y="26" width="284" height="70" rx="10"/>
+  <g class="fig-card"><rect x="20" y="38" width="124" height="46" rx="8"/></g>
+  <text class="fig-muted" x="82" y="56" text-anchor="middle">left</text>
+  <text class="fig-goal" x="82" y="74" text-anchor="middle">a proof of p</text>
+  <g class="fig-card"><rect x="156" y="38" width="124" height="46" rx="8"/></g>
+  <text class="fig-muted" x="218" y="56" text-anchor="middle">right</text>
+  <text class="fig-goal" x="218" y="74" text-anchor="middle">a proof of q</text>
+  <text class="fig-muted" x="150" y="114" text-anchor="middle">both slots filled, in this order</text>
+  <text class="fig-ink" x="150" y="129" text-anchor="middle">build it: <tspan font-size="14">⟨</tspan>hp, hq<tspan font-size="14">⟩</tspan></text>
+  <text class="fig-label" x="8" y="162">a proof of p <tspan font-size="14">→</tspan> q: a function</text>
+  <g class="fig-card"><rect x="8" y="176" width="86" height="46" rx="8"/></g>
+  <text class="fig-goal" x="51" y="194" text-anchor="middle">any proof</text>
+  <text class="fig-goal" x="51" y="210" text-anchor="middle">of p</text>
+  <path class="fig-arrow" d="M96 199 L120 199" marker-end="url(#ah)"/>
+  <rect class="fig-line" x="122" y="170" width="56" height="58" rx="6"/>
+  <text class="fig-goal" x="150" y="196" text-anchor="middle">f</text>
+  <text class="fig-muted" x="150" y="214" text-anchor="middle">machine</text>
+  <path class="fig-arrow" d="M180 199 L204 199" marker-end="url(#ah)"/>
+  <g class="fig-card"><rect x="206" y="176" width="86" height="46" rx="8"/></g>
+  <text class="fig-goal" x="249" y="194" text-anchor="middle">a proof</text>
+  <text class="fig-goal" x="249" y="210" text-anchor="middle">of q</text>
+  <text class="fig-ink" x="150" y="250" text-anchor="middle">use it: f hp is a proof of q</text>
+  <text class="fig-ink" x="150" y="265" text-anchor="middle">write it: fun hp =&gt; …</text>
+  <rect class="fig-fence" x="20" y="282" width="260" height="56" rx="8"/>
+  <text class="fig-accent" x="150" y="304" text-anchor="middle">it does not say that p holds</text>
+  <text class="fig-muted" x="150" y="322" text-anchor="middle">only what it does with a proof of p</text>
+  <text class="fig-label" x="8" y="362">why fun h =&gt; h fits the even step</text>
+  <text class="fig-goal" x="16" y="386">IsEven (n + 2)</text>
+  <path class="fig-arrow" d="M114 382 L146 382" marker-end="url(#ah)"/>
+  <text class="fig-goal" x="152" y="386">IsEven n</text>
+  <text class="fig-closed" x="214" y="386">✓ h fits</text>
+  <text class="fig-goal" x="16" y="410">IsEven (2 + n)</text>
+  <path class="fig-arrow dead" d="M114 406 L146 406"/>
+  <text class="fig-failed" x="156" y="410" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="168" y="410">does not unfold</text>
+  <text class="fig-muted" x="16" y="432">n + 2 matches the third equation;</text>
+  <text class="fig-muted" x="16" y="447">2 + n is stuck on the variable n</text>
+</svg>

@@ -1,0 +1,29 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 342" role="img">
+  <title>The shape of an argument's brackets says who fills it: you, Lean by matching types, or Lean by searching instances; braces are not defaults, and a default value sits in round brackets</title>
+  <desc>Three rows, one per kind of bracket around an argument in a signature. Row one, round brackets, an explicit argument: you fill it, at every call; example, f in twice, where you write exclaim. Row two, curly braces, an implicit argument: Lean fills it by unification, matching the types of the other arguments and of the expected result; example, α in twice, which a call with exclaim fixes to String; you may still fill it by hand with a named argument or with @. Row three, square brackets, an instance-implicit argument: Lean fills it by searching a table of instances, taught in lesson 02-05. Closing lines: these are the three kinds used for now; the brackets say who fills an argument; braces are not defaults, and a default value, written (x : T := v), sits in round brackets.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">who fills each argument?</text>
+  <g class="fig-card"><rect x="6" y="28" width="58" height="66" rx="8"/></g>
+  <g transform="translate(35 68) scale(2)"><text class="fig-goal" x="0" y="0" text-anchor="middle">( )</text></g>
+  <text class="fig-label" x="76" y="42">explicit</text>
+  <text class="fig-goal" x="76" y="58">filled by: you</text>
+  <text class="fig-ink" x="76" y="74">(f : α → α) in twice</text>
+  <text class="fig-muted" x="76" y="88">you write exclaim at the call</text>
+  <g class="fig-card"><rect x="6" y="106" width="58" height="80" rx="8"/></g>
+  <g transform="translate(35 153) scale(2)"><text class="fig-goal" x="0" y="0" text-anchor="middle">{ }</text></g>
+  <text class="fig-label" x="76" y="120">implicit</text>
+  <text class="fig-goal" x="76" y="136">filled by: Lean, by unification</text>
+  <text class="fig-ink" x="76" y="152">{α : Type} in twice</text>
+  <text class="fig-muted" x="76" y="166">matched from the other types</text>
+  <text class="fig-muted" x="76" y="180">by hand: (α := T) or @twice T</text>
+  <g class="fig-card"><rect x="6" y="198" width="58" height="66" rx="8"/></g>
+  <g transform="translate(35 238) scale(2)"><text class="fig-goal" x="0" y="0" text-anchor="middle">[ ]</text></g>
+  <text class="fig-label" x="76" y="212">instance-implicit</text>
+  <text class="fig-goal" x="76" y="228">filled by: Lean,</text>
+  <text class="fig-goal" x="76" y="244">by instance search</text>
+  <text class="fig-muted" x="76" y="258">a table of known answers (02-05)</text>
+  <path class="fig-line" d="M6 278 H294"/>
+  <text class="fig-ink" x="150" y="298" text-anchor="middle">three kinds for now; each says who fills it;</text>
+  <text class="fig-ink" x="150" y="314" text-anchor="middle">braces are not defaults: a default is</text>
+  <text class="fig-ink" x="150" y="330" text-anchor="middle">written (x : T := v), in round brackets</text>
+</svg>

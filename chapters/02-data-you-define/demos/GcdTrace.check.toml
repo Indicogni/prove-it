@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-06 math half: Euclid with fuel (structural on fuel) logs (252,105) to (21,0) and
+# returns 21 (#gcdCheck confirms with Nat.gcd); firstComposite 40 = none, firstComposite 50 = some 40
+# (chapter 00's polynomial). Uses List.find?, List.range: library functions shown, not required.
+expect = "pass"

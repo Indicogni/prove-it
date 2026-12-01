@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-03.
+# A function is a value, but #eval has no way to print one: "could not synthesize a `Repr` or
+# `ToString` instance".
+expect = "pass"

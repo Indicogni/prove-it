@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 01-03-ex2: the learner writes the bodies of canCharge (a call of the supplied comparison atMost,
+# with the arguments in the right order) and charge (an if that subtracts only when the request is
+# allowed). The hidden fragment evaluates both at the boundary inputs 0, 499, 500 and 1000 tokens
+# against a cost of 500, and at small costs on either side of the balance (3 against 2, 2 against
+# 3, 4 from 10, 10 from 4), so a body that compares with the constant 500, or calls
+# atMost remaining cost, fails.
+# Reference answers: canCharge = atMost cost remaining; charge = if canCharge remaining cost then
+# remaining - cost else remaining (if atMost cost remaining then … also passes).
+# Temporary swap (fixer round 2): `≤` is not yet in the 01-02 schedule row
+# (DECISIONS/open-01-construct-rows.md, integrator half), so the comparison is supplied outside
+# the GAPs as `atMost`. Restore row in AUDIT-LOG/01.md: when the rows land, drop `atMost` and let
+# canCharge be `cost ≤ remaining` again.
+# Learner walk (AUDIT-LOG/01.md, fixer round 2): see the entry for the verdict lines.
+expect  = "sorry QuotaFix.canCharge QuotaFix.charge"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks functions by evaluation"

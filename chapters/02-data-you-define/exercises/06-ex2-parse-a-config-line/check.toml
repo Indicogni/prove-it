@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 02-06-ex2: the learner writes the body of parseLine with do, ← and one check of their own (an
+# empty key is refused). splitKV and parsePort are supplied outside the GAP; their s!, toNat? and
+# splitOn are not the learner's. The hidden fragment turns each result into a line of text and
+# compares it. Reference: do; let (k, v) ← splitKV line; if k == "" then throw "empty key";
+# let n ← parsePort v; return (k, n). Writing Except.error "empty key" in place of throw also passes.
+# Learner walk: parsePort k (the key read as the number) fails the first check ("not a number:
+# port"); a hand-written match that turns a bad number into Except.ok (k, 0) fails the bad-number
+# check; the lesson's parseLine without the new check fails the empty-key check.
+# Fixer round 2: a sixth check, `=80x`, pins the order the spec states (the empty key is refused
+# before the port is read). Checking the key after parsePort passed the five earlier checks and fails
+# this one ("not a number: 80x").
+expect  = "sorry ParseConfigLine.parseLine"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

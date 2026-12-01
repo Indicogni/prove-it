@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" role="img">
+  <title>Every value of an inductive type, data or statement, is a finite tree of its constructors</title>
+  <desc>Four panels, one per type. Panel one, List, data: the list [1, 2] drawn as a tree. The root is a List.cons node with two branches: the element 1, and a second List.cons node. That node has the element 2 and the node List.nil, the empty list, where the tree ends. Each cons holds an element and a whole list. Panel two, Nat, data: the number 2 drawn as a chain. Nat.succ points to Nat.succ, which points to Nat.zero, where the chain ends. Each succ holds one smaller number. Panel three, Or, a statement met in chapter 05: a proof of p ∨ q is one of two trees. Either the node Or.inl with one slot holding a proof of p, or the node Or.inr with one slot holding a proof of q. Panel four, False, a statement met in chapter 05: a dashed empty box with the words no constructor, no way to build one. Nothing can be drawn inside it.</desc>
+
+  <text class="fig-label" x="8" y="16">List (data): the list [1, 2]</text>
+  <g class="fig-card"><rect x="22" y="28" width="96" height="24" rx="6"/></g>
+  <text class="fig-goal" x="70" y="44" text-anchor="middle">List.cons</text>
+  <path class="fig-arrow" d="M52 52 L36 76"/>
+  <path class="fig-arrow" d="M96 52 L140 76"/>
+  <g class="fig-card"><rect x="18" y="76" width="36" height="24" rx="6"/></g>
+  <text class="fig-ink" x="36" y="92" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="102" y="76" width="96" height="24" rx="6"/></g>
+  <text class="fig-goal" x="150" y="92" text-anchor="middle">List.cons</text>
+  <path class="fig-arrow" d="M132 100 L116 124"/>
+  <path class="fig-arrow" d="M176 100 L220 124"/>
+  <g class="fig-card"><rect x="98" y="124" width="36" height="24" rx="6"/></g>
+  <text class="fig-ink" x="116" y="140" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="182" y="124" width="84" height="24" rx="6"/></g>
+  <text class="fig-goal" x="224" y="140" text-anchor="middle">List.nil</text>
+  <text class="fig-muted" x="150" y="172" text-anchor="middle">each cons: an element and a whole list;</text>
+  <text class="fig-muted" x="150" y="186" text-anchor="middle">the tree ends at nil, the empty list</text>
+
+  <text class="fig-label" x="8" y="222">Nat (data): the number 2</text>
+  <g class="fig-card"><rect x="22" y="234" width="96" height="24" rx="6"/></g>
+  <text class="fig-goal" x="70" y="250" text-anchor="middle">Nat.succ</text>
+  <path class="fig-arrow" d="M96 258 L140 282"/>
+  <g class="fig-card"><rect x="102" y="282" width="96" height="24" rx="6"/></g>
+  <text class="fig-goal" x="150" y="298" text-anchor="middle">Nat.succ</text>
+  <path class="fig-arrow" d="M176 306 L220 330"/>
+  <g class="fig-card"><rect x="182" y="330" width="84" height="24" rx="6"/></g>
+  <text class="fig-goal" x="224" y="346" text-anchor="middle">Nat.zero</text>
+  <text class="fig-muted" x="150" y="378" text-anchor="middle">each succ: one smaller number;</text>
+  <text class="fig-muted" x="150" y="392" text-anchor="middle">the chain ends at zero</text>
+
+  <text class="fig-label" x="8" y="428">Or (a statement, chapter 05): p ∨ q</text>
+  <g class="fig-card"><rect x="22" y="440" width="96" height="24" rx="6"/></g>
+  <text class="fig-goal" x="70" y="456" text-anchor="middle">Or.inl</text>
+  <path class="fig-arrow" d="M70 464 L70 484"/>
+  <g class="fig-card"><rect x="18" y="484" width="104" height="24" rx="6"/></g>
+  <text class="fig-ink" x="70" y="500" text-anchor="middle">a proof of p</text>
+  <text class="fig-accent" x="150" y="478" text-anchor="middle">or</text>
+  <g class="fig-card"><rect x="182" y="440" width="96" height="24" rx="6"/></g>
+  <text class="fig-goal" x="230" y="456" text-anchor="middle">Or.inr</text>
+  <path class="fig-arrow" d="M230 464 L230 484"/>
+  <g class="fig-card"><rect x="178" y="484" width="104" height="24" rx="6"/></g>
+  <text class="fig-ink" x="230" y="500" text-anchor="middle">a proof of q</text>
+  <text class="fig-muted" x="150" y="528" text-anchor="middle">one tree or the other, one slot each</text>
+
+  <text class="fig-label" x="8" y="560">False (a statement, chapter 05)</text>
+  <rect class="fig-fence" x="22" y="570" width="256" height="24" rx="6"/>
+  <text class="fig-muted" x="150" y="586" text-anchor="middle">no constructor: no way to build one</text>
+</svg>

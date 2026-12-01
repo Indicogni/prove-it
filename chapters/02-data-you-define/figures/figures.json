@@ -31,6 +31,9 @@
           "lesson": "02-02"
         },
         {
+          "lesson": "02-00"
+        },
+        {
           "lesson": "05-02"
         },
         {
@@ -41,6 +44,19 @@
         }
       ],
       "misread": "only data types are inductive"
+    },
+    {
+      "id": "I21b",
+      "title": "Two knockout trees with three players, and an expression as a tree",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "02-02"
+        }
+      ],
+      "misread": "a value is the number it stands for"
     },
     {
       "id": "I34",
@@ -79,6 +95,19 @@
       "misread": "more fields means more safety"
     },
     {
+      "id": "I43b",
+      "title": "Constructors carry their own data: a record of every field versus one constructor per situation",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "02-04"
+        }
+      ],
+      "misread": "a type rules out bad values by checking them at run time"
+    },
+    {
       "id": "I44",
       "title": "Structural recursion as a call tree on a list",
       "form": [
@@ -88,6 +117,9 @@
       "placements": [
         {
           "lesson": "02-03"
+        },
+        {
+          "lesson": "02-00"
         }
       ],
       "misread": "recursion needs a loop counter"

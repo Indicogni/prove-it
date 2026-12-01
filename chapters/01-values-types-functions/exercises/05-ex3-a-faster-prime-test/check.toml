@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 01-05-ex3 (the chapter's Stretch): the learner writes the bound of a trial-division primality
+# test. Answer `sqrtFloor n`: a composite n = a * b with a ≤ b has a ≤ √n. `sqrtFloor n - 1`
+# disagrees with isPrime at 4, 6, 8, 9, 15, 25, 35, 49, … (checked by #eval on a scratch copy);
+# `n / 2` is correct but takes far too long on 1000000000039 (a prime), so it ends in a timeout.
+# Fixer round 1: two thirteen-digit composites (1000003², 999983 · 1000003) catch a bound that is
+# right on 0..1000 but too small, or zero, on large inputs.
+# Learner walk (AUDIT-LOG/01.md, 01-05-ex3): the solution passes; `sqrtFloor n - 1` fails the
+# first hidden check; `n / 2` times out; a bound with its `-- GAP` marker left is reported.
+expect     = "sorry FastPrime.bound FastPrime.isPrimeFast"
+goal       = "pass"
+hidden     = "Hidden.lean"
+witness    = "none reason=no theorem: the item checks a definition by evaluation"

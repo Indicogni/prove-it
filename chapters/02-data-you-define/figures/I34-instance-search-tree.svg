@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 478" role="img">
+  <title>Instance search works backward from a goal: every candidate for a list printer needs a printer for one element, and the search fails exactly when that smaller goal has no instance</title>
+  <desc>Two panels, each a small tree read from the top down. Top panel, headed "the element type has no printer": the top card is the goal the search starts from, a printer for a list of elements. Two arrows lead down from it, labelled candidate 1 and candidate 2: the library has two instances that could build a list printer. Each candidate opens the same smaller goal, a printer for one element, drawn as a dashed card with the words "none found". Below: both candidates fail, so the search fails and Lean reports an error. Bottom panel, headed "the element type gets a printer": the same goal and the same two candidates, tried in order. Candidate 1, on a dashed arrow, opens a smaller goal for one more instance it needs, drawn as a dashed card with the words "needs one more instance, none found". Candidate 2, on a solid arrow, opens the smaller goal "an element printer", now a solid card with the word "found". Below: candidate 1 fails, then candidate 2 is met, so the goal is met. A failed candidate does not end the search; Lean goes on to the next one. Between the panels nothing about the list instances changed; only the answer to the element printer did.</desc>
+  <defs>
+    <marker id="i34ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">THE ELEMENT TYPE HAS NO PRINTER</text>
+  <g class="fig-card"><rect x="40" y="26" width="220" height="42" rx="8"/></g>
+  <text class="fig-muted" x="150" y="42" text-anchor="middle">goal the search starts from</text>
+  <text class="fig-goal" x="150" y="59" text-anchor="middle">a printer for a list</text>
+  <path class="fig-arrow" d="M120 68 L92 112" marker-end="url(#i34ah)"/>
+  <path class="fig-arrow" d="M180 68 L208 112" marker-end="url(#i34ah)"/>
+  <text class="fig-ink" x="8" y="94">candidate 1</text>
+  <text class="fig-ink" x="292" y="94" text-anchor="end">candidate 2</text>
+  <g class="fig-card failed"><rect x="6" y="116" width="136" height="42" rx="8"/></g>
+  <text class="fig-muted" x="74" y="132" text-anchor="middle">smaller goal</text>
+  <text class="fig-goal" x="74" y="149" text-anchor="middle">an element printer</text>
+  <g class="fig-card failed"><rect x="158" y="116" width="136" height="42" rx="8"/></g>
+  <text class="fig-muted" x="226" y="132" text-anchor="middle">smaller goal</text>
+  <text class="fig-goal" x="226" y="149" text-anchor="middle">an element printer</text>
+  <text class="fig-failed" x="74" y="176" text-anchor="middle">none found</text>
+  <text class="fig-failed" x="226" y="176" text-anchor="middle">none found</text>
+  <text class="fig-ink" x="150" y="202" text-anchor="middle">both candidates fail, so the search fails</text>
+  <text class="fig-ink" x="150" y="217" text-anchor="middle">and Lean reports an error</text>
+
+  <text class="fig-label" x="8" y="252">THE ELEMENT TYPE GETS A PRINTER</text>
+  <g class="fig-card"><rect x="40" y="262" width="220" height="42" rx="8"/></g>
+  <text class="fig-muted" x="150" y="278" text-anchor="middle">goal the search starts from</text>
+  <text class="fig-goal" x="150" y="295" text-anchor="middle">a printer for a list</text>
+  <path class="fig-arrow dead" d="M120 304 L92 348" marker-end="url(#i34ah)"/>
+  <path class="fig-arrow" d="M180 304 L208 348" marker-end="url(#i34ah)"/>
+  <text class="fig-ink" x="8" y="330">candidate 1</text>
+  <text class="fig-ink" x="292" y="330" text-anchor="end">candidate 2</text>
+  <g class="fig-card failed"><rect x="6" y="352" width="136" height="42" rx="8"/></g>
+  <text class="fig-muted" x="74" y="368" text-anchor="middle">smaller goal</text>
+  <text class="fig-goal" x="74" y="385" text-anchor="middle">one more instance</text>
+  <g class="fig-card closed"><rect x="158" y="352" width="136" height="42" rx="8"/></g>
+  <text class="fig-muted" x="226" y="368" text-anchor="middle">smaller goal</text>
+  <text class="fig-goal" x="226" y="385" text-anchor="middle">an element printer</text>
+  <text class="fig-failed" x="74" y="412" text-anchor="middle">needs one more</text>
+  <text class="fig-failed" x="74" y="426" text-anchor="middle">instance, none found</text>
+  <text class="fig-closed" x="226" y="412" text-anchor="middle">found</text>
+  <text class="fig-ink" x="150" y="452" text-anchor="middle">candidate 1 fails, then candidate 2 is met,</text>
+  <text class="fig-ink" x="150" y="467" text-anchor="middle">so the goal is met too</text>
+</svg>

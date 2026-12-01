@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 02-00-ex2: the learner writes two function bodies, never a proof. The hidden fragment evaluates them.
+# Fixer round 1: `add` is supplied (it is the lesson's worked example, so writing it was transcription);
+# the first GAP is now `MyNat.pred : MyNat → Option MyNat`, which practises `Option` (none at zero),
+# and the second stays `mul`, recursion on the second argument using the supplied `add`.
+# Reference: pred = match n (zero => none, succ k => some k); mul recurses on n
+# (zero => zero, succ k => add (mul m k) m).
+# Learner walk: pred returning `some MyNat.zero` at zero fails the first check; pred returning
+# `some n` (the number itself) fails the second and third; mul with `MyNat.zero => m` fails the 4 ⋅ 0
+# check; mul with `succ k => mul m k` (dropping `+ m`) fails 3 ⋅ 4 and 2 ⋅ 1. A recursive call on n itself
+# is refused by Lean ("fail to show termination"), and the grader reports that error and judges the
+# hidden checks only once it is fixed (DECISIONS/open-02-00-termination-crash.md, resolved).
+# Fixer round 2: the pred GAP needs the `Option.some` and `Option.none` rows of
+# DECISIONS/open-02-registry.md (requested at 02-02, fast lane 02-00). Until they land, the reference
+# fails on the real tree with two `policy:` findings and nothing else; on a scratch copy patched per
+# that file, it passes. `pred` stays: 02-00 teaches Option, and the same rows block 18 other items.
+expect  = "sorry PeanoArith.MyNat.pred PeanoArith.MyNat.mul"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

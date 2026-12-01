@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-02 (deeper fold): `IsEven (n + 2)` computes to `IsEven n`, because `n + 2` has the
+# form the third equation of `IsEven` matches; `2 + n` does not compute for a variable `n`
+# (chapter 07, `0 + n`). So the identity function proves the first and not the second.
+expect = "error type-mismatch"

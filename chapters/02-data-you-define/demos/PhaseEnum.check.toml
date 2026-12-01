@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-02: an enum is an inductive type whose constructors take no arguments. `#eval` prints a
+# constructor with its full name (namespace included): that is Lean's derived printer, not an error.
+expect = "pass"

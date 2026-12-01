@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-11",
+  "notes": "Written by the course for lessons 02-01 and 02-04. The flaw is a specification left incomplete: the new field active is said to summarize the other three flags, but nothing in the type or the code ties it to them, so the fourth Bool doubles the values from 8 to 16 and 4 of them are revoked yet active. Revealed by evaluation over every value of Session4 (demos/FourFlags.lean)."
+}

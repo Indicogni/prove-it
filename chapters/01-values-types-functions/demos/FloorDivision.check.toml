@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-02 (M67).
+# Nat and Int division round down: 7 / 2 is 3, -7 / 2 is -4 and -7 % 2 is 1; division by zero
+# gives 0 and 7 % 0 gives 7. Anchors natDiv, natMod, intDivNeg, divZero.
+expect = "pass"

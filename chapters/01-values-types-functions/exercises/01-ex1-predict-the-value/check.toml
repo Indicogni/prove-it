@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 01-01-ex1: the learner writes five numbers, the values of five arithmetic expressions; no
+# operations and no proof. The hidden fragment compares each with the expression itself.
+# The answers are in the solution file only.
+# Learner walk (AUDIT-LOG/01.md, 01-01-ex1): the solution passes; v1 = 25 (working from left to
+# right) fails the first hidden check; v3 = 18 (grouping the subtractions from the right) fails
+# the third; a value with its `-- GAP` marker left is reported.
+# constructs_deny (fixer round 1): the learner writes a numeral; a copy of the expression (an
+# operator, an application or an ascription) is refused, so the value has to be worked out.
+expect  = "sorry PredictValues.v1 PredictValues.v2 PredictValues.v3 PredictValues.v4 PredictValues.v5"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks values by evaluation"
+constructs_deny = ["plus", "times", "sub", "div", "mod", "neg", "app", "type-ascription"]

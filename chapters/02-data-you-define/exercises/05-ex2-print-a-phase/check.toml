@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 02-05 core (code). The learner writes the body of `instance : ToString Phase`; the
+# hidden checks evaluate toString on each phase and on a list of two phases.
+# Learner walk: "expired" and "revoked" swapped fails the third check; a wildcard row that
+# prints "other" for the last two phases fails the third check as well.
+expect  = "sorry PhasePrinter.instToStringPhase"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks an instance by evaluation"

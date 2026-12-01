@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-05 (M2 revisit, I1).
+# Tests at 4, at 100 and at all 101 inputs from 0 to 100 pass; with a variable n, decide refuses
+# ("free variables") and rfl fails. The statement for every n needs induction, chapter 08. Anchors
+# sumTo4, triangle4, sumTo100.
+expect = "pass"

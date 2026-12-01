@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-03 fold (optional): a recursive call on something that is not a piece of the input is
+# refused at definition time. Unpinned on purpose so `:::expected 02-data-you-define/demos/NotSmaller`
+# can show it (the message contains a proof state, which a lean fence may not quote).
+expect = "error termination-failed"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 02-04 (added by the 02-04 lesson builder; the lead's demos are unchanged). Pins, for REASON and
+# the LAB: each constructor's arguments as `#check` prints them; a token given to a revoked session
+# is refused ("Function expected": `revoked` takes two arguments and the result is a finished
+# `SessionState`); there is no `expired` constructor ("Unknown constant"); and `#eval` cannot print
+# a session that carries data before 02-05 (no `Repr`), unlike the enum `Phase` in PhaseEnum; and
+# `SessionState.active "" 0 0` (empty user, expired at time zero) is still a value: the limits of
+# a plain inductive type, which chapter 21 addresses with proofs.
+# Fixer round 2: `isLive` shows a row whose right-hand side is `if … then … else` on a field the
+# pattern bound (`e`, the expiry time), checked by three #guard lines; 02-04 REASON shows it next to
+# `userOf`, so the warm-up's shape is not new. It is not the warm-up's answer: it returns a Bool,
+# never the token.
+expect = "pass"

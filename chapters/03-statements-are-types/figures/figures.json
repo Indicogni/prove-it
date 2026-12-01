@@ -27,10 +27,9 @@
     },
     {
       "id": "I37",
-      "title": "The axioms you depend on (`#print axioms` for four theorems)",
+      "title": "What a theorem rests on: hypotheses and definitions, library proofs and the definitions it mentions, the axioms they bring, and the kernel",
       "form": [
-        "S",
-        "G"
+        "S"
       ],
       "placements": [
         {
@@ -60,7 +59,7 @@
     },
     {
       "id": "I149",
-      "title": "The proof-patterns map: direct, cases, contradiction, contrapositive, induction, counterexample, each beside its Lean move",
+      "title": "The proof-patterns map: direct proof, refute by computing, cases, proving not P, contradiction, contrapositive, counterexample, induction, each beside its Lean move",
       "form": [
         "S"
       ],
@@ -73,6 +72,84 @@
         }
       ],
       "misread": "contradiction and contrapositive are the same move"
+    },
+    {
+      "id": "I301",
+      "title": "A proof of `p ∧ q` is a pair of proofs; a proof of `p → q` is a machine from proofs of `p` to proofs of `q`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-02"
+        }
+      ],
+      "misread": "a proof of `p → q` shows that `p` is true"
+    },
+    {
+      "id": "I302",
+      "title": "A hole spreads: `sorry` in `even_ten` flows into `even_twelve`, which is built on it, and only the axiom list shows it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-03"
+        }
+      ],
+      "misread": "only the theorem with the warning is unproved"
+    },
+    {
+      "id": "I303",
+      "title": "One claim in three languages: prose, logic and Lean, with matching parts aligned",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-04"
+        }
+      ],
+      "misread": "the Lean statement is a word-for-word translation of the sentence"
+    },
+    {
+      "id": "I304",
+      "title": "Two bars: `∣` (divides, typed `\\mid`) states a fact about numbers; the ASCII bar `|` separates alternatives",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-04"
+        }
+      ],
+      "misread": "the two bars are the same key"
+    },
+    {
+      "id": "I305",
+      "title": "Two clues fix the hole: in `even_add_two _ even_ten`, the argument's type and the goal both force `?n = 10`; in `⟨hp, _⟩` no clue reaches the hole",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-03"
+        }
+      ],
+      "misread": "`_` guesses any value that makes the proof go through"
+    },
+    {
+      "id": "I306",
+      "title": "Value, type, sort: `3 : Nat : Type` beside `even_pair : IsEven 4 ∧ IsEven 6 : Prop`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "03-02"
+        }
+      ],
+      "misread": "the type of a proof is `Prop`"
     }
   ]
 }

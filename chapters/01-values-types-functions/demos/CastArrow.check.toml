@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-02 (trunk, "Where the subtraction happens") and 01-00 (the ℕ section).
+# The outer ascription makes the subtraction an Int subtraction: Lean converts the Nat 5 with a
+# cast (shown as an up arrow) and reads 7 as an Int, so the value is -2, not 0.
+expect = "pass"

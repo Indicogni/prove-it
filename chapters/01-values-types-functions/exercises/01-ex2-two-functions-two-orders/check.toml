@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 01-01-ex2: the learner writes five numbers about expressions built from the supplied functions
+# inc and triple: one frame of each rewriting order of triple (inc 4) (inside-out: the k in
+# triple k; outside-in: the number of copies of inc 4), the value where both orders end, and two
+# values that turn on "application binds tighter than any operator". No operations and no proof.
+# constructs_deny: a copy of the expression (application, operator) is refused, so each number has
+# to be worked out. The answers are in the solution file only.
+# Learner walk (AUDIT-LOG/01.md, 01-01-ex2, fixer round 1): see the entry for the verdict lines.
+expect  = "sorry TwoFunctions.insideFirst TwoFunctions.copiesOutsideFirst TwoFunctions.w1 TwoFunctions.w2 TwoFunctions.w3"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks values by evaluation"
+constructs_deny = ["plus", "times", "sub", "div", "mod", "neg", "app", "type-ascription"]

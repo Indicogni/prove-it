@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>Lean fills a hole only when the rest of the term forces its value: in even_add_two _ even_ten, the argument and the goal both force the number 10; in a pair whose second half is a hole, no clue in the term reaches the hole</title>
+  <desc>Two panels. Top panel, labelled even_add_two _ even_ten : IsEven 12. The hole is written ?n. Clue 1, the argument: even_add_two expects a proof of IsEven ?n, and it gets even_ten, a proof of IsEven 10; matching the two piece by piece gives ?n = 10. Clue 2, the goal: the result has type IsEven (?n + 2), and the goal is IsEven 12; matching gives ?n + 2 = 12, so ?n = 10. A check mark: both clues agree, ?n := 10. Bottom panel, drawn dashed, labelled the pair with a hole, proving p and q. The hole needs a proof of q. No clue in the term reaches it: hq sits in the context, but the hole does not search the context. A cross: Lean reports the hole and the type it needs, and fills nothing.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">Two clues fix the hole</text>
+  <rect class="fig-fill" x="6" y="26" width="288" height="176" rx="10"/>
+  <text class="fig-label" x="16" y="44">even_add_two ?n even_ten : IsEven 12</text>
+  <text class="fig-muted" x="16" y="60">?n is the hole you wrote as _</text>
+  <text class="fig-ink" x="16" y="82">clue 1, the argument:</text>
+  <text class="fig-goal" x="28" y="96">IsEven ?n  against  IsEven 10</text>
+  <text class="fig-accent" x="28" y="110">so ?n = 10</text>
+  <text class="fig-ink" x="16" y="132">clue 2, the goal:</text>
+  <text class="fig-goal" x="28" y="146">IsEven (?n + 2)  against  IsEven 12</text>
+  <text class="fig-accent" x="28" y="160">so ?n + 2 = 12, and ?n = 10</text>
+  <text class="fig-closed" x="16" y="188">✓ both clues agree: ?n := 10</text>
+  <rect class="fig-fence" x="6" y="212" width="288" height="112" rx="10"/>
+  <text class="fig-label" x="16" y="230">⟨hp, _⟩ : p ∧ q</text>
+  <text class="fig-ink" x="16" y="248">the hole needs a proof of q</text>
+  <text class="fig-ink" x="16" y="264">no clue in the term reaches it:</text>
+  <text class="fig-ink" x="16" y="278">hq is in the context, but a hole</text>
+  <text class="fig-ink" x="16" y="292">does not search the context</text>
+  <text class="fig-failed" x="16" y="314">✗ Lean reports the hole; fills nothing</text>
+</svg>

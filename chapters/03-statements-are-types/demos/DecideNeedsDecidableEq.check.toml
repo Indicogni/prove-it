@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-01 (the promise of lesson 02-05): `deriving DecidableEq` writes the decision procedure
+# for `=` on `Session`, so `decide` proves `same_session`; `PlainSession` has none, so `decide`
+# fails with "failed to synthesize Decidable (…)" on `same_plain_session`.
+expect = "error failed-to-synthesize"

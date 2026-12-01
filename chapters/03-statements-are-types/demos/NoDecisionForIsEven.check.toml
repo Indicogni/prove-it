@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-01 (M3): `decide`, `#eval` and `if` each need a `Decidable (IsEven …)` instance, and
+# instance search does not unfold the definition `IsEven`, so all three fail with
+# "failed to synthesize". Shown with `:::expected`/`{{output}}`.
+expect = "error failed-to-synthesize"

@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 286" role="img">
+  <title>Two different symbols look alike: the divides symbol states a fact about numbers; the keyboard bar separates alternatives</title>
+  <desc>Two cards side by side. Left card, labelled divides: the symbol ∣, Unicode U+2223, typed backslash mid. Example: a ∣ b, a statement about numbers, read "a divides b". Right card, labelled keyboard bar: the symbol |, Unicode U+007C, the key on the keyboard. Example: | 0 => true, a line of a match that separates one alternative from the next. A note under both cards says that in many fonts the two look alike, so read the context: between two numbers in a statement you want divides. A band at the bottom, which one did I type: an error that ends expected '=>' means Lean saw the keyboard bar; retype it as backslash mid.</desc>
+  <g class="fig-card"><rect x="8" y="8" width="138" height="160" rx="8"/></g>
+  <text class="fig-label" x="77" y="26" text-anchor="middle">DIVIDES</text>
+  <text class="fig-goal" x="77" y="66" text-anchor="middle"><tspan font-size="30">∣</tspan></text>
+  <text class="fig-ink" x="77" y="90" text-anchor="middle">type \mid</text>
+  <text class="fig-muted" x="77" y="106" text-anchor="middle">U+2223</text>
+  <text class="fig-goal" x="77" y="130" text-anchor="middle">a ∣ b</text>
+  <text class="fig-ink" x="77" y="146" text-anchor="middle">a statement</text>
+  <text class="fig-ink" x="77" y="160" text-anchor="middle">about numbers</text>
+  <g class="fig-card"><rect x="154" y="8" width="138" height="160" rx="8"/></g>
+  <text class="fig-label" x="223" y="26" text-anchor="middle">KEYBOARD BAR</text>
+  <text class="fig-goal" x="223" y="66" text-anchor="middle"><tspan font-size="30">|</tspan></text>
+  <text class="fig-ink" x="223" y="90" text-anchor="middle">the bar key</text>
+  <text class="fig-muted" x="223" y="106" text-anchor="middle">U+007C</text>
+  <text class="fig-goal" x="223" y="130" text-anchor="middle">| 0 => true</text>
+  <text class="fig-ink" x="223" y="146" text-anchor="middle">starts one case</text>
+  <text class="fig-ink" x="223" y="160" text-anchor="middle">of a match</text>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">In many fonts the two look alike.</text>
+  <text class="fig-muted" x="150" y="204" text-anchor="middle">Between two numbers, you want divides.</text>
+  <rect class="fig-fill" x="6" y="216" width="288" height="64" rx="10"/>
+  <text class="fig-label" x="16" y="234">WHICH ONE DID I TYPE?</text>
+  <text class="fig-ink" x="16" y="250">an error that ends expected '=&gt;'</text>
+  <text class="fig-ink" x="16" y="263">means Lean saw the keyboard bar:</text>
+  <text class="fig-ink" x="16" y="276">retype it as \mid</text>
+</svg>

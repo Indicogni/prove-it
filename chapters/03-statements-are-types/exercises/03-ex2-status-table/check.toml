@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-03 core, code variant. In the starter, `table_ok` has no `sorry` of its own and rests on
+# `sorryAx` through `ok_200`: the README asks the learner to see that with `./prove axioms`.
+# `attribute [irreducible] isSuccess` after `ok_204` and `not_ok_404` makes reuse unavoidable in g2:
+# `⟨⟨by rfl, by rfl⟩, by rfl⟩`, `by decide` and `by trivial` all fail there (fixer round 2 walks,
+# AUDIT-LOG/03). So no tactic is denied; a denied plain `decide` was reported as "introduced in
+# 23-05" (DECISIONS/open-03-03-decide-deny-message.md). `by rfl` (01-05) proves g1. Statements about
+# fixed values only.
+expect     = "sorry ok_200 table_ok table_and_404"
+goal       = "pass"
+locked     = ["ok_200", "ok_204", "not_ok_404", "table_ok", "table_and_404"]
+witness    = "none reason=statements about fixed values, no hypotheses"
+hypotheses = "all-used"

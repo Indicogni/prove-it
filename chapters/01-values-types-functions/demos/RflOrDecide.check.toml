@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-05.
+# decide proves 3 < sumTo 3; rfl does not: rfl is for equations, and on < it reports that 3 is not
+# definitionally equal to sumTo 3.
+expect = "pass"

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 02-03 and the review: a misspelled constructor in a pattern is a variable that matches
+# everything. With a row after it, Lean reports that row as redundant (an error); as the last row it
+# only triggers the unused-variable linter (a warning) and signedOut silently falls into it (false).
+expect = "sorry TypoPattern.canActQualified"
+# The qualified typo `Phase.revokd` is refused ("Invalid pattern variable … multiple components"),
+# pinned by #guard_msgs; Lean keeps `canActQualified` with a placeholder, hence the expected sorry.

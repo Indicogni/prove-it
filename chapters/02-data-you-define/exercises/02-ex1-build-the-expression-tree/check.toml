@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 02-02-ex1: the learner writes one value of type Expr. The hidden fragment derives BEq for Expr
+# and checks (1) that the tree's value is 14 and (2) that it equals the reference tree. A rfl check
+# would print the reference tree in its failure message and give the answer away. Reference:
+#   Expr.mul (Expr.num 2) (Expr.add (Expr.num 3) (Expr.num 4))
+# Learner walk: the precedence slip Expr.add (Expr.mul (Expr.num 2) (Expr.num 3)) (Expr.num 4)
+# (that is 2 * 3 + 4, value 10) fails check 1; the swapped operands Expr.mul (Expr.add (Expr.num 3)
+# (Expr.num 4)) (Expr.num 2) have value 14 and fail check 2. Both name lesson 02-02.
+expect  = "sorry BuildTheTree.answer"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks one value by evaluation"

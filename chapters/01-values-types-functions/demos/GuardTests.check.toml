@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-05.
+# #guard double 3 == 6 passes silently; #guard double 3 == 7 stops the build: "did not evaluate to
+# `true`".
+expect = "pass"

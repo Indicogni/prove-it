@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-01 core, math variant. `even_hundred` holds by `rfl` (or `decide`);
+# `thirteen_sevens_le` needs `decide`; `ninety_one_not_mult_three` is the Bool form of a false
+# claim (91 = 7 * 13), proved by `decide`.
+expect     = "sorry even_hundred thirteen_sevens_le ninety_one_not_mult_three"
+goal       = "pass"
+locked     = ["even_hundred", "thirteen_sevens_le", "ninety_one_not_mult_three"]
+witness    = "none reason=statements about fixed values, no hypotheses"
+hypotheses = "all-used"

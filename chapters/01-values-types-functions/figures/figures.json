@@ -18,7 +18,7 @@
           "lesson": "01-00"
         }
       ],
-      "misread": "Lean runs programs like a CPU executes statements"
+      "misread": "the order Lean computes in decides the value"
     },
     {
       "id": "I19",
@@ -32,6 +32,9 @@
         },
         {
           "lesson": "31-01"
+        },
+        {
+          "lesson": "01-00"
         }
       ],
       "misread": "ℕ subtraction is an error at 0"
@@ -58,6 +61,9 @@
       "placements": [
         {
           "lesson": "01-03"
+        },
+        {
+          "lesson": "01-00"
         }
       ],
       "misread": "multi-argument functions are primitive"
@@ -93,6 +99,100 @@
         }
       ],
       "misread": "implicit means optional"
+    },
+    {
+      "id": "I191",
+      "title": "An expression is a tree: precedence and parentheses decide its shape (`2 + 3 * 4`, `(2 + 3) * 4`, `10 - 3 - 2`)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-01"
+        }
+      ],
+      "misread": "Lean works through an expression from left to right, in the order it is written"
+    },
+    {
+      "id": "I192",
+      "title": "Every value has one type: `Nat`, `Int`, `Bool`, `String`, and the type a bare numeral gets",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-02"
+        }
+      ],
+      "misread": "Lean converts a value to whatever type is needed"
+    },
+    {
+      "id": "I193",
+      "title": "Division rounds down: quotient and remainder on the number line (`7 / 2`, `7 % 2`, `-7 / 2`)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-02"
+        }
+      ],
+      "misread": "`n / 2` on `Nat` is an approximation of the real quotient"
+    },
+    {
+      "id": "I194",
+      "title": "One argument, a pair: `f (x, y)` puts one pair into `f`'s one slot, which wants a number; `f(x, y)` with no space is not a call",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-03"
+        }
+      ],
+      "misread": "a comma separates arguments, as in most languages"
+    },
+    {
+      "id": "I195",
+      "title": "What `#guard`, `rfl` and `decide` each check, and who checks it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-05"
+        },
+        {
+          "lesson": "01-00"
+        }
+      ],
+      "misread": "`decide` can prove any true statement about numbers"
+    },
+    {
+      "id": "I196",
+      "title": "A section's `variable` becomes the first argument of each definition that uses it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-06"
+        }
+      ],
+      "misread": "a section variable is a global setting that every call shares"
+    },
+    {
+      "id": "I197",
+      "title": "`==` computes a `Bool` by running code; `=` is a claim, a `Prop`, settled only by a proof",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-05"
+        }
+      ],
+      "misread": "`=` and `==` are two spellings of one test"
     }
   ]
 }

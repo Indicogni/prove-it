@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-05 and 01-00 deeper or preview only.
+# decide hits the recursion limit on sumTo 1000 although #guard checks it; decide cannot reduce
+# gcdSub (well-founded recursion, AUTHORING §7.5) although #guard evaluates it. @readonly:
+# termination_by, decreasing_by, omega. Fixer round 1: decide +kernel succeeds on gcdSub (the
+# elaborator, not the kernel, refuses to unfold it), and a bounded ∀ n < 5 succeeds with plain decide.
+expect = "pass"

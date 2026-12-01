@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>Every type has a type: values live in ordinary types, ordinary types live in Type, and Type lives in Type 1, one floor up</title>
+  <desc>A tower of four floors, read from the bottom up, with arrows that mean "has type" pointing up one floor at a time. The bottom floor, labelled values, holds 3, v and the list [1, 2]. Each has an arrow up to its type on the second floor: Nat, Vec2 and List Nat. The second floor sits inside a dashed fence labelled ordinary types. All three have an arrow up to the third floor, a single box Type. Type has an arrow up to the fourth floor, Type 1, and above it the words "Type 2, and so on, never ending". A note at the bottom says that values live in types, and the universes are Type, Type 1 and so on.</desc>
+  <defs>
+    <marker id="i18ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-muted" x="112" y="16" text-anchor="middle">Type 2, and so on, never ending</text>
+  <path class="fig-arrow" d="M112 46 V24" marker-end="url(#i18ah)"/>
+  <g class="fig-card"><rect x="72" y="48" width="80" height="28" rx="8"/></g>
+  <text class="fig-goal" x="112" y="66" text-anchor="middle">Type 1</text>
+  <path class="fig-arrow" d="M112 104 V80" marker-end="url(#i18ah)"/>
+  <text class="fig-muted" x="122" y="96">has type</text>
+  <g class="fig-card"><rect x="72" y="106" width="80" height="28" rx="8"/></g>
+  <text class="fig-goal" x="112" y="124" text-anchor="middle">Type</text>
+  <path class="fig-arrow" d="M40 168 L96 138" marker-end="url(#i18ah)"/>
+  <path class="fig-arrow" d="M112 168 V138" marker-end="url(#i18ah)"/>
+  <path class="fig-arrow" d="M184 168 L128 138" marker-end="url(#i18ah)"/>
+  <rect class="fig-fence" x="6" y="162" width="218" height="44" rx="8"/>
+  <g class="fig-card"><rect x="12" y="170" width="56" height="28" rx="6"/></g>
+  <text class="fig-goal" x="40" y="188" text-anchor="middle">Nat</text>
+  <g class="fig-card"><rect x="84" y="170" width="56" height="28" rx="6"/></g>
+  <text class="fig-goal" x="112" y="188" text-anchor="middle">Vec2</text>
+  <g class="fig-card"><rect x="150" y="170" width="68" height="28" rx="6"/></g>
+  <text class="fig-goal" x="184" y="188" text-anchor="middle">List Nat</text>
+  <text class="fig-label" x="232" y="182">ordinary</text>
+  <text class="fig-label" x="232" y="196">types</text>
+  <path class="fig-arrow" d="M40 240 V202" marker-end="url(#i18ah)"/>
+  <path class="fig-arrow" d="M112 240 V202" marker-end="url(#i18ah)"/>
+  <path class="fig-arrow" d="M184 240 V202" marker-end="url(#i18ah)"/>
+  <text class="fig-muted" x="120" y="226">has type</text>
+  <g class="fig-card"><rect x="12" y="242" width="56" height="28" rx="6"/></g>
+  <text class="fig-ink" x="40" y="260" text-anchor="middle">3</text>
+  <g class="fig-card"><rect x="84" y="242" width="56" height="28" rx="6"/></g>
+  <text class="fig-ink" x="112" y="260" text-anchor="middle">v</text>
+  <g class="fig-card"><rect x="150" y="242" width="68" height="28" rx="6"/></g>
+  <text class="fig-ink" x="184" y="260" text-anchor="middle">[1, 2]</text>
+  <text class="fig-label" x="232" y="260">values</text>
+  <text class="fig-ink" x="150" y="300" text-anchor="middle">values live in types; the universes</text>
+  <text class="fig-ink" x="150" y="314" text-anchor="middle">are Type, Type 1, and so on</text>
+</svg>

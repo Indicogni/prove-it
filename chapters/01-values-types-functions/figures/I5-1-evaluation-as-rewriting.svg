@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>Frame 1: evaluating double (1 + 2) can start in two ways, by adding inside or by unfolding double</title>
+  <desc>Stepped figure about evaluation as rewriting, frame 1 of 3. At the top, a card holds the expression double (1 + 2). Two arrows leave it. The left arrow is labelled add: the sum 1 + 2 is replaced by its value, giving the card double 3. The right arrow is labelled unfold double: the name double is replaced by its body n + n, with 1 + 2 in place of n, giving the card (1 + 2) + (1 + 2). A note at the bottom says each arrow replaces one piece of the expression by an equal piece.</desc>
+  <defs>
+    <marker id="i5ah1" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">FIRST REWRITE: TWO WAYS TO START</text>
+  <g class="fig-card"><rect x="85" y="22" width="130" height="28" rx="8"/></g>
+  <text class="fig-goal" x="150" y="40" text-anchor="middle">double (1 + 2)</text>
+  <path class="fig-arrow" d="M118 52 L76 98" marker-end="url(#i5ah1)"/>
+  <text class="fig-label" x="58" y="80" text-anchor="middle">add</text>
+  <path class="fig-arrow" d="M182 52 L224 98" marker-end="url(#i5ah1)"/>
+  <text class="fig-label" x="256" y="72" text-anchor="middle">unfold</text>
+  <text class="fig-label" x="256" y="85" text-anchor="middle">double</text>
+  <g class="fig-card"><rect x="10" y="100" width="120" height="28" rx="8"/></g>
+  <text class="fig-goal" x="70" y="118" text-anchor="middle">double 3</text>
+  <g class="fig-card"><rect x="150" y="100" width="142" height="28" rx="8"/></g>
+  <text class="fig-goal" x="221" y="118" text-anchor="middle">(1 + 2) + (1 + 2)</text>
+  <path class="fig-line" d="M12 340 H288"/>
+  <text class="fig-muted" x="150" y="360" text-anchor="middle">each arrow replaces one piece</text>
+  <text class="fig-muted" x="150" y="374" text-anchor="middle">by an equal piece</text>
+</svg>

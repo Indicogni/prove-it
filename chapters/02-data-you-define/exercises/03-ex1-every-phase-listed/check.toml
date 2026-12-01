@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry PhaseMayAct.Phase.mayAct"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"
+# Fixer round 1: the item's skill is listing every phase, so the wildcard `_` is refused (it passed
+# the four hidden checks with `| Phase.active => true | _ => false`).
+# Fixer round 2: `constructs_deny = ["hole"]` refuses only `_`. A named catch-all row
+# (`| other => false`) still passes: Lean accepts it with an unused-variable warning, and the grader
+# does not fail on warnings. The README says so; the engine request to refuse it is
+# DECISIONS/open-02-requests.md §12.
+constructs_deny = ["hole"]

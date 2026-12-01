@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Warm-up 03-04-ex1. Policy lesson 03-04: `Nat.dvd_refl` and `Nat.dvd_trans` are its constructs.
+# `rfl` and `trivial` do not prove `a ∣ a`, and `decide` refuses the free variable, so the GAPs
+# need the library facts. `dvd_self_any` has no hypothesis to satisfy; `dvd_link` has a witness.
+expect     = "sorry dvd_link dvd_link_witness dvd_self_any"
+goal       = "pass"
+locked     = ["ten_dvd_ten", "dvd_self_any", "dvd_link"]
+witness    = ["dvd_link_witness"]
+witness_applies = { dvd_link_witness = "dvd_link" }
+hypotheses = "all-used"

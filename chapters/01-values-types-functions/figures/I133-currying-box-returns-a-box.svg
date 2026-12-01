@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" role="img">
+  <title>A function of two arguments is a function that returns a function: average takes the first number and hands back a new function that waits for the second</title>
+  <desc>Three cards stacked from top to bottom, joined by downward arrows. Top card, labelled average, has one input slot on its left edge; the number 4 goes into it. Its type is written inside as Nat → (Nat → Nat), and a note says it gives back a function. An arrow labelled "returns a function" leads to the middle card, labelled average 4, which also has one input slot on its left edge; the number 7 goes into it. Its type is written inside as Nat → Nat, and a note says it waits for b. An arrow labelled "returns a number" leads to the bottom card, a Nat, holding (4 + 7) / 2. Below a rule, the reading of the arrows: Nat → Nat → Nat groups to the right, as Nat → (Nat → Nat), and application groups to the left, so average 4 7 means (average 4) 7. No card has two slots: each takes exactly one argument.</desc>
+  <defs>
+    <marker id="ah133" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">ONE ARGUMENT AT A TIME</text>
+  <g class="fig-card"><rect x="64" y="28" width="176" height="62" rx="8"/></g>
+  <rect class="fig-line" x="54" y="46" width="16" height="20" rx="3"/>
+  <text class="fig-goal" x="20" y="60" text-anchor="middle" font-size="14">4</text>
+  <path class="fig-arrow" d="M30 56 H52" marker-end="url(#ah133)"/>
+  <text class="fig-goal" x="156" y="47" text-anchor="middle" font-size="13">average</text>
+  <text class="fig-muted" x="156" y="63" text-anchor="middle">gives back a function</text>
+  <text class="fig-ink" x="156" y="80" text-anchor="middle">Nat → (Nat → Nat)</text>
+  <path class="fig-arrow" d="M150 90 V118" marker-end="url(#ah133)"/>
+  <text class="fig-label" x="160" y="108">returns a function</text>
+  <g class="fig-card"><rect x="64" y="122" width="176" height="62" rx="8"/></g>
+  <rect class="fig-line" x="54" y="140" width="16" height="20" rx="3"/>
+  <text class="fig-goal" x="20" y="154" text-anchor="middle" font-size="14">7</text>
+  <path class="fig-arrow" d="M30 150 H52" marker-end="url(#ah133)"/>
+  <text class="fig-goal" x="156" y="141" text-anchor="middle" font-size="13">average 4</text>
+  <text class="fig-muted" x="156" y="157" text-anchor="middle">waits for b</text>
+  <text class="fig-ink" x="156" y="174" text-anchor="middle">Nat → Nat</text>
+  <path class="fig-arrow" d="M150 184 V212" marker-end="url(#ah133)"/>
+  <text class="fig-label" x="160" y="202">returns a number</text>
+  <g class="fig-card"><rect x="92" y="216" width="116" height="44" rx="8"/></g>
+  <text class="fig-goal" x="150" y="234" text-anchor="middle" font-size="13">a Nat</text>
+  <text class="fig-ink" x="150" y="251" text-anchor="middle">(4 + 7) / 2</text>
+  <path class="fig-line" d="M12 274 H288"/>
+  <text class="fig-tag" x="12" y="292">READING THE ARROWS</text>
+  <text class="fig-ink" x="150" y="312" text-anchor="middle">Nat → Nat → Nat</text>
+  <text class="fig-muted" x="150" y="327" text-anchor="middle">groups to the right:</text>
+  <text class="fig-ink" x="150" y="342" text-anchor="middle">Nat → (Nat → Nat)</text>
+  <text class="fig-muted" x="150" y="360" text-anchor="middle">application groups to the left:</text>
+  <text class="fig-ink" x="150" y="375" text-anchor="middle">average 4 7  is  (average 4) 7</text>
+</svg>

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 03-02-ex2 (code variant of the Core): use a rule by applying it, nest two applications, build a
+# pair whose first half is an application, and write a rule as a function. Each statement carries
+# only the hypotheses its proof needs. `trivial` cannot apply a rule, so it is not denied.
+expect     = "sorry busy_then_scheduled busy_then_scheduled_witness retry_and_idempotent retry_and_idempotent_witness scheduled_now scheduled_now_witness"
+goal       = "pass"
+locked     = ["scheduled_now", "retry_and_idempotent", "busy_then_scheduled", "scheduled_now_witness", "retry_and_idempotent_witness", "busy_then_scheduled_witness"]
+witness    = ["scheduled_now_witness", "retry_and_idempotent_witness", "busy_then_scheduled_witness"]
+witness_applies = { scheduled_now_witness = "scheduled_now", retry_and_idempotent_witness = "retry_and_idempotent", busy_then_scheduled_witness = "busy_then_scheduled" }
+hypotheses = "all-used"

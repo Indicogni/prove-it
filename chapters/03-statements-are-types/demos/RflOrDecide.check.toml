@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-01: `rfl` proves an equation whose two sides compute to the same value. On `2 ≤ 10` it
+# compares 2 with 10 and fails; on `5 ≤ 5` (pinned) it fails too, because core Lean registers no
+# reflexivity lemma for `≤` on Nat. `decide` proves both.
+expect = "error rfl-failed"

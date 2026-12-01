@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-05 code half and M55: `v + w` needs HAdd Vec2 Vec2 ?; after `instance : Add Vec2`
+# it works; #synth names the instance Lean found (instAddVec2, instAddNat); a class is a structure of
+# operations and @Size.size takes the instance as an instance-implicit argument [self : Size α].
+expect = "pass"

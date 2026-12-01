@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 02-03 and the review: after a fifth constructor is added, the listed match fails with
+# "Missing cases: Phase.locked", while the wildcard match compiles with no message and grants the new
+# phase (mayAct Phase.locked = true). A wildcard turns off the missing-case check for every
+# constructor it covers, including ones added later.
+expect = "sorry WildcardSwallows.labelListed"
+# Lean adds the refused definition with `sorry` in its place; the error is pinned by #guard_msgs.

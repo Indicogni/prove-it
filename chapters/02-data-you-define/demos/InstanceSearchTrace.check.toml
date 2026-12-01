@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-05 :::deeper fold and the G side of I34: the real instance-search trace for
+# Repr (List Session), failing and succeeding. The trace prints check-mark glyphs; quote it only
+# inside a fold, as a verbatim fragment, never abridged by hand.
+expect = "pass"

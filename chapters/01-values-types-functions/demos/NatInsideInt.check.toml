@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-02 deeper fold; review answer.
+# With an Int result the direct difference is computed in Int (-20); naming the difference with
+# let first computes it in Nat (0). Read-only: let is 02-06.
+expect = "pass"

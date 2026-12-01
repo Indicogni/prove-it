@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 01-00-ex1: the learner writes five values as numerals, never a proof. The hidden fragment compares
+# each with the expression it names, by evaluation.
+# Reference answers: v1 = 0 (Nat subtraction stops at zero), v2 = 15 (Int), v3 = 30 (the Nat
+# subtraction gives 0 first, then + 30), v4 = 2 (division rounds down), v5 = 6 (13 / 2 rounds down).
+# Learner walk: v1 := -15 is refused with "failed to synthesize ... Neg Nat"; v3 := 15 and v4 := 3
+# fail their hidden checks.
+# constructs_deny (fixer round 1): the learner writes a numeral; a copy of the expression (an
+# operator, an application or an ascription) is refused, so the value has to be worked out.
+expect  = "sorry FastPredictions.v1 FastPredictions.v2 FastPredictions.v3 FastPredictions.v4 FastPredictions.v5"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks values by evaluation"
+constructs_deny = ["plus", "times", "sub", "div", "mod", "neg", "app", "type-ascription"]

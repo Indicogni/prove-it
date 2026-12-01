@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 02-01-ex1. Fixer round 1: two hidden checks added (an already-expired session and a signed-out
+# session must both come back expired), so the toggle `expired := !s.expired` fails the first.
+expect  = "sorry ExpireSession.expire"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

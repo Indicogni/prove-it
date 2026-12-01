@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-05: without instances, #eval prints one session (derived on the fly) but not a list of
+# them; `==` fails (no BEq, with a hint to derive it); `decide (s = t)` fails (no Decidable).
+# Commit candidate for 02-05: why one prints and the list does not.
+expect = "pass"

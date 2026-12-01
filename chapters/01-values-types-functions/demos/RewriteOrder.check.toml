@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-01.
+# Figure I5 and the 01-01 LAB fallback: both orders of rewriting double (1 + 2) reach 6, every
+# neighbouring pair of frames is checked by rfl; the Euler frames at 40 reach 1681. Anchors
+# doubleValue, eulerValue.
+expect = "pass"

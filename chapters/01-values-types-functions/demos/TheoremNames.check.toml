@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-06 (two-handed math, "the Nat namespace").
+# Nat.add_comm is protected: after open Nat, add_comm is unknown. Nat.gcd_comm is not protected:
+# after open Nat, gcd_comm finds it. #check prints `m.gcd n` for Nat.gcd m n (dot notation on a
+# value, taught in 02-01).
+expect = "pass"

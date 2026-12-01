@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 01-05-ex1: four tests as locked theorems about supplied functions; each proof is one step,
+# `rfl` or `decide`. `ten_lt` is a `<`, so `rfl` fails there (the lesson's point, as in
+# demos/RflOrDecide.lean) and `decide` closes it. `decide` would also close the three equations;
+# tactics_require (fixer round 1) asks for `rfl` on each of them, so the rfl/decide distinction is
+# graded, not only the values.
+# Learner walk (AUDIT-LOG/01.md, 01-05-ex1, fixer round 1): see the entry for the verdict lines.
+expect     = "sorry FourTests.double_21 FourTests.sumTo_4 FourTests.ten_lt FourTests.average_4_7"
+goal       = "pass"
+locked     = ["double_21", "sumTo_4", "ten_lt", "average_4_7"]
+witness    = "none reason=the locked theorems have no hypotheses"
+hypotheses = "all-used"
+tactics_require = { double_21 = ["rfl"], sumTo_4 = ["rfl"], average_4_7 = ["rfl"] }

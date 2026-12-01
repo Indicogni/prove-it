@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-01: `decide` runs the decision procedure, gets `false`, and reports that the
+# proposition is false. The Bool form `decide (2 + 2 = 5) = false` is provable instead.
+expect = "error decide-failed"

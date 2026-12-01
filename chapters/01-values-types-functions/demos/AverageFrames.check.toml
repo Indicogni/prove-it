@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-03 (LAB fallback for the Evaluation Stepper, in a :::preview fold).
+# Every neighbouring pair of frames of average 4 7 (to 5) and twice (· + 3) 10 (to 16) is checked
+# by rfl. Anchors avg47, addThree. Owned by the 01-03 lesson builder.
+expect = "pass"

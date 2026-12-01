@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 03-02-ex2m (math variant of the Core): build pairs of parity proofs, one inside a function and one
+# whose halves come in the other order from the hypotheses. `trivial` would close both pairs (it
+# splits a conjunction and matches hypotheses up to unfolding), so it is denied. The witnesses use
+# the term `trivial` outside the GAPs, which the policy does not read.
+expect     = "sorry step_pair step_pair_witness swap_steps swap_steps_witness"
+goal       = "pass"
+locked     = ["step_pair", "swap_steps", "step_pair_witness", "swap_steps_witness"]
+witness    = ["step_pair_witness", "swap_steps_witness"]
+witness_applies = { step_pair_witness = "step_pair", swap_steps_witness = "swap_steps" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

@@ -1,0 +1,12 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Session type, revised. The new flag `active` summarizes the other three, so a session is
+-- valid exactly when it is active, and callers read one flag instead of three.
+structure Session4 where
+  loggedIn : Bool
+  expired : Bool
+  revoked : Bool
+  active : Bool
+
+-- The only check callers need from now on.
+def mayAct (s : Session4) : Bool := s.active

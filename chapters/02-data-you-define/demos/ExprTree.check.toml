@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-02 code half: 2 + 3 * 4 as a constructor tree (multiplication binds tighter, so the
+# product is the right subtree of the sum). 02-03 stretch (Expr.eval) builds on this type.
+expect = "pass"

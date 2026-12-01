@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-03: "don't know how to synthesize placeholder for argument `right`", followed by the
+# context and the type the hole needs. Lean's error recovery closes `pair_hole` with `sorry`.
+# The message is pinned with `#guard_msgs` (no message kind exists for it yet,
+# DECISIONS/open-03-engine-requests.md), so the file elaborates and the sidecar expects the sorry
+# that error recovery leaves. Quote the pinned block in a `lean` fence.
+expect = "sorry pair_hole"

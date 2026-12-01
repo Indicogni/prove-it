@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-02 (`exact` hands over a value): after `by`, Lean reads each line as a tactic. `fun`
+# starts no tactic, so the parser stops ("unexpected token 'fun'; expected command"), and the `by`
+# block, now empty, leaves the goal unsolved. `exact fun h => h` is the fix.
+expect = "parse-error"

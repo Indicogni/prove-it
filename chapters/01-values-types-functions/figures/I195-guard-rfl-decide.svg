@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 452" role="img">
+  <title>#guard runs code and produces no proof; rfl and decide each build a proof the kernel checks; none of the three settles sumTo n = triangle n for every n</title>
+  <desc>Three stacked panels compare three ways to check a computation. First panel, #guard: a box marked run, with an arrow down to the words true or false. Its notes say it runs the code, answers true or false, stops the build on false, and produces no proof, shown by a crossed-out circle. Second panel, rfl: two small cards, the two sides of an equation, with lines that meet in one card. Its notes say both sides compute to the same value, it works on equations only, and it builds a proof the kernel checks, shown by a circle with a check mark. Third panel, decide: a diamond holding a question mark, with an arrow down to the word yes. Its notes say a yes-or-no question with no free variables is computed, and it builds a proof the kernel checks, shown by a circle with a check mark. Below the three panels, a dashed fence holds the words: none of them settles sumTo n = triangle n for every n; that needs a proof by induction, chapter 08.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">THREE WAYS TO CHECK A COMPUTATION</text>
+
+  <!-- #guard -->
+  <g class="fig-card"><rect x="8" y="24" width="284" height="96" rx="8"/></g>
+  <text class="fig-label" x="20" y="44">#guard</text>
+  <g class="fig-card"><rect x="22" y="54" width="48" height="20" rx="4"/></g>
+  <text class="fig-ink" x="46" y="68" text-anchor="middle">run</text>
+  <path class="fig-arrow" d="M46 74 V88" marker-end="url(#ah)"/>
+  <text class="fig-ink" x="46" y="104" text-anchor="middle">true or</text>
+  <text class="fig-ink" x="46" y="116" text-anchor="middle">false</text>
+  <text class="fig-ink" x="96" y="44">runs the code</text>
+  <text class="fig-ink" x="96" y="60">false stops the build</text>
+  <circle class="fig-line" cx="104" cy="88" r="7"/>
+  <path class="fig-line" d="M99 93 L109 83"/>
+  <text class="fig-muted" x="118" y="92">no proof is produced</text>
+
+  <!-- rfl -->
+  <g class="fig-card closed"><rect x="8" y="132" width="284" height="96" rx="8"/></g>
+  <text class="fig-label" x="20" y="152">rfl</text>
+  <g class="fig-card"><rect x="20" y="162" width="20" height="16" rx="3"/></g>
+  <g class="fig-card"><rect x="52" y="162" width="20" height="16" rx="3"/></g>
+  <path class="fig-line" d="M30 178 L44 196"/>
+  <path class="fig-line" d="M62 178 L48 196"/>
+  <g class="fig-card closed"><rect x="36" y="196" width="20" height="16" rx="3"/></g>
+  <text class="fig-muted" x="46" y="224" text-anchor="middle">one value</text>
+  <text class="fig-ink" x="96" y="152">both sides compute</text>
+  <text class="fig-ink" x="96" y="167">to the same value</text>
+  <text class="fig-muted" x="96" y="182">equations only</text>
+  <circle class="fig-line-accent" cx="104" cy="204" r="7"/>
+  <path class="fig-line-accent" d="M100 204 L103 208 L109 199"/>
+  <text class="fig-closed" x="118" y="208">a proof the kernel checks</text>
+
+  <!-- decide -->
+  <g class="fig-card closed"><rect x="8" y="240" width="284" height="96" rx="8"/></g>
+  <text class="fig-label" x="20" y="260">decide</text>
+  <path class="fig-line" d="M46 266 L62 280 L46 294 L30 280 Z"/>
+  <text class="fig-goal" x="46" y="284" text-anchor="middle">?</text>
+  <path class="fig-arrow" d="M46 294 V308" marker-end="url(#ah)"/>
+  <text class="fig-ink" x="46" y="326" text-anchor="middle">yes</text>
+  <text class="fig-ink" x="96" y="260">a yes-or-no question</text>
+  <text class="fig-ink" x="96" y="275">with no free variables</text>
+  <text class="fig-ink" x="96" y="290">is computed</text>
+  <circle class="fig-line-accent" cx="104" cy="312" r="7"/>
+  <path class="fig-line-accent" d="M100 312 L103 316 L109 307"/>
+  <text class="fig-closed" x="118" y="316">a proof the kernel checks</text>
+
+  <!-- none of them -->
+  <rect class="fig-fence" x="8" y="352" width="284" height="92" rx="8"/>
+  <text class="fig-label" x="150" y="372" text-anchor="middle">NONE OF THEM</text>
+  <text class="fig-ink" x="150" y="392" text-anchor="middle">settles the claim</text>
+  <text class="fig-ink" x="150" y="407" text-anchor="middle">sumTo n = triangle n for every n:</text>
+  <text class="fig-ink" x="150" y="422" text-anchor="middle">that needs a proof by induction</text>
+  <text class="fig-muted" x="150" y="437" text-anchor="middle">(chapter 08)</text>
+</svg>

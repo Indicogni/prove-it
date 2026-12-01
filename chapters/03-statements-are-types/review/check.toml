@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). The one flaw: the teammate hands the Bool `okCodesCheck`
+# to `exact` as if it were a proof. Its type is `Bool` (sort `Type`); the goal is a statement
+# (sort `Prop`), so Lean reports a type mismatch that names both sorts. Fix: `rfl` or `decide`,
+# which run the computation inside the proof. Policy lesson 03-04 (engine-assigned).
+expect     = "error type-mismatch"
+goal       = "pass"
+locked     = ["ok_codes_succeed"]
+witness    = "none reason=statement about fixed values, no hypotheses"
+hypotheses = "all-used"

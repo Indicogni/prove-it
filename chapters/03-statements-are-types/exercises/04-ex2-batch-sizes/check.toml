@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Core 03-04-ex2 (code variant of 03-04-ex2m). Reference: `exact Nat.dvd_trans hb hp` and
+# `exact ⟨Nat.dvd_trans hb hp, hp⟩`. Links in the wrong order fail with an application type
+# mismatch (demos/ChainWrongOrder.lean); `decide` refuses the free variables.
+expect     = "sorry batch_and_page batch_and_page_witness batch_divides_total batch_divides_total_witness"
+goal       = "pass"
+locked     = ["batch_divides_total", "batch_and_page"]
+witness    = ["batch_divides_total_witness", "batch_and_page_witness"]
+witness_applies = { batch_divides_total_witness = "batch_divides_total", batch_and_page_witness = "batch_and_page" }
+hypotheses = "all-used"

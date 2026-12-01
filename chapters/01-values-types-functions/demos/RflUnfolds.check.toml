@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-05 deeper fold only.
+# rfl proves double n = n + n for every n, because unfolding double needs no particular n. Chapter
+# 07 is about when this works; never use it to answer a commit.
+expect = "pass"

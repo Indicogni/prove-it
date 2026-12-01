@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Chapter hook (README) and lesson 03-03: the file builds with one "declaration uses `sorry`"
+# warning, and `#print axioms` lists `sorryAx`. Not @readonly: it uses no tactic, and 03-03
+# introduces both `sorry` and `#print axioms`. Keep the docstring free of the answer.
+expect = "sorry two_plus_two"

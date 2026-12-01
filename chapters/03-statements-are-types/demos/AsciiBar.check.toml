@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-04 (M88): the ASCII bar `|` (U+007C) is not `∣` (U+2223, typed `\mid`). Lean reads
+# `| 12` as the start of a pattern alternative (`| pattern => …`, chapter 02) and stops at `:=`
+# with "expected '=>'". The second error, about `OfNat (Sort ?u) 3`, follows from the first.
+expect = "parse-error"

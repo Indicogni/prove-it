@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-06: `k + 1` as a pattern on Nat matches every successor and binds k (5 gives k = 4); it is
+# Nat.succ k (rfl), so `| 0 => … | k + 1 => …` is a match on Nat's two constructors.
+expect = "pass"

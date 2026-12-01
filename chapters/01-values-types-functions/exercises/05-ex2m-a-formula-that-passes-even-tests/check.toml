@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 01-05-ex2m: two locked tests of a wrong closed form (both true: decide or rfl) and one value, an
+# input where it is wrong. n * n / 2 + n / 2 equals sumTo n at every even n and is one short at
+# every odd n (checked by #eval over 0..11 on a scratch copy): each half loses 1/2 when n is odd.
+# Learner walk (AUDIT-LOG/01.md, 01-05-ex2m): the solution passes; an even disagreeAt fails the
+# hidden check; a proof with its `-- GAP` marker left is reported.
+expect     = "sorry StudentFormula.agree_at_4 StudentFormula.agree_at_10 StudentFormula.disagreeAt"
+goal       = "pass"
+locked     = ["agree_at_4", "agree_at_10"]
+hidden     = "Hidden.lean"
+witness    = "none reason=the locked theorems have no hypotheses"
+hypotheses = "all-used"

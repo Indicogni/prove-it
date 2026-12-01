@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-03 (fold on numerals): before `attribute [irreducible] IsEven`, `even_add_two 4 even_ten`
+# and `even_ten` alone both prove `IsEven 12`, because every `IsEven` of a numeral unfolds to
+# `True`. After the attribute, `even_add_two _ even_ten` still checks and `even_ten` alone is a
+# type mismatch, pinned with `#guard_msgs`; error recovery leaves a `sorry` in `twelve_no_step`.
+expect = "sorry twelve_no_step"

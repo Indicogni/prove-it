@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-01, M91: a field is a function `Session -> Bool` (#check @Session.revoked); `s.f` is
+# `Session.f s`; a function you write later in the namespace `Session` is found by the same dot
+# (current.mayAct); `open Session` lets you drop the prefix (`revoked current`).
+expect = "pass"

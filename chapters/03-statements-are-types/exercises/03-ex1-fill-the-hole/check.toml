@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-03 warm-up. In the starter, `even_eight` and both witnesses have no `sorry` of their
+# own, yet rest on `sorryAx` through the helpers: the README asks the learner to see that with
+# `./prove axioms`. `trivial` is turned off because it would close `even_sixteen_from` without the
+# `_` hole the item teaches; `even_four` (supplied) and the witnesses lie outside the GAPs.
+expect     = "sorry even_six even_eight even_sixteen_from even_sixteen_from_witness"
+goal       = "pass"
+locked     = ["even_twelve_from", "even_six", "even_eight", "even_sixteen_from"]
+witness    = ["even_twelve_from_witness", "even_sixteen_from_witness"]
+witness_applies = { even_twelve_from_witness = "even_twelve_from", even_sixteen_from_witness = "even_sixteen_from" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

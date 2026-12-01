@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). The flaw: the assistant's helper `delays_under_cap` is
+# `by sorry`, and the helper's claim is false (1600 is in the schedule). The main theorem has no
+# `sorry` of its own, so Lean warns only at the helper; `./prove axioms` lists `sorryAx` under the
+# main theorem too. The assistant's file is not copied here (it would keep the item in a `sorry`
+# state forever); the learner proves the evidence (`helper_is_false`) and the honest claim.
+# Reference: `by decide` and `⟨by decide, by rfl⟩`. Policy lesson 03-04 (engine-assigned).
+expect     = "sorry helper_is_false delays_under_two_seconds"
+goal       = "pass"
+locked     = ["helper_is_false", "delays_under_two_seconds"]
+witness    = "none reason=statements about fixed values, no hypotheses"
+hypotheses = "all-used"

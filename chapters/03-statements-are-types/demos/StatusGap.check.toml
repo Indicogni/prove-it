@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-03, the status gap (code half of the pair with SorrySpreads): one "declaration uses
+# `sorry`" warning, at `created_201` only; `both_ok` has no warning of its own and still depends
+# on `sorryAx`. Added by the 03-03 builder. Keep the docstring neutral.
+expect = "sorry created_201 both_ok"

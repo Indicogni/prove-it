@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 03 twin, isomorphic to the primary: Paired plays
+# IsEven (by trivial; fun h => h), batch/page/records.length play a ∣ b ∣ c, and two false claims
+# in Bool form (by decide). The divisibility claims depend on propext, so the allow-list is
+# "standard". Witnesses live in the hidden fragment, tied to their theorems by witness_applies.
+# flags_paired, reverse_false and take_false have no hypotheses.
+expect     = "sorry flags_paired paired_add_three batch_both batch_four_links reverse_false take_false"
+goal       = "pass"
+locked     = ["flags_paired", "paired_add_three", "batch_both", "batch_four_links", "reverse_false", "take_false"]
+witness    = ["paired_add_three_witness", "batch_both_witness", "batch_four_links_witness"]
+witness_applies = { paired_add_three_witness = "paired_add_three", batch_both_witness = "batch_both", batch_four_links_witness = "batch_four_links" }
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"

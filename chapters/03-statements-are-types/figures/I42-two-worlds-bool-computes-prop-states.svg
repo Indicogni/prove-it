@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 504" role="img">
+  <title>A Bool is a value that a computation produces; a Prop is a statement, which holds when it has a proof; decide turns a statement into a Bool, and a true answer back into a proof, only when a decision procedure exists</title>
+  <desc>Three panels, top to bottom. Panel 1, Bool computes: the expression isEven 4, with an arrow labelled computes to, ending at the value true. Beside it are the only two values of Bool, true and false, drawn as small boxes. Under isEven 4: #eval runs it. Panel 2, the bridge, decide, which works only with a Decidable instance, a decision procedure: the statement 2 + 2 = 4 has an arrow labelled decide that reaches the value true, and a return arrow from true back to the statement, labelled: by decide, the answer true plus the instance's proof give a proof of 2 + 2 = 4. The statement IsEven 4 has a dashed arrow that stops at a cross, with the words no instance, and below: no Decidable (IsEven 4) instance; instance search does not unfold IsEven. Panel 3, Prop states: two fenced regions, each a statement. The region IsEven 4 holds one dot, labelled a proof. The region IsEven 3 is empty, labelled no proof at all. Under them: a statement holds when it has a proof, and a false statement is still a statement. A note at the bottom: a Bool b used where a statement is expected means b = true.</desc>
+  <defs>
+    <marker id="i42ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">Bool computes. Prop states.</text>
+
+  <rect class="fig-fill" x="6" y="26" width="288" height="94" rx="10"/>
+  <text class="fig-label" x="16" y="44">BOOL: COMPUTED ANSWERS</text>
+  <text class="fig-goal" x="58" y="78" text-anchor="middle">isEven 4</text>
+  <text class="fig-muted" x="140" y="64" text-anchor="middle">computes to</text>
+  <path class="fig-arrow" d="M100 74 L176 74" marker-end="url(#i42ah)"/>
+  <g class="fig-card"><rect x="182" y="62" width="48" height="24" rx="6"/></g>
+  <text class="fig-goal" x="206" y="78" text-anchor="middle">true</text>
+  <g class="fig-card"><rect x="238" y="62" width="48" height="24" rx="6"/></g>
+  <text class="fig-goal" x="262" y="78" text-anchor="middle">false</text>
+  <text class="fig-muted" x="58" y="106" text-anchor="middle">#eval runs it</text>
+  <text class="fig-muted" x="234" y="106" text-anchor="middle">only two values</text>
+
+  <rect class="fig-fill" x="6" y="130" width="288" height="172" rx="10"/>
+  <text class="fig-label" x="16" y="148">THE BRIDGE: decide</text>
+  <text class="fig-muted" x="16" y="162">works only with a Decidable instance</text>
+  <text class="fig-muted" x="140" y="180" text-anchor="middle">decide</text>
+  <text class="fig-goal" x="58" y="194" text-anchor="middle">2 + 2 = 4</text>
+  <path class="fig-arrow" d="M100 190 L176 190" marker-end="url(#i42ah)"/>
+  <g class="fig-card"><rect x="182" y="178" width="48" height="24" rx="6"/></g>
+  <text class="fig-goal" x="206" y="194" text-anchor="middle">true</text>
+  <path class="fig-arrow" d="M206 204 L206 214 L104 214" marker-end="url(#i42ah)"/>
+  <text class="fig-ink" x="16" y="230">by decide: true plus the instance's</text>
+  <text class="fig-ink" x="16" y="243">proof give a proof of 2 + 2 = 4</text>
+  <text class="fig-goal" x="58" y="266" text-anchor="middle">IsEven 4</text>
+  <path class="fig-arrow dead" d="M100 262 L144 262"/>
+  <text class="fig-failed" x="152" y="266" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="164" y="266">no instance</text>
+  <text class="fig-muted" x="16" y="282">no Decidable (IsEven 4) instance;</text>
+  <text class="fig-muted" x="16" y="295">search does not unfold IsEven</text>
+
+  <rect class="fig-fill" x="6" y="312" width="288" height="152" rx="10"/>
+  <text class="fig-label" x="16" y="330">PROP: STATEMENTS</text>
+  <rect class="fig-fence" x="16" y="342" width="126" height="76" rx="8"/>
+  <text class="fig-goal" x="79" y="362" text-anchor="middle">IsEven 4</text>
+  <circle class="fig-accent" cx="79" cy="381" r="5"/>
+  <text class="fig-ink" x="79" y="406" text-anchor="middle">a proof</text>
+  <rect class="fig-fence" x="158" y="342" width="126" height="76" rx="8"/>
+  <text class="fig-goal" x="221" y="362" text-anchor="middle">IsEven 3</text>
+  <text class="fig-muted" x="221" y="386" text-anchor="middle">empty:</text>
+  <text class="fig-muted" x="221" y="402" text-anchor="middle">no proof at all</text>
+  <text class="fig-ink" x="150" y="438" text-anchor="middle">a statement holds when it has a proof</text>
+  <text class="fig-ink" x="150" y="454" text-anchor="middle">a false statement is still a statement</text>
+
+  <text class="fig-muted" x="150" y="482" text-anchor="middle">a Bool b used where a statement is</text>
+  <text class="fig-muted" x="150" y="496" text-anchor="middle">expected means the statement b = true</text>
+</svg>

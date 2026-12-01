@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 02-05 warm-up. The learner writes the body of `instance : Add Vec2`; the hidden checks
+# evaluate v + w, v + 0 and w + v with the derived `==`.
+# Learner walk: the y coordinate built from a.x (⟨a.x + b.x, a.x + b.y⟩) fails the first check;
+# subtraction (⟨a.x - b.x, a.y - b.y⟩) fails the first check too.
+expect  = "sorry VecAdd.instAddVec2"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks an instance by evaluation"

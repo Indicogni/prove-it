@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-04 math half: SignMag has two zeros; Lean's Int has constructors ofNat and negSucc,
+# and negSucc n is -(n + 1), so every integer has exactly one value (#negSuccFour = -5).
+expect = "pass"

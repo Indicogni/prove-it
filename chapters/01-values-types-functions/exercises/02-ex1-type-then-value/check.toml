@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 01-02-ex1: the learner writes five values as numerals, never a proof. The hidden fragment
+# compares each with the expression its doc comment names, by evaluation.
+# The answers are in the solution file only.
+# Learner walk (AUDIT-LOG/01.md, 01-02-ex1): the solution passes; v1 = 17 (reading the Nat line
+# as integer arithmetic) fails the first hidden check; v3 = 4 (rounding to nearest) fails the
+# third; v2 = -3 is refused by the construct policy (unary minus) before any hidden check; a value
+# with its `-- GAP` marker left is reported.
+# constructs_deny (fixer round 1): the learner writes a numeral; a copy of the expression (an
+# operator, an application or an ascription) is refused, so the value has to be worked out.
+expect  = "sorry TypeThenValue.v1 TypeThenValue.v2 TypeThenValue.v3 TypeThenValue.v4 TypeThenValue.v5"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks values by evaluation"
+constructs_deny = ["plus", "times", "sub", "div", "mod", "neg", "app", "type-ascription"]

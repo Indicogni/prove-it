@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 01-04-ex2m: composition g ∘ f and the third iterate, written once for all types. Reference:
+# g1 `fun x => g (f x)`, g2 `fun x => f (f (f x))`. The hidden fragment checks both orders of
+# composing square and double, a composite across three types, and thrice at Nat and String.
+# Learner walk (AUDIT-LOG/01.md, 01-04-ex2m): g1 `fun x => f (g x)` is refused by the types
+# (α, β, γ may differ, so the wrong order does not type-check); g2 `fun x => f (f x)` fails the
+# thrice checks.
+expect  = "sorry ComposeMaps.compose ComposeMaps.thrice"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks functions by evaluation"

@@ -37,7 +37,81 @@
     "I9",
     "I37",
     "I42",
-    "I149"
+    "I149",
+    "I301",
+    "I302",
+    "I303",
+    "I304",
+    "I305",
+    "I306"
+  ],
+  "local_tags": [
+    {
+      "tag": "false-is-error",
+      "lesson": "03-01",
+      "belief": "Lean refuses to accept a false statement: writing one is an error.",
+      "truth": "A false statement is still a well-formed `Prop`; what it lacks is a proof. `#check 2 + 2 = 5` prints its type."
+    },
+    {
+      "tag": "name-is-statement",
+      "lesson": "03-01",
+      "belief": "A theorem's name stands for its statement.",
+      "truth": "A theorem's name stands for its proof; the statement is the type of that name. `#check double_three` prints `double_three : double 3 = 6`."
+    },
+    {
+      "tag": "theorem-any-type",
+      "lesson": "03-02",
+      "belief": "`theorem` accepts any type, like `def`.",
+      "truth": "A `theorem` must have a statement (a `Prop`) as its type; `theorem two : Nat := 2` is an error."
+    },
+    {
+      "tag": "pair-any-order",
+      "lesson": "03-02",
+      "belief": "`⟨hq, hp⟩` proves `p ∧ q`: a pair is a pair, whatever the order.",
+      "truth": "The angle brackets fill the fields of `And` in order, left then right; `⟨hq, hp⟩` proves `q ∧ p`."
+    },
+    {
+      "tag": "bool-is-proof",
+      "lesson": "03-02",
+      "belief": "A `Bool` that evaluates to `true` can serve as the proof of the claim it checks.",
+      "truth": "A `Bool` is data of sort `Type`; a proof has a statement as its type. To prove `b = true` for a `b` built from fixed values, run the computation inside the proof with `rfl` or `decide`."
+    },
+    {
+      "tag": "one-half-enough",
+      "lesson": "03-02",
+      "belief": "One of the two proofs is enough to prove `p ∧ q`.",
+      "truth": "A proof of `p ∧ q` is a pair: a proof of `p` and a proof of `q`, both, in that order."
+    },
+    {
+      "tag": "sorry-local",
+      "lesson": "03-03",
+      "belief": "`sorry` affects only the theorem that contains it; theorems that use that theorem are proved.",
+      "truth": "A theorem that uses a `sorry`-proved theorem rests on `sorryAx` too, with no warning of its own; `#print axioms` shows it."
+    },
+    {
+      "tag": "sorry-fails-build",
+      "lesson": "03-03",
+      "belief": "A `sorry` makes the build fail.",
+      "truth": "A file with `sorry` builds; Lean prints one warning per declaration that contains it."
+    },
+    {
+      "tag": "sorry-warns-downstream",
+      "lesson": "03-03",
+      "belief": "Lean warns at every theorem that depends on a `sorry`.",
+      "truth": "Lean warns only at the declaration whose text contains `sorry`; a theorem built on it gets no warning of its own. `#print axioms` lists `sorryAx` for both."
+    },
+    {
+      "tag": "lean-only-proof",
+      "lesson": "03-04",
+      "belief": "Only a machine-checked proof counts; a proof on paper is not rigorous.",
+      "truth": "A paper proof is rigorous when each step follows from the hypotheses, earlier steps or a named fact; Lean checks the same standard mechanically."
+    },
+    {
+      "tag": "bar-is-or",
+      "lesson": "03-04",
+      "belief": "`3 | 12` means \"3 or 12\", as `|` means or in many programming languages.",
+      "truth": "The ASCII bar `|` separates alternatives in `match`; \"divides\" is `∣`, typed `\\mid`. `3 | 12` is a parse error."
+    }
   ],
   "lessons": [
     {
@@ -106,6 +180,12 @@
       "figures": [
         {
           "id": "I9"
+        },
+        {
+          "id": "I301"
+        },
+        {
+          "id": "I306"
         }
       ],
       "milestone": 0
@@ -136,13 +216,19 @@
       "figures": [
         {
           "id": "I37"
+        },
+        {
+          "id": "I302"
+        },
+        {
+          "id": "I305"
         }
       ],
       "milestone": 0
     },
     {
       "id": "03-04",
-      "title": "What counts as a proof: three languages and the proof patterns",
+      "title": "What counts as a proof",
       "slug": "what-counts-as-a-proof-three",
       "track": "essentials",
       "branch": "spine",
@@ -173,6 +259,12 @@
         },
         {
           "id": "I149"
+        },
+        {
+          "id": "I303"
+        },
+        {
+          "id": "I304"
         }
       ],
       "milestone": 2

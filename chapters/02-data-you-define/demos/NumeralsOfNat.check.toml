@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-05, M9: a bare numeral is a Nat (#check 2); 2 - 3 is 0 in Nat and -1 in Int; a
+# numeral at a type without an OfNat instance is refused with "numerals are polymorphic in Lean";
+# with the instance, (7 : Mod5) is { val := 2 } and 3 * 4 is 2 (#threeTimesFour).
+expect = "pass"

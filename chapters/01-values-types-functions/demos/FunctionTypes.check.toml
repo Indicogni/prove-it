@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-03.
+# #check double prints the signature form; #check (double) prints the arrow type; average 4 is a
+# function Nat -> Nat (currying, I133). Anchors average47, square12.
+expect = "pass"

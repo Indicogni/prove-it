@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-03 (M7): one "declaration uses `sorry`" warning, at `even_ten` only; `even_twelve` has
+# no warning of its own and still depends on `sorryAx`. Commit a of 03-03 asks for the warning
+# count: {{fact 03-statements-are-types/demos/SorrySpreads warnings}}. Keep the docstring neutral.
+expect = "sorry even_ten even_twelve"

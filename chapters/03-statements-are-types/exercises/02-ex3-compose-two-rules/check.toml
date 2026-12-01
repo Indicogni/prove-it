@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 03-02-ex3 (the chapter's Stretch): compose proofs of arrows as functions, and build a three-part
+# pair, which nests to the right. `trivial` would close the body of `even_ladder` once a function
+# is written (`fun h => by trivial` splits the pairs and matches `h` up to unfolding), so it is
+# denied. The witnesses apply each theorem to real parity steps (`even_add_two`) or to `trivial`.
+expect     = "sorry chain chain_witness even_ladder even_ladder_witness fan_out fan_out_witness"
+goal       = "pass"
+locked     = ["even_add_two", "chain", "fan_out", "even_ladder", "chain_witness", "fan_out_witness", "even_ladder_witness"]
+witness    = ["chain_witness", "fan_out_witness", "even_ladder_witness"]
+witness_applies = { chain_witness = "chain", fan_out_witness = "fan_out", even_ladder_witness = "even_ladder" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-06 (I147).
+# withTax alone is unknown outside Shop; open Shop in makes it resolve; Cart.size resolves through
+# open Shop; opening both Shop and Library makes withTax ambiguous; a full name always works.
+expect = "pass"

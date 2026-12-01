@@ -1,0 +1,76 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500" role="img">
+  <title>Structural recursion stops because every call gets a smaller piece of its input, not because of a counter</title>
+  <desc>Top panel, a recursive function on a list. On the left, a staircase of call boxes going down, labelled calls go down: a call on the whole list calls on its tail; that call calls on a shorter tail; and so on until a call on the empty list, drawn dashed and marked stops, which makes no further call. On the right, labelled results come up, an arrow from each call back to the one above it: the call on the empty list gives a base answer, and each call above it builds its answer from the answer of the call below. Under the panel: each call gets a smaller piece; the pieces end at the empty list. Bottom panel, a recursive function on a binary tree. A call on the whole tree branches into two calls, one on the left subtree and one on the right subtree. A subtree that is a node branches again into two calls. Every call on a leaf is drawn dashed, gives a base answer and makes no call. Under the panel: one call per subtree; a leaf makes no call; nothing counts down.</desc>
+  <defs>
+    <marker id="i44ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">a function on a list, one call at a time</text>
+  <rect class="fig-fill" x="2" y="24" width="296" height="196" rx="10"/>
+  <text class="fig-label" x="10" y="40">CALLS GO DOWN</text>
+  <text class="fig-label" x="178" y="40">RESULTS COME UP</text>
+
+  <g class="fig-card"><rect x="8" y="48" width="138" height="26" rx="6"/></g>
+  <text class="fig-goal" x="77" y="65" text-anchor="middle">the whole list</text>
+  <path class="fig-arrow" d="M32 74 L32 92" marker-end="url(#i44ah)"/>
+  <text class="fig-muted" x="40" y="87">call on its tail</text>
+
+  <g class="fig-card"><rect x="22" y="94" width="112" height="26" rx="6"/></g>
+  <text class="fig-goal" x="78" y="111" text-anchor="middle">the tail</text>
+  <path class="fig-arrow" d="M46 120 L46 138" marker-end="url(#i44ah)"/>
+  <text class="fig-muted" x="54" y="133">call on a piece</text>
+
+  <g class="fig-card"><rect x="36" y="140" width="98" height="26" rx="6"/></g>
+  <text class="fig-goal" x="85" y="157" text-anchor="middle">a shorter tail</text>
+  <path class="fig-arrow" d="M60 166 L60 184" marker-end="url(#i44ah)"/>
+  <text class="fig-muted" x="68" y="179">call on []</text>
+
+  <rect class="fig-fence" x="50" y="186" width="98" height="26" rx="6"/>
+  <text class="fig-goal" x="99" y="203" text-anchor="middle">[]: stops</text>
+
+  <path class="fig-arrow" d="M148 61 L172 61" marker-end="url(#i44ah)"/>
+  <path class="fig-arrow" d="M136 107 L172 107" marker-end="url(#i44ah)"/>
+  <path class="fig-arrow" d="M136 153 L172 153" marker-end="url(#i44ah)"/>
+  <path class="fig-arrow" d="M150 199 L172 199" marker-end="url(#i44ah)"/>
+
+  <g class="fig-card"><rect x="174" y="48" width="118" height="26" rx="6"/></g>
+  <text class="fig-ink" x="233" y="65" text-anchor="middle">the answer</text>
+  <g class="fig-card"><rect x="174" y="94" width="118" height="26" rx="6"/></g>
+  <text class="fig-ink" x="233" y="111" text-anchor="middle">built from below</text>
+  <path class="fig-arrow" d="M194 94 L194 76" marker-end="url(#i44ah)"/>
+  <g class="fig-card"><rect x="174" y="140" width="118" height="26" rx="6"/></g>
+  <text class="fig-ink" x="233" y="157" text-anchor="middle">built from below</text>
+  <path class="fig-arrow" d="M194 140 L194 122" marker-end="url(#i44ah)"/>
+  <rect class="fig-fence" x="174" y="186" width="118" height="26" rx="6"/>
+  <text class="fig-ink" x="233" y="203" text-anchor="middle">base answer</text>
+  <path class="fig-arrow" d="M194 186 L194 168" marker-end="url(#i44ah)"/>
+
+  <text class="fig-muted" x="150" y="238" text-anchor="middle">each call gets a smaller piece;</text>
+  <text class="fig-muted" x="150" y="252" text-anchor="middle">the pieces end at the empty list</text>
+
+  <rect class="fig-fill" x="2" y="264" width="296" height="200" rx="10"/>
+  <text class="fig-label" x="10" y="282">A TREE: ONE CALL PER SUBTREE</text>
+
+  <g class="fig-card"><rect x="80" y="292" width="140" height="28" rx="6"/></g>
+  <text class="fig-goal" x="150" y="311" text-anchor="middle">the whole tree</text>
+  <path class="fig-arrow" d="M130 320 L92 345" marker-end="url(#i44ah)"/>
+  <path class="fig-arrow" d="M170 320 L236 345" marker-end="url(#i44ah)"/>
+
+  <g class="fig-card"><rect x="10" y="348" width="160" height="28" rx="6"/></g>
+  <text class="fig-goal" x="90" y="367" text-anchor="middle">the left subtree</text>
+  <rect class="fig-fence" x="186" y="348" width="106" height="40" rx="6"/>
+  <text class="fig-goal" x="239" y="365" text-anchor="middle">right: a leaf</text>
+  <text class="fig-muted" x="239" y="381" text-anchor="middle">base answer</text>
+  <path class="fig-arrow" d="M70 376 L48 403" marker-end="url(#i44ah)"/>
+  <path class="fig-arrow" d="M110 376 L140 403" marker-end="url(#i44ah)"/>
+
+  <rect class="fig-fence" x="6" y="406" width="88" height="40" rx="6"/>
+  <text class="fig-goal" x="50" y="423" text-anchor="middle">a leaf</text>
+  <text class="fig-muted" x="50" y="439" text-anchor="middle">base answer</text>
+  <rect class="fig-fence" x="100" y="406" width="88" height="40" rx="6"/>
+  <text class="fig-goal" x="144" y="423" text-anchor="middle">a leaf</text>
+  <text class="fig-muted" x="144" y="439" text-anchor="middle">base answer</text>
+
+  <text class="fig-muted" x="150" y="476" text-anchor="middle">a leaf makes no call; dashed boxes stop;</text>
+  <text class="fig-muted" x="150" y="490" text-anchor="middle">nothing counts down</text>
+</svg>

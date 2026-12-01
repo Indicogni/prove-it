@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Core 03-04-ex2m (math variant of 03-04-ex2). Reference: `exact fun h1 h2 h3 => Nat.dvd_trans
+# (Nat.dvd_trans h1 h2) h3` and `exact ⟨Nat.dvd_refl a, hab⟩`. `three_links` takes its links as
+# arrows (a statement with no named hypotheses), so the proof is a `fun` of three proofs.
+expect     = "sorry self_and_link self_and_link_witness three_links three_links_witness"
+goal       = "pass"
+locked     = ["three_links", "self_and_link"]
+witness    = ["three_links_witness", "self_and_link_witness"]
+witness_applies = { three_links_witness = "three_links", self_and_link_witness = "self_and_link" }
+hypotheses = "all-used"

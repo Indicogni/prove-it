@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 02-05 (added by the 02-05 lesson builder): Repr prints a value as Lean code writes it, ToString
+# turns it into text for people through `toString`; a list printer is built from either. Lean has
+# no deriving handler for ToString, so that instance is written by hand, and #eval uses a ToString
+# instance when the type has no Repr. The Vec2 printer here is not an exercise answer (02-05-ex2
+# prints Phase).
+expect = "pass"

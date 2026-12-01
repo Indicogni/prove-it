@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 336" role="img">
+  <title>double 3 == 6 is a Bool that running code computes; double 3 = 6 is a claim, a Prop, proved only when a proof is built and the kernel accepts it; #eval and #guard can decide such a claim but build no proof</title>
+  <desc>Two panels, one above the other. Top panel, test-equals: the card double 3 == 6, labelled a Bool, a value. An arrow labelled run the code leads to two possible results, true or false, and a note says that #eval prints it and #guard stops the build on false, and that no proof is built. Bottom panel, equals: the card double 3 = 6, labelled a Prop, a claim. An arrow labelled build a proof, with rfl or decide, leads to a circle with a check mark and the words the kernel accepts it: proved. A dashed branch leads to the words no proof: an error, for a false claim, which has no proof at all. A note in the corner says that #eval and #guard, given the claim, decide it and build no proof.</desc>
+  <defs>
+    <marker id="ah197" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">TWO EQUALITIES, TWO TYPES</text>
+  <g class="fig-card"><rect x="8" y="24" width="284" height="136" rx="8"/></g>
+  <text class="fig-label" x="20" y="44">== , read test-equals</text>
+  <g class="fig-card"><rect x="20" y="54" width="120" height="26" rx="6"/></g>
+  <text class="fig-goal" x="80" y="71" text-anchor="middle">double 3 == 6</text>
+  <text class="fig-ink" x="156" y="64">a Bool:</text>
+  <text class="fig-ink" x="156" y="78">a value</text>
+  <path class="fig-arrow" d="M80 82 V108" marker-end="url(#ah197)"/>
+  <text class="fig-muted" x="88" y="99">run the code</text>
+  <text class="fig-goal" x="80" y="124" text-anchor="middle">true or false</text>
+  <text class="fig-muted" x="150" y="118">#eval prints it;</text>
+  <text class="fig-muted" x="150" y="132">#guard: false stops</text>
+  <text class="fig-muted" x="150" y="146">no proof is built</text>
+  <g class="fig-card closed"><rect x="8" y="172" width="284" height="156" rx="8"/></g>
+  <text class="fig-label" x="20" y="192">= , read equals</text>
+  <g class="fig-card"><rect x="20" y="202" width="120" height="26" rx="6"/></g>
+  <text class="fig-goal" x="80" y="219" text-anchor="middle">double 3 = 6</text>
+  <text class="fig-ink" x="150" y="212">a Prop: a claim</text>
+  <path class="fig-arrow" d="M80 230 V258" marker-end="url(#ah197)"/>
+  <text class="fig-muted" x="88" y="243">build a proof</text>
+  <text class="fig-muted" x="88" y="255">(rfl, decide)</text>
+  <circle class="fig-line-accent" cx="40" cy="276" r="7"/>
+  <path class="fig-line-accent" d="M36 276 L39 280 L45 271"/>
+  <text class="fig-closed" x="54" y="276">the kernel accepts it:</text>
+  <text class="fig-closed" x="54" y="290">proved</text>
+  <path class="fig-line" stroke-dasharray="4 3" d="M140 222 H220 V286"/>
+  <text class="fig-failed" x="218" y="304" text-anchor="middle">false claim:</text>
+  <text class="fig-failed" x="218" y="318" text-anchor="middle">no proof, an error</text>
+  <text class="fig-muted" x="20" y="308">#eval, #guard on it:</text>
+  <text class="fig-muted" x="20" y="322">decided, no proof</text>
+</svg>

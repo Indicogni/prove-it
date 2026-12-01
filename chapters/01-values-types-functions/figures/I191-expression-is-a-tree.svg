@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 402" role="img">
+  <title>An expression is a tree: precedence and parentheses decide its shape, and the shape decides the value, not the left-to-right order of the text</title>
+  <desc>Three expression trees. Each operation is a small card with its operator; its two inputs hang below it, and the numbers of the expression are the leaves. Top left, 2 + 3 * 4: the root is +, its left input is the leaf 2 and its right input is a * card over the leaves 3 and 4, because * binds tighter than + and sits lower in the tree. Top right, (2 + 3) * 4: the root is *, its left input is a + card over the leaves 2 and 3, and its right input is the leaf 4, because the parentheses put + lower. The two expressions have the same numbers in the same order and different trees. Bottom, 10 - 3 - 2: the root is -, its left input is another - card over the leaves 10 and 3, and its right input is the leaf 2, because a chain of subtractions groups from the left, as (10 - 3) - 2. A note at the bottom says that parentheses and precedence decide the tree, and the tree decides the value: a card is computed after the cards below it.</desc>
+  <text class="fig-tag" x="12" y="14">SAME NUMBERS, SAME ORDER, TWO TREES</text>
+  <text class="fig-goal" x="75" y="36" text-anchor="middle">2 + 3 * 4</text>
+  <text class="fig-goal" x="225" y="36" text-anchor="middle">(2 + 3) * 4</text>
+  <path class="fig-line" d="M150 26 V182"/>
+  <g class="fig-card"><rect x="61" y="50" width="28" height="24" rx="6"/></g>
+  <text class="fig-goal" x="75" y="67" text-anchor="middle" font-size="14">+</text>
+  <path class="fig-line" d="M68 74 L44 98"/>
+  <path class="fig-line" d="M82 74 L104 96"/>
+  <text class="fig-ink" x="40" y="110" text-anchor="middle" font-size="13">2</text>
+  <g class="fig-card"><rect x="96" y="96" width="28" height="24" rx="6"/></g>
+  <text class="fig-goal" x="110" y="113" text-anchor="middle" font-size="14">*</text>
+  <path class="fig-line" d="M103 120 L90 140"/>
+  <path class="fig-line" d="M117 120 L130 140"/>
+  <text class="fig-ink" x="86" y="154" text-anchor="middle" font-size="13">3</text>
+  <text class="fig-ink" x="134" y="154" text-anchor="middle" font-size="13">4</text>
+  <text class="fig-muted" x="75" y="172" text-anchor="middle">* binds tighter:</text>
+  <text class="fig-muted" x="75" y="185" text-anchor="middle">it sits lower</text>
+  <g class="fig-card"><rect x="211" y="50" width="28" height="24" rx="6"/></g>
+  <text class="fig-goal" x="225" y="67" text-anchor="middle" font-size="14">*</text>
+  <path class="fig-line" d="M218 74 L196 96"/>
+  <path class="fig-line" d="M232 74 L256 98"/>
+  <g class="fig-card"><rect x="176" y="96" width="28" height="24" rx="6"/></g>
+  <text class="fig-goal" x="190" y="113" text-anchor="middle" font-size="14">+</text>
+  <text class="fig-ink" x="260" y="110" text-anchor="middle" font-size="13">4</text>
+  <path class="fig-line" d="M183 120 L170 140"/>
+  <path class="fig-line" d="M197 120 L210 140"/>
+  <text class="fig-ink" x="166" y="154" text-anchor="middle" font-size="13">2</text>
+  <text class="fig-ink" x="214" y="154" text-anchor="middle" font-size="13">3</text>
+  <text class="fig-muted" x="225" y="172" text-anchor="middle">parentheses put</text>
+  <text class="fig-muted" x="225" y="185" text-anchor="middle">+ lower</text>
+  <path class="fig-line" d="M12 200 H288"/>
+  <text class="fig-tag" x="12" y="218">A CHAIN OF SUBTRACTIONS</text>
+  <text class="fig-goal" x="110" y="240" text-anchor="middle">10 - 3 - 2</text>
+  <g class="fig-card"><rect x="96" y="254" width="28" height="24" rx="6"/></g>
+  <text class="fig-goal" x="110" y="271" text-anchor="middle" font-size="14">-</text>
+  <path class="fig-line" d="M103 278 L80 300"/>
+  <path class="fig-line" d="M117 278 L140 302"/>
+  <g class="fig-card"><rect x="60" y="300" width="28" height="24" rx="6"/></g>
+  <text class="fig-goal" x="74" y="317" text-anchor="middle" font-size="14">-</text>
+  <text class="fig-ink" x="146" y="314" text-anchor="middle" font-size="13">2</text>
+  <path class="fig-line" d="M67 324 L54 344"/>
+  <path class="fig-line" d="M81 324 L94 344"/>
+  <text class="fig-ink" x="50" y="358" text-anchor="middle" font-size="13">10</text>
+  <text class="fig-ink" x="98" y="358" text-anchor="middle" font-size="13">3</text>
+  <text class="fig-muted" x="232" y="290" text-anchor="middle">groups from</text>
+  <text class="fig-muted" x="232" y="303" text-anchor="middle">the left:</text>
+  <text class="fig-ink" x="232" y="320" text-anchor="middle">(10 - 3) - 2</text>
+  <path class="fig-line" d="M12 364 H288"/>
+  <text class="fig-muted" x="150" y="378" text-anchor="middle">precedence and parentheses decide the tree;</text>
+  <text class="fig-muted" x="150" y="392" text-anchor="middle">the tree decides the value</text>
+</svg>

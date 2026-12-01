@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-06: StateM threads the count through each step with no variable changing; run
+# returns (result, final state); a StateT over Except stops the chain with the error at the 4th step.
+expect = "pass"

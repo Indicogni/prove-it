@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 590" role="img">
+  <title>Proof patterns, each beside the Lean move that carries it out; proving not P reaches False from P, proof by contradiction reaches False from not C and returns to C, and contrapositive proves a different arrow</title>
+  <desc>A map of proof patterns, one card per pattern, eight cards. Each card gives the pattern's name, the chapter that teaches it, a one-line idea, and the Lean move that carries it out. Two cards have solid borders and are usable now, in chapter 03: direct proof (chain known facts, hypotheses among them, to reach the claim; a term, or exact with a named fact) and refute by computing (for a fixed claim, its decision procedure says false; prove the Bool form decide P = false, lesson 03-01; this is one case, not a counterexample to a for-all claim). Six cards have dashed borders and the word later with their lesson: cases (split into cases and prove each one; cases and rcases, lesson 05-02); proving not P (to prove not P, assume P and reach False: negation introduction, with intro, lesson 05-03); contradiction (to prove C, assume not C, reach False, and conclude C: Classical.byContradiction, lesson 05-06); contrapositive (for P implies Q, prove not Q implies not P instead; mt, short for modus tollens, gives this form, and the way back is classical, lesson 05-06); counterexample (one failing case refutes a claim about every case, chapter 06); induction (prove it for 0, then from n to n + 1; the induction tactic, chapter 08). Each card has its own small glyph: a straight arrow for direct proof, a cross for refute by computing, a fork for cases, a line that stops at a wall for proving not P, a line that stops at a wall and curves back to its start for contradiction, two arrows in opposite directions for contrapositive, a bar followed by a cross for counterexample, and a staircase for induction. Proving not P ends at the wall: False is the goal. Contradiction ends back at C: False is a step on the way to C, and the step back needs a classical principle. Contrapositive turns the arrow around: a different statement is proved, with no clash needed.</desc>
+  <defs>
+    <marker id="ah149" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="18">PROOF PATTERNS</text>
+  <text class="fig-muted" x="292" y="18" text-anchor="end">where you learn it</text>
+  <g class="fig-card"><rect x="8" y="28" width="22" height="12" rx="3"/></g>
+  <text class="fig-muted" x="36" y="38">usable now</text>
+  <rect class="fig-fence" x="112" y="28" width="22" height="12" rx="3"/>
+  <text class="fig-muted" x="140" y="38">taught later (dashed)</text>
+  <g class="fig-card"><rect x="8" y="56" width="284" height="55" rx="8"/></g>
+  <path class="fig-line" d="M15 78 H31" marker-end="url(#ah149)"/>
+  <text class="fig-label" x="44" y="73">direct proof</text>
+  <text class="fig-muted" x="284" y="73" text-anchor="end">now: 03</text>
+  <text class="fig-ink" x="44" y="89">Chain known facts to reach the claim</text>
+  <text class="fig-muted" x="44" y="104">a term, or exact with a named fact</text>
+  <g class="fig-card"><rect x="8" y="119" width="284" height="70" rx="8"/></g>
+  <path class="fig-line" d="M18 135 L30 147 M30 135 L18 147"/>
+  <text class="fig-label" x="44" y="136">refute by computing</text>
+  <text class="fig-muted" x="284" y="136" text-anchor="end">now: 03-01</text>
+  <text class="fig-ink" x="44" y="152">Fixed claim: its procedure says false</text>
+  <text class="fig-muted" x="44" y="167">Bool form: prove decide P = false</text>
+  <text class="fig-muted" x="44" y="182">one case only, not a counterexample</text>
+  <rect class="fig-fence" x="8" y="197" width="284" height="55" rx="8"/>
+  <path class="fig-line" d="M14 219 H20 L30 212 M20 219 L30 226"/>
+  <text class="fig-label" x="44" y="214">cases</text>
+  <text class="fig-muted" x="284" y="214" text-anchor="end">later: 05-02</text>
+  <text class="fig-ink" x="44" y="230">Split into cases; prove each one</text>
+  <text class="fig-muted" x="44" y="245">cases, rcases</text>
+  <rect class="fig-fence" x="8" y="260" width="284" height="55" rx="8"/>
+  <path class="fig-line" d="M14 282 H28 M28 275 V289"/>
+  <text class="fig-label" x="44" y="277">proving not P</text>
+  <text class="fig-muted" x="284" y="277" text-anchor="end">later: 05-03</text>
+  <text class="fig-ink" x="44" y="293">To prove ¬P: assume P, reach False</text>
+  <text class="fig-muted" x="44" y="308">negation introduction, with intro</text>
+  <rect class="fig-fence" x="8" y="323" width="284" height="55" rx="8"/>
+  <path class="fig-line" d="M14 342 H28 M28 335 V349"/>
+  <path class="fig-line" d="M26 352 Q21 362 16 352" marker-end="url(#ah149)"/>
+  <text class="fig-label" x="44" y="340">contradiction</text>
+  <text class="fig-muted" x="284" y="340" text-anchor="end">later: 05-06</text>
+  <text class="fig-ink" x="44" y="356">To prove C: assume ¬C, reach False</text>
+  <text class="fig-muted" x="44" y="371">Classical.byContradiction</text>
+  <rect class="fig-fence" x="8" y="386" width="284" height="70" rx="8"/>
+  <path class="fig-line" d="M14 404 H32" marker-end="url(#ah149)"/>
+  <path class="fig-line" d="M34 412 H16" marker-end="url(#ah149)"/>
+  <text class="fig-label" x="44" y="403">contrapositive</text>
+  <text class="fig-muted" x="284" y="403" text-anchor="end">later: 05-06</text>
+  <text class="fig-ink" x="44" y="419">For P → Q, prove ¬Q → ¬P instead</text>
+  <text class="fig-muted" x="44" y="434">mt, modus tollens, gives this form;</text>
+  <text class="fig-muted" x="44" y="449">the way back is classical</text>
+  <rect class="fig-fence" x="8" y="464" width="284" height="55" rx="8"/>
+  <path class="fig-line" d="M14 479 V493 M20 480 L30 492 M30 480 L20 492"/>
+  <text class="fig-label" x="44" y="481">counterexample</text>
+  <text class="fig-muted" x="284" y="481" text-anchor="end">later: 06</text>
+  <text class="fig-ink" x="44" y="497">One bad case refutes a for-all claim</text>
+  <text class="fig-muted" x="44" y="512">name the case, show it fails</text>
+  <rect class="fig-fence" x="8" y="527" width="284" height="55" rx="8"/>
+  <path class="fig-line" d="M14 556 H20 V549 H26 V542 H32"/>
+  <text class="fig-label" x="44" y="544">induction</text>
+  <text class="fig-muted" x="284" y="544" text-anchor="end">later: 08</text>
+  <text class="fig-ink" x="44" y="560">Prove it for 0, then from n to n + 1</text>
+  <text class="fig-muted" x="44" y="575">induction</text>
+</svg>

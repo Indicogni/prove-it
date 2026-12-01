@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-01 fold (M91 twist): inside `namespace NamespaceDot`, `def Nat.triple` is named
+# `NamespaceDot.Nat.triple`, so `(4 : Nat).triple` looks for `Nat.triple` and fails (Invalid field);
+# the full name works. Ties to I147 (names live in namespaces).
+expect = "pass"

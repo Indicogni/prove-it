@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-04 (M11) and 01-00, hook or preview or deeper only.
+# With autoImplicit on (plain Lean), the slip a for α in commit b's exact line becomes one more
+# implicit argument, placed first ({a : Sort u_1} before {α : Type}; fixer round 2), and
+# firstOf 1 "one" is accepted silently; with relaxedAutoImplicit on as well, the applied misspelling Lst Nat gets an
+# explicit hint. @readonly: set_option autoImplicit true is a teaching demo.
+# After the pinned error Lean keeps `countItems` with `sorry` in place of the bad type, so the file ends in the sorry state.
+expect = "sorry AutoImplicitOn.countItems"

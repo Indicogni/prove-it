@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 03-02-ex1: build a pair in the goal's order, and write the identity function as a proof of p → p.
+# `keep` has no hypothesis to satisfy (its only object is a proposition), so it has no witness;
+# `swapped` has one, tied to it by `witness_applies`. `trivial` would close `q ∧ p` from the two
+# hypotheses and hide the order of the pair, so it is denied.
+expect     = "sorry keep swapped swapped_witness"
+goal       = "pass"
+locked     = ["swapped", "keep", "swapped_witness"]
+witness    = ["swapped_witness"]
+witness_applies = { swapped_witness = "swapped" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

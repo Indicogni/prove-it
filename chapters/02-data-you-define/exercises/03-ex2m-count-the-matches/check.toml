@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry TournamentCount.BinTree.leaves TournamentCount.BinTree.nodes"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"
+# Fixer round 1: `nodes` written as `t.leaves - 1` passed every hidden check without any recursion.
+# `forbid_local` applies only to locked theorems, not to learner definitions (open-02-requests.md §9),
+# so the item refuses subtraction instead: neither count needs it, and it blocks the plainest shortcut.
+# Fixer round 2: refusing `-` does not make the shortcut impossible. `match t.leaves with | 0 => 0 |
+# k + 1 => k` derives the count without `-` and passes, and evaluation alone cannot tell it from a
+# recursive count. The README says so and asks for the recursion; the real fix is `forbid_local` for
+# learner definitions (DECISIONS/open-02-requests.md §9).
+constructs_deny = ["sub"]

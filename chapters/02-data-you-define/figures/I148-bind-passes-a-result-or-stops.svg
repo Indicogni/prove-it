@@ -1,0 +1,57 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 462" role="img">
+  <title>Bind passes a step's result on to the rest of the chain, or stops it; a state rides along as a value, with no input or output</title>
+  <desc>Top panel, Option and Except, m bind f. A card, m: a step's value, splits two ways. A solid arrow labelled "result x" leads down left to a card, f x: the rest runs with x. A dashed arrow labelled "stop" leads down right to a dashed card: the stop, unchanged; f never runs. Both cards lead into one card, the chain's value. Bottom panel, StateM: the state rides along. A card, the starting state s, leads by an arrow labelled s into a card for step 1, labelled state s in, a pair (result, s′) out; an arrow labelled (result, s′) carries both the result and the new state into a card for step 2, both in, a pair (result, s″) out; an arrow labelled (result, s″) carries both into a final card, run gives (result, s″). Under the panels: every arrow carries a value; nothing comes in from outside Lean or goes out of it.</desc>
+  <defs>
+    <marker id="i148ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <rect class="fig-fill" x="2" y="4" width="296" height="198" rx="10"/>
+  <text class="fig-label" x="10" y="21">OPTION, EXCEPT: m &gt;&gt;= f</text>
+
+  <g class="fig-card"><rect x="75" y="30" width="150" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="47" text-anchor="middle">m: a step's value</text>
+
+  <path class="fig-arrow" d="M125 56 L80 96" marker-end="url(#i148ah)"/>
+  <text class="fig-ink" x="96" y="76" text-anchor="end">result x</text>
+  <path class="fig-arrow dead" d="M175 56 L220 96" marker-end="url(#i148ah)"/>
+  <text class="fig-failed" x="204" y="76">stop</text>
+
+  <g class="fig-card"><rect x="8" y="98" width="138" height="40" rx="6"/></g>
+  <text class="fig-goal" x="77" y="115" text-anchor="middle">f x</text>
+  <text class="fig-muted" x="77" y="130" text-anchor="middle">rest runs with x</text>
+
+  <g class="fig-card failed"><rect x="154" y="98" width="138" height="40" rx="6"/></g>
+  <text class="fig-goal" x="223" y="115" text-anchor="middle">the stop, unchanged</text>
+  <text class="fig-muted" x="223" y="130" text-anchor="middle">f never runs</text>
+
+  <path class="fig-arrow" d="M77 138 L120 162" marker-end="url(#i148ah)"/>
+  <path class="fig-arrow dead" d="M223 138 L180 162" marker-end="url(#i148ah)"/>
+
+  <g class="fig-card"><rect x="75" y="164" width="150" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="181" text-anchor="middle">the chain's value</text>
+
+  <rect class="fig-fill" x="2" y="212" width="296" height="208" rx="10"/>
+  <text class="fig-label" x="10" y="229">STATEM: THE STATE RIDES ALONG</text>
+
+  <g class="fig-card"><rect x="80" y="238" width="140" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="255" text-anchor="middle">starting state s</text>
+  <path class="fig-arrow" d="M150 264 L150 288" marker-end="url(#i148ah)"/>
+  <text class="fig-muted" x="160" y="281">s</text>
+
+  <g class="fig-card"><rect x="14" y="290" width="272" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="307" text-anchor="middle">step 1: s in → (result, s′) out</text>
+  <path class="fig-arrow" d="M150 316 L150 340" marker-end="url(#i148ah)"/>
+  <text class="fig-muted" x="160" y="333">(result, s′)</text>
+
+  <g class="fig-card"><rect x="14" y="342" width="272" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="359" text-anchor="middle">step 2: both in → (result, s″) out</text>
+  <path class="fig-arrow" d="M150 368 L150 384" marker-end="url(#i148ah)"/>
+  <text class="fig-muted" x="160" y="380">(result, s″)</text>
+
+  <g class="fig-card closed"><rect x="66" y="386" width="168" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="403" text-anchor="middle">run gives (result, s″)</text>
+
+  <text class="fig-muted" x="150" y="440" text-anchor="middle">every arrow carries a value;</text>
+  <text class="fig-muted" x="150" y="454" text-anchor="middle">nothing comes in or goes out of Lean</text>
+</svg>

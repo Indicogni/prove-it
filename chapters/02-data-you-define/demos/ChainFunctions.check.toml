@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-03: `f ∘ g` applies g first, then f ((double ∘ addOne) 3 = 8, #composed); `x |> f |> g` applies f
+# first, then g (3 |> double |> addOne = 7, #piped). Number-commit candidate: (double ∘ addOne) 3,
+# with 7 (reading ∘ left to right) as the likeliest wrong answer.
+expect = "pass"

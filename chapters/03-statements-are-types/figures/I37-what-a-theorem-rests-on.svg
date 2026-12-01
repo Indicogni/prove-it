@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 446" role="img">
+  <title>A theorem rests on more than its axioms: hypotheses, definitions, library proofs and the kernel sit beside them; the axioms of the definitions and library proofs it uses show up in its own axiom list, and #print axioms lists only that layer</title>
+  <desc>A stack of layers, read from top to bottom. Top: your theorem, the statement you proved. Second: its hypotheses, what the statement assumes, such as h : P. Third: the definitions it mentions, such as IsEven or ++ on strings, and the library proofs it uses. An arrow runs from this third layer down into the fourth, labelled: their axioms show up here. Fourth, marked as the only layer that #print axioms lists: axioms, trusted without proof. Three solid boxes, propext, Quot.sound and Classical.choice, carry the word standard. Below them, a dashed box reads sorryAx, a hole, not proved; a solid box reads an axiom your file declares, your responsibility. Bottom: the kernel, which checks every proof step and trusts the axioms. The last line says that an empty axiom list still leaves every other layer in place.</desc>
+  <defs>
+    <marker id="i37ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">What a theorem rests on</text>
+  <g class="fig-card"><rect x="40" y="28" width="220" height="40" rx="8"/></g>
+  <text class="fig-goal" x="150" y="45" text-anchor="middle">your theorem</text>
+  <text class="fig-muted" x="150" y="60" text-anchor="middle">the statement you proved</text>
+  <rect class="fig-fill" x="6" y="78" width="288" height="42" rx="10"/>
+  <text class="fig-label" x="16" y="96">HYPOTHESES</text>
+  <text class="fig-ink" x="16" y="112">what the statement assumes (h : P)</text>
+  <rect class="fig-fill" x="6" y="128" width="288" height="56" rx="10"/>
+  <text class="fig-label" x="16" y="146">DEFINITIONS AND LIBRARY PROOFS</text>
+  <text class="fig-ink" x="16" y="162">the defs it mentions (IsEven, ++)</text>
+  <text class="fig-ink" x="16" y="176">and the library proofs it uses</text>
+  <path class="fig-arrow" d="M40 186 L40 210" marker-end="url(#i37ah)"/>
+  <text class="fig-accent" x="54" y="202">their axioms show up here</text>
+  <rect class="fig-fence" x="4" y="214" width="292" height="144" rx="10"/>
+  <text class="fig-label" x="16" y="232">AXIOMS: TRUSTED WITHOUT PROOF</text>
+  <text class="fig-accent" x="16" y="248">the only layer #print axioms lists</text>
+  <g class="fig-card"><rect x="12" y="258" width="62" height="26" rx="6"/></g>
+  <text class="fig-ink" x="43" y="275" text-anchor="middle">propext</text>
+  <g class="fig-card"><rect x="80" y="258" width="80" height="26" rx="6"/></g>
+  <text class="fig-ink" x="120" y="275" text-anchor="middle">Quot.sound</text>
+  <g class="fig-card"><rect x="166" y="258" width="122" height="26" rx="6"/></g>
+  <text class="fig-ink" x="227" y="275" text-anchor="middle">Classical.choice</text>
+  <text class="fig-muted" x="150" y="298" text-anchor="middle">standard: accepted in ordinary mathematics</text>
+  <g class="fig-card failed"><rect x="12" y="308" width="134" height="40" rx="6"/></g>
+  <text class="fig-failed" x="79" y="324" text-anchor="middle">sorryAx</text>
+  <text class="fig-ink" x="79" y="339" text-anchor="middle">a hole, not proved</text>
+  <g class="fig-card"><rect x="154" y="308" width="134" height="40" rx="6"/></g>
+  <text class="fig-ink" x="221" y="324" text-anchor="middle">axiom in your file</text>
+  <text class="fig-ink" x="221" y="339" text-anchor="middle">your responsibility</text>
+  <g class="fig-card"><rect x="40" y="368" width="220" height="54" rx="8"/></g>
+  <text class="fig-goal" x="150" y="385" text-anchor="middle">the kernel</text>
+  <text class="fig-muted" x="150" y="400" text-anchor="middle">checks every proof step;</text>
+  <text class="fig-muted" x="150" y="414" text-anchor="middle">trusts the axioms</text>
+  <text class="fig-muted" x="150" y="438" text-anchor="middle">empty list: the other layers still apply</text>
+</svg>

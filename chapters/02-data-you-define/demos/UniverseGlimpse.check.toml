@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-05 :::deeper fold only (@readonly), beside figure I18: `@List.cons` shows `Type u_1`; Nat and
+# List Nat live in Type, and Type itself in Type 1. Chapter 41 explains universes.
+expect = "pass"

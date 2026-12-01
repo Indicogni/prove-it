@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-03.
+# Application binds tighter than +: double 2 + 1 is 5, double (2 + 1) is 6. Anchors noParens,
+# parens.
+expect = "pass"

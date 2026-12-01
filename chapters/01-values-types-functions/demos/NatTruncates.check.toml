@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: README hook, 01-02 (and 01-00).
+# Nat subtraction stops at 0 (5 - 7 is 0); Int gives -2; a bare 5 - 7 is a Nat computation because
+# numerals default to Nat. Anchors natSub, intSub, bareSub.
+expect = "pass"

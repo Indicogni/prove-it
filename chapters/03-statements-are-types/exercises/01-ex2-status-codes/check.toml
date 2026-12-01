@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-01 core, code variant. `created_ok` holds by `rfl` (or `decide`); `not_found_below_500`
+# needs `decide` (`rfl` on `<` fails); `not_found_not_below_400` is the Bool form of a false
+# comparison, a genuine statement, proved by `decide` (`rfl` also closes it: both sides compute to
+# `false`). Together g2 and g3 place 404 among the client errors, 400 to 499.
+expect     = "sorry created_ok not_found_below_500 not_found_not_below_400"
+goal       = "pass"
+locked     = ["created_ok", "not_found_below_500", "not_found_not_below_400"]
+witness    = "none reason=statements about fixed values, no hypotheses"
+hypotheses = "all-used"

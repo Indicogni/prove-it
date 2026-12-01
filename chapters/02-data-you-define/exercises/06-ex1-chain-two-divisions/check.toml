@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 02-06-ex1: the learner writes the body of ratioOfRatios with do and two ←; the hidden fragment
+# evaluates it. Reference: do; let x ← safeDiv a b; let y ← safeDiv c d; safeDiv x y.
+# Learner walk: `some 0` on failure (a hand-written match) fails the zero-divisor checks;
+# safeDiv y x (the wrong order) fails the first check (5 / 20 is 0).
+expect  = "sorry RatioChain.ratioOfRatios"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"
+# Fixer round 1: `/` is refused, so every division goes through safeDiv. Before, the shortcut
+# `if b == 0 || d == 0 then none else safeDiv (a / b) (c / d)` passed every hidden check.
+# Fixer round 2: the item's skill is the chain with `do` and `←`, and a two-value `match` on the two
+# safeDiv results (`match safeDiv a b, safeDiv c d with | some x, some y => safeDiv x y | _, _ => none`)
+# passed every hidden check without it. `match` is refused too. `Option.bind` chains, the form the
+# lesson shows before `do`, are accepted.
+constructs_deny = ["div", "match"]

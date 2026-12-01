@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Review 01. The flaw: `refund` returns `Nat`, so it can never be negative, and `Nat` subtraction
+# stops at zero (lesson 01-02): `refund 30 50` is 0, which forgives the 20 the customer owes.
+# The reveal: the team's own test `#guard refund 30 50 == -20` no longer elaborates, because `-20`
+# needs a `Nat` with a minus sign, and Lean reports "failed to synthesize" at that test.
+# The fix: the result type `Int` (`def refund (paid fee : Nat) : Int :=`); Lean then computes
+# `paid - fee` in `Int` (demos/NatInsideInt.lean). `(paid fee : Int) : Int` passes too.
+# The tests sit outside the GAP region, so editing or deleting them is refused by the overlay.
+expect  = "error failed-to-synthesize"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the review is graded by the team's tests and hidden evaluations"

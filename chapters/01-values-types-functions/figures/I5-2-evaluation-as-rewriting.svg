@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>Frame 2: the two ways meet at 3 + 3, the left after one more rewrite, the right after two</title>
+  <desc>Stepped figure about evaluation as rewriting, frame 2 of 3. The two cards of frame 1, double 3 on the left and (1 + 2) + (1 + 2) on the right, continue one rewrite per arrow. From double 3, an arrow labelled unfold double leads to the card 3 + 3. From (1 + 2) + (1 + 2), an arrow labelled add the left sum leads to the card 3 + (1 + 2), and from there an arrow labelled add the right sum leads to the same card, 3 + 3. A note says the two paths have met.</desc>
+  <defs>
+    <marker id="i5ah2" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">NEXT REWRITES: THE PATHS MEET</text>
+  <g class="fig-card"><rect x="85" y="22" width="130" height="28" rx="8"/></g>
+  <text class="fig-goal" x="150" y="40" text-anchor="middle">double (1 + 2)</text>
+  <path class="fig-arrow" d="M118 52 L76 98" marker-end="url(#i5ah2)"/>
+  <text class="fig-label" x="58" y="80" text-anchor="middle">add</text>
+  <path class="fig-arrow" d="M182 52 L224 98" marker-end="url(#i5ah2)"/>
+  <text class="fig-label" x="256" y="72" text-anchor="middle">unfold</text>
+  <text class="fig-label" x="256" y="85" text-anchor="middle">double</text>
+  <g class="fig-card"><rect x="10" y="100" width="120" height="28" rx="8"/></g>
+  <text class="fig-goal" x="70" y="118" text-anchor="middle">double 3</text>
+  <g class="fig-card"><rect x="150" y="100" width="142" height="28" rx="8"/></g>
+  <text class="fig-goal" x="221" y="118" text-anchor="middle">(1 + 2) + (1 + 2)</text>
+  <path class="fig-arrow" d="M221 130 V160" marker-end="url(#i5ah2)"/>
+  <text class="fig-label" x="212" y="149" text-anchor="end">add the left sum</text>
+  <g class="fig-card"><rect x="160" y="162" width="122" height="28" rx="8"/></g>
+  <text class="fig-goal" x="221" y="180" text-anchor="middle">3 + (1 + 2)</text>
+  <path class="fig-arrow" d="M72 130 L130 226" marker-end="url(#i5ah2)"/>
+  <text class="fig-label" x="64" y="186" text-anchor="middle">unfold</text>
+  <text class="fig-label" x="64" y="199" text-anchor="middle">double</text>
+  <path class="fig-arrow" d="M221 192 L172 226" marker-end="url(#i5ah2)"/>
+  <text class="fig-label" x="226" y="216" text-anchor="start">add the</text>
+  <text class="fig-label" x="226" y="229" text-anchor="start">right sum</text>
+  <g class="fig-card"><rect x="105" y="228" width="90" height="28" rx="8"/></g>
+  <text class="fig-goal" x="150" y="246" text-anchor="middle">3 + 3</text>
+  <path class="fig-line" d="M12 340 H288"/>
+  <text class="fig-muted" x="150" y="360" text-anchor="middle">the two paths meet at the</text>
+  <text class="fig-muted" x="150" y="374" text-anchor="middle">same expression</text>
+</svg>

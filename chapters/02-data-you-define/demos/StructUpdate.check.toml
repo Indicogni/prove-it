@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-01, M57: a structure update builds a new value and leaves `current` unchanged
+# (#currentRevoked = false, #afterRevoked = true); two values with equal fields are equal by `rfl`,
+# with no notion of identity. `.1` reads the first field. Commit b of 02-01 asks for current.revoked.
+expect = "pass"

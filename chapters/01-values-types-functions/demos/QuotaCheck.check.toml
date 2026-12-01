@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-02 code example (salvage rank 8).
+# The check remaining - cost >= 0 never refuses on Nat (0 - 500 is 0, so the answer is true); on
+# Int it refuses. The old course wrote it as a dead else branch; here it is a check that cannot
+# fail.
+expect = "pass"

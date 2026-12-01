@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-04 commit a (and the AI item 02-ai1): a fourth flag doubles the values (#count = 16), and 4 of
+# them are revoked yet marked active (#revokedActive). Nothing in the type ties `active` to the others.
+expect = "pass"

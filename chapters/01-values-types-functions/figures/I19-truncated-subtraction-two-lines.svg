@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 334" role="img">
+  <title>The same subtraction, 5 minus 7, lands on minus 2 on the integer line and stops at 0 on the natural-number line: a value, not an error</title>
+  <desc>Two number lines, one above the other. Top: the integers, labelled ℤ, written Int, with ticks from minus 3 to 6 and dots at both ends, because the line goes on in both directions. A curved arrow labelled 5 − 7 starts at an open circle on 5 and moves left to a filled circle on minus 2, labelled lands on −2. Bottom: the natural numbers, labelled ℕ, written Nat, with ticks from 0 to 6 and dots only on the right. Left of 0 stands a hatched wall, labelled nothing below 0. A curved arrow labelled 5 − 7 starts at an open circle on 5 and ends at a filled circle on 0, against the wall, labelled stops at 0, a value, not an error. A note at the bottom says: ℤ has −2, so the subtraction lands there; ℕ has no −2, so the subtraction stops at 0.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">ONE SUBTRACTION, 5 − 7, ON TWO LINES</text>
+
+  <!-- The integer line -->
+  <text class="fig-goal" x="12" y="36">ℤ, written Int</text>
+  <text class="fig-label" x="147" y="54" text-anchor="middle">5 − 7</text>
+  <path class="fig-arrow" d="M238 92 C 220 52, 74 52, 58 90" marker-end="url(#ah)"/>
+  <path class="fig-line" d="M22 100 H278"/>
+  <text class="fig-muted" x="12" y="104" text-anchor="middle">…</text>
+  <text class="fig-muted" x="288" y="104" text-anchor="middle">…</text>
+  <path class="fig-line" d="M30 96 V104 M56 96 V104 M82 96 V104 M108 96 V104 M134 96 V104 M160 96 V104 M186 96 V104 M212 96 V104 M238 96 V104 M264 96 V104"/>
+  <text class="fig-ink" x="30" y="119" text-anchor="middle">−3</text>
+  <text class="fig-ink" x="56" y="119" text-anchor="middle">−2</text>
+  <text class="fig-ink" x="82" y="119" text-anchor="middle">−1</text>
+  <text class="fig-ink" x="108" y="119" text-anchor="middle">0</text>
+  <text class="fig-ink" x="134" y="119" text-anchor="middle">1</text>
+  <text class="fig-ink" x="160" y="119" text-anchor="middle">2</text>
+  <text class="fig-ink" x="186" y="119" text-anchor="middle">3</text>
+  <text class="fig-ink" x="212" y="119" text-anchor="middle">4</text>
+  <text class="fig-ink" x="238" y="119" text-anchor="middle">5</text>
+  <text class="fig-ink" x="264" y="119" text-anchor="middle">6</text>
+  <circle class="fig-line" cx="238" cy="100" r="4"/>
+  <circle class="fig-ink" cx="56" cy="100" r="4.5"/>
+  <text class="fig-muted" x="238" y="135" text-anchor="middle">start</text>
+  <text class="fig-goal" x="56" y="135" text-anchor="middle">lands on −2</text>
+
+  <path class="fig-line" d="M12 152 H288"/>
+
+  <!-- The natural-number line -->
+  <text class="fig-goal" x="12" y="172">ℕ, written Nat</text>
+  <text class="fig-label" x="173" y="188" text-anchor="middle">5 − 7</text>
+  <path class="fig-arrow" d="M238 222 C 222 190, 126 190, 110 220" marker-end="url(#ah)"/>
+  <rect class="fig-fill" x="86" y="206" width="12" height="36"/>
+  <path class="fig-line" d="M98 204 V244 M86 204 V244 M86 212 L98 204 M86 222 L98 214 M86 232 L98 224 M86 242 L98 234"/>
+  <text class="fig-muted" x="46" y="220" text-anchor="middle">nothing</text>
+  <text class="fig-muted" x="46" y="233" text-anchor="middle">below 0</text>
+  <path class="fig-line" d="M108 230 H278"/>
+  <text class="fig-muted" x="288" y="234" text-anchor="middle">…</text>
+  <path class="fig-line" d="M108 226 V234 M134 226 V234 M160 226 V234 M186 226 V234 M212 226 V234 M238 226 V234 M264 226 V234"/>
+  <text class="fig-ink" x="108" y="249" text-anchor="middle">0</text>
+  <text class="fig-ink" x="134" y="249" text-anchor="middle">1</text>
+  <text class="fig-ink" x="160" y="249" text-anchor="middle">2</text>
+  <text class="fig-ink" x="186" y="249" text-anchor="middle">3</text>
+  <text class="fig-ink" x="212" y="249" text-anchor="middle">4</text>
+  <text class="fig-ink" x="238" y="249" text-anchor="middle">5</text>
+  <text class="fig-ink" x="264" y="249" text-anchor="middle">6</text>
+  <circle class="fig-line" cx="238" cy="230" r="4"/>
+  <circle class="fig-ink" cx="108" cy="230" r="4.5"/>
+  <text class="fig-muted" x="238" y="265" text-anchor="middle">start</text>
+  <text class="fig-goal" x="108" y="265" text-anchor="middle">stops at 0</text>
+  <text class="fig-muted" x="108" y="278" text-anchor="middle">a value, not an error</text>
+
+  <path class="fig-line" d="M12 290 H288"/>
+  <text class="fig-muted" x="150" y="306" text-anchor="middle">ℤ has −2, so the subtraction lands there;</text>
+  <text class="fig-muted" x="150" y="320" text-anchor="middle">ℕ has no −2, so the subtraction stops at 0</text>
+</svg>

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry WhichAreSituations.isSituation"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

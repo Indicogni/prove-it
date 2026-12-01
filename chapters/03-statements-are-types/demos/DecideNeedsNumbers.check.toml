@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-04: "Expected type must not contain free variables": `decide` runs a computation on a
+# statement about fixed values, and `a ∣ c` mentions the variables `a` and `c`. Pinned with `#guard_msgs` (no
+# message kind exists for it yet, DECISIONS/open-03-engine-requests.md); error recovery closes
+# `chain` with `sorry`. The hint names `+revert`, a config option the course denies before 23-05.
+expect = "sorry chain"

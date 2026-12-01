@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>Every value has exactly one type: a bare numeral becomes a Nat, an ascription such as (5 : Int) picks another type, and a value a type cannot hold is refused, not converted</title>
+  <desc>Four fenced regions, one per type, each holding a few of its values. Nat holds 0, 1, 2, 5 and dots, with the note no negatives. Int holds dots, minus 2, 0, 5 and dots, with the note negatives too. Bool holds true and false, with the note exactly two values. String holds "Prove It" and "quota", with the note text. Above the regions, two inputs. On the left, a bare numeral 5 with the note no type written; an arrow from it ends on the 5 inside Nat. On the right, (5 : Int) with the note the ascription says Int; an arrow from it ends on the 5 inside Int. So the 5 in Nat and the 5 in Int are two different values. At the bottom, a dashed card lists two ascriptions Lean refuses, (−3 : Nat) and (5 : String), with the words refused, not converted, and a reason for each: Nat has no −3, and 5 is not text. Lean does not turn a value into whatever type is asked for.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">EVERY VALUE HAS EXACTLY ONE TYPE</text>
+
+  <!-- Inputs -->
+  <text class="fig-goal" x="78" y="38" text-anchor="middle" font-size="14">5</text>
+  <text class="fig-muted" x="78" y="54" text-anchor="middle">no type written</text>
+  <text class="fig-goal" x="222" y="38" text-anchor="middle">(5 : Int)</text>
+  <text class="fig-muted" x="222" y="54" text-anchor="middle">the ascription</text>
+  <text class="fig-muted" x="222" y="67" text-anchor="middle">says Int</text>
+  <path class="fig-arrow" d="M78 60 V126" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M222 73 V126" marker-end="url(#ah)"/>
+
+  <!-- Nat -->
+  <rect class="fig-fence" x="12" y="88" width="132" height="96" rx="8"/>
+  <text class="fig-goal" x="22" y="106">Nat</text>
+  <text class="fig-ink" x="28" y="143" text-anchor="middle">0</text>
+  <text class="fig-ink" x="46" y="143" text-anchor="middle">1</text>
+  <text class="fig-ink" x="62" y="143" text-anchor="middle">2</text>
+  <text class="fig-goal" x="78" y="143" text-anchor="middle" font-size="13">5</text>
+  <text class="fig-ink" x="96" y="143" text-anchor="middle">…</text>
+  <text class="fig-muted" x="78" y="172" text-anchor="middle">no negatives</text>
+
+  <!-- Int -->
+  <rect class="fig-fence" x="156" y="88" width="132" height="96" rx="8"/>
+  <text class="fig-goal" x="166" y="106">Int</text>
+  <text class="fig-ink" x="168" y="143" text-anchor="middle">…</text>
+  <text class="fig-ink" x="186" y="143" text-anchor="middle">−2</text>
+  <text class="fig-ink" x="206" y="143" text-anchor="middle">0</text>
+  <text class="fig-goal" x="222" y="143" text-anchor="middle" font-size="13">5</text>
+  <text class="fig-ink" x="240" y="143" text-anchor="middle">…</text>
+  <text class="fig-muted" x="222" y="172" text-anchor="middle">negatives too</text>
+
+  <!-- Bool -->
+  <rect class="fig-fence" x="12" y="198" width="132" height="76" rx="8"/>
+  <text class="fig-goal" x="22" y="216">Bool</text>
+  <text class="fig-ink" x="52" y="243" text-anchor="middle">true</text>
+  <text class="fig-ink" x="104" y="243" text-anchor="middle">false</text>
+  <text class="fig-muted" x="78" y="266" text-anchor="middle">exactly two values</text>
+
+  <!-- String -->
+  <rect class="fig-fence" x="156" y="198" width="132" height="76" rx="8"/>
+  <text class="fig-goal" x="166" y="216">String</text>
+  <text class="fig-ink" x="222" y="236" text-anchor="middle">"Prove It"</text>
+  <text class="fig-ink" x="222" y="250" text-anchor="middle">"quota"</text>
+  <text class="fig-muted" x="222" y="266" text-anchor="middle">text</text>
+
+  <!-- Refused -->
+  <g class="fig-card failed"><rect x="12" y="290" width="276" height="88" rx="8"/></g>
+  <text class="fig-failed" x="150" y="308" text-anchor="middle">refused, not converted</text>
+  <text class="fig-goal" x="84" y="330" text-anchor="middle">(−3 : Nat)</text>
+  <text class="fig-goal" x="216" y="330" text-anchor="middle">(5 : String)</text>
+  <text class="fig-muted" x="84" y="346" text-anchor="middle">Nat has no −3</text>
+  <text class="fig-muted" x="216" y="346" text-anchor="middle">5 is not text</text>
+  <text class="fig-muted" x="150" y="368" text-anchor="middle">Lean does not bend a value to fit</text>
+</svg>

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-06 code half, M90: each step returns a value; the do chain stops at the first
+# Except.error or none and the later steps never run; >>= gives the same result; Id.run runs a do
+# block with no effect at all.
+expect = "pass"

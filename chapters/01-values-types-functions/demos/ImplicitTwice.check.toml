@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-04 (I45, I153).
+# The implicit α is filled by unification from the arguments; #check (twice) shows ?m placeholders
+# when nothing fixes α; (α := Nat) and @twice Nat fill it by hand.
+expect = "pass"

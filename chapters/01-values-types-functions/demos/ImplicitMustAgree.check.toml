@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-04.
+# firstOf 1 "one": unification fixes α from "one" to String, so the numeral 1 must be a String and
+# Lean refuses ("failed to synthesize OfNat String 1").
+expect = "pass"

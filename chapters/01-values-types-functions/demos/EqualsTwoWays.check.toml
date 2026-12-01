@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-05 (M4 preview).
+# double 3 = 6 is a Prop; double 3 == 6 is a Bool. Chapter 03 explains the difference.
+# Fixer round 2: #eval and #guard on a decidable Prop decide it (false for double 3 = 7; the
+# #guard on double 3 = 6 passes) and build no proof; 01-05's M4 box says so.
+expect = "pass"

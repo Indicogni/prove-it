@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440" role="img">
+  <title>When each constructor carries only its own data, a value with data from the wrong situation has no shape to be built from</title>
+  <desc>Top panel, headed one record with every field: a single card with five slots, one per row: phase, user, token, expiresAt, reason. Every slot is always there. Beside it a dashed card, marked zombie, fills the phase slot with signed out and still fills the token, expiresAt and reason slots: the record allows it. Bottom panel, headed one constructor per situation: three cards. The signed out card has no slots. The active card has three typed slots: user : String; token : Nat; expiresAt : Nat. The revoked card has two typed slots: user : String; reason : RevokeReason, one of the reasons for revoking. Below them, a revoked card with an extra token slot is drawn dashed and crossed out, marked cannot be written: the revoked constructor has no slot for a token.</desc>
+  <text class="fig-label" x="8" y="16">ONE RECORD WITH EVERY FIELD</text>
+  <rect class="fig-fill" x="2" y="24" width="296" height="150" rx="10"/>
+  <g class="fig-card"><rect x="10" y="36" width="120" height="126" rx="8"/></g>
+  <text class="fig-goal" x="70" y="54" text-anchor="middle">every value has</text>
+  <text class="fig-ink" x="22" y="76">phase</text>
+  <text class="fig-ink" x="22" y="94">user</text>
+  <text class="fig-ink" x="22" y="112">token</text>
+  <text class="fig-ink" x="22" y="130">expiresAt</text>
+  <text class="fig-ink" x="22" y="148">reason</text>
+  <g class="fig-card failed"><rect x="138" y="36" width="156" height="126" rx="8"/></g>
+  <text class="fig-goal" x="216" y="54" text-anchor="middle">zombie</text>
+  <text class="fig-ink" x="146" y="76">phase: signed out</text>
+  <text class="fig-ink" x="146" y="94">user: (any)</text>
+  <text class="fig-ink" x="146" y="112">token: still here</text>
+  <text class="fig-ink" x="146" y="130">expiresAt: (any)</text>
+  <text class="fig-ink" x="146" y="148">reason: still here</text>
+
+  <text class="fig-label" x="8" y="198">ONE CONSTRUCTOR PER SITUATION</text>
+  <rect class="fig-fill" x="2" y="206" width="296" height="226" rx="10"/>
+  <g class="fig-card"><rect x="4" y="216" width="74" height="40" rx="8"/></g>
+  <text class="fig-goal" x="41" y="232" text-anchor="middle">signed out</text>
+  <text class="fig-muted" x="41" y="248" text-anchor="middle">no slots</text>
+  <g class="fig-card"><rect x="82" y="216" width="114" height="80" rx="8"/></g>
+  <text class="fig-goal" x="139" y="232" text-anchor="middle">active</text>
+  <text class="fig-ink" x="88" y="252">user : String</text>
+  <text class="fig-ink" x="88" y="268">token : Nat</text>
+  <text class="fig-ink" x="88" y="284">expiresAt : Nat</text>
+  <g class="fig-card"><rect x="200" y="216" width="96" height="80" rx="8"/></g>
+  <text class="fig-goal" x="248" y="232" text-anchor="middle">revoked</text>
+  <text class="fig-ink" x="205" y="252">user : String</text>
+  <text class="fig-ink" x="205" y="268">reason :</text>
+  <text class="fig-ink" x="210" y="284">RevokeReason</text>
+
+  <g class="fig-card failed"><rect x="150" y="320" width="140" height="64" rx="8"/></g>
+  <text class="fig-goal" x="220" y="336" text-anchor="middle">revoked</text>
+  <text class="fig-ink" x="160" y="354">user, reason,</text>
+  <text class="fig-ink" x="160" y="370">and a token</text>
+  <path class="fig-line" d="M150 320 L290 384"/>
+  <path class="fig-line" d="M290 320 L150 384"/>
+  <text class="fig-failed" x="76" y="348" text-anchor="middle">cannot be written:</text>
+  <text class="fig-ink" x="76" y="364" text-anchor="middle">revoked has no</text>
+  <text class="fig-ink" x="76" y="380" text-anchor="middle">slot for a token</text>
+  <text class="fig-muted" x="150" y="410" text-anchor="middle">each piece of data lives in</text>
+  <text class="fig-muted" x="150" y="424" text-anchor="middle">the one situation it belongs to</text>
+</svg>

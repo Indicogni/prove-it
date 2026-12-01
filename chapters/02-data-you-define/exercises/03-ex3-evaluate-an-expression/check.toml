@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Stretch for lesson 02-03 (off the clock). The learner writes the bodies of `Expr.eval` and
+# `Expr.size` by structural recursion; the hidden fragment evaluates both on the three supplied trees,
+# a one-node tree and a deeper tree built only in the fragment.
+# Learner walk: add and mul swapped still gives 14 on 2 + 3 * 4 (2 ⋅ (3 + 4) is also 14), and fails on
+# (2 + 3) * 4 (10, not 20): EXPLAIN.md uses that coincidence. A size that counts only the numbers gives
+# 3 on 2 + 3 * 4 and fails. The `Expr` type is exact: it seeds the stack-vm capstone.
+expect  = "sorry EvalExpr.Expr.eval EvalExpr.Expr.size"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks two functions by evaluation"

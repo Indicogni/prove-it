@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 02-02-ex2: the learner writes the body of `decode` as an if-chain (match arrives in 02-03; `==`
+# needs the `beq-early` row of DECISIONS/open-02-registry.md). Option Phase has no `==` before 02-05,
+# so the hidden checks are `example … := rfl` on the codes 0 to 3, 4 and 100.
+# Learner walk: an answer with no `none` (the last `else` gives `some Phase.revoked`) fails at
+# code 4; an answer off by one (1 is signedOut, …) fails at code 0. Both name lesson 02-02.
+expect  = "sorry DecodePhase.decode"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

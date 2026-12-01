@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-04 (three kinds of brackets). A round-bracket argument with a default, (tip : Nat := 10),
+# may be left out at the call; braces never have a default.
+expect = "pass"

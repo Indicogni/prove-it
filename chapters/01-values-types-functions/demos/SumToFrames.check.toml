@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-00 (LAB, the static Stepper fallback, quoted in a :::preview).
+# sumTo 3 unfolds to 3 + (2 + (1 + 0)) and then computes to 6; every neighbouring pair of frames is
+# proved by rfl. The first three steps use the definition of sumTo, the rest are arithmetic.
+# Anchor sum3.
+expect = "pass"

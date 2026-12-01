@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 01-04-ex1: four definition bodies built from always and twice. Reference: g1
+# `always (α := String) 5`, g2 `@always Bool 5`, g3 `twice exclaim`, g4 `twice doubleInt`.
+# Fixer round 1: constructs_deny refuses `fun` (`fun s => 5`, or a hand-written
+# `fun n => doubleInt (doubleInt n)`, would skip always and twice) and type ascriptions. The
+# hidden fragment evaluates each definition at two inputs and pins the types of the first two.
+# Not graded yet: which form fills α. In g1 and g2 the declared type lets plain `always 5` pass.
+# Per-definition checks (constructs_deny_by_name, names_used) do grade it on a scratch copy (see
+# AUDIT-LOG/01.md, fixer round 1), but `./prove dev gen --check` accepts them only on `locked`
+# theorems, and dropping the declared types breaks the challenge copy (`def x := sorry` cannot be
+# elaborated): DECISIONS/open-01-engine-messages.md §5. Restore row in AUDIT-LOG/01.md.
+# Fixer round 2: untyped definitions with a typed starter break the hidden checks' names, and a
+# GAP behind asIs, let or a lambda still gets α from the declared type (§5, round 2). The README
+# says the form is not graded.
+# Learner walk (AUDIT-LOG/01.md, 01-04-ex1, fixer round 1): see the entry for the verdict lines.
+expect  = "sorry FillAlpha.fiveForText FillAlpha.fiveForBool FillAlpha.shout FillAlpha.quadrupleInt"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks functions by evaluation"
+constructs_deny = ["fun", "type-ascription"]

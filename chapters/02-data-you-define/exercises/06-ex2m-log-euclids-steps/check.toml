@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 02-06-ex2m: the learner writes the body of gcdSteps: a match on fuel, and in the step case a do
+# block that appends (a, b) to the log with modify, then returns a or recurses on (b, a % b). The
+# hidden fragment runs it from an empty log and compares (result, log) with ==.
+# Learner walk: logging after the recursive call reverses the log and fails the first check;
+# recursing on (a % b, b) (a and b swapped) loops to the fuel limit and fails the first check.
+expect  = "sorry GcdLog.gcdSteps"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

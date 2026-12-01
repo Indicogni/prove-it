@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 02-03 math half (and 02-00): leaves = nodes + 1 on three brackets (#guard); the
+# five-player bracket has 5 leaves and 4 nodes (#fiveLeaves, #fiveNodes). For every tree this is a
+# theorem proved by induction on trees in chapter 08 (M39). Do not reuse these definitions as an
+# exercise answer: 02-03-ex2m asks the learner to write leaves and nodes.
+expect = "pass"

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 02-00: a bare unknown name in a pattern is a new variable, not the constructor. Lean warns twice
+# (unused variable, "resembles constructor"); isZero still answers for every input. Here the last
+# row binds `zero` to every value that is not a successor, so the answer happens to be right.
+# Fixer round 2: inside `def MyNat.isZeroInside`, Lean also looks names up in the namespace
+# `MyNat`, so a bare `zero` in the first row is the constructor (no message; a variable would make
+# the second row redundant, an error); #insideOnOne = false. `first` pins a match whose rows return
+# `none` and `some x`, the two names the course writes without `Option.` (02-00 and 02-00-ex2).
+expect = "pass"

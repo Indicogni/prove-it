@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-02/02-03/02-00 math: Peano naturals; add recurses on its second argument, so
+# `add two zero = two` and `add two three = succ (add two two)` hold by rfl (chapter 07 returns to which
+# side the recursion is on). #twoPlusThree = 5. Lean prints a MyNat value as a tree of constructors.
+expect = "pass"

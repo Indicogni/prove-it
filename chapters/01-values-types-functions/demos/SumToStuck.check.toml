@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-00 and 01-05, the stuck trace of the Evaluation Stepper model
+# labs/models/evaluation-stepper/01-values-types-functions/demos/SumToFrames.json (its `out`).
+# With a variable n, `sumTo n` does not unfold (which line applies depends on whether n is 0), so
+# `rfl` fails against the closed form. Unpinned on purpose: the Stepper shows this file's output.
+expect = "error rfl-failed"

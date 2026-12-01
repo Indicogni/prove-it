@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 02-02-ex2m: the learner lists the full binary trees with four leaves. There are five (the Catalan
+# number C3; the README does not say so). The hidden fragment derives BEq for BinTree, counts leaves
+# with its own helper, and checks: every tree has four leaves, no tree is listed twice, and the list
+# has five trees. Learner walk: four trees fail the length check; five trees with one listed twice
+# fail the duplicate check; a three-leaf tree in the list fails the leaf check. All name 02-02.
+expect  = "sorry FiveBrackets.fourLeafTrees"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a list of values by evaluation"

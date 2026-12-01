@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-03.
+# absDiff 3 7 is 4 where 3 - 7 is 0; if chooses which subtraction to do.
+expect = "pass"

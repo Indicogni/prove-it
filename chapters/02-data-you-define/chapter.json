@@ -36,11 +36,183 @@
   "figures_home": [
     "I18",
     "I21",
+    "I21b",
     "I34",
     "I43",
+    "I43b",
     "I44",
     "I134",
     "I148"
+  ],
+  "local_tags": [
+    {
+      "tag": "count-fields",
+      "lesson": "02-01",
+      "belief": "A structure has as many values as it has fields, or the counts of its fields add up.",
+      "truth": "A structure value is one choice for every field, so the counts multiply: three `Bool` fields give 2 × 2 × 2 values."
+    },
+    {
+      "tag": "count-situations",
+      "lesson": "02-01",
+      "belief": "A type has exactly the values its designer had in mind.",
+      "truth": "A type has every value its definition allows; `Session` allows eight, and the service meant four of them."
+    },
+    {
+      "tag": "list-is-array",
+      "lesson": "02-02",
+      "belief": "A list literal such as `[1, 2, 3]` is a block of three slots.",
+      "truth": "It is notation for `List.cons 1 (List.cons 2 (List.cons 3 List.nil))`: three `cons` applications and one `nil`."
+    },
+    {
+      "tag": "list-ends-in-element",
+      "lesson": "02-02",
+      "belief": "The last `cons` of a list holds the last element on its own.",
+      "truth": "Every `cons` holds an element and a whole list; the chain always ends with `List.nil`, the empty list."
+    },
+    {
+      "tag": "nat-is-bits",
+      "lesson": "02-02",
+      "belief": "Lean's `Nat` is defined as a machine integer of fixed width.",
+      "truth": "`Nat` is defined by two constructors, `zero` and `succ`, and has no largest value; compiled code uses a faster representation, which does not change the definition."
+    },
+    {
+      "tag": "ctor-computes",
+      "lesson": "02-02",
+      "belief": "A constructor runs code: `Expr.add a b` adds two numbers.",
+      "truth": "A constructor only builds a value that records its arguments; `Expr.add a b` is a node of a tree, and a function such as `eval` decides later what it means."
+    },
+    {
+      "tag": "missing-case-runtime",
+      "lesson": "02-03",
+      "belief": "A `match` that leaves out a case compiles, and fails only when that case shows up at run time.",
+      "truth": "Lean refuses the definition and names the missing constructor; there is no function to run."
+    },
+    {
+      "tag": "missing-case-warning",
+      "lesson": "02-03",
+      "belief": "A missing case is only a warning; the definition is accepted.",
+      "truth": "It is an error: Lean reports `Missing cases`, and the definition does not build."
+    },
+    {
+      "tag": "wildcard-harmless",
+      "lesson": "02-03",
+      "belief": "A wildcard row `_` only catches the cases you forgot to list today.",
+      "truth": "It also catches every constructor added later, so Lean's missing-case check never stops at that function again."
+    },
+    {
+      "tag": "typo-is-error",
+      "lesson": "02-03",
+      "belief": "A misspelled constructor name in a pattern is an unknown-name error.",
+      "truth": "An unknown lowercase name in a pattern is a new variable that matches everything; Lean only warns that it is unused, or reports the rows after it as redundant."
+    },
+    {
+      "tag": "recursion-needs-counter",
+      "lesson": "02-03",
+      "belief": "A recursive function needs a counter or a loop variable to know when to stop.",
+      "truth": "Structural recursion stops because each call gets a smaller piece of the input; on a list the pieces end at `[]`."
+    },
+    {
+      "tag": "recursion-is-circular",
+      "lesson": "02-03",
+      "belief": "Defining `length` in terms of `length` is circular, so Lean cannot accept it.",
+      "truth": "Each call is on a strictly smaller piece, the tail, so the calls end at `[]`; Lean checks that every recursive call is on such a piece."
+    },
+    {
+      "tag": "compose-order",
+      "lesson": "02-03",
+      "belief": "`f ∘ g` runs `f` first and then `g`, in reading order.",
+      "truth": "`(f ∘ g) x` is `f (g x)`, so `g` runs first; `x |> g |> f` writes the same chain in running order."
+    },
+    {
+      "tag": "extra-flag-fixes",
+      "lesson": "02-04",
+      "belief": "Adding one more flag, or a function that checks the flags, removes the bad states.",
+      "truth": "Each `Bool` field doubles the number of values; bad states disappear only when the type can no longer express them."
+    },
+    {
+      "tag": "store-derived-state",
+      "lesson": "02-04",
+      "belief": "Every situation the service talks about should be stored as a field.",
+      "truth": "A situation that follows from other data and the clock, such as expiry, is better computed; storing it as well creates values where the two disagree."
+    },
+    {
+      "tag": "everything-printable",
+      "lesson": "02-05",
+      "belief": "Lean can print and compare any value out of the box.",
+      "truth": "Printing needs a `Repr` or `ToString` instance and `==` needs a `BEq` instance; Lean builds a printer for one structure value on the fly, but not for a list of them."
+    },
+    {
+      "tag": "numeral-is-nat",
+      "lesson": "02-05",
+      "belief": "The numeral `7` always means the natural number seven.",
+      "truth": "A numeral means whatever the expected type's `OfNat` instance says; at the type `Mod5` of 02-05, `7` is the remainder 2."
+    },
+    {
+      "tag": "option-is-null",
+      "lesson": "02-06",
+      "belief": "`none` is like a null pointer: the program crashes when it is used.",
+      "truth": "The value inside an `Option` cannot be reached without saying what happens for `none`; a `do` chain stops there by design."
+    },
+    {
+      "tag": "except-unwinds",
+      "lesson": "02-06",
+      "belief": "`Except.error` throws an exception that jumps out of the function.",
+      "truth": "It is an ordinary value; a `do` chain passes it on and skips the later steps, and nothing jumps anywhere."
+    },
+    {
+      "tag": "do-runs-later-steps",
+      "lesson": "02-06",
+      "belief": "After a failed step, the rest of a `do` block still runs.",
+      "truth": "The chain stops at the first `none` or error; the later steps never run."
+    },
+    {
+      "tag": "bool-has-unset",
+      "lesson": "02-01",
+      "belief": "A `Bool` field has a third value, such as \"not set yet\", so a structure of flags has more values than the products of twos.",
+      "truth": "`Bool` has exactly two values, `true` and `false`; a field always holds one of them, so three `Bool` fields give 2 × 2 × 2 values."
+    },
+    {
+      "tag": "missing-case-default",
+      "lesson": "02-03",
+      "belief": "For a constructor with no row, a `match` returns a default value, such as the empty string or zero.",
+      "truth": "Lean invents no default; it refuses the definition and names the missing constructor."
+    },
+    {
+      "tag": "check-not-type",
+      "lesson": "02-04",
+      "belief": "A rule such as \"a revoked session has no token\" is kept by remembering to check for it in every function.",
+      "truth": "When the constructor for a situation holds no token, there is no token to hand out and nothing to check; the type keeps the rule."
+    },
+    {
+      "tag": "null-default",
+      "lesson": "02-06",
+      "belief": "A step that fails hands on a default value, such as 0, and the chain goes on.",
+      "truth": "A failed step has no value to hand on; the chain's value is the failure itself, and a default appears only where the code writes one."
+    },
+    {
+      "tag": "termination-unchecked",
+      "lesson": "02-03",
+      "belief": "Lean accepts a function that calls itself without checking that the calls ever stop.",
+      "truth": "Lean checks every recursive definition when it is written: it accepts one whose calls get a smaller piece of the input, and refuses one it cannot show to stop."
+    },
+    {
+      "tag": "beq-builtin",
+      "lesson": "02-05",
+      "belief": "`==` is built into every type and compares two values field by field.",
+      "truth": "`==` comes from a `BEq` instance for the type; a structure gets one only when someone asks for it, for example with `deriving BEq`."
+    },
+    {
+      "tag": "token-valid-until-expiry",
+      "lesson": "02-04",
+      "belief": "A revoked session's token stays usable until its expiry time passes.",
+      "truth": "In `SessionState`, a revoked value holds no token and no expiry time at all, so there is nothing left to use, whatever the clock says."
+    },
+    {
+      "tag": "count-one-field",
+      "lesson": "02-04",
+      "belief": "A structure has as many values as its field with the fewest or the most values, such as its enum field.",
+      "truth": "A structure value is one choice for every field, so the counts of all the fields multiply; the other fields add their own values to the enum's."
+    }
   ],
   "lessons": [
     {
@@ -56,7 +228,14 @@
       "constructs": [],
       "requires": [],
       "misconceptions": [],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I21"
+        },
+        {
+          "id": "I44"
+        }
+      ],
       "milestone": 0,
       "spec_note": "core, `lane: math-fast`"
     },
@@ -128,6 +307,9 @@
       "figures": [
         {
           "id": "I21"
+        },
+        {
+          "id": "I21b"
         }
       ],
       "milestone": 0
@@ -174,6 +356,9 @@
       "figures": [
         {
           "id": "I43"
+        },
+        {
+          "id": "I43b"
         }
       ],
       "milestone": 0,

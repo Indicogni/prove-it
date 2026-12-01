@@ -1,0 +1,74 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 768" role="img">
+  <title>A name's full name is the path of namespaces it lives in; a short name is looked up first in the namespaces you are inside, then in the namespaces you opened; of several matches, Lean uses the one that fits, and reports an ambiguity when more than one fits</title>
+  <desc>Top: namespaces drawn as nested dashed regions. The first region is one file's own namespace, NamesResolve. Inside it, the region Shop holds the names taxRate and withTax and a smaller region Cart, which holds the name size. Below Shop, in the same file's region, the region Library holds a second withTax. Below that, as a separate region, a second file's namespace, ProtectedNames, holds the region Wallet, which holds add, marked with a padlock; under the Wallet box a note says protected: write Wallet.add. Under the regions, the full name of size is spelled out as NamesResolve.Shop.Cart.size: the dots join the parts of one name, the path to it; they are not a method call. Bottom: how Lean finds a short name such as withTax. Step 1 searches the namespaces you are inside, innermost first; if one of them has the name, the name is found and the search stops. If none has it, step 2 searches the namespaces you opened, together with names that have no namespace. Three outcomes: one match, found; no match, unknown, an error; two or more matches, each is tried on the line. Of those, if exactly one fits the line's types it is used with no message; if several fit, the result is ambiguous, an error. A note says that a protected name is never found by its last part alone.</desc>
+  <defs>
+    <marker id="i147ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">NAMESPACES NEST</text>
+  <rect class="fig-fence" x="6" y="22" width="288" height="214" rx="10"/>
+  <text class="fig-label" x="16" y="40">NamesResolve</text>
+  <text class="fig-muted" x="108" y="40">(a file's own namespace)</text>
+  <rect class="fig-fence" x="16" y="50" width="268" height="86" rx="8"/>
+  <text class="fig-label" x="26" y="67">Shop</text>
+  <text class="fig-ink" x="26" y="92">taxRate</text>
+  <text class="fig-ink" x="26" y="114">withTax</text>
+  <rect class="fig-fence" x="150" y="62" width="124" height="62" rx="8"/>
+  <text class="fig-label" x="160" y="79">Cart</text>
+  <text class="fig-ink" x="160" y="104">size</text>
+  <rect class="fig-fence" x="16" y="146" width="122" height="80" rx="8"/>
+  <text class="fig-label" x="26" y="163">Library</text>
+  <text class="fig-ink" x="26" y="188">withTax</text>
+  <text class="fig-muted" x="26" y="210">(a second one)</text>
+  <rect class="fig-fence" x="6" y="248" width="288" height="98" rx="10"/>
+  <text class="fig-label" x="16" y="266">ProtectedNames</text>
+  <text class="fig-muted" x="126" y="266">(a second file)</text>
+  <rect class="fig-fence" x="16" y="276" width="140" height="40" rx="8"/>
+  <text class="fig-label" x="26" y="292">Wallet</text>
+  <text class="fig-ink" x="26" y="309">add</text>
+  <path class="fig-line" d="M55 302 V298 A4 4 0 0 1 63 298 V302"/>
+  <rect class="fig-line" x="52" y="302" width="14" height="10" rx="2"/>
+  <text class="fig-muted" x="16" y="336">protected: write Wallet.add</text>
+  <text class="fig-muted" x="150" y="366" text-anchor="middle">full name of size: its path</text>
+  <text class="fig-goal" x="150" y="383" text-anchor="middle">NamesResolve.Shop.Cart.size</text>
+  <text class="fig-muted" x="150" y="401" text-anchor="middle">each dot joins two parts of one name;</text>
+  <text class="fig-muted" x="150" y="415" text-anchor="middle">it is not a method call</text>
+  <path class="fig-line" d="M12 426 H288"/>
+  <text class="fig-tag" x="12" y="444">HOW A SHORT NAME IS FOUND</text>
+  <g class="fig-card"><rect x="70" y="452" width="160" height="24" rx="6"/></g>
+  <text class="fig-goal" x="150" y="468" text-anchor="middle">short name: withTax</text>
+  <path class="fig-arrow" d="M110 476 V492" marker-end="url(#i147ah)"/>
+  <g class="fig-card"><rect x="14" y="494" width="192" height="40" rx="6"/></g>
+  <text class="fig-ink" x="110" y="510" text-anchor="middle">1. namespaces you are in,</text>
+  <text class="fig-ink" x="110" y="525" text-anchor="middle">innermost first</text>
+  <path class="fig-arrow" d="M206 514 H228" marker-end="url(#i147ah)"/>
+  <text class="fig-muted" x="260" y="510" text-anchor="middle">has it:</text>
+  <text class="fig-closed" x="260" y="525" text-anchor="middle">found</text>
+  <path class="fig-arrow" d="M110 534 V554" marker-end="url(#i147ah)"/>
+  <text class="fig-muted" x="118" y="548">none has it</text>
+  <g class="fig-card"><rect x="14" y="556" width="192" height="40" rx="6"/></g>
+  <text class="fig-ink" x="110" y="572" text-anchor="middle">2. namespaces you opened,</text>
+  <text class="fig-ink" x="110" y="587" text-anchor="middle">and names with no namespace</text>
+  <path class="fig-arrow" d="M80 596 L52 618" marker-end="url(#i147ah)"/>
+  <path class="fig-arrow" d="M150 596 L150 618" marker-end="url(#i147ah)"/>
+  <path class="fig-arrow" d="M200 596 L248 618" marker-end="url(#i147ah)"/>
+  <g class="fig-card closed"><rect x="8" y="620" width="88" height="40" rx="6"/></g>
+  <text class="fig-ink" x="52" y="636" text-anchor="middle">one match</text>
+  <text class="fig-closed" x="52" y="651" text-anchor="middle">found</text>
+  <g class="fig-card failed"><rect x="106" y="620" width="88" height="40" rx="6"/></g>
+  <text class="fig-ink" x="150" y="636" text-anchor="middle">no match</text>
+  <text class="fig-failed" x="150" y="651" text-anchor="middle">unknown</text>
+  <g class="fig-card"><rect x="204" y="620" width="88" height="40" rx="6"/></g>
+  <text class="fig-ink" x="248" y="636" text-anchor="middle">two or more</text>
+  <text class="fig-ink" x="248" y="651" text-anchor="middle">each is tried</text>
+  <path class="fig-arrow" d="M230 660 L170 682" marker-end="url(#i147ah)"/>
+  <path class="fig-arrow" d="M248 660 L248 682" marker-end="url(#i147ah)"/>
+  <g class="fig-card closed"><rect x="112" y="684" width="88" height="40" rx="6"/></g>
+  <text class="fig-ink" x="156" y="700" text-anchor="middle">one fits</text>
+  <text class="fig-closed" x="156" y="715" text-anchor="middle">found</text>
+  <g class="fig-card failed"><rect x="206" y="684" width="88" height="40" rx="6"/></g>
+  <text class="fig-ink" x="250" y="700" text-anchor="middle">several fit</text>
+  <text class="fig-failed" x="250" y="715" text-anchor="middle">ambiguous</text>
+  <text class="fig-muted" x="150" y="746" text-anchor="middle">a protected name is never found</text>
+  <text class="fig-muted" x="150" y="760" text-anchor="middle">by its last part alone</text>
+</svg>

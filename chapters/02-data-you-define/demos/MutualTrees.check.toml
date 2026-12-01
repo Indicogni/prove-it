@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 02-02 :::deeper fold only (@readonly): two inductive types that refer to each other, declared in
+# one `mutual` block, and two functions on them, also mutual. `project` holds 3 files at any depth.
+expect = "pass"

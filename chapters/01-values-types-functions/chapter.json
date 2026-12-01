@@ -28,7 +28,136 @@
     "I45",
     "I133",
     "I147",
-    "I153"
+    "I153",
+    "I191",
+    "I192",
+    "I193",
+    "I194",
+    "I195",
+    "I196",
+    "I197"
+  ],
+  "local_tags": [
+    {
+      "tag": "reads-left-to-right",
+      "lesson": "01-01",
+      "belief": "Lean does the operations of an expression in the order they are written, from left to right.",
+      "truth": "Multiplication and division bind tighter than addition and subtraction, as in school algebra, so `2 + 3 * 4` is `2 + (3 * 4)`; parentheses override that, and a chain of subtractions groups from the left."
+    },
+    {
+      "tag": "misreads-the-tree",
+      "lesson": "01-01",
+      "belief": "The value of an arithmetic line can be worked out without first settling what each operation applies to.",
+      "truth": "Precedence and grouping fix one tree: in `2 + 3 * 4`, `*` applies to 3 and 4, and `+` to 2 and that product. The tree fixes the value exactly; there is no nearly right answer."
+    },
+    {
+      "tag": "order-changes-value",
+      "lesson": "01-01",
+      "belief": "The order in which Lean works on the parts of an expression can change its value.",
+      "truth": "For the expressions of this chapter every order of rewriting reaches the same value; precedence and parentheses fix which expression you wrote, not the order of the work."
+    },
+    {
+      "tag": "runs-like-cpu",
+      "lesson": "01-01",
+      "belief": "A name in a definition is a memory cell whose contents a later step can change, so the two uses of `n` in `n + n` may see different values.",
+      "truth": "In a definition, `n` is a name for the argument, like the x in f(x) = x + x; nothing can change it. Evaluation replaces an expression by an equal one, so every order of rewriting reaches the same value."
+    },
+    {
+      "tag": "expression-not-value",
+      "lesson": "01-01",
+      "belief": "A function needs a finished number as its argument, so `double (1 + 2)` is wrong until you write `double 3`.",
+      "truth": "An argument can be any expression of the right type; `1 + 2` is a `Nat`, and it is computed when its value is needed."
+    },
+    {
+      "tag": "nat-sub-errors",
+      "lesson": "01-02",
+      "belief": "Subtracting a larger natural number from a smaller one is an error, as dividing by zero is in many languages.",
+      "truth": "On `Nat`, `a - b` is 0 whenever `b` is at least `a`; every subtraction returns a natural number, with no error and no warning."
+    },
+    {
+      "tag": "numeral-needs-type",
+      "lesson": "01-02",
+      "belief": "Lean cannot evaluate `5 - 7` until you say which kind of number 5 and 7 are.",
+      "truth": "A numeral with nothing else to fix its type becomes a `Nat`, so `5 - 7` is computed on `Nat` and gives 0."
+    },
+    {
+      "tag": "sub-swaps",
+      "lesson": "01-02",
+      "belief": "When the result would be negative, Lean computes `5 - 7` as the distance between the two numbers.",
+      "truth": "`Nat` subtraction stops at zero: `(5 : Nat) - 7` is 0, not 2."
+    },
+    {
+      "tag": "extra-args-dropped",
+      "lesson": "01-03",
+      "belief": "Given `(4, 7)`, a function of two numbers takes the first one and drops the rest.",
+      "truth": "`(4, 7)` is one value, a pair; `average` expects a `Nat` as its first argument, so Lean reports an application type mismatch."
+    },
+    {
+      "tag": "partial-app-error",
+      "lesson": "01-03",
+      "belief": "`average 4` is an error, because `average` needs both of its arguments at once.",
+      "truth": "`average 4` is a function that waits for the second number; its type is `Nat → Nat`. A function of two arguments is a function that returns a function."
+    },
+    {
+      "tag": "missing-arg-zero",
+      "lesson": "01-03",
+      "belief": "A missing argument counts as 0, so `average 4` is `(4 + 0) / 2`.",
+      "truth": "Nothing is filled in: `average 4` is a function, and `#check` shows its type `Nat → Nat`."
+    },
+    {
+      "tag": "implicit-ignored",
+      "lesson": "01-04",
+      "belief": "An argument in curly braces is not really part of the function, so Lean can leave it out when nothing determines it.",
+      "truth": "`{α}` is an argument like any other; Lean fills it by unification, and if nothing determines it, the definition fails to elaborate."
+    },
+    {
+      "tag": "typo-type-check",
+      "lesson": "01-04",
+      "belief": "Even if a misspelled type name slips into a signature, a call that mixes a number and a text is still rejected.",
+      "truth": "With `autoImplicit` on, the misspelled name becomes a second type argument, so the mixed call is accepted without a word; the course turns the option off."
+    },
+    {
+      "tag": "test-failure-warning",
+      "lesson": "01-05",
+      "belief": "Lean accepts a test that fails, with a warning, the way it accepts `sorry`.",
+      "truth": "A theorem either checks or it does not: `by decide` on a false equation is an error that names the proposition as false."
+    },
+    {
+      "tag": "decide-returns-false",
+      "lesson": "01-05",
+      "belief": "`by decide` on a false equation prints `false` and carries on, as `#eval` would.",
+      "truth": "`decide` must produce a proof; on a false statement it reports an error, and the file does not check."
+    },
+    {
+      "tag": "tests-up-to-limit",
+      "lesson": "01-05",
+      "belief": "Passing tests for every input up to some bound establish the claim up to the point where the numbers become too large.",
+      "truth": "Each test settles its own input and nothing else; `Nat` has no size limit, and the inputs beyond the last test are settled only by a proof."
+    },
+    {
+      "tag": "names-global",
+      "lesson": "01-06",
+      "belief": "Every definition in a file can be used by its short name anywhere in that file.",
+      "truth": "A definition inside `namespace Shop` is named `Shop.withTax`; outside the namespace the short name works only after `open Shop`."
+    },
+    {
+      "tag": "name-warning",
+      "lesson": "01-06",
+      "belief": "Using a short name outside its namespace works, with a warning to write the full name.",
+      "truth": "Lean reports an error, `Unknown identifier`; it does not guess which namespace you meant."
+    },
+    {
+      "tag": "last-open-wins",
+      "lesson": "01-06",
+      "belief": "When two opened namespaces define the same name, the namespace opened last wins.",
+      "truth": "Neither wins: Lean reports that the name is ambiguous and lists both candidates; write the full name."
+    },
+    {
+      "tag": "first-open-wins",
+      "lesson": "01-06",
+      "belief": "When two opened namespaces define the same name, the namespace opened first wins.",
+      "truth": "Neither wins: Lean reports that the name is ambiguous and lists both candidates; write the full name."
+    }
   ],
   "lessons": [
     {
@@ -44,12 +173,40 @@
         "rfl",
         "decide (plain)"
       ],
-      "constructs": [],
+      "constructs": [
+        "+",
+        "*",
+        "<",
+        "≤",
+        "≥",
+        "true",
+        "false",
+        "-x"
+      ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M51"
+        },
+        {
+          "id": "M67"
+        },
+        {
+          "id": "M86"
+        }
+      ],
       "figures": [
         {
           "id": "I5"
+        },
+        {
+          "id": "I19"
+        },
+        {
+          "id": "I133"
+        },
+        {
+          "id": "I195"
         }
       ],
       "milestone": 0,
@@ -69,7 +226,9 @@
         "#eval",
         "\\and",
         "\\to",
-        "namespace … end"
+        "namespace … end",
+        "+",
+        "*"
       ],
       "requires": [],
       "misconceptions": [],
@@ -80,6 +239,9 @@
         {
           "id": "I41",
           "note": "input"
+        },
+        {
+          "id": "I191"
         }
       ],
       "milestone": 0
@@ -99,11 +261,16 @@
         "Int",
         "Bool",
         "String",
-        "Nat",
         "#check",
         "(e : T)",
         "/",
-        "-"
+        "-",
+        "<",
+        "≤",
+        "≥",
+        "true",
+        "false",
+        "-x"
       ],
       "requires": [],
       "misconceptions": [
@@ -121,6 +288,12 @@
       "figures": [
         {
           "id": "I19"
+        },
+        {
+          "id": "I192"
+        },
+        {
+          "id": "I193"
         }
       ],
       "milestone": 0
@@ -153,6 +326,9 @@
       "figures": [
         {
           "id": "I133"
+        },
+        {
+          "id": "I194"
         }
       ],
       "milestone": 0
@@ -226,6 +402,12 @@
       "figures": [
         {
           "id": "I1"
+        },
+        {
+          "id": "I195"
+        },
+        {
+          "id": "I197"
         }
       ],
       "milestone": 1
@@ -246,15 +428,16 @@
         "protected",
         "private",
         "section … end",
-        "variable",
-        "export",
-        ":::deeper"
+        "variable"
       ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
           "id": "I147"
+        },
+        {
+          "id": "I196"
         }
       ],
       "milestone": 0,

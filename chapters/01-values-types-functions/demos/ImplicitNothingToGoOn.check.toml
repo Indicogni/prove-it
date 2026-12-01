@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-04 (M10).
+# An implicit argument is not a default: with nothing to fix α, def five := always 5 fails with
+# "don't know how to synthesize implicit argument `α`"; (α := String) fixes it.
+expect = "pass"

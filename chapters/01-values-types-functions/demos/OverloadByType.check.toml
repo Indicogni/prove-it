@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-06 (how a short name is found: several matches in one step).
+# Shop.withTax takes a Nat and Labels.withTax a String. Both are found in the opened-namespaces
+# step; Lean tries each, and only one elaborates against the argument, so it is used with no
+# message. Contrast NamesResolve, where both withTax take a Nat and the line is ambiguous.
+expect = "pass"

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-02 (M3 revisited, M5): a `Bool` is data of sort `Type`; the statement `IsEven 4` is of
+# sort `Prop`. Lean's message names both sorts. The proof is `by trivial`.
+expect = "error type-mismatch"

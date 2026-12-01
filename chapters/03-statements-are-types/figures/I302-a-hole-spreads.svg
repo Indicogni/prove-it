@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>A sorry in even_ten flows into even_twelve, which is built on it; only even_ten gets a warning, and #print axioms even_twelve starts at even_twelve and walks through every name it uses to find the hole</title>
+  <desc>Three theorem cards. Top left, a solid card: even_add_two, a complete proof, no hole. Top right, a dashed card: even_ten, proof sorry, with the words warning here and a small hole drawn in it. In the middle, a solid card: even_twelve, whose proof is even_add_two 10 even_ten; it says no warning, rests on the hole, and shows the same small hole, joined to the hole in even_ten by a dashed trace. A band at the bottom reads: #print axioms even_twelve starts at even_twelve, follows every name it uses, and finds the hole; Lean warns only where the word sorry is written. The walk is drawn as arrows: one rises from the band into even_twelve, labelled walk starts here; from even_twelve, two arrows labelled uses fork up, one to even_add_two, where the walk finds nothing, and one to even_ten, where it finds sorryAx.</desc>
+  <defs>
+    <marker id="i302ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">A hole spreads along every use</text>
+  <g class="fig-card"><rect x="8" y="28" width="130" height="58" rx="8"/></g>
+  <text class="fig-goal" x="73" y="46" text-anchor="middle">even_add_two</text>
+  <text class="fig-muted" x="73" y="61" text-anchor="middle">complete proof</text>
+  <text class="fig-ink" x="73" y="76" text-anchor="middle">no hole</text>
+  <g class="fig-card failed"><rect x="150" y="28" width="130" height="58" rx="8"/></g>
+  <circle class="fig-fence" cx="166" cy="61" r="7"/>
+  <text class="fig-goal" x="222" y="46" text-anchor="middle">even_ten</text>
+  <text class="fig-muted" x="222" y="61" text-anchor="middle">proof: sorry</text>
+  <text class="fig-failed" x="222" y="76" text-anchor="middle">warning here</text>
+  <path class="fig-arrow" d="M124 126 L88 91" marker-end="url(#i302ah)"/>
+  <path class="fig-arrow" d="M174 126 L204 91" marker-end="url(#i302ah)"/>
+  <text class="fig-muted" x="150" y="112" text-anchor="middle">uses</text>
+  <text class="fig-tag fig-ink" x="10" y="112">finds nothing</text>
+  <text class="fig-tag fig-accent" x="292" y="112" text-anchor="end">finds sorryAx</text>
+  <g class="fig-card"><rect x="16" y="128" width="236" height="58" rx="8"/></g>
+  <circle class="fig-fence" cx="30" cy="157" r="7"/>
+  <text class="fig-goal" x="148" y="146" text-anchor="middle">even_twelve</text>
+  <text class="fig-muted" x="148" y="161" text-anchor="middle">even_add_two 10 even_ten</text>
+  <text class="fig-ink" x="148" y="176" text-anchor="middle">no warning; rests on the hole</text>
+  <path class="fig-arrow dead" d="M162 67 L35 151"/>
+  <path class="fig-arrow" d="M134 228 L134 191" marker-end="url(#i302ah)"/>
+  <text class="fig-tag fig-accent" x="144" y="214">walk starts here</text>
+  <rect class="fig-fill" x="6" y="230" width="288" height="94" rx="10"/>
+  <text class="fig-label" x="16" y="248">#print axioms even_twelve</text>
+  <text class="fig-ink" x="16" y="266">starts at even_twelve, follows every</text>
+  <text class="fig-ink" x="16" y="281">name it uses, and finds the hole</text>
+  <text class="fig-muted" x="16" y="300">Lean warns only where the word</text>
+  <text class="fig-muted" x="16" y="315">sorry is written</text>
+</svg>

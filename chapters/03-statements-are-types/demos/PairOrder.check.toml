@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-02: the anonymous constructor fills the fields of `And` in order (left, then right),
+# so `⟨hq, hp⟩` offers a proof of `q` where `p` is expected. Lean reports it as an application of
+# `And.intro`, the constructor the brackets stand for.
+expect = "error app-type-mismatch"

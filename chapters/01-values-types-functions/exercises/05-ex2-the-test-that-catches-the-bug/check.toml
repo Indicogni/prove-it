@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 01-05-ex2: four input values (a test that passes despite the bug, one that catches it) and one
+# locked test of the buggy function. averageBuggy a b = a + b / 2 agrees with (a + b) / 2 exactly
+# when a = 0, or a = 1 and b is odd (checked by #eval over 0..5 on a scratch copy); every other
+# input catches the bug. buggy_4_7 closes by `decide` or `rfl`.
+# Fixer round 1: passA must not be 0 (with a = 0 the bug hides for every b), so the passing test
+# needs a = 1 and an odd b.
+# Learner walk (AUDIT-LOG/01.md, 01-05-ex2): the solution passes; a failing input in the pass slot
+# fails the first hidden check; an agreeing input in the fail slot fails the second; a value with
+# its `-- GAP` marker left is reported.
+expect     = "sorry AverageBug.passA AverageBug.passB AverageBug.failA AverageBug.failB AverageBug.buggy_4_7"
+goal       = "pass"
+locked     = ["buggy_4_7"]
+hidden     = "Hidden.lean"
+witness    = "none reason=the locked theorem has no hypotheses"
+hypotheses = "all-used"

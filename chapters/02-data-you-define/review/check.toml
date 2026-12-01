@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+expect  = "error type-mismatch"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"
+# Fixer round 1: a second wrong pair that no visible test names is planted in the shipped table,
+# `| Role.deployer, Action.readAuditLog => true`, so that the whole-table evaluation of REVIEW.md step 3
+# finds more than the pair the failing test already names. The hidden check
+# `canDo Role.deployer Action.readAuditLog == false` refuses a fix that keeps it.

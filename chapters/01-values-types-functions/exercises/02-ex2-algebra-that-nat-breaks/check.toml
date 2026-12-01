@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 01-02-ex2: the learner writes five numbers, never a proof. The hidden fragment compares the two
+# values with their expressions; checks that firstBreak is the first b where (5 : Nat) - b + b
+# differs from 5 (it breaks at b and holds at every smaller b); and checks that quotaRemaining and
+# quotaCost are a request the Nat quota check of lesson 01-02 lets through although it costs more
+# than what remains (remaining at least 1, cost larger, and remaining - cost ≥ 0 still true).
+# constructs_deny (fixer round 1): the learner writes a numeral; a copy of the expression (an
+# operator, an application or an ascription) is refused, so the value has to be worked out.
+# The answers are in the solution file only.
+# Learner walk (AUDIT-LOG/01.md, 01-02-ex2, fixer round 1): see the entry for the verdict lines.
+expect  = "sorry NatAlgebra.v1 NatAlgebra.v2 NatAlgebra.firstBreak NatAlgebra.quotaRemaining NatAlgebra.quotaCost"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks values by evaluation"
+constructs_deny = ["plus", "times", "sub", "div", "mod", "neg", "app", "type-ascription"]

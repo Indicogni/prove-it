@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-04 (REASON, "One twice for every type"; I45).
+# twiceNat refuses exclaim with an application type mismatch (String → String against Nat → Nat);
+# twiceExplicit takes the type as an explicit argument at every call; Nat and String have type
+# Type; with α in braces, #check twice exclaim shows Lean solved α = String from exclaim;
+# ignoresF (returns x, never uses f) has the same type as twice (:::not-proved in 01-04).
+expect = "pass"

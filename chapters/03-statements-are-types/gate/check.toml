@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 03, stage I: statements and helper names supplied.
+# Reference: by trivial; fun h => h; ⟨Nat.dvd_trans hab hbc, hab⟩; a three-deep Nat.dvd_trans
+# chain under fun; by decide twice. The divisibility claims depend on propext (Nat.dvd_trans and
+# decide on ∣), so the allow-list is "standard". The two false claims are in Bool form because
+# `either` slots are not graded yet (DECISIONS/open-03-integrator-requests.md §6); the judgement
+# "which two are false" is a NOTES.md prediction, self-graded against HINTS.md.
+# Witnesses live in the hidden fragment; witness_applies ties each one to its theorem, so a bare
+# decide cannot stand in for it. even_twenty, pow_ten_false and thirteen_false have no hypotheses.
+expect     = "sorry even_twenty even_add_six dvd_both dvd_four_links pow_ten_false thirteen_false"
+goal       = "pass"
+locked     = ["even_twenty", "even_add_six", "dvd_both", "dvd_four_links", "pow_ten_false", "thirteen_false"]
+witness    = ["even_add_six_witness", "dvd_both_witness", "dvd_four_links_witness"]
+witness_applies = { even_add_six_witness = "even_add_six", dvd_both_witness = "dvd_both", dvd_four_links_witness = "dvd_four_links" }
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"

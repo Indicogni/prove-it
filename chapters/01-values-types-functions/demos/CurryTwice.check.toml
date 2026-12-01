@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 01-03.
+# twice takes a function; twice (· + 3) 10 is 16, twice double 5 is 20, twice square 3 is 81 (x to
+# the fourth). Anchors addThree, squareTwice.
+expect = "pass"

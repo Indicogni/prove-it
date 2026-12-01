@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 02-01 math half: `half` and `alsoHalf` have different fields (so they are different values)
+# but sameValue says they name the same number (#halves = true). The pair (0, 0) passes
+# cross-multiplication against every fraction (#zeroZero = true): a junk value. Do not define
+# Frac.mul or Frac.isNumber here: 02-01-ex2m asks for them.
+expect = "pass"

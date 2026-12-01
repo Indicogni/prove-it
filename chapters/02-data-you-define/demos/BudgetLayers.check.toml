@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-06 (deeper fold only): StateT Nat (Except String) α unfolds to Nat → Except String (α × Nat),
+# so an error replaces the whole (result, state) pair and the count is lost; ExceptT String (StateM Nat)
+# unfolds to Nat → Except String α × Nat, so the count comes back next to the error.
+expect = "pass"

@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-11",
+  "notes": "Written by the course for lesson 03-03. The flaw is a helper lemma left as `by sorry` whose claim is false (1600 ms is in the schedule); the main theorem uses it and carries no warning of its own. Revealed by `./prove axioms`, which lists sorryAx under the main theorem, and by computing the helper's claim."
+}

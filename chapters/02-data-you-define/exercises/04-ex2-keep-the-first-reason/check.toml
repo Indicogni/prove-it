@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 02-04-ex2: the learner writes the body of `revoke`, a `match` on the three constructors.
+# Reference: signedOut stays signedOut; `active user _ _` becomes `revoked user reason`;
+# `revoked user r` stays as it is (the first reason is kept). Learner walk: overwriting the reason
+# (`revoked user _ => revoked user reason`) fails the two "second revoke" checks; turning signedOut
+# into `revoked "" reason` fails the first check.
+expect  = "sorry RevokeKeepsReason.revoke"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+Both tests are true, so `decide` (or `rfl`) closes them: at 4 and at 10 the formula agrees with `sumTo`. The formula is wrong at every odd `n`, so 3 is one answer. When `n` is odd, `n * n` and `n` are both odd, and each of `n * n / 2` and `n / 2` rounds down by one half, so the sum loses one; when `n` is even, `n * n` and `n` are both even and nothing is lost. The student tested only even inputs, so two passing tests said nothing about the inputs where the rounding bites.

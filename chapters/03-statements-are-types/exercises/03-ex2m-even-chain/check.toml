@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Lesson 03-03 core, math variant. In the starter, `even_thirty_two` has no `sorry` of its own and
+# rests on `sorryAx` through `even_thirty`: the README asks the learner to see that with
+# `./prove axioms`. `trivial` is turned off: it closes every `IsEven` claim on a numeral, and the
+# pair, without the `_` holes and named pieces the item teaches. `even_twenty_eight` (supplied, by
+# `trivial`) lies outside the GAPs. Avoids `IsEven 20` (Gate 03). Statements about fixed values only.
+expect     = "sorry even_thirty even_thirty_two even_pair_32_34"
+goal       = "pass"
+locked     = ["even_thirty", "even_thirty_two", "even_pair_32_34"]
+witness    = "none reason=statements about fixed values, no hypotheses"
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

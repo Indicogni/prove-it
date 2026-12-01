@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>A failure is an ordinary value: each step forks into a result that goes on or an error that goes straight to the end</title>
+  <desc>Top panel, two types that are forks: a value of Option α is some a or none; a value of Except ε α is Except.ok a or Except.error e. Main panel, a chain of three steps drawn down the left side, under the heading "result: goes on". Step 1 splits the line; a solid arrow labelled "ok (k, v)" leads down to step 2, which reads the port; a solid arrow labelled "ok n" leads down to step 3, which returns the pair (k, n). Step 3 has no fork and is marked "cannot fail". A solid arrow leads from step 3 to the end card on the left, Except.ok (k, n), a result. From steps 1 and 2 a dashed arrow labelled "error" goes right to a dashed lane under the heading "error: goes to the end"; the lane runs down past every later step into the end card on the right, drawn dashed, Except.error e, the first error. Under the panel: after the first error, the later steps never run; nothing is thrown, and both ends are values.</desc>
+  <defs>
+    <marker id="i134ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <rect class="fig-fill" x="2" y="4" width="296" height="64" rx="10"/>
+  <text class="fig-label" x="10" y="21">TWO TYPES, EACH ONE A FORK</text>
+  <text class="fig-goal" x="10" y="40">Option α</text>
+  <text class="fig-ink" x="84" y="40">some a  or  none</text>
+  <text class="fig-goal" x="10" y="58">Except ε α</text>
+  <text class="fig-ink" x="84" y="58">Except.ok a  or  Except.error e</text>
+
+  <rect class="fig-fill" x="2" y="76" width="296" height="240" rx="10"/>
+  <text class="fig-label" x="10" y="93">RESULT: GOES ON</text>
+  <text class="fig-label" x="292" y="93" text-anchor="end">ERROR: GOES TO THE END</text>
+
+  <g class="fig-card"><rect x="10" y="102" width="160" height="26" rx="6"/></g>
+  <text class="fig-goal" x="90" y="119" text-anchor="middle">step 1: split the line</text>
+  <path class="fig-arrow" d="M50 128 L50 154" marker-end="url(#i134ah)"/>
+  <text class="fig-muted" x="58" y="145">ok (k, v)</text>
+  <path class="fig-arrow dead" d="M170 115 L262 115"/>
+  <text class="fig-failed" x="216" y="109" text-anchor="middle">error</text>
+
+  <g class="fig-card"><rect x="10" y="156" width="160" height="26" rx="6"/></g>
+  <text class="fig-goal" x="90" y="173" text-anchor="middle">step 2: read the port</text>
+  <path class="fig-arrow" d="M50 182 L50 208" marker-end="url(#i134ah)"/>
+  <text class="fig-muted" x="58" y="199">ok n</text>
+  <path class="fig-arrow dead" d="M170 169 L262 169"/>
+  <text class="fig-failed" x="216" y="163" text-anchor="middle">error</text>
+
+  <g class="fig-card"><rect x="10" y="210" width="160" height="26" rx="6"/></g>
+  <text class="fig-goal" x="90" y="227" text-anchor="middle">step 3: return (k, n)</text>
+  <text class="fig-muted" x="178" y="227">cannot fail</text>
+  <path class="fig-arrow" d="M50 236 L50 262" marker-end="url(#i134ah)"/>
+
+  <path class="fig-arrow dead" d="M262 115 L262 262" marker-end="url(#i134ah)"/>
+
+  <g class="fig-card closed"><rect x="10" y="264" width="160" height="40" rx="6"/></g>
+  <text class="fig-goal" x="90" y="281" text-anchor="middle">Except.ok (k, n)</text>
+  <text class="fig-muted" x="90" y="296" text-anchor="middle">a result</text>
+
+  <g class="fig-card failed"><rect x="194" y="264" width="100" height="40" rx="6"/></g>
+  <text class="fig-goal" x="244" y="281" text-anchor="middle">Except.error e</text>
+  <text class="fig-muted" x="244" y="296" text-anchor="middle">first error</text>
+
+  <text class="fig-muted" x="150" y="334" text-anchor="middle">after the first error,</text>
+  <text class="fig-muted" x="150" y="348" text-anchor="middle">the later steps never run;</text>
+  <text class="fig-muted" x="150" y="362" text-anchor="middle">nothing is thrown: both ends are values</text>
+</svg>
