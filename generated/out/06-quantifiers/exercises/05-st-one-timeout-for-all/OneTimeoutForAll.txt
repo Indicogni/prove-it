@@ -1,0 +1,4 @@
+06-05-st  OneTimeoutForAll.lean  (theorem every_request_has_headroom)
+elaborated: no errors
+chapters/06-quantifiers/exercises/05-st-one-timeout-for-all/OneTimeoutForAll.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry every_request_has_headroom); fill the GAP regions next

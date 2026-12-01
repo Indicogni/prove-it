@@ -1,0 +1,6 @@
+03-01-ex2  StatusCodes.lean  (theorem created_ok, theorem not_found_below_500, theorem not_found_not_below_400)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/01-ex2-status-codes/StatusCodes.lean:16:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/01-ex2-status-codes/StatusCodes.lean:22:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/01-ex2-status-codes/StatusCodes.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry created_ok not_found_below_500 not_found_not_below_400); fill the GAP regions next

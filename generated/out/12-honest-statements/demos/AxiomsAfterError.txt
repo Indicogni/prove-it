@@ -1,0 +1,4 @@
+12-honest-statements/demos/AxiomsAfterError  AxiomsAfterError.lean
+elaborated: 1 error (line 24: Unknown constant `List.sorted_insertionSort`)
+chapters/12-honest-statements/demos/AxiomsAfterError.lean:24:2: error: Unknown constant `List.sorted_insertionSort`
+as expected: error unknown-constant

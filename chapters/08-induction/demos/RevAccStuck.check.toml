@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Figure I22, left half (08-04): the weak hypothesis. The `sorry` is the point.
+expect = "sorry revAcc_eq"

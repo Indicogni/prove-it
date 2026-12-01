@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 444" role="img">
+  <title>A recursive function ends when a measure gets smaller at every call and cannot fall forever; the measure may be an argument or an expression of the arguments, and a candidate that grows at some call fails</title>
+  <desc>Three panels, no Lean output. Top panel, Euclid's algorithm on 21 and 15, with the measure b. Four call cards go down a staircase: euclid 21 15 with b equal to 15, then euclid 15 6 with b equal to 6, then euclid 6 3 with b equal to 3, then euclid 3 0 with b equal to 0, where the base case returns 3 and makes no call. Each arrow between cards is labelled a % b &lt; b, and under it, when b is not 0: the remainder is smaller than the divisor only on the branch that makes the call. Middle panel: the counting loop sumFrom i n, whose measure is n minus i, an expression and not an argument; each call needs n minus (i plus 1) less than n minus i, when i is less than n. Bottom panel, a dashed card with a cross: the Collatz walk with the candidate measure n; at an odd n the call is on 3n + 1, which is larger than n, so this measure fails, and no measure is known.</desc>
+  <defs><marker id="i23ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">euclid 21 15: the measure b at each call</text>
+  <g class="fig-card"><rect x="8" y="32" width="152" height="38" rx="6"/></g>
+  <text class="fig-goal" x="84" y="48" text-anchor="middle">euclid 21 15</text>
+  <text class="fig-accent" x="84" y="63" text-anchor="middle">b = 15</text>
+  <path class="fig-arrow" d="M38 70 V90" marker-end="url(#i23ah)"/>
+  <text class="fig-ink" x="48" y="82">a % b &lt; b</text>
+  <text class="fig-muted" x="116" y="82">when b ≠ 0</text>
+  <g class="fig-card"><rect x="52" y="90" width="152" height="38" rx="6"/></g>
+  <text class="fig-goal" x="128" y="106" text-anchor="middle">euclid 15 6</text>
+  <text class="fig-accent" x="128" y="121" text-anchor="middle">b = 6</text>
+  <path class="fig-arrow" d="M82 128 V148" marker-end="url(#i23ah)"/>
+  <g class="fig-card"><rect x="96" y="148" width="152" height="38" rx="6"/></g>
+  <text class="fig-goal" x="172" y="164" text-anchor="middle">euclid 6 3</text>
+  <text class="fig-accent" x="172" y="179" text-anchor="middle">b = 3</text>
+  <path class="fig-arrow" d="M126 186 V206" marker-end="url(#i23ah)"/>
+  <g class="fig-card"><rect x="140" y="206" width="152" height="38" rx="6"/></g>
+  <text class="fig-goal" x="216" y="222" text-anchor="middle">euclid 3 0</text>
+  <text class="fig-ink" x="216" y="237" text-anchor="middle">b = 0: stop</text>
+  <text class="fig-muted" x="150" y="262" text-anchor="middle">every arrow: a % b &lt; b, when b ≠ 0</text>
+  <line class="fig-line" x1="8" y1="278" x2="292" y2="278"/>
+  <text class="fig-label" x="8" y="298">a measure can be an expression</text>
+  <g class="fig-card"><rect x="8" y="306" width="284" height="44" rx="6"/></g>
+  <text class="fig-goal" x="150" y="324" text-anchor="middle">sumFrom i n: measure n − i</text>
+  <text class="fig-ink" x="150" y="341" text-anchor="middle">n − (i + 1) &lt; n − i, when i &lt; n</text>
+  <text class="fig-label" x="8" y="370">a measure that fails</text>
+  <g class="fig-card failed"><rect x="8" y="378" width="284" height="58" rx="6"/></g>
+  <text class="fig-failed" x="26" y="397" text-anchor="middle">✗</text>
+  <text class="fig-goal" x="150" y="397" text-anchor="middle">collatz: measure n?</text>
+  <text class="fig-ink" x="150" y="413" text-anchor="middle">odd n: the call is on 3n + 1 &gt; n</text>
+  <text class="fig-failed" x="150" y="429" text-anchor="middle">fails; no measure is known</text>
+</svg>

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 07-02-ex2m: `Nat.dvd_mul_left` and `Nat.mul_left_comm` would skip the rewriting; neither is a
+# course constant, so check 12 refuses them, and tactics_require keeps rw in both theorems.
+expect     = "sorry dvd_mul_left scaled_multiple scaled_multiple_witness"
+goal       = "pass"
+locked     = ["dvd_mul_left", "scaled_multiple"]
+witness    = ["scaled_multiple_witness"]
+witness_applies = { scaled_multiple_witness = "scaled_multiple" }
+hypotheses = "all-used"
+tactics_require = { dvd_mul_left = ["rw"], scaled_multiple = ["rw"] }

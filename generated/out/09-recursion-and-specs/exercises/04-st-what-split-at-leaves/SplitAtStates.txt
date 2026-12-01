@@ -1,0 +1,4 @@
+09-04-st  SplitAtStates.lean  (theorem collatzFuel_done_lt, theorem collatzFuel_done_zero)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/04-st-what-split-at-leaves/SplitAtStates.lean:48:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry collatzFuel_done_zero collatzFuel_done_zero_witness); fill the GAP regions next

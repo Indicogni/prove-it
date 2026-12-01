@@ -1,0 +1,4 @@
+02-03-ex2  CountActive.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/03-ex2-count-active-sessions/CountActive.lean:19:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry CountActive.countActive); fill the GAP regions next

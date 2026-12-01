@@ -1,0 +1,5 @@
+06-02-ex2  LimitShadow.lean  (theorem every_number_under_100_false, theorem requests_under_limit)
+elaborated: no errors
+chapters/06-quantifiers/exercises/02-ex2-the-limit-that-hid/LimitShadow.lean:13:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/02-ex2-the-limit-that-hid/LimitShadow.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry every_number_under_100_false requests_under_limit requests_under_limit_witness); fill the GAP regions next

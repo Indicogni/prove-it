@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 444" role="img">
+  <title>A suggestion becomes a proof line only after you read it, shrink it and can explain it; a call that fails a reading check is rejected even though it closed the goal, and an empty list sends you to test inputs</title>
+  <desc>Four stations drawn top to bottom, joined by arrows. First, ASK: try? lists the calls that closed the goal; each worked, so none is a guess. A dashed arrow from ASK leads right to a dashed card: no list at all, test inputs, as in lesson 10-02. Second, READ, with three check boxes: has the course taught everything in it, does it name what it uses, can you say why it works. Two dashed arrows leave READ, each level with the check it fails, for two dashed cards marked with a cross and the word rejected: beside the first check, an option the course has not taught, such as +arith; beside the second, anchors such as #5cb9, names no one can check. Third, SHRINK: keep the smallest proof you can read that names what it uses, two lines if need be, and delete try?. Fourth, EXPLAIN: one sentence saying why the goal holds. Beside it, a check mark and the words keep the line.</desc>
+  <defs>
+    <marker id="ah67" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g class="fig-card"><rect x="8" y="8" width="176" height="62" rx="8"/></g>
+  <text class="fig-label" x="96" y="26" text-anchor="middle">ASK</text>
+  <text class="fig-ink" x="96" y="42" text-anchor="middle">try? lists the calls</text>
+  <text class="fig-ink" x="96" y="56" text-anchor="middle">that closed the goal</text>
+  <path class="fig-arrow dead" d="M184 39 H194" marker-end="url(#ah67)"/>
+  <g class="fig-card failed"><rect x="198" y="10" width="94" height="58" rx="8"/></g>
+  <text class="fig-ink" x="245" y="26" text-anchor="middle">no list?</text>
+  <text class="fig-ink" x="245" y="40" text-anchor="middle">test inputs</text>
+  <text class="fig-ink" x="245" y="54" text-anchor="middle">(as in 10-02)</text>
+  <path class="fig-arrow" d="M96 70 V84" marker-end="url(#ah67)"/>
+  <g class="fig-card"><rect x="8" y="88" width="176" height="136" rx="8"/></g>
+  <text class="fig-label" x="96" y="104" text-anchor="middle">READ</text>
+  <rect class="fig-line" x="16" y="118" width="8" height="8"/>
+  <text class="fig-ink" x="30" y="126">all of it taught?</text>
+  <rect class="fig-line" x="16" y="174" width="8" height="8"/>
+  <text class="fig-ink" x="30" y="182">names what it uses?</text>
+  <rect class="fig-line" x="16" y="204" width="8" height="8"/>
+  <text class="fig-ink" x="30" y="212">can you say why?</text>
+  <path class="fig-arrow dead" d="M184 122 H194" marker-end="url(#ah67)"/>
+  <g class="fig-card failed"><rect x="198" y="96" width="94" height="52" rx="8"/></g>
+  <text class="fig-ink" x="245" y="113" text-anchor="middle">+arith:</text>
+  <text class="fig-ink" x="245" y="127" text-anchor="middle">not taught</text>
+  <text class="fig-failed" x="245" y="142" text-anchor="middle">✗ rejected</text>
+  <path class="fig-arrow dead" d="M184 178 H194" marker-end="url(#ah67)"/>
+  <g class="fig-card failed"><rect x="198" y="152" width="94" height="52" rx="8"/></g>
+  <text class="fig-ink" x="245" y="169" text-anchor="middle">#5cb9:</text>
+  <text class="fig-ink" x="245" y="183" text-anchor="middle">no one checks</text>
+  <text class="fig-failed" x="245" y="198" text-anchor="middle">✗ rejected</text>
+  <path class="fig-arrow" d="M96 224 V246" marker-end="url(#ah67)"/>
+  <g class="fig-card"><rect x="8" y="250" width="176" height="100" rx="8"/></g>
+  <text class="fig-label" x="96" y="268" text-anchor="middle">SHRINK</text>
+  <text class="fig-ink" x="96" y="284" text-anchor="middle">smallest proof you</text>
+  <text class="fig-ink" x="96" y="298" text-anchor="middle">can read that names</text>
+  <text class="fig-ink" x="96" y="312" text-anchor="middle">what it uses (two</text>
+  <text class="fig-ink" x="96" y="326" text-anchor="middle">lines are fine);</text>
+  <text class="fig-ink" x="96" y="340" text-anchor="middle">delete try?</text>
+  <path class="fig-arrow" d="M96 350 V372" marker-end="url(#ah67)"/>
+  <g class="fig-card closed"><rect x="8" y="376" width="176" height="58" rx="8"/></g>
+  <text class="fig-label" x="96" y="394" text-anchor="middle">EXPLAIN</text>
+  <text class="fig-ink" x="96" y="410" text-anchor="middle">one sentence: why</text>
+  <text class="fig-ink" x="96" y="424" text-anchor="middle">the goal holds</text>
+  <path class="fig-arrow" d="M184 405 H218" marker-end="url(#ah67)"/>
+  <text class="fig-closed" x="258" y="402" text-anchor="middle">✓ keep</text>
+  <text class="fig-closed" x="258" y="416" text-anchor="middle">the line</text>
+</svg>

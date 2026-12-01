@@ -1,0 +1,5 @@
+10-05-ex1  SimpThenFinish.lean  (theorem length_append_nil_eq, theorem wait_two_more_le, theorem length_append_nil_eq_witness, theorem wait_two_more_le_witness)
+elaborated: no errors
+chapters/10-automation/exercises/05-ex1-simp-then-finish/SimpThenFinish.lean:18:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/05-ex1-simp-then-finish/SimpThenFinish.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry length_append_nil_eq wait_two_more_le length_append_nil_eq_witness wait_two_more_le_witness); fill the GAP regions next

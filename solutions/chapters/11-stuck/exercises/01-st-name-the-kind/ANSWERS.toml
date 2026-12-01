@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 11-01-st (demos/KindsToName.lean; the reasons are in
+# demos/KindsToName.check.toml). Single strings and no `lesson` key until `--reference` grades
+# lists (DECISIONS/open-07-01-answers-reference.md); then restore
+# answer = ["a", "(a)"] … and lesson = "11-01" on each table.
+
+[p1]
+answer = "d"
+
+[p2]
+answer = "a"
+
+[p3]
+answer = "c"
+
+[p4]
+answer = "b"

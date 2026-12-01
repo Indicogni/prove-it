@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01-st (the teammate's attempt the item reads; README and hints). The `rfl` fails because
+# `e.eval * 1` computes to `0 + e.eval`, which waits for `e.eval` (MulOneComputes shows the `change`).
+expect = "error rfl-failed"

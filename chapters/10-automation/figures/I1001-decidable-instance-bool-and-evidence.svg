@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 452" role="img">
+  <title>A Decidable instance carries a Bool and the evidence that the Bool tells the truth; programs read the Bool, the decide tactic turns the evidence into a proof</title>
+  <desc>Top: one card labelled "Decidable p" with two slots. The left slot is a circle holding a Bool, labelled "decide : Bool, the computed answer". The right slot is a proof card, labelled "reflects_decide, evidence that the answer is right". Two arrows lead down from the card. The left arrow leads to "if p then … else …", which reads the Bool and picks a branch: this is how programs use the instance. The right arrow leads to the decide tactic, which computes the Bool: if it is true, the evidence becomes a proof of p; if it is false, the tactic reports that p is false. This is how proofs use it. Below: a dashed panel marked "No instance", for an arbitrary proposition p: there is nothing to read and no evidence, so "if p" does not compile and the decide tactic fails. A note at the bottom: instance search finds the card by the goal's shape, and evaluation computes its Bool.</desc>
+  <defs>
+    <marker id="ah1001" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="150" y="16" text-anchor="middle">One instance of Decidable p</text>
+  <rect class="fig-line" x="8" y="26" width="284" height="140" rx="12"/>
+  <text class="fig-goal" x="150" y="44" text-anchor="middle">Decidable p</text>
+  <circle class="fig-line-accent" cx="80" cy="80" r="20"/>
+  <text class="fig-accent" x="80" y="84" text-anchor="middle">Bool</text>
+  <text class="fig-goal" x="80" y="118" text-anchor="middle">decide : Bool</text>
+  <text class="fig-muted" x="80" y="133" text-anchor="middle">the computed</text>
+  <text class="fig-muted" x="80" y="147" text-anchor="middle">answer</text>
+  <g class="fig-card"><rect x="164" y="60" width="112" height="40" rx="8"/></g>
+  <text class="fig-ink" x="220" y="84" text-anchor="middle">proof</text>
+  <text class="fig-goal" x="220" y="118" text-anchor="middle">reflects_decide</text>
+  <text class="fig-muted" x="220" y="133" text-anchor="middle">evidence that the</text>
+  <text class="fig-muted" x="220" y="147" text-anchor="middle">answer is right</text>
+  <path class="fig-arrow" d="M80 166 L80 196" marker-end="url(#ah1001)"/>
+  <path class="fig-arrow" d="M220 166 L220 196" marker-end="url(#ah1001)"/>
+  <rect class="fig-line" x="8" y="202" width="138" height="98" rx="10"/>
+  <text class="fig-goal" x="77" y="222" text-anchor="middle">if p then … else …</text>
+  <text class="fig-ink" x="77" y="240" text-anchor="middle">reads the Bool</text>
+  <text class="fig-ink" x="77" y="256" text-anchor="middle">and picks a branch</text>
+  <text class="fig-muted" x="77" y="284" text-anchor="middle">(programs)</text>
+  <rect class="fig-line" x="154" y="202" width="138" height="98" rx="10"/>
+  <text class="fig-goal" x="223" y="222" text-anchor="middle">decide (tactic)</text>
+  <text class="fig-ink" x="223" y="238" text-anchor="middle">computes the Bool</text>
+  <text class="fig-ink" x="223" y="254" text-anchor="middle">true: proves p</text>
+  <text class="fig-ink" x="223" y="270" text-anchor="middle">false: says p fails</text>
+  <text class="fig-muted" x="223" y="290" text-anchor="middle">(proofs)</text>
+  <g class="fig-card failed"><rect x="8" y="320" width="284" height="100" rx="10"/></g>
+  <text class="fig-failed" x="150" y="341" text-anchor="middle">No instance</text>
+  <text class="fig-muted" x="150" y="355" text-anchor="middle">(an arbitrary p : Prop)</text>
+  <text class="fig-ink" x="150" y="373" text-anchor="middle">nothing to read, no evidence</text>
+  <text class="fig-ink" x="150" y="389" text-anchor="middle">so if p does not compile;</text>
+  <text class="fig-ink" x="150" y="405" text-anchor="middle">the decide tactic fails</text>
+  <text class="fig-muted" x="150" y="436" text-anchor="middle">search finds the card by the goal's shape;</text>
+  <text class="fig-muted" x="150" y="449" text-anchor="middle">evaluation computes its Bool</text>
+</svg>

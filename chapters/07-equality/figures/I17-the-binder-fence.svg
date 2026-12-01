@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>rw skips every part of the goal that mentions a bound name; parts that mention only names of the context are reachable even inside fun x, and funext x moves x into the context</title>
+  <desc>Headline: rw skips every part that mentions a bound name. Panel 1, before funext: the context holds n : Nat and no x. The goal is (fun x => x * 1 + (0 + n)) = fun x => x + n. Inside the function, the piece x * 1 is drawn inside a dashed fence labelled mentions the bound x, and the piece 0 + n is outside the fence, labelled mentions only n, from the context. The pattern 0 + ?n reaches 0 + n with a solid arrow, marked match, ?n := n. The pattern ?n * 1 sends a dashed arrow to the fence and stops, marked refused: no occurrence. Panel 2, after funext x: the context holds n and x. The goal is x * 1 + n = x + n with no fence. The pattern ?n * 1 reaches x * 1 with a solid arrow, marked match, ?n := x. Bottom line: behind for all x, the same move is intro x.</desc>
+  <defs>
+    <marker id="ah17" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">rw skips every part that</text>
+  <text class="fig-goal" x="150" y="33" text-anchor="middle">mentions a bound name</text>
+
+  <rect class="fig-fill" x="6" y="44" width="288" height="184" rx="10"/>
+  <text class="fig-label" x="16" y="62">BEFORE funext</text>
+  <text class="fig-muted" x="16" y="78">context:</text>
+  <text class="fig-ink" x="74" y="78">n : Nat, no x</text>
+  <text class="fig-goal" x="16" y="114">(fun x =></text>
+  <rect class="fig-fence" x="82" y="99" width="42" height="22" rx="4"/>
+  <text class="fig-goal" x="103" y="114" text-anchor="middle">x * 1</text>
+  <text class="fig-goal" x="134" y="114">+</text>
+  <g class="fig-card closed"><rect x="146" y="99" width="46" height="22" rx="4"/></g>
+  <text class="fig-goal" x="169" y="114" text-anchor="middle">0 + n</text>
+  <text class="fig-goal" x="198" y="114">) = …</text>
+  <text class="fig-muted" x="103" y="95" text-anchor="middle">mentions x</text>
+  <text class="fig-muted" x="200" y="95" text-anchor="middle">mentions only n</text>
+
+  <g class="fig-card"><rect x="16" y="152" width="70" height="26" rx="6"/></g>
+  <text class="fig-goal" x="51" y="169" text-anchor="middle">?n * 1</text>
+  <path class="fig-arrow dead" d="M60 152 L92 124"/>
+  <text class="fig-failed" x="22" y="194">refused</text>
+  <text class="fig-muted" x="22" y="208">no occurrence</text>
+
+  <g class="fig-card"><rect x="206" y="152" width="70" height="26" rx="6"/></g>
+  <text class="fig-goal" x="241" y="169" text-anchor="middle">0 + ?n</text>
+  <path class="fig-arrow" d="M232 152 L184 126" marker-end="url(#ah17)"/>
+  <text class="fig-closed" x="206" y="194">match</text>
+  <text class="fig-label" x="206" y="208">?n := n</text>
+
+  <rect class="fig-fill" x="6" y="238" width="288" height="126" rx="10"/>
+  <text class="fig-label" x="16" y="256">AFTER funext x</text>
+  <text class="fig-muted" x="16" y="274">context:</text>
+  <text class="fig-ink" x="74" y="274">n : Nat, x : Nat</text>
+  <g class="fig-card closed"><rect x="96" y="284" width="42" height="22" rx="4"/></g>
+  <text class="fig-goal" x="117" y="299" text-anchor="middle">x * 1</text>
+  <text class="fig-goal" x="142" y="299">+ n = x + n</text>
+  <g class="fig-card"><rect x="16" y="318" width="70" height="26" rx="6"/></g>
+  <text class="fig-goal" x="51" y="335" text-anchor="middle">?n * 1</text>
+  <path class="fig-arrow" d="M70 318 L104 308" marker-end="url(#ah17)"/>
+  <text class="fig-closed" x="110" y="334">match</text>
+  <text class="fig-label" x="158" y="334">?n := x</text>
+  <text class="fig-muted" x="150" y="382" text-anchor="middle">behind ∀ x, the same move is intro x</text>
+</svg>

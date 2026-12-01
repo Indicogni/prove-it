@@ -1,0 +1,3 @@
+02-data-you-define/demos/MissingCase  MissingCase.lean
+elaborated: no errors
+as expected: sorry MissingCase.label

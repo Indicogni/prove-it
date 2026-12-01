@@ -1,0 +1,5 @@
+03-03-ex2m  EvenChain.lean  (theorem even_thirty, theorem even_thirty_two, theorem even_pair_32_34)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/03-ex2m-even-chain/EvenChain.lean:27:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/03-ex2m-even-chain/EvenChain.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry even_thirty even_thirty_two even_pair_32_34); fill the GAP regions next

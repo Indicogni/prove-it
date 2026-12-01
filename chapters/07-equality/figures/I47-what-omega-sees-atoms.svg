@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 432" role="img">
+  <title>omega sees a product of two unknowns as a sealed box, an atom: it can add and compare boxes but never looks inside one</title>
+  <desc>Three panels. omega's names for atoms are drawn as numbered boxes, box 1 and box 2, not as letters, so they cannot be mistaken for the goal's variables. Panel 1, two products, two boxes: the goal x times y equals y times x, with each product drawn as a closed box; the boxes are labelled box 1 and box 2. Below: box 1 equals box 2 is asked, but nothing links them, and a cross with the words omega gives up. Panel 2, one box used linearly: given x times y greater than 5, prove x times y plus 1 greater than 6; both products are the same box 1, and box 1 greater than 5 gives box 1 plus 1 greater than 6; a check mark with the words omega closes it. Panel 3, rewrite first, then omega: the goal x times y plus 2 greater than y times x. An arrow labelled rw with Nat.mul_comm, first match x times y, turns it into y times x plus 2 greater than y times x, so both sides hold the same box 1. Below: box 1 plus 2 greater than box 1, linear in one atom, and a check mark with the words omega closes it.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="4" y="4" width="292" height="122" rx="10"/>
+  <text class="fig-label" x="14" y="22">1. TWO PRODUCTS, TWO BOXES</text>
+  <g class="fig-card"><rect x="62" y="34" width="68" height="28" rx="4"/></g>
+  <text class="fig-goal" x="96" y="52" text-anchor="middle">x * y</text>
+  <text class="fig-ink" x="150" y="52" text-anchor="middle">=</text>
+  <g class="fig-card"><rect x="170" y="34" width="68" height="28" rx="4"/></g>
+  <text class="fig-goal" x="204" y="52" text-anchor="middle">y * x</text>
+  <text class="fig-label" x="96" y="78" text-anchor="middle">□₁</text>
+  <text class="fig-label" x="204" y="78" text-anchor="middle">□₂</text>
+  <text class="fig-muted" x="150" y="98" text-anchor="middle">□₁ = □₂? nothing links them</text>
+  <text class="fig-failed" x="150" y="116" text-anchor="middle">✗ omega gives up</text>
+  <rect class="fig-fill" x="4" y="134" width="292" height="122" rx="10"/>
+  <text class="fig-label" x="14" y="152">2. ONE BOX, ADDED AND COMPARED</text>
+  <text class="fig-muted" x="14" y="180">given</text>
+  <g class="fig-card"><rect x="62" y="164" width="68" height="26" rx="4"/></g>
+  <text class="fig-goal" x="96" y="181" text-anchor="middle">x * y</text>
+  <text class="fig-ink" x="138" y="181">&gt; 5</text>
+  <text class="fig-muted" x="14" y="212">prove</text>
+  <g class="fig-card"><rect x="62" y="196" width="68" height="26" rx="4"/></g>
+  <text class="fig-goal" x="96" y="213" text-anchor="middle">x * y</text>
+  <text class="fig-ink" x="138" y="213">+ 1 &gt; 6</text>
+  <text class="fig-label" x="244" y="198" text-anchor="middle">both: □₁</text>
+  <text class="fig-muted" x="150" y="238" text-anchor="middle">□₁ &gt; 5, so □₁ + 1 &gt; 6</text>
+  <text class="fig-closed" x="150" y="252" text-anchor="middle">✓ omega closes it</text>
+  <rect class="fig-fill" x="4" y="264" width="292" height="164" rx="10"/>
+  <text class="fig-label" x="14" y="282">3. REWRITE FIRST, THEN OMEGA</text>
+  <g class="fig-card"><rect x="22" y="292" width="68" height="26" rx="4"/></g>
+  <text class="fig-goal" x="56" y="309" text-anchor="middle">x * y</text>
+  <text class="fig-ink" x="100" y="309">+ 2 &gt;</text>
+  <g class="fig-card"><rect x="146" y="292" width="68" height="26" rx="4"/></g>
+  <text class="fig-goal" x="180" y="309" text-anchor="middle">y * x</text>
+  <path class="fig-arrow" d="M56 320 V346" marker-end="url(#ah)"/>
+  <text class="fig-ink" x="68" y="337">rw [Nat.mul_comm], first match</text>
+  <g class="fig-card"><rect x="22" y="350" width="68" height="26" rx="4"/></g>
+  <text class="fig-goal" x="56" y="367" text-anchor="middle">y * x</text>
+  <text class="fig-ink" x="100" y="367">+ 2 &gt;</text>
+  <g class="fig-card"><rect x="146" y="350" width="68" height="26" rx="4"/></g>
+  <text class="fig-goal" x="180" y="367" text-anchor="middle">y * x</text>
+  <text class="fig-label" x="256" y="367" text-anchor="middle">both: □₁</text>
+  <text class="fig-muted" x="150" y="396" text-anchor="middle">□₁ + 2 &gt; □₁: linear in one atom</text>
+  <text class="fig-closed" x="150" y="416" text-anchor="middle">✓ omega closes it</text>
+</svg>

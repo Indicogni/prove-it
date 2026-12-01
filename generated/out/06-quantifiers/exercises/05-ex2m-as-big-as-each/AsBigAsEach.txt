@@ -1,0 +1,5 @@
+06-05-ex2m  AsBigAsEach.lean  (theorem each_has_bigger_member, theorem has_multiple_at_least)
+elaborated: no errors
+chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:13:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry each_has_bigger_member has_multiple_at_least); fill the GAP regions next

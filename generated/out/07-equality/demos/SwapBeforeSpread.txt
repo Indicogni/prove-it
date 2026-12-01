@@ -1,0 +1,4 @@
+07-equality/demos/SwapBeforeSpread  SwapBeforeSpread.lean
+elaborated: no errors
+chapters/07-equality/demos/SwapBeforeSpread.lean:25:8: warning: declaration uses `sorry`
+as expected: sorry swap_first

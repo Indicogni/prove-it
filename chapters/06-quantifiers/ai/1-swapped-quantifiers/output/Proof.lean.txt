@@ -1,0 +1,6 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Timeout contract: one timeout covers every request.
+theorem timeout_contract (cost : Nat → Nat) (hcap : ∀ r, cost r ≤ 30000) :
+    ∃ t : Nat, ∀ r : Nat, cost r ≤ t :=
+  ⟨30000, hcap⟩

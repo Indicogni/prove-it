@@ -1,0 +1,9 @@
+11-02-ex2m  DivisorClaims.lean  (theorem dvd_mul_of_dvd, theorem dvd_mul_of_dvd_neg, theorem dvd_of_dvd_add, theorem dvd_of_dvd_add_neg, theorem three_dvd_mul_succ, theorem three_dvd_mul_succ_neg)
+elaborated: no errors
+chapters/11-stuck/exercises/02-ex2m-prove-or-refute-divisibility/DivisorClaims.lean:12:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2m-prove-or-refute-divisibility/DivisorClaims.lean:18:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2m-prove-or-refute-divisibility/DivisorClaims.lean:24:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2m-prove-or-refute-divisibility/DivisorClaims.lean:30:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2m-prove-or-refute-divisibility/DivisorClaims.lean:36:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2m-prove-or-refute-divisibility/DivisorClaims.lean:42:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_mul_of_dvd dvd_mul_of_dvd_neg dvd_of_dvd_add dvd_of_dvd_add_neg three_dvd_mul_succ three_dvd_mul_succ_neg); fill the GAP regions next

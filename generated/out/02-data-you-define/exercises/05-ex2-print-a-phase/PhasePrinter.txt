@@ -1,0 +1,4 @@
+02-05-ex2  PhasePrinter.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/05-ex2-print-a-phase/PhasePrinter.lean:20:0: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry PhasePrinter.instToStringPhase); fill the GAP regions next

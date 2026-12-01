@@ -1,0 +1,9 @@
+03-gate-twin  ListClaims.lean  (theorem flags_paired, theorem paired_add_three, theorem batch_both, theorem batch_four_links, theorem reverse_false, theorem take_false)
+elaborated: no errors
+chapters/03-statements-are-types/gate/twin/ListClaims.lean:20:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/gate/twin/ListClaims.lean:26:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/gate/twin/ListClaims.lean:35:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/gate/twin/ListClaims.lean:43:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/gate/twin/ListClaims.lean:50:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/gate/twin/ListClaims.lean:56:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry flags_paired paired_add_three batch_both batch_four_links reverse_false take_false); fill the GAP regions next

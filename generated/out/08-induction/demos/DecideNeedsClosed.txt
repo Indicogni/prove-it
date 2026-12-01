@@ -1,0 +1,7 @@
+08-induction/demos/DecideNeedsClosed  DecideNeedsClosed.lean
+elaborated: 1 error (line 19: Expected type must not contain free variables)
+chapters/08-induction/demos/DecideNeedsClosed.lean:19:2: error: Expected type must not contain free variables
+  2 * sumTo n = n * (n + 1)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+as expected: error decide-free-variables

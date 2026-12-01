@@ -1,0 +1,121 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "intro h",
+   "range": [19, 2, 19, 9],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "intro",
+   "failed": false,
+   "decl": "AverageJunk.floor_claim_fails",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ ¬∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs",
+     "target":
+     "¬∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : ∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs\n⊢ False",
+     "target": "False",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "have h0 := h [] (by decide)",
+   "range": [20, 2, 20, 29],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "AverageJunk.floor_claim_fails",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "h : ∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs\n⊢ False",
+     "target": "False",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h : ∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs\nh0 : 5 ≤ averageOf []\n⊢ False",
+     "target": "False",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs",
+       "names": ["h"]},
+      {"value": null, "type": "5 ≤ averageOf []", "names": ["h0"]}],
+     "case": null}]},
+  {"tactic": "decide",
+   "range": [20, 22, 20, 28],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "AverageJunk.floor_claim_fails",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "h : ∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs\n⊢ ∀ (x : Nat), x ∈ [] → 5 ≤ x",
+     "target": "∀ (x : Nat), x ∈ [] → 5 ≤ x",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "contradiction",
+   "range": [21, 2, 21, 15],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "contradiction",
+   "failed": false,
+   "decl": "AverageJunk.floor_claim_fails",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "h : ∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs\nh0 : 5 ≤ averageOf []\n⊢ False",
+     "target": "False",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (xs : List Nat), (∀ (x : Nat), x ∈ xs → 5 ≤ x) → 5 ≤ averageOf xs",
+       "names": ["h"]},
+      {"value": null, "type": "5 ≤ averageOf []", "names": ["h0"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "12-honest-statements/demos/AverageJunk",
+ "decl": "AverageJunk.floor_claim_fails"}

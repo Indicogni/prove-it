@@ -1,0 +1,4 @@
+06-06-ex1  NoneMeansEachFails.lean  (theorem each_fails, theorem none_exists)
+elaborated: no errors
+chapters/06-quantifiers/exercises/06-ex1-none-means-each-fails/NoneMeansEachFails.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry none_exists none_exists_witness); fill the GAP regions next

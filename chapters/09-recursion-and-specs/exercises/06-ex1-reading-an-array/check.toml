@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 09-06-ex1 (warm-up, completion). Closed statements about one literal array each; `rfl` and
+# `decide` both close every one on the pin (checked on a scratch copy). The point is reading
+# `a[i]?`, `a[i]!`, `push`, `size` and `toList`, not the tactic.
+expect     = "sorry get_none get_bang push_size push_toList"
+goal       = "pass"
+locked     = ["get_some", "get_none", "get_bang", "push_size", "push_toList"]
+witness    = "none reason=closed statements about literal arrays, with no hypotheses"
+hypotheses = "all-used"

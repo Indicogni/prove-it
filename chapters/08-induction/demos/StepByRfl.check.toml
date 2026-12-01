@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 08-01 read-the-error: the step case does not compute past `double k`; `ih` is in the context
+# and unused. Ties to M33 (07-01): `rfl` only works when both sides compute to the same term.
+expect = "error rfl-failed"

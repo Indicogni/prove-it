@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Stretch 08-02-ex3 (the chapter's only Stretch, figure I47). Fixer round 1: narrowed to
+# `sumOdd_formula`; the chapter's opening claim `sumTo_formula` is now proved in lesson 08-02's
+# REASON, in a :::deeper fold (examples/SumToFormula.lean). Needs the rows for Nat.mul_add and Nat.add_mul
+# (open-08-integrator §2) besides `*`, Nat.zero, Nat.succ (§1).
+expect     = "sorry sumOdd_formula"
+goal       = "pass"
+locked     = ["sumOdd_formula"]
+witness    = "none reason=no hypotheses: the statement is about every number"
+hypotheses = "all-used"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 06-03-st: the demo's `specialize hall admin` replaced the general `hall` by `canEdit admin`
+# before the box was opened; the box's `u` is someone else, so nothing closes `False`. Here there
+# is no `admin`: intro, open the box, then `exact hu (hall u)` (or `specialize hall u` after it).
+expect     = "sorry not_everyone_edits not_everyone_edits_witness"
+goal       = "pass"
+locked     = ["not_everyone_edits", "not_everyone_edits_witness"]
+witness    = ["not_everyone_edits_witness"]
+witness_applies = { not_everyone_edits_witness = "not_everyone_edits" }
+hypotheses = "all-used"

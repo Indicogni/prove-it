@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect          = "sorry someone_can_edit someone_can_edit_witness"
+goal            = "pass"
+locked          = ["someone_can_edit"]
+witness         = ["someone_can_edit_witness"]
+witness_applies = { someone_can_edit_witness = "someone_can_edit" }
+hypotheses      = "all-used"

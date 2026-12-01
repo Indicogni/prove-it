@@ -1,0 +1,11 @@
+11-gate  Garage.lean  (theorem admitCar_le, theorem admitCar_room, theorem space_claim, theorem space_claim_neg, theorem spaceSpec_ref, theorem admitMany_fill, def admitCar, statement spaceSpec)
+elaborated: no errors
+chapters/11-stuck/gate/Garage.lean:16:4: warning: declaration uses `sorry`
+chapters/11-stuck/gate/Garage.lean:34:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/Garage.lean:41:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/Garage.lean:50:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/Garage.lean:56:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/Garage.lean:62:4: warning: declaration uses `sorry`
+chapters/11-stuck/gate/Garage.lean:66:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/Garage.lean:75:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry admitCar admitMany admitCar_le admitCar_room space_claim space_claim_neg spaceSpec spaceSpec_ref admitMany_fill); fill the GAP regions next

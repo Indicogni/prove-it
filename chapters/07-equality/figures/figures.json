@@ -15,7 +15,7 @@
           "lesson": "07-02"
         }
       ],
-      "misread": "`rw` matches by meaning"
+      "misread": "`rw` matches by meaning, or starts with the innermost sum"
     },
     {
       "id": "I16",
@@ -42,7 +42,7 @@
           "lesson": "07-04"
         }
       ],
-      "misread": "`rw` is broken under `fun`"
+      "misread": "`rw` cannot reach inside `fun` at all"
     },
     {
       "id": "I46",
@@ -89,6 +89,19 @@
         }
       ],
       "misread": "the old hypothesis was edited"
+    },
+    {
+      "id": "I701",
+      "title": "An expression tree and the row of `eval` that reads it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "07-01"
+        }
+      ],
+      "misread": "`Expr.add` adds numbers by itself"
     }
   ]
 }

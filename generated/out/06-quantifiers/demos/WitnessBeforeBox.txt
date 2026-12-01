@@ -1,0 +1,4 @@
+06-quantifiers/demos/WitnessBeforeBox  WitnessBeforeBox.lean
+elaborated: no errors
+chapters/06-quantifiers/demos/WitnessBeforeBox.lean:11:8: warning: declaration uses `sorry`
+as expected: sorry someone_can_edit

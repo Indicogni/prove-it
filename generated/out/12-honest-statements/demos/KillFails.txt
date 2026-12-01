@@ -1,0 +1,7 @@
+12-honest-statements/demos/KillFails  KillFails.lean
+elaborated: 1 error (line 23: Tactic `decide` proved that the proposition)
+chapters/12-honest-statements/demos/KillFails.lean:23:2: error: Tactic `decide` proved that the proposition
+  ¬∀ (xs : List Nat),
+      xs ∈ samples → List.Pairwise (fun x1 x2 => x1 ≤ x2) (zeroSort xs) ∧ (zeroSort xs).length = xs.length
+is false
+as expected: error decide-failed

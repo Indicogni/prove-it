@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-05 IN YOUR EDITOR and 12-05-st: the SorryInHelper proof written one rewrite per line, with
+# anchors. The helper enters at r4 (`rw [orderedInsert_length]`); Lean warns only at the helper,
+# whose text holds `sorry`, and `insertionSort_length` inherits sorryAx with no warning of its own.
+expect = "sorry LadderSteps.orderedInsert_length LadderSteps.insertionSort_length"

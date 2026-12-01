@@ -1,0 +1,8 @@
+01-review  Refund.lean
+elaborated: 2 errors (line 27: failed to synthesize instance of type class)
+chapters/01-values-types-functions/review/Refund.lean:27:23: error: failed to synthesize instance of type class
+  Neg Nat
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+chapters/01-values-types-functions/review/Refund.lean:27:0: error: cannot evaluate code because 'sorryAx' uses 'sorry' and/or contains errors
+starter state: as shipped, as expected (error failed-to-synthesize); fill the GAP regions next

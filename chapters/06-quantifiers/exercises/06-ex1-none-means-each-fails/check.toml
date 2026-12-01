@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 06-06-ex1: g1 `rintro ⟨n, hn⟩` then `exact h n hn` (or `intro hex`, `obtain ⟨n, hn⟩ := hex`,
+# `exact h n hn`). Both theorems are the two directions of `not_exists`, which needs no axiom, so
+# the item allows none. `exact not_exists.mpr h` would also pass: the check cannot refuse a
+# library constant by name (`constructs_deny_by_name` matches syntax kinds only), so the README
+# says why the hand proof is the exercise. Witnesses apply each theorem at `P := fun n => n < 0`.
+expect     = "sorry none_exists none_exists_witness"
+goal       = "pass"
+locked     = ["each_fails", "none_exists"]
+witness    = ["each_fails_witness", "none_exists_witness"]
+witness_applies = { each_fails_witness = "each_fails", none_exists_witness = "none_exists" }
+hypotheses = "all-used"
+axioms     = "constructive"

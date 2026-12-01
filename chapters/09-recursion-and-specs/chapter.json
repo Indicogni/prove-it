@@ -43,7 +43,182 @@
     "I62",
     "I63",
     "I69",
-    "I158"
+    "I158",
+    "I905",
+    "I906",
+    "I907",
+    "I908",
+    "I909"
+  ],
+  "local_tags": [
+    {
+      "tag": "calls-too-few",
+      "lesson": "09-01",
+      "belief": "Computing `fib n` takes about as many calls as a simple count suggests: one per number from `n` down to 0, as a loop does, or one per unit of the value `fib n`.",
+      "truth": "Each call above `fib 1` makes two more, so the calls form a tree; `fibCalls_eq` proves the count is `2 * fib (n + 1) - 1`, about twice `fib (n + 1)` (`examples/FibTwoWays.lean`, figure I906)."
+    },
+    {
+      "tag": "spec-must-be-fast",
+      "lesson": "09-01",
+      "belief": "A specification has to be efficient enough to run in production.",
+      "truth": "A specification only has to say what the right answer is; a theorem ties a fast implementation to it, and only the implementation runs (figure I24)."
+    },
+    {
+      "tag": "gcd-greatest-by-le",
+      "lesson": "09-01",
+      "belief": "\"The largest number that divides both\" specifies the gcd for every pair of natural numbers.",
+      "truth": "At (0, 0) every number divides both, so no largest one exists; the divisibility spec (every common divisor divides it) picks 0, which is what `Nat.gcd 0 0` returns."
+    },
+    {
+      "tag": "calls-overshoot",
+      "lesson": "09-01",
+      "belief": "Each call of `fib` branches into two all the way down, so `fib n` makes about 2 to the power n calls.",
+      "truth": "`fib n` reaches the bottom sooner than `fib (n + 1)`, so the call tree is lopsided: `fibCalls_eq` proves the count is `2 * fib (n + 1) - 1` (`examples/FibTwoWays.lean`)."
+    },
+    {
+      "tag": "calls-about-fib",
+      "lesson": "09-01",
+      "belief": "The number of calls `fib n` makes is about `fib n` or `fib (n + 1)`, or a guessed multiple of it.",
+      "truth": "The calls form a tree whose bottom calls return `0` or `1`; `fibCalls_eq` proves the count is exactly `2 * fib (n + 1) - 1` (`examples/FibTwoWays.lean`)."
+    },
+    {
+      "tag": "omega-sees-if",
+      "lesson": "09-01",
+      "belief": "`omega` sees inside an `if` and handles both branches, since the rest of the goal is linear arithmetic.",
+      "truth": "`omega` turns each `if` into an unknown number and cannot tie two `if`s with the same test together (`demos/OmegaSeesIfAsAtom.lean`); `split` takes the `if`s apart first."
+    },
+    {
+      "tag": "simp-splits-if",
+      "lesson": "09-01",
+      "belief": "`simp` takes an `if` apart, so `simp` then `omega` closes a goal with `if`s in it.",
+      "truth": "`simp` makes no progress on an `if` whose test it cannot decide (`demos/SimpLeavesIf.lean`); `split` makes one goal per outcome of the test."
+    },
+    {
+      "tag": "length-enough",
+      "lesson": "09-02",
+      "belief": "Sorted output of the same length as the input is a full specification of sorting.",
+      "truth": "`[0, 0, 0]` is sorted and as long as `[3, 1, 2]`; only the permutation condition (`~`) keeps the elements."
+    },
+    {
+      "tag": "sorted-unprovable",
+      "lesson": "09-02",
+      "belief": "`Sorted (badSort xs)` cannot hold for every input, so a proof of it must contain a mistake.",
+      "truth": "`badSort` returns `[]`, and `Sorted.nil` proves `Sorted []`; the proof is correct and the theorem true (`examples/BadSort.lean`). The statement is what is too weak."
+    },
+    {
+      "tag": "perm-alone-enough",
+      "lesson": "09-02",
+      "belief": "\"The output is a permutation of the input\" is enough to specify sorting.",
+      "truth": "`idSort` returns its input unchanged, which is a permutation of the input and is not sorted (`examples/BadSort.lean`); a sort needs `Sorted` as well."
+    },
+    {
+      "tag": "perm-is-equal",
+      "lesson": "09-02",
+      "belief": "`xs ~ ys` says the two lists are equal.",
+      "truth": "`~` allows any reordering: `[3, 1, 2] ~ [1, 2, 3]` holds (`demos/PermRules.lean`); it keeps each element and how often it occurs."
+    },
+    {
+      "tag": "only-structural",
+      "lesson": "09-03",
+      "belief": "Lean accepts recursion only when each call is on a piece of an argument.",
+      "truth": "With `termination_by`, any expression of the arguments that shrinks in a well-founded order at every call is a measure (most often a natural number; `ack` uses a pair), and Lean often finds one itself (`demos/MeasureFound.lean`)."
+    },
+    {
+      "tag": "measure-is-argument",
+      "lesson": "09-03",
+      "belief": "The measure in `termination_by` must be one of the function's arguments.",
+      "truth": "It can be any expression of the arguments, such as `n - i` or `a + b`; it must shrink at every recursive call (figure I23)."
+    },
+    {
+      "tag": "collatz-checker-weak",
+      "lesson": "09-03",
+      "belief": "Lean refuses `collatz` because its termination checker is too weak; a smarter checker would accept it.",
+      "truth": "Nobody knows a proof that the Collatz walk always reaches 1; no checker can supply a proof that nobody has."
+    },
+    {
+      "tag": "compiled-vs-logic",
+      "lesson": "09-03",
+      "belief": "A definition by well-founded recursion cannot be run at all, so `#guard` is refused on it as `rfl` and `decide` are.",
+      "truth": "`#guard` runs the compiled program, which computes such a definition like any other; only inside proofs does it stay closed by default, so `rfl` and `decide` get stuck (`demos/WfIrreducible.lean`)."
+    },
+    {
+      "tag": "partial-adds-axiom",
+      "lesson": "09-04",
+      "belief": "`partial` makes Lean trust the function with an extra axiom, or makes the logic inconsistent.",
+      "truth": "`partial` declares no axiom, and `#print axioms collatzSteps` lists none (`demos/PartialOpaque.lean`): Lean hides the body from proofs (an opaque constant), so nothing false follows from its equation. A result type that Lean knows only to be nonempty makes the constant depend on `Classical.choice` (`demos/AxiomSources.lean`)."
+    },
+    {
+      "tag": "fixpoint-proves-termination",
+      "lesson": "09-04",
+      "belief": "`partial_fixpoint` proves that the function terminates.",
+      "truth": "It proves the equation and gives the least fixed point; for a function whose body never returns `none`, such as `findFrom`, a `none` stands for the inputs where the recursion does not finish, and nothing about termination is proved."
+    },
+    {
+      "tag": "none-means-invalid",
+      "lesson": "09-04",
+      "belief": "A fuel-bounded function that returns `none` is saying its input was not valid.",
+      "truth": "In a fuel-blind function `none` also means the budget ran out; the same input with more fuel can return an answer (`demos/FuelBlind.lean`)."
+    },
+    {
+      "tag": "split-also-hyps",
+      "lesson": "09-05",
+      "belief": "`split` on the goal also splits a hypothesis that contains the same `if`.",
+      "truth": "`split` acts on the goal only; a hypothesis with the same `if` needs its own `split at ih`, and the two splits give matching cases."
+    },
+    {
+      "tag": "sorted-proof-verifies-sort",
+      "lesson": "09-05",
+      "belief": "Once `insertionSort` is proved to return a sorted list, the sort is verified.",
+      "truth": "Sortedness is one half of the sort specification; the permutation half is still open until 10-05 (M71)."
+    },
+    {
+      "tag": "program-verified",
+      "lesson": "09-06",
+      "belief": "A program built around a proved function is a verified program.",
+      "truth": "The theorem covers the pure function and nothing else: reading input, parsing, printing, the compiler and the runtime are outside it (figure I69)."
+    },
+    {
+      "tag": "index-throws",
+      "lesson": "09-06",
+      "belief": "Reading an array at an index out of range stops the program, like an exception, whichever reader you use.",
+      "truth": "`a[i]?` returns `none`, and `a[i]!` reports a panic and carries on with the default value (`demos/ArrayIndex.lean`); `a[i]` needs a proof that `i` is in range, so it is never out of range when the program runs."
+    },
+    {
+      "tag": "index-bare-default",
+      "lesson": "09-06",
+      "belief": "`a[i]?` with an index out of range returns the bare default value, such as `0`.",
+      "truth": "`a[i]?` returns an `Option`, `none` out of range; the bare default value is what `a[i]!` gives, after reporting a panic (`demos/ArrayIndex.lean`)."
+    },
+    {
+      "tag": "toolchain-any",
+      "lesson": "09-06",
+      "belief": "Any Lean version builds the exported project.",
+      "truth": "The project's `lean-toolchain` file pins the course's Lean version; another version may reject or change the files (figure I158)."
+    },
+    {
+      "tag": "compiled-covered",
+      "lesson": "09-06",
+      "belief": "A theorem about the Lean function also covers the compiled machine code that runs.",
+      "truth": "The theorem is about the function as Lean's logic defines it; the compiler, the runtime and the operating system are trusted, not proved (figure I69; M79 returns to this at 24-05)."
+    },
+    {
+      "tag": "index-some-default",
+      "lesson": "09-06",
+      "belief": "`a[i]?` with an index out of range returns `some` of a default value, such as `some 0`.",
+      "truth": "It returns `none`, which no element of the array can be mistaken for; only `a[i]!` falls back to the default value, after reporting a panic (`demos/ArrayIndex.lean`)."
+    },
+    {
+      "tag": "induct-like-list",
+      "lesson": "09-05",
+      "belief": "Induction on a proof `h : Sorted xs` has the cases of induction on the list: one for `[]` and one for `x :: xs`.",
+      "truth": "Induction on a proof has one case per rule that can build it; `Sorted` has three rules (`nil`, `single`, `cons`), so `induction h` opens three goals (`examples/InsertSorted.lean`)."
+    },
+    {
+      "tag": "new-induction",
+      "lesson": "09-05",
+      "belief": "When the induction hypothesis does not fit the goal, the proof needs another induction inside the case.",
+      "truth": "In `insert_sorted` the hypothesis is the right one; its `if` is still folded up. Unfolding it and `split at ih` gives cases that match the goal's (`demos/InsertIfLeft.lean`)."
+    }
   ],
   "lessons": [
     {
@@ -58,10 +233,23 @@
       "introduces": [
         "split"
       ],
-      "constructs": [],
+      "constructs": [
+        "Nat.gcd",
+        "Nat.gcd_dvd_left",
+        "Nat.gcd_dvd_right",
+        "Nat.dvd_gcd",
+        "Nat.dvd_zero",
+        "Nat.dvd_mod_iff"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
+        {
+          "id": "I906"
+        },
+        {
+          "id": "I907"
+        },
         {
           "id": "I24"
         }
@@ -82,7 +270,8 @@
       "constructs": [
         "List.Perm",
         "~",
-        "open List"
+        "open List",
+        "List.mem_cons"
       ],
       "requires": [],
       "misconceptions": [
@@ -112,10 +301,13 @@
       "lane": "none",
       "for_paths": [],
       "experimental": false,
-      "introduces": [],
+      "introduces": [
+        "split"
+      ],
       "constructs": [
         "termination_by",
-        "decreasing_by"
+        "decreasing_by",
+        "Nat.mod_lt"
       ],
       "requires": [],
       "misconceptions": [
@@ -132,6 +324,9 @@
       "figures": [
         {
           "id": "I23"
+        },
+        {
+          "id": "I908"
         }
       ],
       "milestone": 0
@@ -162,6 +357,9 @@
       "figures": [
         {
           "id": "I63"
+        },
+        {
+          "id": "I909"
         }
       ],
       "milestone": 0,
@@ -180,7 +378,11 @@
       "constructs": [],
       "requires": [],
       "misconceptions": [],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I905"
+        }
+      ],
       "milestone": 0,
       "spec_note": "core"
     },
@@ -203,7 +405,15 @@
         "a[i]!",
         "lake new",
         "lake build",
-        "lake exe"
+        "lake exe",
+        "IO.getStdin",
+        "IO.FS.Stream.lines",
+        "String.toNat?",
+        "List.filterMap",
+        "Array.toList",
+        "List.toArray",
+        "Array.push",
+        "Array.size"
       ],
       "requires": [],
       "misconceptions": [],

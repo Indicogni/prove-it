@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry has_redirect has_server_error head_is_an_entry"
+goal       = "pass"
+locked     = ["has_redirect", "has_server_error", "head_is_an_entry"]
+witness    = "none reason=no hypotheses: two statements are about one fixed log, the third holds for every non-empty log"
+hypotheses = "all-used"

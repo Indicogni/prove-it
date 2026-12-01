@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 06-03 COMMIT and M16 callout: `n` and `hn` exist only after `obtain ⟨n, hn⟩ := h`
+# (or `rintro`). Fix: `obtain ⟨n, hn⟩ := h` then `exact Nat.not_lt_zero n hn`.
+expect = "error unknown-identifier"

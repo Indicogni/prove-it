@@ -1,0 +1,12 @@
+08-induction/demos/CircularProof  CircularProof.lean
+elaborated: 1 error (line 22: fail to show termination for)
+chapters/08-induction/demos/CircularProof.lean:22:8: error: fail to show termination for
+  CircularProof.double_eq_again
+with errors
+failed to infer structural recursion:
+Not considering parameter n of CircularProof.double_eq_again:
+  it is unchanged in the recursive calls
+no parameters suitable for structural recursion
+
+well-founded recursion cannot be used, `CircularProof.double_eq_again` does not take any (non-fixed) arguments
+as expected: error termination-failed

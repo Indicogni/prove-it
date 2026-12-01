@@ -1,0 +1,6 @@
+07-equality/demos/FenceNameOutOfScope  FenceNameOutOfScope.lean
+elaborated: 2 errors (line 12: Unknown identifier `x`)
+chapters/07-equality/demos/FenceNameOutOfScope.lean:12:19: error: Unknown identifier `x`
+chapters/07-equality/demos/FenceNameOutOfScope.lean:11:51: error: unsolved goals
+⊢ (fun x => 0 + x) = fun x => x
+as expected: error unknown-identifier

@@ -1,0 +1,18 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Optimiser rule 0 + e ⇒ e: adding zero on the left keeps the value.
+
+inductive Expr where
+  | num (n : Nat)
+  | add (a b : Expr)
+  | mul (a b : Expr)
+
+def Expr.eval (e : Expr) : Nat :=
+  match e with
+  | Expr.num n => n
+  | Expr.add a b => a.eval + b.eval
+  | Expr.mul a b => a.eval * b.eval
+
+theorem eval_zero_add (e : Expr) : (Expr.add (Expr.num 0) e).eval = e.eval := by
+  show 0 + e.eval = e.eval
+  exact Nat.add_zero e.eval

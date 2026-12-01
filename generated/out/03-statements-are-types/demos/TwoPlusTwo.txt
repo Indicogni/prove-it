@@ -1,0 +1,4 @@
+03-statements-are-types/demos/TwoPlusTwo  TwoPlusTwo.lean
+elaborated: no errors
+chapters/03-statements-are-types/demos/TwoPlusTwo.lean:11:8: warning: declaration uses `sorry`
+as expected: sorry two_plus_two

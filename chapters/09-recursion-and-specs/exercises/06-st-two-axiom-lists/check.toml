@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-06-st (read the axiom lists). In the starter `./prove axioms` shows `sorryAx` in
+# `insertionSort_sorted` and in `sortNumbers_sorted` (which uses it), not in `main`, `sortNumbers`
+# or `parseNumbers`; after g1 every list is the standard three or none, and `main`'s list is the
+# same before and after (checked on a scratch copy). g1 is the 09-05 model proof: `induction xs`,
+# `next => exact Sorted.nil`, `next x xs ih => exact insert_sorted x (insertionSort xs) ih`.
+expect     = "sorry insertionSort_sorted sortNumbers_sorted"
+goal       = "pass"
+locked     = ["insertionSort_sorted"]
+witness    = "none reason=no hypotheses: the statement holds for every list"
+hypotheses = "all-used"

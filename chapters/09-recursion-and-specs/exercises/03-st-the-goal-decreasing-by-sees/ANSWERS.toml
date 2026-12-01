@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the goal pinned above `euclidMeasureOnly` in
+# chapters/09-recursion-and-specs/demos/EuclidMeasure.lean first.
+
+# The goal for euclidMeasureOnly has one hypothesis that is not an argument of the function.
+# Copy its type as Lean prints it (after the colon).
+[supplied_hypothesis]
+answer = ""
+
+# In which branch of the `if` does the recursive call sit, so that this hypothesis holds there?
+# Write then or else.
+[branch]
+answer = ""
+
+# For gcdMod in SwappedEuclid.lean, write the goal Lean must prove for its recursive call: the
+# part after ⊢.
+[new_goal]
+answer = ""

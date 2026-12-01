@@ -1,0 +1,4 @@
+06-02-st  WhichX.lean  (theorem above_five_renamed)
+elaborated: no errors
+chapters/06-quantifiers/exercises/02-st-which-x/WhichX.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry above_five_renamed above_five_renamed_witness); fill the GAP regions next

@@ -1,0 +1,14 @@
+08-induction/demos/ThirdsStuck  ThirdsStuck.lean
+elaborated: 1 error (line 25: omega could not prove the goal:)
+chapters/08-induction/demos/ThirdsStuck.lean:25:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - 3*c ≥ 2
+  a ≥ 0
+  3*a - b ≥ -2
+where
+ a := ↑(thirds k)
+ b := ↑k
+ c := ↑(thirds (k + 1))
+as expected: error omega-failed

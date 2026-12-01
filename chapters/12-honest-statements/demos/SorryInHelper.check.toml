@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-05 (rung 2, warnings, and rung 3, axioms; M7 revisit) and its read-the-error: Lean warns only
+# at the helper whose text contains `sorry`; the theorem the PR is about builds with no warning of
+# its own, and only its axiom list (pinned) shows sorryAx. Same lesson as 03-03's SorrySpreads, on
+# the chapter's sort.
+expect = "sorry SorryInHelper.orderedInsert_length SorryInHelper.insertionSort_length"

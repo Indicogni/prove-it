@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 10-04 (tactic mode): for each goal of examples/ClampSuggestions.lean, the calls try? printed that are plain Lean (examples/../demos/TrySuggestions.lean pins the lists) plus closers from earlier lessons. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/10-automation/examples/ClampSuggestions.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "u1",
+      "prompt": "The clamped delay is at most maxMs. For each call: does it close the goal, leave a goal, or fail?",
+      "candidates": ["grind [= clampBackoffMs]", "grind only [clampBackoffMs]", "grind", "omega", "fun_cases clampBackoffMs rawMs minMs maxMs <;> omega", "simp [clampBackoffMs]"]
+    },
+    {
+      "anchor": "l1",
+      "prompt": "The length of xs ++ ys, sides swapped. For each call: does it close the goal, leave a goal, or fail?",
+      "candidates": ["simp +arith", "grind", "simp", "simp only [List.length_append]", "omega", "decide"]
+    },
+    {
+      "anchor": "p1",
+      "prompt": "Twice n is never 7. For each call: does it close the goal, leave a goal, or fail?",
+      "candidates": ["grind", "grind only", "omega", "decide", "simp"]
+    }
+  ]
+}

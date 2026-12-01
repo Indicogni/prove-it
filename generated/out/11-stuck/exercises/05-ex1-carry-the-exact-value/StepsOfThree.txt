@@ -1,0 +1,5 @@
+11-05-ex1  StepsOfThree.lean  (theorem steps3_eq, theorem steps3_ne_three)
+elaborated: no errors
+chapters/11-stuck/exercises/05-ex1-carry-the-exact-value/StepsOfThree.lean:16:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/05-ex1-carry-the-exact-value/StepsOfThree.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry steps3_eq steps3_ne_three); fill the GAP regions next

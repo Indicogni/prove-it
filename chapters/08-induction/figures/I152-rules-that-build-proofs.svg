@@ -1,0 +1,56 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 448" role="img">
+  <title>A proof of Ev 4 is a stack of rule uses; cases on a proof keeps only the rules whose conclusion can match it</title>
+  <desc>Top panel, build: a derivation of Ev 4 drawn as three horizontal bars stacked on top of each other, one bar per rule use. The top bar is the rule zero; it needs nothing above it and concludes Ev 0 below it. The middle bar is the rule add_two; it needs Ev 0 above and concludes Ev 2 below. The bottom bar is add_two again; it needs Ev 2 and concludes Ev 4. An arrow on the left points upward, labelled apply: the tactic works from the goal Ev 4 up to Ev 0. A note says each bar is one rule, with what it needs above and what it concludes below. Bottom panel, use: a table with three rows and two rule columns. The column zero concludes Ev 0; the column add_two concludes Ev (m + 2). Row h : Ev n: both rules are kept, zero with n being 0 and add_two with n being m + 2. Row h : Ev (n + 2): zero is dropped, drawn dashed, because 0 is not n + 2; add_two is kept, with m being n. Row h : Ev 1: both are dropped, drawn dashed, because 0 is not 1 and m + 2 is not 1. A footer says a kept rule becomes a goal with the number replaced, and a dropped rule leaves nothing behind.</desc>
+  <defs>
+    <marker id="i152ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">build: a derivation of Ev 4</text>
+  <text class="fig-muted" x="130" y="40" text-anchor="middle">needs nothing</text>
+  <line class="fig-line" x1="74" y1="48" x2="186" y2="48"/>
+  <text class="fig-accent" x="194" y="52">zero</text>
+  <text class="fig-goal" x="130" y="64" text-anchor="middle">Ev 0</text>
+  <line class="fig-line" x1="74" y1="76" x2="186" y2="76"/>
+  <text class="fig-accent" x="194" y="80">add_two</text>
+  <text class="fig-goal" x="130" y="92" text-anchor="middle">Ev 2</text>
+  <line class="fig-line" x1="74" y1="104" x2="186" y2="104"/>
+  <text class="fig-accent" x="194" y="108">add_two</text>
+  <text class="fig-goal" x="130" y="120" text-anchor="middle">Ev 4</text>
+  <path class="fig-arrow" d="M34 120 V40" marker-end="url(#i152ah)"/>
+  <text class="fig-muted" x="34" y="138" text-anchor="middle">apply</text>
+  <text class="fig-ink" x="150" y="160" text-anchor="middle">each bar is one rule: what it needs</text>
+  <text class="fig-ink" x="150" y="174" text-anchor="middle">above, what it concludes below</text>
+  <line class="fig-line" x1="8" y1="190" x2="292" y2="190"/>
+  <text class="fig-label" x="8" y="210">use: which rules can conclude h?</text>
+  <text class="fig-muted" x="104" y="242" text-anchor="end">concludes</text>
+  <text class="fig-accent" x="160" y="228" text-anchor="middle">zero</text>
+  <text class="fig-muted" x="160" y="242" text-anchor="middle">Ev 0</text>
+  <text class="fig-accent" x="250" y="228" text-anchor="middle">add_two</text>
+  <text class="fig-muted" x="250" y="242" text-anchor="middle">Ev (m + 2)</text>
+  <g class="fig-card"><rect x="8" y="252" width="104" height="40" rx="8"/></g>
+  <text class="fig-goal" x="60" y="276" text-anchor="middle">h : Ev n</text>
+  <g class="fig-card"><rect x="120" y="252" width="80" height="40" rx="8"/></g>
+  <text class="fig-ink" x="160" y="268" text-anchor="middle">kept</text>
+  <text class="fig-muted" x="160" y="283" text-anchor="middle">n is 0</text>
+  <g class="fig-card"><rect x="208" y="252" width="84" height="40" rx="8"/></g>
+  <text class="fig-ink" x="250" y="268" text-anchor="middle">kept</text>
+  <text class="fig-muted" x="250" y="283" text-anchor="middle">n is m + 2</text>
+  <g class="fig-card"><rect x="8" y="300" width="104" height="40" rx="8"/></g>
+  <text class="fig-goal" x="60" y="324" text-anchor="middle">h : Ev (n + 2)</text>
+  <g class="fig-card failed"><rect x="120" y="300" width="80" height="40" rx="8"/></g>
+  <text class="fig-failed" x="160" y="316" text-anchor="middle">dropped</text>
+  <text class="fig-muted" x="160" y="331" text-anchor="middle">0 ≠ n + 2</text>
+  <g class="fig-card"><rect x="208" y="300" width="84" height="40" rx="8"/></g>
+  <text class="fig-ink" x="250" y="316" text-anchor="middle">kept</text>
+  <text class="fig-muted" x="250" y="331" text-anchor="middle">m is n</text>
+  <g class="fig-card"><rect x="8" y="348" width="104" height="40" rx="8"/></g>
+  <text class="fig-goal" x="60" y="372" text-anchor="middle">h : Ev 1</text>
+  <g class="fig-card failed"><rect x="120" y="348" width="80" height="40" rx="8"/></g>
+  <text class="fig-failed" x="160" y="364" text-anchor="middle">dropped</text>
+  <text class="fig-muted" x="160" y="379" text-anchor="middle">0 ≠ 1</text>
+  <g class="fig-card failed"><rect x="208" y="348" width="84" height="40" rx="8"/></g>
+  <text class="fig-failed" x="250" y="364" text-anchor="middle">dropped</text>
+  <text class="fig-muted" x="250" y="379" text-anchor="middle">m + 2 ≠ 1</text>
+  <text class="fig-ink" x="150" y="414" text-anchor="middle">a kept rule becomes a goal, with the number</text>
+  <text class="fig-ink" x="150" y="428" text-anchor="middle">replaced; a dropped rule leaves nothing</text>
+</svg>

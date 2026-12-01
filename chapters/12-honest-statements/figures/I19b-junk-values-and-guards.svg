@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 446" role="img">
+  <title>A guard hypothesis keeps a statement on the inputs where paper has an answer; at a junk input, compare the statement with its paper reading: false, misleading or harmless</title>
+  <desc>A grid of the quotient a / b on natural numbers, with rows a equals 0, 1, 2 and 3, and columns b equals 0, 1, 2 and 3. The column b equals 0 is shaded and outlined with dashes; each cell in it holds a small square, and the label under the column says value fixed by convention: paper has no answer there, and Lean's total division returns a fixed value anyway. The other three columns hold a small circle in each cell: no junk value there, since division with a nonzero divisor always has an answer. A dashed fence surrounds those three columns, labelled guard: 0 &lt; b, and no junk value. Below the grid, three boxes give the paper-reading rule at a junk input. First, false in Lean: add a guard; example, a / a = 1 at a = 0. Second, misleading: the statement holds only through the junk value while its paper reading is false; add a guard or change the type; example, an overdraft leaves a balance of 0, true in Lean only because truncated subtraction stops at 0, while paper gives a negative balance. Third, harmless: paper agrees, or says nothing and the statement claims nothing false; example, b divides a gives a / b times b = a, at b = 0. A last line says a guard moves the statement inside the fence.</desc>
+  <text class="fig-tag" x="12" y="14">a / b ON NATURAL NUMBERS</text>
+
+  <!-- column headers -->
+  <text class="fig-muted" x="30" y="40" text-anchor="middle">a \ b</text>
+  <text class="fig-goal" x="88" y="40" text-anchor="middle">0</text>
+  <text class="fig-goal" x="144" y="40" text-anchor="middle">1</text>
+  <text class="fig-goal" x="200" y="40" text-anchor="middle">2</text>
+  <text class="fig-goal" x="256" y="40" text-anchor="middle">3</text>
+
+  <!-- row headers -->
+  <text class="fig-goal" x="30" y="70" text-anchor="middle">0</text>
+  <text class="fig-goal" x="30" y="100" text-anchor="middle">1</text>
+  <text class="fig-goal" x="30" y="130" text-anchor="middle">2</text>
+  <text class="fig-goal" x="30" y="160" text-anchor="middle">3</text>
+
+  <!-- the junk column: shaded, dashed outline, a square in every cell -->
+  <rect class="fig-fill" x="62" y="50" width="52" height="120" rx="4"/>
+  <g class="fig-card failed"><rect x="62" y="50" width="52" height="120" rx="4"/></g>
+  <rect class="fig-line" x="84" y="62" width="8" height="8"/>
+  <rect class="fig-line" x="84" y="92" width="8" height="8"/>
+  <rect class="fig-line" x="84" y="122" width="8" height="8"/>
+  <rect class="fig-line" x="84" y="152" width="8" height="8"/>
+
+  <!-- the meaningful cells: paper has an answer here -->
+  <circle class="fig-line" cx="144" cy="66" r="3.5"/>
+  <circle class="fig-line" cx="200" cy="66" r="3.5"/>
+  <circle class="fig-line" cx="256" cy="66" r="3.5"/>
+  <circle class="fig-line" cx="144" cy="96" r="3.5"/>
+  <circle class="fig-line" cx="200" cy="96" r="3.5"/>
+  <circle class="fig-line" cx="256" cy="96" r="3.5"/>
+  <circle class="fig-line" cx="144" cy="126" r="3.5"/>
+  <circle class="fig-line" cx="200" cy="126" r="3.5"/>
+  <circle class="fig-line" cx="256" cy="126" r="3.5"/>
+  <circle class="fig-line" cx="144" cy="156" r="3.5"/>
+  <circle class="fig-line" cx="200" cy="156" r="3.5"/>
+  <circle class="fig-line" cx="256" cy="156" r="3.5"/>
+
+  <!-- the fence around the guarded region -->
+  <rect class="fig-fence" x="120" y="48" width="164" height="124" rx="8"/>
+  <text class="fig-label" x="202" y="190" text-anchor="middle">guard: 0 &lt; b</text>
+  <text class="fig-muted" x="210" y="205" text-anchor="middle">no junk value</text>
+  <text class="fig-muted" x="88" y="190" text-anchor="middle">value fixed</text>
+  <text class="fig-muted" x="88" y="205" text-anchor="middle">by convention</text>
+
+  <!-- the paper-reading rule at a junk input -->
+  <text class="fig-tag" x="12" y="232">AT A JUNK INPUT, COMPARE WITH PAPER</text>
+  <g class="fig-card failed"><rect x="8" y="242" width="284" height="50" rx="6"/></g>
+  <text class="fig-failed" x="18" y="261">false in Lean: add a guard</text>
+  <text class="fig-ink" x="18" y="280">a / a = 1 at a = 0</text>
+  <g class="fig-card failed"><rect x="8" y="300" width="284" height="64" rx="6"/></g>
+  <text class="fig-failed" x="18" y="319">misleading: true only through junk</text>
+  <text class="fig-ink" x="18" y="337">an overdraft leaves 0, where</text>
+  <text class="fig-ink" x="18" y="353">paper's balance is negative</text>
+  <g class="fig-card"><rect x="8" y="372" width="284" height="50" rx="6"/></g>
+  <text class="fig-goal" x="18" y="391">harmless: paper agrees or says nothing</text>
+  <text class="fig-ink" x="18" y="410">b ∣ a → a / b · b = a at b = 0</text>
+  <text class="fig-muted" x="150" y="440" text-anchor="middle">a guard moves the statement inside</text>
+</svg>

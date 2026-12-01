@@ -1,0 +1,11 @@
+08-induction/demos/CasesNoHypothesis  CasesNoHypothesis.lean
+elaborated: 1 error (line 20: omega could not prove the goal:)
+chapters/08-induction/demos/CasesNoHypothesis.lean:20:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  2*a - b ≥ 1
+where
+ a := ↑k
+ b := ↑(double k)
+as expected: error omega-failed

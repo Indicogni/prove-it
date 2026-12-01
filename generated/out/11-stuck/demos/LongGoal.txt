@@ -1,0 +1,4 @@
+11-stuck/demos/LongGoal  LongGoal.lean
+elaborated: no errors
+chapters/11-stuck/demos/LongGoal.lean:19:8: warning: declaration uses `sorry`
+as expected: sorry three_refunds

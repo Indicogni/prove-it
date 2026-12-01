@@ -1,0 +1,10 @@
+03-review  SuccessCodes.lean  (theorem ok_codes_succeed)
+elaborated: 1 error (line 23: Type mismatch)
+chapters/03-statements-are-types/review/SuccessCodes.lean:23:2: error: Type mismatch
+  okCodesCheck
+has type
+  Bool
+of sort `Type` but is expected to have type
+  okCodes.all isSuccess = true
+of sort `Prop`
+starter state: as shipped, as expected (error type-mismatch); fill the GAP regions next

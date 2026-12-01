@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 12-02-ex2 (code): prove the clash, the corrected theorem, and the witness, a GAP that applies
+# `pool_fits` at 10 workers and 40 cores (the 05-05-ex2 pattern). The conclusion of `pool_fits`
+# has two halves so that its proof needs all three rules (see AUDIT-LOG/12.md, 12-02).
+expect     = "sorry pool_rules_clash pool_fits pool_fits_witness"
+goal       = "pass"
+locked     = ["pool_rules_clash", "pool_fits", "pool_fits_witness"]
+witness    = ["pool_fits_witness"]
+witness_applies = { pool_fits_witness = "pool_fits" }
+hypotheses = "all-used"

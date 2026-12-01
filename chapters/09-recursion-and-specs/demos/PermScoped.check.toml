@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 09-02 read-the-error: the notation `~` for `List.Perm` is scoped to the namespace `List`, so
+# without `open List` the parser stops at `~`.
+expect = "parse-error"

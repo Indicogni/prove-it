@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 11-04-st (demos/TwelvePlan.lean). The assembly fails with an application
+# type mismatch at its argument `four_dvd_prod4 n`: the lemma groups the product in two pairs,
+# n * (n + 1) * ((n + 2) * (n + 3)), and the assembly needs n * (n + 1) * (n + 2) * (n + 3), the
+# expected type in Lean's message. Same number, different term.
+# Single strings and no `lesson` key until `--reference` grades lists
+# (DECISIONS/open-07-04-answers-reference.md); the README asks for the name without backticks and
+# for the expected type copied from Lean's message. Restore then:
+#   misfit_lemma = ["four_dvd_prod4", "`four_dvd_prod4`", "TwelvePlan.four_dvd_prod4"]
+#   should_state = ["4 ∣ n * (n + 1) * (n + 2) * (n + 3)", "`4 ∣ n * (n + 1) * (n + 2) * (n + 3)`",
+#     "4 ∣ n*(n+1)*(n+2)*(n+3)", "4 ∣ (n * (n + 1) * (n + 2)) * (n + 3)",
+#     "4 ∣ ((n * (n + 1)) * (n + 2)) * (n + 3)",
+#     "theorem four_dvd_prod4 (n : Nat) : 4 ∣ n * (n + 1) * (n + 2) * (n + 3)",
+#     "four_dvd_prod4 (n : Nat) : 4 ∣ n * (n + 1) * (n + 2) * (n + 3)"]
+# and lesson = "11-04" on each table.
+
+[misfit_lemma]
+answer = "four_dvd_prod4"
+
+[should_state]
+answer = "4 ∣ n * (n + 1) * (n + 2) * (n + 3)"

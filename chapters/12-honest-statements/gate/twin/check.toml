@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 12 twin, the math domain. Part A is a mutation item
+# (AUTHORING §5.1 kind 4): `spec` is decided on Hidden.inputs against four hand mutants and the
+# killable systematic mutants of `roundUpTo7`. `div` and `mod` are denied item-wide, as in the main
+# gate, so a copy of the implementation cannot stand in for the statement (DECISIONS/
+# open-12-gate-requests.md §1). "A multiple of 7" is `7 ∣ f n`, which unfolds to `∃ c, f n = 7 * c`;
+# a bare `∃ c, …` is not decidable, so the mutation probe could not evaluate it. Part B: VERDICTS.toml graded against
+# solutions/…/gate/twin/VERDICTS.toml; then `FixMultiples.multiple_add` (pull request 1's statement)
+# is locked and must not depend on `sorryAx`. Policy: lesson 12-06 (Essentials).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref", "multiple_add"]
+learner_statements = ["spec"]
+vocabulary         = ["HAdd.hAdd", "HMul.hMul", "Dvd.dvd", "LE.le", "LT.lt"]
+mutation           = { spec = "spec", impl = "roundUpTo7", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["multiple_add_witness"]
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+constructs_deny    = ["div", "mod"]

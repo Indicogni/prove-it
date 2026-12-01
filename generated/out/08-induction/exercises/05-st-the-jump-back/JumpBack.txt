@@ -1,0 +1,4 @@
+08-05-st  JumpBack.lean  (theorem le_thirds)
+elaborated: no errors
+chapters/08-induction/exercises/05-st-the-jump-back/JumpBack.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry le_thirds); fill the GAP regions next

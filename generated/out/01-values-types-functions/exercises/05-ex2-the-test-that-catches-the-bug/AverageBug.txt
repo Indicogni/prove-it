@@ -1,0 +1,8 @@
+01-05-ex2  AverageBug.lean  (theorem buggy_4_7)
+elaborated: no errors
+chapters/01-values-types-functions/exercises/05-ex2-the-test-that-catches-the-bug/AverageBug.lean:18:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex2-the-test-that-catches-the-bug/AverageBug.lean:24:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex2-the-test-that-catches-the-bug/AverageBug.lean:30:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex2-the-test-that-catches-the-bug/AverageBug.lean:36:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex2-the-test-that-catches-the-bug/AverageBug.lean:42:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry AverageBug.passA AverageBug.passB AverageBug.failA AverageBug.failB AverageBug.buggy_4_7); fill the GAP regions next

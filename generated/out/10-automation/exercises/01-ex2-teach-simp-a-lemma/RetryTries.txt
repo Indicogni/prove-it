@@ -1,0 +1,5 @@
+10-01-ex2  RetryTries.lean  (theorem tries_append, theorem tries_snoc)
+elaborated: no errors
+chapters/10-automation/exercises/01-ex2-teach-simp-a-lemma/RetryTries.lean:34:16: warning: declaration uses `sorry`
+chapters/10-automation/exercises/01-ex2-teach-simp-a-lemma/RetryTries.lean:40:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tries_append tries_snoc); fill the GAP regions next

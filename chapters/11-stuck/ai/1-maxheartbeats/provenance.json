@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 11 (lessons 11-04 and 11-06). The flaw is a limit raised to hide a proof that does finite work thousands of times: simp only unfolds invoiceNo 3000 times and stops at the recursion depth limit; the assistant raised maxRecDepth and also set maxHeartbeats 0, and reported a timeout it never hit. Revealed by the banned-construct check (set_option in a graded region). The repair is the general lemma for every n, then one rewrite."
+}

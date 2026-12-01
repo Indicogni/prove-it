@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# `third` is refused under `#guard_msgs` (index proof, message pinned) and kept with `sorry`.
+# `#[10, 20, 30][5]!` also prints a panic line on standard error while it runs; only its value 0
+# is a Lean message.
+expect = "sorry third"

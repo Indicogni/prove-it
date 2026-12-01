@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Copy the text from Lean's message or from the calc: the
+# term or the pattern alone, without backticks, not the whole equation or line.
+
+# The link of the teammate's calc that Lean refused: write its right side, the term after `_ =`.
+[failing_link]
+answer = ""
+
+# The pattern the teammate's rule would have searched for, as Lean prints it in its message: the
+# pattern alone, without backticks, not the whole equation.
+[pattern]
+answer = ""

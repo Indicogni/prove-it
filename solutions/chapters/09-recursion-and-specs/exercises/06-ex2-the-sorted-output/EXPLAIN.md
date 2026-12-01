@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 09-06-ex2 · model answer
+
+I proved that `sortUpTo` and `addReading` print sorted lists for every input. Both proofs end in a theorem about the core: `sortUpTo` hands a list to `insertionSort`, so `insertionSort_sorted` applies to that list whatever it is, and `addReading` inserts into the output of `sortNumbers`, which is sorted by `sortNumbers_sorted`, so `insert_sorted` applies. Neither proof opens `parseNumbers`, `parseUpTo` or `String.toNat?`: sortedness holds for any list at all, so the parsing could be wrong and the theorems would still hold. Changing `insert` or `insertionSort` would break them; changing the parsing would not. They do not establish that the right lines are read as numbers, that no number is lost (the permutation half, 10-05), or anything about `main`, the compiler or the runtime.

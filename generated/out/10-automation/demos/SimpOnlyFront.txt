@@ -1,0 +1,6 @@
+10-automation/demos/SimpOnlyFront  SimpOnlyFront.lean
+elaborated: 1 error (line 11: unsolved goals)
+chapters/10-automation/demos/SimpOnlyFront.lean:11:93: error: unsolved goals
+xs ys : List Nat
+⊢ [].length + xs.length + ys.length = xs.length + ys.length
+as expected: unsolved

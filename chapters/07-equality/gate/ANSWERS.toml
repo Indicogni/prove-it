@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Gate 07 predict question. Write each answer between the quotes, before you run anything.
+
+# In eval_distrib, after the supplied `show` line, suppose the next line were
+# `rw [Nat.mul_comm]` instead of the rule's own reason. Which product does it turn round?
+# Write the goal after that rewrite, as Lean prints it after the turnstile `⊢`
+# (without the `⊢`).
+[after_rw]
+answer = ""

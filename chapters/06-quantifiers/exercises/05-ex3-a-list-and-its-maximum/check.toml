@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 06-05-ex3 (Stretch): `intro xs`, `rcases Option.eq_none_or_eq_some xs.max? with h | ⟨m, h⟩`,
+# then `.mp` of `List.max?_eq_none_iff` / `List.max?_eq_some_iff` on `h`. Every form is within the
+# 06-05 budget (rcases with patterns 05-02/06-03; the constants are 06-05 proposals); the earlier
+# `cases h : xs.max? with` route used a form introduced at 40-02 (DECISIONS/open-06-cases-with-equation.md).
+# `List.max?_eq_some_iff` depends on the three standard axioms on this pin, so the default
+# allow-list (standard) is needed.
+expect     = "sorry empty_or_max"
+goal       = "pass"
+locked     = ["empty_or_max"]
+witness    = "none reason=the statement has no hypotheses to satisfy"
+hypotheses = "all-used"

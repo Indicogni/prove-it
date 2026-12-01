@@ -1,0 +1,4 @@
+12-honest-statements/demos/AverageEmptyAttempt  AverageEmptyAttempt.lean
+elaborated: no errors
+chapters/12-honest-statements/demos/AverageEmptyAttempt.lean:14:8: warning: declaration uses `sorry`
+as expected: sorry AverageEmptyAttempt.floor_at_empty

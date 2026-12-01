@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the essentials capstone's audit part. The package's statements match the
+# contract and its implementation is right, but `toClock_roundtrip` is proved with `native_decide`,
+# so its axiom list holds a compiler-trust axiom outside the standard three (12-05, question 5 and
+# question 6 of 12-06). `./prove axioms` names it on the theorem; `./prove check` on the file names
+# it on its verdict line ("axioms outside this exercise's allow-list").
+
+[handoff]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "impl/agent-handoff/Clock.lean"
+lesson   = "12-05"

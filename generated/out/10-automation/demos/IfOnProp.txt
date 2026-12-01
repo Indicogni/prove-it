@@ -1,0 +1,7 @@
+10-automation/demos/IfOnProp  IfOnProp.lean
+elaborated: 1 error (line 11: failed to synthesize instance of type class)
+chapters/10-automation/demos/IfOnProp.lean:11:34: error: failed to synthesize instance of type class
+  Decidable p
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 06-01-st and the 06-01 tree dead end: `specialize h alice` replaces the general `h`, so the
+# second goal `canEdit bob` has only `h : canEdit alice`. Fix: `have hAlice := h alice`, or
+# `exact ⟨h alice, h bob⟩` once 06-04's pairs are known (06-01: `constructor`, `exact h alice`,
+# `exact h bob`).
+expect = "sorry both_can_edit both_can_edit_have"

@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 228" role="img">
+  <title>Frame 4: the negation rests on the body; both quantifiers flipped, and only the step past the for-all is classical</title>
+  <desc>Stepped figure, frame 4 of 4, the whole push on one card. Three lines, top to bottom: not for all n, there exists m, P n m; then there exists n, not there exists m, P n m, reached by the law Classical.not_forall, marked classical inside an outline; then there exists n, for all m, not P n m, reached by the law not_exists, marked no axiom. Under them: both quantifiers flipped, and the not now negates only the body. Last two lines: from the bottom line to the top line needs no axiom; from the top line to the bottom line is classical.</desc>
+  <defs>
+    <marker id="i150ah4" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="18">4 · ¬ RESTS ON THE BODY</text>
+  <text class="fig-goal" x="16" y="42" font-size="13">¬ ∀ n, ∃ m, P n m</text>
+  <path class="fig-arrow" d="M28 50 V70" marker-end="url(#i150ah4)"/>
+  <g class="fig-card"><rect x="40" y="50" width="244" height="22" rx="5"/></g>
+  <text class="fig-ink" x="48" y="65">Classical.not_forall · classical</text>
+  <text class="fig-goal" x="16" y="92" font-size="13">∃ n, ¬ ∃ m, P n m</text>
+  <path class="fig-arrow" d="M28 100 V120" marker-end="url(#i150ah4)"/>
+  <text class="fig-ink" x="48" y="115">not_exists · no axiom</text>
+  <text class="fig-goal" x="16" y="142" font-size="13">∃ n, ∀ m, ¬ P n m</text>
+  <path class="fig-line" d="M16 156 H284"/>
+  <text class="fig-ink" x="150" y="174" text-anchor="middle">both quantifiers flipped; ¬ now</text>
+  <text class="fig-ink" x="150" y="188" text-anchor="middle">negates only the body</text>
+  <text class="fig-muted" x="150" y="203" text-anchor="middle">bottom line ⇒ top line: no axiom</text>
+  <text class="fig-muted" x="150" y="219" text-anchor="middle">top line ⇒ bottom line: classical</text>
+</svg>

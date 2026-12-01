@@ -1,0 +1,4 @@
+07-equality/demos/UnfoldPeano  UnfoldPeano.lean
+elaborated: no errors
+chapters/07-equality/demos/UnfoldPeano.lean:26:8: warning: declaration uses `sorry`
+as expected: sorry zero_add

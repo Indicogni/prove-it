@@ -1,0 +1,10 @@
+07-equality/demos/ZeroLeftRuleStuck  ZeroLeftRuleStuck.lean
+elaborated: 1 error (line 23: Tactic `rfl` failed: The left-hand side)
+chapters/07-equality/demos/ZeroLeftRuleStuck.lean:23:47: error: Tactic `rfl` failed: The left-hand side
+  0 + e.eval
+is not definitionally equal to the right-hand side
+  e.eval
+
+e : Expr
+⊢ 0 + e.eval = e.eval
+as expected: error rfl-failed

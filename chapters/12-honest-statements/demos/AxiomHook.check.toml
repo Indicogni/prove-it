@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Chapter 12 hook (README) and 12-05: a declared `axiom` builds with no error and no warning;
+# only the axiom list (pinned by #guard_msgs) shows it, and the course's check reports it outside
+# the allow-list. Same shape as 00-the-claim-that-held/demos/AxiomBuilds (00-04), now in the open.
+expect = "axioms AxiomHook.cheat"

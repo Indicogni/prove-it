@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 12-04-st (examples/KillAttempts.lean).
+
+[closing_step]
+answer = ["a3", "simp [dropsSmaller] at h1"]
+lesson = "12-04"
+
+[h1_at_b3]
+answer = ["True", "h1 : True"]
+lesson = "12-04"
+
+[survives]
+answer = ["oneMoreX", "KillAttempts.oneMoreX"]
+lesson = "12-04"
+
+[equivalent]
+answer = ["no", "No"]
+lesson = "12-04"

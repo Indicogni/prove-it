@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state 08-02-st. The teammate's attempt is demos/DoubleAllStuck.lean, a message lesson
+# 08-02 does not annotate: omega before the definitions are opened sees
+# `sumList (doubleAll (x :: rest))` as the atom `c`. ANSWERS.toml asks for that letter and for the
+# definition to open (doubleAll); the GAP is the corrected step.
+expect     = "sorry sum_doubleAll"
+goal       = "pass"
+locked     = ["sum_doubleAll"]
+witness    = "none reason=no hypotheses: the statement is about every list of numbers"
+hypotheses = "all-used"

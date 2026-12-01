@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry inner_claim_false_at_one multiples_renamed multiples_renamed_witness"
+goal       = "pass"
+locked     = ["inner_claim_false_at_one", "multiples_renamed"]
+witness    = ["multiples_renamed_witness"]
+hypotheses = "all-used"

@@ -1,0 +1,4 @@
+02-01-ex1  ExpireSession.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/01-ex1-expire-a-session/ExpireSession.lean:21:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ExpireSession.expire); fill the GAP regions next

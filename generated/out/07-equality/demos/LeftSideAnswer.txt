@@ -1,0 +1,4 @@
+07-equality/demos/LeftSideAnswer  LeftSideAnswer.lean
+elaborated: no errors
+chapters/07-equality/demos/LeftSideAnswer.lean:24:8: warning: declaration uses `sorry`
+as expected: sorry left_side

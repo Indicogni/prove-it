@@ -1,0 +1,30 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [13, 2, 13, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "UnusedHypothesisLinter.payout_small",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "amount paid : Nat\nhLow : amount < 5\nhHigh : 10 < amount\nhPaid : paid = 2 * amount\n⊢ paid ≤ 3",
+     "target": "paid ≤ 3",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["amount", "paid"]},
+      {"value": null, "type": "amount < 5", "names": ["hLow"]},
+      {"value": null, "type": "10 < amount", "names": ["hHigh"]},
+      {"value": null, "type": "paid = 2 * amount", "names": ["hPaid"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "12-honest-statements/demos/UnusedHypothesisLinter",
+ "decl": "UnusedHypothesisLinter.payout_small"}

@@ -44,12 +44,123 @@
     "I17",
     "I46",
     "I47",
-    "I55"
+    "I55",
+    "I701"
+  ],
+  "local_tags": [
+    {
+      "tag": "rfl-looks-up-facts",
+      "lesson": "07-01",
+      "belief": "`rfl` proves an equation when Lean already knows it as a fact, so `n + 0 = n` is known and `0 + n = n` is not.",
+      "truth": "`rfl` looks nothing up: it computes both sides with the definitions' own equations and compares the results."
+    },
+    {
+      "tag": "rfl-needs-closed",
+      "lesson": "07-01",
+      "belief": "`rfl` proves only equations between concrete values, never one with a variable in it.",
+      "truth": "`rfl` works with variables whenever the computation never needs to know them: `n + 0` computes to `n`."
+    },
+    {
+      "tag": "recursion-side-guess",
+      "lesson": "07-01",
+      "belief": "A function of two arguments computes on whichever argument happens to be known.",
+      "truth": "Each definition takes apart one fixed argument: `+` on `Nat` its second number, `++` its first list. A variable in that position stops the computation."
+    },
+    {
+      "tag": "rw-no-rfl",
+      "lesson": "07-02",
+      "belief": "`rw` only replaces text; it never closes a goal.",
+      "truth": "After rewriting, `rw` tries `rfl` with only reducible definitions unfolded, so a goal that has become `a = a` closes."
+    },
+    {
+      "tag": "rw-closes-by-computation",
+      "lesson": "07-02",
+      "belief": "The `rfl` that `rw` tries at the end computes like the tactic `rfl`, so a goal `b + 0 = b` closes.",
+      "truth": "It does not unfold the definitions of `+` and `*`, so `b + 0 = b` stays open; Lean's built-in numeral support still handles literals and `+ 1` steps, so `2 * 3 = 6` and `n + 2 = n + 1 + 1` close."
+    },
+    {
+      "tag": "rw-rewrites-every-match",
+      "lesson": "07-02",
+      "belief": "`rw [Nat.add_comm]` swaps every sum in the goal.",
+      "truth": "`rw` fills the pattern's holes at the first match it finds and rewrites only the copies of that one instance."
+    },
+    {
+      "tag": "rw-at-only-props",
+      "lesson": "07-03",
+      "belief": "`rw … at` rewrites only hypotheses that are statements, never a value such as a slot.",
+      "truth": "It rewrites the type of any hypothesis; when the goal or another hypothesis depends on the old one, the old one stays, shown with a dagger."
+    },
+    {
+      "tag": "rw-at-adds-copy",
+      "lesson": "07-03",
+      "belief": "`rw [h] at hn` keeps the old `hn` and adds a rewritten copy beside it.",
+      "truth": "It puts a new hypothesis in the old one's place, under the same name; the old one is removed unless something depends on it."
+    },
+    {
+      "tag": "rw-at-everywhere",
+      "lesson": "07-03",
+      "belief": "`rw [h] at hn` also rewrites the goal and the other hypotheses.",
+      "truth": "It rewrites only the hypotheses it names; the goal and the rest of the context stay as they were."
+    },
+    {
+      "tag": "funext-is-forall",
+      "lesson": "07-04",
+      "belief": "After `funext x` the goal is a `∀` statement that still has to be introduced.",
+      "truth": "`funext x` introduces `x` itself: the goal is the two function bodies at `x`, such as `0 + x = x`."
+    },
+    {
+      "tag": "fence-name-in-scope",
+      "lesson": "07-04",
+      "belief": "The `x` printed inside `fun x =>` in the goal is a name a tactic can use.",
+      "truth": "It is bound inside the function. Outside it there is no `x`, so `Nat.zero_add x` is an unknown identifier."
+    },
+    {
+      "tag": "calc-checks-ends",
+      "lesson": "07-05",
+      "belief": "`calc` checks only that the chain starts and ends where the goal does.",
+      "truth": "Every link is its own claim with its own proof; a wrong reason in any link is an error at that link."
+    },
+    {
+      "tag": "omega-no-division",
+      "lesson": "07-05",
+      "belief": "`omega` gives up on any `/` or `%`.",
+      "truth": "It handles `/` and `%` by fixed numbers; a product of two unknowns becomes an opaque atom that it cannot multiply out or reorder."
+    },
+    {
+      "tag": "rw-innermost-first",
+      "lesson": "07-02",
+      "belief": "`rw` rewrites the innermost match first, the way evaluation starts with the innermost brackets.",
+      "truth": "`rw` takes each piece before the pieces inside it, and the whole left side, with everything inside it, before the right side; it fills its pattern at the first piece that fits."
+    },
+    {
+      "tag": "rw-uses-hypotheses",
+      "lesson": "07-02",
+      "belief": "`rw [h]` closes a goal that `h` proves up to computation, the way `exact h` does.",
+      "truth": "`rw` rewrites with the rule you name and only then tries a cheap `rfl`; it never uses a hypothesis to close the goal, and it refuses a rule that is not an equation or an iff."
+    },
+    {
+      "tag": "rw-checks-types",
+      "lesson": "07-04",
+      "belief": "`rw` refuses a rule about numbers on a goal whose sides are functions or lists.",
+      "truth": "`rw` rewrites any part of a goal that matches its pattern, whatever the type of the whole goal; what stops it under `fun x =>` is the bound name."
+    },
+    {
+      "tag": "omega-ints-only",
+      "lesson": "07-05",
+      "belief": "`omega` works only on `Int`, so it refuses goals about natural numbers.",
+      "truth": "`omega` proves linear goals over both `Nat` and `Int`; it casts natural numbers to integers itself."
+    },
+    {
+      "tag": "failed-link-is-warning",
+      "lesson": "07-05",
+      "belief": "A link of a `calc` whose reason fails gives only a warning, and the theorem still counts as proved.",
+      "truth": "A failed link is an error; the theorem is not proved until every link has a reason that proves it."
+    }
   ],
   "lessons": [
     {
       "id": "07-01",
-      "title": "Why `n + 0` reduces and `0 + n` does not",
+      "title": "Why n + 0 reduces and 0 + n does not",
       "slug": "why-n-plus-0-reduces",
       "track": "essentials",
       "branch": "spine",
@@ -62,7 +173,8 @@
       ],
       "constructs": [
         "#reduce",
-        "#print"
+        "#print",
+        "Nat.add"
       ],
       "requires": [],
       "misconceptions": [
@@ -76,13 +188,16 @@
       "figures": [
         {
           "id": "I16"
+        },
+        {
+          "id": "I701"
         }
       ],
       "milestone": 0
     },
     {
       "id": "07-02",
-      "title": "`rw` is find-and-replace with a proven equation",
+      "title": "rw is find-and-replace with a proven equation",
       "slug": "rw-is-find-and-replace-with",
       "track": "essentials",
       "branch": "spine",
@@ -94,20 +209,25 @@
         "symm"
       ],
       "constructs": [
-        "▸",
         "congrArg",
         "Eq.symm",
         "Eq.trans",
+        "Eq.subst",
         "Nat.add_zero",
         "Nat.zero_add",
         "Nat.add_comm",
-        "Nat.succ_eq_add_one",
         "#check",
         "_comm",
         "_assoc",
-        "_left",
-        "_right",
-        "succ"
+        "Nat.add_assoc",
+        "Nat.mul_comm",
+        "Nat.mul_assoc",
+        "Nat.mul_one",
+        "Nat.one_mul",
+        "Nat.mul_zero",
+        "Nat.zero_mul",
+        "Nat.mul_add",
+        "Nat.two_mul"
       ],
       "requires": [],
       "misconceptions": [
@@ -127,7 +247,7 @@
     },
     {
       "id": "07-03",
-      "title": "`rw … at`, and the dagger it leaves",
+      "title": "rw … at, and the dagger it leaves",
       "slug": "rw-at-and-the-dagger-it",
       "track": "core",
       "branch": "spine",
@@ -138,7 +258,9 @@
         "rw (at-location)",
         "rwa"
       ],
-      "constructs": [],
+      "constructs": [
+        "▸"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -165,7 +287,9 @@
       "introduces": [
         "funext"
       ],
-      "constructs": [],
+      "constructs": [
+        "List.map"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -193,7 +317,13 @@
         "calc",
         "omega"
       ],
-      "constructs": [],
+      "constructs": [
+        "Nat.add_mul",
+        "List.length",
+        "List.append_nil",
+        "List.append_assoc",
+        "List.length_append"
+      ],
       "requires": [],
       "misconceptions": [
         {

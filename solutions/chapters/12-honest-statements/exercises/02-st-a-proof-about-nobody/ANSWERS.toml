@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 12-02-st. The states are the ones `./prove goals` prints for the starter;
+# the warning that names `hRefund` is in the starter's `./prove check` output. Single strings, no
+# `lesson` field: `--reference` grades this file against itself and accepts no more yet (the
+# 07-01-st workaround; AUDIT-LOG/12.md, 12-02).
+
+[first_false_goal]
+answer = "s2"
+
+[linter_names]
+answer = "hRefund"

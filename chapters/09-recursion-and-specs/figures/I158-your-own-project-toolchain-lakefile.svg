@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" role="img">
+  <title>A project names its Lean version in lean-toolchain, and the tool that wrote that file decides which version it names</title>
+  <desc>A folder tree of an exported project called sortlines, with one row per file and a note beside each. lean-toolchain: elan reads it and starts that Lean version, so the file pins which Lean builds the project. lakefile.toml: Lake reads it, and it names the library and the executables. lake-manifest.json: Lake writes it, and it records the exact revision of every dependency. The folder MyProofs holds your files, such as SortLines.lean, which become the modules MyProofs dot something. The folder .lake: Lake writes the build output there, including the program build/bin/sortlines. Arrows point from a file to the tool that reads it, and from a tool to the file it writes. A panel at the bottom asks who writes lean-toolchain. On the left, in a dashed box, lake new writes your default Lean, whatever version elan ran it with. On the right, in a solid box, the course command prove my-proofs export writes the course pin.</desc>
+  <defs>
+    <marker id="i158ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="8" y="22">sortlines/</text>
+  <path class="fig-line" d="M14 30 V238"/>
+  <path class="fig-line" d="M14 56 H22 M14 98 H22 M14 140 H22 M14 182 H22 M14 238 H22"/>
+  <text class="fig-goal" x="26" y="60">lean-toolchain</text>
+  <path class="fig-arrow" d="M124 56 H160" marker-end="url(#i158ah)"/>
+  <text class="fig-label" x="166" y="54">elan reads it:</text>
+  <text class="fig-muted" x="166" y="68">which Lean runs</text>
+  <text class="fig-goal" x="26" y="102">lakefile.toml</text>
+  <path class="fig-arrow" d="M120 98 H160" marker-end="url(#i158ah)"/>
+  <text class="fig-label" x="166" y="96">Lake reads it:</text>
+  <text class="fig-muted" x="166" y="110">library, programs</text>
+  <text class="fig-goal" x="26" y="144">lake-manifest.json</text>
+  <path class="fig-arrow" d="M162 140 H150" marker-end="url(#i158ah)"/>
+  <text class="fig-label" x="166" y="138">Lake writes it:</text>
+  <text class="fig-muted" x="166" y="152">dependency versions</text>
+  <text class="fig-goal" x="26" y="186">MyProofs/</text>
+  <text class="fig-muted" x="36" y="202">SortLines.lean</text>
+  <text class="fig-label" x="166" y="180">your files:</text>
+  <text class="fig-muted" x="166" y="194">MyProofs.* modules</text>
+  <text class="fig-goal" x="26" y="242">.lake/</text>
+  <text class="fig-muted" x="36" y="258">build/bin/sortlines</text>
+  <path class="fig-arrow" d="M162 238 H70" marker-end="url(#i158ah)"/>
+  <text class="fig-label" x="166" y="236">Lake writes it:</text>
+  <text class="fig-muted" x="166" y="250">the built program</text>
+  <text class="fig-label" x="150" y="290" text-anchor="middle">who writes lean-toolchain?</text>
+  <rect class="fig-fence" x="8" y="300" width="136" height="76" rx="8"/>
+  <text class="fig-goal" x="76" y="324" text-anchor="middle">lake new</text>
+  <text class="fig-muted" x="76" y="346" text-anchor="middle">your default Lean</text>
+  <text class="fig-muted" x="76" y="362" text-anchor="middle">(may differ)</text>
+  <g class="fig-card"><rect x="156" y="300" width="136" height="76" rx="8"/></g>
+  <text class="fig-goal" x="224" y="320" text-anchor="middle">./prove my-proofs</text>
+  <text class="fig-goal" x="224" y="334" text-anchor="middle">export</text>
+  <text class="fig-muted" x="224" y="354" text-anchor="middle">the course pin</text>
+  <text class="fig-muted" x="224" y="368" text-anchor="middle">(checked by doctor)</text>
+</svg>

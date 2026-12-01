@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. In `demos/InsertIfLeft.lean`, at the failing `exact` (anchor f2), `ih` still contains an `if`.
+# Write the condition of that `if`, as Lean prints it.
+[ih_condition]
+answer = ""
+
+# 2. In the same place, the goal has no `if` left. Write the list inside its `Sorted`, as Lean
+# prints it.
+[goal_list]
+answer = ""
+
+# 3. A correct proof splits `ih` in both cases of the goal, which makes four cases. In how many of
+# them do two hypotheses contradict each other? Write a number.
+[impossible_cases]
+answer = ""

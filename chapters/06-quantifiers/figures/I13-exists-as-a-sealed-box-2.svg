@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img">
+  <title>Frame 2: inside a proof, obtain opens the box; n is fixed but unknown, and hn is all you know about it</title>
+  <desc>Stepped figure, frame 2 of 4. The goal is a proposition, so this is inside a proof. On the left, the box with its lid swung up on a hinge at its left corner, marked opened. An arrow labelled obtain, with a circle and the word SAFE, leads to a card on the right that holds two new entries of the context: n, a natural number that is fixed but unknown, and hn, a proof of P n, which is all you know about n. Under them: the line obtain angle-bracket n, hn close-bracket from h. Two notes: you may use n but you may not choose it; the pattern n, hn would rebuild h, so nothing is lost.</desc>
+  <defs>
+    <marker id="i13ah2" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="18">INSIDE A PROOF: THE GOAL IS A PROPOSITION</text>
+  <g class="fig-card"><rect x="12" y="48" width="104" height="64" rx="6"/></g>
+  <path class="fig-line" d="M12 48 L60 22 L66 30 L20 54"/>
+  <circle class="fig-accent" cx="14" cy="49" r="3"/>
+  <text class="fig-muted" x="64" y="84" text-anchor="middle">opened</text>
+  <path class="fig-arrow" d="M120 80 H166" marker-end="url(#i13ah2)"/>
+  <text class="fig-label" x="143" y="70" text-anchor="middle">obtain</text>
+  <circle class="fig-safe-shape" cx="130" cy="98" r="4.5"/>
+  <text class="fig-ink" x="139" y="102">SAFE</text>
+  <g class="fig-card"><rect x="172" y="36" width="116" height="92" rx="8"/></g>
+  <text class="fig-goal" x="182" y="56">n : Nat</text>
+  <text class="fig-muted" x="182" y="72">fixed, unknown</text>
+  <text class="fig-goal" x="182" y="98">hn : P n</text>
+  <text class="fig-muted" x="182" y="114">all you know</text>
+  <text class="fig-ink" x="150" y="154" text-anchor="middle">obtain ⟨n, hn⟩ := h</text>
+  <text class="fig-muted" x="150" y="178" text-anchor="middle">you may use n; you may not choose it</text>
+  <text class="fig-muted" x="150" y="196" text-anchor="middle">⟨n, hn⟩ would rebuild h: nothing lost</text>
+</svg>

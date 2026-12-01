@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06 (fixer round 1): `show` refuses a restatement that is not definitionally equal to the
+# goal ("is not definitionally equal to target"), for {{output}}.
+expect = "error show-failed"

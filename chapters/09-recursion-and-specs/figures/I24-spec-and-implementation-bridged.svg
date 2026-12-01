@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 344" role="img">
+  <title>A theorem ties a slow spec to a fast implementation on every input; tests tie them only on the inputs tried</title>
+  <desc>Top: two cards side by side. The left card is the spec, fib: it says what the answer is, it is short and slow, and it is read by people and by proofs. The right card is the implementation, fibFast: it says how to compute the answer, it is fast, and it is the code that runs. An arch joins the two cards, labelled theorem fibFast_eq, equal for every n. Bottom: two number lines for the input n, both running off to the right without end. On the first, labelled tests, a few dots at the start are marked checked, and the rest of the line, dashed, is marked not checked. On the second, labelled the theorem, a solid band covers the whole line, marked every n.</desc>
+  <defs>
+    <marker id="i24ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="150" y="16" text-anchor="middle">theorem fibFast_eq</text>
+  <text class="fig-accent" x="150" y="31" text-anchor="middle">equal for every n</text>
+  <path class="fig-line-accent" d="M74 78 C 90 36, 210 36, 226 78"/>
+  <g class="fig-card"><rect x="8" y="78" width="132" height="96" rx="8"/></g>
+  <text class="fig-goal" x="74" y="98" text-anchor="middle">spec: fib</text>
+  <text class="fig-ink" x="74" y="118" text-anchor="middle">what the answer is</text>
+  <text class="fig-muted" x="74" y="134" text-anchor="middle">short, slow</text>
+  <text class="fig-muted" x="74" y="150" text-anchor="middle">read by people</text>
+  <text class="fig-muted" x="74" y="164" text-anchor="middle">and by proofs</text>
+  <g class="fig-card"><rect x="160" y="78" width="132" height="96" rx="8"/></g>
+  <text class="fig-goal" x="226" y="98" text-anchor="middle">implementation</text>
+  <text class="fig-goal" x="226" y="112" text-anchor="middle">fibFast</text>
+  <text class="fig-ink" x="226" y="132" text-anchor="middle">how to compute it</text>
+  <text class="fig-muted" x="226" y="148" text-anchor="middle">fast</text>
+  <text class="fig-muted" x="226" y="164" text-anchor="middle">the code that runs</text>
+  <text class="fig-label" x="8" y="204">tests: some inputs n</text>
+  <path class="fig-line" d="M14 228 H104"/>
+  <path class="fig-arrow dead" d="M108 228 H284" marker-end="url(#i24ah)"/>
+  <circle class="fig-ink" cx="22" cy="228" r="4"/>
+  <circle class="fig-ink" cx="40" cy="228" r="4"/>
+  <circle class="fig-ink" cx="58" cy="228" r="4"/>
+  <circle class="fig-ink" cx="76" cy="228" r="4"/>
+  <circle class="fig-ink" cx="94" cy="228" r="4"/>
+  <text class="fig-ink" x="58" y="248" text-anchor="middle">checked</text>
+  <text class="fig-muted" x="196" y="248" text-anchor="middle">not checked</text>
+  <text class="fig-label" x="8" y="282">the theorem: every input n</text>
+  <rect class="fig-fill" x="14" y="298" width="262" height="12" rx="3"/>
+  <path class="fig-line-accent" d="M14 304 H280" marker-end="url(#i24ah)"/>
+  <text class="fig-ink" x="150" y="330" text-anchor="middle">covered: every n, with no end</text>
+</svg>

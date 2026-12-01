@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions.
+
+[named_input]
+answer = ""
+
+[first_failing_input]
+answer = ""
+
+[largest_passing_bound]
+answer = ""
+
+[above_the_box]
+answer = ""

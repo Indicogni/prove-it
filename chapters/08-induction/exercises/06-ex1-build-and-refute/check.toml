@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 08-06-ex1 (warm-up). `contradiction` and `trivial` close `¬ Ev 3` on their own (they try `cases`
+# on the hypothesis recursively), and `nomatch h` does the same as a term; all three skip the two
+# readings of the state this item is about, so they are refused and `cases` is required.
+expect           = "sorry ev_ten not_ev_three"
+goal             = "pass"
+locked           = ["ev_ten", "not_ev_three"]
+witness          = "none reason=neither theorem has a hypothesis"
+hypotheses       = "all-used"
+tactics_deny     = ["contradiction", "trivial"]
+constructs_deny  = ["nomatch"]
+tactics_require  = { not_ev_three = ["cases"] }

@@ -1,0 +1,31 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [13, 2, 13, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 1\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑y\n b := ↑x\n c := ↑x * ↑x\n d := ↑y * ↑y",
+     "severity": "error",
+     "range": [13, 2, 13, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "OmegaProduct.square_le_square",
+   "closed": [],
+   "before":
+   [{"text": "x y : Nat\nh : x ≤ y\n⊢ x * x ≤ y * y",
+     "target": "x * x ≤ y * y",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["x", "y"]},
+      {"value": null, "type": "x ≤ y", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "10-automation/demos/OmegaProduct",
+ "decl": "OmegaProduct.square_le_square"}

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+In `use_at_three`, `h 3` is `h` applied to the number 3: a proof of `P 3 → Q 3`, which `h3` then feeds to give `Q 3`. In `any_value`, `intro n hn` names an arbitrary number and the proof that it has `P`; `hn` is then the goal itself. If `h` spoke only about even numbers, `h 3` would not typecheck and `use_at_three` could not be proved. Neither theorem says which numbers have `P`: `P` and `Q` are any properties, and the theorems hold for all of them.

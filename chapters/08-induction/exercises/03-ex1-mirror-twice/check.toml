@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 08-03-ex1 (warm-up, completion): the node case of mirror_mirror. Reference: rw [mirror, mirror,
+# ihl, ihr]. Wrong answers that fail for the lesson's reason: leaving out ihr (unsolved, the goal
+# still holds mirror (mirror r)); opening mirror only once (rw cannot find mirror (mirror l)).
+expect     = "sorry mirror_mirror"
+goal       = "pass"
+locked     = ["mirror_mirror"]
+witness    = "none reason=no hypotheses: the statement is about every tree"
+hypotheses = "all-used"

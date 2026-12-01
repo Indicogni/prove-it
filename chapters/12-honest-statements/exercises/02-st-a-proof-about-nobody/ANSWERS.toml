@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes.
+
+# Step through `small_review_refund`. After which step is the goal `False` for the first time?
+# Write that step's anchor, as it appears at the end of its line (for example `s3`).
+[first_false_goal]
+answer = ""
+
+# The proof builds. Which of the theorem's hypotheses does Lean name in a warning? Write its name
+# as the statement spells it.
+[linter_names]
+answer = ""

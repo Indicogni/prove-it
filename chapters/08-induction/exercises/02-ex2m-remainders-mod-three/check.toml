@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Core 08-02-ex2m (math). The model `even_or_odd` sits outside the GAP. Reference: induction on n;
+# obtain with three alternatives; witnesses k, k, k + 1. Fixer round 1: `exists n / 3` then
+# `omega` closes the statement with no induction (omega handles division by a numeral), so the
+# item requires `induction` and refuses `/` and `%`.
+expect     = "sorry mod_three"
+goal       = "pass"
+locked     = ["mod_three"]
+witness    = "none reason=no hypotheses: the statement is about every number"
+hypotheses = "all-used"
+tactics_require = { mod_three = ["induction"] }
+constructs_deny = ["div", "«term_%_»"]

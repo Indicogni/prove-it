@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 08-04-st (read the proof state): `intro acc` (anchor e1) fixes the accumulator before
+# `induction n` (e2), so the step's `ih` is about `sumLoop k acc` while the goal after e5 needs
+# `sumLoop k (acc + (k + 1))`. The statement is true (examples/SumLoop.lean). The `sorry` is the point.
+expect = "sorry sumLoop_eq_all"

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 11-05 core (code), kind (c) repaired by a stronger invariant. The `by_cases` line and the case
+# names are supplied, so no learner line needs `<` (refused by check 12 until the `<` row of
+# DECISIONS/open-01-construct-rows.md lands). g1: `simp only [run, step]` then `omega`; g2 and
+# g3: `simp only [run, step, ite_eq_left h]` (`ite_eq_right h`) then `omega`; g4: `have h :=
+# printed_add_waiting es` then `omega`. `split` after `simp only [run, step]` also works on core
+# paths. search = true only for ite_eq_left and ite_eq_right, which are not registered yet
+# (DECISIONS/open-11-construct-rows.md); restore to the default when the 11-01 rows land. A
+# direct induction on printed_le_added stops in case pos: ih : printed ≤ added allows
+# printed = added with a job waiting.
+expect     = "sorry printed_add_waiting printed_le_added"
+goal       = "pass"
+locked     = ["printed_add_waiting", "printed_le_added"]
+witness    = "none reason=neither theorem has a hypothesis"
+hypotheses = "all-used"
+search     = true

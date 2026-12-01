@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 06-02 COMMIT b, distractor rfl-compares-truth: `rfl` checks that the two sides are the same term
+# after unfolding, not that both are true. Two different true statements are not equal by `rfl`
+# (type mismatch, then "Not a definitional equality"). `notation_only` passes: `x > 0` unfolds to
+# `0 < x`, so the sides are definitionally equal although they are written differently. Compare
+# NamesInScope.same_statement.
+expect = "error type-mismatch"

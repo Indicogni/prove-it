@@ -1,0 +1,14 @@
+10-automation/demos/SumToAtoms  SumToAtoms.lean
+elaborated: 1 error (line 22: omega could not prove the goal:)
+chapters/10-automation/demos/SumToAtoms.lean:22:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a ≥ 0
+  2*a - b - c ≤ -1
+where
+ a := ↑(sumTo k)
+ b := ↑k * ↑k
+ c := ↑k
+as expected: error omega-failed

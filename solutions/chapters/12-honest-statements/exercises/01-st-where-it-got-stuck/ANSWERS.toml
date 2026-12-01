@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 12-01-st (examples/ZeroSortStuck.lean).
+
+[false_goal_step]
+answer = ["t5", "intro x hx"]
+lesson = "12-01"
+
+[failing_x]
+answer = "3"
+lesson = "12-01"

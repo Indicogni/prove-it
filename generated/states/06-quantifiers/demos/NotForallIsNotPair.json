@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact ⟨9, by decide⟩",
+   "range": [12, 2, 12, 22],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Invalid `⟨...⟩` notation: The expected type\n  (∀ (n : Nat), n % 2 = 1 → n % 3 ≠ 0) → False\nis not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+     "severity": "error",
+     "range": [12, 8, 12, 22]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "NotForallIsNotPair.odd_multiple_of_three",
+   "closed": [],
+   "before":
+   [{"text": "⊢ ¬∀ (n : Nat), n % 2 = 1 → n % 3 ≠ 0",
+     "target": "¬∀ (n : Nat), n % 2 = 1 → n % 3 ≠ 0",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "06-quantifiers/demos/NotForallIsNotPair",
+ "decl": "NotForallIsNotPair.odd_multiple_of_three"}

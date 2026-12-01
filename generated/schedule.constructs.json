@@ -34,7 +34,6 @@
         "Int",
         "Bool",
         "String",
-        "Nat",
         "#check",
         "(e : T)",
         "/",

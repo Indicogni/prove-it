@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 08-03-st: two answers about demos/OneChildForgotten (graded against solutions/…/ANSWERS.toml),
+# then the node case of size_mirror. Reference: rw [mirror, size, size, ihl, ihr]; omega.
+expect     = "sorry size_mirror"
+goal       = "pass"
+locked     = ["size_mirror"]
+witness    = "none reason=no hypotheses: the statement is about every tree"
+hypotheses = "all-used"

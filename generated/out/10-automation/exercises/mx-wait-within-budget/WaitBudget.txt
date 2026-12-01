@@ -1,0 +1,4 @@
+10-mx  WaitBudget.lean  (theorem totalWait_le)
+elaborated: no errors
+chapters/10-automation/exercises/mx-wait-within-budget/WaitBudget.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry totalWait_le totalWait_le_witness); fill the GAP regions next

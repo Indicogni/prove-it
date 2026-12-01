@@ -1,0 +1,16 @@
+08-induction/demos/LoopStuck  LoopStuck.lean
+elaborated: 1 error (line 29: omega could not prove the goal:)
+chapters/08-induction/demos/LoopStuck.lean:29:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a + b ≥ 0
+  a + b + c - d ≥ 0
+where
+ a := ↑(sumTo k)
+ b := ↑acc
+ c := ↑k
+ d := ↑(sumLoop k (acc + (k + 1)))
+as expected: error omega-failed

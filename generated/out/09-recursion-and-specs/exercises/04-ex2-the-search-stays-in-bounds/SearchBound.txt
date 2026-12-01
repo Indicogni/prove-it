@@ -1,0 +1,4 @@
+09-04-ex2  SearchBound.lean  (theorem searchUpTo_sound, theorem searchUpTo_le_bound)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/04-ex2-the-search-stays-in-bounds/SearchBound.lean:45:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry searchUpTo_le_bound searchUpTo_le_bound_witness); fill the GAP regions next

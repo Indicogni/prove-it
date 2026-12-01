@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (:::read-the-error; figure I47's generated half). omega treats `x * y` and `y * x`
+# as two unrelated atoms, names them `a` and `b`, and reports a possible counterexample `a - b ≥ 1`.
+expect = "error omega-failed"

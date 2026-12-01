@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 08-06 (:::deeper): `cases` cannot invert `Ev (2 * n + 1)`: the index is not built from
+# constructors and variables only. The message is pinned with `#guard_msgs` (no kind for it in
+# generated/lean-kinds.json), so the outcome is the `sorry` Lean adds after it. The workaround
+# (rule induction through `ev_double`, then `omega`) passes in the same file.
+expect = "sorry not_ev_odd"

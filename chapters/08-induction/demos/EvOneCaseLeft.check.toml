@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 08-06 hints (08-06-ex1, 08-06-st): one `cases` on `h : Ev 3` keeps `add_two` and leaves a proof
+# whose number Lean prints as `0 + 1`; a second `cases` finishes. The unsolved goal is the point.
+expect = "unsolved"

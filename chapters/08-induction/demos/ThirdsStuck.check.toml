@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 08-05-st's attempt: plain induction on n gives `ih` about `thirds k` (letter a), while the goal
+# needs `thirds (k + 1)` (letter c), which no line of `thirds` opens while `k` is a variable.
+# `fun_induction thirds n` gives the hypothesis about `thirds k` in the case for `k + 3`.
+# Lesson 08-05 does not annotate this message.
+expect = "error omega-failed"

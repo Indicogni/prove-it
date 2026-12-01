@@ -1,0 +1,6 @@
+11-04-ex2m  SixDividesSquares.lean  (theorem two_dvd_sq_sum, theorem three_dvd_sq_sum, theorem six_dvd_of_two_three, theorem six_dvd_sq_sum, theorem six_dvd_of_two_three_witness)
+elaborated: no errors
+chapters/11-stuck/exercises/04-ex2m-six-divides-the-square-sum/SixDividesSquares.lean:13:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/04-ex2m-six-divides-the-square-sum/SixDividesSquares.lean:19:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/04-ex2m-six-divides-the-square-sum/SixDividesSquares.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_dvd_sq_sum three_dvd_sq_sum six_dvd_of_two_three six_dvd_sq_sum six_dvd_of_two_three_witness); fill the GAP regions next

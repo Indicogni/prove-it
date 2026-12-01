@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 08-04 warm-up. The induction already generalizes `acc`, so `ih` starts with `∀ acc`; the step is
+# `rw [revAcc, ih, length, length]` then `omega`. Without the `ih` rewrite, omega sees
+# `length (revAcc rest (x :: acc))` as an atom and fails.
+expect     = "sorry length_revAcc"
+goal       = "pass"
+locked     = ["length_revAcc"]
+witness    = "none reason=no hypotheses: the statement holds for every pair of lists"
+hypotheses = "all-used"

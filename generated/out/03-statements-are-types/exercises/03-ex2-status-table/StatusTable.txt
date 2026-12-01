@@ -1,0 +1,5 @@
+03-03-ex2  StatusTable.lean  (theorem ok_200, theorem ok_204, theorem not_ok_404, theorem table_ok, theorem table_and_404)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/03-ex2-status-table/StatusTable.lean:17:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/03-ex2-status-table/StatusTable.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ok_200 table_ok table_and_404); fill the GAP regions next

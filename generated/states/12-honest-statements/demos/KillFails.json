@@ -1,0 +1,59 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold Sorted",
+   "range": [22, 2, 22, 15],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "KillFails.kill_zeroSort",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ ¬∀ (xs : List Nat), xs ∈ samples → Sorted (zeroSort xs) ∧ (zeroSort xs).length = xs.length",
+     "target":
+     "¬∀ (xs : List Nat), xs ∈ samples → Sorted (zeroSort xs) ∧ (zeroSort xs).length = xs.length",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "⊢ ¬∀ (xs : List Nat),\n      xs ∈ samples → List.Pairwise (fun x1 x2 => x1 ≤ x2) (zeroSort xs) ∧ (zeroSort xs).length = xs.length",
+     "target":
+     "¬∀ (xs : List Nat), xs ∈ samples → List.Pairwise (fun x1 x2 => x1 ≤ x2) (zeroSort xs) ∧ (zeroSort xs).length = xs.length",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}]},
+  {"tactic": "decide",
+   "range": [23, 2, 23, 8],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  ¬∀ (xs : List Nat),\n      xs ∈ samples → List.Pairwise (fun x1 x2 => x1 ≤ x2) (zeroSort xs) ∧ (zeroSort xs).length = xs.length\nis false",
+     "severity": "error",
+     "range": [23, 2, 23, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "KillFails.kill_zeroSort",
+   "closed": [],
+   "before":
+   [{"text":
+     "⊢ ¬∀ (xs : List Nat),\n      xs ∈ samples → List.Pairwise (fun x1 x2 => x1 ≤ x2) (zeroSort xs) ∧ (zeroSort xs).length = xs.length",
+     "target":
+     "¬∀ (xs : List Nat), xs ∈ samples → List.Pairwise (fun x1 x2 => x1 ≤ x2) (zeroSort xs) ∧ (zeroSort xs).length = xs.length",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "12-honest-statements/demos/KillFails",
+ "decl": "KillFails.kill_zeroSort"}

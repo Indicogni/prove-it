@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Skill checks the grader cannot make yet
 
-Status: open, **blocking** for AUTHORING §16.2 "the gate assesses the chapter's skills" (round 2 ruling). Recorded 2026-11-30 by the chapter 04 fixer (round 1); round 2 note below. Every item has a workaround, and the READMEs say what is honour-system. Merges `DECISIONS/open-04-integrator-requests.md` §4 (graded read-the-state picks).
+Status: resolved 2026-12-01 by the engine owner (below). Recorded 2026-11-30 by the chapter 04 fixer (round 1); round 2 note below. Every item has a workaround, and the READMEs say what is honour-system. Merges `DECISIONS/open-04-integrator-requests.md` §4 (graded read-the-state picks).
 
 ## Evidence
 
@@ -39,3 +39,16 @@ When any of these lands, chapter 04 applies it: add the keys to the `check.toml`
 **What the chapter does now.** Scaffolding blocks the one-liner where it is cheap. Gate `merge_and_sign` supplies the inner `constructor` and two bullets, one GAP each (g1 `canMerge`, g2 `testsPass`); `announce_forward` supplies `have hDeploy : canDeploy := by` with the body as GAP g4 and the last step as g5. The twin does the same in `refl_and_links` (g1, g2) and `dvd_forward` (supplied `constructor`, g4, g5). Exercises 04-02-st, 04-02-ex2 and 04-02-ex2m supply the inner `constructor` and bullets, one GAP per part. GAP ids of both gates are renumbered g1–g8. Mutants rebuilt on the new layout; each fails for its stated reason and the references pass (AUDIT-LOG/04.md, round 2).
 
 **Still passing, on a scratch copy** (`./prove --root .prove-out/fix04r2/scratch check --gate 04`): `deploy_backward` g3 `exact deployRule (mergeRule hTests hReview) hStaged`, and `announce_forward` g5 `exact announceRule hMerge (deployRule hMerge hStaged)` (rebuilds the fact instead of using `hDeploy`) → "goal met: pass". `deploy_now` and `merge_term` as in round 1. These stay on the learner's honour (gate README) until the requests above (`tactics_require`, construct deny, `term_only`, a used-name check for `have`) land.
+
+## Resolution (engine owner, 2026-12-01)
+
+Every request is implemented in check 12 (`tools/Grade/Policy.lean`, `skillProblems`), on the learner's regions only, with selftest rows 181 to 189, 191 and 192:
+
+1. `constructs_deny = ["anonymous-ctor", "by"]` and `constructs_deny_by_name = { merge_and_sign = ["anonymous-ctor"] }`: construct ids (or raw syntax kinds), "`⟨hq, hp⟩` (`anonymous-ctor`) is not allowed in this exercise".
+2. `tactics_require = { merge_and_sign = ["constructor"] }`: "`merge_and_sign` must use `constructor` in your part of its proof". An occurrence inside `try`, `first`, `repeat`, `any_goals`, `all_goals`, `<|>` or `iterate` does not count (it may never run).
+3. `names_used = { announce_forward = ["hDeploy"] }`: each name must occur in the learner's part of that theorem (comments excluded). This also covers `have_names`: a `have` the learner writes is graded by using its name. A dead use (`have _ := hDeploy`) still passes; say so where it matters.
+4. `term_only = ["merge_term"]`: no `by` and no tactic in the learner's part.
+5. `forbid_local = { member_and_verified = ["signed_and_verified"] }`: the theorem may not cite the declaration, directly or through a learner helper (the citations are followed through the learner's own declarations).
+6. Graded answers: a protected `solutions/<item>/ANSWERS.toml` (`[q] answer = "s3"` or a list of accepted answers, optional `lesson`) and the learner's `ANSWERS.toml` (`[q] answer = ""`), graded with the item like `VERDICTS.toml`; answers are compared after trimming and collapsing spaces; a wrong answer names the question and its lesson, never the answer.
+
+Also new: `one_tactic = ["goal3"]` (the learner's part is exactly one tactic; gate 10's "pick the tactic whose territory fits"). Every name in these tables must be in `locked` or `kills`. The keys extend AUTHORING §7.8's table; `DECISIONS/open-engine-06-12.md` asks the owner to add them there.

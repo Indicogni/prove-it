@@ -1,0 +1,7 @@
+01-06-ex2  CallSites.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/06-ex2-fix-the-call-sites/CallSites.lean:50:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/06-ex2-fix-the-call-sites/CallSites.lean:56:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/06-ex2-fix-the-call-sites/CallSites.lean:62:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/06-ex2-fix-the-call-sites/CallSites.lean:68:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry CallSites.bookPrice CallSites.shopPrice CallSites.walletAdd CallSites.salePrice); fill the GAP regions next

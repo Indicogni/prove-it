@@ -1,0 +1,11 @@
+03-statements-are-types/demos/ChainWrongOrder  ChainWrongOrder.lean
+elaborated: 1 error (line 12: Application type mismatch: The argument)
+chapters/03-statements-are-types/demos/ChainWrongOrder.lean:12:20: error: Application type mismatch: The argument
+  hab
+has type
+  a ∣ b
+but is expected to have type
+  ?m ∣ c
+in the application
+  Nat.dvd_trans ?m hab
+as expected: error app-type-mismatch

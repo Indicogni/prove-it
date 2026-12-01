@@ -1,0 +1,5 @@
+09-02-ex2  HeadSort.lean  (theorem badSort_sorted, theorem badSort_not_perm, theorem headSort_sorted, theorem headSort_not_perm)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/02-ex2-the-sort-that-keeps-one/HeadSort.lean:35:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/02-ex2-the-sort-that-keeps-one/HeadSort.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry headSort_sorted headSort_not_perm); fill the GAP regions next

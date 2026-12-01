@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 10-01-ex2 (code). g1 is stage II: change the supplied induction proof of totalWait_append to
+# tries. g2 must be one tactic, so the learner sees the tagged g1 lemma do the work.
+expect     = "sorry tries_append tries_snoc"
+goal       = "pass"
+locked     = ["tries_append", "tries_snoc"]
+witness    = "none reason=neither theorem has a hypothesis"
+hypotheses = "all-used"
+one_tactic = ["tries_snoc"]

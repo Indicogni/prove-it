@@ -1,0 +1,3 @@
+09-recursion-and-specs/demos/FixpointEquations  FixpointEquations.lean
+elaborated: no errors
+as expected: sorry collatzMap

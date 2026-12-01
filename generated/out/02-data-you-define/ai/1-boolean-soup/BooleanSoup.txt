@@ -1,0 +1,5 @@
+02-ai1  BooleanSoup.lean
+elaborated: no errors
+chapters/02-data-you-define/ai/1-boolean-soup/BooleanSoup.lean:32:4: warning: declaration uses `sorry`
+chapters/02-data-you-define/ai/1-boolean-soup/BooleanSoup.lean:38:4: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

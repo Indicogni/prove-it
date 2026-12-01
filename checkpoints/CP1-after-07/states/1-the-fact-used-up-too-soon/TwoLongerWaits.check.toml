@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint 1 states task 1. The answer is in solutions/checkpoints/CP1-after-07/states/ANSWERS.md,
+# never here: this file sits next to the task. The attempt elaborates and stops at `sorry`.
+expect = "sorry two_longer_waits"

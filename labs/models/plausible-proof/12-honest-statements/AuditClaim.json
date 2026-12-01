@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "_comment": "Lesson 12-06 LAB. A pull request claims every withdrawal within the limit is paid. One flaw, and no single tool shows it: the build prints only a warning (hFunds unused) and the axioms are standard; the witness probe shows that no values meet all three hypotheses (hLimit and hLarge clash). Verdicts are real runs by ./prove dev labs.",
+  "file": "labs/models/plausible-proof/12-honest-statements/AuditClaim.lean.txt",
+  "claim": "Proved: every withdrawal within the daily limit is paid when the account covers it. The build is green, no sorry, standard axioms only.",
+  "tags": [
+    "correct",
+    "vacuous-hypotheses",
+    "axiom-smuggled",
+    "hallucinated-lemma",
+    "sorry-hidden"
+  ],
+  "tag": "vacuous-hypotheses",
+  "suspect": [
+    {
+      "lines": [14],
+      "why": "hLarge says the amount is above the limit, and hLimit on the line before says it is at most the limit. No amount meets both, so the theorem is about no withdrawal at all. The line was meant as a comment about review, and became a hypothesis."
+    },
+    {
+      "lines": [17],
+      "why": "omega closed the goal from the clash between hLimit and hLarge, without looking at the balance. That is why the build warns that hFunds, the only hypothesis about the balance, is never used."
+    }
+  ],
+  "probes": [
+    {
+      "tool": "A witness (the theorem at bal = 1000, amt = 100)",
+      "code": "example : tryWithdraw 1000 100 = some 900 :=\n  within_limit_paid 1000 100 (by decide) (by decide) (by decide)"
+    }
+  ]
+}

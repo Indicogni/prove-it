@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# CP2 states task 1 (the step where `induction` without `generalizing` lost the needed hypothesis):
+# `n` is a parameter before the colon, so `induction xs` keeps it fixed and `ih` is about
+# `countGo n rest`. The branch where the reading is above 100 needs `countGo (n + 1) rest`; the other
+# branch closes with `ih`. The statement is true (solutions/…/CountFix.lean). The `sorry` is the point.
+expect = "sorry countGo_eq"

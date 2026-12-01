@@ -1,0 +1,4 @@
+09-04-ex2m  HalveSound.lean  (theorem collatzFuel_sound, theorem halveFuel_sound)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/04-ex2m-halving-down-to-one/HalveSound.lean:68:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry halveFuel_sound halveFuel_sound_witness); fill the GAP regions next

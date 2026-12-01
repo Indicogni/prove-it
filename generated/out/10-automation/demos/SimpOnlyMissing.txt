@@ -1,0 +1,6 @@
+10-automation/demos/SimpOnlyMissing  SimpOnlyMissing.lean
+elaborated: 1 error (line 12: unsolved goals)
+chapters/10-automation/demos/SimpOnlyMissing.lean:12:91: error: unsolved goals
+xs ys : List Nat
+⊢ xs.length + ys.length + [].length = xs.length + ys.length
+as expected: unsolved

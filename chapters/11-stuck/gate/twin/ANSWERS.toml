@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Gate 11 twin, triage: write one letter between the quotes for each part, the kind of stuck you found:
+# a (a bug in the code), b (a false statement), c (what the proof carries is too weak) or
+# d (a missing lemma). README.md has the parts.
+
+# Part 1, the teammate's claim about `mid`: which kind of stuck is it?
+[part1]
+answer = ""
+
+# Part 2, `loadsIn_room`: which kind of stuck is it?
+[part2]
+answer = ""
+
+# Part 3, `charge_approved` and `charge_refused`: which kind of stuck is it?
+[part3]
+answer = ""

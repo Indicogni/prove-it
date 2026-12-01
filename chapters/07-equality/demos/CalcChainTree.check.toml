@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (REASON, "Every link is checked"): the host of
+# `:::tree 07-equality/demos/CalcChainTree dead=07-equality/demos/CalcEveryLink@k1`. The site draws
+# a tree from the first declaration of a states file, and the first declaration of CalcEveryLink is
+# its failing examples, so the complete chain needs a file of its own (same chain as `every_link`).
+expect = "pass"

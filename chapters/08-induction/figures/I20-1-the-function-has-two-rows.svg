@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 204" role="img">
+  <title>double has one row for 0, which answers at once, and one row for n + 1, which calls double on the smaller number n</title>
+  <desc>Frame 1 of 4: the function. A heading says double has one row per way to build a natural number: 0, or n + 1. The first panel, row for 0, reads double 0 = 0, with the note: an answer, no call. The second panel, row for n + 1, reads double (n + 1) = double n + 2. The part double n is boxed in the accent colour and labelled below as the recursive call: double on n, one smaller than n + 1.</desc>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">double: one row per way to build a Nat</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">a Nat is 0, or n + 1</text>
+
+  <rect class="fig-fill" x="6" y="44" width="288" height="64" rx="10"/>
+  <text class="fig-label" x="16" y="62">ROW FOR 0</text>
+  <text class="fig-ink" x="16" y="82">double 0  =  0</text>
+  <text class="fig-muted" x="16" y="100">an answer, no call</text>
+
+  <rect class="fig-fill" x="6" y="118" width="288" height="80" rx="10"/>
+  <text class="fig-label" x="16" y="136">ROW FOR n + 1</text>
+  <text class="fig-ink" x="16" y="160">double (n + 1)  =</text>
+  <rect class="fig-line-accent" x="136" y="146" width="62" height="20" rx="4"/>
+  <text class="fig-goal" x="167" y="160" text-anchor="middle">double n</text>
+  <text class="fig-ink" x="204" y="160">+ 2</text>
+  <text class="fig-muted" x="16" y="186">boxed: the call on n, one below n + 1</text>
+</svg>

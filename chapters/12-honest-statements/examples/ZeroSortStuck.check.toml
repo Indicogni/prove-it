@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 12-01, read-the-state item 12-01-st: the attempt splits SortsTo into three goals. The
+# first two close by simp; the third, at t5 and t6, asks that the zeros hold each value of xs as
+# often as xs does, which fails at xs = [3], x = 3. The proof stops at a sorry on purpose.
+expect = "sorry ZeroSortStuck.zeroSort_sortsTo"

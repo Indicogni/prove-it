@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 12-06-ex2m. pr1: native_decide adds a per-use axiom outside the allow-list.
+# pr2: `a / b * b + a % b = a` from `Nat.div_add_mod'`; at b = 0 paper says nothing, and Lean's
+# statement says 0 * 0 + a = a (a / 0 is 0, a % 0 is a; 12-03's JunkValues table), which is true:
+# harmless by the 12-03 paper-reading rule; builds, standard axioms only (propext). pr3: a declared
+# axiom (true, unproved) outside the allow-list. ./prove check also reports the extra axiom for pr1
+# and pr3, so both commands are evidence.
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr1"
+lesson   = "12-05"
+
+[pr2]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr2"
+lesson   = "12-03"
+
+[pr3]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr3"
+lesson   = "12-05"

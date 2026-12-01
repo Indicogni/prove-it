@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-05: after `rw [step, ite_eq_left h]` the goal still holds the record literal
+# `{ … }.completed`; omega treats each projection of it as an atom and fails. `simp only [step,
+# ite_eq_left h]` reduces the projections too (examples/TrackerStrong at s9).
+expect = "error omega-failed"

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-02, IN YOUR EDITOR: refund 80 10 100 is 90, within the cap, so hBad is true and the
+# second `by decide` reports that its negation is false. The fix is a different input.
+expect = "error decide-failed"

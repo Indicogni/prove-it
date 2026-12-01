@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 09-01-ex2m · model answer
+
+`atLeastUpTo_eq` says that for every bound `m` and every `n`, the numbers among `0, 1, …, n` that are at least `m` number `n + 1 - m`, where `-` stops at `0`. The proof is by induction on `n`; no `generalizing` is needed, because the recursion changes nothing but `n`. The model's base case is `rfl`, but here `atLeastUpTo m 0` is `if m ≤ 0 then 1 else 0`, and Lean cannot compute an `if` whose test mentions the unknown `m`; so the base case also opens the definition, splits, and closes each case with `omega`. In the step, `rw [atLeastUpTo, ih]` leaves the `if` for `n + 1` plus the closed form at `n`; `split` gives the case where `n + 1` is counted and the case where it is not, and `omega` closes both. The theorem trusts the definition of the count.

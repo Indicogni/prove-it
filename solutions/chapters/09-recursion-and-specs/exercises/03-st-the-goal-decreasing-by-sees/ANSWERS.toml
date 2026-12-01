@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 09-03-st. The first two are read from the goal pinned in
+# chapters/09-recursion-and-specs/demos/EuclidMeasure.lean; `new_goal` is the goal pinned under
+# #guard_msgs in chapters/09-recursion-and-specs/demos/GcdModMeasure.lean.
+
+[supplied_hypothesis]
+answer = ["¬b = 0", "¬ b = 0", "¬(b = 0)", "h✝ : ¬b = 0"]
+lesson = "09-03"
+
+[branch]
+answer = ["else", "Else", "else.", "the else branch", "isFalse"]
+lesson = "09-03"
+
+[new_goal]
+answer = ["b % a < a", "⊢ b % a < a"]
+lesson = "09-03"

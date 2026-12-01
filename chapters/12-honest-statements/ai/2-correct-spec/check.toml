@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). AI item 12-ai2, a correct item (AUTHORING §7.12): the
+# assistant's statement and proof ship in `-- @shipped` regions, so as shipped the item is in its
+# starter state with the neutral AI line and meets `expect = "pass"` (selftest row 124). Once the
+# learner deletes the markers, check 17 decides the statement on Hidden.inputs against three hand
+# mutants and the killable systematic mutants of `evenUp`.
+expect             = "pass"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["HAdd.hAdd", "HMul.hMul", "HMod.hMod", "LE.le", "LT.lt"]
+mutation           = { spec = "spec", impl = "evenUp", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses of its own; spec_ref shows it holds for evenUp"
+hypotheses         = "all-used"

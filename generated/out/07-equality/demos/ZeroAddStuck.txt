@@ -1,0 +1,10 @@
+07-equality/demos/ZeroAddStuck  ZeroAddStuck.lean
+elaborated: 1 error (line 10: Tactic `rfl` failed: The left-hand side)
+chapters/07-equality/demos/ZeroAddStuck.lean:10:36: error: Tactic `rfl` failed: The left-hand side
+  0 + n
+is not definitionally equal to the right-hand side
+  n
+
+n : Nat
+⊢ 0 + n = n
+as expected: error rfl-failed

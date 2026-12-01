@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-06-ex2 (core, code). Stage II: `sortNumbers_sorted` is the complete model. g1: `unfold
+# sortUpTo` then `exact insertionSort_sorted (parseUpTo limit lines)` (the parse is never opened).
+# g2 composes two theorems: `unfold addReading` then `exact insert_sorted x (sortNumbers lines)
+# (sortNumbers_sorted lines)`. `parseNumbers` and `sortNumbers` are tested by `#guard` only:
+# `String.toNat?` does not reduce in the kernel, so `rfl` and `decide` cannot evaluate them
+# (checked on the pin). The statements have no hypotheses, only variables.
+expect     = "sorry sortUpTo_sorted addReading_sorted"
+goal       = "pass"
+locked     = ["sortUpTo_sorted", "addReading_sorted"]
+witness    = "none reason=no hypotheses: each statement holds for every limit, reading and input"
+hypotheses = "all-used"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-01 read-the-error: `decide` needs a decision procedure (a `Decidable` instance, 03-01) and
+# does not look inside the definitions `SortsTo` and `Sorted`. The fix the chapter uses everywhere
+# is `unfold SortsTo Sorted` and then `decide` (SortLadder.insertionSort_sortsTo_sample).
+expect = "error failed-to-synthesize"

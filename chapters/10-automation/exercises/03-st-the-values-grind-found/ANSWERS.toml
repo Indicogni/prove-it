@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The README says what each question asks.
+
+[which_branch]
+answer = ""
+
+[real_value]
+answer = ""
+
+[missing_fact]
+answer = ""
+
+[blackbox_or_real]
+answer = ""
+
+[not_told]
+answer = ""

@@ -1,0 +1,3 @@
+01-values-types-functions/demos/AutoImplicitOn  AutoImplicitOn.lean
+elaborated: no errors
+as expected: sorry AutoImplicitOn.countItems

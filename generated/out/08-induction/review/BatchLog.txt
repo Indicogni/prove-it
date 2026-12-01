@@ -1,0 +1,12 @@
+08-review  BatchLog.lean  (theorem flush_length)
+elaborated: 1 error (line 55: unsolved goals)
+chapters/08-induction/review/BatchLog.lean:55:21: error: unsolved goals
+case cons
+α : Type
+b : List α
+rest : List (List α)
+ih : ∀ (buf : List α), buf = [] → length (flushLoop rest buf) = countAll rest + length buf
+buf : List α
+h0 : buf = []
+⊢ append buf b = []
+starter state: as shipped, as expected (unsolved); fill the GAP regions next

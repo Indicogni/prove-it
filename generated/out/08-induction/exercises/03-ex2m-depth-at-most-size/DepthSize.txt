@@ -1,0 +1,4 @@
+08-03-ex2m  DepthSize.lean  (theorem leaves_eq, theorem depth_le_size)
+elaborated: no errors
+chapters/08-induction/exercises/03-ex2m-depth-at-most-size/DepthSize.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry depth_le_size); fill the GAP regions next

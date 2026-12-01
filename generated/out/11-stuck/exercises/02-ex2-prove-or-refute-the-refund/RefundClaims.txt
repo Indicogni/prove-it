@@ -1,0 +1,9 @@
+11-02-ex2  RefundClaims.lean  (theorem refundFixed_le_cap, theorem refundFixed_le_cap_neg, theorem le_refundFixed, theorem le_refundFixed_neg, theorem le_refundFixed_of_le_cap, theorem le_refundFixed_of_le_cap_neg)
+elaborated: no errors
+chapters/11-stuck/exercises/02-ex2-prove-or-refute-the-refund/RefundClaims.lean:17:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2-prove-or-refute-the-refund/RefundClaims.lean:24:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2-prove-or-refute-the-refund/RefundClaims.lean:31:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2-prove-or-refute-the-refund/RefundClaims.lean:38:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2-prove-or-refute-the-refund/RefundClaims.lean:45:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex2-prove-or-refute-the-refund/RefundClaims.lean:52:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry refundFixed_le_cap refundFixed_le_cap_neg le_refundFixed le_refundFixed_neg le_refundFixed_of_le_cap le_refundFixed_of_le_cap_neg); fill the GAP regions next

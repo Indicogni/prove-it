@@ -1,0 +1,71 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 484" role="img">
+  <title>A proof of for all x, P x is a dependent function: it takes any x and returns a proof of P x, the general case of the function row p implies q</title>
+  <desc>A table with a header that reads: statement = type, proof = value. Four columns, the programmer's column first: the program type, the statement it matches, what a proof of the statement is, and the chapter that teaches the row. Five rows from earlier chapters are drawn on a shaded background: the function type alpha to beta matches p implies q, a function from proofs of p to proofs of q (chapter 03); the pair type matches p and q, a pair of proofs (03); the sum type matches p or q, one of two tagged cases (05); a function into Empty matches not p (05); a pair of functions matches p if and only if q (05). The sixth row is the new one, drawn as a card with a thick accent outline and the words new in 06-01: the dependent function type, from x of type alpha to beta x, matches for all x, P x, whose proof is a function taking any x to a proof of P x (06). The last row, with grey text in a dashed frame, is still to come: the dependent pair Sigma x, beta x, matching there exists x, P x, a sealed pair of a witness and a proof, which is not data you can take out (06). A footer says: shaded rows, earlier chapters; outlined row, new in 06-01, the for-all row; dashed row, still to come in 06-03 and 06-04.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">statement = type, proof = value</text>
+  <text class="fig-label" x="8" y="40">program</text>
+  <text class="fig-label" x="78" y="40">statement</text>
+  <text class="fig-label" x="148" y="40">a proof is</text>
+  <text class="fig-label" x="282" y="40" text-anchor="middle">ch.</text>
+  <rect class="fig-fill" x="4" y="50" width="292" height="51" rx="6"/>
+  <line class="fig-line" x1="270" y1="55" x2="270" y2="96"/>
+  <text class="fig-ink" x="8" y="66">α → β</text>
+  <text class="fig-goal" x="78" y="66">p → q</text>
+  <text class="fig-ink" x="148" y="66">a function from</text>
+  <text class="fig-ink" x="148" y="79">proofs of p to</text>
+  <text class="fig-ink" x="148" y="92">proofs of q</text>
+  <text class="fig-tag fig-ink" x="282" y="66" text-anchor="middle">03</text>
+  <rect class="fig-fill" x="4" y="107" width="292" height="38" rx="6"/>
+  <line class="fig-line" x1="270" y1="112" x2="270" y2="140"/>
+  <text class="fig-ink" x="8" y="123">α × β</text>
+  <text class="fig-goal" x="78" y="123">p ∧ q</text>
+  <text class="fig-ink" x="148" y="123">a pair: a proof</text>
+  <text class="fig-ink" x="148" y="136">of p, one of q</text>
+  <text class="fig-tag fig-ink" x="282" y="123" text-anchor="middle">03</text>
+  <rect class="fig-fill" x="4" y="151" width="292" height="51" rx="6"/>
+  <line class="fig-line" x1="270" y1="156" x2="270" y2="197"/>
+  <text class="fig-ink" x="8" y="167">α ⊕ β</text>
+  <text class="fig-goal" x="78" y="167">p ∨ q</text>
+  <text class="fig-ink" x="148" y="167">one of two tagged</text>
+  <text class="fig-ink" x="148" y="180">cases, each with</text>
+  <text class="fig-ink" x="148" y="193">its proof</text>
+  <text class="fig-tag fig-ink" x="282" y="167" text-anchor="middle">05</text>
+  <rect class="fig-fill" x="4" y="208" width="292" height="51" rx="6"/>
+  <line class="fig-line" x1="270" y1="213" x2="270" y2="254"/>
+  <text class="fig-ink" x="8" y="224">α → Empty</text>
+  <text class="fig-goal" x="78" y="224">¬p</text>
+  <text class="fig-ink" x="148" y="224">a function from</text>
+  <text class="fig-ink" x="148" y="237">proofs of p into</text>
+  <text class="fig-ink" x="148" y="250">False (no proofs)</text>
+  <text class="fig-tag fig-ink" x="282" y="224" text-anchor="middle">05</text>
+  <rect class="fig-fill" x="4" y="265" width="292" height="38" rx="6"/>
+  <line class="fig-line" x1="270" y1="270" x2="270" y2="298"/>
+  <text class="fig-ink" x="8" y="281">(α → β) ×</text>
+  <text class="fig-ink" x="8" y="294">(β → α)</text>
+  <text class="fig-goal" x="78" y="281">p ↔ q</text>
+  <text class="fig-ink" x="148" y="281">two functions,</text>
+  <text class="fig-ink" x="148" y="294">one each way</text>
+  <text class="fig-tag fig-ink" x="282" y="281" text-anchor="middle">05</text>
+  <g class="fig-card"><rect x="4" y="309" width="292" height="51" rx="6"/></g>
+  <rect class="fig-line-accent" x="4" y="309" width="292" height="51" rx="6"/>
+  <line class="fig-line" x1="270" y1="314" x2="270" y2="355"/>
+  <text class="fig-ink" x="8" y="325">(x : α) →</text>
+  <text class="fig-ink" x="8" y="338">β x</text>
+  <text class="fig-goal" x="78" y="325">∀ x, P x</text>
+  <text class="fig-ink" x="148" y="325">a function: any x</text>
+  <text class="fig-ink" x="148" y="338">to a proof of P x</text>
+  <text class="fig-label" x="148" y="352">new in 06-01</text>
+  <text class="fig-tag fig-ink" x="282" y="325" text-anchor="middle">06</text>
+  <rect class="fig-arrow" x="4" y="366" width="292" height="64" rx="6" stroke-dasharray="4 3"/>
+  <line class="fig-line" x1="270" y1="371" x2="270" y2="425"/>
+  <text class="fig-muted" x="8" y="382">Σ x, β x</text>
+  <text class="fig-muted" x="78" y="382">∃ x, P x</text>
+  <text class="fig-muted" x="148" y="382">a sealed pair:</text>
+  <text class="fig-muted" x="148" y="395">witness, proof;</text>
+  <text class="fig-muted" x="148" y="408">not data you can</text>
+  <text class="fig-muted" x="148" y="421">take out</text>
+  <text class="fig-tag fig-muted" x="282" y="382" text-anchor="middle">06</text>
+  <text class="fig-ink" x="150" y="448" text-anchor="middle">shaded rows: earlier chapters</text>
+  <text class="fig-label" x="150" y="462" text-anchor="middle">outlined row: new in 06-01, the ∀ row</text>
+  <text class="fig-muted" x="150" y="476" text-anchor="middle">dashed row: still to come, 06-03 and 06-04</text>
+</svg>

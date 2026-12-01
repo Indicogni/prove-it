@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Core 07-05-ex2 (code variant). Link terms are course text (integrator request §1); addr_two's
+# first link has a product of two unknowns, which omega refuses (demos/OmegaTerritory.lean), so it
+# needs the rewrite; tactics_require keeps that rewrite in the proof.
+expect          = "sorry addr_two one_sent one_sent_witness"
+goal            = "pass"
+locked          = ["addr_two", "one_sent"]
+witness         = ["one_sent_witness"]
+witness_applies = { one_sent_witness = "one_sent" }
+hypotheses      = "all-used"
+tactics_require = { addr_two = ["rw"], one_sent = ["omega"] }

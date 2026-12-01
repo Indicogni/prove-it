@@ -1,0 +1,6 @@
+07-03-ex1  RewriteAHypothesis.lean  (theorem worked, theorem forward_once, theorem forward_once_rwa, theorem three_at_once)
+elaborated: no errors
+chapters/07-equality/exercises/03-ex1-rewrite-a-hypothesis/RewriteAHypothesis.lean:17:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/03-ex1-rewrite-a-hypothesis/RewriteAHypothesis.lean:23:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/03-ex1-rewrite-a-hypothesis/RewriteAHypothesis.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry forward_once forward_once_rwa three_at_once forward_once_witness forward_once_rwa_witness three_at_once_witness); fill the GAP regions next

@@ -1,0 +1,11 @@
+07-equality/demos/OmegaProducts  OmegaProducts.lean
+elaborated: 1 error (line 11: omega could not prove the goal:)
+chapters/07-equality/demos/OmegaProducts.lean:11:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑y * ↑x
+ b := ↑x * ↑y
+as expected: error omega-failed

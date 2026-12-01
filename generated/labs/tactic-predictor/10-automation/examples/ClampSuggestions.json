@@ -1,0 +1,138 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "10-automation/examples/ClampSuggestions",
+ "decl": "ClampSuggestions.clampBackoffMs_le_max",
+ "anchors":
+ [{"prompt":
+   "The clamped delay is at most maxMs. For each call: does it close the goal, leave a goal, or fail?",
+   "line": 24,
+   "decl": "ClampSuggestions.clampBackoffMs_le_max",
+   "candidates":
+   [{"tactic": "grind [= clampBackoffMs]",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "grind only [clampBackoffMs]",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "grind",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`grind` failed\ncase grind\nrawMs minMs maxMs : Nat\nhValid : minMs ≤ maxMs\nh : maxMs + 1 ≤ ClampSuggestions.clampBackoffMs rawMs minMs maxMs\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] minMs ≤ maxMs\n    [prop] maxMs + 1 ≤ ClampSuggestions.clampBackoffMs rawMs minMs maxMs\n  [eqc] True propositions\n    [prop] minMs ≤ maxMs\n    [prop] maxMs + 1 ≤ ClampSuggestions.clampBackoffMs rawMs minMs maxMs\n  [cutsat] Assignment satisfying linear constraints\n    [assign] rawMs := 2\n    [assign] minMs := 0\n    [assign] maxMs := 0\n    [assign] ClampSuggestions.clampBackoffMs rawMs minMs maxMs := 1",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\n  a - c ≤ -1\nwhere\n a := ↑maxMs\n b := ↑minMs\n c := ↑(ClampSuggestions.clampBackoffMs rawMs minMs maxMs)",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "fun_cases clampBackoffMs rawMs minMs maxMs <;> omega",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "simp [clampBackoffMs]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "rawMs minMs maxMs : Nat\nhValid : minMs ≤ maxMs\n⊢ (if rawMs < minMs then minMs else if maxMs < rawMs then maxMs else rawMs) ≤ maxMs",
+       "target":
+       "(if rawMs < minMs then minMs else if maxMs < rawMs then maxMs else rawMs) ≤ maxMs",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Nat", "names": ["rawMs", "minMs", "maxMs"]},
+        {"value": null, "type": "minMs ≤ maxMs", "names": ["hValid"]}],
+       "case": null}]}],
+   "before":
+   [{"text":
+     "rawMs minMs maxMs : Nat\nhValid : minMs ≤ maxMs\n⊢ clampBackoffMs rawMs minMs maxMs ≤ maxMs",
+     "target": "clampBackoffMs rawMs minMs maxMs ≤ maxMs",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["rawMs", "minMs", "maxMs"]},
+      {"value": null, "type": "minMs ≤ maxMs", "names": ["hValid"]}],
+     "case": null}],
+   "anchor": "u1"},
+  {"prompt":
+   "The length of xs ++ ys, sides swapped. For each call: does it close the goal, leave a goal, or fail?",
+   "line": 29,
+   "decl": "ClampSuggestions.length_append_comm",
+   "candidates":
+   [{"tactic": "simp +arith", "result": "closed", "messages": [], "after": []},
+    {"tactic": "grind", "result": "closed", "messages": [], "after": []},
+    {"tactic": "simp",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "xs ys : List Nat\n⊢ xs.length + ys.length = ys.length + xs.length",
+       "target": "xs.length + ys.length = ys.length + xs.length",
+       "mvar": "g4",
+       "hyps": [{"value": null, "type": "List Nat", "names": ["xs", "ys"]}],
+       "case": null}]},
+    {"tactic": "simp only [List.length_append]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "xs ys : List Nat\n⊢ xs.length + ys.length = ys.length + xs.length",
+       "target": "xs.length + ys.length = ys.length + xs.length",
+       "mvar": "g5",
+       "hyps": [{"value": null, "type": "List Nat", "names": ["xs", "ys"]}],
+       "case": null}]},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a + b - c ≥ 1\nwhere\n a := ↑ys.length\n b := ↑xs.length\n c := ↑(xs ++ ys).length",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  (xs ++ ys).length = ys.length + xs.length\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "xs ys : List Nat\n⊢ (xs ++ ys).length = ys.length + xs.length",
+     "target": "(xs ++ ys).length = ys.length + xs.length",
+     "mvar": "g3",
+     "hyps": [{"value": null, "type": "List Nat", "names": ["xs", "ys"]}],
+     "case": null}],
+   "anchor": "l1"},
+  {"prompt":
+   "Twice n is never 7. For each call: does it close the goal, leave a goal, or fail?",
+   "line": 33,
+   "decl": "ClampSuggestions.two_mul_ne_seven",
+   "candidates":
+   [{"tactic": "grind", "result": "closed", "messages": [], "after": []},
+    {"tactic": "grind only", "result": "closed", "messages": [], "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  2 * n ≠ 7\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "n : Nat\n⊢ ¬2 * n = 7",
+       "target": "¬2 * n = 7",
+       "mvar": "g7",
+       "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+       "case": null}]}],
+   "before":
+   [{"text": "n : Nat\n⊢ 2 * n ≠ 7",
+     "target": "2 * n ≠ 7",
+     "mvar": "g6",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": "p1"}]}

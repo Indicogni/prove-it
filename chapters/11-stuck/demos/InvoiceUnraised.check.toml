@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 11-ai1 evidence (fixer round 1): without options, `simp only [invoiceNo]` at invoice 3000 stops at
+# the recursion limit (maxRecDepth), pinned with #guard_msgs; with maxRecDepth raised alone, and no
+# maxHeartbeats option, the same proof builds (invoice_3000_depth_only). So the assistant's
+# `maxHeartbeats 0` repaired nothing. Cited by solutions/…/ai/1-maxheartbeats/ANSWER.md and HINTS.
+expect = "pass"

@@ -1,0 +1,6 @@
+08-mx  PickTheTool.lean  (theorem zero_or_succ, theorem double_ne_one, theorem le_double)
+elaborated: no errors
+chapters/08-induction/exercises/mx-pick-the-tool/PickTheTool.lean:16:8: warning: declaration uses `sorry`
+chapters/08-induction/exercises/mx-pick-the-tool/PickTheTool.lean:21:8: warning: declaration uses `sorry`
+chapters/08-induction/exercises/mx-pick-the-tool/PickTheTool.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry zero_or_succ double_ne_one le_double); fill the GAP regions next

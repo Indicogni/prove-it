@@ -1,0 +1,56 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [refundAll, refundFixed]",
+   "range": [21, 2, 21, 36],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "LongGoal.three_refunds",
+   "closed": ["g1"],
+   "before":
+   [{"text": "balance a b c : Nat\n⊢ refundAll 100 balance [a, b, c] ≤ 100",
+     "target": "refundAll 100 balance [a, b, c] ≤ 100",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "a", "b", "c"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "balance a b c : Nat\n⊢ (if\n        (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n              (if balance + a ≤ 100 then balance + a else 100) + b\n            else 100) +\n            c ≤\n          100 then\n      (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n          (if balance + a ≤ 100 then balance + a else 100) + b\n        else 100) +\n        c\n    else 100) ≤\n    100",
+     "target":
+     "(if\n      (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n            (if balance + a ≤ 100 then balance + a else 100) + b\n          else 100) +\n          c ≤\n        100 then\n    (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n        (if balance + a ≤ 100 then balance + a else 100) + b\n      else 100) +\n      c\n  else 100) ≤\n  100",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "a", "b", "c"]}],
+     "case": null}]},
+  {"tactic": "sorry",
+   "range": [22, 2, 22, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "LongGoal.three_refunds",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "balance a b c : Nat\n⊢ (if\n        (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n              (if balance + a ≤ 100 then balance + a else 100) + b\n            else 100) +\n            c ≤\n          100 then\n      (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n          (if balance + a ≤ 100 then balance + a else 100) + b\n        else 100) +\n        c\n    else 100) ≤\n    100",
+     "target":
+     "(if\n      (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n            (if balance + a ≤ 100 then balance + a else 100) + b\n          else 100) +\n          c ≤\n        100 then\n    (if (if balance + a ≤ 100 then balance + a else 100) + b ≤ 100 then\n        (if balance + a ≤ 100 then balance + a else 100) + b\n      else 100) +\n      c\n  else 100) ≤\n  100",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "a", "b", "c"]}],
+     "case": null}],
+   "anchor": "s2",
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/LongGoal",
+ "decl": "LongGoal.three_refunds"}

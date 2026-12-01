@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 07-03-st. One string per question and no `lesson` until `--reference`
+# grades a protected list (DECISIONS/open-07-gate-answers-reference.md holds the spellings to
+# restore).
+
+[stale_line]
+answer = "rw [← h] at s"
+
+[goal_slot]
+answer = "old"

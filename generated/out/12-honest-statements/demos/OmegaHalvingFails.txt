@@ -1,0 +1,11 @@
+12-honest-statements/demos/OmegaHalvingFails  OmegaHalvingFails.lean
+elaborated: 1 error (line 15: omega could not prove the goal:)
+chapters/12-honest-statements/demos/OmegaHalvingFails.lean:15:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - 2*d ≤ 1
+where
+ c := ↑b
+ d := ↑(a + b) / 2
+as expected: error omega-failed

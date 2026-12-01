@@ -1,0 +1,9 @@
+09-recursion-and-specs/demos/WfRfl  WfRfl.lean
+elaborated: 1 error (line 23: Type mismatch)
+chapters/09-recursion-and-specs/demos/WfRfl.lean:23:43: error: Type mismatch
+  rfl
+has type
+  ?m = ?m
+but is expected to have type
+  gcdSub 12 18 = 6
+as expected: error type-mismatch

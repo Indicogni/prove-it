@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 07-02. The proof's plan is right (unfold eval with show, then close 0 + n = n with a library lemma), but it cites Nat.add_zero, a real lemma whose statement is n + 0 = n, and claims it states 0 + n = n; the lemma that fits is Nat.zero_add. Revealed by elaboration: the first error is a type mismatch that prints both statements."
+}

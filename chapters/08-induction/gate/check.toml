@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Gate 08 (stage II): statements only; the learner chooses what to induct on and what to keep
+# general. Graded at lesson 08-06 on every path, so the Essentials policy applies: no
+# fun_induction, fun_cases, `induction … using` (08-05), `rw … at`, `rwa`, `funext`, `simp`.
+# The reference waits on the global rows List.nil and List.cons (`| nil`, `| cons` alternatives;
+# DECISIONS/open-08-integrator-requests.md §1).
+expect     = "sorry totalAcc_eq totalFast_eq stock_restock"
+goal       = "pass"
+locked     = ["totalAcc_eq", "totalFast_eq", "stock_restock"]
+witness    = "none reason=no locked theorem has a hypothesis"
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"

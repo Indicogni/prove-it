@@ -1,0 +1,176 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 610" role="img">
+  <title>A sample and a box can both pass while a counterexample sits outside them; narrowing a failing box finds it, and one refuting input settles the claim</title>
+  <desc>Four panels, each drawing the same plane of inputs as a grid of points between two axes, with the same counterexample at the same place in every panel: a point drawn as a cross in a dashed square, labelled as failing. Panel 1, "Sample: #eval": four points are filled, the inputs you ran, and each holds; the counterexample is not among them, labelled "cross: it fails, never run". The sample covers only the dots. Panel 2, "Box: decide, every variable bounded": a dashed rectangle encloses the points near the corner where both axes start; every point inside is filled and the box passes. The counterexample sits just outside it, labelled "outside: unchecked" and "this one fails". A box covers the box and nothing outside. Panel 3, "Narrow: two boxes, one fails": the passing small box, and a larger dashed box around it that fails because it now contains the counterexample; the text says to look in between, where the candidates are. Panel 4, "Refutation: a proof of not-claim": the counterexample is circled, labelled "this input fails, so the claim for every input is false". It settles the claim.</desc>
+  <defs>
+    <marker id="ah1101" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-line" x="4" y="8" width="292" height="142" rx="10"/>
+  <text class="fig-label" x="150" y="24" text-anchor="middle">1 Sample: #eval</text>
+  <text class="fig-muted" x="150" y="38" text-anchor="middle">you choose the inputs</text>
+  <path class="fig-arrow" d="M24 140 L164 140" marker-end="url(#ah1101)"/>
+  <path class="fig-arrow" d="M24 140 L24 42" marker-end="url(#ah1101)"/>
+  <circle class="fig-line" cx="38" cy="130" r="3"/>
+  <circle class="fig-line" cx="38" cy="110" r="3"/>
+  <circle class="fig-line" cx="38" cy="90" r="3"/>
+  <circle class="fig-line" cx="38" cy="70" r="3"/>
+  <circle class="fig-line" cx="38" cy="50" r="3"/>
+  <circle class="fig-safe" cx="60" cy="130" r="4"/>
+  <circle class="fig-line" cx="60" cy="110" r="3"/>
+  <circle class="fig-line" cx="60" cy="90" r="3"/>
+  <circle class="fig-line" cx="60" cy="70" r="3"/>
+  <circle class="fig-line" cx="60" cy="50" r="3"/>
+  <circle class="fig-line" cx="82" cy="130" r="3"/>
+  <circle class="fig-line" cx="82" cy="110" r="3"/>
+  <circle class="fig-line" cx="82" cy="90" r="3"/>
+  <circle class="fig-safe" cx="82" cy="70" r="4"/>
+  <circle class="fig-line" cx="82" cy="50" r="3"/>
+  <circle class="fig-line" cx="104" cy="130" r="3"/>
+  <circle class="fig-line" cx="104" cy="110" r="3"/>
+  <circle class="fig-line" cx="104" cy="70" r="3"/>
+  <circle class="fig-line" cx="104" cy="50" r="3"/>
+  <circle class="fig-line" cx="126" cy="130" r="3"/>
+  <circle class="fig-safe" cx="126" cy="110" r="4"/>
+  <circle class="fig-line" cx="126" cy="90" r="3"/>
+  <circle class="fig-line" cx="126" cy="70" r="3"/>
+  <circle class="fig-line" cx="126" cy="50" r="3"/>
+  <circle class="fig-line" cx="148" cy="130" r="3"/>
+  <circle class="fig-line" cx="148" cy="110" r="3"/>
+  <circle class="fig-line" cx="148" cy="90" r="3"/>
+  <circle class="fig-line" cx="148" cy="70" r="3"/>
+  <circle class="fig-safe" cx="148" cy="50" r="4"/>
+  <g class="fig-card failed"><rect x="97" y="83" width="14" height="14" rx="2"/></g>
+  <path class="fig-arrow dead" d="M100 86 L108 94 M108 86 L100 94"/>
+  <text class="fig-ink" x="172" y="50" text-anchor="start">filled: run,</text>
+  <text class="fig-ink" x="172" y="64" text-anchor="start">holds there</text>
+  <text class="fig-failed" x="172" y="82" text-anchor="start">cross: it fails,</text>
+  <text class="fig-failed" x="172" y="96" text-anchor="start">never run</text>
+  <text class="fig-goal" x="172" y="124" text-anchor="start">covers: the dots</text>
+  <rect class="fig-line" x="4" y="158" width="292" height="142" rx="10"/>
+  <text class="fig-label" x="150" y="174" text-anchor="middle">2 Box: decide, every variable bounded</text>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">Lean runs every input in the box</text>
+  <path class="fig-arrow" d="M24 290 L164 290" marker-end="url(#ah1101)"/>
+  <path class="fig-arrow" d="M24 290 L24 192" marker-end="url(#ah1101)"/>
+  <circle class="fig-safe" cx="38" cy="280" r="4"/>
+  <circle class="fig-safe" cx="38" cy="260" r="4"/>
+  <circle class="fig-safe" cx="38" cy="240" r="4"/>
+  <circle class="fig-line" cx="38" cy="220" r="3"/>
+  <circle class="fig-line" cx="38" cy="200" r="3"/>
+  <circle class="fig-safe" cx="60" cy="280" r="4"/>
+  <circle class="fig-safe" cx="60" cy="260" r="4"/>
+  <circle class="fig-safe" cx="60" cy="240" r="4"/>
+  <circle class="fig-line" cx="60" cy="220" r="3"/>
+  <circle class="fig-line" cx="60" cy="200" r="3"/>
+  <circle class="fig-safe" cx="82" cy="280" r="4"/>
+  <circle class="fig-safe" cx="82" cy="260" r="4"/>
+  <circle class="fig-safe" cx="82" cy="240" r="4"/>
+  <circle class="fig-line" cx="82" cy="220" r="3"/>
+  <circle class="fig-line" cx="82" cy="200" r="3"/>
+  <circle class="fig-line" cx="104" cy="280" r="3"/>
+  <circle class="fig-line" cx="104" cy="260" r="3"/>
+  <circle class="fig-line" cx="104" cy="220" r="3"/>
+  <circle class="fig-line" cx="104" cy="200" r="3"/>
+  <circle class="fig-line" cx="126" cy="280" r="3"/>
+  <circle class="fig-line" cx="126" cy="260" r="3"/>
+  <circle class="fig-line" cx="126" cy="240" r="3"/>
+  <circle class="fig-line" cx="126" cy="220" r="3"/>
+  <circle class="fig-line" cx="126" cy="200" r="3"/>
+  <circle class="fig-line" cx="148" cy="280" r="3"/>
+  <circle class="fig-line" cx="148" cy="260" r="3"/>
+  <circle class="fig-line" cx="148" cy="240" r="3"/>
+  <circle class="fig-line" cx="148" cy="220" r="3"/>
+  <circle class="fig-line" cx="148" cy="200" r="3"/>
+  <g class="fig-card failed"><rect x="97" y="233" width="14" height="14" rx="2"/></g>
+  <path class="fig-arrow dead" d="M100 236 L108 244 M108 236 L100 244"/>
+  <rect class="fig-fence" x="28" y="230" width="64" height="60" rx="4"/>
+  <text class="fig-ink" x="172" y="200" text-anchor="start">inside: checked,</text>
+  <text class="fig-ink" x="172" y="214" text-anchor="start">passes</text>
+  <text class="fig-failed" x="172" y="232" text-anchor="start">outside: unchecked</text>
+  <text class="fig-failed" x="172" y="246" text-anchor="start">this one fails</text>
+  <text class="fig-goal" x="172" y="274" text-anchor="start">covers: the box</text>
+  <rect class="fig-line" x="4" y="308" width="292" height="142" rx="10"/>
+  <text class="fig-label" x="150" y="324" text-anchor="middle">3 Narrow: two boxes, one fails</text>
+  <text class="fig-muted" x="150" y="338" text-anchor="middle">the failing input sits between them</text>
+  <path class="fig-arrow" d="M24 440 L164 440" marker-end="url(#ah1101)"/>
+  <path class="fig-arrow" d="M24 440 L24 342" marker-end="url(#ah1101)"/>
+  <circle class="fig-safe" cx="38" cy="430" r="4"/>
+  <circle class="fig-safe" cx="38" cy="410" r="4"/>
+  <circle class="fig-safe" cx="38" cy="390" r="4"/>
+  <circle class="fig-line" cx="38" cy="370" r="3"/>
+  <circle class="fig-line" cx="38" cy="350" r="3"/>
+  <circle class="fig-safe" cx="60" cy="430" r="4"/>
+  <circle class="fig-safe" cx="60" cy="410" r="4"/>
+  <circle class="fig-safe" cx="60" cy="390" r="4"/>
+  <circle class="fig-line" cx="60" cy="370" r="3"/>
+  <circle class="fig-line" cx="60" cy="350" r="3"/>
+  <circle class="fig-safe" cx="82" cy="430" r="4"/>
+  <circle class="fig-safe" cx="82" cy="410" r="4"/>
+  <circle class="fig-safe" cx="82" cy="390" r="4"/>
+  <circle class="fig-line" cx="82" cy="370" r="3"/>
+  <circle class="fig-line" cx="82" cy="350" r="3"/>
+  <circle class="fig-line" cx="104" cy="430" r="3"/>
+  <circle class="fig-line" cx="104" cy="410" r="3"/>
+  <circle class="fig-line" cx="104" cy="370" r="3"/>
+  <circle class="fig-line" cx="104" cy="350" r="3"/>
+  <circle class="fig-line" cx="126" cy="430" r="3"/>
+  <circle class="fig-line" cx="126" cy="410" r="3"/>
+  <circle class="fig-line" cx="126" cy="390" r="3"/>
+  <circle class="fig-line" cx="126" cy="370" r="3"/>
+  <circle class="fig-line" cx="126" cy="350" r="3"/>
+  <circle class="fig-line" cx="148" cy="430" r="3"/>
+  <circle class="fig-line" cx="148" cy="410" r="3"/>
+  <circle class="fig-line" cx="148" cy="390" r="3"/>
+  <circle class="fig-line" cx="148" cy="370" r="3"/>
+  <circle class="fig-line" cx="148" cy="350" r="3"/>
+  <g class="fig-card failed"><rect x="97" y="383" width="14" height="14" rx="2"/></g>
+  <path class="fig-arrow dead" d="M100 386 L108 394 M108 386 L100 394"/>
+  <rect class="fig-fence" x="28" y="380" width="64" height="60" rx="4"/>
+  <path class="fig-arrow dead" d="M28 358 H114 V440 H28 Z"/>
+  <text class="fig-ink" x="172" y="350" text-anchor="start">small box:</text>
+  <text class="fig-ink" x="172" y="364" text-anchor="start">passes</text>
+  <text class="fig-failed" x="172" y="382" text-anchor="start">big box: fails</text>
+  <text class="fig-ink" x="172" y="396" text-anchor="start">look in between</text>
+  <text class="fig-goal" x="172" y="424" text-anchor="start">finds: candidates</text>
+  <rect class="fig-line" x="4" y="458" width="292" height="142" rx="10"/>
+  <text class="fig-label" x="150" y="474" text-anchor="middle">4 Refutation: a proof of not-claim</text>
+  <text class="fig-muted" x="150" y="488" text-anchor="middle">you name one input that breaks it</text>
+  <path class="fig-arrow" d="M24 590 L164 590" marker-end="url(#ah1101)"/>
+  <path class="fig-arrow" d="M24 590 L24 492" marker-end="url(#ah1101)"/>
+  <circle class="fig-muted" cx="38" cy="580" r="1.5"/>
+  <circle class="fig-muted" cx="38" cy="560" r="1.5"/>
+  <circle class="fig-muted" cx="38" cy="540" r="1.5"/>
+  <circle class="fig-muted" cx="38" cy="520" r="1.5"/>
+  <circle class="fig-muted" cx="38" cy="500" r="1.5"/>
+  <circle class="fig-muted" cx="60" cy="580" r="1.5"/>
+  <circle class="fig-muted" cx="60" cy="560" r="1.5"/>
+  <circle class="fig-muted" cx="60" cy="540" r="1.5"/>
+  <circle class="fig-muted" cx="60" cy="520" r="1.5"/>
+  <circle class="fig-muted" cx="60" cy="500" r="1.5"/>
+  <circle class="fig-muted" cx="82" cy="580" r="1.5"/>
+  <circle class="fig-muted" cx="82" cy="560" r="1.5"/>
+  <circle class="fig-muted" cx="82" cy="540" r="1.5"/>
+  <circle class="fig-muted" cx="82" cy="520" r="1.5"/>
+  <circle class="fig-muted" cx="82" cy="500" r="1.5"/>
+  <circle class="fig-muted" cx="104" cy="580" r="1.5"/>
+  <circle class="fig-muted" cx="104" cy="560" r="1.5"/>
+  <circle class="fig-muted" cx="104" cy="520" r="1.5"/>
+  <circle class="fig-muted" cx="104" cy="500" r="1.5"/>
+  <circle class="fig-muted" cx="126" cy="580" r="1.5"/>
+  <circle class="fig-muted" cx="126" cy="560" r="1.5"/>
+  <circle class="fig-muted" cx="126" cy="540" r="1.5"/>
+  <circle class="fig-muted" cx="126" cy="520" r="1.5"/>
+  <circle class="fig-muted" cx="126" cy="500" r="1.5"/>
+  <circle class="fig-muted" cx="148" cy="580" r="1.5"/>
+  <circle class="fig-muted" cx="148" cy="560" r="1.5"/>
+  <circle class="fig-muted" cx="148" cy="540" r="1.5"/>
+  <circle class="fig-muted" cx="148" cy="520" r="1.5"/>
+  <circle class="fig-muted" cx="148" cy="500" r="1.5"/>
+  <g class="fig-card failed"><rect x="97" y="533" width="14" height="14" rx="2"/></g>
+  <path class="fig-arrow dead" d="M100 536 L108 544 M108 536 L100 544"/>
+  <circle class="fig-line-accent" cx="104" cy="540" r="11"/>
+  <text class="fig-failed" x="172" y="500" text-anchor="start">this input fails</text>
+  <text class="fig-ink" x="172" y="518" text-anchor="start">so the claim for</text>
+  <text class="fig-ink" x="172" y="532" text-anchor="start">every input</text>
+  <text class="fig-ink" x="172" y="546" text-anchor="start">is false</text>
+  <text class="fig-goal" x="172" y="574" text-anchor="start">settles: the claim</text>
+</svg>

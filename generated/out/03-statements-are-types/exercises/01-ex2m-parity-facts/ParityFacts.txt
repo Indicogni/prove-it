@@ -1,0 +1,6 @@
+03-01-ex2m  ParityFacts.lean  (theorem even_hundred, theorem thirteen_sevens_le, theorem ninety_one_not_mult_three)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/01-ex2m-parity-facts/ParityFacts.lean:18:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/01-ex2m-parity-facts/ParityFacts.lean:24:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/01-ex2m-parity-facts/ParityFacts.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry even_hundred thirteen_sevens_le ninety_one_not_mult_three); fill the GAP regions next

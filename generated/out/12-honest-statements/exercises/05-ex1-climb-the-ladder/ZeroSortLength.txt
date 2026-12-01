@@ -1,0 +1,4 @@
+12-05-ex1  ZeroSortLength.lean  (theorem zeroSort_length, theorem zeroSort_append_length)
+elaborated: no errors
+chapters/12-honest-statements/exercises/05-ex1-climb-the-ladder/ZeroSortLength.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry zeroSort_length zeroSort_append_length); fill the GAP regions next

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 12-03 math (M67 revisit; `average` is 01-03's FunctionTypes.average): twice the average equals
+# the sum fails at (0, 1) because `/` floors; the guard `2 ∣ a + b` makes it provable by omega.
+# `quotient_at_zero` is the paper statement "b ∣ a gives a / b * b = a" at b = 0, where paper says
+# nothing. By the 12-03 paper-reading rule it is harmless: `0 ∣ a` forces a = 0
+# (`zero_dvd_forces_zero`), both sides are 0, and the statement asserts nothing false there.
+expect = "pass"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 10-ai1: the assistant's proof names `totalWait_append_single`, which version 2 removed, so the
+# first error is an unknown identifier. Renaming it alone gives "`simp` made no progress", because
+# `totalWait_cons` lost its `@[simp]` tag. The repair names what the proof needs:
+# `simp only [totalWait_cons, totalWait_concat]` and `omega` (both names are in the file).
+# `simp` and `simp_all` are denied: a repair such as `simp [totalWait_cons]; omega` rebuilds the
+# same fragile non-terminal `simp` the item exists to expose (fixer round 1).
+expect     = "error unknown-identifier"
+goal       = "pass"
+locked     = ["totalWait_first_last"]
+witness    = "none reason=totalWait_first_last has no hypotheses"
+hypotheses = "all-used"
+tactics_deny = ["simp", "simp_all"]

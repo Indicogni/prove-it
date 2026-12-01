@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# g1: after the supplied `intro k`, the parameter shows as `k✝`; `Nat.le_refl k` is a mismatch on
+# `k✝`, and `Nat.le_refl _` (unification, 03-03) reaches it. g2: `intro j` keeps `k` typable;
+# `intro k` there leads to the same mismatch (demos/ReusedNameFails.lean). The two faded theorems
+# have no hypotheses, so they need no witness.
+expect     = "sorry refl_and_succ succ_and_refl"
+goal       = "pass"
+locked     = ["le_ten_and_refl", "refl_and_succ", "succ_and_refl"]
+witness    = ["le_ten_and_refl_witness"]
+hypotheses = "all-used"

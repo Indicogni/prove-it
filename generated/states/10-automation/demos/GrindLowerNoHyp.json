@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "grind [clampBackoffMs]",
+   "range": [69, 2, 69, 24],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "grind",
+   "failed": false,
+   "decl": "GrindLowerNoHyp._example",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "rawMs minMs maxMs : Nat\n⊢ minMs ≤ clampBackoffMs rawMs minMs maxMs",
+     "target": "minMs ≤ clampBackoffMs rawMs minMs maxMs",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["rawMs", "minMs", "maxMs"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "10-automation/demos/GrindLowerNoHyp",
+ "decl": "GrindLowerNoHyp._example"}

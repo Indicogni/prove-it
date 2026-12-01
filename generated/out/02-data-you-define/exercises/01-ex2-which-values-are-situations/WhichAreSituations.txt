@@ -1,0 +1,4 @@
+02-01-ex2  WhichAreSituations.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/01-ex2-which-values-are-situations/WhichAreSituations.lean:25:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry WhichAreSituations.isSituation); fill the GAP regions next

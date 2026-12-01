@@ -1,0 +1,4 @@
+07-equality/demos/LengthOnce  LengthOnce.lean
+elaborated: no errors
+chapters/07-equality/demos/LengthOnce.lean:13:8: warning: declaration uses `sorry`
+as expected: sorry length_once

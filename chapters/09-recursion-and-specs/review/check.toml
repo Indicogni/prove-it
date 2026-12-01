@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Review 09 (policy lesson 09-06, the chapter's last). Exactly one flaw: the term `rfl` on a
+# definition by well-founded recursion (M93). The kernel-facing elaborator cannot unfold
+# `gcdSub`, which is irreducible, so the first error is a type mismatch; the `#guard` line passes.
+# The fix is the equation-step chain of demos/WfIrreducible.lean, on (21, 14) instead of (12, 18).
+expect     = "error type-mismatch"
+goal       = "pass"
+locked     = ["retry_period"]
+witness    = "none reason=the statement has no hypotheses; it is one closed fact about gcdSub 21 14"
+hypotheses = "all-used"

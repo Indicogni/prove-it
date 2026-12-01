@@ -1,0 +1,7 @@
+10-automation/demos/DecideFreeVars  DecideFreeVars.lean
+elaborated: 1 error (line 12: Expected type must not contain free variables)
+chapters/10-automation/demos/DecideFreeVars.lean:12:2: error: Expected type must not contain free variables
+  n % 2 = 0 ∨ n % 2 = 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+as expected: error decide-free-variables

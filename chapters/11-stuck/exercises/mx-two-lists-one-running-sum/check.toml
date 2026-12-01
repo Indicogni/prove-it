@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Mixed item 11-mx, unlabelled. Draws on 08-01 (structural induction), 08-04 (generalizing the
+# accumulator), 07-02 (rw with a lemma), 11-04 (state the missing lemma) and 11-05 (prove more:
+# `sumAcc xs acc = acc + total xs` for every acc, because the statement at acc = 0 is not an
+# induction hypothesis that fits the step). Gate 08 proves the general accumulator lemma for its
+# own `totalAcc`; this item locks only the append statement, so that lemma is a helper here.
+# Policy: lesson 11-05, core paths. The reference's `induction … with` alternatives and `+` wait on
+# the global rows (List.nil, List.cons, «term_+_»; DECISIONS/open-11-gate-requests.md §1).
+expect     = "sorry sumAcc_append"
+goal       = "pass"
+locked     = ["sumAcc_append"]
+witness    = "none reason=sumAcc_append has no hypotheses"
+hypotheses = "all-used"

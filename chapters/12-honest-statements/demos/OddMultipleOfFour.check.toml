@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 12-02 math pair: "n is a multiple of 4" and "n is odd" clash, so the lemma is vacuous; omega
+# finds the clash. Builds with no warning.
+expect = "pass"

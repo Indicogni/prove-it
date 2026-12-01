@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 332" role="img">
+  <title>Soundness and completeness are independent promises: a lazy finder can keep either one alone, and a specification needs both</title>
+  <desc>A grid with three rows and two columns about divisor finders, functions that take a number n and may return a divisor d of n with 1 less than d less than n. Column one, sound: every answer it gives is right. Column two, complete: it gives an answer whenever one exists. Row one, the finder that never answers, returning none for every n: under sound, a solid card marked with a circle and the word kept, with the note no answer, none wrong; under complete, a dashed card marked with a cross and the word broken, with the note 2 divides 4, it says none. Row two, the finder that always answers 1: under sound, a dashed card marked with a cross and the word broken, with the note 1 is not above 1; under complete, a circle and kept, with the note it never says none. Row three, a correct finder: kept in both columns. A note below says that a spec stating only one of the two promises accepts a lazy finder. You need both.columns.</desc>
+  <text class="fig-label" x="8" y="16">divisor finders: n to some d, or none</text>
+  <text class="fig-accent" x="153" y="34" text-anchor="middle">sound</text>
+  <text class="fig-muted" x="153" y="48" text-anchor="middle">every answer</text>
+  <text class="fig-muted" x="153" y="61" text-anchor="middle">is right</text>
+  <text class="fig-accent" x="247" y="34" text-anchor="middle">complete</text>
+  <text class="fig-muted" x="247" y="48" text-anchor="middle">answers when</text>
+  <text class="fig-muted" x="247" y="61" text-anchor="middle">one exists</text>
+  <g class="fig-card"><rect x="8" y="70" width="96" height="70" rx="8"/></g>
+  <text class="fig-goal" x="56" y="98" text-anchor="middle">never answers</text>
+  <text class="fig-muted" x="56" y="114" text-anchor="middle">returns none</text>
+  <g class="fig-card"><rect x="108" y="70" width="90" height="70" rx="8"/></g>
+  <circle class="fig-safe-shape" cx="134" cy="90" r="5"/>
+  <text class="fig-ink" x="160" y="94" text-anchor="middle">kept</text>
+  <text class="fig-muted" x="153" y="114" text-anchor="middle">no answer,</text>
+  <text class="fig-muted" x="153" y="128" text-anchor="middle">none wrong</text>
+  <g class="fig-card failed"><rect x="202" y="70" width="90" height="70" rx="8"/></g>
+  <text class="fig-failed" x="222" y="94" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="254" y="94" text-anchor="middle">broken</text>
+  <text class="fig-muted" x="247" y="114" text-anchor="middle">2 divides 4;</text>
+  <text class="fig-muted" x="247" y="128" text-anchor="middle">it says none</text>
+  <g class="fig-card"><rect x="8" y="148" width="96" height="70" rx="8"/></g>
+  <text class="fig-goal" x="56" y="176" text-anchor="middle">always</text>
+  <text class="fig-goal" x="56" y="192" text-anchor="middle">answers 1</text>
+  <g class="fig-card failed"><rect x="108" y="148" width="90" height="70" rx="8"/></g>
+  <text class="fig-failed" x="128" y="172" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="160" y="172" text-anchor="middle">broken</text>
+  <text class="fig-muted" x="153" y="192" text-anchor="middle">1 is not</text>
+  <text class="fig-muted" x="153" y="206" text-anchor="middle">above 1</text>
+  <g class="fig-card"><rect x="202" y="148" width="90" height="70" rx="8"/></g>
+  <circle class="fig-safe-shape" cx="228" cy="168" r="5"/>
+  <text class="fig-ink" x="254" y="172" text-anchor="middle">kept</text>
+  <text class="fig-muted" x="247" y="192" text-anchor="middle">it never</text>
+  <text class="fig-muted" x="247" y="206" text-anchor="middle">says none</text>
+  <g class="fig-card"><rect x="8" y="226" width="96" height="56" rx="8"/></g>
+  <text class="fig-goal" x="56" y="250" text-anchor="middle">a correct</text>
+  <text class="fig-goal" x="56" y="266" text-anchor="middle">finder</text>
+  <g class="fig-card"><rect x="108" y="226" width="90" height="56" rx="8"/></g>
+  <circle class="fig-safe-shape" cx="134" cy="254" r="5"/>
+  <text class="fig-ink" x="160" y="258" text-anchor="middle">kept</text>
+  <g class="fig-card"><rect x="202" y="226" width="90" height="56" rx="8"/></g>
+  <circle class="fig-safe-shape" cx="228" cy="254" r="5"/>
+  <text class="fig-ink" x="254" y="258" text-anchor="middle">kept</text>
+  <text class="fig-ink" x="150" y="306" text-anchor="middle">a spec with only one column</text>
+  <text class="fig-ink" x="150" y="322" text-anchor="middle">accepts a lazy finder. You need both.</text>
+</svg>

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-05: omega fails at s10, the completion case with something in flight: ih allows
+# completed = submitted while inFlight ≥ 1, a state no run reaches (class (c), too weak). The
+# stronger statement completed + inFlight = submitted goes through (examples/TrackerStrong).
+expect = "error omega-failed"

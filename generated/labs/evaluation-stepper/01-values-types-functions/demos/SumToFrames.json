@@ -1,0 +1,20 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to": "3 + sumTo 2", "from": "sumTo 3", "by": "rfl"},
+    {"to": "3 + (2 + sumTo 1)", "from": "3 + sumTo 2", "by": "rfl"},
+    {"to": "3 + (2 + (1 + sumTo 0))", "from": "3 + (2 + sumTo 1)", "by": "rfl"},
+    {"to": "3 + (2 + (1 + 0))", "from": "3 + (2 + (1 + sumTo 0))", "by": "rfl"},
+    {"to": "3 + (2 + 1)", "from": "3 + (2 + (1 + 0))", "by": "rfl"},
+    {"to": "3 + 3", "from": "3 + (2 + 1)", "by": "rfl"},
+    {"to": "6", "from": "3 + 3", "by": "rfl"}],
+   "id": "sumto-3"},
+  {"stuck":
+   {"message":
+    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  sumTo n = n * (n + 1) / 2",
+    "claim": "sumTo n = n * (n + 1) / 2"},
+   "steps": [],
+   "id": "sumto-n"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/01-values-types-functions/demos/SumToFrames.lean"}

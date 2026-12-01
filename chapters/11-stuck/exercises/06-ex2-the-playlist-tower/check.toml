@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# 11-06-ex2 (core, code). g1: `show` the four nested addTrack calls (definitional unfolding of
+# buildPlaylist on a list literal), then addTrack_le four times, innermost first: unlike
+# refundFixed_le_cap (examples/RefundTower), addTrack_le needs `total ≤ limit`, so each layer
+# needs the layer below. g2: induction on the list generalizing total (08-04, 11-04), one
+# addTrack_le per step. Policy spike (2026-12-01): `simp [buildPlaylist, addTrack]` leaves the
+# tower; `grind [buildPlaylist, addTrack]` and `simp only [buildPlaylist, addTrack]` followed by
+# `split <;> split <;> split <;> split <;> omega` close g1 by taking the tower apart branch by
+# branch, which is what the lesson says not to do; so `grind`, `split`, `simp`, `simp_all` are
+# denied in the learner's regions (the supplied addTrack_le keeps its `split`).
+# Fixer round 2: a chain of `apply addTrack_le`, or a nested `exact` with no `show`, also closed g1
+# (lean-truth walk), so the restatement the lesson teaches was never graded; tactics_require now
+# asks buildPlaylist_four for `show`, as 11-03-st asks for `unfold`.
+expect          = "sorry buildPlaylist_four buildPlaylist_le buildPlaylist_four_witness buildPlaylist_le_witness"
+goal            = "pass"
+locked          = ["addTrack_le", "buildPlaylist_four", "buildPlaylist_le"]
+witness         = ["buildPlaylist_four_witness", "buildPlaylist_le_witness"]
+witness_applies = { buildPlaylist_four_witness = "buildPlaylist_four", buildPlaylist_le_witness = "buildPlaylist_le" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind", "split", "simp", "simp_all"]
+tactics_require = { buildPlaylist_four = ["show"] }

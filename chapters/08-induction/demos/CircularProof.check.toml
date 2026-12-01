@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# M38 callout (08-01): a proof that calls itself on the same input is refused; one that calls
+# itself on a smaller input is accepted. The first error is the termination failure.
+expect = "error termination-failed"

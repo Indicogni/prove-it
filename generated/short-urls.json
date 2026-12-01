@@ -1,4 +1,356 @@
-{"x/05-review": "/learn/prove-it/05-connectives/#05-review",
+{"x/12-review": "/learn/prove-it/12-honest-statements/#12-review",
+ "x/12-mx": "/learn/prove-it/12-honest-statements/#12-mx",
+ "x/12-gate-twin": "/learn/prove-it/12-honest-statements/#12-gate-twin",
+ "x/12-gate": "/learn/prove-it/12-honest-statements/#12-gate",
+ "x/12-ai3": "/learn/prove-it/12-honest-statements/#12-ai3",
+ "x/12-ai2": "/learn/prove-it/12-honest-statements/#12-ai2",
+ "x/12-ai1": "/learn/prove-it/12-honest-statements/#12-ai1",
+ "x/12-06-st":
+ "/learn/prove-it/12-honest-statements/06-audit-someone-elses-proof-then-choose/#12-06-st",
+ "x/12-06-ex2m":
+ "/learn/prove-it/12-honest-statements/06-audit-someone-elses-proof-then-choose/#12-06-ex2m",
+ "x/12-06-ex2":
+ "/learn/prove-it/12-honest-statements/06-audit-someone-elses-proof-then-choose/#12-06-ex2",
+ "x/12-06-ex1":
+ "/learn/prove-it/12-honest-statements/06-audit-someone-elses-proof-then-choose/#12-06-ex1",
+ "x/12-05-st":
+ "/learn/prove-it/12-honest-statements/05-the-trust-ladder/#12-05-st",
+ "x/12-05-ex2m":
+ "/learn/prove-it/12-honest-statements/05-the-trust-ladder/#12-05-ex2m",
+ "x/12-05-ex2":
+ "/learn/prove-it/12-honest-statements/05-the-trust-ladder/#12-05-ex2",
+ "x/12-05-ex1":
+ "/learn/prove-it/12-honest-statements/05-the-trust-ladder/#12-05-ex1",
+ "x/12-04-st":
+ "/learn/prove-it/12-honest-statements/04-mutants-and-kills/#12-04-st",
+ "x/12-04-ex2m":
+ "/learn/prove-it/12-honest-statements/04-mutants-and-kills/#12-04-ex2m",
+ "x/12-04-ex2":
+ "/learn/prove-it/12-honest-statements/04-mutants-and-kills/#12-04-ex2",
+ "x/12-04-ex1":
+ "/learn/prove-it/12-honest-statements/04-mutants-and-kills/#12-04-ex1",
+ "x/12-03-st": "/learn/prove-it/12-honest-statements/03-junk-values/#12-03-st",
+ "x/12-03-ex2m":
+ "/learn/prove-it/12-honest-statements/03-junk-values/#12-03-ex2m",
+ "x/12-03-ex2":
+ "/learn/prove-it/12-honest-statements/03-junk-values/#12-03-ex2",
+ "x/12-03-ex1":
+ "/learn/prove-it/12-honest-statements/03-junk-values/#12-03-ex1",
+ "x/12-02-st":
+ "/learn/prove-it/12-honest-statements/02-vacuity-and-witnesses/#12-02-st",
+ "x/12-02-ex3":
+ "/learn/prove-it/12-honest-statements/02-vacuity-and-witnesses/#12-02-ex3",
+ "x/12-02-ex2m":
+ "/learn/prove-it/12-honest-statements/02-vacuity-and-witnesses/#12-02-ex2m",
+ "x/12-02-ex2":
+ "/learn/prove-it/12-honest-statements/02-vacuity-and-witnesses/#12-02-ex2",
+ "x/12-02-ex1":
+ "/learn/prove-it/12-honest-statements/02-vacuity-and-witnesses/#12-02-ex1",
+ "x/12-01-st":
+ "/learn/prove-it/12-honest-statements/01-a-proof-is-only-as-good/#12-01-st",
+ "x/12-01-ex2m":
+ "/learn/prove-it/12-honest-statements/01-a-proof-is-only-as-good/#12-01-ex2m",
+ "x/12-01-ex2":
+ "/learn/prove-it/12-honest-statements/01-a-proof-is-only-as-good/#12-01-ex2",
+ "x/12-01-ex1":
+ "/learn/prove-it/12-honest-statements/01-a-proof-is-only-as-good/#12-01-ex1",
+ "x/11-review": "/learn/prove-it/11-stuck/#11-review",
+ "x/11-mx": "/learn/prove-it/11-stuck/#11-mx",
+ "x/11-gate-twin": "/learn/prove-it/11-stuck/#11-gate-twin",
+ "x/11-gate": "/learn/prove-it/11-stuck/#11-gate",
+ "x/11-ai1": "/learn/prove-it/11-stuck/#11-ai1",
+ "x/11-06-st":
+ "/learn/prove-it/11-stuck/06-shrink-the-problem-long-goals-fragile/#11-06-st",
+ "x/11-06-ex2m":
+ "/learn/prove-it/11-stuck/06-shrink-the-problem-long-goals-fragile/#11-06-ex2m",
+ "x/11-06-ex2":
+ "/learn/prove-it/11-stuck/06-shrink-the-problem-long-goals-fragile/#11-06-ex2",
+ "x/11-06-ex1":
+ "/learn/prove-it/11-stuck/06-shrink-the-problem-long-goals-fragile/#11-06-ex1",
+ "x/11-05-st": "/learn/prove-it/11-stuck/05-strengthen-the-statement/#11-05-st",
+ "x/11-05-ex3":
+ "/learn/prove-it/11-stuck/05-strengthen-the-statement/#11-05-ex3",
+ "x/11-05-ex2m":
+ "/learn/prove-it/11-stuck/05-strengthen-the-statement/#11-05-ex2m",
+ "x/11-05-ex2":
+ "/learn/prove-it/11-stuck/05-strengthen-the-statement/#11-05-ex2",
+ "x/11-05-ex1":
+ "/learn/prove-it/11-stuck/05-strengthen-the-statement/#11-05-ex1",
+ "x/11-04-st":
+ "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-st",
+ "x/11-04-ex2m":
+ "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-ex2m",
+ "x/11-04-ex2":
+ "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-ex2",
+ "x/11-04-ex1":
+ "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-ex1",
+ "x/11-03-st":
+ "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-st",
+ "x/11-03-ex2m":
+ "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-ex2m",
+ "x/11-03-ex2":
+ "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-ex2",
+ "x/11-03-ex1":
+ "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-ex1",
+ "x/11-02-st":
+ "/learn/prove-it/11-stuck/02-find-the-counterexample-first/#11-02-st",
+ "x/11-02-ex2m":
+ "/learn/prove-it/11-stuck/02-find-the-counterexample-first/#11-02-ex2m",
+ "x/11-02-ex2":
+ "/learn/prove-it/11-stuck/02-find-the-counterexample-first/#11-02-ex2",
+ "x/11-02-ex1":
+ "/learn/prove-it/11-stuck/02-find-the-counterexample-first/#11-02-ex1",
+ "x/11-01-st":
+ "/learn/prove-it/11-stuck/01-four-reasons-a-proof-is-stuck/#11-01-st",
+ "x/11-01-ex2m":
+ "/learn/prove-it/11-stuck/01-four-reasons-a-proof-is-stuck/#11-01-ex2m",
+ "x/11-01-ex2":
+ "/learn/prove-it/11-stuck/01-four-reasons-a-proof-is-stuck/#11-01-ex2",
+ "x/11-01-ex1":
+ "/learn/prove-it/11-stuck/01-four-reasons-a-proof-is-stuck/#11-01-ex1",
+ "x/10-review": "/learn/prove-it/10-automation/#10-review",
+ "x/10-mx": "/learn/prove-it/10-automation/#10-mx",
+ "x/10-gate-twin": "/learn/prove-it/10-automation/#10-gate-twin",
+ "x/10-gate": "/learn/prove-it/10-automation/#10-gate",
+ "x/10-ai1": "/learn/prove-it/10-automation/#10-ai1",
+ "x/10-05-st":
+ "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/#10-05-st",
+ "x/10-05-ex3":
+ "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/#10-05-ex3",
+ "x/10-05-ex2m":
+ "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/#10-05-ex2m",
+ "x/10-05-ex2":
+ "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/#10-05-ex2",
+ "x/10-05-ex1":
+ "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/#10-05-ex1",
+ "x/10-04-st":
+ "/learn/prove-it/10-automation/04-try-and-the-suggestion-workflow/#10-04-st",
+ "x/10-04-ex2m":
+ "/learn/prove-it/10-automation/04-try-and-the-suggestion-workflow/#10-04-ex2m",
+ "x/10-04-ex2":
+ "/learn/prove-it/10-automation/04-try-and-the-suggestion-workflow/#10-04-ex2",
+ "x/10-04-ex1":
+ "/learn/prove-it/10-automation/04-try-and-the-suggestion-workflow/#10-04-ex1",
+ "x/10-03-st": "/learn/prove-it/10-automation/03-grind/#10-03-st",
+ "x/10-03-ex2m": "/learn/prove-it/10-automation/03-grind/#10-03-ex2m",
+ "x/10-03-ex2": "/learn/prove-it/10-automation/03-grind/#10-03-ex2",
+ "x/10-03-ex1": "/learn/prove-it/10-automation/03-grind/#10-03-ex1",
+ "x/10-02-st":
+ "/learn/prove-it/10-automation/02-deciders-decide-decidable-omega/#10-02-st",
+ "x/10-02-ex2m":
+ "/learn/prove-it/10-automation/02-deciders-decide-decidable-omega/#10-02-ex2m",
+ "x/10-02-ex2":
+ "/learn/prove-it/10-automation/02-deciders-decide-decidable-omega/#10-02-ex2",
+ "x/10-02-ex1":
+ "/learn/prove-it/10-automation/02-deciders-decide-decidable-omega/#10-02-ex1",
+ "x/10-01-st":
+ "/learn/prove-it/10-automation/01-simp-is-rw-in-a-loop/#10-01-st",
+ "x/10-01-ex2m":
+ "/learn/prove-it/10-automation/01-simp-is-rw-in-a-loop/#10-01-ex2m",
+ "x/10-01-ex2":
+ "/learn/prove-it/10-automation/01-simp-is-rw-in-a-loop/#10-01-ex2",
+ "x/10-01-ex1":
+ "/learn/prove-it/10-automation/01-simp-is-rw-in-a-loop/#10-01-ex1",
+ "x/09-review": "/learn/prove-it/09-recursion-and-specs/#09-review",
+ "x/09-mx": "/learn/prove-it/09-recursion-and-specs/#09-mx",
+ "x/09-gate-twin": "/learn/prove-it/09-recursion-and-specs/#09-gate-twin",
+ "x/09-gate": "/learn/prove-it/09-recursion-and-specs/#09-gate",
+ "x/09-ai1": "/learn/prove-it/09-recursion-and-specs/#09-ai1",
+ "x/09-06-st":
+ "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-st",
+ "x/09-06-ex2m":
+ "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-ex2m",
+ "x/09-06-ex2":
+ "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-ex2",
+ "x/09-06-ex1":
+ "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-ex1",
+ "x/09-05-st":
+ "/learn/prove-it/09-recursion-and-specs/05-verifying-insert/#09-05-st",
+ "x/09-05-ex2m":
+ "/learn/prove-it/09-recursion-and-specs/05-verifying-insert/#09-05-ex2m",
+ "x/09-05-ex2":
+ "/learn/prove-it/09-recursion-and-specs/05-verifying-insert/#09-05-ex2",
+ "x/09-05-ex1":
+ "/learn/prove-it/09-recursion-and-specs/05-verifying-insert/#09-05-ex1",
+ "x/09-04-st":
+ "/learn/prove-it/09-recursion-and-specs/04-partial-fuel-and-partial-fixpoint/#09-04-st",
+ "x/09-04-ex2m":
+ "/learn/prove-it/09-recursion-and-specs/04-partial-fuel-and-partial-fixpoint/#09-04-ex2m",
+ "x/09-04-ex2":
+ "/learn/prove-it/09-recursion-and-specs/04-partial-fuel-and-partial-fixpoint/#09-04-ex2",
+ "x/09-04-ex1":
+ "/learn/prove-it/09-recursion-and-specs/04-partial-fuel-and-partial-fixpoint/#09-04-ex1",
+ "x/09-03-st":
+ "/learn/prove-it/09-recursion-and-specs/03-termination/#09-03-st",
+ "x/09-03-ex2m":
+ "/learn/prove-it/09-recursion-and-specs/03-termination/#09-03-ex2m",
+ "x/09-03-ex2":
+ "/learn/prove-it/09-recursion-and-specs/03-termination/#09-03-ex2",
+ "x/09-03-ex1":
+ "/learn/prove-it/09-recursion-and-specs/03-termination/#09-03-ex1",
+ "x/09-02-st":
+ "/learn/prove-it/09-recursion-and-specs/02-specifying-a-sort/#09-02-st",
+ "x/09-02-ex2m":
+ "/learn/prove-it/09-recursion-and-specs/02-specifying-a-sort/#09-02-ex2m",
+ "x/09-02-ex2":
+ "/learn/prove-it/09-recursion-and-specs/02-specifying-a-sort/#09-02-ex2",
+ "x/09-02-ex1":
+ "/learn/prove-it/09-recursion-and-specs/02-specifying-a-sort/#09-02-ex1",
+ "x/09-01-st":
+ "/learn/prove-it/09-recursion-and-specs/01-a-short-spec-and-a-fast/#09-01-st",
+ "x/09-01-ex3":
+ "/learn/prove-it/09-recursion-and-specs/01-a-short-spec-and-a-fast/#09-01-ex3",
+ "x/09-01-ex2m":
+ "/learn/prove-it/09-recursion-and-specs/01-a-short-spec-and-a-fast/#09-01-ex2m",
+ "x/09-01-ex2":
+ "/learn/prove-it/09-recursion-and-specs/01-a-short-spec-and-a-fast/#09-01-ex2",
+ "x/09-01-ex1":
+ "/learn/prove-it/09-recursion-and-specs/01-a-short-spec-and-a-fast/#09-01-ex1",
+ "x/08-review": "/learn/prove-it/08-induction/#08-review",
+ "x/08-mx": "/learn/prove-it/08-induction/#08-mx",
+ "x/08-gate-twin": "/learn/prove-it/08-induction/#08-gate-twin",
+ "x/08-gate": "/learn/prove-it/08-induction/#08-gate",
+ "x/08-ai1": "/learn/prove-it/08-induction/#08-ai1",
+ "x/08-06-st":
+ "/learn/prove-it/08-induction/06-inductive-predicates-rules-that-build-proofs/#08-06-st",
+ "x/08-06-ex2m":
+ "/learn/prove-it/08-induction/06-inductive-predicates-rules-that-build-proofs/#08-06-ex2m",
+ "x/08-06-ex2":
+ "/learn/prove-it/08-induction/06-inductive-predicates-rules-that-build-proofs/#08-06-ex2",
+ "x/08-06-ex1":
+ "/learn/prove-it/08-induction/06-inductive-predicates-rules-that-build-proofs/#08-06-ex1",
+ "x/08-05-st":
+ "/learn/prove-it/08-induction/05-strong-and-functional-induction/#08-05-st",
+ "x/08-05-ex2m":
+ "/learn/prove-it/08-induction/05-strong-and-functional-induction/#08-05-ex2m",
+ "x/08-05-ex2":
+ "/learn/prove-it/08-induction/05-strong-and-functional-induction/#08-05-ex2",
+ "x/08-05-ex1":
+ "/learn/prove-it/08-induction/05-strong-and-functional-induction/#08-05-ex1",
+ "x/08-04-st":
+ "/learn/prove-it/08-induction/04-when-the-hypothesis-is-too-weak/#08-04-st",
+ "x/08-04-ex2m":
+ "/learn/prove-it/08-induction/04-when-the-hypothesis-is-too-weak/#08-04-ex2m",
+ "x/08-04-ex2":
+ "/learn/prove-it/08-induction/04-when-the-hypothesis-is-too-weak/#08-04-ex2",
+ "x/08-04-ex1":
+ "/learn/prove-it/08-induction/04-when-the-hypothesis-is-too-weak/#08-04-ex1",
+ "x/08-03-st":
+ "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/#08-03-st",
+ "x/08-03-ex2m":
+ "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/#08-03-ex2m",
+ "x/08-03-ex2":
+ "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/#08-03-ex2",
+ "x/08-03-ex1":
+ "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/#08-03-ex1",
+ "x/08-02-st":
+ "/learn/prove-it/08-induction/02-nat-and-list-in-the-same/#08-02-st",
+ "x/08-02-ex3":
+ "/learn/prove-it/08-induction/02-nat-and-list-in-the-same/#08-02-ex3",
+ "x/08-02-ex2m":
+ "/learn/prove-it/08-induction/02-nat-and-list-in-the-same/#08-02-ex2m",
+ "x/08-02-ex2":
+ "/learn/prove-it/08-induction/02-nat-and-list-in-the-same/#08-02-ex2",
+ "x/08-02-ex1":
+ "/learn/prove-it/08-induction/02-nat-and-list-in-the-same/#08-02-ex1",
+ "x/08-01-st":
+ "/learn/prove-it/08-induction/01-dominoes-and-the-recursion-mirror/#08-01-st",
+ "x/08-01-ex2m":
+ "/learn/prove-it/08-induction/01-dominoes-and-the-recursion-mirror/#08-01-ex2m",
+ "x/08-01-ex2":
+ "/learn/prove-it/08-induction/01-dominoes-and-the-recursion-mirror/#08-01-ex2",
+ "x/08-01-ex1":
+ "/learn/prove-it/08-induction/01-dominoes-and-the-recursion-mirror/#08-01-ex1",
+ "x/07-review": "/learn/prove-it/07-equality/#07-review",
+ "x/07-gate-twin": "/learn/prove-it/07-equality/#07-gate-twin",
+ "x/07-gate": "/learn/prove-it/07-equality/#07-gate",
+ "x/07-ai1": "/learn/prove-it/07-equality/#07-ai1",
+ "x/07-05-st":
+ "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/#07-05-st",
+ "x/07-05-ex3":
+ "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/#07-05-ex3",
+ "x/07-05-ex2m":
+ "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/#07-05-ex2m",
+ "x/07-05-ex2":
+ "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/#07-05-ex2",
+ "x/07-05-ex1":
+ "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/#07-05-ex1",
+ "x/07-04-st": "/learn/prove-it/07-equality/04-the-binder-fence/#07-04-st",
+ "x/07-04-ex2m": "/learn/prove-it/07-equality/04-the-binder-fence/#07-04-ex2m",
+ "x/07-04-ex2": "/learn/prove-it/07-equality/04-the-binder-fence/#07-04-ex2",
+ "x/07-04-ex1": "/learn/prove-it/07-equality/04-the-binder-fence/#07-04-ex1",
+ "x/07-03-st":
+ "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-st",
+ "x/07-03-ex2m":
+ "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-ex2m",
+ "x/07-03-ex2":
+ "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-ex2",
+ "x/07-03-ex1":
+ "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-ex1",
+ "x/07-02-st":
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-st",
+ "x/07-02-ex2m":
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-ex2m",
+ "x/07-02-ex2":
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-ex2",
+ "x/07-02-ex1":
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-ex1",
+ "x/07-01-st": "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/#07-01-st",
+ "x/07-01-ex2m":
+ "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/#07-01-ex2m",
+ "x/07-01-ex2":
+ "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/#07-01-ex2",
+ "x/07-01-ex1":
+ "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/#07-01-ex1",
+ "x/06-review": "/learn/prove-it/06-quantifiers/#06-review",
+ "x/06-gate-twin": "/learn/prove-it/06-quantifiers/#06-gate-twin",
+ "x/06-gate": "/learn/prove-it/06-quantifiers/#06-gate",
+ "x/06-ai1": "/learn/prove-it/06-quantifiers/#06-ai1",
+ "x/06-06-st":
+ "/learn/prove-it/06-quantifiers/06-negating-quantified-statements/#06-06-st",
+ "x/06-06-ex2m":
+ "/learn/prove-it/06-quantifiers/06-negating-quantified-statements/#06-06-ex2m",
+ "x/06-06-ex2":
+ "/learn/prove-it/06-quantifiers/06-negating-quantified-statements/#06-06-ex2",
+ "x/06-06-ex1":
+ "/learn/prove-it/06-quantifiers/06-negating-quantified-statements/#06-06-ex1",
+ "x/06-05-st": "/learn/prove-it/06-quantifiers/05-order-matters/#06-05-st",
+ "x/06-05-ex3": "/learn/prove-it/06-quantifiers/05-order-matters/#06-05-ex3",
+ "x/06-05-ex2m": "/learn/prove-it/06-quantifiers/05-order-matters/#06-05-ex2m",
+ "x/06-05-ex2": "/learn/prove-it/06-quantifiers/05-order-matters/#06-05-ex2",
+ "x/06-05-ex1": "/learn/prove-it/06-quantifiers/05-order-matters/#06-05-ex1",
+ "x/06-04-st": "/learn/prove-it/06-quantifiers/04-building-witnesses/#06-04-st",
+ "x/06-04-ex2m":
+ "/learn/prove-it/06-quantifiers/04-building-witnesses/#06-04-ex2m",
+ "x/06-04-ex2":
+ "/learn/prove-it/06-quantifiers/04-building-witnesses/#06-04-ex2",
+ "x/06-04-ex1":
+ "/learn/prove-it/06-quantifiers/04-building-witnesses/#06-04-ex1",
+ "x/06-03-st":
+ "/learn/prove-it/06-quantifiers/03-exists-is-a-sealed-box/#06-03-st",
+ "x/06-03-ex2m":
+ "/learn/prove-it/06-quantifiers/03-exists-is-a-sealed-box/#06-03-ex2m",
+ "x/06-03-ex2":
+ "/learn/prove-it/06-quantifiers/03-exists-is-a-sealed-box/#06-03-ex2",
+ "x/06-03-ex1":
+ "/learn/prove-it/06-quantifiers/03-exists-is-a-sealed-box/#06-03-ex1",
+ "x/06-02-st":
+ "/learn/prove-it/06-quantifiers/02-bound-and-free-names/#06-02-st",
+ "x/06-02-ex2m":
+ "/learn/prove-it/06-quantifiers/02-bound-and-free-names/#06-02-ex2m",
+ "x/06-02-ex2":
+ "/learn/prove-it/06-quantifiers/02-bound-and-free-names/#06-02-ex2",
+ "x/06-02-ex1":
+ "/learn/prove-it/06-quantifiers/02-bound-and-free-names/#06-02-ex1",
+ "x/06-01-st":
+ "/learn/prove-it/06-quantifiers/01-forall-is-a-function/#06-01-st",
+ "x/06-01-ex2m":
+ "/learn/prove-it/06-quantifiers/01-forall-is-a-function/#06-01-ex2m",
+ "x/06-01-ex2":
+ "/learn/prove-it/06-quantifiers/01-forall-is-a-function/#06-01-ex2",
+ "x/06-01-ex1":
+ "/learn/prove-it/06-quantifiers/01-forall-is-a-function/#06-01-ex1",
+ "x/05-review": "/learn/prove-it/05-connectives/#05-review",
  "x/05-gate-twin": "/learn/prove-it/05-connectives/#05-gate-twin",
  "x/05-gate": "/learn/prove-it/05-connectives/#05-gate",
  "x/05-ai2": "/learn/prove-it/05-connectives/#05-ai2",
@@ -96,6 +448,115 @@
  "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/#04-01-ex2",
  "x/04-01-ex1":
  "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/#04-01-ex1",
+ "x/03-review": "/learn/prove-it/03-statements-are-types/#03-review",
+ "x/03-gate-twin": "/learn/prove-it/03-statements-are-types/#03-gate-twin",
+ "x/03-gate": "/learn/prove-it/03-statements-are-types/#03-gate",
+ "x/03-ai1": "/learn/prove-it/03-statements-are-types/#03-ai1",
+ "x/03-04-ex2m":
+ "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/#03-04-ex2m",
+ "x/03-04-ex2":
+ "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/#03-04-ex2",
+ "x/03-04-ex1":
+ "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/#03-04-ex1",
+ "x/03-03-ex2m":
+ "/learn/prove-it/03-statements-are-types/03-holes-and-what-they-cost/#03-03-ex2m",
+ "x/03-03-ex2":
+ "/learn/prove-it/03-statements-are-types/03-holes-and-what-they-cost/#03-03-ex2",
+ "x/03-03-ex1":
+ "/learn/prove-it/03-statements-are-types/03-holes-and-what-they-cost/#03-03-ex1",
+ "x/03-02-ex3":
+ "/learn/prove-it/03-statements-are-types/02-a-proof-is-a-value/#03-02-ex3",
+ "x/03-02-ex2m":
+ "/learn/prove-it/03-statements-are-types/02-a-proof-is-a-value/#03-02-ex2m",
+ "x/03-02-ex2":
+ "/learn/prove-it/03-statements-are-types/02-a-proof-is-a-value/#03-02-ex2",
+ "x/03-02-ex1":
+ "/learn/prove-it/03-statements-are-types/02-a-proof-is-a-value/#03-02-ex1",
+ "x/03-01-ex2m":
+ "/learn/prove-it/03-statements-are-types/01-prop-is-not-bool/#03-01-ex2m",
+ "x/03-01-ex2":
+ "/learn/prove-it/03-statements-are-types/01-prop-is-not-bool/#03-01-ex2",
+ "x/03-01-ex1":
+ "/learn/prove-it/03-statements-are-types/01-prop-is-not-bool/#03-01-ex1",
+ "x/02-review": "/learn/prove-it/02-data-you-define/#02-review",
+ "x/02-ai1": "/learn/prove-it/02-data-you-define/#02-ai1",
+ "x/02-06-ex2m":
+ "/learn/prove-it/02-data-you-define/06-effects-as-values-option-except-state/#02-06-ex2m",
+ "x/02-06-ex2":
+ "/learn/prove-it/02-data-you-define/06-effects-as-values-option-except-state/#02-06-ex2",
+ "x/02-06-ex1":
+ "/learn/prove-it/02-data-you-define/06-effects-as-values-option-except-state/#02-06-ex1",
+ "x/02-05-ex2m":
+ "/learn/prove-it/02-data-you-define/05-how-lean-finds-and-a-printer/#02-05-ex2m",
+ "x/02-05-ex2":
+ "/learn/prove-it/02-data-you-define/05-how-lean-finds-and-a-printer/#02-05-ex2",
+ "x/02-05-ex1":
+ "/learn/prove-it/02-data-you-define/05-how-lean-finds-and-a-printer/#02-05-ex1",
+ "x/02-04-ex2":
+ "/learn/prove-it/02-data-you-define/04-make-illegal-states-unrepresentable/#02-04-ex2",
+ "x/02-04-ex1":
+ "/learn/prove-it/02-data-you-define/04-make-illegal-states-unrepresentable/#02-04-ex1",
+ "x/02-03-ex3":
+ "/learn/prove-it/02-data-you-define/03-pattern-matching-and-structural-recursion/#02-03-ex3",
+ "x/02-03-ex2m":
+ "/learn/prove-it/02-data-you-define/03-pattern-matching-and-structural-recursion/#02-03-ex2m",
+ "x/02-03-ex2":
+ "/learn/prove-it/02-data-you-define/03-pattern-matching-and-structural-recursion/#02-03-ex2",
+ "x/02-03-ex1":
+ "/learn/prove-it/02-data-you-define/03-pattern-matching-and-structural-recursion/#02-03-ex1",
+ "x/02-02-ex2m":
+ "/learn/prove-it/02-data-you-define/02-inductive-types-are-trees/#02-02-ex2m",
+ "x/02-02-ex2":
+ "/learn/prove-it/02-data-you-define/02-inductive-types-are-trees/#02-02-ex2",
+ "x/02-02-ex1":
+ "/learn/prove-it/02-data-you-define/02-inductive-types-are-trees/#02-02-ex1",
+ "x/02-01-ex2m":
+ "/learn/prove-it/02-data-you-define/01-structures-and-counting-inhabitants/#02-01-ex2m",
+ "x/02-01-ex2":
+ "/learn/prove-it/02-data-you-define/01-structures-and-counting-inhabitants/#02-01-ex2",
+ "x/02-01-ex1":
+ "/learn/prove-it/02-data-you-define/01-structures-and-counting-inhabitants/#02-01-ex1",
+ "x/02-00-ex2":
+ "/learn/prove-it/02-data-you-define/00-lean-for-people-who-write-proofs/#02-00-ex2",
+ "x/02-00-ex1":
+ "/learn/prove-it/02-data-you-define/00-lean-for-people-who-write-proofs/#02-00-ex1",
+ "x/01-review": "/learn/prove-it/01-values-types-functions/#01-review",
+ "x/01-06-ex2":
+ "/learn/prove-it/01-values-types-functions/06-names-and-where-they-live/#01-06-ex2",
+ "x/01-06-ex1":
+ "/learn/prove-it/01-values-types-functions/06-names-and-where-they-live/#01-06-ex1",
+ "x/01-05-ex3":
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex3",
+ "x/01-05-ex2m":
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex2m",
+ "x/01-05-ex2":
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex2",
+ "x/01-05-ex1":
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex1",
+ "x/01-04-ex2m":
+ "/learn/prove-it/01-values-types-functions/04-implicit-arguments/#01-04-ex2m",
+ "x/01-04-ex2":
+ "/learn/prove-it/01-values-types-functions/04-implicit-arguments/#01-04-ex2",
+ "x/01-04-ex1":
+ "/learn/prove-it/01-values-types-functions/04-implicit-arguments/#01-04-ex1",
+ "x/01-03-ex2m":
+ "/learn/prove-it/01-values-types-functions/03-functions-and-arrows/#01-03-ex2m",
+ "x/01-03-ex2":
+ "/learn/prove-it/01-values-types-functions/03-functions-and-arrows/#01-03-ex2",
+ "x/01-03-ex1":
+ "/learn/prove-it/01-values-types-functions/03-functions-and-arrows/#01-03-ex1",
+ "x/01-02-ex2":
+ "/learn/prove-it/01-values-types-functions/02-every-value-has-a-type/#01-02-ex2",
+ "x/01-02-ex1":
+ "/learn/prove-it/01-values-types-functions/02-every-value-has-a-type/#01-02-ex1",
+ "x/01-01-ex2":
+ "/learn/prove-it/01-values-types-functions/01-expressions-and-eval/#01-01-ex2",
+ "x/01-01-ex1":
+ "/learn/prove-it/01-values-types-functions/01-expressions-and-eval/#01-01-ex1",
+ "x/01-00-ex2":
+ "/learn/prove-it/01-values-types-functions/00-lean-for-people-who-write-proofs/#01-00-ex2",
+ "x/01-00-ex1":
+ "/learn/prove-it/01-values-types-functions/00-lean-for-people-who-write-proofs/#01-00-ex1",
  "x/00-ai1": "/learn/prove-it/00-the-claim-that-held/#00-ai1",
  "x/00-05-ex1":
  "/learn/prove-it/00-the-claim-that-held/05-your-workbench-and-how-this-course/#00-05-ex1",

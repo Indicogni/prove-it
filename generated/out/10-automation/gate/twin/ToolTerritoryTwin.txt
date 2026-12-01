@@ -1,0 +1,14 @@
+10-gate-twin  ToolTerritoryTwin.lean  (theorem mod_four_of_mod_eight, theorem restockAt_le, theorem length_append_three, theorem apply_zero_add, theorem four_not_dvd, theorem solve_stock_split, theorem solve_times_four, theorem sumThrees_succ, theorem countBelow_append, theorem two_mul_sumThrees, theorem not_prime_323)
+elaborated: no errors
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:35:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:41:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:47:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:54:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:60:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:67:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:73:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:79:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:87:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:94:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/twin/ToolTerritoryTwin.lean:100:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry mod_four_of_mod_eight restockAt_le length_append_three apply_zero_add four_not_dvd solve_stock_split solve_times_four sumThrees_succ countBelow_append two_mul_sumThrees not_prime_323); fill the GAP regions next

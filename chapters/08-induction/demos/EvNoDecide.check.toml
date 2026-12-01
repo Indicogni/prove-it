@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# M94 (08-06): an inductive predicate is rules, not a computation; there is no `Decidable (Ev 4)`
+# instance unless someone writes one. The first error is the failed instance search.
+expect = "error failed-to-synthesize"

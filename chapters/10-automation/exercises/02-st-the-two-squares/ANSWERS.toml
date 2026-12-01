@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions.
+
+[atom_x_times_x]
+answer = ""
+
+[hypothesis_line]
+answer = ""
+
+[negated_goal_line]
+answer = ""
+
+[why_fails]
+answer = ""

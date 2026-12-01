@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-01 math pair, "f is injective on the evens": the right statement (both evenness hypotheses),
+# the converse that every function satisfies (so it says nothing about `half`), and the statement
+# with the hypotheses dropped, refuted at 2 and 3 (anchored evals `#halfTwo`, `#halfThree`).
+expect = "pass"

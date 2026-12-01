@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 10-02 core (math). g1: `unfold Prime; decide` hits the recursion limit at 187 (as at 173 and
+# 221 in demos/DecideLimit.lean); the reference names the divisor 11. g2: unfold, then decide.
+expect  = "sorry not_prime_187 prime_101"
+goal    = "pass"
+locked  = ["not_prime_91", "not_prime_187", "prime_101"]
+witness = "none reason=no theorem in this item has a hypothesis"
+hypotheses = "all-used"

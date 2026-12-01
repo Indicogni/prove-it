@@ -1,0 +1,5 @@
+08-04-ex2m  TwoCounters.lean  (theorem prog_eq, theorem climb_eq, theorem climb_zero)
+elaborated: no errors
+chapters/08-induction/exercises/04-ex2m-two-counters/TwoCounters.lean:33:8: warning: declaration uses `sorry`
+chapters/08-induction/exercises/04-ex2m-two-counters/TwoCounters.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry climb_eq climb_zero); fill the GAP regions next

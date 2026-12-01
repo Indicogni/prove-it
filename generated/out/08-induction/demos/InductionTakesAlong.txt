@@ -1,0 +1,4 @@
+08-induction/demos/InductionTakesAlong  InductionTakesAlong.lean
+elaborated: no errors
+chapters/08-induction/demos/InductionTakesAlong.lean:20:8: warning: declaration uses `sorry`
+as expected: sorry sumLoop_small

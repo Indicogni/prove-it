@@ -1,0 +1,4 @@
+12-honest-statements/demos/HallucinatedLemma  HallucinatedLemma.lean
+elaborated: 1 error (line 25: Unknown constant `List.sorted_insertionSort`)
+chapters/12-honest-statements/demos/HallucinatedLemma.lean:25:2: error: Unknown constant `List.sorted_insertionSort`
+as expected: error unknown-constant

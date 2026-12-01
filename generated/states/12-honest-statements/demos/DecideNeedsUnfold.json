@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [19, 2, 19, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "failed to synthesize\n  Decidable (SortsTo [3, 1, 2, 1] [1, 1, 2, 3])\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "severity": "error",
+     "range": [19, 2, 19, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "DecideNeedsUnfold.sample_sorts",
+   "closed": [],
+   "before":
+   [{"text": "⊢ SortsTo [3, 1, 2, 1] [1, 1, 2, 3]",
+     "target": "SortsTo [3, 1, 2, 1] [1, 1, 2, 3]",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "12-honest-statements/demos/DecideNeedsUnfold",
+ "decl": "DecideNeedsUnfold.sample_sorts"}

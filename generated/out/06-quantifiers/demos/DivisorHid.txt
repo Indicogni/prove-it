@@ -1,0 +1,4 @@
+06-quantifiers/demos/DivisorHid  DivisorHid.lean
+elaborated: no errors
+chapters/06-quantifiers/demos/DivisorHid.lean:12:8: warning: declaration uses `sorry`
+as expected: sorry multiples_of_a

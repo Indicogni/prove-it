@@ -1,0 +1,4 @@
+02-04-ex1  BearerToken.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/04-ex1-hand-out-a-token/BearerToken.lean:25:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry BearerToken.bearerToken); fill the GAP regions next

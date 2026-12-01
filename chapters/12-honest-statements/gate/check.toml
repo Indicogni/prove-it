@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 12. Part A is a mutation item (AUTHORING §5.1 kind 4):
+# `spec` is decided on Hidden.inputs against five hand mutants (solutions/…/gate/mutants) and the
+# killable systematic mutants of `pagesNeeded`. `div` and `mod` are denied item-wide so that a copy
+# of the implementation cannot stand in for the statement (DECISIONS/open-12-gate-requests.md §1);
+# the vocabulary lists the arithmetic the statement needs, all of it in the logical core. Part B:
+# VERDICTS.toml is graded against solutions/…/gate/VERDICTS.toml; then `FixLedger.overdraft_detected`
+# (pull request 1's statement) is locked and held to the standard axioms, so the pull request's own
+# proof through the declared `withdraw_refuses` fails. Part B tests the axiom rung (the declared
+# axiom shows only in the axiom list) and the verdict with its evidence; the fix itself is short
+# (`simp [tryWithdraw] at h1 h2` then `omega` closes it, checked in a scratch file), the same move
+# as HINTS 12-03-ex2 hint 3. One file holds both parts: a second learner
+# file would be graded with this whole header (locked names, mutation, hidden fragment) and fail.
+# Policy: lesson 12-06 (Essentials): no split, grind, simpa.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref", "overdraft_detected"]
+learner_statements = ["spec"]
+vocabulary         = ["HAdd.hAdd", "HMul.hMul", "LE.le", "LT.lt"]
+mutation           = { spec = "spec", impl = "pagesNeeded", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["overdraft_detected_witness"]
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+constructs_deny    = ["div", "mod"]

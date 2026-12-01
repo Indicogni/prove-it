@@ -1,0 +1,5 @@
+08-06-ex1  EvBuild.lean  (theorem ev_ten, theorem not_ev_three)
+elaborated: no errors
+chapters/08-induction/exercises/06-ex1-build-and-refute/EvBuild.lean:16:8: warning: declaration uses `sorry`
+chapters/08-induction/exercises/06-ex1-build-and-refute/EvBuild.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ev_ten not_ev_three); fill the GAP regions next

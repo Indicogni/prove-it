@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06: `show` restates a goal up to definitional unfolding. Restating only the target
+# after `intro h` leaves `h : isEven n`, which omega cannot read (its report names the atom
+# ↑(n + 2) / 2 and nothing about n); restating the whole implication lets omega read both
+# sides; a restatement that changes the claim is refused by `show` itself. Pinned with #guard_msgs.
+expect = "pass"

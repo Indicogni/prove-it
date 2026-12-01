@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-05-ex2 (core, code). Stage II: `insert_sorted` and `insertionSort_sorted` are supplied
+# complete as the model. The changed statement carries the sorted list as an accumulator, so the
+# induction on `xs` must be `generalizing ys` (08-04): the hypothesis is used at `insert x ys`, not
+# at `ys`. The witness applies `insertAll_sorted` to a non-empty sorted accumulator.
+expect          = "sorry insertAll_sorted insertAll_nil_sorted insertAll_sorted_witness"
+goal            = "pass"
+locked          = ["insertAll_sorted", "insertAll_nil_sorted"]
+witness         = ["insertAll_sorted_witness"]
+witness_applies = { insertAll_sorted_witness = "insertAll_sorted" }
+hypotheses      = "all-used"

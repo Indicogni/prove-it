@@ -1,0 +1,10 @@
+09-recursion-and-specs/demos/FibNoGeneralize  FibNoGeneralize.lean
+elaborated: 1 error (line 26: Function expected at)
+chapters/09-recursion-and-specs/demos/FibNoGeneralize.lean:26:12: error: Function expected at
+  ih
+but this term has type
+  fibLoop k (fib n) (fib (n + 1)) = fib (n + k)
+
+Note: Expected a function because this term is being applied to the argument
+  (n + 1)
+as expected: error function-expected

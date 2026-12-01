@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "_comment": "Lesson 06-05 Quantifier Game (∀∃ mode). Pairs of statements with the same body and the quantifiers in both orders, a finite-domain version of the chapter's opening statement, and an implication-inside-∃ pair (M85). Every truth value is decided by Lean in CI (scripts/ci/quantifier-game-check.sh). Notes name the domain only; they never hint at a verdict.",
+  "statements": [
+    { "id": "differs-forall-exists", "title": "∀ n, ∃ m, m ≠ n", "quantifiers": [{"q": "forall", "var": "n", "k": 4}, {"q": "exists", "var": "m", "k": 4}], "body": "m != n"},
+    { "id": "differs-exists-forall", "title": "∃ m, ∀ n, m ≠ n", "quantifiers": [{"q": "exists", "var": "m", "k": 4}, {"q": "forall", "var": "n", "k": 4}], "body": "m != n"},
+    { "id": "sum-forall-exists", "title": "∀ n, ∃ m, (n + m) % 5 = 0", "quantifiers": [{"q": "forall", "var": "n", "k": 5}, {"q": "exists", "var": "m", "k": 5}], "body": "(n + m) % 5 = 0"},
+    { "id": "sum-exists-forall", "title": "∃ m, ∀ n, (n + m) % 5 = 0", "quantifiers": [{"q": "exists", "var": "m", "k": 5}, {"q": "forall", "var": "n", "k": 5}], "body": "(n + m) % 5 = 0"},
+    { "id": "times-exists-forall", "title": "∃ m, ∀ n, n * m = 0", "quantifiers": [{"q": "exists", "var": "m", "k": 6}, {"q": "forall", "var": "n", "k": 6}], "body": "n * m = 0"},
+    { "id": "hook-on-a-small-domain", "title": "∀ n, ∃ m, m > n", "quantifiers": [{"q": "forall", "var": "n", "k": 5}, {"q": "exists", "var": "m", "k": 5}], "body": "m > n", "note": "Statement A of the chapter's opening, with both numbers restricted to a small range."},
+    { "id": "arrow-inside-exists", "title": "∀ k, ∃ n, n > k → n < 1", "quantifiers": [{"q": "forall", "var": "k", "k": 6}, {"q": "exists", "var": "n", "k": 6}], "body": "n > k -> n < 1"},
+    { "id": "and-inside-exists", "title": "∀ k, ∃ n, n > k ∧ n < 1", "quantifiers": [{"q": "forall", "var": "k", "k": 6}, {"q": "exists", "var": "n", "k": 6}], "body": "n > k /\\ n < 1"}
+  ]
+}

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 08-01's read-the-state item (08-01-st): `rw [ih]` before the definition is opened. The
+# message is pinned with `#guard_msgs` (no `rewrite-failed` kind in generated/lean-kinds.json yet;
+# DECISIONS/open-08-engine-message-kinds.md), so the outcome is the `sorry` Lean adds after it.
+expect = "sorry seats_eq"

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Gate 06 twin (stage I, prove-or-refute), four claims over Nat with the moves and witness kinds of the primary gate and a different arrangement of true and false claims. Which slot of each pair is true is recorded in the
+# reference solution under solutions/chapters/06-quantifiers/gate/twin/, never here (this file ships to learners).
+# The truth pattern is mixed on purpose, and the twin's arrangement differs from the primary's, so no
+# rule about the order of the quantifiers passes both. Every honest proof of a true slot is
+# constructive (the reference prints no axioms), so every name is held to the constructive list:
+# refuting a ∀ applies it to a value you pick and never needs Classical.not_forall.
+expect     = "sorry"
+goal       = "pass"
+locked     = ["divides_below", "divides_below_neg", "level_for_each", "level_for_each_neg", "subtracts_nothing", "subtracts_nothing_neg", "one_level_for_all", "one_level_for_all_neg"]
+either     = [["divides_below", "divides_below_neg"], ["level_for_each", "level_for_each_neg"], ["subtracts_nothing", "subtracts_nothing_neg"], ["one_level_for_all", "one_level_for_all_neg"]]
+witness    = "none reason=no statement has hypotheses; each is a closed claim to prove or refute"
+hypotheses = "all-used"
+axioms     = "standard"
+axioms_by_name = { divides_below = "constructive", divides_below_neg = "constructive", level_for_each = "constructive", level_for_each_neg = "constructive", subtracts_nothing = "constructive", subtracts_nothing_neg = "constructive", one_level_for_all = "constructive", one_level_for_all_neg = "constructive" }
+hidden     = "Hidden.lean"
+banned     = "gate"

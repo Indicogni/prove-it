@@ -1,0 +1,10 @@
+03-statements-are-types/demos/BoolIsNotProof  BoolIsNotProof.lean
+elaborated: 1 error (line 25: Type mismatch)
+chapters/03-statements-are-types/demos/BoolIsNotProof.lean:25:32: error: Type mismatch
+  fourIsEven
+has type
+  Bool
+of sort `Type` but is expected to have type
+  IsEven 4
+of sort `Prop`
+as expected: error type-mismatch

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (REASON, "Lists in a chain"): one worked use of List.append_assoc and
+# List.length_append before the gate twin needs them. Not a twin statement: the twin's rules are
+# append_nil_mid, regroup, length_comm, length_double and length_twice. The last two examples
+# (round-2 fixer) pin "Function expected" for `List.length_append xs ys` (its lists are implicit)
+# and show the named-argument form `(as := ys)`.
+expect = "pass"

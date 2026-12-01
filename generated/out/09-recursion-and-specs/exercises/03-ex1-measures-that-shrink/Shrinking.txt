@@ -1,0 +1,5 @@
+09-03-ex1  Shrinking.lean  (theorem width_shrinks, theorem sub_shrinks, theorem width_shrinks_witness, theorem sub_shrinks_witness)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/03-ex1-measures-that-shrink/Shrinking.lean:14:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/03-ex1-measures-that-shrink/Shrinking.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry width_shrinks sub_shrinks rounds remSub width_shrinks_witness sub_shrinks_witness); fill the GAP regions next

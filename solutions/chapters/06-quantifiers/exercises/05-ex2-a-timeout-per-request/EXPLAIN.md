@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 06-05-ex2 · Model answer
+
+`per_request_budget` has the order "for every request, some timeout", so the timeout is chosen after `r` and may be `cost r` itself; `Nat.le_refl (cost r)` proves `cost r ≤ cost r`. No fixed number would work, because the theorem must hold for every function `cost`, including one whose values pass any bound you name. `nightly_has_one` has the other order, "some timeout, for every request in the batch": one number must serve all four costs, and 1200, the largest, does; `decide` then checks the four inequalities, because the batch is a fixed, finite list. The same order over every possible request, with no batch, would be false. The theorems are about numbers: they do not say that any real request finishes within its timeout.

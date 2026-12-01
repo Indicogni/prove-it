@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>rw searches the goal's text, not its meaning: a sum that exists only inside a definition is not found</title>
+  <desc>Frame 3 of 3, no match. The pattern 0 + ?n is searched for in a goal card whose left side is eval applied to a tree, drawn as a sealed box labelled eval of the tree for zero plus e. No plus sign appears in the goal's text. Below, a dashed fenced region labelled inside the definition of eval holds the add row, where the plus sign lives, outside the goal. The result, with a cross: no occurrence, an error, and the goal unchanged. A note says the fix is to put the sum into the text first.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="10" y="16">3 · the pattern is not in the text</text>
+  <text class="fig-muted" x="10" y="36">pattern</text>
+  <text class="fig-goal" x="60" y="36">0 + ?n</text>
+  <g class="fig-card"><rect x="10" y="46" width="280" height="44" rx="8"/></g>
+  <text class="fig-muted" x="20" y="64">goal</text>
+  <rect class="fig-line" x="56" y="54" width="128" height="26" rx="4"/>
+  <text class="fig-ink" x="120" y="72" text-anchor="middle">eval [ tree: 0, e ]</text>
+  <text class="fig-goal" x="196" y="72">= eval [ e ]</text>
+  <path class="fig-arrow" d="M22 102 H262" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="22" y="118">no + anywhere in the goal's text</text>
+  <rect class="fig-fence" x="10" y="128" width="280" height="42" rx="6"/>
+  <text class="fig-muted" x="22" y="146">inside the definition of eval:</text>
+  <text class="fig-ink" x="22" y="162">the add row, where the + lives</text>
+  <text class="fig-failed" x="22" y="192">✗ no occurrence: an error,</text>
+  <text class="fig-failed" x="22" y="206">the goal unchanged</text>
+  <text class="fig-muted" x="22" y="226">fix: put the sum in the text first</text>
+</svg>

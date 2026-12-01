@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# CP2 states task 2 (the step where the goal became unprovable): in the `succ` case the teammate
+# picks the witness `k` with `exists k` before splitting `hk`. When `m = 3 * k + 2`, the number
+# `m + 1 = 3 * k + 3` matches none of the three equations for that `k`, so the goal after `exists k`
+# is false in a case `hk` allows, and `omega` reports it with a counterexample. The statement is true
+# (solutions/…/ThreeFix.lean). The failure is the point.
+expect = "error omega-failed"

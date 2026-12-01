@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "sorry",
+   "range": [25, 2, 25, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "JumpBack.pairs_le",
+   "closed": ["g1"],
+   "before":
+   [{"text": "α : Type\nxs : List α\n⊢ 2 * pairs xs ≤ length xs",
+     "target": "2 * pairs xs ≤ length xs",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α"]},
+      {"value": null, "type": "List α", "names": ["xs"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "08-induction/exercises/05-st-the-jump-back/JumpBack",
+ "decl": "JumpBack.pairs_le"}

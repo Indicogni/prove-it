@@ -1,0 +1,8 @@
+01-02-ex2  NatAlgebra.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/02-ex2-algebra-that-nat-breaks/NatAlgebra.lean:13:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex2-algebra-that-nat-breaks/NatAlgebra.lean:19:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex2-algebra-that-nat-breaks/NatAlgebra.lean:25:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex2-algebra-that-nat-breaks/NatAlgebra.lean:31:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex2-algebra-that-nat-breaks/NatAlgebra.lean:38:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry NatAlgebra.v1 NatAlgebra.v2 NatAlgebra.firstBreak NatAlgebra.quotaRemaining NatAlgebra.quotaCost); fill the GAP regions next

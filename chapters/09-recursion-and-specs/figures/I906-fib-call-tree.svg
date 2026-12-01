@@ -1,0 +1,72 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 366" role="img">
+  <title>The calls of fib branch into a tree that grows with fib itself; a loop makes one call per step</title>
+  <desc>Top: the call tree of fib 5, each call labelled only by its argument. The call on 5 calls 3 and 4; every call on 2 or more calls the two arguments below it, the smaller on the left; calls on 0 and 1 are drawn as squares and call nothing. The left side of the tree, under 3, ends sooner than the right side, under 4, so the tree is lopsided, and the calls on 2 and 3 appear more than once: the same work is done again. Bottom: the loop fibLoop started with 5 steps to go, drawn as one row of calls, 5, 4, 3, 2, 1, 0, each calling only the next.</desc>
+  <text class="fig-label" x="150" y="16" text-anchor="middle">fib 5: every call on 2 or more makes two</text>
+  <path class="fig-line" d="M49.4 95 L22.0 117"/>
+  <path class="fig-line" d="M76.9 139 L58.6 161"/>
+  <path class="fig-line" d="M76.9 139 L95.1 161"/>
+  <path class="fig-line" d="M49.4 95 L76.9 117"/>
+  <path class="fig-line" d="M120.3 51 L49.4 73"/>
+  <path class="fig-line" d="M150.0 139 L131.7 161"/>
+  <path class="fig-line" d="M150.0 139 L168.3 161"/>
+  <path class="fig-line" d="M191.1 95 L150.0 117"/>
+  <path class="fig-line" d="M232.3 139 L204.9 161"/>
+  <path class="fig-line" d="M259.7 183 L241.4 205"/>
+  <path class="fig-line" d="M259.7 183 L278.0 205"/>
+  <path class="fig-line" d="M232.3 139 L259.7 161"/>
+  <path class="fig-line" d="M191.1 95 L232.3 117"/>
+  <path class="fig-line" d="M120.3 51 L191.1 73"/>
+  <g class="fig-card"><rect x="11.0" y="117" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="22.0" y="132" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="47.6" y="161" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="58.6" y="176" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="84.1" y="161" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="95.1" y="176" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="65.9" y="117" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="76.9" y="132" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="38.4" y="73" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="49.4" y="88" text-anchor="middle">3</text>
+  <g class="fig-card"><rect x="120.7" y="161" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="131.7" y="176" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="157.3" y="161" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="168.3" y="176" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="139.0" y="117" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="150.0" y="132" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="193.9" y="161" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="204.9" y="176" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="230.4" y="205" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="241.4" y="220" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="267.0" y="205" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="278.0" y="220" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="248.7" y="161" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="259.7" y="176" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="221.3" y="117" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="232.3" y="132" text-anchor="middle">3</text>
+  <g class="fig-card"><rect x="180.1" y="73" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="191.1" y="88" text-anchor="middle">4</text>
+  <g class="fig-card"><rect x="109.3" y="29" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="120.3" y="44" text-anchor="middle">5</text>
+  <g class="fig-card"><rect x="16" y="238" width="16" height="16" rx="8"/></g><text class="fig-muted" x="38" y="250">calls itself twice</text>
+  <g class="fig-card"><rect x="176" y="238" width="16" height="16" rx="2"/></g><text class="fig-muted" x="198" y="250">stops: 0 or 1</text>
+  <text class="fig-label" x="150" y="290" text-anchor="middle">fibLoop with 5 steps to go: one call each</text>
+  <defs><marker id="i906ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <path class="fig-line" d="M42 320 H64" marker-end="url(#i906ah)"/>
+  <g class="fig-card"><rect x="19" y="309" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="30" y="324" text-anchor="middle">5</text>
+  <path class="fig-line" d="M90 320 H112" marker-end="url(#i906ah)"/>
+  <g class="fig-card"><rect x="67" y="309" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="78" y="324" text-anchor="middle">4</text>
+  <path class="fig-line" d="M138 320 H160" marker-end="url(#i906ah)"/>
+  <g class="fig-card"><rect x="115" y="309" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="126" y="324" text-anchor="middle">3</text>
+  <path class="fig-line" d="M186 320 H208" marker-end="url(#i906ah)"/>
+  <g class="fig-card"><rect x="163" y="309" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="174" y="324" text-anchor="middle">2</text>
+  <path class="fig-line" d="M234 320 H256" marker-end="url(#i906ah)"/>
+  <g class="fig-card"><rect x="211" y="309" width="22" height="22" rx="11"/></g>
+  <text class="fig-goal" x="222" y="324" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="259" y="309" width="22" height="22" rx="2"/></g>
+  <text class="fig-goal" x="270" y="324" text-anchor="middle">0</text>
+  <text class="fig-muted" x="150" y="352" text-anchor="middle">one row: it calls itself last, once</text>
+</svg>

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-00 A self-referential value in a GAP crashes the grader
 
-Status: open (engine owner). Not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 1.
+Status: resolved 2026-12-01 by the engine owner (below). Recorded 2026-11-30 by the chapter 00 fixer, round 1.
 
 ## Evidence
 
@@ -24,3 +24,7 @@ Nothing in the lesson; a learner who writes a name instead of a number in a valu
 ## Request
 
 When the learner file has an elaboration error, report that error (here the termination message, with its line) and skip the hidden `#guard` fragment, instead of running hidden checks that evaluate a declaration Lean already rejected.
+
+## Resolution (engine owner, 2026-12-01)
+
+Resolved: a value GAP that names itself now shows Lean's termination error and the hidden `#guard`s are not run (selftest row 155).

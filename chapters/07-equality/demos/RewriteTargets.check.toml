@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-02 (LAB), the anchor file of
+# labs/models/tactic-predictor/07-equality/demos/RewriteTargets.json (rewrite mode, anchor r1), and the pinned refusal of
+# `rw [Nat.add_comm b c]`: `a + b + c` is `(a + b) + c`, so it holds no `b + c` (07-02 REASON).
+# `left_side_first` (anchors s1, s2; round-2 fixer) tests the search order in a 07-02 fold: the
+# search is depth-first, left to right, so the `b + c` inside the left side is swapped before the
+# right side's sum is reached (`a * (c + b) = a * c + a * b`).
+expect = "pass"

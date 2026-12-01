@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 09-01-ex3 · model answer
+
+`euclid_isGcd` says that for every pair `a`, `b`, the number `euclid a b` divides both, and every common divisor of `a` and `b` divides it: it is a gcd in the divisibility sense, including at `0` and `0`. `euclid` is defined by well-founded recursion, so `rfl` cannot unfold it; `fun_induction euclid a b` follows its two equations instead. When `b = 0` the answer is `a`: it divides itself and `0`, and any common divisor divides `a` by assumption. Otherwise the hypothesis says the answer is a gcd of `b` and `a % b`, and `Nat.dvd_mod_iff` moves divisibility between `a % b` and `a` for any divisor of `b`, in both directions. The theorem says nothing about how many steps the algorithm takes, and it trusts the supplied `rem_lt` and `decreasing_by`, which only make the definition acceptable.

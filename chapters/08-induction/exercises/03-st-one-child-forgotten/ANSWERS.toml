@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 08-03-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. `demos/OneChildForgotten.lean`: which hypothesis of the node case did the proof never use?
+# Write its name.
+[unused_hypothesis]
+answer = ""
+
+# 2. The goal Lean left still contains a term that the unused hypothesis would rewrite. Write
+# that term as Lean prints it.
+[leftover_term]
+answer = ""

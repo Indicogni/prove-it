@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 07-05: four moves on the goal of swap_product, anchor w1. Commit a asks about the omega candidate. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/07-equality/demos/SwapPredict.json.",
+  "anchors": [
+    {
+      "anchor": "w1",
+      "prompt": "The goal is x * y = y * x. Which of these moves closes it, and what does each one that fails report?",
+      "candidates": ["omega", "rfl", "rw [Nat.mul_comm]", "rw [Nat.mul_comm x y]"]
+    }
+  ]
+}

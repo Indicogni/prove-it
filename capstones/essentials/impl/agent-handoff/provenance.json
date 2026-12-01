@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-12", "notes": "Hand-written in the style of agent output, as a flawed package: the implementation and the statements are right, and the round trip is proved with native_decide, which adds a compiler-trust axiom that ./prove axioms reports. The contract also leaves toClock unconstrained past one day, which the package does not exploit." }

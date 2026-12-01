@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-04-st (the teammate's attempt the learner reads). After `funext base` the goal is an
+# equation between two functions of `fee`; `0 + fee` mentions the bound `fee`, so `rw` finds no
+# occurrence of `0 + ?n`. The fix names both inputs (`funext base fee`) before the rewrite. The file
+# proves nothing about the item's statement. Rewrite failures have no message kind yet
+# (DECISIONS/open-07-engine-requests.md §1), so the message is pinned in a passing demo.
+expect = "pass"

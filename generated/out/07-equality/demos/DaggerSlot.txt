@@ -1,0 +1,9 @@
+07-equality/demos/DaggerSlot  DaggerSlot.lean
+elaborated: 1 error (line 20: Type mismatch)
+chapters/07-equality/demos/DaggerSlot.lean:20:2: error: Type mismatch
+  s.inRange
+has type
+  s.index < 8
+but is expected to have type
+  s✝.index < 8
+as expected: error type-mismatch

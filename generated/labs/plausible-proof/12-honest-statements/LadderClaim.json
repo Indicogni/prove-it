@@ -1,0 +1,59 @@
+{"verdicts":
+ [{"tool": "Lean (the build)",
+   "says":
+   "labs/models/plausible-proof/12-honest-statements/LadderClaim.lean.txt:17: warning: declaration uses `sorry`",
+   "flag": true},
+  {"tool": "./prove axioms",
+   "says":
+   "theorem insertionSort_length: axioms: length_cons', sorryAx\ntheorem orderedInsert_length: axioms: sorryAx",
+   "flag": true},
+  {"tool": "Lean (#eval of the claim on one input)",
+   "says": "true",
+   "flag": false}],
+ "v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "tags": ["correct", "sorry-hidden", "axiom-smuggled", "statement-weakened"],
+ "tag": "axiom-smuggled",
+ "suspect":
+ [{"why":
+   "A basic principle declared with axiom, so Lean accepts it without proof and prints nothing. The statement happens to be true, but nobody proved it; only the axiom list names it, and graded work refuses it.",
+   "lines": [15]},
+  {"why":
+   "The helper's proof is sorry. Lean warns at the helper, and insertionSort_length uses the helper with no warning of its own; its axiom list shows sorryAx.",
+   "lines": [19]}],
+ "lines":
+ [{"text": "/-- Insert `x` before the first element that is at least `x`. -/",
+   "n": 4},
+  {"text": "def orderedInsert (x : Nat) : List Nat → List Nat", "n": 5},
+  {"text": "  | [] => [x]", "n": 6},
+  {"text":
+   "  | y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+   "n": 7},
+  {"text": "", "n": 8},
+  {"text": "/-- Insertion sort. -/", "n": 9},
+  {"text": "def insertionSort : List Nat → List Nat", "n": 10},
+  {"text": "  | [] => []", "n": 11},
+  {"text": "  | x :: xs => orderedInsert x (insertionSort xs)", "n": 12},
+  {"text": "", "n": 13},
+  {"text": "/-- Standard fact about list length. -/", "n": 14},
+  {"text":
+   "axiom length_cons' (x : Nat) (ys : List Nat) : (x :: ys).length = ys.length + 1",
+   "n": 15},
+  {"text": "", "n": 16},
+  {"text": "theorem orderedInsert_length (x : Nat) (ys : List Nat) :", "n": 17},
+  {"text": "    (orderedInsert x ys).length = ys.length + 1 := by", "n": 18},
+  {"text": "  sorry", "n": 19},
+  {"text": "", "n": 20},
+  {"text":
+   "theorem insertionSort_length (xs : List Nat) : (insertionSort xs).length = xs.length := by",
+   "n": 21},
+  {"text": "  induction xs with", "n": 22},
+  {"text": "  | nil => rfl", "n": 23},
+  {"text":
+   "  | cons x xs ih => rw [insertionSort, orderedInsert_length, ih, length_cons']",
+   "n": 24}],
+ "item": null,
+ "file":
+ "labs/models/plausible-proof/12-honest-statements/LadderClaim.lean.txt",
+ "claim":
+ "Proved: insertionSort keeps the length of its input. The build is green and insertionSort_length has no warning."}

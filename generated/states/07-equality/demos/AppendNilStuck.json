@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rfl",
+   "range": [10, 46, 10, 49],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `rfl` failed: The left-hand side\n  xs ++ []\nis not definitionally equal to the right-hand side\n  xs\n\nxs : List Nat\n⊢ xs ++ [] = xs",
+     "severity": "error",
+     "range": [10, 46, 10, 49]}],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": true,
+   "decl": "AppendNilStuck._example",
+   "closed": [],
+   "before":
+   [{"text": "xs : List Nat\n⊢ xs ++ [] = xs",
+     "target": "xs ++ [] = xs",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "List Nat", "names": ["xs"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "07-equality/demos/AppendNilStuck",
+ "decl": "AppendNilStuck._example"}

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-05 rung 3: one false axiom proves the full sorting statement for the always-empty sort
+# (`absurd` from 05-03 with `1 ≠ 2` decided). No error, no warning; the axiom list (pinned) is the
+# only sign, and the course's check reports `cheat` outside the allow-list.
+expect = "axioms AxiomProvesAnything.cheat"

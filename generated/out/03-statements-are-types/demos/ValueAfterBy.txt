@@ -1,0 +1,7 @@
+03-statements-are-types/demos/ValueAfterBy  ValueAfterBy.lean
+elaborated: 2 errors (line 11: unsolved goals)
+chapters/03-statements-are-types/demos/ValueAfterBy.lean:11:35: error: unsolved goals
+p : Prop
+⊢ p → p
+chapters/03-statements-are-types/demos/ValueAfterBy.lean:12:2: error: unexpected token 'fun'; expected command
+as expected: parse-error

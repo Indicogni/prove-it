@@ -1,0 +1,33 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp",
+   "range": [12, 2, 12, 6],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages":
+   [{"text": "unsolved goals\nn : Nat\n⊢ False",
+     "severity": "error",
+     "range": [11, 46, 12, 6]}],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SimpToFalse.self_eq_succ",
+   "closed": ["g1"],
+   "before":
+   [{"text": "n : Nat\n⊢ n = n + 1",
+     "target": "n = n + 1",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text": "n : Nat\n⊢ False",
+     "target": "False",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "10-automation/demos/SimpToFalse",
+ "decl": "SimpToFalse.self_eq_succ"}

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01 (REASON, :::state at u1 and u3; figure I16's generated half). After `unfold`,
+# `add_zero` is `m = m` (the zero row of the match applied), while `zero_add` keeps the whole match,
+# waiting for `n`. `zero_add` stops with `sorry` on purpose: chapter 08 proves it by induction.
+expect = "sorry zero_add"

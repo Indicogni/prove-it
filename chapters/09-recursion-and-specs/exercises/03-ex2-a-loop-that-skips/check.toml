@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-03-ex2 core (code). Model: `steps_left_shrink`, `sumFrom`, `sumFrom_self`, complete. g1 is
+# `omega`; g2 copies `sumFrom_self` (`rw [countStep]`, `split`, `omega` in the `isTrue` case,
+# which now needs `h`, and `rfl` in the `isFalse` case). `rfl` or `decide` on `countStep` fails
+# (well-founded, irreducible), which is the lesson's point.
+expect     = "sorry skip_shrinks countStep countStep_past skip_shrinks_witness countStep_past_witness"
+goal       = "pass"
+locked     = ["steps_left_shrink", "sumFrom_self", "skip_shrinks", "countStep_past", "skip_shrinks_witness", "countStep_past_witness"]
+witness    = ["skip_shrinks_witness", "countStep_past_witness"]
+witness_applies = { skip_shrinks_witness = "skip_shrinks", countStep_past_witness = "countStep_past" }
+hypotheses = "all-used"

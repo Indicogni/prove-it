@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 07-05-st. Whitespace runs collapse to one space when compared. One string
+# per question and no `lesson` until `--reference` grades a protected list
+# (DECISIONS/open-07-gate-answers-reference.md holds the spellings to restore).
+
+[failing_link]
+answer = "n * k + k"
+
+[pattern]
+answer = "?n"

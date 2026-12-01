@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 11-01-st (read-the-state item, exercises/01-st-name-the-kind). Four stuck attempts, one per kind,
+# in the order d, a, c, b (fixer round 1: the order no longer spells the answer, and two surfaces
+# mislead). Keep the docstrings free of the kinds, which the item asks for.
+# 1 length_le_append: (d) a missing lemma: true; omega's atom `↑(xs ++ ys).length` is a function
+#   call; `rw [List.length_append]` then `omega` finishes (spiked on a scratch copy).
+# 2 tiles_double_depth: (a) a bug in the code: `tiles` adds an extra row (`w * d + w`), so
+#   `tiles 1 2 = 3`, not 2; the definition should be `w * d`. Misleading surface: omega's atoms are
+#   products, as in the even product (d), but #eval at small inputs shows the claim false.
+# 3 reading_ne_one: (c) what the proof carries is too weak: ih : reading k ≠ 1 admits reading k = 2,
+#   which breaks the goal `3 - reading k ≠ 1` and which no n reaches (the readings are 0 and 3);
+#   prove `reading n = 0 ∨ reading n = 3` first.
+# 4 half_add_half: (b) a false statement: half 1 + half 1 = 0; half rounds down as documented; the
+#   statement needs `n % 2 = 0`. Its atom `↑n / 2` is a division by a numeral of your own variable.
+expect = "error omega-failed"

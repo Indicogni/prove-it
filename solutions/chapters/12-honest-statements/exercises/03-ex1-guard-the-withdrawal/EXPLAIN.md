@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 12-03-ex1 · Model answer
+
+`withdraw_taken` says that, when the amount is at most the balance, the balance goes down by exactly the amount; `unfold withdraw` turns the goal into `bal - (bal - amt) = amt`, and `omega` proves it from the guard `h`. Without `unfold`, `omega` treats `withdraw bal amt` as an unknown number and fails. Without the guard the claim is false: at a balance of 20 and a withdrawal of 100, `withdraw` stops at 0, so the balance went down by 20, not 100, and `contradiction` sees that the instance `h 20 100` evaluates to false. The guard is what makes the statement say what "the balance went down by the amount" means on paper. The witness shows the guarded statement holds at one real withdrawal; neither theorem says anything about a caller that skips the check.

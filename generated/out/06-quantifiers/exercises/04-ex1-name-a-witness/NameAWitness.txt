@@ -1,0 +1,5 @@
+06-04-ex1  NameAWitness.lean  (theorem square_49, theorem seven_divides_91, theorem big_member)
+elaborated: no errors
+chapters/06-quantifiers/exercises/04-ex1-name-a-witness/NameAWitness.lean:18:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/04-ex1-name-a-witness/NameAWitness.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry big_member seven_divides_91); fill the GAP regions next

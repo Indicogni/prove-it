@@ -1,0 +1,4 @@
+11-stuck/demos/WrongGuess  WrongGuess.lean
+elaborated: 1 error (line 10: Unknown constant `List.append_length`)
+chapters/11-stuck/demos/WrongGuess.lean:10:7: error: Unknown constant `List.append_length`
+as expected: error unknown-constant

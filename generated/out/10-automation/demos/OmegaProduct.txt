@@ -1,0 +1,16 @@
+10-automation/demos/OmegaProduct  OmegaProduct.lean
+elaborated: 1 error (line 13: omega could not prove the goal:)
+chapters/10-automation/demos/OmegaProduct.lean:13:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑y
+ b := ↑x
+ c := ↑x * ↑x
+ d := ↑y * ↑y
+as expected: error omega-failed

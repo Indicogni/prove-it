@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-11",
+  "notes": "Written by the course for lesson 08-01. The flaw is a weakened statement: the contract is about the length of the attempt log for every retry count n, the assistant's theorem adds the hypothesis n < 100 and proves it by decide over the bounded range, which is a finite check and not an induction. Revealed by the statement lock when the learner pastes the theorems over the GAP region."
+}

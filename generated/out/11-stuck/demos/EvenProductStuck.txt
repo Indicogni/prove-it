@@ -1,0 +1,8 @@
+11-stuck/demos/EvenProductStuck  EvenProductStuck.lean
+elaborated: 1 error (line 13: omega could not prove the goal:)
+chapters/11-stuck/demos/EvenProductStuck.lean:13:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑(n * (n + 1)) / 2
+as expected: error omega-failed

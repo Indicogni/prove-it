@@ -1,0 +1,4 @@
+08-induction/demos/EvInductOnNumber  EvInductOnNumber.lean
+elaborated: no errors
+chapters/08-induction/demos/EvInductOnNumber.lean:17:8: warning: declaration uses `sorry`
+as expected: sorry ev_double_on_n

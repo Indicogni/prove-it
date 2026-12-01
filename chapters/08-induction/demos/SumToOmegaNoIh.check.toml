@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Fixer round 1: the same stuck step as the demo without "NoIh", with `clear ih` before `omega`, so
+# the lesson can show which constraints come from the induction hypothesis.
+expect = "error omega-failed"

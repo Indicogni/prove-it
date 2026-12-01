@@ -1,0 +1,33 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "by",
+   "range": [11, 35, 11, 37],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text": "unsolved goals\np : Prop\n⊢ p → p",
+     "severity": "error",
+     "range": [11, 35, 11, 37]}],
+   "label": null,
+   "kind": "by",
+   "failed": false,
+   "decl": "ValueAfterBy.same",
+   "closed": [],
+   "before":
+   [{"text": "p : Prop\n⊢ p → p",
+     "target": "p → p",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Prop", "names": ["p"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text": "p : Prop\n⊢ p → p",
+     "target": "p → p",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Prop", "names": ["p"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "03-statements-are-types/demos/ValueAfterBy",
+ "decl": "ValueAfterBy.same"}

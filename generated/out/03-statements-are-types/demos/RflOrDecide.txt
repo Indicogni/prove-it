@@ -1,0 +1,9 @@
+03-statements-are-types/demos/RflOrDecide  RflOrDecide.lean
+elaborated: 1 error (line 12: Tactic `rfl` failed: The left-hand side)
+chapters/03-statements-are-types/demos/RflOrDecide.lean:12:2: error: Tactic `rfl` failed: The left-hand side
+  2
+is not definitionally equal to the right-hand side
+  10
+
+⊢ 2 ≤ 10
+as expected: error rfl-failed

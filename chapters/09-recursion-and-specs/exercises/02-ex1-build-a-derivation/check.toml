@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-02-ex1 (warm-up). `decide` and `trivial` prove `four_mem` on their own (membership in a list
+# of numbers is decidable) and skip the reading of `∈` one element at a time that this item is
+# about, so they are refused and `rw` is required there. `cases` is required in `not_sorted_254`.
+# No theorem has a hypothesis, so there is nothing for a witness to satisfy.
+expect          = "sorry sorted_2449 not_sorted_254 four_mem"
+goal            = "pass"
+locked          = ["sorted_2449", "not_sorted_254", "four_mem"]
+witness         = "none reason=no theorem in this item has a hypothesis"
+hypotheses      = "all-used"
+tactics_deny    = ["decide", "trivial"]
+tactics_require = { four_mem = ["rw"], not_sorted_254 = ["cases"] }

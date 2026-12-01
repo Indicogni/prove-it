@@ -1,0 +1,4 @@
+11-03-st  FoldedMultiple.lean  (theorem isMultiple_mul_left)
+elaborated: no errors
+chapters/11-stuck/exercises/03-st-the-folded-goal/FoldedMultiple.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry isMultiple_mul_left); fill the GAP regions next

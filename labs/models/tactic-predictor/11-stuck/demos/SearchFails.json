@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 11-03 (tactic mode): the folded ring-buffer goal `nextSlot cursor capacity < capacity` with `h : 0 < capacity`, at anchor p1 of demos/SearchFails.lean (the line of nextSlot_lt_by_hand). ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/11-stuck/demos/SearchFails.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "p1",
+      "prompt": "The slot after the cursor is a real slot. The goal still says nextSlot. For each call: does it close the goal, leave a goal, or fail?",
+      "candidates": ["exact?", "omega", "decide", "exact Nat.mod_lt _ h", "unfold nextSlot", "simp"]
+    }
+  ]
+}

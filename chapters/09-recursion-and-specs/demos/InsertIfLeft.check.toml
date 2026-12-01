@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 09-05 read-the-error: `split` on the goal leaves the `if` inside `ih` untouched, so in the case
+# `x ≤ z` the rule `Sorted.cons` gets `ih : Sorted (if x ≤ z then … else …)` where it needs
+# `Sorted (x :: z :: rest)`. The fix is `split at ih` and matching the cases (examples/InsertSorted).
+# Also the source of the 09-05-st state questions (anchors f1, f2).
+expect = "error app-type-mismatch"

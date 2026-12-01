@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 08-06-st: read the states after three `cases` lines on `Ev` (two goals, one, none), answer in
+# ANSWERS.toml (graded against solutions/…/ANSWERS.toml), then prove `ev_minus_four` with two
+# nested `cases`. The witness applies the theorem to a real derivation of `Ev 6`.
+expect          = "sorry ev_minus_four ev_minus_four_witness"
+goal            = "pass"
+locked          = ["ev_minus_four"]
+witness         = ["ev_minus_four_witness"]
+witness_applies = { ev_minus_four_witness = "ev_minus_four" }
+hypotheses      = "all-used"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-02 REASON and 06-02-ex1: after `intro n` reuses the parameter's name, the text `n` means the new
+# bound number, so `Nat.le_refl n` proves `n ≤ n` where `n✝ ≤ n✝` is expected (application type
+# mismatch). Fixes: `intro m` (a fresh name), or `Nat.le_refl _`, which unification fills with `n✝`.
+expect = "error app-type-mismatch"

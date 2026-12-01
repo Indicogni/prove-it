@@ -64,7 +64,175 @@
     "I19b",
     "I59",
     "I60",
-    "I64"
+    "I64",
+    "I1201",
+    "I1202",
+    "I1203",
+    "I1206"
+  ],
+  "local_tags": [
+    {
+      "tag": "sorted-is-spec",
+      "lesson": "12-01",
+      "belief": "\"The output is sorted\" is the whole specification of a sort.",
+      "truth": "Sortedness says nothing about which values come out: the always-empty sort is sorted. A sort's statement also says the output holds the input's values, each as often as in the input (`SortsTo`)."
+    },
+    {
+      "tag": "more-clauses-accept-more",
+      "lesson": "12-01",
+      "belief": "Adding a clause to a statement makes it accept more implementations.",
+      "truth": "Each clause is one more condition to meet, so a statement with more clauses accepts fewer implementations; that is how a clause rejects a wrong one."
+    },
+    {
+      "tag": "converse-is-injective",
+      "lesson": "12-01",
+      "belief": "`a = b → f a = f b` says that `f` is injective.",
+      "truth": "That is the converse, and every function satisfies it. Injective is `f a = f b → a = b`."
+    },
+    {
+      "tag": "true-means-meant",
+      "lesson": "12-01",
+      "belief": "If a theorem is true and proved, it is the statement I meant.",
+      "truth": "A true statement can be weaker than what you meant. Try it on a wrong object: if it holds there too, it does not say what you meant."
+    },
+    {
+      "tag": "linter-checks-clash",
+      "lesson": "12-02",
+      "belief": "Lean warns when a theorem's hypotheses contradict each other.",
+      "truth": "It does not. The unused-variable linter only names a hypothesis the proof never mentions; a contradiction among hypotheses builds silently."
+    },
+    {
+      "tag": "witness-each-separately",
+      "lesson": "12-02",
+      "belief": "A witness only has to satisfy each hypothesis on its own, with values chosen per hypothesis.",
+      "truth": "A witness is one choice of values that satisfies every hypothesis at the same time."
+    },
+    {
+      "tag": "unused-means-false",
+      "lesson": "12-02",
+      "belief": "A hypothesis the linter calls unused makes the theorem wrong.",
+      "truth": "It means the proof did not need it: either the theorem also holds without it, or the proof reached the conclusion another way, for example through a clash among the other hypotheses."
+    },
+    {
+      "tag": "junk-only-at-runtime",
+      "lesson": "12-03",
+      "belief": "`7 / 0 = 0` is a convention of `#eval`, not something proofs can use.",
+      "truth": "It is a theorem (`decide` proves it), and proofs use it like any other fact."
+    },
+    {
+      "tag": "guard-is-weakness",
+      "lesson": "12-03",
+      "belief": "A guard hypothesis such as `0 < b` makes a theorem weaker in a way that matters.",
+      "truth": "The guard keeps the statement on the inputs where it means what paper means; without it the statement can be false there, or true only through the junk value."
+    },
+    {
+      "tag": "unguarded-always-false",
+      "lesson": "12-03",
+      "belief": "An unguarded statement is always false at the junk input.",
+      "truth": "It can be true there. Then the paper-reading rule decides: harmless when its paper reading is true too, or paper says nothing (`withdraw bal amt ≤ bal` at an overdraft; `b ∣ a → a / b * b = a` at `b = 0`), misleading when the paper reading is false (`bal < amt → withdraw bal amt = 0` at an overdraft, where paper gives −80)."
+    },
+    {
+      "tag": "reference-pass-is-enough",
+      "lesson": "12-04",
+      "belief": "A statement that the correct implementation satisfies is a good statement.",
+      "truth": "Holding for the correct implementation is half the test; a good statement must also be false for each wrong version."
+    },
+    {
+      "tag": "survivor-means-bad-code",
+      "lesson": "12-04",
+      "belief": "A mutant that survives means the implementation is wrong.",
+      "truth": "A survivor means the statement accepts a wrong version: the statement is too weak, or the change does not alter what the function computes."
+    },
+    {
+      "tag": "kills-need-decide",
+      "lesson": "12-04",
+      "belief": "A statement must be decidable before you can test it against wrong versions.",
+      "truth": "When it cannot be decided, you prove `holds_ref` and each `kills_…` theorem yourself."
+    },
+    {
+      "tag": "no-warning-means-proved",
+      "lesson": "12-05",
+      "belief": "A theorem with no `sorry` warning of its own is fully proved.",
+      "truth": "A `sorry` in a lemma it uses reaches it with no warning; `#print axioms` lists `sorryAx`."
+    },
+    {
+      "tag": "axiom-is-an-error",
+      "lesson": "12-05",
+      "belief": "Lean refuses a file that declares an `axiom`.",
+      "truth": "An `axiom` builds with no error and no warning; only the axiom list shows it."
+    },
+    {
+      "tag": "native-decide-is-decide",
+      "lesson": "12-05",
+      "belief": "`native_decide` is `decide`, only faster.",
+      "truth": "It trusts compiled code instead of the kernel's evaluation and adds an axiom for each use; graded work refuses it."
+    },
+    {
+      "tag": "top-rung-means-correct",
+      "lesson": "12-05",
+      "belief": "A proof that passes every rung of the trust ladder is correct.",
+      "truth": "The rungs check that the proof proves the locked statement with allowed axioms; whether that statement says what you meant is still yours to check."
+    },
+    {
+      "tag": "green-ci-is-audit",
+      "lesson": "12-06",
+      "belief": "A green CI run is an audit of the proof.",
+      "truth": "CI checks the proof against the statement in the repository; an audit also checks that statement against what was agreed: its hypotheses, its axioms and its strength."
+    },
+    {
+      "tag": "description-is-evidence",
+      "lesson": "12-06",
+      "belief": "A pull request's description tells you what its proof establishes.",
+      "truth": "The description is a claim; the evidence is the output of a command you run."
+    },
+    {
+      "tag": "omega-needs-a-reason",
+      "lesson": "12-02",
+      "belief": "`omega` proves a conclusion only when it follows from the hypotheses for a reason it can see, such as an equation from equations.",
+      "truth": "`omega` adds the negation of the goal to the hypotheses and looks for a contradiction; when the hypotheses already contradict each other, it proves any goal it can read."
+    },
+    {
+      "tag": "hypotheses-never-checked",
+      "lesson": "12-02",
+      "belief": "Lean never comments on how a proof uses its hypotheses.",
+      "truth": "The unused-variable linter warns about each hypothesis the finished proof never refers to. It says nothing about whether the hypotheses can hold together."
+    },
+    {
+      "tag": "junk-warns",
+      "lesson": "12-03",
+      "belief": "Lean warns when a statement divides by zero or subtracts below zero.",
+      "truth": "It prints nothing: `(7 : Nat) / 0 = 0` is an ordinary true statement, and a theorem that hits a junk value builds as quietly as any other. Finding the junk inputs is your check."
+    },
+    {
+      "tag": "checked-one-input",
+      "lesson": "12-04",
+      "belief": "If a wrong version meets the statement on the input I tried, the statement accepts it.",
+      "truth": "A statement about every input accepts a version only if it holds at every input; one input where it fails rejects the version, and that input is the kill."
+    },
+    {
+      "tag": "axioms-before-build",
+      "lesson": "12-06",
+      "belief": "The axiom list is the first thing to check, and it means the same whether or not the file builds.",
+      "truth": "An axiom list describes declarations that elaborated. When a proof fails, Lean keeps the theorem with `sorry` in place of the proof, so the list shows `sorryAx` and hides the real cause. Run `./prove check` first."
+    },
+    {
+      "tag": "check-shows-axioms",
+      "lesson": "12-05",
+      "belief": "`#check` on a theorem shows the axioms it rests on.",
+      "truth": "`#check` prints the statement only; what the proof rests on is listed by `#print axioms` or `./prove axioms`."
+    },
+    {
+      "tag": "any-base-reconstructs",
+      "lesson": "12-04",
+      "belief": "Splitting on another base also puts `s` back together, so `60 * (f s).1 + (f s).2 = s` accepts it.",
+      "truth": "The equation fixes the base 60: `(s / 100, s % 100)` gives 60 · 1 + 0, not 100, at `s = 100`."
+    },
+    {
+      "tag": "membership-is-counting",
+      "lesson": "12-01",
+      "belief": "\"Every value of the input appears in the output\", with the length fixed, pins down the output's values.",
+      "truth": "Membership asks whether a value appears, not how often: `[1, 2, 3, 3]` holds every value of `[3, 1, 2, 1]` and has its length. Only a count per value rules it out."
+    }
   ],
   "lessons": [
     {
@@ -92,6 +260,12 @@
       "figures": [
         {
           "id": "I3"
+        },
+        {
+          "id": "I1201"
+        },
+        {
+          "id": "I1202"
         }
       ],
       "milestone": 0
@@ -113,7 +287,11 @@
           "id": "M20"
         }
       ],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I1203"
+        }
+      ],
       "milestone": 0
     },
     {
@@ -193,6 +371,9 @@
         },
         {
           "id": "I60"
+        },
+        {
+          "id": "I1206"
         }
       ],
       "milestone": 0

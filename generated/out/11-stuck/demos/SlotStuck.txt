@@ -1,0 +1,11 @@
+11-stuck/demos/SlotStuck  SlotStuck.lean
+elaborated: 1 error (line 17: omega could not prove the goal:)
+chapters/11-stuck/demos/SlotStuck.lean:17:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑(cursor + 1) % ↑capacity
+ b := ↑capacity
+as expected: error omega-failed

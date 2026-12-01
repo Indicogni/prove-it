@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-03-st: `specialize hall admin` throws away the general `hall` before the box is opened; after
+# `obtain`, the goal `False` has `hall : canEdit admin` and `hu : ¬canEdit u` about an unrelated u.
+# Fix: open the box first, then `exact hu (hall u)`. `admin` is deliberately unused by the fix.
+expect = "sorry not_everyone_edits"

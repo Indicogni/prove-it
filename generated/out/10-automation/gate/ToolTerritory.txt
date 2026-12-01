@@ -1,0 +1,14 @@
+10-gate  ToolTerritory.lean  (theorem odd_of_mod_four, theorem retryable_ge, theorem length_append_two, theorem apply_add_zero, theorem six_not_dvd, theorem solve_sum_diff, theorem solve_times_three, theorem sumEven_succ, theorem countAbove_append, theorem sumEven_eq, theorem not_prime_299)
+elaborated: no errors
+chapters/10-automation/gate/ToolTerritory.lean:34:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:40:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:46:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:53:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:59:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:66:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:72:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:78:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:86:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:93:8: warning: declaration uses `sorry`
+chapters/10-automation/gate/ToolTerritory.lean:99:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry odd_of_mod_four retryable_ge length_append_two apply_add_zero six_not_dvd solve_sum_diff solve_times_three sumEven_succ countAbove_append sumEven_eq not_prime_299); fill the GAP regions next

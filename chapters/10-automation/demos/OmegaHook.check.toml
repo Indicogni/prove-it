@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Hook of chapter 10 (README) and the reveal of 10-02's COMMIT. The first theorem fails with
+# omega's "No usable constraints found"; the second, with `h : 0 < x`, passes.
+expect = "error omega-failed"

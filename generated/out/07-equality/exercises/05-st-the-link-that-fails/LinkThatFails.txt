@@ -1,0 +1,4 @@
+07-05-st  LinkThatFails.lean  (theorem batch_items)
+elaborated: no errors
+chapters/07-equality/exercises/05-st-the-link-that-fails/LinkThatFails.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry batch_items); fill the GAP regions next

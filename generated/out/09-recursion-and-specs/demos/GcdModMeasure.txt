@@ -1,0 +1,3 @@
+09-recursion-and-specs/demos/GcdModMeasure  GcdModMeasure.lean
+elaborated: no errors
+as expected: sorry gcdModMeasureOnly

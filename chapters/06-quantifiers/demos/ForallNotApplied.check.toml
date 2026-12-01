@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 06-01 read-the-error: `everyone` has type `∀ (u : User), canView u`, the goal is
+# `canView alice`. A ∀ is a function: the fix is `exact everyone alice`.
+expect = "error type-mismatch"

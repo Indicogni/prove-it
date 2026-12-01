@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 09-01 read-the-error: omega treats each `if` as an unknown number (its `where` block names them),
+# so it cannot see that the two `if`s move together; `split` first. Uses `induction … with` on a
+# list (`List.nil`, `List.cons` alternatives): demos are not policed.
+expect = "error omega-failed"

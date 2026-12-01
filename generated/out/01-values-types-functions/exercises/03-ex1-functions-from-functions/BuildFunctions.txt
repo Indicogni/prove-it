@@ -1,0 +1,6 @@
+01-03-ex1  BuildFunctions.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/03-ex1-functions-from-functions/BuildFunctions.lean:24:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/03-ex1-functions-from-functions/BuildFunctions.lean:30:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/03-ex1-functions-from-functions/BuildFunctions.lean:36:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry BuildFunctions.quadruple BuildFunctions.fourthPower BuildFunctions.halfwayFrom10); fill the GAP regions next

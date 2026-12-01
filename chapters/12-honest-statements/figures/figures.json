@@ -60,6 +60,58 @@
         }
       ],
       "misread": "a green CI is an audit"
+    },
+    {
+      "id": "I1201",
+      "title": "`List.Pairwise (· ≤ ·)`: every element is at most every element after it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-01"
+        }
+      ],
+      "misread": "the empty list fails \"sorted\""
+    },
+    {
+      "id": "I1202",
+      "title": "A spec has two halves: what comes out has the right shape, and what should come out does",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-01"
+        }
+      ],
+      "misread": "a function that passes the first half is half correct"
+    },
+    {
+      "id": "I1203",
+      "title": "Hypotheses as regions; a witness is one point inside all of them",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-02"
+        }
+      ],
+      "misread": "a witness for each hypothesis separately is enough"
+    },
+    {
+      "id": "I1206",
+      "title": "A hole travels up: the warning stays at the sorry, the axiom list follows every use",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "12-05"
+        }
+      ],
+      "misread": "a theorem with no warning of its own is proved"
     }
   ]
 }

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry eval_mul_zero eval_fold_add eval_zero_add_of eval_zero_add_of_witness"
+goal       = "pass"
+locked     = ["eval_mul_zero", "eval_fold_add", "eval_zero_add_of", "eval_zero_add_of_witness"]
+witness    = ["eval_zero_add_of_witness"]
+witness_applies = { eval_zero_add_of_witness = "eval_zero_add_of" }
+hypotheses = "all-used"

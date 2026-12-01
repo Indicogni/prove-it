@@ -1,0 +1,10 @@
+07-equality/demos/AppendNilStuck  AppendNilStuck.lean
+elaborated: 1 error (line 10: Tactic `rfl` failed: The left-hand side)
+chapters/07-equality/demos/AppendNilStuck.lean:10:46: error: Tactic `rfl` failed: The left-hand side
+  xs ++ []
+is not definitionally equal to the right-hand side
+  xs
+
+xs : List Nat
+⊢ xs ++ [] = xs
+as expected: error rfl-failed

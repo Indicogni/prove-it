@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 12-02-st: read the state of the supplied `small_review_refund` (the goal becomes False at
+# `exfalso`, a CHOICE that is harmless here; the linter names hRefund), answer in ANSWERS.toml,
+# then prove the clash from the two hypotheses that cause it.
+expect     = "sorry small_review_clash"
+goal       = "pass"
+locked     = ["small_review_refund", "small_review_clash"]
+witness    = "none reason=the hypotheses contradict each other; the item asks you to prove exactly that"
+hypotheses = { off = ["small_review_refund"], reason = "the supplied proof leaves hRefund unused on purpose; question linter_names asks about it" }

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-02 code pair (salvaged BadLimiterConfig, rewritten): contradictory numeric hypotheses build
+# with no error and no warning, and the same proof gives two incompatible conclusions. The
+# generated `warnings` fact (zero) is the number prose may quote.
+expect = "pass"

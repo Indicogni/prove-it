@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-05 (math): ih only says sumOdd m is some square k * k, with no link between k and m;
+# the step needs k = m (sum 0 at m = 1 is a square, 0 + 3 is not). omega fails on the goal that
+# offering k + 1 leaves (anchor s6; fixer round 2 split `exact ⟨k + 1, by omega⟩` into refine and
+# omega so that the lesson can show that goal). Strengthen to sumOdd n = n * n (examples/SumOddSquare).
+expect = "error omega-failed"

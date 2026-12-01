@@ -1,0 +1,10 @@
+11-stuck/demos/TrackerStuck  TrackerStuck.lean
+elaborated: 1 error (line 49: omega could not prove the goal:)
+chapters/11-stuck/demos/TrackerStuck.lean:49:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  a ≥ 0
+where
+ a := ↑(run es).completed
+ b := ↑(run es).inFlight
+as expected: error omega-failed

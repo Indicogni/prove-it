@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 06-06-ex2 (code): the true slots are `always_covered_neg` (any cost above 1000 is a
+# counterexample: `intro h` then `exact absurd (h 2000) (by decide)`) and `cap_reached`
+# (`exact ⟨900, by decide⟩`, or any r ≥ 900). `decide` cannot close any slot on its own: each
+# statement ranges over every natural number, so Lean finds no decision procedure. It is allowed
+# for the closed facts at the chosen value.
+expect     = "sorry always_covered always_covered_neg cap_reached cap_reached_neg"
+goal       = "pass"
+locked     = ["always_covered", "always_covered_neg", "cap_reached", "cap_reached_neg"]
+either     = [["always_covered", "always_covered_neg"], ["cap_reached", "cap_reached_neg"]]
+witness    = "none reason=no statement has hypotheses to satisfy together"
+hypotheses = "all-used"

@@ -1,0 +1,15 @@
+03-statements-are-types/demos/NoDecisionForIsEven  NoDecisionForIsEven.lean
+elaborated: 3 errors (line 18: failed to synthesize)
+chapters/03-statements-are-types/demos/NoDecisionForIsEven.lean:18:2: error: failed to synthesize
+  Decidable (IsEven 4)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+chapters/03-statements-are-types/demos/NoDecisionForIsEven.lean:20:0: error: failed to synthesize
+  Decidable (IsEven 4)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+chapters/03-statements-are-types/demos/NoDecisionForIsEven.lean:22:25: error: failed to synthesize instance of type class
+  Decidable (IsEven 4)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

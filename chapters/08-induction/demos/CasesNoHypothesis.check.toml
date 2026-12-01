@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 08-01: `cases` gives the same two cases as `induction` but no hypothesis; omega's
+# counterexample treats `double k` as an unknown number.
+expect = "error omega-failed"

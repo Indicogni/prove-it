@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 09-01-ex1 · model answer
+
+`natDist_comm` says that for all natural numbers `a` and `b`, the distance from `a` to `b` equals the distance from `b` to `a`. After `unfold natDist` the goal compares two `if`s with different tests, `a ≤ b` and `b ≤ a`, so two `split`s give four cases, each with one hypothesis per test. In the first case both tests hold, so `a = b` and both sides are `0`; in the second and third, one test holds and the two sides are the same subtraction; in the fourth, `¬a ≤ b` and `¬b ≤ a` contradict each other, and `omega` closes the goal from that contradiction. Every case is linear arithmetic once the `if`s are gone, which is why one tactic, `omega`, finishes all four. Without the `if` in `natDist`, plain `b - a` would fail the claim: on `Nat`, `3 - 8` is `0` while `8 - 3` is `5`.

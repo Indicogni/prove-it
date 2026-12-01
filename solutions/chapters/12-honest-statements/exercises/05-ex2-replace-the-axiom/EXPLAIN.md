@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 12-05-ex2 · Model answer
+
+`discount_le` says that the discounted price is never above the price, and `discount_add` that the discounted price plus the discount is the price; both follow from the definition by `unfold discount` and `omega`, because `price / 10` is at most `price`, and `omega` knows how division by a numeral and truncated subtraction behave. With `exact sub_le_self' _ _` the file built with no error and no warning, and only the axiom check objected: the proof rested on a principle nobody proved, even though that principle is true. Changing `discount` to subtract more than the price would leave `discount_le` true (subtraction stops at 0) and break `discount_add`. The theorems say nothing about rounding to cents or about prices that are not whole numbers.

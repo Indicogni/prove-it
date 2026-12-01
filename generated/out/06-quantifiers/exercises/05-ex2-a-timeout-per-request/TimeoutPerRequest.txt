@@ -1,0 +1,5 @@
+06-05-ex2  TimeoutPerRequest.lean  (theorem per_request_budget, theorem nightly_has_one)
+elaborated: no errors
+chapters/06-quantifiers/exercises/05-ex2-a-timeout-per-request/TimeoutPerRequest.lean:17:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/05-ex2-a-timeout-per-request/TimeoutPerRequest.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry per_request_budget nightly_has_one); fill the GAP regions next

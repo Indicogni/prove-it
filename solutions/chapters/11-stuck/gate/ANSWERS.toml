@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected triage answers of Gate 11 (reasons in chapters/11-stuck/gate/check.toml). Single strings
+# and no `lesson` key until `--reference` grades them (DECISIONS/open-10-gate-answers-reference.md).
+
+[part1]
+answer = "a"
+
+[part2]
+answer = "b"
+
+[part3]
+answer = "d"

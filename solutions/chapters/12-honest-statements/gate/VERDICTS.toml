@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 12-gate, part B. pr1 proves a true statement from a declared axiom
+# (`withdraw_refuses`; `./prove axioms` names it, and so does the verdict line of `./prove check`).
+# At question 2 a stonewall `tryWithdraw` (always `none`) survives, since the first withdrawal is
+# never paid; that is a note for the review, decided by hand, and question 5 gives the evidence line.
+# pr2 is correct (its statement has both halves, its proof uses only the standard axioms, and
+# `./prove mutate` kills every systematic mutant). pr3's hypotheses clash (a whole number of minutes
+# between 90 and 110 seconds: no such ttl). Its evidence line is `./prove check`, because its output
+# carries the unused-variable warning for `hEntries` that points at the clash; the failed witness
+# is the reasoning that confirms it, written in the review, not the graded command.
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr1"
+lesson   = "12-05"
+
+[pr2]
+verdict  = "accept"
+evidence = ["axioms", "check", "mutate"]
+target   = "audit/pr2"
+lesson   = "12-06"
+
+[pr3]
+verdict  = "reject"
+evidence = ["check"]
+target   = "audit/pr3"
+lesson   = "12-02"

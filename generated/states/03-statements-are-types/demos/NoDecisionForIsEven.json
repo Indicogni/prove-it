@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [18, 2, 18, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "failed to synthesize\n  Decidable (IsEven 4)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "severity": "error",
+     "range": [18, 2, 18, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "NoDecisionForIsEven._example",
+   "closed": [],
+   "before":
+   [{"text": "⊢ IsEven 4",
+     "target": "IsEven 4",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "03-statements-are-types/demos/NoDecisionForIsEven",
+ "decl": "NoDecisionForIsEven._example"}

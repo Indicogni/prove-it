@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 324" role="img">
+  <title>An equation such as findFrom's can have many solutions; partial_fixpoint picks the least one in the order where none is below every some</title>
+  <desc>Two panels. Top panel, the order on answers of type Option Nat: none sits at the bottom, and above it, side by side, some 0, some 1, some 2 and a row of dots for the rest. A line joins none to each some, and no line joins two somes: none is less defined than every answer, and two different answers are not comparable. Bottom panel, the functions that satisfy the equation of findFrom when the test is always false. Three cards, each with a check mark, which a note says means satisfies the equation: every n goes to none; every n goes to some 5; every n goes to some 7. An arrow labelled least points at the first card, with the note partial_fixpoint picks this one: it is below the other two at every n.</desc>
+  <defs>
+    <marker id="i909ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">the order on answers</text>
+  <text class="fig-muted" x="292" y="16" text-anchor="end">higher = more defined</text>
+  <g class="fig-card"><rect x="14" y="34" width="56" height="24" rx="6"/></g>
+  <text class="fig-goal" x="42" y="50" text-anchor="middle">some 0</text>
+  <g class="fig-card"><rect x="84" y="34" width="56" height="24" rx="6"/></g>
+  <text class="fig-goal" x="112" y="50" text-anchor="middle">some 1</text>
+  <g class="fig-card"><rect x="154" y="34" width="56" height="24" rx="6"/></g>
+  <text class="fig-goal" x="182" y="50" text-anchor="middle">some 2</text>
+  <text class="fig-goal" x="252" y="50" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="122" y="104" width="56" height="24" rx="6"/></g>
+  <text class="fig-goal" x="150" y="120" text-anchor="middle">none</text>
+  <path class="fig-line" d="M140 104 L48 58 M146 104 L114 58 M154 104 L180 58 M160 104 L244 58"/>
+  <text class="fig-muted" x="150" y="146" text-anchor="middle">no line between two somes:</text>
+  <text class="fig-muted" x="150" y="160" text-anchor="middle">neither is below the other</text>
+  <line class="fig-line" x1="8" y1="168" x2="292" y2="168"/>
+  <text class="fig-label" x="8" y="186">solutions of findFrom's equation</text>
+  <text class="fig-muted" x="8" y="200">(test always false; ✓ = satisfies it)</text>
+  <g class="fig-card"><rect x="120" y="212" width="172" height="28" rx="6"/></g>
+  <text class="fig-goal" x="130" y="230">every n ↦ none</text>
+  <text class="fig-closed" x="284" y="230" text-anchor="end">✓</text>
+  <g class="fig-card"><rect x="120" y="250" width="172" height="28" rx="6"/></g>
+  <text class="fig-goal" x="130" y="268">every n ↦ some 5</text>
+  <text class="fig-closed" x="284" y="268" text-anchor="end">✓</text>
+  <g class="fig-card"><rect x="120" y="288" width="172" height="28" rx="6"/></g>
+  <text class="fig-goal" x="130" y="306">every n ↦ some 7</text>
+  <text class="fig-closed" x="284" y="306" text-anchor="end">✓</text>
+  <path class="fig-arrow" d="M44 226 H116" marker-end="url(#i909ah)"/>
+  <text class="fig-label" x="8" y="230">least</text>
+  <text class="fig-muted" x="8" y="256">partial_fixpoint</text>
+  <text class="fig-muted" x="8" y="270">picks it</text>
+</svg>

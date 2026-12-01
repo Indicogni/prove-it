@@ -1,0 +1,4 @@
+08-05-ex2  PairsTight.lean  (theorem pairs_le, theorem pairs_tight)
+elaborated: no errors
+chapters/08-induction/exercises/05-ex2-at-most-one-left-over/PairsTight.lean:38:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry pairs_tight); fill the GAP regions next

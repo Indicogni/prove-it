@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Checkpoint 1 review: one flaw, explained in
+# solutions/checkpoints/CP1-after-07/review/REVIEW-ANSWER.md (never here: this file ships to
+# learners). A checkpoint's learner regions use the gate bans (AUTHORING §7.9), and the review is
+# held to the constructive list like the blank page: the reference prints propext and Quot.sound.
+# Policy lesson 07-05 on every path.
+expect     = "sorry"
+goal       = "pass"
+locked     = ["seven_after_first"]
+witness    = ["seven_after_first_witness"]
+witness_applies = { seven_after_first_witness = "seven_after_first" }
+hypotheses = "all-used"
+axioms     = "constructive"
+banned     = "gate"

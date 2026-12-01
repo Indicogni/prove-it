@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write one letter between the quotes for each attempt: a, b, c or d. README.md has the questions.
+
+# Attempt 1, `length_le_append`: which kind of stuck is it?
+[p1]
+answer = ""
+
+# Attempt 2, `tiles_double_depth`: which kind of stuck is it?
+[p2]
+answer = ""
+
+# Attempt 3, `reading_ne_one`: which kind of stuck is it?
+[p3]
+answer = ""
+
+# Attempt 4, `half_add_half`: which kind of stuck is it?
+[p4]
+answer = ""

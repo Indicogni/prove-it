@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Gate 10. Part A: one tactic per goal (`one_tactic`); the grader runs whatever single tactic the
+# learner picked. Part B: `grind` and `simp_all` denied item-wide. Part C: ANSWERS.toml, graded
+# against solutions/…/gate/ANSWERS.toml. The reference's Part B waits on the global rows
+# Nat.zero, Nat.succ, List.nil, List.cons (08-01) and Nat.mul_add, Nat.add_mul (07-02)
+# (DECISIONS/open-10-gate-builder.md §1).
+expect     = "sorry odd_of_mod_four retryable_ge length_append_two apply_add_zero six_not_dvd solve_sum_diff solve_times_three sumEven_succ countAbove_append sumEven_eq not_prime_299"
+goal       = "pass"
+locked     = ["odd_of_mod_four", "retryable_ge", "length_append_two", "apply_add_zero", "six_not_dvd", "solve_sum_diff", "solve_times_three", "sumEven_succ", "countAbove_append", "sumEven_eq", "not_prime_299"]
+witness    = ["odd_of_mod_four_witness", "apply_add_zero_witness", "solve_sum_diff_witness", "solve_times_three_witness"]
+witness_applies = { odd_of_mod_four_witness = "odd_of_mod_four", apply_add_zero_witness = "apply_add_zero", solve_sum_diff_witness = "solve_sum_diff", solve_times_three_witness = "solve_times_three" }
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"
+one_tactic = ["odd_of_mod_four", "retryable_ge", "length_append_two", "apply_add_zero", "six_not_dvd", "solve_sum_diff", "solve_times_three", "sumEven_succ"]
+tactics_deny = ["grind", "simp_all"]

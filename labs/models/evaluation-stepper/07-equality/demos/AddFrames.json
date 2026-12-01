@@ -1,0 +1,177 @@
+{
+  "v": 1,
+  "_comment": "Lesson 07-01 LAB: n + 0, n + 2 and 0 + 3 with the two lines of + on Nat (the trailing + 1 of the rows written as Nat.succ, the constructor); 0 + n stuck. The optimiser rules e + 0 => e (computes) and 0 + e => e (stuck), and lists, where ++ looks at its first argument. Every pair of neighbouring frames is checked by rfl, and each stuck claim must fail (./prove dev labs). For numerals rfl accepts any two frames of the same value; the variable traces are where the rows drive the check.",
+  "source": "chapters/07-equality/demos/AddFrames.lean",
+  "defs": [
+    "Expr.eval"
+  ],
+  "open": "AddFrames",
+  "traces": [
+    {
+      "id": "n-plus-zero",
+      "title": "n + 0, for a variable n",
+      "binders": "(n : Nat)",
+      "type": "Nat",
+      "frames": [
+        {
+          "expr": "n + 0"
+        },
+        {
+          "expr": "n",
+          "why": "the first line of +: adding 0 gives the left number back. It applies because the right number is 0"
+        }
+      ]
+    },
+    {
+      "id": "n-plus-two",
+      "title": "n + 2, for a variable n",
+      "binders": "(n : Nat)",
+      "type": "Nat",
+      "frames": [
+        {
+          "expr": "n + 2"
+        },
+        {
+          "expr": "Nat.succ (n + 1)",
+          "why": "the second line of +: n + succ m is succ (n + m), here with m = 1, since 2 is succ 1. Nat.succ is the constructor 'one more than' (02-02); written + 1 in the rows"
+        },
+        {
+          "expr": "Nat.succ (Nat.succ (n + 0))",
+          "why": "the second line again, inside, on n + 1, since 1 is succ 0"
+        },
+        {
+          "expr": "Nat.succ (Nat.succ n)",
+          "why": "the first line: n + 0 is n. What is left is succ applied twice to n, built from constructors: a finished value, so nothing more applies and nothing more is needed. Lean prints it n.succ.succ"
+        }
+      ]
+    },
+    {
+      "id": "zero-plus-three",
+      "title": "0 + 3, with a number on the right",
+      "type": "Nat",
+      "frames": [
+        {
+          "expr": "0 + 3"
+        },
+        {
+          "expr": "Nat.succ (0 + 2)",
+          "why": "the second line of +, since 3 is succ 2"
+        },
+        {
+          "expr": "Nat.succ (Nat.succ (0 + 1))",
+          "why": "the second line, inside, since 2 is succ 1"
+        },
+        {
+          "expr": "Nat.succ (Nat.succ (Nat.succ (0 + 0)))",
+          "why": "the second line, inside, since 1 is succ 0"
+        },
+        {
+          "expr": "Nat.succ (Nat.succ (Nat.succ 0))",
+          "why": "the first line: 0 + 0 is 0"
+        },
+        {
+          "expr": "3",
+          "why": "succ applied three times to 0 is the number 3; Lean writes it as the numeral 3"
+        }
+      ]
+    },
+    {
+      "id": "zero-plus-n",
+      "title": "0 + n, for a variable n",
+      "binders": "(n : Nat)",
+      "type": "Nat",
+      "frames": [
+        {
+          "expr": "0 + n"
+        }
+      ],
+      "stuck": {
+        "claim": "0 + n = n",
+        "why": "the first line of + needs 0 on the right and the second needs m + 1 on the right; n is a variable, so neither line applies until someone says which it is",
+        "out": "07-equality/demos/ZeroAddStuck"
+      }
+    },
+    {
+      "id": "rule-add-zero",
+      "title": "The optimiser rule e + 0 => e",
+      "binders": "(e : Expr)",
+      "type": "Nat",
+      "frames": [
+        {
+          "expr": "(Expr.add e (Expr.num 0)).eval"
+        },
+        {
+          "expr": "e.eval + (Expr.num 0).eval",
+          "why": "the add line of eval: evaluate both sides and add"
+        },
+        {
+          "expr": "e.eval + 0",
+          "why": "the num line of eval: the expression num 0 stands for 0"
+        },
+        {
+          "expr": "e.eval",
+          "why": "the first line of +: 0 is on the right"
+        }
+      ]
+    },
+    {
+      "id": "rule-zero-add",
+      "title": "The optimiser rule 0 + e => e",
+      "binders": "(e : Expr)",
+      "type": "Nat",
+      "frames": [
+        {
+          "expr": "(Expr.add (Expr.num 0) e).eval"
+        },
+        {
+          "expr": "(Expr.num 0).eval + e.eval",
+          "why": "the add line of eval"
+        },
+        {
+          "expr": "0 + e.eval",
+          "why": "the num line of eval"
+        }
+      ],
+      "stuck": {
+        "claim": "0 + e.eval = e.eval",
+        "why": "e.eval is a number nobody has computed, because e is a variable; it sits on the right of +, so neither line of + applies",
+        "out": "07-equality/demos/ZeroLeftRuleStuck"
+      }
+    },
+    {
+      "id": "nil-append",
+      "title": "[x] ++ xs: ++ looks at its first list",
+      "binders": "(x : Nat) (xs : List Nat)",
+      "type": "List Nat",
+      "frames": [
+        {
+          "expr": "[x] ++ xs"
+        },
+        {
+          "expr": "x :: ([] ++ xs)",
+          "why": "the cons line of ++: take the first element off the left list and append the rest"
+        },
+        {
+          "expr": "x :: xs",
+          "why": "the nil line of ++: the empty list on the left gives the right list back"
+        }
+      ]
+    },
+    {
+      "id": "append-nil",
+      "title": "xs ++ [], for a variable list xs",
+      "binders": "(xs : List Nat)",
+      "type": "List Nat",
+      "frames": [
+        {
+          "expr": "xs ++ []"
+        }
+      ],
+      "stuck": {
+        "claim": "xs ++ [] = xs",
+        "why": "++ decides by its left list, and xs is a variable: it may be empty or not, so neither line applies",
+        "out": "07-equality/demos/AppendNilStuck"
+      }
+    }
+  ]
+}

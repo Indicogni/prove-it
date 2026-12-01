@@ -1,0 +1,4 @@
+02-06-ex2  ParseConfigLine.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/06-ex2-parse-a-config-line/ParseConfigLine.lean:29:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ParseConfigLine.parseLine); fill the GAP regions next

@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "_comment": "Lesson 12-05 LAB. A pull request claims insertion sort keeps length. Two lines carry a problem: the helper's sorry (the build warns at the helper only) and a declared axiom (no build message at all). The answer tag is the flaw no build message shows. Verdicts are real runs by ./prove dev labs. A #print axioms probe prints nothing the lab records (DECISIONS/open-12-05-print-axioms-probe.md); the ./prove axioms verdict carries the axiom lists, and the probe tests the claim on one input instead.",
+  "file": "labs/models/plausible-proof/12-honest-statements/LadderClaim.lean.txt",
+  "claim": "Proved: insertionSort keeps the length of its input. The build is green and insertionSort_length has no warning.",
+  "tags": [
+    "correct",
+    "sorry-hidden",
+    "axiom-smuggled",
+    "statement-weakened"
+  ],
+  "tag": "axiom-smuggled",
+  "suspect": [
+    {
+      "lines": [
+        15
+      ],
+      "why": "A basic principle declared with axiom, so Lean accepts it without proof and prints nothing. The statement happens to be true, but nobody proved it; only the axiom list names it, and graded work refuses it."
+    },
+    {
+      "lines": [
+        19
+      ],
+      "why": "The helper's proof is sorry. Lean warns at the helper, and insertionSort_length uses the helper with no warning of its own; its axiom list shows sorryAx."
+    }
+  ],
+  "probes": [
+    {
+      "tool": "Lean (#eval of the claim on one input)",
+      "code": "#eval (insertionSort [3, 1, 2, 1]).length == [3, 1, 2, 1].length"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+
+/-- `n` rounded up to an even number: odd numbers go up by one, even numbers stay. -/
+def evenUp (n : Nat) : Nat := n + n % 2
+
+/-- Sample numbers to test the specification on. -/
+def inputs : List Nat := [0, 1, 2, 3, 4, 9, 10, 99, 100]
+
+def spec (f : Nat → Nat) : Prop :=
+  ∀ n : Nat, f n % 2 = 0 ∧ n ≤ f n ∧ f n ≤ n + 1
+
+theorem spec_ref : spec evenUp := by
+  intro n
+  unfold evenUp
+  omega

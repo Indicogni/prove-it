@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-04 warm-up (completion). g1 is the `stop` case of collatzFuel_sound: `cases h` turns
+# `Outcome.done 0 = Outcome.done k` into k := 0, then `Reaches.stop n (by assumption)`. g2 and g3
+# are `decide` on a structural fuel function (12 needs 9 steps, so 10 is the smallest budget that
+# answers). g4 applies the sound theorem to g2. `decide` cannot close `Reaches 12 9` (no
+# `Decidable` instance for the rules). The witness applies collatzFuel_sound to the run from 6.
+expect          = "sorry collatzFuel_sound twelve_in_ten twelve_in_nine reaches_twelve collatzFuel_sound_witness"
+goal            = "pass"
+locked          = ["collatzFuel_sound", "twelve_in_ten", "twelve_in_nine", "reaches_twelve"]
+witness         = ["collatzFuel_sound_witness"]
+witness_applies = { collatzFuel_sound_witness = "collatzFuel_sound" }
+hypotheses      = "all-used"

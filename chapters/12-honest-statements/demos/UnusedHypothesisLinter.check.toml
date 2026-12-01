@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-02: the unused-variable linter names `hPaid`, the only hypothesis that mentions the payment:
+# omega closed the goal from the clash between hLow and hHigh, so the proof never looked at the
+# payment. The warning text is in generated/out (12-honest-statements/demos/UnusedHypothesisLinter).
+expect = "linter unusedVariables"

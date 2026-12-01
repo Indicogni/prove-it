@@ -1,0 +1,13 @@
+10-automation/demos/TryHidesFailure  TryHidesFailure.lean
+elaborated: 1 error (line 14: omega could not prove the goal:)
+chapters/10-automation/demos/TryHidesFailure.lean:14:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a + b - c ≥ 1
+where
+ a := ↑ys.length
+ b := ↑xs.length
+ c := ↑(xs ++ ys).length
+as expected: error omega-failed

@@ -1,0 +1,3 @@
+08-induction/demos/InductionAlternatives  InductionAlternatives.lean
+elaborated: no errors
+as expected: sorry misspelled left_out

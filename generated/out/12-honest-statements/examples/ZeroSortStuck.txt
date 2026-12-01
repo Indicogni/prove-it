@@ -1,0 +1,4 @@
+12-honest-statements/examples/ZeroSortStuck  ZeroSortStuck.lean
+elaborated: no errors
+chapters/12-honest-statements/examples/ZeroSortStuck.lean:22:8: warning: declaration uses `sorry`
+as expected: sorry ZeroSortStuck.zeroSort_sortsTo

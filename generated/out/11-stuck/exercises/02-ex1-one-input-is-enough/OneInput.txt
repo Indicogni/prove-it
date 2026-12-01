@@ -1,0 +1,5 @@
+11-02-ex1  OneInput.lean  (theorem not_sub_add_cancel, theorem not_div_two_mul_two)
+elaborated: no errors
+chapters/11-stuck/exercises/02-ex1-one-input-is-enough/OneInput.lean:12:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/02-ex1-one-input-is-enough/OneInput.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_sub_add_cancel not_div_two_mul_two); fill the GAP regions next

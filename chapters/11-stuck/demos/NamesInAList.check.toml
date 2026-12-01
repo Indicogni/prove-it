@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state item 11-06-st: trace_state after `induction xs` (no `with`) shows `ys` with its
+# own name and `head✝`, `tail✝`, `tail_ih✝`; after `rename_i ih` only the last of them is named.
+# The proof is then finished so the file passes; the item's questions are about the two traces.
+expect = "pass"

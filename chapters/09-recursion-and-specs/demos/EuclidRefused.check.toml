@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 09-03 COMMIT a reveal and the M41 callout: no argument shrinks structurally, and the default
+# proof of a decrease fails at the call `euclid b (a % b)`; the message shows the measure table.
+expect = "error termination-failed"

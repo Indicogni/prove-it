@@ -1,0 +1,3 @@
+02-data-you-define/demos/WildcardSwallows  WildcardSwallows.lean
+elaborated: no errors
+as expected: sorry WildcardSwallows.labelListed

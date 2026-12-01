@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-02 (:::misconception M34). rw looks for the pattern as written: `0 + ?n` is hidden inside
+# eval, and `1 * ?n` is not `d * 1`. Pinned with #guard_msgs until the rewrite-failure kind exists
+# (DECISIONS/open-07-engine-requests.md §1); then an unpinned copy can back a :::read-the-error.
+expect = "pass"

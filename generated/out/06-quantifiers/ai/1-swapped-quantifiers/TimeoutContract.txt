@@ -1,0 +1,4 @@
+06-ai1  TimeoutContract.lean  (theorem timeout_contract)
+elaborated: no errors
+chapters/06-quantifiers/ai/1-swapped-quantifiers/TimeoutContract.lean:14:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

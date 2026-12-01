@@ -1,0 +1,4 @@
+10-review  RateTable.lean  (theorem all_rates_le)
+elaborated: no errors
+starter state: as shipped, as expected (policy native_decide); fill the GAP regions next
+  advice: warning (refused in gates): `native_decide` is not allowed in this exercise: it trusts compiled code instead of the kernel (line 18)

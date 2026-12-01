@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 09-05-st. The states are the ones `./prove goals` prints for
+# chapters/09-recursion-and-specs/demos/InsertIfLeft.lean. Single strings, no `lesson`
+# field: `--reference` grades this file against itself (the 07-01-st workaround).
+
+# 1. In `demos/InsertIfLeft.lean`, at the failing `exact` (anchor f2), `ih` still contains an `if`.
+# Write the condition of that `if`, as Lean prints it.
+[ih_condition]
+answer = "x ≤ z"
+
+# 2. In the same place, the goal has no `if` left. Write the list inside its `Sorted`, as Lean
+# prints it.
+[goal_list]
+answer = "y :: x :: z :: rest"
+
+# 3. A correct proof splits `ih` in both cases of the goal, which makes four cases. In how many of
+# them do two hypotheses contradict each other? Write a number.
+[impossible_cases]
+answer = "2"

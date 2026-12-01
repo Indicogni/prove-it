@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (:::read-the-error for OmegaProducts, the fix bullet): `rw [Nat.mul_comm]` closes
+# `x * y = y * x` outright; inside a linear goal, the rewrite makes one atom and omega finishes.
+expect = "pass"

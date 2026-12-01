@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>Because a and b share a bucket, f a leaves its own bucket and joins the bucket of f b: equal inputs give equal outputs</title>
+  <desc>Frame 2 of 3. The same whiteboard. The old bucket of f a, where it started, is drawn faded. Because a and b are in one bucket, the applications f a and f b have equal inputs, so f a moves from its old bucket into the bucket of f b and c; an arrow starts at the faded bucket and shows the move, and f a is marked new. The rule written on the board: a and b share a bucket, so f a joins f b; equal inputs give equal outputs. Below the board, the goal f a = c is still marked open. The strip at the bottom says that a lemma fires only when a term that matches its pattern is on the board, that the library's @[grind] lemmas take part plus those you name or tag, and that linear facts go to an arithmetic solver of their own.</desc>
+  <text class="fig-label" x="8" y="16">2  equal inputs give equal outputs</text>
+  <rect class="fig-line" x="8" y="26" width="284" height="200" rx="10"/>
+  <text class="fig-muted" x="150" y="42" text-anchor="middle">facts on the board</text>
+  <text class="fig-ink" x="48" y="60" text-anchor="middle">a = b</text>
+  <text class="fig-ink" x="146" y="60" text-anchor="middle">f b = c</text>
+  <text class="fig-accent" x="244" y="60" text-anchor="middle">f a ≠ c</text>
+  <text class="fig-muted" x="244" y="72" text-anchor="middle">goal, negated</text>
+  <rect class="fig-fence" x="20" y="80" width="100" height="50" rx="12"/>
+  <text class="fig-goal" x="52" y="109" text-anchor="middle">a</text>
+  <text class="fig-goal" x="88" y="109" text-anchor="middle">b</text>
+  <rect class="fig-fence" x="150" y="80" width="130" height="110" rx="12"/>
+  <text class="fig-goal" x="192" y="109" text-anchor="middle">f b</text>
+  <text class="fig-goal" x="246" y="109" text-anchor="middle">c</text>
+  <rect class="fig-arrow" x="40" y="156" width="64" height="34" rx="10"/>
+  <text class="fig-muted" x="72" y="178" text-anchor="middle">f a</text>
+  <text class="fig-muted" x="72" y="148" text-anchor="middle">was here</text>
+  <text class="fig-accent" x="200" y="170" text-anchor="middle">f a</text>
+  <text class="fig-muted" x="246" y="170" text-anchor="middle">new</text>
+  <path class="fig-arrow" d="M 104 173 C 130 178, 160 176, 180 170"/>
+  <polygon class="fig-arrowhead" points="187,168 178,165 180,174"/>
+  <text class="fig-ink" x="150" y="206" text-anchor="middle">a, b share a bucket, so f a joins f b:</text>
+  <text class="fig-ink" x="150" y="220" text-anchor="middle">equal inputs, equal outputs</text>
+  <text class="fig-goal" x="20" y="246">goal: f a = c</text>
+  <rect class="fig-line" x="196" y="232" width="84" height="22" rx="6"/>
+  <text class="fig-muted" x="238" y="247" text-anchor="middle">open</text>
+  <line class="fig-line" x1="8" y1="268" x2="292" y2="268"/>
+  <text class="fig-label" x="12" y="288">e-matching</text>
+  <text class="fig-ink" x="12" y="304">a lemma fires only when a term that</text>
+  <text class="fig-ink" x="12" y="318">matches its pattern is on the board;</text>
+  <text class="fig-ink" x="12" y="332">library @[grind] lemmas take part, plus</text>
+  <text class="fig-ink" x="12" y="346">those you name or tag</text>
+  <text class="fig-label" x="12" y="366">arithmetic</text>
+  <text class="fig-ink" x="12" y="382">linear facts go to a solver of their own</text>
+</svg>

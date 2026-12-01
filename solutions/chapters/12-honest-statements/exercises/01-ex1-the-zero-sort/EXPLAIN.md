@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 12-01-ex1 · Model answer
+
+`zeroSort_sorted_length` proves that "sorted, and the same length" accepts `zeroSort` for every input: a list of zeros is sorted, because every zero is at most every later zero, and `List.replicate xs.length 0` has `xs.length` elements by construction. So that two-clause statement is too weak to tell `zeroSort` from a real sort. `zeroSort_not_sortsTo` is a kill: assuming `SortsTo xs (zeroSort xs)` for every `xs` and using it at `[1]` gives a claim that, after `unfold`, says the output `[0]` holds 1 as often as `[1]` does, which `contradiction` recognises as false. Dropping the counts clause from `SortsTo` would make the kill unprovable, because then `zeroSort` passes. The proof establishes nothing about any other wrong sort, and nothing about whether insertion sort meets `SortsTo` beyond the sample `decide` checks in the lesson.

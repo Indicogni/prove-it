@@ -1,0 +1,28 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img">
+  <title>Frame 2: refine with two holes makes the witness a goal of its own</title>
+  <desc>Stepped figure, frame 2. The goal card, there exists n with 3 less than n, is at the top. An arrow labelled refine with two holes, marked SAFE with a circle, leads down to two cards. Both cards are dashed, because both are still open. The left card is the hole for the witness, which Lean names question mark refine_1, of type Nat. It is a goal of its own: some number must still go there. The right card holds the property, 3 less than question mark refine_1, which mentions the hole. Nothing has been skipped: both parts are still owed.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="18">THE GOAL</text>
+  <g class="fig-card"><rect x="12" y="24" width="276" height="30" rx="8"/></g>
+  <text class="fig-goal" x="150" y="44" text-anchor="middle">∃ n, 3 &lt; n</text>
+  <path class="fig-arrow" d="M150 54 V90" marker-end="url(#ah)"/>
+  <text class="fig-label" x="160" y="68">refine <tspan font-size="14">⟨</tspan>?_, ?_<tspan font-size="14">⟩</tspan></text>
+  <circle class="fig-safe-shape" cx="165" cy="80" r="4.5"/>
+  <text x="173" y="84">SAFE</text>
+  <text class="fig-tag" x="12" y="108">TWO GOALS</text>
+  <rect class="fig-fence" x="12" y="114" width="130" height="50" rx="6"/>
+  <text class="fig-accent" x="77" y="135" text-anchor="middle">?refine_1 : Nat</text>
+  <text class="fig-muted" x="77" y="153" text-anchor="middle">the witness</text>
+  <rect class="fig-fence" x="158" y="114" width="130" height="50" rx="6"/>
+  <text class="fig-goal" x="223" y="135" text-anchor="middle">3 &lt; ?refine_1</text>
+  <text class="fig-muted" x="223" y="153" text-anchor="middle">the property</text>
+  <text class="fig-muted" x="150" y="190" text-anchor="middle">the number is still owed: a goal</text>
+  <text class="fig-muted" x="150" y="206" text-anchor="middle">the property is about the hole</text>
+  <rect class="fig-fence" x="12" y="228" width="22" height="12" rx="3"/>
+  <text class="fig-muted" x="40" y="238">dashed: a hole, still to fill</text>
+  <g class="fig-card closed"><rect x="12" y="244" width="22" height="12" rx="3"/></g>
+  <text class="fig-muted" x="40" y="254">solid: filled</text>
+</svg>

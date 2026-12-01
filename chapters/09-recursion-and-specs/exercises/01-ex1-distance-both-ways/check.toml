@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-01 warm-up. Each of g1-g4 closes with `omega`: in the first case a ≤ b and b ≤ a force a = b,
+# the second and third are `b - a = b - a` and `a - b = a - b` (also `rfl`), and in the fourth
+# the two hypotheses contradict each other. The witness applies natDist_comm, so the starter's
+# `sorry` reaches it.
+expect          = "sorry natDist_comm natDist_witness"
+goal            = "pass"
+locked          = ["natDist_zero_left", "natDist_comm"]
+witness         = ["natDist_witness"]
+witness_applies = { natDist_witness = "natDist_comm" }
+hypotheses      = "all-used"

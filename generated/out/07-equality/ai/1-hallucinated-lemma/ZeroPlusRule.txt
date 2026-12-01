@@ -1,0 +1,9 @@
+07-ai1  ZeroPlusRule.lean  (theorem eval_zero_add)
+elaborated: 1 error (line 29: Type mismatch)
+chapters/07-equality/ai/1-hallucinated-lemma/ZeroPlusRule.lean:29:2: error: Type mismatch
+  Nat.add_zero e.eval
+has type
+  e.eval + 0 = e.eval
+but is expected to have type
+  0 + e.eval = e.eval
+starter state: the AI item as shipped; judge it before you change anything

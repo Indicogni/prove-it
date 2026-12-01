@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 10-05-ex3 · Model answer
+
+`insert_perm` says that inserting `x` only places `x` somewhere; it loses and adds nothing. If `x ≤ y`, `insert` puts `x` in front and the two sides are the same list. Otherwise `insert` keeps `y` in front and inserts `x` into the rest: by the induction hypothesis the rest is a rearrangement of `x :: ys`, so `y :: insert x ys` is a rearrangement of `y :: x :: ys` (`List.Perm.cons`), and swapping the first two elements gives `x :: y :: ys` (`List.Perm.swap`); `List.Perm.trans` chains the two. `sort_perm` chains `insert_perm` with the induction hypothesis in the same way. Together with 09-05's sortedness, this is the full specification of 09-02 for this function; it says nothing about speed or about other sorting functions.

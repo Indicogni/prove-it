@@ -1,0 +1,53 @@
+{"verdicts":
+ [{"tool": "Lean (the build)",
+   "says":
+   "labs/models/plausible-proof/12-honest-statements/AuditClaim.lean.txt:14: warning: Variable name `hFunds` is not explicitly referenced.",
+   "flag": false},
+  {"tool": "./prove axioms",
+   "says": "theorem within_limit_paid: axioms: propext, Quot.sound",
+   "flag": false},
+  {"tool": "A witness (the theorem at bal = 1000, amt = 100)",
+   "says":
+   "Tactic `decide` proved that the proposition\n  dailyLimit < 100\nis false",
+   "flag": true}],
+ "v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "tags":
+ ["correct",
+  "vacuous-hypotheses",
+  "axiom-smuggled",
+  "hallucinated-lemma",
+  "sorry-hidden"],
+ "tag": "vacuous-hypotheses",
+ "suspect":
+ [{"why":
+   "hLarge says the amount is above the limit, and hLimit on the line before says it is at most the limit. No amount meets both, so the theorem is about no withdrawal at all. The line was meant as a comment about review, and became a hypothesis.",
+   "lines": [14]},
+  {"why":
+   "omega closed the goal from the clash between hLimit and hLarge, without looking at the balance. That is why the build warns that hFunds, the only hypothesis about the balance, is never used.",
+   "lines": [17]}],
+ "lines":
+ [{"text": "/-- The most that one withdrawal may take. -/", "n": 4},
+  {"text": "def dailyLimit : Nat := 500", "n": 5},
+  {"text": "", "n": 6},
+  {"text":
+   "/-- Take `amt` from `bal` if there is enough; otherwise refuse with `none`. -/",
+   "n": 7},
+  {"text": "def tryWithdraw (bal amt : Nat) : Option Nat :=", "n": 8},
+  {"text": "  if amt ≤ bal then some (bal - amt) else none", "n": 9},
+  {"text": "", "n": 10},
+  {"text":
+   "/-- A withdrawal within the limit, from an account that covers it, is paid in full. Large",
+   "n": 11},
+  {"text": "withdrawals, above the limit, go to manual review. -/", "n": 12},
+  {"text":
+   "theorem within_limit_paid (bal amt : Nat) (hLimit : amt ≤ dailyLimit)",
+   "n": 13},
+  {"text": "    (hFunds : amt ≤ bal) (hLarge : dailyLimit < amt) :", "n": 14},
+  {"text": "    tryWithdraw bal amt = some (bal - amt) := by", "n": 15},
+  {"text": "  unfold dailyLimit at hLimit hLarge", "n": 16},
+  {"text": "  omega", "n": 17}],
+ "item": null,
+ "file": "labs/models/plausible-proof/12-honest-statements/AuditClaim.lean.txt",
+ "claim":
+ "Proved: every withdrawal within the daily limit is paid when the account covers it. The build is green, no sorry, standard axioms only."}

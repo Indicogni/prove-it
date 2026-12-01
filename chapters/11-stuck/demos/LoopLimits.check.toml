@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06 (M77): a loop fails at the default recursion limit and again with maxRecDepth
+# raised to 5000, with the same message; on this pin a looping simp stops at maxRecDepth (or at simp's
+# step limit), not at maxHeartbeats, so raising maxHeartbeats changes nothing here. Raising
+# maxRecDepth far higher risks a stack overflow in the worker, so the demo stops at 5000.
+# Removing one rule removes the loop (double_eq). Fixer round 1: `g`/`h` renamed `double`/`twice`
+# (`h` read as a hypothesis name). simp's loop check warns on the pair at both limits. Messages pinned with #guard_msgs.
+# Fixer round 2: a third case turns the heartbeat cap off (`set_option maxHeartbeats 0 in`) and pins the
+# same recursion-depth error, the evidence for 11-06's "does nothing for a loop" sentence.
+expect = "pass"

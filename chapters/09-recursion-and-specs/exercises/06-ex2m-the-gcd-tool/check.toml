@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-06-ex2m (core, math). Stage II: `gcdOfPair_isGcd` is the complete model (09-01's
+# `gcd_isGcd` for a pair). g1 swaps the first two parts and the arguments of `Nat.dvd_gcd`:
+# `⟨Nat.gcd_dvd_right p.1 p.2, Nat.gcd_dvd_left p.1 p.2, fun _ hb ha => Nat.dvd_gcd ha hb⟩`.
+# g2 chains through `Nat.gcd a b` with `Nat.dvd_trans` (04-04) and nests `Nat.dvd_gcd`:
+# `⟨Nat.dvd_trans (Nat.gcd_dvd_left _ c) (Nat.gcd_dvd_left a b), …, Nat.gcd_dvd_right _ c,
+# fun _ ha hb hc => Nat.dvd_gcd (Nat.dvd_gcd ha hb) hc⟩`. No hypotheses, only variables.
+expect     = "sorry gcdOfPair_isGcd_swap gcd3_isGcd3"
+goal       = "pass"
+locked     = ["gcdOfPair_isGcd_swap", "gcd3_isGcd3"]
+witness    = "none reason=no hypotheses: each statement holds for every pair and every three numbers"
+hypotheses = "all-used"

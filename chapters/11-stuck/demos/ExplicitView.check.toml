@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06 (hidden arguments, a :::deeper fold): a membership fact about a `Nat` list offered
+# for an `Int` list. `exact h` fails with a type mismatch; Lean's own message marks the element
+# type with `(1 : Nat)` / `(1 : Int)` because the plain forms would print the same, and
+# `set_option pp.explicit true in` prints every hidden argument (`@Membership.mem Nat …` vs
+# `@Membership.mem Int …`, the first argument that differs). Fixer round 1: replaced the
+# `>`/`<` view, which showed no failure. Both messages pinned with #guard_msgs.
+expect = "pass"

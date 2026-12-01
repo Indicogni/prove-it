@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01 (COMMIT b reveal and the REASON table: which true equations rfl proves). Code lens:
+# the optimiser's two rules; math lens: d ∣ 0 and d ∣ d; lists: [] ++ xs and xs ++ [].
+expect = "pass"

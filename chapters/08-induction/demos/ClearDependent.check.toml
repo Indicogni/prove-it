@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The refused `clear` is pinned with `#guard_msgs` (no message kind for it yet:
+# DECISIONS/open-08-engine-requests.md); `clear_too_early` keeps its `sorry`.
+expect = "sorry clear_too_early"

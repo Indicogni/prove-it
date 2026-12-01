@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06: after unfolding everything, the goal is a tower of `if`s (read it at s1, after).
+# The lesson's point: unfold one layer at a time, or prove a lemma about one refund
+# (examples/RefundAll) instead of reading the tower. Ends in `sorry` on purpose.
+expect = "sorry three_refunds"

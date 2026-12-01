@@ -1,0 +1,18 @@
+11-stuck/demos/TrackerRw  TrackerRw.lean
+elaborated: 1 error (line 34: omega could not prove the goal:)
+chapters/11-stuck/demos/TrackerRw.lean:34:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d - e ≥ 1
+  b ≥ 0
+  a ≥ 1
+  a - b ≤ 0
+where
+ a := ↑s.inFlight
+ b := ↑s.submitted
+ c := ↑{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted
+ d := ↑{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed
+ e := ↑{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight
+as expected: error omega-failed

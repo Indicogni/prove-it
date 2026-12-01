@@ -1,0 +1,175 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold refund",
+   "range": [21, 2, 21, 15],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "RefundHook.refund_le_cap",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\n⊢ refund balance amount cap ≤ cap",
+     "target": "refund balance amount cap ≤ cap",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\n⊢ (if amount ≤ cap then balance + amount else cap) ≤ cap",
+     "target": "(if amount ≤ cap then balance + amount else cap) ≤ cap",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "split <;> omega",
+   "range": [22, 2, 22, 17],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "«tactic_<;>_»",
+   "failed": false,
+   "decl": "RefundHook.refund_le_cap",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\n⊢ (if amount ≤ cap then balance + amount else cap) ≤ cap",
+     "target": "(if amount ≤ cap then balance + amount else cap) ≤ cap",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "split",
+   "range": [22, 2, 22, 7],
+   "part": "learner",
+   "new": ["g3", "g4"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "split",
+   "failed": false,
+   "decl": "RefundHook.refund_le_cap",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\n⊢ (if amount ≤ cap then balance + amount else cap) ≤ cap",
+     "target": "(if amount ≤ cap then balance + amount else cap) ≤ cap",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case isTrue\nbalance amount cap : Nat\nh : balance ≤ cap\nh✝ : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "amount ≤ cap", "names": ["h✝"]}],
+     "case": "isTrue"},
+    {"text":
+     "case isFalse\nbalance amount cap : Nat\nh : balance ≤ cap\nh✝ : ¬amount ≤ cap\n⊢ cap ≤ cap",
+     "target": "cap ≤ cap",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "¬amount ≤ cap", "names": ["h✝"]}],
+     "case": "isFalse"}]},
+  {"tactic": "<;>",
+   "range": [22, 8, 22, 11],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "RefundHook.refund_le_cap",
+   "closed": [],
+   "before":
+   [{"text":
+     "case isTrue\nbalance amount cap : Nat\nh : balance ≤ cap\nh✝ : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "amount ≤ cap", "names": ["h✝"]}],
+     "case": "isTrue"},
+    {"text":
+     "case isFalse\nbalance amount cap : Nat\nh : balance ≤ cap\nh✝ : ¬amount ≤ cap\n⊢ cap ≤ cap",
+     "target": "cap ≤ cap",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "¬amount ≤ cap", "names": ["h✝"]}],
+     "case": "isFalse"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case isTrue\nbalance amount cap : Nat\nh : balance ≤ cap\nh✝ : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "amount ≤ cap", "names": ["h✝"]}],
+     "case": "isTrue"},
+    {"text":
+     "case isFalse\nbalance amount cap : Nat\nh : balance ≤ cap\nh✝ : ¬amount ≤ cap\n⊢ cap ≤ cap",
+     "target": "cap ≤ cap",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "¬amount ≤ cap", "names": ["h✝"]}],
+     "case": "isFalse"}]},
+  {"tactic": "omega",
+   "range": [22, 12, 22, 17],
+   "part": "learner",
+   "new": [],
+   "n": 5,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\n  a - b - c ≤ -1\n  a - c ≥ 0\nwhere\n a := ↑cap\n b := ↑balance\n c := ↑amount",
+     "severity": "error",
+     "range": [22, 12, 22, 17]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "RefundHook.refund_le_cap",
+   "closed": [],
+   "before":
+   [{"text":
+     "case isTrue\nbalance amount cap : Nat\nh : balance ≤ cap\nh✝ : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "amount ≤ cap", "names": ["h✝"]}],
+     "case": "isTrue"}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/RefundHook",
+ "decl": "RefundHook.refund_le_cap"}

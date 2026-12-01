@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 11-06-st (read the two trace_state messages of demos/NamesInAList.lean).
+# rename_i names the last inaccessible hypotheses, in order: `rename_i rest ih` names `tail✝` and
+# `tail_ih✝` and leaves `head✝` (checked on a scratch copy, 2026-12-01). Single strings and no
+# `lesson` field, so that `--reference` can grade this file against itself
+# (DECISIONS/open-07-04-answers-reference.md; the 07-04-st and 09-02-st workaround). The README
+# fixes each answer's form: a bare name, the full line, a name without its dagger.
+
+[typable]
+answer = "ys"
+
+[rename_line]
+answer = "rename_i x rest ih"
+
+[still_dagger]
+answer = "head"

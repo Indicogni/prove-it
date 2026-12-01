@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. Before you prove anything, run `./prove axioms` on ShellAxioms.lean. One theorem that you do
+# not edit has `sorryAx` in its list. Write its short name, without the namespace.
+[sorry_reaches]
+answer = ""
+
+# 2. In the same run, does the list of `main` contain `sorryAx`? Write `yes` or `no`.
+[main_has_sorry]
+answer = ""
+
+# 3. After you prove `insertionSort_sorted`, run `./prove axioms` again. Write the axioms in the
+# list of `main` as printed, separated by commas.
+[main_after]
+answer = ""

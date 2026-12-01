@@ -1,0 +1,73 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 516" role="img">
+  <title>The cases of an induction are the constructors of the type, and each field of the type itself brings one hypothesis</title>
+  <desc>Three panels, one per type, each with two rows. In every row a constructor card on the left points with an arrow to the case it gives on the right. Panel one, Nat, built by zero or succ k. The constructor zero has no fields; it gives the case zero: prove the claim for 0, assuming nothing. The constructor succ k has one field, k : Nat, drawn in a dashed box because it is a Nat again; it gives the case succ: prove the claim for k + 1, assuming it for k. Panel two, List, built by the empty list or x :: rest. The empty list has no fields; it gives the case nil: prove the claim for the empty list, assuming nothing. The constructor x :: rest has two fields: x : α, an element, in a plain line, and rest : List α in a dashed box because it is a list again. It gives the case cons: prove the claim for x :: rest, assuming it for rest, with nothing assumed about x. Panel three, a binary tree, built by leaf or node v l r. The leaf has no fields and gives the case leaf, assuming nothing. The node has three fields: v : Nat in a plain line, and l : Tree and r : Tree each in a dashed box. It gives the case node: prove the claim for the node, assuming it for l and assuming it for r, with nothing assumed about v. A legend at the bottom: a dashed box marks a field of the type itself, which brings one assumption in its case; each constructor gives one case.</desc>
+  <defs>
+    <marker id="ah801" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="14">Nat: built by zero or succ k</text>
+  <g class="fig-card"><rect x="8" y="22" width="116" height="52" rx="8"/></g>
+  <g class="fig-card"><rect x="148" y="22" width="144" height="52" rx="8"/></g>
+  <text class="fig-goal" x="66" y="40" text-anchor="middle">zero</text>
+  <text class="fig-muted" x="66" y="58" text-anchor="middle">no fields</text>
+  <text class="fig-goal" x="220" y="38" text-anchor="middle">case zero</text>
+  <text class="fig-ink" x="220" y="52" text-anchor="middle">prove for 0</text>
+  <text class="fig-muted" x="220" y="66" text-anchor="middle">assume nothing</text>
+  <path class="fig-arrow" d="M126 48 H145" marker-end="url(#ah801)"/>
+  <g class="fig-card"><rect x="8" y="80" width="116" height="52" rx="8"/></g>
+  <g class="fig-card"><rect x="148" y="80" width="144" height="52" rx="8"/></g>
+  <text class="fig-goal" x="66" y="98" text-anchor="middle">succ k</text>
+  <rect class="fig-fence" x="13" y="106" width="106" height="16" rx="4"/>
+  <text class="fig-ink" x="66" y="118" text-anchor="middle">k : Nat</text>
+  <text class="fig-goal" x="220" y="96" text-anchor="middle">case succ</text>
+  <text class="fig-ink" x="220" y="110" text-anchor="middle">prove for k + 1</text>
+  <text class="fig-accent" x="220" y="124" text-anchor="middle">assume it for k</text>
+  <path class="fig-arrow" d="M126 106 H145" marker-end="url(#ah801)"/>
+  <text class="fig-label" x="8" y="150">List: built by [] or x :: rest</text>
+  <g class="fig-card"><rect x="8" y="158" width="116" height="52" rx="8"/></g>
+  <g class="fig-card"><rect x="148" y="158" width="144" height="52" rx="8"/></g>
+  <text class="fig-goal" x="66" y="176" text-anchor="middle">[]</text>
+  <text class="fig-muted" x="66" y="194" text-anchor="middle">no fields</text>
+  <text class="fig-goal" x="220" y="174" text-anchor="middle">case nil</text>
+  <text class="fig-ink" x="220" y="188" text-anchor="middle">prove for []</text>
+  <text class="fig-muted" x="220" y="202" text-anchor="middle">assume nothing</text>
+  <path class="fig-arrow" d="M126 184 H145" marker-end="url(#ah801)"/>
+  <g class="fig-card"><rect x="8" y="216" width="116" height="66" rx="8"/></g>
+  <g class="fig-card"><rect x="148" y="216" width="144" height="66" rx="8"/></g>
+  <text class="fig-goal" x="66" y="234" text-anchor="middle">x :: rest</text>
+  <text class="fig-ink" x="66" y="250" text-anchor="middle">x : α</text>
+  <rect class="fig-fence" x="13" y="256" width="106" height="16" rx="4"/>
+  <text class="fig-ink" x="66" y="268" text-anchor="middle">rest : List α</text>
+  <text class="fig-goal" x="220" y="232" text-anchor="middle">case cons</text>
+  <text class="fig-ink" x="220" y="246" text-anchor="middle">prove for x :: rest</text>
+  <text class="fig-accent" x="220" y="260" text-anchor="middle">assume it for rest</text>
+  <text class="fig-muted" x="220" y="274" text-anchor="middle">nothing about x</text>
+  <path class="fig-arrow" d="M126 249 H145" marker-end="url(#ah801)"/>
+  <text class="fig-label" x="8" y="300">A binary tree: built by leaf or node v l r</text>
+  <g class="fig-card"><rect x="8" y="308" width="116" height="52" rx="8"/></g>
+  <g class="fig-card"><rect x="148" y="308" width="144" height="52" rx="8"/></g>
+  <text class="fig-goal" x="66" y="326" text-anchor="middle">leaf</text>
+  <text class="fig-muted" x="66" y="344" text-anchor="middle">no fields</text>
+  <text class="fig-goal" x="220" y="324" text-anchor="middle">case leaf</text>
+  <text class="fig-ink" x="220" y="338" text-anchor="middle">prove for leaf</text>
+  <text class="fig-muted" x="220" y="352" text-anchor="middle">assume nothing</text>
+  <path class="fig-arrow" d="M126 334 H145" marker-end="url(#ah801)"/>
+  <g class="fig-card"><rect x="8" y="366" width="116" height="84" rx="8"/></g>
+  <g class="fig-card"><rect x="148" y="366" width="144" height="84" rx="8"/></g>
+  <text class="fig-goal" x="66" y="384" text-anchor="middle">node v l r</text>
+  <text class="fig-ink" x="66" y="400" text-anchor="middle">v : Nat</text>
+  <rect class="fig-fence" x="13" y="406" width="106" height="16" rx="4"/>
+  <text class="fig-ink" x="66" y="418" text-anchor="middle">l : Tree</text>
+  <rect class="fig-fence" x="13" y="426" width="106" height="16" rx="4"/>
+  <text class="fig-ink" x="66" y="438" text-anchor="middle">r : Tree</text>
+  <text class="fig-goal" x="220" y="382" text-anchor="middle">case node</text>
+  <text class="fig-ink" x="220" y="396" text-anchor="middle">prove for the node</text>
+  <text class="fig-accent" x="220" y="410" text-anchor="middle">assume it for l</text>
+  <text class="fig-accent" x="220" y="424" text-anchor="middle">assume it for r</text>
+  <text class="fig-muted" x="220" y="438" text-anchor="middle">nothing about v</text>
+  <path class="fig-arrow" d="M126 408 H145" marker-end="url(#ah801)"/>
+  <rect class="fig-fence" x="8" y="462" width="40" height="16" rx="4"/>
+  <text class="fig-ink" x="56" y="474">a field of the type itself:</text>
+  <text class="fig-ink" x="56" y="488">one assumption in its case</text>
+  <text class="fig-muted" x="150" y="508" text-anchor="middle">each constructor gives one case</text>
+</svg>

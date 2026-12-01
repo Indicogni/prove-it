@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 10-01-st, question 2: `0 + …` is left, which `Nat.zero_add` (07-02) rewrites; the lesson's own
+# read-the-error leaves `… + 0` instead.
+expect = "unsolved"

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-02-ex2 (core, code). Stage II: the model pair for `badSort` (sorted for every input, not a
+# permutation on `[5]`) is supplied complete; the learner proves the same pair for `headSort`,
+# which keeps one element. `headSort_sorted` needs a case split on `xs` (the model is a bare
+# term); `headSort_not_perm` is a closed statement about written-out lists, which `decide`
+# checks. Neither statement has a hypothesis (`xs` is data), so there is nothing for a witness to
+# satisfy.
+expect          = "sorry headSort_sorted headSort_not_perm"
+goal            = "pass"
+locked          = ["badSort_sorted", "badSort_not_perm", "headSort_sorted", "headSort_not_perm"]
+witness         = "none reason=neither theorem has a hypothesis; xs is data"
+hypotheses      = "all-used"

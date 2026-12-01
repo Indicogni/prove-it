@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`List.mem_cons.mp h` turns `x ∈ [1, 2]` into `x = 1 ∨ x ∈ [2]`, so `rcases` leaves two goals, and the second hypothesis is about the tail, `x ∈ [2]`, not `x = 2`: membership is peeled one element at a time. Peeling again leaves `x = 2` or `x ∈ []`, and `cases` on `x ∈ []` leaves no goal, because no rule puts anything in the empty list. `le_nine_of_mem` peels `[2, 9, 4]` three times, closes each comparison with `omega`, and ends with `cases` on `x ∈ []`. The same move proves "every element is at most the result" in Gate 09.

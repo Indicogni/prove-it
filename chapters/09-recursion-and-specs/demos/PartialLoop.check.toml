@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# `spinPlain` is refused under `#guard_msgs` (message pinned in the file) and kept with `sorry`;
+# `spin` (partial) and the refused `stuck` add no other sorry.
+expect = "sorry spinPlain"

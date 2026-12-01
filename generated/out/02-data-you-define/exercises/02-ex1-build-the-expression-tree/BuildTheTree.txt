@@ -1,0 +1,4 @@
+02-02-ex1  BuildTheTree.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/02-ex1-build-the-expression-tree/BuildTheTree.lean:21:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry BuildTheTree.answer); fill the GAP regions next

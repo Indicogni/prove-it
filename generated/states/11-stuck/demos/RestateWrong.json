@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "show n % 2 = 0 → (n + 2) % 2 = 1",
+   "range": [14, 2, 14, 34],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "`show` tactic failed, pattern\n  n % 2 = 0 → (n + 2) % 2 = 1\nis not definitionally equal to target\n  isEven n → isEven (n + 2)",
+     "severity": "error",
+     "range": [14, 2, 14, 34]}],
+   "label": null,
+   "kind": "show",
+   "failed": true,
+   "decl": "RestateWrong.even_add_two",
+   "closed": [],
+   "before":
+   [{"text": "n : Nat\n⊢ isEven n → isEven (n + 2)",
+     "target": "isEven n → isEven (n + 2)",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/RestateWrong",
+ "decl": "RestateWrong.even_add_two"}

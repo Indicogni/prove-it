@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 08-05-st: two answers about the omega message of demos/ThirdsStuck.lean, a message lesson 08-05
+# does not annotate, graded against solutions/…/ANSWERS.toml (the hypothesis is about
+# `thirds k`, atom a; the goal needs `thirds (k + 1)`, atom c), and le_thirds proved again with an
+# induction that follows thirds.
+expect     = "sorry le_thirds"
+goal       = "pass"
+locked     = ["le_thirds"]
+witness    = "none reason=le_thirds has no hypotheses to satisfy"
+hypotheses = "all-used"

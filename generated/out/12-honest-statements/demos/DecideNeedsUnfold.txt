@@ -1,0 +1,7 @@
+12-honest-statements/demos/DecideNeedsUnfold  DecideNeedsUnfold.lean
+elaborated: 1 error (line 19: failed to synthesize)
+chapters/12-honest-statements/demos/DecideNeedsUnfold.lean:19:2: error: failed to synthesize
+  Decidable (SortsTo [3, 1, 2, 1] [1, 1, 2, 3])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

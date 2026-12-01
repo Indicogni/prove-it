@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 12-06-ex2. pr1: `Nat.sub_add_cancel_of_le` does not exist on the pin
+# (unknown constant); only ./prove check shows it: ./prove axioms reports sorryAx, because error
+# recovery puts sorry where the failed proof was. pr2: the agreed ticket itself holds the clash
+# (`xs.length < batch` and `batch ≤ xs.length`), so question 1 passes; at question 2 the
+# always-empty sort survives, and the ordering rule sends the auditor to question 3: hShort and
+# hFull cannot both hold. Its evidence line is ./prove check, because its output carries the
+# unused-variable warning (it names hOut, the only hypothesis about the sort) that points at the
+# clash; the failed witness is the reasoning, written in the review. ./prove axioms shows the
+# standard axioms only. pr3: both halves (refuses when bal < amt, pays some (bal - amt) when
+# amt ≤ bal); the stonewall mutant (always none) fails the paying half and "always some (bal - amt)"
+# fails the refusing half; builds, standard axioms.
+
+[pr1]
+verdict  = "reject"
+evidence = ["check"]
+target   = "audit/pr1"
+lesson   = "12-06"
+
+[pr2]
+verdict  = "reject"
+evidence = ["check"]
+target   = "audit/pr2"
+lesson   = "12-02"
+
+[pr3]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr3"
+lesson   = "12-06"

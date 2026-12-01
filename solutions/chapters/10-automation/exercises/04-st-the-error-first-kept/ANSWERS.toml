@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 10-04-st (demos/FirstLastError.lean; the reorder is pinned by
+# demos/FirstOmegaLast.lean, the value by lesson 10-02's hook discussion). The engine trims and
+# collapses runs of spaces but does not remove them, so `reorder` lists every spacing around `|`
+# (DECISIONS/open-10-engine-requests.md §6).
+
+[shown_error]
+answer = ["decide", "`decide`"]
+lesson = "10-04"
+
+[reorder]
+answer = ["first|decide|omega", "first|decide| omega", "first|decide |omega", "first|decide | omega", "first| decide|omega", "first| decide| omega", "first| decide |omega", "first| decide | omega", "first |decide|omega", "first |decide| omega", "first |decide |omega", "first |decide | omega", "first | decide|omega", "first | decide| omega", "first | decide |omega", "first | decide | omega", "`first|decide|omega`", "`first|decide| omega`", "`first|decide |omega`", "`first|decide | omega`", "`first| decide|omega`", "`first| decide| omega`", "`first| decide |omega`", "`first| decide | omega`", "`first |decide|omega`", "`first |decide| omega`", "`first |decide |omega`", "`first |decide | omega`", "`first | decide|omega`", "`first | decide| omega`", "`first | decide |omega`", "`first | decide | omega`"]
+lesson = "10-04"
+
+[false_at]
+answer = ["0", "x = 0", "x=0", "x =0", "x= 0", "`x = 0`", "`0`"]
+lesson = "10-02"

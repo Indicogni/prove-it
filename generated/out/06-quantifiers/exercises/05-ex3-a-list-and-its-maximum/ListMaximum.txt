@@ -1,0 +1,4 @@
+06-05-ex3  ListMaximum.lean  (theorem empty_or_max)
+elaborated: no errors
+chapters/06-quantifiers/exercises/05-ex3-a-list-and-its-maximum/ListMaximum.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry empty_or_max); fill the GAP regions next

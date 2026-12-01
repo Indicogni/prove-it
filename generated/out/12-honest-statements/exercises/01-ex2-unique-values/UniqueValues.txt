@@ -1,0 +1,13 @@
+12-01-ex2  UniqueValues.lean  (theorem holds_ref, theorem kills_repeats, theorem kills_extra, theorem kills_empty, theorem kills_unsorted, theorem holds_pair, theorem kills_single_empty, theorem kills_missing, theorem kills_drop, def UniqueSortsTo)
+elaborated: no errors
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:19:4: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:24:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:29:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:34:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:39:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:44:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:49:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:54:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:59:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2-unique-values/UniqueValues.lean:64:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

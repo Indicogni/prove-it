@@ -1,0 +1,5 @@
+09-05-ex2m  MapOrder.lean  (theorem shift_sorted, theorem flip_unsorted)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/05-ex2m-which-map-keeps-order/MapOrder.lean:43:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/05-ex2m-which-map-keeps-order/MapOrder.lean:49:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry shift_sorted flip_unsorted shift_sorted_witness); fill the GAP regions next

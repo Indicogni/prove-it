@@ -1,0 +1,15 @@
+09-recursion-and-specs/demos/OmegaSeesIfAsAtom  OmegaSeesIfAsAtom.lean
+elaborated: 1 error (line 27: omega could not prove the goal:)
+chapters/09-recursion-and-specs/demos/OmegaSeesIfAsAtom.lean:27:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a + b - d ≥ 1
+where
+ a := ↑acc
+ b := ↑(if p x = true then 1 else 0)
+ c := ↑(countIf p xs)
+ d := ↑(if p x = true then acc + 1 else acc)
+as expected: error omega-failed

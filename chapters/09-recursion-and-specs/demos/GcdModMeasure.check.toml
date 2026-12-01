@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 09-03-st backing: `gcdModMeasureOnly` is refused under `#guard_msgs` (its message, with the
+# decrease goal `b % a < a`, is pinned in the file); Lean keeps it with `sorry`, so the file
+# elaborates to `sorry` for it. The protected answer `new_goal` of 09-03-st cites this pin.
+expect = "sorry gcdModMeasureOnly"

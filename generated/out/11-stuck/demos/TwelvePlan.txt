@@ -1,0 +1,14 @@
+11-stuck/demos/TwelvePlan  TwelvePlan.lean
+elaborated: 1 error (line 25: Application type mismatch: The argument)
+chapters/11-stuck/demos/TwelvePlan.lean:12:8: warning: declaration uses `sorry`
+chapters/11-stuck/demos/TwelvePlan.lean:16:8: warning: declaration uses `sorry`
+chapters/11-stuck/demos/TwelvePlan.lean:20:8: warning: declaration uses `sorry`
+chapters/11-stuck/demos/TwelvePlan.lean:25:49: error: Application type mismatch: The argument
+  four_dvd_prod4 n
+has type
+  4 ∣ n * (n + 1) * ((n + 2) * (n + 3))
+but is expected to have type
+  4 ∣ n * (n + 1) * (n + 2) * (n + 3)
+in the application
+  twelve_dvd_of_three_four (n * (n + 1) * (n + 2) * (n + 3)) (three_dvd_prod4 n) (four_dvd_prod4 n)
+as expected: error app-type-mismatch

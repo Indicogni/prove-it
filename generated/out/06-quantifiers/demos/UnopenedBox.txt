@@ -1,0 +1,5 @@
+06-quantifiers/demos/UnopenedBox  UnopenedBox.lean
+elaborated: 2 errors (line 11: Unknown identifier `n`)
+chapters/06-quantifiers/demos/UnopenedBox.lean:11:24: error: Unknown identifier `n`
+chapters/06-quantifiers/demos/UnopenedBox.lean:11:26: error: Unknown identifier `hn`
+as expected: error unknown-identifier

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# AI item 06-ai1 (flawed: spec-mismatch; revealed by the statement lock). The proof region g1 starts
+# at the contract theorem's header (shape 2 of DECISIONS/open-08-ai-statement-lock.md): pasting the
+# assistant's theorem over it makes check 7 report the swapped quantifiers and the added `hcap`.
+# The contract has no hypotheses (`cost` is a parameter), so there is no witness to write.
+expect     = "sorry timeout_contract"
+goal       = "pass"
+locked     = ["timeout_contract"]
+witness    = "none reason=the contract has no hypotheses; cost is a parameter and every value of it is allowed"
+hypotheses = "all-used"

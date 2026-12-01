@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 12-04 warm-up, a mutation item (AUTHORING §5.1 kind 4): the learner strengthens the teammate's
+# two-clause statement and proves it for `roundToTen`. Check 17 decides it on Hidden.inputs for four
+# hand mutants (round down, halves down, round up, ten too many) and the killable systematic
+# mutants. The teammate's clauses alone accept M1 and M2; the lower bound `n < f n + 5` kills both.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Nat"]
+mutation           = { spec = "spec", impl = "roundToTen", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses; spec_ref shows it holds for roundToTen"
+hypotheses         = "all-used"

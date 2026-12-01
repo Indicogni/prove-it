@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 12-05-st (examples/LadderSteps.lean). The helper `orderedInsert_length`
+# enters the main proof at r4, `rw [orderedInsert_length]`. Lean warns only at the helper, whose
+# text holds `sorry`; the main theorem gets no warning at r4 or anywhere else, and its axiom list
+# shows sorryAx.
+
+[helper_step]
+answer = ["r4", "rw [orderedInsert_length]", "r4: rw [orderedInsert_length]"]
+lesson = "12-05"
+
+[warns_there]
+answer = ["no", "No", "no.", "No."]
+lesson = "12-05"

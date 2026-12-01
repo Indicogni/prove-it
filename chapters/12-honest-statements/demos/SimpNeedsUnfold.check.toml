@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-04: why `kill_base100` unfolds `base100` before `simp`. Without the unfold, `simp` has no
+# equation for `base100` and makes no progress. No message kind matches "`simp` made no progress",
+# so the message is pinned by #guard_msgs; error recovery then adds the theorem with `sorryAx`.
+expect = "sorry SimpNeedsUnfold.kill_no_unfold"

@@ -1,0 +1,5 @@
+06-02-ex1  FreshNameWarmup.lean  (theorem le_ten_and_refl, theorem refl_and_succ, theorem succ_and_refl)
+elaborated: no errors
+chapters/06-quantifiers/exercises/02-ex1-a-fresh-name/FreshNameWarmup.lean:21:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/02-ex1-a-fresh-name/FreshNameWarmup.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry refl_and_succ succ_and_refl); fill the GAP regions next

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-02 (a :::deeper fold only; @readonly because with_reducible is not a course tactic): the
+# rfl that rw runs does not unfold + or * on a variable, so b + 0 = b stays open (RwStopsShort);
+# numeral arithmetic (15 + 1 = 16), numeral offsets (n + 2 = n + 1 + 1) and rw [h] on n * 3 = 6 close.
+expect = "pass"

@@ -1,0 +1,5 @@
+07-05-ex1  OneReasonPerLink.lean  (theorem chain3, theorem zero_one_swap)
+elaborated: no errors
+chapters/07-equality/exercises/05-ex1-one-reason-per-link/OneReasonPerLink.lean:13:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/05-ex1-one-reason-per-link/OneReasonPerLink.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry chain3 chain3_witness zero_one_swap); fill the GAP regions next

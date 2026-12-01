@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 06-05 read-the-error (M18): `?m` was created before `n` existed, so it cannot be filled with
+# `n + 1`; Lean reports a type mismatch against `?m > n`. In the ∀∃ order the same `exact` works.
+expect = "error type-mismatch"

@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+In `totalWait_pair`, `totalWait` unfolds `totalWait [a, b]` to `a + (b + 0)`, and `Nat.add_zero` turns `b + 0` into `b`, so both sides read `a + b` and `simp only` closes the goal. In `totalWait_zero_cons`, `totalWait` unfolds the left side to `0 + totalWait ds`, and `Nat.zero_add` removes the `0 +`. `simp?` also printed `Nat.add_left_cancel_iff` for the first goal; the pasted call never used it, and Lean's unused-argument warning names it. Neither theorem says anything about how long a client really waits: `totalWait` is a sum of numbers in a list.
+
+
+**Not a shrunk call, though the check passes today.** A `simp only` list with a lemma it never uses, such as the pasted `simp?` suggestion with `Nat.add_left_cancel_iff` still in it, passes the check with only Lean's unused-argument warning. It is not the answer: shrinking means removing what the proof does not use, and the warning names it. The engine request to fail on that warning in items whose skill is shrinking is `DECISIONS/open-10-engine-requests.md` §5.1 and §6.

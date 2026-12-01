@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-06 Q2 worked example (round 2 fixer): trying a wrong answer on a theorem-style PR. With
+# `withdraw` replaced by the constant mutant `0`, `withdraw_never_grows` (12-03) still proves, so the
+# mutant survives it; the guarded conservation law of 12-03 is false for it at (20, 5)
+# (`conserves_kills_empty`), so conservation kills it.
+expect = "pass"

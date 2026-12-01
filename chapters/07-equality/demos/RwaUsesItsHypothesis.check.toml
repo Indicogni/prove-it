@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-03 ("rwa: rewrite, then look"), card 07-03-b, CONCEPTS, HINTS 07-03-ex1. On the pin
+# `rwa [h] at h1` closes the goal with the rewritten `h1` only, compared up to computation; it never
+# searches the other hypotheses (Lean/Elab/Tactic/Rwa.lean, `closeUsingFVar`), so the `h2` that is
+# the goal does not help. The message has no kind yet (rewrite family, open-07-engine-requests §1),
+# so it is pinned in a passing demo. The registry's rwa row still says "assumption":
+# DECISIONS/open-07-registry-rwa.md.
+expect = "pass"

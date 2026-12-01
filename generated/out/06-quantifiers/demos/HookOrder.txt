@@ -1,0 +1,5 @@
+06-quantifiers/demos/HookOrder  HookOrder.lean
+elaborated: no errors
+chapters/06-quantifiers/demos/HookOrder.lean:10:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/demos/HookOrder.lean:13:8: warning: declaration uses `sorry`
+as expected: sorry A B

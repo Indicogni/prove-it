@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Essentials capstone, audit part (CURRICULUM §4.12: verdict,
+# taxonomy tag, evidence command, statement diff, witness), graded by
+# `./prove check --capstone essentials` with gate rules at the 12-06 Essentials policy. VERDICTS.toml
+# (verdict and evidence) and ANSWERS.toml (tag and statement comparison) are graded against the
+# protected copies; AuditFix.lean locks the contract's round trip over the agent's unchanged
+# `toClock`, held to the standard axioms, so `native_decide` (the package's proof) fails here, and a
+# locked witness must apply it. `unfold toClock` then `omega` closes the round trip (checked).
+expect             = "sorry toClock_roundtrip toClock_roundtrip_witness"
+goal               = "pass"
+locked             = ["toClock_roundtrip"]
+witness            = ["toClock_roundtrip_witness"]
+witness_applies    = { toClock_roundtrip_witness = "toClock_roundtrip" }
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

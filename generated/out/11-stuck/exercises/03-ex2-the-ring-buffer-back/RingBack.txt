@@ -1,0 +1,5 @@
+11-03-ex2  RingBack.lean  (theorem prevSlot_lt, theorem bucket_le)
+elaborated: no errors
+chapters/11-stuck/exercises/03-ex2-the-ring-buffer-back/RingBack.lean:19:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/03-ex2-the-ring-buffer-back/RingBack.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry prevSlot_lt bucket_le prevSlot_lt_witness); fill the GAP regions next

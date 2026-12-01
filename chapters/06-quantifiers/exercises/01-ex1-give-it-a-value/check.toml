@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 06-01-ex1: g1 `exact h 3 h3` (or `have h3' := h 3` then `exact h3' h3`, or `apply h` then
+# `exact h3`); g2 `intro n hn` then `exact hn`. Witnesses apply each theorem with hypotheses at
+# `P = Q = fun n => 0 ≤ n`.
+expect     = "sorry any_value use_at_three use_at_three_witness"
+goal       = "pass"
+locked     = ["use_at_two", "use_at_three", "any_value"]
+witness    = ["use_at_two_witness", "use_at_three_witness"]
+witness_applies = { use_at_two_witness = "use_at_two", use_at_three_witness = "use_at_three" }
+hypotheses = "all-used"

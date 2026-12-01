@@ -1,0 +1,4 @@
+10-04-ex2  ShrinkClamp.lean  (theorem clampBackoffMs_le_max, theorem nextBackoffMs_ge_min)
+elaborated: no errors
+chapters/10-automation/exercises/04-ex2-shrink-the-suggestion/ShrinkClamp.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry nextBackoffMs_ge_min nextBackoffMs_ge_min_witness); fill the GAP regions next

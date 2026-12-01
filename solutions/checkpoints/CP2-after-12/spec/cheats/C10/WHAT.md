@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+The same wrong `alerts`, with "no missed alarm" replaced by two point tests (`101 ∈ f [101]`, `200 ∈ f [300, 50, 200, 100]`). Rejected by the hidden checks; with the right `alerts` the point tests still let hand mutant M6 survive. The vocabulary cannot refuse the list literals, because the definition needs the list constructors too (DECISIONS/open-CP2-requests.md §12).

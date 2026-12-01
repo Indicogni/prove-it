@@ -1,0 +1,11 @@
+11-gate-twin  Buckets.lean  (theorem mid_claim, theorem mid_claim_neg, theorem midSpec_ref, theorem loadsIn_room, theorem charge_approved, theorem charge_refused, def chargeWithReserve, statement midSpec)
+elaborated: no errors
+chapters/11-stuck/gate/twin/Buckets.lean:32:4: warning: declaration uses `sorry`
+chapters/11-stuck/gate/twin/Buckets.lean:42:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/twin/Buckets.lean:48:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/twin/Buckets.lean:54:4: warning: declaration uses `sorry`
+chapters/11-stuck/gate/twin/Buckets.lean:58:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/twin/Buckets.lean:66:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/twin/Buckets.lean:74:8: warning: declaration uses `sorry`
+chapters/11-stuck/gate/twin/Buckets.lean:81:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry chargeWithReserve mid_claim mid_claim_neg midSpec midSpec_ref loadsIn_room charge_approved charge_refused); fill the GAP regions next

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 10-02 warm-up: one tactic per goal; decide for the closed questions, omega for the arithmetic
+# with variables (omega also closes nine_dvd, which is fine: both territories cover it).
+expect          = "sorry nine_dvd mod_five_of_mod_ten no_retry_404 double_lt mod_five_of_mod_ten_witness double_lt_witness"
+goal            = "pass"
+locked          = ["nine_dvd", "mod_five_of_mod_ten", "no_retry_404", "double_lt"]
+witness         = ["mod_five_of_mod_ten_witness", "double_lt_witness"]
+witness_applies = { mod_five_of_mod_ten_witness = "mod_five_of_mod_ten", double_lt_witness = "double_lt" }
+hypotheses      = "all-used"
+one_tactic      = ["nine_dvd", "mod_five_of_mod_ten", "no_retry_404", "double_lt"]

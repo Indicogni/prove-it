@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 11-01-ex2 · Model answer
+
+The counterexample to `spend_ok` sits on the boundary: a purchase that costs exactly the balance, such as balance 5 and cost 5. It meets the hypothesis `cost ≤ balance`, but the teammate's guard `cost < balance` refuses it, so `spend 5 5` is 5 and `5 + 5` is not 5. A wallet should be able to spend its whole balance, so the code does not do what was meant: kind (a), a bug in the code. The fix is the guard `cost ≤ balance`; `spend_ok` then follows from `rw [spend, ite_eq_left h]` and `omega`, and `spend_refused` from `ite_eq_right` once `omega` shows the condition fails. Together the two theorems fix the result of `spend` on every input, so any honest repair computes the same function; the witness `spend_ok_witness` applies `spend_ok` at the very input the teammate's code got wrong. The theorems say nothing about two purchases at once or about costs that are not whole credits.

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-01 (REASON callout, HINTS for 12-01-ex1 g2): `contradiction` closes a goal when a hypothesis
+# is a proposition that `decide` can evaluate to false, among other cases; like `decide`, it does
+# not look inside `SortsTo`, so it fails here. With `unfold SortsTo Sorted at h1` first it succeeds
+# (examples/SortStatements and the solution of 12-01-ex1 use the same shape).
+expect = "error contradiction-failed"

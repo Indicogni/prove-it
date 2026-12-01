@@ -1,0 +1,3 @@
+12-honest-statements/demos/AxiomHook  AxiomHook.lean
+elaborated: no errors
+as expected: axioms AxiomHook.cheat

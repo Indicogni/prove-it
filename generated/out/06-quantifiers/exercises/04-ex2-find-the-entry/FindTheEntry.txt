@@ -1,0 +1,6 @@
+06-04-ex2  FindTheEntry.lean  (theorem has_redirect, theorem has_server_error, theorem head_is_an_entry)
+elaborated: no errors
+chapters/06-quantifiers/exercises/04-ex2-find-the-entry/FindTheEntry.lean:22:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/04-ex2-find-the-entry/FindTheEntry.lean:27:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/04-ex2-find-the-entry/FindTheEntry.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry has_redirect has_server_error head_is_an_entry); fill the GAP regions next

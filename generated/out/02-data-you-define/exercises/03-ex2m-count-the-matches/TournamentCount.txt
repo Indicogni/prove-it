@@ -1,0 +1,5 @@
+02-03-ex2m  TournamentCount.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/03-ex2m-count-the-matches/TournamentCount.lean:26:4: warning: declaration uses `sorry`
+chapters/02-data-you-define/exercises/03-ex2m-count-the-matches/TournamentCount.lean:32:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry TournamentCount.BinTree.leaves TournamentCount.BinTree.nodes); fill the GAP regions next

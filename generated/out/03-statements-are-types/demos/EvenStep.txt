@@ -1,0 +1,9 @@
+03-statements-are-types/demos/EvenStep  EvenStep.lean
+elaborated: 1 error (line 19: Type mismatch)
+chapters/03-statements-are-types/demos/EvenStep.lean:19:71: error: Type mismatch
+  h
+has type
+  IsEven n
+but is expected to have type
+  IsEven (2 + n)
+as expected: error type-mismatch

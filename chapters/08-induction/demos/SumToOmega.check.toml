@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# M46 (08-02 callout, the Stretch 08-02-ex3, figure I47): omega treats `(k + 1) * (k + 1 + 1)` as
+# one opaque atom, so the linear facts it knows do not reach the goal.
+expect = "error omega-failed"

@@ -1,0 +1,8 @@
+01-01-ex2  TwoFunctions.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/01-ex2-two-functions-two-orders/TwoFunctions.lean:20:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex2-two-functions-two-orders/TwoFunctions.lean:27:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex2-two-functions-two-orders/TwoFunctions.lean:33:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex2-two-functions-two-orders/TwoFunctions.lean:39:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex2-two-functions-two-orders/TwoFunctions.lean:45:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry TwoFunctions.insideFirst TwoFunctions.copiesOutsideFirst TwoFunctions.w1 TwoFunctions.w2 TwoFunctions.w3); fill the GAP regions next

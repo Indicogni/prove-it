@@ -1,0 +1,5 @@
+01-04-ex2m  ComposeMaps.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/04-ex2m-composing-maps/ComposeMaps.lean:22:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/04-ex2m-composing-maps/ComposeMaps.lean:28:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ComposeMaps.compose ComposeMaps.thrice); fill the GAP regions next

@@ -1,0 +1,3 @@
+11-stuck/demos/BoxMissed  BoxMissed.lean
+elaborated: no errors
+as expected: sorry sq_lt_below_ten sq_lt_below_six

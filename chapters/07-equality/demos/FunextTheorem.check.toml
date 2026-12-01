@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-04 (REASON: what funext says and what it rests on, its #check card in a :::deeper fold;
+# the intro refusal behind the local tag funext-is-forall; funext with no name leaves the dagger
+# name x✝, which rw can still fill a hole with). Owner: the 07-04 builder.
+expect = "pass"

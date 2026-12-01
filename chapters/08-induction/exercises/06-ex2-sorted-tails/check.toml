@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 08-06-ex2 (core, code). Stage II: `sorted_tail` is the worked proof of the lesson, supplied as a
+# model; the learner proves two new statements about a list with two known elements. Each witness
+# applies its theorem to the real derivation `sorted_125`. `contradiction` would not help here:
+# both goals are positive.
+expect          = "sorry sorted_tail_tail sorted_head_le sorted_tail_tail_witness sorted_head_le_witness"
+goal            = "pass"
+locked          = ["sorted_tail_tail", "sorted_head_le"]
+witness         = ["sorted_tail_tail_witness", "sorted_head_le_witness"]
+witness_applies = { sorted_tail_tail_witness = "sorted_tail_tail", sorted_head_le_witness = "sorted_head_le" }
+hypotheses      = "all-used"

@@ -1,0 +1,36 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [List.length_append, List.length_nil]",
+   "range": [12, 2, 12, 49],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages":
+   [{"text":
+     "unsolved goals\nxs ys : List Nat\n⊢ 0 + xs.length + ys.length = xs.length + ys.length",
+     "severity": "error",
+     "range": [11, 93, 12, 49]}],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SimpOnlyFrontNil.front_length",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "xs ys : List Nat\n⊢ ([] ++ xs ++ ys).length = xs.length + ys.length",
+     "target": "([] ++ xs ++ ys).length = xs.length + ys.length",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "List Nat", "names": ["xs", "ys"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "xs ys : List Nat\n⊢ 0 + xs.length + ys.length = xs.length + ys.length",
+     "target": "0 + xs.length + ys.length = xs.length + ys.length",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "List Nat", "names": ["xs", "ys"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "10-automation/demos/SimpOnlyFrontNil",
+ "decl": "SimpOnlyFrontNil.front_length"}

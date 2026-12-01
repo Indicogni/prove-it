@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 560" role="img">
+  <title>Each decision procedure has a typical territory; grind's territory contains omega's linear arithmetic and more, the territories overlap, simp runs through all of them, and some true claims sit outside every territory</title>
+  <desc>A map of regions, each with its own border and a label. Top: decide, drawn with a dashed border, for closed questions over finite data. The goal "91 is not prime, with the definition unfolded" sits in it. Below, a large region with a thick solid border: grind, from lesson 10-03. Inside grind, a region with a thin solid border: omega, linear arithmetic over Nat and Int with variables. The top of the omega region overlaps decide, and the goal "7 divides 91" sits in that overlap, inside all three. Inside omega: "x minus 1 plus 1 equals x, given 0 less than x" and "n mod 2 is 0 or 1". Inside grind but outside omega: "f a = c from a = b and f b = c", an equality goal about an unknown function, and products multiplied out. Below grind, a box with a red dashed border marked outside every territory holds "x times x is at most y times y, given x at most y". A double line, simp, runs from the top through decide, omega and grind and ends at the bottom of grind, above the outside box: it is a road of rewrites, not a region; it can carry a goal into a territory but decides nothing. At the bottom, two boxes for tools later in the course: bv_decide for bit-vector logic in chapter 23, and Mathlib's ring, linarith and norm_num in chapter 31.</desc>
+  <text class="fig-label" x="150" y="16" text-anchor="middle">Where each tool usually works.</text>
+  <text class="fig-muted" x="150" y="31" text-anchor="middle">Borders are rough; each has its own line.</text>
+  <rect class="fig-fence" x="8" y="42" width="284" height="100" rx="14"/>
+  <text class="fig-goal" x="16" y="60">decide</text>
+  <text class="fig-muted" x="70" y="60">(dashed border)</text>
+  <text class="fig-muted" x="16" y="75">closed questions, finite data</text>
+  <text class="fig-ink" x="16" y="94">• 91 is not prime (unfolded)</text>
+  <rect class="fig-line-accent" x="40" y="108" width="252" height="252" rx="14"/>
+  <rect class="fig-line" x="52" y="120" width="226" height="134" rx="12"/>
+  <text class="fig-ink" x="60" y="136">• 7 divides 91: all three</text>
+  <text class="fig-goal" x="60" y="162">omega</text>
+  <text class="fig-muted" x="104" y="162">(thin solid)</text>
+  <text class="fig-muted" x="60" y="177">linear arithmetic over</text>
+  <text class="fig-muted" x="60" y="191">Nat and Int, with variables</text>
+  <text class="fig-ink" x="60" y="211">• x − 1 + 1 = x if 0 &lt; x</text>
+  <text class="fig-ink" x="60" y="227">• n mod 2 is 0 or 1</text>
+  <text class="fig-goal" x="52" y="276">grind (10-03)</text>
+  <text class="fig-muted" x="148" y="276">(thick solid)</text>
+  <text class="fig-muted" x="52" y="291">equality, cases, linear</text>
+  <text class="fig-muted" x="52" y="305">arithmetic, products</text>
+  <text class="fig-muted" x="52" y="319">multiplied out</text>
+  <text class="fig-ink" x="52" y="340">• f a = c from a=b, f b=c</text>
+  <rect class="fig-arrow dead" x="8" y="372" width="284" height="44" rx="10"/>
+  <text class="fig-failed" x="16" y="389">outside every territory</text>
+  <text class="fig-ink" x="16" y="406">• x·x ≤ y·y, given x ≤ y</text>
+  <path class="fig-line-accent" d="M250 40 C 247 110, 255 180, 249 250 S 246 320, 250 362"/>
+  <path class="fig-line-accent" d="M258 40 C 255 110, 263 180, 257 250 S 254 320, 258 362"/>
+  <text class="fig-accent" x="16" y="440">simp (double line) is a road, not</text>
+  <text class="fig-muted" x="16" y="454">a region: it crosses each tool's region;</text>
+  <text class="fig-muted" x="16" y="468">it can carry a goal into a</text>
+  <text class="fig-muted" x="16" y="482">territory, and it decides nothing</text>
+  <text class="fig-muted" x="8" y="506">Later in the course:</text>
+  <g class="fig-card"><rect x="8" y="514" width="138" height="36" rx="8"/></g>
+  <text class="fig-muted" x="77" y="529" text-anchor="middle">bv_decide (23)</text>
+  <text class="fig-muted" x="77" y="543" text-anchor="middle">bit-vector logic</text>
+  <g class="fig-card"><rect x="154" y="514" width="138" height="36" rx="8"/></g>
+  <text class="fig-muted" x="223" y="529" text-anchor="middle">Mathlib (31): ring,</text>
+  <text class="fig-muted" x="223" y="543" text-anchor="middle">linarith, norm_num</text>
+</svg>

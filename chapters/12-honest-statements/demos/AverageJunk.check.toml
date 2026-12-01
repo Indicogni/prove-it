@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-03 code pair (the average): `averageOf []` is 0 by the junk value of 0 / 0, and the claim
+# "every score at least 5 gives an average at least 5" fails exactly at the empty list, where its
+# premise holds vacuously (12-02) and the average is junk. The guard is `xs ≠ []`.
+expect = "pass"

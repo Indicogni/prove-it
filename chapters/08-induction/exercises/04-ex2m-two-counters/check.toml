@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 08-04 core (math). Fixer round 1: `climb` has two arguments that change in its recursive call,
+# so the learner has to find both (the lesson's model `prog_eq` has one). g1: `induction n
+# generalizing a b with`, each case opens `climb` (and uses `ih` in the step) before `omega`.
+# Generalizing only one of `a`, `b` gets stuck: `ih` fixes the other. g2: `rw [climb_eq]` then
+# `omega`; a direct induction for g2 gets stuck at the starting pair (1, 2).
+expect     = "sorry climb_eq climb_zero"
+goal       = "pass"
+locked     = ["prog_eq", "climb_eq", "climb_zero"]
+witness    = "none reason=no hypotheses: both statements hold for every number of rounds and starting pair"
+hypotheses = "all-used"

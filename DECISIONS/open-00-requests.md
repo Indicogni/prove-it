@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-00 Chapter 00: site, engine and integrator requests
 
-Status: open (site owner: §1 to §4, §10 to §13, §19 to §22, §27, §30; engine owner: §5, §6, §14 to §16, §23, §29; integrator: §7 to §9, §17, §24 to §26, §28). **Blocking for chapter 00's definition of done (§16.2), marked by the round-1 fixer: §2, §3, §4, §5 and §14**, unless the owner records a deferral per AUTHORING §16.3. The others are not blocking: chapter 00 ships the workaround named in each section. Recorded 2026-11-30 by the chapter 00 lead; round-1 fixer additions dated below.
+Status: engine items §5, §14, §15, §16 and §29 resolved 2026-12-01 by the engine owner (below); otherwise open (site owner: §1 to §4, §10 to §13, §19 to §22, §27, §30; engine owner: §5, §6, §14 to §16, §23, §29; integrator: §7 to §9, §17, §24 to §26, §28). **Blocking for chapter 00's definition of done (§16.2), marked by the round-1 fixer: §2, §3, §4, §5 and §14**, unless the owner records a deferral per AUTHORING §16.3. The others are not blocking: chapter 00 ships the workaround named in each section. Recorded 2026-11-30 by the chapter 00 lead; round-1 fixer additions dated below.
 
 ## 1. Proof Theater: a plain-English gloss beside each step (site)
 
@@ -152,6 +152,8 @@ Status: open, not blocking. Recorded 2026-11-30 by lesson builder 00-03.
 **What the chapter does now.** Each EXPLAIN IT beat lists the three program prompts in full, and HINTS.md's "check your explanation" sections answer those prompts. The notes file shows the other headings.
 
 **Request.** `./prove notes NN` reads each lesson's `explain` field and writes the matching prompt set (§7.7), with the optional fourth line for both.
+
+Chapter applied (chapter 02 fixer, round 1, 2026-12-01): on a scratch copy, `./prove --root <scratch> notes 02` writes "What this code computes, in my own words", "On which inputs it might surprise me", "What a test of it can and cannot tell me" and the optional fourth line under every chapter 02 heading, so all seven chapter 02 EXPLAIN IT beats dropped their "the notes file may show the headings meant for lessons that prove a theorem" sentence. The notes file path is named once, in the chapter README.
 
 ## 15. `./prove my-proofs init` fails; `export` is a stub (engine, from 00-05)
 
@@ -306,3 +308,13 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2
 **What the chapter does now.** No prose change: the full goal after `unfold clamp` is in the `:::state …@s1 after` of "Where omega got stuck", and the LAB's Proof Theater shows it too.
 
 **Request.** Wrap long goal lines inside tree cards (or let each card scroll in the narrow view), so no goal text is cut.
+
+## Engine items, resolved (engine owner, 2026-12-01)
+
+- **§5 Hidden-check wording for value items:** a failing hidden `#guard` names the expression and the learner's value, with no advice about statements (selftest rows 154 and 157; open-02-requests §2 extends it to `example … := rfl`, row 190).
+- **§14 `./prove notes` for `explain: program` lessons:** each lesson's prompt set comes from its `explain` field (row 159).
+- **§15 `./prove my-proofs init` and `export`:** `my-proofs-template/` ships; `init`, `export` and `doctor --project` work (rows 133, 134, 148 to 153).
+- **§16 `./prove path math --lens math`:** sets both (row 158).
+- **§29 Raw log for value items:** a value item in its starter state does not advertise the raw log, and the log leaves out the supplied `#eval` value (row 156).
+
+§6 and §23 (engine) stay open.

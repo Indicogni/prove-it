@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-03 (the :::deeper fold on the motive trap; the READMEs and hints of 07-03-ex2 and
+# 07-03-ex2m warn about `rw [h] at hs`). `s.index` is `@Slot.index size s`, so `rw [h] at hs`
+# abstracts the hidden `size` too and the motive does not type-check. `rw [h, hs]` on the goal fails
+# the same way, because the goal still holds `s.index`; the file never shows a working order, so it
+# proves no statement of 07-03-ex2 (slot_last) or 07-03-ex2m (residue_last).
+# Also used by the 07-03-st hints: with `h : 32 = size`, `rw [← h]` on the goal hits the same trap.
+expect = "pass"

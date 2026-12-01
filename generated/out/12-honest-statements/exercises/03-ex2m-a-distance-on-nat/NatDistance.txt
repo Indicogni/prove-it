@@ -1,0 +1,6 @@
+12-03-ex2m  NatDistance.lean  (theorem dist_symm, theorem dist_self, theorem gap_not_distance, theorem dist_eq_zero, theorem dist_triangle, theorem dist_eq_zero_witness)
+elaborated: no errors
+chapters/12-honest-statements/exercises/03-ex2m-a-distance-on-nat/NatDistance.lean:33:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/03-ex2m-a-distance-on-nat/NatDistance.lean:38:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/03-ex2m-a-distance-on-nat/NatDistance.lean:43:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry gap_not_distance dist_eq_zero dist_triangle dist_eq_zero_witness); fill the GAP regions next

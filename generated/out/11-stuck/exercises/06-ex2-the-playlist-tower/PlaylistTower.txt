@@ -1,0 +1,5 @@
+11-06-ex2  PlaylistTower.lean  (theorem addTrack_le, theorem buildPlaylist_four, theorem buildPlaylist_le)
+elaborated: no errors
+chapters/11-stuck/exercises/06-ex2-the-playlist-tower/PlaylistTower.lean:30:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/06-ex2-the-playlist-tower/PlaylistTower.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry buildPlaylist_four buildPlaylist_le buildPlaylist_four_witness buildPlaylist_le_witness); fill the GAP regions next

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 11-03 warm-up: guess each name from the statement, #check it, then exact it. search = true: the
+# three library facts (List.length_append, List.length_reverse, Nat.dvd_add) have no construct
+# rows yet (DECISIONS/open-11-construct-rows.md), and finding them is the exercise (§3.7 rule 6).
+# The search tactics are denied so the final file names its lemmas; simp is denied because it
+# closes the two length goals without naming anything (policy spike, 2026-12-01). omega and
+# decide fail on all three goals. Fixer round 1: simp_all closed the length goals without naming a
+# lemma (reviewer walk), so simp_all, simpa, simp? and grind are denied too.
+expect          = "sorry length_append_eq length_reverse_eq dvd_add_of_dvd_of_dvd dvd_add_of_dvd_of_dvd_witness"
+goal            = "pass"
+locked          = ["length_append_eq", "length_reverse_eq", "dvd_add_of_dvd_of_dvd"]
+witness         = ["dvd_add_of_dvd_of_dvd_witness"]
+witness_applies = { dvd_add_of_dvd_of_dvd_witness = "dvd_add_of_dvd_of_dvd" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "simp", "simp_all", "simpa", "simp?", "grind"]

@@ -1,0 +1,5 @@
+02-00-ex2  PeanoArith.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/00-ex2-peano-arithmetic/PeanoArith.lean:39:4: warning: declaration uses `sorry`
+chapters/02-data-you-define/exercises/00-ex2-peano-arithmetic/PeanoArith.lean:45:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry PeanoArith.MyNat.pred PeanoArith.MyNat.mul); fill the GAP regions next

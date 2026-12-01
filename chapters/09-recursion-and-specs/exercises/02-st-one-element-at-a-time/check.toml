@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 09-02-st: read the states after two `rcases … List.mem_cons.mp …` lines and a `cases` on
+# `x ∈ []` (two goals; the tail hypotheses `x ∈ [2]` and `x ∈ []`; no goals), answer in
+# ANSWERS.toml (graded against solutions/…/ANSWERS.toml), then prove `le_nine_of_mem` the same
+# way. This is the move Gate 09 needs for "every element is at most the result". The witness
+# applies the theorem to a real membership proof.
+# Deviation from the brief (AUDIT-LOG/09.md, 09-02): the brief's item (the state after `cases h`
+# on `Sorted (x :: y :: rest)`, then `sorted_tail`) repeats 08-06's worked example `sorted_tail`
+# and its Core `08-06-ex2`; this item reads the lesson's new construct, `List.mem_cons`, instead.
+# `decide` and `trivial` are denied: `revert x; decide` and `revert x; trivial` (`trivial` tries
+# `decide`) close the GAP without taking `h` apart, the skill the item practises (as 09-02-ex1).
+# The honest routes, `rcases … List.mem_cons.mp …` or `cases h` with `next`, still pass.
+expect          = "sorry le_nine_of_mem le_nine_of_mem_witness"
+goal            = "pass"
+locked          = ["le_nine_of_mem"]
+witness         = ["le_nine_of_mem_witness"]
+witness_applies = { le_nine_of_mem_witness = "le_nine_of_mem" }
+hypotheses      = "all-used"
+tactics_deny    = ["decide", "trivial"]

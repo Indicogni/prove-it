@@ -1,0 +1,8 @@
+01-01-ex1  PredictValues.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/01-ex1-predict-the-value/PredictValues.lean:11:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex1-predict-the-value/PredictValues.lean:17:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex1-predict-the-value/PredictValues.lean:23:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex1-predict-the-value/PredictValues.lean:29:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/01-ex1-predict-the-value/PredictValues.lean:35:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry PredictValues.v1 PredictValues.v2 PredictValues.v3 PredictValues.v4 PredictValues.v5); fill the GAP regions next

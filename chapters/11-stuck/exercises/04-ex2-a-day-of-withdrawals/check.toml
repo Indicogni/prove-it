@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# 11-04 core (code). The learner states the one-payment lemma in `helpers`, without a hypothesis
+# (spend_le : spend balance cost ≤ balance, by_cases then rw [spend, ite_eq_left hc] / ite_eq_right
+# and omega), then proves spendAll_le by `induction costs generalizing balance`: nil is
+# rw [spendAll] and omega; cons takes ih at spend balance cost and the lemma, rw [spendAll], omega.
+# Without the lemma, omega fails in the cons case: `spend balance cost` is an atom it cannot bound.
+# Without `have h1 := ih (spend balance cost)`, omega fails too: it does not instantiate the ∀ of ih.
+# `search = true`: ite_eq_left / ite_eq_right are not registered yet (open-11-construct-rows).
+# Fixer round 1: grind, or an inline by_cases and simp_all, passed with an empty helpers region
+# (reviewer walk), so grind and simp_all are denied.
+# Fixer round 2: the extraction is graded as far as the engine allows. `names_used` asks
+# spendAll_le to cite `spend_le` (the README names it), so an inline `have step` or a closer that
+# never names the fact fails. Not caught: a local `have spend_le : … := by by_cases …` inside the
+# step (names_used is textual; a hidden check may not name a learner helper, and
+# constructs_deny_by_name does not refuse tactic kinds): DECISIONS/open-11-04-ex2-helper.md.
+expect     = "sorry spendAll_le"
+goal       = "pass"
+locked     = ["spendAll_le"]
+witness    = "none reason=spendAll_le has no hypotheses: it holds for every balance and every list of costs"
+hypotheses = "all-used"
+search     = true
+tactics_deny = ["grind", "simp_all"]
+names_used = { spendAll_le = ["spend_le"] }

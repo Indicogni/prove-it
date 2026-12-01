@@ -1,0 +1,322 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "by_cases hc : balance + amount ≤ cap",
+   "range": [23, 2, 23, 38],
+   "part": "learner",
+   "new": ["g2", "g3"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "«tacticBy_cases_:_»",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g1"],
+   "before":
+   [{"text": "balance amount cap : Nat\n⊢ refundFixed balance amount cap ≤ cap",
+     "target": "refundFixed balance amount cap ≤ cap",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ refundFixed balance amount cap ≤ cap",
+     "target": "refundFixed balance amount cap ≤ cap",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"},
+    {"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ refundFixed balance amount cap ≤ cap",
+     "target": "refundFixed balance amount cap ≤ cap",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}]},
+  {"tactic": "rw [refundFixed, ite_eq_left hc]",
+   "range": [24, 4, 24, 36],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ refundFixed balance amount cap ≤ cap",
+     "target": "refundFixed balance amount cap ≤ cap",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"}]},
+  {"tactic": "refundFixed",
+   "range": [24, 8, 24, 20],
+   "part": "learner",
+   "new": ["g5"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ refundFixed balance amount cap ≤ cap",
+     "target": "refundFixed balance amount cap ≤ cap",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ (if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "target":
+     "(if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"}]},
+  {"tactic": "ite_eq_left hc",
+   "range": [24, 21, 24, 35],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ (if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "target":
+     "(if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"}]},
+  {"tactic": "omega",
+   "range": [25, 4, 25, 9],
+   "part": "learner",
+   "new": [],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case pos\nbalance amount cap : Nat\nhc : balance + amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "pos"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "rw [refundFixed, ite_eq_right hc]",
+   "range": [26, 4, 26, 37],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ refundFixed balance amount cap ≤ cap",
+     "target": "refundFixed balance amount cap ≤ cap",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ cap ≤ cap",
+     "target": "cap ≤ cap",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}]},
+  {"tactic": "refundFixed",
+   "range": [26, 8, 26, 20],
+   "part": "learner",
+   "new": ["g7"],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ refundFixed balance amount cap ≤ cap",
+     "target": "refundFixed balance amount cap ≤ cap",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ (if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "target":
+     "(if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}]},
+  {"tactic": "ite_eq_right hc",
+   "range": [26, 21, 26, 36],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 8,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g7"],
+   "before":
+   [{"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ (if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "target":
+     "(if balance + amount ≤ cap then balance + amount else cap) ≤ cap",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ cap ≤ cap",
+     "target": "cap ≤ cap",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}]},
+  {"tactic": "omega",
+   "range": [27, 4, 27, 9],
+   "part": "learner",
+   "new": [],
+   "n": 9,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "RefundTower.refundFixed_le_cap",
+   "closed": ["g6"],
+   "before":
+   [{"text":
+     "case neg\nbalance amount cap : Nat\nhc : ¬balance + amount ≤ cap\n⊢ cap ≤ cap",
+     "target": "cap ≤ cap",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "¬balance + amount ≤ cap", "names": ["hc"]}],
+     "case": "neg"}],
+   "anchor": null,
+   "after": []},
+  {"tactic":
+   "show refundFixed (refundFixed (refundFixed balance a 100) b 100) c 100 ≤ 100",
+   "range": [32, 2, 32, 78],
+   "part": "learner",
+   "new": ["g9"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "show",
+   "failed": false,
+   "decl": "RefundTower.three_refunds",
+   "closed": ["g8"],
+   "before":
+   [{"text": "balance a b c : Nat\n⊢ refundAll 100 balance [a, b, c] ≤ 100",
+     "target": "refundAll 100 balance [a, b, c] ≤ 100",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "a", "b", "c"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "balance a b c : Nat\n⊢ refundFixed (refundFixed (refundFixed balance a 100) b 100) c 100 ≤ 100",
+     "target":
+     "refundFixed (refundFixed (refundFixed balance a 100) b 100) c 100 ≤ 100",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "a", "b", "c"]}],
+     "case": null}]},
+  {"tactic":
+   "exact refundFixed_le_cap (refundFixed (refundFixed balance a 100) b 100) c 100",
+   "range": [33, 2, 33, 80],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "RefundTower.three_refunds",
+   "closed": ["g9"],
+   "before":
+   [{"text":
+     "balance a b c : Nat\n⊢ refundFixed (refundFixed (refundFixed balance a 100) b 100) c 100 ≤ 100",
+     "target":
+     "refundFixed (refundFixed (refundFixed balance a 100) b 100) c 100 ≤ 100",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "a", "b", "c"]}],
+     "case": null}],
+   "anchor": "s2",
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/examples/RefundTower",
+ "decl": "RefundTower.refundFixed_le_cap"}

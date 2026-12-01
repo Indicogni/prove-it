@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 10-02 core (code). g2 has a free variable: `decide` alone reports decide-free-variables;
+# `revert s` then `decide`, or `exact codes_below_600 s h`, passes.
+expect          = "sorry codes_below_600 code_below_600 code_below_600_witness"
+goal            = "pass"
+locked          = ["shouldRetry_503", "codes_below_600", "code_below_600"]
+witness         = ["code_below_600_witness"]
+witness_applies = { code_below_600_witness = "code_below_600" }
+hypotheses      = "all-used"

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 12-03 LAB (Evaluation Stepper, model labs/models/evaluation-stepper/12-honest-statements/
+# demos/WithdrawFrames.json). Every neighbouring pair of frames of `withdraw 20 100 + 100` (to 100:
+# the 20 left the account and 100 came back) and `averageOf []` (to 0, through 0 / 0) is checked by
+# rfl. Definitions copied from demos/WithdrawJunk and demos/AverageJunk. Owned by the 12-03 builder.
+expect = "pass"

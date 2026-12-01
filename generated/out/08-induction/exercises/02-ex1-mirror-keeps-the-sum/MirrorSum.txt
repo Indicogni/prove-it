@@ -1,0 +1,4 @@
+08-02-ex1  MirrorSum.lean  (theorem total_mirror)
+elaborated: no errors
+chapters/08-induction/exercises/02-ex1-mirror-keeps-the-sum/MirrorSum.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry total_mirror); fill the GAP regions next

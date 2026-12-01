@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06: a minimal working example of the 11-01 refund failure: the stuck goal of
+# demos/RefundStuck at the failing omega, as a standalone `example` with its hypotheses, plus
+# `trace_state` so a reader sees the state in the messages. Same omega message as RefundStuck.
+expect = "error omega-failed"

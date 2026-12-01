@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 08-04 read-the-error (M40): the hypothesis is about `sumLoop k acc`; the goal needs
+# `sumLoop k (acc + (k + 1))`. The claim is true; the hypothesis is too weak. The fix is
+# `induction n generalizing acc`.
+expect = "error omega-failed"

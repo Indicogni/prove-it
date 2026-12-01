@@ -1,0 +1,6 @@
+11-stuck/demos/SixDvdPlan  SixDvdPlan.lean
+elaborated: no errors
+chapters/11-stuck/demos/SixDvdPlan.lean:12:8: warning: declaration uses `sorry`
+chapters/11-stuck/demos/SixDvdPlan.lean:16:8: warning: declaration uses `sorry`
+chapters/11-stuck/demos/SixDvdPlan.lean:20:8: warning: declaration uses `sorry`
+as expected: sorry

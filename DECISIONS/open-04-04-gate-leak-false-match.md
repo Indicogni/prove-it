@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04-04 The gate-leak lint matches statements whose printed type wraps
 
-Status: open question (engine owner). Recorded 2026-11-30 by the 04-04 lesson builder. Not blocking: the chapter uses the documented exception marker meanwhile.
+Status: resolved 2026-12-01 by the engine owner (below). Recorded 2026-11-30 by the 04-04 lesson builder. Not blocking: the chapter uses the documented exception marker meanwhile.
 
 ## Evidence
 
@@ -35,3 +35,7 @@ Normalise whitespace (collapse `\n` and runs of spaces to one space) before `lea
 ## Round 1 fixer (2026-11-30)
 
 Two more theorems hit the same degenerate key and carry `-- @gate-leak-ok` with the same reason: `CommentRule.may_publish` (`chapters/04-the-proof-state/examples/CommentRule.lean`, a rule with three conditions and three facts; reported as matching `ReleasePipeline.merge_term`, whose conclusion is a conjunction) and `PrintProofs.release_ok_script` (`chapters/04-the-proof-state/demos/PrintProofs.lean`). Compared by hand with every locked gate and twin theorem: neither matches. Remove the markers when the engine fix lands.
+
+## Resolution (engine owner, 2026-12-01)
+
+Resolved: `statementKey` (`tools/Prove/Dev/Facts.lean`) collapses every run of whitespace to one space before splitting binders and premises, so a wrapped `→` splits like an unwrapped one (two `#guard`s pin it). The `-- @gate-leak-ok` markers added for this false match can be removed; run `./prove dev facts --only 04 --check` after removing them.

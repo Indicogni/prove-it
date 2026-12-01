@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Review 07, policy lesson 07-05. The flaw: after
+# `rw [Nat.mul_comm]` the goal is `e.eval * 0 = 0`, which is true by computation (`*` on Nat
+# recurses on its second argument, 07-01), but the `rfl` that `rw` tries afterwards unfolds only
+# reducible definitions (07-02, local tag rw-closes-by-computation; demos/RwStopsShort), so the
+# goal stays open. Fix: the tactic `rfl` after the rewrite (reference), or `omega` alone.
+expect     = "unsolved"
+goal       = "pass"
+locked     = ["eval_zero_mul"]
+witness    = "none reason=no hypotheses: the rule is stated for every expression"
+hypotheses = "all-used"

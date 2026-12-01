@@ -1,0 +1,4 @@
+02-03-ex1  PhaseMayAct.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/03-ex1-every-phase-listed/PhaseMayAct.lean:18:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry PhaseMayAct.Phase.mayAct); fill the GAP regions next

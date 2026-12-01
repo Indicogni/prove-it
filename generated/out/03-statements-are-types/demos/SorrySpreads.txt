@@ -1,0 +1,4 @@
+03-statements-are-types/demos/SorrySpreads  SorrySpreads.lean
+elaborated: no errors
+chapters/03-statements-are-types/demos/SorrySpreads.lean:19:8: warning: declaration uses `sorry`
+as expected: sorry even_ten even_twelve

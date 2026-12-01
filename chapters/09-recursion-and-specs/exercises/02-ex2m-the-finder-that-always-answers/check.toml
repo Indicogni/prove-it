@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-02-ex2m (core, math). Stage II: the model pair for `neverFinds` (sound, not complete) is
+# supplied complete; the learner proves the mirror pair for `alwaysOne` (complete, not sound).
+# Deviation from the brief (AUDIT-LOG/09.md, 09-02): the brief had the learner re-prove the
+# lesson's always-`none` pair for a renamed function; the mirror needs the same moves on a changed
+# statement and shows that completeness alone is not a specification either. Both statements are
+# closed (no hypotheses), so there is nothing for a witness to satisfy.
+expect          = "sorry alwaysOne_complete alwaysOne_unsound"
+goal            = "pass"
+locked          = ["neverFinds_sound", "neverFinds_incomplete", "alwaysOne_complete", "alwaysOne_unsound"]
+witness         = "none reason=both statements are closed; neither has a hypothesis"
+hypotheses      = "all-used"

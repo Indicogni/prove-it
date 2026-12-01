@@ -102,7 +102,72 @@
           "lesson": "30-01"
         }
       ],
-      "misread": "any Lean version works with any Mathlib"
+      "misread": "lake new picks the course's Lean"
+    },
+    {
+      "id": "I905",
+      "title": "`insert`'s cases: the new second element, and four pairings of two splits",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-05"
+        }
+      ],
+      "misread": "splitting the goal also splits the induction hypothesis"
+    },
+    {
+      "id": "I906",
+      "title": "The call tree of `fib 5` against the loop's row of calls",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-01"
+        }
+      ],
+      "misread": "a recursive function always makes one call per step"
+    },
+    {
+      "id": "I907",
+      "title": "The loop's window on two neighbouring Fibonacci numbers",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-01"
+        }
+      ],
+      "misread": "the invariant holds only at the start position 0"
+    },
+    {
+      "id": "I908",
+      "title": "What runs and what the logic sees, per kind of recursive definition",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-03"
+        }
+      ],
+      "misread": "a definition Lean accepts can always be computed inside a proof"
+    },
+    {
+      "id": "I909",
+      "title": "`partial_fixpoint`: the flat order on answers, and the least of the functions that satisfy the equation",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "09-04"
+        }
+      ],
+      "misread": "the equation determines the function"
     }
   ]
 }

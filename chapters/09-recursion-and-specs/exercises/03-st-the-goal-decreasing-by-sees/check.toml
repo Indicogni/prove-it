@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-03-st (read the proof state). The learner reads the goal pinned in demos/EuclidMeasure.lean
+# (`h✝ : ¬b = 0 ⊢ a % b < b`; the call sits in the `else` branch) and predicts the goal of the
+# swapped `gcdMod` (`b % a < a`). Answers in solutions/…/ANSWERS.toml. g1: `Nat.mod_lt b` with
+# `0 < a` from `h` by `omega` (or a `have` first).
+expect     = "sorry mod_shrinks gcdMod mod_shrinks_witness"
+goal       = "pass"
+locked     = ["mod_shrinks", "mod_shrinks_witness"]
+witness    = ["mod_shrinks_witness"]
+witness_applies = { mod_shrinks_witness = "mod_shrinks" }
+hypotheses = "all-used"

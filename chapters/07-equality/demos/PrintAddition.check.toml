@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01 (REASON: #print Nat.add, the two equations of +, and #reduce). Version-scoped: the
+# #reduce outputs print Lean's internal recursion (Nat.rec, PUnit.unit) and may change on a toolchain bump.
+expect = "pass"

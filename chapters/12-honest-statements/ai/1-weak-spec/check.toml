@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). AI item 12-ai1, flawed (tag `spec-incomplete`). The
+# assistant's proof is correct and sits outside the GAP regions (overlay rule); its statement says
+# "sorted" and "the same values" but not "each as often", so the duplicate-dropping `sortScores`
+# satisfies it. The learner proves three locked facts about the input [2, 1, 2], each decidable:
+# the output, the claim on it, and the refutation of `SortsTo` on it.
+expect     = "sorry drops_repeat claim_holds_on_sample not_sortsTo"
+goal       = "pass"
+locked     = ["drops_repeat", "claim_holds_on_sample", "not_sortsTo"]
+witness    = "none reason=the three theorems are about one concrete input and have no hypotheses"
+hypotheses = "all-used"

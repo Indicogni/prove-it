@@ -1,0 +1,5 @@
+10-01-ex2m  ParityStep.lean  (theorem parity_two_mul_add_one, theorem parity_odd_add_even)
+elaborated: no errors
+chapters/10-automation/exercises/01-ex2m-parity-by-simp/ParityStep.lean:34:16: warning: declaration uses `sorry`
+chapters/10-automation/exercises/01-ex2m-parity-by-simp/ParityStep.lean:40:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry parity_two_mul_add_one parity_odd_add_even); fill the GAP regions next

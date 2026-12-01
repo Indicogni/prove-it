@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 11-06-ex1 · Model answer
+
+After `induction n` without `with`, the step shows `n✝ : Nat` and `a✝ : steps3 n✝ % 3 = 1`: Lean made the predecessor and the induction hypothesis but gave them inaccessible names. `rename_i k ih` names them, in the order the state lists them, so the next lines can use `k` and `ih`. `rw [steps3]` turns `steps3 (k + 1)` into `steps3 k + 3`, and adding 3 does not change the remainder mod 3: `add_three_mod (steps3 k) ih` says so, and it is the line that needs the name `ih`. (`omega` reads every hypothesis, named or not, so a name matters when a line writes the hypothesis: passing it to a lemma, `have`, `show`, `rw`.) The statement says every value of this counter is 1 mod 3; change the start to 0 and the base case fails.

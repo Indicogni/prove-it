@@ -1,0 +1,7 @@
+10-automation/demos/MemberNeedsDecEq  MemberNeedsDecEq.lean
+elaborated: 1 error (line 20: failed to synthesize instance of type class)
+chapters/10-automation/demos/MemberNeedsDecEq.lean:20:39: error: failed to synthesize instance of type class
+  Decidable (s ∈ retryable)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

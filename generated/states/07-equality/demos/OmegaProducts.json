@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [11, 2, 11, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\nwhere\n a := ↑y * ↑x\n b := ↑x * ↑y",
+     "severity": "error",
+     "range": [11, 2, 11, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "OmegaProducts._example",
+   "closed": [],
+   "before":
+   [{"text": "x y : Nat\n⊢ x * y = y * x",
+     "target": "x * y = y * x",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Nat", "names": ["x", "y"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "07-equality/demos/OmegaProducts",
+ "decl": "OmegaProducts._example"}

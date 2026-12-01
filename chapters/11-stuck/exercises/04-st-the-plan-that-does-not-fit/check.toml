@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 11-04 read-the-state item: two answers about demos/TwelvePlan.lean, graded against
+# solutions/…/ANSWERS.toml. The misfit is four_dvd_prod4 (pairs grouping, copied from the
+# warm-up); its statement should be the expected type in Lean's message.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

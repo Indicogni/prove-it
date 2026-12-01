@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01 (REASON, the clock of `d ∣ d`: `d * 1` computes to `0 + d`). It no longer holds an
+# `Expr` example: the 07-01-st answer is pinned by the `change` line of that item's protected
+# solution, so no demo proves the 07-01-st statement.
+expect = "pass"

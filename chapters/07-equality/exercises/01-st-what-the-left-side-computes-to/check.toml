@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# The protected answer "0 + e.eval" is the `change` line accepted in demos/LeftSideAnswer.lean
+# (anchor c1), which ends in `sorry` and is quoted by no lesson; no demo proves this statement.
+expect     = "sorry eval_mul_one_of eval_mul_one_of_witness"
+goal       = "pass"
+locked     = ["eval_mul_one_of", "eval_mul_one_of_witness"]
+witness    = ["eval_mul_one_of_witness"]
+witness_applies = { eval_mul_one_of_witness = "eval_mul_one_of" }
+hypotheses = "all-used"

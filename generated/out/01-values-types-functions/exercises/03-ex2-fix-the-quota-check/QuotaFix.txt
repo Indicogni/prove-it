@@ -1,0 +1,5 @@
+01-03-ex2  QuotaFix.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/03-ex2-fix-the-quota-check/QuotaFix.lean:18:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/03-ex2-fix-the-quota-check/QuotaFix.lean:25:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry QuotaFix.canCharge QuotaFix.charge); fill the GAP regions next

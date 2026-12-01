@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rfl",
+   "range": [17, 52, 17, 55],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `rfl` failed: The left-hand side\n  sumTo n\nis not definitionally equal to the right-hand side\n  n * (n + 1) / 2\n\nn : Nat\n⊢ sumTo n = n * (n + 1) / 2",
+     "severity": "error",
+     "range": [17, 52, 17, 55]}],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": true,
+   "decl": "SumToStuck._example",
+   "closed": [],
+   "before":
+   [{"text": "n : Nat\n⊢ sumTo n = n * (n + 1) / 2",
+     "target": "sumTo n = n * (n + 1) / 2",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "01-values-types-functions/demos/SumToStuck",
+ "decl": "SumToStuck._example"}

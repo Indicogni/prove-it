@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 438" role="img">
+  <title>A witness may depend only on names chosen before it: in ∀ n, ∃ m each n gets its own m; in ∃ m, ∀ n one m must serve every n, and for a body such as m &gt; n the value n = m breaks it</title>
+  <desc>Two rows, each drawn in the order the quantifiers are read. Top row, for all n, there exists m: on the left a column of three cards n1, n2, n3, the values given to you first; on the right a column of three cards m1, m2, m3, the values you choose second. An arrow runs from each n to its own m; the label above the arrows reads m may depend on n, so each n gets its own m, as a function from n to m. Bottom row, there exists m, for all n: on the left a single card m, which you choose first; on the right three cards for the values of n that come after it, n1, n2 and a card n = m. Solid arrows run from the one m to n1 and n2. The arrow to the card n = m is dashed and the card is drawn dashed. Below, one line says: one m must serve every n. A second line, marked with a cross, says: for m greater than n, n = m breaks it. Whether one m can serve every n depends on the body; for this body it cannot. A boxed rule at the bottom says: a witness may depend only on names chosen before it.</desc>
+  <defs>
+    <marker id="i14ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">∀ n, ∃ m : n first, then m</text>
+  <text class="fig-goal" x="60" y="40" text-anchor="middle">∀ n</text>
+  <text class="fig-goal" x="240" y="40" text-anchor="middle">∃ m</text>
+  <text class="fig-muted" x="60" y="54" text-anchor="middle">given to you</text>
+  <text class="fig-muted" x="240" y="54" text-anchor="middle">you choose</text>
+  <text class="fig-muted" x="150" y="68" text-anchor="middle">m may depend on n</text>
+  <g class="fig-card"><rect x="20" y="76" width="80" height="24" rx="6"/></g>
+  <g class="fig-card"><rect x="20" y="110" width="80" height="24" rx="6"/></g>
+  <g class="fig-card"><rect x="20" y="144" width="80" height="24" rx="6"/></g>
+  <text class="fig-goal" x="60" y="92" text-anchor="middle">n₁</text>
+  <text class="fig-goal" x="60" y="126" text-anchor="middle">n₂</text>
+  <text class="fig-goal" x="60" y="160" text-anchor="middle">n₃</text>
+  <g class="fig-card"><rect x="200" y="76" width="80" height="24" rx="6"/></g>
+  <g class="fig-card"><rect x="200" y="110" width="80" height="24" rx="6"/></g>
+  <g class="fig-card"><rect x="200" y="144" width="80" height="24" rx="6"/></g>
+  <text class="fig-goal" x="240" y="92" text-anchor="middle">m₁</text>
+  <text class="fig-goal" x="240" y="126" text-anchor="middle">m₂</text>
+  <text class="fig-goal" x="240" y="160" text-anchor="middle">m₃</text>
+  <path class="fig-arrow" d="M102 88 H196" marker-end="url(#i14ah)"/>
+  <path class="fig-arrow" d="M102 122 H196" marker-end="url(#i14ah)"/>
+  <path class="fig-arrow" d="M102 156 H196" marker-end="url(#i14ah)"/>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">each n gets its own m</text>
+  <path class="fig-line" d="M8 202 H292"/>
+  <text class="fig-label" x="8" y="222">∃ m, ∀ n : m first, then n</text>
+  <text class="fig-goal" x="60" y="246" text-anchor="middle">∃ m</text>
+  <text class="fig-goal" x="240" y="246" text-anchor="middle">∀ n</text>
+  <text class="fig-muted" x="60" y="260" text-anchor="middle">you choose first</text>
+  <text class="fig-muted" x="240" y="260" text-anchor="middle">any n, after m</text>
+  <g class="fig-card"><rect x="20" y="304" width="80" height="24" rx="6"/></g>
+  <text class="fig-goal" x="60" y="320" text-anchor="middle">m</text>
+  <g class="fig-card"><rect x="200" y="272" width="80" height="24" rx="6"/></g>
+  <g class="fig-card"><rect x="200" y="304" width="80" height="24" rx="6"/></g>
+  <g class="fig-card failed"><rect x="200" y="336" width="80" height="24" rx="6"/></g>
+  <text class="fig-goal" x="240" y="288" text-anchor="middle">n₁</text>
+  <text class="fig-goal" x="240" y="320" text-anchor="middle">n₂</text>
+  <text class="fig-goal" x="240" y="352" text-anchor="middle">n = m</text>
+  <path class="fig-arrow" d="M102 312 L196 286" marker-end="url(#i14ah)"/>
+  <path class="fig-arrow" d="M102 316 H196" marker-end="url(#i14ah)"/>
+  <path class="fig-arrow dead" d="M102 320 L196 346" marker-end="url(#i14ah)"/>
+  <text class="fig-goal" x="150" y="374" text-anchor="middle">one m must serve every n</text>
+  <text class="fig-failed" x="150" y="388" text-anchor="middle">✗ for m &gt; n: n = m breaks it</text>
+  <rect class="fig-fill" x="8" y="400" width="284" height="34" rx="6"/>
+  <text class="fig-goal" x="150" y="414" text-anchor="middle">A witness may depend only on</text>
+  <text class="fig-goal" x="150" y="428" text-anchor="middle">names chosen before it.</text>
+</svg>

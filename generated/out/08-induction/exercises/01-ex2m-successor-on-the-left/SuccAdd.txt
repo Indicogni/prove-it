@@ -1,0 +1,4 @@
+08-01-ex2m  SuccAdd.lean  (theorem zero_add', theorem succ_add')
+elaborated: no errors
+chapters/08-induction/exercises/01-ex2m-successor-on-the-left/SuccAdd.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry succ_add'); fill the GAP regions next

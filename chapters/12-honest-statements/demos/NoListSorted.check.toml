@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 12-06 read-the-error (HallucinatedLemma): core has no `List.Sorted`, pinned by #guard_msgs in a
+# chapter 12 file, because math-express skips chapter 09 (whose PermRules pins the same message).
+expect = "pass"

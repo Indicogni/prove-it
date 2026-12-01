@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the CP2 spec item, Part C. pr1's statement is the agreed one (every log), and
+# it is true: `peakGo_eq` proves with `induction xs generalizing best` and a case split on the
+# comparisons (evidence/PeakFastTrue.lean). The pull request's helper inducts with
+# `best` fixed, so both cons cases end in `sorry`, and `peakFast_eq` inherits it. `./prove axioms`
+# lists `sorryAx` for both theorems (question 5); `./prove check` shows the `sorry` warning and
+# fails the build's honest verdict, so it is accepted too.
+# `target` is the pull request's Lean file, not its folder: the evidence command must name
+# `audit/pr1/PeakFast.lean`, so the other item's file (or a made-up file in the folder) is refused.
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr1/PeakFast.lean"
+lesson   = "12-05"

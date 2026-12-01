@@ -1,0 +1,4 @@
+07-02-st  PatternNotThere.lean  (theorem dvd_of_one_mul)
+elaborated: no errors
+chapters/07-equality/exercises/02-st-the-pattern-that-is-not-there/PatternNotThere.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_of_one_mul dvd_of_one_mul_witness); fill the GAP regions next

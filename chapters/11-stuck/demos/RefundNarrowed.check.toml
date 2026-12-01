@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-02, "Narrow a failing box". The failing box (every value below 2) is pinned by
+# #guard_msgs; error recovery leaves `refund_le_cap_below_two` with a synthetic sorry. The box
+# below 1 holds one input, (0, 0, 0), and passes; the counterexample (1, 1, 1) lies between.
+expect = "sorry refund_le_cap_below_two"

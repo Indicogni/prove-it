@@ -1,0 +1,4 @@
+08-06-ex2m  EvAdd.lean  (theorem ev_add)
+elaborated: no errors
+chapters/08-induction/exercises/06-ex2m-even-plus-even/EvAdd.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ev_add ev_add_witness); fill the GAP regions next

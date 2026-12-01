@@ -1,0 +1,4 @@
+07-01-st  LeftSideComputes.lean  (theorem eval_mul_one_of, theorem eval_mul_one_of_witness)
+elaborated: no errors
+chapters/07-equality/exercises/01-st-what-the-left-side-computes-to/LeftSideComputes.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry eval_mul_one_of eval_mul_one_of_witness); fill the GAP regions next

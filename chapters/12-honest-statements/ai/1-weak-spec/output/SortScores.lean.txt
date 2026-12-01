@@ -1,0 +1,74 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Uses `Sorted` from the course file: `def Sorted (ys : List Nat) : Prop := ys.Pairwise (· ≤ ·)`.
+
+/-- Insert `x` into an ascending list, skipping it if it is already there. -/
+def insertNoDup (x : Nat) : List Nat → List Nat
+  | [] => [x]
+  | y :: ys => if x < y then x :: y :: ys else if x = y then y :: ys else y :: insertNoDup x ys
+
+/-- Sort the scores. -/
+def sortScores : List Nat → List Nat
+  | [] => []
+  | x :: xs => insertNoDup x (sortScores xs)
+
+theorem mem_insertNoDup (x y : Nat) (ys : List Nat) :
+    y ∈ insertNoDup x ys ↔ y = x ∨ y ∈ ys := by
+  induction ys with
+  | nil => simp [insertNoDup]
+  | cons z zs ih =>
+    unfold insertNoDup
+    by_cases h1 : x < z
+    · simp [h1]
+    · by_cases h2 : x = z
+      · subst h2; simp [h1]
+      · simp [h1, h2, ih, or_left_comm]
+
+theorem sorted_insertNoDup (x : Nat) (ys : List Nat) (h : Sorted ys) :
+    Sorted (insertNoDup x ys) := by
+  induction ys with
+  | nil => simp [insertNoDup, Sorted]
+  | cons z zs ih =>
+    unfold Sorted at h
+    rw [List.pairwise_cons] at h
+    obtain ⟨hz, hzs⟩ := h
+    unfold insertNoDup
+    by_cases h1 : x < z
+    · simp only [h1, ite_true, Sorted, List.pairwise_cons]
+      refine ⟨?_, hz, hzs⟩
+      intro a ha
+      simp at ha
+      rcases ha with rfl | ha
+      · omega
+      · have := hz a ha; omega
+    · by_cases h2 : x = z
+      · subst h2
+        simp only [Nat.lt_irrefl, ite_false, ite_true, Sorted, List.pairwise_cons]
+        exact ⟨hz, hzs⟩
+      · simp only [h1, h2, ite_false, Sorted, List.pairwise_cons]
+        refine ⟨?_, ih hzs⟩
+        intro a ha
+        rw [mem_insertNoDup] at ha
+        rcases ha with rfl | ha
+        · omega
+        · exact hz a ha
+
+/-- `sortScores` returns a sorted list holding exactly the input's values. -/
+theorem sortScores_correct (xs : List Nat) :
+    Sorted (sortScores xs) ∧ (∀ x ∈ xs, x ∈ sortScores xs) ∧ (∀ x ∈ sortScores xs, x ∈ xs) := by
+  induction xs with
+  | nil => simp [sortScores, Sorted]
+  | cons y ys ih =>
+    obtain ⟨hs, h1, h2⟩ := ih
+    refine ⟨sorted_insertNoDup y _ hs, ?_, ?_⟩
+    · intro x hx
+      simp only [sortScores, mem_insertNoDup]
+      simp at hx
+      rcases hx with rfl | hx
+      · exact Or.inl rfl
+      · exact Or.inr (h1 x hx)
+    · intro x hx
+      simp only [sortScores, mem_insertNoDup] at hx
+      rcases hx with rfl | hx
+      · simp
+      · simp [h2 x hx]

@@ -1,0 +1,6 @@
+12-gate-twin  RoundUpSeven.lean  (theorem spec_ref, theorem multiple_add, statement spec)
+elaborated: no errors
+chapters/12-honest-statements/gate/twin/RoundUpSeven.lean:22:4: warning: declaration uses `sorry`
+chapters/12-honest-statements/gate/twin/RoundUpSeven.lean:26:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/gate/twin/RoundUpSeven.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

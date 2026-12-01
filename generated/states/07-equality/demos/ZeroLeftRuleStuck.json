@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rfl",
+   "range": [23, 47, 23, 50],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `rfl` failed: The left-hand side\n  0 + e.eval\nis not definitionally equal to the right-hand side\n  e.eval\n\ne : Expr\n⊢ 0 + e.eval = e.eval",
+     "severity": "error",
+     "range": [23, 47, 23, 50]}],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": true,
+   "decl": "ZeroLeftRuleStuck._example",
+   "closed": [],
+   "before":
+   [{"text": "e : Expr\n⊢ 0 + e.eval = e.eval",
+     "target": "0 + e.eval = e.eval",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Expr", "names": ["e"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "07-equality/demos/ZeroLeftRuleStuck",
+ "decl": "ZeroLeftRuleStuck._example"}

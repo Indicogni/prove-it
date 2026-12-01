@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 10-05-st (read the omega report of demos/SumToAtoms.lean).
+
+[goal_atom]
+answer = ["b", "k * k", "↑k * ↑k", "k*k", "↑k*↑k", "b := ↑k * ↑k"]
+lesson = "10-05"
+
+[fix]
+answer = ["at ih ⊢", "at ih", "ih", "at ih ⊢ (the hypothesis ih)", "the hypothesis ih"]
+lesson = "10-05"

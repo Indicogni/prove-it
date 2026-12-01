@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-02 read-the-error: a witness attempt for the clashing limiter rules; `decide` evaluates the
+# three conditions at rate 50, burst 100 and reports the conjunction false. Every other choice
+# fails too (VacuousLimiter proves False-strength conclusions from the same rules).
+expect = "error decide-failed"

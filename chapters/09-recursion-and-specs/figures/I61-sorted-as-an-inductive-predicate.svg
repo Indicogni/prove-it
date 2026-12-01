@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 404" role="img">
+  <title>A proof that a list is sorted is a tree of rule uses; a list that is not sorted has no such tree</title>
+  <desc>Top panel, a derivation of Sorted [1, 3, 3, 7], drawn as stacked horizontal bars, one bar per rule use, with the premises above each bar and the conclusion below it. The top bar is the rule single: it needs nothing and concludes Sorted [7]. Below it, a bar for the rule cons needs two premises, 3 ≤ 7 and Sorted [7], and concludes Sorted [3, 7]. The next cons bar needs 3 ≤ 3 and Sorted [3, 7] and concludes Sorted [3, 3, 7]. The bottom cons bar needs 1 ≤ 3 and Sorted [3, 3, 7] and concludes Sorted [1, 3, 3, 7]. A note says that each left premise is a comparison of two numbers, and each right premise is the same question about a shorter list. Bottom panel, an attempt at Sorted [1, 4, 2]. Only the rule cons can conclude it, which needs 1 ≤ 4 and Sorted [4, 2]; only cons can conclude Sorted [4, 2], which needs 4 ≤ 2 and Sorted [2]. The premise 4 ≤ 2 sits in a dashed card marked no proof. A note says that no tree exists, so Sorted [1, 4, 2] cannot be proved, and that nothing is computed: a proof is a tree someone builds, not an answer of yes or no.</desc>
+  <text class="fig-label" x="8" y="16">build: a derivation of Sorted [1, 3, 3, 7]</text>
+  <text class="fig-muted" x="210" y="38" text-anchor="middle">needs nothing</text>
+  <line class="fig-line" x1="196" y1="48" x2="250" y2="48"/>
+  <text class="fig-accent" x="254" y="52">single</text>
+  <text class="fig-ink" x="150" y="64" text-anchor="middle">3 ≤ 7</text>
+  <text class="fig-goal" x="225" y="64" text-anchor="middle">Sorted [7]</text>
+  <line class="fig-line" x1="122" y1="76" x2="262" y2="76"/>
+  <text class="fig-accent" x="266" y="80">cons</text>
+  <text class="fig-ink" x="96" y="92" text-anchor="middle">3 ≤ 3</text>
+  <text class="fig-goal" x="196" y="92" text-anchor="middle">Sorted [3, 7]</text>
+  <line class="fig-line" x1="68" y1="104" x2="244" y2="104"/>
+  <text class="fig-accent" x="248" y="108">cons</text>
+  <text class="fig-ink" x="44" y="120" text-anchor="middle">1 ≤ 3</text>
+  <text class="fig-goal" x="164" y="120" text-anchor="middle">Sorted [3, 3, 7]</text>
+  <line class="fig-line" x1="14" y1="132" x2="224" y2="132"/>
+  <text class="fig-accent" x="228" y="136">cons</text>
+  <text class="fig-goal" x="119" y="150" text-anchor="middle">Sorted [1, 3, 3, 7]</text>
+  <text class="fig-ink" x="150" y="176" text-anchor="middle">each bar is one rule: what it needs</text>
+  <text class="fig-ink" x="150" y="190" text-anchor="middle">above, what it concludes below.</text>
+  <text class="fig-ink" x="150" y="204" text-anchor="middle">left: compare two numbers; right: the</text>
+  <text class="fig-ink" x="150" y="218" text-anchor="middle">same question for a shorter list</text>
+  <line class="fig-line" x1="8" y1="234" x2="292" y2="234"/>
+  <text class="fig-label" x="8" y="254">try: Sorted [1, 4, 2]</text>
+  <g class="fig-card failed"><rect x="96" y="266" width="76" height="34" rx="8"/></g>
+  <text class="fig-failed" x="134" y="281" text-anchor="middle">4 ≤ 2</text>
+  <text class="fig-failed" x="134" y="294" text-anchor="middle">no proof</text>
+  <text class="fig-goal" x="225" y="288" text-anchor="middle">Sorted [2]</text>
+  <line class="fig-line" x1="92" y1="308" x2="262" y2="308"/>
+  <text class="fig-accent" x="266" y="312">cons</text>
+  <text class="fig-ink" x="44" y="324" text-anchor="middle">1 ≤ 4</text>
+  <text class="fig-goal" x="178" y="324" text-anchor="middle">Sorted [4, 2]</text>
+  <line class="fig-line" x1="14" y1="336" x2="244" y2="336"/>
+  <text class="fig-accent" x="248" y="340">cons</text>
+  <text class="fig-goal" x="129" y="354" text-anchor="middle">Sorted [1, 4, 2]</text>
+  <text class="fig-ink" x="150" y="378" text-anchor="middle">no tree exists, so no proof exists.</text>
+  <text class="fig-ink" x="150" y="392" text-anchor="middle">nothing is computed: you build the tree</text>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 07-02, rewrite mode: seven rewrites on the goal of shuffle, anchor r1. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/07-equality/demos/RewriteTargets.json.",
+  "mode": "rewrite",
+  "anchors": [
+    {
+      "anchor": "r1",
+      "prompt": "The goal is a + b + c = c + (b + a). For each rewrite, which + changes, and what is the goal after it?",
+      "candidates": [
+        "rw [Nat.add_comm]",
+        "rw [Nat.add_comm a b]",
+        "rw [Nat.add_comm b a]",
+        "rw [Nat.add_comm b c]",
+        "rw [Nat.add_assoc]",
+        "rw [← Nat.add_assoc]",
+        "rw [Nat.zero_add]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>In the first round, grind fires the rule on the goal's own terms through two patterns, f (n + 1) and f n: f 3 matches both, f 0 matches f n, and the three instances put f 2, f 4 and f 1 on the board</title>
+  <desc>Frame 1 of 3. A card holds the rule hf, f of n plus 1 equals f n plus 2, and names its two patterns: f of n plus 1, and f n. Below, a board holds the goal's terms f 3 and f 0. An arrow labelled round one leads to three instance cards. First: f 3 matches the pattern f of n plus 1 with n equal to 2, and writes f 3 = f 2 + 2. Second: f 3 matches the pattern f n with n equal to 3, and writes f 4 = f 3 + 2. Third: f 0 matches the pattern f n with n equal to 0, and writes f 1 = f 0 + 2. At the bottom: new on the board, f 2, f 4 and f 1.</desc>
+  <defs>
+    <marker id="ah66b" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">1  round one: the goal's terms</text>
+  <g class="fig-card"><rect x="8" y="24" width="284" height="54" rx="8"/></g>
+  <text class="fig-muted" x="16" y="39">the rule hf</text>
+  <text class="fig-goal" x="150" y="55" text-anchor="middle">f (n + 1) = f n + 2</text>
+  <text class="fig-muted" x="150" y="71" text-anchor="middle">two patterns: f (n + 1) and f n</text>
+  <text class="fig-muted" x="16" y="98">on the board:</text>
+  <g class="fig-card"><rect x="124" y="86" width="56" height="24" rx="6"/></g>
+  <text class="fig-goal" x="152" y="102" text-anchor="middle">f 3</text>
+  <g class="fig-card"><rect x="192" y="86" width="56" height="24" rx="6"/></g>
+  <text class="fig-goal" x="220" y="102" text-anchor="middle">f 0</text>
+  <path class="fig-arrow" d="M186 112 V128" marker-end="url(#ah66b)"/>
+  <text class="fig-label" x="194" y="124">round one</text>
+  <g class="fig-card"><rect x="16" y="132" width="268" height="36" rx="6"/></g>
+  <text class="fig-muted" x="150" y="146" text-anchor="middle">f 3, pattern f (n + 1), n := 2</text>
+  <text class="fig-ink" x="150" y="161" text-anchor="middle">f 3 = f 2 + 2</text>
+  <g class="fig-card"><rect x="16" y="174" width="268" height="36" rx="6"/></g>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">f 3, pattern f n, n := 3</text>
+  <text class="fig-ink" x="150" y="203" text-anchor="middle">f 4 = f 3 + 2</text>
+  <g class="fig-card"><rect x="16" y="216" width="268" height="36" rx="6"/></g>
+  <text class="fig-muted" x="150" y="230" text-anchor="middle">f 0, pattern f n, n := 0</text>
+  <text class="fig-ink" x="150" y="245" text-anchor="middle">f 1 = f 0 + 2</text>
+  <text class="fig-muted" x="16" y="280">new on the board:</text>
+  <text class="fig-accent" x="156" y="280">f 2, f 4, f 1</text>
+</svg>

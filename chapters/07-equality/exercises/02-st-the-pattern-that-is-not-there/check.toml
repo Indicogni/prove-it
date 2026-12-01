@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 07-02-st: the teammate's attempt is demos/WrongRuleInList.lean. Its list `rw [hb, hk, Nat.mul_one]`
+# fails at the last rule: after hb and hk the goal is `1 * (d * k) = d * k`, which has no `?n * 1`.
+# The fix is `Nat.one_mul`. ANSWERS.toml asks for the failing rule's name.
+expect     = "sorry dvd_of_one_mul dvd_of_one_mul_witness"
+goal       = "pass"
+locked     = ["dvd_of_one_mul"]
+witness    = ["dvd_of_one_mul_witness"]
+witness_applies = { dvd_of_one_mul_witness = "dvd_of_one_mul" }
+hypotheses = "all-used"
+tactics_require = { dvd_of_one_mul = ["rw"] }

@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 566" role="img">
+  <title>simp rewrites with its lemmas again and again until nothing matches; two lemmas that undo each other never reach that point, and Lean's recursion limit stops them without a proof</title>
+  <desc>Top part: a card labelled goal leads to a question card: is there a part of the goal that matches the left side of a lemma in the set? The arrow marked yes leads to a card: replace that part by the lemma's right side. From there an arrow loops back up to the question, marked look again. The arrow marked no leads down to a card: nothing matches, the normal form. From the normal form two cards follow. The left card, drawn with a solid border and a check mark, says: True, or a = a, closed. The right card says: anything else, the rest stays as a goal. Bottom part, separated by a line: two lemma cards, double n rewrites to 2 * n, and 2 * n rewrites to double n, joined by two dashed arrows that go back and forth. Under them, three small cards trace simp on double (a + b): double (a + b) becomes 2 * (a + b) by the first lemma, which becomes double (a + b) again by the second, and an arrow marked and again leads on. The trace ends at a dashed card with a cross: stopped by Lean's recursion limit, not proved. A note says each lemma is true, and together they never reach a normal form.</desc>
+  <defs>
+    <marker id="i25ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g class="fig-card"><rect x="100" y="6" width="100" height="26" rx="8"/></g>
+  <text class="fig-goal" x="150" y="23" text-anchor="middle">goal</text>
+  <path class="fig-arrow" d="M150 32 V46" marker-end="url(#i25ah)"/>
+  <g class="fig-card"><rect x="24" y="50" width="196" height="40" rx="8"/></g>
+  <text x="122" y="66" text-anchor="middle">does a part match the left</text>
+  <text x="122" y="81" text-anchor="middle">side of a lemma in the set?</text>
+  <path class="fig-arrow" d="M122 90 V112" marker-end="url(#i25ah)"/>
+  <text class="fig-label" x="130" y="105">yes</text>
+  <g class="fig-card"><rect x="24" y="116" width="196" height="26" rx="8"/></g>
+  <text x="122" y="133" text-anchor="middle">replace it by the right side</text>
+  <path class="fig-arrow" d="M220 129 H240 V70 H224" marker-end="url(#i25ah)"/>
+  <text class="fig-muted" x="246" y="96">look</text>
+  <text class="fig-muted" x="246" y="110">again</text>
+  <path class="fig-arrow" d="M24 70 H10 V170 H20" marker-end="url(#i25ah)"/>
+  <text class="fig-label" x="14" y="106">no</text>
+  <g class="fig-card"><rect x="24" y="156" width="196" height="28" rx="8"/></g>
+  <text class="fig-goal" x="122" y="174" text-anchor="middle">nothing matches: normal form</text>
+  <path class="fig-arrow" d="M90 184 L76 204" marker-end="url(#i25ah)"/>
+  <path class="fig-arrow" d="M154 184 L210 204" marker-end="url(#i25ah)"/>
+  <g class="fig-card closed"><rect x="8" y="208" width="136" height="48" rx="8"/></g>
+  <text x="76" y="226" text-anchor="middle">True, or a = a</text>
+  <text class="fig-closed" x="76" y="245" text-anchor="middle">✓ closed</text>
+  <g class="fig-card"><rect x="156" y="208" width="136" height="48" rx="8"/></g>
+  <text x="224" y="226" text-anchor="middle">anything else</text>
+  <text class="fig-muted" x="224" y="245" text-anchor="middle">the rest stays</text>
+  <path class="fig-line" d="M8 278 H292"/>
+  <text class="fig-goal" x="150" y="300" text-anchor="middle">two lemmas that undo each other</text>
+  <g class="fig-card"><rect x="2" y="316" width="126" height="30" rx="8"/></g>
+  <text x="65" y="335" text-anchor="middle">double n → 2 * n</text>
+  <g class="fig-card"><rect x="172" y="316" width="126" height="30" rx="8"/></g>
+  <text x="235" y="335" text-anchor="middle">2 * n → double n</text>
+  <path class="fig-arrow dead" d="M130 322 C142 306, 158 306, 168 320" marker-end="url(#i25ah)"/>
+  <path class="fig-arrow dead" d="M170 340 C158 356, 142 356, 132 342" marker-end="url(#i25ah)"/>
+  <text class="fig-muted" x="150" y="372" text-anchor="middle">simp on double (a + b):</text>
+  <g class="fig-card"><rect x="75" y="380" width="150" height="22" rx="6"/></g>
+  <text x="150" y="395" text-anchor="middle">double (a + b)</text>
+  <path class="fig-arrow dead" d="M150 402 V418" marker-end="url(#i25ah)"/>
+  <text class="fig-label" x="158" y="414">by the first</text>
+  <g class="fig-card"><rect x="75" y="422" width="150" height="22" rx="6"/></g>
+  <text x="150" y="437" text-anchor="middle">2 * (a + b)</text>
+  <path class="fig-arrow dead" d="M150 444 V460" marker-end="url(#i25ah)"/>
+  <text class="fig-label" x="158" y="456">by the second</text>
+  <g class="fig-card"><rect x="75" y="464" width="150" height="22" rx="6"/></g>
+  <text x="150" y="479" text-anchor="middle">double (a + b)</text>
+  <path class="fig-arrow dead" d="M150 486 V500" marker-end="url(#i25ah)"/>
+  <text class="fig-label" x="158" y="497">and again …</text>
+  <g class="fig-card failed"><rect x="16" y="504" width="268" height="40" rx="8"/></g>
+  <text class="fig-failed" x="150" y="520" text-anchor="middle">✗ stopped by Lean's recursion limit</text>
+  <text x="150" y="536" text-anchor="middle">not proved</text>
+  <text class="fig-muted" x="150" y="558" text-anchor="middle">each is true; together, no normal form</text>
+</svg>

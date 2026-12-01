@@ -44,6 +44,58 @@
         }
       ],
       "misread": "more context helps the helper"
+    },
+    {
+      "id": "I1101",
+      "title": "Sample, box, refutation: three ways to look for a counterexample",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "11-02"
+        }
+      ],
+      "misread": "a bounded check that passes proves the claim for every input"
+    },
+    {
+      "id": "I1102",
+      "title": "A top-down plan: the theorem first, its lemmas as holes",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "11-04"
+        }
+      ],
+      "misread": "a plan that checks is a proof"
+    },
+    {
+      "id": "I1103",
+      "title": "Reachable states inside the invariant",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "11-05"
+        }
+      ],
+      "misread": "a stronger statement is always harder to prove"
+    },
+    {
+      "id": "I1104",
+      "title": "A left-grouped product as a tree",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "11-04"
+        }
+      ],
+      "misread": "the three factors sit side by side, so every case uses the same lemma"
     }
   ]
 }

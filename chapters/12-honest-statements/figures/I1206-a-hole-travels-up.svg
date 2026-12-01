@@ -1,0 +1,32 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>A sorry is warned about only where it is written, and every theorem that uses it, directly or through another theorem, rests on it with no warning of its own; only the axiom list follows it up</title>
+  <desc>Three cards stacked from top to bottom, joined by arrows labelled uses. Top card: a theorem that uses insertionSort_length; no warning; rests on the hole. Middle card: insertionSort_length, the main theorem of the pull request; no warning; rests on the hole. Bottom card, dashed: orderedInsert_length, the helper, whose proof is sorry; the only warning is here. Beside the stack, a bar on the right runs from the bottom card to the top card, labelled: axiom list, every level. A bar on the left covers only the bottom card, labelled: warning. Under the stack: read the axiom list of the theorem you rely on, not only the warnings; #print axioms names sorryAx at each card.</desc>
+  <defs>
+    <marker id="i1206ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">A hole travels up</text>
+  <g class="fig-card"><rect x="40" y="30" width="200" height="60" rx="8"/></g>
+  <text class="fig-goal" x="140" y="48" text-anchor="middle">a theorem that uses it</text>
+  <text class="fig-muted" x="140" y="64" text-anchor="middle">no warning</text>
+  <text class="fig-ink" x="140" y="80" text-anchor="middle">rests on the hole</text>
+  <path class="fig-arrow" d="M140 90 V122" marker-end="url(#i1206ah)"/>
+  <text class="fig-muted" x="148" y="110">uses</text>
+  <g class="fig-card"><rect x="40" y="126" width="200" height="60" rx="8"/></g>
+  <text class="fig-goal" x="140" y="144" text-anchor="middle">insertionSort_length</text>
+  <text class="fig-muted" x="140" y="160" text-anchor="middle">no warning</text>
+  <text class="fig-ink" x="140" y="176" text-anchor="middle">rests on the hole</text>
+  <path class="fig-arrow" d="M140 186 V218" marker-end="url(#i1206ah)"/>
+  <text class="fig-muted" x="148" y="206">uses</text>
+  <g class="fig-card failed"><rect x="40" y="222" width="200" height="60" rx="8"/></g>
+  <text class="fig-goal" x="140" y="240" text-anchor="middle">orderedInsert_length</text>
+  <text class="fig-failed" x="140" y="256" text-anchor="middle">proof: sorry</text>
+  <text class="fig-ink" x="140" y="272" text-anchor="middle">the only warning</text>
+  <path class="fig-line-accent" d="M254 280 V32"/>
+  <text class="fig-label" x="272" y="156" transform="rotate(-90 272 156)" text-anchor="middle">AXIOM LIST: EVERY LEVEL</text>
+  <path class="fig-line" d="M26 280 V224"/>
+  <text class="fig-tag" x="20" y="252" transform="rotate(-90 20 252)" text-anchor="middle">WARNING</text>
+  <text class="fig-muted" x="150" y="312" text-anchor="middle">read the axiom list of the theorem</text>
+  <text class="fig-muted" x="150" y="328" text-anchor="middle">you rely on, not only the warnings</text>
+  <text class="fig-muted" x="150" y="352" text-anchor="middle">#print axioms names sorryAx at each card</text>
+</svg>

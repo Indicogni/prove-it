@@ -1,0 +1,5 @@
+12-04-ex1  RoundToTen.lean  (theorem spec_ref, statement spec)
+elaborated: no errors
+chapters/12-honest-statements/exercises/04-ex1-round-to-ten/RoundToTen.lean:31:4: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex1-round-to-ten/RoundToTen.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

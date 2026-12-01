@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-06-st: `h` can be true (take `P n` to be `n < 5`), so after `exfalso` the goal `False`
+# cannot be proved; the remaining goal `P n` for an arbitrary `n` is the visible symptom.
+# Fixes: `exact Classical.not_forall.mp h`, or by contradiction twice (05-06).
+expect = "sorry some_lacks"

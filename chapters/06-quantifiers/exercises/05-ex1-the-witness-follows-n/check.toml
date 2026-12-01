@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 06-05-ex1: g1 `exact ⟨n, Nat.le_refl n, Nat.le_refl n⟩`; g2
+# `exact ⟨n + 1, n + 1 + 1, Nat.lt_add_one n, Nat.lt_add_one (n + 1)⟩`. `exists n` alone does not close
+# g1: its `trivial` leaves `n ≤ n ∧ n ≤ n`, and `exact ⟨Nat.le_refl n, Nat.le_refl n⟩` must follow. `decide` cannot
+# help (free variable `n`). No statement restates the hook or a gate statement.
+expect     = "sorry pinned_between two_steps_above"
+goal       = "pass"
+locked     = ["below_successor_of", "pinned_between", "two_steps_above"]
+witness    = "none reason=the statements have no hypotheses to satisfy"
+hypotheses = "all-used"

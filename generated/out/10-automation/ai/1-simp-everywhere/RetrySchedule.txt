@@ -1,0 +1,5 @@
+10-ai1  RetrySchedule.lean  (theorem totalWait_first_last)
+elaborated: 2 errors (line 41: Unknown identifier `totalWait_append_single`)
+chapters/10-automation/ai/1-simp-everywhere/RetrySchedule.lean:41:8: error: Unknown identifier `totalWait_append_single`
+chapters/10-automation/ai/1-simp-everywhere/RetrySchedule.lean:41:2: error: `simp` made no progress
+starter state: the AI item as shipped; judge it before you change anything

@@ -1,0 +1,7 @@
+07-equality/demos/RwStopsShort  RwStopsShort.lean
+elaborated: 1 error (line 14: unsolved goals)
+chapters/07-equality/demos/RwStopsShort.lean:14:53: error: unsolved goals
+a b : Nat
+h : a = b
+⊢ b + 0 = b
+as expected: unsolved

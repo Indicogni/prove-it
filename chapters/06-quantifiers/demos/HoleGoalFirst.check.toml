@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-04: after `refine ⟨?_, ?_⟩` the first goal is the witness, of type `Nat`. A tactic acts on the
+# first goal, so `exact Nat.lt_add_one 3` offers a proof where a number is asked: type mismatch.
+# Fix: `case refine_2 => exact Nat.lt_add_one 3`, or `exact ⟨_, Nat.lt_add_one 3⟩` as one term.
+expect = "error type-mismatch"

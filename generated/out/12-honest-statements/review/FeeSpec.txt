@@ -1,0 +1,11 @@
+12-review  FeeSpec.lean  (theorem spec_ref, statement spec)
+elaborated: no errors
+starter state not as expected: expected pass, got 5 failed checks
+  policy: `20 * f a ≤ a` is not part of the course yet, so it cannot be used here (construct `«term_≤_»`) (line 19, FeeSpec.spec)
+  mutation: `spec` still accepts a wrong version of `fee`: Waives the fee during the launch promotion; it can never overcharge anyone. (line 18, spec)
+    revisit 12-01: https://indicogni.com/learn/prove-it/12-01
+  mutation: `spec` still accepts a wrong version of `fee`: Divides by 21: slightly under 5 %, so the customer is always on the safe side. (line 18, spec)
+    revisit 12-01: https://indicogni.com/learn/prove-it/12-01
+  mutation: `spec` still accepts a wrong version of `fee`: Takes one cent off before dividing, so a transfer of exactly 20 cents pays no fee. (line 18, spec)
+    revisit 12-03: https://indicogni.com/learn/prove-it/12-03
+  mutation: `spec` still accepts 2 wrong versions of `fee` that the course made by small changes to its code; say more about the result it must give (line 18, spec)

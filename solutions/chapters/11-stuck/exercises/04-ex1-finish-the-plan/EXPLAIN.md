@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 11-04-ex1 · Model answer
+
+`four_dvd_prod4` says that 4 divides `n * (n + 3) * ((n + 1) * (n + 2))`, the product of four consecutive numbers grouped as the outer pair and the inner pair, for every `n`. The plan splits it into two lemmas, one per pair, and a step that joins them: two multiples of 2, multiplied, give a multiple of 4. Each pair lemma splits on which of its two numbers is even (`n` and `n + 3` differ by an odd number, `n + 1` and `n + 2` are consecutive; `omega` proves each disjunction), then carries that factor of 2 out to the whole pair with `Nat.dvd_mul_right_of_dvd` or `Nat.dvd_mul_left_of_dvd`. Before either lemma was proved, the plan already checked, and `four_dvd_prod4` was on the list of declarations that depend on `sorry` without a warning of its own. The proof does not show the stronger fact that 24 divides the product, and it trusts `Nat.mul_dvd_mul` from Lean's library.

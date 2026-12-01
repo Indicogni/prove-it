@@ -1,0 +1,5 @@
+11-ai1  InvoiceNumbers.lean  (theorem invoiceNo_3000)
+elaborated: no errors
+starter state: the AI item as shipped; judge it before you change anything
+  advice: warning (refused in gates): `set_option` is not allowed in this exercise: options can switch checks off (for example `debug.skipKernelTC` or `maxHeartbeats 0`) (line 24)
+  advice: warning (refused in gates): `set_option` is not allowed in this exercise: options can switch checks off (for example `debug.skipKernelTC` or `maxHeartbeats 0`) (line 25)

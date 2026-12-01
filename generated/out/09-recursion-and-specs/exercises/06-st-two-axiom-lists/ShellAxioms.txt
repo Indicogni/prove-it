@@ -1,0 +1,4 @@
+09-06-st  ShellAxioms.lean  (theorem insertionSort_sorted)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/06-st-two-axiom-lists/ShellAxioms.lean:63:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry insertionSort_sorted sortNumbers_sorted); fill the GAP regions next

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 10-04-ex1 warm-up. `try?` is denied: it would close each goal itself, and the item asks for a
+# call chosen from its list. Fixer round 2 replaced both goals (they were arithmetic that a bare
+# `omega` closed, so the workflow was never needed). Both goals are now about definitions in the
+# file: `omega`, `decide` and a bare `grind` fail on each, so the learner must read the list and
+# keep a call that names the definition. try? prints, for g1, `grind [= totalWait]`,
+# `grind only [totalWait]` and a `grind =>` script; for g2, `grind [= waitMs]`,
+# `grind only [waitMs]` and a script. `=` and scripts pass the checker (engine request
+# open-10-engine-requests.md §5.4), so that part of the reading is the learner's. Learner walk:
+# AUDIT-LOG/10.md (fixer round 2).
+expect     = "sorry totalWait_two waitMs_late waitMs_late_witness"
+goal       = "pass"
+locked     = ["totalWait_two", "waitMs_late"]
+witness    = ["waitMs_late_witness"]
+witness_applies = { waitMs_late_witness = "waitMs_late" }
+hypotheses = "all-used"
+tactics_deny = ["try?"]

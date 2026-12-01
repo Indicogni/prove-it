@@ -41,6 +41,150 @@
 **Q:** Where should your own proofs live, and why not in a public fork?
 **A:** In a private repository; a public fork publishes everything in it.
 
+### 01-00-01-00-a
+**Q:** In Lean, what are `(5 : Nat) - 7` and `(7 : Nat) / 2`, and why?
+**A:** The rules decide: Nat subtraction stops at zero, so the first is 0; Nat division rounds down, so the second is the floor of 3.5. Every function returns a value.
+
+### 01-00-01-00-b
+**Q:** How does Lean read `average (4, 7)`, and how do you pass two arguments?
+**A:** As one argument, the pair (4, 7), which is the wrong type; write `average 4 7`.
+
+### 01-01-01-01-a
+**Q:** How does Lean group `2 + 3 * 4`, and why?
+**A:** As 2 + (3 * 4): multiplication binds tighter than addition, so Lean multiplies first and adds second.
+
+### 01-01-01-01-b
+**Q:** Lean evaluates `double (1 + 2)`. Does it matter whether it adds first or unfolds `double` first?
+**A:** No. Each step replaces an expression by an equal one, so both orders reach the same value.
+
+### 01-02-01-02-a
+**Q:** Why do `(5 : Nat) - 7` and `(5 : Int) - 7` differ?
+**A:** Nat subtraction stops at zero, so the first is 0; Int has negative numbers, so the second is the school answer.
+
+### 01-02-01-02-b
+**Q:** What do `7 / 2` and `7 / 0` give on Nat, and by which rules?
+**A:** Division rounds down, so the first is the whole part of 3.5; division by zero gives 0 by Lean's convention.
+
+### 01-03-01-03-a
+**Q:** What does `average (4, 7)` pass to `average`, and how do you pass two numbers?
+**A:** One argument, the pair (4, 7); write `average 4 7`.
+
+### 01-03-01-03-b
+**Q:** What is the type of `average 4`, if `average : Nat → Nat → Nat`?
+**A:** `Nat → Nat`: a function waiting for the second number.
+
+### 01-04-01-04-a
+**Q:** Who fills an argument written `{α}`, and what if nothing determines it?
+**A:** Lean, by unification from the other arguments and the expected type; if nothing fixes α, elaboration fails: it does not know how to synthesize the implicit argument.
+
+### 01-04-01-04-b
+**Q:** Why does the course turn `autoImplicit` off?
+**A:** With it on, a misspelled name in a signature silently becomes a new implicit argument, so the definition or statement means something else.
+
+### 01-05-01-05-a
+**Q:** What happens to `example : double 3 = 7 := by decide`?
+**A:** An error: decide reports that the proposition is false. A false test is never accepted.
+
+### 01-05-01-05-b
+**Q:** `#guard` checks `sumTo n == triangle n` for n from 0 to 100. What is established?
+**A:** Those 101 equations only; every n needs a proof (induction, chapter 08).
+
+### 01-06-01-06-a
+**Q:** When can you write `withTax` instead of `Shop.withTax`?
+**A:** Inside `namespace Shop`, whatever else is opened. Or after `open Shop` (or `open Shop in` for one command), unless another opened namespace has a `withTax` that also fits the line.
+
+### 01-06-01-06-b
+**Q:** Why does `add 2 3` fail after `open Nat`, while `succ 4` works?
+**A:** `Nat.add` is protected: it must be written with at least `Nat.`.
+
+### 02-00-02-00-a
+**Q:** Why does `add m (succ n) = succ (add m n)` define a function and not loop?
+**A:** The recursive call is on n, a piece of succ n, so every chain of calls reaches zero.
+
+### 02-00-02-00-b
+**Q:** A structure has a field with a values and a field with b values. How many values does it have?
+**A:** a ⋅ b: one choice for each field.
+
+### 02-01-02-01-a
+**Q:** How many values does a structure with three Bool fields have, and why?
+**A:** Eight: one choice of true or false for each field, 2 ⋅ 2 ⋅ 2.
+
+### 02-01-02-01-b
+**Q:** After `def t := { s with revoked := true }`, what has happened to s?
+**A:** Nothing: t is a new value; s keeps its fields.
+
+### 02-02-02-02-a
+**Q:** Write `[1, 2, 3]` with constructors only.
+**A:** List.cons 1 (List.cons 2 (List.cons 3 List.nil))
+
+### 02-02-02-02-b
+**Q:** What does a constructor do with its arguments?
+**A:** It stores them in a new value; it computes nothing.
+
+### 02-03-02-03-a
+**Q:** What does Lean do with a match that leaves out a constructor?
+**A:** It refuses the definition and names the missing case.
+
+### 02-03-02-03-b
+**Q:** Why does length (x :: rest) = length rest + 1 stop?
+**A:** Each call gets the tail, a smaller piece; the pieces end at [], which returns 0.
+
+### 02-04-02-04-a
+**Q:** Why can a revoked SessionState never produce the session's token?
+**A:** Its constructor holds no token: `revoked` carries a user and a reason, nothing else.
+
+### 02-04-02-04-b
+**Q:** Why compute expiry from the clock instead of storing an `expired` flag?
+**A:** A stored flag can disagree with the time; a computed one cannot.
+
+### 02-05-02-05-a
+**Q:** What does `deriving Repr, BEq` give a type?
+**A:** A printer for #eval (also inside lists) and ==.
+
+### 02-05-02-05-b
+**Q:** Who decides what the numeral 7 means at type Mod5?
+**A:** The OfNat Mod5 instance; with n % 5 it is the remainder 2.
+
+### 02-06-02-06-a
+**Q:** A do block over Option has a step that returns none. What does the block return?
+**A:** none; the later steps never run.
+
+### 02-06-02-06-b
+**Q:** Where does StateM keep its state?
+**A:** In the values passed from step to step; run returns the result with the final state.
+
+### 03-01-03-01-a
+**Q:** What is the difference between `isEven 4` and `IsEven 4`?
+**A:** `isEven 4` is a `Bool` that computes to `true`; `IsEven 4` is a statement, proved (by `trivial`), not computed. `decide` turns a statement into a `Bool` only through a `Decidable` instance it can run, and `IsEven` has none.
+
+### 03-01-03-01-b
+**Q:** How do you read `h : P` aloud when `P` is a statement?
+**A:** "h is a proof of P". The colon always means "has type", and a value whose type is a statement is a proof of it.
+
+### 03-02-03-02-a
+**Q:** In `theorem even_pair : IsEven 4 ∧ IsEven 6 := …`, what is the type of `even_pair`?
+**A:** Its statement, `IsEven 4 ∧ IsEven 6`. A proof is a value whose type is the statement it proves; the statement's own type is `Prop`.
+
+### 03-02-03-02-b
+**Q:** What is a proof of `p ∧ q`? And a proof of `p → q`?
+**A:** A pair `⟨hp, hq⟩`: a proof of `p` and a proof of `q`, in that order. A function from proofs of `p` to proofs of `q`, written with `fun` and used by applying it.
+
+### 03-03-03-03-a
+**Q:** A file builds with one "declaration uses `sorry`" warning. What does that tell you, and what does it not?
+**A:** The warned declaration has no proof. It does not tell you which other theorems rest on it, because they get no warning of their own. `#print axioms` (or `./prove axioms`) follows a theorem's statement and its proof, and every name they use, so it lists `sorryAx` for every theorem built on the hole.
+
+### 03-03-03-03-b
+**Q:** What does `_` in a proof term ask Lean to do, and what happens when it cannot?
+**A:** To fill the hole from what it already knows, by matching types piece by piece (unification). When nothing forces the value, Lean reports an error that names the hole and the type it needs, with the context.
+
+### 03-04-03-04-a
+**Q:** Name the proof pattern of "a ∣ b and b ∣ c, so a ∣ c, by a library fact", and say how `a ∣ b` is read and typed.
+**A:** A direct proof: each step follows from the hypotheses or a named fact. `a ∣ b` is read "a divides b" and typed `\mid`, never with the keyboard bar `|`.
+
+### 03-04-03-04-b
+**Q:** Read `Nat.dvd_trans hab hbc` aloud. What does it prove, and in what order do its links go?
+**A:** From `hab : a ∣ b` and `hbc : b ∣ c` it proves `a ∣ c`: a divides b and b divides c, so a divides c. The link from `a` comes first.
+
 ### 04-01-04-01-a
 **Q:** In a proof state, what is the difference between `p : Prop` and `hp : p`?
 **A:** `p : Prop` says p is a statement. `hp : p` says hp is a proof of p, so p holds and you may use it.
@@ -136,3 +280,323 @@
 ### 05-06-05-06-b
 **Q:** From `editor → canEdit`, which follows: `¬canEdit → ¬editor` or `¬editor → ¬canEdit`? And which direction of "rule versus contrapositive" is classical?
 **A:** The contrapositive `¬canEdit → ¬editor` follows, by `mt`, with no axiom; the other is the inverse and can be false. Getting the rule back from its contrapositive (proof by contraposition) is classical.
+
+### 06-01-06-01-a
+**Q:** You hold `h : ∀ n : Nat, P n` and need both `P 7` and `P 8`. How do you get each, and why would `specialize h 7` get in the way?
+**A:** `h 7` and `h 8`: a `∀` is a function, applied to each value (`have h7 := h 7` adds the first and keeps `h`). `specialize h 7` replaces `h` by `h 7`, so the fact about every `n` is gone and nothing in the context gives `P 8`.
+
+### 06-01-06-01-b
+**Q:** `./prove check` on `demos/ForallNotApplied.lean` reports a type mismatch at `exact everyone`: the whole `∀`, a fact about every user, was given where the fact about `alice` was expected. An assistant summarises: "`everyone` is the wrong hypothesis; you need one about alice." Accurate?
+**A:** No. `everyone` is the right fact. It is a function and needs its argument: `exact everyone alice`.
+
+### 06-02-06-02-a
+**Q:** After `intro x` on a goal `∀ x : Nat, …` when a parameter is already called `x`, what does the proof state show?
+**A:** The parameter as `x✝` and the new arbitrary value as `x`; hypotheses about the parameter now mention `x✝`.
+
+### 06-02-06-02-b
+**Q:** Are `∀ x : Nat, x < x + 1` and `∀ y : Nat, y < y + 1` different statements?
+**A:** No. Bound names are placeholders, and `rfl` proves the two equal. The statement lock compares the terms Lean built, so bound names do not matter to it.
+
+### 06-03-06-03-a
+**Q:** You hold `h : ∃ n : Nat, n * n > 100` and write `obtain ⟨n, hn⟩ := h`. What do you know about `n`, and can you now decide that `n` is 11?
+**A:** Only `hn : n * n > 100`. `n` is fixed but unknown: the box fixed it, and you cannot choose it or add facts about it.
+
+### 06-03-06-03-b
+**Q:** Why can a proof open `h : ∃ n, P n` while a program returning `Nat` cannot, and what does `Classical.choose h` give instead?
+**A:** `obtain` and `cases` take `Exists` apart only to prove a proposition (`Exists.casesOn` eliminates only into `Prop`). `Classical.choose h` gives some witness by the axiom of choice: Lean cannot run it, and `Classical.choice` joins the axiom list.
+
+### 06-04-06-04-a
+**Q:** Name three ways to prove `∃ n : Nat, 3 < n` with the witness 4. What happens to each with a wrong witness?
+**A:** `exact ⟨4, by decide⟩`; `exists 4`; `refine ⟨4, ?_⟩` then `decide`. With a wrong witness the pair fails on its own line; the other two leave a false goal behind.
+
+### 06-04-06-04-b
+**Q:** After `refine ⟨?_, ?_⟩` on `∃ n : Nat, 3 < n`, what are the goals, and how can the first be filled without typing a number?
+**A:** The witness, a goal of type `Nat`, and the property `3 < ?refine_1`. Closing the second with `Nat.lt_add_one 3` fills the witness with `3 + 1` by unification.
+
+### 06-05-06-05-a
+**Q:** In `∀ n, ∃ m, …` and `∃ m, ∀ n, …`, which variables may the witness `m` depend on?
+**A:** In the first, on `n`, which is chosen before `m`. In the second, on nothing introduced after it: one `m` must serve every `n`.
+
+### 06-05-06-05-b
+**Q:** `∀ n, ∃ m, m > n` is true on `Nat`. Is it still true when every quantifier is restricted to the numbers below 5, and what does that say about a restriction?
+**A:** No: at `n = 4` no number below 5 is above it. The domain is still `Nat`, but the restriction is part of the statement, so the same words over another range of numbers are a different claim.
+
+### 06-06-06-06-a
+**Q:** Move the negation all the way into `¬ ∀ x, ∃ y, P x y`.
+**A:** `∃ x, ∀ y, ¬ P x y`: each quantifier flips as the `¬` passes it.
+
+### 06-06-06-06-b
+**Q:** Which direction between `¬ ∀ x, P x` and `∃ x, ¬ P x` needs a classical axiom, and why?
+**A:** From `¬ ∀` to `∃ ¬` (`Classical.not_forall`): a proof of `∃` must name an `x`, and "not every `x`" does not say which. The other direction needs no axiom.
+
+### 07-01-07-01-a
+**Q:** Why does `rfl` prove `n + 0 = n` but not `0 + n = n`?
+**A:** `+` on `Nat` computes by looking at its second number. `0` on the right fires the first row; an unknown `n` on the right stops the computation. The second equation is true, but it needs a proof.
+
+### 07-01-07-01-b
+**Q:** Lean refuses `rfl` on `0 + n = n` with the message in this lesson's "Read the error": the left-hand side `0 + n` is not definitionally equal to the right-hand side `n`. An assistant sums it up as "Lean says 0 + n and n are different numbers". Is the summary accurate?
+**A:** No. The message says the two sides do not compute to the same term. They are equal for every `n`; the equation needs a proof, not a computation.
+
+### 07-02-07-02-a
+**Q:** What does `rw [h]` do, step by step, and when does it close the goal?
+**A:** It makes a pattern of `h`'s left side (missing arguments become holes), fills the holes at the first match in the goal's text (each piece before the pieces inside it, and the whole left side, with everything inside it, before the right side), replaces every copy of that piece with the right side, then tries a cheap `rfl`. That `rfl` closes the goal when both sides are then the same term. It does not unfold the definitions of `+` and `*`, so `b + 0 = b` stays open; Lean's built-in numeral support still handles literals and `+ 1` steps, so `2 * 3 = 6` and `n + 2 = n + 1 + 1` close.
+
+### 07-02-07-02-b
+**Q:** `demos/RwSeesSyntax.lean` pins "Tactic `rewrite` failed: Did not find an occurrence of the pattern `0 + ?n` in the target expression `((Expr.num 0).add e).eval = e.eval`". An assistant summarises: "`Nat.zero_add` does not hold for expressions." Is the summary accurate?
+**A:** No. The lemma holds; its pattern is not in the goal's text, because the sum is inside `eval`. Restate the goal with `change` or `show` first, then rewrite.
+
+### 07-03-07-03-a
+**Q:** `rw [h] at s` left `s✝` in the context. What happened, and what do you do?
+**A:** `rw … at` made a new `s` with the rewritten type and could not remove the old one, because the goal (or another hypothesis) mentions it; the old one shows as `s✝`. Rewrite the goal instead (`rw [← h]`), or carry the proof across with `h ▸ …`.
+
+### 07-03-07-03-b
+**Q:** What does `rwa [h] at hp` do?
+**A:** It rewrites the statement of `hp` with `h`, then closes the goal with `hp` itself, compared up to computation. If the rewritten `hp` is not the goal, it fails with "The rewritten hypothesis …", even when another hypothesis is the goal.
+
+### 07-04-07-04-a
+**Q:** Why can `rw [Nat.zero_add]` not rewrite `0 + x` inside `fun x => 0 + x`?
+**A:** The `x` is bound by the `fun`: it exists only inside the function, so `rw` cannot fill its hole `?n` with it. Name a variable first with `funext x` (or `intro x` behind `∀ x,`).
+
+### 07-04-07-04-b
+**Q:** What goal does `funext x` leave for a goal `f = g` between two functions?
+**A:** `f x = g x` for a new variable `x` in the context, with each `fun` applied to `x` computed, so `(fun x => 0 + x) = fun x => x` becomes `0 + x = x`.
+
+### 07-05-07-05-a
+**Q:** What does `omega` do with `x * y`, where `x` and `y` are unknowns?
+**A:** It treats `x * y` as one unknown number, an atom, with no known properties. `y * x` is a different atom, so `omega` cannot prove `x * y = y * x`; rewrite the products into one order first.
+
+### 07-05-07-05-b
+**Q:** In a `calc` chain, which lines does Lean check?
+**A:** Every link, each against its own reason, as a goal of its own; then it checks that the chain's first and last terms are the goal's two sides.
+
+### 08-01-08-01-a
+**Q:** In `induction n with … | succ k ih => …`, what does `ih` say, and what does the goal say?
+**A:** `ih` is the claim for `k`; the goal is the claim for `k + 1`. `ih` plays the part of the recursive call on the smaller number.
+
+### 08-01-08-01-b
+**Q:** Why does `rfl` close the zero case of `double n = 2 * n` but not the step case?
+**A:** `double 0` and `2 * 0` both compute to `0`. `double (k + 1)` computes to `double k + 2` and stops, because `k` is a variable; only the hypothesis `ih` says what `double k` is.
+
+### 08-02-08-02-a
+**Q:** How many cases does induction on `xs : List α` give, and which one has a hypothesis?
+**A:** Two, one per constructor: `nil` and `cons x rest`. Only `cons` has one, `ih`, about `rest`; there is none about `x`, which is an element, not a list.
+
+### 08-02-08-02-b
+**Q:** `omega` fails on the step of `length_append` when it is called right after `induction`. What do you do first?
+**A:** Open the definitions with `rw [append, length, length]`, so the goal mentions `append rest ys`, which `ih` is about; then `rw [ih]` and `omega`.
+
+### 08-03-08-03-a
+**Q:** How many induction hypotheses does the node case of an induction on a binary tree give, and about what?
+**A:** Two, `ihl` and `ihr`: the claim for the left subtree and the claim for the right subtree. The node's value `v` gets none, because it is a number, not a tree.
+
+### 08-03-08-03-b
+**Q:** Why does `induction` refuse a tree whose node holds a `List` of children, and what proves facts about it instead?
+**A:** It is a nested inductive type: the tree appears inside `List`, not directly as a field. A pair of mutually recursive theorems proves facts about it, one for a tree and one for a list of trees, calling each other where the functions do.
+
+### 08-04-08-04-a
+**Q:** Your induction step is stuck: the hypothesis mentions `acc`, the goal needs the claim at `x :: acc`. What do you change?
+**A:** Generalize `acc` before the induction: `induction xs generalizing acc`, or `revert acc` first. The claim is probably true; the hypothesis was about one fixed accumulator.
+
+### 08-04-08-04-b
+**Q:** For the stuck step of `sumLoop_eq` (`demos/LoopStuck.lean`), Lean prints "omega could not prove the goal: a possible counterexample may satisfy the constraints", with `d := ↑(sumLoop k (acc + (k + 1)))` among the atoms. An assistant summarises: "omega found a counterexample, so sumLoop_eq is false." Is the summary accurate?
+**A:** No. `omega` lists values for atoms, treating `sumLoop k (acc + (k + 1))` as an unknown number; that is not an `n` and `acc` where the claim fails. The theorem holds and is proved with `induction n generalizing acc` (`examples/SumLoop.lean`).
+
+### 08-05-08-05-a
+**Q:** When does plain induction give the wrong hypothesis, and what are the two ways out?
+**A:** When the recursion calls itself further back than one step (`pairs rest` from `x :: y :: rest`, `n - 3` from `n`): the hypothesis is about the input one step smaller. Follow the function with `fun_induction f x`, or take a hypothesis about every smaller number with `induction n using Nat.strongRecOn`.
+
+### 08-05-08-05-b
+**Q:** What are the cases of `fun_induction f x`, and what does each hypothesis say?
+**A:** One case per equation (or branch) of `f`, named `case1`, `case2`, … in order. A case gets one hypothesis per recursive call in its equation: the claim for the argument of that call. Equations without a call give no hypothesis.
+
+### 08-06-08-06-a
+**Q:** What does `cases h` do when `h : Ev (n + 2)`?
+**A:** It asks which rule built `h`. Only `add_two` can conclude `Ev (n + 2)`, so one goal remains, with a proof of `Ev n`; the rule `zero` is dropped because `0` is never `n + 2`.
+
+### 08-06-08-06-b
+**Q:** Why does `decide` fail on `Ev 4` but not on `isEven 4 = true`?
+**A:** `isEven` computes a `Bool`, so Lean has a procedure to run. `Ev` is a set of rules with no evaluation procedure (no `Decidable (Ev 4)` instance); you build the proof from the rules instead.
+
+### 09-01-09-01-a
+**Q:** A spec like `fib` is far too slow to run. Why is it still a good spec?
+**A:** A spec only has to say what the right answer is, precisely enough to check by reading. Only the implementation runs, and a bridge theorem such as `fibFast_eq` ties the two together on every input.
+
+### 09-01-09-01-b
+**Q:** What does `split` do to a goal that contains `if c then a else b`?
+**A:** It makes two goals: one with the `if` replaced by `a` and a hypothesis `c`, one with `b` and a hypothesis `¬c`. Then a tactic such as `omega`, which treats an `if` as an unknown, can finish each case.
+
+### 09-02-09-02-a
+**Q:** Name the two halves of a sort's specification, and a function that meets each half alone.
+**A:** `Sorted ys` (the output is in order), met by `badSort`, which returns `[]`; and `ys ~ xs` (the output is a permutation of the input), met by `idSort`, which returns its input. A sort must meet both.
+
+### 09-02-09-02-b
+**Q:** Why does `[3, 1, 2] ~ [1, 2, 3]` fail to parse in a file without `open List`?
+**A:** `~` is scoped notation for `List.Perm`: it exists only after `open List`. Without it, Lean meets `~` as an unknown token and stops with a parse error; write `open List` or `List.Perm [3, 1, 2] [1, 2, 3]`.
+
+### 09-03-09-03-a
+**Q:** What must a measure do at every recursive call, and what does Lean give you to prove it?
+**A:** It must be a value computed from the arguments, in a well-founded order (most often a natural number), that is smaller at the call than before it. Lean prints the decrease as a goal, with the condition of the branch that makes the call as a hypothesis (for Euclid, `¬b = 0`); `decreasing_by` proves it, here with a lemma of the same statement.
+
+### 09-03-09-03-b
+**Q:** Why does `decide` fail on `gcdSub 12 18 = 6` while `#guard gcdSub 12 18 == 6` passes?
+**A:** `gcdSub` is defined by well-founded recursion, so it is irreducible by default: `rfl` and `decide` do not unfold it, and `decide` gets stuck. `#guard` runs the compiled program, which computes it. A proof goes through the equation `gcdSub.eq_1`, one `rw` per call.
+
+### 09-04-09-04-a
+**Q:** `demos/PartialOpaque.lean` pins Lean's message for `unfold collatzSteps` on the goal `collatzSteps 1 = 0`: "Tactic `unfold` failed to unfold `collatzSteps`". An assistant summarises: "Lean cannot unfold partial definitions because they might not terminate, so you need termination_by." Is the summary accurate?
+**A:** Right about why, wrong about the fix. A function that might not terminate can have an equation that no function satisfies, such as `spin n = spin n + 1`, and proofs that could use it would prove `False`; so the body is hidden. But `termination_by` is only one fix, and only when you have a measure. For the Collatz walk nobody has one, and fuel or `partial_fixpoint` are the fixes that remain.
+
+### 09-04-09-04-b
+**Q:** Why must a fuel function's result say `outOfFuel` instead of returning `none`?
+**A:** Because `none` would mean both "there is no answer" and "the budget ran out", and only the first is a fact about the input. With `outOfFuel` the caller knows to raise the budget, and soundness about the other answers stays meaningful (figure I63).
+
+### 09-05-09-05-a
+**Q:** How many cases does `induction h` give when `h : Sorted xs`, and why?
+**A:** Three, one per rule of `Sorted` (`nil`, `single`, `cons`): induction on a proof asks which rule built it. Only the case `cons` has an induction hypothesis, because only that rule has a premise that is itself a proof of `Sorted`.
+
+### 09-05-09-05-b
+**Q:** After `split` on the goal, why does `ih` still contain the `if`, and what do you do?
+**A:** `split` changes the goal only; hypotheses keep their `if`. Write `split at ih` in each case of the goal, use `ih` where the two tests agree, and close the cases where they disagree with `omega`.
+
+### 09-06-09-06-a
+**Q:** `a[i]?`, `a[i]!` and `a[i]`: what does each do when `i` is out of range?
+**A:** `a[i]?` returns `none`. `a[i]!` reports a panic and carries on with the default value (`0` for `Nat`). `a[i]` is refused unless you supply a proof that `i` is in range, so it is never out of range when the program runs.
+
+### 09-06-09-06-b
+**Q:** Name three things a theorem about `insertionSort` does not cover in `sortlines`.
+**A:** Which lines count as numbers (`String.toNat?`); reading the input and printing the output; the compiler, runtime and operating system. Also that no number is lost: the permutation half, open until 10-05.
+
+### 10-01-10-01-a
+**Q:** What is the difference between `simp [l]` and `simp only [l]`?
+**A:** `simp [l]` rewrites with the default simp set plus `l`; `simp only [l]` rewrites with `l` alone (and closes a goal that becomes True or a = a).
+
+### 10-01-10-01-b
+**Q:** Two true lemmas, `double n = 2 * n` and `2 * n = double n`, are both tagged `@[simp]`. Why does `simp` fail?
+**A:** `simp` uses every tagged lemma left to right, so each undoes the other; it rewrites until Lean's recursion limit stops it. Tag one direction only.
+
+### 10-02-10-02-a
+**Q:** Why does `decide` refuse `n % 2 = 0 ∨ n % 2 = 1` with a variable `n`, while `omega` proves it?
+**A:** `decide` evaluates one closed statement through a `Decidable` instance, so a free variable stops it; `omega` is a procedure for linear arithmetic with variables, and `% 2` is inside its territory.
+
+### 10-02-10-02-b
+**Q:** What does a `Decidable p` instance carry, on this version of Lean?
+**A:** A `Bool`, `decide p`, and evidence that it tells the truth about `p` (`reflects_decide`). `if p` reads the `Bool`; the `decide` tactic turns the evidence into a proof.
+
+### 10-03-10-03-a
+**Q:** `grind` fails on `clampBackoffMs rawMs minMs maxMs ≤ maxMs` and its report assigns `clampBackoffMs rawMs minMs maxMs := 1` with `maxMs := 0` (`demos/GrindBlackBox.lean`). An assistant summarises: "grind found a real input where the clamp exceeds the maximum." Is the summary accurate?
+**A:** No. grind was not told the definition, so the function was an unknown to it; the values break only grind's picture. Name the definition (`grind [clampBackoffMs]`) and it proves the bound.
+
+### 10-03-10-03-b
+**Q:** Name three ways to let `grind` use your definition `f`.
+**A:** Name it in the call (`grind [f]`), tag the definition `@[grind]`, or prove a lemma about `f` once and tag that lemma (or name it in the call).
+
+### 10-04-10-04-a
+**Q:** What four steps turn a `try?` suggestion into a proof line you keep?
+**A:** Ask (try?), read (taught by the course? names what it needs? can you explain it?), shrink (the smallest proof you can read that names what it uses; delete try?), explain (one sentence why the goal holds).
+
+### 10-04-10-04-b
+**Q:** `first | omega | decide` fails. Whose error do you see, and how do you read the other one?
+**A:** decide's: first reports only the last alternative's failure. Run `omega` alone (or put it last) to read its report.
+
+### 10-05-10-05-a
+**Q:** `simp` leaves `False` on your goal, and no hypothesis contradicts another. What does that tell you?
+**A:** The statement, as written, cannot be proved: each rewrite kept the goal equivalent, and it ended at `False`. Check the statement (a missing hypothesis, a wrong side) before you try another tactic.
+
+### 10-05-10-05-b
+**Q:** Why does the `sumTo` step need `simp only [sumTo, Nat.mul_add, Nat.add_mul] at ih ⊢`, and not the same line on the goal alone?
+**A:** `omega` treats products of unknowns as atoms. If only the goal is multiplied out, it says `k * k` while the hypothesis says `k * (k + 1)`, two unrelated atoms. Rewriting both makes them speak the same atoms.
+
+### 11-01-11-01-a
+**Q:** Name the four kinds of stuck. Which two mean the theorem is false, and what do the other two mean?
+**A:** (a) a bug in the code and (b) a false statement: the theorem is false. (c) what the proof carries is too weak and (d) a missing lemma: no counterexample turned up, so the theorem is probably true and the proof is what changes. That is a working hypothesis until the proof closes.
+
+### 11-01-11-01-b
+**Q:** `omega` fails on `theorem even_product (n : Nat) : 2 ∣ n * (n + 1)`, and its where-line names a product. An assistant summarises: "omega found that n * (n + 1) can be odd, so the theorem is false." Is the summary accurate?
+**A:** No. A where-line that names a product stands for an unknown `omega` cannot link to `n`; the report says nothing about truth. The claim is true, and `examples/EvenProduct.lean` proves it.
+
+### 11-02-11-02-a
+**Q:** `decide` refutes a bounded claim. What do you know, and what don't you?
+**A:** Some input below the bounds breaks it; not which one, and nothing about inputs above the bounds.
+
+### 11-02-11-02-b
+**Q:** How many inputs does a proof of `¬ ∀ x, P x` need?
+**A:** One, an input where P fails. Write `intro h`, apply `h` to it, and refute the result.
+
+### 11-03-11-03-a
+**Q:** `exact?` failed. Name two reasons that are not "no such lemma".
+**A:** The goal is folded behind a definition (unfold it, then search again); or the goal needs two steps or a case split (try `apply?`, or state the missing fact with `have`).
+
+### 11-03-11-03-b
+**Q:** What does the name `Nat.dvd_mul_right_of_dvd` promise?
+**A:** From `a ∣ b` (the `_of_dvd` part), `a` divides a product `b * c` with the extra factor on the right (`dvd_mul_right`).
+
+### 11-04-11-04-a
+**Q:** A theorem uses a lemma proved by `sorry`. Does the theorem get a `sorry` warning? How do you see the dependence?
+**A:** No warning: only declarations whose own text contains `sorry` warn. `#print axioms` on the theorem (or `./prove axioms`) lists `sorryAx`.
+
+### 11-04-11-04-b
+**Q:** When should a `have` become a named lemma, and which hypotheses should the lemma take?
+**A:** When it has a proof idea of its own, is needed more than once, or you want to search, test or read it alone. Give it exactly the hypotheses its proof uses, so it fits as many places as possible.
+
+### 11-05-11-05-a
+**Q:** Why can proving a stronger statement be easier in an induction?
+**A:** The statement is also the hypothesis at the next step; a stronger statement gives you more to work with.
+
+### 11-05-11-05-b
+**Q:** How do you show that what the proof carries (the induction hypothesis) is too weak?
+**A:** Find a bad state: values it allows that break the stuck goal, though no real run reaches them.
+
+### 11-06-11-06-a
+**Q:** A tactic fails at a resource limit and the message suggests raising it. What do you check first?
+**A:** Whether the work is a loop (raising the limit changes nothing; read the warnings, find and remove the loop) or finite but large (a lemma usually removes the need). `set_option` is flagged in exercises and refused in gates.
+
+### 11-06-11-06-b
+**Q:** What goes into a minimal working example?
+**A:** Only what the failing step needs, as a standalone file that fails the same way, with the Lean version and the full message.
+
+### 12-01-12-01-a
+**Q:** `Sorted (mySort xs)` is proved for every `xs`. Is `mySort` a sort?
+**A:** No. The empty list is sorted, so a function that always returns `[]` satisfies it. A sort's statement must also say which values come out: as long as the input, each value as often as in the input (`SortsTo`).
+
+### 12-01-12-01-b
+**Q:** How do you test whether a statement says what you meant?
+**A:** Try it on a mutant, a wrong version of the function. If the statement still holds there, it does not rule that wrong answer out. A kill, a proof of `¬ spec mutant`, shows that it does.
+
+### 12-02-12-02-a
+**Q:** A theorem's hypotheses are `50 ≤ rate`, `2 * rate ≤ burst` and `burst ≤ 80`. It builds with no warning. What single check exposes the problem?
+**A:** A witness attempt: no rate and burst satisfy all three at once (the rate forces a burst of at least 100). When every attempt fails, prove `False` from the hypotheses; the theorem is vacuous.
+
+### 12-02-12-02-b
+**Q:** What does "Variable name `h` is not explicitly referenced" tell you about a proof?
+**A:** The proof never used `h`. Either the theorem holds without it, or the proof reached the goal another way, often through a clash among the other hypotheses. It is never a check that the hypotheses can hold together.
+
+### 12-03-12-03-a
+**Q:** At a junk input, how does the paper-reading rule decide whether a statement needs a guard? Give an example of each outcome.
+**A:** Compare what the statement says there with its paper reading (over ℤ or ℚ, or "paper says nothing"). False in Lean: add a guard (`a / a = 1` at `a = 0`). True in Lean but false on paper: it holds only through the junk value and misleads; add a guard or change the type (`bal < amt → withdraw bal amt = 0`, where paper's 20 − 100 is −80, not 0; its cure is `tryWithdraw`). True on paper too, or paper says nothing and the statement claims nothing false: harmless (`withdraw bal amt ≤ bal`; `a / 0 * 0 = a` given `0 ∣ a`).
+
+### 12-03-12-03-b
+**Q:** Why does Lean's `a / a = 1` need a hypothesis such as `0 < a` or `a ≠ 0`, and why is that guard a feature rather than a weakness?
+**A:** Division is total, so `0 / 0` has a value, the junk value 0, and the law is false at 0. The guard removes only the inputs where paper says nothing, and it writes the unspoken "for a ≠ 0" into the statement, where you can see which inputs the theorem covers. In exchange, no proof ever meets an exception.
+
+### 12-04-12-04-a
+**Q:** What is a kill, and how do you prove one?
+**A:** A kill is a proof that a statement is false for a wrong version, `¬ spec mutant`. Assume the statement (`intro h`), take it at one input where the mutant's output is wrong (`have h1 := h 100`), and let the computation show the clash (`simp at h1` or `omega`). When the statement is decidable, the engine finds the input by `decide` on a list of inputs.
+
+### 12-04-12-04-b
+**Q:** Why does a kills item need a family theorem, and not only one reference object?
+**A:** A definition that lists the objects, such as `fun f => f = double`, holds for the reference and fails for every single wrong object, so it passes `holds_ref` and each `kills_…`. A holds family asks the definition to accept infinitely many objects (every `subtractC c`), which no finite list can do; a kills family asks it to reject infinitely many (every `capAt k`), which stops a finite stand-in such as "reaches 0 and 2". Families on both sides rule out the stand-ins the item lists; no finite set of them pins a definition, so the vacuity guard and a human read of the definition stay in the loop.
+
+### 12-05-12-05-a
+**Q:** Name the rungs of the trust ladder, bottom to top, with one command for each.
+**A:** Green build (the editor, or `lake build`): errors. Warnings (read every one): a `sorry` where it is written. Axioms (`#print axioms`, `./prove axioms`): `sorryAx`, declared axioms, the native axiom. Statement lock (`./prove check`): an edited statement. Kernel replay (`./prove check`): a proof the kernel skipped. Comparator (`lake comparator` in a sandbox; planned, not in force yet): a file that tampers with the check. None of them checks that the statement says what you meant.
+
+### 12-05-12-05-b
+**Q:** `native_decide` closes a goal that `decide` could not. What did you just trust?
+**A:** The compiler, the interpreter and the runtime: the decision procedure was compiled and run outside the kernel, interpreted or as native code, and the kernel never saw the computation. Lean records that trust as an extra axiom for that one use, and graded work refuses it.
+
+### 12-06-12-06-a
+**Q:** What are the six audit questions, and what is the evidence for each?
+**A:** Each is phrased so that yes means pass. Statement: is it the agreed one? (the statement lock on a course item; on a PR, the theorem read beside the agreed text). Strength: does it reject the wrong answers you try? (a kill by hand on a scratch copy, such as a constant, identity or stonewall body, or `./prove mutate`; with no implementation, part of question 1). Hypotheses: can they all hold at once? (a witness; the evidence line is `./prove check`, whose unused-variable warning points at a clash). Junk: is every junk input guarded or harmless? (the paper-reading rule). Axioms: only the standard ones? (`./prove axioms`). Constructs: free of `native_decide` and `set_option maxHeartbeats 0`? (the native axiom in `./prove axioms`; read the file). The first no means reject; if a wrong answer survives, check hypotheses before deciding. A verdict is accept or reject plus the `./prove` command whose output decides it; a no found by hand goes in the review notes.
+
+### 12-06-12-06-b
+**Q:** `demos/HallucinatedLemma.lean` fails with "Unknown constant `List.sorted_insertionSort`". An assistant summarises: "Lean could not prove that insertion sort sorts, so the theorem is false." Is the summary accurate?
+**A:** No. The message says that no declaration of that name exists where the file is checked. It says nothing about whether the statement is true; only this proof fails. Reject the PR with `./prove check` as evidence, and judge the statement separately.

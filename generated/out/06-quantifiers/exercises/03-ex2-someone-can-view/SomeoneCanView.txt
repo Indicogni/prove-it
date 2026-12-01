@@ -1,0 +1,4 @@
+06-03-ex2  SomeoneCanView.lean  (theorem editor_means_someone_views, theorem editor_means_someone_views_witness)
+elaborated: no errors
+chapters/06-quantifiers/exercises/03-ex2-someone-can-view/SomeoneCanView.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry editor_means_someone_views editor_means_someone_views_witness); fill the GAP regions next

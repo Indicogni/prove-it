@@ -1,0 +1,5 @@
+03-04-ex2m  DivisibilityLinks.lean  (theorem three_links, theorem self_and_link)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/04-ex2m-divisibility-links/DivisibilityLinks.lean:13:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/04-ex2m-divisibility-links/DivisibilityLinks.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry self_and_link self_and_link_witness three_links three_links_witness); fill the GAP regions next

@@ -1,0 +1,6 @@
+09-02-ex1  SortedBuild.lean  (theorem sorted_2449, theorem not_sorted_254, theorem four_mem)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/02-ex1-build-a-derivation/SortedBuild.lean:18:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/02-ex1-build-a-derivation/SortedBuild.lean:26:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/02-ex1-build-a-derivation/SortedBuild.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sorted_2449 not_sorted_254 four_mem); fill the GAP regions next

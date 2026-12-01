@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 12-01 REASON: the #check card for List.Pairwise (AUTHORING §3.7 rule 6: a library constant's
+# first lesson shows its #check card). Pinned by #guard_msgs.
+expect = "pass"

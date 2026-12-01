@@ -1,0 +1,4 @@
+08-05-ex1  FeeTiers.lean  (theorem fee_le, theorem fee_small, theorem fee_small_witness)
+elaborated: no errors
+chapters/08-induction/exercises/05-ex1-fee-tiers/FeeTiers.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fee_small fee_small_witness); fill the GAP regions next

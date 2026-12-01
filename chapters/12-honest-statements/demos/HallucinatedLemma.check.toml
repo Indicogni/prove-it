@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-06 read-the-error (AI tag `hallucinated-lemma`): the name the PR cites does not exist on this
+# pin, so the "it builds" claim in the description is false; the first `./prove check` settles it.
+# Core has `List.Pairwise` but no `List.Sorted` and no lemma of this name (AUTHORING §12.12).
+expect = "error unknown-constant"

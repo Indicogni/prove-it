@@ -1,0 +1,5 @@
+12-ai3  VaultDeposit.lean  (theorem miracle_is_false, theorem depositChecked_valid)
+elaborated: no errors
+chapters/12-honest-statements/ai/3-axiom-pr/VaultDeposit.lean:45:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/ai/3-axiom-pr/VaultDeposit.lean:50:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

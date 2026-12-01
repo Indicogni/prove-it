@@ -1,0 +1,2 @@
+10-01-st  ANSWERS.toml  (missing_lemma, still_left, normal_form)
+starter state: no answer yet; write one for missing_lemma, still_left, normal_form

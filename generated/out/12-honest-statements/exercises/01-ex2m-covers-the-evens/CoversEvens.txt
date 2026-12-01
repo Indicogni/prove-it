@@ -1,0 +1,11 @@
+12-01-ex2m  CoversEvens.lean  (theorem holds_ref, theorem kills_quadruple, theorem kills_shifted, theorem holds_family, theorem kills_family, theorem kills_cap, theorem kills_skip, def CoversEvens)
+elaborated: no errors
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:36:4: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:41:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:46:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:51:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:56:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:61:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:66:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/CoversEvens.lean:71:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

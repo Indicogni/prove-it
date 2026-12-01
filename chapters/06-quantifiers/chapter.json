@@ -35,12 +35,143 @@
     }
   ],
   "figures_home": [
+    "I9b",
     "I13",
     "I14",
     "I52",
     "I53",
     "I54",
-    "I150"
+    "I150",
+    "I601",
+    "I602"
+  ],
+  "local_tags": [
+    {
+      "tag": "forall-tests-cases",
+      "lesson": "06-01",
+      "belief": "A proof of `∀ n, P n` checks many values of `n` one by one, so `decide` can settle it.",
+      "truth": "A proof of `∀ n, P n` handles one arbitrary `n` at once; `decide` computes only with fixed values and refuses a goal with a free variable."
+    },
+    {
+      "tag": "forall-applies-itself",
+      "lesson": "06-01",
+      "belief": "`exact h` with `h : ∀ x, P x` proves `P a`, because Lean fills in `a`.",
+      "truth": "A `∀` is a function: `exact h a` applies it to `a`; `exact h` offers the whole function and fails with a type mismatch."
+    },
+    {
+      "tag": "specialize-keeps-general",
+      "lesson": "06-01",
+      "belief": "After `specialize h a`, the general `h` is still available for other values.",
+      "truth": "`specialize` replaces `h` by its instance at `a`, a CHOICE; `have ha := h a` adds the instance and keeps `h` (card 06-01-a)."
+    },
+    {
+      "tag": "shadow-is-error",
+      "lesson": "06-02",
+      "belief": "Lean refuses a bound variable that reuses the name of a parameter.",
+      "truth": "Lean accepts it: the inner name hides the outer one, and the proof state shows the hidden one as `x✝`."
+    },
+    {
+      "tag": "rename-changes-statement",
+      "lesson": "06-02",
+      "belief": "Renaming a bound variable changes the statement.",
+      "truth": "A bound name is a placeholder: `∀ x, P x` and `∀ y, P y` are the same term, and `rfl` proves them equal."
+    },
+    {
+      "tag": "witness-is-data",
+      "lesson": "06-03",
+      "belief": "A program can take the witness out of a proof of `∃` and use it as data.",
+      "truth": "Opening an `∃` with `obtain` or `cases` works only while proving a proposition: `Exists` eliminates only into `Prop`. A program cannot take the witness out that way."
+    },
+    {
+      "tag": "choose-returns-witness",
+      "lesson": "06-03",
+      "belief": "`Classical.choose h` opens `h` and returns the number it was built from, so a program can use it like any value.",
+      "truth": "`Classical.choose` gives some witness by the axiom of choice, the same for every proof of the statement; Lean cannot run it (the definition must be `noncomputable`), and it adds `Classical.choice` to the axiom list (`demos/ChooseWitness.lean`)."
+    },
+    {
+      "tag": "box-choose-witness",
+      "lesson": "06-03",
+      "belief": "After `obtain ⟨x, hx⟩ := h`, you may decide what `x` is.",
+      "truth": "`x` is fixed but unknown, and `hx` is all you know about it; you choose values only when you prove an `∃` or use a `∀` (card 06-03-a)."
+    },
+    {
+      "tag": "exists-name-is-proof",
+      "lesson": "06-03",
+      "belief": "In `h : ∃ n, P n`, the bound name `n` is another name for the proof `h`.",
+      "truth": "`n` stands for the witness, a value; the proof about it is a separate part. Neither part has a name in the context until `obtain ⟨n, hn⟩ := h` opens the box."
+    },
+    {
+      "tag": "lean-searches-witness",
+      "lesson": "06-04",
+      "belief": "Lean searches for a witness that works, or corrects a wrong one.",
+      "truth": "`exists w` commits to `w`; with a wrong `w` the goal left over is false, and Lean reports it as unsolved."
+    },
+    {
+      "tag": "refine-skips-witness",
+      "lesson": "06-04",
+      "belief": "An `∃` can be proved without any witness, by leaving the number out (for example with `refine ⟨?_, ?_⟩`).",
+      "truth": "The witness is a goal of its own, of type `Nat`; it must be filled, by you or by unification when another goal is closed."
+    },
+    {
+      "tag": "any-witness-works",
+      "lesson": "06-04",
+      "belief": "An `∃` asks only for some value of the right type, so any value proves it.",
+      "truth": "The witness must have the property: after `exists 2` on `∃ n, 3 < n`, Lean still owes a proof of `3 < 2`, and there is none."
+    },
+    {
+      "tag": "exists-forall-always-false",
+      "lesson": "06-05",
+      "belief": "Of the two orders, the one that starts `∃ … ∀ …` is always the false one.",
+      "truth": "Order changes the meaning, not the truth value by a rule: `∃ m, ∀ n, n * m = 0` holds with `m = 0` (`QuantifierOrder.zero_times_all`). Decide each statement on its own."
+    },
+    {
+      "tag": "witness-looks-special",
+      "lesson": "06-05",
+      "belief": "A value that looks special, such as 1, serves as a witness without checking the property at it.",
+      "truth": "A witness must make the property hold, so check the body at it: at `m = 1`, `n * 1 = 0` fails at `n = 1`, while `m = 0` makes `n * 0 = 0` hold for every `n`."
+    },
+    {
+      "tag": "domain-does-not-matter",
+      "lesson": "06-05",
+      "belief": "A quantified statement means the same over any range of numbers.",
+      "truth": "A restriction is part of the statement: `∀ n, ∃ m, m > n` is true on the domain `Nat` and false when every quantifier is restricted to the numbers below 5 (card 06-05-b; `QuantifierOrder.A_below_five_fails`)."
+    },
+    {
+      "tag": "negate-body-only",
+      "lesson": "06-06",
+      "belief": "To negate `∀ x, ∃ y, P x y`, negate only the body `P x y`.",
+      "truth": "Each quantifier flips as the negation moves in: the negation is `∃ x, ∀ y, ¬ P x y`."
+    },
+    {
+      "tag": "not-forall-constructive",
+      "lesson": "06-06",
+      "belief": "Getting a counterexample out of `¬ ∀ x, P x` needs no axiom.",
+      "truth": "That direction depends on `Classical.choice`; the converse and both directions for `¬ ∃` need no axiom (generated axiom lists in `demos/NegationAxioms.lean`)."
+    },
+    {
+      "tag": "rfl-compares-truth",
+      "lesson": "06-02",
+      "belief": "`rfl` proves two statements equal whenever both are true.",
+      "truth": "`rfl` checks that the two sides are definitionally equal, the same term after unfolding and computing (03-01); two different true statements are not equal by `rfl` (`demos/TrueButDifferent.lean`), while a renamed bound variable is (`demos/NamesInScope.lean`). Two true propositions are equal by `propext` (05-06), which takes an argument, not `rfl`."
+    },
+    {
+      "tag": "arrow-part-unchecked",
+      "lesson": "06-05",
+      "belief": "In `∃ n, P n → Q n`, Lean checks only `P n` at the witness, so any `n` with `P n` true works.",
+      "truth": "Lean checks the whole implication at the witness; a witness with `P n` true needs a proof of `Q n`. A witness with `P n` false makes the implication true (`demos/VacuousWitness.lean`)."
+    },
+    {
+      "tag": "flip-first-only",
+      "lesson": "06-06",
+      "belief": "Moving `¬` inward flips only the quantifier next to it: `¬ ∀ n, ∃ m, P n m` becomes `∃ n, ∃ m, ¬ P n m`.",
+      "truth": "The `¬` moves one quantifier at a time and flips every quantifier it passes: `¬ ∀ n, ∃ m, P n m` becomes `∃ n, ∀ m, ¬ P n m` (figure I150)."
+    },
+    {
+      "tag": "counterexample-needs-classical",
+      "lesson": "06-06",
+      "belief": "Refuting `∀ x, P x` from a counterexample (`∃ x, ¬ P x` to `¬ ∀ x, P x`) needs a classical axiom.",
+      "truth": "That direction is `intro`, opening the box and using the `∀` at the value inside: no axiom (`demos/NegationAxioms.lean`). Only the converse, from `¬ ∀` to `∃ ¬`, is classical."
+    }
   ],
   "lessons": [
     {
@@ -57,9 +188,13 @@
       ],
       "constructs": [
         "∀",
-        "∀ n ≥ N,",
-        "∀ x ∈ xs,",
-        "intro"
+        "∀ n ≥ N",
+        "∀ x ∈ xs",
+        "intro",
+        "Nat.lt_add_one",
+        "Nat.zero_le",
+        "Nat.le_refl",
+        "Nat.le_trans"
       ],
       "requires": [],
       "misconceptions": [
@@ -72,7 +207,7 @@
       ],
       "figures": [
         {
-          "id": "I9"
+          "id": "I9b"
         },
         {
           "id": "I52"
@@ -119,7 +254,10 @@
       ],
       "constructs": [
         "∃",
-        "∃ x > 0,"
+        "∃ x > 0",
+        "Exists.intro",
+        "Nat.lt_irrefl",
+        "Nat.not_lt_zero"
       ],
       "requires": [],
       "misconceptions": [
@@ -161,6 +299,9 @@
       "figures": [
         {
           "id": "I54"
+        },
+        {
+          "id": "I601"
         }
       ],
       "milestone": 0
@@ -175,7 +316,13 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Nat.lt_trans",
+        "List.max?",
+        "Option.eq_none_or_eq_some",
+        "List.max?_eq_none_iff",
+        "List.max?_eq_some_iff"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -188,6 +335,9 @@
       "figures": [
         {
           "id": "I14"
+        },
+        {
+          "id": "I602"
         }
       ],
       "milestone": 3
@@ -204,8 +354,7 @@
       "introduces": [],
       "constructs": [
         "Classical.not_forall",
-        "not_exists",
-        "#check"
+        "not_exists"
       ],
       "requires": [],
       "misconceptions": [],

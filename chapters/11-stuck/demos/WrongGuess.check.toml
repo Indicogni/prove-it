@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-03 :::read-the-error. The name reads the statement in the wrong order: the library
+# names a fact after its left-hand side read left to right (`length` of an `append`), so the
+# fact is `List.length_append` (demos/CheckCards). Lean reports an unknown constant.
+expect = "error unknown-constant"

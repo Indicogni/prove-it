@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 12-04 core (math), a kills item (AUTHORING §5.1 kind 5): the learner defines `Divides` without
+# `∣` and proves the locked theorems. Check 11's logical core admits `Dvd.dvd`, so `constructs_deny`
+# refuses `a ∣ b` in the learner's regions (DECISIONS/open-12-04-vocabulary.md); `Dvd.dvd` written
+# as a name is refused by the construct policy. holds_zero catches a
+# `0 < k` variant; kills_reversed and kills_zero_five catch `∃ k, a = b * k`; kills_zero_five is
+# the edge case at a divisor of 0 (0 divides only 0); the two families rule out a definition that
+# lists the objects.
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["Divides"]
+locked       = ["holds_ref", "kills_m1", "kills_reversed", "holds_zero", "kills_zero_five", "holds_family", "kills_family"]
+kills        = ["holds_ref", "kills_m1", "kills_reversed", "holds_zero", "kills_zero_five", "holds_family", "kills_family"]
+vocabulary   = ["Nat"]
+constructs_deny = ["dvd"]
+witness      = "none reason=the kills theorems name concrete numbers; holds_ref and holds_family show the definition holds somewhere"
+hypotheses   = "all-used"

@@ -1,0 +1,5 @@
+02-03-ex3  EvalExpr.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/03-ex3-evaluate-an-expression/EvalExpr.lean:32:4: warning: declaration uses `sorry`
+chapters/02-data-you-define/exercises/03-ex3-evaluate-an-expression/EvalExpr.lean:38:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry EvalExpr.Expr.eval EvalExpr.Expr.size); fill the GAP regions next

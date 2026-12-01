@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 08-04-st. One string per answer: a list of accepted forms and a `lesson`
+# key make `--reference` print "no answer yet" (DECISIONS/open-07-01-answers-reference.md); the
+# README names the exact form asked for (the tactic without its comment; yes or no, lower case).
+
+[weak_line]
+answer = "intro acc"
+
+[statement_true]
+answer = "yes"

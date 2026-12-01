@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# 12-01 core (math), a kills item (§5.1): the learner writes `CoversEvens` (image ⊇ evens) and proves
+# the locked theorems about it. `double` and every `subtractC c` pass; `quadruple` (misses 2),
+# `shiftDouble` (misses 0), every `shiftBy c` (misses 0), every `capAt k` (misses 2 * k + 2) and
+# every `skipAt k` (misses 2 * k + 2 and nothing else) fail. The tempting `∀ n, 2 ∣ f n` passes for
+# `quadruple`, so `kills_quadruple` rejects it. Weak candidates kept as regressions (round 2;
+# DECISIONS/open-12-requests.md §13 asks for the guard to run them; scratch proofs in AUDIT-LOG/12.md):
+#   - "reaches 0 and 2", `(∃ n, f n = 0) ∧ (∃ n, f n = 2)`: rejected by `kills_cap` at k = 1.
+#   - "reaches 0 and 2 and is unbounded", `… ∧ ∀ m, ∃ n, m ≤ f n`: passes the other six theorems
+#     and is rejected only by `kills_skip` at k = 1 (`skipAt 1` misses 4).
+#   - "covers the evens, or misses exactly 2 and 4 below 6", `CoversEvens f ∨ ((∀ n, f n ≠ 2) ∧
+#     (∀ n, f n ≠ 4) ∧ (∃ n, f n = 0) ∧ ∀ m, 2 ∣ m → 6 ≤ m → ∃ n, f n = m)`: passes all seven
+#     locked theorems and accepts a map that misses 2 and 4. No finite set of families pins a
+#     definition; the vacuity guard and a human read of the definition stay in the loop.
+# `holds_family` is locked but not listed in `kills`: the vacuity guard would build
+# "f = double ∨ f = subtractC", which does not typecheck (`subtractC` takes `c`); see
+# DECISIONS/open-12-01-vacuity-and-answers.md §1.
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["CoversEvens"]
+locked       = ["holds_ref", "kills_quadruple", "kills_shifted", "holds_family", "kills_family", "kills_cap", "kills_skip"]
+kills        = ["holds_ref", "kills_quadruple", "kills_shifted", "kills_family", "kills_cap", "kills_skip"]
+vocabulary   = ["Dvd.dvd"]
+witness      = "none reason=the kills theorems name concrete functions; holds_ref and holds_family show the statement holds somewhere"
+hypotheses   = "all-used"

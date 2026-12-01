@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-05 read-the-error: without `axiom cheat`, the false statement of the hook is refused at once
+# (`decide` evaluates it and reports it false). Set beside AxiomHook: the only difference between
+# "refused" and "accepted" is one line that only the axiom list reports.
+expect = "error decide-failed"

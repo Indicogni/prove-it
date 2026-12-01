@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+`alwaysOne` never returns `none`, so the equation `alwaysOne n = none` that completeness must refute is `some 1 = none`, which no rule builds: `cases` on it leaves no goal. Soundness fails at any `n`: at `4` the finder answers `1`, and the promise would then give `1 < 1`, which `omega` refutes. So `alwaysOne` keeps completeness and breaks soundness, the mirror of `neverFinds`. A specification needs both promises; each one alone is met by a finder that does no work. The theorems say nothing about a finder that searches.

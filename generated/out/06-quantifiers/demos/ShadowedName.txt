@@ -1,0 +1,9 @@
+06-quantifiers/demos/ShadowedName  ShadowedName.lean
+elaborated: 1 error (line 14: Type mismatch)
+chapters/06-quantifiers/demos/ShadowedName.lean:14:2: error: Type mismatch
+  h
+has type
+  x✝ > 5
+but is expected to have type
+  x > 5
+as expected: error type-mismatch

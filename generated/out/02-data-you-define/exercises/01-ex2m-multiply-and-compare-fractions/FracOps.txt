@@ -1,0 +1,5 @@
+02-01-ex2m  FracOps.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/01-ex2m-multiply-and-compare-fractions/FracOps.lean:23:4: warning: declaration uses `sorry`
+chapters/02-data-you-define/exercises/01-ex2m-multiply-and-compare-fractions/FracOps.lean:30:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry FracOps.Frac.mul FracOps.Frac.le); fill the GAP regions next

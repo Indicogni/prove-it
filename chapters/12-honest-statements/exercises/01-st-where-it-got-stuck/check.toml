@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 12-01 read-the-state item: two answers about examples/ZeroSortStuck.lean, graded against
+# solutions/…/ANSWERS.toml. t5 is the first step of the only bullet whose goal is false for some
+# input (the counts clause); with xs = [3], hx forces x = 3, and the zeros hold no 3.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

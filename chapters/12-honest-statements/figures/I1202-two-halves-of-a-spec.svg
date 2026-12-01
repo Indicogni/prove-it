@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" role="img">
+  <title>A withdrawal's specification has two halves, soundness and completeness; a withdrawal that refuses every request passes the first and fails the second</title>
+  <desc>Two cards, one above the other, for a withdrawal that may refuse by returning none. The top card is the shape half, also called soundness: whatever the withdrawal returns is right; if it returns some r, then r plus the amount is the balance. Under a dashed line in the card: refuse every request passes, since it never returns some. The bottom card is the content half, also called completeness: it returns what it should; when the amount is at most the balance, it returns some value. The card has a dashed outline, and under a dashed line: refuse every request fails at the first valid request. Under both cards a note says: a specification needs both halves; passing one says nothing about the other.</desc>
+  <g class="fig-card"><rect x="8" y="8" width="284" height="140" rx="10"/></g>
+  <text class="fig-label" x="20" y="30">SHAPE HALF</text>
+  <text class="fig-muted" x="280" y="30" text-anchor="end">soundness</text>
+  <text class="fig-goal" x="20" y="52">whatever it returns is right</text>
+  <text class="fig-ink" x="20" y="74">if it returns some r,</text>
+  <text class="fig-ink" x="20" y="90">then r + amt = bal</text>
+  <path class="fig-line" d="M20 104 H280" stroke-dasharray="4 3"/>
+  <text class="fig-muted" x="20" y="122">refuse every request:</text>
+  <text class="fig-closed" x="20" y="139">passes (it never returns some)</text>
+  <g class="fig-card failed"><rect x="8" y="160" width="284" height="140" rx="10"/></g>
+  <text class="fig-label" x="20" y="182">CONTENT HALF</text>
+  <text class="fig-muted" x="280" y="182" text-anchor="end">completeness</text>
+  <text class="fig-goal" x="20" y="204">it returns what it should</text>
+  <text class="fig-ink" x="20" y="226">if amt ≤ bal,</text>
+  <text class="fig-ink" x="20" y="242">then it returns some value</text>
+  <path class="fig-line" d="M20 256 H280" stroke-dasharray="4 3"/>
+  <text class="fig-muted" x="20" y="274">refuse every request:</text>
+  <text class="fig-failed" x="20" y="291">fails at the first valid request</text>
+  <text class="fig-closed" x="150" y="324" text-anchor="middle">a specification needs both halves</text>
+  <text class="fig-muted" x="150" y="342" text-anchor="middle">passing one says nothing about the other</text>
+</svg>

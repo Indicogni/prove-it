@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 304" role="img">
+  <title>A proof by induction is a recursive function: the proof for 3 uses the proof for 2, down to the proof for 0, exactly as double 3 calls double 2, down to double 0</title>
+  <desc>Frame 4 of 4: the call chain. Two columns. The left column, headed the function, has four cards linked by arrows labelled calls: double 3, double 2, double 1, double 0. The right column, headed the proof, has four cards linked by arrows labelled uses: the proof for 3, the proof for 2, the proof for 1, the proof for 0. At the bottom of the function column, double 0 is 0 and the calls stop there; at the bottom of the proof column, the proof for 0, the base case, is a goal marked closed with a check. A note at the bottom says each call is on a smaller number, so both chains end at 0, and Lean checks that for the proof as it does for the function.</desc>
+  <defs>
+    <marker id="i20d" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">a proof is a recursive function</text>
+  <text class="fig-label" x="75" y="42" text-anchor="middle">THE FUNCTION</text>
+  <text class="fig-label" x="225" y="42" text-anchor="middle">THE PROOF</text>
+
+  <g class="fig-card"><rect x="10" y="52" width="130" height="28" rx="6"/></g>
+  <text class="fig-ink" x="75" y="70" text-anchor="middle">double 3</text>
+  <g class="fig-card"><rect x="160" y="52" width="130" height="28" rx="6"/></g>
+  <text class="fig-ink" x="225" y="70" text-anchor="middle">proof for 3</text>
+
+  <path class="fig-arrow" d="M75 80 L75 100" marker-end="url(#i20d)"/>
+  <text class="fig-muted" x="84" y="94">calls</text>
+  <path class="fig-arrow" d="M225 80 L225 100" marker-end="url(#i20d)"/>
+  <text class="fig-muted" x="234" y="94">uses</text>
+
+  <g class="fig-card"><rect x="10" y="104" width="130" height="28" rx="6"/></g>
+  <text class="fig-ink" x="75" y="122" text-anchor="middle">double 2</text>
+  <g class="fig-card"><rect x="160" y="104" width="130" height="28" rx="6"/></g>
+  <text class="fig-ink" x="225" y="122" text-anchor="middle">proof for 2</text>
+
+  <path class="fig-arrow" d="M75 132 L75 152" marker-end="url(#i20d)"/>
+  <text class="fig-muted" x="84" y="146">calls</text>
+  <path class="fig-arrow" d="M225 132 L225 152" marker-end="url(#i20d)"/>
+  <text class="fig-muted" x="234" y="146">uses</text>
+
+  <g class="fig-card"><rect x="10" y="156" width="130" height="28" rx="6"/></g>
+  <text class="fig-ink" x="75" y="174" text-anchor="middle">double 1</text>
+  <g class="fig-card"><rect x="160" y="156" width="130" height="28" rx="6"/></g>
+  <text class="fig-ink" x="225" y="174" text-anchor="middle">proof for 1</text>
+
+  <path class="fig-arrow" d="M75 184 L75 204" marker-end="url(#i20d)"/>
+  <text class="fig-muted" x="84" y="198">calls</text>
+  <path class="fig-arrow" d="M225 184 L225 204" marker-end="url(#i20d)"/>
+  <text class="fig-muted" x="234" y="198">uses</text>
+
+  <g class="fig-card"><rect x="10" y="208" width="130" height="28" rx="6"/></g>
+  <text class="fig-ink" x="75" y="226" text-anchor="middle">double 0: stops</text>
+  <g class="fig-card closed"><rect x="160" y="208" width="130" height="28" rx="6"/></g>
+  <text class="fig-closed" x="225" y="226" text-anchor="middle">✓ proof 0: closed</text>
+
+  <rect class="fig-fill" x="6" y="250" width="288" height="48" rx="10"/>
+  <text class="fig-ink" x="150" y="268" text-anchor="middle">each call is on a smaller number,</text>
+  <text class="fig-ink" x="150" y="286" text-anchor="middle">so both chains end at 0</text>
+</svg>

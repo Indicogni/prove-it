@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 09-02-st. The states are the ones `./prove goals` prints for
+# chapters/09-recursion-and-specs/exercises/02-st-one-element-at-a-time/MemPeel.lean at anchors
+# c1, c2 and c3. Single strings and no `lesson` field: `--reference` grades this file against
+# itself and accepts no more yet (DECISIONS/open-07-04-answers-reference.md; the 07-01-st and
+# 08-06-st workaround).
+
+[goals_c1]
+answer = "2"
+
+[hyp_c1]
+answer = "x ∈ [2]"
+
+[hyp_c2]
+answer = "x ∈ []"
+
+[goals_c3]
+answer = "0"

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 10-04-st read-the-error item on demos/FirstLastError.lean, graded against the protected
+# ANSWERS.toml under solutions/. Answers are compared after trimming and collapsing spaces; case
+# counts, so the accepted lists carry the spellings a learner is likely to write.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

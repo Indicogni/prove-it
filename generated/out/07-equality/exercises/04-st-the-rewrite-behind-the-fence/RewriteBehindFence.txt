@@ -1,0 +1,4 @@
+07-04-st  RewriteBehindFence.lean  (theorem fee_zero_add)
+elaborated: no errors
+chapters/07-equality/exercises/04-st-the-rewrite-behind-the-fence/RewriteBehindFence.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fee_zero_add); fill the GAP regions next

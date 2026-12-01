@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Protected answer of Gate 10, Part C ("predict simp's residue"). The residue is pinned by
+# solutions/chapters/10-automation/gate/residue/ResiduePin.lean (`#guard_msgs` on `trace_state`).
+# No `lesson` field yet: `--reference` refuses it (DECISIONS/open-10-gate-answers-reference.md);
+# restore `lesson = "10-05"` when that is fixed.
+
+[residue]
+answer = "b"

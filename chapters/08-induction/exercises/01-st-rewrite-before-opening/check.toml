@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 08-01-st: read the RewriteTooEarly message (`rw [ih]` found no `seats k` in a goal that still says
+# `seats (k + 1)`), then write the step: `rw [seats]`, `rw [ih]`, `omega`. The answers are graded
+# against solutions/…/ANSWERS.toml.
+expect     = "sorry seats_eq"
+goal       = "pass"
+locked     = ["seats_eq"]
+witness    = "none reason=the theorem has no hypotheses: it quantifies over a number only"
+hypotheses = "all-used"

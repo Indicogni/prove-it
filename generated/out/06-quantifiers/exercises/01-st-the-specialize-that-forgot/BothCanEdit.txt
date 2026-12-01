@@ -1,0 +1,4 @@
+06-01-st  BothCanEdit.lean  (theorem both_can_edit)
+elaborated: no errors
+chapters/06-quantifiers/exercises/01-st-the-specialize-that-forgot/BothCanEdit.lean:11:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry both_can_edit both_can_edit_witness); fill the GAP regions next

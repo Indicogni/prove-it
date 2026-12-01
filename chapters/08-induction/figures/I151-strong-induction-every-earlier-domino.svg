@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 388" role="img">
+  <title>In both kinds of induction every domino before n has already fallen; ordinary induction lets the step use only the one just before n, strong induction lets it use any earlier one</title>
+  <desc>Two panels with the same row of five dominoes, labelled from left to right: dots for the earlier ones, n − 3, n − 2, n − 1 and n. In both panels the four dominoes before n are tilted, already fallen, and domino n still stands. Top panel, ordinary induction: a single arrow from n − 1 to n; the note says ih is the claim for n − 1 only. Bottom panel, strong induction: an arrow from every earlier domino to n; the arrow from n − 3 is drawn thick in the accent colour, and a note under the row says the stamps step uses n − 3, because the stamps proof takes a 3 off and asks about n − 3. The note says ih is the claim for every m below n. A last box says that the first amounts, 8, 9 and 10, have no domino three below them inside the claim, so they are the base cases, done by hand.</desc>
+  <defs>
+    <marker id="i151a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">to knock over domino n</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">tilted: already fallen</text>
+
+  <rect class="fig-fill" x="6" y="44" width="288" height="126" rx="10"/>
+  <text class="fig-label" x="16" y="62">ORDINARY</text>
+  <g class="fig-card closed"><rect x="32" y="84" width="16" height="48" rx="2" transform="rotate(20 32 132)"/></g>
+  <g class="fig-card closed"><rect x="87" y="84" width="16" height="48" rx="2" transform="rotate(20 87 132)"/></g>
+  <g class="fig-card closed"><rect x="142" y="84" width="16" height="48" rx="2" transform="rotate(20 142 132)"/></g>
+  <g class="fig-card closed"><rect x="197" y="84" width="16" height="48" rx="2" transform="rotate(20 197 132)"/></g>
+  <g class="fig-card"><rect x="252" y="84" width="16" height="48" rx="2"/></g>
+  <path class="fig-arrow" d="M222 82 Q 240 64, 256 80" marker-end="url(#i151a)"/>
+  <text class="fig-ink" x="40" y="148" text-anchor="middle">…</text>
+  <text class="fig-ink" x="95" y="148" text-anchor="middle">n − 3</text>
+  <text class="fig-ink" x="150" y="148" text-anchor="middle">n − 2</text>
+  <text class="fig-ink" x="205" y="148" text-anchor="middle">n − 1</text>
+  <text class="fig-ink" x="260" y="148" text-anchor="middle">n</text>
+  <text class="fig-muted" x="150" y="164" text-anchor="middle">ih: the claim for n − 1 only</text>
+
+  <rect class="fig-fill" x="6" y="180" width="288" height="142" rx="10"/>
+  <text class="fig-label" x="16" y="198">STRONG</text>
+  <g class="fig-card closed"><rect x="32" y="220" width="16" height="48" rx="2" transform="rotate(20 32 268)"/></g>
+  <g class="fig-card closed"><rect x="87" y="220" width="16" height="48" rx="2" transform="rotate(20 87 268)"/></g>
+  <g class="fig-card closed"><rect x="142" y="220" width="16" height="48" rx="2" transform="rotate(20 142 268)"/></g>
+  <g class="fig-card closed"><rect x="197" y="220" width="16" height="48" rx="2" transform="rotate(20 197 268)"/></g>
+  <g class="fig-card"><rect x="252" y="220" width="16" height="48" rx="2"/></g>
+  <path class="fig-arrow" d="M222 218 Q 240 202, 256 216" marker-end="url(#i151a)"/>
+  <path class="fig-arrow" d="M167 218 Q 212 190, 256 214" marker-end="url(#i151a)"/>
+  <path class="fig-line-accent" d="M112 218 Q 186 176, 256 212" marker-end="url(#i151a)"/>
+  <path class="fig-arrow" d="M57 218 Q 160 166, 256 210" marker-end="url(#i151a)"/>
+  <text class="fig-ink" x="40" y="284" text-anchor="middle">…</text>
+  <text class="fig-ink" x="95" y="284" text-anchor="middle">n − 3</text>
+  <text class="fig-ink" x="150" y="284" text-anchor="middle">n − 2</text>
+  <text class="fig-ink" x="205" y="284" text-anchor="middle">n − 1</text>
+  <text class="fig-ink" x="260" y="284" text-anchor="middle">n</text>
+  <text class="fig-muted" x="150" y="300" text-anchor="middle">ih: the claim for every m below n</text>
+  <text class="fig-accent" x="150" y="314" text-anchor="middle">thick arrow: the stamps step uses n − 3</text>
+
+  <rect class="fig-fill" x="6" y="332" width="288" height="50" rx="10"/>
+  <text class="fig-label" x="16" y="350">BASE</text>
+  <text class="fig-ink" x="62" y="350">8, 9 and 10: nothing three below</text>
+  <text class="fig-muted" x="62" y="370">inside the claim, so done by hand</text>
+</svg>

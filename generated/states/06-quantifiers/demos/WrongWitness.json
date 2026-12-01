@@ -1,0 +1,33 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exists 2",
+   "range": [11, 2, 11, 10],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages":
+   [{"text": "unsolved goals\n⊢ 3 < 2",
+     "severity": "error",
+     "range": [10, 42, 11, 10]}],
+   "label": "choice",
+   "kind": "«tacticExists_,,»",
+   "failed": false,
+   "decl": "WrongWitness.above_three",
+   "closed": ["g1"],
+   "before":
+   [{"text": "⊢ ∃ n, 3 < n",
+     "target": "∃ n, 3 < n",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text": "⊢ 3 < 2",
+     "target": "3 < 2",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "06-quantifiers/demos/WrongWitness",
+ "decl": "WrongWitness.above_three"}

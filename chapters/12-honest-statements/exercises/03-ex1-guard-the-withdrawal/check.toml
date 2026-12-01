@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 12-03 warm-up (modify): the worked `withdraw_conserves` is the model for g1 (same two lines);
+# g2 refutes the unguarded claim at the overdraft (20, 100), where withdraw truncates to 0.
+expect     = "sorry withdraw_taken withdraw_taken_unguarded_fails withdraw_taken_witness"
+goal       = "pass"
+locked     = ["withdraw_conserves", "withdraw_taken", "withdraw_taken_unguarded_fails", "withdraw_taken_witness"]
+witness    = ["withdraw_taken_witness"]
+witness_applies = { withdraw_taken_witness = "withdraw_taken" }
+hypotheses = "all-used"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 07-03-st: the teammate's attempt is demos/SlotLeftBehindAttempt.lean. `rw [← h] at s` (anchor t1)
+# leaves the old slot as `s✝`, which the goal still mentions; `exact s.inRange` then fails with a
+# type mismatch. Answers in solutions/…/ANSWERS.toml; the proof is `rw [h]; exact s.inRange`.
+# `exact h ▸ s.inRange` also closes it (`▸` tries the equation both ways); `tactics_require` asks
+# for the visible rewrite of the goal instead. `rw [h] at s` is refused: no `32` in `Slot size`.
+expect     = "sorry index_lt_32 index_lt_32_witness"
+goal       = "pass"
+locked     = ["index_lt_32"]
+witness    = ["index_lt_32_witness"]
+witness_applies = { index_lt_32_witness = "index_lt_32" }
+hypotheses = "all-used"
+tactics_require = { index_lt_32 = ["rw"] }

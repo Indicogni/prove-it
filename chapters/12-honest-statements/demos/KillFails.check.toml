@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-04 read-the-error: a kill that cannot be proved. `decide` evaluates the statement on every
+# sample, finds it true for zeroSort, and reports the negation false: the statement does not
+# reject this mutant (it survives). Compare SortLadder.zeroSort_not_sortsTo, where SortsTo kills it.
+expect = "error decide-failed"

@@ -1,0 +1,5 @@
+12-01-ex1  ZeroSort.lean  (theorem mySort_sorted, theorem mySort_wrong_length, theorem zeroSort_sorted_length, theorem zeroSort_not_sortsTo)
+elaborated: no errors
+chapters/12-honest-statements/exercises/01-ex1-the-zero-sort/ZeroSort.lean:38:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/01-ex1-the-zero-sort/ZeroSort.lean:44:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry zeroSort_sorted_length zeroSort_not_sortsTo); fill the GAP regions next

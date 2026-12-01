@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 08-06-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. `ev_ne_one`: how many goals are open after the `cases h` line with anchor c1? Write a number.
+[goals_c1]
+answer = ""
+
+# 2. `ev_three_more`: how many goals are open after the `cases h` line with anchor c2?
+[goals_c2]
+answer = ""
+
+# 3. `ev_three_more`: after c2, what is the type of the hypothesis that `cases` added? Write it as
+# Lean prints it after the colon.
+[hyp_c2]
+answer = ""
+
+# 4. `one_not_ev`: how many goals are open after the `cases h` line with anchor c3?
+[goals_c3]
+answer = ""

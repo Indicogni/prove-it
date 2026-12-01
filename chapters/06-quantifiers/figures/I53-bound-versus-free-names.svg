@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 412" role="img">
+  <title>One name can belong to two binders: an inner binder hides the outer name, and after intro Lean relabels the hidden one with a dagger, x✝, so that the two numbers stay apart</title>
+  <desc>Top panel, the statement. An outer frame is the scope of the parameter x, named before the colon. In its lower left corner sits the hypothesis h, with an arrow up to the parameter x: h is about this x. Inside the outer frame is a smaller frame, the scope of for all x. Its binder introduces a new x, bound here, and an arrow from an x in the body points up to that inner binder: every x in here means this one. Under the frames: the inner frame hides the outer x. Bottom panel, after intro x: one state card. Its first line is x dagger, the parameter, relabelled. Its second line is h : x dagger greater than 5, tagged h is about x dagger, with a curved arrow from that tag up to x dagger. Its third line is x, the new, arbitrary number. Under a rule, the goal, x greater than 5, tagged the goal is about x, with a second curved arrow from that tag up to x. Below the card: two numbers, so exact h does not fit; and you cannot type x dagger, it is a display label.</desc>
+  <defs>
+    <marker id="i53ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">one name, two binders, two numbers</text>
+  <rect class="fig-fill" x="8" y="26" width="284" height="184" rx="10"/>
+  <text class="fig-label" x="16" y="44">the statement</text>
+  <rect class="fig-line" x="14" y="52" width="272" height="134" rx="8"/>
+  <text class="fig-goal" x="26" y="72">x</text>
+  <text class="fig-muted" x="40" y="72">the parameter, before the colon</text>
+  <path class="fig-arrow" d="M29 162 L29 80" marker-end="url(#i53ah)"/>
+  <text class="fig-muted" x="36" y="124">about</text>
+  <text class="fig-muted" x="36" y="138">this x</text>
+  <text class="fig-goal" x="26" y="176">h</text>
+  <rect class="fig-line" x="96" y="86" width="182" height="90" rx="8"/>
+  <text class="fig-goal" x="108" y="106">∀ x</text>
+  <text class="fig-muted" x="144" y="106">a new x, bound here</text>
+  <path class="fig-arrow" d="M124 148 L124 114" marker-end="url(#i53ah)"/>
+  <text class="fig-goal" x="120" y="164">x</text>
+  <text class="fig-muted" x="140" y="146">every x in here</text>
+  <text class="fig-muted" x="140" y="160">means this one</text>
+  <text class="fig-ink" x="150" y="202" text-anchor="middle">the inner frame hides the outer x</text>
+  <rect class="fig-fill" x="8" y="222" width="284" height="148" rx="10"/>
+  <text class="fig-label" x="16" y="240">after intro x</text>
+  <g class="fig-card"><rect x="14" y="248" width="272" height="114" rx="8"/></g>
+  <text class="fig-goal" x="40" y="268">x✝</text>
+  <text class="fig-muted" x="196" y="268">the parameter</text>
+  <text class="fig-goal" x="40" y="292">h : x✝ &gt; 5</text>
+  <text class="fig-accent" x="150" y="292">h is about x✝</text>
+  <path class="fig-arrow" d="M146 286 C 120 266, 90 262, 62 263" marker-end="url(#i53ah)"/>
+  <text class="fig-goal" x="40" y="316">x</text>
+  <text class="fig-muted" x="196" y="316">the new one</text>
+  <path class="fig-line" d="M22 328 L278 328"/>
+  <text class="fig-goal" x="40" y="350">⊢ x &gt; 5</text>
+  <text class="fig-accent" x="150" y="350">⊢ is about x</text>
+  <path class="fig-arrow" d="M146 342 C 110 330, 80 314, 54 312" marker-end="url(#i53ah)"/>
+  <text class="fig-ink" x="150" y="388" text-anchor="middle">two numbers: exact h does not fit</text>
+  <text class="fig-muted" x="150" y="404" text-anchor="middle">you cannot type x✝; it is a display label</text>
+</svg>

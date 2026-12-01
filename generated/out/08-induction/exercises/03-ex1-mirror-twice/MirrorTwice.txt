@@ -1,0 +1,4 @@
+08-03-ex1  MirrorTwice.lean  (theorem mirror_mirror)
+elaborated: no errors
+chapters/08-induction/exercises/03-ex1-mirror-twice/MirrorTwice.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry mirror_mirror); fill the GAP regions next

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-03 read-the-error: omega fails on the unguarded halving identity and prints constraints that
+# a possible counterexample may satisfy (atoms named, not values); the odd sums are the junk-free
+# counterexamples (HalvingGuard.halving_fails uses 0 and 1).
+expect = "error omega-failed"

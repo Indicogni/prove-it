@@ -1,0 +1,4 @@
+11-06-ex1  NameTheDaggers.lean  (theorem add_three_mod, theorem steps3_mod)
+elaborated: no errors
+chapters/11-stuck/exercises/06-ex1-name-the-daggers/NameTheDaggers.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry steps3_mod); fill the GAP regions next

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state item: ANSWERS.toml (why the teammate's rewrite in demos/OneFenceLeft.lean failed)
+# and the proof, graded together against solutions/…/ANSWERS.toml and the solution file. The shape
+# (two binders, one named too few) differs from the lesson's price map (a `have` inside List.map).
+expect     = "sorry fee_zero_add"
+goal       = "pass"
+locked     = ["fee_zero_add"]
+witness    = "none reason=no hypotheses: the statement is about every base and fee"
+hypotheses = "all-used"
+tactics_require = { fee_zero_add = ["funext"] }

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 07-gate. The goal is generated: generated/states/07-equality/demos/
+# SwapBeforeSpread.json at anchor p1 (`./prove goals chapters/07-equality/demos/SwapBeforeSpread.lean:28`).
+# Answers are compared after trimming and collapsing runs of spaces. One string and no `lesson`
+# until `--reference` grades a protected list (DECISIONS/open-07-gate-answers-reference.md, which
+# holds the list of spellings to restore).
+
+[after_rw]
+answer = "(b.eval + c.eval) * a.eval = a.eval * b.eval + a.eval * c.eval"

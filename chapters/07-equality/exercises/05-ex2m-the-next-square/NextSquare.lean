@@ -1,0 +1,31 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+/-!
+# NextSquare
+Core 07-05-ex2m (math variant). The square of `n + 1` is the square of `n` plus `2 * n + 1`, over
+`Nat`: the reason consecutive squares differ by consecutive odd numbers. The `calc` chain's links
+are written for you; each link's reason is a GAP. Nothing here is about `Int` or real numbers.
+-/
+namespace NextSquare
+
+/-- `(n + 1)²` multiplied out, one link at a time. -/
+theorem next_square (n : Nat) : (n + 1) * (n + 1) = n * n + 2 * n + 1 := by
+  calc (n + 1) * (n + 1)
+      = n * (n + 1) + 1 * (n + 1) := by
+        -- >>> GAP g1 (core): multiply out the left factor `(n + 1)` with one library equation.
+        sorry -- GAP
+        -- <<< GAP g1
+    _ = (n * n + n * 1) + (1 * n + 1 * 1) := by
+        -- >>> GAP g2 (core): multiply out both products on the right factor.
+        sorry -- GAP
+        -- <<< GAP g2
+    _ = (n * n + n) + (n + 1) := by
+        -- >>> GAP g3 (core): remove every `* 1` and every `1 *`.
+        sorry -- GAP
+        -- <<< GAP g3
+    _ = n * n + 2 * n + 1 := by
+        -- >>> GAP g4 (core): this link is linear; close it with the arithmetic tactic.
+        sorry -- GAP
+        -- <<< GAP g4
+
+end NextSquare

@@ -1,0 +1,11 @@
+06-gate-twin  NatClaims.lean  (theorem divides_below, theorem divides_below_neg, theorem level_for_each, theorem level_for_each_neg, theorem subtracts_nothing, theorem subtracts_nothing_neg, theorem one_level_for_all, theorem one_level_for_all_neg)
+elaborated: no errors
+chapters/06-quantifiers/gate/twin/NatClaims.lean:12:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/twin/NatClaims.lean:18:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/twin/NatClaims.lean:24:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/twin/NatClaims.lean:30:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/twin/NatClaims.lean:36:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/twin/NatClaims.lean:42:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/twin/NatClaims.lean:48:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/twin/NatClaims.lean:54:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

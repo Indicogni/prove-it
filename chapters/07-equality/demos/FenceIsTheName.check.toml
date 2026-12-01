@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-04 (REASON, "The fence is the name, not the fun"): rw rewrites `0 + n` inside a fun
+# because it mentions only the context's n, and cannot reach `x * 1`, which mentions the bound x,
+# until funext x. Guards the figure I17 misread "rw is broken under fun". Owner: the 07-04 builder.
+expect = "pass"

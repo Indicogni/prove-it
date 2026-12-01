@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 06-05-st: after `exists 300` the goal is `r ≤ 300` for an arbitrary `r`, false for r = 301.
+# The witness must depend on `r` (arrow of figure I14): `exact ⟨r, Nat.le_refl r⟩`.
+expect = "sorry every_request_has_a_timeout"

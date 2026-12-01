@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes.
+
+# The teammate's goal is (e.mul (Expr.num 1)).eval = e.eval. Unfold eval, then the definition of
+# `*`, as far as each will go. What is the left side once nothing more computes? Write it as Lean
+# would accept it after `change`, for example `e.eval + 0`.
+[computes_to]
+answer = ""

@@ -1,0 +1,5 @@
+09-02-ex2m  AlwaysOne.lean  (theorem neverFinds_sound, theorem neverFinds_incomplete, theorem alwaysOne_complete, theorem alwaysOne_unsound)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/02-ex2m-the-finder-that-always-answers/AlwaysOne.lean:37:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/02-ex2m-the-finder-that-always-answers/AlwaysOne.lean:43:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry alwaysOne_complete alwaysOne_unsound); fill the GAP regions next

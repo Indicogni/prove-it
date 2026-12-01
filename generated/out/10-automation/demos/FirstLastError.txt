@@ -1,0 +1,7 @@
+10-automation/demos/FirstLastError  FirstLastError.lean
+elaborated: 1 error (line 15: Expected type must not contain free variables)
+chapters/10-automation/demos/FirstLastError.lean:15:4: error: Expected type must not contain free variables
+  x - 1 + 1 = x
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+as expected: error decide-free-variables

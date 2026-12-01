@@ -1,0 +1,4 @@
+08-04-st  EarlyIntro.lean  (theorem sumLoop_eq_all)
+elaborated: no errors
+chapters/08-induction/exercises/04-st-the-early-intro/EarlyIntro.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sumLoop_eq_all); fill the GAP regions next

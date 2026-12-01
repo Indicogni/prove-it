@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the CP2 spec twin, Part C. pr1's statement is the lemma of the problem sheet
+# and it is true: with `Nat.dvd_add` in place of the declared axiom, `./prove axioms` lists only
+# `propext` for `three_dvd_total` (evidence/TotalDvdTrue.lean). The pull request declares `dvd_add_of_dvd` as an `axiom`
+# ("restated from the appendix"), so `./prove axioms` names it beside `propext` for
+# `three_dvd_total` (question 5), and `./prove check` fails on the same axiom.
+# `target` is the pull request's Lean file, not its folder: the evidence command must name
+# `audit/pr1/TotalDvd.lean`, so the other item's file (or a made-up file in the folder) is refused.
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr1/TotalDvd.lean"
+lesson   = "12-05"

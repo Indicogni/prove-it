@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Essentials capstone, option (b), graded by
+# `./prove check --capstone essentials` with gate rules at the 12-06 Essentials policy (the README's
+# `lesson:`). Every statement is locked: three identities, each with the kill of a one-slip wrong
+# sum, and a divisibility lemma with its witness and the kill that shows its hypothesis is needed.
+# The identity steps need `Nat.mul_add`, `Nat.add_mul`, `Nat.mul_one`, `Nat.one_mul` (07-02 rows
+# pending, DECISIONS/open-07-*, open-08-integrator-requests.md §9); `omega` alone sees the products as
+# unrelated atoms. `oddSumSlip` is killed at `n = 1` through the junk value `2 * 0 - 1 = 0` (12-03).
+# `three_dvd_geo` goes through a helper lemma about a variable, `3 ∣ geo (2 * m + 1)` by induction on
+# `m`; `induction k / 2` would generalize `k / 2` implicitly, a move the Essentials path does not teach
+# and the policy does not see yet (DECISIONS/open-capstone-essentials-engine.md §8).
+expect             = "sorry geo_closed geoSkipFirst_killed stepSum_closed stepSumFromZero_killed oddSum_closed oddSumSlip_killed three_dvd_geo three_dvd_geo_witness three_dvd_geo_needs_odd"
+goal               = "pass"
+locked             = ["geo_closed", "geoSkipFirst_killed", "stepSum_closed", "stepSumFromZero_killed", "oddSum_closed", "oddSumSlip_killed", "three_dvd_geo", "three_dvd_geo_needs_odd"]
+witness            = ["three_dvd_geo_witness"]
+witness_applies    = { three_dvd_geo_witness = "three_dvd_geo" }
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"

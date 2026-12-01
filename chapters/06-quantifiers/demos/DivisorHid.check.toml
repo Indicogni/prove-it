@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-02 two-handed math "the divisor that hid": the inner `∀ a` shadows the parameter, so the
+# statement says every number is divisible by 3 (false at 1). Intended: `∀ b, a ∣ b → 3 ∣ b`
+# (06-02-ex2m).
+expect = "sorry multiples_of_a"

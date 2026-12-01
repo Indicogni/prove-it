@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 06-06-st: in `demos/ExfalsoOnNotForall.lean` the step after which no tactic could finish is
+# `exfalso` (anchor s1): `h` can be true (take `P n` to be `n < 5`), so `False` cannot be proved
+# from it; the stuck goal `P n` after `apply h` and `intro n` is only the symptom. Accepted
+# answers: `exact Classical.not_forall.mp h` (the 06-06 law), or by contradiction twice (05-06):
+# `apply Classical.byContradiction`, `intro hne`, `apply h`, `intro n`,
+# `apply Classical.byContradiction`, `intro hpn`, `exact hne ⟨n, hpn⟩` (the reference). Both
+# depend on `Classical.choice`, which the standard allow-list permits.
+expect     = "sorry some_lacks some_lacks_witness"
+goal       = "pass"
+locked     = ["some_lacks"]
+witness    = ["some_lacks_witness"]
+witness_applies = { some_lacks_witness = "some_lacks" }
+hypotheses = "all-used"

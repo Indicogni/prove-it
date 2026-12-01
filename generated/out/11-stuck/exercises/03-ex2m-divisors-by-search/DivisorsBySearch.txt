@@ -1,0 +1,6 @@
+11-03-ex2m  DivisorsBySearch.lean  (theorem dvd_right_of_dvd_add, theorem dvd_difference, theorem dvd_mul_of_dvd_of_dvd)
+elaborated: no errors
+chapters/11-stuck/exercises/03-ex2m-divisors-by-search/DivisorsBySearch.lean:12:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/03-ex2m-divisors-by-search/DivisorsBySearch.lean:18:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/03-ex2m-divisors-by-search/DivisorsBySearch.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_right_of_dvd_add dvd_difference dvd_mul_of_dvd_of_dvd dvd_right_of_dvd_add_witness dvd_difference_witness dvd_mul_of_dvd_of_dvd_witness); fill the GAP regions next

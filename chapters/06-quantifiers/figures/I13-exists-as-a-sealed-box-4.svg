@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img">
+  <title>Frame 4: to build a box you supply a witness w and a proof of P w; lesson 06-04 does this</title>
+  <desc>Stepped figure, frame 4 of 4, a pointer to lesson 06-04. On the left two cards: a witness w, and a proof hw of P w. An arrow labelled angle-bracket w, hw close-bracket packs them into the two compartments of a sealed box on the right. Under them: here you choose w, then prove P w. Below that: whoever opens the box later gets a fixed, unknown value; the box does not tell them it was w.</desc>
+  <defs>
+    <marker id="i13ah4" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="18">BUILDING ONE: LESSON 06-04</text>
+  <g class="fig-card"><rect x="12" y="34" width="84" height="34" rx="6"/></g>
+  <text class="fig-goal" x="54" y="56" text-anchor="middle">w</text>
+  <g class="fig-card"><rect x="12" y="80" width="84" height="34" rx="6"/></g>
+  <text class="fig-goal" x="54" y="102" text-anchor="middle">hw : P w</text>
+  <path class="fig-arrow" d="M100 74 H170" marker-end="url(#i13ah4)"/>
+  <text class="fig-label" x="135" y="64" text-anchor="middle">⟨w, hw⟩</text>
+  <g class="fig-card"><rect x="180" y="40" width="108" height="68" rx="6"/></g>
+  <path class="fig-line" d="M180 58 H288"/>
+  <circle class="fig-accent" cx="234" cy="58" r="6"/>
+  <g class="fig-card"><rect x="188" y="66" width="44" height="34" rx="4"/></g>
+  <text class="fig-goal" x="210" y="88" text-anchor="middle">w</text>
+  <g class="fig-card"><rect x="238" y="66" width="44" height="34" rx="4"/></g>
+  <text class="fig-goal" x="260" y="88" text-anchor="middle">P w</text>
+  <text class="fig-ink" x="150" y="146" text-anchor="middle">here you choose w, then prove P w</text>
+  <text class="fig-muted" x="150" y="170" text-anchor="middle">whoever opens it later gets</text>
+  <text class="fig-muted" x="150" y="186" text-anchor="middle">a fixed, unknown value</text>
+</svg>

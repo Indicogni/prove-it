@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 364" role="img">
+  <title>A stronger claim can be easier to prove: it leaves out the states no run reaches, from which one step breaks the weaker claim</title>
+  <desc>Three nested regions of states. The outer region is everything the weak claim allows. Inside it is a smaller region, everything the strong claim allows. Inside that is the smallest region, the states a real run reaches, with the start state marked; solid arrows show steps from the start to other reached states, and they stay inside. A second solid arrow, from a state the strong claim allows but no run reaches, labelled unreached: stays, also stays inside the strong region. To the right, in the outer region only, is one state marked bad state, the tracker state (5, 5, 1): the weak claim allows it, and no run reaches it. A dashed arrow starts at the bad state and, one step later, leaves the outer region at the state (5, 6, 0), marked completed greater than submitted, which breaks the claim. A key at the bottom says states are written (submitted, completed, in flight). The conclusion at the bottom: an induction carries the claim it proves, so carry the strong claim; every step from a state it allows stays inside it, and the weak claim follows.</desc>
+  <defs>
+    <marker id="ah1103" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-line" x="4" y="4" width="292" height="262" rx="14"/>
+  <text class="fig-label" x="14" y="22">WHAT THE WEAK CLAIM ALLOWS</text>
+  <rect class="fig-line-accent" x="14" y="34" width="176" height="220" rx="12"/>
+  <text class="fig-label" x="24" y="52">WHAT THE STRONG</text>
+  <text class="fig-label" x="24" y="66">CLAIM ALLOWS</text>
+  <rect class="fig-fill" x="26" y="78" width="152" height="124" rx="10"/>
+  <text class="fig-label" x="36" y="96">STATES A REAL</text>
+  <text class="fig-label" x="36" y="110">RUN REACHES</text>
+  <circle class="fig-accent" cx="50" cy="140" r="5"/>
+  <text class="fig-ink" x="50" y="160" text-anchor="middle">start</text>
+  <circle class="fig-ink" cx="104" cy="128" r="3.5"/>
+  <circle class="fig-ink" cx="152" cy="152" r="3.5"/>
+  <path class="fig-arrow" d="M56 138 L98 129" marker-end="url(#ah1103)"/>
+  <path class="fig-arrow" d="M108 131 L146 149" marker-end="url(#ah1103)"/>
+  <text class="fig-muted" x="102" y="190" text-anchor="middle">steps stay inside</text>
+  <circle class="fig-ink" cx="36" cy="222" r="3.5"/>
+  <path class="fig-arrow" d="M42 222 L112 222" marker-end="url(#ah1103)"/>
+  <circle class="fig-ink" cx="118" cy="222" r="3.5"/>
+  <text class="fig-muted" x="102" y="244" text-anchor="middle">unreached: stays</text>
+  <text class="fig-failed" x="216" y="84">bad state</text>
+  <text class="fig-failed" x="216" y="98">(5, 5, 1)</text>
+  <circle class="fig-failed" cx="206" cy="92" r="5"/>
+  <text class="fig-muted" x="216" y="122">the weak</text>
+  <text class="fig-muted" x="216" y="136">claim</text>
+  <text class="fig-muted" x="216" y="150">allows it;</text>
+  <text class="fig-muted" x="216" y="164">no run</text>
+  <text class="fig-muted" x="216" y="178">reaches it</text>
+  <path class="fig-arrow dead" d="M206 98 L206 284" marker-end="url(#ah1103)"/>
+  <text class="fig-failed" x="216" y="214">one step</text>
+  <circle class="fig-failed" cx="206" cy="290" r="4"/>
+  <text class="fig-failed" x="216" y="294">(5, 6, 0):</text>
+  <text class="fig-failed" x="216" y="308">completed &gt;</text>
+  <text class="fig-failed" x="216" y="322">submitted</text>
+  <text class="fig-goal" x="100" y="290" text-anchor="middle">Carry the strong claim:</text>
+  <text class="fig-goal" x="100" y="306" text-anchor="middle">no step leaves it,</text>
+  <text class="fig-goal" x="100" y="322" text-anchor="middle">and the weak claim</text>
+  <text class="fig-goal" x="100" y="338" text-anchor="middle">follows from it</text>
+  <text class="fig-muted" x="150" y="358" text-anchor="middle">states: (submitted, completed, in flight)</text>
+</svg>

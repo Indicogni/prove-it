@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# checkpoints/CP2-after-12/states/1-the-counter-that-stayed/attempt/CountAttempt.lean, first.
+
+# The line number of the tactic after which `ih` could only talk about one starting count: the
+# number the editor and `./prove goals` show for that line, digits only (for example "31").
+[lost_at]
+answer = ""
+
+# The branch whose goal `ih` cannot reach: write above (the reading is above 100) or not-above,
+# in lower case.
+[stuck_branch]
+answer = ""
+
+# The variable that `ih` must hold for every value of: write its name.
+[generalize]
+answer = ""

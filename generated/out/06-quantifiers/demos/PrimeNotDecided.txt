@@ -1,0 +1,11 @@
+06-quantifiers/demos/PrimeNotDecided  PrimeNotDecided.lean
+elaborated: 2 errors (line 15: failed to synthesize)
+chapters/06-quantifiers/demos/PrimeNotDecided.lean:15:2: error: failed to synthesize
+  Decidable ¬IsPrime 9
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+chapters/06-quantifiers/demos/PrimeNotDecided.lean:19:2: error: failed to synthesize
+  Decidable ¬(2 ≤ 9 ∧ ∀ (m : Nat), m ∣ 9 → m = 1 ∨ m = 9)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

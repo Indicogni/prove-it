@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 08-04-st (read the proof state). The teammate's attempt is demos/EarlyIntroAttempt.lean:
+# `intro acc` (anchor e1) fixes the accumulator before `induction n` (e2), so the step's `ih` is
+# about `sumLoop k acc` and the goal after e5 needs `sumLoop k (acc + (k + 1))`. Answers in
+# solutions/…/ANSWERS.toml. The proof inducts first (`ih` then starts with `∀ acc`) and takes
+# `acc` in each case; `intro acc` then `induction n generalizing acc` also passes. Copying the
+# attempt (intro first, plain induction) fails in the step with omega's atoms.
+expect     = "sorry sumLoop_eq_all"
+goal       = "pass"
+locked     = ["sumLoop_eq_all"]
+witness    = "none reason=no hypotheses: the statement holds for every n and accumulator"
+hypotheses = "all-used"

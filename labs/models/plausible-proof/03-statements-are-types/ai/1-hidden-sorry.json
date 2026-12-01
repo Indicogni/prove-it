@@ -1,7 +1,7 @@
 {
   "v": 1,
   "_comment": "Lesson 03-03 LAB, the first Spot the Plausible Proof item. Fixture, claim and answer tag come from chapters/03-statements-are-types/ai/1-hidden-sorry/; the verdicts are real runs by ./prove dev labs.",
-  "tags": ["sorry-hidden", "tests-not-proof", "overclaimed-evidence", "axiom-smuggled"],
+  "tags": ["tests-not-proof", "overclaimed-evidence", "sorry-hidden", "axiom-smuggled"],
   "suspect": [
     { "lines": [10], "why": "The helper's proof is sorry. The main theorem uses the helper on line 15, so it rests on sorryAx with no warning of its own; and the helper's claim is false (1600 is over the cap), so nobody can fill the hole." }
   ],

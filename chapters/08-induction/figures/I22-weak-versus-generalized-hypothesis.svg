@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 348" role="img">
+  <title>Each recursive call of sumLoop has a new accumulator, so a hypothesis about one fixed accumulator fits none of the calls after the goal, and a hypothesis for every accumulator fits them all</title>
+  <desc>A call trace of sumLoop 3 0, no Lean output. The left column, headed the calls, has four cards joined by arrows labelled calls: sumLoop 3 0, where acc is 0; sumLoop 2 3, where acc is 3; sumLoop 1 5, where acc is 5; and sumLoop 0 6, which returns 6. Two columns on the right say whether an induction hypothesis covers each call. The column is headed acc fixed, one value, and the other every acc. In the first row both columns say the goal, with no mark: sumLoop 3 0 is what is being proved, not something a hypothesis covers. For the second and third calls, the acc-fixed column has a dashed box with a cross and the word no, because their accumulator is not the fixed one, and the every-acc column has a check and the word fits. The last row makes no further call, and the words no call left span both columns. A note at the bottom: each call hands the loop a new acc, so a hypothesis about one acc fits none of them; generalize acc and it fits them all.</desc>
+  <defs>
+    <marker id="ah22" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">Which calls can the hypothesis cover?</text>
+  <text class="fig-label" x="70" y="42" text-anchor="middle">THE CALLS</text>
+  <text class="fig-label" x="196" y="36" text-anchor="middle">acc fixed</text>
+  <text class="fig-label" x="196" y="48" text-anchor="middle">(one value)</text>
+  <text class="fig-label" x="258" y="36" text-anchor="middle">every</text>
+  <text class="fig-label" x="258" y="48" text-anchor="middle">acc</text>
+  <g class="fig-card"><rect x="10" y="58" width="120" height="36" rx="6"/></g>
+  <text class="fig-ink" x="70" y="74" text-anchor="middle">sumLoop 3 0</text>
+  <text class="fig-muted" x="70" y="88" text-anchor="middle">acc is 0</text>
+  <path class="fig-arrow" d="M70 94 L70 110" marker-end="url(#ah22)"/>
+  <text class="fig-muted" x="80" y="106">calls</text>
+  <text class="fig-muted" x="196" y="80" text-anchor="middle">the goal</text>
+  <text class="fig-muted" x="258" y="80" text-anchor="middle">the goal</text>
+  <g class="fig-card"><rect x="10" y="112" width="120" height="36" rx="6"/></g>
+  <text class="fig-ink" x="70" y="128" text-anchor="middle">sumLoop 2 3</text>
+  <text class="fig-muted" x="70" y="142" text-anchor="middle">acc is 3</text>
+  <path class="fig-arrow" d="M70 148 L70 164" marker-end="url(#ah22)"/>
+  <text class="fig-muted" x="80" y="160">calls</text>
+  <g class="fig-card failed"><rect x="170" y="114" width="52" height="32" rx="6"/></g>
+  <text class="fig-failed" x="196" y="128" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="196" y="142" text-anchor="middle">no</text>
+  <text class="fig-closed" x="258" y="128" text-anchor="middle">✓</text>
+  <text class="fig-ink" x="258" y="142" text-anchor="middle">fits</text>
+  <g class="fig-card"><rect x="10" y="166" width="120" height="36" rx="6"/></g>
+  <text class="fig-ink" x="70" y="182" text-anchor="middle">sumLoop 1 5</text>
+  <text class="fig-muted" x="70" y="196" text-anchor="middle">acc is 5</text>
+  <path class="fig-arrow" d="M70 202 L70 218" marker-end="url(#ah22)"/>
+  <text class="fig-muted" x="80" y="214">calls</text>
+  <g class="fig-card failed"><rect x="170" y="168" width="52" height="32" rx="6"/></g>
+  <text class="fig-failed" x="196" y="182" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="196" y="196" text-anchor="middle">no</text>
+  <text class="fig-closed" x="258" y="182" text-anchor="middle">✓</text>
+  <text class="fig-ink" x="258" y="196" text-anchor="middle">fits</text>
+  <g class="fig-card"><rect x="10" y="220" width="120" height="36" rx="6"/></g>
+  <text class="fig-ink" x="70" y="236" text-anchor="middle">sumLoop 0 6</text>
+  <text class="fig-muted" x="70" y="250" text-anchor="middle">returns 6</text>
+  <text class="fig-muted" x="227" y="242" text-anchor="middle">no call left</text>
+  <rect class="fig-fill" x="6" y="276" width="288" height="66" rx="10"/>
+  <text class="fig-ink" x="150" y="294" text-anchor="middle">each call hands the loop a new acc,</text>
+  <text class="fig-ink" x="150" y="310" text-anchor="middle">so a hypothesis about one acc fits none;</text>
+  <text class="fig-ink" x="150" y="326" text-anchor="middle">generalize acc and it fits them all</text>
+</svg>

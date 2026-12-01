@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>With the cap at 80 the limiter's rules leave no burst that meets them all; with the cap at 500 the regions overlap, and rate 50 with burst 100 lies inside every one</title>
+  <desc>Two number lines for the burst, both on the same scale from 0 to 500, with 80 and 100 marked. Each rule is drawn as a bar: the stretch of the line where that rule can hold. The rules 50 ≤ rate and 2 * rate ≤ burst together need a burst of at least 100, over every rate of at least 50, because the smallest allowed rate, 50, needs a burst of at least twice 50; that bar starts at 100 and runs to the right end of the line and beyond. Top panel, the original rules: the cap burst ≤ 80 is a bar from 0 to 80. The two bars do not meet: a gap lies between 80 and 100, so no burst lies in both, and there is no witness. Each bar on its own has points; a witness has to be one point in all of them. Bottom panel, the fixed rules: the cap burst ≤ 500 is a bar from 0 to 500. The two bars overlap from 100 to 500. A dot at burst 100 marks the witness rate 50, burst 100, which lies inside both bars.</desc>
+  <text class="fig-label" x="8" y="16">CAP 80: THE RULES CLASH</text>
+  <text class="fig-ink" x="280" y="36" text-anchor="end">50 ≤ rate and 2 * rate ≤ burst</text>
+  <text class="fig-muted" x="280" y="50" text-anchor="end">need burst ≥ 100, over every rate ≥ 50</text>
+  <rect class="fig-fill" x="72.0" y="58" width="208.0" height="12" rx="2"/>
+  <path class="fig-line" d="M72.0 58 V70 H288 M72.0 58 H288"/>
+  <text class="fig-ink" x="20" y="88">burst ≤ 80</text>
+  <rect class="fig-fill" x="20" y="96" width="41.6" height="12" rx="2"/>
+  <path class="fig-line" d="M20 96 H61.6 V108 H20 Z"/>
+  <path class="fig-fence" d="M61.6 92 V128 M72.0 92 V128"/>
+  <path class="fig-line" d="M20 128 H280 M20 124 V132 M61.6 124 V132 M72.0 124 V132 M280 124 V132"/>
+  <text class="fig-muted" x="20" y="144" text-anchor="middle">0</text>
+  <text class="fig-muted" x="59.6" y="144" text-anchor="end">80</text>
+  <text class="fig-muted" x="74.0" y="144">100</text>
+  <text class="fig-muted" x="280" y="144" text-anchor="middle">500</text>
+  <text class="fig-goal" x="150" y="166" text-anchor="middle">a gap: no burst lies in both bars</text>
+  <text class="fig-muted" x="150" y="182" text-anchor="middle">each bar alone has points; no witness</text>
+  <path class="fig-line" d="M8 196 H292"/>
+  <text class="fig-label" x="8" y="216">CAP 500: A WITNESS EXISTS</text>
+  <text class="fig-ink" x="280" y="236" text-anchor="end">50 ≤ rate and 2 * rate ≤ burst</text>
+  <text class="fig-muted" x="280" y="250" text-anchor="end">need burst ≥ 100, over every rate ≥ 50</text>
+  <rect class="fig-fill" x="72.0" y="258" width="208.0" height="12" rx="2"/>
+  <path class="fig-line" d="M72.0 258 V270 H288 M72.0 258 H288"/>
+  <text class="fig-ink" x="20" y="288">burst ≤ 500</text>
+  <rect class="fig-fill" x="20" y="296" width="260.0" height="12" rx="2"/>
+  <path class="fig-line" d="M20 296 H280.0 V308 H20 Z"/>
+  <path class="fig-fence" d="M72.0 292 V328 M280.0 292 V328"/>
+  <path class="fig-line" d="M20 328 H280 M20 324 V332 M61.6 324 V332 M72.0 324 V332 M280 324 V332"/>
+  <circle class="fig-accent" cx="72.0" cy="328" r="4.5"/>
+  <text class="fig-muted" x="20" y="344" text-anchor="middle">0</text>
+  <text class="fig-muted" x="59.6" y="344" text-anchor="end">80</text>
+  <text class="fig-muted" x="76.0" y="344">100</text>
+  <text class="fig-muted" x="280" y="344" text-anchor="middle">500</text>
+  <text class="fig-goal" x="150" y="364" text-anchor="middle">dot: rate 50, burst 100, in both bars</text>
+</svg>

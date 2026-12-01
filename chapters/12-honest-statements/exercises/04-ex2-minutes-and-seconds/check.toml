@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# 12-04 core (code), a mutation item (AUTHORING §5.1 kind 4): the learner writes `spec` for a
+# seconds-to-(minutes, seconds) splitter and proves it for `toMinSec`. Check 17 decides the
+# statement on Hidden.inputs for five hand mutants (all seconds; base 100; swapped halves; one
+# second too many; a full minute carried as 60 seconds) and for the killable systematic mutants of
+# `toMinSec`. M5 differs from the reference only at multiples of 60, so the off-by-one bound
+# `(f s).2 ≤ 60` accepts it and `(f s).2 < 60` kills it at 60 (keep 60 in Hidden.inputs). The tempting
+# `60 * (f s).1 + (f s).2 = s` alone accepts M1 (0, s): the bound on the seconds kills it.
+# `div` and `mod` are denied: the full statement needs neither, and without the deny a copy of the
+# implementation, `(f s).1 = s / 60 ∧ (f s).2 = s % 60`, passes check 11 (`/` and `%` are in the
+# logical core; DECISIONS/open-12-gate-requests.md §1).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Prod.fst", "Prod.snd"]
+mutation           = { spec = "spec", impl = "toMinSec", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses; spec_ref shows it holds for toMinSec"
+hypotheses         = "all-used"
+constructs_deny    = ["div", "mod"]

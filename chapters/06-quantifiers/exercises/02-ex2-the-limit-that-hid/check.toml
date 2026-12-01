@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry every_number_under_100_false requests_under_limit requests_under_limit_witness"
+goal       = "pass"
+locked     = ["every_number_under_100_false", "requests_under_limit"]
+witness    = ["requests_under_limit_witness"]
+hypotheses = "all-used"

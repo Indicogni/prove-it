@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05-st (the teammate's attempt the learner reads). The second link cites Nat.one_mul
+# with `←`: read right to left, the rule's pattern is its right side, the bare `?n`, a hole that
+# would match anything, so Lean refuses the argument. Forward, `rw [Nat.one_mul]` closes the link.
+# (A different failure from 07-02-st, whose wrong rule's pattern is missing from the goal.)
+# Rewrite failures have no message kind yet (DECISIONS/open-07-engine-requests.md §1), so the
+# message is pinned in a passing demo.
+expect = "pass"

@@ -1,0 +1,4 @@
+06-06-st  SomeLacks.lean  (theorem some_lacks)
+elaborated: no errors
+chapters/06-quantifiers/exercises/06-st-false-too-soon/SomeLacks.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry some_lacks some_lacks_witness); fill the GAP regions next

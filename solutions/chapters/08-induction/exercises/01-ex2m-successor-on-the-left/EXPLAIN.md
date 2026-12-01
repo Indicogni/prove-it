@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 08-01-ex2m · Model answer
+
+`succ_add'` says `(m + 1) + n = (m + n) + 1` for every `m` and `n`: a successor on the left of `+` moves outside, as one on the right does by computation. `+` takes apart the number on its right, so the proof is induction on `n` with `m` fixed. In the zero case both sides compute to `m + 1`. In the step case each side computes one line of `+`, which `show (m + 1 + k) + 1 = (m + k + 1) + 1` writes out; then the left side of `ih`, `m + 1 + k`, appears, `rw [ih]` turns it into `m + k + 1`, and `rw` closes the goal with `rfl`. Inducting on `m` would not work, because the cases on `m` do not compute. With `zero_add'` this is half of the way to commutativity, `m + n = n + m`, which takes one more induction; the theorem is about `Nat` only.

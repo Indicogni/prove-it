@@ -1,0 +1,9 @@
+09-review  RetryPeriod.lean  (theorem retry_period)
+elaborated: 1 error (line 27: Type mismatch)
+chapters/09-recursion-and-specs/review/RetryPeriod.lean:27:2: error: Type mismatch
+  rfl
+has type
+  ?m = ?m
+but is expected to have type
+  gcdSub 21 14 = 7
+starter state: as shipped, as expected (error type-mismatch); fill the GAP regions next

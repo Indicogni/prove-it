@@ -1,0 +1,6 @@
+07-01-ex2  FreeOptimiserRules.lean  (theorem eval_mul_zero, theorem eval_fold_add, theorem eval_zero_add_of, theorem eval_zero_add_of_witness)
+elaborated: no errors
+chapters/07-equality/exercises/01-ex2-the-free-optimiser-rules/FreeOptimiserRules.lean:28:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/01-ex2-the-free-optimiser-rules/FreeOptimiserRules.lean:34:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/01-ex2-the-free-optimiser-rules/FreeOptimiserRules.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry eval_mul_zero eval_fold_add eval_zero_add_of eval_zero_add_of_witness); fill the GAP regions next

@@ -1,0 +1,5 @@
+11-05-ex2  PrintQueue.lean  (theorem printed_add_waiting, theorem printed_le_added)
+elaborated: no errors
+chapters/11-stuck/exercises/05-ex2-the-print-queue/PrintQueue.lean:35:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/05-ex2-the-print-queue/PrintQueue.lean:58:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry printed_add_waiting printed_le_added); fill the GAP regions next

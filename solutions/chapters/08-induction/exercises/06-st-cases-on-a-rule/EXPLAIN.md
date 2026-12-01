@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+With nothing known about `n`, both rules can conclude `Ev n`, so `cases h` leaves two goals, with `n` replaced by `0` and by a made-up `n✝ + 2`. With `Ev (n + 3)`, `zero` is dropped and `add_two` is kept with its number forced to be `n + 1`, so one goal remains and the proof it hands you has type `Ev (n + 1)`. With `Ev 1`, both rules are dropped and no goal remains. For `ev_minus_four`, the first `cases` hands you `hm : Ev (n + 2)`, and a second `cases` on `hm` hands you `Ev n`.

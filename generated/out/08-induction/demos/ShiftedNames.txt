@@ -1,0 +1,3 @@
+08-induction/demos/ShiftedNames  ShiftedNames.lean
+elaborated: no errors
+as expected: sorry size_mirror

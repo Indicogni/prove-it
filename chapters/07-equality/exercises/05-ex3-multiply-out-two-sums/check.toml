@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Stretch 07-05-ex3. Link terms are course text until integrator request §1 (`+` and `*` in learner
+# lines) lands; then the learner writes the whole calc and tactics_require keeps it a calc. Until
+# then the CHOICE of middle terms is graded in ANSWERS.toml (round-2 fixer): `dead_middle` picks the
+# false candidate, `after_mul_add` copies the left side at demos/TwoSumsPlan.lean anchor p1.
+# solutions/…/mutants/M1 (a false middle term) must fail.
+expect          = "sorry consecutive_product two_sums"
+goal            = "pass"
+locked          = ["two_sums", "consecutive_product"]
+witness         = "none reason=no hypotheses: both statements are about every number"
+hypotheses      = "all-used"
+tactics_require = { two_sums = ["rw"], consecutive_product = ["rw"] }

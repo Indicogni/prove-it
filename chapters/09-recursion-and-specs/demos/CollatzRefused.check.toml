@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The hook: Lean refuses `collatz`. Its message ends with the goal it could not prove for the odd
+# call, `3 * n + 1 < n`, which the prose quotes through {{output}} (README, 09-03).
+expect = "error termination-failed"

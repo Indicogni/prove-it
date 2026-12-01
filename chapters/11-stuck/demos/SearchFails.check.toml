@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-03 (M49). exact? fails on nextSlot while the goal is folded behind the course's own
+# definition (it matches lemma statements against the goal as shown, without unfolding nextSlot),
+# yet `exact Nat.mod_lt _ h` closes the same folded goal (exact unfolds when it checks), and
+# exact? succeeds after `unfold nextSlot`; it fails on 2 ∣ n * (n + 1), which is true
+# (examples/EvenProduct), because no single lemma closes it, and succeeds once a hypothesis
+# supplies the missing half. Each failure is pinned with #guard_msgs, so the file passes with
+# the pinned errors. Every attempt on the folded nextSlot goal is an `example`: a theorem with
+# that statement would stay in the environment, and a later exact? (in this file, or in the
+# Tactic Predictor lab at anchor p1, which runs after the whole file) would find it instead of
+# the library lemma. Anchors: f1 (folded exact? fails), p1 (by hand; lab model
+# labs/models/tactic-predictor/11-stuck/demos/SearchFails.json), u1/u2 (unfold, then exact?),
+# f2 (exact? on the even product).
+expect = "pass"

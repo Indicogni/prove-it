@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 12-mx (mixed, unlabelled): list induction (08), simp with the definition (10-01), by_cases
+# (05-06). Proves the helper that demos/SorryInHelper (12-05) leaves as sorry.
+expect     = "sorry orderedInsert_length insertionSort_length"
+goal       = "pass"
+locked     = ["orderedInsert_length", "insertionSort_length"]
+witness    = "none reason=no hypotheses: both theorems are about every list"
+hypotheses = "all-used"

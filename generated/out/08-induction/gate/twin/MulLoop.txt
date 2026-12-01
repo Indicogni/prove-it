@@ -1,0 +1,6 @@
+08-gate-twin  MulLoop.lean  (theorem timesAcc_eq, theorem timesAcc_zero, theorem leaves_graft)
+elaborated: no errors
+chapters/08-induction/gate/twin/MulLoop.lean:39:8: warning: declaration uses `sorry`
+chapters/08-induction/gate/twin/MulLoop.lean:44:8: warning: declaration uses `sorry`
+chapters/08-induction/gate/twin/MulLoop.lean:49:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry timesAcc_eq timesAcc_zero leaves_graft); fill the GAP regions next

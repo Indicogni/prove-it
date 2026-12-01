@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "_comment": "Lesson 01-03 LAB: a call is unfolded by putting the arguments into the body. Every pair of neighbouring frames is checked by rfl (./prove dev labs).",
+  "source": "chapters/01-values-types-functions/demos/AverageFrames.lean",
+  "defs": ["average", "double", "twice"],
+  "open": "AverageFrames",
+  "traces": [
+    { "id": "average-4-7", "title": "average 4 7", "type": "Nat",
+      "frames": [
+        { "expr": "average 4 7" },
+        { "expr": "(4 + 7) / 2", "why": "unfold average: a becomes 4 and b becomes 7" },
+        { "expr": "11 / 2", "why": "compute the sum" },
+        { "expr": "5", "why": "compute the division, which rounds down; no rewrite is left" } ] },
+    { "id": "twice-double-5", "title": "twice double 5", "type": "Nat",
+      "frames": [
+        { "expr": "twice double 5" },
+        { "expr": "double (double 5)", "why": "unfold twice: its body is f (f x), with f replaced by double and x by 5" },
+        { "expr": "double (5 + 5)", "why": "unfold the inner call: double 5 is 5 + 5" },
+        { "expr": "double 10", "why": "compute the sum" },
+        { "expr": "10 + 10", "why": "unfold the outer call" },
+        { "expr": "20", "why": "compute the sum; no rewrite is left" } ] }
+  ]
+}

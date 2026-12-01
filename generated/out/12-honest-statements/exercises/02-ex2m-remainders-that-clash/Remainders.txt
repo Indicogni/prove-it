@@ -1,0 +1,6 @@
+12-02-ex2m  Remainders.lean  (theorem remainders_clash, theorem remainders_fixed, theorem remainders_fixed_witness)
+elaborated: no errors
+chapters/12-honest-statements/exercises/02-ex2m-remainders-that-clash/Remainders.lean:14:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/02-ex2m-remainders-that-clash/Remainders.lean:21:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/02-ex2m-remainders-that-clash/Remainders.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry remainders_clash remainders_fixed remainders_fixed_witness); fill the GAP regions next

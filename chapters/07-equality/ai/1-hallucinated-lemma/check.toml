@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# AI item 07-ai1 (revealed_by = elab-error). The starter ships the assistant's last line in GAP g1
+# (`-- @shipped`): `exact Nat.add_zero e.eval`. `Nat.add_zero` is real, but its statement is
+# `n + 0 = n`, the zero on the wrong side; the assistant's message claims `0 + n = n`. On the pin the
+# first error is a type mismatch that prints both statements (kind type-mismatch). Round-2 rework:
+# the item used to cite the nonexistent `Nat.zero_add'`, one apostrophe away from the lesson's own
+# proof. The assistant writes `exact`, not `rw [Nat.add_zero]`, because a rewrite failure has no
+# message kind yet (DECISIONS/open-07-engine-requests.md §1) and `expect` cannot name it.
+# Reference: `rw [Nat.zero_add]`; `exact Nat.zero_add e.eval` is an equally honest repair.
+# Policy lesson 07-02 (README front matter), so `omega` (07-05) is refused here.
+expect     = "error type-mismatch"
+goal       = "pass"
+locked     = ["eval_zero_add"]
+witness    = "none reason=no hypotheses: the rule is stated for every expression"
+hypotheses = "all-used"

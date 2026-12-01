@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 08-05-ex2: the reference follows pairs_le (fun_induction, three cases, rw [length] then omega).
+# Plain `induction xs` stops like demos/JumpBackStuck.lean: its hypothesis is about `pairs rest`.
+expect     = "sorry pairs_tight"
+goal       = "pass"
+locked     = ["pairs_le", "pairs_tight"]
+witness    = "none reason=pairs_tight has no hypotheses to satisfy"
+hypotheses = "all-used"

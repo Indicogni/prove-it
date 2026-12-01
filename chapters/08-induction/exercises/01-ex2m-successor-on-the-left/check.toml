@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 08-01-ex2m: modify a working proof for a changed statement (Stage II). The model `zero_add'`
+# is supplied complete, outside the GAP. `omega` proves `succ_add'` in one step (it is linear),
+# and `rw [Nat.add_comm …]` reaches a goal that computes; both skip induction, so the item denies
+# `omega` and requires `induction`. A step that never uses `ih` (rewriting with the 07-02 fact
+# `Nat.add_comm` inside the induction, then `rfl`) still meets that requirement. Fixer round 1
+# tried `constructs_deny = ["Nat.add_comm", …]` (it matches syntax kinds, not library constants)
+# and `names_used = { "succ_add'" = ["ih"] }` (the binder `| succ k ih` already counts as a use);
+# neither refuses that route, so both are left out. Requested: a constant deny-list and a semantic
+# "ih used" check (DECISIONS/open-08-engine-requests.md §2).
+expect     = "sorry succ_add'"
+goal       = "pass"
+locked     = ["zero_add'", "succ_add'"]
+witness    = "none reason=the theorem has no hypotheses: it quantifies over two numbers only"
+hypotheses = "all-used"
+tactics_deny    = ["omega"]
+tactics_require = { "succ_add'" = ["induction"] }

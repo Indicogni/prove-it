@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 10 (lessons 10-01 and 10-05). The flaw is a non-terminal `simp` that depends on a library version: it names a lemma the next version removed (`totalWait_append_single`, renamed `totalWait_concat`) and relies on a `@[simp]` tag the next version dropped (`totalWait_cons`). Revealed by the elaboration error against version 2."
+}

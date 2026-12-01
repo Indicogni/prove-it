@@ -1,0 +1,4 @@
+03-statements-are-types/demos/StatusGap  StatusGap.lean
+elaborated: no errors
+chapters/03-statements-are-types/demos/StatusGap.lean:16:8: warning: declaration uses `sorry`
+as expected: sorry created_201 both_ok

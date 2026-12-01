@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 09-04 read-the-error: `rfl` cannot see the body of a `partial` definition (it is an opaque
+# constant), so the first error is the type mismatch at `rfl`.
+expect = "error type-mismatch"

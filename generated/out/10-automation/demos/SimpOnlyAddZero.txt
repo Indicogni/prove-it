@@ -1,0 +1,6 @@
+10-automation/demos/SimpOnlyAddZero  SimpOnlyAddZero.lean
+elaborated: 1 error (line 13: unsolved goals)
+chapters/10-automation/demos/SimpOnlyAddZero.lean:13:91: error: unsolved goals
+xs ys : List Nat
+⊢ xs.length + ys.length + 0 = xs.length + ys.length
+as expected: unsolved

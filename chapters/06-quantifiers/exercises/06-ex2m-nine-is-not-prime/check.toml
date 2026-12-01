@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 06-06-ex2m (math): g1 `obtain ⟨_, hdiv⟩ := h` then `exact absurd (hdiv 3 (by decide))
+# (by decide)`. The true slot of the pair is `odd_prime_neg`: `intro h` then
+# `exact nine_not_prime (h 9 (by decide) (by decide))`. `decide` cannot close `¬ IsPrime 9`
+# (`demos/PrimeNotDecided.lean`) nor either slot (unbounded `∀`). `decide` on numeral
+# divisibility brings `propext`, so the standard allow-list stays.
+expect     = "sorry nine_not_prime odd_prime odd_prime_neg"
+goal       = "pass"
+locked     = ["nine_not_prime", "odd_prime", "odd_prime_neg"]
+either     = [["odd_prime", "odd_prime_neg"]]
+witness    = "none reason=no statement has hypotheses to satisfy together"
+hypotheses = "all-used"

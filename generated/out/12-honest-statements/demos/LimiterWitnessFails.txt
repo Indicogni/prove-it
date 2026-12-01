@@ -1,0 +1,6 @@
+12-honest-statements/demos/LimiterWitnessFails  LimiterWitnessFails.lean
+elaborated: 1 error (line 13: Tactic `decide` proved that the proposition)
+chapters/12-honest-statements/demos/LimiterWitnessFails.lean:13:15: error: Tactic `decide` proved that the proposition
+  50 ≤ 50 ∧ 2 * 50 ≤ 100 ∧ 100 ≤ 80
+is false
+as expected: error decide-failed

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 10-01-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. `demos/SimpOnlyFront.lean`: which library lemma would rewrite the piece of the goal that
+# `simp only [List.length_append]` left? Write its full name.
+[missing_lemma]
+answer = ["List.length_nil", "length_nil"]
+
+# 2. `demos/SimpOnlyFrontNil.lean`: that lemma is added and a goal is still left. Which lemma from
+# lesson 07-02 rewrites what is left? Write its full name.
+[still_left]
+answer = ["Nat.zero_add", "zero_add"]
+
+# 3. `examples/RetryLog.lean`, theorem `double_add`: on which line does `simp` stop at its normal
+# form, leaving a goal for the next tactic? Write the marker after `-- @at`, as in the file.
+[normal_form]
+answer = ["d1", "@at d1"]

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 08-01-st. `pattern` is the term after "the pattern" in the #guard_msgs
+# block of chapters/08-induction/demos/RewriteTooEarly.lean; `open_first` is the definition whose
+# line for `n + 1` turns `seats (k + 1)` into `seats k + 4`. One string per answer: a list of
+# accepted forms and a `lesson` key are refused by `--reference` today
+# (DECISIONS/open-07-01-answers-reference.md).
+
+[pattern]
+answer = "seats k"
+
+[open_first]
+answer = "seats"

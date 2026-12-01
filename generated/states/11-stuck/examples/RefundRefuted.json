@@ -1,0 +1,146 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "intro h",
+   "range": [17, 2, 17, 9],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "intro",
+   "failed": false,
+   "decl": "RefundRefuted.not_refund_le_cap",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ ¬∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+     "target":
+     "¬∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "h : ∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap\n⊢ False",
+     "target": "False",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "have hBad := h 80 50 100 (by decide)",
+   "range": [18, 2, 18, 38],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "RefundRefuted.not_refund_le_cap",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "h : ∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap\n⊢ False",
+     "target": "False",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": "s2",
+   "after":
+   [{"text":
+     "h : ∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap\nhBad : refund 80 50 100 ≤ 100\n⊢ False",
+     "target": "False",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+       "names": ["h"]},
+      {"value": null, "type": "refund 80 50 100 ≤ 100", "names": ["hBad"]}],
+     "case": null}]},
+  {"tactic": "decide",
+   "range": [18, 31, 18, 37],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "RefundRefuted.not_refund_le_cap",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "h : ∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap\n⊢ 80 ≤ 100",
+     "target": "80 ≤ 100",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "exact absurd hBad (by decide)",
+   "range": [19, 2, 19, 31],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "RefundRefuted.not_refund_le_cap",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "h : ∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap\nhBad : refund 80 50 100 ≤ 100\n⊢ False",
+     "target": "False",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+       "names": ["h"]},
+      {"value": null, "type": "refund 80 50 100 ≤ 100", "names": ["hBad"]}],
+     "case": null}],
+   "anchor": "s3",
+   "after": []},
+  {"tactic": "decide",
+   "range": [19, 24, 19, 30],
+   "part": "learner",
+   "new": [],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "RefundRefuted.not_refund_le_cap",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "h : ∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap\nhBad : refund 80 50 100 ≤ 100\n⊢ ¬refund 80 50 100 ≤ 100",
+     "target": "¬refund 80 50 100 ≤ 100",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null,
+       "type":
+       "∀ (balance amount cap : Nat), balance ≤ cap → refund balance amount cap ≤ cap",
+       "names": ["h"]},
+      {"value": null, "type": "refund 80 50 100 ≤ 100", "names": ["hBad"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/examples/RefundRefuted",
+ "decl": "RefundRefuted.not_refund_le_cap"}

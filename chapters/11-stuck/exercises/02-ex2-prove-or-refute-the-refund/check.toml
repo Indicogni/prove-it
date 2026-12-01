@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 11-02-ex2 (core, code). True slots: refundFixed_le_cap (by_cases on the guard, rw [refundFixed,
+# ite_eq_left hc] / ite_eq_right, then exact hc / omega), le_refundFixed_neg (balance 150, amount
+# 10, cap 100: refundFixed gives 100, demos/StuckInputs#refundDown) and le_refundFixed_of_le_cap
+# (the same split; case neg uses the hypothesis). `decide`, `omega`, `unfold refundFixed; omega`
+# and `simp [refundFixed]` close no slot (policy spike, 2026-12-01). Blocked on
+# DECISIONS/open-11-construct-rows.md: ite_eq_left and ite_eq_right are not registered yet, so the
+# reference fails check 12 until the 11-01 rows land (`split` is not on the Essentials path).
+expect     = "sorry refundFixed_le_cap refundFixed_le_cap_neg le_refundFixed le_refundFixed_neg le_refundFixed_of_le_cap le_refundFixed_of_le_cap_neg"
+goal       = "pass"
+locked     = ["refundFixed_le_cap", "refundFixed_le_cap_neg", "le_refundFixed", "le_refundFixed_neg", "le_refundFixed_of_le_cap", "le_refundFixed_of_le_cap_neg"]
+either     = [["refundFixed_le_cap", "refundFixed_le_cap_neg"], ["le_refundFixed", "le_refundFixed_neg"], ["le_refundFixed_of_le_cap", "le_refundFixed_of_le_cap_neg"]]
+witness    = "none reason=a witness theorem would name the true slot of pair 3; its one hypothesis, balance ≤ cap, holds at balance 80 and cap 100"
+hypotheses = "all-used"
+# Fixer round 1: `search = true` is a workaround (DECISIONS/open-11-construct-rows.md, restore table):
+# ite_eq_left and ite_eq_right have no 11-01 row yet. Remove it when the row lands.
+search     = true

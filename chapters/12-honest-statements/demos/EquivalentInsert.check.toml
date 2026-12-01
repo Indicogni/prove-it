@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-04 REASON and the Mutation Arena: the systematic mutant `x ≤ y` → `x < y` of `orderedInsert`
+# survives every statement in the arena because it is equivalent on sorted lists
+# (insertLt_eq_on_sorted); it differs on the unsorted list [3, 1] (insertLt_ne_unsorted; anchored
+# evals #sortedPair and #unsortedPair).
+expect = "pass"

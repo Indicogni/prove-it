@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-02-st (read the proof state). The teammate's rule list fails at its last rule:
+# `Nat.mul_one`'s pattern `?n * 1` is not in `1 * (d * k) = d * k`; `Nat.one_mul` is the rule whose
+# left side is there. Pinned with #guard_msgs until the rewrite-failure kind exists
+# (DECISIONS/open-07-engine-requests.md §1).
+expect = "pass"

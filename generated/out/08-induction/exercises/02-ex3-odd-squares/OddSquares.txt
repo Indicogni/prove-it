@@ -1,0 +1,4 @@
+08-02-ex3  OddSquares.lean  (theorem sumOdd_formula)
+elaborated: no errors
+chapters/08-induction/exercises/02-ex3-odd-squares/OddSquares.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sumOdd_formula); fill the GAP regions next

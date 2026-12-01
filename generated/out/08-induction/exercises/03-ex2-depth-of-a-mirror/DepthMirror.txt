@@ -1,0 +1,4 @@
+08-03-ex2  DepthMirror.lean  (theorem size_mirror, theorem depth_mirror)
+elaborated: no errors
+chapters/08-induction/exercises/03-ex2-depth-of-a-mirror/DepthMirror.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry depth_mirror); fill the GAP regions next

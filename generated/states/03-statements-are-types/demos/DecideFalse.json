@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [11, 2, 11, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  2 + 2 = 5\nis false",
+     "severity": "error",
+     "range": [11, 2, 11, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "DecideFalse._example",
+   "closed": [],
+   "before":
+   [{"text": "⊢ 2 + 2 = 5",
+     "target": "2 + 2 = 5",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "03-statements-are-types/demos/DecideFalse",
+ "decl": "DecideFalse._example"}

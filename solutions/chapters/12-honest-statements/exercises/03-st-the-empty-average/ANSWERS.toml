@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 12-03-st (read the state of demos/AverageEmptyAttempt.lean after
+# `unfold averageOf`). The goal is `5 ≤ [].sum / [].length`; the sum and the length of [] are 0, and
+# 0 / 0 is the junk value 0. `h` quantifies over the members of [], so it cannot fail (12-02). The
+# guard is "xs is not empty", in any of the forms below.
+
+[junk_division]
+answer = ["0 / 0", "0/0", "0 / 0 = 0", "0/0 = 0", "0/0=0", "(0 : Nat) / 0"]
+lesson = "12-03"
+
+[premise_can_fail]
+answer = ["no", "No", "no.", "No."]
+lesson = "12-02"
+
+[guard]
+answer = ["xs ≠ []", "xs != []", "¬ xs = []", "¬xs = []", "xs ≠ List.nil", "xs.length ≠ 0", "0 < xs.length", "xs.length > 0", "xs.length ≥ 1", "1 ≤ xs.length", "List.length xs ≠ 0", "0 < List.length xs"]
+lesson = "12-03"

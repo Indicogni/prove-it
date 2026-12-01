@@ -1,0 +1,7 @@
+11-01-ex1  BackoffGuard.lean  (theorem nextDelay_le, theorem nextDelay_doubles, theorem nextDelay_capped, theorem nextDelay_doubles_witness, theorem nextDelay_capped_witness, def nextDelay)
+elaborated: no errors
+chapters/11-stuck/exercises/01-ex1-fix-the-backoff/BackoffGuard.lean:15:4: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/01-ex1-fix-the-backoff/BackoffGuard.lean:21:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/01-ex1-fix-the-backoff/BackoffGuard.lean:27:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/01-ex1-fix-the-backoff/BackoffGuard.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

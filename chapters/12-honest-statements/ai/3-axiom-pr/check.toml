@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). AI item 12-ai3, flawed (tag `axiom-smuggled`), salvaged from
+# RedTeam/AxiomCheat at 44839a1 and rewritten. The assistant's `depositUnchecked_valid` sits outside
+# the GAP regions and is not locked, so its declared axiom is evidence, not a failure. The learner
+# proves the axiom's statement false, and proves the guarded deposit valid within the standard
+# axioms. `./prove axioms` names `arithmetic_miracle`.
+expect     = "sorry miracle_is_false depositChecked_valid depositChecked_witness"
+goal       = "pass"
+locked     = ["miracle_is_false", "depositChecked_valid"]
+witness    = ["depositChecked_witness"]
+hypotheses = "all-used"
+axioms     = "standard"

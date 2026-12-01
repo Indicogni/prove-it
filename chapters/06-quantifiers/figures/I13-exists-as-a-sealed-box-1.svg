@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img">
+  <title>Frame 1: a proof of "there exists n with P n" is a witness and a proof about it, sealed together</title>
+  <desc>Stepped figure, frame 1 of 4. A closed box labelled "a proof of: there exists n with P n". Its lid carries a round seal and the word sealed. Inside the box are two cards side by side: on the left a card marked witness holding n, on the right a card marked proof holding P n. Under the box: one witness and one proof about that witness, sealed together. The box does not say which number the witness is.</desc>
+  <text class="fig-tag" x="12" y="18">A PROOF OF ∃ n, P n</text>
+  <g class="fig-card"><rect x="40" y="28" width="220" height="118" rx="6"/></g>
+  <path class="fig-line" d="M40 52 H260"/>
+  <circle class="fig-accent" cx="150" cy="52" r="6"/>
+  <text class="fig-muted" x="162" y="45">sealed</text>
+  <g class="fig-card"><rect x="58" y="68" width="84" height="60" rx="6"/></g>
+  <text class="fig-muted" x="100" y="88" text-anchor="middle">witness</text>
+  <text class="fig-goal" x="100" y="112" text-anchor="middle">n</text>
+  <g class="fig-card"><rect x="158" y="68" width="84" height="60" rx="6"/></g>
+  <text class="fig-muted" x="200" y="88" text-anchor="middle">proof</text>
+  <text class="fig-goal" x="200" y="112" text-anchor="middle">P n</text>
+  <text class="fig-ink" x="150" y="170" text-anchor="middle">one witness and one proof about it,</text>
+  <text class="fig-ink" x="150" y="186" text-anchor="middle">sealed together</text>
+  <text class="fig-muted" x="150" y="208" text-anchor="middle">the outside does not say which n</text>
+</svg>

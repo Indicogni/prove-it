@@ -1,0 +1,5 @@
+10-automation/demos/OmegaHook  OmegaHook.lean
+elaborated: 1 error (line 13: omega could not prove the goal:)
+chapters/10-automation/demos/OmegaHook.lean:13:2: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+as expected: error omega-failed

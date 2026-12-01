@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 08-05-st (demos/ThirdsStuck.lean). One string per answer
+# (DECISIONS/open-07-01-answers-reference.md); the README asks for the letter only.
+
+# omega names each term it cannot look inside with a letter. Which letter stands for the `thirds`
+# term that the induction hypothesis `ih` talks about? Write the letter only.
+[hypothesis_letter]
+answer = "a"
+
+# Which letter stands for the `thirds` term that the goal of the step case needs a fact about?
+# Write the letter only.
+[goal_letter]
+answer = "c"

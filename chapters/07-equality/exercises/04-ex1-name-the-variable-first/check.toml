@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry times_one_fun mul_one_add_zero_all ext_of_pointwise ext_of_pointwise_witness"
+goal       = "pass"
+locked     = ["times_one_fun", "mul_one_add_zero_all", "ext_of_pointwise"]
+witness    = ["ext_of_pointwise_witness"]
+witness_applies = { ext_of_pointwise_witness = "ext_of_pointwise" }
+hypotheses = "all-used"
+# funext is the skill: without it, the equations between functions need terms the course has not
+# introduced (the constant `funext`). The ∀ item needs `intro`, which nothing else replaces.
+tactics_require = { times_one_fun = ["funext"], ext_of_pointwise = ["funext"], mul_one_add_zero_all = ["intro"] }

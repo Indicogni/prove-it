@@ -1,0 +1,11 @@
+12-04-ex2m  DividesDef.lean  (theorem holds_ref, theorem kills_m1, theorem kills_reversed, theorem holds_zero, theorem kills_zero_five, theorem holds_family, theorem kills_family, def Divides)
+elaborated: no errors
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:13:4: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:18:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:23:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:28:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:33:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:38:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:43:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/04-ex2m-divides-from-scratch/DividesDef.lean:48:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

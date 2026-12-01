@@ -1,0 +1,10 @@
+01-values-types-functions/demos/NoSpaceCall  NoSpaceCall.lean
+elaborated: 2 errors (line 13: Type mismatch)
+chapters/01-values-types-functions/demos/NoSpaceCall.lean:13:20: error: Type mismatch
+  average
+has type
+  Nat → Nat → Nat
+but is expected to have type
+  Nat
+chapters/01-values-types-functions/demos/NoSpaceCall.lean:13:27: error: unexpected token '('; expected command
+as expected: parse-error

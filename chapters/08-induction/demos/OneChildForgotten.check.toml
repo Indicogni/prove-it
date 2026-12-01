@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 08-03 read-the-error: `rw` used `ihl` and tried to close the goal; `size (mirror r)` is still
+# there because `ihr` was never used. One hypothesis per child (figure I56).
+expect = "unsolved"

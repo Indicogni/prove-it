@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: the stuck trace `append-nil` of the 07-01 Evaluation Stepper model (its `out`), and the
+# gate twin's README (list identities).
+expect = "error rfl-failed"

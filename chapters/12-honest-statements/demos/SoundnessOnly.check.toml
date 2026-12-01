@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-01 (M71 revisit, first meeting on math-express) and the review's wallet: a soundness-only
+# statement ("whatever it returns is right") holds for the function that never returns anything.
+# Both theorems build; the anchored evals show the two functions differ on (20, 5).
+expect = "pass"

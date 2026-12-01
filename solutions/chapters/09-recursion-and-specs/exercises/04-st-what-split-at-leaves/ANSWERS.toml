@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 09-04-st. The states are the ones `./prove goals` prints for the starter.
+# Single strings, no `lesson` field: `--reference` grades this file against itself (the 07-01-st
+# workaround).
+
+# 1. After `split at h` at anchor r4 there are two goals. Write the case name of the second one.
+[second_case_r4]
+answer = "isFalse"
+
+# 2. In that second goal, `split at h` added a hypothesis named `h✝`. Write its type.
+[added_r4]
+answer = "¬n ≤ 1"
+
+# 3. After `split at h` at anchor r7, the second goal has a hypothesis `heq✝`. Write the value it
+# says the recursive call returned.
+[call_result_r7]
+answer = "Outcome.outOfFuel"
+
+# 4. How many goals does `cases h` at anchor r11 leave? Write a number.
+[goals_r11]
+answer = "0"

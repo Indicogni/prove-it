@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint 2, spec twin, Part C. For the pull request under audit/, write verdict = "accept" or
+# "reject", and evidence = the ./prove command whose output shows it, as you ran it from the course
+# folder, naming the pull request's Lean file by its path from there.
+
+[pr1]
+verdict  = ""
+evidence = ""

@@ -1,0 +1,66 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps": [{"to": "n", "from": "n + 0", "by": "rfl"}],
+   "id": "n-plus-zero"},
+  {"stuck": null,
+   "steps":
+   [{"to": "Nat.succ (n + 1)", "from": "n + 2", "by": "rfl"},
+    {"to": "Nat.succ (Nat.succ (n + 0))",
+     "from": "Nat.succ (n + 1)",
+     "by": "rfl"},
+    {"to": "Nat.succ (Nat.succ n)",
+     "from": "Nat.succ (Nat.succ (n + 0))",
+     "by": "rfl"}],
+   "id": "n-plus-two"},
+  {"stuck": null,
+   "steps":
+   [{"to": "Nat.succ (0 + 2)", "from": "0 + 3", "by": "rfl"},
+    {"to": "Nat.succ (Nat.succ (0 + 1))",
+     "from": "Nat.succ (0 + 2)",
+     "by": "rfl"},
+    {"to": "Nat.succ (Nat.succ (Nat.succ (0 + 0)))",
+     "from": "Nat.succ (Nat.succ (0 + 1))",
+     "by": "rfl"},
+    {"to": "Nat.succ (Nat.succ (Nat.succ 0))",
+     "from": "Nat.succ (Nat.succ (Nat.succ (0 + 0)))",
+     "by": "rfl"},
+    {"to": "3", "from": "Nat.succ (Nat.succ (Nat.succ 0))", "by": "rfl"}],
+   "id": "zero-plus-three"},
+  {"stuck":
+   {"message":
+    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  0 + n = n",
+    "claim": "0 + n = n"},
+   "steps": [],
+   "id": "zero-plus-n"},
+  {"stuck": null,
+   "steps":
+   [{"to": "e.eval + (Expr.num 0).eval",
+     "from": "(Expr.add e (Expr.num 0)).eval",
+     "by": "rfl"},
+    {"to": "e.eval + 0", "from": "e.eval + (Expr.num 0).eval", "by": "rfl"},
+    {"to": "e.eval", "from": "e.eval + 0", "by": "rfl"}],
+   "id": "rule-add-zero"},
+  {"stuck":
+   {"message":
+    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  0 + e.eval = e.eval",
+    "claim": "0 + e.eval = e.eval"},
+   "steps":
+   [{"to": "(Expr.num 0).eval + e.eval",
+     "from": "(Expr.add (Expr.num 0) e).eval",
+     "by": "rfl"},
+    {"to": "0 + e.eval", "from": "(Expr.num 0).eval + e.eval", "by": "rfl"}],
+   "id": "rule-zero-add"},
+  {"stuck": null,
+   "steps":
+   [{"to": "x :: ([] ++ xs)", "from": "[x] ++ xs", "by": "rfl"},
+    {"to": "x :: xs", "from": "x :: ([] ++ xs)", "by": "rfl"}],
+   "id": "nil-append"},
+  {"stuck":
+   {"message":
+    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  xs ++ [] = xs",
+    "claim": "xs ++ [] = xs"},
+   "steps": [],
+   "id": "append-nil"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/07-equality/demos/AddFrames.lean"}

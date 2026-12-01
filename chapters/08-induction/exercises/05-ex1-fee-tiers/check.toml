@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 08-05-ex1: fun_cases is supplied. Cases 2 and 3 ask for `10 = 5` and `20 = 5`, false equations;
+# each case also holds the branch condition (`¬amount < 100`), which contradicts `h`, so omega
+# closes it. `rfl` and `decide` fail there, which is the point of the item.
+expect     = "sorry fee_small fee_small_witness"
+goal       = "pass"
+locked     = ["fee_le", "fee_small", "fee_small_witness"]
+witness    = ["fee_small_witness"]
+witness_applies = { fee_small_witness = "fee_small" }
+hypotheses = "all-used"

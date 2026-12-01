@@ -1,0 +1,5 @@
+03-03-ex1  FillTheHole.lean  (theorem even_twelve_from, theorem even_six, theorem even_eight, theorem even_sixteen_from)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/03-ex1-fill-the-hole/FillTheHole.lean:31:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/03-ex1-fill-the-hole/FillTheHole.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry even_six even_eight even_sixteen_from even_sixteen_from_witness); fill the GAP regions next

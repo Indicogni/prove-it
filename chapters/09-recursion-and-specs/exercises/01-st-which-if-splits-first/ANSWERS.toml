@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. The first `split` in `cost_extras_le` (anchor r2) takes apart one of the two `if`s. Write the
+# number its test compares `total` with.
+[first_test]
+answer = ""
+
+# 2. One of the four cases has two hypotheses that cannot both hold. Write the anchor of the
+# `omega` that closes that case, as it appears at the end of its line (for example `r4`).
+[impossible_case]
+answer = ""

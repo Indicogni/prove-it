@@ -1,0 +1,9 @@
+10-automation/demos/PropIsNotBool  PropIsNotBool.lean
+elaborated: 1 error (line 10: Type mismatch)
+chapters/10-automation/demos/PropIsNotBool.lean:10:32: error: Type mismatch
+  p
+has type
+  Prop
+but is expected to have type
+  Bool
+as expected: error type-mismatch

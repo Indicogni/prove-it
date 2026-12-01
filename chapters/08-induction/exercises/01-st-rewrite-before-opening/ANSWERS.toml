@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 08-01-st. Write each answer between the quotes; ./prove check grades them with the proof.
+
+# `rw [ih]` looks for the left side of `ih` in the goal and found no occurrence of it. Which term
+# did it look for? Write it as Lean prints it after "the pattern".
+[pattern]
+answer = ""
+
+# The goal holds that term only after one definition is opened. Which definition must the step
+# open first? Write its name only.
+[open_first]
+answer = ""

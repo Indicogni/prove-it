@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 11-03 core (math). g1: Nat.dvd_add_right (an iff; .mp), or what exact? prints on the pin,
+# `(Nat.dvd_add_iff_right hm).mpr hmn`. g2: Nat.dvd_sub (guessed from Nat.dvd_add, whose card the lesson shows). g3: exact? fails (two
+# steps); apply? offers `refine Nat.dvd_mul_right_of_dvd ?_ d` leaving `a ∣ c`, which
+# Nat.dvd_trans (03-04) closes. omega, simp and simp_all fail on all three (policy spike; on g2
+# also grind, fixer round 2). Fixer round 2: g2 was `dvd_mul_of_dvd`, the same claim under the same
+# name as 11-02-ex2m's first pair, so its proof could be pasted; it is now `dvd_difference`. search
+# = true; search tactics denied so the final file names its lemmas.
+expect          = "sorry dvd_right_of_dvd_add dvd_difference dvd_mul_of_dvd_of_dvd dvd_right_of_dvd_add_witness dvd_difference_witness dvd_mul_of_dvd_of_dvd_witness"
+goal            = "pass"
+locked          = ["dvd_right_of_dvd_add", "dvd_difference", "dvd_mul_of_dvd_of_dvd"]
+witness         = ["dvd_right_of_dvd_add_witness", "dvd_difference_witness", "dvd_mul_of_dvd_of_dvd_witness"]
+witness_applies = { dvd_right_of_dvd_add_witness = "dvd_right_of_dvd_add", dvd_difference_witness = "dvd_difference", dvd_mul_of_dvd_of_dvd_witness = "dvd_mul_of_dvd_of_dvd" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?"]

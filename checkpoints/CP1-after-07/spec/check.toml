@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Checkpoint 1, blank-page item, graded like a gate. Which
+# slot of each pair is true, and what the kills are built to catch, is recorded in the maintainer
+# notes of solutions/checkpoints/CP1-after-07/spec/Hidden.lean, never here (this file ships to
+# learners). The truth pattern is mixed on purpose, and the twin's arrangement differs.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["outgrows_each", "outgrows_each_neg", "one_outgrows_all", "one_outgrows_all_neg", "odd_or_four", "odd_or_four_neg", "zero_shift", "zero_shift_neg", "bounded_flat", "bounded_cycle", "bounded_cappedAt", "not_bounded_backoff", "not_bounded_stepUp", "not_bounded_twice", "not_bounded_ramp", "bounded_first_three", "not_bounded_of_outgrows"]
+either             = [["outgrows_each", "outgrows_each_neg"], ["one_outgrows_all", "one_outgrows_all_neg"], ["odd_or_four", "odd_or_four_neg"], ["zero_shift", "zero_shift_neg"]]
+learner_defs       = ["Bounded"]
+kills              = ["bounded_flat", "bounded_cycle", "bounded_cappedAt", "not_bounded_backoff", "not_bounded_stepUp", "not_bounded_twice", "not_bounded_ramp", "bounded_first_three", "not_bounded_of_outgrows"]
+vocabulary         = ["Covers"]
+witness            = ["first_three_witness", "outgrows_witness"]
+witness_applies    = { first_three_witness = "bounded_first_three", outgrows_witness = "not_bounded_of_outgrows" }
+hypotheses         = "all-used"
+axioms             = "constructive"
+hidden             = "Hidden.lean"
+banned             = "gate"

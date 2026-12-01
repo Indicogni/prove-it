@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520" role="img">
+  <title>An audit asks six questions after the build, each answered by a command; a green CI answers only whether the proof fits the statement written in the file</title>
+  <desc>A pipeline from top to bottom. At the top, a pull request: a statement, a proof and a description. Its first stop is a dashed box: does it build? A green CI run answers this, and only this: the proof fits the statement written in the file. A note says green CI stops here. Below it, the audit: six questions, each phrased so that yes means the pull request passes, each with the command or check whose output is the evidence, and the lesson that teaches it. One, statement: is it the statement that was agreed? Evidence: on a course item, the statement lock of ./prove check; on a pull request, the theorem read beside the agreed text of the ticket (lesson 12-05). Two, strength: does it reject the wrong answers you try? Evidence: a kill by hand, a constant, identity or stonewall body tried on a scratch copy, or ./prove mutate where it runs (lessons 12-01 and 12-04). Three, hypotheses: can they all hold at once? Evidence: a witness by hand; the evidence line is ./prove check, whose unused-variable warning points at a clash (lesson 12-02). Four, junk: is every junk input guarded or harmless? Evidence: the paper-reading rule at each input where division, remainder or subtraction stops (lesson 12-03). Five, axioms: only the standard ones? Evidence: ./prove axioms or #print axioms (lesson 12-05). Six, constructs: free of native_decide and set_option maxHeartbeats 0? Evidence: the native axiom in ./prove axioms, and reading the file (lesson 12-05). At the bottom, the verdict: accept or reject, plus the ./prove command whose output is the evidence. The first no means reject; six yeses mean accept.</desc>
+  <defs><marker id="i64h" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <g class="fig-card"><rect x="8" y="8" width="284" height="40" rx="10"/></g>
+  <text class="fig-label" x="20" y="25">PULL REQUEST</text>
+  <text class="fig-muted" x="20" y="40">statement, proof, description</text>
+  <path class="fig-arrow" d="M150 48 V60" marker-end="url(#i64h)"/>
+  <path class="fig-fence" d="M8 63 H292 V105 H8 Z"/>
+  <text class="fig-goal" x="20" y="80">Does it build?</text>
+  <text class="fig-muted" x="284" y="80" text-anchor="end">green CI</text>
+  <text class="fig-ink" x="20" y="96">the proof fits the file's statement</text>
+  <text class="fig-failed" x="150" y="121" text-anchor="middle">green CI stops here</text>
+  <path class="fig-arrow" d="M150 126 V138" marker-end="url(#i64h)"/>
+  <text class="fig-label" x="8" y="153">THE AUDIT: SIX QUESTIONS</text>
+  <text class="fig-muted" x="292" y="153" text-anchor="end">lesson</text>
+  <g class="fig-card"><rect x="8" y="160" width="284" height="40" rx="8"/></g>
+  <circle class="fig-line" cx="24" cy="180" r="9"/>
+  <text class="fig-goal" x="24" y="184" text-anchor="middle">1</text>
+  <text class="fig-goal" x="42" y="177">Statement: the agreed one?</text>
+  <text class="fig-ink" x="42" y="192">lock; on a PR: read beside ticket</text>
+  <text class="fig-muted" x="284" y="177" text-anchor="end">12-05</text>
+  <g class="fig-card"><rect x="8" y="205" width="284" height="40" rx="8"/></g>
+  <circle class="fig-line" cx="24" cy="225" r="9"/>
+  <text class="fig-goal" x="24" y="229" text-anchor="middle">2</text>
+  <text class="fig-goal" x="42" y="222">Strength: kills wrong ones?</text>
+  <text class="fig-ink" x="42" y="237">a hand kill; ./prove mutate</text>
+  <text class="fig-muted" x="284" y="222" text-anchor="end">12-01</text>
+  <text class="fig-muted" x="284" y="237" text-anchor="end">12-04</text>
+  <g class="fig-card"><rect x="8" y="250" width="284" height="40" rx="8"/></g>
+  <circle class="fig-line" cx="24" cy="270" r="9"/>
+  <text class="fig-goal" x="24" y="274" text-anchor="middle">3</text>
+  <text class="fig-goal" x="42" y="267">Hypotheses: can all hold?</text>
+  <text class="fig-ink" x="42" y="282">a witness; check shows the clue</text>
+  <text class="fig-muted" x="284" y="267" text-anchor="end">12-02</text>
+  <g class="fig-card"><rect x="8" y="295" width="284" height="40" rx="8"/></g>
+  <circle class="fig-line" cx="24" cy="315" r="9"/>
+  <text class="fig-goal" x="24" y="319" text-anchor="middle">4</text>
+  <text class="fig-goal" x="42" y="312">Junk: guarded or harmless?</text>
+  <text class="fig-ink" x="42" y="327">the paper-reading rule</text>
+  <text class="fig-muted" x="284" y="312" text-anchor="end">12-03</text>
+  <g class="fig-card"><rect x="8" y="340" width="284" height="40" rx="8"/></g>
+  <circle class="fig-line" cx="24" cy="360" r="9"/>
+  <text class="fig-goal" x="24" y="364" text-anchor="middle">5</text>
+  <text class="fig-goal" x="42" y="357">Axioms: standard only?</text>
+  <text class="fig-ink" x="42" y="372">./prove axioms; #print axioms</text>
+  <text class="fig-muted" x="284" y="357" text-anchor="end">12-05</text>
+  <g class="fig-card"><rect x="8" y="385" width="284" height="40" rx="8"/></g>
+  <circle class="fig-line" cx="24" cy="405" r="9"/>
+  <text class="fig-goal" x="24" y="409" text-anchor="middle">6</text>
+  <text class="fig-goal" x="42" y="402">Constructs: none banned?</text>
+  <text class="fig-ink" x="42" y="417">native axiom; read the file</text>
+  <text class="fig-muted" x="284" y="402" text-anchor="end">12-05</text>
+  <path class="fig-arrow" d="M150 425 V437" marker-end="url(#i64h)"/>
+  <g class="fig-card closed"><rect x="8" y="440" width="284" height="72" rx="10"/></g>
+  <text class="fig-label" x="20" y="458">VERDICT</text>
+  <text class="fig-ink" x="20" y="474">accept or reject, plus the command</text>
+  <text class="fig-ink" x="20" y="488">whose output is the evidence</text>
+  <text class="fig-muted" x="20" y="504">first no: reject; six yeses: accept</text>
+</svg>

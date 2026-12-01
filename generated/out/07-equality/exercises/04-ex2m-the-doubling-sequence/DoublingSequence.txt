@@ -1,0 +1,5 @@
+07-04-ex2m  DoublingSequence.lean  (theorem seq_double, theorem seq_consecutive_product)
+elaborated: no errors
+chapters/07-equality/exercises/04-ex2m-the-doubling-sequence/DoublingSequence.lean:13:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/04-ex2m-the-doubling-sequence/DoublingSequence.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry seq_double seq_consecutive_product); fill the GAP regions next

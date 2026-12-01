@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-02 (added by the 12-02 builder): the two ways AUTHORING §7.8 names to silence the
+# unused-variable linter. Both theorems build with no warning (the `warnings` fact is the number
+# prose quotes), although neither proof uses the payment hypothesis.
+expect = "pass"

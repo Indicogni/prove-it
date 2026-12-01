@@ -1,0 +1,10 @@
+06-quantifiers/demos/HoleGoalFirst  HoleGoalFirst.lean
+elaborated: 1 error (line 12: Type mismatch)
+chapters/06-quantifiers/demos/HoleGoalFirst.lean:12:2: error: Type mismatch
+  Nat.lt_add_one 3
+has type
+  3 < 3 + 1
+of sort `Prop` but is expected to have type
+  Nat
+of sort `Type`
+as expected: error type-mismatch

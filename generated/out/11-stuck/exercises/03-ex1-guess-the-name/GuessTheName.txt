@@ -1,0 +1,6 @@
+11-03-ex1  GuessTheName.lean  (theorem length_append_eq, theorem length_reverse_eq, theorem dvd_add_of_dvd_of_dvd)
+elaborated: no errors
+chapters/11-stuck/exercises/03-ex1-guess-the-name/GuessTheName.lean:12:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/03-ex1-guess-the-name/GuessTheName.lean:18:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/03-ex1-guess-the-name/GuessTheName.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry length_append_eq length_reverse_eq dvd_add_of_dvd_of_dvd dvd_add_of_dvd_of_dvd_witness); fill the GAP regions next

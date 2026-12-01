@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 10-03-ex2. Stage II fade: a working proof of the clamp bounds is shown; the learner proves a
+# changed statement about the next delay with `grind`. The worked theorem does not apply to it
+# directly (it bounds the clamp by minMs and maxMs, not by prevMs), so the definitions are needed.
+# `grind` alone and `grind [nextBackoffMs]` alone fail (the report gives the unknown function a
+# value); `grind [nextBackoffMs, clampBackoffMs]` and `grind only [nextBackoffMs, clampBackoffMs]`
+# pass, as does a tagged helper lemma. `tactics_require` counts a `grind` anywhere in the proof,
+# even in a decoy `have` (DECISIONS/open-10-engine-requests.md §6).
+expect          = "sorry nextBackoffMs_ge_prev nextBackoffMs_ge_prev_witness"
+goal            = "pass"
+locked          = ["clampBackoffMs_in_bounds", "nextBackoffMs_ge_prev", "nextBackoffMs_ge_prev_witness"]
+witness         = ["nextBackoffMs_ge_prev_witness"]
+witness_applies = { nextBackoffMs_ge_prev_witness = "nextBackoffMs_ge_prev" }
+hypotheses      = "all-used"
+tactics_require = { nextBackoffMs_ge_prev = ["grind"] }

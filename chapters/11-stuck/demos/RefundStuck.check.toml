@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-01 :::read-the-error. omega fails in the first case (hc : amount ≤ cap), goal
+# balance + amount ≤ cap; its constraints allow cap < balance + amount with balance ≤ cap and
+# amount ≤ cap, for example balance 80, amount 50, cap 100. The second case closes.
+expect = "error omega-failed"

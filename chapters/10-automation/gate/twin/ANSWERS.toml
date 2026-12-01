@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Gate 10 twin, Part C: write the letter (a, b, c or d) of the residue between the quotes.
+
+[residue]
+answer = ""

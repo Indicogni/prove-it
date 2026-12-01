@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-02 (math). decide reports the bounded claim false; a = 4, b = 2, c = 2 is a
+# counterexample (4 ∣ 4, 4 ∤ 2). The claim holds when a is prime (Euclid's lemma, chapter 33).
+expect = "error decide-failed"

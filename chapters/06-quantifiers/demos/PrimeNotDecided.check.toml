@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 06-06: two layers. `decide` does not look inside the definition `IsPrime`, so instance search
+# fails on `Decidable ¬IsPrime 9`. After `show` writes the definition out, it still fails: no
+# instance recognises `∀ m, m ∣ 9 → …` (Lean's instances cover shapes such as `∀ m, m < k → …`),
+# although the claim is decidable in principle. Fix: assume `IsPrime 9`, keep its `∀` half, and use
+# it at the divisor 3: `intro h; obtain ⟨_, hdiv⟩ := h; exact absurd (hdiv 3 (by decide)) (by decide)`.
+expect = "error failed-to-synthesize"

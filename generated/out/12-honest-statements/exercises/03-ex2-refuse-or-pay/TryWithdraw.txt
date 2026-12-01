@@ -1,0 +1,5 @@
+12-03-ex2  TryWithdraw.lean  (theorem tryWithdraw_pays, theorem tryWithdraw_refuses, theorem tryWithdraw_pays_witness, theorem tryWithdraw_refuses_witness)
+elaborated: no errors
+chapters/12-honest-statements/exercises/03-ex2-refuse-or-pay/TryWithdraw.lean:18:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/03-ex2-refuse-or-pay/TryWithdraw.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tryWithdraw_pays tryWithdraw_refuses tryWithdraw_pays_witness tryWithdraw_refuses_witness); fill the GAP regions next

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state 07-05-st: name the failing link of demos/BatchCalcAttempt.lean and the pattern Lean
+# looked for (ANSWERS.toml, graded against solutions/…/ANSWERS.toml), then prove the statement.
+expect          = "sorry batch_items"
+goal            = "pass"
+locked          = ["batch_items"]
+witness         = "none reason=no hypotheses: the statement is about every n and k"
+hypotheses      = "all-used"
+tactics_require = { batch_items = ["rw"] }
+# Round-2 fixer: `omega` closes links g2 and g3 and would skip the direction decision the item is
+# about; every link has a rewrite reason, so the single theorem denies it.
+tactics_deny    = ["omega"]

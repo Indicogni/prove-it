@@ -1,0 +1,5 @@
+09-03-ex2  StepLoop.lean  (theorem steps_left_shrink, theorem sumFrom_self, theorem skip_shrinks, theorem countStep_past, theorem skip_shrinks_witness, theorem countStep_past_witness)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/03-ex2-a-loop-that-skips/StepLoop.lean:30:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/03-ex2-a-loop-that-skips/StepLoop.lean:47:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry skip_shrinks countStep countStep_past skip_shrinks_witness countStep_past_witness); fill the GAP regions next

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 12-gate-twin, part B. pr1 leaves `sorry` in a helper, so the main theorem
+# depends on `sorryAx` with no warning of its own (`./prove axioms` lists it; `./prove check`
+# prints the helper's warning); pr2 cites a lemma that does not exist on this pin, so the file
+# does not build; pr3 is correct.
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr1"
+lesson   = "12-05"
+
+[pr2]
+verdict  = "reject"
+evidence = ["check", "axioms"]
+target   = "audit/pr2"
+lesson   = "12-06"
+
+[pr3]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr3"
+lesson   = "12-06"

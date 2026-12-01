@@ -1,0 +1,150 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rw [step, ite_eq_left h]",
+   "range": [33, 2, 33, 26],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "TrackerRw.complete_balanced",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "s : Tracker\nih : s.completed + s.inFlight = s.submitted\nh : 0 < s.inFlight\n⊢ (step s Event.complete).completed + (step s Event.complete).inFlight = (step s Event.complete).submitted",
+     "target":
+     "(step s Event.complete).completed + (step s Event.complete).inFlight = (step s Event.complete).submitted",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Tracker", "names": ["s"]},
+      {"value": null,
+       "type": "s.completed + s.inFlight = s.submitted",
+       "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h"]}],
+     "case": null}],
+   "anchor": "r1",
+   "after":
+   [{"text":
+     "s : Tracker\nih : s.completed + s.inFlight = s.submitted\nh : 0 < s.inFlight\n⊢ { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed +\n      { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight =\n    { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted",
+     "target":
+     "{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed +\n    { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight =\n  { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Tracker", "names": ["s"]},
+      {"value": null,
+       "type": "s.completed + s.inFlight = s.submitted",
+       "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "step",
+   "range": [33, 6, 33, 11],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "TrackerRw.complete_balanced",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "s : Tracker\nih : s.completed + s.inFlight = s.submitted\nh : 0 < s.inFlight\n⊢ (step s Event.complete).completed + (step s Event.complete).inFlight = (step s Event.complete).submitted",
+     "target":
+     "(step s Event.complete).completed + (step s Event.complete).inFlight = (step s Event.complete).submitted",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Tracker", "names": ["s"]},
+      {"value": null,
+       "type": "s.completed + s.inFlight = s.submitted",
+       "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "s : Tracker\nih : s.completed + s.inFlight = s.submitted\nh : 0 < s.inFlight\n⊢ (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n        else s).completed +\n      (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n        else s).inFlight =\n    (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n      else s).submitted",
+     "target":
+     "(if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n      else s).completed +\n    (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n      else s).inFlight =\n  (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n    else s).submitted",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Tracker", "names": ["s"]},
+      {"value": null,
+       "type": "s.completed + s.inFlight = s.submitted",
+       "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "ite_eq_left h",
+   "range": [33, 12, 33, 25],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "TrackerRw.complete_balanced",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "s : Tracker\nih : s.completed + s.inFlight = s.submitted\nh : 0 < s.inFlight\n⊢ (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n        else s).completed +\n      (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n        else s).inFlight =\n    (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n      else s).submitted",
+     "target":
+     "(if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n      else s).completed +\n    (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n      else s).inFlight =\n  (if 0 < s.inFlight then { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }\n    else s).submitted",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Tracker", "names": ["s"]},
+      {"value": null,
+       "type": "s.completed + s.inFlight = s.submitted",
+       "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "s : Tracker\nih : s.completed + s.inFlight = s.submitted\nh : 0 < s.inFlight\n⊢ { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed +\n      { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight =\n    { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted",
+     "target":
+     "{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed +\n    { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight =\n  { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Tracker", "names": ["s"]},
+      {"value": null,
+       "type": "s.completed + s.inFlight = s.submitted",
+       "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [34, 2, 34, 7],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  d ≥ 0\n  c ≥ 0\n  c - d - e ≥ 1\n  b ≥ 0\n  a ≥ 1\n  a - b ≤ 0\nwhere\n a := ↑s.inFlight\n b := ↑s.submitted\n c := ↑{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted\n d := ↑{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed\n e := ↑{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight",
+     "severity": "error",
+     "range": [34, 2, 34, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "TrackerRw.complete_balanced",
+   "closed": [],
+   "before":
+   [{"text":
+     "s : Tracker\nih : s.completed + s.inFlight = s.submitted\nh : 0 < s.inFlight\n⊢ { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed +\n      { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight =\n    { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted",
+     "target":
+     "{ submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.completed +\n    { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.inFlight =\n  { submitted := s.submitted, completed := s.completed + 1, inFlight := s.inFlight - 1 }.submitted",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Tracker", "names": ["s"]},
+      {"value": null,
+       "type": "s.completed + s.inFlight = s.submitted",
+       "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h"]}],
+     "case": null}],
+   "anchor": "r2",
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/TrackerRw",
+ "decl": "TrackerRw.complete_balanced"}

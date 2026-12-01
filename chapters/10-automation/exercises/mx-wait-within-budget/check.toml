@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Mixed item 10-mx. Draws on 06 (`∀ x ∈ xs` hypotheses), 08 (induction that carries a
+# hypothesis), 10-01 (`simp at h` turns the hypothesis about `y :: ys` into a conjunction) and
+# `omega`. The reference's `induction … with` alternatives wait on the global rows Nat.zero,
+# Nat.succ, List.nil, List.cons (DECISIONS/open-10-gate-builder.md §1).
+expect     = "sorry totalWait_le totalWait_le_witness"
+goal       = "pass"
+locked     = ["totalWait_le"]
+witness    = ["totalWait_le_witness"]
+witness_applies = { totalWait_le_witness = "totalWait_le" }
+hypotheses = "all-used"

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 09-06-st. The lists are the ones `./prove axioms` prints for the starter
+# and for the solution. Single strings, no `lesson` field: `--reference` grades this file against
+# itself (the 07-01-st workaround).
+
+# 1. Before you prove anything, run `./prove axioms` on ShellAxioms.lean. One theorem that you do
+# not edit has `sorryAx` in its list. Write its short name, without the namespace.
+[sorry_reaches]
+answer = "sortNumbers_sorted"
+
+# 2. In the same run, does the list of `main` contain `sorryAx`? Write `yes` or `no`.
+[main_has_sorry]
+answer = "no"
+
+# 3. After you prove `insertionSort_sorted`, run `./prove axioms` again. Write the axioms in the
+# list of `main` as printed, separated by commas.
+[main_after]
+answer = "propext, Classical.choice, Quot.sound"

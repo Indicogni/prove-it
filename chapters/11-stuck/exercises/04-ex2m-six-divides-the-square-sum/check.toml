@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 11-04 core (math). The plan is supplied and checks. g1: SixDvd's two_dvd_prod with 2 * n + 1 as
+# the last factor. g2: omega proves `3 ∣ n ∨ 3 ∣ n + 1 ∨ 3 ∣ n + 2` (as in SixDvd); in the third
+# case `have : 3 ∣ 2 * n + 1 := by omega` from h, then Nat.dvd_mul_left_of_dvd. On this pin omega
+# does NOT prove `3 ∣ n ∨ 3 ∣ n + 1 ∨ 3 ∣ 2 * n + 1` in one step (scratch spike, recorded in
+# AUDIT-LOG/11.md), so the hints steer to the n + 2 split. g3: omega.
+# `search = true`: the _of_dvd lemmas are not registered yet (open-11-construct-rows).
+expect          = "sorry two_dvd_sq_sum three_dvd_sq_sum six_dvd_of_two_three six_dvd_sq_sum six_dvd_of_two_three_witness"
+goal            = "pass"
+locked          = ["two_dvd_sq_sum", "three_dvd_sq_sum", "six_dvd_of_two_three", "six_dvd_sq_sum", "six_dvd_of_two_three_witness"]
+witness         = ["six_dvd_of_two_three_witness"]
+witness_applies = { six_dvd_of_two_three_witness = "six_dvd_of_two_three" }
+hypotheses      = "all-used"
+search          = true

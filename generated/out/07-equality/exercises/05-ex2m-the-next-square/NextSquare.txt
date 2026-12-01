@@ -1,0 +1,4 @@
+07-05-ex2m  NextSquare.lean  (theorem next_square)
+elaborated: no errors
+chapters/07-equality/exercises/05-ex2m-the-next-square/NextSquare.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry next_square); fill the GAP regions next

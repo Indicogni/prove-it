@@ -1,0 +1,11 @@
+06-gate  Alternations.lean  (theorem partner_for_each, theorem partner_for_each_neg, theorem adds_nothing, theorem adds_nothing_neg, theorem below_and_above_five, theorem below_and_above_five_neg, theorem one_partner_for_all, theorem one_partner_for_all_neg)
+elaborated: no errors
+chapters/06-quantifiers/gate/Alternations.lean:12:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/Alternations.lean:18:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/Alternations.lean:24:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/Alternations.lean:30:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/Alternations.lean:36:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/Alternations.lean:42:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/Alternations.lean:48:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/gate/Alternations.lean:54:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

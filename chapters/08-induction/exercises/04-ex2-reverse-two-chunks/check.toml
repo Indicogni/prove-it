@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 08-04 core (code). Reference: `induction xs generalizing acc with`, nil `rw [append, revAcc]`,
+# cons `rw [append, revAcc, revAcc, ih]`. Plain `induction xs with` gets stuck in the cons case:
+# `ih` is about `acc`, the goal about `x :: acc`. `revAcc_eq` alone does not close it (it would
+# need a lemma about `reverse (append xs ys)`, which the file does not have).
+expect     = "sorry revAcc_append"
+goal       = "pass"
+locked     = ["append_assoc", "revAcc_eq", "revAcc_append"]
+witness    = "none reason=no hypotheses: the statement holds for every three lists"
+hypotheses = "all-used"

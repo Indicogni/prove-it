@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 09-02-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. `mem_12`: how many goals are open after the `rcases` line with anchor c1? Write a number.
+[goals_c1]
+answer = ""
+
+# 2. `mem_12`: after c1, in the second goal, what is the type of `h2`? Write it as Lean prints it
+# after the colon.
+[hyp_c1]
+answer = ""
+
+# 3. `mem_12`: after c2, in the second goal, what is the type of `h4`?
+[hyp_c2]
+answer = ""
+
+# 4. `mem_12`: how many goals are open after the `cases h4` line with anchor c3?
+[goals_c3]
+answer = ""

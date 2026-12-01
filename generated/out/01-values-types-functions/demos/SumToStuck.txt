@@ -1,0 +1,10 @@
+01-values-types-functions/demos/SumToStuck  SumToStuck.lean
+elaborated: 1 error (line 17: Tactic `rfl` failed: The left-hand side)
+chapters/01-values-types-functions/demos/SumToStuck.lean:17:52: error: Tactic `rfl` failed: The left-hand side
+  sumTo n
+is not definitionally equal to the right-hand side
+  n * (n + 1) / 2
+
+n : Nat
+⊢ sumTo n = n * (n + 1) / 2
+as expected: error rfl-failed

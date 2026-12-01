@@ -1,0 +1,16 @@
+08-induction/demos/OmegaBeforeUnfold  OmegaBeforeUnfold.lean
+elaborated: 1 error (line 27: omega could not prove the goal:)
+chapters/08-induction/demos/OmegaBeforeUnfold.lean:27:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b + c - d ≥ 1
+  a ≥ 0
+  a + b ≥ 0
+where
+ a := ↑(length rest)
+ b := ↑(length ys)
+ c := ↑(length (x :: rest))
+ d := ↑(length (append (x :: rest) ys))
+as expected: error omega-failed

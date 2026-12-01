@@ -1,0 +1,5 @@
+07-03-ex2  BufferSlot.lean  (theorem slot_lt_of_size, theorem slot_last)
+elaborated: no errors
+chapters/07-equality/exercises/03-ex2-the-buffer-slot/BufferSlot.lean:19:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/03-ex2-the-buffer-slot/BufferSlot.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry slot_lt_of_size slot_last slot_lt_of_size_witness slot_last_witness); fill the GAP regions next

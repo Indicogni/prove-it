@@ -1,0 +1,3 @@
+12-honest-statements/demos/DecideRecursionLimit  DecideRecursionLimit.lean
+elaborated: no errors
+as expected: sorry DecideRecursionLimit.big_sum

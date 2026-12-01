@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 12-04-st · Model answer
+
+Both attempts take the input `(2, [1, 3])`, where `dropsSmaller` returns `[2, 3]`: it skips `1` and keeps `3`. In `kill_by_length`, `h1` says the result is one element longer than `[1, 3]`; it is not, so `simp` turns `h1` into `False` and the step at `a3` closes the goal. In `kill_by_count`, `h1` says `2` occurs once more in the result than in `[1, 3]`; it does, once against none, so `simp` turns `h1` into `True` and the goal `False` stays open. The lost element is never the inserted value, so no input kills `dropsSmaller` through `oneMoreX`: it survives that statement. It is not an equivalent mutant: on the sorted list `[1, 3]` it returns `[2, 3]` where `orderedInsert` returns `[1, 2, 3]`, and `oneLonger` kills it.

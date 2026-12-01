@@ -1,0 +1,55 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [25, 2, 25, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "RefundNarrowed.refund_le_cap_below_two",
+   "closed": [],
+   "before":
+   [{"text":
+     "⊢ ∀ (balance : Nat),\n    balance < 2 →\n      ∀ (amount : Nat), amount < 2 → ∀ (cap : Nat), cap < 2 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "target":
+     "∀ (balance : Nat),\n  balance < 2 → ∀ (amount : Nat), amount < 2 → ∀ (cap : Nat), cap < 2 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "⊢ ∀ (balance : Nat),\n    balance < 2 →\n      ∀ (amount : Nat), amount < 2 → ∀ (cap : Nat), cap < 2 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "target":
+     "∀ (balance : Nat),\n  balance < 2 → ∀ (amount : Nat), amount < 2 → ∀ (cap : Nat), cap < 2 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}]},
+  {"tactic": "decide",
+   "range": [30, 2, 30, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "RefundNarrowed.refund_le_cap_below_one",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "⊢ ∀ (balance : Nat),\n    balance < 1 →\n      ∀ (amount : Nat), amount < 1 → ∀ (cap : Nat), cap < 1 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "target":
+     "∀ (balance : Nat),\n  balance < 1 → ∀ (amount : Nat), amount < 1 → ∀ (cap : Nat), cap < 1 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/RefundNarrowed",
+ "decl": "RefundNarrowed.refund_le_cap_below_two"}

@@ -1,0 +1,61 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "11-stuck/demos/SearchFails",
+ "decl": "SearchFails._example",
+ "anchors":
+ [{"prompt":
+   "The slot after the cursor is a real slot. The goal still says nextSlot. For each call: does it close the goal, leave a goal, or fail?",
+   "line": 25,
+   "decl": "SearchFails._example",
+   "candidates":
+   [{"tactic": "exact?",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 1\n  a - b ≤ 0\nwhere\n a := ↑capacity\n b := ↑(SearchFails.nextSlot cursor capacity)",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  SearchFails.nextSlot cursor capacity < capacity\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact Nat.mod_lt _ h",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "unfold nextSlot",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "cursor capacity : Nat\nh : 0 < capacity\n⊢ (cursor + 1) % capacity < capacity",
+       "target": "(cursor + 1) % capacity < capacity",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Nat", "names": ["cursor", "capacity"]},
+        {"value": null, "type": "0 < capacity", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text":
+     "cursor capacity : Nat\nh : 0 < capacity\n⊢ nextSlot cursor capacity < capacity",
+     "target": "nextSlot cursor capacity < capacity",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["cursor", "capacity"]},
+      {"value": null, "type": "0 < capacity", "names": ["h"]}],
+     "case": null}],
+   "anchor": "p1"}]}

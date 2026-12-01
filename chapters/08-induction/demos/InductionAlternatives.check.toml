@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The misspelled and the missing alternative are pinned with `#guard_msgs`; each theorem is
+# still added with `sorry` after its error, which is what the sidecar expects.
+expect = "sorry misspelled left_out"

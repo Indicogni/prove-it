@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# chapters/08-induction/demos/EarlyIntroAttempt.lean, first.
+
+# The tactic line after which the hypothesis `ih` could only ever talk about one accumulator:
+# copy the tactic, without the comment after it.
+[weak_line]
+answer = ""
+
+# Is the teammate's statement true for every n and every accumulator? Write yes or no, in lower case.
+[statement_true]
+answer = ""

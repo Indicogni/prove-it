@@ -1,0 +1,7 @@
+10-automation/demos/DecideHidesDef  DecideHidesDef.lean
+elaborated: 1 error (line 15: failed to synthesize)
+chapters/10-automation/demos/DecideHidesDef.lean:15:2: error: failed to synthesize
+  Decidable ¬Prime 91
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

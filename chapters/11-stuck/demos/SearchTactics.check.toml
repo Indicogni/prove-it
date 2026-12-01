@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-03: exact? (one lemma closes the goal), rw? (an equation to rewrite with), apply?
+# (partial: each suggestion leaves goals; pinned by substring, the first two of a long list:
+# version_scoped, the list's order and length may change), show_term (the term a tactic block
+# built). Every message is pinned with #guard_msgs, so the file passes. The file header carries
+# `-- @version-scoped`: search results depend on the library of the pinned toolchain.
+expect = "pass"

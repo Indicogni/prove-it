@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 344" role="img">
+  <title>Every accepted kind of recursive definition runs as a program, but what a proof can do with it differs by kind</title>
+  <desc>A table drawn as two lanes. The left lane, run, has one column, #eval: does the program run? The right lane, prove, has three columns: rfl, whether rfl or decide computes the function inside a proof; rw, whether there is an equation to rewrite with; and what the logic sees. Five rows. Structural recursion: runs; rfl, yes; rw, yes; the logic sees its body. A measure, that is well-founded recursion: runs; rfl, no, because inside proofs the definition does not unfold by default; rw, yes; the logic sees its equation. The last three rows sit in a dashed box labelled next lesson, in muted text. partial: runs; rfl, no; rw, no; the logic sees an opaque name and nothing more. Fuel: runs; rfl, yes; rw, yes; the logic sees its body. partial_fixpoint: runs; rfl, no; rw, yes; the logic sees a least fixpoint. Every yes is a circle with the word yes; every no is a cross with the word no.</desc>
+  <rect class="fig-fill" x="104" y="24" width="44" height="252" rx="6"/>
+  <text class="fig-label" x="126" y="16" text-anchor="middle">RUN</text>
+  <text class="fig-label" x="230" y="16" text-anchor="middle">PROVE</text>
+  <line class="fig-line" x1="150" y1="21" x2="292" y2="21"/>
+  <text class="fig-muted" x="126" y="42" text-anchor="middle">#eval</text>
+  <text class="fig-muted" x="166" y="42" text-anchor="middle">rfl</text>
+  <text class="fig-muted" x="206" y="42" text-anchor="middle">rw</text>
+  <text class="fig-muted" x="234" y="42">logic sees</text>
+  <line class="fig-line" x1="8" y1="54" x2="292" y2="54"/>
+  <text class="fig-goal" x="8" y="74">structural</text>
+  <circle class="fig-safe-shape" cx="115" cy="70" r="4"/>
+  <text class="fig-ink" x="122" y="74">yes</text>
+  <circle class="fig-safe-shape" cx="155" cy="70" r="4"/>
+  <text class="fig-ink" x="162" y="74">yes</text>
+  <circle class="fig-safe-shape" cx="195" cy="70" r="4"/>
+  <text class="fig-ink" x="202" y="74">yes</text>
+  <text class="fig-ink" x="234" y="74">its body</text>
+  <line class="fig-line" x1="8" y1="98" x2="292" y2="98"/>
+  <text class="fig-goal" x="8" y="118">a measure</text>
+  <circle class="fig-safe-shape" cx="115" cy="114" r="4"/>
+  <text class="fig-ink" x="122" y="118">yes</text>
+  <text class="fig-failed" x="155" y="118" text-anchor="middle">✗</text>
+  <text class="fig-ink" x="162" y="118">no*</text>
+  <circle class="fig-safe-shape" cx="195" cy="114" r="4"/>
+  <text class="fig-ink" x="202" y="118">yes</text>
+  <text class="fig-ink" x="234" y="118">its</text>
+  <text class="fig-ink" x="234" y="131">equation</text>
+  <rect class="fig-fence" x="4" y="146" width="292" height="126" rx="6"/>
+  <text class="fig-tag" x="290" y="158" text-anchor="end">NEXT LESSON</text>
+  <text class="fig-muted" x="8" y="172">partial</text>
+  <circle class="fig-safe-shape" cx="115" cy="168" r="4"/>
+  <text class="fig-muted" x="122" y="172">yes</text>
+  <text class="fig-failed" x="155" y="172" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="162" y="172">no</text>
+  <text class="fig-failed" x="195" y="172" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="202" y="172">no</text>
+  <text class="fig-muted" x="234" y="172">an opaque</text>
+  <text class="fig-muted" x="234" y="185">name</text>
+  <text class="fig-muted" x="8" y="212">fuel</text>
+  <circle class="fig-safe-shape" cx="115" cy="208" r="4"/>
+  <text class="fig-muted" x="122" y="212">yes</text>
+  <circle class="fig-safe-shape" cx="155" cy="208" r="4"/>
+  <text class="fig-muted" x="162" y="212">yes</text>
+  <circle class="fig-safe-shape" cx="195" cy="208" r="4"/>
+  <text class="fig-muted" x="202" y="212">yes</text>
+  <text class="fig-muted" x="234" y="212">its body</text>
+  <text class="fig-muted fig-tag" x="8" y="250">partial_fixpoint</text>
+  <circle class="fig-safe-shape" cx="115" cy="246" r="4"/>
+  <text class="fig-muted" x="122" y="250">yes</text>
+  <text class="fig-failed" x="155" y="250" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="162" y="250">no</text>
+  <circle class="fig-safe-shape" cx="195" cy="246" r="4"/>
+  <text class="fig-muted" x="202" y="250">yes</text>
+  <text class="fig-muted" x="234" y="250">least</text>
+  <text class="fig-muted" x="234" y="263">fixpoint</text>
+  <text class="fig-muted" x="8" y="296">* not by default: inside a proof the</text>
+  <text class="fig-muted" x="8" y="310">  definition stays closed</text>
+  <text class="fig-muted" x="8" y="324">every kind runs; what a proof</text>
+  <text class="fig-muted" x="8" y="338">can use differs by kind</text>
+</svg>

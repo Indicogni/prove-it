@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [13, 2, 13, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 0\n  1 ≤ a - 3*b ≤ 2\n  0 ≤ a - 3*c ≤ 1\n  0 ≤ 2*a - 3*d ≤ 1\nwhere\n a := ↑n\n b := ↑n / 3\n c := ↑(n + 1) / 3\n d := ↑(2 * n + 1) / 3",
+     "severity": "error",
+     "range": [13, 2, 13, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "RemainderSplit.three_dvd_one_of",
+   "closed": [],
+   "before":
+   [{"text": "n : Nat\n⊢ 3 ∣ n ∨ 3 ∣ n + 1 ∨ 3 ∣ 2 * n + 1",
+     "target": "3 ∣ n ∨ 3 ∣ n + 1 ∨ 3 ∣ 2 * n + 1",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/RemainderSplit",
+ "decl": "RemainderSplit.three_dvd_one_of"}

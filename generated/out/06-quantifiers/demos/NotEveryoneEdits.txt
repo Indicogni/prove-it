@@ -1,0 +1,4 @@
+06-quantifiers/demos/NotEveryoneEdits  NotEveryoneEdits.lean
+elaborated: no errors
+chapters/06-quantifiers/demos/NotEveryoneEdits.lean:11:8: warning: declaration uses `sorry`
+as expected: sorry not_everyone_edits

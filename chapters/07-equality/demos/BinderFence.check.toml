@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-04 (REASON, figure I17 and :::misconception M35): rw cannot reach 0 + x behind fun x =>,
+# ∀ x, or the fun handed to List.map; funext x (and intro x) name the variable first. Pinned with
+# #guard_msgs until the rewrite-failure kind exists (DECISIONS/open-07-engine-requests.md §1).
+expect = "pass"

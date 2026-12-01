@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 12-04 read-the-state item: four answers about examples/KillAttempts.lean, graded against
+# solutions/…/ANSWERS.toml. At (2, [1, 3]) the length clause is false for dropsSmaller (the kill
+# closes at a3) and the count clause is true (h1 becomes True at b3), so dropsSmaller survives
+# oneMoreX; it is not equivalent, since it returns [2, 3] on the sorted list [1, 3].
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

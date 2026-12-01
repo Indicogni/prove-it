@@ -1,0 +1,11 @@
+07-equality/demos/MulOneStuck  MulOneStuck.lean
+elaborated: 1 error (line 25: Tactic `rfl` failed: The left-hand side)
+chapters/07-equality/demos/MulOneStuck.lean:25:2: error: Tactic `rfl` failed: The left-hand side
+  (e.mul (Expr.num 1)).eval
+is not definitionally equal to the right-hand side
+  e.eval
+
+hz : ∀ (n : Nat), 0 + n = n
+e : Expr
+⊢ (e.mul (Expr.num 1)).eval = e.eval
+as expected: error rfl-failed

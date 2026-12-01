@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 228" role="img">
+  <title>Frame 3: the negation passes the there-exists, which becomes for-all; this law needs no axiom</title>
+  <desc>Stepped figure, frame 3 of 4. The row now reads: there exists n, for all m, not, P n m. The second token is outlined, with the note "was ∃": the there exists flipped to for all as the not passed it. Reading: some n is such that every m fails P n m. A solid box names the law used, not_exists: not there exists x with p x is equivalent to for all x, not p x. The box says no axiom, in either direction.</desc>
+  <text class="fig-tag" x="12" y="18">3 · ¬ PASSES ∃ m, WHICH BECOMES ∀ m</text>
+  <g class="fig-card"><rect x="52" y="34" width="46" height="30" rx="5"/></g>
+  <text class="fig-goal" x="75" y="54" text-anchor="middle" font-size="14">∃ n,</text>
+  <g class="fig-card"><rect x="106" y="34" width="46" height="30" rx="5"/></g>
+  <rect class="fig-line-accent" x="103" y="31" width="52" height="36" rx="7"/>
+  <text class="fig-goal" x="129" y="54" text-anchor="middle" font-size="14">∀ m,</text>
+  <g class="fig-card"><rect x="160" y="34" width="26" height="30" rx="5"/></g>
+  <text class="fig-goal" x="173" y="54" text-anchor="middle" font-size="14">¬</text>
+  <g class="fig-card"><rect x="194" y="34" width="54" height="30" rx="5"/></g>
+  <text class="fig-goal" x="221" y="54" text-anchor="middle" font-size="14">P n m</text>
+  <text class="fig-muted" x="129" y="82" text-anchor="middle">was ∃</text>
+  <text class="fig-ink" x="150" y="104" text-anchor="middle">"some n: every m fails P n m"</text>
+  <g class="fig-card"><rect x="16" y="120" width="268" height="84" rx="8"/></g>
+  <text class="fig-label" x="150" y="140" text-anchor="middle">law: not_exists</text>
+  <text class="fig-ink" x="150" y="158" text-anchor="middle">¬ ∃ x, p x  ↔  ∀ x, ¬ p x</text>
+  <text class="fig-ink" x="150" y="176" text-anchor="middle">no axiom,</text>
+  <text class="fig-ink" x="150" y="192" text-anchor="middle">in either direction</text>
+</svg>

@@ -1,0 +1,21 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to": "isEven 2", "from": "isEven 4", "by": "rfl"},
+    {"to": "isEven 0", "from": "isEven 2", "by": "rfl"},
+    {"to": "true", "from": "isEven 0", "by": "rfl"}],
+   "id": "bool-four"},
+  {"stuck": null,
+   "steps":
+   [{"to": "IsEven 2", "from": "IsEven 4", "by": "rfl"},
+    {"to": "IsEven 0", "from": "IsEven 2", "by": "rfl"},
+    {"to": "True", "from": "IsEven 0", "by": "rfl"}],
+   "id": "prop-four"},
+  {"stuck": null,
+   "steps":
+   [{"to": "IsEven 1", "from": "IsEven 3", "by": "rfl"},
+    {"to": "False", "from": "IsEven 1", "by": "rfl"}],
+   "id": "prop-three"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/03-statements-are-types/demos/TwoWorldsSteps.lean"}

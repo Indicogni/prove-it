@@ -1,0 +1,3 @@
+09-recursion-and-specs/demos/PartialLoop  PartialLoop.lean
+elaborated: no errors
+as expected: sorry spinPlain

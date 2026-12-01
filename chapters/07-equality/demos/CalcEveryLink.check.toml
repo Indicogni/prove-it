@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (REASON and figure I46's misread: every link of a calc is checked, and a chain that
+# stops short leaves a goal tagged calc.step).
+expect = "pass"

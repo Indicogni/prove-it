@@ -1,0 +1,7 @@
+01-05-ex1  FourTests.lean  (theorem double_21, theorem sumTo_4, theorem ten_lt, theorem average_4_7)
+elaborated: no errors
+chapters/01-values-types-functions/exercises/05-ex1-four-tests-two-tactics/FourTests.lean:24:8: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex1-four-tests-two-tactics/FourTests.lean:30:8: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex1-four-tests-two-tactics/FourTests.lean:36:8: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex1-four-tests-two-tactics/FourTests.lean:42:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry FourTests.double_21 FourTests.sumTo_4 FourTests.ten_lt FourTests.average_4_7); fill the GAP regions next

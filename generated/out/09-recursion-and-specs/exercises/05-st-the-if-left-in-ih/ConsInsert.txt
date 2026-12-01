@@ -1,0 +1,4 @@
+09-05-st  ConsInsert.lean  (theorem cons_insert_sorted)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/05-st-the-if-left-in-ih/ConsInsert.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cons_insert_sorted cons_insert_sorted_witness); fill the GAP regions next

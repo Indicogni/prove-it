@@ -1,0 +1,6 @@
+10-automation/demos/SimpToFalse  SimpToFalse.lean
+elaborated: 1 error (line 11: unsolved goals)
+chapters/10-automation/demos/SimpToFalse.lean:11:46: error: unsolved goals
+n : Nat
+⊢ False
+as expected: unsolved

@@ -1,0 +1,13 @@
+08-induction/demos/DoubleAllStuck  DoubleAllStuck.lean
+elaborated: 1 error (line 26: omega could not prove the goal:)
+chapters/08-induction/demos/DoubleAllStuck.lean:26:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  2*b - c ≥ 1
+  a ≥ 0
+where
+ a := ↑(sumList rest)
+ b := ↑(sumList (x :: rest))
+ c := ↑(sumList (doubleAll (x :: rest)))
+as expected: error omega-failed

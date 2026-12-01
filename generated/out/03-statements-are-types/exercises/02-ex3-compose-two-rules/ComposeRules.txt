@@ -1,0 +1,6 @@
+03-02-ex3  ComposeRules.lean  (theorem even_add_two, theorem chain, theorem fan_out, theorem even_ladder, theorem chain_witness, theorem fan_out_witness, theorem even_ladder_witness)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/02-ex3-compose-two-rules/ComposeRules.lean:21:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/02-ex3-compose-two-rules/ComposeRules.lean:27:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/02-ex3-compose-two-rules/ComposeRules.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry chain chain_witness even_ladder even_ladder_witness fan_out fan_out_witness); fill the GAP regions next

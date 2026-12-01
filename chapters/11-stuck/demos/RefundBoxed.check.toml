@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-02 :::read-the-error. `decide` evaluates the bounded claim and reports that the
+# proposition is false; it names no input. The smallest counterexample is balance 1, amount 1,
+# cap 1 (refund 1 1 1 = 2, demos/StuckInputs#refundSmall).
+expect = "error decide-failed"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 11-05 warm-up, kind (c) repaired by an exact value. g1: `rw [steps3]` (or `show steps3 k + 3 =
+# 3 * (k + 1) + 1`, refused by check 12 until the `+` row of DECISIONS/open-01-construct-rows.md
+# lands), then `omega`. g2: `have h := steps3_eq n`, then `omega`. A direct induction on
+# steps3_ne_three stops at omega: ih : steps3 k ≠ 3 allows steps3 k = 0 (0 + 3 = 3), a value no
+# counter reaches. Neither theorem has a hypothesis, so there is no witness.
+expect     = "sorry steps3_eq steps3_ne_three"
+goal       = "pass"
+locked     = ["steps3_eq", "steps3_ne_three"]
+witness    = "none reason=neither theorem has a hypothesis"
+hypotheses = "all-used"

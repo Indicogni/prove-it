@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (REASON: omega's territory, figure I47; :::misconception M46 preview). omega is a
+# declared black box until 10-02. The refusals are pinned; the generated message lists the atoms.
+# The last section pins that omega proves no "there exists" goal (round-2 fixer); exists first.
+expect = "pass"

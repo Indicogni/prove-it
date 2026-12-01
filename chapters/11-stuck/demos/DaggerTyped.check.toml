@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06, commit b: typing the displayed name `a✝`. Lean reads the identifier `a`, finds
+# nothing of that name ("Unknown identifier `a`"), then stops at the dagger, which cannot be part
+# of a name ("expected token"). The same finding as 04-01's demos/DaggerCannotBeTyped.
+expect = "error unknown-identifier"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (LAB, second lab), the anchor file of
+# labs/models/tactic-predictor/07-equality/demos/SwapPredict.json (anchor w1). Commit a predicts
+# the omega candidate; the read-the-error block uses demos/OmegaProducts.lean for the full message.
+expect = "pass"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 09-04-st: read the states of the supplied `collatzFuel_done_lt` (the first `split at h`, r4,
+# leaves cases isTrue and isFalse, the second with `h✝ : ¬n ≤ 1`; the second, r7, splits the
+# `match` on the recursive call into h_1 and h_2, and h_2 carries
+# `heq✝ : collatzFuel fuel (collatzNext n) = Outcome.outOfFuel`; `cases h` at r11 closes its goal),
+# answer in ANSWERS.toml, then prove `collatzFuel_done_zero` with `cases fuel` and the same two
+# splits (no induction: the recursive case is impossible because `k + 1 ≠ 0`).
+expect          = "sorry collatzFuel_done_zero collatzFuel_done_zero_witness"
+goal            = "pass"
+locked          = ["collatzFuel_done_lt", "collatzFuel_done_zero"]
+witness         = ["collatzFuel_done_zero_witness"]
+witness_applies = { collatzFuel_done_zero_witness = "collatzFuel_done_zero" }
+hypotheses      = "all-used"

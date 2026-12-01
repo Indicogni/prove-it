@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 12-02-ex2m (math): prove the clash, the corrected lemma, and the witness, a GAP that applies
+# `remainders_fixed` at n = 6 (the 05-05-ex2 pattern). The corrected lemma swaps `n % 15 = 6` for
+# `n % 5 = 1` as a hypothesis, so that its proof needs both hypotheses (AUDIT-LOG/12.md, 12-02).
+expect     = "sorry remainders_clash remainders_fixed remainders_fixed_witness"
+goal       = "pass"
+locked     = ["remainders_clash", "remainders_fixed", "remainders_fixed_witness"]
+witness    = ["remainders_fixed_witness"]
+witness_applies = { remainders_fixed_witness = "remainders_fixed" }
+hypotheses = "all-used"

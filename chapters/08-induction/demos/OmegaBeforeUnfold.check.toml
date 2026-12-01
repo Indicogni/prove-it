@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 08-02 read-the-error: omega treats `length (append (x :: rest) ys)` as an unknown number, so
+# the hypothesis about `length (append rest ys)` never meets the goal. The fix is to open the
+# definitions first: `rw [append, length, length, ih]`.
+expect = "error omega-failed"

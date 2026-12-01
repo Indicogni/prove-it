@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 11, stage II: statements supplied, no case structure.
+# The file and the README name no kind; the learner records the kind of each part in
+# ANSWERS.toml (part1 = a, part2 = b, part3 = d), graded against the protected answers.
+# Part 1 is kind (a): the teammate's `admitCar` (guard `cars ≤ capacity`) is in the doc comment of
+# region s1, a learner definition (`-- @shipped` is for review and AI items only). `admitCar_le` is
+# false for it at cars = capacity (5 5 gives 6), so the fix is in the code, `cars < capacity`, and
+# the locked statements stay. `admitCar_room` pins the behaviour so a constant `admitCar` fails, and
+# the hidden #guards pin the refused and over-full cases.
+# Part 2 is kind (b): the teammate's claim `spaceLeft c k + c = k` is false for an over-full
+# count (6, 5). Fixer round 1: an `either` pair (`space_claim` / `space_claim_neg`), so the file no
+# longer says which is true; the learner refutes the claim and writes `spaceSpec`, graded by
+# mutation (§5.1 kind 4). `sub` is denied so that an inlined copy `f x.1 x.2 = x.2 - x.1` fails
+# (check 11 admits `-` as core; DECISIONS/open-12-gate-requests.md §1 asks for a vocabulary deny).
+# The deny covers proofs too (a `show capacity - 0 + 0 = capacity` was refused, review round 2); the
+# README says so in its policy paragraph and points to `unfold spaceLeft` then `omega`.
+# Part 3 is kind (d): `admitMany_fill` is true, `unfold spaceLeft; omega` is stuck on the atom
+# `admitMany capacity n`, and the missing lemma is `admitMany c n ≤ c`. The reference states it
+# with `have` inside g5, not in `helpers`: a helper that unfolds `admitCar` breaks the vacuity
+# guard's variants, which replace `admitCar` by `sorry` (DECISIONS/open-11-gate-requests.md §4).
+# Fixer round 1: `admit` renamed `admitCar` (`admit` is a built-in tactic, a synonym of `sorry`).
+# Cheating attempts live in solutions/…/gate/cheats/ (mutants/ holds the mutants of spaceLeft).
+# Policy: lesson 11-03, every path through it (Essentials and math-express): no split, grind,
+# try?, simpa, rw … at. `search = true`: `ite_eq_left`, `ite_eq_right` wait on
+# DECISIONS/open-11-construct-rows.md; `<`, `≤`, `+`, `×` wait on global rows (blocking, §1).
+expect             = "sorry admitCar admitMany admitCar_le admitCar_room space_claim space_claim_neg spaceSpec spaceSpec_ref admitMany_fill"
+goal               = "pass"
+locked             = ["admitCar_le", "admitCar_room", "space_claim", "space_claim_neg", "spaceSpec_ref", "admitMany_fill"]
+either             = [["space_claim", "space_claim_neg"]]
+learner_defs       = ["admitCar"]
+kills              = ["admitCar_le", "admitCar_room"]
+learner_statements = ["spaceSpec"]
+vocabulary         = ["if", "Nat.decLt", "Nat.decLe", "Prod"]
+mutation           = { spec = "spaceSpec", impl = "spaceLeft", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["admitCar_le_witness", "admitCar_room_witness"]
+witness_applies    = { admitCar_le_witness = "admitCar_le", admitCar_room_witness = "admitCar_room" }
+hypotheses         = "all-used"
+axioms             = "standard"
+search             = true
+banned             = "gate"
+constructs_deny    = ["sub"]

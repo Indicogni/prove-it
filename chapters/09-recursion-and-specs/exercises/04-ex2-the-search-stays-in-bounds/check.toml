@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-04 core (code): modify the complete model `searchUpTo_sound` for a changed statement,
+# `m ≤ bound`. Same induction on the fuel, same `split at h` twice; the found case now closes by
+# `omega` from the hypothesis `¬bound < n` that the first split added (the model used `p n = true`
+# there instead). The witness applies the new theorem to the run that finds 4 below 30.
+expect          = "sorry searchUpTo_le_bound searchUpTo_le_bound_witness"
+goal            = "pass"
+locked          = ["searchUpTo_sound", "searchUpTo_le_bound"]
+witness         = ["searchUpTo_le_bound_witness"]
+witness_applies = { searchUpTo_le_bound_witness = "searchUpTo_le_bound" }
+hypotheses      = "all-used"

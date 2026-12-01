@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 08-06-st. The states are the ones `./prove goals` prints for
+# chapters/08-induction/exercises/06-st-cases-on-a-rule/RuleCases.lean at anchors c1, c2 and c3;
+# the same shapes are generated for the lesson's example at
+# generated/states/08-induction/examples/EvDerivations.json (anchors z1, m2, n2). Single strings and
+# no `lesson` field: `--reference` grades this file against itself and accepts no more yet
+# (DECISIONS/open-07-04-answers-reference.md; the 07-01-st workaround).
+
+[goals_c1]
+answer = "2"
+
+[goals_c2]
+answer = "1"
+
+[hyp_c2]
+answer = "Ev (n + 1)"
+
+[goals_c3]
+answer = "0"

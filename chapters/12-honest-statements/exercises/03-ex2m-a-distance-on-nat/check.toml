@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 12-03 core (math): truncated subtraction breaks "gap a b = 0 → a = b" at (3, 5); the sum of the
+# two truncated differences repairs it and satisfies the metric laws on Nat. All by unfold, omega.
+expect     = "sorry gap_not_distance dist_eq_zero dist_triangle dist_eq_zero_witness"
+goal       = "pass"
+locked     = ["dist_symm", "dist_self", "gap_not_distance", "dist_eq_zero", "dist_triangle", "dist_eq_zero_witness"]
+witness    = ["dist_eq_zero_witness"]
+witness_applies = { dist_eq_zero_witness = "dist_eq_zero" }
+hypotheses = "all-used"

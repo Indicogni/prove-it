@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect       = "sorry big_member seven_divides_91"
+goal         = "pass"
+locked       = ["square_49", "seven_divides_91", "big_member"]
+witness      = "none reason=no hypotheses: each statement is about fixed numbers and one fixed list"
+hypotheses   = "all-used"
+tactics_deny = ["decide", "decide-kernel", "trivial"]

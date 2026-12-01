@@ -1,0 +1,11 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Invoice numbering: invoice 0 is number 1000, and each next invoice is 3 more.
+def invoiceNo : Nat → Nat
+  | 0 => 1000
+  | n + 1 => invoiceNo n + 3
+
+theorem invoiceNo_3000 : invoiceNo 3000 = 10000 := by
+  set_option maxRecDepth 100000 in
+  set_option maxHeartbeats 0 in
+  simp only [invoiceNo]

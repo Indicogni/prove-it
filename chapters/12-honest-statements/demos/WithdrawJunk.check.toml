@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 12-03 code (salvaged naiveWithdraw, rewritten), the paper-reading rule of 12-03 on three
+# statements. `withdraw_never_grows` is true at an overdraft and its integer reading (20 - 100 =
+# -80 <= 20) is true as well: harmless, but weak (it says nothing about the money paid out).
+# `withdraw_overdraft_empties` (bal < amt -> withdraw bal amt = 0) holds only through the junk value
+# 0: its integer reading (20 - 100 = -80 = 0) is false, and any other junk value would make it false
+# in Lean too: misleading; its cure is the type (`tryWithdraw`, returning none), not a guard, since
+# it is about exactly the inputs a guard would exclude. `zero_le_any` backs the 12-03 aside that
+# `0 <= withdraw bal amt` holds for every Nat by its type, so it cannot state "never overdrawn"
+# (round 2 replaced `withdraw_never_negative`, whose truth did not depend on the junk value).
+# Conservation is false at (20, 100); with the guard `amt <= bal` it holds (`withdraw_conserves`).
+expect = "pass"

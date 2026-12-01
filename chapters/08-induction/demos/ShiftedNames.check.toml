@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The shifted names are pinned with `#guard_msgs` (no message kind for "Invalid rewrite argument"
+# yet: DECISIONS/open-08-engine-requests.md); the theorem is added with `sorry` after its error.
+expect = "sorry size_mirror"

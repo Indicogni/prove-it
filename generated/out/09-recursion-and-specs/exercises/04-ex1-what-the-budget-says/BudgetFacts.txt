@@ -1,0 +1,7 @@
+09-04-ex1  BudgetFacts.lean  (theorem collatzFuel_sound, theorem twelve_in_ten, theorem twelve_in_nine, theorem reaches_twelve)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/04-ex1-what-the-budget-says/BudgetFacts.lean:37:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/04-ex1-what-the-budget-says/BudgetFacts.lean:54:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/04-ex1-what-the-budget-says/BudgetFacts.lean:60:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/04-ex1-what-the-budget-says/BudgetFacts.lean:66:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry collatzFuel_sound twelve_in_ten twelve_in_nine reaches_twelve collatzFuel_sound_witness); fill the GAP regions next

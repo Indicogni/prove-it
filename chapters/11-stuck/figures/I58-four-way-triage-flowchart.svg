@@ -1,0 +1,87 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 646" role="img">
+  <title>A stuck proof is one of four kinds; look for a counterexample first, and treat "none found" as a working hypothesis</title>
+  <desc>A flowchart that starts from a stuck goal, where a tactic failed. A dashed side exit, open at any point, says: too long? Shrink it, with lesson 11-06 or, on the Essentials path, the MWE recipe in the chapter's CONCEPTS file. The first question, Q1, asks whether the theorem is false, by looking for a counterexample to the theorem before trying any tactic. If one is found, Q2 asks whether, on that input, the code (or the definition) does what you meant. If it does not, the kind is (a), a bug in the code: fix the code and keep the same statement. If it does, the kind is (b), a false statement: fix the statement, for example by adding a hypothesis. Kinds (a) and (b) sit inside a dashed outline labelled "theorem is false". If no counterexample is found yet, Q3 asks whether what the proof carries from step to step, an induction hypothesis or an invariant, admits a bad state. If yes, the kind is (c), what the proof carries is too weak: prove more, lesson 11-05. If no, the kind is (d), a missing lemma: find it, lesson 11-03, or prove it, lesson 11-04. Kinds (c) and (d) sit inside a solid outline labelled "not refuted: probably true, work on the proof". Below it, a dashed note says "still stuck? search again for a counterexample (11-02)", and a dashed arrow leads from it back up to Q1.</desc>
+  <defs>
+    <marker id="i58ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <!-- start and side exit -->
+  <g class="fig-card"><rect x="30" y="8" width="118" height="40" rx="8"/></g>
+  <text class="fig-goal" x="89" y="25" text-anchor="middle">a stuck goal</text>
+  <text class="fig-muted" x="89" y="40" text-anchor="middle">a tactic failed</text>
+  <path class="fig-fence" d="M148 28 H162" marker-end="url(#i58ah)"/>
+  <rect class="fig-fence" x="166" y="4" width="130" height="56" rx="8"/>
+  <text class="fig-muted" x="231" y="17" text-anchor="middle">at any point:</text>
+  <text class="fig-ink" x="231" y="29" text-anchor="middle">too long to read?</text>
+  <text class="fig-label" x="231" y="41" text-anchor="middle">shrink it</text>
+  <text class="fig-muted" x="231" y="53" text-anchor="middle">(11-06 / CONCEPTS)</text>
+
+  <!-- Q1 -->
+  <path class="fig-arrow" d="M89 48 V68" marker-end="url(#i58ah)"/>
+  <g class="fig-card"><rect x="30" y="72" width="250" height="56" rx="8"/></g>
+  <text class="fig-goal" x="155" y="90" text-anchor="middle">Q1 Is the theorem false?</text>
+  <text class="fig-ink" x="155" y="105" text-anchor="middle">Look for a counterexample to</text>
+  <text class="fig-ink" x="155" y="119" text-anchor="middle">the theorem before any tactic.</text>
+
+  <!-- Q1 yes: Q2 -->
+  <path class="fig-arrow" d="M155 128 V150" marker-end="url(#i58ah)"/>
+  <text class="fig-label" x="163" y="143">yes: one found</text>
+  <g class="fig-card"><rect x="30" y="154" width="250" height="56" rx="8"/></g>
+  <text class="fig-goal" x="155" y="172" text-anchor="middle">Q2 On that input, does the</text>
+  <text class="fig-ink" x="155" y="187" text-anchor="middle">code (or the definition) do</text>
+  <text class="fig-ink" x="155" y="201" text-anchor="middle">what you meant?</text>
+
+  <!-- the theorem is false: (a) and (b) -->
+  <path class="fig-arrow" d="M90 210 V240" marker-end="url(#i58ah)"/>
+  <text class="fig-label" x="97" y="226">no</text>
+  <path class="fig-arrow" d="M220 210 V240" marker-end="url(#i58ah)"/>
+  <text class="fig-label" x="227" y="226">yes</text>
+  <g class="fig-card failed"><rect x="24" y="236" width="262" height="102" rx="10"/></g>
+  <g class="fig-card"><rect x="30" y="244" width="120" height="70" rx="6"/></g>
+  <text class="fig-goal" x="90" y="261" text-anchor="middle">(a) a bug in</text>
+  <text class="fig-goal" x="90" y="275" text-anchor="middle">the code</text>
+  <text class="fig-ink" x="90" y="291" text-anchor="middle">fix the code,</text>
+  <text class="fig-muted" x="90" y="305" text-anchor="middle">same statement</text>
+  <g class="fig-card"><rect x="160" y="244" width="120" height="70" rx="6"/></g>
+  <text class="fig-goal" x="220" y="261" text-anchor="middle">(b) a false</text>
+  <text class="fig-goal" x="220" y="275" text-anchor="middle">statement</text>
+  <text class="fig-ink" x="220" y="291" text-anchor="middle">fix the claim:</text>
+  <text class="fig-muted" x="220" y="305" text-anchor="middle">add a hypothesis</text>
+  <text class="fig-failed" x="155" y="330" text-anchor="middle">theorem is false</text>
+
+  <!-- Q1 no: Q3 -->
+  <path class="fig-arrow" d="M30 100 H14 V400 H27" marker-end="url(#i58ah)"/>
+  <text class="fig-label" x="21" y="358">no counterexample found (yet)</text>
+  <g class="fig-card"><rect x="30" y="372" width="250" height="56" rx="8"/></g>
+  <text class="fig-goal" x="155" y="390" text-anchor="middle">Q3 Does what the proof carries</text>
+  <text class="fig-ink" x="155" y="405" text-anchor="middle">(induction hypothesis, invariant)</text>
+  <text class="fig-ink" x="155" y="419" text-anchor="middle">admit a bad state?</text>
+
+  <!-- not refuted: (c) and (d) -->
+  <path class="fig-arrow" d="M90 428 V458" marker-end="url(#i58ah)"/>
+  <text class="fig-label" x="97" y="444">yes</text>
+  <path class="fig-arrow" d="M220 428 V458" marker-end="url(#i58ah)"/>
+  <text class="fig-label" x="227" y="444">no</text>
+  <g class="fig-card closed"><rect x="24" y="454" width="262" height="130" rx="10"/></g>
+  <g class="fig-card"><rect x="30" y="462" width="120" height="84" rx="6"/></g>
+  <text class="fig-goal" x="90" y="479" text-anchor="middle">(c) what the</text>
+  <text class="fig-goal" x="90" y="493" text-anchor="middle">proof carries</text>
+  <text class="fig-goal" x="90" y="507" text-anchor="middle">is too weak</text>
+  <text class="fig-ink" x="90" y="523" text-anchor="middle">prove more</text>
+  <text class="fig-muted" x="90" y="537" text-anchor="middle">(11-05)</text>
+  <g class="fig-card"><rect x="160" y="462" width="120" height="84" rx="6"/></g>
+  <text class="fig-goal" x="220" y="479" text-anchor="middle">(d) a missing</text>
+  <text class="fig-goal" x="220" y="493" text-anchor="middle">lemma</text>
+  <text class="fig-ink" x="220" y="523" text-anchor="middle">find (11-03) or</text>
+  <text class="fig-muted" x="220" y="537" text-anchor="middle">prove it (11-04)</text>
+  <text class="fig-closed" x="155" y="562" text-anchor="middle">not refuted: probably true,</text>
+  <text class="fig-closed" x="155" y="576" text-anchor="middle">work on the proof</text>
+
+  <!-- back-edge: still stuck, search again -->
+  <path class="fig-fence" d="M155 584 V596" marker-end="url(#i58ah)"/>
+  <rect class="fig-fence" x="30" y="600" width="250" height="38" rx="8"/>
+  <text class="fig-ink" x="155" y="615" text-anchor="middle">still stuck? search again for</text>
+  <text class="fig-label" x="155" y="630" text-anchor="middle">a counterexample (11-02)</text>
+  <path class="fig-fence" d="M280 619 H293 V110 H284" marker-end="url(#i58ah)"/>
+</svg>

@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 424" role="img">
+  <title>Some P is a Q needs a witness inside both P and Q; the statement with an arrow, ∃ x, P x → Q x, is met by any x outside P</title>
+  <desc>Two panels, each with the same two overlapping circles inside a frame for all values; the label P stands outside the left circle and the label Q outside the right one. Top panel, there exists x with P x and Q x: one dot, the witness, sits in the overlap of the two circles; under the circles the label reads witness: a P and a Q. Under the panel: the witness must sit in both regions. Bottom panel, there exists x with P x implies Q x: one dot sits outside both circles, at the lower left of the frame below the circles, with the label witness: not a P beside it. Under the panel: any x outside P works, because an arrow with a false premise holds; the statement says nothing about the Ps. A last line says: for some P is a Q, write and, not the arrow.</desc>
+  <text class="fig-label" x="8" y="16">∃ x, P x ∧ Q x</text>
+  <g class="fig-card"><rect x="8" y="24" width="284" height="130" rx="8"/></g>
+  <circle class="fig-line" cx="118" cy="88" r="48"/>
+  <circle class="fig-line" cx="182" cy="88" r="48"/>
+  <text class="fig-goal" x="54" y="92" text-anchor="middle">P</text>
+  <text class="fig-goal" x="246" y="92" text-anchor="middle">Q</text>
+  <circle class="fig-accent" cx="150" cy="92" r="5"/>
+  <text class="fig-ink" x="150" y="148" text-anchor="middle">witness: a P and a Q</text>
+  <text class="fig-ink" x="150" y="174" text-anchor="middle">the witness must sit in both regions</text>
+  <text class="fig-label" x="8" y="206">∃ x, P x → Q x</text>
+  <g class="fig-card"><rect x="8" y="214" width="284" height="146" rx="8"/></g>
+  <circle class="fig-line" cx="118" cy="278" r="48"/>
+  <circle class="fig-line" cx="182" cy="278" r="48"/>
+  <text class="fig-goal" x="54" y="282" text-anchor="middle">P</text>
+  <text class="fig-goal" x="246" y="282" text-anchor="middle">Q</text>
+  <circle class="fig-accent" cx="22" cy="340" r="5"/>
+  <text class="fig-ink" x="32" y="344">witness: not a P</text>
+  <text class="fig-ink" x="150" y="380" text-anchor="middle">any x outside P works: the arrow holds</text>
+  <text class="fig-muted" x="150" y="396" text-anchor="middle">and says nothing about the Ps</text>
+  <text class="fig-accent" x="150" y="414" text-anchor="middle">"some P is a Q": write ∧, not →</text>
+</svg>

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 09-03 read-the-error: `rfl` on a definition by well-founded recursion. The first error is the
+# type mismatch at `rfl` (the definition is irreducible), while the `#guard` line passes.
+expect = "error type-mismatch"

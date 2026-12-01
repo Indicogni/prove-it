@@ -1,0 +1,9 @@
+06-quantifiers/demos/ForallNotApplied  ForallNotApplied.lean
+elaborated: 1 error (line 12: Type mismatch)
+chapters/06-quantifiers/demos/ForallNotApplied.lean:12:2: error: Type mismatch
+  everyone
+has type
+  ∀ (u : User), canView u
+but is expected to have type
+  canView alice
+as expected: error type-mismatch

@@ -1,0 +1,5 @@
+03-ai1  RetrySchedule.lean  (theorem helper_is_false, theorem delays_under_two_seconds)
+elaborated: no errors
+chapters/03-statements-are-types/ai/1-hidden-sorry/RetrySchedule.lean:17:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/ai/1-hidden-sorry/RetrySchedule.lean:23:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

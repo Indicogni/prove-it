@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry dvd_zero_free' dvd_mul_free dvd_self_of dvd_self_of_witness"
+goal       = "pass"
+locked     = ["dvd_zero_free'", "dvd_mul_free", "dvd_self_of", "dvd_self_of_witness"]
+witness    = ["dvd_self_of_witness"]
+witness_applies = { dvd_self_of_witness = "dvd_self_of" }
+hypotheses = "all-used"
+# `exact Nat.dvd_refl d` (lesson 03-04) would skip the step this item teaches: naming the witness
+# and meeting the equation `d = d * 1` that does not compute.
+tactics_require = { dvd_self_of = ["exists"] }

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (the two-handed block "the square of a sum" and IN YOUR EDITOR): without the
+# Nat.mul_comm link, `a * b` and `b * a` are two atoms and omega refuses the last link.
+expect = "pass"

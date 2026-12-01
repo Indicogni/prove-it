@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [13, 15, 13, 21],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  50 ≤ 50 ∧ 2 * 50 ≤ 100 ∧ 100 ≤ 80\nis false",
+     "severity": "error",
+     "range": [13, 15, 13, 21]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "LimiterWitnessFails.limiter_witness",
+   "closed": [],
+   "before":
+   [{"text": "⊢ 50 ≤ 50 ∧ 2 * 50 ≤ 100 ∧ 100 ≤ 80",
+     "target": "50 ≤ 50 ∧ 2 * 50 ≤ 100 ∧ 100 ≤ 80",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "12-honest-statements/demos/LimiterWitnessFails",
+ "decl": "LimiterWitnessFails.limiter_witness"}

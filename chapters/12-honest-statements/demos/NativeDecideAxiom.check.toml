@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 12-05 rung 3, `:::deeper` or `:::preview` only (@readonly): `native_decide` adds a per-use axiom
+# that trusts the compiler, named after the declaration. Version-scoped (AUTHORING §9.1: native
+# axiom naming). The suffix differs between the course worker (`…ax_1`) and the editor or plain
+# `lean` (`…ax_1_1`) on this pin, so the name is NOT pinned by #guard_msgs: prose quotes it only
+# through {{fact 12-honest-statements/demos/NativeDecideAxiom axioms}} (DECISIONS/open-12-requests.md §3).
+expect = "axioms NativeDecideAxiom.big_sum._native.native_decide.ax_1"

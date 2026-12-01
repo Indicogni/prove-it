@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 12-03-ex2m · Model answer
+
+`gap_not_distance` shows that the plain difference is not a distance on `Nat`: at 3 and 5, `3 - 5` is the junk value 0 although 3 and 5 differ, so "gap is 0 only for equal numbers" fails. `dist` adds the two truncated differences; at most one is not 0, and that one is the paper distance, so `dist_eq_zero` (from `dist a b = 0` both truncated differences are 0, so `a ≤ b` and `b ≤ a`) and `dist_triangle` hold, each by `unfold dist` and `omega`, which reasons about truncated subtraction by cases. Together with the worked `dist_symm` and `dist_self`, these are the metric axioms for `dist` on ℕ. The repair was a change of definition, not a guard: the junk value of one truncation is cancelled by the other. The witness applies `dist_eq_zero` at `a = b = 4`; the file says nothing about `Int` or real numbers.

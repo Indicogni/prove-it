@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 09-05-ex2m (core, math). Stage II: `double_sorted` is supplied complete as the model. Two changed
+# statements: `shift_sorted` (the map `x ↦ x - c`) is the model's rule induction with new values,
+# and `omega` proves `x - c ≤ y - c` from `x ≤ y`; `flip_unsorted` (the map `x ↦ 10 - x`) is false
+# for some sorted list, so the model's proof cannot fit it: the learner picks a counterexample,
+# applies the hypothesis to a derivation built by the rules, and refutes the image with `cases`
+# and `omega` (09-02's `not_sorted_142`). The renamed model fails on `flip_unsorted`, which has
+# no `Sorted` hypothesis to induct on. The witness applies `shift_sorted` to a real derivation.
+expect          = "sorry shift_sorted flip_unsorted shift_sorted_witness"
+goal            = "pass"
+locked          = ["shift_sorted", "flip_unsorted"]
+witness         = ["shift_sorted_witness"]
+witness_applies = { shift_sorted_witness = "shift_sorted" }
+hypotheses      = "all-used"

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Checkpoint 1 twin, the same skills as the primary item over
+# sequences of natural numbers. Which slot of each pair is true, and what the kills are built to
+# catch, is recorded in solutions/checkpoints/CP1-after-07/spec/twin/Hidden.lean, never here (this
+# file ships to learners). The truth pattern is mixed on purpose and differs from the primary's.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["one_exceeds_all", "one_exceeds_all_neg", "zero_shift", "zero_shift_neg", "exceeds_each", "exceeds_each_neg", "seven_or_49", "seven_or_49_neg", "bounded_seven", "bounded_residue", "bounded_constant", "not_bounded_a", "not_bounded_shiftOne", "not_bounded_odds", "not_bounded_shifted", "bounded_first_three", "not_bounded_of_exceeds"]
+either             = [["one_exceeds_all", "one_exceeds_all_neg"], ["zero_shift", "zero_shift_neg"], ["exceeds_each", "exceeds_each_neg"], ["seven_or_49", "seven_or_49_neg"]]
+learner_defs       = ["Bounded"]
+kills              = ["bounded_seven", "bounded_residue", "bounded_constant", "not_bounded_a", "not_bounded_shiftOne", "not_bounded_odds", "not_bounded_shifted", "bounded_first_three", "not_bounded_of_exceeds"]
+vocabulary         = ["Bounds"]
+witness            = ["first_three_witness", "exceeds_witness"]
+witness_applies    = { first_three_witness = "bounded_first_three", exceeds_witness = "not_bounded_of_exceeds" }
+hypotheses         = "all-used"
+axioms             = "constructive"
+hidden             = "Hidden.lean"
+banned             = "gate"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: the chapter README hook and 07-01 (COMMIT a reveal, {{output}}). The first example
+# passes; the second is refused because `0 + n` does not compute to `n` (Nat.add recurses on its
+# second argument). Unpinned on purpose: lessons show this file's generated output.
+expect = "error type-mismatch"

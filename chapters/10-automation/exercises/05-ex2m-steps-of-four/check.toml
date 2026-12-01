@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 10-05-ex2m (math). Changed in fixer round 1: the sum of odd numbers repeated chapter 08's
+# sumOdd_formula. `3 + 7 + ⋯ + (4n - 1) = n * (2n + 1)` needs the products multiplied out in both
+# `ih` and the goal: with `at ⊢` alone, `omega` sees `k * (2 * k + 1)` in `ih` as an atom
+# unrelated to the goal's `k * (2 * k)` (fixer round 1 scratch run). It collides with no gate or
+# twin statement.
+expect     = "sorry sumByFour_eq"
+goal       = "pass"
+locked     = ["two_mul_sumTo", "sumByFour_eq"]
+witness    = "none reason=the statement has no hypotheses to satisfy"
+hypotheses = "all-used"

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-06 (added by the 12-06 builder): after a proof fails to elaborate, Lean keeps the theorem with
+# `sorry` in place of the proof, so its axiom list (pinned by #guard_msgs) shows sorryAx and not the
+# real cause, an unknown constant. Backs commit a's "./prove axioms first" distractor and the
+# local tag `axioms-before-build`.
+expect = "error unknown-constant"

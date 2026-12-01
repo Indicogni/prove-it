@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-04 (CONCEPTS, the ex2m hints): the statement is true (n ≡ 1 mod 3 gives 2n + 1 ≡ 0),
+# yet omega on this pin fails on it in one step and prints a "possible counterexample" over its
+# atoms. Splitting first on `3 ∣ n ∨ 3 ∣ n + 1 ∨ 3 ∣ n + 2` (omega proves that, examples/SixDvd
+# u1) and then calling omega in each case works (solutions/…/04-ex2m…/SixDividesSquares.lean).
+expect = "error omega-failed"

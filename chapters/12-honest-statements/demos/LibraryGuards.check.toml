@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 12-03 REASON ("the design") and card 12-03-b. The library's own statements carry the
+# guard hypotheses paper leaves implicit: `0 < n` and `a ≠ 0` for a / a = 1, `m ≤ n` for
+# n - m + m = n. Pinned by #guard_msgs. Owned by the 12-03 builder.
+expect = "pass"

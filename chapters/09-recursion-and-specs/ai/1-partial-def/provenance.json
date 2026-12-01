@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 09-04. The flaw is a partial definition reasoned about through an assumed equation: Lean hides the body of a partial def, so the assistant took the defining equation as a hypothesis (hdef) and proved its claim from it. The theorem is true but applies only to functions that satisfy hdef, and no proof that firstDivisorFrom does can exist. Revealed by the elaboration error of the suggested discharge, fun n d => rfl (a type mismatch)."
+}

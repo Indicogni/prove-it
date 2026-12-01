@@ -1,0 +1,5 @@
+11-05-ex2m  SumOfEvens.lean  (theorem sumEven_eq, theorem sumEven_pronic)
+elaborated: no errors
+chapters/11-stuck/exercises/05-ex2m-the-sum-of-even-numbers/SumOfEvens.lean:17:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/05-ex2m-the-sum-of-even-numbers/SumOfEvens.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sumEven_eq sumEven_pronic); fill the GAP regions next

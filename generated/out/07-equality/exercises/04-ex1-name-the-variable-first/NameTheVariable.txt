@@ -1,0 +1,6 @@
+07-04-ex1  NameTheVariable.lean  (theorem times_one_fun, theorem mul_one_add_zero_all, theorem ext_of_pointwise)
+elaborated: no errors
+chapters/07-equality/exercises/04-ex1-name-the-variable-first/NameTheVariable.lean:12:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/04-ex1-name-the-variable-first/NameTheVariable.lean:18:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/04-ex1-name-the-variable-first/NameTheVariable.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry times_one_fun mul_one_add_zero_all ext_of_pointwise ext_of_pointwise_witness); fill the GAP regions next

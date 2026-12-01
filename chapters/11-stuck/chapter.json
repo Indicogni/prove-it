@@ -39,7 +39,121 @@
   "figures_home": [
     "I28",
     "I58",
-    "I155"
+    "I155",
+    "I1101",
+    "I1102",
+    "I1103",
+    "I1104"
+  ],
+  "local_tags": [
+    {
+      "tag": "lean-is-wrong",
+      "lesson": "11-01",
+      "belief": "If a true claim will not prove, Lean or the tactic is broken.",
+      "truth": "Each tactic has a territory; a true claim outside it needs another step, usually a lemma."
+    },
+    {
+      "tag": "fix-statement-to-fit",
+      "lesson": "11-01",
+      "belief": "When the code and the theorem disagree, change the theorem until it matches what the code does.",
+      "truth": "Decide first what you meant. A statement weakened to fit buggy code proves that the bug is there."
+    },
+    {
+      "tag": "stuck-goal-false",
+      "lesson": "11-01",
+      "belief": "If the stuck goal is false for some values, the theorem is false.",
+      "truth": "The stuck goal can admit states no real input reaches; then what the proof carries (an induction hypothesis or an invariant) is too weak (kind c), and the theorem may still be true."
+    },
+    {
+      "tag": "decide-names-input",
+      "lesson": "11-02",
+      "belief": "When `decide` refutes a bounded claim, its message shows the failing input.",
+      "truth": "It reports only that the proposition is false. Find the input by narrowing the bounds, reading the stuck goal, or running `#eval`."
+    },
+    {
+      "tag": "refute-needs-many",
+      "lesson": "11-02",
+      "belief": "To refute a claim about every input, you must show it fails for many inputs.",
+      "truth": "One input that meets every hypothesis and breaks the conclusion refutes it; `¬ ∀` needs exactly one."
+    },
+    {
+      "tag": "mod-zero-zero",
+      "lesson": "11-02",
+      "belief": "`n % 0` is 0, or an error, as division by zero is elsewhere.",
+      "truth": "On `Nat`, `n % 0 = n`: Lean's `%` is total, and the remainder of dividing by zero is the number itself (01-02)."
+    },
+    {
+      "tag": "search-unchecked",
+      "lesson": "11-03",
+      "belief": "A proof that `exact?` suggested may be wrong even though the file builds.",
+      "truth": "Lean checks the suggested term like any other proof. What is left to you is understanding it, and replacing the search call by the term it printed."
+    },
+    {
+      "tag": "search-means-false",
+      "lesson": "11-03",
+      "belief": "If `exact?` and `apply?` find nothing, the claim is false.",
+      "truth": "They search for steps from the library as the goal is stated; a true claim can need a case split, a helper, or an unfolded definition first."
+    },
+    {
+      "tag": "sorry-warns-users",
+      "lesson": "11-04",
+      "belief": "A theorem that uses a lemma proved by `sorry` gets its own `sorry` warning.",
+      "truth": "The warning marks only declarations whose text contains `sorry`; `#print axioms` shows `sorryAx` in everything that depends on one."
+    },
+    {
+      "tag": "plan-is-proof",
+      "lesson": "11-04",
+      "belief": "Once a top-down plan checks, the theorem is proved.",
+      "truth": "A plan that checks shows only that the lemmas fit together; each `sorry` is an unproved claim until its lemma is proved."
+    },
+    {
+      "tag": "stronger-is-harder",
+      "lesson": "11-05",
+      "belief": "A stronger statement is always harder to prove than a weaker one.",
+      "truth": "In an induction the statement is also the hypothesis you get back; a stronger statement gives a stronger hypothesis, and a step that was stuck can go through."
+    },
+    {
+      "tag": "dagger-is-name",
+      "lesson": "11-06",
+      "belief": "`n✝` in the Infoview is a name you can type in the next line.",
+      "truth": "The dagger marks an inaccessible name; give it a name with `with`, `next`, `case` or `rename_i`."
+    },
+    {
+      "tag": "more-context-helps",
+      "lesson": "11-06",
+      "belief": "Someone helping you needs the whole project to understand a failure.",
+      "truth": "A minimal example that fails the same way is faster to read and often shows the cause by itself."
+    },
+    {
+      "tag": "sorry-warning-count",
+      "lesson": "11-04",
+      "belief": "Lean prints one `sorry` warning for the whole file, however many lemmas are open.",
+      "truth": "Each declaration whose own text contains `sorry` gets its own warning; a declaration that only uses one gets none."
+    },
+    {
+      "tag": "sorry-voids-file",
+      "lesson": "11-04",
+      "belief": "A file with a `sorry` in it proves nothing at all.",
+      "truth": "It proves less than the theorem, not nothing: Lean checked that every lemma's statement fits where the assembly uses it."
+    },
+    {
+      "tag": "bad-state-ignores-hypothesis",
+      "lesson": "11-05",
+      "belief": "A bad state is any state that breaks the stuck goal, even one the hypothesis rules out.",
+      "truth": "A bad state satisfies what the proof carries and breaks the stuck goal; a state the hypothesis rules out never reaches the step."
+    },
+    {
+      "tag": "strengthen-keeps-hypothesis",
+      "lesson": "11-05",
+      "belief": "Proving a stronger statement leaves the induction step with the same hypothesis as before.",
+      "truth": "The statement you prove is the hypothesis of the step, at the shorter run: a stronger statement gives the step a stronger hypothesis."
+    },
+    {
+      "tag": "dagger-typed-as-dag",
+      "lesson": "11-06",
+      "belief": "Entering the dagger symbol (with `\\dag`) makes the name the Infoview shows usable in a line.",
+      "truth": "No line can refer to an inaccessible name, however the dagger is entered; name the hypothesis with `rename_i`, `case`, `next` or `with`."
+    }
   ],
   "lessons": [
     {
@@ -82,7 +196,11 @@
       "constructs": [],
       "requires": [],
       "misconceptions": [],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I1101"
+        }
+      ],
       "milestone": 0
     },
     {
@@ -131,7 +249,14 @@
       "constructs": [],
       "requires": [],
       "misconceptions": [],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I1102"
+        },
+        {
+          "id": "I1104"
+        }
+      ],
       "milestone": 0,
       "spec_note": "core"
     },
@@ -152,7 +277,11 @@
           "id": "M40"
         }
       ],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I1103"
+        }
+      ],
       "milestone": 0,
       "spec_note": "core"
     },

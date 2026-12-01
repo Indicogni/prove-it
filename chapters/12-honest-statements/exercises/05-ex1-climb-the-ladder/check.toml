@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 12-05 warm-up (modify plus the hands-on ladder). The helper's `sorry` reaches the supplied theorem
+# with no warning of its own: `./prove axioms` lists sorryAx on both (rung 3). Once filled, step 3 of
+# the README edits the helper's statement inside g1 (adds ` + 0`) so that the learner sees the
+# statement-lock line (rung 4); `+ 0` keeps the helper provable and the supplied proof (omega) green,
+# so the lock is the only check that objects.
+expect     = "sorry zeroSort_length zeroSort_append_length"
+goal       = "pass"
+locked     = ["zeroSort_length", "zeroSort_append_length"]
+axioms     = "standard"
+witness    = "none reason=no hypotheses: both theorems are about every list"
+hypotheses = "all-used"

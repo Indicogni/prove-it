@@ -86,6 +86,45 @@
         }
       ],
       "misread": "an inductive predicate is computed like a `Bool`"
+    },
+    {
+      "id": "I801",
+      "title": "One case per constructor: Nat, List and a tree side by side",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "08-02"
+        }
+      ],
+      "misread": "induction is about natural numbers"
+    },
+    {
+      "id": "I802",
+      "title": "A nested tree: the proof follows the recursion of `flatten` through the list",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "08-03"
+        }
+      ],
+      "misread": "a type that `induction` refuses cannot be reasoned about"
+    },
+    {
+      "id": "I803",
+      "title": "A knockout bracket read as a binary tree",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "08-03"
+        }
+      ],
+      "misread": "a bracket grows one player at a time"
     }
   ]
 }

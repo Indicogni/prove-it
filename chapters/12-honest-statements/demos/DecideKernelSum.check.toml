@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-05 deeper fold (@readonly: `decide +kernel` is a config item the registry has not listed at
+# 12-05; lesson 23-05 teaches it). `decide` fails on this sum in the elaborator (maxRecDepth,
+# DecideRecursionLimit); `decide +kernel` skips the elaborator's evaluation, the kernel checks the
+# instance, and the theorem depends on no axioms. Pinned by #guard_msgs.
+expect = "pass"

@@ -1,0 +1,7 @@
+09-06-ex1  ArrayReads.lean  (theorem get_some, theorem get_none, theorem get_bang, theorem push_size, theorem push_toList)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/06-ex1-reading-an-array/ArrayReads.lean:18:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/06-ex1-reading-an-array/ArrayReads.lean:24:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/06-ex1-reading-an-array/ArrayReads.lean:30:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/06-ex1-reading-an-array/ArrayReads.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry get_none get_bang push_size push_toList); fill the GAP regions next

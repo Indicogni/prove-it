@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 06-05-ex2 (code): g1 `exact ⟨cost r, Nat.le_refl (cost r)⟩`; g2 `exact ⟨1200, by decide⟩`
+# (or `exists 1200`, whose `trivial` runs `decide`). A constant such as `⟨1000, _⟩` in g1 leaves
+# `cost r ≤ 1000`, which nothing proves for an unknown `cost`; `⟨700, by decide⟩` in g2 fails with
+# decide-failed. `decide` alone cannot close g2: `∃ t : Nat` ranges over every number.
+expect     = "sorry per_request_budget nightly_has_one"
+goal       = "pass"
+locked     = ["per_request_budget", "nightly_has_one"]
+witness    = "none reason=the statements have no hypotheses; cost is a parameter and any function will do"
+hypotheses = "all-used"

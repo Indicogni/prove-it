@@ -1,0 +1,15 @@
+11-stuck/demos/RefundStuck  RefundStuck.lean
+elaborated: 1 error (line 20: omega could not prove the goal:)
+chapters/11-stuck/demos/RefundStuck.lean:20:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - b - c ≤ -1
+  a - c ≥ 0
+where
+ a := ↑cap
+ b := ↑balance
+ c := ↑amount
+as expected: error omega-failed

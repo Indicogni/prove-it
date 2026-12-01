@@ -1,0 +1,4 @@
+10-05-ex2  PaddedSchedule.lean  (theorem totalWait_doubleDelays, theorem totalWait_padDelays)
+elaborated: no errors
+chapters/10-automation/exercises/05-ex2-the-padded-schedule/PaddedSchedule.lean:38:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry totalWait_padDelays); fill the GAP regions next

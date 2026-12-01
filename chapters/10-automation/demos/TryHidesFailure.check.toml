@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 10-04: `try` hides the failure of `simp only [List.length_cons]` (no lemma matches); omega, one
+# line later, fails with `(xs ++ ys).length` as an atom.
+expect = "error omega-failed"

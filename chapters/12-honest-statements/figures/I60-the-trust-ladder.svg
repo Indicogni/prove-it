@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 536" role="img">
+  <title>Each rung of the trust ladder runs one command and catches what the rungs below it miss; even the top rung leaves open whether the statement says what you meant</title>
+  <desc>A ladder drawn as two side rails with six rungs, read from the bottom up. Each rung is a card with its name, one command, what it catches and what it misses. Bottom rung, green build, by the editor or lake build: catches errors; misses sorry and axioms, which build green. Second, warnings, read every one: catches a sorry written in that declaration; misses which theorems use it, and any declared axiom. Third, axioms, by ./prove axioms or #print axioms: catches sorryAx and a declared axiom; misses a statement that was changed. Fourth, statement lock, by ./prove check: catches a statement edited to an easier one; misses an agreed statement that is weak. Fifth, kernel replay, by ./prove check: catches a proof the kernel skipped; misses code that edits files while the file builds. Top rung, comparator, by lake comparator in a sandbox: planned, and not in force yet, because the course's sandbox command and its CI job are still being brought up; once in force it catches a file that edits the check, and misses a wrong agreed statement. Above the ladder, outside it, a dashed fence reads: not a rung: is the statement what you meant? That is your check, from lessons 12-01 to 12-04. An arrow beside the ladder points up and reads: climb.</desc>
+  <defs>
+    <marker id="i60ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">The trust ladder</text>
+  <rect class="fig-fence" x="20" y="28" width="272" height="44" rx="10"/>
+  <text class="fig-label" x="156" y="46" text-anchor="middle">NOT A RUNG: is it what you meant?</text>
+  <text class="fig-muted" x="156" y="63" text-anchor="middle">your check, from 12-01 to 12-04</text>
+  <path class="fig-line" d="M20 82 V496"/>
+  <path class="fig-line" d="M292 82 V496"/>
+  <g class="fig-card"><rect x="26" y="90" width="260" height="58" rx="8"/></g>
+  <text class="fig-goal" x="34" y="107">COMPARATOR</text>
+  <text class="fig-accent" x="278" y="107" text-anchor="end">planned, not in force</text>
+  <text class="fig-ink" x="34" y="125">catches: a file that edits the check</text>
+  <text class="fig-muted" x="34" y="140">misses: a wrong agreed statement</text>
+  <g class="fig-card"><rect x="26" y="158" width="260" height="58" rx="8"/></g>
+  <text class="fig-goal" x="34" y="175">KERNEL REPLAY</text>
+  <text class="fig-accent" x="278" y="175" text-anchor="end">./prove check</text>
+  <text class="fig-ink" x="34" y="193">catches: a proof the kernel skipped</text>
+  <text class="fig-muted" x="34" y="208">misses: code that edits files</text>
+  <g class="fig-card"><rect x="26" y="226" width="260" height="58" rx="8"/></g>
+  <text class="fig-goal" x="34" y="243">STATEMENT LOCK</text>
+  <text class="fig-accent" x="278" y="243" text-anchor="end">./prove check</text>
+  <text class="fig-ink" x="34" y="261">catches: a statement made easier</text>
+  <text class="fig-muted" x="34" y="276">misses: a weak agreed statement</text>
+  <g class="fig-card"><rect x="26" y="294" width="260" height="58" rx="8"/></g>
+  <text class="fig-goal" x="34" y="311">AXIOMS</text>
+  <text class="fig-accent" x="278" y="311" text-anchor="end">./prove axioms</text>
+  <text class="fig-ink" x="34" y="329">catches: sorryAx, a declared axiom</text>
+  <text class="fig-muted" x="34" y="344">misses: a changed statement</text>
+  <g class="fig-card"><rect x="26" y="362" width="260" height="58" rx="8"/></g>
+  <text class="fig-goal" x="34" y="379">WARNINGS</text>
+  <text class="fig-accent" x="278" y="379" text-anchor="end">read every one</text>
+  <text class="fig-ink" x="34" y="397">catches: sorry in that declaration</text>
+  <text class="fig-muted" x="34" y="412">misses: who uses it; any axiom</text>
+  <g class="fig-card"><rect x="26" y="430" width="260" height="58" rx="8"/></g>
+  <text class="fig-goal" x="34" y="447">GREEN BUILD</text>
+  <text class="fig-accent" x="278" y="447" text-anchor="end">editor, lake build</text>
+  <text class="fig-ink" x="34" y="465">catches: errors</text>
+  <text class="fig-muted" x="34" y="480">misses: sorry and axioms build green</text>
+  <path class="fig-arrow" d="M9 488 V110" marker-end="url(#i60ah)"/>
+  <text class="fig-tag" x="9" y="510" text-anchor="start">CLIMB</text>
+  <text class="fig-muted" x="156" y="526" text-anchor="middle">each rung catches what lower ones miss</text>
+</svg>

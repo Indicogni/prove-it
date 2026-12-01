@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 12-05 core (code). The supplied `axiom sub_le_self'` is true and sits outside the GAPs, unused by
+# the reference. The README has the learner close g1 with `exact sub_le_self' _ _` first, so that
+# the axiom check (rung 3) is the only check that objects, then prove both theorems from the
+# definition (unfold, omega). `axioms = "standard"`: a proof through the declared axiom fails.
+expect     = "sorry discount_le discount_add"
+goal       = "pass"
+locked     = ["discount_le", "discount_add"]
+axioms     = "standard"
+witness    = "none reason=no hypotheses: both theorems are about every price"
+hypotheses = "all-used"

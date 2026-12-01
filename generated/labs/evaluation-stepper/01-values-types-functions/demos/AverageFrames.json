@@ -1,0 +1,18 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to": "(4 + 7) / 2", "from": "average 4 7", "by": "rfl"},
+    {"to": "11 / 2", "from": "(4 + 7) / 2", "by": "rfl"},
+    {"to": "5", "from": "11 / 2", "by": "rfl"}],
+   "id": "average-4-7"},
+  {"stuck": null,
+   "steps":
+   [{"to": "double (double 5)", "from": "twice double 5", "by": "rfl"},
+    {"to": "double (5 + 5)", "from": "double (double 5)", "by": "rfl"},
+    {"to": "double 10", "from": "double (5 + 5)", "by": "rfl"},
+    {"to": "10 + 10", "from": "double 10", "by": "rfl"},
+    {"to": "20", "from": "10 + 10", "by": "rfl"}],
+   "id": "twice-double-5"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/01-values-types-functions/demos/AverageFrames.lean"}

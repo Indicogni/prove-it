@@ -1,0 +1,60 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 362" role="img">
+  <title>The loop keeps a window on two neighbouring Fibonacci numbers and slides it one place per step</title>
+  <desc>Three copies of one strip of cells, the positions n, n + 1, n + 2, and so on up to n + k + 1, where each cell stands for the Fibonacci number at that position. Top copy, labelled start: a window covers positions n and n + 1, marked a = fib n and b = fib (n + 1), with k steps to go. Middle copy, labelled one step: the pair (a, b) has become (b, a + b), so the window covers n + 1 and n + 2, with k − 1 steps to go. Bottom copy, labelled after k steps: the window covers n + k and n + k + 1, no steps are left, and the loop returns a, which is fib (n + k). An arrow between copies is labelled (a, b) becomes (b, a + b).</desc>
+  <defs><marker id="i907ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="fig-label" x="12" y="24">start</text>
+  <g class="fig-card"><rect x="14" y="36" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="35" y="54" text-anchor="middle">n</text>
+  <g class="fig-card"><rect x="60" y="36" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="81" y="54" text-anchor="middle">n+1</text>
+  <g class="fig-card"><rect x="106" y="36" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="127" y="54" text-anchor="middle">n+2</text>
+  <text class="fig-muted" x="172" y="56" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="198" y="36" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="219" y="54" text-anchor="middle">n+k</text>
+  <g class="fig-card"><rect x="244" y="36" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="265" y="54" text-anchor="middle">n+k+1</text>
+  <rect class="fig-fence" x="10" y="31" width="96" height="38" rx="6"/>
+  <text class="fig-goal" x="35" y="84" text-anchor="middle">a</text>
+  <text class="fig-goal" x="81" y="84" text-anchor="middle">b</text>
+  <text class="fig-ink" x="288" y="24" text-anchor="end">k steps to go</text>
+  <text class="fig-muted" x="12" y="102">a = fib n, b = fib (n + 1)</text>
+  <path class="fig-arrow" d="M40 110 V132" marker-end="url(#i907ah)"/>
+  <text class="fig-accent" x="52" y="126">(a, b) becomes (b, a + b)</text>
+  <text class="fig-label" x="12" y="152">one step</text>
+  <g class="fig-card"><rect x="14" y="164" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="35" y="182" text-anchor="middle">n</text>
+  <g class="fig-card"><rect x="60" y="164" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="81" y="182" text-anchor="middle">n+1</text>
+  <g class="fig-card"><rect x="106" y="164" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="127" y="182" text-anchor="middle">n+2</text>
+  <text class="fig-muted" x="172" y="184" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="198" y="164" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="219" y="182" text-anchor="middle">n+k</text>
+  <g class="fig-card"><rect x="244" y="164" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="265" y="182" text-anchor="middle">n+k+1</text>
+  <rect class="fig-fence" x="56" y="159" width="96" height="38" rx="6"/>
+  <text class="fig-goal" x="81" y="212" text-anchor="middle">a</text>
+  <text class="fig-goal" x="127" y="212" text-anchor="middle">b</text>
+  <text class="fig-ink" x="288" y="152" text-anchor="end">k − 1 to go</text>
+  <path class="fig-arrow" d="M40 222 V244" marker-end="url(#i907ah)"/>
+  <text class="fig-accent" x="52" y="238">k − 1 more steps</text>
+  <text class="fig-label" x="12" y="264">after k steps</text>
+  <g class="fig-card"><rect x="14" y="276" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="35" y="294" text-anchor="middle">n</text>
+  <g class="fig-card"><rect x="60" y="276" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="81" y="294" text-anchor="middle">n+1</text>
+  <g class="fig-card"><rect x="106" y="276" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="127" y="294" text-anchor="middle">n+2</text>
+  <text class="fig-muted" x="172" y="296" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="198" y="276" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="219" y="294" text-anchor="middle">n+k</text>
+  <g class="fig-card"><rect x="244" y="276" width="42" height="28" rx="4"/></g>
+  <text class="fig-muted" x="265" y="294" text-anchor="middle">n+k+1</text>
+  <rect class="fig-fence" x="194" y="271" width="96" height="38" rx="6"/>
+  <text class="fig-goal" x="219" y="324" text-anchor="middle">a</text>
+  <text class="fig-goal" x="265" y="324" text-anchor="middle">b</text>
+  <text class="fig-ink" x="288" y="264" text-anchor="end">none to go</text>
+  <text class="fig-ink" x="150" y="348" text-anchor="middle">the loop returns a = fib (n + k)</text>
+</svg>

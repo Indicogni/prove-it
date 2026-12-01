@@ -1,0 +1,6 @@
+07-review  ZeroTimesAnything.lean  (theorem eval_zero_mul)
+elaborated: 1 error (line 26: unsolved goals)
+chapters/07-equality/review/ZeroTimesAnything.lean:26:73: error: unsolved goals
+e : Expr
+⊢ e.eval * 0 = 0
+starter state: as shipped, as expected (unsolved); fill the GAP regions next

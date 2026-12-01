@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 09 twin, stage II: definitions and statements supplied,
+# proofs the learner's. Graded at lesson 09-03 on every path (the Essentials policy plus `split`
+# at 09-03, DECISIONS/open-09-registry.md §1): no `rw … at`, `rwa` (07-03), `funext` (07-04),
+# `fun_induction`, `fun_cases`, `induction … using` (08-05), no `simp` (10-01). The decrease
+# lemma `tenth_lt` sits above `digits` and is locked, because a GAP inside `decreasing_by` fails the
+# definition-body check (DECISIONS/open-09-engine-requests.md §1); its `sorry` reaches `digits`,
+# so the starter's expect names `digits` too. On the real registry the reference waits on four
+# rows: `split` at 09-03 (open-09-registry.md §1), List.mem_cons and `∈` as a term
+# (open-09-registry.md §2), and `*` (open-02-registry.md). The inductions use `next` so that
+# they need no List.nil/List.cons rows. Witnesses live in the hidden fragment; witness_applies
+# ties each one to its theorem.
+expect     = "sorry tenth_lt digits minList_mem minList_le digits_mul_ten"
+goal       = "pass"
+locked     = ["tenth_lt", "minList_mem", "minList_le", "digits_mul_ten"]
+witness    = ["tenth_lt_witness", "digits_mul_ten_witness", "minList_le_witness"]
+witness_applies = { tenth_lt_witness = "tenth_lt", digits_mul_ten_witness = "digits_mul_ten", minList_le_witness = "minList_le" }
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"

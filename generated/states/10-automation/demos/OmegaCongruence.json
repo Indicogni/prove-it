@@ -1,0 +1,33 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [12, 2, 12, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  e ≥ 0\n  e - g ≥ 1\n  d ≥ 0\nwhere\n d := ↑b\n e := ↑c\n g := ↑(f a)",
+     "severity": "error",
+     "range": [12, 2, 12, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "OmegaCongruence.f_eq",
+   "closed": [],
+   "before":
+   [{"text": "f : Nat → Nat\na b c : Nat\nh1 : a = b\nh2 : f b = c\n⊢ f a = c",
+     "target": "f a = c",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat → Nat", "names": ["f"]},
+      {"value": null, "type": "Nat", "names": ["a", "b", "c"]},
+      {"value": null, "type": "a = b", "names": ["h1"]},
+      {"value": null, "type": "f b = c", "names": ["h2"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "10-automation/demos/OmegaCongruence",
+ "decl": "OmegaCongruence.f_eq"}

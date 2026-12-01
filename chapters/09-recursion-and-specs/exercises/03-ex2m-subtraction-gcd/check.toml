@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-03-ex2m core (math). Model: `rem_lt`, `euclid`, `euclid_zero`, complete. g1: `rw [gcdSub]`,
+# `split` (the case `a = 0` closes by `omega`), then `split` again (`rfl`, `contradiction`). g2:
+# the same opening; in the case `¬a = 0`, `split` has already dropped the repeated test `a = 0`,
+# so the next `split` is on `a < a` (`omega`); in the last case `a - a` becomes 0 (a `have` by
+# `omega`, then `rw`), and a second `rw [gcdSub]` and `split` finish. `decide` and `rfl` cannot run `gcdSub` on a variable or
+# a closed input.
+expect     = "sorry gcdSub_zero_right gcdSub_self"
+goal       = "pass"
+locked     = ["euclid_zero", "gcdSub_zero_right", "gcdSub_self"]
+witness    = "none reason=no hypotheses: both statements hold for every natural number a"
+hypotheses = "all-used"

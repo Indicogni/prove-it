@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Gate 10 twin (warehouse). Same keys as the gate: Part A `one_tactic`, Part B `grind` and
+# `simp_all` denied, Part C in ANSWERS.toml. Part B of the reference waits on the global rows
+# Nat.zero, Nat.succ, List.nil, List.cons (08-01) and Nat.mul_add, Nat.add_mul (07-02)
+# (DECISIONS/open-10-gate-builder.md §1).
+expect     = "sorry mod_four_of_mod_eight restockAt_le length_append_three apply_zero_add four_not_dvd solve_stock_split solve_times_four sumThrees_succ countBelow_append two_mul_sumThrees not_prime_323"
+goal       = "pass"
+locked     = ["mod_four_of_mod_eight", "restockAt_le", "length_append_three", "apply_zero_add", "four_not_dvd", "solve_stock_split", "solve_times_four", "sumThrees_succ", "countBelow_append", "two_mul_sumThrees", "not_prime_323"]
+witness    = ["mod_four_of_mod_eight_witness", "apply_zero_add_witness", "solve_stock_split_witness", "solve_times_four_witness"]
+witness_applies = { mod_four_of_mod_eight_witness = "mod_four_of_mod_eight", apply_zero_add_witness = "apply_zero_add", solve_stock_split_witness = "solve_stock_split", solve_times_four_witness = "solve_times_four" }
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"
+one_tactic = ["mod_four_of_mod_eight", "restockAt_le", "length_append_three", "apply_zero_add", "four_not_dvd", "solve_stock_split", "solve_times_four", "sumThrees_succ"]
+tactics_deny = ["grind", "simp_all"]

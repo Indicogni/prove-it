@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 08-03-ex2 (core, code): modify the worked size_mirror for depth. Reference: induction t with a
+# rfl leaf case and rw [mirror, depth, depth, ihl, ihr]; omega in the node case (omega handles
+# max). Wrong answers: one `depth` rewrite (omega fails on the atom depth (Tree.node v l r));
+# omega left out (unsolved: the max has its arguments swapped).
+expect     = "sorry depth_mirror"
+goal       = "pass"
+locked     = ["size_mirror", "depth_mirror"]
+witness    = "none reason=no hypotheses: the statements are about every tree"
+hypotheses = "all-used"

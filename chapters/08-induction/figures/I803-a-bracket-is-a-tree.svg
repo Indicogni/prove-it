@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 256" role="img">
+  <title>A knockout bracket is a binary tree: each match is a node joining two smaller brackets, and each player is an empty leaf</title>
+  <desc>A knockout bracket of four players drawn as a binary tree. At the top, a card labelled final. Lines join it to two cards labelled match, one on each side. Each match card is joined by lines to two dashed boxes labelled player, so there are four players along the bottom. A legend underneath: a solid card is a match, a node that joins two smaller brackets; a dashed box is a player, an empty leaf.</desc>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">a bracket of four players, as a tree</text>
+  <g class="fig-card"><rect x="116" y="32" width="68" height="28" rx="6"/></g>
+  <text class="fig-ink" x="150" y="50" text-anchor="middle">final</text>
+  <g class="fig-card"><rect x="46" y="90" width="68" height="28" rx="6"/></g>
+  <text class="fig-ink" x="80" y="108" text-anchor="middle">match</text>
+  <g class="fig-card"><rect x="186" y="90" width="68" height="28" rx="6"/></g>
+  <text class="fig-ink" x="220" y="108" text-anchor="middle">match</text>
+  <path class="fig-line" d="M150 60 L80 90"/>
+  <path class="fig-line" d="M150 60 L220 90"/>
+  <rect class="fig-fence" x="13" y="150" width="54" height="24" rx="4"/>
+  <text class="fig-ink" x="40" y="166" text-anchor="middle">player</text>
+  <rect class="fig-fence" x="89" y="150" width="54" height="24" rx="4"/>
+  <text class="fig-ink" x="116" y="166" text-anchor="middle">player</text>
+  <rect class="fig-fence" x="157" y="150" width="54" height="24" rx="4"/>
+  <text class="fig-ink" x="184" y="166" text-anchor="middle">player</text>
+  <rect class="fig-fence" x="233" y="150" width="54" height="24" rx="4"/>
+  <text class="fig-ink" x="260" y="166" text-anchor="middle">player</text>
+  <path class="fig-line" d="M80 118 L40 150"/>
+  <path class="fig-line" d="M80 118 L116 150"/>
+  <path class="fig-line" d="M220 118 L184 150"/>
+  <path class="fig-line" d="M220 118 L260 150"/>
+  <g class="fig-card"><rect x="10" y="192" width="24" height="16" rx="4"/></g>
+  <text class="fig-ink" x="42" y="205">a match: a node that joins</text>
+  <text class="fig-ink" x="42" y="221">two smaller brackets</text>
+  <rect class="fig-fence" x="10" y="232" width="24" height="16" rx="4"/>
+  <text class="fig-ink" x="42" y="245">a player: an empty leaf</text>
+</svg>

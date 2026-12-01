@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP2 states task 2. One string per answer, no `lesson` key, so that
+# `--reference` can read the file (DECISIONS/open-07-01-answers-reference.md). Every answer is a
+# number or a lower-case word, so that a right reading cannot fail on its spelling (fixer round:
+# a copied tactic line and a term such as `k + 1` had several right spellings); the lessons to
+# revisit are in EXPLAIN.md.
+
+# attempt/ThreeAttempt.lean, line 18: `exists k`.
+[unprovable_at]
+answer = "18"
+
+[bad_remainder]
+answer = "2"
+
+# The witness is `k + 1`.
+[witness]
+answer = "1"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 09-01-ex2 · model answer
+
+`overLoop_eq` says that for every threshold `t`, list `xs` and starting total `acc`, the one-pass loop ends at `acc` plus the spec's total of the amounts above `t`; at `acc = 0` the loop computes exactly `totalOver t xs`. The proof is by induction on `xs`, generalizing `acc`, because the loop calls itself with a new accumulator and the hypothesis must hold for that one (08-04). Unlike `countLoop`, `overLoop` tests before it calls itself, so after `rw [overLoop, totalOver]` the goal holds two recursive calls, one with `acc + x` and one with `acc`. `rw [ih]` at that point would rewrite only the first; so `split` comes first, and in each case `rw [ih]` turns the one remaining call into arithmetic that `omega` closes. The theorem says nothing about how fast either function runs, about amounts that are not natural numbers, or about the service that calls the loop.

@@ -1,0 +1,6 @@
+07-02-ex1  RewriteChains.lean  (theorem zero_add_rw, theorem add_zero_comm, theorem back, theorem turn)
+elaborated: no errors
+chapters/07-equality/exercises/02-ex1-rewrite-chains/RewriteChains.lean:17:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/02-ex1-rewrite-chains/RewriteChains.lean:23:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/02-ex1-rewrite-chains/RewriteChains.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry add_zero_comm back back_witness turn turn_witness); fill the GAP regions next

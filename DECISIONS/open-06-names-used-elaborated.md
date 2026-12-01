@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# open-06 `names_used` counts a name that the final proof never uses
+
+Status: open question (engine). Not blocking. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
+
+## Evidence
+
+`chapters/06-quantifiers/exercises/01-ex2m-every-multiple/check.toml` sets `names_used = { twelve_three = ["multiples_of_multiple"] }`, so that `twelve_three` must use the lemma the learner proved before it. A round-1 reviewer found that a dead line such as `have _unused := multiples_of_multiple` satisfies the check, while the rest of the proof re-proves the fact with `Nat.dvd_trans` and skips the skill. The fixer confirmed it on a scratch copy (chapter 06 rows simulated): `twelve_three` proved by `have _unused := multiples_of_multiple`, `intro n hn`, `exact Nat.dvd_trans (by decide) hn` prints "goal met: pass … tactics within the 06-01 policy".
+
+## What the chapter does now
+
+Nothing changes in the item: the README and hints ask for the lemma, and the kernel accepts both proofs.
+
+## Request
+
+Count `names_used` on the elaborated final term of the theorem (after `have` bodies that are never used are dropped), not on the syntax, so that a name mentioned only in a dead `have` does not count.

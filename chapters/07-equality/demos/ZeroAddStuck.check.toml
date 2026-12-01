@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01 (:::read-the-error) and the stuck trace `zero-add` of the Evaluation Stepper model
+# labs/models/evaluation-stepper/07-equality/demos/AddFrames.json (its `out`).
+expect = "error rfl-failed"

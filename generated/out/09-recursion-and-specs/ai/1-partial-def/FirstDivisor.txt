@@ -1,0 +1,10 @@
+09-ai1  FirstDivisor.lean  (theorem firstDivisorFrom_dvd, theorem firstDivisorOpt_dvd)
+elaborated: 1 error (line 31: Type mismatch)
+chapters/09-recursion-and-specs/ai/1-partial-def/FirstDivisor.lean:31:13: error: Type mismatch
+  rfl
+has type
+  ?m = ?m
+but is expected to have type
+  firstDivisorFrom n d = if n % d = 0 then d else firstDivisorFrom n (d + 1)
+chapters/09-recursion-and-specs/ai/1-partial-def/FirstDivisor.lean:54:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

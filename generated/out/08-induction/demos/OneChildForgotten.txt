@@ -1,0 +1,10 @@
+08-induction/demos/OneChildForgotten  OneChildForgotten.lean
+elaborated: 1 error (line 28: unsolved goals)
+chapters/08-induction/demos/OneChildForgotten.lean:28:23: error: unsolved goals
+case node
+v : Nat
+l r : Tree
+ihl : size (mirror l) = size l
+ihr : size (mirror r) = size r
+⊢ size (mirror r) + size l + 1 = size l + size r + 1
+as expected: unsolved

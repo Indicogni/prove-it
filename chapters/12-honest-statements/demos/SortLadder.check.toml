@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# The chapter's sorting family (12-01 REASON and the statement card, 12-04 Mutation Arena, 12-06
+# fixtures): the definitions every lesson copies verbatim, the running input [3, 1, 2, 1] and
+# what each sort returns on it (anchored evals, in the facts). The theorems are the rungs 12-01
+# REASON shows: "sorted" accepts mySort; the length clause rejects it; padSort keeps sortedness and
+# length on [1, 1, 2] but not the counts, so only SortsTo rejects it. The zeroSort rung ("sorted
+# and same length" holds for every input; SortsTo rejects it) is left out on purpose: it is
+# exercise 12-01-ex1.
+expect = "pass"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06 (M77) and 11-ai1: unfolding ticket 2000 hits maxRecDepth with simp and with
+# decide; raising maxRecDepth lets simp finish (finite work, not a loop); the general lemma
+# ticket_eq needs no raised limit and proves every n. Errors pinned with #guard_msgs.
+expect = "pass"

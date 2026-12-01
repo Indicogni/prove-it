@@ -1,0 +1,5 @@
+12-05-ex2  Discount.lean  (theorem discount_le, theorem discount_add)
+elaborated: no errors
+chapters/12-honest-statements/exercises/05-ex2-replace-the-axiom/Discount.lean:20:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/05-ex2-replace-the-axiom/Discount.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry discount_le discount_add); fill the GAP regions next

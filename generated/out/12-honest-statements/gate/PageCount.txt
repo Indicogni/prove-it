@@ -1,0 +1,6 @@
+12-gate  PageCount.lean  (theorem spec_ref, theorem overdraft_detected, statement spec)
+elaborated: no errors
+chapters/12-honest-statements/gate/PageCount.lean:35:4: warning: declaration uses `sorry`
+chapters/12-honest-statements/gate/PageCount.lean:39:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/gate/PageCount.lean:48:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

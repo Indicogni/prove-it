@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (REASON: the complete term-mode calc, `term_chain`, which is not the Warm-up's
+# chain3; and the state between the two uses of Nat.mul_add in the second link of square_of_sum).
+expect = "pass"

@@ -1,0 +1,4 @@
+10-03-ex1  ClampLower.lean  (theorem clampBackoffMs_ge_min, theorem clampBackoffMs_ge_min_witness)
+elaborated: no errors
+chapters/10-automation/exercises/03-ex1-tell-grind-the-definition/ClampLower.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry clampBackoffMs_ge_min clampBackoffMs_ge_min_witness); fill the GAP regions next

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-05 (REASON, one sentence: a calc chain may mix =, < and ≤; the chain proves the
+# strongest relation that the links give together, here <). The course's examples use = only.
+expect = "pass"

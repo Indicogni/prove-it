@@ -1,0 +1,7 @@
+12-honest-statements/demos/DecideUnboundedForall  DecideUnboundedForall.lean
+elaborated: 1 error (line 15: failed to synthesize)
+chapters/12-honest-statements/demos/DecideUnboundedForall.lean:15:2: error: failed to synthesize
+  Decidable (∀ (x : Nat), x ∈ [1, 2, 3] ↔ x ∈ [3, 1, 2, 1])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

@@ -1,0 +1,120 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "constructor",
+   "range": [18, 2, 18, 13],
+   "part": "learner",
+   "new": ["g2", "g3"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "constructor",
+   "failed": false,
+   "decl": "PaysAndConserves.tryWithdraw_pays",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "bal amt : Nat\nh : amt ≤ bal\n⊢ tryWithdraw bal amt = some (bal - amt) ∧ bal - amt + amt = bal",
+     "target": "tryWithdraw bal amt = some (bal - amt) ∧ bal - amt + amt = bal",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["bal", "amt"]},
+      {"value": null, "type": "amt ≤ bal", "names": ["h"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "case left\nbal amt : Nat\nh : amt ≤ bal\n⊢ tryWithdraw bal amt = some (bal - amt)",
+     "target": "tryWithdraw bal amt = some (bal - amt)",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["bal", "amt"]},
+      {"value": null, "type": "amt ≤ bal", "names": ["h"]}],
+     "case": "left"},
+    {"text":
+     "case right\nbal amt : Nat\nh : amt ≤ bal\n⊢ bal - amt + amt = bal",
+     "target": "bal - amt + amt = bal",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["bal", "amt"]},
+      {"value": null, "type": "amt ≤ bal", "names": ["h"]}],
+     "case": "right"}]},
+  {"tactic": "unfold tryWithdraw",
+   "range": [19, 4, 19, 22],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "PaysAndConserves.tryWithdraw_pays",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case left\nbal amt : Nat\nh : amt ≤ bal\n⊢ tryWithdraw bal amt = some (bal - amt)",
+     "target": "tryWithdraw bal amt = some (bal - amt)",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["bal", "amt"]},
+      {"value": null, "type": "amt ≤ bal", "names": ["h"]}],
+     "case": "left"}],
+   "anchor": "s2",
+   "after":
+   [{"text":
+     "case left\nbal amt : Nat\nh : amt ≤ bal\n⊢ (if amt ≤ bal then some (bal - amt) else none) = some (bal - amt)",
+     "target":
+     "(if amt ≤ bal then some (bal - amt) else none) = some (bal - amt)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["bal", "amt"]},
+      {"value": null, "type": "amt ≤ bal", "names": ["h"]}],
+     "case": "left"}]},
+  {"tactic": "simp [h]",
+   "range": [20, 4, 20, 12],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "PaysAndConserves.tryWithdraw_pays",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case left\nbal amt : Nat\nh : amt ≤ bal\n⊢ (if amt ≤ bal then some (bal - amt) else none) = some (bal - amt)",
+     "target":
+     "(if amt ≤ bal then some (bal - amt) else none) = some (bal - amt)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["bal", "amt"]},
+      {"value": null, "type": "amt ≤ bal", "names": ["h"]}],
+     "case": "left"}],
+   "anchor": "s3",
+   "after": []},
+  {"tactic": "omega",
+   "range": [21, 4, 21, 9],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "PaysAndConserves.tryWithdraw_pays",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case right\nbal amt : Nat\nh : amt ≤ bal\n⊢ bal - amt + amt = bal",
+     "target": "bal - amt + amt = bal",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["bal", "amt"]},
+      {"value": null, "type": "amt ≤ bal", "names": ["h"]}],
+     "case": "right"}],
+   "anchor": "s4",
+   "after": []}],
+ "mathlib": null,
+ "file": "12-honest-statements/demos/PaysAndConserves",
+ "decl": "PaysAndConserves.tryWithdraw_pays"}

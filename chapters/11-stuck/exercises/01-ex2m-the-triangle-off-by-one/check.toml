@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 11-01 core (math), kind (a) in a definition: the classmate's step adds n instead of n + 1, so
+# tri 1 = 0 and le_tri fails at n = 1. The learner fixes the recursion; tri_zero and tri_succ pin
+# the definition on every input. The `fun |` form keeps a header line ending in `:=`, which the
+# challenge reconstruction needs.
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["tri"]
+kills        = ["le_tri", "tri_zero", "tri_succ"]
+locked       = ["le_tri", "tri_zero", "tri_succ"]
+witness      = "none reason=no locked theorem has a hypothesis"
+hypotheses   = "all-used"
+vocabulary   = ["Nat.casesOn", "Nat.below", "Nat.brecOn", "Nat.succ", "PProd", "Unit", "Unit.unit"]

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 11-06-ex2m · Model answer
+
+`omega` usually proves linear arithmetic with `%` and `∣` by numerals (not always: `demos/RemainderSplit.lean` pins a true claim it does not prove in one step), and it proves these four, but `isEven` and `isOdd` are course definitions it does not unfold. `show n % 2 = 0 → (n + 1) % 2 = 1` replaces the goal by the same claim with the definitions unfolded, and Lean checks that it is the same claim before it accepts it. Restating the whole implication matters: after `intro h` the hypothesis keeps the name `isEven n`, which `omega` cannot read. Define `isOdd n` as `n % 2 = 0` by mistake and `odd_succ_of_even` becomes false: its honest restatement, `n % 2 = 0 → (n + 1) % 2 = 0`, is one `omega` cannot prove. The theorems are about these two definitions; that they match your textbook's parity is a reading you check yourself.

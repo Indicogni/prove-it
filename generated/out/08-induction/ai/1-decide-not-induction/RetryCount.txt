@@ -1,0 +1,4 @@
+08-ai1  RetryCount.lean  (theorem attempts_length)
+elaborated: no errors
+chapters/08-induction/ai/1-decide-not-induction/RetryCount.lean:23:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

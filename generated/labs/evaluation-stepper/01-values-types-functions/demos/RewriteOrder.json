@@ -1,0 +1,23 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to": "double 3", "from": "double (1 + 2)", "by": "rfl"},
+    {"to": "3 + 3", "from": "double 3", "by": "rfl"},
+    {"to": "6", "from": "3 + 3", "by": "rfl"}],
+   "id": "double-inner"},
+  {"stuck": null,
+   "steps":
+   [{"to": "(1 + 2) + (1 + 2)", "from": "double (1 + 2)", "by": "rfl"},
+    {"to": "3 + (1 + 2)", "from": "(1 + 2) + (1 + 2)", "by": "rfl"},
+    {"to": "3 + 3", "from": "3 + (1 + 2)", "by": "rfl"},
+    {"to": "6", "from": "3 + 3", "by": "rfl"}],
+   "id": "double-outer"},
+  {"stuck": null,
+   "steps":
+   [{"to": "1600 + 40 + 41", "from": "40 * 40 + 40 + 41", "by": "rfl"},
+    {"to": "1640 + 41", "from": "1600 + 40 + 41", "by": "rfl"},
+    {"to": "1681", "from": "1640 + 41", "by": "rfl"}],
+   "id": "euler-40"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/01-values-types-functions/demos/RewriteOrder.lean"}

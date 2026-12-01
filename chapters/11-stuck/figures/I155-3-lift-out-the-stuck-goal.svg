@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <defs>
+    <marker id="ah155c" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <title>The stuck goal, lifted out with exactly the hypotheses Lean shows, becomes a small standalone example</title>
+  <desc>Frame 3 of 4. At the top, the two kept boxes from frame 2: the refund rule and the proof that fails, dashed. An arrow labelled copy the state goes down from the failing proof to a new, small box titled a standalone example. Inside it, three lines: the hypotheses Lean shows, the stuck goal, and the tactic that fails. Beside the refund rule, a note says that the stuck goal no longer mentions the rule, so it can go too; the rule box is struck through.</desc>
+  <text class="fig-label" x="8" y="16">3  lift out the stuck goal</text>
+  <rect class="fig-arrow" x="24" y="30" width="120" height="28" rx="6"/>
+  <text class="fig-muted" x="84" y="48" text-anchor="middle">refund rule</text>
+  <line class="fig-arrow" x1="30" y1="44" x2="138" y2="44"/>
+  <text class="fig-muted" x="222" y="40" text-anchor="middle">the stuck goal no</text>
+  <text class="fig-muted" x="222" y="54" text-anchor="middle">longer mentions it</text>
+  <g class="fig-card failed"><rect x="24" y="70" width="150" height="28" rx="6"/></g>
+  <text class="fig-ink" x="99" y="88" text-anchor="middle">the proof that fails</text>
+  <path class="fig-arrow" d="M99 98 V150" marker-end="url(#ah155c)"/>
+  <text class="fig-muted" x="108" y="128">copy the state</text>
+  <g class="fig-card"><rect x="40" y="156" width="220" height="112" rx="10"/></g>
+  <text class="fig-label" x="150" y="178" text-anchor="middle">a standalone example</text>
+  <line class="fig-line" x1="52" y1="188" x2="248" y2="188"/>
+  <text class="fig-ink" x="150" y="208" text-anchor="middle">the hypotheses Lean shows</text>
+  <text class="fig-ink" x="150" y="228" text-anchor="middle">the stuck goal</text>
+  <text class="fig-ink" x="150" y="248" text-anchor="middle">the tactic that fails</text>
+  <text class="fig-muted" x="150" y="296" text-anchor="middle">nothing else: no import, definition</text>
+  <text class="fig-muted" x="150" y="310" text-anchor="middle">or lemma the step does not use</text>
+</svg>

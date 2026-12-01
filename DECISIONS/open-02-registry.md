@@ -173,3 +173,7 @@ Registered in `tools/registry/constructs.core.json`, each with a demo region che
 - **One correction:** `Lean.Parser.Term.structInstWith` does not occur on this pin: `{ s with x := 3 }` parses with the same kinds as `{ x := … }` (checked on a demo). `{ s with x := … }` is registered as a reading-only entry.
 
 Integrator: add the schedule rows (and the `==` at 01-05 conflict), then run `./prove dev constructs`.
+
+## Chapter 09 waits on these rows too (chapter 09 fixer, round 2, 2026-12-01)
+
+Still **blocking** for chapter 09 as well. On the real tree, these chapter 09 references fail only on rows requested here: `09-04-ex2` (`n + 1`, `«term_+_»`), `09-ai1` (`Option.some`, `«term_%_»`, `«term_+_»`), `--gate 09 --reference` (`2 * n`, `«term_*_»`) and `--gate 09 --twin --reference` (`10 * n`, `«term_*_»`). The full chapter 09 list is in `open-09-registry.md`, "Every policy message on the real tree".

@@ -1,0 +1,5 @@
+06-01-ex1  ForallBasics.lean  (theorem use_at_two, theorem use_at_three, theorem any_value)
+elaborated: no errors
+chapters/06-quantifiers/exercises/01-ex1-give-it-a-value/ForallBasics.lean:18:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/01-ex1-give-it-a-value/ForallBasics.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry any_value use_at_three use_at_three_witness); fill the GAP regions next

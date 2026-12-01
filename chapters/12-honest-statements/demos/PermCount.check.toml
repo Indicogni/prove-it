@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 12-01 :::deeper only: the type of List.perm_iff_count, pinned by #guard_msgs. List.Perm is not
+# on the math-express path at 12-01, so prose writes it as a code span, never through {{name}}.
+expect = "pass"

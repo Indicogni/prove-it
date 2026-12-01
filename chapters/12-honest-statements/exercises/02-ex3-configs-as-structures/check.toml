@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 12-02-ex3 (stretch, salvaged from ProveIt/Ch13.lean at 44839a1 and rewritten): a structure with
+# proof fields has no values when its fields clash. The refutation has no hypotheses to witness,
+# and the existence statement is its own witness.
+expect     = "sorry bad_config_empty good_config_exists"
+goal       = "pass"
+locked     = ["bad_config_empty", "good_config_exists"]
+witness    = "none reason=a refutation and an existence statement have no hypotheses to satisfy"
+hypotheses = "all-used"

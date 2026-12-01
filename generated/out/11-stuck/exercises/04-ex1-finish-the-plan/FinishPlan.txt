@@ -1,0 +1,5 @@
+11-04-ex1  FinishPlan.lean  (theorem four_dvd_mul_of_two, theorem two_dvd_outer_pair, theorem two_dvd_inner_pair, theorem four_dvd_prod4)
+elaborated: no errors
+chapters/11-stuck/exercises/04-ex1-finish-the-plan/FinishPlan.lean:18:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/04-ex1-finish-the-plan/FinishPlan.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_dvd_outer_pair two_dvd_inner_pair four_dvd_prod4); fill the GAP regions next

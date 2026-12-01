@@ -1,0 +1,4 @@
+06-03-ex1  OpenTheBox.lean  (theorem no_nat_below_zero, theorem counterexample_refutes, theorem counterexample_refutes_witness)
+elaborated: no errors
+chapters/06-quantifiers/exercises/03-ex1-open-the-box/OpenTheBox.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry counterexample_refutes counterexample_refutes_witness); fill the GAP regions next

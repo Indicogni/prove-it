@@ -1,0 +1,6 @@
+03-02-ex2  RetryRules.lean  (theorem scheduled_now, theorem retry_and_idempotent, theorem busy_then_scheduled, theorem scheduled_now_witness, theorem retry_and_idempotent_witness, theorem busy_then_scheduled_witness)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/02-ex2-retry-rules/RetryRules.lean:16:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/02-ex2-retry-rules/RetryRules.lean:24:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/02-ex2-retry-rules/RetryRules.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry busy_then_scheduled busy_then_scheduled_witness retry_and_idempotent retry_and_idempotent_witness scheduled_now scheduled_now_witness); fill the GAP regions next

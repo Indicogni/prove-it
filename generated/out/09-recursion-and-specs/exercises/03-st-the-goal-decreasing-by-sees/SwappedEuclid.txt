@@ -1,0 +1,4 @@
+09-03-st  SwappedEuclid.lean  (theorem mod_shrinks, theorem mod_shrinks_witness)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/03-st-the-goal-decreasing-by-sees/SwappedEuclid.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry mod_shrinks gcdMod mod_shrinks_witness); fill the GAP regions next

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 11-06-ex2m (core, math). Each gap: `show` the goal with the definitions unfolded, the
+# hypotheses included (`show n % 2 = 0 → (n + 1) % 2 = 1`), then `omega`, which handles `%` and
+# `∣` by a numeral. Restating only the target after `intro h` leaves `h : isEven n`, which omega
+# cannot read (demos/RestateEven: it fails); `change … at h` or `have h' : n % 2 = 0 := h` also
+# work and are the same skill. Policy spike (2026-12-01): `grind [isEven, isOdd]` closes every
+# gap and `unfold isEven isOdd` then `omega` closes them without restating, so `unfold`, `rw`
+# (and its `at` form, `rwa`), `simp`, `simp_all`, `simpa` and `grind` are denied; `decide`
+# fails (free variable n) and `exact?` finds nothing.
+expect          = "sorry odd_succ_of_even even_add_three_of_odd even_of_two_dvd even_add_of_odd_of_odd odd_succ_of_even_witness even_add_three_of_odd_witness even_of_two_dvd_witness even_add_of_odd_of_odd_witness"
+goal            = "pass"
+locked          = ["odd_succ_of_even", "even_add_three_of_odd", "even_of_two_dvd", "even_add_of_odd_of_odd"]
+witness         = ["odd_succ_of_even_witness", "even_add_three_of_odd_witness", "even_of_two_dvd_witness", "even_add_of_odd_of_odd_witness"]
+witness_applies = { odd_succ_of_even_witness = "odd_succ_of_even", even_add_three_of_odd_witness = "even_add_three_of_odd", even_of_two_dvd_witness = "even_of_two_dvd", even_add_of_odd_of_odd_witness = "even_add_of_odd_of_odd" }
+hypotheses      = "all-used"
+tactics_deny    = ["unfold", "rw", "rw (at-location)", "rwa", "simp", "simp_all", "simpa", "grind"]

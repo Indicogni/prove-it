@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 11-01-ex2m · Model answer
+
+With the classmate's definition, the induction step is stuck on `k + 1 ≤ tri k + k`, and `omega`'s constraints force `k = 0` and `tri 0 = 0`. That state is real, not a bad state: it is `n = 1`, where the classmate's `tri 1` is `0`, while a triangle with one row has one dot. So `le_tri` is false for that code, the code does not compute what "1 + 2 + ⋯ + n" means, and the kind is (a), a bug in the code: row `n + 1` must add `n + 1` dots, not `n`. With `| n + 1 => tri n + (n + 1)` the step is `k + 1 ≤ tri k + (k + 1)`, which `omega` closes from `ih`, and `tri_zero` and `tri_succ` hold by `rfl`; those two equations determine `tri` on every input. The theorems do not give the closed form `n * (n + 1) / 2`, and they say nothing about how fast `tri` grows beyond `n ≤ tri n`.

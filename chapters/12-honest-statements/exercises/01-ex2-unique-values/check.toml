@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 12-01 core (code), a kills item (§5.1): the learner writes `UniqueSortsTo` and proves the locked
+# theorems about it. The right output passes; the insertion sort's output (repeat kept), an extra
+# value, the empty list, the wrong order and an output missing a value fail; three families pin it
+# for every n. `kills_missing` and `kills_drop` reject the variant "some value of xs is in ys"
+# (`∃ x ∈ xs, x ∈ ys`), which passes the other seven.
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["UniqueSortsTo"]
+locked       = ["holds_ref", "kills_repeats", "kills_extra", "kills_empty", "kills_unsorted", "holds_pair", "kills_single_empty", "kills_missing", "kills_drop"]
+kills        = ["holds_ref", "kills_repeats", "kills_extra", "kills_empty", "kills_unsorted", "holds_pair", "kills_single_empty", "kills_missing", "kills_drop"]
+vocabulary   = ["List.Pairwise", "Membership.mem"]
+witness      = "none reason=the kills theorems name concrete lists; holds_ref and holds_pair show the statement holds somewhere"
+hypotheses   = "all-used"

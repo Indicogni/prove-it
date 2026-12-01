@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01 (REASON, "Two kinds of equality", and the :::deeper fold on the convention): with
+# recursion on the first number, the free equation and the stuck one trade places.
+expect = "pass"

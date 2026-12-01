@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-01 read-the-error, round 2 fixer: after `unfold`, a quantifier over every natural number
+# (`∀ x : Nat, x ∈ ys ↔ x ∈ xs`) still has no `Decidable` instance, so `decide` cannot start;
+# `∀ x ∈ xs, …` over a concrete list has one. Backs the bullet in 12-01 and the advice in the
+# 12-01-ex2 README and hint 2 to write membership clauses as `∀ x ∈ xs, …`.
+expect = "error failed-to-synthesize"

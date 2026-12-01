@@ -1,0 +1,4 @@
+06-03-ex2m  ProperDivisor.lean  (theorem not_prime_of_proper_divisor, theorem not_prime_of_proper_divisor_witness)
+elaborated: no errors
+chapters/06-quantifiers/exercises/03-ex2m-a-proper-divisor/ProperDivisor.lean:16:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_prime_of_proper_divisor not_prime_of_proper_divisor_witness); fill the GAP regions next

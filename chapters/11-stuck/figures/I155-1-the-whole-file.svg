@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img">
+  <title>A failure inside a long file: the helper would have to read every part to find the one step that fails</title>
+  <desc>Frame 1 of 4. A tall outline stands for one source file. Inside it, seven boxes are stacked from top to bottom: imports, a fee table, the refund rule, a report format, a lemma about fees, a lemma about receipts, and at the bottom the proof that fails, drawn dashed and marked with a cross and the word fails. A note under the file says that the error points at the last box, and that someone helping you would still have to read every box above it.</desc>
+  <text class="fig-label" x="8" y="16">1  the whole file</text>
+  <rect class="fig-line" x="8" y="26" width="284" height="264" rx="10"/>
+  <g class="fig-card"><rect x="24" y="38" width="190" height="28" rx="6"/></g>
+  <text class="fig-ink" x="119" y="56" text-anchor="middle">imports</text>
+  <g class="fig-card"><rect x="24" y="74" width="190" height="28" rx="6"/></g>
+  <text class="fig-ink" x="119" y="92" text-anchor="middle">fee table</text>
+  <g class="fig-card"><rect x="24" y="110" width="190" height="28" rx="6"/></g>
+  <text class="fig-ink" x="119" y="128" text-anchor="middle">refund rule</text>
+  <g class="fig-card"><rect x="24" y="146" width="190" height="28" rx="6"/></g>
+  <text class="fig-ink" x="119" y="164" text-anchor="middle">report format</text>
+  <g class="fig-card"><rect x="24" y="182" width="190" height="28" rx="6"/></g>
+  <text class="fig-ink" x="119" y="200" text-anchor="middle">lemma about fees</text>
+  <g class="fig-card"><rect x="24" y="218" width="190" height="28" rx="6"/></g>
+  <text class="fig-ink" x="119" y="236" text-anchor="middle">lemma about receipts</text>
+  <g class="fig-card failed"><rect x="24" y="254" width="190" height="28" rx="6"/></g>
+  <text class="fig-ink" x="119" y="272" text-anchor="middle">the proof that fails</text>
+  <text class="fig-failed" x="254" y="272" text-anchor="middle">✗ fails</text>
+  <text class="fig-muted" x="150" y="312" text-anchor="middle">the error points at the last box;</text>
+  <text class="fig-muted" x="150" y="326" text-anchor="middle">a helper still reads every box above it</text>
+</svg>

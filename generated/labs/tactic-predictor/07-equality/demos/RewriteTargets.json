@@ -1,0 +1,77 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "mode": "rewrite",
+ "file": "07-equality/demos/RewriteTargets",
+ "decl": "RewriteTargets.shuffle",
+ "anchors":
+ [{"prompt":
+   "The goal is a + b + c = c + (b + a). For each rewrite, which + changes, and what is the goal after it?",
+   "line": 17,
+   "decl": "RewriteTargets.shuffle",
+   "candidates":
+   [{"tactic": "rw [Nat.add_comm]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b c : Nat\n⊢ c + (a + b) = c + (b + a)",
+       "target": "c + (a + b) = c + (b + a)",
+       "mvar": "g2",
+       "hyps": [{"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+       "case": null}]},
+    {"tactic": "rw [Nat.add_comm a b]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b c : Nat\n⊢ b + a + c = c + (b + a)",
+       "target": "b + a + c = c + (b + a)",
+       "mvar": "g3",
+       "hyps": [{"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+       "case": null}]},
+    {"tactic": "rw [Nat.add_comm b a]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b c : Nat\n⊢ a + b + c = c + (a + b)",
+       "target": "a + b + c = c + (a + b)",
+       "mvar": "g3",
+       "hyps": [{"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+       "case": null}]},
+    {"tactic": "rw [Nat.add_comm b c]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  b + c\nin the target expression\n  a + b + c = c + (b + a)\n\na b c : Nat\n⊢ a + b + c = c + (b + a)",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "rw [Nat.add_assoc]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b c : Nat\n⊢ a + (b + c) = c + (b + a)",
+       "target": "a + (b + c) = c + (b + a)",
+       "mvar": "g4",
+       "hyps": [{"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+       "case": null}]},
+    {"tactic": "rw [← Nat.add_assoc]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b c : Nat\n⊢ a + b + c = c + b + a",
+       "target": "a + b + c = c + b + a",
+       "mvar": "g4",
+       "hyps": [{"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+       "case": null}]},
+    {"tactic": "rw [Nat.zero_add]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  0 + ?n\nin the target expression\n  a + b + c = c + (b + a)\n\na b c : Nat\n⊢ a + b + c = c + (b + a)",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b c : Nat\n⊢ a + b + c = c + (b + a)",
+     "target": "a + b + c = c + (b + a)",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Nat", "names": ["a", "b", "c"]}],
+     "case": null}],
+   "anchor": "r1"}]}

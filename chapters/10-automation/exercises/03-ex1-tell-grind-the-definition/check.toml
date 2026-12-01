@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 10-03-ex1. The learner names the definition in the `grind` call (or tags a helper lemma).
+# Without the name, `grind` sees `clampBackoffMs` as an unknown function and fails
+# (demos/GrindBlackBox.lean shows the report for the upper bound).
+expect          = "sorry clampBackoffMs_ge_min clampBackoffMs_ge_min_witness"
+goal            = "pass"
+locked          = ["clampBackoffMs_ge_min", "clampBackoffMs_ge_min_witness"]
+witness         = ["clampBackoffMs_ge_min_witness"]
+witness_applies = { clampBackoffMs_ge_min_witness = "clampBackoffMs_ge_min" }
+hypotheses      = "all-used"
+tactics_require = { clampBackoffMs_ge_min = ["grind"] }

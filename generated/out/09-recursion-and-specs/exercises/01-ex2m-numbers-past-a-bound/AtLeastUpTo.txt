@@ -1,0 +1,4 @@
+09-01-ex2m  AtLeastUpTo.lean  (theorem evensUpTo_eq, theorem atLeastUpTo_eq)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/01-ex2m-numbers-past-a-bound/AtLeastUpTo.lean:33:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry atLeastUpTo_eq); fill the GAP regions next

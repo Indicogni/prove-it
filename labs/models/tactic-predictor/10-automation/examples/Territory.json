@@ -1,0 +1,107 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 10-02, territory mode: at each anchor the learner picks the tactic whose territory fits the goal. ./prove dev labs runs every candidate where the file's own step starts and writes generated/labs/tactic-predictor/10-automation/examples/Territory.json. Several candidates close some goals (territories overlap; I26). At t10 (lesson 10-03's goal) only simp_all closes it: territory mode needs one closing candidate (DECISIONS/open-10-engine-requests.md §5.6), so the hook claim without h, which no candidate closes, cannot be an anchor yet. Prompts are neutral: they name no territory.",
+  "mode": "territory",
+  "anchors": [
+    {
+      "anchor": "t1",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t2",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t3",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t4",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t5",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t6",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t7",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t8",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t9",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "rfl"
+      ]
+    },
+    {
+      "anchor": "t10",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "omega",
+        "simp",
+        "simp_all"
+      ]
+    }
+  ]
+}

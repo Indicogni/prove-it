@@ -1,0 +1,5 @@
+09-05-ex2  InsertAll.lean  (theorem insertAll_sorted, theorem insertAll_nil_sorted)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/05-ex2-insert-them-all/InsertAll.lean:67:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/05-ex2-insert-them-all/InsertAll.lean:73:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry insertAll_sorted insertAll_nil_sorted insertAll_sorted_witness); fill the GAP regions next

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 06-01 COMMIT a and the M89 callout: `decide` refuses a goal with a free variable
+# ("Expected type must not contain free variables"). The fix is `exact Nat.lt_add_one n`.
+expect = "error decide-free-variables"

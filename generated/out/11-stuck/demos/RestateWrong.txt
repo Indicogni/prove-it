@@ -1,0 +1,7 @@
+11-stuck/demos/RestateWrong  RestateWrong.lean
+elaborated: 1 error (line 14: `show` tactic failed, pattern)
+chapters/11-stuck/demos/RestateWrong.lean:14:2: error: `show` tactic failed, pattern
+  n % 2 = 0 → (n + 2) % 2 = 1
+is not definitionally equal to target
+  isEven n → isEven (n + 2)
+as expected: error show-failed

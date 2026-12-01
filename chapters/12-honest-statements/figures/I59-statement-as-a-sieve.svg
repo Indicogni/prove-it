@@ -1,0 +1,101 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 532" role="img">
+  <title>A statement is a sieve: a good one keeps the reference and stops every wrong version, while a version that computes the same thing passes and is not wrong; True keeps everything and False drops the reference too</title>
+  <desc>Four panels, one per statement about an insert function f, from the 12-04 lab. Across the top of each panel stand four versions of the insert: the honest reference orderedInsert, drawn as a circle; the hand mutant "front", which puts the new value at the front, drawn as a square; the systematic mutant "swapped", made by the engine, whose if branches are swapped, drawn as a square; and the systematic mutant "&lt; for ≤", drawn as a dashed circle, which is equivalent to the reference on sorted lists. A version the statement holds for goes through the dashed sieve line, with an arrow; a version it is false for stops at the line, with a cross. Panel one, oneLonger: every version passes, so the two wrong ones survive. Panel two, allThree: the reference is kept, front and swapped are killed, and the equivalent version passes, labelled "not wrong": no statement about sorted lists should stop it. Panel three, True: everything passes. Panel four, False: nothing passes, the reference included, so it cannot be proved for the reference. A statement does its job when it keeps the reference and stops every version that is really wrong.</desc>
+  <text class="fig-label" x="8" y="20">STATEMENT: oneLonger (one element longer)</text>
+  <text class="fig-ink" x="45" y="38" text-anchor="middle">reference</text>
+  <text class="fig-muted" x="45" y="51" text-anchor="middle">honest</text>
+  <circle class="fig-line" cx="45" cy="65" r="6"/>
+  <path class="fig-line" d="M45 72 V95 M41 90 L45 96 L49 90"/>
+  <text class="fig-closed" x="45" y="109" text-anchor="middle">kept</text>
+  <text class="fig-ink" x="115" y="38" text-anchor="middle">front</text>
+  <text class="fig-muted" x="115" y="51" text-anchor="middle">by hand</text>
+  <rect class="fig-line" x="109" y="59" width="12" height="12"/>
+  <path class="fig-line" d="M115 72 V95 M111 90 L115 96 L119 90"/>
+  <text class="fig-failed" x="115" y="109" text-anchor="middle">survives</text>
+  <text class="fig-ink" x="185" y="38" text-anchor="middle">swapped</text>
+  <text class="fig-muted" x="185" y="51" text-anchor="middle">by engine</text>
+  <rect class="fig-line" x="179" y="59" width="12" height="12"/>
+  <path class="fig-line" d="M185 72 V95 M181 90 L185 96 L189 90"/>
+  <text class="fig-failed" x="185" y="109" text-anchor="middle">survives</text>
+  <text class="fig-ink" x="255" y="38" text-anchor="middle">&lt; for ≤</text>
+  <text class="fig-muted" x="255" y="51" text-anchor="middle">equivalent</text>
+  <circle class="fig-fence" cx="255" cy="65" r="6"/>
+  <path class="fig-line" d="M255 72 V95 M251 90 L255 96 L259 90"/>
+  <text class="fig-ink" x="255" y="109" text-anchor="middle">passes</text>
+  <text class="fig-muted" x="255" y="122" text-anchor="middle">not wrong</text>
+  <path class="fig-fence" d="M10 79 H290"/>
+  <path class="fig-line" d="M8 130 H292"/>
+  <text class="fig-label" x="8" y="144">STATEMENT: allThree (sorted, longer, count)</text>
+  <text class="fig-ink" x="45" y="162" text-anchor="middle">reference</text>
+  <text class="fig-muted" x="45" y="175" text-anchor="middle">honest</text>
+  <circle class="fig-line" cx="45" cy="189" r="6"/>
+  <path class="fig-line" d="M45 196 V219 M41 214 L45 220 L49 214"/>
+  <text class="fig-closed" x="45" y="233" text-anchor="middle">kept</text>
+  <text class="fig-ink" x="115" y="162" text-anchor="middle">front</text>
+  <text class="fig-muted" x="115" y="175" text-anchor="middle">by hand</text>
+  <rect class="fig-line" x="109" y="183" width="12" height="12"/>
+  <path class="fig-line" d="M110 198 L120 208 M120 198 L110 208"/>
+  <text class="fig-closed" x="115" y="233" text-anchor="middle">killed</text>
+  <text class="fig-ink" x="185" y="162" text-anchor="middle">swapped</text>
+  <text class="fig-muted" x="185" y="175" text-anchor="middle">by engine</text>
+  <rect class="fig-line" x="179" y="183" width="12" height="12"/>
+  <path class="fig-line" d="M180 198 L190 208 M190 198 L180 208"/>
+  <text class="fig-closed" x="185" y="233" text-anchor="middle">killed</text>
+  <text class="fig-ink" x="255" y="162" text-anchor="middle">&lt; for ≤</text>
+  <text class="fig-muted" x="255" y="175" text-anchor="middle">equivalent</text>
+  <circle class="fig-fence" cx="255" cy="189" r="6"/>
+  <path class="fig-line" d="M255 196 V219 M251 214 L255 220 L259 214"/>
+  <text class="fig-ink" x="255" y="233" text-anchor="middle">passes</text>
+  <text class="fig-muted" x="255" y="246" text-anchor="middle">not wrong</text>
+  <path class="fig-fence" d="M10 203 H290"/>
+  <path class="fig-line" d="M8 254 H292"/>
+  <text class="fig-label" x="8" y="268">STATEMENT: True</text>
+  <text class="fig-ink" x="45" y="286" text-anchor="middle">reference</text>
+  <text class="fig-muted" x="45" y="299" text-anchor="middle">honest</text>
+  <circle class="fig-line" cx="45" cy="313" r="6"/>
+  <path class="fig-line" d="M45 320 V343 M41 338 L45 344 L49 338"/>
+  <text class="fig-closed" x="45" y="357" text-anchor="middle">kept</text>
+  <text class="fig-ink" x="115" y="286" text-anchor="middle">front</text>
+  <text class="fig-muted" x="115" y="299" text-anchor="middle">by hand</text>
+  <rect class="fig-line" x="109" y="307" width="12" height="12"/>
+  <path class="fig-line" d="M115 320 V343 M111 338 L115 344 L119 338"/>
+  <text class="fig-failed" x="115" y="357" text-anchor="middle">survives</text>
+  <text class="fig-ink" x="185" y="286" text-anchor="middle">swapped</text>
+  <text class="fig-muted" x="185" y="299" text-anchor="middle">by engine</text>
+  <rect class="fig-line" x="179" y="307" width="12" height="12"/>
+  <path class="fig-line" d="M185 320 V343 M181 338 L185 344 L189 338"/>
+  <text class="fig-failed" x="185" y="357" text-anchor="middle">survives</text>
+  <text class="fig-ink" x="255" y="286" text-anchor="middle">&lt; for ≤</text>
+  <text class="fig-muted" x="255" y="299" text-anchor="middle">equivalent</text>
+  <circle class="fig-fence" cx="255" cy="313" r="6"/>
+  <path class="fig-line" d="M255 320 V343 M251 338 L255 344 L259 338"/>
+  <text class="fig-ink" x="255" y="357" text-anchor="middle">passes</text>
+  <text class="fig-muted" x="255" y="370" text-anchor="middle">not wrong</text>
+  <path class="fig-fence" d="M10 327 H290"/>
+  <path class="fig-line" d="M8 378 H292"/>
+  <text class="fig-label" x="8" y="392">STATEMENT: False</text>
+  <text class="fig-ink" x="45" y="410" text-anchor="middle">reference</text>
+  <text class="fig-muted" x="45" y="423" text-anchor="middle">honest</text>
+  <circle class="fig-line" cx="45" cy="437" r="6"/>
+  <path class="fig-line" d="M40 446 L50 456 M50 446 L40 456"/>
+  <text class="fig-failed" x="45" y="481" text-anchor="middle">dropped</text>
+  <text class="fig-ink" x="115" y="410" text-anchor="middle">front</text>
+  <text class="fig-muted" x="115" y="423" text-anchor="middle">by hand</text>
+  <rect class="fig-line" x="109" y="431" width="12" height="12"/>
+  <path class="fig-line" d="M110 446 L120 456 M120 446 L110 456"/>
+  <text class="fig-closed" x="115" y="481" text-anchor="middle">killed</text>
+  <text class="fig-ink" x="185" y="410" text-anchor="middle">swapped</text>
+  <text class="fig-muted" x="185" y="423" text-anchor="middle">by engine</text>
+  <rect class="fig-line" x="179" y="431" width="12" height="12"/>
+  <path class="fig-line" d="M180 446 L190 456 M190 446 L180 456"/>
+  <text class="fig-closed" x="185" y="481" text-anchor="middle">killed</text>
+  <text class="fig-ink" x="255" y="410" text-anchor="middle">&lt; for ≤</text>
+  <text class="fig-muted" x="255" y="423" text-anchor="middle">equivalent</text>
+  <circle class="fig-fence" cx="255" cy="437" r="6"/>
+  <path class="fig-line" d="M250 446 L260 456 M260 446 L250 456"/>
+  <text class="fig-failed" x="255" y="481" text-anchor="middle">dropped</text>
+  <path class="fig-fence" d="M10 451 H290"/>
+  <path class="fig-line" d="M8 502 H292"/>
+  <text class="fig-goal" x="150" y="514" text-anchor="middle">goal: keep the reference, stop wrong ones</text>
+</svg>

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 10-01-ex2m (math). g1 is stage II: change the supplied induction proof of parity_two_mul to the
+# odd case. g2 must be one tactic, so the learner sees both tagged lemmas do the work.
+expect     = "sorry parity_two_mul_add_one parity_odd_add_even"
+goal       = "pass"
+locked     = ["parity_two_mul_add_one", "parity_odd_add_even"]
+witness    = "none reason=neither theorem has a hypothesis"
+hypotheses = "all-used"
+one_tactic = ["parity_odd_add_even"]

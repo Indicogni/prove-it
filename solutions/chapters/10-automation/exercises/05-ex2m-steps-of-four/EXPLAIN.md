@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 10-05-ex2m · Model answer
+
+The step holds because `(k + 1) * (2 * (k + 1) + 1)` multiplies out to `2 * k * k + 5 * k + 3`, while the induction hypothesis says the sum so far is `k * (2 * k + 1)`, that is `2 * k * k + k`; the next number, `4 * k + 3`, is exactly the difference. `omega` fails on the step if only the goal is multiplied out: the hypothesis still says `k * (2 * k + 1)`, a product with a sum inside, which `omega` reads as an atom unrelated to the goal's `k * (2 * k)`. `simp only [sumByFour, Nat.mul_add, Nat.add_mul] at ih ⊢` multiplies out both, so they share the atom `k * (2 * k)` and the rest is linear. Change the definition to add `4 * n + 1` instead of `4 * n + 3` and the claim fails at `n = 1`. The theorem is about this recursive `sumByFour`, not about any other way of summing.

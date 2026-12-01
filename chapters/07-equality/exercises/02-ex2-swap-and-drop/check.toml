@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 07-02-ex2: `exact Nat.mul_one e.eval` would close eval_mul_one without a rewrite, so tactics_require
+# keeps rw in both theorems. No hypotheses, so no witness.
+expect     = "sorry eval_mul_one eval_add_left_comm"
+goal       = "pass"
+locked     = ["eval_mul_one", "eval_add_left_comm"]
+witness    = "none reason=no hypotheses: each theorem holds for every expression"
+hypotheses = "all-used"
+tactics_require = { eval_mul_one = ["rw"], eval_add_left_comm = ["rw"] }

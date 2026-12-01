@@ -1,0 +1,7 @@
+10-02-ex1  DecideOrOmega.lean  (theorem nine_dvd, theorem mod_five_of_mod_ten, theorem no_retry_404, theorem double_lt)
+elaborated: no errors
+chapters/10-automation/exercises/02-ex1-decide-or-omega/DecideOrOmega.lean:23:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/02-ex1-decide-or-omega/DecideOrOmega.lean:29:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/02-ex1-decide-or-omega/DecideOrOmega.lean:35:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/02-ex1-decide-or-omega/DecideOrOmega.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry nine_dvd mod_five_of_mod_ten no_retry_404 double_lt mod_five_of_mod_ten_witness double_lt_witness); fill the GAP regions next

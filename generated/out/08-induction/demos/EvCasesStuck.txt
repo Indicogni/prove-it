@@ -1,0 +1,3 @@
+08-induction/demos/EvCasesStuck  EvCasesStuck.lean
+elaborated: no errors
+as expected: sorry not_ev_odd

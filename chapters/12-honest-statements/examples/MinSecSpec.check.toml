@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 12-04 REASON (the code half, "minutes and seconds") and IN YOUR EDITOR: the teammate's one-clause
+# statement for toMinSec; a kill by hand of base100 at s = 100 (state k3 shows the hypothesis at
+# that input, k4 closes the goal); and the survivor allSeconds, which the statement accepts.
+# Owned by the 12-04 builder. Keep the full statement (the 12-04-ex2 answer) out of this file.
+expect = "pass"

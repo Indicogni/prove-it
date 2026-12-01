@@ -1,0 +1,4 @@
+02-05-ex1  VecAdd.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/05-ex1-add-two-vectors/VecAdd.lean:24:0: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry VecAdd.instAddVec2); fill the GAP regions next

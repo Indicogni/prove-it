@@ -40,7 +40,126 @@
     "I26",
     "I65",
     "I66",
-    "I67"
+    "I66b",
+    "I67",
+    "I1000",
+    "I1001"
+  ],
+  "local_tags": [
+    {
+      "tag": "simp-picks-direction",
+      "lesson": "10-01",
+      "belief": "`simp` notices when two of its lemmas undo each other and uses only the direction that helps.",
+      "truth": "`simp` uses every lemma in its set left to right, with no idea of a helpful direction; two lemmas that undo each other rewrite back and forth until Lean's recursion limit stops them (`demos/SimpLoop.lean`)."
+    },
+    {
+      "tag": "simp-tag-checked",
+      "lesson": "10-01",
+      "belief": "Lean checks a new `@[simp]` lemma against the simp set and refuses a tag that would make `simp` loop.",
+      "truth": "Adding `@[simp]` checks nothing about loops; a loop shows up only when `simp` runs on a goal that triggers it."
+    },
+    {
+      "tag": "simp-only-adds",
+      "lesson": "10-01",
+      "belief": "`simp only [l]` uses the default simp set plus the lemma `l`.",
+      "truth": "`simp only [l]` rewrites with exactly the listed lemmas (and closes a goal that becomes `True` or `a = a`); `simp [l]` is the default set plus `l`."
+    },
+    {
+      "tag": "one-lemma-loops",
+      "lesson": "10-01",
+      "belief": "Because `simp` repeats, one lemma that rewrites part of a goal ends up rewriting all of it.",
+      "truth": "Repetition only applies the listed lemmas again; a part of the goal that no listed lemma matches stays as it is (`demos/SimpOnlyMissing.lean`)."
+    },
+    {
+      "tag": "omega-no-subtraction",
+      "lesson": "10-02",
+      "belief": "`omega` cannot handle subtraction on natural numbers.",
+      "truth": "`omega` handles truncated subtraction by splitting into cases; on `x - 1 + 1 = x` it fails because the claim is false at `x = 0`."
+    },
+    {
+      "tag": "omega-sees-functions",
+      "lesson": "10-03",
+      "belief": "`omega` knows that equal inputs give equal outputs of a function.",
+      "truth": "`omega` treats `f a` and `f b` as two unrelated unknown numbers (atoms); it does no reasoning about functions (`demos/OmegaCongruence.lean`)."
+    },
+    {
+      "tag": "congruence-needs-f",
+      "lesson": "10-03",
+      "belief": "From `a = b` you cannot conclude `f a = f b` without knowing something about the function `f`.",
+      "truth": "Equal inputs give equal outputs for every function; it is the substitution rule for equality, which `simp_all` (by rewriting) and `grind` (by congruence closure) use with no fact about `f` (`demos/GrindCongruence.lean`)."
+    },
+    {
+      "tag": "failure-means-false",
+      "lesson": "10-03",
+      "belief": "When an automated tactic fails, the statement is false.",
+      "truth": "A failure can also mean the tactic was not given a definition, a lemma or a hypothesis it needed; the report says what it saw, and the values it lists may break only its partial picture of the problem."
+    },
+    {
+      "tag": "grind-sees-definitions",
+      "lesson": "10-03",
+      "belief": "`grind` unfolds every definition in the file when it needs to.",
+      "truth": "`grind` treats your definition as an unknown function unless the call names it or it carries `@[grind]`; a named or tagged lemma about it lets `grind` use what that lemma says about it, without unfolding it (`demos/GrindBlackBox.lean`)."
+    },
+    {
+      "tag": "grind-out-of-rounds",
+      "lesson": "10-03",
+      "belief": "When `grind` fails with an assignment, it ran out of rounds, and the values are a guess.",
+      "truth": "A `grind` report names a limit it reached in a block of its own; the assignment satisfies every linear fact on the board, and a missing fact, such as an untold definition, is the usual cause."
+    },
+    {
+      "tag": "grind-ignores-hypotheses",
+      "lesson": "10-03",
+      "belief": "`grind` leaves out the hypotheses unless they are named in the call.",
+      "truth": "`grind` puts every hypothesis in the context on its board; its asserted facts list them."
+    },
+    {
+      "tag": "accept-first-suggestion",
+      "lesson": "10-04",
+      "belief": "The first suggestion `try?` prints is the one to paste, because it was tried first.",
+      "truth": "The order of suggestions says nothing about which one you should keep; keep one you can read in full, that names what the proof uses, with nothing the course has not taught (`demos/TrySuggestions.lean`)."
+    },
+    {
+      "tag": "anchors-are-names",
+      "lesson": "10-04",
+      "belief": "Entries such as `#5cb9` in a `try?` suggestion are lemmas or definitions a reader can look up.",
+      "truth": "They are anchors, names `grind` invents to refer to a term during its own search; nothing in your file carries them, so no reader can check what they refer to (`demos/TrySuggestions.lean`)."
+    },
+    {
+      "tag": "script-shows-work",
+      "lesson": "10-04",
+      "belief": "A `grind =>` script is the best suggestion to keep, because it shows every step.",
+      "truth": "The script is written in `grind`'s own small language, which the course has not taught, and refers to invented anchors; steps you cannot read explain nothing."
+    },
+    {
+      "tag": "first-shows-first",
+      "lesson": "10-04",
+      "belief": "When `first | a | b` fails, Lean shows the error of `a`, the alternative it tried first.",
+      "truth": "`first` reports only the failure of the last alternative; the earlier failures are discarded (`demos/FirstLastError.lean`)."
+    },
+    {
+      "tag": "first-shows-all",
+      "lesson": "10-04",
+      "belief": "When `first | a | b` fails, Lean shows every alternative's error.",
+      "truth": "`first` reports only the failure of the last alternative; to read another alternative's error, run it on its own."
+    },
+    {
+      "tag": "simp-closes-or-fails",
+      "lesson": "10-05",
+      "belief": "`simp` either closes the goal or fails; it never leaves a changed goal behind.",
+      "truth": "`simp` rewrites as far as its lemmas reach and stops; what is left (the residue) is a new goal for the next tactic (`demos/SimpResidue.lean`)."
+    },
+    {
+      "tag": "simp-decides-equality",
+      "lesson": "10-05",
+      "belief": "`simp` decides whether the two sides of an equation are equal, and leaves `False` when they differ.",
+      "truth": "`simp` only rewrites with lemmas; it leaves `False` when its lemmas reduce the goal to `False`, and otherwise leaves whatever its lemmas could not change."
+    },
+    {
+      "tag": "at-ih-ignored",
+      "lesson": "10-05",
+      "belief": "`simp only [..] at ih ⊢` rewrites only the goal, so a product in `ih` stays as it was.",
+      "truth": "`at ih ⊢` rewrites both the hypothesis `ih` and the goal; leaving out `at ih` is what keeps the product in `ih` as an extra atom (`demos/SumToAtoms.lean`)."
+    }
   ],
   "lessons": [
     {
@@ -59,7 +178,15 @@
         "simp_all"
       ],
       "constructs": [
-        "@[simp]"
+        "attr-simp",
+        "List.length_cons",
+        "List.length_nil",
+        "List.length_singleton",
+        "Nat.gcd",
+        "Nat.gcd_zero_left",
+        "Nat.gcd_zero_right",
+        "Nat.gcd_mul_right_right",
+        "Nat.dvd_mul_right"
       ],
       "requires": [],
       "misconceptions": [
@@ -70,6 +197,9 @@
       "figures": [
         {
           "id": "I25"
+        },
+        {
+          "id": "I1000"
         }
       ],
       "milestone": 0
@@ -84,7 +214,11 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "DecidableEq",
+        "DecidablePred",
+        "Nat.decEq"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -103,6 +237,9 @@
       "figures": [
         {
           "id": "I26"
+        },
+        {
+          "id": "I1001"
         }
       ],
       "milestone": 0
@@ -120,13 +257,16 @@
         "grind"
       ],
       "constructs": [
-        "@[grind]"
+        "attr-grind"
       ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
           "id": "I66"
+        },
+        {
+          "id": "I66b"
         }
       ],
       "milestone": 0,
@@ -169,7 +309,12 @@
       "introduces": [
         "simpa"
       ],
-      "constructs": [],
+      "constructs": [
+        "List.Perm.refl",
+        "List.Perm.cons",
+        "List.Perm.trans",
+        "List.Perm.swap"
+      ],
       "requires": [],
       "misconceptions": [
         {

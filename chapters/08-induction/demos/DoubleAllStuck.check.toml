@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 08-02-st's attempt: omega at the start of the `x :: rest` case, before `doubleAll` and `sumList`
+# are opened. The left side `sumList (doubleAll (x :: rest))` is one atom (letter c in the
+# message), linked to nothing `ih` says. Lesson 08-02 does not annotate this message.
+expect = "error omega-failed"

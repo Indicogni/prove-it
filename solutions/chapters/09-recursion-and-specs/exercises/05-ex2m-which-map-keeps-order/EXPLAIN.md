@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 09-05-ex2m · model answer
+
+`shift_sorted` says that for every `c`, taking `c` from every element of a sorted list gives a sorted list. The proof is the model's: rule induction on the proof that the input is sorted, one case per rule, each rebuilt by the same rule with the new values; in the case `cons`, `omega` turns `x ≤ y` into `x - c ≤ y - c`, using that `-` stops at `0` on both sides. `flip_unsorted` says that taking every element from `10` does not keep every sorted list sorted. It is a "not every" claim, so no induction can prove it: one counterexample does. `[1, 2]` is sorted, by `cons` and `single`, and `flip 10 [1, 2]` is `[9, 8]`; the hypothesis turns the first derivation into a claimed proof of `Sorted [9, 8]`, and `cases` on it leaves only the rule `cons`, whose comparison `9 ≤ 8` `omega` refutes. The proofs say nothing about lists of integers, where subtraction does not stop at `0`.

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 11-02-ex1 (warm-up). g1: `have hBad := h 0 1` then `exact absurd hBad (by decide)` (0 - 1 + 1
+# is 1); any a < b works. g2: `intro h`, `have hBad := h 1`, the same `exact` (1 / 2 * 2 is 0);
+# any odd n works. `decide` cannot close either theorem (no Decidable instance for an unbounded
+# ∀), `omega` reports "No usable constraints found", and `simp` leaves `∃ x x_1, ¬x - x_1 + x_1 = x`
+# (checked on the policy spike), so no tactic needs denying: every route names an input.
+expect     = "sorry not_sub_add_cancel not_div_two_mul_two"
+goal       = "pass"
+locked     = ["not_sub_add_cancel", "not_div_two_mul_two"]
+witness    = "none reason=no statement has hypotheses; each is a closed claim to refute"
+hypotheses = "all-used"

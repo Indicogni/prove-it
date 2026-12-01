@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# chapters/07-equality/demos/SlotLeftBehindAttempt.lean, first.
+
+# The tactic line after which the goal talks about a slot you cannot name: copy the tactic, without
+# the trailing `--` comment, with `←` as written.
+[stale_line]
+answer = ""
+
+# After that line, does the goal mention the old slot or the new one? Write old or new.
+[goal_slot]
+answer = ""

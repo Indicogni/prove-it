@@ -1,0 +1,3 @@
+02-data-you-define/demos/TypoPattern  TypoPattern.lean
+elaborated: no errors
+as expected: sorry TypoPattern.canActQualified

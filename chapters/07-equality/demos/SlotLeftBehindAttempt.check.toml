@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-03-st (the teammate's attempt the learner reads). `rw [← h] at s` turns `size` into
+# `32` in the type of `s`; the goal mentions the old slot, so it stays as `s✝`, and `exact s.inRange`
+# is a type mismatch (`s.index < 32` against `s✝.index < 32`). Answer: the `rw … at s` line (t1);
+# the fix rewrites the goal with `rw [h]`.
+expect = "error type-mismatch"

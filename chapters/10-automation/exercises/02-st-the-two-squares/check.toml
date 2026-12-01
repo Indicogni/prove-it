@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 10-02 read-the-state: four answers about omega's report on demos/OmegaProduct.lean, graded
+# against solutions/…/ANSWERS.toml.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

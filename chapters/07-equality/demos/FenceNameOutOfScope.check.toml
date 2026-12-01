@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-04 (:::read-the-error). The `x` in the goal is bound by `fun x =>`; it is not a name
+# of the context, so `Nat.zero_add x` is an unknown identifier. Lean also reports the goal left
+# open at `by`.
+expect = "error unknown-identifier"

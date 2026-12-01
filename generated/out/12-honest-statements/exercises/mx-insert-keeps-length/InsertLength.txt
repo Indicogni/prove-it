@@ -1,0 +1,5 @@
+12-mx  InsertLength.lean  (theorem orderedInsert_length, theorem insertionSort_length)
+elaborated: no errors
+chapters/12-honest-statements/exercises/mx-insert-keeps-length/InsertLength.lean:23:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/mx-insert-keeps-length/InsertLength.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry orderedInsert_length insertionSort_length); fill the GAP regions next

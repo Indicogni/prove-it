@@ -1,0 +1,13 @@
+11-stuck/demos/SumOddStuck  SumOddStuck.lean
+elaborated: 1 error (line 24: omega could not prove the goal:)
+chapters/11-stuck/demos/SumOddStuck.lean:24:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b + 2*c ≤ -2
+where
+ a := ↑k * ↑k
+ b := ↑(k + 1) * ↑(k + 1)
+ c := ↑m
+as expected: error omega-failed

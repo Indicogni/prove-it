@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 10-04-ex2 core (code). The clamp's upper bound is supplied, proved by try?'s first suggestion as
+# printed (`grind [= clampBackoffMs]`); the learner proves the lower bound of the next delay, which
+# needs both definitions, so the supplied line does not work when pasted. `try?` is denied. The
+# grader cannot measure "smallest" (HINTS and EXPLAIN IT do), and it accepts grind modifiers and
+# anchors (DECISIONS/open-10-engine-requests.md §7). Learner walk: AUDIT-LOG/10.md, fixer round 1.
+expect     = "sorry nextBackoffMs_ge_min nextBackoffMs_ge_min_witness"
+goal       = "pass"
+locked     = ["clampBackoffMs_le_max", "nextBackoffMs_ge_min"]
+witness    = ["nextBackoffMs_ge_min_witness"]
+witness_applies = { nextBackoffMs_ge_min_witness = "nextBackoffMs_ge_min" }
+hypotheses = "all-used"
+tactics_deny = ["try?"]

@@ -1,0 +1,4 @@
+06-quantifiers/demos/ConstantTimeout  ConstantTimeout.lean
+elaborated: no errors
+chapters/06-quantifiers/demos/ConstantTimeout.lean:12:8: warning: declaration uses `sorry`
+as expected: sorry every_request_has_a_timeout

@@ -1,0 +1,5 @@
+03-04-ex1  CiteTheFact.lean  (theorem ten_dvd_ten, theorem dvd_self_any, theorem dvd_link)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/04-ex1-cite-the-fact/CiteTheFact.lean:15:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/04-ex1-cite-the-fact/CiteTheFact.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_link dvd_link_witness dvd_self_any); fill the GAP regions next

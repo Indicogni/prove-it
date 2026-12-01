@@ -1,0 +1,4 @@
+09-05-ex1  InsertEasy.lean  (theorem insert_sorted)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/05-ex1-the-first-two-rules/InsertEasy.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry insert_sorted insert_sorted_witness); fill the GAP regions next

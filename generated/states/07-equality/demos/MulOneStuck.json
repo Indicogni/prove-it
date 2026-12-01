@@ -1,0 +1,32 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rfl",
+   "range": [25, 2, 25, 5],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `rfl` failed: The left-hand side\n  (e.mul (Expr.num 1)).eval\nis not definitionally equal to the right-hand side\n  e.eval\n\nhz : ∀ (n : Nat), 0 + n = n\ne : Expr\n⊢ (e.mul (Expr.num 1)).eval = e.eval",
+     "severity": "error",
+     "range": [25, 2, 25, 5]}],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": true,
+   "decl": "MulOneStuck.eval_mul_one_of",
+   "closed": [],
+   "before":
+   [{"text":
+     "hz : ∀ (n : Nat), 0 + n = n\ne : Expr\n⊢ (e.mul (Expr.num 1)).eval = e.eval",
+     "target": "(e.mul (Expr.num 1)).eval = e.eval",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "∀ (n : Nat), 0 + n = n", "names": ["hz"]},
+      {"value": null, "type": "Expr", "names": ["e"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "07-equality/demos/MulOneStuck",
+ "decl": "MulOneStuck.eval_mul_one_of"}

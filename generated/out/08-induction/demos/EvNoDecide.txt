@@ -1,0 +1,7 @@
+08-induction/demos/EvNoDecide  EvNoDecide.lean
+elaborated: 1 error (line 25: failed to synthesize)
+chapters/08-induction/demos/EvNoDecide.lean:25:2: error: failed to synthesize
+  Decidable (Ev 4)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+KNOWN SURVIVOR. A wrong `alerts` that drops readings of 100000 and more, with a `spec` capped there: no hidden log reaches the cap, and nothing checks the learner's `spec` against the course's `alerts`, so it passes today. Closed by DECISIONS/open-CP2-requests.md §12 (decide the learner's `spec` for the reference `alerts`); larger hidden readings would only move the cap.

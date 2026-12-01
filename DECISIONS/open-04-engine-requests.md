@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Engine requests from the chapter 04 lead
 
-Status: open question (engine owner). Recorded 2026-11-30 by the chapter 04 lead. None of these blocks the chapter; each has a workaround in place.
+Status: §1 resolved 2026-12-01 by the engine owner (below); otherwise open question (engine owner). Recorded 2026-11-30 by the chapter 04 lead. None of these blocks the chapter; each has a workaround in place.
 
 ## 1. Two message kinds for `generated/lean-kinds.json`
 
@@ -30,3 +30,7 @@ Status: open question (engine owner). Recorded 2026-11-30 by the chapter 04 lead
 ## 4. Note: `goals_after` inside a bullet
 
 `goals_after` at an anchor inside a `·` block counts the bullet's own goal list (for example `04-the-proof-state/demos/ApplyLeavesMiddle#m2` is 0 while another goal is still open outside the bullet). This matches the Infoview. Chapter 04 builders take "how many goals" COMMIT answers from anchors outside bullets. No change requested.
+
+## Resolution of §1 (engine owner, 2026-12-01)
+
+§1 resolved: `assumption-failed` ("Tactic `assumption` failed") and `show-failed` ("`show` tactic failed") are in `generated/lean-kinds.json`, each with a probe. §2 to §4 stay open.

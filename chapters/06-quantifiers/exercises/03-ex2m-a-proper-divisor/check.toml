@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 06-03-ex2m: open the box into `d`, `hd : d ∣ n`, `h1 : d ≠ 1`, `hn : d ≠ n`; `hdiv d hd` is an
+# "or"; split it, and each side clashes with one of `h1`, `hn`. `decide` cannot do this (n is a
+# variable; and even `¬IsPrime 9` has no Decidable instance, demos/PrimeNotDecided.lean).
+expect     = "sorry not_prime_of_proper_divisor not_prime_of_proper_divisor_witness"
+goal       = "pass"
+locked     = ["not_prime_of_proper_divisor", "not_prime_of_proper_divisor_witness"]
+witness    = ["not_prime_of_proper_divisor_witness"]
+witness_applies = { not_prime_of_proper_divisor_witness = "not_prime_of_proper_divisor" }
+hypotheses = "all-used"

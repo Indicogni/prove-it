@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06 (fixer round 1): the message of the target-only restatement, for {{output}}. After
+# `intro h`, `h : isEven n` stays folded, and omega cannot read it: its report names the atom
+# ↑(n + 2) / 2 and nothing about n. (RestateEven pins the same message with #guard_msgs.)
+expect = "error omega-failed"

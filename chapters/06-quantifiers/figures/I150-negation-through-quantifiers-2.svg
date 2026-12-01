@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 228" role="img">
+  <title>Frame 2: the negation passes the for-all, which becomes there-exists; going from ¬∀ to ∃¬ is classical</title>
+  <desc>Stepped figure, frame 2 of 4. The row now reads: there exists n, not, there exists m, P n m. The first token is outlined, with the note "was ∀": the for all flipped to there exists as the not passed it. Reading: some n has no m with P n m. A box names the law used, Classical.not_forall: not for all x, p x is equivalent to there exists x with not p x. The box carries the word classical: going from not-for-all to there-exists-not needs the axiom Classical.choice.</desc>
+  <text class="fig-tag" x="12" y="18">2 · ¬ PASSES ∀ n, WHICH BECOMES ∃ n</text>
+  <g class="fig-card"><rect x="52" y="34" width="46" height="30" rx="5"/></g>
+  <rect class="fig-line-accent" x="49" y="31" width="52" height="36" rx="7"/>
+  <text class="fig-goal" x="75" y="54" text-anchor="middle" font-size="14">∃ n,</text>
+  <g class="fig-card"><rect x="106" y="34" width="26" height="30" rx="5"/></g>
+  <text class="fig-goal" x="119" y="54" text-anchor="middle" font-size="14">¬</text>
+  <g class="fig-card"><rect x="140" y="34" width="46" height="30" rx="5"/></g>
+  <text class="fig-goal" x="163" y="54" text-anchor="middle" font-size="14">∃ m,</text>
+  <g class="fig-card"><rect x="194" y="34" width="54" height="30" rx="5"/></g>
+  <text class="fig-goal" x="221" y="54" text-anchor="middle" font-size="14">P n m</text>
+  <text class="fig-muted" x="75" y="82" text-anchor="middle">was ∀</text>
+  <text class="fig-ink" x="150" y="104" text-anchor="middle">"some n has no m with P n m"</text>
+  <g class="fig-card"><rect x="16" y="120" width="268" height="84" rx="8"/></g>
+  <text class="fig-label" x="150" y="140" text-anchor="middle">law: Classical.not_forall</text>
+  <text class="fig-ink" x="150" y="158" text-anchor="middle">¬ ∀ x, p x  ↔  ∃ x, ¬ p x</text>
+  <text class="fig-ink" x="150" y="176" text-anchor="middle">classical: from ¬∀ to ∃¬ needs</text>
+  <text class="fig-ink" x="150" y="192" text-anchor="middle">the axiom Classical.choice</text>
+</svg>

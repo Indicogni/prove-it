@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 10-05-ex2 · Model answer
+
+Padding every delay by `pad` adds `pad` once per delay: in the step, the new first delay `d + pad` contributes `d` and one more `pad`, and the rest contributes what the induction hypothesis says. The copied proof fails because the goal says `pad * (d :: ds).length` and the hypothesis says `pad * ds.length`: to `omega` those are two unrelated atoms. `List.length_cons` turns the first into `pad * (ds.length + 1)`, and `Nat.mul_add` multiplies it out to `pad * ds.length + pad * 1`, so both sides speak the same atom and `omega` does the adding. Change `+ pad` to `* pad` in the definition and the statement breaks, because padding is no longer additive. The theorem is about this list model of a schedule, not about the timers of a running client.

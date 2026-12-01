@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 12-04, read-the-state item 12-04-st. At (2, [1, 3]) dropsSmaller returns [2, 3]: the length
+# clause is false there (2 ≠ 3), so simp turns h1 into False and closes the goal at a3; the count
+# clause is true there (1 = 0 + 1), so simp removes h1 at b3 and the goal False stays open. The
+# second attempt stops at a sorry on purpose: dropsSmaller survives oneMoreX on every input.
+expect = "sorry KillAttempts.kill_by_count"

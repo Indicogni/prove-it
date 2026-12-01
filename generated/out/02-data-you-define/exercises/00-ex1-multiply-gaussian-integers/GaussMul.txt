@@ -1,0 +1,4 @@
+02-00-ex1  GaussMul.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/00-ex1-multiply-gaussian-integers/GaussMul.lean:20:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry GaussMul.GaussInt.mul); fill the GAP regions next

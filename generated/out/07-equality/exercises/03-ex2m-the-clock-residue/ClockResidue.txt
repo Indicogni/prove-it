@@ -1,0 +1,5 @@
+07-03-ex2m  ClockResidue.lean  (theorem residue_lt, theorem residue_last)
+elaborated: no errors
+chapters/07-equality/exercises/03-ex2m-the-clock-residue/ClockResidue.lean:20:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/03-ex2m-the-clock-residue/ClockResidue.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry residue_lt residue_last residue_lt_witness residue_last_witness); fill the GAP regions next

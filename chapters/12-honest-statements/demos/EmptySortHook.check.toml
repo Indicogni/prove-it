@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Chapter 12 hook (README) and 12-01 COMMIT: the always-empty sort builds with no error and no
+# warning, and its "sorted" theorem passes. The anchored #eval (fact `#emptyOut`) shows what `mySort` returns on the
+# chapter's running input. The hook text is the CURRICULUM's [V] hook, unchanged; keep the
+# docstring free of the answer (12-01 asks the learner to predict).
+expect = "pass"

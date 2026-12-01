@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 10-01-ex1: the item asks for the shrunk `simp only` call. A bare `simp`, `simp?` or `simp_all`
+# would close each goal without the learner reading what was used, so those three are denied.
+# `rfl` and `rw [totalWait, …]` also close both goals without any simp; `tactics_require` asks for
+# `simp only` in each theorem and `one_tactic` for a single call. The grader cannot see an unused
+# lemma in the list (DECISIONS/open-10-engine-requests.md §5); Lean's own linter warns about it.
+expect          = "sorry totalWait_pair totalWait_zero_cons"
+goal            = "pass"
+locked          = ["totalWait_pair", "totalWait_zero_cons"]
+witness         = "none reason=neither theorem has a hypothesis"
+hypotheses      = "all-used"
+tactics_deny    = ["simp", "simp?", "simp_all"]
+tactics_require = { totalWait_pair = ["simp-only"], totalWait_zero_cons = ["simp-only"] }
+one_tactic      = ["totalWait_pair", "totalWait_zero_cons"]

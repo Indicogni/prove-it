@@ -1,0 +1,4 @@
+08-induction/demos/RevAccStuck  RevAccStuck.lean
+elaborated: no errors
+chapters/08-induction/demos/RevAccStuck.lean:27:8: warning: declaration uses `sorry`
+as expected: sorry revAcc_eq

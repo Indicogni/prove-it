@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: the protected answer of 07-01-st (`computes_to = "0 + e.eval"`, the target of the `change`
+# line at anchor c1, generated/states/07-equality/demos/LeftSideAnswer.json). Quoted by no lesson.
+# Ends in `sorry`, so it proves neither the item's statement (which takes `hz`) nor the rule.
+expect = "sorry left_side"

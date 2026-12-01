@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-03-ex1 warm-up. Each gap is the decrease lemma a supplied `decreasing_by` applies (no GAP
+# sits inside `decreasing_by`: open-09-engine-requests §1). Both close by `omega`; `omega` reads
+# the hypothesis from the `if` and handles the division by the literal 2. The starter's `sorry`
+# reaches each definition through its lemma, so `rounds` and `remSub` are listed in `expect`.
+expect     = "sorry width_shrinks sub_shrinks rounds remSub width_shrinks_witness sub_shrinks_witness"
+goal       = "pass"
+locked     = ["width_shrinks", "sub_shrinks", "width_shrinks_witness", "sub_shrinks_witness"]
+witness    = ["width_shrinks_witness", "sub_shrinks_witness"]
+witness_applies = { width_shrinks_witness = "width_shrinks", sub_shrinks_witness = "sub_shrinks" }
+hypotheses = "all-used"

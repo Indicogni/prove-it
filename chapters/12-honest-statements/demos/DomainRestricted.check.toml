@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-03 (@readonly: subtypes are not introduced by 12-03): the third cure for a junk input, a
+# restricted domain. The divisor is a subtype `{b : Nat // b ≠ 0}`, so every caller supplies a proof
+# that it is not 0, and the junk input cannot occur. Cited in prose only, never fenced.
+expect = "pass"

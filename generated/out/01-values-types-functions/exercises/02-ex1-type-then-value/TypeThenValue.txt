@@ -1,0 +1,8 @@
+01-02-ex1  TypeThenValue.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/02-ex1-type-then-value/TypeThenValue.lean:12:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex1-type-then-value/TypeThenValue.lean:18:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex1-type-then-value/TypeThenValue.lean:24:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex1-type-then-value/TypeThenValue.lean:30:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/02-ex1-type-then-value/TypeThenValue.lean:36:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry TypeThenValue.v1 TypeThenValue.v2 TypeThenValue.v3 TypeThenValue.v4 TypeThenValue.v5); fill the GAP regions next

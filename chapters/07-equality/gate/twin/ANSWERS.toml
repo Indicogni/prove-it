@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Gate 07 twin predict question. Write each answer between the quotes, before you run anything.
+
+# In length_comm, suppose the first line were `rw [List.length_append]` on its own. The goal
+# holds two lengths of joins. Which one does this single rewrite change? Write the goal after
+# it, as Lean prints it after the turnstile `⊢` (without the `⊢`).
+[after_rw]
+answer = ""

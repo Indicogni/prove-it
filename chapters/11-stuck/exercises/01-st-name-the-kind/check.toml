@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 11-01 read-the-state item: name the kind of each stuck attempt in demos/KindsToName.lean
+# (answers a, b, c, d; the reasons are in demos/KindsToName.check.toml).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

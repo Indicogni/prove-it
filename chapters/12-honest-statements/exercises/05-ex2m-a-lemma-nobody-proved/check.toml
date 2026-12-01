@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 12-05 core (math). The supplied `axiom dvd_six_of_two_three'` is true and sits outside the GAPs,
+# unused by the reference. A proof through it (`exact dvd_six_of_two_three' n h2 h3`) builds with no
+# warning and fails the axiom check (rung 3); the reference uses omega, which reads `∣` by a
+# numeral. The witness applies the theorem at n = 6.
+expect     = "sorry six_of_two_three twelve six_of_two_three_witness"
+goal       = "pass"
+locked     = ["six_of_two_three", "twelve", "six_of_two_three_witness"]
+axioms     = "standard"
+witness    = ["six_of_two_three_witness"]
+witness_applies = { six_of_two_three_witness = "six_of_two_three" }
+hypotheses = "all-used"

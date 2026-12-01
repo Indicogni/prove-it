@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). CP2 spec item (CURRICULUM §4.8: define a function and state
+# two properties from prose, mutation and witness; audit one pull request). Part A: `alerts` is a
+# learner definition (§5.1 kind 6), checked by the hidden `#guard`s and by `alerts_quiet`, which is
+# false for a filter that keeps 100. Part B: `spec` is a mutation item (§5.1 kind 4) on the hidden
+# logs against six hand mutants and the killable systematic mutants of the reference `alerts`
+# (M6, readings of 1000 and more dropped, and the large hidden logs were added in the fixer round).
+# The vocabulary has no `List.filter`, so the definition is written by recursion, and no
+# `List.length` or `List.count`, so the statement says what the result contains. Part C:
+# VERDICTS.toml against solutions/…/spec/VERDICTS.toml. Policy: the checkpoint sits after chapter 12
+# on the core paths; graded today on a scratch copy at lesson 12-06 (DECISIONS/open-CP2-requests.md).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref", "alerts_quiet"]
+learner_defs       = ["alerts"]
+learner_statements = ["spec"]
+vocabulary         = ["match", "constructors", "if", "Nat.decLt", "Nat.decLe", "Nat.decEq", "LT.lt", "LE.le", "Membership.mem", "peak.match_1"]
+mutation           = { spec = "spec", impl = "alerts", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["alerts_quiet_witness"]
+witness_applies    = { alerts_quiet_witness = "alerts_quiet" }
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

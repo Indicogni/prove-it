@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 08-05-ex2m: the reference uses strong induction with base cases 12 to 15 and a step to n - 4.
+# Too few base cases (n ≤ 14 with the step to n - 4) leaves `12 ≤ n - 4` unprovable at n = 15.
+# Fixer round 1: a closed-form witness built with `/` and `%` skips the induction, so the item
+# requires `induction` and refuses `/` and `%`. Fixer round 2: an exchange proof by ordinary
+# induction (demos/PostageByExchange.lean's idea) skipped the skill the README grades, so the
+# learner's part must also name `Nat.strongRecOn` (`names_used`; comments and strings do not count).
+expect     = "sorry stamps45 stamps45_witness"
+goal       = "pass"
+locked     = ["postage", "stamps45", "stamps45_witness"]
+witness    = ["stamps45_witness"]
+witness_applies = { stamps45_witness = "stamps45" }
+hypotheses = "all-used"
+tactics_require = { stamps45 = ["induction"] }
+names_used = { stamps45 = ["Nat.strongRecOn"] }
+constructs_deny = ["div", "«term_%_»"]

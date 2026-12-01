@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Essentials capstone, audit part. Write verdict = "accept" or "reject", and evidence = the ./prove
+# command whose output shows it, naming the package's Lean file, impl/agent-handoff/Clock.lean.
+
+[handoff]
+verdict  = ""
+evidence = ""

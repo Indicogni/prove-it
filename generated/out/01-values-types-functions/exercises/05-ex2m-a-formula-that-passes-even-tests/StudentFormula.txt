@@ -1,0 +1,6 @@
+01-05-ex2m  StudentFormula.lean  (theorem agree_at_4, theorem agree_at_10)
+elaborated: no errors
+chapters/01-values-types-functions/exercises/05-ex2m-a-formula-that-passes-even-tests/StudentFormula.lean:21:8: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex2m-a-formula-that-passes-even-tests/StudentFormula.lean:27:8: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/05-ex2m-a-formula-that-passes-even-tests/StudentFormula.lean:33:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry StudentFormula.agree_at_4 StudentFormula.agree_at_10 StudentFormula.disagreeAt); fill the GAP regions next

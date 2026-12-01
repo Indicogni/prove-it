@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Review 10: the one flaw is `native_decide` where `decide` hit the recursion limit. The starter
+# elaborates; the grader refuses it in check 12 (native_decide is unknown to the course registry)
+# and check 9 names the axiom `RateTable.all_rates_le._native.native_decide.ax_1`. The fix's
+# `by_cases h : t < 3` waits on the global `«term_<_»` construct row
+# (DECISIONS/open-10-gate-builder.md §1).
+expect     = "policy native_decide"
+goal       = "pass"
+locked     = ["all_rates_le"]
+witness    = "none reason=all_rates_le has no hypotheses: the bound t < 5000 is part of the statement, and the fix proves it for every t"
+hypotheses = { off = ["all_rates_le"], reason = "the bound t < 5000 is the teammate's, there so that decide had a finite table to check; the fix proves the bound for every t, so it never needs t < 5000" }

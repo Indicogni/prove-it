@@ -1,0 +1,5 @@
+03-04-ex2  BatchSizes.lean  (theorem batch_divides_total, theorem batch_and_page)
+elaborated: no errors
+chapters/03-statements-are-types/exercises/04-ex2-batch-sizes/BatchSizes.lean:13:8: warning: declaration uses `sorry`
+chapters/03-statements-are-types/exercises/04-ex2-batch-sizes/BatchSizes.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry batch_and_page batch_and_page_witness batch_divides_total batch_divides_total_witness); fill the GAP regions next

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 11-03 read-the-state. demos/SearchFolded pins exact? failing on the folded goal
+# `isMultiple k (n * k)`. After `unfold isMultiple`, exact? finds Nat.dvd_mul_left k n (policy
+# spike); `exact Nat.dvd_mul_left k n` also closes the folded goal. `simp [isMultiple]` leaves
+# `k ∣ n * k`; omega and decide fail. search = true (Nat.dvd_mul_left's row is an 11-01 row,
+# not on math-express). The theorem has no hypothesis, so no witness.
+# Fixer round 1: `exact Nat.dvd_mul_left k n` closes the folded goal by definitional unfolding
+# without ever showing it, which skips the read-the-state skill, so `unfold` is required
+# (tactics_require takes no alternatives; the README asks for `unfold`).
+expect       = "sorry isMultiple_mul_left"
+goal         = "pass"
+locked       = ["isMultiple_mul_left"]
+witness      = "none reason=the theorem has no hypothesis"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["exact?", "apply?", "rw?"]
+tactics_require = { "isMultiple_mul_left" = ["unfold"] }

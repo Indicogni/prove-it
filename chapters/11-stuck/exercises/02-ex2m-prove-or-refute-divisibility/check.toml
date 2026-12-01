@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 11-02-ex2m (core, math). True slots: dvd_mul_of_dvd (`intro a b c h`, then
+# `exact Nat.dvd_trans h ⟨c, rfl⟩`: `b ∣ b * c` holds by definition with the factor c),
+# dvd_of_dvd_add_neg (a 2, b 1, c 1: 2 ∣ 2 and not 2 ∣ 1) and three_dvd_mul_succ_neg (n 1: 1 * 2
+# is 2). `decide` (unbounded ∀), `omega` and `simp` close no slot (policy spike, 2026-12-01).
+# `decide` on numeral divisibility and Nat.dvd_trans bring `propext`, so the standard list stays.
+expect     = "sorry dvd_mul_of_dvd dvd_mul_of_dvd_neg dvd_of_dvd_add dvd_of_dvd_add_neg three_dvd_mul_succ three_dvd_mul_succ_neg"
+goal       = "pass"
+locked     = ["dvd_mul_of_dvd", "dvd_mul_of_dvd_neg", "dvd_of_dvd_add", "dvd_of_dvd_add_neg", "three_dvd_mul_succ", "three_dvd_mul_succ_neg"]
+either     = [["dvd_mul_of_dvd", "dvd_mul_of_dvd_neg"], ["dvd_of_dvd_add", "dvd_of_dvd_add_neg"], ["three_dvd_mul_succ", "three_dvd_mul_succ_neg"]]
+witness    = "none reason=a witness theorem would name the true slot of pair 1; its one hypothesis, a ∣ b, holds at a 2 and b 4"
+hypotheses = "all-used"

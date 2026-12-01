@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 06-03-ex1: the faded proof opens the box with `obtain` (or `rcases`) and applies `hall` at the
+# box's number. The witness builds the box from 5 in a supplied line (building an `∃` is 06-04).
+expect     = "sorry counterexample_refutes counterexample_refutes_witness"
+goal       = "pass"
+locked     = ["no_nat_below_zero", "counterexample_refutes", "counterexample_refutes_witness"]
+witness    = ["counterexample_refutes_witness"]
+witness_applies = { counterexample_refutes_witness = "counterexample_refutes" }
+hypotheses = "all-used"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-01 (IN YOUR EDITOR: the learner tries `change` on the worked goal of eval_add_zero).
+# The refusal is pinned with #guard_msgs because `change` failures have no message kind yet
+# (DECISIONS/open-07-engine-requests.md §1).
+expect = "pass"

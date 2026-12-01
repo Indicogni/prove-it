@@ -1,0 +1,11 @@
+06-quantifiers/demos/DecideArbitrary  DecideArbitrary.lean
+elaborated: 2 errors (line 12: Expected type must not contain free variables)
+chapters/06-quantifiers/demos/DecideArbitrary.lean:12:2: error: Expected type must not contain free variables
+  n < n + 1
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+chapters/06-quantifiers/demos/DecideArbitrary.lean:17:2: error: failed to synthesize
+  Decidable (∀ (n : Nat), n < n + 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error decide-free-variables

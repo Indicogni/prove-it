@@ -1,0 +1,5 @@
+01-00-ex2  CircleRegions.lean  (theorem regions_five)
+elaborated: no errors
+chapters/01-values-types-functions/exercises/00-ex2-the-pattern-that-breaks/CircleRegions.lean:23:8: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/00-ex2-the-pattern-that-breaks/CircleRegions.lean:29:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry CircleRegions.regions_five CircleRegions.firstFailure); fill the GAP regions next

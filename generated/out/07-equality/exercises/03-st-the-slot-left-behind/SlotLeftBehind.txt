@@ -1,0 +1,4 @@
+07-03-st  SlotLeftBehind.lean  (theorem index_lt_32)
+elaborated: no errors
+chapters/07-equality/exercises/03-st-the-slot-left-behind/SlotLeftBehind.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry index_lt_32 index_lt_32_witness); fill the GAP regions next

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 10-05-ex1 warm-up. Fixer round 2 changed g2 (it was a length goal whose only accepted reference
+# was a bare non-terminal `simp`, because `List.length_append`/`List.length_cons` have no rows yet;
+# DECISIONS/open-10-integrator-requests.md §9). g2 is now about the file's own `totalWait`, so its
+# `simp only [totalWait]` list uses registered names only, and the lesson's rule (a non-terminal
+# simp is written `simp only [..]`) is enforced by denying bare `simp`. `simpa` (g1) is a separate
+# tactic and stays allowed.
+expect     = "sorry length_append_nil_eq wait_two_more_le length_append_nil_eq_witness wait_two_more_le_witness"
+goal       = "pass"
+locked     = ["length_append_nil_eq", "wait_two_more_le", "length_append_nil_eq_witness", "wait_two_more_le_witness"]
+witness    = ["length_append_nil_eq_witness", "wait_two_more_le_witness"]
+witness_applies = { length_append_nil_eq_witness = "length_append_nil_eq", wait_two_more_le_witness = "wait_two_more_le" }
+hypotheses = "all-used"
+tactics_deny = ["simp"]

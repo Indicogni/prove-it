@@ -1,0 +1,19 @@
+02-data-you-define/demos/NotSmaller  NotSmaller.lean
+elaborated: 1 error (line 11: fail to show termination for)
+chapters/02-data-you-define/demos/NotSmaller.lean:11:4: error: fail to show termination for
+  NotSmaller.badLength
+with errors
+failed to infer structural recursion:
+Cannot use parameter xs:
+  failed to eliminate recursive application
+    badLength (x :: rest)
+
+
+failed to prove termination, possible solutions:
+  - Use `have`-expressions to prove the remaining goals
+  - Use `termination_by` to specify a different well-founded relation
+  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal
+x : Nat
+rest : List Nat
+⊢ False
+as expected: error termination-failed

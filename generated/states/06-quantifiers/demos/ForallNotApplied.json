@@ -1,0 +1,34 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact everyone",
+   "range": [12, 2, 12, 16],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Type mismatch\n  everyone\nhas type\n  ∀ (u : User), canView u\nbut is expected to have type\n  canView alice",
+     "severity": "error",
+     "range": [12, 2, 12, 16]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "ForallNotApplied.alice_can_view",
+   "closed": [],
+   "before":
+   [{"text":
+     "User : Type\ncanView : User → Prop\neveryone : ∀ (u : User), canView u\nalice : User\n⊢ canView alice",
+     "target": "canView alice",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["User"]},
+      {"value": null, "type": "User → Prop", "names": ["canView"]},
+      {"value": null, "type": "∀ (u : User), canView u", "names": ["everyone"]},
+      {"value": null, "type": "User", "names": ["alice"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "06-quantifiers/demos/ForallNotApplied",
+ "decl": "ForallNotApplied.alice_can_view"}

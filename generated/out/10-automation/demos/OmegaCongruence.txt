@@ -1,0 +1,13 @@
+10-automation/demos/OmegaCongruence  OmegaCongruence.lean
+elaborated: 1 error (line 12: omega could not prove the goal:)
+chapters/10-automation/demos/OmegaCongruence.lean:12:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  e ≥ 0
+  e - g ≥ 1
+  d ≥ 0
+where
+ d := ↑b
+ e := ↑c
+ g := ↑(f a)
+as expected: error omega-failed

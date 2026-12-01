@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 10-04-ex2m core (math). `three_facts` is supplied with one closer per goal; the learner proves
+# `four_facts` with `refine` and one `first` line. `names_used` asks for `first` in the GAP:
+# `tactics_require` does not count a `first` under `all_goals` (DECISIONS/open-10-04-try-workflow.md
+# §2). `try?` is denied. No hypotheses, so no witness. Learner walk (AUDIT-LOG/10.md, 10-04):
+# `first | decide | omega` fails with omega's report on `Nat.gcd 0 a = a` (atom); `first | simp |
+# decide` fails with decide's free-variable refusal; four bullets fail the `first` requirement.
+# `names_used` also asks for `refine` and `all_goals`: a term-mode answer such as
+# `⟨by first | decide | omega, …⟩` names `first` without the one-line shape (fixer round 1; restore
+# `tactics_require` for `first` once open-10-04-try-workflow.md §2 lands).
+expect     = "sorry four_facts"
+goal       = "pass"
+locked     = ["three_facts", "four_facts"]
+witness    = "none reason=no hypotheses: both statements hold for every n and a"
+hypotheses = "all-used"
+tactics_deny = ["try?"]
+names_used = { four_facts = ["refine", "all_goals", "first"] }

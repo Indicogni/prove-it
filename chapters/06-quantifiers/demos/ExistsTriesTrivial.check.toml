@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-04: `exists w` is `refine ⟨w, ?_⟩; try trivial` (Init/Tactics.lean docstring). At s1 `trivial`
+# closes the closed goal `3 < 4` (goals_after 0); at s2 it cannot close `n + 1 > n`, which has a
+# free variable, so one goal is left (goals_after 1) and the next line closes it.
+expect = "pass"

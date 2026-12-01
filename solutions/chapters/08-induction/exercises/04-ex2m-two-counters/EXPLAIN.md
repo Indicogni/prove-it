@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 08-04-ex2m · model answer
+
+I proved that `climb`, run for `n` rounds from any two starting values, reports their sum plus `3 * n`, and that from 0 and 0 it reports `3 * n`. The recursive call of `climb` shrinks `n` and changes both `a` and `b`, so the induction is on `n` and keeps both general: `induction n generalizing a b`. Then `ih` holds for every pair, in particular for `a + 1` and `b + 2`, which is what the step needs after `rw [climb]`; `omega` finishes the arithmetic. Generalizing only `a`, or only `b`, leaves `ih` about the starting value of the other one, and the step is stuck. `climb_zero` is the general statement at `a = 0` and `b = 0`, one rewrite and `omega`; its own induction would need the claim at the pair `1` and `2`. The proof says nothing about counters that overflow: `Nat` has no largest value.

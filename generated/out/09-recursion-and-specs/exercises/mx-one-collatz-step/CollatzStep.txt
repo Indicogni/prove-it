@@ -1,0 +1,6 @@
+09-mx  CollatzStep.lean  (theorem collatzNext_double, theorem collatzNext_odd_even, theorem odd_to_sixteen)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/mx-one-collatz-step/CollatzStep.lean:16:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/mx-one-collatz-step/CollatzStep.lean:21:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/mx-one-collatz-step/CollatzStep.lean:31:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry collatzNext_double collatzNext_odd_even collatzNext_odd_even_witness odd_to_sixteen); fill the GAP regions next

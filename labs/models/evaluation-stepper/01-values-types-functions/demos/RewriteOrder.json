@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "_comment": "Lesson 01-01 LAB: double (1 + 2) in two orders, and Euler's polynomial at 40. Every pair of neighbouring frames is checked by rfl (./prove dev labs).",
+  "source": "chapters/01-values-types-functions/demos/RewriteOrder.lean",
+  "defs": ["double"],
+  "open": "RewriteOrder",
+  "traces": [
+    { "id": "double-inner", "title": "double (1 + 2), adding first", "type": "Nat",
+      "frames": [
+        { "expr": "double (1 + 2)" },
+        { "expr": "double 3", "why": "compute the inner sum: 1 + 2 is replaced by its value" },
+        { "expr": "3 + 3", "why": "unfold double: its body is n + n, with n replaced by 3" },
+        { "expr": "6", "why": "compute the sum; no rewrite is left" } ] },
+    { "id": "double-outer", "title": "double (1 + 2), unfolding first", "type": "Nat",
+      "frames": [
+        { "expr": "double (1 + 2)" },
+        { "expr": "(1 + 2) + (1 + 2)", "why": "unfold double: its body is n + n, with n replaced by 1 + 2" },
+        { "expr": "3 + (1 + 2)", "why": "compute the left inner sum" },
+        { "expr": "3 + 3", "why": "compute the right inner sum" },
+        { "expr": "6", "why": "compute the sum; no rewrite is left" } ] },
+    { "id": "euler-40", "title": "Euler's polynomial at 40", "type": "Nat",
+      "frames": [
+        { "expr": "40 * 40 + 40 + 41" },
+        { "expr": "1600 + 40 + 41", "why": "compute the multiplication: it binds tighter than +" },
+        { "expr": "1640 + 41", "why": "compute the left addition: a chain of + groups from the left" },
+        { "expr": "1681", "why": "compute the last addition" } ] }
+  ]
+}

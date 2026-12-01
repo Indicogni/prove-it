@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 12-03 IN YOUR EDITOR: the unguarded `a / a = 1` refuted at 0 (state s2 shows `h0 : 0 / 0 = 1`), and
+# the guarded conservation and halving laws with witnesses. Owned by the 12-03 builder.
+expect = "pass"

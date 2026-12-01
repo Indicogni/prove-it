@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>simp may use every tagged lemma in scope, simp [l] adds l to them, and simp only [l] may use l alone</title>
+  <desc>Three fenced regions side by side, one per call. Under simp: a dashed fence full of small circles, each circle a lemma tagged simp that is in scope, labelled the default simp set. Under simp with l in brackets: the same fence with the same circles, plus one square marked l, the lemma you listed. Under simp only with l in brackets: a fence of the same size that holds only the square marked l, labelled only what you list. A legend explains the circle and the square. A band under all three says: each call also closes a goal that becomes True, or a = a.</desc>
+  <text class="fig-goal" x="50" y="16" text-anchor="middle">simp</text>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">simp [l]</text>
+  <text class="fig-goal" x="250" y="16" text-anchor="middle">simp only [l]</text>
+  <rect class="fig-fence" x="6" y="26" width="88" height="150" rx="8"/>
+  <rect class="fig-fence" x="106" y="26" width="88" height="150" rx="8"/>
+  <rect class="fig-fence" x="206" y="26" width="88" height="150" rx="8"/>
+  <text class="fig-muted" x="50" y="44" text-anchor="middle">default</text>
+  <text class="fig-muted" x="50" y="57" text-anchor="middle">simp set</text>
+  <text class="fig-muted" x="150" y="44" text-anchor="middle">default</text>
+  <text class="fig-muted" x="150" y="57" text-anchor="middle">set, plus l</text>
+  <text class="fig-muted" x="250" y="44" text-anchor="middle">only what</text>
+  <text class="fig-muted" x="250" y="57" text-anchor="middle">you list</text>
+  <g class="fig-muted">
+    <circle cx="22" cy="76" r="3.5"/><circle cx="38" cy="76" r="3.5"/><circle cx="54" cy="76" r="3.5"/><circle cx="70" cy="76" r="3.5"/>
+    <circle cx="30" cy="92" r="3.5"/><circle cx="46" cy="92" r="3.5"/><circle cx="62" cy="92" r="3.5"/><circle cx="78" cy="92" r="3.5"/>
+    <circle cx="22" cy="108" r="3.5"/><circle cx="38" cy="108" r="3.5"/><circle cx="54" cy="108" r="3.5"/><circle cx="70" cy="108" r="3.5"/>
+    <circle cx="30" cy="124" r="3.5"/><circle cx="46" cy="124" r="3.5"/><circle cx="62" cy="124" r="3.5"/><circle cx="78" cy="124" r="3.5"/>
+    <circle cx="22" cy="140" r="3.5"/><circle cx="38" cy="140" r="3.5"/><circle cx="54" cy="140" r="3.5"/><circle cx="70" cy="140" r="3.5"/>
+    <circle cx="30" cy="156" r="3.5"/><circle cx="46" cy="156" r="3.5"/><circle cx="62" cy="156" r="3.5"/><circle cx="78" cy="156" r="3.5"/>
+    <circle cx="122" cy="76" r="3.5"/><circle cx="138" cy="76" r="3.5"/><circle cx="154" cy="76" r="3.5"/><circle cx="170" cy="76" r="3.5"/>
+    <circle cx="130" cy="92" r="3.5"/><circle cx="146" cy="92" r="3.5"/><circle cx="162" cy="92" r="3.5"/><circle cx="178" cy="92" r="3.5"/>
+    <circle cx="122" cy="108" r="3.5"/><circle cx="138" cy="108" r="3.5"/><circle cx="154" cy="108" r="3.5"/><circle cx="170" cy="108" r="3.5"/>
+    <circle cx="130" cy="124" r="3.5"/><circle cx="146" cy="124" r="3.5"/><circle cx="162" cy="124" r="3.5"/><circle cx="178" cy="124" r="3.5"/>
+    <circle cx="122" cy="140" r="3.5"/><circle cx="138" cy="140" r="3.5"/><circle cx="154" cy="140" r="3.5"/><circle cx="170" cy="140" r="3.5"/>
+    <circle cx="130" cy="156" r="3.5"/><circle cx="146" cy="156" r="3.5"/>
+  </g>
+  <rect class="fig-accent" x="160" y="151" width="10" height="10"/>
+  <text class="fig-label" x="176" y="160">l</text>
+  <rect class="fig-accent" x="236" y="96" width="10" height="10"/>
+  <text class="fig-label" x="252" y="105">l</text>
+  <circle class="fig-muted" cx="14" cy="194" r="3.5"/>
+  <text x="24" y="198">a lemma tagged @[simp], in scope</text>
+  <rect class="fig-accent" x="9" y="208" width="10" height="10"/>
+  <text x="24" y="217">l: a lemma you list in the call</text>
+  <g class="fig-card"><rect x="6" y="236" width="288" height="50" rx="8"/></g>
+  <text x="150" y="256" text-anchor="middle">each call also closes a goal</text>
+  <text x="150" y="273" text-anchor="middle">that becomes True, or a = a</text>
+</svg>

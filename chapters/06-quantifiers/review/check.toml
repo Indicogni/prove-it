@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Review 06. The flaw: `folderRule` takes the user first and the document second, and the teammate
+# applied it to `d` and `alice` in the other order (and the two proofs likewise). Lean reports the
+# first argument: `d : Doc` where a `User` is expected (app-type-mismatch). Fix:
+# `exact folderRule alice d hAlice hd`.
+expect     = "error app-type-mismatch"
+goal       = "pass"
+locked     = ["folder_visible", "folder_visible_witness"]
+witness    = ["folder_visible_witness"]
+witness_applies = { folder_visible_witness = "folder_visible" }
+hypotheses = "all-used"

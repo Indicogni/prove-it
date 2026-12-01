@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 08-05 read-the-error: the hypothesis is about `pairs rest`; the goal is about `pairs (x :: rest)`,
+# which the definition cannot open because it looks two elements deep. `fun_induction pairs xs`
+# gives the hypothesis the recursion needs.
+expect = "error omega-failed"

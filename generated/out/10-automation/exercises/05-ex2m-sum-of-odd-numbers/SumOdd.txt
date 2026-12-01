@@ -1,0 +1,4 @@
+10-05-ex2m  SumOdd.lean  (theorem two_mul_sumTo, theorem sumOdd_eq)
+elaborated: no errors
+chapters/10-automation/exercises/05-ex2m-sum-of-odd-numbers/SumOdd.lean:31:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sumOdd_eq); fill the GAP regions next

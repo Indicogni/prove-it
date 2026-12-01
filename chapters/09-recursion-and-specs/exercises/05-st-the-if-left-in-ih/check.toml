@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 09-05-st: read the state of demos/InsertIfLeft.lean at the failing `exact` (anchor f2): `ih` is
+# `Sorted (if x ≤ z then … else …)` and the goal case added `h✝ : x ≤ z`; answer in ANSWERS.toml,
+# then prove `cons_insert_sorted`, the hard step of `insert_sorted` on its own (`split` on the goal,
+# `split at h` in each case, two impossible pairings closed by `omega`). The witness applies the
+# theorem to a derivation of `Sorted [3, 4, 5]` built by the rules.
+expect          = "sorry cons_insert_sorted cons_insert_sorted_witness"
+goal            = "pass"
+locked          = ["cons_insert_sorted"]
+witness         = ["cons_insert_sorted_witness"]
+witness_applies = { cons_insert_sorted_witness = "cons_insert_sorted" }
+hypotheses      = "all-used"

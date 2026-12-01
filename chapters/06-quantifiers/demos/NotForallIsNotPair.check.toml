@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-06 read-the-error: `¬ ∀ …` is a function into `False`, not an inductive type, so `⟨…⟩` is
+# refused. Fixes: `intro h; exact h 9 (by decide) (by decide)` (constructive), or prove
+# `∃ n, n % 2 = 1 ∧ n % 3 = 0` and turn it into the negation (06-06's push).
+expect = "error anonymous-constructor"

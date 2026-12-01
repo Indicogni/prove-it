@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 08-01-ex2 · Model answer
+
+`capacity_ge` says that after `n` growths the buffer has room for at least `n + 1` items, for every `n`, not only the values a test tried. The proof is induction on `n`, shaped like `double_eq` but not a copy of it. The zero case is a claim about particular numbers, `0 + 1 ≤ capacity 0`, and `decide` settles it. In the step case `rw [capacity]` turns `capacity (k + 1)` into `2 * capacity k`. The model's next move, `rw [ih]`, does not apply: `ih` says `k + 1 ≤ capacity k`, an inequality, and `rw` needs an equation. `omega` reads `ih` from the context instead: from `k + 1 ≤ capacity k` it gets `k + 1 + 1 ≤ 2 * capacity k`, because `capacity k` is the same atom in both. Without the hypothesis, as with `cases n`, `omega` knows nothing about `capacity k` and fails. The theorem counts room in a model; it says nothing about memory, allocation, or a counter that overflows.

@@ -1,0 +1,5 @@
+07-02-ex2m  MultiplesByRewriting.lean  (theorem dvd_mul_left, theorem scaled_multiple)
+elaborated: no errors
+chapters/07-equality/exercises/02-ex2m-multiples-by-rewriting/MultiplesByRewriting.lean:11:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/02-ex2m-multiples-by-rewriting/MultiplesByRewriting.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_mul_left scaled_multiple scaled_multiple_witness); fill the GAP regions next

@@ -41,7 +41,90 @@
     "I56",
     "I57",
     "I151",
-    "I152"
+    "I152",
+    "I801",
+    "I802",
+    "I803"
+  ],
+  "local_tags": [
+    {
+      "tag": "induction-checks-cases",
+      "lesson": "08-01",
+      "belief": "An induction proof checks the claim number by number up to some bound, the way `#guard` tests do.",
+      "truth": "It is one finite proof that covers every number: a base case and one step that works for any `k`. Nothing is run case by case."
+    },
+    {
+      "tag": "decide-proves-variables",
+      "lesson": "08-01",
+      "belief": "`decide` can settle a claim about a variable `n` if it computes hard enough.",
+      "truth": "`decide` settles closed claims only; with a free variable it refuses (`demos/DecideNeedsClosed.lean`)."
+    },
+    {
+      "tag": "induction-case-per-element",
+      "lesson": "08-02",
+      "belief": "Induction on a list has one case per element of the list.",
+      "truth": "It has one case per constructor, `[]` and `x :: rest`, and the `::` case has a hypothesis about `rest`."
+    },
+    {
+      "tag": "ih-fixes-omega",
+      "lesson": "08-02",
+      "belief": "Once the induction hypothesis is in the context, `omega` can finish any arithmetic step.",
+      "truth": "`omega` decides linear arithmetic only; a product of two expressions that contain variables stays an opaque atom (`demos/SumToOmega.lean`)."
+    },
+    {
+      "tag": "induction-one-hypothesis",
+      "lesson": "08-03",
+      "belief": "The induction step always gives one hypothesis, about the previous value.",
+      "truth": "It gives one hypothesis per field whose type is the type itself: a tree node has two subtrees, so two hypotheses (figure I56)."
+    },
+    {
+      "tag": "hypothesis-beside-field",
+      "lesson": "08-03",
+      "belief": "In `| node …`, the name of each subtree's induction hypothesis goes right after that subtree's name.",
+      "truth": "The names are positional: every field of the constructor first, in order, then one hypothesis per field of the type itself, in the order of those fields (`demos/GameNames.lean`)."
+    },
+    {
+      "tag": "stronger-is-harder",
+      "lesson": "08-04",
+      "belief": "A more general statement is always harder to prove than the special case you need.",
+      "truth": "Under induction, a more general statement gives a stronger hypothesis; often only the general statement goes through, and the special case follows from it."
+    },
+    {
+      "tag": "open-more-fixes-stuck",
+      "lesson": "08-04",
+      "belief": "A stuck induction step needs one more definition opened, and then `omega` closes it.",
+      "truth": "When the goal's recursive call has a different accumulator from the one in `ih`, no amount of opening connects them; the hypothesis must hold for every accumulator (`generalizing`)."
+    },
+    {
+      "tag": "strong-needs-axiom",
+      "lesson": "08-05",
+      "belief": "Strong induction needs an extra axiom beyond ordinary induction.",
+      "truth": "`Nat.strongRecOn` is a definition in core Lean, built by well-founded recursion on `<`, with no axioms: `#print axioms Nat.strongRecOn` lists none, and `#print Nat.strongRecOn` shows the `fix` it is built from (`demos/ChapterCards.lean`)."
+    },
+    {
+      "tag": "plain-induction-suffices",
+      "lesson": "08-05",
+      "belief": "Any recursive function can be followed by plain induction, one step at a time.",
+      "truth": "When the recursive call jumps back further (two list elements, `n - 3`), the plain hypothesis is about the wrong value; strong or functional induction gives the right one."
+    },
+    {
+      "tag": "strong-induction-new-logic",
+      "lesson": "08-05",
+      "belief": "Strong induction is a different logic, with inference rules of its own.",
+      "truth": "It is `Nat.strongRecOn`, a definition in core Lean built by well-founded recursion on `<`, with no axioms (`demos/ChapterCards.lean`); only the shape of the hypothesis changes."
+    },
+    {
+      "tag": "cases-on-proof-impossible",
+      "lesson": "08-06",
+      "belief": "A proof cannot be split with `cases`: only data has constructors.",
+      "truth": "A proof of `Ev (n + 2)` was built by one of the rules of `Ev`; `cases` asks which, as it did for a proof of `p ∨ q` in 05-02. It works when the number inside `Ev` is built from constructors and variables; for an index such as `2 * n + 1` it fails, and rule induction is the way in (`demos/EvCasesStuck.lean`)."
+    },
+    {
+      "tag": "cases-goal-per-rule",
+      "lesson": "08-06",
+      "belief": "`cases` on an `Ev` hypothesis always leaves one goal per rule.",
+      "truth": "Rules whose conclusion cannot match the index are dropped: on `h : Ev 1` no rule fits, so no goal remains."
+    }
   ],
   "lessons": [
     {
@@ -68,9 +151,6 @@
       ],
       "figures": [
         {
-          "id": "I9"
-        },
-        {
           "id": "I20"
         }
       ],
@@ -78,7 +158,7 @@
     },
     {
       "id": "08-02",
-      "title": "ℕ and List in the same lesson",
+      "title": "Nat and List in the same lesson",
       "slug": "nat-and-list-in-the-same",
       "track": "essentials",
       "branch": "spine",
@@ -96,7 +176,11 @@
           "id": "M46"
         }
       ],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I801"
+        }
+      ],
       "milestone": 0
     },
     {
@@ -118,6 +202,12 @@
         },
         {
           "id": "I56"
+        },
+        {
+          "id": "I802"
+        },
+        {
+          "id": "I803"
         }
       ],
       "milestone": 0,

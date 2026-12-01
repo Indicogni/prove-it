@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: the Gate 07 twin's predict question `after_rw` (gate/twin/ANSWERS.toml). The protected
+# answer in solutions/chapters/07-equality/gate/twin/ANSWERS.toml is the goal at anchor q1, copied
+# from generated/states/07-equality/demos/LengthOnce.json. Ends in `sorry`, so it proves no twin
+# statement; not quoted by any lesson.
+expect = "sorry length_once"

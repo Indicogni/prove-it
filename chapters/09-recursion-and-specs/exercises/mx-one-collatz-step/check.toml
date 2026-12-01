@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Mixed item 09-mx (unlabelled), graded at 09-03 on every path (Essentials policy plus `split`).
+# collatzNext_double needs intro (06) and the unfold-then-split of an `if` (07, 09-03), with
+# omega in both branches (the odd branch is a contradiction); collatzNext_odd_even is the same
+# shape with a hypothesis; odd_to_sixteen needs a witness (06: solve 3 * n + 1 = 16) and two
+# closed checks. omega alone fails on g1 and g2: `collatzNext (2 * n)` is an atom to it. The
+# reference waits on the global rows `*`, `%` (open-02-registry.md) and split at 09-03
+# (open-09-registry.md §1).
+expect     = "sorry collatzNext_double collatzNext_odd_even collatzNext_odd_even_witness odd_to_sixteen"
+goal       = "pass"
+locked     = ["collatzNext_double", "collatzNext_odd_even", "odd_to_sixteen"]
+witness    = ["collatzNext_odd_even_witness"]
+witness_applies = { collatzNext_odd_even_witness = "collatzNext_odd_even" }
+hypotheses = "all-used"

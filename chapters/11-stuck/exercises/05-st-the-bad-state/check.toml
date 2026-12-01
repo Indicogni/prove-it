@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 11-05 read-the-state: four answers about demos/ShuttleStuck.lean (omega fails at d4, "No usable
+# constraints found"), graded against solutions/…/ANSWERS.toml. ih : departure k ≠ 10 allows
+# departure k = 5, and 5 + 5 = 10; departures are 2, 7, 12, … (5 * n + 2), so no run reaches 5:
+# kind (c). The repair carries the exact value (choice A); B rules out 5 and admits 0, C is
+# inductive but does not give ≠ 10.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

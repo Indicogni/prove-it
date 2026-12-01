@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# README hook: both statements elaborate and are left as `sorry`. A is proved in 06-04/06-05
+# (witness n + 1, Nat.lt_add_one); B is refuted in 06-03 (open the box, apply at n := m,
+# Nat.lt_irrefl). Never prove either in a gate statement (gate-leak lint).
+expect = "sorry A B"

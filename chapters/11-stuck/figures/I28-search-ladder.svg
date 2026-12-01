@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 424" role="img">
+  <title>Look for a lemma on the cheapest rung first, and climb only when it fails; a failed exact? means no single lemma matched the goal as shown, not that no lemma exists</title>
+  <desc>A ladder with six rungs, drawn as cards between two rails, cheapest at the bottom. An arrow on the left points up, from the word cheap at the bottom to the words more effort at the top; the bottom rung is marked start here. From the bottom up, the rungs are: 1, hover and go to definition, which shows what a name means; 2, guess the name from the statement and check it with #check; 3, exact?, which looks for one lemma that closes the goal; 4, apply? and rw?, which offer partial steps that leave something to prove; 5, Loogle, which searches by a pattern of the statement; 6, read the documentation, or ask someone, with a minimal working example (the recipe is in the chapter's CONCEPTS file). Beside the exact? rung, a dashed note card says: a failure means not "no lemma exists", but "no single lemma matches the goal as shown"; next, unfold a definition or split the goal into steps, and search again.</desc>
+  <defs>
+    <marker id="i28ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-muted" x="4" y="18">more effort</text>
+  <path class="fig-arrow" d="M14 396 V32" marker-end="url(#i28ah)"/>
+  <text class="fig-muted" x="4" y="414">cheap</text>
+  <path class="fig-line" d="M34 30 V404"/>
+  <path class="fig-line" d="M178 30 V404"/>
+  <g class="fig-card"><rect x="40" y="38" width="132" height="44" rx="8"/></g>
+  <text class="fig-goal" x="106" y="56" text-anchor="middle">6 read the docs;</text>
+  <text class="fig-muted" x="106" y="72" text-anchor="middle">ask (MWE recipe)</text>
+  <g class="fig-card"><rect x="40" y="98" width="132" height="44" rx="8"/></g>
+  <text class="fig-goal" x="106" y="116" text-anchor="middle">5 Loogle</text>
+  <text class="fig-muted" x="106" y="132" text-anchor="middle">search by pattern</text>
+  <g class="fig-card"><rect x="40" y="158" width="132" height="44" rx="8"/></g>
+  <text class="fig-goal" x="106" y="176" text-anchor="middle">4 apply? and rw?</text>
+  <text class="fig-muted" x="106" y="192" text-anchor="middle">partial steps</text>
+  <g class="fig-card"><rect x="40" y="218" width="132" height="44" rx="8"/></g>
+  <text class="fig-goal" x="106" y="236" text-anchor="middle">3 exact?</text>
+  <text class="fig-muted" x="106" y="252" text-anchor="middle">one lemma closes it</text>
+  <g class="fig-card"><rect x="40" y="278" width="132" height="44" rx="8"/></g>
+  <text class="fig-goal" x="106" y="296" text-anchor="middle">2 guess the name,</text>
+  <text class="fig-muted" x="106" y="312" text-anchor="middle">#check it</text>
+  <g class="fig-card"><rect x="40" y="338" width="132" height="44" rx="8"/></g>
+  <text class="fig-goal" x="106" y="356" text-anchor="middle">1 hover, go to</text>
+  <text class="fig-muted" x="106" y="372" text-anchor="middle">definition</text>
+  <text class="fig-label" x="106" y="398" text-anchor="middle">start here</text>
+  <path class="fig-arrow dead" d="M172 240 H188"/>
+  <g class="fig-card failed"><rect x="188" y="170" width="108" height="150" rx="8"/></g>
+  <text class="fig-failed" x="242" y="188" text-anchor="middle">✗ fails?</text>
+  <text class="fig-ink" x="242" y="206" text-anchor="middle">not "no lemma</text>
+  <text class="fig-ink" x="242" y="221" text-anchor="middle">exists", but</text>
+  <text class="fig-ink" x="242" y="236" text-anchor="middle">"no single</text>
+  <text class="fig-ink" x="242" y="251" text-anchor="middle">lemma matches</text>
+  <text class="fig-ink" x="242" y="266" text-anchor="middle">the goal as</text>
+  <text class="fig-ink" x="242" y="281" text-anchor="middle">shown"</text>
+  <text class="fig-muted" x="242" y="296" text-anchor="middle">next: unfold,</text>
+  <text class="fig-muted" x="242" y="311" text-anchor="middle">or split</text>
+</svg>

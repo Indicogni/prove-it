@@ -1,0 +1,70 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rw [pairs]",
+   "range": [30, 2, 30, 12],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "PairsInduct._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "α : Type\nx : α\nrest : List α\n⊢ pairs (x :: rest) ≤ length rest",
+     "target": "pairs (x :: rest) ≤ length rest",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α"]},
+      {"value": null, "type": "α", "names": ["x"]},
+      {"value": null, "type": "List α", "names": ["rest"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "α : Type\nx : α\nrest : List α\n⊢ pairs (x :: rest) ≤ length rest",
+     "target": "pairs (x :: rest) ≤ length rest",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α"]},
+      {"value": null, "type": "α", "names": ["x"]},
+      {"value": null, "type": "List α", "names": ["rest"]}],
+     "case": null}]},
+  {"tactic": "pairs",
+   "range": [30, 6, 30, 11],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "PairsInduct._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "α : Type\nx : α\nrest : List α\n⊢ pairs (x :: rest) ≤ length rest",
+     "target": "pairs (x :: rest) ≤ length rest",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α"]},
+      {"value": null, "type": "α", "names": ["x"]},
+      {"value": null, "type": "List α", "names": ["rest"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "α : Type\nx : α\nrest : List α\n⊢ pairs (x :: rest) ≤ length rest",
+     "target": "pairs (x :: rest) ≤ length rest",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α"]},
+      {"value": null, "type": "α", "names": ["x"]},
+      {"value": null, "type": "List α", "names": ["rest"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "08-induction/demos/PairsInduct",
+ "decl": "PairsInduct._example"}

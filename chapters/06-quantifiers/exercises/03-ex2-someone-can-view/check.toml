@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 06-03-ex2: open the box first (`obtain ⟨u, hu⟩ := h`), then apply `hall` at that same `u`,
+# feeding it `viewRule u (editorRule u hu)`. Using `hall` at any other user cannot close the goal.
+expect     = "sorry editor_means_someone_views editor_means_someone_views_witness"
+goal       = "pass"
+locked     = ["editor_means_someone_views", "editor_means_someone_views_witness"]
+witness    = ["editor_means_someone_views_witness"]
+witness_applies = { editor_means_someone_views_witness = "editor_means_someone_views" }
+hypotheses = "all-used"

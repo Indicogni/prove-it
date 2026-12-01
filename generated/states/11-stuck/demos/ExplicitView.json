@@ -1,0 +1,66 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact h",
+   "range": [21, 2, 21, 9],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "ExplicitView._example",
+   "closed": [],
+   "before":
+   [{"text": "h : 1 ∈ [1, 2]\n⊢ 1 ∈ [1, 2]",
+     "target": "1 ∈ [1, 2]",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "1 ∈ [1, 2]", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text": "h : 1 ∈ [1, 2]\n⊢ 1 ∈ [1, 2]",
+     "target": "1 ∈ [1, 2]",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "1 ∈ [1, 2]", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "exact h",
+   "range": [40, 2, 40, 9],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "ExplicitView._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "h :\n  @Membership.mem Nat (List Nat) (@List.instMembership Nat)\n    (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))\n      (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (@List.nil Nat)))\n    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))\n⊢ @Membership.mem Int (List Int) (@List.instMembership Int)\n    (@List.cons Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))\n      (@List.cons Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))) (@List.nil Int)))\n    (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))",
+     "target":
+     "@Membership.mem Int (List Int) (@List.instMembership Int)\n  (@List.cons Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))\n    (@List.cons Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))) (@List.nil Int)))\n  (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type":
+       "@Membership.mem Nat (List Nat) (@List.instMembership Nat)\n  (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))\n    (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (@List.nil Nat)))\n  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "h :\n  @Membership.mem Nat (List Nat) (@List.instMembership Nat)\n    (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))\n      (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (@List.nil Nat)))\n    (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))\n⊢ @Membership.mem Int (List Int) (@List.instMembership Int)\n    (@List.cons Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))\n      (@List.cons Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))) (@List.nil Int)))\n    (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))",
+     "target":
+     "@Membership.mem Int (List Int) (@List.instMembership Int)\n  (@List.cons Int (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))\n    (@List.cons Int (@OfNat.ofNat Int (nat_lit 2) (@instOfNat (nat_lit 2))) (@List.nil Int)))\n  (@OfNat.ofNat Int (nat_lit 1) (@instOfNat (nat_lit 1)))",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type":
+       "@Membership.mem Nat (List Nat) (@List.instMembership Nat)\n  (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))\n    (@List.cons Nat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) (@List.nil Nat)))\n  (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))",
+       "names": ["h"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "11-stuck/demos/ExplicitView",
+ "decl": "ExplicitView._example"}

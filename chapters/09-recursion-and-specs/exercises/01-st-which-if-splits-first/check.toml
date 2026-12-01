@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-01-st: read the states of the supplied `cost_extras_le` (the first `split`, anchor r2, takes
+# the `if` of `shipping`, test `50 ≤ total`, because it comes first in the goal; the case under
+# r7 has ¬50 ≤ total and 100 ≤ total, which contradict each other), answer in ANSWERS.toml, then
+# prove free_shipping (unfold, split, `rfl` and `omega`; the second case is impossible by `h`).
+expect          = "sorry free_shipping free_shipping_witness"
+goal            = "pass"
+locked          = ["cost_extras_le", "free_shipping"]
+witness         = ["free_shipping_witness"]
+witness_applies = { free_shipping_witness = "free_shipping" }
+hypotheses      = "all-used"

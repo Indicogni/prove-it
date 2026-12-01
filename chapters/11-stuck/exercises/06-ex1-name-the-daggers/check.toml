@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# 11-06-ex1 (warm-up). g1: `rename_i k ih`, `show (steps3 k + 3) % 3 = 1`, `omega`. `omega` reads
+# every hypothesis in the context, named or not, so `show (steps3 _ + 3) % 3 = 1` then `omega`
+# also closes the step without naming anything (policy spike, 2026-12-01); tactics_require keeps
+# the lesson's move. Fixer round 1: `rename_i _x _y` met that requirement without naming anything
+# useful, and omega read the dagger hypothesis anyway, so the step now needs a typed reference: the
+# supplied `add_three_mod` takes the induction hypothesis as an argument, and omega, assumption,
+# trivial, simp, simp_all and grind are denied in the learner's part (each could use the unnamed
+# hypothesis or close the goal without it). `induction n` is supplied outside the gap, so `with` is not available here;
+# the README says so. The supplied `trace_state` puts the state into Lean's messages (the Infoview);
+# `./prove check` does not echo it (DECISIONS/open-11-03-search-output.md), so the README points to
+# the Infoview and to `./prove goals …/NameTheDaggers.lean:26`, which prints the dagger names.
+# Fixer round 2: `exact?` found the unnamed hypothesis by itself (`rename_i _x _y` then `exact?`
+# passed without typing a name), so exact?, apply? and show_term are denied too.
+expect          = "sorry steps3_mod"
+goal            = "pass"
+locked          = ["add_three_mod", "steps3_mod"]
+witness         = "none reason=steps3_mod has no hypotheses; add_three_mod is supplied and proved"
+hypotheses      = "all-used"
+tactics_require = { steps3_mod = ["rename_i"] }
+tactics_deny    = ["omega", "assumption", "trivial", "simp", "simp_all", "grind", "exact?", "apply?", "show_term"]

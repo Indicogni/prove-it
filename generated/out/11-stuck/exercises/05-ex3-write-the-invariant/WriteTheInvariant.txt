@@ -1,0 +1,7 @@
+11-05-ex3  WriteTheInvariant.lean  (theorem inv_start, theorem inv_step, theorem inv_weak, theorem run_weak, theorem inv_step_witness, theorem inv_weak_witness, def Inv)
+elaborated: no errors
+chapters/11-stuck/exercises/05-ex3-write-the-invariant/WriteTheInvariant.lean:49:4: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/05-ex3-write-the-invariant/WriteTheInvariant.lean:55:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/05-ex3-write-the-invariant/WriteTheInvariant.lean:61:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/05-ex3-write-the-invariant/WriteTheInvariant.lean:68:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

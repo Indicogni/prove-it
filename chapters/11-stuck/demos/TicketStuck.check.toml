@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-01 (fixer round 1): the ticket step alone, so the lesson can quote omega's message with
+# {{output}}: "No usable constraints found. You may need to unfold definitions …". The advice is
+# generic: unfolding `ticket k` adds nothing, because the missing fact concerns every earlier
+# ticket (kind c; examples/TicketStrong).
+expect = "error omega-failed"

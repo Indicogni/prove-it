@@ -1,0 +1,4 @@
+09-01-ex3  EuclidSpec.lean  (theorem rem_lt, theorem euclid_isGcd)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/01-ex3-euclid-meets-the-spec/EuclidSpec.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry euclid_isGcd); fill the GAP regions next

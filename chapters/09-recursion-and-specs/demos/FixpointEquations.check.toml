@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# `collatzMap` is refused under `#guard_msgs` (monotonicity, message pinned) and kept with
+# `sorry`; `collatzOpt` is accepted and its equation is pinned.
+expect = "sorry collatzMap"

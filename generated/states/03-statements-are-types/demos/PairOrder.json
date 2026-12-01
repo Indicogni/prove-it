@@ -1,0 +1,32 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact ⟨hq, hp⟩",
+   "range": [11, 2, 11, 16],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Application type mismatch: The argument\n  hq\nhas type\n  q\nbut is expected to have type\n  p\nin the application\n  And.intro hq",
+     "severity": "error",
+     "range": [11, 9, 11, 11]}],
+   "label": "safe",
+   "kind": "exact",
+   "failed": true,
+   "decl": "PairOrder.both",
+   "closed": [],
+   "before":
+   [{"text": "p q : Prop\nhp : p\nhq : q\n⊢ p ∧ q",
+     "target": "p ∧ q",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Prop", "names": ["p", "q"]},
+      {"value": null, "type": "p", "names": ["hp"]},
+      {"value": null, "type": "q", "names": ["hq"]}],
+     "case": null}],
+   "anchor": "o1",
+   "after": []}],
+ "mathlib": null,
+ "file": "03-statements-are-types/demos/PairOrder",
+ "decl": "PairOrder.both"}

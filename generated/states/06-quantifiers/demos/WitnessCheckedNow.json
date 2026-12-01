@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [10, 49, 10, 55],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text": "Tactic `decide` proved that the proposition\n  3 < 2\nis false",
+     "severity": "error",
+     "range": [10, 49, 10, 55]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "WitnessCheckedNow.above_three",
+   "closed": [],
+   "before":
+   [{"text": "⊢ 3 < 2",
+     "target": "3 < 2",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "06-quantifiers/demos/WitnessCheckedNow",
+ "decl": "WitnessCheckedNow.above_three"}

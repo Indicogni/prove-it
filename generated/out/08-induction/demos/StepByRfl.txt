@@ -1,0 +1,12 @@
+08-induction/demos/StepByRfl  StepByRfl.lean
+elaborated: 1 error (line 19: Tactic `rfl` failed: The left-hand side)
+chapters/08-induction/demos/StepByRfl.lean:19:17: error: Tactic `rfl` failed: The left-hand side
+  double (k + 1)
+is not definitionally equal to the right-hand side
+  2 * (k + 1)
+
+case succ
+k : Nat
+ih : double k = 2 * k
+⊢ double (k + 1) = 2 * (k + 1)
+as expected: error rfl-failed

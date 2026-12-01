@@ -1,0 +1,6 @@
+01-06-ex1  NamesInPlace.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/06-ex1-names-in-place/NamesInPlace.lean:38:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/06-ex1-names-in-place/NamesInPlace.lean:48:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/06-ex1-names-in-place/NamesInPlace.lean:56:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry NamesInPlace.Clinic.billInside NamesInPlace.billOpened NamesInPlace.Vet.billFromVet); fill the GAP regions next

@@ -1,0 +1,6 @@
+07-01-ex2m  DivisibilityForFree.lean  (theorem dvd_zero_free', theorem dvd_mul_free, theorem dvd_self_of, theorem dvd_self_of_witness)
+elaborated: no errors
+chapters/07-equality/exercises/01-ex2m-divisibility-for-free/DivisibilityForFree.lean:14:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/01-ex2m-divisibility-for-free/DivisibilityForFree.lean:20:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/01-ex2m-divisibility-for-free/DivisibilityForFree.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_zero_free' dvd_mul_free dvd_self_of dvd_self_of_witness); fill the GAP regions next

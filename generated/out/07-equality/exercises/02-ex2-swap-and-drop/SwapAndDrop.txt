@@ -1,0 +1,5 @@
+07-02-ex2  SwapAndDrop.lean  (theorem eval_mul_one, theorem eval_add_left_comm)
+elaborated: no errors
+chapters/07-equality/exercises/02-ex2-swap-and-drop/SwapAndDrop.lean:26:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/02-ex2-swap-and-drop/SwapAndDrop.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry eval_mul_one eval_add_left_comm); fill the GAP regions next

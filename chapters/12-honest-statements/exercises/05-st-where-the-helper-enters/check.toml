@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 12-05 read-the-state item: two answers about examples/LadderSteps.lean, graded against
+# solutions/…/ANSWERS.toml. r4 is where the sorry'd helper enters; Lean's only warning is at the
+# helper's own declaration, so the answer to the second question is "no".
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

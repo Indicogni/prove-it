@@ -1,0 +1,3 @@
+01-values-types-functions/demos/AutoImplicitOff  AutoImplicitOff.lean
+elaborated: no errors
+as expected: sorry AutoImplicitOff.firstOf

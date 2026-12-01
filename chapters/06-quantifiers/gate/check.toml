@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Gate 06 (stage I, prove-or-refute). Which slot of each pair is true is recorded in the
+# reference solution under solutions/chapters/06-quantifiers/gate/, never here (this file ships to learners).
+# The truth pattern is mixed on purpose, and the twin's arrangement differs from the primary's, so no
+# rule about the order of the quantifiers passes both. Every honest proof of a true slot is
+# constructive (the reference prints propext only, from decide on a closed divisibility fact), so every name is held to the constructive list:
+# refuting a ∀ applies it to a value you pick and never needs Classical.not_forall.
+expect     = "sorry"
+goal       = "pass"
+locked     = ["partner_for_each", "partner_for_each_neg", "adds_nothing", "adds_nothing_neg", "below_and_above_five", "below_and_above_five_neg", "one_partner_for_all", "one_partner_for_all_neg"]
+either     = [["partner_for_each", "partner_for_each_neg"], ["adds_nothing", "adds_nothing_neg"], ["below_and_above_five", "below_and_above_five_neg"], ["one_partner_for_all", "one_partner_for_all_neg"]]
+witness    = "none reason=no statement has hypotheses; each is a closed claim to prove or refute"
+hypotheses = "all-used"
+axioms     = "standard"
+axioms_by_name = { partner_for_each = "constructive", partner_for_each_neg = "constructive", adds_nothing = "constructive", adds_nothing_neg = "constructive", below_and_above_five = "constructive", below_and_above_five_neg = "constructive", one_partner_for_all = "constructive", one_partner_for_all_neg = "constructive" }
+hidden     = "Hidden.lean"
+banned     = "gate"

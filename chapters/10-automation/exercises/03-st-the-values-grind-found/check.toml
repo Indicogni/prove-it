@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 10-03-st. Read-the-proof-state item on two pinned grind reports that lesson 10-03 does not read
+# (demos/GrindLowerNoHyp.lean, demos/GrindNextBlackBox.lean; changed in fixer round 2 so that the
+# answers cannot be copied from the lesson). Answers graded against solutions/…/ANSWERS.toml.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

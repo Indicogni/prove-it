@@ -1,0 +1,2 @@
+10-02-st  ANSWERS.toml  (atom_x_times_x, hypothesis_line, negated_goal_line, why_fails)
+starter state: no answer yet; write one for atom_x_times_x, hypothesis_line, negated_goal_line, why_fails

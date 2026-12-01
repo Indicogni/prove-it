@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06 :::read-the-error: `ih` was never named; Lean calls the hypothesis `a✝`, which no
+# line can type. Fix: `induction n with | zero => … | succ k ih => …`, or `rename_i k ih`.
+expect = "error unknown-identifier"

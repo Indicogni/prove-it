@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 09-02 IN YOUR EDITOR: the break-it step. On a sorted list the comparison `2 ≤ 4` is true, so the
+# refutation has nothing false to find and `omega` fails.
+expect = "error omega-failed"

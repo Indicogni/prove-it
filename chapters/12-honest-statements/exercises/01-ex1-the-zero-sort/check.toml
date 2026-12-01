@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 12-01 warm-up: zeroSort passes "sorted and same length" for every input (g1) and fails SortsTo
+# at one input (g2). The two worked theorems are models; the learner writes only the proofs.
+expect     = "sorry zeroSort_sorted_length zeroSort_not_sortsTo"
+goal       = "pass"
+locked     = ["mySort_sorted", "mySort_wrong_length", "zeroSort_sorted_length", "zeroSort_not_sortsTo"]
+witness    = "none reason=no hypotheses: each theorem is about every list, or is a negation with nothing to satisfy"
+hypotheses = "all-used"

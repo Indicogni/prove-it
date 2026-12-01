@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 09-04 core (math): modify the complete model `collatzFuel_sound` for a changed function
+# (`halveFuel`, halving) and changed rules (`HalvesTo`, side conditions `n < 2` and `2 ≤ n`). The
+# proof keeps its shape; the two side conditions now need `by omega` from the `n ≤ 1` and
+# `¬n ≤ 1` that `split at h` added, where the model had `by assumption`. Witness: the run from 12.
+expect          = "sorry halveFuel_sound halveFuel_sound_witness"
+goal            = "pass"
+locked          = ["collatzFuel_sound", "halveFuel_sound"]
+witness         = ["halveFuel_sound_witness"]
+witness_applies = { halveFuel_sound_witness = "halveFuel_sound" }
+hypotheses      = "all-used"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 08-06 REASON (rule induction fold): induction on the number instead of the proof. In the succ
+# case the hypothesis asks for `Ev m` and the context holds `h : Ev (m + 1)`; neither gives the
+# other. The `sorry` is the point.
+expect = "sorry ev_double_on_n"

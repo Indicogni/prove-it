@@ -1,0 +1,9 @@
+03-statements-are-types/demos/DecideNeedsDecidableEq  DecideNeedsDecidableEq.lean
+elaborated: 1 error (line 29: failed to synthesize)
+chapters/03-statements-are-types/demos/DecideNeedsDecidableEq.lean:29:2: error: failed to synthesize
+  Decidable
+    ({ loggedIn := true, expired := false, revoked := false } =
+      { loggedIn := true, expired := false, revoked := false })
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 07 twin, stage I, the same shape as the primary gate:
+# list identities over `List Nat`. Statements and the `regroup` calc skeleton are supplied;
+# `.length`, `++`, `+` and `*` appear only in supplied text. Learners write reasons only. Policy
+# lesson 07-05 on every path. Part A should deny `omega` per theorem
+# (DECISIONS/open-07-engine-requests.md §2); omega alone refuses `length_comm` (two lengths of
+# different joins are two unrelated atoms), and tactics_require forces a rewrite in part A.
+# Deviation from CURRICULUM.md (part A omega deny) and the trust summary: as in ../check.toml; the
+# README says "each identity needs at least one rewrite; omega may finish after it" (round-2 fixer).
+# A1 and A3 are bare rw lists (A3 needs three rules in an order the learner chooses), A2 a calc.
+expect     = "sorry append_nil_mid regroup length_comm length_double length_twice"
+goal       = "pass"
+locked     = ["append_nil_mid", "regroup", "length_comm", "length_double", "length_twice"]
+witness    = "none reason=no hypotheses: each identity is stated for every list"
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"
+tactics_require = { append_nil_mid = ["rw"], regroup = ["rw"], length_comm = ["rw"] }

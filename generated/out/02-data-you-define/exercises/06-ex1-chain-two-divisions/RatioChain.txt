@@ -1,0 +1,4 @@
+02-06-ex1  RatioChain.lean
+elaborated: no errors
+chapters/02-data-you-define/exercises/06-ex1-chain-two-divisions/RatioChain.lean:19:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry RatioChain.ratioOfRatios); fill the GAP regions next

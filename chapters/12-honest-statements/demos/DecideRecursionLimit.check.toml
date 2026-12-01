@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 12-05: `decide` evaluates the instance in the elaborator first and runs out of recursion depth
+# there (not in the kernel: DecideKernelSum proves the sum with `decide +kernel`, no axioms); this is the
+# moment an assistant suggests `native_decide` (NativeDecideAxiom). The message kind "maximum
+# recursion depth" is not in generated/lean-kinds.json (DECISIONS/open-12-requests.md §2), so the
+# message is pinned by #guard_msgs; error recovery then adds `big_sum` with `sorryAx`, which is
+# what `expect` records. When the kind lands, this can
+# become a plain `expect = "error max-recursion"` demo for `:::read-the-error`.
+expect = "sorry DecideRecursionLimit.big_sum"

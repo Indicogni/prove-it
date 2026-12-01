@@ -1,0 +1,5 @@
+10-04-ex1  AskReadKeep.lean  (theorem totalWait_two, theorem waitMs_late)
+elaborated: no errors
+chapters/10-automation/exercises/04-ex1-ask-read-keep/AskReadKeep.lean:21:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/04-ex1-ask-read-keep/AskReadKeep.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry totalWait_two waitMs_late waitMs_late_witness); fill the GAP regions next

@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" role="img">
+  <title>Frame 1: a proof of an exists needs two parts, a witness and a proof about it</title>
+  <desc>Stepped figure, frame 1. A goal card at the top holds the statement: there exists n with 3 less than n. Below it, two dashed slots side by side show what a proof of it must contain. The left slot is the witness, a number n. The right slot is a proof that 3 is less than that n. Nothing is filled yet. Dashed means a hole, still to be filled; solid means filled.</desc>
+  <text class="fig-tag" x="12" y="18">THE GOAL</text>
+  <g class="fig-card"><rect x="12" y="24" width="276" height="30" rx="8"/></g>
+  <text class="fig-goal" x="150" y="44" text-anchor="middle">∃ n, 3 &lt; n</text>
+  <text class="fig-muted" x="150" y="82" text-anchor="middle">a proof of it is a pair:</text>
+  <rect class="fig-fence" x="12" y="96" width="130" height="50" rx="6"/>
+  <text class="fig-accent" x="77" y="117" text-anchor="middle">a number n</text>
+  <text class="fig-muted" x="77" y="135" text-anchor="middle">the witness</text>
+  <rect class="fig-fence" x="158" y="96" width="130" height="50" rx="6"/>
+  <text class="fig-accent" x="223" y="117" text-anchor="middle">a proof of 3 &lt; n</text>
+  <text class="fig-muted" x="223" y="135" text-anchor="middle">about that n</text>
+  <text class="fig-muted" x="150" y="172" text-anchor="middle">the second part talks about the first</text>
+  <rect class="fig-fence" x="12" y="194" width="22" height="12" rx="3"/>
+  <text class="fig-muted" x="40" y="204">dashed: a hole, still to fill</text>
+  <g class="fig-card closed"><rect x="12" y="212" width="22" height="12" rx="3"/></g>
+  <text class="fig-muted" x="40" y="222">solid: filled</text>
+</svg>

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 07-01-ex2 · Model answer
+
+`eval_mul_zero` and `eval_fold_add` are proved by computation: `eval` unfolds one line, and `e.eval * 0` is `0` by the first line of `*` whatever `e.eval` is, while constant folding turns both sides into `a + b`. `eval_zero_add_of` is different: the left side computes only as far as `0 + e.eval`, and `+` cannot go on without knowing the number on its right, so `rfl` refuses. The fact `0 + n = n` is true for every `n`, but it is true by an argument, so the theorem takes it as the hypothesis `hz` and uses it at `e.eval`. If `hz` were dropped, the proof would break; if the rule were `e + 0 ⇒ e` instead, no hypothesis would be needed. The theorem says nothing about a real optimiser's code, only that these rules preserve `eval` on this tree.

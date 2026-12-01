@@ -1,0 +1,31 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [17, 2, 17, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  ∀ (balance : Nat),\n    balance < 4 →\n      ∀ (amount : Nat), amount < 4 → ∀ (cap : Nat), cap < 4 → balance ≤ cap → refund balance amount cap ≤ cap\nis false",
+     "severity": "error",
+     "range": [17, 2, 17, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "RefundBoxed.refund_le_cap_below",
+   "closed": [],
+   "before":
+   [{"text":
+     "⊢ ∀ (balance : Nat),\n    balance < 4 →\n      ∀ (amount : Nat), amount < 4 → ∀ (cap : Nat), cap < 4 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "target":
+     "∀ (balance : Nat),\n  balance < 4 → ∀ (amount : Nat), amount < 4 → ∀ (cap : Nat), cap < 4 → balance ≤ cap → refund balance amount cap ≤ cap",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/RefundBoxed",
+ "decl": "RefundBoxed.refund_le_cap_below"}

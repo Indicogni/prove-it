@@ -4,6 +4,19 @@
   "chapter": "06",
   "figures": [
     {
+      "id": "I9b",
+      "title": "Curry–Howard table with the `∀` row filled (variant of I9, chapter 03)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "06-01"
+        }
+      ],
+      "misread": "`∀` and `→` are unrelated"
+    },
+    {
       "id": "I13",
       "title": "`∃` as a sealed box (`obtain` opens, a witness packs)",
       "form": [
@@ -89,6 +102,32 @@
         }
       ],
       "misread": "`¬ ∀` means \"for all, not\""
+    },
+    {
+      "id": "I601",
+      "title": "The prove-and-use grid: the quantifier rows",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "06-04"
+        }
+      ],
+      "misread": "proving a quantifier and using one are the same move"
+    },
+    {
+      "id": "I602",
+      "title": "Where the witness sits: `∃` with `∧` against `∃` with `→`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "06-05"
+        }
+      ],
+      "misread": "`∃ x, P x → Q x` says some P is a Q"
     }
   ]
 }

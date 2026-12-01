@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-02 (the #check cards of the rules its examples and exercises use, the naming
+# convention, one guess that is not a name, and the term tools in a deeper fold), CONCEPTS.md
+# (the 07-02 "More from the lesson" table), 07-04 (List.map) and 07-05 (Nat.add_mul and the list
+# equations of the gate twin). The cards of `Nat.add_zero` and `Nat.zero_add` are the evidence the
+# AI item 07-ai1 asks for (its assistant cites `Nat.add_zero` with the statement of `Nat.zero_add`).
+# `Nat.zero_mul` and `Nat.mul_zero` (round-2 fixer) back the 07-02 naming table's `zero` row and
+# the review's rewrite repair.
+expect = "pass"

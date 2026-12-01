@@ -1,0 +1,4 @@
+11-stuck/demos/SixDvdHalf  SixDvdHalf.lean
+elaborated: no errors
+chapters/11-stuck/demos/SixDvdHalf.lean:18:8: warning: declaration uses `sorry`
+as expected: sorry

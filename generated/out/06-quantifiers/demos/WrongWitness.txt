@@ -1,0 +1,5 @@
+06-quantifiers/demos/WrongWitness  WrongWitness.lean
+elaborated: 1 error (line 10: unsolved goals)
+chapters/06-quantifiers/demos/WrongWitness.lean:10:42: error: unsolved goals
+⊢ 3 < 2
+as expected: unsolved

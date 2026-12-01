@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-01 (Proof Theater model, :::state anchors). Four stuck attempts, one per triage class;
+# keep the docstrings free of the classes, which the lesson asks the learner to find.
+# (a) refund_le_cap: omega fails at a3 (goal balance + amount ≤ cap); the code is wrong.
+# (b) nextSlot_lt: omega fails at b2; false at capacity 0 (n % 0 = n); the statement is wrong.
+# (c) ticket_ne_seven: omega fails at c4 ("No usable constraints found"); ih allows ticket k = 5,
+#     which no run reaches; too weak, carry ticket n = 2 * n instead (examples/TicketStrong).
+# (d) even_product: omega fails at d1 (products are atoms); true, needs the helper lemma
+#     2 ∣ n ∨ 2 ∣ n + 1 (examples/EvenProduct).
+expect = "error omega-failed"

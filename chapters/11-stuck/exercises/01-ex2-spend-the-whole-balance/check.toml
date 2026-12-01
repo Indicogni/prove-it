@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 11-01 core (code), kind (a) at a boundary: the teammate's `cost < balance` refuses a purchase
+# that costs exactly the balance, so spend_ok fails at balance 5, cost 5 (spend 5 5 + 5 = 10).
+# The learner fixes the guard to `cost ≤ balance`. The two statements determine spend on every
+# input.
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["spend"]
+kills           = ["spend_ok", "spend_refused"]
+locked          = ["spend_ok", "spend_refused", "spend_ok_witness", "spend_refused_witness"]
+witness         = ["spend_ok_witness", "spend_refused_witness"]
+witness_applies = { spend_ok_witness = "spend_ok", spend_refused_witness = "spend_refused" }
+hypotheses      = "all-used"
+vocabulary      = ["ite", "Nat.decLe", "Nat.decLt", "instDecidableNot"]
+# Fixer round 1: `search = true` is a workaround (DECISIONS/open-11-construct-rows.md, restore table):
+# ite_eq_left and ite_eq_right have no 11-01 row yet. Remove it when the row lands.
+search     = true

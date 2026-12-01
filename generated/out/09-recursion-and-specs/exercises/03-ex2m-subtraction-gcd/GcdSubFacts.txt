@@ -1,0 +1,5 @@
+09-03-ex2m  GcdSubFacts.lean  (theorem euclid_zero, theorem gcdSub_zero_right, theorem gcdSub_self)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/03-ex2m-subtraction-gcd/GcdSubFacts.lean:44:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/03-ex2m-subtraction-gcd/GcdSubFacts.lean:50:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry gcdSub_zero_right gcdSub_self); fill the GAP regions next

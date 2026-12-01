@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry seq_double seq_consecutive_product"
+goal       = "pass"
+locked     = ["seq_double", "seq_consecutive_product"]
+witness    = "none reason=no hypotheses: both statements are equations between two fixed sequences"
+hypotheses = "all-used"
+# Round-2 fixer: the old statement `n * (n + 1)` closed by `funext n; rfl` (`*` computes on its
+# second number, here `n + 1`). `(n + 1) * n` does not compute, so the rewrites are needed; `rw` is
+# required for that theorem so a later closer cannot skip them.
+tactics_require = { seq_double = ["funext"], seq_consecutive_product = ["funext", "rw"] }

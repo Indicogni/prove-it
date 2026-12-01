@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Chapter 11 hook (README, 11-01 COMMIT b, 11-01 preview). omega fails in the first branch of the
+# split (amount ≤ cap), where the goal is balance + amount ≤ cap, and lists constraints that allow
+# balance + amount > cap. Lean underlines the `split <;> omega` line; the mistake is the guard in
+# `def refund` (it tests the refund, not the new balance): class (a), a bug in the code (M30).
+expect = "error omega-failed"

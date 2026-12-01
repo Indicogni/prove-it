@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 12-06-st (demos/PaysAndConserves.lean after `constructor`, generated state
+# 12-honest-statements/demos/PaysAndConserves@s1): two goals, `case left` with target
+# `tryWithdraw bal amt = some (bal - amt)` and `case right` with target `bal - amt + amt = bal`.
+# The assistant's summary names only the first, so it is not accurate, and it leaves out `right`.
+
+[accurate]
+answer = ["no", "No", "no.", "No."]
+lesson = "12-06"
+
+[left_out]
+answer = ["right", "case right", "bal - amt + amt = bal", "⊢ bal - amt + amt = bal"]
+lesson = "12-06"

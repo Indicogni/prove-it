@@ -1,0 +1,8 @@
+11-stuck/demos/RestateTarget  RestateTarget.lean
+elaborated: 1 error (line 17: omega could not prove the goal:)
+chapters/11-stuck/demos/RestateTarget.lean:17:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+where
+ a := ↑(n + 2) / 2
+as expected: error omega-failed

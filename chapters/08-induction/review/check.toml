@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Review 08 (fixer round 1: a list buffer, not a number, so the review is not a rename of the gate's
+# ledger). The pull request's proof ships inside the `-- @shipped` region with no `sorry`; its one
+# flaw is the premise `buf = []` in the helper `key`, which pins the induction hypothesis to the
+# empty buffer. The step then rewrites with `ih (append buf b)`, and the premise it needs,
+# `append buf b = []`, is left as an unsolved goal. The reference waits on the global rows
+# List.nil and List.cons (DECISIONS/open-08-integrator-requests.md §1).
+expect     = "unsolved"
+goal       = "pass"
+locked     = ["flush_length"]
+witness    = "none reason=the theorem has no hypotheses"
+hypotheses = "all-used"

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 09-06 read-the-error: `lines.filterMap` resolves to `Array.filterMap` (the dot looks in the
+# namespace of the value's type, `Array`), so the argument is an `Array Nat`; `insertionSort`
+# takes a `List Nat`. The fix is `lines.toList.filterMap String.toNat?`, as in
+# examples/SortLines.lean.
+expect = "error app-type-mismatch"

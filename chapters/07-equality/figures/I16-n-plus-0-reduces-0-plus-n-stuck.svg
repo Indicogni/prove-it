@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img">
+  <title>Addition on Nat chooses its row by the number on the right, so n + 0 computes and 0 + n is stuck until n is known</title>
+  <desc>Top: the definition of plus as two rows. Row 1: a + 0 = a. Row 2: a + (b + 1) = (a + b) + 1. The left number a is carried along unread; only the right number decides which row applies. Case 1, n + 0: the right number is the known 0, boxed and marked read; a solid arrow leads to the card row 1, right is 0, which fires; the card for row 2 is dashed and labelled does not apply. Result: n + 0 becomes n, the computation finishes. Case 2, 0 + n: the right number is the variable n, in a dashed box; dashed arrows with question marks lead to both row cards, and neither fires. A dashed card below says stuck: waiting for n, because nothing says whether n is 0 or b + 1. The equation 0 + n = n is still true for every n; it needs a proof, not a computation.</desc>
+  <defs>
+    <marker id="i16a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">+ on Nat reads only its right number</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">two rows; the right number picks one</text>
+
+  <rect class="fig-fill" x="6" y="44" width="288" height="82" rx="10"/>
+  <text class="fig-label" x="16" y="62">THE DEFINITION</text>
+  <text class="fig-muted" x="16" y="82">row 1</text>
+  <text class="fig-ink" x="62" y="82">a + 0</text>
+  <text class="fig-ink" x="150" y="82">=  a</text>
+  <text class="fig-muted" x="16" y="100">row 2</text>
+  <text class="fig-ink" x="62" y="100">a + (b + 1)</text>
+  <text class="fig-ink" x="150" y="100">=  (a + b) + 1</text>
+  <text class="fig-muted" x="150" y="118" text-anchor="middle">a is carried along unread</text>
+
+  <rect class="fig-fill" x="6" y="136" width="288" height="128" rx="10"/>
+  <text class="fig-label" x="16" y="154">CASE 1 · n + 0</text>
+  <text class="fig-goal" x="30" y="192" text-anchor="middle">n</text>
+  <text class="fig-goal" x="50" y="192" text-anchor="middle">+</text>
+  <g class="fig-card"><rect x="64" y="176" width="30" height="24" rx="4"/></g>
+  <text class="fig-goal" x="79" y="192" text-anchor="middle">0</text>
+  <text class="fig-muted" x="79" y="216" text-anchor="middle">known</text>
+  <path class="fig-line-accent" d="M96 186 L130 178" marker-end="url(#i16a)"/>
+  <g class="fig-card closed"><rect x="134" y="164" width="158" height="28" rx="6"/></g>
+  <text class="fig-ink" x="213" y="182" text-anchor="middle">row 1: right is 0</text>
+  <rect class="fig-fence" x="134" y="200" width="158" height="28" rx="6"/>
+  <text class="fig-muted" x="213" y="218" text-anchor="middle">row 2: does not apply</text>
+  <text class="fig-closed" x="150" y="252" text-anchor="middle">✓ row 1 fires: n + 0 becomes n</text>
+
+  <rect class="fig-fill" x="6" y="274" width="288" height="140" rx="10"/>
+  <text class="fig-label" x="16" y="292">CASE 2 · 0 + n</text>
+  <text class="fig-goal" x="30" y="330" text-anchor="middle">0</text>
+  <text class="fig-goal" x="50" y="330" text-anchor="middle">+</text>
+  <g class="fig-card failed"><rect x="64" y="314" width="30" height="24" rx="4"/></g>
+  <text class="fig-goal" x="79" y="330" text-anchor="middle">n</text>
+  <text class="fig-muted" x="79" y="354" text-anchor="middle">unknown</text>
+  <path class="fig-arrow dead" d="M96 322 L130 314" marker-end="url(#i16a)"/>
+  <path class="fig-arrow dead" d="M96 330 L130 342" marker-end="url(#i16a)"/>
+  <g class="fig-card"><rect x="134" y="300" width="158" height="28" rx="6"/></g>
+  <text class="fig-muted" x="213" y="318" text-anchor="middle">row 1: right is 0 ?</text>
+  <g class="fig-card"><rect x="134" y="336" width="158" height="28" rx="6"/></g>
+  <text class="fig-muted" x="213" y="354" text-anchor="middle">row 2: right is b + 1 ?</text>
+  <g class="fig-card failed"><rect x="22" y="374" width="256" height="32" rx="6"/></g>
+  <text class="fig-failed" x="150" y="388" text-anchor="middle">stuck: waiting for n</text>
+  <text class="fig-muted" x="150" y="401" text-anchor="middle">true for all n: it needs a proof</text>
+</svg>

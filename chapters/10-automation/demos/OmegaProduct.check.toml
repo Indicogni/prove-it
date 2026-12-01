@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# 10-02 read-the-error: the counterexample's `where` lines name the atoms.
+expect = "error omega-failed"

@@ -1,0 +1,5 @@
+06-05-ex1  FollowsN.lean  (theorem below_successor_of, theorem pinned_between, theorem two_steps_above)
+elaborated: no errors
+chapters/06-quantifiers/exercises/05-ex1-the-witness-follows-n/FollowsN.lean:16:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/05-ex1-the-witness-follows-n/FollowsN.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry pinned_between two_steps_above); fill the GAP regions next

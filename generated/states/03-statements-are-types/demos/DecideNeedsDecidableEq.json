@@ -1,0 +1,52 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [25, 2, 25, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "DecideNeedsDecidableEq.same_session",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ { loggedIn := true, expired := false, revoked := false } = { loggedIn := true, expired := false, revoked := false }",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := false } = { loggedIn := true, expired := false, revoked := false }",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "decide",
+   "range": [29, 2, 29, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "failed to synthesize\n  Decidable\n    ({ loggedIn := true, expired := false, revoked := false } =\n      { loggedIn := true, expired := false, revoked := false })\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "severity": "error",
+     "range": [29, 2, 29, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "DecideNeedsDecidableEq.same_plain_session",
+   "closed": [],
+   "before":
+   [{"text":
+     "⊢ { loggedIn := true, expired := false, revoked := false } = { loggedIn := true, expired := false, revoked := false }",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := false } = { loggedIn := true, expired := false, revoked := false }",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "03-statements-are-types/demos/DecideNeedsDecidableEq",
+ "decl": "DecideNeedsDecidableEq.same_session"}

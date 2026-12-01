@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "_comment": "Lessons 01-00 and 01-05: sumTo 3 unfolds one line of the definition at a time; sumTo n with a variable n does not. Every pair of neighbouring frames is checked by rfl, and the stuck claim must fail (./prove dev labs).",
+  "source": "chapters/01-values-types-functions/demos/SumToFrames.lean",
+  "defs": ["sumTo"],
+  "open": "SumToFrames",
+  "traces": [
+    { "id": "sumto-3", "title": "sumTo 3, one rewrite at a time", "type": "Nat",
+      "frames": [
+        { "expr": "sumTo 3" },
+        { "expr": "3 + sumTo 2", "why": "the line for a number after 0, with 3 = 2 + 1" },
+        { "expr": "3 + (2 + sumTo 1)", "why": "the same line, for 2" },
+        { "expr": "3 + (2 + (1 + sumTo 0))", "why": "the same line, for 1" },
+        { "expr": "3 + (2 + (1 + 0))", "why": "the line for 0" },
+        { "expr": "3 + (2 + 1)", "why": "compute the innermost sum" },
+        { "expr": "3 + 3", "why": "compute" },
+        { "expr": "6", "why": "compute; no rewrite is left" } ] },
+    { "id": "sumto-n", "title": "sumTo n, for a variable n", "binders": "(n : Nat)", "type": "Nat",
+      "frames": [ { "expr": "sumTo n" } ],
+      "stuck": { "claim": "sumTo n = n * (n + 1) / 2", "why": "which line of sumTo applies depends on whether n is 0, and nobody has said", "out": "01-values-types-functions/demos/SumToStuck" } }
+  ]
+}

@@ -1,0 +1,5 @@
+11-stuck/demos/DaggerTyped  DaggerTyped.lean
+elaborated: 2 errors (line 18: Unknown identifier `a`)
+chapters/11-stuck/demos/DaggerTyped.lean:18:14: error: Unknown identifier `a`
+chapters/11-stuck/demos/DaggerTyped.lean:18:15: error: expected token
+as expected: error unknown-identifier

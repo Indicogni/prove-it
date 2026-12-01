@@ -1,0 +1,6 @@
+11-01-ex2  SpendBoundary.lean  (theorem spend_ok, theorem spend_refused, theorem spend_ok_witness, theorem spend_refused_witness, def spend)
+elaborated: no errors
+chapters/11-stuck/exercises/01-ex2-spend-the-whole-balance/SpendBoundary.lean:17:4: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/01-ex2-spend-the-whole-balance/SpendBoundary.lean:24:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/01-ex2-spend-the-whole-balance/SpendBoundary.lean:31:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

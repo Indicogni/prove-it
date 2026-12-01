@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>For a nested tree, the proof follows the function: two theorems call each other exactly where flatten and flattenAll call each other</title>
+  <desc>Two columns. The left column, labelled the function, has a card flatten, for a tree, above a card flattenAll, for a list of trees. The right column, labelled the proof, has a card length_flatten, for a tree, above a card length_flattenAll, for a list of trees. In each column, an arrow goes down from the tree card to the list card, meaning a call on the node's children; an arrow goes up from the list card to the tree card, meaning a call on the first tree of the list; and a loop on the list card means a call on the rest of the list. Dashed lines join each function card to the theorem card beside it, marked mirrors. Below, a legend repeats the three kinds of call and says that every call is on a smaller piece.</desc>
+  <defs>
+    <marker id="i802ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="56" y="18" text-anchor="middle">the function</text>
+  <text class="fig-label" x="231" y="18" text-anchor="middle">the proof</text>
+  <g class="fig-card"><rect x="8" y="30" width="96" height="38" rx="8"/></g>
+  <text class="fig-goal" x="56" y="46" text-anchor="middle">flatten</text>
+  <text class="fig-muted" x="56" y="61" text-anchor="middle">a tree</text>
+  <g class="fig-card"><rect x="8" y="126" width="96" height="38" rx="8"/></g>
+  <text class="fig-goal" x="56" y="142" text-anchor="middle">flattenAll</text>
+  <text class="fig-muted" x="56" y="157" text-anchor="middle">a list</text>
+  <path class="fig-arrow" d="M32 68 V124" marker-end="url(#i802ah)"/>
+  <path class="fig-arrow" d="M80 126 V70" marker-end="url(#i802ah)"/>
+  <path class="fig-arrow" d="M40 164 C40 196 72 196 72 166" marker-end="url(#i802ah)"/>
+  <g class="fig-card"><rect x="170" y="30" width="122" height="38" rx="8"/></g>
+  <text class="fig-goal" x="231" y="46" text-anchor="middle">length_flatten</text>
+  <text class="fig-muted" x="231" y="61" text-anchor="middle">a tree</text>
+  <g class="fig-card"><rect x="170" y="126" width="122" height="38" rx="8"/></g>
+  <text class="fig-goal" x="231" y="142" text-anchor="middle">length_flattenAll</text>
+  <text class="fig-muted" x="231" y="157" text-anchor="middle">a list</text>
+  <path class="fig-arrow" d="M204 68 V124" marker-end="url(#i802ah)"/>
+  <path class="fig-arrow" d="M258 126 V70" marker-end="url(#i802ah)"/>
+  <path class="fig-arrow" d="M215 164 C215 196 247 196 247 166" marker-end="url(#i802ah)"/>
+  <path class="fig-fence" d="M104 49 H170"/>
+  <path class="fig-fence" d="M104 145 H170"/>
+  <text class="fig-muted" x="137" y="42" text-anchor="middle">mirrors</text>
+  <text class="fig-muted" x="137" y="138" text-anchor="middle">mirrors</text>
+  <text class="fig-ink" x="8" y="226">down: a call on the node's children</text>
+  <text class="fig-ink" x="8" y="244">up: a call on the first tree of a list</text>
+  <text class="fig-ink" x="8" y="262">loop: a call on the rest of the list</text>
+  <text class="fig-accent" x="8" y="288">every call is on a smaller piece</text>
+</svg>

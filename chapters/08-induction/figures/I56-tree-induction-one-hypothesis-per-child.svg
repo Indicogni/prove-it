@@ -1,0 +1,44 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>Induction gives a hypothesis for each field whose type is the type itself: a tree node gets one for each subtree and none for its value</title>
+  <desc>Top panel, the node case of induction on a tree. On the left, a card for the constructor node with three fields in rows: v of type Nat, l of type Tree, r of type Tree. On the right, for each row: beside v, the words "no hypothesis: v is a Nat"; beside l, an arrow to a card "ihl: the claim for l"; beside r, an arrow to a card "ihr: the claim for r". Below them, a wide card: to show, the claim for node v l r, and it may use ihl and ihr. Lower panel, the same rule for Nat and List. The constructor succ has one field, k of type Nat, with an arrow to a card "ih: the claim for k". The constructor cons has two fields: x, the element, with the words "no hypothesis: x is an element", and rest, a list, with an arrow to a card "ih: the claim for rest".</desc>
+  <defs>
+    <marker id="i56ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">the node case of induction t</text>
+  <g class="fig-card"><rect x="10" y="28" width="112" height="112" rx="8"/></g>
+  <text class="fig-goal" x="66" y="48" text-anchor="middle">node</text>
+  <path class="fig-line" d="M18 58 H114"/>
+  <text class="fig-ink" x="20" y="78">v : Nat</text>
+  <text class="fig-ink" x="20" y="104">l : Tree</text>
+  <text class="fig-ink" x="20" y="130">r : Tree</text>
+  <text class="fig-muted" x="150" y="72">no hypothesis:</text>
+  <text class="fig-muted" x="150" y="85">v is a Nat</text>
+  <path class="fig-arrow" d="M96 100 H148" marker-end="url(#i56ah)"/>
+  <g class="fig-card"><rect x="152" y="90" width="138" height="22" rx="6"/></g>
+  <text class="fig-goal" x="160" y="105">ihl : claim for l</text>
+  <path class="fig-arrow" d="M96 126 H148" marker-end="url(#i56ah)"/>
+  <g class="fig-card"><rect x="152" y="116" width="138" height="22" rx="6"/></g>
+  <text class="fig-goal" x="160" y="131">ihr : claim for r</text>
+  <g class="fig-card"><rect x="10" y="154" width="280" height="42" rx="8"/></g>
+  <text class="fig-ink" x="150" y="172" text-anchor="middle">to show: the claim for node v l r</text>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">it may use ihl and ihr</text>
+  <text class="fig-label" x="8" y="230">the same rule for Nat and List</text>
+  <g class="fig-card"><rect x="10" y="242" width="112" height="50" rx="8"/></g>
+  <text class="fig-goal" x="66" y="260" text-anchor="middle">succ</text>
+  <path class="fig-line" d="M18 268 H114"/>
+  <text class="fig-ink" x="20" y="284">k : Nat</text>
+  <path class="fig-arrow" d="M96 280 H148" marker-end="url(#i56ah)"/>
+  <g class="fig-card"><rect x="152" y="270" width="138" height="22" rx="6"/></g>
+  <text class="fig-goal" x="160" y="285">ih : claim for k</text>
+  <g class="fig-card"><rect x="10" y="306" width="112" height="80" rx="8"/></g>
+  <text class="fig-goal" x="66" y="324" text-anchor="middle">cons</text>
+  <path class="fig-line" d="M18 332 H114"/>
+  <text class="fig-ink" x="20" y="350">x : α</text>
+  <text class="fig-ink" x="20" y="374">rest : List α</text>
+  <text class="fig-muted" x="150" y="337">no hypothesis:</text>
+  <text class="fig-muted" x="150" y="350">x is an element</text>
+  <path class="fig-arrow" d="M114 370 H148" marker-end="url(#i56ah)"/>
+  <g class="fig-card"><rect x="152" y="360" width="138" height="22" rx="6"/></g>
+  <text class="fig-goal" x="160" y="375">ih : claim for rest</text>
+</svg>

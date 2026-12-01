@@ -1,0 +1,7 @@
+08-induction/demos/EvOneCaseLeft  EvOneCaseLeft.lean
+elaborated: 1 error (line 15: unsolved goals)
+chapters/08-induction/demos/EvOneCaseLeft.lean:15:31: error: unsolved goals
+case add_two
+h✝ : Ev (0 + 1)
+⊢ False
+as expected: unsolved

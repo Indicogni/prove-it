@@ -1,0 +1,4 @@
+09-01-st  ShippingSplit.lean  (theorem cost_extras_le, theorem free_shipping)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/01-st-which-if-splits-first/ShippingSplit.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry free_shipping free_shipping_witness); fill the GAP regions next

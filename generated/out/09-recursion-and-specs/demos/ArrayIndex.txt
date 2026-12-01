@@ -1,0 +1,3 @@
+09-recursion-and-specs/demos/ArrayIndex  ArrayIndex.lean
+elaborated: no errors
+as expected: sorry third

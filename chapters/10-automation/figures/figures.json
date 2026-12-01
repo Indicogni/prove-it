@@ -37,7 +37,7 @@
     },
     {
       "id": "I65",
-      "title": "Before and after `simp` (the residue)",
+      "title": "Before and after `simp` (the residue), and the ways `simp` ends",
       "form": [
         "S",
         "G"
@@ -53,7 +53,7 @@
       "id": "I66",
       "title": "`grind`'s congruence closure, sketched",
       "form": [
-        "S"
+        "F"
       ],
       "placements": [
         {
@@ -61,6 +61,19 @@
         }
       ],
       "misread": "`grind` tries every lemma"
+    },
+    {
+      "id": "I66b",
+      "title": "E-matching on three steps of two: two patterns fire on the goal's terms, the new terms fire again, and the closed goal ends the run",
+      "form": [
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "10-03"
+        }
+      ],
+      "misread": "e-matching stops when it has the instances the goal needs"
     },
     {
       "id": "I67",
@@ -74,6 +87,32 @@
         }
       ],
       "misread": "accept suggestions unread"
+    },
+    {
+      "id": "I1000",
+      "title": "The simp set and `simp only`: which lemmas each call may use",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "10-01"
+        }
+      ],
+      "misread": "`simp only [l]` also uses the default simp set"
+    },
+    {
+      "id": "I1001",
+      "title": "A `Decidable` instance: a `Bool` and the evidence that it tells the truth",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "10-02"
+        }
+      ],
+      "misread": "a `Decidable` instance is only a `Bool`"
     }
   ]
 }

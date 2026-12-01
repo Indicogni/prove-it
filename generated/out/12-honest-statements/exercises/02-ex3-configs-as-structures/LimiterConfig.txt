@@ -1,0 +1,5 @@
+12-02-ex3  LimiterConfig.lean  (theorem bad_config_empty, theorem good_config_exists)
+elaborated: no errors
+chapters/12-honest-statements/exercises/02-ex3-configs-as-structures/LimiterConfig.lean:30:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/02-ex3-configs-as-structures/LimiterConfig.lean:35:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bad_config_empty good_config_exists); fill the GAP regions next

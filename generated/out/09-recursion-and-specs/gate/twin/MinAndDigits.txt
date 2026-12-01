@@ -1,0 +1,7 @@
+09-gate-twin  MinAndDigits.lean  (theorem tenth_lt, theorem minList_mem, theorem minList_le, theorem digits_mul_ten)
+elaborated: no errors
+chapters/09-recursion-and-specs/gate/twin/MinAndDigits.lean:20:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/gate/twin/MinAndDigits.lean:36:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/gate/twin/MinAndDigits.lean:41:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/gate/twin/MinAndDigits.lean:46:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tenth_lt digits minList_mem minList_le digits_mul_ten); fill the GAP regions next

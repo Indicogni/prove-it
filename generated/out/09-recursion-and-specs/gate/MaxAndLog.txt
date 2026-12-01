@@ -1,0 +1,7 @@
+09-gate  MaxAndLog.lean  (theorem half_lt, theorem maxList_mem, theorem le_maxList, theorem log2_double)
+elaborated: no errors
+chapters/09-recursion-and-specs/gate/MaxAndLog.lean:21:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/gate/MaxAndLog.lean:37:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/gate/MaxAndLog.lean:42:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/gate/MaxAndLog.lean:47:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry half_lt log2 maxList_mem le_maxList log2_double); fill the GAP regions next

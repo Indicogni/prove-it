@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 418" role="img">
+  <title>When x does not go before y, the new second element is x or z, and both are at least y; splitting the goal and the hypothesis gives four pairings, two that match and two that cannot happen</title>
+  <desc>Top panel: inserting x into a sorted list y :: z :: rest when x is not at most y. y stays first and x goes into the rest. Two outcomes are drawn as rows of boxes. If x ≤ z, the list becomes y, x, z, rest: the second element is x, and y ≤ x because x is not at most y. Otherwise it becomes y, z, then insert x rest: the second element is z, and y ≤ z because the input was sorted. Bottom panel: a two by two grid. The rows are the two cases of splitting the if in the goal, x ≤ z and not x ≤ z. The columns are the two cases of splitting the same if in the induction hypothesis. The two cells on the diagonal match: each is closed by the rule cons, with y then x, or y then z. The two cells off the diagonal are dashed and marked impossible: they hold both x ≤ z and not x ≤ z, and omega closes them.</desc>
+  <text class="fig-label" x="8" y="16">x does not go before y</text>
+  <text class="fig-muted" x="8" y="32">so y stays first, and x goes into z :: rest</text>
+  <text class="fig-ink" x="8" y="62">x ≤ z</text>
+  <g class="fig-card"><rect x="70" y="46" width="34" height="24" rx="5"/></g>
+  <text class="fig-goal" x="87" y="62" text-anchor="middle">y</text>
+  <g class="fig-card"><rect x="108" y="46" width="34" height="24" rx="5"/></g>
+  <text class="fig-accent" x="125" y="62" text-anchor="middle">x</text>
+  <g class="fig-card"><rect x="146" y="46" width="34" height="24" rx="5"/></g>
+  <text class="fig-goal" x="163" y="62" text-anchor="middle">z</text>
+  <g class="fig-card"><rect x="184" y="46" width="54" height="24" rx="5"/></g>
+  <text class="fig-goal" x="211" y="62" text-anchor="middle">rest</text>
+  <text class="fig-muted" x="70" y="88">second is x: y ≤ x, as ¬ x ≤ y</text>
+  <text class="fig-ink" x="8" y="118">¬ x ≤ z</text>
+  <g class="fig-card"><rect x="70" y="102" width="34" height="24" rx="5"/></g>
+  <text class="fig-goal" x="87" y="118" text-anchor="middle">y</text>
+  <g class="fig-card"><rect x="108" y="102" width="34" height="24" rx="5"/></g>
+  <text class="fig-goal" x="125" y="118" text-anchor="middle">z</text>
+  <g class="fig-card"><rect x="146" y="102" width="112" height="24" rx="5"/></g>
+  <text class="fig-accent" x="202" y="118" text-anchor="middle">insert x rest</text>
+  <text class="fig-muted" x="70" y="144">second is z: y ≤ z, input sorted</text>
+  <line class="fig-line" x1="8" y1="162" x2="292" y2="162"/>
+  <text class="fig-label" x="8" y="184">split the goal, then split ih</text>
+  <text class="fig-ink" x="191" y="204" text-anchor="middle">split at ih</text>
+  <text class="fig-muted" x="139" y="220" text-anchor="middle">x ≤ z</text>
+  <text class="fig-muted" x="243" y="220" text-anchor="middle">¬ x ≤ z</text>
+  <text class="fig-ink" x="8" y="220">split goal</text>
+  <text class="fig-muted" x="8" y="270">x ≤ z</text>
+  <text class="fig-muted" x="8" y="354">¬ x ≤ z</text>
+  <g class="fig-card closed"><rect x="90" y="228" width="98" height="76" rx="8"/></g>
+  <text class="fig-closed" x="139" y="246" text-anchor="middle">✓ closed</text>
+  <text class="fig-ink" x="139" y="262" text-anchor="middle">they match:</text>
+  <text class="fig-ink" x="139" y="278" text-anchor="middle">rule cons,</text>
+  <text class="fig-ink" x="139" y="294" text-anchor="middle">y then x</text>
+  <g class="fig-card failed"><rect x="194" y="228" width="98" height="76" rx="8"/></g>
+  <text class="fig-failed" x="243" y="246" text-anchor="middle">impossible</text>
+  <text class="fig-ink" x="243" y="262" text-anchor="middle">x ≤ z and</text>
+  <text class="fig-ink" x="243" y="278" text-anchor="middle">¬ x ≤ z:</text>
+  <text class="fig-ink" x="243" y="294" text-anchor="middle">omega</text>
+  <g class="fig-card failed"><rect x="90" y="312" width="98" height="76" rx="8"/></g>
+  <text class="fig-failed" x="139" y="330" text-anchor="middle">impossible</text>
+  <text class="fig-ink" x="139" y="346" text-anchor="middle">¬ x ≤ z and</text>
+  <text class="fig-ink" x="139" y="362" text-anchor="middle">x ≤ z:</text>
+  <text class="fig-ink" x="139" y="378" text-anchor="middle">omega</text>
+  <g class="fig-card closed"><rect x="194" y="312" width="98" height="76" rx="8"/></g>
+  <text class="fig-closed" x="243" y="330" text-anchor="middle">✓ closed</text>
+  <text class="fig-ink" x="243" y="346" text-anchor="middle">they match:</text>
+  <text class="fig-ink" x="243" y="362" text-anchor="middle">rule cons,</text>
+  <text class="fig-ink" x="243" y="378" text-anchor="middle">y then z</text>
+  <text class="fig-muted" x="150" y="410" text-anchor="middle">split the goal only, and ih keeps its if</text>
+</svg>

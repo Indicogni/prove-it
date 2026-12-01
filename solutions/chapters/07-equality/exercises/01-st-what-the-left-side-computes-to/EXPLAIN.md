@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 07-01-st · Model answer
+
+The left side `(e.mul (Expr.num 1)).eval` computes by the `mul` line of `eval` to `e.eval * (Expr.num 1).eval`, then to `e.eval * 1`. Multiplication looks at its second number: `1` is `0 + 1`, so `e.eval * 1` is `e.eval * 0 + e.eval`, and `e.eval * 0` is `0`. That leaves `0 + e.eval`, and there the computation stops: `+` needs to know the number on its right, and `e.eval` is unknown because `e` is. So `rfl` was the wrong tool, not a sign that the rule is wrong: the teammate's `hz` at `e.eval` is exactly the missing fact, and `exact hz e.eval` closes the goal because `exact` compares types up to computation. The proof covers every expression `e`, given `hz`; it does not prove `hz`, which needs induction (chapter 08) or the library (lesson 07-02).

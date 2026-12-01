@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `split at h` at anchor r4 there are two goals. Write the case name of the second one.
+[second_case_r4]
+answer = ""
+
+# 2. In that second goal, `split at h` added a hypothesis named `h✝`. Write its type.
+[added_r4]
+answer = ""
+
+# 3. After `split at h` at anchor r7, the second goal has a hypothesis `heq✝`. Write the value it
+# says the recursive call returned.
+[call_result_r7]
+answer = ""
+
+# 4. How many goals does `cases h` at anchor r11 leave? Write a number.
+[goals_r11]
+answer = ""

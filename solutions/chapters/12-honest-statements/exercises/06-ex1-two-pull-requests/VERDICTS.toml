@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 12-06-ex1. pr1: the helper orderedInsert_sorted is `sorry`; the build warns
+# at the helper only, and insertionSort_sorted's axiom list holds sorryAx (./prove axioms names it
+# per theorem; ./prove check reports both declarations). Its statement is the agreed one, but at
+# question 2 the always-empty sort survives `Sorted`: a note for the review, found by hand;
+# question 5 gives the evidence line. pr2: `deposit_exact` is the agreed statement; the constant
+# mutant (`0`) and the stonewall mutant (`bal`) are both killed: with either body the statement is
+# false at bal = 1, amt = 1 (on a scratch copy the PR's `omega` fails); no hypothesis; the `-` never stops at 0 for the real deposit (junk
+# harmless); standard axioms only.
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms", "check"]
+target   = "audit/pr1"
+lesson   = "12-05"
+
+[pr2]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr2"
+lesson   = "12-06"

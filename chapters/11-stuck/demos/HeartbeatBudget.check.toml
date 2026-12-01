@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-06 (M77): a heartbeat timeout pinned with #guard_msgs under a deliberately tiny
+# budget (200, the default is 200000), and the same finite work passing at 2000. On this pin
+# the loops of LoopLimits stop at maxRecDepth before any heartbeat limit, so the timeout message
+# is shown here, on finite work, and the lesson says so. The worker's normaliser rewrites the
+# number in "maximum number of heartbeats (…)" in generated output; the pin is in the source.
+expect = "pass"

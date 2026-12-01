@@ -1,0 +1,32 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>In the second round the new terms fire the rule again: f 1 and f 2 give the instance at 1, f 4 gives the instance at 4, and every other match repeats an instance already on the board</title>
+  <desc>Frame 2 of 3. The rule card stays at the top with its two patterns. Below, the new terms from round one: f 2, f 4 and f 1. An arrow labelled round two leads to two instance cards. First: f 1 by the pattern f n, and f 2 by the pattern f of n plus 1, both with n equal to 1, write f 2 = f 1 + 2. Second: f 4 by the pattern f n, with n equal to 4, writes f 5 = f 4 + 2. A note says the other matches repeat instances already on the board, and that each instance can bring a new term, a cascade.</desc>
+  <defs>
+    <marker id="ah66b" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">2  round two: the new terms</text>
+  <g class="fig-card"><rect x="8" y="24" width="284" height="54" rx="8"/></g>
+  <text class="fig-muted" x="16" y="39">the rule hf</text>
+  <text class="fig-goal" x="150" y="55" text-anchor="middle">f (n + 1) = f n + 2</text>
+  <text class="fig-muted" x="150" y="71" text-anchor="middle">two patterns: f (n + 1) and f n</text>
+  <text class="fig-muted" x="16" y="98">new terms:</text>
+  <g class="fig-card"><rect x="100" y="86" width="56" height="24" rx="6"/></g>
+  <text class="fig-accent" x="128" y="102" text-anchor="middle">f 2</text>
+  <g class="fig-card"><rect x="166" y="86" width="56" height="24" rx="6"/></g>
+  <text class="fig-accent" x="194" y="102" text-anchor="middle">f 4</text>
+  <g class="fig-card"><rect x="232" y="86" width="56" height="24" rx="6"/></g>
+  <text class="fig-accent" x="260" y="102" text-anchor="middle">f 1</text>
+  <path class="fig-arrow" d="M194 112 V128" marker-end="url(#ah66b)"/>
+  <text class="fig-label" x="202" y="124">round two</text>
+  <g class="fig-card"><rect x="16" y="132" width="268" height="36" rx="6"/></g>
+  <text class="fig-muted" x="150" y="146" text-anchor="middle">f 1 by f n, f 2 by f (n + 1): n := 1</text>
+  <text class="fig-ink" x="150" y="161" text-anchor="middle">f 2 = f 1 + 2</text>
+  <g class="fig-card"><rect x="16" y="174" width="268" height="36" rx="6"/></g>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">f 4, pattern f n, n := 4</text>
+  <text class="fig-ink" x="150" y="203" text-anchor="middle">f 5 = f 4 + 2</text>
+  <text class="fig-muted" x="150" y="234" text-anchor="middle">every other match repeats an</text>
+  <text class="fig-muted" x="150" y="248" text-anchor="middle">instance already on the board</text>
+  <text class="fig-ink" x="150" y="274" text-anchor="middle">each instance can bring a new term,</text>
+  <text class="fig-ink" x="150" y="288" text-anchor="middle">and new terms can match: a cascade</text>
+</svg>

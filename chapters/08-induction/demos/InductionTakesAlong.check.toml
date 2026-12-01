@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 08-04: `induction n` takes along the hypotheses that mention `n` (hn becomes a premise of
+# ih and comes back for k + 1) and leaves the others (ha) fixed. The step is left as `sorry`:
+# only the state after the induction line is shown.
+expect = "sorry sumLoop_small"

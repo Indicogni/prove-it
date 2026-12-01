@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 12-06-st (added by the 12-06 builder): the state after `constructor` holds two goals, `left` and
+# `right`; the exercise sets an assistant's one-line summary that names only the first beside it
+# (M76 revisit). States from generated/states (12-honest-statements/demos/PaysAndConserves@s1).
+expect = "pass"

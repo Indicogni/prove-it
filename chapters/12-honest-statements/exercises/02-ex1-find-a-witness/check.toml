@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 12-02-ex1: a witness (anonymous constructor with decide) and a refutation (intro, omega).
+# Neither statement has hypotheses of its own, so there is nothing to witness.
+expect     = "sorry new_rules_witness new_cap_clash"
+goal       = "pass"
+locked     = ["cap500_witness", "cap80_clash", "new_rules_witness", "new_cap_clash"]
+witness    = "none reason=existence statements and a refutation have no hypotheses to satisfy"
+hypotheses = "all-used"

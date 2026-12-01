@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+The step takes one 4 off and asks the strong hypothesis about `n - 4`, which needs `12 ≤ n - 4`, so it works from 16 on. The amounts 12 to 15 therefore go to the hand-made branch: 12 is three 4s, 13 is two 4s and a 5, 14 is a 4 and two 5s, 15 is three 5s. With only 12 to 14 by hand, 15 reaches the step and the side condition `12 ≤ 11` has no proof. A step that takes a 5 off works as well, with the five amounts 12 to 16 by hand. The theorem says nothing about the fewest stamps, and nothing below 12, where 11 cannot be paid.

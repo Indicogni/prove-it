@@ -1,0 +1,8 @@
+12-honest-statements/demos/ContradictionNeedsUnfold  ContradictionNeedsUnfold.lean
+elaborated: 1 error (line 24: Tactic `contradiction` failed)
+chapters/12-honest-statements/demos/ContradictionNeedsUnfold.lean:24:2: error: Tactic `contradiction` failed
+
+h : ∀ (xs : List Nat), SortsTo xs (mySort xs)
+h1 : SortsTo [1] (mySort [1])
+⊢ False
+as expected: error contradiction-failed

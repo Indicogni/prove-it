@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 11-04-st · Model answer
+
+The plan fails at the assembly of `twelve_dvd_prod4`, before any lemma is proved: Lean underlines the argument `four_dvd_prod4 n` and reports an application type mismatch. The lemma `four_dvd_prod4` states `4 ∣ n * (n + 1) * ((n + 2) * (n + 3))`, the two-pair grouping copied from the warm-up, while the assembly needs `4 ∣ n * (n + 1) * (n + 2) * (n + 3)`, the expected type in the message. The two products are the same number, but they are not definitionally equal: no unfolding turns one grouping into the other (lesson 11-03), so the argument does not fit; regrouping needs a lemma. The fix is to restate `four_dvd_prod4` with the assembly's product, then prove it; writing the plan first found the mismatch before any proof was wasted on the wrong statement.

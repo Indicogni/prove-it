@@ -1,0 +1,14 @@
+08-induction/demos/JumpBackStuck  JumpBackStuck.lean
+elaborated: 1 error (line 30: omega could not prove the goal:)
+chapters/08-induction/demos/JumpBackStuck.lean:30:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - 2*b ≥ 0
+  a - 2*c ≤ -2
+where
+ a := ↑(length rest)
+ b := ↑(pairs rest)
+ c := ↑(pairs (x :: rest))
+as expected: error omega-failed

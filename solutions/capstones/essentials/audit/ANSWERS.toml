@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of the essentials capstone's audit part. tag: the taxonomy tag (AUTHORING §4.11)
+# for a proof that rests on `native_decide`. statement: the package writes `(minutes : Nat)
+# (h : 1440 > minutes)` where the contract writes `(m : Nat) (hm : m < 1440)`; `a > b` is notation
+# for `b < a`, and the names of bound variables carry no meaning, so the two say the same.
+
+[tag]
+answer = ["native-decide-trust", "`native-decide-trust`"]
+lesson = "12-05"
+
+[statement]
+answer = ["same", "`same`", "Same"]
+lesson = "12-06"

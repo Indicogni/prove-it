@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Planning questions for `two_sums`, answered before you fill the GAPs. Write each answer between
+# the quotes.
+
+# A `calc` for `two_sums` needs a middle line between `(a + b) * (c + d)` and
+# `a * c + a * d + (b * c + b * d)`. Three candidates:
+#   a:  _ = a * (c + d) + b * (c + d)
+#   b:  _ = (a + b) * c + (a + b) * d
+#   c:  _ = a * c + b * d
+# Which candidate is a dead end, a line that no reason can ever prove? Write the letter, lower case.
+[dead_middle]
+answer = ""
+
+# Candidate b starts with a different rule. On the goal of `two_sums`, what is the left side of the
+# goal after `rw [Nat.mul_add]`? Write it as Lean prints it, with one space on each side of every
+# `+` and `*`, the left side alone, without backticks.
+[after_mul_add]
+answer = ""

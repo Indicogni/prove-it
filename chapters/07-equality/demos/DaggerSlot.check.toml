@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-03 (:::read-the-error, and :::state at d1 for figure I55's generated half). After
+# `rw [h] at s` the old slot cannot be removed, because the goal mentions it: it stays as `s✝`, and
+# the new `s : Slot 8` is a different value as far as the goal knows, so `exact s.inRange` is a type
+# mismatch (`s.index < 8` against `s✝.index < 8`). The fix rewrites the goal instead: `rw [← h]`.
+expect = "error type-mismatch"

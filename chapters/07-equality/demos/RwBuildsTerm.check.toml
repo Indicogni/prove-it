@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-02 (the :::from-math fold: rw builds its proof from Eq.mpr and congrArg, with the
+# goal abstracted at the rewritten place) and CONCEPTS.md (07-02, "Equality as a value").
+expect = "pass"

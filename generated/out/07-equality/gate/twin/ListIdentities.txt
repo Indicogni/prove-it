@@ -1,0 +1,8 @@
+07-gate-twin  ListIdentities.lean  (theorem append_nil_mid, theorem regroup, theorem length_comm, theorem length_double, theorem length_twice)
+elaborated: no errors
+chapters/07-equality/gate/twin/ListIdentities.lean:15:8: warning: declaration uses `sorry`
+chapters/07-equality/gate/twin/ListIdentities.lean:21:8: warning: declaration uses `sorry`
+chapters/07-equality/gate/twin/ListIdentities.lean:37:8: warning: declaration uses `sorry`
+chapters/07-equality/gate/twin/ListIdentities.lean:45:8: warning: declaration uses `sorry`
+chapters/07-equality/gate/twin/ListIdentities.lean:51:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry append_nil_mid regroup length_comm length_double length_twice); fill the GAP regions next

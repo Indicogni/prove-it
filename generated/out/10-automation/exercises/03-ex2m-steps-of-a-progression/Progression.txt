@@ -1,0 +1,5 @@
+10-03-ex2m  Progression.lean  (theorem three_steps, theorem two_steps_anywhere, theorem steps_closed_form, theorem two_steps_anywhere_witness, theorem steps_closed_form_witness)
+elaborated: no errors
+chapters/10-automation/exercises/03-ex2m-steps-of-a-progression/Progression.lean:24:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/03-ex2m-steps-of-a-progression/Progression.lean:31:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_steps_anywhere steps_closed_form two_steps_anywhere_witness steps_closed_form_witness); fill the GAP regions next

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions.
+
+[bad_value]
+answer = ""
+
+[reached]
+answer = ""
+
+[kind]
+answer = ""
+
+[repair]
+answer = ""

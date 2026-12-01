@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry add_two peano_add_one mul_zero_free"
+goal       = "pass"
+locked     = ["add_zero_free", "add_two", "peano_add_one", "mul_zero_free"]
+witness    = "none reason=no hypotheses: each statement quantifies over a number only"
+hypotheses = "all-used"
+# `rfl` alone closes peano_add_one and mul_zero_free; the item asks for the visible step first.
+tactics_require = { peano_add_one = ["unfold"], mul_zero_free = ["change"] }

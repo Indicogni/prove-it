@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# The first copy, `euclidMeasureOnly`, is refused under `#guard_msgs` (its message is pinned in
+# the file); Lean keeps it with `sorry`, so the file as a whole elaborates to `sorry` for it.
+# The second copy, `euclid`, is accepted and uses only `propext` and `Quot.sound`.
+expect = "sorry euclidMeasureOnly"

@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 06. The contract is a for-all-there-exists statement (a timeout per request); the assistant returned a theorem with the same name whose quantifiers are swapped (one timeout for all requests) and which adds a hypothesis capping every cost at 30000. Its proof is correct for its own statement. Revealed by the statement lock when the assistant's theorem is pasted over the contract."
+}

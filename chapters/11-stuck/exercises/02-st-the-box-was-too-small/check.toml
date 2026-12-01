@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 11-02 read-the-state: four answers about demos/BoxMissed.lean (three bounded `decide` checks of
+# n * n < 3 * n + 10 and one #eval), graded against solutions/…/ANSWERS.toml. The claim holds for
+# n = 0 to 4 and fails from n = 5 on (25 < 25 is false).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

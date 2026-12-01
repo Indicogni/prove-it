@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 11-02-st (read the proof state). The two failing boxes are pinned by #guard_msgs; error recovery
+# leaves `sq_lt_below_ten` and `sq_lt_below_six` with a synthetic sorry. The claim holds for n = 0
+# to 4 and fails from n = 5 on (25 < 25 is false), so the box below 5 passes and the box below 6
+# fails.
+expect = "sorry sq_lt_below_ten sq_lt_below_six"

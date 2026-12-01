@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 12-03 core (code), blank proofs: the content half of tryWithdraw's spec (12-01 proved the shape
+# half, tryWithdraw_sound, in demos/SoundnessOnly). The guard lives in the result type (Option).
+expect     = "sorry tryWithdraw_pays tryWithdraw_refuses tryWithdraw_pays_witness tryWithdraw_refuses_witness"
+goal       = "pass"
+locked     = ["tryWithdraw_pays", "tryWithdraw_refuses", "tryWithdraw_pays_witness", "tryWithdraw_refuses_witness"]
+witness    = ["tryWithdraw_pays_witness", "tryWithdraw_refuses_witness"]
+witness_applies = { tryWithdraw_pays_witness = "tryWithdraw_pays", tryWithdraw_refuses_witness = "tryWithdraw_refuses" }
+hypotheses = "all-used"

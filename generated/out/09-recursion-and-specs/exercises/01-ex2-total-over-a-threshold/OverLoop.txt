@@ -1,0 +1,4 @@
+09-01-ex2  OverLoop.lean  (theorem countLoop_eq, theorem overLoop_eq)
+elaborated: no errors
+chapters/09-recursion-and-specs/exercises/01-ex2-total-over-a-threshold/OverLoop.lean:46:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry overLoop_eq); fill the GAP regions next

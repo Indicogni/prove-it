@@ -1,0 +1,4 @@
+08-05-ex2m  Stamps45.lean  (theorem postage, theorem stamps45, theorem stamps45_witness)
+elaborated: no errors
+chapters/08-induction/exercises/05-ex2m-stamps-of-four-and-five/Stamps45.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry stamps45 stamps45_witness); fill the GAP regions next

@@ -1,0 +1,5 @@
+06-quantifiers/demos/SpecializeForgets  SpecializeForgets.lean
+elaborated: no errors
+chapters/06-quantifiers/demos/SpecializeForgets.lean:11:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/demos/SpecializeForgets.lean:20:8: warning: declaration uses `sorry`
+as expected: sorry both_can_edit both_can_edit_have

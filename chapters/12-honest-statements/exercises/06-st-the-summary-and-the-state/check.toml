@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 12-06-st. Read-the-proof-state item (M76 revisit) on demos/PaysAndConserves.lean at s1 (after
+# `constructor`): an assistant's one-line summary names one goal; Lean shows two. Answers graded
+# against solutions/…/ANSWERS.toml.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

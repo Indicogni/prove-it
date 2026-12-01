@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 11-03 core (code). g1: exact? fails on the folded goal `prevSlot cursor capacity < capacity`
+# (policy spike); after `unfold prevSlot` it finds Nat.mod_lt. `exact Nat.mod_lt _ h` also closes
+# the folded goal directly. omega fails on both goals (a remainder by a variable is an atom);
+# simp makes no progress on g2, and `simp [prevSlot]` leaves g1 open. g2: Nat.mod_le. search =
+# true (no construct rows yet; finding the lemma is the exercise). Search tactics denied so the
+# final file names its lemmas.
+expect          = "sorry prevSlot_lt bucket_le prevSlot_lt_witness"
+goal            = "pass"
+locked          = ["prevSlot_lt", "bucket_le"]
+witness         = ["prevSlot_lt_witness"]
+witness_applies = { prevSlot_lt_witness = "prevSlot_lt" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?"]

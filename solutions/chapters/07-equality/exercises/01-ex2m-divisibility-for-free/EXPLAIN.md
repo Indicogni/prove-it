@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 07-01-ex2m · Model answer
+
+`d ∣ n` means some `c` has `n = d * c`, so each proof names `c` with `exists` and leaves an equation that `exists` tries to close by computation. With `c = 0`, `d * 0` is `0` by the first line of `*`, and with `c = b` the two sides of `a * b = a * b` are the same term, so both close at once. With `c = 1`, `d * 1` computes to `0 + d` and stops, because `+` looks at the number on its right and `d` is unknown; the goal `d = d * 1` is true but not by computation, so `dvd_self_of` takes `hone` and uses it at `d`. Without `hone`, the goal `d = d * 1` has no proof by computation; with the witness `0` instead of `1`, the equation `d = d * 0` is false for every `d` above `0`. The theorem says nothing about `Int`, and it relies on a hypothesis that the library proves in lesson 07-02.

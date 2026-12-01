@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# 10-05 read-the-error: `simp only … at ih ⊢` is the fix (examples/SumTo.lean, built by the lesson).
+expect = "error omega-failed"

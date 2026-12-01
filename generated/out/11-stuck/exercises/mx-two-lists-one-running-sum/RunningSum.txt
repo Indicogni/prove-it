@@ -1,0 +1,4 @@
+11-mx  RunningSum.lean  (theorem sumAcc_append)
+elaborated: no errors
+chapters/11-stuck/exercises/mx-two-lists-one-running-sum/RunningSum.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sumAcc_append); fill the GAP regions next

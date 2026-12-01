@@ -1,0 +1,4 @@
+11-stuck/demos/DaggerUnknown  DaggerUnknown.lean
+elaborated: 1 error (line 19: Unknown identifier `ih`)
+chapters/11-stuck/demos/DaggerUnknown.lean:19:14: error: Unknown identifier `ih`
+as expected: error unknown-identifier

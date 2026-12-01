@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 08-03-st (demos/OneChildForgotten.lean). One string per answer: a list of
+# accepted forms and a `lesson` key make `--reference` print "no answer yet"
+# (DECISIONS/open-07-01-answers-reference.md); the README names the exact form asked for.
+
+[unused_hypothesis]
+answer = "ihr"
+
+[leftover_term]
+answer = "size (mirror r)"

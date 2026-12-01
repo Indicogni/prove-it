@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 10-03-st (read the values in two grind reports:
+# demos/GrindLowerNoHyp.lean and demos/GrindNextBlackBox.lean). The engine trims and collapses
+# runs of spaces but does not remove them, so each statement is listed with and without spaces
+# around its operator and its colon (DECISIONS/open-10-engine-requests.md §6).
+
+[which_branch]
+answer = ["B", "b"]
+lesson = "10-03"
+
+[real_value]
+answer = ["0", "`0`", "maxMs", "0 (maxMs)"]
+lesson = "10-03"
+
+[missing_fact]
+answer = ["minMs≤maxMs", "minMs≤ maxMs", "minMs ≤maxMs", "minMs ≤ maxMs", "minMs<=maxMs", "minMs<= maxMs", "minMs <=maxMs", "minMs <= maxMs", "maxMs≥minMs", "maxMs≥ minMs", "maxMs ≥minMs", "maxMs ≥ minMs", "maxMs>=minMs", "maxMs>= minMs", "maxMs >=minMs", "maxMs >= minMs", "hValid", "hValid:minMs≤maxMs", "hValid:minMs≤ maxMs", "hValid:minMs ≤maxMs", "hValid:minMs ≤ maxMs", "hValid:minMs<=maxMs", "hValid:minMs<= maxMs", "hValid:minMs <=maxMs", "hValid:minMs <= maxMs", "hValid: minMs≤maxMs", "hValid: minMs≤ maxMs", "hValid: minMs ≤maxMs", "hValid: minMs ≤ maxMs", "hValid: minMs<=maxMs", "hValid: minMs<= maxMs", "hValid: minMs <=maxMs", "hValid: minMs <= maxMs", "hValid :minMs≤maxMs", "hValid :minMs≤ maxMs", "hValid :minMs ≤maxMs", "hValid :minMs ≤ maxMs", "hValid :minMs<=maxMs", "hValid :minMs<= maxMs", "hValid :minMs <=maxMs", "hValid :minMs <= maxMs", "hValid : minMs≤maxMs", "hValid : minMs≤ maxMs", "hValid : minMs ≤maxMs", "hValid : minMs ≤ maxMs", "hValid : minMs<=maxMs", "hValid : minMs<= maxMs", "hValid : minMs <=maxMs", "hValid : minMs <= maxMs", "(hValid:minMs≤maxMs)", "(hValid:minMs≤ maxMs)", "(hValid:minMs ≤maxMs)", "(hValid:minMs ≤ maxMs)", "(hValid:minMs<=maxMs)", "(hValid:minMs<= maxMs)", "(hValid:minMs <=maxMs)", "(hValid:minMs <= maxMs)", "(hValid: minMs≤maxMs)", "(hValid: minMs≤ maxMs)", "(hValid: minMs ≤maxMs)", "(hValid: minMs ≤ maxMs)", "(hValid: minMs<=maxMs)", "(hValid: minMs<= maxMs)", "(hValid: minMs <=maxMs)", "(hValid: minMs <= maxMs)", "(hValid :minMs≤maxMs)", "(hValid :minMs≤ maxMs)", "(hValid :minMs ≤maxMs)", "(hValid :minMs ≤ maxMs)", "(hValid :minMs<=maxMs)", "(hValid :minMs<= maxMs)", "(hValid :minMs <=maxMs)", "(hValid :minMs <= maxMs)", "(hValid : minMs≤maxMs)", "(hValid : minMs≤ maxMs)", "(hValid : minMs ≤maxMs)", "(hValid : minMs ≤ maxMs)", "(hValid : minMs<=maxMs)", "(hValid : minMs<= maxMs)", "(hValid : minMs <=maxMs)", "(hValid : minMs <= maxMs)"]
+lesson = "10-03"
+
+[blackbox_or_real]
+answer = ["black box", "Black box", "blackbox", "black-box", "Black-box", "Black Box"]
+lesson = "10-03"
+
+[not_told]
+answer = ["nextBackoffMs", "`nextBackoffMs`", "NextBackoff.nextBackoffMs", "GrindNextBlackBox.nextBackoffMs"]
+lesson = "10-03"

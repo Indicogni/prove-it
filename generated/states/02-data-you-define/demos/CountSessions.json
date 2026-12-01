@@ -1,0 +1,550 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic":
+   "cases s with\n  | mk a b c => cases a <;> cases b <;> cases c <;> decide",
+   "range": [44, 2, 45, 58],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "cases",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g1"],
+   "before":
+   [{"text": "s : Session\n⊢ s ∈ allSessions",
+     "target": "s ∈ allSessions",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Session", "names": ["s"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "| mk a b c =>",
+   "range": [45, 2, 45, 15],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "alt",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case mk\na b c : Bool\n⊢ { loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Bool", "names": ["a", "b", "c"]}],
+     "case": "mk"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "cases a <;> cases b <;> cases c <;> decide",
+   "range": [45, 16, 45, 58],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "«tactic_<;>_»",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case mk\na b c : Bool\n⊢ { loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Bool", "names": ["a", "b", "c"]}],
+     "case": "mk"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "cases a <;> cases b <;> cases c",
+   "range": [45, 16, 45, 47],
+   "part": "learner",
+   "new": ["g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10"],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "«tactic_<;>_»",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case mk\na b c : Bool\n⊢ { loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Bool", "names": ["a", "b", "c"]}],
+     "case": "mk"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false.false.false\n⊢ { loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g3",
+     "hyps": [],
+     "case": "mk.false.false.false"},
+    {"text":
+     "case mk.false.false.true\n⊢ { loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "mvar": "g4",
+     "hyps": [],
+     "case": "mk.false.false.true"},
+    {"text":
+     "case mk.false.true.false\n⊢ { loggedIn := false, expired := true, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := false } ∈ allSessions",
+     "mvar": "g5",
+     "hyps": [],
+     "case": "mk.false.true.false"},
+    {"text":
+     "case mk.false.true.true\n⊢ { loggedIn := false, expired := true, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := true } ∈ allSessions",
+     "mvar": "g6",
+     "hyps": [],
+     "case": "mk.false.true.true"},
+    {"text":
+     "case mk.true.false.false\n⊢ { loggedIn := true, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g7",
+     "hyps": [],
+     "case": "mk.true.false.false"},
+    {"text":
+     "case mk.true.false.true\n⊢ { loggedIn := true, expired := false, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := true } ∈ allSessions",
+     "mvar": "g8",
+     "hyps": [],
+     "case": "mk.true.false.true"},
+    {"text":
+     "case mk.true.true.false\n⊢ { loggedIn := true, expired := true, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := false } ∈ allSessions",
+     "mvar": "g9",
+     "hyps": [],
+     "case": "mk.true.true.false"},
+    {"text":
+     "case mk.true.true.true\n⊢ { loggedIn := true, expired := true, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := true } ∈ allSessions",
+     "mvar": "g10",
+     "hyps": [],
+     "case": "mk.true.true.true"}]},
+  {"tactic": "cases a <;> cases b",
+   "range": [45, 16, 45, 35],
+   "part": "learner",
+   "new": ["g11", "g12", "g13", "g14"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "«tactic_<;>_»",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case mk\na b c : Bool\n⊢ { loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Bool", "names": ["a", "b", "c"]}],
+     "case": "mk"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false.false\nc : Bool\n⊢ { loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g11",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.false"},
+    {"text":
+     "case mk.false.true\nc : Bool\n⊢ { loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "mvar": "g12",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.true"},
+    {"text":
+     "case mk.true.false\nc : Bool\n⊢ { loggedIn := true, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g13",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.true.false"},
+    {"text":
+     "case mk.true.true\nc : Bool\n⊢ { loggedIn := true, expired := true, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := c } ∈ allSessions",
+     "mvar": "g14",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.true.true"}]},
+  {"tactic": "cases a",
+   "range": [45, 16, 45, 23],
+   "part": "learner",
+   "new": ["g15", "g16"],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "cases",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case mk\na b c : Bool\n⊢ { loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := a, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Bool", "names": ["a", "b", "c"]}],
+     "case": "mk"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false\nb c : Bool\n⊢ { loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g15",
+     "hyps": [{"value": null, "type": "Bool", "names": ["b", "c"]}],
+     "case": "mk.false"},
+    {"text":
+     "case mk.true\nb c : Bool\n⊢ { loggedIn := true, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := true, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g16",
+     "hyps": [{"value": null, "type": "Bool", "names": ["b", "c"]}],
+     "case": "mk.true"}]},
+  {"tactic": "<;>",
+   "range": [45, 24, 45, 27],
+   "part": "learner",
+   "new": [],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": [],
+   "before":
+   [{"text":
+     "case mk.false\nb c : Bool\n⊢ { loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g15",
+     "hyps": [{"value": null, "type": "Bool", "names": ["b", "c"]}],
+     "case": "mk.false"},
+    {"text":
+     "case mk.true\nb c : Bool\n⊢ { loggedIn := true, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := true, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g16",
+     "hyps": [{"value": null, "type": "Bool", "names": ["b", "c"]}],
+     "case": "mk.true"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false\nb c : Bool\n⊢ { loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g15",
+     "hyps": [{"value": null, "type": "Bool", "names": ["b", "c"]}],
+     "case": "mk.false"},
+    {"text":
+     "case mk.true\nb c : Bool\n⊢ { loggedIn := true, expired := b, revoked := c } ∈ allSessions",
+     "target": "{ loggedIn := true, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g16",
+     "hyps": [{"value": null, "type": "Bool", "names": ["b", "c"]}],
+     "case": "mk.true"}]},
+  {"tactic": "cases b",
+   "range": [45, 28, 45, 35],
+   "part": "learner",
+   "new": ["g11", "g12"],
+   "n": 8,
+   "messages": [],
+   "label": null,
+   "kind": "cases",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g15"],
+   "before":
+   [{"text":
+     "case mk.false\nb c : Bool\n⊢ { loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := b, revoked := c } ∈ allSessions",
+     "mvar": "g15",
+     "hyps": [{"value": null, "type": "Bool", "names": ["b", "c"]}],
+     "case": "mk.false"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false.false\nc : Bool\n⊢ { loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g11",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.false"},
+    {"text":
+     "case mk.false.true\nc : Bool\n⊢ { loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "mvar": "g12",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.true"}]},
+  {"tactic": "<;>",
+   "range": [45, 36, 45, 39],
+   "part": "learner",
+   "new": [],
+   "n": 9,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": [],
+   "before":
+   [{"text":
+     "case mk.false.false\nc : Bool\n⊢ { loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g11",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.false"},
+    {"text":
+     "case mk.false.true\nc : Bool\n⊢ { loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "mvar": "g12",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.true"},
+    {"text":
+     "case mk.true.false\nc : Bool\n⊢ { loggedIn := true, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g13",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.true.false"},
+    {"text":
+     "case mk.true.true\nc : Bool\n⊢ { loggedIn := true, expired := true, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := c } ∈ allSessions",
+     "mvar": "g14",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.true.true"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false.false\nc : Bool\n⊢ { loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g11",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.false"},
+    {"text":
+     "case mk.false.true\nc : Bool\n⊢ { loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := c } ∈ allSessions",
+     "mvar": "g12",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.true"},
+    {"text":
+     "case mk.true.false\nc : Bool\n⊢ { loggedIn := true, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g13",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.true.false"},
+    {"text":
+     "case mk.true.true\nc : Bool\n⊢ { loggedIn := true, expired := true, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := c } ∈ allSessions",
+     "mvar": "g14",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.true.true"}]},
+  {"tactic": "cases c",
+   "range": [45, 40, 45, 47],
+   "part": "learner",
+   "new": ["g3", "g4"],
+   "n": 10,
+   "messages": [],
+   "label": null,
+   "kind": "cases",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g11"],
+   "before":
+   [{"text":
+     "case mk.false.false\nc : Bool\n⊢ { loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := c } ∈ allSessions",
+     "mvar": "g11",
+     "hyps": [{"value": null, "type": "Bool", "names": ["c"]}],
+     "case": "mk.false.false"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false.false.false\n⊢ { loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g3",
+     "hyps": [],
+     "case": "mk.false.false.false"},
+    {"text":
+     "case mk.false.false.true\n⊢ { loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "mvar": "g4",
+     "hyps": [],
+     "case": "mk.false.false.true"}]},
+  {"tactic": "<;>",
+   "range": [45, 48, 45, 51],
+   "part": "learner",
+   "new": [],
+   "n": 11,
+   "messages": [],
+   "label": null,
+   "kind": "«<;>»",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": [],
+   "before":
+   [{"text":
+     "case mk.false.false.false\n⊢ { loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g3",
+     "hyps": [],
+     "case": "mk.false.false.false"},
+    {"text":
+     "case mk.false.false.true\n⊢ { loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "mvar": "g4",
+     "hyps": [],
+     "case": "mk.false.false.true"},
+    {"text":
+     "case mk.false.true.false\n⊢ { loggedIn := false, expired := true, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := false } ∈ allSessions",
+     "mvar": "g5",
+     "hyps": [],
+     "case": "mk.false.true.false"},
+    {"text":
+     "case mk.false.true.true\n⊢ { loggedIn := false, expired := true, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := true } ∈ allSessions",
+     "mvar": "g6",
+     "hyps": [],
+     "case": "mk.false.true.true"},
+    {"text":
+     "case mk.true.false.false\n⊢ { loggedIn := true, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g7",
+     "hyps": [],
+     "case": "mk.true.false.false"},
+    {"text":
+     "case mk.true.false.true\n⊢ { loggedIn := true, expired := false, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := true } ∈ allSessions",
+     "mvar": "g8",
+     "hyps": [],
+     "case": "mk.true.false.true"},
+    {"text":
+     "case mk.true.true.false\n⊢ { loggedIn := true, expired := true, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := false } ∈ allSessions",
+     "mvar": "g9",
+     "hyps": [],
+     "case": "mk.true.true.false"},
+    {"text":
+     "case mk.true.true.true\n⊢ { loggedIn := true, expired := true, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := true } ∈ allSessions",
+     "mvar": "g10",
+     "hyps": [],
+     "case": "mk.true.true.true"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case mk.false.false.false\n⊢ { loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g3",
+     "hyps": [],
+     "case": "mk.false.false.false"},
+    {"text":
+     "case mk.false.false.true\n⊢ { loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := true } ∈ allSessions",
+     "mvar": "g4",
+     "hyps": [],
+     "case": "mk.false.false.true"},
+    {"text":
+     "case mk.false.true.false\n⊢ { loggedIn := false, expired := true, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := false } ∈ allSessions",
+     "mvar": "g5",
+     "hyps": [],
+     "case": "mk.false.true.false"},
+    {"text":
+     "case mk.false.true.true\n⊢ { loggedIn := false, expired := true, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := true, revoked := true } ∈ allSessions",
+     "mvar": "g6",
+     "hyps": [],
+     "case": "mk.false.true.true"},
+    {"text":
+     "case mk.true.false.false\n⊢ { loggedIn := true, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g7",
+     "hyps": [],
+     "case": "mk.true.false.false"},
+    {"text":
+     "case mk.true.false.true\n⊢ { loggedIn := true, expired := false, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := false, revoked := true } ∈ allSessions",
+     "mvar": "g8",
+     "hyps": [],
+     "case": "mk.true.false.true"},
+    {"text":
+     "case mk.true.true.false\n⊢ { loggedIn := true, expired := true, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := false } ∈ allSessions",
+     "mvar": "g9",
+     "hyps": [],
+     "case": "mk.true.true.false"},
+    {"text":
+     "case mk.true.true.true\n⊢ { loggedIn := true, expired := true, revoked := true } ∈ allSessions",
+     "target":
+     "{ loggedIn := true, expired := true, revoked := true } ∈ allSessions",
+     "mvar": "g10",
+     "hyps": [],
+     "case": "mk.true.true.true"}]},
+  {"tactic": "decide",
+   "range": [45, 52, 45, 58],
+   "part": "learner",
+   "new": [],
+   "n": 12,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "CountSessions.every_session_listed",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case mk.false.false.false\n⊢ { loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "target":
+     "{ loggedIn := false, expired := false, revoked := false } ∈ allSessions",
+     "mvar": "g3",
+     "hyps": [],
+     "case": "mk.false.false.false"}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "02-data-you-define/demos/CountSessions",
+ "decl": "CountSessions.every_session_listed"}

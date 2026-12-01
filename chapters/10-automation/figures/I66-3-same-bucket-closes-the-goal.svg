@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>f a and c now share a bucket while the board says f a ≠ c: a clash, so the goal f a = c is closed</title>
+  <desc>Frame 3 of 3. The same whiteboard after the merge: one bucket holds a and b, the other holds f b, c and f a. The negated goal f a ≠ c on the board is marked as clashing with the bucket that holds both f a and c. A clash means the negated goal cannot hold, so a circle and the word closed mark the goal f a = c. No lemma was used, only the two facts and the rule that equal inputs give equal outputs. The strip at the bottom says that a lemma fires only when a term that matches its pattern is on the board, that the library's @[grind] lemmas take part plus those you name or tag, and that linear facts go to an arithmetic solver of their own.</desc>
+  <text class="fig-label" x="8" y="16">3  a clash closes the goal</text>
+  <rect class="fig-line" x="8" y="26" width="284" height="200" rx="10"/>
+  <text class="fig-muted" x="150" y="42" text-anchor="middle">facts on the board</text>
+  <text class="fig-ink" x="48" y="60" text-anchor="middle">a = b</text>
+  <text class="fig-ink" x="146" y="60" text-anchor="middle">f b = c</text>
+  <text class="fig-accent" x="244" y="60" text-anchor="middle">f a ≠ c</text>
+  <text class="fig-muted" x="244" y="72" text-anchor="middle">goal, negated</text>
+  <rect class="fig-fence" x="20" y="80" width="100" height="50" rx="12"/>
+  <text class="fig-goal" x="52" y="109" text-anchor="middle">a</text>
+  <text class="fig-goal" x="88" y="109" text-anchor="middle">b</text>
+  <rect class="fig-fence" x="150" y="80" width="130" height="110" rx="12"/>
+  <text class="fig-goal" x="192" y="109" text-anchor="middle">f b</text>
+  <text class="fig-goal" x="246" y="109" text-anchor="middle">c</text>
+  <text class="fig-goal" x="200" y="170" text-anchor="middle">f a</text>
+  <text class="fig-failed" x="244" y="152" text-anchor="middle">✗ clash</text>
+  <path class="fig-arrow dead" d="M 244 76 V 140"/>
+  <text class="fig-muted" x="62" y="164" text-anchor="middle">f a and c:</text>
+  <text class="fig-muted" x="62" y="178" text-anchor="middle">one bucket</text>
+  <text class="fig-ink" x="150" y="206" text-anchor="middle">f a ≠ c cannot hold, so f a = c does;</text>
+  <text class="fig-ink" x="150" y="220" text-anchor="middle">no lemma used: two facts, one rule</text>
+  <text class="fig-goal" x="20" y="246">goal: f a = c</text>
+  <circle class="fig-safe-shape" cx="206" cy="243" r="7"/>
+  <text class="fig-closed" x="220" y="247">closed</text>
+  <line class="fig-line" x1="8" y1="268" x2="292" y2="268"/>
+  <text class="fig-label" x="12" y="288">e-matching</text>
+  <text class="fig-ink" x="12" y="304">a lemma fires only when a term that</text>
+  <text class="fig-ink" x="12" y="318">matches its pattern is on the board;</text>
+  <text class="fig-ink" x="12" y="332">library @[grind] lemmas take part, plus</text>
+  <text class="fig-ink" x="12" y="346">those you name or tag</text>
+  <text class="fig-label" x="12" y="366">arithmetic</text>
+  <text class="fig-ink" x="12" y="382">linear facts go to a solver of their own</text>
+</svg>

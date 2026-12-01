@@ -1,0 +1,3 @@
+[handoff]
+verdict  = "reject"
+evidence = "./prove check capstones/essentials/audit/contract/CONTRACT.lean"

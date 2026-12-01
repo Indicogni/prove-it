@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# checkpoints/CP2-after-12/states/2-the-witness-picked-too-soon/attempt/ThreeAttempt.lean, first.
+
+# The line number of the tactic after which the goal could no longer be proved: the number the
+# editor and `./prove goals` show for that line, digits only.
+[unprovable_at]
+answer = ""
+
+# For which remainder of m on division by 3 is that goal false? Write 0, 1 or 2.
+[bad_remainder]
+answer = ""
+
+# In that case, the witness that works for m + 1 is k plus a number. Write that number, digits
+# only.
+[witness]
+answer = ""

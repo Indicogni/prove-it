@@ -1,0 +1,3 @@
+08-induction/demos/ClearDependent  ClearDependent.lean
+elaborated: no errors
+as expected: sorry clear_too_early

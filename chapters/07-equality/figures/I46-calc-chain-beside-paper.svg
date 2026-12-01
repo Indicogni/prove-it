@@ -1,0 +1,67 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520" role="img">
+  <title>Every link of a calc chain is its own claim with its own reason and its own check, like each line of a calculation on paper; the underscore is the previous right side, and the chain must reach the goal</title>
+  <desc>Two columns. The left column, On paper, is a calculation: a start term x0, then three lines, each an equals sign, a new term x1, x2 or x3 and a margin note giving its reason, rule 1, rule 2 or rule 3. The right column, In Lean, is the same calculation as a calc chain: calc x0, then three links written underscore equals x1, underscore equals x2 and underscore equals x3, each with a chip naming its reason and a check mark with the word checked. A note under the chain says that each underscore is the previous link's right side. Link 2 is lifted out to the right as a goal card, x1 = x2, labelled: this link alone is the goal its reason must prove. A short line joins each paper line to its link. Below, Lean joins the links into one equation x0 equals x3 and compares it with the goal, drawn as a closed card. At the bottom, two dashed cards: a wrong reason in link 2 gives an error at link 2, and matching ends do not save it; a chain that stops at x2, one link short of x3, leaves x2 = x3 as a goal nobody proved, which is an error too.</desc>
+  <defs>
+    <marker id="i46a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="60" y="20" text-anchor="middle">ON PAPER</text>
+  <text class="fig-label" x="178" y="20" text-anchor="middle">IN LEAN: calc</text>
+  <g class="fig-card"><rect x="6" y="30" width="108" height="28" rx="8"/></g>
+  <text class="fig-goal" x="60" y="48" text-anchor="middle">x₀</text>
+  <g class="fig-card"><rect x="128" y="30" width="100" height="28" rx="8"/></g>
+  <text class="fig-goal" x="178" y="48" text-anchor="middle">calc x₀</text>
+  <path class="fig-line" d="M116 44 H126"/>
+
+  <g class="fig-card"><rect x="6" y="70" width="108" height="58" rx="8"/></g>
+  <text class="fig-goal" x="16" y="92">= x₁</text>
+  <text class="fig-muted" x="16" y="114">(by rule 1)</text>
+  <g class="fig-card"><rect x="128" y="70" width="100" height="58" rx="8"/></g>
+  <text class="fig-goal" x="138" y="88">_ = x₁ :=</text>
+  <text class="fig-ink" x="138" y="105">rule 1</text>
+  <text class="fig-closed" x="138" y="122">✓ checked</text>
+  <path class="fig-line" d="M116 99 H126"/>
+
+  <g class="fig-card"><rect x="6" y="140" width="108" height="58" rx="8"/></g>
+  <text class="fig-goal" x="16" y="162">= x₂</text>
+  <text class="fig-muted" x="16" y="184">(by rule 2)</text>
+  <g class="fig-card"><rect x="128" y="140" width="100" height="58" rx="8"/></g>
+  <text class="fig-goal" x="138" y="158">_ = x₂ :=</text>
+  <text class="fig-ink" x="138" y="175">rule 2</text>
+  <text class="fig-closed" x="138" y="192">✓ checked</text>
+  <path class="fig-line" d="M116 169 H126"/>
+
+  <g class="fig-card"><rect x="6" y="210" width="108" height="58" rx="8"/></g>
+  <text class="fig-goal" x="16" y="232">= x₃</text>
+  <text class="fig-muted" x="16" y="254">(by rule 3)</text>
+  <g class="fig-card"><rect x="128" y="210" width="100" height="58" rx="8"/></g>
+  <text class="fig-goal" x="138" y="228">_ = x₃ :=</text>
+  <text class="fig-ink" x="138" y="245">rule 3</text>
+  <text class="fig-closed" x="138" y="262">✓ checked</text>
+  <path class="fig-line" d="M116 239 H126"/>
+
+  <text class="fig-muted" x="150" y="286" text-anchor="middle">each _ is the previous link's right side</text>
+
+  <g class="fig-card"><rect x="234" y="146" width="62" height="34" rx="6"/></g>
+  <text class="fig-goal" x="265" y="167" text-anchor="middle">x₁ = x₂</text>
+  <path class="fig-line" d="M228 163 H234"/>
+  <text class="fig-muted" x="265" y="196" text-anchor="middle">link 2</text>
+  <text class="fig-muted" x="265" y="208" text-anchor="middle">alone is</text>
+  <text class="fig-muted" x="265" y="220" text-anchor="middle">the goal</text>
+
+  <text class="fig-muted" x="150" y="308" text-anchor="middle">Lean joins the links into x₀ = x₃</text>
+  <g class="fig-card closed"><rect x="56" y="316" width="188" height="40" rx="8"/></g>
+  <text class="fig-goal" x="150" y="333" text-anchor="middle">goal x₀ = x₃</text>
+  <text class="fig-closed" x="150" y="349" text-anchor="middle">✓ ends match: closed</text>
+
+  <text class="fig-label" x="150" y="380" text-anchor="middle">A WRONG REASON IN LINK 2</text>
+  <g class="fig-card failed"><rect x="8" y="388" width="284" height="40" rx="8"/></g>
+  <text class="fig-failed" x="150" y="405" text-anchor="middle">✗ error at link 2</text>
+  <text class="fig-muted" x="150" y="420" text-anchor="middle">matching ends do not save it</text>
+
+  <text class="fig-label" x="150" y="452" text-anchor="middle">ONE LINK SHORT: THE CHAIN STOPS AT x₂</text>
+  <g class="fig-card failed"><rect x="8" y="460" width="284" height="52" rx="8"/></g>
+  <text class="fig-failed" x="150" y="477" text-anchor="middle">✗ x₂ = x₃ is left as a goal</text>
+  <text class="fig-muted" x="150" y="492" text-anchor="middle">nobody proved it, so it is an error,</text>
+  <text class="fig-muted" x="150" y="505" text-anchor="middle">even when x₂ and x₃ are equal</text>
+</svg>

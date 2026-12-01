@@ -1,0 +1,4 @@
+11-04-ex2  Withdrawals.lean  (theorem spendAll_le)
+elaborated: no errors
+chapters/11-stuck/exercises/04-ex2-a-day-of-withdrawals/Withdrawals.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry spendAll_le); fill the GAP regions next

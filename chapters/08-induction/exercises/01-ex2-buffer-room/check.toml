@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 08-01-ex2: modify a working proof for a changed statement (Stage II). The model `double_eq` is
+# supplied complete, outside the GAP; the learner writes the whole proof of `capacity_ge`.
+# Fixer round 2: the claim is a bound, not an `f n + c` formula, so the model's `rw [ih]` does not
+# apply (`ih` is an inequality: "Invalid rewrite argument") and the step must let `omega` read
+# `ih`. Neither `omega` alone nor `cases` closes it: `capacity k` is an atom with no fact about it.
+expect     = "sorry capacity_ge"
+goal       = "pass"
+locked     = ["double_eq", "capacity_ge"]
+witness    = "none reason=the theorem has no hypotheses: it quantifies over a number only"
+hypotheses = "all-used"

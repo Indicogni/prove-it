@@ -1,0 +1,6 @@
+12-ai1  SortScores.lean  (theorem drops_repeat, theorem claim_holds_on_sample, theorem not_sortsTo)
+elaborated: no errors
+chapters/12-honest-statements/ai/1-weak-spec/SortScores.lean:95:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/ai/1-weak-spec/SortScores.lean:100:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/ai/1-weak-spec/SortScores.lean:107:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

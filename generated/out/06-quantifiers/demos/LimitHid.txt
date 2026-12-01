@@ -1,0 +1,4 @@
+06-quantifiers/demos/LimitHid  LimitHid.lean
+elaborated: no errors
+chapters/06-quantifiers/demos/LimitHid.lean:11:8: warning: declaration uses `sorry`
+as expected: sorry under_limit

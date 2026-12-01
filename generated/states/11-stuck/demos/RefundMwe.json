@@ -1,0 +1,69 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "trace_state",
+   "range": [13, 2, 13, 13],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\nhc : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "severity": "information",
+     "range": [13, 2, 13, 13]}],
+   "label": null,
+   "kind": "traceState",
+   "failed": false,
+   "decl": "RefundMwe._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\nhc : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "amount ≤ cap", "names": ["hc"]}],
+     "case": null}],
+   "anchor": "m1",
+   "after":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\nhc : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "amount ≤ cap", "names": ["hc"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [14, 2, 14, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\n  a - b - c ≤ -1\n  a - c ≥ 0\nwhere\n a := ↑cap\n b := ↑balance\n c := ↑amount",
+     "severity": "error",
+     "range": [14, 2, 14, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "RefundMwe._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "balance amount cap : Nat\nh : balance ≤ cap\nhc : amount ≤ cap\n⊢ balance + amount ≤ cap",
+     "target": "balance + amount ≤ cap",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["balance", "amount", "cap"]},
+      {"value": null, "type": "balance ≤ cap", "names": ["h"]},
+      {"value": null, "type": "amount ≤ cap", "names": ["hc"]}],
+     "case": null}],
+   "anchor": "m2",
+   "after": []}],
+ "mathlib": null,
+ "file": "11-stuck/demos/RefundMwe",
+ "decl": "RefundMwe._example"}

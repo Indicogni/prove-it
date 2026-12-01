@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-01 (fixer round 1): the ring buffer's stuck goal alone, so the lesson can quote its
+# message with {{output}}. omega names the atom ↑(cursor + 1) % ↑capacity, a remainder by a
+# variable: the constraints say nothing about truth here, although the claim is false (kind b,
+# capacity 0; demos/StuckInputs#slotEmpty).
+expect = "error omega-failed"

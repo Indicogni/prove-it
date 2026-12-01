@@ -1,0 +1,20 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to": "20 - 100 + 100", "from": "withdraw 20 100 + 100", "by": "rfl"},
+    {"to": "0 + 100", "from": "20 - 100 + 100", "by": "rfl"},
+    {"to": "100", "from": "0 + 100", "by": "rfl"}],
+   "id": "withdraw-20-100"},
+  {"stuck": null,
+   "steps":
+   [{"to": "([] : List Nat).sum / ([] : List Nat).length",
+     "from": "averageOf []",
+     "by": "rfl"},
+    {"to": "0 / 0",
+     "from": "([] : List Nat).sum / ([] : List Nat).length",
+     "by": "rfl"},
+    {"to": "0", "from": "0 / 0", "by": "rfl"}],
+   "id": "average-empty"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/12-honest-statements/demos/WithdrawFrames.lean"}

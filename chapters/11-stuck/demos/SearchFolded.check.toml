@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-03, read-the-state item 11-03-st (exercises/03-st-the-folded-goal). exact? fails on
+# `isMultiple k (n * k)`: the goal is folded behind the course definition, and the search compares
+# lemma statements with the goal as shown. After `unfold isMultiple` it finds
+# `Nat.dvd_mul_left k n` (checked on the scratch copy during the 11-03 policy spike; not pinned
+# here, so the demo does not hand the item's answer to the reader). The failing attempt is an
+# `example`, as in demos/SearchFails. version_scoped: search results depend on the library.
+expect = "pass"

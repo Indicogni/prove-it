@@ -1,0 +1,4 @@
+12-honest-statements/examples/KillAttempts  KillAttempts.lean
+elaborated: no errors
+chapters/12-honest-statements/examples/KillAttempts.lean:35:8: warning: declaration uses `sorry`
+as expected: sorry KillAttempts.kill_by_count

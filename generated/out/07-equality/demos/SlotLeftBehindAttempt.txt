@@ -1,0 +1,9 @@
+07-equality/demos/SlotLeftBehindAttempt  SlotLeftBehindAttempt.lean
+elaborated: 1 error (line 19: Type mismatch)
+chapters/07-equality/demos/SlotLeftBehindAttempt.lean:19:2: error: Type mismatch
+  s.inRange
+has type
+  s.index < 32
+but is expected to have type
+  s✝.index < 32
+as expected: error type-mismatch

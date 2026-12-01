@@ -1,0 +1,30 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "grind (ematch := 1)",
+   "range": [61, 2, 61, 21],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "grind",
+   "failed": false,
+   "decl": "GrindRounds._example",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "f : Nat → Nat\nhf : ∀ (n : Nat), f (n + 1) = f n + 2\n⊢ f 3 = f 0 + 6",
+     "target": "f 3 = f 0 + 6",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat → Nat", "names": ["f"]},
+      {"value": null,
+       "type": "∀ (n : Nat), f (n + 1) = f n + 2",
+       "names": ["hf"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "10-automation/demos/GrindRounds",
+ "decl": "GrindRounds._example"}

@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "source": "labs/models/mutation-arena/12-honest-statements/InsertArena.lean",
+  "impl": "orderedInsert",
+  "inputs": "inputs",
+  "mutants": "labs/models/mutation-arena/12-honest-statements/InsertArena/mutants",
+  "statements": [
+    { "name": "keepsSorted", "label": "sorted in, sorted out" },
+    { "name": "oneLonger", "label": "one element longer" },
+    { "name": "oneMoreX", "label": "x occurs once more" },
+    { "name": "allThree", "label": "all three" }
+  ]
+}

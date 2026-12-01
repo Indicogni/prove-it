@@ -1,0 +1,5 @@
+07-05-ex2  RecordAddressCore.lean  (theorem addr_two, theorem one_sent)
+elaborated: no errors
+chapters/07-equality/exercises/05-ex2-the-record-address/RecordAddressCore.lean:13:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/05-ex2-the-record-address/RecordAddressCore.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry addr_two one_sent one_sent_witness); fill the GAP regions next

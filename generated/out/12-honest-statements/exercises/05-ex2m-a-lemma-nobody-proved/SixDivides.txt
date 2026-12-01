@@ -1,0 +1,5 @@
+12-05-ex2m  SixDivides.lean  (theorem six_of_two_three, theorem twelve, theorem six_of_two_three_witness)
+elaborated: no errors
+chapters/12-honest-statements/exercises/05-ex2m-a-lemma-nobody-proved/SixDivides.lean:16:8: warning: declaration uses `sorry`
+chapters/12-honest-statements/exercises/05-ex2m-a-lemma-nobody-proved/SixDivides.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry six_of_two_three twelve six_of_two_three_witness); fill the GAP regions next

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Essentials capstone, audit part.
+# tag: the one tag of the course's AI taxonomy that names the package's flaw (audit/README.md, step 4,
+#      lists the tags with their meanings), in lower case and spelled as there, for example
+#      "statement-weakened".
+# statement: put the theorem line of `toClock_roundtrip` in the package beside the contract's.
+#      Does the package's version say the same as the contract's, less, or more? Write "same",
+#      "weaker" or "stronger", in lower case.
+
+[tag]
+answer = ""
+
+[statement]
+answer = ""

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 07-02-ex1: each GAP is a rewrite. `exact Nat.add_comm a b` also closes add_zero_comm (exact checks up
+# to computation, and `a + b + 0` computes to `a + b`), and `exact h.symm` closes turn, so
+# tactics_require keeps the lesson's moves: rw in add_zero_comm and back, symm in turn.
+expect     = "sorry add_zero_comm back back_witness turn turn_witness"
+goal       = "pass"
+locked     = ["zero_add_rw", "add_zero_comm", "back", "turn"]
+witness    = ["back_witness", "turn_witness"]
+witness_applies = { back_witness = "back", turn_witness = "turn" }
+hypotheses = "all-used"
+tactics_require = { add_zero_comm = ["rw"], back = ["rw"], turn = ["symm"] }

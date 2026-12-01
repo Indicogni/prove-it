@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Used by: 07-02 (:::misconception M87): rw with h : a ≤ b is "Invalid rewrite argument". Pinned with
+# #guard_msgs until the kind exists (DECISIONS/open-07-engine-requests.md §1). The second example
+# (round-2 fixer) pins `rw [← Nat.one_mul]`: read right to left, the pattern is the bare hole `?n`,
+# and Lean refuses it ("metavariable"); 07-02's `←` paragraph quotes it before 07-05-st needs it.
+expect = "pass"

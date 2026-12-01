@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 08-04, the math half of the lens pair: the special case `prog 1 n = 2 * n + 1` by plain
+# induction. The step needs the claim at the start 3; ih is about the start 1.
+expect = "error omega-failed"

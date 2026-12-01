@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry prices_unchanged"
+goal       = "pass"
+locked     = ["prices_unchanged"]
+witness    = "none reason=no hypotheses: the statement holds for every list of prices"
+hypotheses = "all-used"
+# The skill is funext inside the supplied `have`: `rw [Nat.one_mul]` alone cannot reach `1 * p`
+# behind `fun p =>` (demos/BinderFence.lean).
+tactics_require = { prices_unchanged = ["funext"] }

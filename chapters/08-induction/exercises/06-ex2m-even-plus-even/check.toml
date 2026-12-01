@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 08-06-ex2m (core, math). Stage II: `ev_double` is the worked proof of the lesson, supplied as a
+# model. Induction on `hn` works (`Ev (m + 0)` is `Ev m` by computation); induction on `hm` leaves
+# `Ev (0 + n)` in the base case, which does not compute (lesson 07-01). The witness applies the
+# theorem to two real derivations.
+expect          = "sorry ev_add ev_add_witness"
+goal            = "pass"
+locked          = ["ev_add"]
+witness         = ["ev_add_witness"]
+witness_applies = { ev_add_witness = "ev_add" }
+hypotheses      = "all-used"

@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 11 twin: the same three kinds as the gate, in another
+# order and other domains (fixer round 1). ANSWERS.toml: part1 = b, part2 = d, part3 = a.
+# Part 1, kind (b): the teammate's claim `lo ≤ mid lo hi` is false for a range written backwards
+# (2, 0: mid is 1); `mid` does the midpoint arithmetic right, so the statement is at fault, missing
+# `lo ≤ hi`. An `either` pair (`mid_claim` / `mid_claim_neg`); the learner writes `midSpec`, graded
+# by mutation, with backwards ranges among the hidden inputs. `«term_/_»` is denied so an inlined
+# copy `f x.1 x.2 = (x.1 + x.2) / 2` fails.
+# Part 2, kind (d), the weight of the gate's Part 3: `loadsIn_room` is true; `unfold room; omega` is
+# stuck on the atom `loadsIn cap n`; the missing lemma `loadsIn cap n ≤ cap` needs its own
+# induction, whose step uses the hypothesis (a held-back load leaves the level as it was). Stated
+# with `have` inside g4, as the gate does (vacuity guard, DECISIONS/open-11-gate-requests.md §4).
+# Part 3, kind (a): the teammate's `chargeWithReserve` (doc comment of region s1) has the guard
+# `reserve ≤ remaining - cost` (salvaged from `ProveIt/Ch01.lean` at 44839a1, rewritten to return the
+# new balance); with truncated subtraction it approves a request that costs more than the bucket
+# holds when the reserve is 0, so `charge_refused` is false at 5 7 0. The fix is the guard
+# `cost + reserve ≤ remaining`.
+# Policy: lesson 11-03, every path through it. `search = true` for ite_eq_left, ite_eq_right
+# (DECISIONS/open-11-construct-rows.md); `+`, `≤`, `<`, `×` wait on global rows (blocking).
+expect             = "sorry chargeWithReserve mid_claim mid_claim_neg midSpec midSpec_ref loadsIn_room charge_approved charge_refused"
+goal               = "pass"
+locked             = ["mid_claim", "mid_claim_neg", "midSpec_ref", "loadsIn_room", "charge_approved", "charge_refused"]
+either             = [["mid_claim", "mid_claim_neg"]]
+learner_defs       = ["chargeWithReserve"]
+kills              = ["charge_approved", "charge_refused"]
+learner_statements = ["midSpec"]
+vocabulary         = ["if", "Nat.decLt", "Nat.decLe", "Prod"]
+mutation           = { spec = "midSpec", impl = "mid", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["charge_approved_witness", "charge_refused_witness"]
+witness_applies    = { charge_approved_witness = "charge_approved", charge_refused_witness = "charge_refused" }
+hypotheses         = "all-used"
+axioms             = "standard"
+search             = true
+banned             = "gate"
+constructs_deny    = ["«term_/_»"]

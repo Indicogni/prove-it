@@ -1,0 +1,4 @@
+07-equality/demos/TwoSumsPlan  TwoSumsPlan.lean
+elaborated: no errors
+chapters/07-equality/demos/TwoSumsPlan.lean:12:8: warning: declaration uses `sorry`
+as expected: sorry plan_mul_add_first

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# AI item 09-ai1 (flawed: partial-def; revealed by an elaboration error). The assistant's theorem
+# `firstDivisorFrom_dvd` is true and proved, but only for a function that satisfies the equation
+# `hdef`, and nobody can prove that the `partial` (opaque) `firstDivisorFrom` does. The starter
+# ships the assistant's suggested discharge in the helpers region (`-- @shipped`): `fun n d => rfl`
+# fails with a type mismatch (as demos/PartialRfl.lean). The learner replaces the attempt (the
+# reference proves the copy's equation there, `rw [firstDivisorOpt]`, for contrast) and proves
+# `firstDivisorOpt_dvd` through `firstDivisorOpt.partial_correctness`, the shape of
+# examples/FindFirst.lean `findFrom_sound`. The witness applies it to the run from 2 on 15.
+expect          = "error type-mismatch"
+goal            = "pass"
+locked          = ["firstDivisorFrom_dvd", "firstDivisorOpt_dvd"]
+witness         = ["firstDivisorOpt_dvd_witness"]
+witness_applies = { firstDivisorOpt_dvd_witness = "firstDivisorOpt_dvd" }
+hypotheses      = "all-used"

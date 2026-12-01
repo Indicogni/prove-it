@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 09-01 IN YOUR EDITOR: the break-it step. Without `generalizing n`, `ih` is an equation about the
+# fixed `n`, not a function of the start, so `ih (n + 1)` is refused.
+expect = "error function-expected"

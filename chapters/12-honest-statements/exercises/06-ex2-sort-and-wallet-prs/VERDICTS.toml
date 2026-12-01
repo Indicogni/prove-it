@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# For each pull request under audit/, write verdict = "accept" or "reject", and the ./prove command
+# whose output is your evidence, naming the pull request's file, for example
+# evidence = "./prove check chapters/12-honest-statements/exercises/06-ex2-sort-and-wallet-prs/audit/pr1/<File>.lean"
+
+[pr1]
+verdict  = ""
+evidence = ""
+
+[pr2]
+verdict  = ""
+evidence = ""
+
+[pr3]
+verdict  = ""
+evidence = ""

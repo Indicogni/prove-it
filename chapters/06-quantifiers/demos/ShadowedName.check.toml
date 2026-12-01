@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-02 COMMIT and read-the-error: after `intro x` the parameter is shown as `x✝`, so `h : x✝ > 5`,
+# and `exact h` fails against `x > 5`. Renaming (`intro y`) shows the real problem: the statement
+# claims every number is above 5, which is false; the bound `x` is unrelated to the parameter.
+expect = "error type-mismatch"

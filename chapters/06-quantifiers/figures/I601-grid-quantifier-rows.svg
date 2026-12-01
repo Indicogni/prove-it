@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 314" role="img">
+  <title>For all and exists swap who chooses the value: you choose when you use a for all or prove an exists; otherwise nobody chooses, and the value is arbitrary or fixed but unknown</title>
+  <desc>The prove-and-use grid of chapter 05, continued with one block for each quantifier. In each block the first line states the quantifier, how to read it and how to type it. The left column lists the moves that prove it when it is the goal; the right column lists the moves that use a hypothesis h of that shape. A circle marks a SAFE move and a diamond marks a CHOICE. For all x, P x, read for all and typed backslash forall: prove with intro x, SAFE, because x is arbitrary: nobody chooses it. Use with h a or have ha := h a, both SAFE, or specialize h a, a CHOICE because it replaces h; in all three you choose the value a. There exists x with P x, read there exists and typed backslash exists: prove with exists w or refine with the witness w and a hole, both CHOICE, or exact with the pair of w and hw, SAFE because a wrong witness fails on that line, or refine with two holes, SAFE because it commits to nothing; you choose the witness, now or later. Use with obtain and the pair x, hx, or rintro with the same pattern, both SAFE: x is fixed but unknown. A greyed line says the connectives are in figure I10 of chapter 05. A footer says: who chooses the value is the difference.</desc>
+  <circle class="fig-safe-shape" cx="14" cy="12" r="4.5"/>
+  <text x="24" y="16">SAFE</text>
+  <polygon class="fig-choice-shape" points="72,6.5 77.5,12 72,17.5 66.5,12"/>
+  <text x="83" y="16">CHOICE</text>
+  <text class="fig-label" x="8" y="40">PROVE: in the goal</text>
+  <text class="fig-label" x="147" y="40">USE: hypothesis h</text>
+  <rect class="fig-fill" x="4" y="52" width="292" height="80" rx="6"/>
+  <text class="fig-goal" x="10" y="67">∀ x, P x</text>
+  <text class="fig-muted" x="76" y="67">for all · \forall</text>
+  <path class="fig-arrow" d="M143 73 V129"/>
+  <circle class="fig-safe-shape" cx="12" cy="78" r="4.5"/>
+  <text class="fig-goal" x="20" y="82">intro x</text>
+  <text class="fig-muted" x="20" y="96">x is arbitrary:</text>
+  <text class="fig-muted" x="20" y="110">nobody chooses it</text>
+  <circle class="fig-safe-shape" cx="151" cy="78" r="4.5"/>
+  <text class="fig-goal" x="159" y="82">h a</text>
+  <circle class="fig-safe-shape" cx="151" cy="92" r="4.5"/>
+  <text class="fig-goal" x="159" y="96">have ha := h a</text>
+  <polygon class="fig-choice-shape" points="151,100.5 156.5,106 151,111.5 145.5,106"/>
+  <text class="fig-goal" x="159" y="110">specialize h a</text>
+  <text class="fig-muted" x="159" y="124">you choose a</text>
+  <rect class="fig-fill" x="4" y="138" width="292" height="108" rx="6"/>
+  <text class="fig-goal" x="10" y="153">∃ x, P x</text>
+  <text class="fig-muted" x="76" y="153">there exists · \exists</text>
+  <path class="fig-arrow" d="M143 159 V243"/>
+  <polygon class="fig-choice-shape" points="12,162.5 17.5,168 12,173.5 6.5,168"/>
+  <text class="fig-goal" x="20" y="172">exists w</text>
+  <polygon class="fig-choice-shape" points="12,176.5 17.5,182 12,187.5 6.5,182"/>
+  <text class="fig-goal" x="20" y="186">refine <tspan font-size="14">⟨</tspan>w, ?_<tspan font-size="14">⟩</tspan></text>
+  <circle class="fig-safe-shape" cx="12" cy="196" r="4.5"/>
+  <text class="fig-goal" x="20" y="200">exact <tspan font-size="14">⟨</tspan>w, hw<tspan font-size="14">⟩</tspan></text>
+  <circle class="fig-safe-shape" cx="12" cy="210" r="4.5"/>
+  <text class="fig-goal" x="20" y="214">refine <tspan font-size="14">⟨</tspan>?_, ?_<tspan font-size="14">⟩</tspan></text>
+  <text class="fig-muted" x="20" y="228">you choose w,</text>
+  <text class="fig-muted" x="20" y="242">now or later</text>
+  <circle class="fig-safe-shape" cx="151" cy="168" r="4.5"/>
+  <text class="fig-goal" x="159" y="172">obtain <tspan font-size="14">⟨</tspan>x, hx<tspan font-size="14">⟩</tspan></text>
+  <circle class="fig-safe-shape" cx="151" cy="182" r="4.5"/>
+  <text class="fig-goal" x="159" y="186">rintro <tspan font-size="14">⟨</tspan>x, hx<tspan font-size="14">⟩</tspan></text>
+  <text class="fig-muted" x="159" y="200">x is fixed,</text>
+  <text class="fig-muted" x="159" y="214">but unknown</text>
+  <text class="fig-muted" x="10" y="268">∧ ∨ ¬ → ↔: figure I10, chapter 05</text>
+  <text class="fig-accent" x="150" y="296" text-anchor="middle">who chooses the value is the difference</text>
+</svg>

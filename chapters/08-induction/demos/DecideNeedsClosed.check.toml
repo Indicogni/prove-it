@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lessons 08-01 (why tests and `decide` stop at closed claims) and the AI item 08-ai1.
+# `at_hundred` passes; `for_every_n` fails because `n` is a free variable.
+expect = "error decide-free-variables"

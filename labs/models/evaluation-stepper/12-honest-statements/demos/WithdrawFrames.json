@@ -1,0 +1,21 @@
+{
+  "v": 1,
+  "_comment": "Lesson 12-03 LAB: an overdraft and the average of no scores, unfolded until a number is left; a junk value enters at one frame of each. Every pair of neighbouring frames is checked by rfl (./prove dev labs).",
+  "source": "chapters/12-honest-statements/demos/WithdrawFrames.lean",
+  "defs": ["withdraw", "averageOf"],
+  "open": "WithdrawFrames",
+  "traces": [
+    { "id": "withdraw-20-100", "title": "withdraw 20 100 + 100", "type": "Nat",
+      "frames": [
+        { "expr": "withdraw 20 100 + 100" },
+        { "expr": "20 - 100 + 100", "why": "unfold withdraw: bal becomes 20 and amt becomes 100" },
+        { "expr": "0 + 100", "why": "compute the subtraction: 100 is more than 20, so it stops at 0, a junk value" },
+        { "expr": "100", "why": "compute the sum: 100 is back, and the 20 that was in the account is gone" } ] },
+    { "id": "average-empty", "title": "averageOf []", "type": "Nat",
+      "frames": [
+        { "expr": "averageOf []" },
+        { "expr": "([] : List Nat).sum / ([] : List Nat).length", "why": "unfold averageOf: xs becomes the empty list" },
+        { "expr": "0 / 0", "why": "compute the sum and the length of the empty list: both are 0" },
+        { "expr": "0", "why": "compute the division: dividing by 0 gives 0, a junk value; no rewrite is left" } ] }
+  ]
+}

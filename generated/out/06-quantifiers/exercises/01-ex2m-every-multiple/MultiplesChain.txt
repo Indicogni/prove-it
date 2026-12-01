@@ -1,0 +1,5 @@
+06-01-ex2m  MultiplesChain.lean  (theorem multiples_of_multiple, theorem twelve_three)
+elaborated: no errors
+chapters/06-quantifiers/exercises/01-ex2m-every-multiple/MultiplesChain.lean:13:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/01-ex2m-every-multiple/MultiplesChain.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry multiples_of_multiple multiples_of_multiple_witness twelve_three); fill the GAP regions next

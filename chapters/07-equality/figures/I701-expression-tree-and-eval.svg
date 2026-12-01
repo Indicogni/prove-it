@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>An expression is a tree; eval reads it from the root, one row of its definition per node, so the sum of e and the number 0 evaluates to the value of e plus 0</title>
+  <desc>Top: a tree. The root node is labelled add. Its left branch leads to a node e, drawn with a dashed outline and labelled any expression, not yet known. Its right branch leads to a node num, whose single child is the number 0. Written beside the tree: Expr.add e (Expr.num 0). Below, three steps of eval, one per row of its definition. Step 1, the add row at the root: evaluate both branches and add the results with plus on Nat, giving e.eval + (Expr.num 0).eval. Step 2, the num row at the right branch: a number stands for itself, giving e.eval + 0. Step 3: e.eval is the value of the unknown branch, a number nobody has computed; what is left is a sum of natural numbers, for the definition of plus to handle. A note says the tree only describes the sum; eval and then plus do the adding.</desc>
+  <defs>
+    <marker id="i701a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">Expr.add e (Expr.num 0)</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">as a tree: add at the root</text>
+
+  <g class="fig-card"><rect x="122" y="46" width="56" height="26" rx="6"/></g>
+  <text class="fig-ink" x="150" y="63" text-anchor="middle">add</text>
+  <path class="fig-line" d="M136 72 L84 104"/>
+  <path class="fig-line" d="M164 72 L216 104"/>
+  <g class="fig-card failed"><rect x="48" y="104" width="72" height="26" rx="6"/></g>
+  <text class="fig-ink" x="84" y="121" text-anchor="middle">e</text>
+  <text class="fig-muted" x="84" y="146" text-anchor="middle">any expression</text>
+  <g class="fig-card"><rect x="188" y="104" width="56" height="26" rx="6"/></g>
+  <text class="fig-ink" x="216" y="121" text-anchor="middle">num</text>
+  <path class="fig-line" d="M216 130 V148"/>
+  <g class="fig-card"><rect x="198" y="148" width="36" height="24" rx="4"/></g>
+  <text class="fig-ink" x="216" y="164" text-anchor="middle">0</text>
+
+  <rect class="fig-fill" x="6" y="184" width="288" height="108" rx="10"/>
+  <text class="fig-label" x="16" y="202">EVAL, ONE ROW PER NODE</text>
+  <text class="fig-muted" x="16" y="222">add row:</text>
+  <text class="fig-ink" x="78" y="222">e.eval + (Expr.num 0).eval</text>
+  <text class="fig-muted" x="16" y="242">num row:</text>
+  <text class="fig-ink" x="78" y="242">e.eval + 0</text>
+  <path class="fig-arrow" d="M150 247 V259" marker-end="url(#i701a)"/>
+  <text class="fig-muted" x="150" y="272" text-anchor="middle">a sum of numbers: + takes over</text>
+  <text class="fig-muted" x="150" y="286" text-anchor="middle">e.eval: a number nobody computed</text>
+</svg>

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 11-04 read-the-state item (11-04-st). four_dvd_prod4 groups the product in two pairs,
+# n * (n + 1) * ((n + 2) * (n + 3)), as the warm-up's statement does; the assembly needs the
+# left-nested n * (n + 1) * (n + 2) * (n + 3). Same number, but the two products are not
+# definitionally equal: no unfolding turns one grouping into the other (lesson 11-03), so the
+# argument does not fit and the plan fails at the assembly line before any lemma is proved;
+# regrouping needs a lemma.
+# The fix restates four_dvd_prod4 with the assembly's product (expected type in the message).
+expect = "error app-type-mismatch"

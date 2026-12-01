@@ -1,0 +1,7 @@
+01-04-ex1  FillAlpha.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/04-ex1-who-fills-alpha/FillAlpha.lean:25:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/04-ex1-who-fills-alpha/FillAlpha.lean:31:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/04-ex1-who-fills-alpha/FillAlpha.lean:38:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/04-ex1-who-fills-alpha/FillAlpha.lean:44:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry FillAlpha.fiveForText FillAlpha.fiveForBool FillAlpha.shout FillAlpha.quadrupleInt); fill the GAP regions next

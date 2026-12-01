@@ -1,0 +1,102 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "statements":
+ [{"text":
+   "def keepsSorted (f : Nat → List Nat → List Nat) : Prop :=\n  ∀ p : Nat × List Nat, Sorted p.2 → Sorted (f p.1 p.2)",
+   "name": "keepsSorted",
+   "label": "sorted in, sorted out"},
+  {"text":
+   "def oneLonger (f : Nat → List Nat → List Nat) : Prop :=\n  ∀ p : Nat × List Nat, (f p.1 p.2).length = p.2.length + 1",
+   "name": "oneLonger",
+   "label": "one element longer"},
+  {"text":
+   "def oneMoreX (f : Nat → List Nat → List Nat) : Prop :=\n  ∀ p : Nat × List Nat, (f p.1 p.2).count p.1 = p.2.count p.1 + 1",
+   "name": "oneMoreX",
+   "label": "x occurs once more"},
+  {"text":
+   "def allThree (f : Nat → List Nat → List Nat) : Prop :=\n  ∀ p : Nat × List Nat, (Sorted p.2 → Sorted (f p.1 p.2)) ∧\n    (f p.1 p.2).length = p.2.length + 1 ∧ (f p.1 p.2).count p.1 = p.2.count p.1 + 1",
+   "name": "allThree",
+   "label": "all three"}],
+ "source": "labs/models/mutation-arena/12-honest-statements/InsertArena.lean",
+ "mutants":
+ [{"text":
+   "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x < y then x :: y :: ys else y :: orderedInsert x ys",
+   "line": 18,
+   "kind": "systematic",
+   "killedBy": [],
+   "id": "S1",
+   "before":
+   "| y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+   "after":
+   "| y :: ys => if x < y then x :: y :: ys else y :: orderedInsert x ys"},
+  {"text":
+   "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then y :: orderedInsert x ys else x :: y :: ys",
+   "line": 18,
+   "kind": "systematic",
+   "killedBy": ["keepsSorted", "allThree"],
+   "id": "S2",
+   "before":
+   "| y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+   "after":
+   "| y :: ys => if x ≤ y then y :: orderedInsert x ys else x :: y :: ys"},
+  {"text":
+   "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => [x]",
+   "line": 18,
+   "kind": "systematic",
+   "killedBy": ["oneLonger", "oneMoreX", "allThree"],
+   "id": "S3",
+   "before":
+   "| y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+   "after": "| y :: ys => [x]"},
+  {"text":
+   "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then y :: ys else y :: orderedInsert x ys",
+   "line": 18,
+   "kind": "systematic",
+   "killedBy": ["oneLonger", "oneMoreX", "allThree"],
+   "id": "S4",
+   "before":
+   "| y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+   "after": "| y :: ys => if x ≤ y then y :: ys else y :: orderedInsert x ys"},
+  {"text":
+   "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: ys else y :: orderedInsert x ys",
+   "line": 18,
+   "kind": "systematic",
+   "killedBy": ["oneLonger", "oneMoreX", "allThree"],
+   "id": "S5",
+   "before":
+   "| y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+   "after": "| y :: ys => if x ≤ y then x :: ys else y :: orderedInsert x ys"},
+  {"text":
+   "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else orderedInsert x ys",
+   "line": 18,
+   "kind": "systematic",
+   "killedBy": ["oneLonger", "allThree"],
+   "id": "S6",
+   "before":
+   "| y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+   "after": "| y :: ys => if x ≤ y then x :: y :: ys else orderedInsert x ys"},
+  {"text":
+   "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => []\n  | y :: ys => []",
+   "line": 17,
+   "kind": "systematic",
+   "killedBy": ["oneLonger", "oneMoreX", "allThree"],
+   "id": "S7",
+   "before": "| [] => [x]",
+   "after": "| [] => []"},
+  {"what":
+   "Puts the new value at the front: fast, and the length and the count come out right.",
+   "text": "def orderedInsert (x : Nat) (ys : List Nat) : List Nat := x :: ys",
+   "kind": "hand",
+   "killedBy": ["keepsSorted", "allThree"],
+   "id": "H1"},
+  {"what":
+   "Appends the new value at the end, since new values are usually the largest.",
+   "text":
+   "def orderedInsert (x : Nat) (ys : List Nat) : List Nat := ys ++ [x]",
+   "kind": "hand",
+   "killedBy": ["keepsSorted", "allThree"],
+   "id": "H2"}],
+ "inputs": "inputs",
+ "implText":
+ "def orderedInsert (x : Nat) : List Nat → List Nat\n  | [] => [x]\n  | y :: ys => if x ≤ y then x :: y :: ys else y :: orderedInsert x ys",
+ "impl": "orderedInsert"}

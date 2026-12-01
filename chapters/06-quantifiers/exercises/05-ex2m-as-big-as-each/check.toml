@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 06-05-ex2m (math): g1 `exact ⟨x, hx, Nat.le_refl x⟩`; g2 `exact ⟨a, Nat.dvd_refl a, Nat.le_refl a⟩`.
+# The witness 0 fails g2 (`a ≤ 0` is false for a = 1), although `0` is a multiple of every `a`;
+# the swapped `∃ b, ∀ a, a ∣ b` is true (b = 0), the swapped `∃ b, ∀ a, a ∣ b ∧ a ≤ b` is false.
+# Not a gate statement.
+expect     = "sorry each_has_bigger_member has_multiple_at_least"
+goal       = "pass"
+locked     = ["each_has_bigger_member", "has_multiple_at_least"]
+witness    = "none reason=the statements have no hypotheses to satisfy"
+hypotheses = "all-used"

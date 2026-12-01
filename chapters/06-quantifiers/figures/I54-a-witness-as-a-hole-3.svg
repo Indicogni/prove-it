@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 290" role="img">
+  <title>Frame 3: closing the property with a lemma fills the witness hole</title>
+  <desc>Stepped figure, frame 3. The two open goals sit at the top, both dashed: on the left the hole question mark refine_1 of type Nat, on the right the property 3 less than question mark refine_1. In the right column an arrow leads from the property down to the statement of a lemma, 3 less than 3 plus 1, and beside the arrow stands the tactic that does it: case refine_2, then exact Nat.lt_add_one 3. The case line picks the property goal by its name. To make the two fit, question mark refine_1 must be 3 plus 1. A curved arrow carries 3 plus 1 back into the left column, where the label says so the hole is 3 plus 1, and the witness hole is now a solid card holding 3 plus 1. The lemma's statement chose the witness; nobody skipped it.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fence" x="12" y="12" width="130" height="40" rx="6"/>
+  <text class="fig-accent" x="77" y="36" text-anchor="middle">?refine_1 : Nat</text>
+  <rect class="fig-fence" x="158" y="12" width="130" height="40" rx="6"/>
+  <text class="fig-goal" x="223" y="36" text-anchor="middle">3 &lt; ?refine_1</text>
+  <path class="fig-arrow" d="M168 52 V112" marker-end="url(#ah)"/>
+  <text class="fig-label" x="176" y="70">case refine_2 =&gt;</text>
+  <text class="fig-label" x="176" y="85">exact</text>
+  <text class="fig-label" x="176" y="100">Nat.lt_add_one 3</text>
+  <g class="fig-card"><rect x="158" y="116" width="130" height="40" rx="6"/></g>
+  <text class="fig-goal" x="223" y="140" text-anchor="middle">3 &lt; 3 + 1</text>
+  <text class="fig-muted" x="223" y="174" text-anchor="middle">the lemma's statement</text>
+  <path class="fig-arrow" d="M158 136 C 100 136, 77 156, 77 192" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="12" y="150">so the hole</text>
+  <text class="fig-muted" x="12" y="164">is 3 + 1</text>
+  <g class="fig-card closed"><rect x="12" y="196" width="130" height="40" rx="6"/></g>
+  <text class="fig-goal" x="77" y="220" text-anchor="middle">3 + 1</text>
+  <text class="fig-muted" x="150" y="262" text-anchor="middle">fitting 3 &lt; ?refine_1 to 3 &lt; 3 + 1</text>
+  <text class="fig-muted" x="150" y="278" text-anchor="middle">fills the hole: the witness is 3 + 1</text>
+</svg>

@@ -1,0 +1,6 @@
+07-01-ex1  ByComputation.lean  (theorem add_zero_free, theorem add_two, theorem peano_add_one, theorem mul_zero_free)
+elaborated: no errors
+chapters/07-equality/exercises/01-ex1-equal-by-computation/ByComputation.lean:29:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/01-ex1-equal-by-computation/ByComputation.lean:35:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/01-ex1-equal-by-computation/ByComputation.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry add_two peano_add_one mul_zero_free); fill the GAP regions next

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). CP2 spec twin (mathematics lens): the same three parts as the
+# primary on multiples of 3. `multiples` is a learner definition checked by the hidden `#guard`s and
+# by `multiples_none`; `spec` is a mutation item on Hidden.inputs against five hand mutants and the
+# killable systematic mutants. `residues` sits above the regions and has the same `match` shape as
+# the reference `multiples`: Lean then gives the course's wrong versions the same match helper in the
+# challenge and in a learner file that writes its own `match` (DECISIONS/open-CP2-requests.md §3),
+# so `residues.match_1` is in the vocabulary. Part C: VERDICTS.toml.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref", "multiples_none"]
+learner_defs       = ["multiples"]
+learner_statements = ["spec"]
+vocabulary         = ["match", "constructors", "if", "Nat.decLt", "Nat.decLe", "Nat.decEq", "Nat.decidable_dvd", "LT.lt", "LE.le", "Membership.mem", "residues.match_1"]
+mutation           = { spec = "spec", impl = "multiples", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["multiples_none_witness"]
+witness_applies    = { multiples_none_witness = "multiples_none" }
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

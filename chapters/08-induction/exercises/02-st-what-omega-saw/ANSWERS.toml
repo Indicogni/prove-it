@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 08-02-st. Write each answer between the quotes; ./prove check grades them with the proof.
+
+# omega names each unknown it sees with a letter. Which letter stands for the left side of the
+# goal in the `x :: rest` case? Write the letter only.
+[left_side_atom]
+answer = ""
+
+# Which definition must the proof open, so that the goal mentions `doubleAll rest`, the term
+# inside the hypothesis `ih`? Write the definition's name only.
+[open_first]
+answer = ""

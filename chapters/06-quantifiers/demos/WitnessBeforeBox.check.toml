@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 06-04-st: `exists guest` commits to a user before the box is opened; the goal `canEdit guest`
+# cannot follow from `hu : owner u` about another user. Fix: `obtain ⟨u, hu⟩ := h`, then
+# `exact ⟨u, rule u hu⟩`. `guest` is deliberately unused by the fix.
+expect = "sorry someone_can_edit"

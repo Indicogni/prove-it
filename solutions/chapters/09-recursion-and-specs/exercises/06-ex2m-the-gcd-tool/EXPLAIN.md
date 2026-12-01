@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 09-06-ex2m · model answer
+
+I proved that the number the gcd tool prints for a pair also meets the spec with the pair the other way round, and that the three-number version meets the spec for three. For the swap, the two divisibility facts trade places, and a common divisor of `p.2` and `p.1` is handed to `Nat.dvd_gcd` in the order it expects. For three numbers, `gcd3 a b c` divides `Nat.gcd a b`, which divides `a` and `b`, so `Nat.dvd_trans` chains each pair of facts; a common divisor of all three divides `Nat.gcd a b` by `Nat.dvd_gcd`, and then divides `gcd3 a b c` by `Nat.dvd_gcd` again. The proofs rest on core's three gcd facts; replacing `gcd3` by `Nat.gcd a c`, say, breaks the part about `b`. They say nothing about how the tool reads a line, which lines it skips, or what it prints.

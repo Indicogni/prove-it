@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "grind [clampBackoffMs]",
+   "range": [49, 2, 49, 24],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "grind",
+   "failed": false,
+   "decl": "GrindNextBlackBox._example",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "prevMs minMs maxMs : Nat\nhValid : minMs ≤ maxMs\n⊢ minMs ≤ nextBackoffMs prevMs minMs maxMs",
+     "target": "minMs ≤ nextBackoffMs prevMs minMs maxMs",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["prevMs", "minMs", "maxMs"]},
+      {"value": null, "type": "minMs ≤ maxMs", "names": ["hValid"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "10-automation/demos/GrindNextBlackBox",
+ "decl": "GrindNextBlackBox._example"}

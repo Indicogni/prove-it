@@ -1,0 +1,59 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "statements":
+ [{"text":
+   "def sortedOnly (f : List Nat → List Nat) : Prop :=\n  ∀ xs : List Nat, Sorted (f xs)",
+   "name": "sortedOnly",
+   "label": "sorted"},
+  {"text":
+   "def sortedSameLength (f : List Nat → List Nat) : Prop :=\n  ∀ xs : List Nat, Sorted (f xs) ∧ (f xs).length = xs.length",
+   "name": "sortedSameLength",
+   "label": "sorted, same length"},
+  {"text":
+   "def sortedLengthMembers (f : List Nat → List Nat) : Prop :=\n  ∀ xs : List Nat, Sorted (f xs) ∧ (f xs).length = xs.length ∧ ∀ x ∈ xs, x ∈ f xs",
+   "name": "sortedLengthMembers",
+   "label": "sorted, same length, every input value appears"},
+  {"text":
+   "def sortsTo (f : List Nat → List Nat) : Prop :=\n  ∀ xs : List Nat, Sorted (f xs) ∧ (f xs).length = xs.length ∧ ∀ x ∈ xs, (f xs).count x = xs.count x",
+   "name": "sortsTo",
+   "label": "SortsTo: sorted, same length, same counts"}],
+ "source": "labs/models/mutation-arena/12-honest-statements/SortLadder.lean",
+ "mutants":
+ [{"text":
+   "def insertionSort : List Nat → List Nat\n  | [] => []\n  | x :: xs => []",
+   "line": 33,
+   "kind": "systematic",
+   "killedBy": ["sortedSameLength", "sortedLengthMembers", "sortsTo"],
+   "id": "S1",
+   "before": "| x :: xs => orderedInsert x (insertionSort xs)",
+   "after": "| x :: xs => []"},
+  {"what":
+   "Returns the empty list. The spec says the output is sorted, and an empty list always is.",
+   "text": "def insertionSort (_xs : List Nat) : List Nat := []",
+   "kind": "hand",
+   "killedBy": ["sortedSameLength", "sortedLengthMembers", "sortsTo"],
+   "id": "H1"},
+  {"what":
+   "Returns one zero per element: sorted, and exactly as long as the input.",
+   "text":
+   "def insertionSort (xs : List Nat) : List Nat := List.replicate xs.length 0",
+   "kind": "hand",
+   "killedBy": ["sortedLengthMembers", "sortsTo"],
+   "id": "H2"},
+  {"what":
+   "Sorts and drops repeated values, since the report shows each value once anyway.",
+   "text": "def insertionSort (xs : List Nat) : List Nat := dedupSort xs",
+   "kind": "hand",
+   "killedBy": ["sortedSameLength", "sortedLengthMembers", "sortsTo"],
+   "id": "H3"},
+  {"what":
+   "Sorts without repeats, then pads with the last value so the length matches the input.",
+   "text":
+   "def insertionSort (xs : List Nat) : List Nat :=\n  let ys := dedupSort xs\n  ys ++ List.replicate (xs.length - ys.length) (ys.getLastD 0)",
+   "kind": "hand",
+   "killedBy": ["sortsTo"],
+   "id": "H4"}],
+ "inputs": "inputs",
+ "implText":
+ "def insertionSort : List Nat → List Nat\n  | [] => []\n  | x :: xs => orderedInsert x (insertionSort xs)",
+ "impl": "insertionSort"}

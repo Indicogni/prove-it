@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 08-01-ex1: completion (Stage II). The case split and the zero case are supplied; the learner
+# writes the step: `rw [triple]`, `rw [ih]`, `omega`. Without `ih`, omega sees `triple k` as an
+# unknown and fails (demos/CasesNoHypothesis.lean shows the same for `double`).
+expect     = "sorry triple_eq"
+goal       = "pass"
+locked     = ["triple_eq"]
+witness    = "none reason=the theorem has no hypotheses: it quantifies over a number only"
+hypotheses = "all-used"

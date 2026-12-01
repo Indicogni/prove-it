@@ -1,0 +1,4 @@
+01-05-ex3  FastPrime.lean
+elaborated: no errors
+chapters/01-values-types-functions/exercises/05-ex3-a-faster-prime-test/FastPrime.lean:27:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry FastPrime.bound FastPrime.isPrimeFast); fill the GAP regions next

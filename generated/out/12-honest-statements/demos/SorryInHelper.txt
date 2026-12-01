@@ -1,0 +1,4 @@
+12-honest-statements/demos/SorryInHelper  SorryInHelper.lean
+elaborated: no errors
+chapters/12-honest-statements/demos/SorryInHelper.lean:21:8: warning: declaration uses `sorry`
+as expected: sorry SorryInHelper.orderedInsert_length SorryInHelper.insertionSort_length

@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 228" role="img">
+  <title>Frame 1: the negation starts outside both quantifiers and moves in one quantifier at a time</title>
+  <desc>Stepped figure, frame 1 of 4. A statement written as four tokens in a row: not, for all n, there exists m, and the body P n m. The not token is outlined and sits outside, in front of both quantifiers. An arrow under the row points right: the not will move in. Reading: not every n has an m with P n m. A box states the rule: move the not in one quantifier at a time; each quantifier it passes flips, for all becomes there exists and there exists becomes for all.</desc>
+  <defs>
+    <marker id="i150ah1" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="18">1 · THE ¬ STARTS OUTSIDE</text>
+  <g class="fig-card"><rect x="52" y="34" width="26" height="30" rx="5"/></g>
+  <rect class="fig-line-accent" x="49" y="31" width="32" height="36" rx="7"/>
+  <text class="fig-goal" x="65" y="54" text-anchor="middle" font-size="14">¬</text>
+  <g class="fig-card"><rect x="86" y="34" width="46" height="30" rx="5"/></g>
+  <text class="fig-goal" x="109" y="54" text-anchor="middle" font-size="14">∀ n,</text>
+  <g class="fig-card"><rect x="140" y="34" width="46" height="30" rx="5"/></g>
+  <text class="fig-goal" x="163" y="54" text-anchor="middle" font-size="14">∃ m,</text>
+  <g class="fig-card"><rect x="194" y="34" width="54" height="30" rx="5"/></g>
+  <text class="fig-goal" x="221" y="54" text-anchor="middle" font-size="14">P n m</text>
+  <path class="fig-arrow" d="M65 76 H124" marker-end="url(#i150ah1)"/>
+  <text class="fig-muted" x="132" y="80">moves in</text>
+  <text class="fig-ink" x="150" y="104" text-anchor="middle">"not every n has an m with P n m"</text>
+  <g class="fig-card"><rect x="16" y="120" width="268" height="84" rx="8"/></g>
+  <text class="fig-label" x="150" y="140" text-anchor="middle">the rule</text>
+  <text class="fig-ink" x="150" y="158" text-anchor="middle">move ¬ in one quantifier at a time;</text>
+  <text class="fig-ink" x="150" y="174" text-anchor="middle">each quantifier it passes flips:</text>
+  <text class="fig-ink" x="150" y="190" text-anchor="middle">∀ becomes ∃, ∃ becomes ∀</text>
+</svg>

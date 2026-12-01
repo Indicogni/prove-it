@@ -1,0 +1,4 @@
+06-03-st  LockedOut.lean  (theorem not_everyone_edits, theorem not_everyone_edits_witness)
+elaborated: no errors
+chapters/06-quantifiers/exercises/03-st-the-wrong-user-first/LockedOut.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_everyone_edits not_everyone_edits_witness); fill the GAP regions next

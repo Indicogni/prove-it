@@ -1,0 +1,7 @@
+11-06-ex2m  RestateTheGoal.lean  (theorem odd_succ_of_even, theorem even_add_three_of_odd, theorem even_of_two_dvd, theorem even_add_of_odd_of_odd)
+elaborated: no errors
+chapters/11-stuck/exercises/06-ex2m-restate-the-goal/RestateTheGoal.lean:18:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/06-ex2m-restate-the-goal/RestateTheGoal.lean:24:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/06-ex2m-restate-the-goal/RestateTheGoal.lean:30:8: warning: declaration uses `sorry`
+chapters/11-stuck/exercises/06-ex2m-restate-the-goal/RestateTheGoal.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry odd_succ_of_even even_add_three_of_odd even_of_two_dvd even_add_of_odd_of_odd odd_succ_of_even_witness even_add_three_of_odd_witness even_of_two_dvd_witness even_add_of_odd_of_odd_witness); fill the GAP regions next

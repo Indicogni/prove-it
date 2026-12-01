@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 10-03-ex2m. Stage II fade: `three_steps` is proved by `grind`; the learner proves two changed
+# statements. g1: `grind` alone (it fires `hf` on `f (n + 1 + 1)`-shaped terms). g2: induction on `k`,
+# `grind` in the step (ih plus hf at k). `omega` alone fails on g1: `f (n + 2)` and `f (n + 1)` are atoms.
+expect          = "sorry two_steps_anywhere steps_closed_form two_steps_anywhere_witness steps_closed_form_witness"
+goal            = "pass"
+locked          = ["three_steps", "two_steps_anywhere", "steps_closed_form", "two_steps_anywhere_witness", "steps_closed_form_witness"]
+witness         = ["two_steps_anywhere_witness", "steps_closed_form_witness"]
+witness_applies = { two_steps_anywhere_witness = "two_steps_anywhere", steps_closed_form_witness = "steps_closed_form" }
+hypotheses      = "all-used"
+tactics_require = { two_steps_anywhere = ["grind"], steps_closed_form = ["grind"] }

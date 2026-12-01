@@ -1,0 +1,11 @@
+03-statements-are-types/demos/AsciiBar  AsciiBar.lean
+elaborated: 2 errors (line 10, column 34: unexpected token ':='; expected '=>')
+chapters/03-statements-are-types/demos/AsciiBar.lean:10:33: error: unexpected token ':='; expected '=>'
+chapters/03-statements-are-types/demos/AsciiBar.lean:10:27: error: failed to synthesize instance of type class
+  OfNat (Sort ?u) 3
+numerals are polymorphic in Lean, but the numeral `3` cannot be used in a context where the expected type is
+  Sort ?u
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: parse-error

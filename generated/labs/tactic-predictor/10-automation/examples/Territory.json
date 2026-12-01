@@ -1,0 +1,301 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "mode": "territory",
+ "file": "10-automation/examples/Territory",
+ "decl": "Territory.seven_dvd",
+ "anchors":
+ [{"prompt": "Which candidates close it?",
+   "line": 26,
+   "decl": "Territory.seven_dvd",
+   "candidates":
+   [{"tactic": "decide", "result": "closed", "messages": [], "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "simp", "result": "closed", "messages": [], "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  7\nis not definitionally equal to the right-hand side\n  91\n\n⊢ 7 ∣ 91",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "⊢ 7 ∣ 91",
+     "target": "7 ∣ 91",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": "t1"},
+  {"prompt": "Which candidates close it?",
+   "line": 30,
+   "decl": "Territory.mod_three_of_mod_six",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  n % 3 = 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  n % 3\nis not definitionally equal to the right-hand side\n  2\n\nn : Nat\nh : n % 6 = 5\n⊢ n % 3 = 2",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "n : Nat\nh : n % 6 = 5\n⊢ n % 3 = 2",
+     "target": "n % 3 = 2",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "n % 6 = 5", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t2"},
+  {"prompt": "Which candidates close it?",
+   "line": 34,
+   "decl": "Territory.log_length",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  (log ++ [e]).length = log.length + 1\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑log.length\n b := ↑(log ++ [e]).length",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp", "result": "closed", "messages": [], "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  (log ++ [e]).length\nis not definitionally equal to the right-hand side\n  log.length + 1\n\nlog : List Nat\ne : Nat\n⊢ (log ++ [e]).length = log.length + 1",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "log : List Nat\ne : Nat\n⊢ (log ++ [e]).length = log.length + 1",
+     "target": "(log ++ [e]).length = log.length + 1",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List Nat", "names": ["log"]},
+      {"value": null, "type": "Nat", "names": ["e"]}],
+     "case": null}],
+   "anchor": "t3"},
+  {"prompt": "Which candidates close it?",
+   "line": 38,
+   "decl": "Territory.retry_429",
+   "candidates":
+   [{"tactic": "decide", "result": "closed", "messages": [], "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "rfl", "result": "closed", "messages": [], "after": []}],
+   "before":
+   [{"text": "⊢ shouldRetry { code := 429 } = true",
+     "target": "shouldRetry { code := 429 } = true",
+     "mvar": "g4",
+     "hyps": [],
+     "case": null}],
+   "anchor": "t4"},
+  {"prompt": "Which candidates close it?",
+   "line": 43,
+   "decl": "Territory.not_prime_57",
+   "candidates":
+   [{"tactic": "decide", "result": "closed", "messages": [], "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "⊢ ∃ x, x < 57 ∧ 2 ≤ x ∧ x ∣ 57",
+       "target": "∃ x, x < 57 ∧ 2 ≤ x ∧ x ∣ 57",
+       "mvar": "g6",
+       "hyps": [],
+       "case": null}]},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: Expected the goal to be a binary relation\n\nHint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`\n\n⊢ ¬(2 ≤ 57 ∧ ∀ (m : Nat), m < 57 → 2 ≤ m → ¬m ∣ 57)",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "⊢ ¬(2 ≤ 57 ∧ ∀ (m : Nat), m < 57 → 2 ≤ m → ¬m ∣ 57)",
+     "target": "¬(2 ≤ 57 ∧ ∀ (m : Nat), m < 57 → 2 ≤ m → ¬m ∣ 57)",
+     "mvar": "g5",
+     "hyps": [],
+     "case": null}],
+   "anchor": "t5"},
+  {"prompt": "Which candidates close it?",
+   "line": 47,
+   "decl": "Territory.solve_linear",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  x = 3\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  x\nis not definitionally equal to the right-hand side\n  3\n\nx : Nat\nh : 5 * x + 2 = 17\n⊢ x = 3",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "x : Nat\nh : 5 * x + 2 = 17\n⊢ x = 3",
+     "target": "x = 3",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["x"]},
+      {"value": null, "type": "5 * x + 2 = 17", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t6"},
+  {"prompt": "Which candidates close it?",
+   "line": 51,
+   "decl": "Territory.sub_add_one_of_pos",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  x - 1 + 1 = x\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  x - 1 + 1\nis not definitionally equal to the right-hand side\n  x\n\nx : Nat\nh : 0 < x\n⊢ x - 1 + 1 = x",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "x : Nat\nh : 0 < x\n⊢ x - 1 + 1 = x",
+     "target": "x - 1 + 1 = x",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["x"]},
+      {"value": null, "type": "0 < x", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t7"},
+  {"prompt": "Which candidates close it?",
+   "line": 55,
+   "decl": "Territory.sub_add_one_at_zero",
+   "candidates":
+   [{"tactic": "decide", "result": "closed", "messages": [], "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "simp", "result": "closed", "messages": [], "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: Expected the goal to be a binary relation\n\nHint: Reflexivity tactics can only be used on goals of the form `x ~ x` or `R x x`\n\n⊢ 0 - 1 + 1 ≠ 0",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "⊢ 0 - 1 + 1 ≠ 0",
+     "target": "0 - 1 + 1 ≠ 0",
+     "mvar": "g9",
+     "hyps": [],
+     "case": null}],
+   "anchor": "t8"},
+  {"prompt": "Which candidates close it?",
+   "line": 59,
+   "decl": "Territory.mod_two_cases",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  n % 2 = 0 ∨ n % 2 = 1\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  n % 2 = 0\nis not definitionally equal to the right-hand side\n  n % 2 = 1\n\nn : Nat\n⊢ n % 2 = 0 ∨ n % 2 = 1",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "n : Nat\n⊢ n % 2 = 0 ∨ n % 2 = 1",
+     "target": "n % 2 = 0 ∨ n % 2 = 1",
+     "mvar": "g10",
+     "hyps": [{"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": "t9"},
+  {"prompt": "Which candidates close it?",
+   "line": 63,
+   "decl": "Territory.apply_eq",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  f a = f b\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  d ≥ 0\n  d - e ≥ 1\n  c ≥ 0\nwhere\n c := ↑b\n d := ↑(f b)\n e := ↑(f a)",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "simp_all", "result": "closed", "messages": [], "after": []}],
+   "before":
+   [{"text": "f : Nat → Nat\na b : Nat\nh : a = b\n⊢ f a = f b",
+     "target": "f a = f b",
+     "mvar": "g11",
+     "hyps":
+     [{"value": null, "type": "Nat → Nat", "names": ["f"]},
+      {"value": null, "type": "Nat", "names": ["a", "b"]},
+      {"value": null, "type": "a = b", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t10"}]}

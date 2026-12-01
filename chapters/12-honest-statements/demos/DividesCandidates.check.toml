@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 12-04 REASON, the math half ("divides, from scratch"): three wrong definitions of divides and the
+# known case each gets wrong. DividesPos fails the zero case (holds_zero in 12-04-ex2m), DividesRev
+# accepts the reversed pair (kills_reversed), DividesListed passes the single cases it lists and
+# fails the family (holds_family); zero_dvd_zero pins the 0 ∣ 0 convention. The right definition is the learner's job in 12-04-ex2m and
+# stays out of this file.
+expect = "pass"

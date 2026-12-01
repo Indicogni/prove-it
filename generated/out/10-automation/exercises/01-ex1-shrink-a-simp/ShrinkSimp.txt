@@ -1,0 +1,5 @@
+10-01-ex1  ShrinkSimp.lean  (theorem totalWait_pair, theorem totalWait_zero_cons)
+elaborated: no errors
+chapters/10-automation/exercises/01-ex1-shrink-a-simp/ShrinkSimp.lean:18:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/01-ex1-shrink-a-simp/ShrinkSimp.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry totalWait_pair totalWait_zero_cons); fill the GAP regions next

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected triage answers of the Gate 11 twin (reasons in chapters/11-stuck/gate/twin/check.toml).
+# Single strings and no `lesson` key (DECISIONS/open-10-gate-answers-reference.md).
+
+[part1]
+answer = "b"
+
+[part2]
+answer = "d"
+
+[part3]
+answer = "a"

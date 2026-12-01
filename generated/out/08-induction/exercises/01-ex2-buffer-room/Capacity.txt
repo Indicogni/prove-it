@@ -1,0 +1,4 @@
+08-01-ex2  Capacity.lean  (theorem double_eq, theorem capacity_ge)
+elaborated: no errors
+chapters/08-induction/exercises/01-ex2-buffer-room/Capacity.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry capacity_ge); fill the GAP regions next

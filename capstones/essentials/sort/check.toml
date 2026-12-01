@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Essentials capstone, option (a), graded by
+# `./prove check --capstone essentials` with gate rules at the 12-06 Essentials policy (the README's
+# `lesson:`). Every statement is locked: the two halves of the sort specification (lesson 09-02),
+# their insert lemmas, and four statements that show why both halves are needed (each half alone
+# admits a wrong sort; the other half kills it). `insert_sorted_witness` is locked and must apply
+# `insert_sorted`, so a bare `decide` cannot stand in for the witness. The step of `insert_sorted`
+# needs `by_cases h : x ≤ y` then `simp [insert, h]` (CURRICULUM §4.12). `split` is denied here as a
+# capstone rule, whatever lesson the registry gives it: today 09-01 (off the Essentials path), and
+# DECISIONS/open-09-registry.md asks for 09-03 (on it); the deny keeps hand mutant M1 dead either way.
+# The permutation steps need `List.Perm.cons`, `.trans`, `.swap` and `.refl` (10-05's Stretch fold,
+# repeated in sort/README.md; registry rows pending, DECISIONS/open-10-integrator-requests.md §1).
+expect             = "sorry insert_sorted insert_sorted_witness insertionSort_sorted insert_perm insertionSort_perm emptySort_sorted emptySort_killed keepSort_perm keepSort_killed"
+goal               = "pass"
+locked             = ["insert_sorted", "insertionSort_sorted", "insert_perm", "insertionSort_perm", "emptySort_sorted", "emptySort_killed", "keepSort_perm", "keepSort_killed"]
+witness            = ["insert_sorted_witness"]
+witness_applies    = { insert_sorted_witness = "insert_sorted" }
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"
+tactics_deny       = ["split"]
