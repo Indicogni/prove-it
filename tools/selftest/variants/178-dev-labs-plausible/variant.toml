@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: Spot the Plausible Proof data from real runs on the fixture: Lean's warning, the axioms of each theorem, a probe's value (open-03-engine-requests §2)"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/ai/Claim"
+dest    = "labs/models/plausible-proof/05-selftest/ai"
+exit    = 0
+message = '8 lines; Lean \(the build\) flags, ./prove axioms flags, Lean \(#eval of the helper.s claim\) flags\nwrote generated/labs/plausible-proof/05-selftest/ai/Claim.json'
+owner   = "CLI"

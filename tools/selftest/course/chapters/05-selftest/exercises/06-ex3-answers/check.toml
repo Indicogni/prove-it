@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Planted answers item (open-04-gate-skill-checks §6): name-the-step answers only, graded against
+# solutions/…/ANSWERS.toml.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

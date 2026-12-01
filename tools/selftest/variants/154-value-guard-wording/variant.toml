@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a value item's failing hidden `#guard`: the expression and the learner's value named, no advice about statements (open-00-requests §5)"
+item    = "05-02-ex2"
+file    = "FirstGap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = '`poly answer > 30` is false for your answer \(it evaluates your `answer`\)\n    revisit 05-02'
+absent  = 'binders|statement'
+owner   = "GRADE"

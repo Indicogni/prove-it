@@ -5,18 +5,121 @@ import Common
 import Grade.Ctx
 /-!
 # Grade.Vocabulary
-Check 11 (AUTHORING §8.5, lands before chapter 11): the bodies of `learner_defs` and
-`learner_statements`, followed through learner declarations, reference only the item's
-`vocabulary` plus the logical core. The reference implementation, mutants and objects are
-always forbidden here.
-Owner: GRADE builder.
+Check 11 (AUTHORING §5.1, §8.5): the bodies of `learner_defs` and `learner_statements`, followed
+through the learner's own declarations, reference only
+
+* the item's `vocabulary` (an entry names a constant and the constants under it: `List.Perm`
+  allows `List.Perm.cons`; a short name matches by suffix: `Sorted` is `<File>.Sorted`);
+* the logical core: `Eq`, `Ne`, `And`, `Or`, `Not`, `Iff`, `Exists`, `True`, `False`, numerals, the
+  arithmetic and order classes (`+ - * / % ^`, `≤ < ≥ >`, `∣`, unary `-`), `Bool` literals;
+* instances Lean inserts (a constant whose last component starts with `inst`), theorems (a proof
+  inside a definition names no notion), and the types of the definition's own signature (which
+  the starter supplies);
+* three keywords for definition-writing items: `"match"` allows the eliminators of the
+  signature's types (`casesOn`, `rec`, `brecOn`, …) and their plumbing, `"constructors"` their
+  constructors, `"if"` allows `ite`, `dite` and `decide`.
+
+Never, whatever the vocabulary says: the implementation and the mutants (`GradeRequest.forbidVocab`)
+and the objects the `kills` theorems name (data definitions of the challenge in their statements).
+This blocks the two cheap answers: "f equals the reference" and a statement that re-implements
+the function (§5.1). A supplied definition is allowed only through the vocabulary. Owner: GRADE builder.
 -/
 
 namespace Grade
 open Lean Common
 
-def checkVocabulary : Check := fun _ =>
-  return #[Finding.mk' .vocabulary .fail
-    "not implemented yet: the vocabulary check (§8.5 check 11) lands before chapter 11 (AUTHORING §16.1), so an item that needs it cannot pass yet"]
+def logicalCore : Array Name := #[``Eq, ``Ne, ``And, ``Or, ``Not, ``Iff, ``Exists, ``True, ``False,
+  ``OfNat.ofNat, ``HAdd.hAdd, ``HSub.hSub, ``HMul.hMul, ``HDiv.hDiv, ``HMod.hMod, ``HPow.hPow,
+  ``LE.le, ``LT.lt, ``GE.ge, ``GT.gt, ``Neg.neg, ``Dvd.dvd, ``Bool.true, ``Bool.false, ``sorryAx,
+  ``outParam, ``optParam]
+
+def eliminatorSuffixes : List String :=
+  ["casesOn", "rec", "recOn", "brecOn", "below", "binductionOn", "noConfusion", "noConfusionType", "ibelow", "ctorIdx"]
+
+def matchPlumbing : Array Name := #[``PUnit, ``PUnit.unit, ``PProd, ``PProd.mk, ``PProd.fst, ``PProd.snd,
+  ``Unit, ``Unit.unit, ``PSigma, ``PSigma.mk, ``PSigma.fst, ``PSigma.snd]
+
+/-- Does vocabulary entry `v` allow constant `k`? -/
+def vocabAllows (vocab : Array String) (k : Name) : Bool :=
+  let s := k.toString
+  vocab.any fun v => s == v || s.endsWith ("." ++ v) || s.startsWith (v ++ ".") || (s.splitOn ("." ++ v ++ ".")).length > 1
+
+#guard vocabAllows #["Sorted", "List.Perm"] `Sorting.Sorted && vocabAllows #["List.Perm"] `List.Perm.cons
+#guard !vocabAllows #["List.count"] `List.countP && !vocabAllows #["Sorted"] `NotSorted
+
+/-- Is `k` an instance Lean inserts (`instHAdd`, `List.instMembership`, `instDecidableEqNat`)? -/
+def instanceLike (k : Name) : Bool := match k with
+  | .str _ s => s.startsWith "inst"
+  | _ => false
+
+def checkVocabulary : Check := fun c => do
+  let vocab := c.req.vocabulary
+  let roots := (c.req.learnerDefs ++ c.req.learnerStatements).filterMap fun n => (c.resolveInChallenge n).map (n, ·)
+  -- the objects the kills theorems name: data definitions of the challenge
+  let learnerNames := roots.map (·.2)
+  let objects : Array Name := Id.run do
+    let mut out := #[]
+    for k in c.req.kills do
+      let some kn := c.resolveInChallenge k | continue
+      let some ci := c.challenge.find? kn | continue
+      for x in ci.type.getUsedConstants do
+        if !c.inChallenge x || learnerNames.contains x || out.contains x then continue
+        match c.challenge.find? x with
+        | some (.defnInfo d) =>
+          -- a predicate (its type ends in `Prop` or a sort) is a notion, not an object
+          let rec target : Expr → Expr | .forallE _ _ b _ => target b | e => e
+          unless (target d.type).isSort do out := out.push x
+        | _ => pure ()
+    return out
+  let forbidden := fun (k : Name) => c.req.forbidVocab.any (nameMatches · k.toString) || objects.contains k
+  let mut fs := #[]
+  for (header, root) in roots do
+    let some sig := c.challenge.find? root | continue
+    let sigConsts := sig.type.getUsedConstants
+    let sigTypes := sigConsts.filter fun t => (c.graded.find? t) matches some (.inductInfo _)
+    let special := fun (k : Name) =>
+      (vocab.contains "match" && (matchPlumbing.contains k || sigTypes.any fun t =>
+        eliminatorSuffixes.any fun s => k == t ++ Name.mkSimple s)) ||
+      (vocab.contains "constructors" && sigTypes.any fun t =>
+        match c.graded.find? t with | some (.inductInfo i) => i.ctors.contains k | _ => false) ||
+      (vocab.contains "if" && [``ite, ``dite, ``Decidable.decide, ``Decidable].contains k)
+    let own := fun (k : Name) => c.inGraded k && (!c.challenge.contains k || userDecl k == root) &&
+      c.partOf? k != some .appended
+    let some rootCi := c.graded.find? root | continue
+    let mut seen : NameSet := {}
+    -- (constant, the learner declaration it was reached through)
+    let mut todo : Array (Name × Name) := ((rootCi.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[] |>.map (·, root)
+    let mut bad : Array (Name × Name × String) := #[]
+    while h : todo.size > 0 do
+      let (k, via) := todo.back
+      todo := todo.pop
+      if seen.contains k then continue
+      seen := seen.insert k
+      if forbidden k then
+        let why := if objects.contains k then "one of the objects the locked theorems name: a definition that lists the objects says nothing about the property"
+          else "the implementation it is meant to judge (or a wrong version of it): say what the result must satisfy, not how it is computed"
+        bad := bad.push (k, via, why); continue
+      if own k then
+        if let some ci := c.graded.find? k then
+          let more := ci.type.getUsedConstants ++
+            (if ci matches .thmInfo _ then #[] else ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[])
+          todo := todo ++ more.map (·, if userDecl k == root then via else userDecl k)
+        continue
+      if c.inChallenge k then
+        unless vocabAllows vocab k do bad := bad.push (k, via, "a definition the exercise supplies that its vocabulary does not include")
+        continue
+      let isThm := (c.graded.find? k) matches some (.thmInfo _)
+      unless vocabAllows vocab k || logicalCore.contains k || instanceLike k || isThm || sigConsts.contains k || special k do
+        bad := bad.push (k, via, "not in this exercise's vocabulary")
+    for (k, via, why) in bad do
+      let through := if via == root then "" else s!" (through your `{privateToUserName via}`)"
+      let allowed := if vocab.isEmpty then "logic and arithmetic only" else
+        s!"{", ".intercalate ((vocab.filter (!["match", "constructors", "if"].contains ·)).toList.map (s!"`{·}`"))}, logic and arithmetic"
+      fs := fs.push (Finding.mk' .vocabulary .fail
+        s!"`{header}` uses `{privateToUserName k}`{through}, {why} (allowed: {allowed})"
+        (decl := some header) (line := lineOf c.gradedOut root))
+  if fs.isEmpty then
+    fs := #[Finding.mk' .vocabulary .pass "your statements and definitions use only the item's vocabulary"]
+  return fs
 
 end Grade

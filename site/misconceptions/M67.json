@@ -5,6 +5,9 @@
   "truth": "It floors: `7 / 2 = 3`.",
   "placements": [
     {
+      "lesson": "01-00"
+    },
+    {
       "lesson": "01-02"
     },
     {

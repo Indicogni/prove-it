@@ -5,5 +5,6 @@ command = "dev labs"
 target  = "05-selftest/examples/WrongFrame"
 dest    = "labs/models/evaluation-stepper/05-selftest/examples"
 exit    = 1
-message = 'step 1 \(`double 2` to `5`\) does not hold by `rfl`'
+message = 'trace double-2, step 1 \(`double 2` to `5`\) does not hold by `rfl`'
 owner   = "CLI"
+also    = 'trace stuck-holds is marked stuck, but `double 0 = 0` holds by `rfl`'

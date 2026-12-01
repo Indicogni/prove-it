@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`either`: the provable statement's refutation slot attempted instead (AUTHORING §8.7)"
+item    = "05-03-ex1"
+file    = "EitherSlots.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "either-slots"
+message = '`swap_holds_neg` cannot be proved: the statement it negates, `swap_holds`, is provable'
+tolerate = ["policy"]
+owner   = "CLI"

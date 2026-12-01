@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Planted `either` item (AUTHORING §7.8): `swap_holds` and `left_of_or_neg` are the true slots.
+expect  = "sorry"
+goal    = "pass"
+locked  = ["swap_holds", "swap_holds_neg", "left_of_or", "left_of_or_neg", "and_self_of"]
+either  = [["swap_holds", "swap_holds_neg"], ["left_of_or", "left_of_or_neg"]]
+witness = "none reason=planted either item: no statement has hypotheses to satisfy together"

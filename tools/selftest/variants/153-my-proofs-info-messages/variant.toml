@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a file in `my-proofs/` prints its information messages (`#eval`, `#print`), which an exercise file does not"
+item    = "05-01-ex1"
+dest    = "my-proofs"
+command = "check"
+cwd     = "."
+target  = "my-proofs/Show.lean"
+exit    = 0
+message = 'my-proofs/Show.lean:4:0: information: 42'
+owner   = "CLI"

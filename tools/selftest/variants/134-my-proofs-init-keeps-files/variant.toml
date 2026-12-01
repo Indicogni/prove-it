@@ -5,5 +5,5 @@ command = "my-proofs init"
 target  = "none"
 empty   = ["my-proofs/Mine.lean"]
 exit    = 0
-message = 'copied 1 file from my-proofs-template/core/ to my-proofs/: TEMPLATE.md\nkept your own Mine.lean'
+message = 'copied 2 files from my-proofs-template/core/ to my-proofs/: TEMPLATE.md, export/lakefile.toml\nkept your own Mine.lean'
 owner   = "CLI"

@@ -129,6 +129,94 @@ worker from the environment (`WConstant.inFile`), never by name: a learner decla
 team). -/
 def localConstant (k : WConstant) : Bool := k.inFile
 
+/-- Identifier-like words of a source line, with its `--` comment removed. -/
+def lineWords (l : String) : Array String :=
+  let code := (l.splitOn "--").headD l
+  let ok := fun (ch : Char) => ch.isAlphanum || ch == '_' || ch == '\'' || ch == '.' || ch == '!' || ch == '?' || ch.val > 127
+  (((code.split (fun ch => !ok ch)).toList.map (·.toString)).filter (!·.isEmpty)).toArray
+
+#guard lineWords "  exact announceRule hMerge hDeploy -- not hStaged" == #["exact", "announceRule", "hMerge", "hDeploy"]
+#guard (Text.splitLines (Text.blankCommentsAndStrings "exact h /- hDeploy -/ x\n/-\n hDeploy\n-/ y \"hDeploy\"")).flatMap lineWords ==
+  #["exact", "h", "x", "y"]
+
+/-- The skill checks of an item (open-04-gate-skill-checks), on the learner's regions only:
+`(decl, line, message)` per problem. -/
+def skillProblems (inp : PolicyInput) (w : WorkerOutput) (mine : Part → Range → Bool) :
+    Array (String × Nat × String) := Id.run do
+  let cfg := inp.cfg
+  let short := fun (d : String) => (d.splitOn ".").getLastD d
+  let kindOf := fun (x : String) => ((inp.constructs.entries.find? (·.id == x)).bind (·.kind)).getD x
+  let nodes := w.syntaxNodes.filter fun n => mine n.part n.range
+  let tacs := w.tactics.filter fun t => mine t.part t.range
+  let mut out := #[]
+  -- constructs refused in the item, or in one theorem
+  for n in nodes do
+    let denied := (cfg.constructsDeny ++ (cfg.constructsDenyByName.filter (nameMatches ·.1 n.decl)).flatMap (·.2))
+    if let some d := denied.find? (kindOf · == n.kind) then
+      let what := (quoteAt inp.source n.range).map (s!"`{·}`") |>.getD s!"`{d}`"
+      out := out.push (n.decl, n.range.line, s!"{what} (`{d}`) is not allowed in this exercise")
+  -- term-only theorems: no `by`, no tactic
+  for thm in cfg.termOnly do
+    let bys := (nodes.filter fun n => nameMatches thm n.decl && n.kind == "Lean.Parser.Term.byTactic").map (·.range.line)
+    let ts := (tacs.filter fun t => nameMatches thm t.decl).map (·.range.line)
+    if let some l := (bys ++ ts).toList.min? then
+      out := out.push (thm, l, s!"`{short thm}` asks for a term: write your part without `by` and without tactics")
+  -- required tactics, per theorem: an occurrence inside `try`, `first`, `repeat`, `any_goals`,
+  -- `all_goals`, `<|>` or `iterate` may never run, so it does not count (regression red team)
+  let mayNotRun := fun (k : String) => ["Try", "first", "Repeat", "Goals", "<|>", "terate"].any fun w => (k.splitOn w).length > 1
+  let before := fun (a b c d : Nat) => a < c || (a == c && b ≤ d)
+  let inside := fun (r o : Range) => before o.line o.col r.line r.col && before r.endLine r.endCol o.endLine o.endCol && r != o
+  -- and a tactic Lean never ran does not count either: `exact h <;> constructor` writes
+  -- `constructor` but runs it on no goal (regression red team 2)
+  let runs := fun (t : WTactic) => t.ran && !tacs.any fun (o : WTactic) => mayNotRun o.kind && inside t.range o.range
+  for (thm, ids) in cfg.tacticsRequire do
+    for id in ids do
+      let kinds := (inp.tactics.entries.filter fun e => e.id == id || e.kind == id).map (·.kind)
+      unless tacs.any fun t => nameMatches thm t.decl && (kinds.contains t.kind || t.kind == id) && runs t do
+        let line := ((w.decls.find? (nameMatches thm ·.name)).bind (·.range)).map (·.line) |>.getD 0
+        out := out.push (thm, line, s!"`{short thm}` must use `{id}` in your part of its proof; this exercise practises that move")
+  -- a single tactic, per theorem
+  for thm in cfg.oneTactic do
+    let ts := tacs.filter fun t => nameMatches thm t.decl && !inp.structural.kinds.contains t.kind
+    if ts.size != 1 then
+      let at? : Option WTactic := ts[1]? <|> ts[0]?
+      out := out.push (thm, (at?.map (·.range.line)).getD 0,
+        s!"`{short thm}` asks for one tactic that closes the goal on its own; your part has {ts.size}")
+  -- names the learner's part of a theorem must use
+  let declLines := fun (thm : String) =>
+    match (w.decls.find? (nameMatches thm ·.name)).bind (·.range) with
+    | some r => (inp.ranges.getD #[(0, inp.source.size)]).flatMap fun (a, b) =>
+        ((List.range (b + 1 - a)).map (· + a)).toArray.filter fun l => r.line ≤ l && l ≤ r.endLine
+    | none => #[]
+  for (thm, names) in cfg.namesUsed do
+    let ls := declLines thm
+    -- the learner's lines of the theorem as one text, comments and string literals blanked (a name
+    -- in a comment is not a use: regression red team; nor is one in a string, `have _ := "hq"`:
+    -- regression red team 2)
+    let words := ((Text.blankCommentsAndStrings ("\n".intercalate (ls.toList.map fun l => inp.source[l - 1]?.getD ""))).splitOn "\n").toArray.flatMap lineWords
+    for n in names do
+      unless words.contains n do
+        out := out.push (thm, (ls[0]?).getD 0, s!"`{short thm}` must use `{n}` in your part of its proof (the step the exercise sets up); rebuilding the same fact another way skips the skill")
+  -- local declarations a theorem may not cite, directly or through a learner helper
+  for (thm, forbidden) in cfg.forbidLocal do
+    let cites := fun (d : String) => (w.constants.filter fun k => mine k.part k.range && k.inFile && k.decl == d).map (·.name)
+    let mut seen : Array String := #[]
+    let mut todo := ((w.decls.filter (nameMatches thm ·.name)).map (·.name))
+    let mut fuel := 200
+    while fuel > 0 && !todo.isEmpty do
+      fuel := fuel - 1
+      let d := todo.back!
+      todo := todo.pop
+      if seen.contains d then continue
+      seen := seen.push d
+      todo := todo ++ cites d
+    for f in forbidden do
+      if let some hit := seen.find? (nameMatches f ·) then
+        let k? := w.constants.find? fun k => k.name == hit && mine k.part k.range
+        out := out.push (thm, (k?.map (·.range.line)).getD 0,
+          s!"`{short thm}` may not use `{short f}` (directly or through a helper): this exercise asks you to prove the step yourself")
+  return out
+
 /-- Check 12 on the learner part of `w`. -/
 def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run do
   if (pathsThrough inp.paths inp.lesson).isEmpty then
@@ -209,11 +297,14 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
         raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced")
       else unless es.any (avail ·.introducedBy) do
         raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is not available yet at lesson {inp.lesson}; it is introduced later")
+  raw := raw ++ skillProblems inp w mine
   let mut fs := #[]
   for (d, l, m) in raw do
     unless fs.any (fun (f : Finding) => f.line == some l && f.message == m) do
       fs := fs.push (Finding.mk' .policy .fail m (decl := if d.isEmpty then none else some d) (line := some l))
-  if fs.isEmpty then fs := #[Finding.mk' .policy .pass s!"tactics and constructs within the {inp.lesson} policy"]
+  -- a file whose learner lines hold no tactic (a value item, a term) is within the construct policy
+  let what := if w.tactics.any (fun t => mine t.part t.range && !inp.structural.kinds.contains t.kind) then "tactics" else "constructs"
+  if fs.isEmpty then fs := #[Finding.mk' .policy .pass s!"{what} within the {inp.lesson} policy"]
   return fs
 
 private def entry (id kind : String) (lesson : String) (config : Array String := #[]) : TacticEntry :=

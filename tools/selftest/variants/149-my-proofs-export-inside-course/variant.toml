@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`my-proofs export` into a tracked folder of the course is refused (private work would become committable)"
+item    = "05-01-ex1"
+copy    = "my-proofs-template/core my-proofs"
+command = "my-proofs export"
+cwd     = "."
+target  = "chapters/mine"
+exit    = 2
+message = 'is inside the course folder'
+owner   = "CLI"

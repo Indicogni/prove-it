@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "`my-proofs export` red team 2: a symbolic link inside `my-proofs/` (here a loop back to the folder) is not followed"
+item    = "05-01-ex1"
+copy    = "my-proofs-template/core my-proofs"
+symlink = "my-proofs/loop ."
+command = "my-proofs export"
+cwd     = "."
+target  = ".prove-out/exp"
+exit    = 0
+message = 'exported 1 Lean file from my-proofs/ to .prove-out/exp: MyProofs.Mine\n'
+absent  = 'loop'
+owner   = "CLI"

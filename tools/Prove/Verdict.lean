@@ -44,6 +44,14 @@ structure ItemResult where
   /-- Some gaps are done and some still have their markers: the progress line printed in place of
   "starter state not as expected". -/
   progress : Option String := none
+  /-- Print information messages too (`#print`, `#check`, `#eval` output): files of the learner's
+  own `my-proofs/`, which have no editor-free way to show them otherwise. -/
+  showInfo : Bool := false
+  /-- Do not advertise the raw log: an item whose answer is a value, in its starter state (its log
+  could show the value of a supplied `#eval`, open-00-requests §29). -/
+  hideLog : Bool := false
+  /-- A verdict line in place of the standard one (an audit verdicts file, `Prove.Audit`). -/
+  note : Option String := none
   deriving Repr, Inhabited
 
 /-- The course kind of a message; `parse-error` messages are recognised by their kind rule. -/
@@ -118,8 +126,13 @@ def passDetails (r : ItemResult) : String :=
       | some f => #[f.message]
       | none => #[]) ++
     (if ran .witnesses then #["witnesses proved"] else #[]) ++
+    (if ran .eitherSlots then #["one slot of each pair proved"] else #[]) ++
+    (if ran .vocabulary then #["vocabulary respected"] else #[]) ++
+    (if ran .mutation then #["every wrong version rejected"] else #[]) ++
     (if ran .hiddenChecks then #["hidden checks pass"] else #[]) ++
-    (if ran .policy then #[s!"tactics within the {r.lesson.getD ""} policy"] else #[])
+    (match r.findings.find? fun f => f.check == .policy && f.status == .pass with
+      | some f => #[f.message]
+      | none => #[])
   s!"({"; ".intercalate parts.toList})"
 
 /-- What a run got, in words for the verdict line: an error, a parse error or unsolved goals are
@@ -143,9 +156,9 @@ def gotWords (o : Outcome) : String :=
 /-- Every learner error and warning in full, as `lean` prints it (`<file>:<line>:<col>: <severity>:
 <text>`), in file order: the terminal and `generated/out/` show the same lines (chapter 05
 integration: the terminal used to show only the first error). Information messages (`#eval`
-output) are left out. -/
+output) are left out, except for the learner's own files (`ItemResult.showInfo`). -/
 def messageLines (r : ItemResult) : Array String :=
-  (r.errors.filter (·.severity != "information")).map fun m =>
+  (r.errors.filter (r.showInfo || ·.severity != "information")).map fun m =>
     s!"{r.file}:{m.range.line}:{m.range.col}: {m.severity}: {m.text}"
 
 /-- Is this the result of a plain course file (a demo or an example), not of an item? -/
@@ -158,8 +171,10 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
   let declPart := if r.decls.isEmpty then "" else s!"  ({", ".intercalate r.decls.toList})"
   let fileName := (r.file.splitOn "/").getLastD r.file
   let head := if r.id == r.file then r.file else s!"{r.id}  {fileName}"
-  let mut ls := #[bold c s!"{head}{declPart}", summaryOfErrors r (detail := false)]
-  if r.stopped.isNone then ls := ls ++ messageLines r
+  -- a verdicts file is not Lean: no "elaborated:" line
+  let toml := r.file.endsWith ".toml"
+  let mut ls := #[bold c s!"{head}{declPart}"] ++ (if toml then #[] else #[summaryOfErrors r (detail := false)])
+  if r.stopped.isNone && !toml then ls := ls ++ messageLines r
   let o := r.observed
   let fails := r.findings.filter (·.status == .fail)
   let got := if (o.describe == .pass || o.describe matches .policy _ || o.describe matches .linter _) && !fails.isEmpty then
@@ -167,7 +182,9 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
     s!"{k} failed check{if k == 1 then "" else "s"}" else gotWords o.describe
   -- a locked theorem the file does not declare (renamed, or in another namespace): say so plainly
   let missing := (fails.filter fun f => f.check == .statementLock && f.message.startsWith "no theorem named").filterMap (·.decl)
-  if r.starter && !r.met && r.progress.isSome then
+  if let some n := r.note then
+    ls := ls.push (if r.met then green c n else red c n)
+  else if r.starter && !r.met && r.progress.isSome then
     ls := ls.push s!"progress: {r.progress.getD ""}"
   else if r.starter && !r.met && fails.any (·.check == .markers) then
     ls := ls.push (red c "goal not met: your answers are in, but GAP markers are left")
@@ -204,7 +221,7 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
   if !r.met && r.observed.failedChecks.any (·.startsWith "engine incomplete") then
     ls := ls.push s!"  {(r.observed.failedChecks.filter (·.startsWith "engine incomplete")).toList.headD ""}"
   if (ItemId.parse? r.id).isSome then ls := ls.push s!"hints: {shortUrl r.id}"
-  unless r.log.isEmpty do ls := ls.push s!"raw log: {r.log}"
+  unless r.log.isEmpty || r.hideLog do ls := ls.push s!"raw log: {r.log}"
   return "\n".intercalate ls.toList
 
 /-- Print one result; return its exit code (0 met, 1 not met). -/

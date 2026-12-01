@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "source": "labs/models/mutation-arena/05-selftest/Arena.lean",
+  "impl": "capAt10",
+  "inputs": "inputs",
+  "mutants": "solutions/chapters/05-selftest/exercises/04-ex1-cap/mutants",
+  "statements": [
+    { "name": "bounded", "label": "never above 10" },
+    { "name": "keepsSmall", "label": "small inputs unchanged" },
+    { "name": "capSpec", "label": "both" },
+    { "name": "anything", "label": "says nothing" }
+  ]
+}

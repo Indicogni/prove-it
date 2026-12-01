@@ -77,7 +77,9 @@ def checkDefBodies : Check := fun c => do
     return #[Finding.mk' .definitionBodies .fail
       s!"{privateMessage} (`{u}` is private, and the locked statements use it)" (decl := u.toString)
       (line := lineOf c.gradedOut p)]
-  let exempt (n : Name) := c.req.learnerDefs.any (nameMatches · n.toString)
+  -- the learner writes the bodies of `learner_defs` and `learner_statements` (a statement is a
+  -- `def … : Prop`), never their types
+  let exempt (n : Name) := (c.req.learnerDefs ++ c.req.learnerStatements).any (nameMatches · n.toString)
   let defChanges := learnerDefChanges c
   let mut fs := #[]
   let mut reported : NameSet := {}

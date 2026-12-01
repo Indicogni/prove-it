@@ -721,6 +721,1176 @@
       "reading": null,
       "meaning": "`@[grind]` adds a theorem to the facts `grind` uses",
       "counts": true
+    },
+    {
+      "key": "+",
+      "id": "plus",
+      "kind": "«term_+_»",
+      "constant": null,
+      "reading": "plus",
+      "meaning": "addition",
+      "counts": true
+    },
+    {
+      "key": "*",
+      "id": "times",
+      "kind": "«term_*_»",
+      "constant": null,
+      "reading": "times",
+      "meaning": "multiplication",
+      "counts": true
+    },
+    {
+      "key": "-x",
+      "id": "neg",
+      "kind": "«term-_»",
+      "constant": null,
+      "reading": "minus, negative",
+      "meaning": "negation; on Int",
+      "counts": true
+    },
+    {
+      "key": "%",
+      "id": "mod",
+      "kind": "«term_%_»",
+      "constant": null,
+      "reading": "mod",
+      "meaning": "the remainder of /",
+      "counts": true
+    },
+    {
+      "key": "<",
+      "id": "lt",
+      "kind": "«term_<_»",
+      "constant": null,
+      "reading": "less than",
+      "meaning": "a comparison",
+      "counts": true
+    },
+    {
+      "key": "≤",
+      "id": "le",
+      "kind": "«term_≤_»",
+      "constant": null,
+      "reading": "at most (typed \\le)",
+      "meaning": "a comparison",
+      "counts": true
+    },
+    {
+      "key": ">",
+      "id": "gt",
+      "kind": "«term_>_»",
+      "constant": null,
+      "reading": "greater than",
+      "meaning": "a comparison",
+      "counts": true
+    },
+    {
+      "key": "≥",
+      "id": "ge",
+      "kind": "«term_≥_»",
+      "constant": null,
+      "reading": "at least (typed \\ge)",
+      "meaning": "a comparison",
+      "counts": true
+    },
+    {
+      "key": "\"…\"",
+      "id": "str-lit",
+      "kind": "str",
+      "constant": null,
+      "reading": null,
+      "meaning": "a String literal",
+      "counts": true
+    },
+    {
+      "key": "true",
+      "id": "Bool.true",
+      "kind": null,
+      "constant": "Bool.true",
+      "reading": null,
+      "meaning": "one of the two Bool values",
+      "counts": false
+    },
+    {
+      "key": "false",
+      "id": "Bool.false",
+      "kind": null,
+      "constant": "Bool.false",
+      "reading": null,
+      "meaning": "one of the two Bool values",
+      "counts": false
+    },
+    {
+      "key": "&&",
+      "id": "band",
+      "kind": "«term_&&_»",
+      "constant": null,
+      "reading": "and (on Bool)",
+      "meaning": "true when both sides are true",
+      "counts": true
+    },
+    {
+      "key": "||",
+      "id": "bor",
+      "kind": "«term_||_»",
+      "constant": null,
+      "reading": "or (on Bool)",
+      "meaning": "true when either side is true",
+      "counts": true
+    },
+    {
+      "key": "!",
+      "id": "bnot",
+      "kind": "term!_",
+      "constant": null,
+      "reading": "not (on Bool)",
+      "meaning": "flips a Bool",
+      "counts": true
+    },
+    {
+      "key": "!=",
+      "id": "bne",
+      "kind": "«term_!=_»",
+      "constant": null,
+      "reading": "is not equal to (as a Bool)",
+      "meaning": "Boolean inequality test",
+      "counts": true
+    },
+    {
+      "key": "rfl",
+      "id": "rfl-term",
+      "kind": null,
+      "constant": "rfl",
+      "reading": null,
+      "meaning": "the proof that a value equals itself; it checks when both sides compute to the same value",
+      "counts": false
+    },
+    {
+      "key": "open … in",
+      "id": "open-in",
+      "kind": "Lean.Parser.Command.in",
+      "constant": null,
+      "reading": null,
+      "meaning": "opens a namespace for one command only",
+      "counts": true
+    },
+    {
+      "key": "private",
+      "id": "private",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "a modifier that hides a declaration outside its file; banned in graded files",
+      "counts": false
+    },
+    {
+      "key": "export",
+      "id": "export",
+      "kind": "Lean.Parser.Command.export",
+      "constant": null,
+      "reading": null,
+      "meaning": "makes names of a namespace visible in the current one",
+      "counts": true
+    },
+    {
+      "key": ":::deeper",
+      "id": "deeper-fold",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "a fold on the page with optional depth",
+      "counts": false
+    },
+    {
+      "key": "structure",
+      "id": "structure",
+      "kind": "Lean.Parser.Command.structure",
+      "constant": null,
+      "reading": null,
+      "meaning": "declares a record type with named fields",
+      "counts": true
+    },
+    {
+      "key": "structure",
+      "id": "structure-tk",
+      "kind": "Lean.Parser.Command.structureTk",
+      "constant": null,
+      "reading": null,
+      "meaning": "the `structure` keyword",
+      "counts": false
+    },
+    {
+      "key": "structure",
+      "id": "struct-fields",
+      "kind": "Lean.Parser.Command.structFields",
+      "constant": null,
+      "reading": null,
+      "meaning": "the fields of a structure",
+      "counts": false
+    },
+    {
+      "key": "structure",
+      "id": "struct-field",
+      "kind": "Lean.Parser.Command.structSimpleBinder",
+      "constant": null,
+      "reading": null,
+      "meaning": "one field of a structure",
+      "counts": false
+    },
+    {
+      "key": "{ x := … }",
+      "id": "struct-inst",
+      "kind": "Lean.Parser.Term.structInst",
+      "constant": null,
+      "reading": null,
+      "meaning": "builds a structure value from its fields",
+      "counts": true
+    },
+    {
+      "key": "{ x := … }",
+      "id": "struct-inst-field",
+      "kind": "Lean.Parser.Term.structInstField",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a structure value",
+      "counts": false
+    },
+    {
+      "key": "{ x := … }",
+      "id": "struct-inst-field-def",
+      "kind": "Lean.Parser.Term.structInstFieldDef",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a structure value",
+      "counts": false
+    },
+    {
+      "key": "{ x := … }",
+      "id": "struct-inst-fields",
+      "kind": "Lean.Parser.Term.structInstFields",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a structure value",
+      "counts": false
+    },
+    {
+      "key": "{ x := … }",
+      "id": "struct-inst-lval",
+      "kind": "Lean.Parser.Term.structInstLVal",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a structure value",
+      "counts": false
+    },
+    {
+      "key": "{ x := … }",
+      "id": "struct-inst-ellipsis",
+      "kind": "Lean.Parser.Term.optEllipsis",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a structure value",
+      "counts": false
+    },
+    {
+      "key": "{ s with x := … }",
+      "id": "struct-inst-with",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "a copy of a structure value with some fields changed (the same syntax kinds as `{ x := … }`)",
+      "counts": false
+    },
+    {
+      "key": "s.f",
+      "id": "field-proj",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "reads field `f` of the structure value `s`",
+      "counts": false
+    },
+    {
+      "key": "α × β",
+      "id": "prod",
+      "kind": "«term_×_»",
+      "constant": null,
+      "reading": "times",
+      "meaning": "the type of pairs",
+      "counts": true
+    },
+    {
+      "key": "(a, b)",
+      "id": "tuple",
+      "kind": "Lean.Parser.Term.tuple",
+      "constant": null,
+      "reading": null,
+      "meaning": "a pair value",
+      "counts": true
+    },
+    {
+      "key": "inductive",
+      "id": "inductive",
+      "kind": "Lean.Parser.Command.inductive",
+      "constant": null,
+      "reading": null,
+      "meaning": "declares a type by its constructors",
+      "counts": true
+    },
+    {
+      "key": "Option",
+      "id": "Option",
+      "kind": null,
+      "constant": "Option",
+      "reading": null,
+      "meaning": "a value or nothing: `some a` or `none`",
+      "counts": false
+    },
+    {
+      "key": "none",
+      "id": "Option.none",
+      "kind": null,
+      "constant": "Option.none",
+      "reading": null,
+      "meaning": "the Option with no value",
+      "counts": false
+    },
+    {
+      "key": "some",
+      "id": "Option.some",
+      "kind": null,
+      "constant": "Option.some",
+      "reading": null,
+      "meaning": "the Option holding a value",
+      "counts": false
+    },
+    {
+      "key": "List",
+      "id": "List",
+      "kind": null,
+      "constant": "List",
+      "reading": null,
+      "meaning": "finite lists of values of one type",
+      "counts": false
+    },
+    {
+      "key": "List.nil",
+      "id": "List.nil",
+      "kind": null,
+      "constant": "List.nil",
+      "reading": null,
+      "meaning": "the empty list",
+      "counts": false
+    },
+    {
+      "key": "List.cons",
+      "id": "List.cons",
+      "kind": null,
+      "constant": "List.cons",
+      "reading": null,
+      "meaning": "a list with one more element in front",
+      "counts": false
+    },
+    {
+      "key": "Nat.zero",
+      "id": "Nat.zero",
+      "kind": null,
+      "constant": "Nat.zero",
+      "reading": null,
+      "meaning": "the natural number 0 as a constructor",
+      "counts": false
+    },
+    {
+      "key": "Nat.succ",
+      "id": "Nat.succ",
+      "kind": null,
+      "constant": "Nat.succ",
+      "reading": null,
+      "meaning": "the next natural number",
+      "counts": false
+    },
+    {
+      "key": "[a, b]",
+      "id": "list-lit",
+      "kind": "«term[_]»",
+      "constant": null,
+      "reading": null,
+      "meaning": "a list written out",
+      "counts": true
+    },
+    {
+      "key": "::",
+      "id": "cons",
+      "kind": "«term_::_»",
+      "constant": null,
+      "reading": "cons",
+      "meaning": "puts an element in front of a list",
+      "counts": true
+    },
+    {
+      "key": "++",
+      "id": "append",
+      "kind": "«term_++_»",
+      "constant": null,
+      "reading": "append",
+      "meaning": "joins two lists or two strings",
+      "counts": true
+    },
+    {
+      "key": "mutual",
+      "id": "mutual",
+      "kind": "Lean.Parser.Command.mutual",
+      "constant": null,
+      "reading": null,
+      "meaning": "declarations that refer to each other",
+      "counts": true
+    },
+    {
+      "key": "|",
+      "id": "bar",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "starts one case of a definition by cases or of an inductive type",
+      "counts": false
+    },
+    {
+      "key": "List.length",
+      "id": "List.length",
+      "kind": null,
+      "constant": "List.length",
+      "reading": null,
+      "meaning": "the number of elements of a list",
+      "counts": false
+    },
+    {
+      "key": "List.map",
+      "id": "List.map",
+      "kind": null,
+      "constant": "List.map",
+      "reading": null,
+      "meaning": "applies a function to every element of a list",
+      "counts": false
+    },
+    {
+      "key": ".c",
+      "id": "dot-ctor",
+      "kind": "Lean.Parser.Term.dotIdent",
+      "constant": null,
+      "reading": null,
+      "meaning": "a constructor of the expected type, named without its type",
+      "counts": true
+    },
+    {
+      "key": "class",
+      "id": "class-tk",
+      "kind": "Lean.Parser.Command.classTk",
+      "constant": null,
+      "reading": null,
+      "meaning": "declares a type class: an interface that types can implement",
+      "counts": true
+    },
+    {
+      "key": "instance",
+      "id": "instance",
+      "kind": "Lean.Parser.Command.instance",
+      "constant": null,
+      "reading": null,
+      "meaning": "implements a type class for one type",
+      "counts": true
+    },
+    {
+      "key": "instance",
+      "id": "instance-where",
+      "kind": "Lean.Parser.Command.whereStructInst",
+      "constant": null,
+      "reading": null,
+      "meaning": "the fields of an instance",
+      "counts": false
+    },
+    {
+      "key": "deriving Repr, BEq, DecidableEq, Hashable",
+      "id": "deriving",
+      "kind": "Lean.Parser.Command.optDeriving",
+      "constant": null,
+      "reading": null,
+      "meaning": "asks Lean to write standard instances",
+      "counts": true
+    },
+    {
+      "key": "deriving Repr, BEq, DecidableEq, Hashable",
+      "id": "deriving-class",
+      "kind": "Lean.Parser.Command.derivingClass",
+      "constant": null,
+      "reading": null,
+      "meaning": "one derived class",
+      "counts": false
+    },
+    {
+      "key": "[C α]",
+      "id": "inst-binder",
+      "kind": "Lean.Parser.Term.instBinder",
+      "constant": null,
+      "reading": null,
+      "meaning": "an argument found by instance search",
+      "counts": true
+    },
+    {
+      "key": "#synth",
+      "id": "synth",
+      "kind": "Lean.Parser.Command.synth",
+      "constant": null,
+      "reading": null,
+      "meaning": "shows the instance Lean finds",
+      "counts": true
+    },
+    {
+      "key": "OfNat",
+      "id": "OfNat",
+      "kind": null,
+      "constant": "OfNat",
+      "reading": null,
+      "meaning": "the class behind numerals such as 3",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do",
+      "kind": "Lean.Parser.Term.do",
+      "constant": null,
+      "reading": null,
+      "meaning": "a block of steps run in order",
+      "counts": true
+    },
+    {
+      "key": "do",
+      "id": "do-seq-indent",
+      "kind": "Lean.Parser.Term.doSeqIndent",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a do block",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-seq-item",
+      "kind": "Lean.Parser.Term.doSeqItem",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a do block",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-expr",
+      "kind": "Lean.Parser.Term.doExpr",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a do block",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-let",
+      "kind": "Lean.Parser.Term.doLet",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a do block",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-if",
+      "kind": "Lean.Parser.Term.doIf",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a do block",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-if-prop",
+      "kind": "Lean.Parser.Term.doIfProp",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a do block",
+      "counts": false
+    },
+    {
+      "key": "←",
+      "id": "do-let-arrow",
+      "kind": "Lean.Parser.Term.doLetArrow",
+      "constant": null,
+      "reading": null,
+      "meaning": "runs a step and names its result",
+      "counts": true
+    },
+    {
+      "key": "←",
+      "id": "do-id-decl",
+      "kind": "Lean.Parser.Term.doIdDecl",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of `let x ← …`",
+      "counts": false
+    },
+    {
+      "key": "return",
+      "id": "do-return",
+      "kind": "Lean.Parser.Term.doReturn",
+      "constant": null,
+      "reading": null,
+      "meaning": "ends a do block with a value",
+      "counts": true
+    },
+    {
+      "key": "Id.run",
+      "id": "Id.run",
+      "kind": null,
+      "constant": "Id.run",
+      "reading": null,
+      "meaning": "runs a do block that has no effects",
+      "counts": false
+    },
+    {
+      "key": "pure",
+      "id": "Pure.pure",
+      "kind": null,
+      "constant": "Pure.pure",
+      "reading": null,
+      "meaning": "a step that returns a value and does nothing else",
+      "counts": false
+    },
+    {
+      "key": "Except",
+      "id": "Except",
+      "kind": null,
+      "constant": "Except",
+      "reading": null,
+      "meaning": "a result or an error",
+      "counts": false
+    },
+    {
+      "key": "Except.ok",
+      "id": "Except.ok",
+      "kind": null,
+      "constant": "Except.ok",
+      "reading": null,
+      "meaning": "the result case of Except",
+      "counts": false
+    },
+    {
+      "key": "Except.error",
+      "id": "Except.error",
+      "kind": null,
+      "constant": "Except.error",
+      "reading": null,
+      "meaning": "the error case of Except",
+      "counts": false
+    },
+    {
+      "key": "StateM",
+      "id": "StateM",
+      "kind": null,
+      "constant": "StateM",
+      "reading": null,
+      "meaning": "steps that read and change one state value",
+      "counts": false
+    },
+    {
+      "key": "StateT σ (Except ε)",
+      "id": "StateT",
+      "kind": null,
+      "constant": "StateT",
+      "reading": null,
+      "meaning": "adds a state to another kind of steps",
+      "counts": false
+    },
+    {
+      "key": "get",
+      "id": "MonadState.get",
+      "kind": null,
+      "constant": "MonadState.get",
+      "reading": null,
+      "meaning": "reads the state",
+      "counts": false
+    },
+    {
+      "key": "set",
+      "id": "MonadStateOf.set",
+      "kind": null,
+      "constant": "MonadStateOf.set",
+      "reading": null,
+      "meaning": "replaces the state",
+      "counts": false
+    },
+    {
+      "key": "modify",
+      "id": "modify",
+      "kind": null,
+      "constant": "modify",
+      "reading": null,
+      "meaning": "changes the state with a function",
+      "counts": false
+    },
+    {
+      "key": "throw",
+      "id": "MonadExcept.throw",
+      "kind": null,
+      "constant": "MonadExcept.throw",
+      "reading": null,
+      "meaning": "stops with an error",
+      "counts": false
+    },
+    {
+      "key": ">>=",
+      "id": "bind-op",
+      "kind": "«term_>>=_»",
+      "constant": null,
+      "reading": "bind",
+      "meaning": "runs a step, then passes its result to the next",
+      "counts": true
+    },
+    {
+      "key": "decide",
+      "id": "Decidable.decide",
+      "kind": null,
+      "constant": "Decidable.decide",
+      "reading": null,
+      "meaning": "turns a decidable statement into a Bool",
+      "counts": false
+    },
+    {
+      "key": "Decidable",
+      "id": "Decidable",
+      "kind": null,
+      "constant": "Decidable",
+      "reading": null,
+      "meaning": "a statement with an algorithm that settles it",
+      "counts": false
+    },
+    {
+      "key": "h : P",
+      "id": "hyp-reading",
+      "kind": null,
+      "constant": null,
+      "reading": "h is a proof of P",
+      "meaning": "a hypothesis: a name for a proof",
+      "counts": false
+    },
+    {
+      "key": "\\mid",
+      "id": "mid-input",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "how to type ∣ (divides)",
+      "counts": false
+    },
+    {
+      "key": "∀ n ≥ N,",
+      "id": "forall-binder-pred",
+      "kind": "Lean.«term∀__,_»",
+      "constant": null,
+      "reading": "for all n at least N",
+      "meaning": "shorthand for ∀ n, n ≥ N → …",
+      "counts": true
+    },
+    {
+      "key": "∀ n ≥ N,",
+      "id": "binder-pred-ge",
+      "kind": "Lean.«binderPred≥_»",
+      "constant": null,
+      "reading": null,
+      "meaning": "a bounded variable (`≥`)",
+      "counts": false
+    },
+    {
+      "key": "∀ n ≥ N,",
+      "id": "binder-pred-gt",
+      "kind": "Lean.«binderPred>_»",
+      "constant": null,
+      "reading": null,
+      "meaning": "a bounded variable (`>`)",
+      "counts": false
+    },
+    {
+      "key": "∀ n ≥ N,",
+      "id": "binder-pred-le",
+      "kind": "Lean.«binderPred≤_»",
+      "constant": null,
+      "reading": null,
+      "meaning": "a bounded variable (`≤`)",
+      "counts": false
+    },
+    {
+      "key": "∀ n ≥ N,",
+      "id": "binder-pred-lt",
+      "kind": "Lean.«binderPred<_»",
+      "constant": null,
+      "reading": null,
+      "meaning": "a bounded variable (`<`)",
+      "counts": false
+    },
+    {
+      "key": "∀ n ≥ N,",
+      "id": "binder-pred-ne",
+      "kind": "Lean.«binderPred≠_»",
+      "constant": null,
+      "reading": null,
+      "meaning": "a bounded variable (`≠`)",
+      "counts": false
+    },
+    {
+      "key": "∀ x ∈ xs,",
+      "id": "binder-pred-mem",
+      "kind": "Lean.«binderPred∈_»",
+      "constant": null,
+      "reading": "for all x in xs",
+      "meaning": "shorthand for ∀ x, x ∈ xs → …",
+      "counts": true
+    },
+    {
+      "key": "intro",
+      "id": "intro-reading",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`intro n hn` names the variable and its bound",
+      "counts": false
+    },
+    {
+      "key": "∃ x > 0,",
+      "id": "exists-binder-pred",
+      "kind": "Lean.«term∃__,_»",
+      "constant": null,
+      "reading": "there is an x above 0 with",
+      "meaning": "shorthand for ∃ x, x > 0 ∧ …",
+      "counts": true
+    },
+    {
+      "key": "⟨w, h⟩",
+      "id": "witness-pair",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "a witness and a proof about it, as one value",
+      "counts": false
+    },
+    {
+      "key": "?_",
+      "id": "synthetic-hole",
+      "kind": "Lean.Parser.Term.syntheticHole",
+      "constant": null,
+      "reading": null,
+      "meaning": "a hole left as a new goal",
+      "counts": true
+    },
+    {
+      "key": "Classical.not_forall",
+      "id": "Classical.not_forall",
+      "kind": null,
+      "constant": "Classical.not_forall",
+      "reading": null,
+      "meaning": "¬ ∀ x, P x is equivalent to ∃ x, ¬ P x (classical)",
+      "counts": false
+    },
+    {
+      "key": "not_exists",
+      "id": "not_exists",
+      "kind": null,
+      "constant": "not_exists",
+      "reading": null,
+      "meaning": "¬ ∃ x, P x is equivalent to ∀ x, ¬ P x",
+      "counts": false
+    },
+    {
+      "key": "#reduce",
+      "id": "reduce",
+      "kind": "Lean.reduceCmd",
+      "constant": null,
+      "reading": null,
+      "meaning": "shows the normal form of a term",
+      "counts": true
+    },
+    {
+      "key": "▸",
+      "id": "subst",
+      "kind": "Lean.Parser.Term.subst",
+      "constant": null,
+      "reading": null,
+      "meaning": "rewrites a proof along an equation",
+      "counts": true
+    },
+    {
+      "key": "congrArg",
+      "id": "congrArg",
+      "kind": null,
+      "constant": "congrArg",
+      "reading": null,
+      "meaning": "equal inputs give equal outputs",
+      "counts": false
+    },
+    {
+      "key": "Eq.symm",
+      "id": "Eq.symm",
+      "kind": null,
+      "constant": "Eq.symm",
+      "reading": null,
+      "meaning": "a = b gives b = a",
+      "counts": false
+    },
+    {
+      "key": "Eq.trans",
+      "id": "Eq.trans",
+      "kind": null,
+      "constant": "Eq.trans",
+      "reading": null,
+      "meaning": "a = b and b = c give a = c",
+      "counts": false
+    },
+    {
+      "key": "Nat.add_zero",
+      "id": "Nat.add_zero",
+      "kind": null,
+      "constant": "Nat.add_zero",
+      "reading": null,
+      "meaning": "n + 0 = n",
+      "counts": false
+    },
+    {
+      "key": "Nat.zero_add",
+      "id": "Nat.zero_add",
+      "kind": null,
+      "constant": "Nat.zero_add",
+      "reading": null,
+      "meaning": "0 + n = n",
+      "counts": false
+    },
+    {
+      "key": "Nat.add_comm",
+      "id": "Nat.add_comm",
+      "kind": null,
+      "constant": "Nat.add_comm",
+      "reading": null,
+      "meaning": "n + m = m + n",
+      "counts": false
+    },
+    {
+      "key": "Nat.succ_eq_add_one",
+      "id": "Nat.succ_eq_add_one",
+      "kind": null,
+      "constant": "Nat.succ_eq_add_one",
+      "reading": null,
+      "meaning": "Nat.succ n = n + 1",
+      "counts": false
+    },
+    {
+      "key": "_comm",
+      "id": "name-part-comm",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "in a lemma name: the order of the two sides swaps",
+      "counts": false
+    },
+    {
+      "key": "_assoc",
+      "id": "name-part-assoc",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "in a lemma name: the grouping changes",
+      "counts": false
+    },
+    {
+      "key": "_left",
+      "id": "name-part-left",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "in a lemma name: about the left argument",
+      "counts": false
+    },
+    {
+      "key": "_right",
+      "id": "name-part-right",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "in a lemma name: about the right argument",
+      "counts": false
+    },
+    {
+      "key": "succ",
+      "id": "name-part-succ",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "in a lemma name: the next natural number, in a lemma name",
+      "counts": false
+    },
+    {
+      "key": "inductive Ev : Nat → Prop",
+      "id": "inductive-pred",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "an inductive predicate: rules that build proofs",
+      "counts": false
+    },
+    {
+      "key": "List.Perm",
+      "id": "List.Perm",
+      "kind": null,
+      "constant": "List.Perm",
+      "reading": null,
+      "meaning": "one list is a rearrangement of the other",
+      "counts": false
+    },
+    {
+      "key": "~",
+      "id": "perm",
+      "kind": "List.«term_~_»",
+      "constant": null,
+      "reading": "is a permutation of",
+      "meaning": "List.Perm as notation, after `open List`",
+      "counts": true
+    },
+    {
+      "key": "open List",
+      "id": "open-list",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "makes the `~` notation available",
+      "counts": false
+    },
+    {
+      "key": "termination_by",
+      "id": "termination-by",
+      "kind": "Lean.Parser.Termination.terminationBy",
+      "constant": null,
+      "reading": null,
+      "meaning": "names the measure that decreases",
+      "counts": true
+    },
+    {
+      "key": "decreasing_by",
+      "id": "decreasing-by",
+      "kind": "Lean.Parser.Termination.decreasingBy",
+      "constant": null,
+      "reading": null,
+      "meaning": "proves that the measure decreases",
+      "counts": true
+    },
+    {
+      "key": "partial",
+      "id": "partial",
+      "kind": "Lean.Parser.Command.partial",
+      "constant": null,
+      "reading": null,
+      "meaning": "a function Lean runs but cannot unfold in proofs",
+      "counts": true
+    },
+    {
+      "key": "partial_fixpoint",
+      "id": "partial-fixpoint",
+      "kind": "Lean.Parser.Termination.partialFixpoint",
+      "constant": null,
+      "reading": null,
+      "meaning": "a definition by a fixpoint, with an equation to reason with",
+      "counts": true
+    },
+    {
+      "key": "def main : IO Unit",
+      "id": "IO",
+      "kind": null,
+      "constant": "IO",
+      "reading": null,
+      "meaning": "the type of programs that do input and output",
+      "counts": false
+    },
+    {
+      "key": "IO.println",
+      "id": "IO.println",
+      "kind": null,
+      "constant": "IO.println",
+      "reading": null,
+      "meaning": "prints a line",
+      "counts": false
+    },
+    {
+      "key": "Array",
+      "id": "Array",
+      "kind": null,
+      "constant": "Array",
+      "reading": null,
+      "meaning": "an array of values",
+      "counts": false
+    },
+    {
+      "key": "#[…]",
+      "id": "array-lit",
+      "kind": "«term#[_,]»",
+      "constant": null,
+      "reading": null,
+      "meaning": "an array written out",
+      "counts": true
+    },
+    {
+      "key": "a[i]?",
+      "id": "get-opt",
+      "kind": "«term__[_]_?»",
+      "constant": null,
+      "reading": null,
+      "meaning": "the element at index i, or none",
+      "counts": true
+    },
+    {
+      "key": "a[i]!",
+      "id": "get-bang",
+      "kind": "«term__[_]_!»",
+      "constant": null,
+      "reading": null,
+      "meaning": "the element at index i, or a panic",
+      "counts": true
+    },
+    {
+      "key": "lake new",
+      "id": "lake-new",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`lake new`: a Lake command run in a terminal",
+      "counts": false
+    },
+    {
+      "key": "lake build",
+      "id": "lake-build",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`lake build`: a Lake command run in a terminal",
+      "counts": false
+    },
+    {
+      "key": "lake exe",
+      "id": "lake-exe",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`lake exe`: a Lake command run in a terminal",
+      "counts": false
+    },
+    {
+      "key": "List.Pairwise",
+      "id": "List.Pairwise",
+      "kind": null,
+      "constant": "List.Pairwise",
+      "reading": null,
+      "meaning": "a relation holds between every two elements in order",
+      "counts": false
     }
   ]
 }

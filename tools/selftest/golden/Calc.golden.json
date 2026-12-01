@@ -206,6 +206,7 @@
       "decl": "calc_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [4,2,6,15],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "calc a = b := h1"
@@ -214,6 +215,7 @@
       "decl": "calc_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [4,2,6,15],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "calc a = b := h1"
@@ -222,6 +224,7 @@
       "decl": "calc_demo",
       "kind": "Lean.calcTactic",
       "part": "learner",
+      "ran": true,
       "range": [4,2,6,15],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "calc a = b := h1"
@@ -230,6 +233,7 @@
       "decl": "calc_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [5,16,5,23],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [h2]"
@@ -238,6 +242,7 @@
       "decl": "calc_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [5,16,5,23],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [h2]"
@@ -246,6 +251,7 @@
       "decl": "calc_demo",
       "kind": "Lean.Parser.Tactic.rwSeq",
       "part": "learner",
+      "ran": true,
       "range": [5,16,5,23],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [h2]"

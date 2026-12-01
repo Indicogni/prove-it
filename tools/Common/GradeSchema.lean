@@ -88,6 +88,16 @@ def Finding.mk' (check : CheckId) (status : Status) (message : String)
     Finding :=
   { check, status, decl, line, message, lesson }
 
+/-- One mutant the CLI appended to `Graded.lean` (§8.3 step 4, check 17): the definition and its
+kill probe, by full name, a hand mutant's `WHAT.md` line and lesson. -/
+structure MutantRow where
+  name : String
+  kill : String
+  hand : Bool
+  what : String
+  lesson : Option String
+  deriving Repr, BEq, Inhabited, ToJson, FromJson
+
 /-- What the clean grading process is asked to do. All paths absolute. -/
 structure GradeRequest where
   v : Nat
@@ -122,6 +132,20 @@ structure GradeRequest where
   hypothesesOff : Array String := #[]
   /-- `(witness, theorem)`: the witness's proof term must apply the theorem (`witness_applies`). -/
   witnessApplies : Array (String × String) := #[]
+  /-- Locked theorems whose own `sorry` and axioms are not graded: the slot left alone in an
+  `either` pair with one answer (§7.8). A theorem that uses one is still graded. -/
+  exempt : Array String := #[]
+  /-- Check 17: the mutants appended to `Graded.lean` (hand mutants and the killable systematic
+  ones), the learner's statement and the implementation, by full name. -/
+  mutants : Array MutantRow := #[]
+  mutationSpec : String := ""
+  mutationImpl : String := ""
+  /-- Course problems the CLI's reference run found (a hand mutant the reference statement does
+  not kill), reported under check 17. -/
+  mutationProblems : Array String := #[]
+  /-- Check 11: constants a learner statement or definition may never use, whatever `vocabulary`
+  says (the implementation and the mutants, §8.5). -/
+  forbidVocab : Array String := #[]
   /-- Graded declarations whose remediation lesson is known (`-- @lesson NN-LL`), as pairs. -/
   lessons : Array (String × String)
   /-- `((first, last), lesson)`: hidden-fragment lines (1-based, in the fragment) that a

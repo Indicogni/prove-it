@@ -5,6 +5,9 @@
   "truth": "It passes one pair; Lean applies by juxtaposition: `f x y`.",
   "placements": [
     {
+      "lesson": "01-00"
+    },
+    {
       "lesson": "01-03"
     }
   ]

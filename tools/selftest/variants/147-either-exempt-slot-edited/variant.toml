@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`either`: the slot left alone keeps its marker but its text was changed"
+item    = "05-03-ex1"
+file    = "EitherSlots.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "either-slots"
+message = '`swap_holds_neg` keeps its GAP marker but its text changed'
+owner   = "CLI"

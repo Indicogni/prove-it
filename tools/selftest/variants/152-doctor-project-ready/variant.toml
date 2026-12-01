@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`doctor --project`: a core project on the course toolchain"
+item    = "05-01-ex1"
+dest    = ".prove-out/proj"
+command = "doctor --project"
+cwd     = "."
+target  = ".prove-out/proj"
+exit    = 0
+message = 'toolchain: leanprover/lean4:v4.36.0 equals the course pin\nlakefile: found\nmathlib: not required \(a core project\)\nReady.'
+owner   = "CLI"

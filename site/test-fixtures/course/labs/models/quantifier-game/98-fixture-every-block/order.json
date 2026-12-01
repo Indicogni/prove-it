@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "_comment": "Quantifier Game fixture: the same body under both quantifier orders, and an arithmetic body. Every truth value is decided by Lean in CI (site/tools/quantifier-game-lean.mjs).",
+  "statements": [
+    { "id": "forall-exists", "title": "∀ n, ∃ m, n < m ∨ n = 4", "quantifiers": [{ "q": "forall", "var": "n", "k": 5 }, { "q": "exists", "var": "m", "k": 5 }], "body": "n < m \\/ n = 4" },
+    { "id": "exists-forall", "title": "∃ m, ∀ n, m > n", "quantifiers": [{ "q": "exists", "var": "m", "k": 5 }, { "q": "forall", "var": "n", "k": 5 }], "body": "m > n", "note": "The same comparison, with ∃ first." },
+    { "id": "inverse-mod-4", "quantifiers": [{ "q": "forall", "var": "n", "k": 4 }, { "q": "exists", "var": "m", "k": 4 }], "body": "(n * m) % 4 = 1" },
+    { "id": "sum-mod-6", "quantifiers": [{ "q": "forall", "var": "x", "k": 6 }, { "q": "forall", "var": "y", "k": 6 }, { "q": "exists", "var": "z", "k": 6 }], "body": "(x + y) % 6 = z" },
+    { "id": "implication", "quantifiers": [{ "q": "exists", "var": "x", "k": 3 }, { "q": "forall", "var": "y", "k": 3 }], "body": "(x = 1 -> y < 2) /\\ ~(x = 0)" }
+  ]
+}

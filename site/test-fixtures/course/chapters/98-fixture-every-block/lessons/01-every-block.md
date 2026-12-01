@@ -81,6 +81,12 @@ The split at `s2` is labelled SAFE: it cannot make the goal unprovable. The CHOI
 
 :::
 
+:::lab quantifier-game model=98-fixture-every-block/order caption="What you're looking at: statements over a small domain. Say whether each is true, then play the side your answer backs."
+:::
+
+:::lab mutation-arena model=98-fixture-every-block/Cap caption="What you're looking at: four candidate statements about capAt10 and the wrong versions each one rejects, as Lean decided."
+:::
+
 :::lab goal-tree model=98-fixture-every-block/examples/OrSwap dead=98-fixture-every-block/demos/WrongSide@s3 caption="What you're looking at: the goals of or_swap as a tree that grows one tactic at a time, with a wrong choice drawn as a dead end."
 :::
 

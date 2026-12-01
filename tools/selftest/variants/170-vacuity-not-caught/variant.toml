@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev vacuity`: a kills item without a family theorem lets the object-listing definition through"
+item    = "05-05-ex1"
+file    = "IsEvenK.lean"
+role    = "reference"
+command = "dev vacuity"
+exit    = 1
+message = 'lists the reference objects: NOT CAUGHT'
+owner   = "CLI"

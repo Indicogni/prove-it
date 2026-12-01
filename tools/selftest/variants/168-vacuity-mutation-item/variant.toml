@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev vacuity` on a decidable statement item: True, False, a statement naming the implementation and an inlined copy are each caught (§7.10)"
+item    = "05-04-ex1"
+command = "dev vacuity"
+exit    = 0
+message = 'always true: caught \(check 17 must fail\)\n.*always false: caught.*\n.*mentions the implementation: caught \(check 11 must fail\)\n.*inlines a copy of the implementation: caught \(check 11 must fail\)'
+owner   = "CLI"

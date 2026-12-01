@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "mutation red team: a learner `Cap.Nat.min` changes what the course's mutants mean"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "mutation"
+message  = 'the course.s wrong versions of `capAt10` do not mean the same in your file'
+tolerate = ["policy"]
+owner    = "GRADE"

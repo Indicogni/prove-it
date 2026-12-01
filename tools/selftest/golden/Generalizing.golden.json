@@ -286,6 +286,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [8,2,13,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "induction n generalizing acc with"
@@ -294,6 +295,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [8,2,13,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "induction n generalizing acc with"
@@ -302,6 +304,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.induction",
       "part": "learner",
+      "ran": true,
       "range": [8,2,13,9],
       "shape": {"config":[],"generalizing":true,"indexedMajor":false,"location":null,"only":false,"usingClause":false,"withClause":true},
       "text": "induction n generalizing acc with"
@@ -310,6 +313,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [9,12,9,24],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp [sumTo]"
@@ -318,6 +322,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [9,12,9,24],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp [sumTo]"
@@ -326,6 +331,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.simp",
       "part": "learner",
+      "ran": true,
       "range": [9,12,9,24],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp [sumTo]"
@@ -334,6 +340,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [11,4,13,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp only [sumTo]"
@@ -342,6 +349,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [11,4,13,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp only [sumTo]"
@@ -350,6 +358,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.simp",
       "part": "learner",
+      "ran": true,
       "range": [11,4,11,21],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":true,"usingClause":false,"withClause":false},
       "text": "simp only [sumTo]"
@@ -358,6 +367,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.rwSeq",
       "part": "learner",
+      "ran": true,
       "range": [12,4,12,41],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [ih (acc + k + 1), ih (0 + k + 1)]"
@@ -366,6 +376,7 @@
       "decl": "sumTo_acc",
       "kind": "Lean.Parser.Tactic.omega",
       "part": "learner",
+      "ran": true,
       "range": [13,4,13,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "omega"

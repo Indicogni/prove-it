@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Planted mutation item: the reference statement kills the three hand mutants and the killable
+# systematic mutants of `capAt10` over `Hidden.inputs`. The item uses tactics from later chapters.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Nat.succ"]
+mutation           = { spec = "spec", impl = "capAt10", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=planted mutation item: the statement has no hypotheses to satisfy"

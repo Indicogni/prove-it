@@ -182,8 +182,10 @@ def runVariant (c : Ctx) (k : Corpus) (dir : FilePath) : IO (Option String) := d
   unless verdictOk do diffs := diffs.push s!"verdict is not `{verdict}`"
   if let some ch := get "check" then
     unless (out.splitOn s!"  {ch}:").length > 1 do diffs := diffs.push s!"no failing `{ch}` line"
-  if let some m := get "message" then
-    unless Regex.findStr m out do diffs := diffs.push s!"output does not match /{m}/"
+  -- `message` and `also`: regexes the output must match
+  for k in ["message", "also"] do
+    if let some m := get k then
+      unless Regex.findStr m out do diffs := diffs.push s!"output does not match /{m}/"
   -- `absent`: a regex the output must not match (a wrong or internal message)
   if let some m := get "absent" then
     if Regex.findStr m out then diffs := diffs.push s!"output matches /{m}/, which must be absent"

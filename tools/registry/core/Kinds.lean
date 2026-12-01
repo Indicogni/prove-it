@@ -78,6 +78,44 @@ theorem rcasesFailed (p q : Prop) (h : p ∨ q) : q ∨ p := by
 theorem applyFailed (p q : Prop) (hnq : ¬q) : ¬p := by
   apply hnq
 
+-- @kind missing-cases | Missing cases:
+def missingCases : Bool → Nat
+  | true => 1
+
+-- @kind redundant-alternative | Redundant alternative
+def redundantAlternative : Bool → Nat
+  | _ => 0
+  | true => 1
+
+-- @kind invalid-field | Invalid field
+#eval (3 : Nat).triple
+
+-- @kind no-printer | could not synthesize a `Repr` or `ToString` instance
+#eval [fun (n : Nat) => n]
+
+-- @kind guard-failed | Expression
+#guard 1 + 1 == 3
+
+-- @kind placeholder-unsynthesized | don't know how to synthesize placeholder
+example : Nat := _
+
+-- @kind decide-free-variables | Expected type must not contain free variables
+example (n : Nat) : n + 0 = n := by decide
+
+-- @kind theorem-not-prop | type of theorem
+theorem theoremNotProp : Nat := 3
+
+-- @kind def-prop | Definition
+def defProp : 1 = 1 := rfl
+
+-- @kind assumption-failed | Tactic `assumption` failed
+example (p q : Prop) (hp : p) : q := by assumption
+
+-- @kind show-failed | `show` tactic failed
+example : 1 + 1 = 2 := by
+  show 2 = 3
+  rfl
+
 end Kinds
 
 -- @kind parse-error | unexpected

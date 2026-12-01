@@ -22,29 +22,44 @@ export function mount(fig, data, api) {
     const name = `tp-${fig.id}-${ai}`;
     const box = h('div', { class: 'tp-anchor' });
     const goal = goalList(a.before, 'The goal');
-    const pick = h('fieldset', { class: 'tp-pick' }, h('legend', { text: 'Pick a tactic' }),
+    // modes (AUTHORING §10.5): `tactic` predicts what one tactic does; `rewrite` predicts the goal a
+    // rewrite leaves; `territory` picks the tactic whose territory fits (the one that closes the goal)
+    const mode = data.mode || 'tactic';
+    const afterText = (c) => (c.result === 'error' ? 'error' : c.after.map((g) => g.text).join('\n\n') || 'closed');
+    const goalsAfter = [...new Set(a.candidates.map(afterText))];
+    const pick = mode === 'territory' ? null : h('fieldset', { class: 'tp-pick' }, h('legend', { text: mode === 'rewrite' ? 'Pick a rewrite' : 'Pick a tactic' }),
       a.candidates.map((c, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: `${name}-t`, value: String(k) }), h('code', {}, glyphs(c.tactic)))));
-    const guess = h('fieldset', { class: 'tp-pick conf' }, h('legend', { text: 'What will Lean do?' }),
-      ORDER.map((r) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: `${name}-r`, value: r }), h('span', { 'aria-hidden': 'true', class: 'g', text: RESULT[r][0] }), RESULT[r][1])));
+    const guess = mode === 'territory'
+      ? h('fieldset', { class: 'tp-pick conf' }, h('legend', { text: 'Which tactic closes this goal?' }),
+        a.candidates.map((c, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: `${name}-r`, value: String(k) }), h('code', {}, glyphs(c.tactic)))))
+      : mode === 'rewrite'
+        ? h('fieldset', { class: 'tp-pick conf' }, h('legend', { text: 'What will the goal be?' }),
+          goalsAfter.map((t, k) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: `${name}-r`, value: String(k) }),
+            t === 'error' ? 'Lean rejects the rewrite' : t === 'closed' ? 'No goal is left' : h('code', { class: 'tp-goal' }, glyphs(t)))))
+        : h('fieldset', { class: 'tp-pick conf' }, h('legend', { text: 'What will Lean do?' }),
+          ORDER.map((r) => h('label', { class: 'opt' }, h('input', { type: 'radio', name: `${name}-r`, value: r }), h('span', { 'aria-hidden': 'true', class: 'g', text: RESULT[r][0] }), RESULT[r][1])));
     const msg = h('p', { class: 'form-msg', role: 'status', 'aria-live': 'polite' });
     const run = h('button', { type: 'submit', class: 'btn primary', text: 'Show what Lean did' });
-    const form = h('form', { class: 'commit-form tp-form', novalidate: true }, pick, guess, run, msg);
+    const form = h('form', { class: 'commit-form tp-form', novalidate: true }, ...[pick, guess, run, msg].filter(Boolean));
     const out = h('div', { class: 'tp-out', hidden: true });
     const again = h('button', { type: 'button', class: 'again', text: 'Try another tactic', hidden: true });
     const tried = new Set();
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const t = form.querySelector(`input[name="${name}-t"]:checked`);
       const r = form.querySelector(`input[name="${name}-r"]:checked`);
-      if (!t || !r) { msg.textContent = 'Pick a tactic and what you expect, then look.'; return; }
+      const t = mode === 'territory' ? r : form.querySelector(`input[name="${name}-t"]:checked`);
+      if (!t || !r) { msg.textContent = mode === 'territory' ? 'Pick a tactic, then look.' : 'Pick a tactic and what you expect, then look.'; return; }
       msg.textContent = '';
       const c = a.candidates[Number(t.value)];
-      const right = c.result === r.value;
+      const expected = mode === 'territory' ? 'closed' : mode === 'rewrite' ? goalsAfter[Number(r.value)] : r.value;
+      const right = mode === 'rewrite' ? afterText(c) === expected : c.result === expected;
+      const said = mode === 'territory' ? 'it closes the goal' : mode === 'rewrite' ? (expected === 'error' ? 'Lean rejects it' : expected === 'closed' ? 'no goal is left' : 'the goal you picked') : RESULT[r.value][1];
       tried.add(Number(t.value));
+      if (mode === 'territory' && allTables[ai]) allTables[ai].hidden = false;
       const [g, , say, word] = RESULT[c.result];
       out.replaceChildren(...[
         h('p', { class: `result ${right ? 'right' : 'wrong'}` }, h('span', { class: 'g', 'aria-hidden': 'true', text: right ? '✓' : '✗' }),
-          h('span', {}, `You expected: ${RESULT[r.value][1]}. Lean's result for `, h('code', {}, glyphs(c.tactic)), `: ${word}.`)),
+          h('span', {}, `You expected: ${said}. Lean's result for `, h('code', {}, glyphs(c.tactic)), `: ${word}.`)),
         h('p', { class: `tp-res r-${c.result}` }, h('span', { class: 'g', 'aria-hidden': 'true', text: g }), ` ${say}`),
         c.result === 'error' ? null : goalList(c.after, 'Goals after'),
         messages(c.messages),
@@ -65,7 +80,7 @@ export function mount(fig, data, api) {
       form.querySelector('input').focus();
     });
     box.append(h('p', { class: 'tp-at' }, h('span', { class: 'lbl', text: `At ${a.anchor}` }), a.prompt ? ' ' : '', a.prompt ? glyphs(a.prompt) : ''), goal, form, out, again);
-    if (allTables[ai]) box.append(allTables[ai]);
+    if (allTables[ai]) { box.append(allTables[ai]); if (mode === 'territory') allTables[ai].hidden = true; }
     live.append(box);
   });
   stat.replaceWith(live);

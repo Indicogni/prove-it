@@ -16,6 +16,7 @@ import Prove.Dev.Facts
 import Prove.Dev.Gen
 import Prove.Dev.Labs
 import Prove.Dev.Selftest
+import Prove.Dev.Vacuity
 /-!
 # Prove.Cli
 The command table (AUTHORING §8.2): one row per command, used for dispatch and for the two help
@@ -114,6 +115,10 @@ def commands : List Command := [
              "versions of Essentials practice); starter, solution, check.toml and CONCEPTS/HINTS output lints"] },
   { words := ["dev", "labs"], usage := "./prove dev labs [--check] [<key>…]", dev := true, run := cmdDevLabs,
     help := ["lab data from labs/models/: Tactic Predictor outcomes, Evaluation Stepper frames checked by rfl"] },
+  { words := ["dev", "vacuity"], usage := "./prove dev vacuity <ID>…", dev := true, run := cmdDevVacuity,
+    help := ["the vacuity guard on a statement- or definition-writing item's solution: always-true,",
+             "always-false and object-listing definitions (kills items), or True, False, a statement",
+             "that mentions the implementation and one that inlines it (mutation items), each caught"] },
   { words := ["dev", "selftest"], usage := "./prove dev selftest", dev := true, run := cmdDevSelftest,
     help := ["every command against tools/selftest/ (§8.7)"] }]
 

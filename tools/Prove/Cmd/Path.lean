@@ -20,7 +20,13 @@ def cmdPath (c : Ctx) (args : List String) : IO UInt32 := do
   let k ← loadCourse c
   let (cur, curLens) ← loadPathChoice c
   let lens := match args.dropWhile (· != "--lens") with | _ :: l :: _ => l | _ => curLens
-  let name := (args.filter fun a => !a.startsWith "--" && a != lens).headD cur
+  -- the positional argument is the path; the word after `--lens` is the lens (open-00-requests §16:
+  -- `path math --lens math` dropped the path because it equals the lens)
+  let rec positional : List String → List String
+    | "--lens" :: _ :: rest => positional rest
+    | a :: rest => if a.startsWith "--" then positional rest else a :: positional rest
+    | [] => []
+  let name := (positional args).headD cur
   unless k.pathNames.contains name do
     throw <| IO.userError s!"usage: ./prove path [{"|".intercalate k.pathNames.toList}] [--lens code|math|both]"
   unless ["code", "math", "both"].contains lens do throw <| IO.userError "usage: --lens code|math|both"

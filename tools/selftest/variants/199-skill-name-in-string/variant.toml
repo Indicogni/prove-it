@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`names_used` red team 2: the name only in a string literal is not a use"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` must use `hq` in your part of its proof'
+owner   = "GRADE"

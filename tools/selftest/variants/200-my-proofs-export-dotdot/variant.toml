@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`my-proofs export` red team 2: a target that reaches a tracked folder through `.prove-out/..` is refused"
+item    = "05-01-ex1"
+copy    = "my-proofs-template/core my-proofs"
+command = "my-proofs export"
+cwd     = "."
+target  = ".prove-out/../chapters/mine"
+exit    = 2
+message = 'is inside the course folder'
+owner   = "CLI"

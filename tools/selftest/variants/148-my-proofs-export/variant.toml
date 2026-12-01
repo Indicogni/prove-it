@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`my-proofs export`: a standalone project with the course's toolchain and the learner's files as modules"
+item    = "05-01-ex1"
+copy    = "my-proofs-template/core my-proofs"
+command = "my-proofs export"
+cwd     = "."
+target  = ".prove-out/exp"
+exit    = 0
+message = 'exported 1 Lean file from my-proofs/ to .prove-out/exp: MyProofs.Mine\ntoolchain: leanprover/lean4:v4.36.0 \(the course pin\)'
+owner   = "CLI"

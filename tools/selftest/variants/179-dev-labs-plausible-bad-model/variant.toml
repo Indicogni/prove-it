@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: a Spot the Plausible Proof model whose tags leave out the answer, or whose suspect line is not shown, is refused"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/ai/Claim"
+dest    = "labs/models/plausible-proof/05-selftest/ai"
+exit    = 1
+message = '`tags` offers at least two tags, one of them the answer `sorry-hidden`'
+also    = 'each `suspect` entry names shown line numbers \(4 to 11\)'
+owner   = "CLI"

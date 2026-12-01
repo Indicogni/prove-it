@@ -134,7 +134,7 @@ the message that names the learner's own definition and the type the starter giv
 round 3: `def isEven (n : Nat) : Bool` was called "not the definition the exercise supplied"). -/
 def learnerDefChanges (c : GradeCtx) : Array (Name × String) := Id.run do
   let mut out := #[]
-  for d in c.req.learnerDefs do
+  for d in c.req.learnerDefs ++ c.req.learnerStatements do
     let some full := c.resolveInChallenge d | continue
     let (some a, some b) := (c.challenge.find? full, c.graded.find? full) | continue
     let kind := fun (ci : ConstantInfo) => match ci with

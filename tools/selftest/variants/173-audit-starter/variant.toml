@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts as shipped: the starter state (§5.1 kind 8)"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: no verdict yet; write `accept` or `reject` and the evidence command for pr1, pr2'
+owner   = "CLI"

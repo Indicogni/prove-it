@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`doctor --project`: a project on another toolchain that requires an unpinned Mathlib"
+item    = "05-01-ex1"
+dest    = ".prove-out/proj"
+command = "doctor --project"
+cwd     = "."
+target  = ".prove-out/proj"
+exit    = 2
+message = 'problem: lean-toolchain says `leanprover/lean4:v4.35.0`, the course pins `leanprover/lean4:v4.36.0`.*\nproblem: the lakefile requires Mathlib at `master`, the course pins `v4.36.0`.*\nproblem: no lake-manifest.json yet.*\nproblem: Mathlib's build is not downloaded.*\nNot ready'
+owner   = "CLI"

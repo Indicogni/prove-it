@@ -56,8 +56,10 @@ if [ "$quick" = 0 ]; then
   step "./prove dev facts --only engine --check" ./prove dev facts --only engine --check
   step "./prove dev gen --check" ./prove dev gen --check
   step "./prove dev labs --check" ./prove dev labs --check
+  step "./prove dev vacuity --all (the vacuity guard, §7.10)" ./prove dev vacuity --all
 fi
 step "Truth Table cross-check (verdicts by decide)" scripts/ci/truth-table-check.sh
+step "Quantifier Game cross-check (verdicts by decide)" scripts/ci/quantifier-game-check.sh
 step "./prove dev selftest" ./prove dev selftest
 step "site build" node site/build.mjs
 step "site tests" node --test site/test/*.test.mjs

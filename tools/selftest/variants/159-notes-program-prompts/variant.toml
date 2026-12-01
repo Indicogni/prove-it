@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`notes NN` writes each lesson's prompt set from its `explain` field (open-00-requests §14)"
+item    = "05-01-ex1"
+dest    = "chapters/05-connectives/lessons"
+command = "notes 05"
+target  = "none"
+exit    = 0
+message = 'wrote chapters/05-selftest/NOTES.md'
+owner   = "CLI"

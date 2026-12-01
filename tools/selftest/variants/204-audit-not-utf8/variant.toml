@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts red team 2: a file saved as Latin-1 is a learner finding (save it as UTF-8), not a setup problem"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'VERDICTS.toml is not saved as UTF-8'
+absent  = 'setup problem'
+owner   = "CLI"

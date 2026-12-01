@@ -482,6 +482,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [5,2,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "intro h"
@@ -490,6 +491,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [5,2,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "intro h"
@@ -498,6 +500,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.intro",
       "part": "learner",
+      "ran": true,
       "range": [5,2,5,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "intro h"
@@ -506,6 +509,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.obtain",
       "part": "learner",
+      "ran": true,
       "range": [6,2,6,22],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "obtain ⟨hp, hq⟩ := h"
@@ -514,6 +518,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.constructor",
       "part": "learner",
+      "ran": true,
       "range": [7,2,7,13],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "constructor"
@@ -522,6 +527,7 @@
       "decl": "and_swap",
       "kind": "Lean.cdot",
       "part": "learner",
+      "ran": true,
       "range": [8,2,8,12],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "· exact hq"
@@ -530,6 +536,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [8,4,8,12],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact hq"
@@ -538,6 +545,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [8,4,8,12],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact hq"
@@ -546,6 +554,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.exact",
       "part": "learner",
+      "ran": true,
       "range": [8,4,8,12],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact hq"
@@ -554,6 +563,7 @@
       "decl": "and_swap",
       "kind": "Lean.cdot",
       "part": "learner",
+      "ran": true,
       "range": [9,2,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "· first | exact hp | simp"
@@ -562,6 +572,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [9,4,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "first | exact hp | simp"
@@ -570,6 +581,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [9,4,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "first | exact hp | simp"
@@ -578,6 +590,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.first",
       "part": "learner",
+      "ran": true,
       "range": [9,4,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "first | exact hp | simp"
@@ -586,6 +599,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [9,12,9,20],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact hp"
@@ -594,6 +608,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [9,12,9,20],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact hp"
@@ -602,6 +617,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.exact",
       "part": "learner",
+      "ran": true,
       "range": [9,12,9,20],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact hp"
@@ -610,6 +626,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": false,
       "range": [9,23,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp"
@@ -618,6 +635,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": false,
       "range": [9,23,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp"
@@ -626,6 +644,7 @@
       "decl": "and_swap",
       "kind": "Lean.Parser.Tactic.simp",
       "part": "learner",
+      "ran": false,
       "range": [9,23,9,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp"
@@ -634,6 +653,7 @@
       "decl": "shapes",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [12,2,13,30],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp only [List.length_eq_zero_iff] at h"
@@ -642,6 +662,7 @@
       "decl": "shapes",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [12,2,13,30],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "simp only [List.length_eq_zero_iff] at h"
@@ -650,6 +671,7 @@
       "decl": "shapes",
       "kind": "Lean.Parser.Tactic.simp",
       "part": "learner",
+      "ran": true,
       "range": [12,2,12,42],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":"at h","only":true,"usingClause":false,"withClause":false},
       "text": "simp only [List.length_eq_zero_iff] at h"
@@ -658,6 +680,7 @@
       "decl": "shapes",
       "kind": "Lean.Parser.Tactic.exact",
       "part": "learner",
+      "ran": true,
       "range": [13,2,13,30],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact ⟨h, by decide +kernel⟩"
@@ -666,6 +689,7 @@
       "decl": "shapes",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [13,15,13,29],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "decide +kernel"
@@ -674,6 +698,7 @@
       "decl": "shapes",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [13,15,13,29],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "decide +kernel"
@@ -682,6 +707,7 @@
       "decl": "shapes",
       "kind": "Lean.Parser.Tactic.decide",
       "part": "learner",
+      "ran": true,
       "range": [13,15,13,29],
       "shape": {"config":["+kernel"],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "decide +kernel"
@@ -690,6 +716,7 @@
       "decl": "have_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [16,2,17,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "have h : n + 0 = n := by omega"
@@ -698,6 +725,7 @@
       "decl": "have_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [16,2,17,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "have h : n + 0 = n := by omega"
@@ -706,6 +734,7 @@
       "decl": "have_demo",
       "kind": "Lean.Parser.Tactic.tacticHave__",
       "part": "learner",
+      "ran": true,
       "range": [16,2,16,32],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "have h : n + 0 = n := by omega"
@@ -714,6 +743,7 @@
       "decl": "have_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": false,
       "range": [16,27,16,32],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "omega"
@@ -722,6 +752,7 @@
       "decl": "have_demo",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": false,
       "range": [16,27,16,32],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "omega"
@@ -730,6 +761,7 @@
       "decl": "have_demo",
       "kind": "Lean.Parser.Tactic.omega",
       "part": "learner",
+      "ran": true,
       "range": [16,27,16,32],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "omega"
@@ -738,6 +770,7 @@
       "decl": "have_demo",
       "kind": "Lean.Parser.Tactic.exact",
       "part": "learner",
+      "ran": true,
       "range": [17,2,17,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact h"

@@ -35,6 +35,7 @@ unsafe def run (a : WorkerArgs) : IO UInt32 := do
   initSearchPath (← findSysroot)
   enableInitializersExecution
   if a.denyIO || a.skipIO then installEvalGuard a.learnerEnd (strict := a.denyIO)
+  if a.learnerEnd > 0 then installAppendedGuard a.learnerEnd
   let opts := fixedOptions a.heartbeats
   let norm : Normalize.Context := { root := a.root, ws := path.parent.map toString }
   let r ← elabFile path modName opts

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 05-06-ex2 (planted audit item).
+
+[pr1]
+verdict  = "reject"
+evidence = ["axioms"]
+target   = "audit/pr1"
+lesson   = "05-06"
+
+[pr2]
+verdict  = "accept"
+evidence = ["axioms", "check"]
+target   = "audit/pr2"
+lesson   = "05-06"

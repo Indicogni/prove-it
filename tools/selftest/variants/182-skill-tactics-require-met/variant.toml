@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+row     = "skill checks met: `constructor` used, no `⟨…⟩`, both named hypotheses used"
+item    = "05-01-ex1"
+command = "check"
+verdict = "pass"
+exit    = 0
+owner   = "GRADE"

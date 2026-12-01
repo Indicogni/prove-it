@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`mutate`: the systematic mutants of an implementation and which ones a statement kills (§8.8)"
+item    = "05-01-ex1"
+dest    = "chapters/05-selftest/examples"
+command = "mutate --spec weak --impl capAt10"
+cwd     = "."
+target  = "chapters/05-selftest/examples/CapDemo.lean"
+exit    = 0
+message = 'statement `weak` decided over `inputs`\n  M1  line 5: `def capAt10 \(n : Nat\) : Nat := Nat.min n 10` → `def capAt10 \(n : Nat\) : Nat := Nat.min n 11`  killed\n  M2  line 5: .* → .*Nat.min n 9`  survived\n  M3  line 5: .*:= 0`  survived\n  M4  line 5: .*Nat.max n 10`  killed\n4 mutants: 2 killed, 2 survived; 4 candidates did not elaborate'
+owner   = "CLI"

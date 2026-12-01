@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`either`: the reference proves the true slot of each pair and keeps the false one as `sorry -- GAP`"
+item    = "05-03-ex1"
+file    = "EitherSlots.lean"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'one slot of each pair proved'
+owner   = "CLI"

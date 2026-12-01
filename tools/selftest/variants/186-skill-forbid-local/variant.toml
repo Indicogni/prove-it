@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`forbid_local`: citing a worked theorem of the file through a learner helper (open-04-gate-skill-checks §5)"
+item    = "05-01-ex1"
+role    = "reference"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` may not use `and_swap_given` \(directly or through a helper\)'
+owner   = "GRADE"

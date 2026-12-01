@@ -132,3 +132,24 @@
 .pp-verdicts .clear .g { color: var(--good); }
 .pp-verdicts pre { border: 1px solid var(--rule); border-radius: 6px; background: var(--code); padding: .5rem .8rem; font-size: .8rem; white-space: pre-wrap; }
 .pp-tag { margin-top: .75rem; }
+
+/* Quantifier Game */
+.qg-stmt code { font-size: 1.05rem; }
+.qg-sel { min-height: 2.75rem; font: .95rem var(--mono); text-transform: none; letter-spacing: 0; max-width: 100%; }
+.qg-moves { margin: .5rem 0; padding-left: 1.5rem; font-family: var(--mono); }
+.qg-moves .qg-mine { font-weight: 600; }
+.qg-vals { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.qg-vals .lbl { flex-basis: 100%; margin: 0; }
+.qg-val { min-width: 2.75rem; min-height: 2.75rem; font: 600 1rem var(--mono); }
+
+/* Mutation Arena */
+.ma-stmts, .ma-muts { padding-left: 1.5rem; }
+.ma-sel { min-height: 2.75rem; font: .95rem var(--mono); text-transform: none; letter-spacing: 0; max-width: 100%; }
+.ma-pick .opt { align-items: baseline; }
+.ma-row { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }
+.ma-row.ma-right .ma-mark { color: var(--good); }
+.ma-row.ma-wrong .ma-mark { color: var(--bad, var(--ink)); font-weight: 600; }
+.ma-table td, .ma-table th { text-align: center; padding: .35rem .6rem; }
+.ma-table .ma-k { font-weight: 600; }
+.ma-table .ma-s { color: var(--muted); }
+.tp-goal { white-space: pre-wrap; display: inline-block; }

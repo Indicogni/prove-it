@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts: a wrong verdict is named with its lesson, never with the right answer"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`pr1`: this verdict does not match the evidence.*\n    revisit 05-06'
+absent  = 'reject'
+owner   = "CLI"

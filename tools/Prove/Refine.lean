@@ -39,8 +39,9 @@ private def regionOf? (scan : Gap.GapScan) (line : Nat) : Option Gap.GapRegion :
 /-- The progress line for a file with some gaps done and some still marked; `none` when no gap
 is done yet. A gap holding a line in `changed` (its locked statement was edited) is not done
 (red-team round 3: "g1 done" stood next to a statement-lock failure for g1). -/
-def progressLine (scan : Gap.GapScan) (changed : Array Nat := #[]) : Option String := Id.run do
-  let gaps := scan.regions.filter (·.kind != .helpers)
+def progressLine (scan : Gap.GapScan) (changed : Array Nat := #[]) (exempt : Array String := #[]) :
+    Option String := Id.run do
+  let gaps := scan.regions.filter fun r => r.kind != .helpers && !exempt.contains r.id
   let left := gaps.filter scan.hasMarker
   let edited := fun (r : Gap.GapRegion) => changed.any fun l => r.openLine < l && l < r.closeLine
   let bad := gaps.filter fun r => !scan.hasMarker r && edited r
@@ -120,10 +121,12 @@ def waitingHiddenLine : String :=
 
 /-- Refine one file's findings (see the module doc). `starter` is "a GAP marker is left";
 `learnerLines` are the learner file's lines; `shippedPass` is "the item's `expect` is `pass`", under which
-a clean file whose only markers are in `-- @shipped` regions is in its starter state. Returns the
-findings and the progress line. -/
+a clean file whose only markers are in `-- @shipped` regions is in its starter state; `exempt` are
+the GAP regions of `either` slots left alone (their markers are not "left"). Returns the findings
+and the progress line. -/
 def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines : Array String)
-    (starter : Bool) (findings : Array Finding) (shippedPass : Bool := false) :
+    (starter : Bool) (findings : Array Finding) (shippedPass : Bool := false)
+    (exempt : Array String := #[]) :
     Array Finding × Option String := Id.run do
   let errDecls := declsWithErrors w
   let errLines := (w.errors .learner).map (·.range.line)
@@ -153,7 +156,7 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
   let mut progress : Option String := none
   if let some scan := scan? then
     if starter then
-      let left := scan.regions.filter fun r => r.kind != .helpers && scan.hasMarker r
+      let left := scan.regions.filter fun r => r.kind != .helpers && scan.hasMarker r && !exempt.contains r.id
       let clean := errLines.isEmpty && !hasLearnerSorry && !fs.any (·.status == .fail)
       if clean then
         -- every answer is in and works, but a marker is left (§7.6); a `-- @shipped` region of an
@@ -162,7 +165,7 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
           unless shippedPass && r.shipped do
             fs := fs.push (Finding.mk' .markers .fail (Gap.markerLeftMessage r.id) (line := some r.openLine))
       else
-        progress := progressLine scan ((fs.filter fun f => f.check == .statementLock && f.status == .fail).filterMap (·.line))
+        progress := progressLine scan ((fs.filter fun f => f.check == .statementLock && f.status == .fail).filterMap (·.line)) exempt
         -- the `sorry` of a gap that still has its marker is the starter's, not a finding
         let unfinished := fun (l : Nat) => (regionOf? scan l).any scan.hasMarker
         fs := fs.filter fun f =>
@@ -179,6 +182,10 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
        (breaks || hasLearnerSorry || learnerAxiomFails.any fun g =>
          let ax := (g.message.splitOn "`").getD 1 ""
          !ax.isEmpty && (f.message.splitOn s!"`{ax}`").length > 1))
+  -- the mutation probes read the learner's statement: while the file breaks, a surviving mutant is
+  -- only the breakage again (the errors above say what to fix)
+  if breaks then fs := fs.filter fun f => !(f.check == .mutation && f.status == .fail &&
+    !(f.message.startsWith "course problem"))
   if fs.any derived then
     let keep := fs.filter (!derived ·)
     -- while gaps are left the progress line says it all; otherwise say once why they wait

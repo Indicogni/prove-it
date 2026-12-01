@@ -174,6 +174,56 @@ def guardMsgsDiff? (text : String) : Option (String × String) := do
   some ("'A.x' does not depend on any axioms", "'A.x' depends on axioms: [Classical.choice]")
 #guard guardMsgsDiff? "Type mismatch" == none
 
+/-- The expression of a failed `#guard` ("Expression … did not evaluate to `true`"), on one line. -/
+def guardExpr? (text : String) : Option String := do
+  let rest ← Text.dropPrefix? (oneLine text 2000) "Expression "
+  match rest.splitOn " did not evaluate to `true`" with
+  | e :: _ :: _ =>
+    -- `#guard p` on a proposition is `decide p`; show what the course wrote
+    let e := Text.trim e
+    some (match Text.dropPrefix? e "decide (" with
+      | some inner => if inner.endsWith ")" then String.ofList inner.toList.dropLast else e
+      | none => e)
+  | _ => none
+
+#guard guardExpr? "Expression\n  isPrime (poly firstFailure) == false\ndid not evaluate to `true`" ==
+  some "isPrime (poly firstFailure) == false"
+#guard guardExpr? "Type mismatch" == none
+#guard guardExpr? "Expression\n  decide (poly answer > 30)\ndid not evaluate to `true`" == some "poly answer > 30"
+
+/-- The learner's declarations (short names) that the appended part names on lines `a`–`b`: their
+own helpers, and supplied declarations whose body the learner writes (the challenge has `sorry`
+there); a supplied definition such as the function under test is not named. -/
+def learnerNamesOn (c : GradeCtx) (a b : Nat) : Array String := Id.run do
+  let mine := c.gradedOut.learnerDecls.map (·.name)
+  let written := fun (n : String) => match c.challenge.find? n.toName with
+    | some ci => (ci.value? (allowOpaque := true)).any (·.getUsedConstants.contains ``sorryAx)
+    | none => true
+  let mut out := #[]
+  for k in c.gradedOut.constants do
+    if k.part == .appended && a ≤ k.range.line && k.range.line ≤ b && mine.contains k.name && written k.name then
+      let short := (k.name.splitOn ".").getLastD k.name
+      unless out.contains short do out := out.push short
+  return out
+
+/-- The statement a failed `rfl` was checked against: Lean's "Type mismatch rfl … but is expected to
+have type <stmt>", or "The rfl tactic failed …" with the goal after `⊢`, on one line. -/
+def rflExpected? (msg : String) : Option String :=
+  let t := oneLine msg 1000
+  if t.startsWith "Type mismatch rfl " then
+    match t.splitOn "but is expected to have type " with
+    | [_, stmt] => some (Text.trim stmt)
+    | _ => none
+  else if t.startsWith "Tactic `rfl` failed" || t.startsWith "The rfl tactic failed" then
+    match t.splitOn "⊢ " with
+    | [_, stmt] => some (Text.trim stmt)
+    | _ => none
+  else none
+
+#guard rflExpected? "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  countActive [] = 2" ==
+  some "countActive [] = 2"
+#guard rflExpected? "unknown identifier `x`" == none
+
 def checkHidden : Check := fun c => do
   let mut fs := #[]
   -- an override the challenge records too is course text, not the learner's: Lean adds
@@ -211,6 +261,8 @@ def checkHidden : Check := fun c => do
     else "Your definitions do not yet behave as the exercise requires"
   for m in c.gradedOut.errors .appended do
     let d? := appendedDeclAt? c m.range.line
+    -- a mutation probe that fails is a surviving mutant (check 17), not a hidden check
+    if d?.any (isMutationProbe ·.name.toName) then continue
     if let some d := d? then
       if failed.contains d.name then continue
       failed := failed.push d.name
@@ -218,9 +270,22 @@ def checkHidden : Check := fun c => do
     let fl := fragmentLine c m.range.line
     -- a `#guard_msgs` pin: what Lean printed against what the course expects; the advice about
     -- statements and binders does not apply to it (chapter 05 gate)
-    let text := match guardMsgsDiff? m.text with
-      | some (want, got) => s!"Lean printed `{got}` where the course expects `{want}`"
-      | none => s!"{oneLine m.text 400}. {why}"
+    let text := match guardMsgsDiff? m.text, guardExpr? m.text with
+      | some (want, got), _ => s!"Lean printed `{got}` where the course expects `{want}`"
+      | none, some e =>
+        -- a `#guard` evaluates values, not statements: name the learner's declarations it reads
+        -- instead of the advice about statements and binders (open-00-requests §5)
+        let names := learnerNamesOn c m.range.line m.range.endLine
+        let reads := if names.isEmpty then "" else
+          s!" (it evaluates your {", ".intercalate (names.toList.map (s!"`{·}`"))})"
+        s!"`{e}` is false for your answer{reads}"
+      | none, none =>
+        -- an `example : f x = v := rfl` in an item with no locked theorem (a function the
+        -- learner writes): say what was compared, not the advice about statements (open-02 §2)
+        match rflExpected? m.text with
+        | some stmt => if c.req.locked.isEmpty then s!"`{stmt}` failed: Lean computed a different value"
+                       else s!"{oneLine m.text 400}. {why}"
+        | none => s!"{oneLine m.text 400}. {why}"
     fs := fs.push (Finding.mk' .hiddenChecks .fail
       s!"a hidden check failed{about} at line {fl} of the hidden checks: {text}"
       (decl := d?.map (·.name)) (line := some m.range.line)

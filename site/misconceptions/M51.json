@@ -5,6 +5,9 @@
   "truth": "It truncates: `5 - 7 = 0` [V].",
   "placements": [
     {
+      "lesson": "01-00"
+    },
+    {
       "lesson": "01-02"
     },
     {

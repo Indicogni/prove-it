@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "file": "labs/models/plausible-proof/05-selftest/ai/Claim.lean.txt",
+  "claim": "Proved: every delay is under the cap.",
+  "tag": "sorry-hidden",
+  "tags": ["correct", "sorry-hidden"],
+  "suspect": [{ "lines": [8], "why": "the helper is `sorry`" }],
+  "probes": [{ "tool": "Lean (#eval of the helper's claim)", "code": "#eval delays.all (· < 1000)" }]
+}

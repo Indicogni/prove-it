@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts: each verdict right, each with an accepted evidence command naming its pull request"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'goal met: every verdict matches the protected verdicts, each with its evidence command \(2 pull requests\)'
+owner   = "CLI"

@@ -1,0 +1,41 @@
+{
+  "v": 1,
+  "_comment": "Lesson 03-01 LAB. Frames written by hand; ./prove dev labs proves each neighbouring pair equal by rfl. The Prop traces compare statements: IsEven 4 = IsEven 2 is an equation between two values of type Prop.",
+  "source": "chapters/03-statements-are-types/demos/TwoWorldsSteps.lean",
+  "defs": ["isEven", "IsEven"],
+  "open": "TwoWorldsSteps",
+  "traces": [
+    {
+      "id": "bool-four",
+      "title": "isEven 4, the Bool check",
+      "type": "Bool",
+      "frames": [
+        { "expr": "isEven 4" },
+        { "expr": "isEven 2", "why": "4 matches n + 2 with n := 2, so isEven 4 is isEven 2" },
+        { "expr": "isEven 0", "why": "the same equation on isEven 2" },
+        { "expr": "true", "why": "the first equation: isEven 0 is true. A Bool value: the computation is finished" }
+      ]
+    },
+    {
+      "id": "prop-four",
+      "title": "IsEven 4, the parity statement",
+      "type": "Prop",
+      "frames": [
+        { "expr": "IsEven 4" },
+        { "expr": "IsEven 2", "why": "4 matches n + 2 with n := 2, so IsEven 4 is IsEven 2" },
+        { "expr": "IsEven 0", "why": "the same equation on IsEven 2" },
+        { "expr": "True", "why": "the first equation: IsEven 0 is True. A statement, not a Bool value; it still needs a proof" }
+      ]
+    },
+    {
+      "id": "prop-three",
+      "title": "IsEven 3, the parity statement",
+      "type": "Prop",
+      "frames": [
+        { "expr": "IsEven 3" },
+        { "expr": "IsEven 1", "why": "3 matches n + 2 with n := 1" },
+        { "expr": "False", "why": "the second equation: IsEven 1 is False, a statement with no proof at all" }
+      ]
+    }
+  ]
+}

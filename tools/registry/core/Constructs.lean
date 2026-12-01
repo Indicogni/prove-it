@@ -234,4 +234,674 @@ end
 -- @entry let-term
 example : Nat := let x := 2; x + x
 
+-- Registered for chapters 01, 02 and 06 to 12 (DECISIONS/open-01-construct-rows.md, open-02-registry.md)
+
+-- @entry plus
+namespace Rplus
+#eval 1 + 2
+end Rplus
+
+-- @entry times
+namespace Rtimes
+#eval 2 * 3
+end Rtimes
+
+-- @entry neg
+namespace Rneg
+#eval (-3 : Int)
+end Rneg
+
+-- @entry mod
+namespace Rmod
+#eval 7 % 2
+end Rmod
+
+-- @entry lt
+namespace Rlt
+example : 1 < 2 := by decide
+end Rlt
+
+-- @entry le
+namespace Rle
+example : 1 ≤ 2 := by decide
+end Rle
+
+-- @entry gt
+namespace Rgt
+example : 2 > 1 := by decide
+end Rgt
+
+-- @entry ge
+namespace Rge
+example : 2 ≥ 1 := by decide
+end Rge
+
+-- @entry str-lit
+namespace Rstr_lit
+#eval "hello"
+end Rstr_lit
+
+-- @entry Bool.true
+namespace RBool_true
+#check @Bool.true
+end RBool_true
+
+-- @entry Bool.false
+namespace RBool_false
+#check @Bool.false
+end RBool_false
+
+-- @entry band
+namespace Rband
+#eval true && false
+end Rband
+
+-- @entry bor
+namespace Rbor
+#eval true || false
+end Rbor
+
+-- @entry bnot
+namespace Rbnot
+#eval !true
+end Rbnot
+
+-- @entry bne
+namespace Rbne
+#eval 1 != 2
+end Rbne
+
+-- @entry rfl-term
+namespace Rrfl_term
+example : 2 + 2 = 4 := rfl
+end Rrfl_term
+
+-- @entry open-in
+namespace Ropen_in
+open Nat in
+#check succ
+end Ropen_in
+
+-- @entry export
+namespace Rexport
+namespace ExportDemo
+def one : Nat := 1
+end ExportDemo
+export ExportDemo (one)
+end Rexport
+
+-- @entry structure
+namespace Rstructure
+structure Pt where
+  x : Nat
+  y : Nat
+end Rstructure
+
+-- @entry structure-tk
+namespace Rstructure_tk
+structure Pt where
+  x : Nat
+  y : Nat
+end Rstructure_tk
+
+-- @entry struct-fields
+namespace Rstruct_fields
+structure Pt where
+  x : Nat
+  y : Nat
+end Rstruct_fields
+
+-- @entry struct-field
+namespace Rstruct_field
+structure Pt where
+  x : Nat
+  y : Nat
+end Rstruct_field
+
+-- @entry struct-inst
+namespace Rstruct_inst
+structure Pt2 where
+  x : Nat
+  y : Nat
+def pt2 : Pt2 := { x := 1, y := 2 }
+end Rstruct_inst
+
+-- @entry struct-inst-field
+namespace Rstruct_inst_field
+structure Pt2 where
+  x : Nat
+  y : Nat
+def pt2 : Pt2 := { x := 1, y := 2 }
+end Rstruct_inst_field
+
+-- @entry struct-inst-field-def
+namespace Rstruct_inst_field_def
+structure Pt2 where
+  x : Nat
+  y : Nat
+def pt2 : Pt2 := { x := 1, y := 2 }
+end Rstruct_inst_field_def
+
+-- @entry struct-inst-fields
+namespace Rstruct_inst_fields
+structure Pt2 where
+  x : Nat
+  y : Nat
+def pt2 : Pt2 := { x := 1, y := 2 }
+end Rstruct_inst_fields
+
+-- @entry struct-inst-lval
+namespace Rstruct_inst_lval
+structure Pt2 where
+  x : Nat
+  y : Nat
+def pt2 : Pt2 := { x := 1, y := 2 }
+end Rstruct_inst_lval
+
+-- @entry struct-inst-ellipsis
+namespace Rstruct_inst_ellipsis
+structure Pt2 where
+  x : Nat
+  y : Nat
+def pt2 : Pt2 := { x := 1, y := 2 }
+end Rstruct_inst_ellipsis
+
+-- @entry prod
+namespace Rprod
+def PairT : Type := Nat × Nat
+end Rprod
+
+-- @entry tuple
+namespace Rtuple
+#eval (1, 2)
+end Rtuple
+
+-- @entry inductive
+namespace Rinductive
+inductive Light where
+  | red
+  | green
+end Rinductive
+
+-- @entry Option
+namespace ROption
+#check @Option
+end ROption
+
+-- @entry Option.none
+namespace ROption_none
+#check @Option.none
+end ROption_none
+
+-- @entry Option.some
+namespace ROption_some
+#check @Option.some
+end ROption_some
+
+-- @entry List
+namespace RList
+#check @List
+end RList
+
+-- @entry List.nil
+namespace RList_nil
+#check @List.nil
+end RList_nil
+
+-- @entry List.cons
+namespace RList_cons
+#check @List.cons
+end RList_cons
+
+-- @entry Nat.zero
+namespace RNat_zero
+#check @Nat.zero
+end RNat_zero
+
+-- @entry Nat.succ
+namespace RNat_succ
+#check @Nat.succ
+end RNat_succ
+
+-- @entry list-lit
+namespace Rlist_lit
+#eval [1, 2, 3]
+end Rlist_lit
+
+-- @entry cons
+namespace Rcons
+#eval 1 :: [2, 3]
+end Rcons
+
+-- @entry append
+namespace Rappend
+#eval [1] ++ [2]
+end Rappend
+
+-- @entry mutual
+namespace Rmutual
+mutual
+  def isEven : Nat → Bool
+    | 0 => true
+    | n + 1 => isOdd n
+  def isOdd : Nat → Bool
+    | 0 => false
+    | n + 1 => isEven n
+end
+end Rmutual
+
+-- @entry List.length
+namespace RList_length
+#check @List.length
+end RList_length
+
+-- @entry List.map
+namespace RList_map
+#check @List.map
+end RList_map
+
+-- @entry dot-ctor
+namespace Rdot_ctor
+inductive Dir where
+  | up
+  | down
+def flip : Dir → Dir
+  | .up => .down
+  | .down => .up
+end Rdot_ctor
+
+-- @entry class-tk
+namespace Rclass_tk
+class Size (α : Type) where
+  size : α → Nat
+end Rclass_tk
+
+-- @entry instance
+namespace Rinstance
+class Size (α : Type) where
+  size : α → Nat
+instance : Size Nat where
+  size n := n
+end Rinstance
+
+-- @entry instance-where
+namespace Rinstance_where
+class Size (α : Type) where
+  size : α → Nat
+instance : Size Nat where
+  size n := n
+end Rinstance_where
+
+-- @entry deriving
+namespace Rderiving
+structure Dv where
+  a : Nat
+  deriving Repr, BEq, DecidableEq, Hashable
+end Rderiving
+
+-- @entry deriving-class
+namespace Rderiving_class
+structure Dv where
+  a : Nat
+  deriving Repr, BEq, DecidableEq, Hashable
+end Rderiving_class
+
+-- @entry inst-binder
+namespace Rinst_binder
+def twice {α : Type} [Add α] (x : α) : α := x + x
+end Rinst_binder
+
+-- @entry synth
+namespace Rsynth
+#synth Add Nat
+end Rsynth
+
+-- @entry OfNat
+namespace ROfNat
+#check @OfNat
+end ROfNat
+
+-- @entry do
+namespace Rdo
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo
+
+-- @entry do-seq-indent
+namespace Rdo_seq_indent
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_seq_indent
+
+-- @entry do-seq-item
+namespace Rdo_seq_item
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_seq_item
+
+-- @entry do-expr
+namespace Rdo_expr
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_expr
+
+-- @entry do-let
+namespace Rdo_let
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_let
+
+-- @entry do-if
+namespace Rdo_if
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_if
+
+-- @entry do-if-prop
+namespace Rdo_if_prop
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_if_prop
+
+-- @entry do-let-arrow
+namespace Rdo_let_arrow
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_let_arrow
+
+-- @entry do-id-decl
+namespace Rdo_id_decl
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_id_decl
+
+-- @entry do-return
+namespace Rdo_return
+def stepD : Id Nat := do
+  let x ← pure 1
+  let y := x + 1
+  if y > 1 then
+    return y
+  return 0
+end Rdo_return
+
+-- @entry Id.run
+namespace RId_run
+#check @Id.run
+end RId_run
+
+-- @entry Pure.pure
+namespace RPure_pure
+#check @Pure.pure
+end RPure_pure
+
+-- @entry Except
+namespace RExcept
+#check @Except
+end RExcept
+
+-- @entry Except.ok
+namespace RExcept_ok
+#check @Except.ok
+end RExcept_ok
+
+-- @entry Except.error
+namespace RExcept_error
+#check @Except.error
+end RExcept_error
+
+-- @entry StateM
+namespace RStateM
+#check @StateM
+end RStateM
+
+-- @entry StateT
+namespace RStateT
+#check @StateT
+end RStateT
+
+-- @entry MonadState.get
+namespace RMonadState_get
+#check @MonadState.get
+end RMonadState_get
+
+-- @entry MonadStateOf.set
+namespace RMonadStateOf_set
+#check @MonadStateOf.set
+end RMonadStateOf_set
+
+-- @entry modify
+namespace Rmodify
+#check @modify
+end Rmodify
+
+-- @entry MonadExcept.throw
+namespace RMonadExcept_throw
+#check @MonadExcept.throw
+end RMonadExcept_throw
+
+-- @entry bind-op
+namespace Rbind_op
+def chain : Option Nat := some 1 >>= fun x => some (x + 1)
+end Rbind_op
+
+-- @entry Decidable.decide
+namespace RDecidable_decide
+#check @Decidable.decide
+end RDecidable_decide
+
+-- @entry Decidable
+namespace RDecidable
+#check @Decidable
+end RDecidable
+
+-- @entry forall-binder-pred
+namespace Rforall_binder_pred
+example : ∀ n ≥ 3, n ≠ 0 := by intro n hn; omega
+end Rforall_binder_pred
+
+-- @entry binder-pred-ge
+namespace Rbinder_pred_ge
+example : ∀ n ≥ 3, n ≠ 0 := by intro n hn; omega
+end Rbinder_pred_ge
+
+-- @entry binder-pred-gt
+namespace Rbinder_pred_gt
+example : ∀ n > 0, n ≠ 0 := by intro n hn; omega
+end Rbinder_pred_gt
+
+-- @entry binder-pred-le
+namespace Rbinder_pred_le
+example : ∀ n ≤ 3, n < 4 := by intro n hn; omega
+end Rbinder_pred_le
+
+-- @entry binder-pred-lt
+namespace Rbinder_pred_lt
+example : ∀ n < 3, n < 4 := by intro n hn; omega
+end Rbinder_pred_lt
+
+-- @entry binder-pred-ne
+namespace Rbinder_pred_ne
+example : ∀ n ≠ 0, n > 0 := by intro n hn; omega
+end Rbinder_pred_ne
+
+-- @entry binder-pred-mem
+namespace Rbinder_pred_mem
+example : ∀ x ∈ [1, 2], x > 0 := by decide
+end Rbinder_pred_mem
+
+-- @entry exists-binder-pred
+namespace Rexists_binder_pred
+example : ∃ x > 0, x = 1 := ⟨1, by decide, rfl⟩
+end Rexists_binder_pred
+
+-- @entry synthetic-hole
+namespace Rsynthetic_hole
+example : ∃ n : Nat, n = 4 := by
+  refine ⟨4, ?_⟩
+  rfl
+end Rsynthetic_hole
+
+-- @entry Classical.not_forall
+namespace RClassical_not_forall
+#check @Classical.not_forall
+end RClassical_not_forall
+
+-- @entry not_exists
+namespace Rnot_exists
+#check @not_exists
+end Rnot_exists
+
+-- @entry reduce
+namespace Rreduce
+#reduce 2 + 2
+end Rreduce
+
+-- @entry subst
+namespace Rsubst
+example (a b : Nat) (h : a = b) (h2 : a > 0) : b > 0 := h ▸ h2
+end Rsubst
+
+-- @entry congrArg
+namespace RcongrArg
+#check @congrArg
+end RcongrArg
+
+-- @entry Eq.symm
+namespace REq_symm
+#check @Eq.symm
+end REq_symm
+
+-- @entry Eq.trans
+namespace REq_trans
+#check @Eq.trans
+end REq_trans
+
+-- @entry Nat.add_zero
+namespace RNat_add_zero
+#check @Nat.add_zero
+end RNat_add_zero
+
+-- @entry Nat.zero_add
+namespace RNat_zero_add
+#check @Nat.zero_add
+end RNat_zero_add
+
+-- @entry Nat.add_comm
+namespace RNat_add_comm
+#check @Nat.add_comm
+end RNat_add_comm
+
+-- @entry Nat.succ_eq_add_one
+namespace RNat_succ_eq_add_one
+#check @Nat.succ_eq_add_one
+end RNat_succ_eq_add_one
+
+-- @entry List.Perm
+namespace RList_Perm
+#check @List.Perm
+end RList_Perm
+
+-- @entry perm
+namespace Rperm
+open List in
+example : [1, 2] ~ [2, 1] := List.Perm.swap 2 1 []
+end Rperm
+
+-- @entry termination-by
+namespace Rtermination_by
+def halve (n : Nat) : Nat := if n < 2 then 0 else halve (n - 2) + 1
+termination_by n
+decreasing_by omega
+end Rtermination_by
+
+-- @entry decreasing-by
+namespace Rdecreasing_by
+def halve2 (n : Nat) : Nat := if n < 2 then 0 else halve2 (n - 2) + 1
+termination_by n
+decreasing_by omega
+end Rdecreasing_by
+
+-- @entry partial
+namespace Rpartial
+partial def spin (n : Nat) : Nat := spin n
+end Rpartial
+
+-- @entry partial-fixpoint
+namespace Rpartial_fixpoint
+def up (n : Nat) : Option Nat := up (n + 1)
+partial_fixpoint
+end Rpartial_fixpoint
+
+-- @entry IO
+namespace RIO
+#check @IO
+end RIO
+
+-- @entry IO.println
+namespace RIO_println
+#check @IO.println
+end RIO_println
+
+-- @entry Array
+namespace RArray
+#check @Array
+end RArray
+
+-- @entry array-lit
+namespace Rarray_lit
+#eval #[1, 2, 3]
+end Rarray_lit
+
+-- @entry get-opt
+namespace Rget_opt
+#eval #[1, 2][0]?
+end Rget_opt
+
+-- @entry get-bang
+namespace Rget_bang
+#eval #[1, 2][0]!
+end Rget_bang
+
+-- @entry List.Pairwise
+namespace RList_Pairwise
+#check @List.Pairwise
+end RList_Pairwise
+
 end Constructs

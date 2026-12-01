@@ -4,5 +4,5 @@ item    = "05-01-ex1"
 command = "my-proofs init"
 target  = "none"
 exit    = 0
-message = 'copied 2 files from my-proofs-template/core/ to my-proofs/: Mine.lean, TEMPLATE.md'
+message = 'copied 3 files from my-proofs-template/core/ to my-proofs/: Mine.lean, TEMPLATE.md, export/lakefile.toml'
 owner   = "CLI"

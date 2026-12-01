@@ -134,6 +134,7 @@ def cmdDevConstructs (c : Ctx) (args : List String) : IO UInt32 := do
   let regions := entryRegions (← IO.FS.readFile demo)
   let mut problems := #[]
   let mut entries := #[]
+  let mut waiting : Array String := #[]
   for e in src do
     let (id, key) := (jStr e "id", jStr e "key")
     let kind := (e.getObjValAs? String "kind").toOption
@@ -142,7 +143,9 @@ def cmdDevConstructs (c : Ctx) (args : List String) : IO UInt32 := do
     if let some n := constant then
       unless env.contains n.toName do problems := problems.push s!"{id}: constant {n} does not exist on the pin"
     let intros := rows.filter fun r => (jStrs r "items").contains key && jStr r "package" == "core"
-    if intros.isEmpty then problems := problems.push s!"{id}: `{key}` is in no core schedule row"
+    -- registered ahead of its schedule row (the integrator's): left out of the generated
+    -- registry, so the policy keeps refusing it until a row introduces it
+    if intros.isEmpty then waiting := waiting.push key; continue
     entries := entries.push <| toJson ({
       id, name := some (constant.getD key), kind, constant, introducedBy := introsOf k intros,
       reading := (e.getObjValAs? String "reading").toOption, meaning := jStr e "meaning",
@@ -151,6 +154,9 @@ def cmdDevConstructs (c : Ctx) (args : List String) : IO UInt32 := do
   let tokens := rows.filter (jStr · "package" == "core") |>.foldl (fun acc r => acc ++ (jStrs r "items").filter (!acc.contains ·)) #[]
   let pending := tokens.filter fun t => !src.any (jStr · "key" == t)
   unless pending.isEmpty do IO.println s!"not registered yet ({pending.size} tokens): {" ".intercalate pending.toList}"
+  let waits := waiting.foldl (fun acc k => if acc.contains k then acc else acc.push k) #[]
+  unless waits.isEmpty do
+    IO.println s!"registered, waiting for a schedule row ({waits.size} tokens, refused until a row introduces them): {" ".intercalate waits.toList}"
   -- structural kinds
   let probe := registryDir c / "core" / "Structural.lean"
   let pw ← elaborateDemo c probe

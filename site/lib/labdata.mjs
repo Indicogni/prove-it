@@ -5,7 +5,7 @@
 //
 // Tactic Predictor, Tier A: generated/labs/tactic-predictor/<key>.json, written by the engine
 // (`./prove dev labs`):
-//   { v: 1, toolchain, file, decl,
+//   { v: 1, toolchain, file, decl, mode?: tactic|rewrite|territory,
 //     anchors: [{ anchor, prompt?, before: [goal],
 //                 candidates: [{ tactic, result: progress|closed|error|no-change, after: [goal],
 //                                messages: [{ severity, text }] }] }] }
@@ -15,7 +15,9 @@
 // by Lean in CI (site/tools/truth-table-lean.mjs prints one `decide` example per formula):
 //   { v: 1, skin: logic|sets, formulas: [{ id, text, note? }] }
 //
-// Evaluation Stepper, Tier B: labs/models/evaluation-stepper/<key>.json, written by hand; every
+// Evaluation Stepper, Tier B: labs/models/evaluation-stepper/<key>.json, written by hand, one format
+// for the site and `./prove dev labs` (which elaborates the same checks: DECISIONS/open-01-stepper-
+// model-format.md); every
 // consecutive pair of frames is proved equal by `rfl` in CI (site/tools/evaluation-stepper-lean.mjs),
 // and a stuck trace shows Lean's real failure from generated/out/:
 //   { v: 1, source: "<repo path of the .lean file that defines the functions>", defs: [name], open?: "<namespace>",
@@ -29,11 +31,18 @@
 //   { v: 1, item, file, claim, lines: [{ n, text }], suspect: [{ lines: [n], why }],
 //     tags: [tag], tag, verdicts: [{ tool, says, flag }] }
 
+// Mutation Arena, Tier A: generated/labs/mutation-arena/<key>.json, written by the engine
+// (`./prove dev labs` from labs/models/mutation-arena/<key>.json):
+//   { v: 1, source, impl, implText, inputs, statements: [{ name, label, text }],
+//     mutants: [{ id: S<k>|H<k>, kind: systematic|hand, line?, before?, after?, what?, text, killedBy: [name] }] }
+
 import { parse as parseProp, table as propTable } from './prop.mjs';
 
 export function checkPredictor(d) {
   const p = [];
   if (!d || d.v !== 1 || !Array.isArray(d.anchors) || !d.anchors.length) { p.push('tactic-predictor data needs { v: 1, anchors: [...] }'); return p; }
+  if (d.mode !== undefined && !['tactic', 'rewrite', 'territory'].includes(d.mode)) p.push(`mode "${d.mode}" is tactic, rewrite or territory`);
+  if (d.mode === 'territory') for (const a of d.anchors) if (!(a.candidates || []).some((c) => c.result === 'closed')) p.push(`anchor ${a.anchor}: territory mode needs a candidate that closes the goal`);
   for (const a of d.anchors) {
     if (!a.anchor) p.push('an anchor entry needs "anchor"');
     if (!Array.isArray(a.before) || !a.before.every((g) => typeof g.text === 'string')) p.push(`anchor ${a.anchor}: "before" must be goals with their Lean text`);
@@ -119,5 +128,23 @@ export function checkPlausible(d, tags = []) {
   for (const t of d.tags || []) if (tags.length && !tags.includes(t)) p.push(`tag "${t}" is not in the AI taxonomy (site.json ai_tags)`);
   if (d.tag === 'correct' && (d.suspect || []).length) p.push('a correct item has no suspect lines');
   if (!Array.isArray(d.verdicts) || !d.verdicts.length || !d.verdicts.every((v) => v.tool && typeof v.says === 'string' && typeof v.flag === 'boolean')) p.push('verdicts must be [{ tool, says, flag }], each from a real tool run');
+  return p;
+}
+
+/** Mutation Arena data: shape only; every kill was decided by Lean in `./prove dev labs`. */
+export function checkArena(d) {
+  const p = [];
+  if (!d || d.v !== 1 || !Array.isArray(d.statements) || !Array.isArray(d.mutants)) { p.push('mutation-arena data needs { v: 1, statements: [...], mutants: [...] }'); return p; }
+  if (typeof d.implText !== 'string' || !d.impl) p.push('mutation-arena data needs impl and implText');
+  if (d.statements.length < 2) p.push('mutation-arena data needs at least two statements');
+  const names = new Set(d.statements.map((s) => s.name));
+  for (const s of d.statements) if (!s.name || typeof s.text !== 'string') p.push('each statement needs name and text');
+  if (!d.mutants.length) p.push('mutation-arena data needs at least one mutant');
+  for (const m of d.mutants) {
+    if (!/^[SH]\d+$/.test(m.id || '') || !['systematic', 'hand'].includes(m.kind)) p.push(`mutant ${m.id}: id S<k> or H<k>, kind systematic or hand`);
+    if (m.kind === 'systematic' && (typeof m.before !== 'string' || typeof m.after !== 'string')) p.push(`mutant ${m.id}: a systematic mutant shows the line before and after`);
+    if (m.kind === 'hand' && !m.what) p.push(`mutant ${m.id}: a hand mutant says what it changes`);
+    if (!Array.isArray(m.killedBy) || !m.killedBy.every((n) => names.has(n))) p.push(`mutant ${m.id}: killedBy names statements of this model`);
+  }
   return p;
 }

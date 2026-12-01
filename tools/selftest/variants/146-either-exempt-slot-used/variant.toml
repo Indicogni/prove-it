@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`either` red team: a slot left as shipped (its `sorry` exempt) used as a lemma by another theorem"
+item    = "05-03-ex1"
+file    = "EitherSlots.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = '`swap_holds_neg` \(line 16\) still contains `sorry`, and `and_self_of` uses it'
+owner   = "CLI"

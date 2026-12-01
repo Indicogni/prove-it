@@ -1,9 +1,17 @@
 {
   "v": 1,
   "_comment": "Selftest Evaluation Stepper model: 0 + n does not reduce, because Nat.add recurses on its second argument.",
-  "binders": "(n : Nat)",
-  "frames": [
-    { "expr": "0 + n" },
-    { "expr": "n", "stuck": true, "note": "Nat.add recurses on its second argument, which is a variable here" }
+  "source": "chapters/05-selftest/examples/Steps.lean",
+  "defs": ["double"],
+  "open": "Steps",
+  "traces": [
+    {
+      "id": "zero-add",
+      "title": "0 + n, for a variable n",
+      "binders": "(n : Nat)",
+      "type": "Nat",
+      "frames": [{ "expr": "0 + n" }],
+      "stuck": { "claim": "0 + n = n", "why": "Nat.add recurses on its second argument, which is a variable here", "out": "05-selftest/examples/Steps" }
+    }
   ]
 }

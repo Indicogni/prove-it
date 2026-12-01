@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 05-06-ex3 (planted answers item).
+
+[split_step]
+answer = ["s2", "rcases h with hp | hq"]
+lesson = "05-02"
+
+[goals_after_intro]
+answer = "1"
+lesson = "05-02"

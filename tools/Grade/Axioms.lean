@@ -17,11 +17,15 @@ reported under its own check. Owner: GRADE builder.
 namespace Grade
 open Lean Common
 
+/-- A declaration of the mutation probes (`<File>.Hidden.Mutation.…`, check 17), which are not
+hidden checks: a probe that fails is a surviving mutant. -/
+def isMutationProbe (n : Name) : Bool := (n.toString.splitOn ".Hidden.Mutation.").length > 1 || n.toString.startsWith "Hidden.Mutation."
+
 /-- Theorems the appended part declares (hidden checks and appended witnesses). -/
 def hiddenTheorems (c : GradeCtx) : Array Name :=
   (c.gradedOut.appendedDecls.filter (·.kind == "theorem")).filterMap fun d =>
     let n := d.name.toName
-    if c.graded.contains n then some n else none
+    if c.graded.contains n && !isMutationProbe n then some n else none
 
 /-- Every theorem whose axioms are graded: locked, kills, witnesses and hidden theorems. -/
 def gradedTheorems (c : GradeCtx) : Array Name :=
@@ -100,11 +104,11 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
 /-- The axiom rows of the report: every graded theorem that `Graded.lean` declares (a locked
 theorem the learner renamed has no row: the statement lock names it, red-team round 2). -/
 def axiomRows (c : GradeCtx) : Array AxiomRow :=
-  ((gradedTheorems c).filter c.graded.contains).map fun n =>
+  ((gradedTheorems c).filter fun n => c.graded.contains n && !c.isExempt n).map fun n =>
     { decl := n.toString, axioms := (axiomsOf c.graded n).map toString }
 
 /-- Check 9 on the locked theorems (kills, witnesses and hidden theorems: checks 15, 14, 16). -/
 def checkAxioms : Check := fun c =>
-  return (c.req.locked.filterMap c.resolveInChallenge).flatMap (axiomFindings c .axioms)
+  return ((c.req.locked.filterMap c.resolveInChallenge).filter (!c.isExempt ·)).flatMap (axiomFindings c .axioms)
 
 end Grade

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "mutation: the reference statement rejects every hand mutant and every killable systematic mutant (§8.5 check 17)"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+log      = 'rules out every wrong version of `capAt10` the course tried \(3 written by hand, 4 systematic\)'
+tolerate = ["policy"]
+owner    = "GRADE"

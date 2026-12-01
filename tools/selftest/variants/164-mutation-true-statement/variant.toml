@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "mutation: the always-true statement (vacuity guard): every mutant survives"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "mutation"
+message  = 'still accepts 4 wrong versions of `capAt10`'
+tolerate = ["policy"]
+owner    = "GRADE"

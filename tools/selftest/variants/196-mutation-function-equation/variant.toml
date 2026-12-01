@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row      = "mutation red team 2: a correct statement written as an equation between functions is named as not of the `∀ x, …` shape, never as accepting every wrong version"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "mutation"
+message  = '`spec` could not be checked against wrong versions of `capAt10`: the course applies it to each test input'
+absent   = 'still accepts'
+tolerate = ["policy"]
+owner    = "GRADE"

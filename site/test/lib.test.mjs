@@ -16,7 +16,8 @@ import { parse, table, show, toLean } from '../lib/prop.mjs';
 import { liveLink, decodeLiveLink, liveSource } from '../lib/livelink.mjs';
 import { validateFigure, inlineFigure, goalTreeSvg } from '../lib/figgen.mjs';
 import { goalHtml, stateHtml, splitLines, sourceHtml } from '../lib/goal.mjs';
-import { checkPredictor, checkTruthModel } from '../lib/labdata.mjs';
+import { checkPredictor, checkTruthModel, checkArena } from '../lib/labdata.mjs';
+import { checkQuantModel, parseBody, value, bestMove, toLean as quantLean, showStatement } from '../lib/quant.mjs';
 import * as lint from '../lib/lint.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -254,8 +255,45 @@ test('lab data contracts: the fixture models pass; broken ones are named', () =>
   broken.anchors[0].candidates[4].messages = [];
   broken.anchors[0].candidates[0].result = 'maybe';
   assert.equal(checkPredictor(broken).length, 2);
+  assert.match(checkPredictor({ ...tp, mode: 'guess' }).join('\n'), /mode "guess" is tactic, rewrite or territory/);
+  assert.match(checkPredictor({ ...tp, mode: 'territory' }).join('\n'), /territory mode needs a candidate that closes the goal/);
+  assert.deepEqual(checkPredictor({ ...tp, mode: 'rewrite' }), []);
   assert.deepEqual(checkTruthModel(JSON.parse(fixture(`labs/models/truth-table/${CH}/connectives.json`))).problems, []);
   assert.match(checkTruthModel({ v: 1, formulas: [{ id: 'x', text: 'p ∧' }] }).problems[0], /formula x/);
+});
+
+test('quantifier game: parser, best play and the Lean statement CI decides', () => {
+  const { problems, statements } = checkQuantModel(JSON.parse(fixture(`labs/models/quantifier-game/${CH}/order.json`)));
+  assert.deepEqual(problems, []);
+  assert.deepEqual(statements.map((s) => s.truth), [true, false, false, true, true]);
+  const [fe, ef] = statements;
+  assert.equal(showStatement(fe.st, fe.ast), '∀ n : Fin 5, ∃ m : Fin 5, n < m ∨ n = 4');
+  assert.equal(quantLean(ef.st, ef.ast).example, 'example : ¬ (∃ m : Fin 5, ∀ n : Fin 5, (m.val > n.val)) := by decide');
+  // best play: ∀ answers ∃'s m with n = m (nothing is below 0 … m), and ∃ answers ∀'s n with n + 1
+  assert.equal(bestMove(ef.st, ef.ast, 1, { m: 2 }), 2);
+  assert.equal(bestMove(fe.st, fe.ast, 1, { n: 2 }), 3);
+  // Lean's Nat: truncated subtraction, x / 0 = 0, x % 0 = x
+  const st = { quantifiers: [{ q: 'forall', var: 'x', k: 3 }, { q: 'exists', var: 'y', k: 1 }] };
+  assert.equal(value(st, parseBody('x - 5 = 0 /\\ x / 0 = 0 /\\ x % 0 = x').ast), true);
+  assert.match(parseBody('n <').error, /ends too early/);
+  const bad = checkQuantModel({ v: 1, statements: [
+    { id: 'one', quantifiers: [{ q: 'forall', var: 'n', k: 7 }, { q: 'exists', var: 'm', k: 2 }], body: 'n < m' },
+    { id: 'two', quantifiers: [{ q: 'forall', var: 'n', k: 2 }, { q: 'forall', var: 'm', k: 2 }], body: 'n < q' },
+    { id: 'Bad', quantifiers: [{ q: 'exists', var: 'n', k: 2 }, { q: 'forall', var: 'n', k: 2 }], body: 'n < ' },
+  ] }).problems.join('\n');
+  for (const want of [/k is an integer from 1 to 6/, /needs at least one ∀ and one ∃/, /q is not bound/, /bound twice/, /lowercase/, /ends too early/]) assert.match(bad, want);
+});
+
+test('mutation arena: the data contract', () => {
+  const d = JSON.parse(fixture(`generated/labs/mutation-arena/${CH}/Cap.json`));
+  assert.deepEqual(checkArena(d), []);
+  assert.ok(d.mutants.some((m) => m.kind === 'hand') && d.mutants.some((m) => m.kind === 'systematic'));
+  const bad = structuredClone(d);
+  bad.mutants[0].killedBy = ['nope'];
+  delete bad.mutants[0].after;
+  bad.statements = bad.statements.slice(0, 1);
+  const p = checkArena(bad).join('\n');
+  for (const want of [/at least two statements/, /shows the line before and after/, /killedBy names statements/]) assert.match(p, want);
 });
 
 /* ---------------- live links ---------------- */

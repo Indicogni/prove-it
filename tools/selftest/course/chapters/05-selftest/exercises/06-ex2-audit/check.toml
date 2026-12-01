@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Planted audit item (§5.1 kind 8): verdicts only, graded against solutions/…/VERDICTS.toml.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an audit item has no theorem of its own"

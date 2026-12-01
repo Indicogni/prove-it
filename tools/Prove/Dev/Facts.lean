@@ -172,6 +172,9 @@ partial def perms : List Nat → List (List Nat)
 its hypotheses: binder types, the sorted premises and the conclusion, with the binders named by
 position, minimised over the orders of the binders (at most six). `none` for no statement. -/
 def statementKey (type : String) : String := Id.run do
+  -- a pretty-printed type wraps at the worker's width: one space for each run of whitespace, so a
+  -- wrapped `→` still splits (open-04-04-gate-leak-false-match)
+  let type := " ".intercalate ((type.split Char.isWhitespace).toList.map (·.toString) |>.filter (!·.isEmpty))
   let (bs, body) := leadingBinders type
   let parts := if (splitTop body " ↔ ").size > 1 then #[body] else splitTop body " → "
   let concl := parts.back?.getD body
@@ -190,6 +193,8 @@ def statementKey (type : String) : String := Id.run do
 #guard statementKey "∀ (p q : Prop), ¬(p ∨ q) → ¬p ∧ ¬q" == statementKey "∀ (b a : Prop), ¬(a ∨ b) → ¬a ∧ ¬b"
 #guard statementKey "∀ (p q : Prop), p → q → p ∧ q" == statementKey "∀ (p q : Prop), q → p → p ∧ q"
 #guard statementKey "∀ (p q : Prop), ¬(p ∨ q) → ¬p ∧ ¬q" != statementKey "∀ (p q : Prop), ¬p ∧ ¬q → ¬(p ∨ q)"
+#guard statementKey "∀ (p q : Prop),\n    p →\n      q → p ∧ q" == statementKey "∀ (p q : Prop), q → p → p ∧ q"
+#guard statementKey "∀ (p q : Prop),\n    p ∧ q →\n      q" != statementKey "∀ (p q : Prop), p → q"
 
 /-- Theorems of the chapter's examples and demos that prove a locked statement of its gate or
 twin, up to renaming and the order of hypotheses (a gate law printed in full in a lesson, chapter

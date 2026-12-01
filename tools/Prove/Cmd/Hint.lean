@@ -53,8 +53,23 @@ def cmdNotes (c : Ctx) (args : List String) : IO UInt32 := do
     return exitPass
   let k ← loadCourse c
   let ls := k.lessons.filter fun l => l.id.startsWith (pad2 nn ++ "-") && !l.experimental
-  let sections := ls.toList.map fun l => s!"## {l.id} · {l.title}\n**What I proved, and why the statement says what I meant:**\n\n**Which hypothesis or definition, if changed, breaks it:**\n\n**What this proof does not establish:**\n\n**(Optional) Where the same shape appears in my work or coursework:**\n"
-  IO.FS.writeFile out ("<!-- Your notes for chapter " ++ pad2 nn ++ ". Written once by ./prove notes; yours from now on. -->\n\n" ++ "\n".intercalate sections)
+  -- each lesson's prompt set follows its `explain` front matter (AUTHORING §3.1): lessons that
+  -- prove nothing (`explain: program`) get the program prompts (open-00-requests §14)
+  let mut sections := #[]
+  for l in ls do
+    let lf := c.layout.root / l.file
+    let explain ← if ← lf.pathExists then
+        pure ((FrontMatter.parse (← IO.FS.readFile lf)).toOption.bind (·.str? "explain") |>.getD "proof")
+      else pure "proof"
+    let prompts := if explain == "program" then
+        ["What this code computes, in my own words:", "On which inputs it might surprise me:",
+         "What a test of it can and cannot tell me:"]
+      else ["What I proved, and why the statement says what I meant:",
+            "Which hypothesis or definition, if changed, breaks it:", "What this proof does not establish:"]
+    let body := String.join ((prompts ++ ["(Optional) Where the same shape appears in my work or coursework:"]).map
+      fun p => s!"**{p}**\n\n")
+    sections := sections.push s!"## {l.id} · {l.title}\n{(body.dropSuffix "\n").toString}"
+  IO.FS.writeFile out ("<!-- Your notes for chapter " ++ pad2 nn ++ ". Written once by ./prove notes; yours from now on. -->\n\n" ++ "\n".intercalate sections.toList)
   IO.println s!"wrote {relativeTo? c.layout.root out |>.getD ""} ({ls.size} lessons)"
   return exitPass
 

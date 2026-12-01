@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "mutation: a statement `decide` cannot evaluate (an unbounded `∃`) is said as such, not as a survivor"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "mutation"
+message  = 'could not be decided on the course.s inputs'
+tolerate = ["policy"]
+owner    = "GRADE"

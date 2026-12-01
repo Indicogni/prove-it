@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "kills item reference: the definition uses only its vocabulary and proves every kill (checks 11, 15)"
+item     = "05-05-ex1"
+file     = "IsEvenK.lean"
+command  = "check"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+log      = 'your statements and definitions use only the item.s vocabulary'
+tolerate = ["policy"]
+owner    = "GRADE"

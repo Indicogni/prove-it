@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Selftest template: the lakefile `my-proofs export` writes.
+name = "my_proofs"
+defaultTargets = ["MyProofs"]
+
+[[lean_lib]]
+name = "MyProofs"

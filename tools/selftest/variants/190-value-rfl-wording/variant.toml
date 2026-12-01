@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a value or function item's failing hidden `example … := rfl`: the compared statement, no advice about theorems and binders (open-02-requests §2)"
+item    = "05-02-ex2"
+file    = "FirstGap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = '`poly answer = 37` failed: Lean computed a different value'
+absent  = 'binders'
+owner   = "GRADE"

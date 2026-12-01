@@ -28,6 +28,14 @@ def runMeta {α : Type} (env : Environment) (x : MetaM α) : IO α := do
   let (a, _) ← (x.run' {} {}).toIO ctx { env }
   return a
 
+/-- The number of hypotheses (proposition binders) of theorem `n`'s statement. -/
+def hypothesisCount (env : Environment) (n : Name) : IO Nat := do
+  let some ci := env.find? n | return 0
+  runMeta env do
+    forallTelescope ci.type fun xs _ => xs.foldlM (fun k x => do
+      let d ← x.fvarId!.getDecl
+      return if !d.binderInfo.isInstImplicit && (← isProp d.type) then k + 1 else k) 0
+
 /-- The names of the hypotheses of theorem `n` that its proof does not use. -/
 def unusedHypotheses (env : Environment) (n : Name) : IO (Array String) := do
   let some (.thmInfo t) := env.find? n | return #[]
@@ -51,7 +59,7 @@ def checkHypotheses : Check := fun c => do
   let mut fs := #[]
   for name in c.req.locked do
     -- `hypotheses = { off = [...] }`: these theorems keep a hypothesis unused on purpose
-    if c.req.hypothesesOff.contains name then continue
+    if c.req.hypothesesOff.contains name || c.req.exempt.contains name then continue
     let some n := c.resolveInChallenge name | continue
     if !c.graded.contains n || (axiomsOf c.graded n).contains ``sorryAx then continue
     for h in ← unusedHypotheses c.graded n do
@@ -60,9 +68,23 @@ def checkHypotheses : Check := fun c => do
         else s!"your proof of `{name}` did not use hypothesis `{h}`; that is fine if your proof is right, but check whether the statement needed it"
       fs := fs.push (Finding.mk' .hypothesesUsed (if reference then .fail else .advice) msg
         (decl := name) (line := lineOf c.gradedOut n))
+  -- a statement with no hypothesis gives the check nothing to inspect (open-00-requests §5)
+  let counts ← (c.req.locked.filterMap c.resolveInChallenge).mapM (hypothesisCount c.challenge ·)
+  if fs.isEmpty && counts.all (· == 0) then
+    return #[Finding.mk' .hypothesesUsed .skipped "no locked statement has a hypothesis"]
   if fs.isEmpty then
-    let except := if c.req.hypothesesOff.isEmpty then "" else
-      s!" (except in {", ".intercalate (c.req.hypothesesOff.toList.map (s!"`{·}`"))}, which keep{if c.req.hypothesesOff.size == 1 then "s" else ""} one unused on purpose)"
+    -- each theorem of the `off` list with the hypotheses it keeps unused, named (open-04-engine-messages §2)
+    let mut kept : Array String := #[]
+    for name in c.req.hypothesesOff do
+      let some n := c.resolveInChallenge name | continue
+      let us ← if c.graded.contains n then unusedHypotheses c.graded n else pure #[]
+      kept := kept.push (if us.isEmpty then s!"`{name}`" else
+        s!"`{name}` ({", ".intercalate (us.toList.map (s!"`{·}`"))})")
+    let list := match kept.toList.reverse with
+      | [] => ""
+      | [a] => a
+      | last :: rest => s!"{", ".intercalate rest.reverse} and {last}"
+    let except := if kept.isEmpty then "" else s!" (except in {list}, kept unused on purpose)"
     fs := #[Finding.mk' .hypothesesUsed .pass s!"every hypothesis used{except}"]
   return fs
 

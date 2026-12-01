@@ -1,14 +1,21 @@
 {
   "v": 1,
-  "_comment": "Selftest Evaluation Stepper model: every step of double 2 holds by rfl.",
-  "source": "05-selftest/examples/Steps",
-  "open": ["Steps"],
-  "functions": ["Steps.double"],
-  "frames": [
-    { "expr": "double 2" },
-    { "expr": "double 1 + 2", "note": "the second equation, at n = 1" },
-    { "expr": "(double 0 + 2) + 2", "note": "the second equation, at n = 0" },
-    { "expr": "(0 + 2) + 2", "note": "the first equation" },
-    { "expr": "4" }
+  "_comment": "Selftest Evaluation Stepper model (the format the engine and the site share): every step of double 2 holds by rfl.",
+  "source": "chapters/05-selftest/examples/Steps.lean",
+  "defs": ["double"],
+  "open": "Steps",
+  "traces": [
+    {
+      "id": "double-2",
+      "title": "double 2",
+      "type": "Nat",
+      "frames": [
+        { "expr": "double 2" },
+        { "expr": "double 1 + 2", "why": "the second equation, at n = 1" },
+        { "expr": "(double 0 + 2) + 2", "why": "the second equation, at n = 0" },
+        { "expr": "(0 + 2) + 2", "why": "the first equation" },
+        { "expr": "4" }
+      ]
+    }
   ]
 }

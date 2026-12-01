@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a value GAP that names itself: Lean's termination error is shown and the hidden `#guard`s are not run (open-00-self-ref-def-crash)"
+item    = "05-02-ex2"
+file    = "FirstGap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'error: fail to show termination for'
+absent  = 'crashed|stopped early|stack overflow'
+owner   = "WORKER"

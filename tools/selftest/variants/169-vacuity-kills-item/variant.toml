@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev vacuity` on a kills item: always-true, always-false and object-listing definitions each make a locked theorem false (§7.10)"
+item    = "05-05-ex1"
+command = "dev vacuity"
+exit    = 0
+message = 'always true: caught.*\n.*always false: caught.*\n.*lists the reference objects: caught \(a locked theorem is false for it: `¬∀ \(n : Nat\), IsEvenK.isEven \(2 \* n\)`\)'
+owner   = "CLI"

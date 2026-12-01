@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`term_only`: a `by` block where the exercise asks for a term (open-04-gate-skill-checks §4)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` asks for a term: write your part without `by` and without tactics'
+owner   = "GRADE"

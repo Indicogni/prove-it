@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts: one filled, one left empty"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`pr2` has no verdict yet'
+owner   = "CLI"

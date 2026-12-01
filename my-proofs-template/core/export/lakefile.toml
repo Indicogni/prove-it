@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# The lakefile of the project `./prove my-proofs export <dir>` writes (AUTHORING §5.4).
+# Your `.lean` files become modules `MyProofs.<File>`; the export writes the root `MyProofs.lean`.
+# This file is yours: add an executable here (lesson 09-06), then export again.
+name = "my_proofs"
+defaultTargets = ["MyProofs"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "MyProofs"
+
+# An executable, for example the program of lesson 09-06 (its `def main : IO Unit` in Main.lean):
+# [[lean_exe]]
+# name = "sortlines"
+# root = "MyProofs.Main"

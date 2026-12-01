@@ -5,5 +5,5 @@ command = "dev labs"
 target  = "05-selftest/examples/HalveWf"
 dest    = "labs/models/evaluation-stepper/05-selftest/examples"
 exit    = 1
-message = '`Steps.halve` is defined by well-founded recursion'
+message = "`halve` is defined by well-founded recursion"
 owner   = "CLI"

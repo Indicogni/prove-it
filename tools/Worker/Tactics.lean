@@ -83,7 +83,8 @@ def collectTactics (env : Environment) (cmds : Array CmdIndex) (input : String) 
       let shape := { shapeOf kinds input stx with indexedMajor := ← indexedMajor? kinds idx stx }
       out := out.push { decl := idx.declAt sp, kind := stx.getKind.toString, range,
                         text := firstLine (sp.source input), shape,
-                        part := Part.ofLine learnerEnd range.line }
+                        part := Part.ofLine learnerEnd range.line,
+                        ran := idx.seen.contains (sp.start.byteIdx, stx.getKind) }
   return out
 
 end Worker

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`either`: neither slot of either pair answered (the other gap done): still the starter state"
+item    = "05-03-ex1"
+file    = "EitherSlots.lean"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: as shipped'
+owner   = "CLI"

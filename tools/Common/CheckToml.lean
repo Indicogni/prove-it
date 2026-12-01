@@ -61,6 +61,8 @@ structure CheckConfig where
   expect : Outcome
   goal : Option Outcome := none
   locked : Array String := #[]
+  /-- `[statement, negation]` theorem pairs (§7.8 `either` slots). Which one is true is read from
+  the protected solution, never from the order here (the learner can read this file). -/
   either : Array (String × String) := #[]
   learnerDefs : Array String := #[]
   learnerStatements : Array String := #[]
@@ -82,6 +84,21 @@ structure CheckConfig where
   vocabulary : Array String := #[]
   tacticsDeny : Array String := #[]
   tacticsAllow : Array String := #[]
+  /-- Skill checks (open-04-gate-skill-checks), all in check 12 on the learner's regions:
+  `constructs_deny` (construct ids or syntax kinds refused in the item), `constructs_deny_by_name`
+  (the same for one theorem), `tactics_require` (each listed tactic must occur in the learner's
+  part of that theorem), `term_only` (no `by` and no tactic in the learner's part of those
+  theorems), `forbid_local` (the theorem may not cite these declarations of the file, directly
+  or through a learner helper) and `names_used` (each name must occur in the learner's part). -/
+  constructsDeny : Array String := #[]
+  constructsDenyByName : Array (String × Array String) := #[]
+  tacticsRequire : Array (String × Array String) := #[]
+  termOnly : Array String := #[]
+  forbidLocal : Array (String × Array String) := #[]
+  namesUsed : Array (String × Array String) := #[]
+  /-- `one_tactic = ["goal3"]`: the learner's part of each theorem is a single tactic (gate 10:
+  pick the tactic whose territory fits; the grader runs the choice). -/
+  oneTactic : Array String := #[]
   banned : BannedMode := .default
   mutation : Option MutationSpec := none
   libs : Array String := #[]
@@ -96,7 +113,9 @@ def checkTomlKeys : Array String := #[
   "expect", "goal", "locked", "either", "learner_defs", "learner_statements", "kills", "witness",
   "witness_applies", "hypotheses", "meta", "search", "axioms", "axioms_by_name", "imports",
   "forbid_constants", "vocabulary", "tactics_deny", "tactics_allow", "banned", "mutation", "libs",
-  "hidden", "timeout", "heartbeats", "lab"]
+  "hidden", "timeout", "heartbeats", "lab",
+  "constructs_deny", "constructs_deny_by_name", "tactics_require", "term_only", "forbid_local", "names_used",
+  "one_tactic"]
 
 namespace CheckToml
 
@@ -152,7 +171,7 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
       | .array _ xs => xs.mapM fun x => do
           let ys ← strArray "either" x
           if h : ys.size = 2 then pure (ys[0], ys[1])
-          else throw "`either` must be an array of [true_slot, false_slot] pairs"
+          else throw "`either` must be an array of [statement, negation] pairs"
       | v => throw s!"`either` must be an array of pairs, found {typeName v}"
     c := { c with either := pairs }
   if let some v := get? "learner_defs" then c := { c with learnerDefs := ← strArray "learner_defs" v }
@@ -224,6 +243,16 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
   if let some v := get? "vocabulary" then c := { c with vocabulary := ← strArray "vocabulary" v }
   if let some v := get? "tactics_deny" then c := { c with tacticsDeny := ← strArray "tactics_deny" v }
   if let some v := get? "tactics_allow" then c := { c with tacticsAllow := ← strArray "tactics_allow" v }
+  -- `{ theorem = ["a", "b"] }` tables of the skill checks
+  let byName := fun (k : String) => do
+    let some v := get? k | pure #[]
+    let .table' _ t := v | throw s!"`{k}` must be an inline table of string arrays, found {typeName v}"
+    t.items.mapM fun (key, x) => do pure (key.toString, ← strArray s!"{k}.{key}" x)
+  if let some v := get? "constructs_deny" then c := { c with constructsDeny := ← strArray "constructs_deny" v }
+  if let some v := get? "term_only" then c := { c with termOnly := ← strArray "term_only" v }
+  if let some v := get? "one_tactic" then c := { c with oneTactic := ← strArray "one_tactic" v }
+  c := { c with constructsDenyByName := ← byName "constructs_deny_by_name", tacticsRequire := ← byName "tactics_require",
+                forbidLocal := ← byName "forbid_local", namesUsed := ← byName "names_used" }
   if let some v := get? "banned" then
     let b ← match ← str "banned" v with
       | "default" => pure BannedMode.default
@@ -330,9 +359,19 @@ def authoringProblems (c : CheckConfig) : Array String := Id.run do
   for (n, _) in c.axiomsByName do
     unless graded.contains n do
       ps := ps.push s!"`axioms_by_name.{n}` names no theorem in `locked` or `kills`"
+  for (k, ns) in [("constructs_deny_by_name", c.constructsDenyByName.map (·.1)), ("tactics_require", c.tacticsRequire.map (·.1)),
+      ("term_only", c.termOnly), ("forbid_local", c.forbidLocal.map (·.1)), ("names_used", c.namesUsed.map (·.1)),
+      ("one_tactic", c.oneTactic)] do
+    for n in ns do
+      unless graded.contains n do ps := ps.push s!"`{k}` names `{n}`, which is not in `locked` or `kills`"
   for n in c.hypothesesOff do
     unless c.locked.contains n do
       ps := ps.push s!"`hypotheses.off` names `{n}`, which is not in `locked`"
+  for (a, b) in c.either do
+    for n in [a, b] do
+      unless c.locked.contains n do
+        ps := ps.push s!"`either` slot `{n}` must also be in `locked` (its statement is supplied)"
+    if a == b then ps := ps.push s!"`either` pair [{a}, {b}] names one theorem twice"
   let witnesses := match c.witness with | .names ns => ns | _ => #[]
   for (w, t) in c.witnessApplies do
     unless witnesses.contains w do

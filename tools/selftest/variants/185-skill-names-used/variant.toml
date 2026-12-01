@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`names_used`: a correct proof that never uses the name the exercise sets up (open-04-gate-skill-checks §3, round 2)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` must use `hq` in your part of its proof'
+owner   = "GRADE"

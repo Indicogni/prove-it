@@ -245,6 +245,38 @@ def termGuard (learnerEnd : Nat) (strict : Bool) : Term.TermElab := fun stx _ =>
   let why := if strict then "is not allowed in this exercise" else "was not run while your file was checked"
   throwError "`{word}` {why}: it runs code the kernel does not check, so the course's checker does not run it; remove it"
 
+/-! ## Appended checks after a learner error -/
+
+/-- The message of an appended `#guard` or `#eval` that was not run (`installAppendedGuard`). -/
+def appendedSkipMessage : String :=
+  "this check was not run: your file has an error above, and running it would evaluate code that Lean did not accept"
+
+/-- A linter that records whether a learner-part command logged an error (the worker runs with
+`Elab.async = false`, so linters run right after their command, with its messages). -/
+def learnerErrorLinter (learnerEnd : Nat) (seen : IO.Ref Bool) : Linter where
+  name := `Worker.learnerErrorLinter
+  run := fun stx => do
+    unless ← liftCoreM (inLearner learnerEnd stx) do return
+    if (← get).messages.hasErrors then seen.set true
+
+/-- `#guard`, `#eval`, `#eval!` and `#reduce` of the appended part (hidden checks, mutation
+probes) are not run once a learner command had an error: Lean may still compile a declaration it
+rejected (a definition whose termination failed is added with its unchecked recursive code), and
+evaluating it can loop or overflow the stack (open-00-self-ref-def-crash). The verdict already
+fails on the learner's error; the skipped check logs one error that the CLI folds. -/
+def appendedGuard (learnerEnd : Nat) (seen : IO.Ref Bool) : CommandElab := fun stx => do
+  if ← liftCoreM (inLearner learnerEnd stx) then throwUnsupportedSyntax
+  unless ← seen.get do throwUnsupportedSyntax
+  logError appendedSkipMessage
+
+/-- Install the appended-part guard (graded files only: `learnerEnd > 0`). -/
+def installAppendedGuard (learnerEnd : Nat) : IO Unit := do
+  let seen ← IO.mkRef false
+  addLinter (learnerErrorLinter learnerEnd seen)
+  for k in [``Parser.Command.guardCmd, ``Parser.Command.eval, ``Parser.Command.evalBang,
+            ``Lean.reduceCmd] do
+    commandElabAttribute.addBuiltin k `Worker.appendedGuard (appendedGuard learnerEnd seen)
+
 /-- Install the guards before the file's header is processed (each new environment copies the
 builtin elaborator tables). -/
 def installEvalGuard (learnerEnd : Nat) (strict : Bool := true) : IO Unit := do

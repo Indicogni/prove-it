@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`one_tactic`: a two-step proof where the exercise asks for the one tactic whose territory fits (gate 10)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` asks for one tactic that closes the goal on its own; your part has 2'
+owner   = "GRADE"

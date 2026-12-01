@@ -6,5 +6,5 @@ command = "check"
 verdict = "pass"
 exit    = 0
 absent  = 'did not use hypothesis `extra`'
-message = 'every hypothesis used \(except in `keeps_extra`, which keeps one unused on purpose\)'
+message = 'every hypothesis used \(except in `keeps_extra` \(`extra`\), kept unused on purpose\)'
 owner   = "GRADE"

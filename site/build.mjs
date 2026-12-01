@@ -29,8 +29,9 @@ import { goalsHtml, goalHtml, stateHtml, stepsHtml, inlineGoalsHtml, sourceHtml,
 import { validateFigure, figureWarnings, inlineFigure, goalTreeSvg, deltaText } from './lib/figgen.mjs';
 import { liveLink, liveUrlLink, decodeLiveLink, liveSource, MAX_CODE, CAVEAT, PRACTICE_CAVEAT } from './lib/livelink.mjs';
 import { toLean, show as showProp } from './lib/prop.mjs';
+import { checkQuantModel, showStatement, toLean as quantLean } from './lib/quant.mjs';
 import * as lint from './lib/lint.mjs';
-import { checkPredictor, checkTruthModel, checkStepperModel, checkPlausible, defBlock } from './lib/labdata.mjs';
+import { checkPredictor, checkTruthModel, checkStepperModel, checkPlausible, checkArena, defBlock } from './lib/labdata.mjs';
 import { tacticIndex, constructIndex, introducedBy } from './lib/registry.mjs';
 import { expandPath, onLens, lensRoute } from './lib/paths.mjs';
 
@@ -510,6 +511,23 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
       `<details class="lab-text"><summary>The truth table (open after you predict)</summary>${truthTableHtml(t, parsed, data.skin)}<p class="muted small">Lean checks the verdict with <code>${glyphs(toLean(parsed, t.verdict))}</code>.</p></details></div>`).join('');
     return labFrame(id, n, target, cap, capHtml, stat, '', { intro });
   }
+  if (id === 'quantifier-game') {
+    // Tier B: hand-written statements over Fin k; CI decides each one in Lean (site/tools/quantifier-game-lean.mjs).
+    const p = join(ROOT, 'labs', 'models', 'quantifier-game', `${model}.json`);
+    if (!existsSync(p)) { report.error(L.file, line, `no lab model labs/models/quantifier-game/${model}.json`); return ''; }
+    const data = readJson(p);
+    const { problems, statements } = checkQuantModel(data);
+    problems.forEach((x) => report.error(rel(p), 0, x));
+    if (problems.length) return '';
+    const target = `assets/data/quantifier-game/${model}.json`;
+    dataFiles.set(target, JSON.stringify(data));
+    const stat = statements.map(({ st, ast, truth }) => `<div class="qg-static"><p class="qg-stmt"><span class="lbl">Statement</span> <code>${glyphs(showStatement(st, ast))}</code></p>` +
+      `<p class="muted small">${st.quantifiers.map((q) => `${escapeHtml(q.var)} ranges over 0 to ${q.k - 1}`).join('; ')}.${st.note ? ` ${renderInline(st.note, { file: rel(p) })}` : ''}</p>` +
+      `<details class="lab-text"><summary>Is it true? (open after you predict)</summary><p><span class="lbl">The statement</span> is ${truth ? 'true: ∃ has an answer to every pick ∀ can make' : 'false: ∀ has a pick that ∃ cannot answer'}.</p>` +
+      `<p class="muted small">Lean checks it with <code>${glyphs(quantLean(st, ast).example)}</code>.</p></details></div>`).join('');
+    const text = '<p class="muted small">∀ picks, ∃ answers, in the order the statement names them. ∃ wins when the body holds for the values picked. With JavaScript you play one side against the course.</p>';
+    return labFrame(id, n, target, cap, capHtml, stat, text, { intro });
+  }
   if (id === 'goal-tree') {
     // Tier A: the same generated states as Proof Theater, drawn as a tree that grows step by step.
     const t = treeFigure(model, kv.dead, where, `${n}-t`);
@@ -556,6 +574,24 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
     const text = '<p class="muted small">Each step is one unfolding or one computation. CI checks every pair of neighbouring frames with <code>rfl</code>, so no frame here is a guess.</p>';
     return labFrame(id, n, target, cap, capHtml, stat, text, { intro });
   }
+  if (id === 'mutation-arena') {
+    // Tier A: which candidate statements kill which mutants, decided by Lean in `./prove dev labs`.
+    const p = join(ROOT, 'generated', 'labs', 'mutation-arena', `${model}.json`);
+    if (!existsSync(p)) { report.error(L.file, line, `no lab data generated/labs/mutation-arena/${model}.json (run ./prove dev labs)`); return ''; }
+    const data = readJson(p);
+    const probs = checkArena(data);
+    probs.forEach((x) => report.error(rel(p), 0, x));
+    if (probs.length) return '';
+    const target = `assets/data/mutation-arena/${model}.json`;
+    dataFiles.set(target, JSON.stringify(data));
+    const code = (t) => `<pre tabindex="0"><code>${highlightLean(t)}</code></pre>`;
+    const stat = `<div class="ma-static"><p class="lbl">The implementation <code class="path">${escapeHtml(data.source)}</code></p>${code(data.implText)}` +
+      `<p class="lbl">Candidate statements</p><ol class="ma-stmts">${data.statements.map((st) => `<li><p>${st.label ? `${glyphs(st.label)}: ` : ''}<code>${escapeHtml(st.name)}</code></p>${code(st.text)}</li>`).join('')}</ol>` +
+      `<p class="lbl">Wrong versions (mutants)</p><ol class="ma-muts">${data.mutants.map((m) => `<li><span class="lid">${m.id}</span> ${arenaMutantHtml(m)}</li>`).join('')}</ol>` +
+      `<details class="lab-text"><summary>Which statement rejects which mutant (open after you predict)</summary>${arenaTableHtml(data)}</details></div>`;
+    const text = `<p class="muted small">Lean decided every cell${data.inputs ? ` over <code>${escapeHtml(data.inputs)}</code>` : ''}. A mutant no statement rejects is either a wrong version the statements miss or a change that computes the same function on these inputs.</p>`;
+    return labFrame(id, n, target, cap, capHtml, stat, text, { intro });
+  }
   if (id === 'plausible-proof') {
     // Tier A: the fixture's lines, the tool verdicts and the tag, written by the engine.
     const p = join(ROOT, 'generated', 'labs', 'plausible-proof', `${model}.json`);
@@ -575,6 +611,17 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
   }
   report.error(L.file, line, `lab "${id}" has no renderer yet`);
   return '';
+}
+
+/** Mutation Arena: one mutant as a one-line change or its WHAT.md line, and the kill table. */
+function arenaMutantHtml(m) {
+  return m.kind === 'hand' ? `<span class="ma-what">${glyphs(m.what)}</span> <span class="muted small">(hand-written)</span>`
+    : `<span class="ma-diff">line ${m.line}: <code class="ma-before">${highlightLean(m.before.trim())}</code> <span aria-hidden="true">→</span><span class="vh"> becomes </span> <code class="ma-after">${highlightLean(m.after.trim())}</code></span>`;
+}
+function arenaTableHtml(data) {
+  const cell = (k) => `<td class="${k ? 'ma-k' : 'ma-s'}"><span class="g" aria-hidden="true">${k ? '✗' : '·'}</span> ${k ? 'rejects' : 'accepts'}</td>`;
+  return `<div class="table-wrap"><table class="ma-table"><thead><tr><th scope="col">Mutant</th>${data.statements.map((st) => `<th scope="col"><code>${escapeHtml(st.name)}</code></th>`).join('')}</tr></thead><tbody>` +
+    data.mutants.map((m) => `<tr><th scope="row">${m.id}</th>${data.statements.map((st) => cell(m.killedBy.includes(st.name))).join('')}</tr>`).join('') + '</tbody></table></div>';
 }
 
 /** Spot the Plausible Proof: what the tools said, the flagged lines and the tag (static view and reveal). */
@@ -1309,6 +1356,7 @@ copyTree(join(SITE, 'assets'), join(DIST, 'assets'));
 // Shared modules: one source for Node and the browser.
 copyFileSync(join(SITE, 'lib', 'state-parse.mjs'), join(DIST, 'assets', 'labs', 'state-parse.js'));
 copyFileSync(join(SITE, 'lib', 'prop.mjs'), join(DIST, 'assets', 'labs', 'prop.js'));
+copyFileSync(join(SITE, 'lib', 'quant.mjs'), join(DIST, 'assets', 'labs', 'quant.js'));
 copyFileSync(join(SITE, 'lib', 'lean-highlight.mjs'), join(DIST, 'assets', 'labs', 'lean-highlight.js'));
 // Stylesheets ship minified: comments and whitespace only, nothing semantic.
 const STYLESHEETS = ['course.css', 'pages.css', 'figures.css', 'labs/labs.css'];

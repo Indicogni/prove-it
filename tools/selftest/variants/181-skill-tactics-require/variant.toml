@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`tactics_require`: a correct proof that skips the move the exercise practises fails check 12 (open-04-gate-skill-checks §2)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`and_swap` must use `constructor` in your part of its proof'
+owner   = "GRADE"

@@ -168,6 +168,14 @@ def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
             ps := ps.push s!"{relOf c p}:{r.openLine}: the shipped region GAP {r.id} ships nothing; drop `-- @shipped`"
       if let .ok scan := Gap.scan solText then
         for ln in scan.placeholdersOutside do ps := ps.push s!"{relOf c sol}:{ln}: a GAP placeholder in a solution"
+        -- a solution has no marker, except the false slot of an `either` pair (§7.6, §7.8)
+        let cfg? := (← CheckConfig.load f.checkToml).toOption
+        let falseRegions ← match Either.pairs ((cfg?.map (·.either)).getD #[]) solText with
+          | .ok pairs => pure (pairs.map fun p => p.regionOf p.falseSlot)
+          | .error e => ps := ps.push s!"{relOf c sol}: {e}"; pure #[]
+        for r in scan.regions do
+          if scan.hasMarker r && !falseRegions.contains r.id then
+            ps := ps.push s!"{relOf c sol}:{r.openLine}: GAP {r.id} keeps a `-- GAP` marker in the solution; only the false slot of an `either` pair may"
   return ps
 
 /-- `./prove dev gen [--check]`. -/

@@ -3,20 +3,120 @@
 import Lean
 import Common
 import Grade.Ctx
+import Grade.DefBody
+import Grade.Witness
 /-!
 # Grade.Mutation
-Check 17 (AUTHORING §8.5, §8.8, lands before chapter 11): the learner's statement is proved
-for the reference and evaluates to false on every hand mutant and every killable systematic
-mutant over the hidden inputs. The probes are appended to `Graded.lean` by the CLI; this
-check reads their verdicts and constants.
-Owner: GRADE builder.
+Check 17 (AUTHORING §8.5, §8.8): the learner's statement is false on every hand mutant and every
+killable systematic mutant over the hidden inputs. The CLI appended each mutant to `Graded.lean`
+(and to `Challenge.lean`, course text only) together with a kill probe `kill_<m> : ¬ spec m`
+proved by `decide` (`Prove.Mutation`); this check reads the verdicts in the clean environment:
+
+* each mutant's definition equals the challenge's (a learner declaration that shadows a name the
+  mutant's body uses would change the mutant, so it fails here instead of passing);
+* each kill probe is a theorem whose type is exactly `¬ spec m`, whose axioms are within the
+  allow-list (no `sorry`) and whose proof elaborated without an error: then the kernel has
+  checked that the statement rejects that mutant. Otherwise the mutant survived.
+
+Feedback names a hand mutant by its `WHAT.md` line and lesson, and a systematic survivor only by
+the definition it touched (§5.1). A statement that `decide` cannot evaluate on the inputs, or that
+the probe cannot apply to an input (not of the shape `∀ x, …`), is said as such, not as a
+survivor: only `decide` finding the statement true for a mutant is a survivor. Owner: GRADE builder.
 -/
 
 namespace Grade
 open Lean Common
 
-def checkMutation : Check := fun _ =>
-  return #[Finding.mk' .mutation .fail
-    "not implemented yet: the mutation check (§8.5 check 17) lands before chapter 11 (AUTHORING §16.1), so an item that needs it cannot pass yet"]
+/-- Error texts of a kill probe that mean "could not evaluate", not "the mutant survived". -/
+def evalProblemText (t : String) : Bool :=
+  ["failed to reduce to true/false", "failed to synthesize", "maximum recursion depth",
+   "Decidable", "(deterministic) timeout", "maximum number of heartbeats"].any fun p => (t.splitOn p).length > 1
+
+/-- Error text of a kill probe whose `decide` ran and found the statement true for the mutant:
+the one error that means "the mutant survived". Any other error (`h x` is not a function
+application, a type mismatch) means the statement is not in the shape the probes apply
+(regression red team 2: `f = fun n => …` was reported as accepting every wrong version). -/
+def survivedText (t : String) : Bool :=
+  (t.splitOn "proved that the proposition").length > 1 && (t.splitOn "is false").length > 1
+
+#guard survivedText "Tactic `decide` proved that the proposition\n  ¬∀ (x : Nat), x ∈ inputs → hm3 x ≤ 10\nis false"
+#guard !survivedText "Function expected at\n  h\nbut this term has type\n  spec hm1"
+
+/-- The errors of the appended part inside declaration `n`. -/
+def appendedErrorsIn (c : GradeCtx) (n : Name) : Array WMessage :=
+  (c.gradedOut.errors .appended).filter fun m =>
+    (appendedDeclAt? c m.range.line).any (·.name == (privateToUserName n).toString)
+
+def checkMutation : Check := fun c => do
+  let mut fs : Array Finding := c.req.mutationProblems.map (Finding.mk' .mutation .fail ·)
+  let spec := c.req.mutationSpec.toName
+  let short := (c.req.mutationSpec.splitOn ".").getLastD c.req.mutationSpec
+  let impl := c.req.mutationImpl
+  let some specCi := c.graded.find? spec
+    | return fs.push (Finding.mk' .mutation .fail
+        s!"no statement named `{short}` was found in your file, so it could not be checked against wrong versions of `{impl}`")
+  if (specCi.value? (allowOpaque := true)).any (·.getUsedConstants.contains ``sorryAx) then
+    return fs.push (Finding.mk' .mutation .skipped s!"`{short}` still has `sorry`; it is checked against wrong versions of `{impl}` once you write it")
+  let line := lineOf c.gradedOut spec
+  let allowed := c.req.allowedAxioms
+  let lvls := specCi.levelParams.map mkLevelParam
+  let mut handSurvivors : Array MutantRow := #[]
+  let mut systematic := 0
+  let mut sysSurvivors := 0
+  let mut evalErr : Option String := none
+  let mut shapeErr : Option String := none
+  -- a statement that never mentions the function (`fun _ => True`) accepts every version of it:
+  -- its probes fail to apply it, but what it lacks is content, not shape
+  let ignoresImpl := match specCi.value? (allowOpaque := true) with
+    | some (.lam _ _ b _) => !b.hasLooseBVars
+    | _ => false
+  for m in c.req.mutants do
+    unless m.hand do systematic := systematic + 1
+    let mn := m.name.toName
+    let kn := m.kill.toName
+    -- the mutant is the course's: a learner declaration that a name in its body now means fails it
+    match c.challenge.find? mn, c.graded.find? mn with
+    | some a, some b =>
+      if (infoDiff false a b).isSome then
+        fs := fs.push (Finding.mk' .mutation .fail
+          s!"the course's wrong versions of `{impl}` do not mean the same in your file: one of your declarations takes the name of something their code uses; rename it")
+        continue
+    | _, _ =>
+      fs := fs.push (Finding.mk' .mutation .fail
+        "the course's mutation checks did not run: something in your file stopped Lean before the end (an open comment, `#exit` or an error)")
+      break
+    let expected := mkApp (mkConst ``Not) (mkApp (mkConst spec lvls) (mkConst mn))
+    let errs := appendedErrorsIn c kn
+    let killed := match c.graded.find? kn with
+      | some (.thmInfo t) => t.type == expected && errs.isEmpty &&
+          (axiomsOf c.graded kn).all fun a => allowed.contains a.toString
+      | _ => false
+    unless killed do
+      if let some e := errs.find? (evalProblemText ·.text) then
+        if evalErr.isNone then evalErr := some (oneLine e.text 300)
+      else if let some e := (errs.filter fun _ => !ignoresImpl).find? (!survivedText ·.text) then
+        if shapeErr.isNone then shapeErr := some (oneLine e.text 300)
+      else if m.hand then handSurvivors := handSurvivors.push m
+      else sysSurvivors := sysSurvivors + 1
+  if let some e := evalErr then
+    fs := fs.push (Finding.mk' .mutation .fail
+      s!"`{short}` could not be decided on the course's inputs, so it was not checked against wrong versions of `{impl}`: {e}. Keep it decidable: no `∃` or `∀` over an unbounded range inside it, and no definition by well-founded recursion"
+      (decl := some short) (line := line))
+  if let some e := shapeErr then
+    fs := fs.push (Finding.mk' .mutation .fail
+      s!"`{short}` could not be checked against wrong versions of `{impl}`: the course applies it to each test input `x`, and Lean could not ({e}). Keep the shape `∀ x, …` with a decidable statement about `f x` (an equation between functions, such as `f = fun x => …`, cannot be tested this way)"
+      (decl := some short) (line := line))
+  for m in handSurvivors do
+    fs := fs.push (Finding.mk' .mutation .fail
+      s!"`{short}` still accepts a wrong version of `{impl}`: {m.what}" (decl := some short) (line := line) (lesson := m.lesson))
+  if sysSurvivors > 0 then
+    fs := fs.push (Finding.mk' .mutation .fail
+      s!"`{short}` still accepts {sysSurvivors} wrong version{if sysSurvivors == 1 then "" else "s"} of `{impl}` that the course made by small changes to its code; say more about the result it must give"
+      (decl := some short) (line := line))
+  if fs.isEmpty then
+    let hand := c.req.mutants.size - systematic
+    fs := #[Finding.mk' .mutation .pass
+      s!"`{short}` rules out every wrong version of `{impl}` the course tried ({hand} written by hand, {systematic} systematic)"]
+  return fs
 
 end Grade

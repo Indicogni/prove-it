@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "graded answers red team: case counts (`P` and `p` are different names in a goal)"
+item    = "05-06-ex3"
+file    = "ANSWERS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`split_step`: `S2` is not the answer'
+owner   = "CLI"

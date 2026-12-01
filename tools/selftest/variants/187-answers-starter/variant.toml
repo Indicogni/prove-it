@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "graded answers as shipped: the starter state (open-04-gate-skill-checks §6)"
+item    = "05-06-ex3"
+file    = "ANSWERS.toml"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: no answer yet; write one for split_step, goals_after_intro'
+owner   = "CLI"

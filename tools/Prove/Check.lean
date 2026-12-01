@@ -11,6 +11,10 @@ import Prove.Verdict
 import Prove.Course
 import Prove.Refine
 import Grade.Statement
+import Prove.Either
+import Prove.Mutation
+import Prove.MutationRun
+import Prove.Audit
 /-!
 # Prove.Check
 The grading pipeline of `./prove check` (AUTHORING §8.3, §8.5), one function per step, and the
@@ -35,20 +39,26 @@ def loadHeader (p : FilePath) : IO CheckConfig := do
   | .ok c => return c
   | .error e => throw <| IO.userError s!"course problem: {e}"
 
-/-- §8.5 checks 1–3 on one learner file, before anything is elaborated. Returns the findings and
-whether the file is still in its starter state (a GAP marker left). -/
+/-- §8.5 checks 1–3 on one learner file, before anything is elaborated. Returns the findings,
+whether the file is still in its starter state (a GAP marker left that no `either` pair exempts,
+§7.8), and the state of each `either` pair (`Prove.Either`). -/
 def textChecks (cfg : CheckConfig) (f : ItemFiles) (learner solution : String) :
-    Array Finding × Bool := Id.run do
+    Array Finding × Bool × Array Either.State := Id.run do
   let mut fs := #[]
   match Gap.overlay solution learner with
   | .ok () => fs := fs.push (Finding.mk' .overlay .pass "only GAP regions were edited")
   | .error e => fs := fs.push (Finding.mk' .overlay .fail e.msg (line := some e.line))
   match Gap.scan learner with
-  | .error e => return (fs.push (Finding.mk' .markers .fail e.msg (line := some e.line)), false)
+  | .error e => return (fs.push (Finding.mk' .markers .fail e.msg (line := some e.line)), false, #[])
   | .ok scan =>
-    let left := scan.markersLeft
+    let states ← match Either.pairs cfg.either solution, Gap.reconstructChallenge solution >>= Gap.scan with
+      | .ok ps, .ok ch => pure (Either.states ps scan ch)
+      | .error e, _ => fs := fs.push (Finding.mk' .eitherSlots .fail s!"course problem: {e}"); pure #[]
+      | _, .error _ => pure #[]
+    let exempt := Either.exemptRegions states
+    let left := scan.markersLeft.filter (!exempt.contains ·)
     fs := fs ++ Grade.lintFile cfg f.id.isGate scan
-    return (fs, !left.isEmpty)
+    return (fs, !left.isEmpty, states)
 
 /-- The fragments appended to `Graded.lean` after the learner file (§8.3 step 4): the hidden
 fragment (`check.toml` `hidden`, under the solution folder). Mutation probes come later. -/
@@ -111,13 +121,20 @@ def policedRanges (learner solution : String) : Option (Array (Nat × Nat)) :=
 
 /-- Steps 2 and 4: write `Challenge.lean` (reconstructed from the protected solution, never from
 the learner's copy) and `Graded.lean`. Returns the learner part's last line and the two texts. -/
-def writeWorkspace (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (learner solution : String) :
-    IO (Nat × String × String) := do
+def writeWorkspace (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (learner solution : String)
+    (plan? : Option MutationPlan := none) : IO (Nat × String × String) := do
   let challenge ← match Gap.reconstructChallenge solution with
     | .ok t => pure t
     | .error e => throw <| IO.userError s!"course problem in {f.relDir}: {e.msg} (line {e.line})"
+  -- the mutants alone go into the challenge too, so the clean process can compare them (check 17)
+  let challenge := match plan? with
+    | some p => (gradedText challenge #[p.challengeFragment]).1
+    | none => challenge
   IO.FS.writeFile ws.challengeLean challenge
-  let (graded, learnerEnd) := gradedText learner (← appendedFragments cfg f)
+  let probes := match plan? with
+    | some p => #[p.gradedFragment]
+    | none => #[]
+  let (graded, learnerEnd) := gradedText learner ((← appendedFragments cfg f) ++ probes)
   IO.FS.writeFile ws.gradedLean graded
   return (learnerEnd, challenge, graded)
 
@@ -214,7 +231,8 @@ def graderChangedMessage : String :=
 before it starts (after the learner's code has finished) and the report comes back on its standard
 output. `lessons` were read from the hidden fragment before any learner code ran. -/
 def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (role : String)
-    (lessons : Array (String × String)) (lessonSpans : Array ((Nat × Nat) × String)) :
+    (lessons : Array (String × String)) (lessonSpans : Array ((Nat × Nat) × String))
+    (exempt : Array String := #[]) (plan? : Option MutationPlan := none) :
     IO (ProcResult × Option GradeReport) := do
   let req : GradeRequest := {
     v := gradeSchemaVersion, itemId := toString f.id, role, wsDir := ws.dir.toString,
@@ -227,7 +245,10 @@ def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (r
     allowedImports := cfg.importRoots f.pkg, allowedAxioms := cfg.allowedAxioms,
     axiomsByName := cfg.axiomsByName.map fun (n, a) => (n, a.allowed),
     hypothesesAllUsed := cfg.hypothesesChecked, hypothesesOff := cfg.hypothesesOff,
-    witnessApplies := cfg.witnessApplies, lessons, lessonSpans,
+    witnessApplies := cfg.witnessApplies, lessons, lessonSpans, exempt,
+    mutants := (plan?.map (·.rows)).getD #[], mutationSpec := (plan?.map (·.specFull)).getD "",
+    mutationImpl := (plan?.map (·.implShort)).getD "", mutationProblems := (plan?.map (·.problems)).getD #[],
+    forbidVocab := (plan?.map (·.forbid)).getD #[],
     checks := cleanChecks cfg, heartbeats := cfg.heartbeats }
   req.write ws.requestJson
   let (exe, _) ← graderExe c
@@ -245,6 +266,15 @@ def loadJsonAs (α : Type) [FromJson α] (p : FilePath) : IO (Except String α) 
   match Json.parse (← IO.FS.readFile p) >>= fromJson? with
   | .ok a => return .ok a
   | .error e => return .error s!"{p}: {e}"
+
+/-- The `lesson:` of an item's README front matter, if it has one (an AI item or a gate names the
+lesson it practises, open-00-requests §5 and §23). -/
+def readmeLesson (f : ItemFiles) : IO (Option String) := do
+  let p := f.dir / "README.md"
+  unless ← p.pathExists do return none
+  match FrontMatter.parse (← IO.FS.readFile p) with
+  | .ok fm => return (fm.str? "lesson").filter (·.length == 5)
+  | .error _ => return none
 
 /-- The lesson whose policy an item follows: its own, or the last lesson of its chapter. -/
 def itemLesson (k : Course) (id : ItemId) : Option String :=
@@ -450,7 +480,11 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
   -- Lean cannot read a byte-order mark: say so once, and grade the rest of the file without it
   let hasBom := raw.startsWith bom
   let learner := if hasBom then (raw.drop 1).toString else raw
-  let (textFs, starter) := textChecks cfg f learner solution
+  let (textFs, starter, eitherStates) := textChecks cfg f learner solution
+  -- the slot left alone in an `either` pair with one answer: its marker, `sorry` and axioms are
+  -- not findings (§7.8); everything that uses it still is
+  let exemptSlots := Either.exemptSlots eitherStates
+  let exemptRegions := Either.exemptRegions eitherStates
   let textFs := if hasBom then textFs.push (Finding.mk' .overlay .fail
       "the file starts with a byte-order mark (an invisible character some editors add), which Lean cannot read; save it as UTF-8 without BOM" (line := some 1))
     else textFs
@@ -466,12 +500,16 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
   let frags ← appendedFragments cfg f
   let lessons := frags.flatMap fragmentLessons
   let lessonSpans := frags.flatMap fragmentLessonSpans
+  -- mutation (check 17): the reference run and the probes, from course text, before learner code
+  let plan? ← match cfg.mutation with
+    | some m => some <$> planMutation c cfg f m solution frags
+    | none => pure none
   let (grader, selfGrader) ← graderExe c
   -- only where the worker binary also grades (not Linux) does its content matter to this run
   let digest ← if selfGrader then pure 0 else fileDigest grader
   let ws ← Workspace.create c id
   try
-    let (learnerEnd, challengeText, gradedText_) ← writeWorkspace ws cfg f learner solution
+    let (learnerEnd, challengeText, gradedText_) ← writeWorkspace ws cfg f learner solution plan?
     let (rc, rg, pinned) ← elaborate c ws cfg f learnerEnd
     let logs := #["== challenge worker", rc.stderr, "== graded worker", rg.stderr]
     if rc.exitCode != some 0 then
@@ -510,7 +548,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     if graderChanged && !wsChanges.isEmpty then try IO.FS.removeFile c.workerExe catch _ => pure ()
     -- a file whose header did not parse has no `.olean` to grade; the parse error says why
     let (rr, report) ← if graded.headerOk && !graderChanged then
-        gradeClean c ws cfg f (if opts.reference then "reference" else "learner") lessons lessonSpans
+        gradeClean c ws cfg f (if opts.reference then "reference" else "learner") lessons lessonSpans exemptSlots plan?
       else pure ({ exitCode := some 0, stdout := "", stderr := "", elapsedMs := 0 }, none)
     let changedAfter ← restorePinned pinned
     let cleanFs := match report with
@@ -536,7 +574,8 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     -- `sorry` comes from the clean process too, not only from the worker's output (red-team round
     -- 2: a forged worker output said "no sorry" while the clean process found `sorryAx`)
     let graded_ := (cfg.locked ++ cfg.kills)
-    let cleanSorry := (rows.filter fun r => r.axioms.contains "sorryAx" && graded_.any (nameMatches · r.decl)).map (·.decl)
+    let cleanSorry := (rows.filter fun r => r.axioms.contains "sorryAx" && graded_.any (nameMatches · r.decl) &&
+      !exemptSlots.any (nameMatches · r.decl)).map (·.decl)
     let anon := anonymousSorries graded
     let anonFs := anon.map fun (l, _) => Finding.mk' .axioms .fail
       "this `example` still contains `sorry`; finish it or delete it (a pass means no `sorry` anywhere in the file)" (line := some l)
@@ -558,12 +597,33 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
       shadowFs ++ cleanFs.filter fun f => !((f.check == .hiddenChecks || f.check == .witnesses) && f.status == .fail)
     let (findings, progress) :=
       refineFindings scan? graded (Text.splitLines learner) starter (textFs ++ cleanFs ++ cliFs ++ anonFs ++ spaceFs)
-        (shippedPass := cfg.expect == .pass)
+        (shippedPass := cfg.expect == .pass) (exempt := exemptRegions)
+    -- check 18: each answered `either` pair against the slot the solution proves
+    let declRange := fun (n : String) => (graded.learnerDecls.find? (nameMatches n ·.name)).bind (·.range)
+    let errLines := (graded.errors .learner).map (·.range.line)
+    let slotPasses := fun (n : String) =>
+      !findings.any (fun f => f.status == .fail && f.decl.any fun d => nameMatches n d || nameMatches d n) &&
+      !(graded.sorryDecls .learner).any (nameMatches n ·) && !cleanSorry.any (nameMatches n ·) &&
+      (declRange n).isSome && !((declRange n).any fun r => errLines.any fun l => r.line ≤ l && l ≤ r.endLine)
+    let findings := findings ++ Either.findings eitherStates slotPasses fun n => (declRange n).map (·.line)
+    let refuted := Either.refuted eitherStates slotPasses
     -- a line of the appended checks means nothing in the learner's file; their messages say where
     let findings := findings.map fun f => if f.line.any (· > learnerEnd) then { f with line := none } else f
     let obs := observe kinds graded findings rr.timedOut extra
-    let obs := { obs with sorryDecls := obs.sorryDecls ++ (cleanSorry ++ anon.map (·.2)).filter (!obs.sorryDecls.contains ·) }
-    finish { base with findings, axioms := axs.filter (· != "sorryAx"), errors := graded.learnerMessages,
+    let sorryAll := obs.sorryDecls ++ (cleanSorry ++ anon.map (·.2)).filter (!obs.sorryDecls.contains ·)
+    let obs := { obs with sorryDecls := sorryAll.filter (fun d => !exemptSlots.any (nameMatches · d)),
+                          refutedSlots := refuted }
+    -- the `sorry` warning of a slot left alone is the starter's, not the learner's
+    let shown := graded.learnerMessages.filter fun m => !(m.severity == "warning" &&
+      (m.text.startsWith "declaration uses `sorry`" || m.text.startsWith "declaration uses 'sorry'") &&
+      exemptSlots.any fun n => (declRange n).any fun r => r.line ≤ m.range.line && m.range.line ≤ r.endLine)
+    -- information messages (`#eval` values) are kept for the raw log only on the learner's own
+    -- lines: a supplied `#eval` may print the item's answer (open-00-requests §29)
+    let inGap := fun (l : Nat) => (scan?.map fun sc => sc.regions.any fun r => r.openLine < l && l < r.closeLine).getD true
+    let shown := shown.filter fun m => m.severity != "information" || inGap m.range.line
+    let valueItem := cfg.locked.isEmpty && cfg.kills.isEmpty && cfg.learnerStatements.isEmpty
+    finish { base with findings, axioms := axs.filter (· != "sorryAx"), errors := shown,
+                       hideLog := starter && valueItem,
                        primary := primaryError kinds (graded.errors .learner), progress, observed := obs }
       #["== grader", rr.stderr]
   finally
@@ -581,10 +641,16 @@ graded; another `.lean` file in the folder gets advice, a missing one fails (bot
 def checkItem (c : Ctx) (f : ItemFiles) (opts : CheckOpts) : IO (Array ItemResult) := do
   let cfg ← loadHeader f.checkToml
   let expected ← expectedFiles cfg f
-  if expected.isEmpty then throw <| IO.userError s!"course problem: no .lean file in {relOf c f.solutionDir}"
+  let audit := f.solutionDir / auditFile
+  let hasAudit ← audit.pathExists
+  let answers := f.solutionDir / answersFile
+  let hasAnswers ← answers.pathExists
+  if expected.isEmpty && !hasAudit && !hasAnswers then throw <| IO.userError s!"course problem: no .lean file in {relOf c f.solutionDir}"
   let kinds ← loadKinds c
   let k ← loadCourse c
-  let lesson := itemLesson k f.id
+  -- the README's `lesson:` wins (an AI item practises one lesson); else the ID's, else the
+  -- chapter's last lesson
+  let lesson := (← readmeLesson f).filter (fun l => (k.lesson? l).isSome) |>.orElse fun _ => itemLesson k f.id
   let present := f.leanFiles.map (·.fileName.getD "")
   let extra := present.filter (!expected.contains ·)
   let mut rs := #[]
@@ -597,6 +663,13 @@ def checkItem (c : Ctx) (f : ItemFiles) (opts : CheckOpts) : IO (Array ItemResul
         | some r => s!"{n} is missing from {f.relDir}; you renamed it to {r}: rename it back to {n}"
         | none => s!"{n} is missing from {f.relDir}; restore it from the course (for example `git checkout -- {f.relDir}/{n}`)"
       rs := rs.push (unreadResult f cfg lesson s!"{f.relDir}/{n}" why "the file is missing")
+  -- the audit verdicts (§5.1 kind 8), graded with the item's other files
+  if hasAudit then
+    let learnerAudit := if opts.reference then audit else f.dir / auditFile
+    rs := rs.push (← gradeAudit c f lesson learnerAudit audit s!"{f.relDir}/{auditFile}")
+  if hasAnswers then
+    let learnerAnswers := if opts.reference then answers else f.dir / answersFile
+    rs := rs.push (← gradeAnswers c f lesson learnerAnswers answers s!"{f.relDir}/{answersFile}")
   let notes := extra.map (fun n =>
     Finding.mk' .overlay .advice s!"{n} is not part of {f.id}, so it was not checked; move it out of {f.relDir} if it is a scratch file") ++
     f.copies.map fun d =>
@@ -632,7 +705,8 @@ def checkPlainFile (c : Ctx) (path : FilePath) (states : Bool := false) (pkg? : 
     let res : ItemResult := {
       id, file := rel, starter := false, target := cfg.expect, observed := obs,
       met := cfg.expect.satisfiedBy obs, findings := #[], axioms := axs.filter (· != "sorryAx"),
-      errors := w.learnerMessages, log := "" }
+      errors := w.learnerMessages, log := "",
+      showInfo := rel.startsWith "my-proofs/" || rel.startsWith "math/my-proofs/" }
     return (res, w)
   finally
     ws.remove

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts red team 2: an evidence command whose path only starts with the pull request's folder name (`audit/pr10` for `audit/pr1`) does not name it"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`pr1`: `./prove axioms chapters/05-selftest/exercises/06-ex2-audit/audit/pr10/Claim.lean` is not the evidence'
+owner   = "CLI"

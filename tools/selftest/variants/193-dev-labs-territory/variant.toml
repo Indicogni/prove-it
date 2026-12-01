@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: a territory-mode Tactic Predictor model needs a candidate that closes the goal (§10.5)"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/examples/OrSwap"
+dest    = "labs/models/tactic-predictor/05-selftest/examples"
+exit    = 1
+message = 'anchor s2: territory mode needs a candidate that closes the goal'
+owner   = "CLI"

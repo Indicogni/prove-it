@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry and_swap"
+goal    = "pass"
+locked  = ["and_swap"]
+witness = ["hyps_sat"]
+constructs_deny_by_name = { and_swap = ["anonymous-ctor"] }

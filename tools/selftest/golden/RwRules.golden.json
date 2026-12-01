@@ -236,6 +236,7 @@
       "decl": "rw_rules",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [4,2,4,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [Nat.add_zero, h1, h2]"
@@ -244,6 +245,7 @@
       "decl": "rw_rules",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [4,2,4,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [Nat.add_zero, h1, h2]"
@@ -252,6 +254,7 @@
       "decl": "rw_rules",
       "kind": "Lean.Parser.Tactic.rwSeq",
       "part": "learner",
+      "ran": true,
       "range": [4,2,4,27],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [Nat.add_zero, h1, h2]"
@@ -260,6 +263,7 @@
       "decl": "rw_at",
       "kind": "Lean.Parser.Tactic.tacticSeq",
       "part": "learner",
+      "ran": true,
       "range": [7,2,8,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [hb] at h"
@@ -268,6 +272,7 @@
       "decl": "rw_at",
       "kind": "Lean.Parser.Tactic.tacticSeq1Indented",
       "part": "learner",
+      "ran": true,
       "range": [7,2,8,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "rw [hb] at h"
@@ -276,6 +281,7 @@
       "decl": "rw_at",
       "kind": "Lean.Parser.Tactic.rwSeq",
       "part": "learner",
+      "ran": true,
       "range": [7,2,7,14],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":"at h","only":false,"usingClause":false,"withClause":false},
       "text": "rw [hb] at h"
@@ -284,6 +290,7 @@
       "decl": "rw_at",
       "kind": "Lean.Parser.Tactic.exact",
       "part": "learner",
+      "ran": true,
       "range": [8,2,8,9],
       "shape": {"config":[],"generalizing":false,"indexedMajor":null,"location":null,"only":false,"usingClause":false,"withClause":false},
       "text": "exact h"

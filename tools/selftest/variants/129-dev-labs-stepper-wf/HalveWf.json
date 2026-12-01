@@ -1,2 +1,2 @@
-{"v": 1, "source": "05-selftest/examples/Steps", "open": ["Steps"], "functions": ["Steps.halve"],
- "frames": [{"expr": "halve 4"}, {"expr": "halve 2 + 1"}]}
+{"v": 1, "source": "chapters/05-selftest/examples/Steps.lean", "defs": ["halve"], "open": "Steps",
+ "traces": [{"id": "halve-4", "title": "halve 4", "frames": [{"expr": "halve 4"}, {"expr": "halve 2 + 1"}]}]}

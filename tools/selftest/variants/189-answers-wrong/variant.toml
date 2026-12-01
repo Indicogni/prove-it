@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "graded answers: a wrong answer is named with its lesson, never with the right one"
+item    = "05-06-ex3"
+file    = "ANSWERS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`split_step`: `s3` is not the answer; look at the proof state again'
+absent  = 's2'
+owner   = "CLI"

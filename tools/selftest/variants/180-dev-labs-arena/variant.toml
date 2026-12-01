@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev labs`: Mutation Arena data: systematic and hand mutants of an implementation and which candidate statements kill each one (§7.13)"
+item    = "05-01-ex1"
+command = "dev labs"
+target  = "05-selftest/Cap"
+dest    = "labs/models/mutation-arena/05-selftest"
+exit    = 0
+message = 'mutants \([0-9]+ systematic, 3 hand\), 4 statements; [0-9]+ survive every statement\nwrote generated/labs/mutation-arena/05-selftest/Cap.json'
+owner   = "CLI"

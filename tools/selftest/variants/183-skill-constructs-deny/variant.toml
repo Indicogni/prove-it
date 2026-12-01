@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`constructs_deny_by_name`: `⟨…⟩` refused in one theorem (open-04-gate-skill-checks §1)"
+item    = "05-01-ex1"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`⟨hq, hp⟩` \(`anonymous-ctor`\) is not allowed in this exercise'
+owner   = "GRADE"

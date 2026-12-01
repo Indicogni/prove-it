@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "file": "labs/models/plausible-proof/05-selftest/ai/Claim.lean.txt",
+  "claim": "Proved: every delay is under the cap.",
+  "tag": "sorry-hidden",
+  "tags": ["correct", "statement-weakened"],
+  "suspect": [{ "lines": [2], "why": "a header line is not shown" }]
+}

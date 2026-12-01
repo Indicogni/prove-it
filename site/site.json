@@ -16,8 +16,8 @@
     { "id": "truth-table", "name": "Truth Table", "line": "Build a proposition and see its truth table; every formula the course ships is checked in Lean.", "tier": "B", "height": "md", "phase": 0 },
     { "id": "goal-tree", "name": "Goal Tree", "line": "A proof as a tree of goals that grows one tactic at a time; a wrong choice shows as a dead end.", "tier": "A", "height": "md", "phase": 0 },
     { "id": "evaluation-stepper", "name": "Evaluation Stepper", "line": "An expression computed one rule at a time, every step checked by rfl; where computing stops, Lean's own message.", "tier": "B", "height": "md", "phase": 0 },
-    { "id": "quantifier-game", "name": "Quantifier Game", "line": "∀ picks, ∃ answers: play a statement over a small domain.", "tier": "B", "height": "md", "phase": 2 },
-    { "id": "mutation-arena", "name": "Mutation Arena", "line": "Which statements kill which wrong implementations.", "tier": "A", "height": "lg", "phase": 2 },
+    { "id": "quantifier-game", "name": "Quantifier Game", "line": "∀ picks, ∃ answers: play a statement over a small domain.", "tier": "B", "height": "md", "phase": 0 },
+    { "id": "mutation-arena", "name": "Mutation Arena", "line": "Which statements kill which wrong implementations.", "tier": "A", "height": "lg", "phase": 0 },
     { "id": "plausible-proof", "name": "Spot the Plausible Proof", "line": "A proof that reads well: mark the lines you doubt, pick a tag, then read what the tools said.", "tier": "A", "height": "md", "phase": 0 },
     { "id": "name-forge", "name": "Name Forge", "line": "Guess a Mathlib name and check it against the pinned library, with its type.", "tier": "A", "height": "md", "phase": 3 },
     { "id": "blueprint-viewer", "name": "Blueprint Viewer", "line": "A formalization plan as a graph of declarations, with what is still sorry.", "tier": "A", "height": "lg", "phase": 3 }

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "vocabulary: a learner statement that inlines a copy of the implementation through a helper (AUTHORING §8.7)"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "vocabulary"
+message  = '`spec` uses `Nat.min` \(through your `Cap.myCap`\), not in this exercise.s vocabulary'
+tolerate = ["policy"]
+owner    = "GRADE"

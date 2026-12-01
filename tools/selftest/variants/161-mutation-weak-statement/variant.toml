@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "mutation: a weak decidable statement that a hand mutant still satisfies (AUTHORING §8.7)"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "mutation"
+message  = '`spec` still accepts a wrong version of `capAt10`: Returns 0 for every value up to the cap instead of the value itself. \(line 17, spec\)\n    revisit 05-05'
+tolerate = ["policy"]
+owner    = "GRADE"

@@ -1,0 +1,286 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Common
+import Prove.Ctx
+import Prove.Course
+import Prove.Check
+import Prove.Mutation
+/-!
+# Prove.Dev.Vacuity
+`./prove dev vacuity <ID>… | --all`: the vacuity guard of AUTHORING §7.10 ("Kills items") and §16.2, an
+authoring check on the protected solution of a statement- or definition-writing item. Each wrong
+answer below replaces the body of a `learner_defs` or `learner_statements` definition in a copy of
+the solution, and must be caught:
+
+* **kills items** (`learner_defs` with `kills`): an always-true definition, an always-false one,
+  and one that lists the reference objects (the data definitions the non-negated `kills` theorems
+  name) must each make at least one locked or `kills` theorem false. The guard shows that by
+  proving the theorem's negation (`¬ type_of% @T`) with a fixed battery (`decide`, `simp_all`,
+  `simp`, `omega`) on the variant; a refutation the battery cannot find is written by the author
+  as a theorem `refute_…` in `solutions/<item>/vacuity/<Variant>.lean` (`AlwaysTrue`,
+  `AlwaysFalse`, `ListsObjects`), appended after the probes;
+* **decidable statement items** (`mutation`): `True` must fail check 17 (every mutant survives),
+  `False` must make the reference theorem false (refuted as above), a statement that mentions the
+  implementation and one that inlines a copy of it must fail check 11.
+
+A variant is graded with the real pipeline (`Prove.checkFile`) or elaborated with its refutation
+probes; nothing is written into the course. Exit 0 when every variant is caught, 1 otherwise.
+Owner: engine owner.
+-/
+
+namespace Prove
+open Common System
+
+/-- The GAP region that holds the body of `def <n>` (it encloses the `def` line, or is the first
+region after it), and whether it encloses the header. -/
+def defRegion? (scan : Gap.GapScan) (n : String) : Option (Gap.GapRegion × Nat) := do
+  let short := (n.splitOn ".").getLastD n
+  let l ← (List.range scan.lines.size).find? fun i =>
+    match ((Mutation.tokens scan.lines[i]!).map (·.text)).toList.dropWhile (["protected", "noncomputable", "@"].contains ·) with
+    | "def" :: x :: _ => x == short || x.endsWith ("." ++ short)
+    | "abbrev" :: x :: _ => x == short || x.endsWith ("." ++ short)
+    | _ => false
+  let ln := l + 1
+  match scan.regions.find? (fun r => r.openLine < ln && ln < r.closeLine) with
+  | some r => some (r, ln)
+  | none => (scan.regions.find? (·.openLine > ln)).map (·, ln)
+
+/-- The solution with the body of `def <n>` replaced by `body` (one expression), and `extra`
+lines put first in that region. -/
+def replaceDefBody (solution : String) (n body : String) (extra : Array String := #[]) : Option String := do
+  let scan ← (Gap.scan solution).toOption
+  let (r, ln) ← defRegion? scan n
+  let lines := scan.lines
+  let headerEnd ← if r.openLine < ln then
+      (List.range (r.closeLine - ln)).map (ln - 1 + ·) |>.find? fun i =>
+        let t := Text.trimRight (Text.blankCommentsAndStrings lines[i]!)
+        t.endsWith ":=" || t.endsWith ":= by"
+    else some (r.openLine - 1)
+  let keep := lines.extract 0 (headerEnd + 1)
+  let pre := if r.openLine < ln then
+      -- extra lines go after the open marker, before the header
+      (lines.extract 0 r.openLine) ++ extra ++ (lines.extract r.openLine (headerEnd + 1))
+    else keep ++ extra
+  return Text.joinLines (pre ++ #[s!"  {body}"] ++ lines.extract (r.closeLine - 1) lines.size)
+
+/-- The text a refutation run elaborates: the variant, every other region back to `sorry`, then
+the probes and the author's refutations. -/
+def refutationText (variant : String) (keepDef : String) (ns : String) (theorems defs : Array String)
+    (author : Option String) : Option String := do
+  let scan ← (Gap.scan variant).toOption
+  let (keepR, _) ← defRegion? scan keepDef
+  let mut out : Array String := #[]
+  let mut next := 0
+  for r in scan.regions do
+    out := out ++ scan.lines.extract next r.openLine
+    if r.id == keepR.id then out := out ++ scan.body r
+    else out := out ++ ((Gap.placeholderBody r (scan.body r)).toOption.getD #[])
+    next := r.closeLine - 1
+  out := out ++ scan.lines.extract next scan.lines.size
+  let pre := if ns.isEmpty then "" else ns ++ "."
+  let unfold := ", ".intercalate (defs.toList.map (pre ++ ·))
+  let probes := theorems.mapIdx fun i t =>
+    s!"theorem vacuity_refute_{i} : ¬ (type_of% @{pre}{t}) := by\n  first\n  | decide\n  | (intro h; simp_all [{unfold}]; done)\n  | (simp [{unfold}]; done)\n  | (intro h; simp [{unfold}] at h; done)\n  | (intro h; have h0 := h 0; simp [{unfold}] at h0; done)\n  | (intro h; have h1 := h 1; simp [{unfold}] at h1; done)\n  | omega"
+  let frag := s!"namespace VacuityGuard\n\n" ++ "\n\n".intercalate probes.toList ++ "\n\nend VacuityGuard\n"
+  return (gradedText (Text.joinLines out) (#[frag] ++ author.toArray)).1
+
+/-- The type part of a `def` header (after the last top-level `:` before `:=`), for the result
+sort. -/
+def headerResult (solution n : String) : Option String := do
+  let scan ← (Gap.scan solution).toOption
+  let (_, ln) ← defRegion? scan n
+  let l := scan.lines[ln - 1]!
+  let beforeEq := (l.splitOn ":=").headD l
+  let parts := beforeEq.splitOn " : "
+  return Text.trim (parts.getLastD "")
+
+/-- The explicit binder names of a `def` header (`(a b : T)`), in order. -/
+def headerBinders (solution n : String) : Array String := Id.run do
+  let some scan := (Gap.scan solution).toOption | return #[]
+  let some (_, ln) := defRegion? scan n | return #[]
+  let l := scan.lines[ln - 1]!
+  let mut out := #[]
+  for seg in (l.splitOn "(").drop 1 do
+    let inner := (seg.splitOn ":").headD ""
+    for w in (inner.splitOn " ").filter (· != "") do out := out.push w
+  return out
+
+/-- Data definitions the non-negated `kills` theorems of the solution name (the reference objects). -/
+def referenceObjects (solution ns : String) (kills : Array String) : Array String := Id.run do
+  let lines := Text.splitLines solution
+  let defs := lines.filterMap fun l =>
+    match ((Mutation.tokens l).map (·.text)).toList with
+    | "def" :: x :: rest => if rest.contains "Prop" then none else some x
+    | _ => none
+  let mut out := #[]
+  for k in kills do
+    let some i := Prove.Either.declLine? lines k | continue
+    let header := ((lines[i - 1]!.splitOn ":=").headD "")
+    -- the statement: after the first `:` outside the binders' parentheses
+    let cs := header.toList
+    let mut depth : Int := 0
+    let mut at_ : Option Nat := none
+    for h : j in [0:cs.length] do
+      let ch := cs[j]
+      if ch == '(' || ch == '{' || ch == '[' then depth := depth + 1
+      else if ch == ')' || ch == '}' || ch == ']' then depth := depth - 1
+      else if ch == ':' && depth == 0 && at_.isNone then at_ := some j
+    let some j := at_ | continue
+    let binders := String.ofList (cs.take j)
+    let stmt := Text.trim (String.ofList (cs.drop (j + 1)))
+    if stmt.startsWith "¬" then continue
+    let closed := !(binders.contains '(') && !(stmt.startsWith "∀")
+    for t in Mutation.tokens stmt do
+      if (t.kind == .ident && defs.contains t.text) || (closed && t.kind == .num) then
+        unless out.contains t.text do out := out.push t.text
+  let _ := ns
+  return out
+
+/-- Run one refutation: does some `vacuity_refute_*` (or the author's `refute_*`) elaborate? -/
+def runRefutation (c : Ctx) (pkg : Package) (label text : String) : IO (Option String) := do
+  let ws ← Workspace.create c label
+  try
+    let file := ws.dir / "Vacuity.lean"
+    IO.FS.writeFile file text
+    let out := ws.dir / "vacuity.worker.json"
+    let a : WorkerArgs := { file := file.toString, out := out.toString, moduleName := some "Vacuity",
+                            heartbeats := heartbeatCap, root := some c.layout.root.toString, states := false }
+    let _ ← runWorker c pkg a.toArgs maxTimeout
+    let .ok w ← WorkerOutput.load out | return none
+    let errsIn := fun (d : WDecl) => match d.range with
+      | some rg => w.messages.any fun (m : WMessage) => m.severity == "error" && rg.line ≤ m.range.line && m.range.line ≤ rg.endLine
+      | none => true
+    let ok := w.decls.filter fun d => d.kind == "theorem" && !d.usesSorry && !errsIn d &&
+      ((d.name.splitOn "vacuity_refute_").length > 1 || ((d.name.splitOn ".").getLastD "").startsWith "refute_")
+    return ok[0]?.map (·.type)
+  finally
+    if (← IO.getEnv "PROVE_KEEP").isNone then ws.remove
+
+/-- The variant with every other region's proof replaced by a bare `sorry` (no marker): the
+item is then out of its starter state and has no error, so checks 11 and 17 report on the
+variant's statement alone. -/
+def othersToSorry (variant keepDef : String) : String := Id.run do
+  let some scan := (Gap.scan variant).toOption | return variant
+  let some (keepR, _) := defRegion? scan keepDef | return variant
+  let mut out : Array String := #[]
+  let mut next := 0
+  for r in scan.regions do
+    out := out ++ scan.lines.extract next r.openLine
+    if r.id == keepR.id || r.kind == .helpers then out := out ++ scan.body r
+    else
+      let ph := (Gap.placeholderBody r (scan.body r)).toOption.getD #[]
+      out := out ++ ph.map fun l => if Gap.isPlaceholder l then (l.replace " -- GAP" "") else l
+    next := r.closeLine - 1
+  out := out ++ scan.lines.extract next scan.lines.size
+  return Text.joinLines out
+
+/-- Grade a variant through the real pipeline; return its failing checks' slugs. -/
+def gradeVariant (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (kinds : LeanKinds)
+    (lesson : Option String) (fileName text : String) : IO (Array String) := do
+  let dir := c.layout.outDir / "vacuity" / s!"{f.id}-{← IO.monoNanosNow}"
+  IO.FS.createDirAll dir
+  try
+    IO.FS.writeFile (dir / fileName) text
+    let r ← checkFile c k f cfg {} kinds lesson (dir / fileName)
+    return (r.findings.filter (·.status == .fail)).map (·.check.slug)
+  finally
+    try IO.FS.removeDirAll dir catch _ => pure ()
+
+/-- `./prove dev vacuity <ID>…`. -/
+def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
+  let all := args.contains "--all"
+  let args := args.filter (!·.startsWith "--")
+  if args.isEmpty && !all then throw <| IO.userError "usage: ./prove dev vacuity <ID>… | --all"
+  -- `--all` (CI): every item whose check.toml names `learner_defs` or `learner_statements`
+  let args ← if !all then pure args else do
+    let mut ids := #[]
+    for (id, _) in ← allItems c do
+      let some iid := ItemId.parse? id | continue
+      let .ok f ← resolveItem c.layout iid | continue
+      let cfg ← loadHeader f.checkToml
+      unless (cfg.learnerDefs ++ cfg.learnerStatements).isEmpty do ids := ids.push id
+    if ids.isEmpty then IO.println "dev vacuity: no statement- or definition-writing items"
+    pure ids.toList
+  let k ← loadCourse c
+  let kinds ← loadKinds c
+  let mut ok := true
+  for a in args do
+    let some id := ItemId.parse? a | throw <| IO.userError s!"usage: `{a}` is not an item ID"
+    let f ← match ← resolveItem c.layout id with
+      | .ok f => pure f
+      | .error e => throw <| IO.userError e
+    let cfg ← loadHeader f.checkToml
+    let lesson := itemLesson k f.id
+    let files := (← listDir f.solutionDir).filter fun n => n.endsWith ".lean" && cfg.hidden != some n
+    let targets := cfg.learnerDefs ++ cfg.learnerStatements
+    if targets.isEmpty then
+      IO.println s!"{f.id}: no `learner_defs` or `learner_statements`; nothing to guard"; continue
+    for fileName in files do
+      let solution ← IO.FS.readFile (f.solutionDir / fileName)
+      let ns := Mutation.fileNamespace solution
+      for d in targets do
+        if (Gap.scan solution).toOption.bind (defRegion? · d) |>.isNone then continue
+        let result := (headerResult solution d).getD ""
+        let isProp := result.endsWith "Prop"
+        let line := fun (variant : String) (caught : Bool) (how : String) =>
+          s!"{f.id}  {d}  {variant}: {if caught then "caught" else "NOT CAUGHT"} ({how})"
+        let report := fun (variant : String) (caught : Bool) (how : String) => do
+          IO.println (line variant caught how)
+          return caught
+        let authorFor := fun (v : String) => do
+          let p := f.solutionDir / "vacuity" / s!"{v}.lean"
+          if ← p.pathExists then pure (some (← IO.FS.readFile p)) else pure none
+        let theorems := cfg.locked ++ cfg.kills
+        let refute := fun (v body : String) => do
+          let some variant := replaceDefBody solution d body | return (false, "the variant could not be written")
+          let some text := refutationText variant d ns theorems targets (← authorFor v)
+            | return (false, "the refutation file could not be written")
+          match ← runRefutation c f.pkg s!"{f.id}-vacuity" text with
+          | some t => return (true, s!"a locked theorem is false for it: `{t}`")
+          | none => return (false, s!"no locked theorem was refuted; prove one false in solutions/…/vacuity/{v}.lean as `theorem refute_… : ¬ …`")
+        unless isProp do
+          ok := (← report "result type" false s!"the guard handles definitions whose result is `Prop`; `{d}` has `{result}`") && ok
+          continue
+        let binders := headerBinders solution d
+        let lam := fun (e : String) => if binders.isEmpty then s!"by intros; exact {e}" else e
+        if cfg.mutation.isSome then
+          let m := cfg.mutation.get!
+          -- True: every mutant survives
+          let slugs ← match replaceDefBody solution d (lam "True") with
+            | some v => gradeVariant c k f cfg kinds lesson fileName (othersToSorry v d)
+            | none => pure #[]
+          ok := (← report "always true" (slugs.contains "mutation") "check 17 must fail") && ok
+          let (r, how) ← refute "AlwaysFalse" (lam "False")
+          ok := (← report "always false" r how) && ok
+          let fn := binders[0]?.getD "f"
+          let mention := if binders.isEmpty then s!"fun {fn} => {fn} = {m.impl}" else s!"{fn} = {m.impl}"
+          let slugs ← match replaceDefBody solution d mention with
+            | some v => gradeVariant c k f cfg kinds lesson fileName (othersToSorry v d)
+            | none => pure #[]
+          ok := (← report "mentions the implementation" (slugs.contains "vocabulary") "check 11 must fail") && ok
+          let lines := Text.splitLines solution
+          let copy := match Mutation.implBlock? lines m.impl with
+            | some (a, b) => Mutation.rename ("\n".intercalate (lines.extract a (b + 1)).toList) m.impl "vacuityCopy"
+            | none => ""
+          let inline := if binders.isEmpty then s!"fun {fn} => {fn} = vacuityCopy" else s!"{fn} = vacuityCopy"
+          let slugs ← match replaceDefBody solution d inline (Text.splitLines copy) with
+            | some v => gradeVariant c k f cfg kinds lesson fileName (othersToSorry v d)
+            | none => pure #[]
+          ok := (← report "inlines a copy of the implementation" (slugs.contains "vocabulary") "check 11 must fail") && ok
+        else
+          let (r, how) ← refute "AlwaysTrue" (lam "True")
+          ok := (← report "always true" r how) && ok
+          let (r, how) ← refute "AlwaysFalse" (lam "False")
+          ok := (← report "always false" r how) && ok
+          let objs := referenceObjects solution ns cfg.kills
+          if objs.isEmpty then
+            ok := (← report "lists the reference objects" false "no reference object found in the `kills` statements") && ok
+          else
+            let x := binders[0]?.getD "a"
+            let disj := " ∨ ".intercalate (objs.toList.map (s!"{x} = {·}"))
+            let body := if binders.isEmpty then s!"fun {x} => {disj}" else disj
+            let (r, how) ← refute "ListsObjects" body
+            ok := (← report "lists the reference objects" r how) && ok
+  return if ok then exitPass else exitFail
+
+end Prove

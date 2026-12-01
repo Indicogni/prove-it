@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "`path math --lens math` sets both (open-00-requests §16)"
+item    = "05-01-ex1"
+command = "path math --lens math"
+target  = "none"
+exit    = 0
+message = 'path: math  lens: math'
+owner   = "CLI"

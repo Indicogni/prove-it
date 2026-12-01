@@ -110,6 +110,10 @@ structure WTactic where
   text : String
   shape : TacticShape
   part : Part
+  /-- Lean ran (started) this tactic: its InfoTree has a node for it. False for a tactic that is
+  only written, such as the right side of `t <;> s` when `t` leaves no goal, or a `first`
+  alternative after one that succeeded (check 12 `tactics_require`, regression red team 2). -/
+  ran : Bool := true
   deriving Repr, BEq, Inhabited, ToJson, FromJson
 
 /-- One command or term syntax node with an original source position (construct policy). -/

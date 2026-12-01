@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a value item's reference: the pass line names the construct policy and no hypotheses (open-00-requests §5)"
+item    = "05-02-ex2"
+file    = "FirstGap.lean"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'hidden checks pass; constructs within the 05-02 policy\)'
+absent  = 'every hypothesis used|tactics within'
+owner   = "CLI"

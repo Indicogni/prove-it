@@ -5,20 +5,18 @@ This file is the map of the `./prove` engine: its module boundaries, its process
 grading pipeline step by step, and who owns which file. The binding rules are AUTHORING §6, §7.5–§7.10,
 §8 and §9 (today in `DECISIONS/AUTHORING.full-design.md`); this file says where each rule lives in code.
 
-Status: **Phase 0 vertical slice, integrated** (§16.1 steps 3–5, 2026-11-29), **plus the chapter 05
-engine requests and the features §16.1 schedules before chapters 00–04** (2026-11-30: `dev labs`
-with the Tactic Predictor and the Evaluation Stepper, `live` and the browser versions of practice
-items, `my-proofs init`; see AUDIT-LOG/engine.md). `lake build` succeeds with no warnings;
-`./prove check` runs the whole §8.3 pipeline (text stage, two worker processes, the clean grading
-process, the CLI stage) on the planted items; `./prove dev selftest` passes 185 planted rows (137
-CLI rows on `tools/selftest/course/`, the grader's 48-case attack corpus; rows 17–53 and attack
-cases 48–51 come from red-team round 1, rows 54–90 and attack cases 52–53 from round 2, rows
-91–111 and attack cases 54–56 from round 3, rows 112–137 from the chapter 05 requests), the
-authoring lints on both planted courses and the extractor golden cases; the site renders states
-the engine wrote ("Generated data", section 5). What is still a stub fails with `not implemented yet: …` and exit
-code 2; a stub grader check (11 vocabulary, 17 mutation) returns a failing finding with the same
-text, so nothing can pass by accident. `scripts/ci/check-all.sh` runs every local CI step,
-including `dev labs --check` and the Truth Table cross-check (`scripts/ci/truth-table-check.sh`).
+Status: **Phase 0 vertical slice, integrated** (§16.1 steps 3–5, 2026-11-29), **the chapter 05
+engine requests and the features §16.1 schedules before chapters 00–04** (2026-11-30), **and the
+features it schedules before chapters 06–12** (2026-12-01: `either` slots, `#guard` hidden checks,
+`my-proofs` templates with `export` and `doctor --project`, systematic mutants with checks 11 and 17,
+`./prove mutate`, the vacuity guard (`dev vacuity`), audit verdict files and graded answer files,
+the skill checks of check 12, and lab data for the Mutation Arena and Spot the Plausible Proof; the
+record is `DECISIONS/open-engine-06-12.md`). `lake build` succeeds with no warnings; `./prove check`
+runs the whole §8.3 pipeline; `./prove dev selftest` passes every planted row (CLI rows on
+`tools/selftest/course/`, the grader's attack corpus, the authoring lints on both planted courses and
+the extractor golden cases). What is still a stub fails with `not implemented yet: …` and exit code 2
+(`ai-check`, `deps`, `--sandbox`, library variants). `scripts/ci/check-all.sh` runs every local CI
+step, including `dev labs --check` and the Truth Table and Quantifier Game cross-checks.
 
 ## 1. Package and libraries
 
@@ -193,7 +191,7 @@ Exit code 0 when the JSON document was written (whatever the file's own errors),
 | # | Check | Stage | Function | File | Status |
 |---|---|---|---|---|---|
 | 1 | overlay | text | `Gap.overlay` | Common/Gap.lean | working |
-| 2 | markers | text | `GapScan.markersLeft` | Common/Gap.lean | working (`either` exemption later) |
+| 2 | markers | text | `GapScan.markersLeft` | Common/Gap.lean | working (`either` exemption in `Prove.Either`) |
 | 3 | syntax lints | text, cli | `Grade.lintFile`, `Grade.lintNodes` | Grade/Lint.lean | working |
 | 4 | builds | cli | first learner error in `Prove.observe` | Prove/Verdict.lean | working |
 | 5 | imports | clean | `Grade.checkImports` | Grade/Imports.lean | working (ported) |
@@ -202,14 +200,14 @@ Exit code 0 when the JSON document was written (whatever the file's own errors),
 | 8 | definition bodies (E1) | clean | `Grade.checkDefBodies` | Grade/DefBody.lean | working (auxiliary theorems by type) |
 | 9 | axioms | clean | `Grade.checkAxioms`, `Common.axiomsOf` | Grade/Axioms.lean | working (prints the allow-list; `axioms_by_name` gives one theorem its own) |
 | 10 | forbidden constants | clean | `Grade.checkForbidden` | Grade/Forbid.lean | working |
-| 11 | vocabulary | clean | `Grade.checkVocabulary` | Grade/Vocabulary.lean | stub (lands before 11) |
-| 12 | tactic and construct policy | cli | `Grade.checkPolicy` (called by `Prove.cliChecks`, lines from `Prove.policedRanges`) | Grade/Policy.lean | working (an unregistered library constant is refused unless `search = true`) |
+| 11 | vocabulary | clean | `Grade.checkVocabulary` | Grade/Vocabulary.lean | working (`learner_defs` and `learner_statements` bodies; the implementation, mutants and objects are forbidden automatically) |
+| 12 | tactic and construct policy | cli | `Grade.checkPolicy` (called by `Prove.cliChecks`, lines from `Prove.policedRanges`) | Grade/Policy.lean | working (an unregistered library constant is refused unless `search = true`; the skill checks `constructs_deny`, `constructs_deny_by_name`, `tactics_require`, `term_only`, `names_used`, `forbid_local` and `one_tactic` in `Grade.skillProblems`; a required tactic counts only if Lean ran it (`WTactic.ran`, from the InfoTree) outside `try`/`first`/`<|>`/`repeat`/`iterate`/`*_goals`) |
 | 13 | hypotheses used | clean | `Grade.checkHypotheses` | Grade/Hypotheses.lean | working (advice; a gate with `--reference`; the `hypotheses` table exempts named theorems) |
 | 14 | witnesses | clean | `Grade.checkWitnesses`, `Grade.appliesFindings` | Grade/Witness.lean | working (`witness_applies`: the proof's head constant is the named theorem) |
 | 15 | kills | clean | `Grade.checkKills` | Grade/Witness.lean | working |
 | 16 | hidden checks | clean | `Grade.checkHidden` | Grade/Witness.lean | working (remediation lesson on each failure, also on a `#guard_msgs` pin through `GradeRequest.lessonSpans`; an override the challenge records too, such as `T.ctorIdx`'s `@[implemented_by]`, is course text) |
-| 17 | mutation | clean | `Grade.checkMutation` | Grade/Mutation.lean | stub (lands before 11) |
-| 18 | `either` slots | cli | not started | — | later (before 06) |
+| 17 | mutation | clean | `Grade.checkMutation` (plan: `Prove.planMutation`) | Grade/Mutation.lean, Prove/MutationRun.lean | working (hand mutants and killable systematic mutants; feedback names a systematic survivor only by the definition it touched; only `decide` finding the statement true for a mutant is a survivor, a probe that cannot apply the statement to an input is named as a shape problem) |
+| 18 | `either` slots | cli | `Prove.Either` | Prove/Either.lean | working |
 | 19 | library variants | cli | not started | — | later (before 42) |
 
 Which clean checks an item runs is decided by `Prove.cleanChecks` from its `check.toml`.
@@ -248,7 +246,20 @@ Which clean checks an item runs is decided by `Prove.cleanChecks` from its `chec
   on a step that must fail); the engine elaborates one `example … := rfl` per step after the
   model's source file, records Lean's message for each stuck step and the first frame's `#eval`
   value, and refuses a stepped function defined by well-founded recursion. Goal Tree and Proof
-  Theater need nothing beyond `generated/states/`.
+  Theater need nothing beyond `generated/states/`. The Stepper model is the site's format
+  (`source` a repository path, `defs`, `open`, `traces` with `frames` and `stuck`); the engine
+  elaborates every pair of every trace and every stuck claim. *Spot the Plausible Proof*
+  (`plausibleData`): the model names the tags, the suspect lines and optional probes; the verdicts
+  come from a run of the fixture with IO refused (Lean's messages, each theorem's axioms, each
+  probe's output). *Mutation Arena* (`arenaData`): the model names a source file, the
+  implementation, two or more candidate statements and optionally a hand-mutant folder; one
+  reference run per statement (`Prove.runProbes`, as `./prove mutate`) decides it on the
+  implementation and every mutant. *Tactic Predictor* models may set `mode` (`rewrite`,
+  `territory`).
+* **Graded TOML files (`Prove.Audit`).** `VERDICTS.toml` (audit items: a verdict and its evidence
+  command per pull request) and `ANSWERS.toml` (read-the-state and predict items: one answer per
+  question) are graded with the item's other files against the protected copy under `solutions/`;
+  a wrong entry names the question and its lesson, never the answer.
 * **Live links (`./prove live`, `Prove.LiveLink`, `Prove.Cmd.Live`).** lz-string `compressToBase64`
   and `liveSource` are ported from `site/lib/livelink.mjs`, byte for byte (a `#guard` pins the R5
   vector). `./prove dev gen` writes `generated/live.json`: the browser version of every Essentials

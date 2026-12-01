@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts: the right verdict with a command that is not its evidence"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`pr1`: `./prove check chapters/05-selftest/exercises/06-ex2-audit/audit/pr1/Claim.lean` is not the evidence'
+owner   = "CLI"

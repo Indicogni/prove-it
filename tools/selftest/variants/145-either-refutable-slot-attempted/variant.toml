@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`either`: the false statement attempted while its negation is left as shipped"
+item    = "05-03-ex1"
+file    = "EitherSlots.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "either-slots"
+message = '`left_of_or` cannot be proved: it is refutable, and `left_of_or_neg` \(its negation\) is the true statement'
+tolerate = ["policy"]
+owner   = "CLI"

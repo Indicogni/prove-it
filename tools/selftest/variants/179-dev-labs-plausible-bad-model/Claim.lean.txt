@@ -1,0 +1,11 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+
+/-- The delays before each retry. -/
+def delays : List Nat := [100, 200, 1600]
+
+theorem delays_small : delays.all (· < 1000) = true := by
+  sorry
+
+theorem schedule_ok : delays.all (· < 1000) = true ∧ delays.length = 3 :=
+  ⟨delays_small, by rfl⟩

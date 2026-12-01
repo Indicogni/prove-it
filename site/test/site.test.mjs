@@ -37,9 +37,9 @@ test('build: the fixture builds with zero lint errors, and every block renders',
     for (const f of ['_headers', '_redirects', '404.html', 'learn/prove-it/index.html', 'learn/prove-it/sitemap.xml', 'learn/prove-it/404.html', 'learn/prove-it/progress/index.html',
       'learn/prove-it/reference/index.html', 'learn/prove-it/labs/index.html', 'learn/prove-it/review/index.html', 'learn/prove-it/start/index.html', `learn/prove-it/${CH}/index.html`, PAGE,
       'learn/prove-it/assets/course.css', 'learn/prove-it/assets/figures.css', 'learn/prove-it/assets/theme.js', 'learn/prove-it/assets/course.js',
-      'learn/prove-it/assets/labs/runtime.js', 'learn/prove-it/assets/labs/state-parse.js', 'learn/prove-it/assets/labs/prop.js', 'learn/prove-it/assets/labs/lean-highlight.js',
+      'learn/prove-it/assets/labs/runtime.js', 'learn/prove-it/assets/labs/state-parse.js', 'learn/prove-it/assets/labs/prop.js', 'learn/prove-it/assets/labs/quant.js', 'learn/prove-it/assets/labs/quantifier-game.js', 'learn/prove-it/assets/labs/mutation-arena.js', 'learn/prove-it/assets/labs/lean-highlight.js',
       `learn/prove-it/assets/data/proof-theater/${CH}/examples/OrSwap.json`, `learn/prove-it/assets/data/tactic-predictor/${CH}/examples/OrSwap.json`,
-      `learn/prove-it/assets/data/truth-table/${CH}/connectives.json`, 'learn/prove-it/assets/data/course.json', 'learn/prove-it/assets/data/cards.json',
+      `learn/prove-it/assets/data/truth-table/${CH}/connectives.json`, `learn/prove-it/assets/data/quantifier-game/${CH}/order.json`, `learn/prove-it/assets/data/mutation-arena/${CH}/Cap.json`, 'learn/prove-it/assets/data/course.json', 'learn/prove-it/assets/data/cards.json',
       `learn/prove-it/assets/data/evaluation-stepper/${CH}/double.json`, `learn/prove-it/assets/data/plausible-proof/${CH}/demos/SwapClaim.json`,
       'learn/prove-it/assets/labs/goal-tree.js', 'learn/prove-it/assets/labs/evaluation-stepper.js', 'learn/prove-it/assets/labs/plausible-proof.js',
       'learn/prove-it/assets/pages.css', 'learn/prove-it/assets/fonts/prove-it-mono-regular.woff2', 'learn/prove-it/assets/fonts/OFL.txt',
@@ -48,7 +48,7 @@ test('build: the fixture builds with zero lint errors, and every block renders',
     const blocks = [
       'class="commit"', 'data-kind="number"', 'data-answer="2"', 'class="reveal"', 'class="fold"', 'callout math', 'callout lean', 'callout paper', 'callout misc', 'callout np"', 'callout np system',
       'class="rte"', 'class="built-but"', 'class="familiar" data-lens="code"', 'class="familiar" data-lens="math"', 'class="pair"', 'fold side from-code', 'fold side from-math',
-      'fold side deeper', 'fold side preview', 'data-lab="proof-theater"', 'data-lab="tactic-predictor"', 'data-lab="truth-table"', 'class="state"', 'class="steps"',
+      'fold side deeper', 'fold side preview', 'data-lab="proof-theater"', 'data-lab="tactic-predictor"', 'data-lab="truth-table"', 'data-lab="quantifier-game"', 'class="qg-static"', 'data-lab="mutation-arena"', 'class="ma-table"', 'Caps at 11 instead of 10', 'class="state"', 'class="steps"',
       'class="fig goal-tree layered"', 'class="fig goal-tree indented"', 'id="fig-i900"', 'class="misread"', 'class="exercises"', 'class="lens-pair"', 'class="out"', 'class="tactic-ref"', 'class="name-ref"',
       'class="goal-inline"', 'class="live"', 'https://live.lean-lang.org/#project=mathlib-stable&amp;codez=', 'class="lesson"', 'class="strip"', 'Tactics so far',
       'class="badge safe"', 'class="badge choice"', 'data-lang="lean"', 'data-lang="sh"', 'data-lang="toml"', 'data-lang="text"', '<table>', '<blockquote>',
@@ -142,10 +142,12 @@ test('build: figure rules and lab data are enforced', () => {
     edit(root, `chapters/${CH}/figures/I900-two-doors.svg`, (s) => s.replace('<rect class="fig-fill" x="8"', '<rect fill="#ff0000" x="8"').replace(/<desc>[\s\S]*?<\/desc>/, ''));
     edit(root, `generated/labs/tactic-predictor/${CH}/examples/OrSwap.json`, (s) => s.replace('"result": "error"', '"result": "maybe"'));
     edit(root, `labs/models/truth-table/${CH}/connectives.json`, (s) => s.replace('"p ∧ ¬p"', '"p ∧ ∧ p"'));
+    edit(root, `labs/models/quantifier-game/${CH}/order.json`, (s) => s.replace('"body": "m > n"', '"body": "m > q"'));
+    edit(root, `generated/labs/mutation-arena/${CH}/Cap.json`, (s) => { const d = JSON.parse(s); d.mutants.find((m) => m.id === 'H2').killedBy = ['nothing']; return JSON.stringify(d); });
   });
   try {
     assert.equal(r.status, 1, r.stdout);
-    for (const want of [/hard-coded colour fill="#ff0000"/, /a <desc> is required/, /has result "maybe"/, /formula excluded: unexpected "∧"/]) assert.match(r.stdout, want);
+    for (const want of [/hard-coded colour fill="#ff0000"/, /a <desc> is required/, /has result "maybe"/, /formula excluded: unexpected "∧"/, /statement exists-forall: q is not bound by a quantifier/, /mutant H2: killedBy names statements of this model/]) assert.match(r.stdout, want);
   } finally { rmSync(r.dir, { recursive: true, force: true }); }
 });
 

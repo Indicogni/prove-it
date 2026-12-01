@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "graded answers red team 2: a file an editor saved with a byte-order mark is read, not refused as bad TOML"
+item    = "05-06-ex3"
+file    = "ANSWERS.toml"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'goal met: every answer matches the protected answers \(2 questions\)'
+owner   = "CLI"

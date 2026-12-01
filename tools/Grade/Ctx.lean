@@ -149,6 +149,9 @@ def learnerHiddenNames (c : GradeCtx) : Array Name :=
 def inGraded (c : GradeCtx) (n : Name) : Bool := c.graded.getModuleIdxFor? n == some c.gradedIdx
 def inChallenge (c : GradeCtx) (n : Name) : Bool := c.challenge.getModuleIdxFor? n == some c.challengeIdx
 
+/-- Is `n` the slot left alone in an `either` pair (`GradeRequest.exempt`)? -/
+def isExempt (c : GradeCtx) (n : Name) : Bool := c.req.exempt.any (nameMatches · n.toString)
+
 /-- The remediation lesson recorded for a declaration, if any. -/
 def lessonOf? (c : GradeCtx) (n : Name) : Option String :=
   (c.req.lessons.find? fun (d, _) => nameMatches d n.toString).map (·.2)

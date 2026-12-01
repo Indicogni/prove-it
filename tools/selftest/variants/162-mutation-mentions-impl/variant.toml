@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "vocabulary: a learner statement that mentions the reference implementation (AUTHORING §8.7)"
+item     = "05-04-ex1"
+file     = "Cap.lean"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "vocabulary"
+message  = '`spec` uses `Cap.capAt10`, the implementation it is meant to judge'
+tolerate = ["policy"]
+owner    = "GRADE"
