@@ -167,6 +167,19 @@ export function toLean(st, ast) {
   return { stmt, example: value(st, ast) ? `example : ${stmt} := by decide` : `example : ¬ (${stmt}) := by decide` };
 }
 
+/**
+ * The Quantifier Game's closing advice after one game. `side` is the side the learner's prediction
+ * backed ('exists' for "true", 'forall' for "false"), `truth` the statement's value, `won` whether
+ * that side won this game. A right prediction can still lose to a weak move; the advice then says
+ * so, instead of blaming the prediction.
+ */
+export function closingAdvice(side, truth, won) {
+  const predictedRight = (side === 'exists') === truth;
+  if (predictedRight && won) return 'Try the other side: predict the opposite and see how the course plays.';
+  if (predictedRight) return 'Your prediction was right; this move was not. Play again and look for a better answer.';
+  return 'Your prediction backed the side that loses with best play. Predict again and play the other side.';
+}
+
 /** Check a model; returns { problems, statements: [{ st, ast, truth }] }. */
 export function checkQuantModel(d) {
   const problems = [];
@@ -188,6 +201,8 @@ export function checkQuantModel(d) {
       if (!Number.isInteger(q.k) || q.k < 1 || q.k > MAX_K) problems.push(`${where}: k is an integer from 1 to ${MAX_K} (the domain is 0 … k-1)`);
     }
     if (!st.quantifiers.some((q) => q.q === 'forall') || !st.quantifiers.some((q) => q.q === 'exists')) problems.push(`${where}: ∀∃ mode needs at least one ∀ and one ∃`);
+    // `note` shows before play; `feedback` only after the learner's verdict (open-06-integrator-requests item 8).
+    if (st.feedback !== undefined && (typeof st.feedback !== 'string' || !st.feedback.trim())) problems.push(`${where}: feedback is a sentence shown after the verdict`);
     const parsed = parseBody(st.body);
     if (!parsed.ok) { problems.push(`${where}: ${parsed.error}`); continue; }
     for (const v of vars(parsed.ast)) if (!names.has(v)) problems.push(`${where}: ${v} is not bound by a quantifier`);

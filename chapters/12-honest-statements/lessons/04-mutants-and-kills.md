@@ -95,7 +95,7 @@ If you picked "None: toMinSec satisfies it", you ran half the test. The third ro
 
 ### Wrong versions, made on purpose
 
-Fix a function, the **reference**, and a statement `spec` about any function of its type. A **mutant** is a copy of the reference with one small, realistic change. The statement **kills** the mutant when `spec` is false for it: `¬ spec mutant` holds. A mutant the statement does not kill **survives**.
+Fix a function, the **reference**, and a statement `spec` about any function of its type. As in {{lesson 12-01}}: a mutant is a copy of the reference with one small, realistic change; a kill proves `¬ spec mutant`; a survivor is a mutant no input tried rejects.
 
 :::familiar code
 Mutants come from two places. **Hand mutants** are the mistakes a teammate might make, each described in one line in the teammate's voice: "reports everything as seconds". **Systematic mutants** are made by the engine, which applies a fixed list of one-line edits to the reference's code and keeps each result that still compiles: flip a comparison (`<` and `≤`, `>` and `≥`), add or subtract 1 from a number, swap the two branches of an `if`, replace one case of a `match` with another's, drop an element from a list being built, return a constant (`[]`, `0`, `none`, `false`), change `+ 1` to `- 1` or back, drop a `reverse`, or swap `max` and `min`. Hand mutants model the mistakes people make; systematic ones cover the one-line slips nobody thought to list, and nothing else.
@@ -122,7 +122,7 @@ def weakSpec (f : Nat → Nat × Nat) : Prop :=
   ∀ s : Nat, 60 * (f s).1 + (f s).2 = s
 ```
 
-Lean cannot try every `s`, but it can try a list of them. The engine puts each mutant in the place of `f`, takes each input from a list, and asks `decide`, which evaluates a closed statement, whether the statement holds there. One input where it is false kills the mutant. The command is
+Lean cannot try every `s`, but it can try a list of them. The engine puts each mutant in the place of `f`, takes each input from a list, and asks `decide`, which evaluates a closed statement, whether the statement holds there. One input where it is false rejects the mutant: a counterexample, so a kill. The command is
 
 ```sh
 ./prove mutate <file> --spec weakSpec --impl toMinSec
@@ -163,7 +163,7 @@ Deciding is only as good as the statement. `demos/KillFails.lean` tries to kill 
 :::read-the-error 12-honest-statements/demos/KillFails
 - Lean underlines the `decide` on line {{fact 12-honest-statements/demos/KillFails first_error_line}}, the line that was asked to prove the kill.
 - The message says that `decide` proved the proposition false. `decide` ran to the end and computed an answer: the kill, `¬ ∀ xs ∈ samples, …`, is false. Nothing went wrong with the tactic.
-- The real cause is the statement. `zeroSort` returns {{fact 12-honest-statements/demos/SortLadder#zeroOut eval}} on the running input: sorted, and as long as the input. The statement holds on every sample, so the mutant survives.
+- The real cause is the statement. `zeroSort` returns {{fact 12-honest-statements/demos/SortSieve#zeroOut eval}} on the running input: sorted, and as long as the input. The statement holds on every sample, so the mutant survives.
 - The fix is a stronger statement, not a different tactic. With the counts clause of `SortsTo`, `zeroSort` dies, as in 12-01.
 :::
 

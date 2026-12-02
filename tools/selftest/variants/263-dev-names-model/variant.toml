@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev names`: a Name Forge model gives generated/names/<lesson>.json from the pinned Mathlib (names, kinds, types, deprecations; every name a prefix covers)"
+item    = "05-01-ex1"
+command = "dev names 30-02"
+target  = "none"
+exit    = 0
+message = 'name-forge: 30-02 \([0-9]+ names\)\nwrote generated/names/30-02.json'
+owner   = "CLI"
+needs   = "math"

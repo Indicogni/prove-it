@@ -3,13 +3,14 @@
 # dvd_sum_now and dvd_end_now are the read-the-state items: the teammate's attempts are
 # demos/TwinStuckApply.lean (`apply Nat.dvd_add` leaves a ∣ c and a ∣ d, both unprovable: take
 # a = b = 2, c = d = 1) and demos/TwinStuckSuffices.lean (`suffices hae : a ∣ e` leaves a ∣ e,
-# unprovable: take e = 1, a = 2). No learner line needs Nat.dvd_add (not registered yet,
-# DECISIONS/open-04-integrator-requests.md §1). hed stays unused in dvd_end_now on purpose.
-expect     = "sorry refl_and_links dvd_backward dvd_forward dvd_term dvd_sum_now dvd_end_now"
+# unprovable: take e = 1, a = 2). The twin keeps the primary gate's six shapes; the first four mix
+# the chapter's library facts (Nat.le_of_dvd, Nat.pos_of_dvd_of_pos, Nat.dvd_add, Nat.dvd_antisymm)
+# so that the twin is not a set of divisibility chains. hed stays unused in dvd_end_now on purpose.
+expect     = "sorry refl_and_bounds eq_backward sum_forward mutual_term dvd_sum_now dvd_end_now"
 goal       = "pass"
-locked     = ["refl_and_links", "dvd_backward", "dvd_forward", "dvd_term", "dvd_sum_now", "dvd_end_now"]
-witness    = ["refl_and_links_witness", "dvd_backward_witness", "dvd_forward_witness", "dvd_term_witness", "dvd_sum_now_witness", "dvd_end_now_witness"]
-witness_applies = { refl_and_links_witness = "refl_and_links", dvd_backward_witness = "dvd_backward", dvd_forward_witness = "dvd_forward", dvd_term_witness = "dvd_term", dvd_sum_now_witness = "dvd_sum_now", dvd_end_now_witness = "dvd_end_now" }
+locked     = ["refl_and_bounds", "eq_backward", "sum_forward", "mutual_term", "dvd_sum_now", "dvd_end_now"]
+witness    = ["refl_and_bounds_witness", "eq_backward_witness", "sum_forward_witness", "mutual_term_witness", "dvd_sum_now_witness", "dvd_end_now_witness"]
+witness_applies = { refl_and_bounds_witness = "refl_and_bounds", eq_backward_witness = "eq_backward", sum_forward_witness = "sum_forward", mutual_term_witness = "mutual_term", dvd_sum_now_witness = "dvd_sum_now", dvd_end_now_witness = "dvd_end_now" }
 hypotheses = { off = ["dvd_end_now"], reason = "hed is the tempting wrong route of the read-the-state item: the teammate's suffices goes through e" }
 axioms     = "standard"
 hidden     = "Hidden.lean"

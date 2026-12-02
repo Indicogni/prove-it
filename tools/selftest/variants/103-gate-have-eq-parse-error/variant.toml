@@ -5,6 +5,6 @@ file    = "DeMorgan.lean"
 command = "check"
 verdict = "fail"
 exit    = 1
-message = 'line 12, column 42: unexpected identifier'
+message = 'line 12, column 41: unexpected identifier'
 absent  = 'elaborated: [^\n]*Missing cases'
 owner   = "CLI"

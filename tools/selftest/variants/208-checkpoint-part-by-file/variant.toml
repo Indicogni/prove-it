@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "a file inside a checkpoint part is graded as that part (open-CP1-engine-requests §1.2): a changed statement fails the statement lock"
+item     = "CP1-spec"
+command  = "check"
+cwd      = "."
+target   = "checkpoints/CP1-after-07/spec/SameThree.lean"
+verdict  = "fail"
+exit     = 1
+check    = "statement-lock"
+message  = 'CP1-spec  SameThree.lean'
+owner    = "CLI"

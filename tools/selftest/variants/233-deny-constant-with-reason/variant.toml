@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`constructs_deny` names a library constant, and `constructs_deny_reason` follows the last denied line (open-08-engine-requests §2, open-01-engine-messages §6.1)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`And.intro` is not allowed in this exercise: build the pair with the anonymous constructor'
+owner   = "CLI"

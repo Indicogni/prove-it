@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+row      = "`./prove hint` on a checkpoint part says that a checkpoint has no hints (open-CP1-engine-requests §1.3)"
+item     = "CP1-spec"
+command  = "hint"
+exit     = 2
+message  = 'part of a checkpoint, which has no hints on purpose'
+owner    = "CLI"

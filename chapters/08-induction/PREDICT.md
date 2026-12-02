@@ -10,7 +10,7 @@ Write your answer and how sure you are before you open the lesson.
 - y) Yes: the second part assumes the very claim that the proof is trying to establish.
 - z) Partly: it covers only the numbers Lean has checked, the way a `#guard` test does.
 
-**08-01-b.** Lesson 07-01 showed that `rfl` cannot close `0 + n = n`, because `+` takes apart the number on its right. What can prove it?
+**08-01-b.** 07-01 Why n + 0 reduces and 0 + n does not showed that `rfl` cannot close `0 + n = n`, because `+` takes apart the number on its right. What can prove it?
 - x) `rfl` after one rewrite: open `+` once, and then both sides compute to `n`.
 - y) `decide`: it evaluates further than `rfl` does, past the variable `n`.
 - z) Induction on `n`: a case for `0`, and a step that uses the claim for `k`.

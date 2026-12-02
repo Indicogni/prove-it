@@ -1,5 +1,5 @@
 07-05-ex3  TwoSums.lean  (theorem two_sums, theorem consecutive_product)
 elaborated: no errors
 chapters/07-equality/exercises/05-ex3-multiply-out-two-sums/TwoSums.lean:13:8: warning: declaration uses `sorry`
-chapters/07-equality/exercises/05-ex3-multiply-out-two-sums/TwoSums.lean:25:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/05-ex3-multiply-out-two-sums/TwoSums.lean:19:8: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry consecutive_product two_sums); fill the GAP regions next

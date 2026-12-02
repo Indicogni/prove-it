@@ -5,7 +5,7 @@ chapters/04-the-proof-state/ai/1-explains-error/ChainOrder.lean:14:26: error: Ap
 has type
   a ∣ b
 but is expected to have type
-  ?m ∣ d
+  ?m.1 ∣ d
 in the application
-  Nat.dvd_trans ?m hab
+  Nat.dvd_trans ?m.2 hab
 starter state: the AI item as shipped; judge it before you change anything

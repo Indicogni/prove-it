@@ -17,7 +17,7 @@ with `chapter.json` (id, `introduces`, `constructs`); every starter equals
 every `check.toml` passes `CheckConfig.authoringProblems`; every ```` ```text ```` fence of
 `CONCEPTS.md` and `HINTS.md` that quotes Lean output is a substring of a file under
 `generated/out/` (`lintOutputFences`); `generated/live.json` holds the browser versions of the
-Essentials practice items (`Prove.browserVersions`). `--check` writes nothing and fails when a
+Warm-up and Core items of the core package (`Prove.browserVersions`). `--check` writes nothing and fails when a
 file is stale or a lint fails. NOTES.md templates are written by `./prove notes NN`;
 `chapter.json` keeps being the source until the lessons exist (integrator's split).
 Owner: CLI builder.
@@ -73,7 +73,17 @@ def genChapter (c : Ctx) (k : Course) (dir : FilePath) (pkg : Package) (g : GenO
     unless commits.isEmpty do
       predict := predict.push s!"## {id} · {title}\n"
       answers := answers.push s!"## {id} · {title}\n"
+    -- `{{lesson NN-LL}}` is a site link; the terminal files read "NN-LL Title" (open-08-predict-lesson-macro)
+    let lessonRefs := fun (t : String) => (t.splitOn "{{lesson ").foldl (fun (acc : Option String) part =>
+      match acc with
+      | none => some part
+      | some a => match part.splitOn "}}" with
+        | ref :: rest@(_ :: _) =>
+          let r := Text.trim ref
+          some (a ++ r ++ ((k.lesson? r).map (" " ++ ·.title)).getD "" ++ "}}".intercalate rest)
+        | _ => some (a ++ "{{lesson " ++ part)) none |>.getD t
     for b in commits do
+      let b := b.map fun (k, v) => (k, lessonRefs v)
       let q := s!"**{id}-{field b "id"}.** {field b "prompt"}"
       let choices := (fields b "choice").map cells
       predict := predict.push (q ++ "\n" ++ (if choices.isEmpty then "(a number)" else
@@ -138,6 +148,21 @@ def lintOutputFences (c : Ctx) (dir : FilePath) : IO (Array String) := do
         ps := ps.push s!"{relOf c p}:{line}: this text block quotes Lean output that is in no file under generated/out/{ch}/; quote it from there (run ./prove dev facts after changing a demo)"
   return ps
 
+/-- The names a by-name skill check gives that the solution declares nowhere (`theorem`, `lemma`,
+`def`, `abbrev`, `instance`), for `dev gen`. -/
+def byNameProblems (cfg : CheckConfig) (solution : String) : Array String := Id.run do
+  let decls := (Text.splitLines (Text.blankCommentsAndStrings solution)).filterMap fun l =>
+    match (Grade.codeTokens l).toList.dropWhile (["private", "protected", "noncomputable", "partial"].contains ·) with
+    | k :: n :: _ => if ["theorem", "lemma", "def", "abbrev", "instance"].contains k then some n else none
+    | _ => none
+  let mut ps := #[]
+  for (k, ns) in [("constructs_deny_by_name", cfg.constructsDenyByName.map (·.1)), ("tactics_require", cfg.tacticsRequire.map (·.1)),
+      ("term_only", cfg.termOnly), ("forbid_local", cfg.forbidLocal.map (·.1)), ("names_used", cfg.namesUsed.map (·.1)),
+      ("one_tactic", cfg.oneTactic), ("tactics_deny_by_name", cfg.tacticsDenyByName.map (·.1))] do
+    for n in ns do
+      unless decls.any (nameMatches n ·) do ps := ps.push s!"`{k}` names `{n}`, which the solution does not declare"
+  return ps
+
 /-- Authoring lints on every item under a chapter folder. -/
 def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
   let mut ps := #[]
@@ -151,6 +176,8 @@ def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
       let sol := f.solutionFor p
       unless ← sol.pathExists do ps := ps.push s!"{relOf c p}: no solution at {relOf c sol}"; continue
       let solText ← IO.FS.readFile sol
+      if let .ok cfg := ← CheckConfig.load f.checkToml then
+        ps := ps ++ (byNameProblems cfg solText).map (s!"{f.relDir}/check.toml: " ++ ·)
       let starter := Text.normalizeNewlines (← IO.FS.readFile p)
       -- a `-- @shipped` region keeps the starter's body (a review's flawed proof, an AI item's
       -- proof); every other region must be the placeholder the solution rebuilds to
@@ -159,10 +186,17 @@ def lintItems (c : Ctx) (dir : FilePath) : IO (Array String) := do
       | .ok ch => if ch != starter then
           ps := ps.push s!"{relOf c p}: the starter differs from the challenge rebuilt from its solution"
       if let .ok scan := Gap.scan starter then
+        let cfgDefs := ((← CheckConfig.load f.checkToml).toOption.map (·.learnerDefs)).getD #[]
         for r in scan.regions.filter (·.shipped) do
-          unless f.id.kind matches .review | .ai _ do
+          -- a fix-the-code exercise ships the buggy body of a `learner_defs` definition
+          -- (open-11-01-fix-the-code-items §1)
+          let holdsDef := (scan.body r).any fun l => cfgDefs.any fun d =>
+            ((Grade.codeTokens l).toList.take 3).contains ((d.splitOn ".").getLastD d) && (Grade.codeTokens l).contains "def"
+          unless f.id.kind matches .review | .ai _ | .part _ "review" || holdsDef do
             ps := ps.push s!"{relOf c p}:{r.openLine}: `-- @shipped` is for review and AI items only (GAP {r.id})"
-          unless scan.hasMarker r do
+          -- a shipped `helpers` region is the teammate's helper; the item's other regions carry
+          -- the markers that make the starter state
+          unless scan.hasMarker r || r.kind == .helpers do
             ps := ps.push s!"{relOf c p}:{r.openLine}: the shipped region GAP {r.id} needs a `-- GAP` marker on one of its lines, so the item starts in its starter state"
           if (scan.body r).all Text.isBlank then
             ps := ps.push s!"{relOf c p}:{r.openLine}: the shipped region GAP {r.id} ships nothing; drop `-- @shipped`"
@@ -200,6 +234,14 @@ def cmdDevGen (c : Ctx) (args : List String) : IO UInt32 := do
             | some l => ((urls.find? fun (u : String × Json) => u.1 == l.id).map fun (u : String × Json) => u.2).getD (toJson "")
             | none => toJson s!"/learn/prove-it/{n}/"
           urls := urls.push (s!"x/{f.id}", toJson s!"{page.getStr?.toOption.getD ""}#{f.id}")
+  -- checkpoints, capstones and drills: the same item lints (open-CP1-engine-requests §1.5)
+  for d in ← setFolders c do
+    g := { g with problems := g.problems ++ (← lintItems c d) }
+    -- every part the protected mirror holds is a part of the learner's set folder (the set's rule
+    -- counts the mirror's parts, so a mirror folder that is not a part would never pass)
+    for n in ← mirrorParts c d do
+      unless ← ((← partDir d (n.splitOn "-")) / "check.toml").pathExists do
+        g := { g with problems := g.problems.push s!"{relOf c d}: the solution mirror holds part `{n}` (a graded file without a `.check.toml` sidecar), but {relOf c d} has no part folder with a check.toml for it; `./prove check` on the set would report it missing" }
   unless cards.isEmpty do
     g := { g with files := g.files.push (c.layout.root / "drills" / "CARDS.md",
       "<!-- Generated by ./prove dev gen from the card blocks; do not edit. -->\n# Review cards\n\n" ++ "\n".intercalate cards.toList) }
@@ -213,11 +255,11 @@ def cmdDevGen (c : Ctx) (args : List String) : IO UInt32 := do
       if let some d := p.parent then IO.FS.createDirAll d
       IO.FS.writeFile p t; IO.println s!"wrote {rel}"
   ok := (← writeOrCheck c (c.layout.generatedDir / "short-urls.json") (Json.mkObj urls.toList) check) && ok
-  -- browser versions of Essentials Warm-up and Core practice (§10.6)
+  -- browser versions of Warm-up and Core practice (§10.6)
   let (live, liveProblems) ← browserVersions c k
   g := { g with problems := g.problems ++ liveProblems }
   ok := (← writeOrCheck c (c.layout.generatedDir / "live.json") (Json.mkObj [
-    ("_comment", "Generated by ./prove dev gen: a live.lean-lang.org link to the starter of every Essentials Warm-up and Core exercise (AUTHORING 10.6). Never edited by hand."),
+    ("_comment", "Generated by ./prove dev gen: a live.lean-lang.org link to the starter of every Warm-up and Core exercise of a lesson on a path, core package (AUTHORING 10.6). Never edited by hand."),
     ("caveat", Live.caveat), ("items", Json.mkObj live.toList)]) check) && ok
   for p in g.problems do IO.eprintln s!"problem: {p}"
   return if ok && g.problems.isEmpty then exitPass else exitFail

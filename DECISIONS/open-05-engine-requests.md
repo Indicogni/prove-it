@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 Engine requests from the chapter 05 lead
 
-Status: resolved 2026-11-30: the engine requests by the engine owner (each has a **Resolved** line), the site items (§5.3, the site half of §5.5, a site copy of the §5.6 lint) by the site owner (below). Recorded 2026-11-29 by the chapter 05 lead while planning the reference chapter. Each item names the evidence, the workaround chapter 05 uses now, and what would let it drop the workaround. What chapter 05 still has to apply is listed in "Chapter follow-ups" at the end.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); resolved 2026-11-30: the engine requests by the engine owner (each has a **Resolved** line), the site items (§5.3, the site half of §5.5, a site copy of the §5.6 lint) by the site owner (below). Recorded 2026-11-29 by the chapter 05 lead while planning the reference chapter. Each item names the evidence, the workaround chapter 05 uses now, and what would let it drop the workaround. What chapter 05 still has to apply is listed in "Chapter follow-ups" at the end.
 
 ## 1. Message kinds for three errors the chapter shows
 
@@ -161,3 +161,7 @@ The engine now supports what the sections above asked for; these chapter-side ed
 ## Chapter applied (chapter 05, 2026-11-30)
 
 All seven chapter follow-ups are applied: (1) ` -- @shipped` on line 15 of both review files; (2) Gate 05 and the twin use `axioms_by_name` (the four constructive laws `constructive`) and their hidden `#print axioms` pins are removed; (3) `05-ai2` uses the `hypotheses` table; (4) `witness_applies` in `05-05-ex2` and `05-05-ex2m`; (5) 05-03's LAB is `:::lab tactic-predictor model=05-connectives/demos/NotGoalMoves` (front matter `lab: tactic-predictor`); (6) 05-01 IN YOUR EDITOR uses the new wording; (7) the twin drops `set_option genCtorIdx false in`. §1: `OrLikeAnd`, `IffApplied` and `AndPatternOnOr` are error demos (`anonymous-constructor`, `function-expected`, `rcases-failed`) with no `#guard_msgs`; 05-02 and 05-04 show their generated output with `{{output}}`. §5.1/§6.4: `demos/TruthTableVerdicts.lean` stays until a CI workflow runs `scripts/ci/truth-table-check.sh`; its docstring says so. Nothing is committed.
+
+## Integrator resolution (2026-12-01)
+
+- **§5.1, §6.4 (workflow step): resolved.** `.github/workflows/proofs.yml` runs `scripts/ci/truth-table-check.sh`, `scripts/ci/quantifier-game-check.sh` and `node site/tools/evaluation-stepper-lean.mjs --run` after the selftest (AUTHORING §11 places them in `labs.yml`, which does not exist yet; they move there with it). Chapter 05 may delete `demos/TruthTableVerdicts.lean` once it no longer cites it.

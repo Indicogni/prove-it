@@ -66,7 +66,7 @@ answer: x) It builds, with no error and no warning at all.
 answer: x) A only: if q fails, p cannot hold, or the rule would give q.
 - x: Right. The lab shows A true in every row and B false in one: p false, q true.
 - y: "The rule never fires" is right, and it is the reason B fails: when p is false the rule says nothing about q, so q may still be true. The row p false, q true breaks B.
-- z: Negating both sides is not enough; A also swaps them. B keeps the order and breaks in the row p false, q true. Lesson 05-06 names the two: A uses the contrapositive, B is the inverse.
+- z: Negating both sides is not enough; A also swaps them. B keeps the order and breaks in the row p false, q true. 05-06 Contradiction, contrapositive and classical reasoning names the two: A uses the contrapositive, B is the inverse.
 - w: A false side does not switch a formula off. Every row gets a value, and in rows where p is false, `p → q` is true; that is this lesson's subject.
 
 ## 05-06 · Contradiction, contrapositive and classical reasoning
@@ -75,7 +75,7 @@ answer: x) A only: if q fails, p cannot hold, or the rule would give q.
 answer: y) Yes, with `Classical.em`; the axiom list then shows a classical axiom.
 - x: Lean's core rules are constructive, but its library adds excluded middle as a theorem that rests on an axiom. Proof by contradiction is allowed. What you get in return is a record: the axiom shows up in the theorem's axiom list.
 - y: Right. The proof is one line, and `#print axioms` shows what it cost.
-- z: `decide` (lesson 01-05) needs a decision procedure for the proposition, a program that computes whether it holds (lesson 03-01). For a `p` Lean knows nothing about, there is no such program. "Every proposition is true or false" is the principle in question, not a computation.
+- z: `decide` (01-05 A test is a theorem about one input) needs a decision procedure for the proposition, a program that computes whether it holds (03-01 Prop is not Bool). For a `p` Lean knows nothing about, there is no such program. "Every proposition is true or false" is the principle in question, not a computation.
 
 **05-06-b.** `by_cases h : P` splits a proof into the case where `P` holds and the case where it does not. A proof splits on `3 ∣ n` (read "3 divides n") this way. Does it depend on a classical axiom?
 answer: y) No: whether 3 divides n can be computed, and `by_cases` uses that.

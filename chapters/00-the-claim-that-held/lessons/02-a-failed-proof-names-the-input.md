@@ -70,10 +70,11 @@ kind: number
 prompt: A proof about clamp must handle every input, so it works one branch at a time. Its first splitting step looks at clamp's first test, x < lo. How many cases are open right after that step?
 answer: {{fact 00-the-claim-that-held/demos/ClampNoGuard#s2 goals_after}}
 band: exact | Right: one case where x < lo holds and one where it does not. Each case carries its condition as an assumption, so the proof knows which branch it is in.
-band: close | A count of cases is exact. The test x < lo has two outcomes, true or false, and the split keeps one case for each.
+band: =1 | You kept only the branch that applies, but a proof does not know which branch applies: it must handle both outcomes of x < lo, one case each. | misc=split-picks-branch
+band: =3 | You split every branch of clamp at once. The split looks at one if; the second if is split later, inside the case where x < lo is false. | misc=split-all-branches
 band: low | Zero would mean the split finished the work. A split never closes a case by itself: each outcome of the test becomes a case that still needs its own argument. | misc=split-closes
 band: high | Too many. One split looks at one if, and makes one case for each outcome of that test. The second if of clamp waits until later. | misc=split-all-branches
-band: other | If you said three, you split every branch of clamp at once. The split looks at one if; the second if is split later, inside the case where x < lo is false. If you said one, you kept only the branch that applies, but a proof does not know which branch applies: it must handle both. | misc=split-count-off
+band: other | One split looks at one if, x < lo, and keeps one case for each of its two outcomes. The second if of clamp is split later, inside the case where x < lo is false.
 ```
 
 ## LAB
@@ -83,7 +84,7 @@ A proof in Lean is a list of steps. After each step Lean shows the **proof state
 Two things to know before you start. The dots `·` at the start of some lines **focus** on one case: inside a dotted block, Lean works on that case alone, and the theater shows only that case's goal. And when a step cannot close its case, Lean reports an error there, sets that case aside as unproved, and goes on to the next `·` block. Later frames show only the second case because of that focus, not because the first case was solved.
 
 :::lab proof-theater model=00-the-claim-that-held/demos/ClampNoGuard caption="What you're looking at: Lean's own proof states for the claim about clamp, one step at a time; at the step omega cannot close, the theater shows its message in place."
-Switch on Predict mode. Before each step, say how many goals Lean will show after it; a **goal** is what you must show, and each open case is one goal. Count only the goals of the case you are in. The last step of each case is `omega`, a step that settles arithmetic. Find the step where `omega` could not close its case, and read the message it prints there. At the step that fails, the theater keeps showing the case `omega` could not close, so count one goal there; the next step moves on to the second case. The final frame shows the last case, not the theorem: "no goals left" there means that case closed. The theorem as a whole is still unproved, because its first case failed.
+Switch on Predict mode. Before each step, say how many goals Lean will show after it; a **goal** is what you must show, and each open case is one goal. The last step of each case is `omega`, a step that settles arithmetic. Find the step where `omega` could not close its case, and read the message it prints there. At the step that fails, the theater keeps showing the case `omega` could not close, so count one goal there; the next step moves on to the second case.
 :::
 
 :::reveal a
@@ -134,7 +135,7 @@ The proof attempt does something different from the tests: it follows the code o
 
 ### Where omega got stuck
 
-A **tactic** is a command that changes the proof state. This attempt uses three: `unfold` writes a definition out in full, `split` does a **case analysis** on an `if` (one case where its test is true, one where it is false), and `omega` settles arithmetic. You write them yourself later: `unfold` arrives in 07-01, `omega` in 07-05, `split` in chapter 09. The first step, `unfold clamp`, writes the definition of `clamp` into the claim:
+A **tactic** is a command that changes the proof state. This attempt uses three: `unfold` writes a definition out in full, `split` does a **case analysis** on an `if` (one case where its test is true, one where it is false), and `omega` settles arithmetic. You write them yourself later: `unfold` arrives in 07-01, `omega` in 07-05, `split` in 09-03. The first step, `unfold clamp`, writes the definition of `clamp` into the claim:
 
 :::state 00-the-claim-that-held/demos/ClampNoGuard@s1 after
 
@@ -206,7 +207,7 @@ Here an evaluation turned the message into a real counterexample. That is not al
 
 {{output 00-the-claim-that-held/demos/SquareOmega}}
 
-The claim in `SquareOmega.lean` is that x ⋅ x is never below zero. The constraint asks for `a ≤ -1` with `a := x * x`: a square below zero. No integer fits: a negative number times itself is positive, so is a positive one, and zero times itself is zero. If no numbers fit, no counterexample exists: the claim is true and `omega` was too weak. The same file proves it with other steps.
+The claim in `SquareOmega.lean` is that x · x is never below zero. The constraint asks for `a ≤ -1` with `a := x * x`: a square below zero. No integer fits: a negative number times itself is positive, so is a positive one, and zero times itself is zero. If no numbers fit, no counterexample exists: the claim is true and `omega` was too weak. The same file proves it with other steps.
 :::
 
 ### The same shape in mathematics
@@ -257,7 +258,7 @@ You should see:
 
 ## PRACTICE
 
-**Warm-up** (`00-02-ex1`, about five minutes): choose numbers for `lo`, `hi` and `x` that fit both lines of Lean's message, so that `clamp` returns a value above `hi`. Use an input of your own, not the lesson's 10, 5 and 3; try one with x = 0. Write numbers from 0 up: negative numbers in your files come in a later lesson, so the check refuses `-1` here, although `Int` itself has negatives. You write values, not proofs. Checking with `./prove` needs the workbench from {{lesson 00-05}}; until then, the browser version is the way in: {{live 00-the-claim-that-held/exercises/02-ex1-an-input-nobody-tested/UntestedInput}}
+**Warm-up** (`00-02-ex1`, about five minutes): choose numbers for `lo`, `hi` and `x` that fit both lines of Lean's message, so that `clamp` returns a value above `hi`. Use an input of your own, not the lesson's 10, 5 and 3; try one with x = 0. Write numbers from 0 up: negative numbers in your files come in {{lesson 01-02}}, so the check refuses `-1` here, although `Int` itself has negatives. You write values, not proofs. Checking with `./prove` needs the workbench from {{lesson 00-05}}; until then, the browser version is the way in: {{live 00-the-claim-that-held/exercises/02-ex1-an-input-nobody-tested/UntestedInput}}
 
 :::exercises
 

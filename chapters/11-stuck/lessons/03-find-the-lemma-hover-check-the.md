@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [exact?, apply?, rw?, show_term]
-constructs: []
+constructs: [Nat.dvd_mul_right_of_dvd, Nat.dvd_mul_left_of_dvd, Nat.mod_lt]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -27,7 +27,7 @@ Three cards come back: how `rw` finds the piece of the goal it rewrites ({{lesso
 
 ## COMMIT
 
-Sometimes the claim is true and the step it needs is a fact someone has already proved: a **lemma**, a small theorem kept in the library so that others can use it. This lesson is about finding that lemma. Lesson 11-01 called this kind (d), a missing lemma.
+Sometimes the claim is true and the step it needs is a fact someone has already proved: a **lemma**, a small theorem kept in the library so that others can use it. This lesson is about finding that lemma. A stuck proof has one of four causes: (a) a bug in the code, (b) a false statement, (c) a carried statement too weak to pass along, or (d) a missing lemma; this lesson is about (d). On the core paths, {{lesson 11-01}} sorts all four.
 
 The code example is a ring buffer: a fixed row of `capacity` slots, used round and round, as a log or a queue of requests uses it. `nextSlot` gives the slot after `cursor`, wrapping from the last slot back to slot 0:
 
@@ -144,7 +144,7 @@ If you picked "the library has no lemma", you read a failed search as a report o
 
 ### Guess the name
 
-{{lesson 07-02}} gave the rule for equations: the name spells the left side, from the outside in (`Nat.mul_add` is about `n * (m + k)`). For other statements, the name spells the **conclusion** the same way, a word per symbol:
+{{lesson 07-02}} gave the rule for equations: the name spells the left side, from the outside in ({{name Nat.mul_add}} is about `n * (m + k)`). For other statements, the name spells the **conclusion** the same way, a word per symbol:
 
 | Symbol | Word | Read |
 |---|---|---|
@@ -155,7 +155,7 @@ If you picked "the library has no lemma", you read a failed search as a report o
 | `++` | `append` | joins two lists |
 | `.length` | `length` | the length of a list |
 
-The front part, `Nat.` or `List.`, is the namespace: the type the fact is about. Two cards from the chapter's file of cards:
+The front part, `Nat.` or `List.`, is the namespace: the type the fact is about. Mathlib keeps the words and often drops the namespace: its `dvd_trans` is {{name Nat.dvd_trans}} stated once for every type with an associative multiplication, so at `Nat` the two say the same. {{lesson 30-02}} reads Mathlib's names this way. Two cards from the chapter's file of cards:
 
 ```lean
 /-- info: List.length_append.{u} {α : Type u} {as bs : List α} : (as ++ bs).length = as.length + bs.length -/
@@ -167,15 +167,15 @@ The front part, `Nat.` or `List.`, is the namespace: the type the fact is about.
 #check Nat.dvd_add
 ```
 
-`List.length_append` reads "the length of an append"; `Nat.dvd_add` reads "divides a sum", from its two hypotheses `h₁` and `h₂`. In a name about a product, `_right` and `_left` name where the new (other) factor sits:
+{{name List.length_append}} reads "the length of an append"; {{name Nat.dvd_add}} reads "divides a sum", from its two hypotheses `h₁` and `h₂`. In a name about a product, `_right` and `_left` name where the new (other) factor sits:
 
 | Name | Conclusion | The new factor sits |
 |---|---|---|
-| `Nat.dvd_mul_right a b` (lesson 11-01) | `a ∣ a * b` | on the right (`b`) |
-| `Nat.dvd_mul_left a b` (lesson 11-01) | `a ∣ b * a` | on the left (`b`) |
+| `Nat.dvd_mul_right a b` | `a ∣ a * b` | on the right (`b`) |
+| `Nat.dvd_mul_left a b` | `a ∣ b * a` | on the left (`b`) |
 | `Nat.dvd_mul_right_of_dvd h c` | `a ∣ b * c`, from `h : a ∣ b` | on the right (`c`) |
 
-`_of_` introduces a hypothesis: `Nat.dvd_mul_right_of_dvd` reads "divides a product with a new factor on the right, from a `dvd`":
+`_of_` introduces a hypothesis: {{name Nat.dvd_mul_right_of_dvd}} reads "divides a product with a new factor on the right, from a `dvd`":
 
 ```lean
 /-- info: Nat.dvd_mul_right_of_dvd {a b : Nat} (h : a ∣ b) (c : Nat) : a ∣ b * c -/
@@ -189,7 +189,7 @@ A wrong guess fails loudly. Here someone guessed the length fact backwards:
 - Lean underlines the name after `#check`, on line {{fact 11-stuck/demos/WrongGuess first_error_line}}: the command is fine; the name is the problem.
 - "Unknown constant" means no declaration with exactly that name exists here. Lean does not suggest near misses.
 - The cause: the guess reads the statement inside out, `append` then `length`. The conclusion starts with the length of an append.
-- The fix: reorder the words, `List.length_append`, and `#check` again.
+- The fix: reorder the words, {{name List.length_append}}, and `#check` again.
 :::
 
 ### Let Lean search
@@ -264,7 +264,7 @@ example (cursor capacity : Nat) (h : 0 < capacity) :
   exact Nat.mod_lt _ h -- @at p1
 ```
 
-`exact` may unfold definitions while it compares; the search only compares shapes. Once `unfold nextSlot` writes out the remainder, the shape is `x % y < y` and the search finds `Nat.mod_lt`. Reason one: **the goal is folded behind a definition.**
+`exact` may unfold definitions while it compares; the search only compares shapes. Once `unfold nextSlot` writes out the remainder, the shape is `x % y < y` and the search finds {{name Nat.mod_lt}}. Reason one: **the goal is folded behind a definition.**
 :::
 
 :::two-handed math name="the even product, searched"
@@ -280,7 +280,7 @@ theorem even_product_of_left (n : Nat) (h : 2 ∣ n) : 2 ∣ n * (n + 1) := by
   exact?
 ```
 
-Reason two: **the goal needs two steps**, here a case split and then a lemma. The missing step, `2 ∣ n ∨ 2 ∣ n + 1` (read `∨` as "or"), is `omega`'s territory ({{lesson 10-02}}). The finished proof is the even product of {{lesson 11-01}}, with a searched lemma per case in place of the `Nat.dvd_trans` chain:
+Reason two: **the goal needs two steps**, here a case split and then a lemma. The missing step, `2 ∣ n ∨ 2 ∣ n + 1` (read `∨` as "or"), is `omega`'s territory ({{lesson 10-02}}). The finished proof is the even product, with a searched lemma per case (on the core paths, {{lesson 11-01}} proved it with a {{name Nat.dvd_trans}} chain instead):
 
 ```lean
 theorem even_product (n : Nat) : 2 ∣ n * (n + 1) := by
@@ -331,7 +331,7 @@ This is search by type signature. Haskell's Hoogle finds a function from a type 
 :::
 
 :::from-math
-On paper, "by a standard lemma" hides a name you would look up. With Mathlib the library is far larger, so the ladder matters more: lesson 30-03 climbs it at that scale, with natural-language search and the `hint` tactic added. The two reasons for a failed search stay the same.
+On paper, "by a standard lemma" hides a name you would look up. With Mathlib the library is far larger, so the ladder matters more: {{lesson 30-03}} climbs it at that scale, with natural-language search and the `hint` tactic added. The two reasons for a failed search stay the same. Whether a goal needs two steps depends on the library, though: Mathlib states the even product as a single fact, so there `exact?` closes `2 ∣ n * (n + 1)` in one step. Try it, optional and ungraded: {{live 11-stuck/live/EvenSearch}}
 :::
 
 ## IN YOUR EDITOR
@@ -360,6 +360,8 @@ To read the other search tactics, open `chapters/11-stuck/demos/SearchTactics.le
 
 The search tactics are turned off in every check of this lesson: use them while you work, then replace each call by the line it printed, so that the finished file names its lemmas. Read the printed line in the Infoview, or in the raw log that `./prove check` names on its last line, under "learner messages": the check itself does not echo it.
 
+From here, `split` and `simpa` are refused in the checks of this lesson and of 12-01, 12-02, 12-03, 12-05 and 12-06: the Mathematics express path runs through those lessons and skips the ones that teach the two tactics (09-03 and 10-05). Where you would split an `if`, write `by_cases h : c` and then `simp [f, h]` in each case; where you would write `simpa`, write `simp [...] at h ⊢` and then `exact h`.
+
 **Warm-up** (`11-03-ex1`, about 5 minutes): three facts the library proves. Guess each name, `#check` it, and close the goal with `exact`. In the browser: {{live 11-stuck/exercises/03-ex1-guess-the-name/GuessTheName}}
 
 <!-- lint-allow: number reason=minutes of practice, not a count of steps -->
@@ -378,7 +380,7 @@ Do either Core variant; both count.
 
 ## EXPLAIN IT
 
-Open `chapters/11-stuck/NOTES.md` (run `./prove notes 11` first if it does not exist yet) and answer the three prompts under 11-03, about the Core exercise you did (`11-03-ex2` or `11-03-ex2m`). In the first answer, read each lemma you used aloud, as the reveal of commit b read `Nat.mod_lt`.
+Open `chapters/11-stuck/NOTES.md` (run `./prove notes 11` first if it does not exist yet) and answer the three prompts under 11-03, about the Core exercise you did (`11-03-ex2` or `11-03-ex2m`). In the first answer, read each lemma you used aloud, as the reveal of commit b read {{name Nat.mod_lt}}.
 
 Compare your answers with "11-03 check your explanation" in `chapters/11-stuck/HINTS.md`.
 

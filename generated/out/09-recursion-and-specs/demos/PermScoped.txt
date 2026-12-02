@@ -1,4 +1,4 @@
 09-recursion-and-specs/demos/PermScoped  PermScoped.lean
-elaborated: 1 error (line 10, column 20: unexpected token '~'; expected ':=', 'where' or '|')
+elaborated: 1 error (line 10, column 19: unexpected token '~'; expected ':=', 'where' or '|')
 chapters/09-recursion-and-specs/demos/PermScoped.lean:10:19: error: unexpected token '~'; expected ':=', 'where' or '|'
 as expected: parse-error

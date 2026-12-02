@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 Integrator requests from the chapter 05 lead
 
-Status: open question (integrator); the site parts of §3 and §6.5 resolved 2026-11-30 (below). Recorded 2026-11-29 by the chapter 05 lead. Evidence comes from a policy spike: candidate reference solutions for every chapter 05 lesson, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`.
+Status: §4, §6.1 and §5 resolved 2026-12-01 by the chapter 05 fixer ("Chapter 05 fixer resolution", below); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); the reading-only row of §1 resolved 2026-12-01 by the owner (DECISIONS/0006 #7); otherwise open question (integrator); the site parts of §3 and §6.5 resolved 2026-11-30 (below). Recorded 2026-11-29 by the chapter 05 lead. Evidence comes from a policy spike: candidate reference solutions for every chapter 05 lesson, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`.
 
 ## 1. Registry and schedule
 
@@ -12,6 +12,8 @@ Status: open question (integrator); the site parts of §3 and §6.5 resolved 202
 | `∧`, `→`, `¬`, `∀`, `∃` count as introduced at 00-03 (the reading card), so check 12 allows them in any later learner line, including `¬` before 05-03. | `generated/constructs.core.json` `introducedBy` | The briefs keep `¬` out of 05-01 and 05-02 exercises and `↔` out of 05-01 to 05-03. | Decide whether a reading-only introduction should count for the policy. |
 | `Or.elim` and `And.left` resolve to constants with no construct entry, so check 12 lets them through. | spike items with `exact Or.elim h …` pass | No required solution uses them; `Or.elim` may appear only in a `:::deeper` fold. | None, unless the integrator prefers explicit rows. |
 | A leading-dot name (`.inl`) is refused. | "write the full name `Or.inl` instead of `.inl`" | Every course file writes `Or.inl`, `Or.inr`. | None. |
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #7).** On the row "`∧`, `→`, `¬`, `∀`, `∃` count as introduced at 00-03": a reading-only introduction does not count for the policy in learner regions and reference solutions; there the first introduction that is not reading-only counts (AUTHORING §3.7 rule 5, amended). Course text may still show them from 00-03. The engine carries a reading-only mark into the registry; the integrator marks the 00-03 row.
 
 ## 2. Misconception M25 at 05-04
 
@@ -74,3 +76,22 @@ Two rows of §1 changed with `open-05-library-constants.md`: check 12 now refuse
 
 - §3: the reference page lists every chapter's `local_tags` entries of the shape `{tag, lesson, belief, truth}` under "Chapter tags", each with an anchor `#tag-<tag>` and a link to its lesson. Plain-string tags (the site fixture) are accepted and not listed. The shape choice itself stays with the integrator.
 - §6.5: below 760 px the repo strip is no longer sticky (it still starts collapsed), so it never covers Proof Theater's controls; checked at 390 px on 05-01.
+
+## Integrator resolution (2026-12-01)
+
+- **§1 nomatch: no change.** `nomatch` stays term-only; solutions write `exact nomatch h`.
+- **§1 arithmetic and order: resolved** (`open-01-construct-rows.md`).
+- **§1 Or.elim, And.left: no rows.** Check 12 refuses them, as the chapter wants; `h.1` and `h.2` are the course's projections. `And.symm` and `id` likewise stay unscheduled.
+- **§2: resolved.** `{ "lesson": "05-04", "note": "revisit" }` is in `M25.json` and in 05-04's `misconceptions`.
+- **§3: confirmed.** `local_tags` entries have the shape `{tag, lesson, belief, truth}`; the site lists them on the reference page.
+- **§6.2: resolved.** 05-01: `Nat.instDvd`; 05-03: `≠` (registry kind `«term_≠_»`) and `Int.lt_trichotomy`; 05-06: `Classical.propDecidable`; `Nat.dvd_add` at 04-03 (`open-04-integrator-requests.md` §1). The engine registered all five.
+- **§6.3: resolved.** 03-04 owns the `Nat.dvd_trans` card (schedule unchanged); CURRICULUM's 03-04 entry names the `Nat.dvd_refl` and `Nat.dvd_trans` cards, and its 04-04 entry says 04-04 uses the card 03-04 introduces.
+
+## Engine owner, owner rulings 0006 (2026-12-01)
+
+**Owner ruling 0006 #7, engine applied (2026-12-01).** A schedule row may mark introductions reading-only: `"reading_only": true` (every item of the row) or `"reading_only": ["def"]` (the listed items). `./prove dev constructs` (and `dev tactics`) carry the mark into `introducedBy` as `"readingOnly": true`; check 12 and every reference run skip such an introduction, and a refusal names only the lessons that are not reading-only ("`¬` … is introduced in 05-03"); the site and `{{name}}` still read the introduction. Build-time `#guard`s in `Common.Registry` and `Prove.Dev.Registry`. The marks themselves are the integrator's (the 00-03 row; `def` at 01-01). Until they land no verdict changes: the decider's run with the five 00-03 introductions removed (ruling 7, evidence) already showed the same verdicts as the real tree.
+
+## Chapter 05 fixer resolution (2026-12-01)
+
+- **§4 and §6.1: resolved.** The four SVGs exist in their home chapters, so the lessons place them and list them in front matter, which now equals `chapter.json`: I9 in 05-01 REASON, after the paragraph that names 03-02's rule (a proof of `A → B` is a function); I21 after the `#print Or` block (05-02) and after the `#print False` block (05-03); I7 in 05-04 after the state at `IffGoals@c1`, one state later than §4 asked, because its caption names a combinator and `<;>` is defined between `@b2` and `@c1`; I149 at the start of 05-06 "Four moves that look alike". Captions and misreads are §4's, with the register's misread spelling for I9 and the I149 caption reworded (next item). `node site/build.mjs` no longer warns that 05 front matter differs from the register placements.
+- **§5: resolved.** `math/chapters/05-connectives/live/RealSignSplit.lean` (namespace `RealSignSplit`, `import Mathlib`) holds `nonzero_cases` (`lt_or_gt_of_ne`) and `ne_zero_of_cases` (`rcases`, then `ne_of_lt` and `ne_of_gt`). The math package is now set up on the build machine: the file elaborates with no message under `cd math && lake env lean`, and `./prove dev facts --only 05` reports "goal met: pass" with axioms `propext`, `Classical.choice`, `Quot.sound`. 05-03's `:::from-math` fold carries `{{live 05-connectives/live/RealSignSplit#ne_zero_of_cases}}`. Engine fix needed for this (engine owner to review): `./prove dev facts` made one shard per folder, so `math/chapters/05-connectives/` was a second shard "05" that overwrote `generated/facts/05.json` with its one fact, and each shard's stale-output pass deleted the other's outputs. `tools/Prove/Dev/Facts.lean` now merges a chapter's core and math folders into one shard and looks for an output's source in both packages (about 8 lines). The same applies to chapter 04's proposed `math/chapters/04-the-proof-state/live/RealAddPos.lean`.

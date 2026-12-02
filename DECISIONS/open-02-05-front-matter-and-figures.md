@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02-05 Lesson 02-05: two construct tokens, a figure inside a fold, a borrowed figure
 
-Status: open. Part 1 is blocking for 02-05's "lint: 0 errors" (§16.2); part 2 is worked around (round 1); part 3 is closed. Recorded 2026-12-01 by the 02-05 lesson builder.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Part 1 is blocking for 02-05's "lint: 0 errors" (§16.2); part 2 is worked around (round 1); part 3 is closed. Recorded 2026-12-01 by the 02-05 lesson builder. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
 
 ## 1. Two construct tokens cannot be written in front matter (site, engine, or integrator)
 
@@ -35,6 +35,8 @@ Chapter applied, round 1 (chapter 02 fixer, 2026-12-01): I18 is now placed in th
 
 The SVG's bottom note changed from "ordinary code works on the bottom two floors" to "values live in types; the universes are Type, Type 1, and so on", because values are not a universe floor. When figures may sit inside `:::deeper`, move the directive into the fold, as its last line.
 
+**Site owner, 2026-12-01: resolved.** A body-less `:::figure` (and `:::instances`) may sit inside `:::deeper` or `:::preview`, and its caption stays off the core clock with the fold. I18 can move into the universes fold.
+
 ## 3. Figure I153 is not drawn yet (chapter 01; record)
 
 I153 (binder kinds, home 01-04) is listed in 02-05's front matter and register placement, and `chapters/01-values-types-functions/figures/` has no `I153-*.svg` on 2026-12-01. 02-05 leaves the directive out and shows the three binder kinds as a table in REASON ("How Lean finds `+`"). When the SVG exists, insert directly after that table:
@@ -50,3 +52,7 @@ Chapter applied, 2026-12-01 (chapter 02 integrator): the SVG exists; the directi
 ## 4. New demo (record)
 
 `demos/TwoPrinters.lean` (with `.check.toml`, `expect = "pass"`) pins what 02-05 says about the two printer classes: `Repr` versus `ToString` output for one vector, list printers built from either, "No deriving handlers have been implemented for class `ToString`", and `#eval` using a hand-written `ToString` when a type has no `Repr`. It uses `++` and string literals (rows `append`, `str-lit` in `open-02-registry.md`); demos are not policed.
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved.** The registry key `deriving Repr, BEq, DecidableEq, Hashable` is respelled `deriving` (registry, schedule, `chapter.json`, front matter), since the lesson now shows only `Repr` and `BEq`; `[C α]` keeps its spelling as a quoted front-matter item. 02-05 also lists the `#check`-card classes `Add`, `Mul`, `BEq`, `Repr`, `ToString`, `Hashable` (constants, uncounted).

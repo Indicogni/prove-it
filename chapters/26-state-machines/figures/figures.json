@@ -4,6 +4,19 @@
   "chapter": "26",
   "figures": [
     {
+      "id": "I63b",
+      "title": "Bounded state exploration: a trace, complete, or out of fuel",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-02"
+        }
+      ],
+      "misread": "no violation found means safe"
+    },
+    {
       "id": "I91",
       "title": "A transition system and `Reachable`",
       "form": [

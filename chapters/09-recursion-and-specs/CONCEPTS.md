@@ -136,7 +136,7 @@ Each `?` is a measure Lean could not prove smaller at the call. The fix is `term
 error: Type mismatch
   rfl
 has type
-  ?m = ?m
+  ?m.1 = ?m.1
 but is expected to have type
   gcdSub 12 18 = 6
 ```

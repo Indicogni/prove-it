@@ -4,7 +4,9 @@
 # Proofs (AUTHORING §11): the core package through the engine. `./prove check --all` (every item
 # as shipped against `expect`, every protected solution as a reference against `goal`), the
 # generated-data checks, and `./prove dev selftest` (the planted variants, the grader's attack
-# corpus, the authoring lints on the planted courses and the extractor golden cases).
+# corpus, the authoring lints on the planted courses and the extractor golden cases); the lab
+# cross-checks, every recorded gate, checkpoint and capstone attack (scripts/ci/gate-attacks.mjs)
+# and the protected evidence files (scripts/ci/evidence-check.mjs).
 # Sharding by chapter lands with the chapters (Phase 1); today one job runs everything.
 # The comparator job is non-blocking (`continue-on-error`) until it has passed on main five times
 # in a row (owner ruling 6, DECISIONS/0000-owner-rulings.md); `--sandbox` is still a stub.
@@ -75,6 +77,28 @@ jobs:
       - name: ./prove dev selftest
         if: ${{ !cancelled() }}
         run: ./prove dev selftest
+
+      - name: Set up Node (lab cross-checks and the attack runner)
+        if: ${{ !cancelled() }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Lab cross-checks (Truth Table, Quantifier Game, Evaluation Stepper verdicts on the pinned Lean)
+        if: ${{ !cancelled() }}
+        run: |
+          scripts/ci/truth-table-check.sh
+          scripts/ci/quantifier-game-check.sh
+          node site/tools/evaluation-stepper-lean.mjs --run
+
+      - name: Every recorded gate, checkpoint and capstone attack is refused
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/gate-attacks.mjs
+
+      - name: Protected evidence files elaborate
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/evidence-check.mjs
 
       - name: Keep the raw logs of a failing run
         if: ${{ failure() }}

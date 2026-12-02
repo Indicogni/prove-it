@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06 `names_used` counts a name that the final proof never uses
 
-Status: open question (engine). Not blocking. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine). Not blocking. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
 
 ## Evidence
 
@@ -14,3 +14,9 @@ Nothing changes in the item: the README and hints ask for the lemma, and the ker
 ## Request
 
 Count `names_used` on the elaborated final term of the theorem (after `have` bodies that are never used are dropped), not on the syntax, so that a name mentioned only in a dead `have` does not count.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Deferred, with an estimate.** Counting `names_used` on the elaborated term (dead `have`s dropped, as check 13 does) means a clean-process check and a request field: about 30 lines. `names_used` is a skill check (honour-system level, §8.6); planned before chapter 20.

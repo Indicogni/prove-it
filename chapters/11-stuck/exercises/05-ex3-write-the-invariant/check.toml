@@ -6,9 +6,8 @@
 # claim itself (`Weak w` or its body) fails inv_step: 0, 100, 50 satisfies it and `arrive` gives
 # savings 150; `Weak` by name is refused by check 11 as an object. `./prove dev vacuity 11-05-ex3`:
 # True fails inv_weak, False fails inv_start, `w = start` fails inv_step (author refutations in
-# solutions/…/vacuity/). The reference uses `+` in Inv and in the `by_cases` line, refused by
-# check 12 until the `+` row of DECISIONS/open-01-construct-rows.md lands; search = true covers
-# ite_eq_left and ite_eq_right (DECISIONS/open-11-construct-rows.md). The two witnesses apply
+# solutions/…/vacuity/). The reference uses `+` in Inv and in the `by_cases` line (01-01 row) and
+# ite_eq_left and ite_eq_right (11-01 rows, DECISIONS/open-11-construct-rows.md). The two witnesses apply
 # inv_step and inv_weak to the start, so they need inv_start, the real work.
 expect          = "sorry"
 goal            = "pass"
@@ -19,4 +18,3 @@ witness         = ["inv_step_witness", "inv_weak_witness"]
 witness_applies = { inv_step_witness = "inv_step", inv_weak_witness = "inv_weak" }
 hypotheses      = "all-used"
 vocabulary      = ["Nat", "WriteTheInvariant.Wallet", "WriteTheInvariant.Wallet.checking", "WriteTheInvariant.Wallet.savings", "WriteTheInvariant.Wallet.inTransit"]
-search          = true

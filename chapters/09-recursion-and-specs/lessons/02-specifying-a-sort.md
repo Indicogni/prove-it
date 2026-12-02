@@ -1,7 +1,7 @@
 ---
 id: 09-02
 title: Specifying a sort
-minutes: 37
+minutes: 39
 track: essentials
 branch: spine
 lane: none
@@ -114,7 +114,7 @@ A spec comes in one of two kinds:
 
 | Kind of spec | What you write | What the theorem says | Example |
 |---|---|---|---|
-| reference implementation | a second, plain function `spec` | `impl x = spec x` | `fibFast_eq` in {{lesson 09-01}} |
+| reference implementation | a second, plain function `spec` | `impl x = spec x` | `fibFast_eq` in {{lesson 09-01}}, on the core paths |
 | property | a statement `P` about an input and an output | `P x (impl x)` | the sort spec below |
 
 A sort's spec is a property: it does not say how to sort, only how to recognise a sorted rearrangement of the input. It has two halves:
@@ -306,7 +306,7 @@ Other specs name their two halves by what they say. Gate 09 asks for a function 
 
 ### Membership, one element at a time
 
-The membership half says "the result is in the list". `x ∈ xs` is read "`x` is an element of `xs`" and typed `\in`. To prove or use it, you look at the list one element at a time with `List.mem_cons`, whose card is in `demos/PrintSpecs.lean`:
+The membership half says "the result is in the list". `x ∈ xs` is read "`x` is an element of `xs`" and typed `\in`. To prove or use it, you look at the list one element at a time with {{name List.mem_cons}}, whose card is in `demos/PrintSpecs.lean`:
 
 ```lean
 /--
@@ -338,7 +338,11 @@ Every list of one element is sorted: the rule `single` concludes it, with nothin
 :::
 
 :::from-math
-Core Lean already proves both halves for its own merge sort, `List.mergeSort`: `List.pairwise_mergeSort` says the output is in order, stated with `List.Pairwise`, and `List.mergeSort_perm` that it is a permutation of the input; their cards are in `demos/PrintSpecs.lean`. A mathematics library such as Mathlib (chapter 30) does the same for its sorts, for any order. Neither half is left to tests.
+Core Lean already proves both halves for its own merge sort, `List.mergeSort`: `List.pairwise_mergeSort` says the output is in order, stated with `List.Pairwise`, and `List.mergeSort_perm` that it is a permutation of the input; their cards are in `demos/PrintSpecs.lean`. Neither half is left to tests. Mathlib (chapter 30) goes one step further: it defines sortedness once, for a list of any type with an order, proves both halves for its own insertion sort, and proves that its sortedness says the same as core's `List.Pairwise (· ≤ ·)`.
+
+Live link (optional, ungraded): the file below shows Mathlib's cards for each of these, both halves on `[3, 1, 2]`, and `insertionSort_sorts`, the lesson's `IsSortOf` stated for every list in any linear order. Open it, then state and prove the same pair for the descending order `(· ≥ ·)`. Mathlib names the lemmas for that order by writing `GE` where the file's names have `LE`.
+
+{{live 09-recursion-and-specs/live/MathlibSort}}
 :::
 
 :::from-code

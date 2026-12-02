@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP1-after-07/states/2-the-witness-that-falls-short/ANSWERS.toml
+expect     = "sorry some_window_allows"
+goal       = "pass"
+locked     = ["some_window_allows"]
+witness    = "none reason=no hypotheses: the statement holds for every number of requests"
+hypotheses = "all-used"
+banned     = "gate"

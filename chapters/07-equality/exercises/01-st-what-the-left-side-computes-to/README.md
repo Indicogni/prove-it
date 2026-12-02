@@ -13,7 +13,7 @@ A teammate wanted to show that the optimiser rule `e * 1 ⇒ e` is sound, on cha
 ./prove check chapters/07-equality/demos/MulOneStuck.lean
 ```
 
-1. In `ANSWERS.toml`, under `computes_to`, write what the left side `(e.mul (Expr.num 1)).eval` computes to, once nothing more computes. Work it out with the definitions: one line of `eval`, then the lines of `*` (`a * 0 = 0`, `a * (m + 1) = a * m + a`), then `+`. Write it as Lean prints it, with `e.eval` for `Expr.eval e` and a space on each side of `+`. You can test a candidate in the editor: on the goal, `change <candidate> = e.eval` is accepted when the candidate computes to the same thing as the left side. Lean also accepts the frames on the way, so pick the one where nothing more computes. Undo the line afterwards.
+1. In `ANSWERS.toml`, under `computes_to`, write what the left side `(e.mul (Expr.num 1)).eval` computes to, once nothing more computes. Work it out with the definitions: one line of `eval`, then the lines of `*` (`a * 0 = 0`, `a * (m + 1) = a * m + a`), then `+`. You can test a candidate in the editor: on the goal, `change <candidate> = e.eval` is accepted when the candidate computes to the same thing as the left side. Lean also accepts the frames on the way, so pick the one where nothing more computes. Undo the line afterwards.
 2. Prove `eval_mul_one_of` in the starter. `rfl` cannot do it, and the fact the proof needs is in `hz`. `exact` compares types by computation, so you need no `change` line.
 
 Repo path: `chapters/07-equality/exercises/01-st-what-the-left-side-computes-to/`

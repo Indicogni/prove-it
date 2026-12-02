@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [exfalso, contradiction]
-constructs: [¬, False, absurd, nomatch, False.elim]
+constructs: [¬, False, absurd, nomatch, False.elim, ≠, Int.lt_trichotomy]
 requires: []
 lens: both
 lab: tactic-predictor
 lab_model: 05-connectives/demos/NotGoalMoves
-figures: [I49]
+figures: [I21, I49]
 recall: [05-02-a, 05-01-b, 04-03-a]
 skills: [reading-goals, intent]
 milestone: 0
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: what splitting a proof of an "or" leaves you with ({{lesson 05-02}}), how to take a proof of an "and" apart ({{lesson 05-01}}), and what `intro` does to a goal (lesson 04-03). The first matters most today: this lesson splits a proof of something that has no constructors at all.
+Three cards come back: what splitting a proof of an "or" leaves you with ({{lesson 05-02}}), how to take a proof of an "and" apart ({{lesson 05-01}}), and what `intro` does to a goal ({{lesson 04-03}}). The first matters most today: this lesson splits a proof of something that has no constructors at all.
 
 ## COMMIT
 
@@ -124,6 +124,8 @@ constructors:
 #print False
 ```
 
+:::figure I21 caption="What you're looking at: Or and False drawn as trees of constructors, next to List and Nat." misread="only data types are inductive"
+
 The list after `constructors:` is empty. That one fact has two consequences, the two halves of this lesson.
 
 **You cannot build a proof of `False`.** There is no constructor to build it with. You can only be handed one, as a hypothesis, or get one from a function that returns it, such as `hnp : ¬p`.
@@ -175,7 +177,7 @@ theorem not_editor_of_not_edit (editor canEdit : Prop) (editRule : editor → ca
   exact editRule hEditor -- @at s3 -- @safe
 ```
 
-`intro hEditor` proves the arrow inside `¬editor`, and the goal becomes `False`. `hNoEdit` is a function that ends in `False`, so `apply hNoEdit` works backward (lesson 04-03): to get `False`, give `hNoEdit` a proof of `canEdit`. `apply` with a hypothesis is a CHOICE in general; here it is harmless.
+`intro hEditor` proves the arrow inside `¬editor`, and the goal becomes `False`. `hNoEdit` is a function that ends in `False`, so `apply hNoEdit` works backward ({{lesson 04-03}}): to get `False`, give `hNoEdit` a proof of `canEdit`. `apply` with a hypothesis is a CHOICE in general; here it is harmless.
 :::
 
 :::two-handed math name="the divisor of a sum"
@@ -236,7 +238,7 @@ If you picked "`hNoEdit` already contradicts the goal", you expected `contradict
 :::
 
 :::deeper
-`trivial` (lesson 03-02) has a list of closing moves: `assumption`, `rfl`, `contradiction`, `decide`, `True.intro`, and {{name And.intro}} followed by `trivial` on each half. It tries them from the end of that list to the start (Lean tries the newest first) and keeps the first that succeeds. `demos/TrivialOrder.lean` shows the order: on `1 = 1`, with `h : 1 = 1` in the context, the proof `trivial` built uses `decide`, not `h`:
+`trivial` ({{lesson 03-02}}) has a list of closing moves: `assumption`, `rfl`, `contradiction`, `decide`, `True.intro`, and {{name And.intro}} followed by `trivial` on each half. It tries them from the end of that list to the start (Lean tries the newest first) and keeps the first that succeeds. `demos/TrivialOrder.lean` shows the order: on `1 = 1`, with `h : 1 = 1` in the context, the proof `trivial` built uses `decide`, not `h`:
 
 ```lean
 /--
@@ -352,7 +354,7 @@ The sign split, as you would write it. Let x be an integer with x ≠ 0. By tric
 :::
 
 :::from-math
-This is intuitionistic negation: ¬P is defined as P → ⊥, and *ex falso* is the elimination rule for ⊥, which has no introduction rule. Proving ¬P by assuming P and deriving ⊥ needs no excluded middle, unlike proving P by refuting ¬P ({{lesson 05-06}}). Over the reals the sign split follows from trichotomy for the order on ℝ.
+This is intuitionistic negation: ¬P is defined as P → ⊥, and *ex falso* is the elimination rule for ⊥, which has no introduction rule. Proving ¬P by assuming P and deriving ⊥ needs no excluded middle, unlike proving P by refuting ¬P ({{lesson 05-06}}). Over the reals the sign split follows from trichotomy for the order on ℝ. The way back, from `x < 0 ∨ 0 < x` to `x ≠ 0` for a real `x`, is a short Mathlib exercise: open it, delete the proof, and rebuild it with `rcases` and the order lemmas `ne_of_lt` and `ne_of_gt`. {{live 05-connectives/live/RealSignSplit#ne_zero_of_cases}}
 :::
 
 ## IN YOUR EDITOR

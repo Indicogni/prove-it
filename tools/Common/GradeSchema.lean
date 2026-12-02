@@ -146,6 +146,16 @@ structure GradeRequest where
   /-- Check 11: constants a learner statement or definition may never use, whatever `vocabulary`
   says (the implementation and the mutants, §8.5). -/
   forbidVocab : Array String := #[]
+  /-- Check 11: logical-core names this item removes (`vocabulary_deny`, open-12-04-vocabulary §1,
+  open-12-gate-requests §1). -/
+  vocabularyDeny : Array String := #[]
+  /-- Modules compiled into the workspace's `libs/` folder that the graded module may import: the
+  library variant of check 19 (`libs`), the learner's modules of `meta = "module"`. -/
+  libModules : Array String := #[]
+  /-- Check 16: the module the CLI compiled into the workspace, before learner code ran, from the
+  protected solution with the hidden fragment appended (`HiddenRef`); each hidden declaration of
+  the graded module must state what it states there. Empty: nothing to compare. -/
+  hiddenRefModule : String := ""
   /-- Graded declarations whose remediation lesson is known (`-- @lesson NN-LL`), as pairs. -/
   lessons : Array (String × String)
   /-- `((first, last), lesson)`: hidden-fragment lines (1-based, in the fragment) that a

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 02-00, "Structures are products": a field is a function `Frac -> Nat`; a structure update builds a
+# new value and leaves `half` unchanged (#halfDen = 2, #thirdDen = 3); equal fields are equal values
+# by `rfl`. With `&&`: 1/2 ~ 0/0 and 0/0 ~ 5/7 (#chain = true) but not 1/2 ~ 5/7 (#ends = false), so
+# cross-multiplication is not transitive once (0, 0) is a value. Do not define Frac.mul or
+# Frac.isNumber here: 02-01-ex2m asks for them.
+expect = "pass"

@@ -3,7 +3,7 @@ elaborated: 1 error (line 43: Type mismatch)
 chapters/02-data-you-define/review/AccessTable.lean:43:61: error: Type mismatch
   rfl
 has type
-  ?m = ?m
+  ?m.1 = ?m.1
 but is expected to have type
   canDo Role.auditor Action.deployService = false
 starter state: as shipped, as expected (error type-mismatch); fill the GAP regions next

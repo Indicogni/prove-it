@@ -20,8 +20,8 @@
   <g class="fig-card closed"><rect x="154" y="134" width="124" height="40" rx="6"/></g>
   <text class="fig-ink" x="216" y="162" text-anchor="middle">proof of verified</text>
   <text class="fig-muted" x="150" y="204" text-anchor="middle">no hole left, no goal left</text>
-  <rect class="fig-fence" x="12" y="216" width="22" height="12" rx="3"/>
-  <text class="fig-muted" x="40" y="226">dashed: a hole, still a goal</text>
+  <rect class="fig-open" x="12" y="216" width="22" height="12" rx="3"/>
+  <text class="fig-muted" x="40" y="226">dotted: a hole, still a goal</text>
   <g class="fig-card closed"><rect x="12" y="232" width="22" height="12" rx="3"/></g>
   <text class="fig-muted" x="40" y="242">solid: filled by a move</text>
 </svg>

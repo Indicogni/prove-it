@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "the capstone passes with the audit and one option; the other option stays in its starter state (capstone.toml: required, one_of)"
+item     = "capstone-essentials-sort"
+command  = "check --capstone essentials"
+target   = "none"
+copy     = "solutions/capstones/essentials/audit capstones/essentials/audit"
+verdict  = "pass"
+exit     = 0
+message  = 'capstone-essentials: passed \(audit, sort;'
+also     = 'capstone-essentials-sums  SumsPart.lean[^\n]*\n(.*\n)*starter state: as shipped'
+owner    = "CLI"

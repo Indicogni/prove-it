@@ -9,7 +9,7 @@ answer: x) No: it uses the claim for `k` to prove it for `k + 1`, and from `0` t
 - y: The second part assumes the claim for one number, `k`, and must produce it for a different number, `k + 1`. A circular proof would use the claim for `k + 1` to prove the claim for `k + 1`. Lean refuses that kind of proof; the callout after the reveal shows it.
 - z: Nothing is checked number by number. The proof is two finite parts, a case for `0` and one step that works for any `k`, and Lean checks each part once. Every natural number is `0` or some `k + 1`, so the two parts cover them all.
 
-**08-01-b.** Lesson 07-01 showed that `rfl` cannot close `0 + n = n`, because `+` takes apart the number on its right. What can prove it?
+**08-01-b.** 07-01 Why n + 0 reduces and 0 + n does not showed that `rfl` cannot close `0 + n = n`, because `+` takes apart the number on its right. What can prove it?
 answer: z) Induction on `n`: a case for `0`, and a step that uses the claim for `k`.
 - x: `+` takes apart the number on its right, and opening it needs to know whether `n` is `0` or some `k + 1`. When it is `k + 1`, one opening turns `0 + (k + 1)` into `(0 + k) + 1`, and `0 + k` is the same problem for a smaller unknown. However often you open `+`, an unknown is left; only a fact about `0 + k` ends it.
 - y: `decide` computes a closed claim, one with no variables, to `true` or `false`. With `n` in the claim there is nothing to compute, and `decide` refuses before it starts.
@@ -26,7 +26,7 @@ answer: y) Yes: lists are built by [] or ::, one case each, with a hypothesis ab
 **08-02-b.** In that step, the goal multiplies `k + 1` by `k + 2`, and the hypothesis in the context says `2 * sumTo k = k * (k + 1)`. Does `omega` close the goal?
 answer: x) No: a product of two expressions that contain k is, to omega, one unknown number.
 - x: Right. To `omega`, the product is one more unknown number, an atom, and nothing tells it how that atom relates to `k`.
-- y: `omega` does linear arithmetic on `Nat`: adding, comparing, and multiplying by a fixed number. A product of two expressions that both contain `k` is outside that part, as lesson 07-05 showed for `x * y`.
+- y: `omega` does linear arithmetic on `Nat`: adding, comparing, and multiplying by a fixed number. A product of two expressions that both contain `k` is outside that part, as 07-05 Proofs by calculation, and a first arithmetic closer showed for `x * y`.
 - z: `omega` does use the hypothesis: it solves the equation in it for its product, an atom, and substitutes. But the goal's product is a different atom, `(k + 1)` times `(k + 2)`, and no fact `omega` holds mentions it.
 
 ## 08-03 · Trees: one hypothesis per child
@@ -54,7 +54,7 @@ answer: y) It can still be true: `ih` is about one accumulator, the goal about a
 **08-04-b.** You want `sumLoop n 0 = sumTo n`, the case the program calls. Which plan works?
 answer: z) Prove `sumLoop n acc = sumTo n + acc` for every `acc` first, then take `acc` to be 0.
 - x: In the step, the loop moves on with the accumulator `0 + (k + 1)`, not `0`, so a hypothesis about `sumLoop k 0` does not fit. The special case is stuck for the same reason as commit a.
-- y: `n` is still a variable, and `decide` settles only claims without free variables (lesson 08-01). It refuses this goal.
+- y: `n` is still a variable, and `decide` settles only claims without free variables (08-01 Dominoes and the recursion mirror). It refuses this goal.
 - z: Right. The general claim is the one an induction can carry: its hypothesis covers the accumulator `0 + (k + 1)` that the step needs. The case at 0 then follows in one rewrite.
 
 ## 08-05 · Strong and functional induction
@@ -81,6 +81,6 @@ answer: y) Refuses it: rules build `Ev 4`, and nothing tells `decide` how to run
 
 **08-06-b.** In a proof you hold `h : Ev 1`, a proof that 1 is even by the rules, and you write `cases h`. How many goals are left after that line?
 answer: x) None: neither rule can conclude `Ev 1`.
-- x: Right. No rule fits, so there is nothing left to prove. As with `False` in lesson 05-03, a hypothesis that nothing could have built ends the proof.
+- x: Right. No rule fits, so there is nothing left to prove. As with `False` in 05-03 False has no constructors; ¬P is P → False, a hypothesis that nothing could have built ends the proof.
 - y: `cases` keeps a goal only for a rule whose conclusion can be `Ev 1`. The rule `zero` concludes `Ev 0`, and `add_two` concludes `Ev` of a number that is at least 2. Neither can be `Ev 1`, so both are dropped.
-- z: In lesson 05-02, `rcases` split a proof of `p ∨ q` into one case per constructor. A proof of `Ev 1` is a value of an inductive type too, so `cases` can ask which constructor built it.
+- z: In 05-02 Disjunction is an inductive with two constructors, `rcases` split a proof of `p ∨ q` into one case per constructor. A proof of `Ev 1` is a value of an inductive type too, so `cases` can ask which constructor built it.

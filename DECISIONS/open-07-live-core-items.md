@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07 Browser links for Core-track exercises
 
-Status: open question (CLI owner). Recorded 2026-12-01 by the chapter 07 round-2 fixer. Not blocking.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (CLI owner). Recorded 2026-12-01 by the chapter 07 round-2 fixer. Not blocking.
 
 ## Evidence
 
@@ -14,3 +14,9 @@ No `{{live}}` macro in 07-03 and 07-04. The other three lessons keep theirs.
 ## Request
 
 Generate live entries for Core-track Warm-up and Core exercises too: in chapter 07, `07-03-ex1`, `07-03-ex2`, `07-03-ex2m`, `07-04-ex1`, `07-04-ex2`, `07-04-ex2m`. When they exist, the chapter adds "In the browser: {{live …}}" to each PRACTICE line, as in 07-02.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved.** `./prove dev gen` writes `generated/live.json` entries for the Warm-up and Core exercises of every lesson on the Essentials, Software or Mathematics path in the core package, so 07-03 and 07-04 items get theirs.

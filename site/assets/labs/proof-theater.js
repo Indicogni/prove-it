@@ -6,7 +6,7 @@
 // Left: the source with the current tactic marked. Right: the goals exactly as Lean printed
 // them. Position 0 is the state before the first tactic; position k is the state after step k.
 
-import { parseStates, stepDelta } from './state-parse.js';
+import { parseStates, stepDelta, theoremTally } from './state-parse.js';
 
 export function mount(fig, data, api) {
   const { h, glyphs, goalList, badge, messages, announce, typing } = api;
@@ -15,6 +15,8 @@ export function mount(fig, data, api) {
   const openBox = fig.querySelector('.pt-open');
   let decls = [];
   let decl = null;
+  let tally = [];
+  let glosses = {};
   let pos = 0;
   let predict = false;
   let pending = false; // in predict mode: the after-state stays hidden until the learner commits
@@ -34,6 +36,9 @@ export function mount(fig, data, api) {
   const delta = h('p', { class: 'pt-delta delta' });
   const ivBox = h('div', { class: 'pt-iv', 'aria-live': 'polite' });
   const legend = h('p', { class: 'pt-legend muted small' });
+  // The source pane folds away; under about 600 px it starts closed so the Infoview stays near the
+  // controls (DECISIONS/open-11-theater-after-error §2).
+  const srcFold = h('details', { class: 'pt-srcfold' }, h('summary', { class: 'lbl', text: 'Source' }));
   const rail = h('ol', { class: 'pt-rail', 'aria-label': 'Steps' });
   const left = h('div', { class: 'pt-left' });
   const live = h('div', { class: 'lab-live pt-live', tabindex: '0', role: 'group', 'aria-label': 'Proof Theater. Left and right arrows step through the proof; Enter shows every hypothesis; slash finds a hypothesis.' },
@@ -44,6 +49,7 @@ export function mount(fig, data, api) {
     h('div', { class: 'pt-grid' }, left, h('div', { class: 'pt-right' }, tac, delta, ivBox, legend)), rail);
 
   const steps = () => decl.steps;
+  const shortName = (n) => String(n || '').split('.').pop();
   const goalsAt = (k) => (k === 0 ? (steps()[0]?.before || []) : steps()[k - 1].failed ? steps()[k - 1].before : steps()[k - 1].after);
 
   function paintSource() {
@@ -67,12 +73,17 @@ export function mount(fig, data, api) {
     return caseFilter ? gs.filter((g) => (g.case || '') === caseFilter) : gs;
   }
 
+  const t0 = () => tally[pos] || { open: 0, failed: 0, notRun: false };
+
   function paintIv() {
     const s = pos ? steps()[pos - 1] : null;
     const gs = goalsAt(pos);
+    const t = t0();
     ivBox.replaceChildren();
     if (pending) {
-      const ask = h('div', { class: 'pt-ask' }, h('p', { class: 'prompt' }, 'How many goals after ', h('code', {}, glyphs(s.tactic.split('\n')[0])), '?'));
+      // The count asked for is what the Infoview shows: inside a · block, that case's goals only.
+      const ask = h('div', { class: 'pt-ask' }, h('p', { class: 'prompt' }, 'How many goals will the Infoview show after ', h('code', {}, glyphs(s.tactic.split('\n')[0])), '?'),
+        h('p', { class: 'muted small', text: s.before[0]?.case ? `Count the goals of the case you are in (case ${s.before[0].case}), as the Infoview shows them, not every goal of the theorem.` : 'Count the goal cards the Infoview shows.' }));
       const row = h('div', { class: 'conf' });
       for (let n = 0; n <= 4; n++) {
         row.append(h('button', { type: 'button', class: 'btn', text: n === 4 ? '4 or more' : String(n), onclick: () => reveal(n) }));
@@ -83,7 +94,11 @@ export function mount(fig, data, api) {
       return;
     }
     const shown = filterGoals(gs);
-    ivBox.append(goalList(shown, caseFilter ? `Goals in case ${caseFilter}` : pos === 0 ? 'Goals at the start' : 'Goals after this step'));
+    if (t.notRun) ivBox.append(h('p', { class: 'iv-fail notrun' }, h('span', { class: 'g', 'aria-hidden': 'true', text: '–' }), ' Not run: the step above failed.'));
+    else if (!gs.length && t.failed && !s?.failed) ivBox.append(h('p', { class: 'iv-fail' }, h('span', { class: 'g', 'aria-hidden': 'true', text: '✗' }), ' This case is closed; the theorem has a failed case.'));
+    else ivBox.append(goalList(shown, caseFilter ? `Goals in case ${caseFilter}` : pos === 0 ? 'Goals at the start' : 'Goals after this step'));
+    if (t.failed || t.open !== gs.length) ivBox.append(h('p', { class: 'pt-whole muted small', text: `The whole theorem: ${t.failed ? `${t.failed} case${t.failed === 1 ? '' : 's'} failed, ` : ''}${t.open} goal${t.open === 1 ? '' : 's'} open.` }));
+    if (s?.anchor && glosses[s.anchor]) ivBox.append(h('p', { class: 'pt-gloss' }, h('span', { class: 'lbl', text: 'In words' }), ` ${glosses[s.anchor]}`));
     if (caseFilter && shown.length < gs.length) ivBox.append(h('p', { class: 'muted small', text: `${gs.length - shown.length} other goal${gs.length - shown.length > 1 ? 's' : ''} hidden by the case filter.` }));
     if (s?.failed) ivBox.prepend(h('p', { class: 'iv-fail' }, h('span', { class: 'g', 'aria-hidden': 'true', text: '✗' }), ' This step failed; the goals stay as they were.'));
     const m = s ? messages(s.messages) : null;
@@ -100,7 +115,7 @@ export function mount(fig, data, api) {
     if (gs.some((g) => g.case)) notes.push('“case …” says which branch a goal came from.');
     if (/\?_/.test(text)) notes.push('?_ is a hole that became a goal.');
     legend.textContent = notes.join(' ');
-    delta.replaceChildren(...(s ? stepDelta(s).words.map((w) => h('span', {}, glyphs(w))) : []));
+    delta.replaceChildren(...(s ? stepDelta(s).words.map((w) => h('span', {}, glyphs(t.failed && w === 'goal closed, no goals left' ? 'case closed' : w))) : []));
   }
 
   function reveal(n) {
@@ -108,8 +123,9 @@ export function mount(fig, data, api) {
     const s = steps()[pos - 1];
     const real = goalsAt(pos).length;
     const said = n >= 4 && real >= 4 ? real : n;
+    const t = t0();
     paint(false);
-    announce(fig, `You said ${n >= 4 ? '4 or more' : n}. Lean says ${real}. ${said === real ? 'Right.' : 'Count the cards.'} ${s.tactic.split('\n')[0]}.`);
+    announce(fig, `You said ${n >= 4 ? '4 or more' : n}. The Infoview shows ${real}. ${said === real ? 'Right.' : 'Count the cards.'}${t.open !== real || t.failed ? ` The whole theorem has ${t.open} open${t.failed ? ` and ${t.failed} failed` : ''}.` : ''} ${s.tactic.split('\n')[0]}.`);
   }
 
   function paintCases() {
@@ -121,15 +137,15 @@ export function mount(fig, data, api) {
   }
 
   function paintRail() {
-    rail.replaceChildren(h('li', {}, h('button', { type: 'button', class: 'pt-go', 'data-k': '0' }, h('span', { class: 'pt-n', text: 'Start' }), h('span', { class: 'pt-a', text: 'before the first tactic' }))),
-      ...steps().map((s, k) => h('li', {}, h('button', { type: 'button', class: `pt-go${s.failed ? ' failed' : ''}`, 'data-k': String(k + 1) },
+    rail.replaceChildren(h('li', {}, h('button', { type: 'button', class: 'pt-go', 'data-k': '0' }, h('span', { class: 'pt-n', text: 'Start' }), h('span', { class: 'pt-a', text: shortName(decl.decl) }))),
+      ...steps().map((s, k) => h('li', {}, h('button', { type: 'button', class: `pt-go${s.failed ? ' failed' : ''}${tally[k + 1]?.notRun ? ' notrun' : ''}`, 'data-k': String(k + 1) },
         h('span', { class: 'pt-n', text: `Step ${k + 1}` }), h('code', { class: 'pt-a' }, glyphs(s.tactic.split('\n')[0])), badge(s.label)))));
     rail.querySelectorAll('.pt-go').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.k), true)));
   }
 
   function paint(speak) {
     const n = steps().length;
-    counter.textContent = pos === 0 ? `Start · ${n} steps` : `Step ${pos} of ${n}`;
+    counter.textContent = pos === 0 ? `Start of ${shortName(decl.decl)} · ${n} steps` : `Step ${pos} of ${n}`;
     prevB.disabled = pos === 0;
     nextB.disabled = pos === n;
     const s = pos ? steps()[pos - 1] : null;
@@ -139,8 +155,10 @@ export function mount(fig, data, api) {
     paintIv();
     if (speak && !pending) {
       const gs = goalsAt(pos);
-      const words = s ? stepDelta(s).words.join(', ') : '';
-      announce(fig, pos === 0 ? `Start: ${gs.length} goal${gs.length === 1 ? '' : 's'}.` : `Step ${pos}: ${s.tactic.split('\n')[0]}. ${words ? words + '. ' : ''}${gs.length} goal${gs.length === 1 ? '' : 's'} now.`);
+      const t = t0();
+      const words = s ? stepDelta(s).words.map((w) => (t.failed && w === 'goal closed, no goals left' ? 'case closed' : w)).join(', ') : '';
+      const whole = t.failed || t.open !== gs.length ? ` The whole theorem: ${t.failed ? `${t.failed} failed, ` : ''}${t.open} open.` : '';
+      announce(fig, pos === 0 ? `Start of ${shortName(decl.decl)}: ${gs.length} goal${gs.length === 1 ? '' : 's'}.` : `Step ${pos}: ${s.tactic.split('\n')[0]}. ${words ? words + '. ' : ''}${gs.length} goal${gs.length === 1 ? '' : 's'} in view.${whole}`);
     }
   }
 
@@ -158,7 +176,7 @@ export function mount(fig, data, api) {
   allCb.addEventListener('change', () => { showAll = allCb.checked; paintIv(); });
   caseSel.addEventListener('change', () => { caseFilter = caseSel.value; paintIv(); });
   search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); paintIv(); });
-  declSel.addEventListener('change', () => { decl = decls[Number(declSel.value)]; pos = 0; paintCases(); paintRail(); paint(true); });
+  declSel.addEventListener('change', () => { decl = decls[Number(declSel.value)]; tally = theoremTally(decl.steps); pos = 0; paintCases(); paintRail(); paint(true); });
   live.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === '/' && !typing(e.target)) { e.preventDefault(); search.focus(); return; }
@@ -170,14 +188,25 @@ export function mount(fig, data, api) {
     if (e.key === 'Enter' && (e.target === live || e.target.classList.contains('iv-text'))) { e.preventDefault(); allCb.checked = !allCb.checked; showAll = allCb.checked; paintIv(); }
   });
 
-  function use(parsed, source, label) {
+  function use(parsed, source, label, gl) {
     decls = parsed.decls.filter((d) => d.steps.length);
     decl = decls[0];
+    tally = theoremTally(decl.steps);
+    glosses = gl || {};
     pos = 0;
     declSel.replaceChildren(...decls.map((d, k) => h('option', { value: String(k), text: d.decl })));
     declSel.hidden = decls.length < 2;
     left.replaceChildren();
-    if (source) left.append(srcWrap);
+    if (source && srcWrap) {
+      srcFold.open = !window.matchMedia('(max-width: 600px)').matches;
+      // One label: the fold's summary names the file; the static view's own label goes.
+      const lblP = srcWrap.querySelector(':scope > p.lbl');
+      const path = lblP && lblP.querySelector('code');
+      if (path) srcFold.querySelector('summary').append(' ', path);
+      if (lblP) lblP.remove();
+      srcFold.append(srcWrap);
+      left.append(srcFold);
+    } else if (source) left.append(h('p', { class: 'muted small', text: 'No source text.' }));
     else left.append(h('p', { class: 'muted small', text: `${label}: the file has no source text, so only the tactics are shown.` }));
     paintCases();
     paintRail();
@@ -187,8 +216,8 @@ export function mount(fig, data, api) {
   const parsed = parseStates(data);
   if (!parsed.ok) { announce(fig, 'This proof could not be read. The static view is still here.'); return; }
   stat.replaceWith(live);
-  use(parsed, true, data.decl);
-  announce(fig, `Proof Theater loaded: ${decl.decl}, ${steps().length} steps. Use the arrow keys to step.`);
+  use(parsed, true, data.decl, data.glosses);
+  announce(fig, `Proof Theater loaded: ${decl.decl}, ${steps().length} steps${decls.length > 1 ? `, one of ${decls.length} declarations` : ''}. Use the arrow keys to step.`);
 
   // Your own proof: .prove-out/proof-states.json, parsed in a Worker (5 MB cap, never uploaded).
   if (openBox && window.Worker) {
@@ -216,7 +245,7 @@ export function mount(fig, data, api) {
       file.text().then((t) => w.postMessage(t)).catch(() => { clearTimeout(timer); w.terminate(); msg.textContent = 'Could not read that file.'; });
     };
     input.addEventListener('change', () => { read(input.files?.[0]); input.value = ''; });
-    back.addEventListener('click', () => { use(parsed, true, data.decl); back.hidden = true; msg.textContent = ''; });
+    back.addEventListener('click', () => { use(parsed, true, data.decl, data.glosses); back.hidden = true; msg.textContent = ''; });
     for (const ev of ['dragenter', 'dragover']) drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); });
     for (const ev of ['dragleave', 'drop']) drop.addEventListener(ev, () => drop.classList.remove('over'));
     drop.addEventListener('drop', (e) => { e.preventDefault(); read(e.dataTransfer?.files?.[0]); });

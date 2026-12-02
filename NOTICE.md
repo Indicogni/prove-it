@@ -11,6 +11,7 @@ The course uses two licences (AUTHORING §14). Every file whose format allows a 
 |---|---|
 | `*.lean`, `*.lean.txt`, `*.toml`, `*.py`, `tools/**`, `scripts/**`, `site/**/*.{mjs,js,css}`, `site/templates/**`, the shims (`prove`, `prove.ps1`, `prove.cmd`), `tools.lock`, `wrangler.jsonc`, `.devcontainer/**`, `.vscode/**`, `.github/**`, `.gitignore`, `labs/**/*.json`, `generated/**`, and data and fixture files anywhere (`*.json`, `*.ndjson`, `*.txt`) | MIT ([`LICENSE`](LICENSE)) |
 | `*.md` (prose), lesson files, figures (`*.svg`) | CC BY-NC-SA 4.0 ([`LICENSE-TEXT`](LICENSE-TEXT)) |
+| `site/assets/fonts/*.woff2` (the font files, a third-party work; see below) | SIL Open Font License 1.1 ([`site/assets/fonts/OFL.txt`](site/assets/fonts/OFL.txt)) |
 
 **Proofs are yours to use.** Every Lean file in this repository, including the solutions under `solutions/` and `math/solutions/`, is MIT-licensed. You may reuse them commercially, under the terms of `LICENSE`. The prose that explains them is CC BY-NC-SA 4.0.
 
@@ -18,11 +19,12 @@ The course uses two licences (AUTHORING §14). Every file whose format allows a 
 
 ## Third-party software
 
-The course repository does not copy third-party code into its tree, except the small routine noted below. These tools are downloaded by `scripts/get-tools.sh` or `scripts/get-tools.ps1`, checked against `tools.lock`, and kept outside the repository (elan and the toolchain under `~/.elan`, downloads under the gitignored `.tools/`).
+The course repository does not copy third-party code into its tree, except the small routine and the font subset noted below. These tools are downloaded by `scripts/get-tools.sh` or `scripts/get-tools.ps1`, checked against `tools.lock`, and kept outside the repository (elan and the toolchain under `~/.elan`, downloads under the gitignored `.tools/`).
 
 - **Lean 4 and Lake** (the toolchain `leanprover/lean4:v4.36.0`). Apache-2.0. Downloaded by each learner, not redistributed. Library source (`Init`, `Std`, `Lean`) is referenced, never copied into this repository.
 - **elan**, the Lean toolchain manager. Apache-2.0 or MIT, at the user's option. Downloaded by each learner, not redistributed.
 - **Mathlib** and its dependencies (Batteries, Aesop, Qq, ProofWidgets, Plausible, LeanSearchClient, import-graph, lean4-cli), required by the math package at the Mathlib tag `v4.36.0`. Mathlib is Apache-2.0; each dependency carries its own licence file. Downloaded by each learner who uses `math/` (`lake exe cache get`), not redistributed.
+- **JuliaMono 0.63.2** by cormullion, as **Prove It Mono**: a glyph subset of the Regular and SemiBold weights, renamed as the licence requires of a modified version (JuliaMono is a Reserved Font Name). SIL Open Font License 1.1. Redistributed in `site/assets/fonts/` with the licence (`OFL.txt`); source archive, checksums and the rebuild command in `site/assets/fonts/README.md`.
 - **LZ-string** (the compression routine used by the live.lean-lang.org links). MIT. Vendored in the site's JavaScript with its notice, once the site port adds it.
 - **gitleaks** (pinned in `tools.lock`). MIT. CI only.
 - **axe-core** (CI only, installed by the site workflow for the accessibility check, never shipped). MPL-2.0.

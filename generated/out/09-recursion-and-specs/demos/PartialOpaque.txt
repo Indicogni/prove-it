@@ -1,3 +1,3 @@
 09-recursion-and-specs/demos/PartialOpaque  PartialOpaque.lean
 elaborated: no errors
-goal met: pass  (no sorry; axioms: none)
+goal met: pass  (no sorry)

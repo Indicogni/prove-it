@@ -46,11 +46,20 @@ def TacticPredicate.admits (p : TacticPredicate) (s : TacticShape) : Bool :=
    | some true, none => false
    | _, _ => true)
 
-/-- The lesson that introduces an entry on one path. `path = "*"` means every path. -/
+/-- The lesson that introduces an entry on one path. `path = "*"` means every path. A
+reading-only introduction (owner rulings 0006 #4 and #7: the spoken-reading card at 00-03, `def`
+at 01-01) lets course text show the entry from that lesson (`{{name}}`, the "Notation so far"
+card) but not a learner region or a reference solution write it: the policy skips it. -/
 structure Intro where
   path : String
   lesson : String
-  deriving Repr, BEq, Inhabited, ToJson, FromJson
+  readingOnly : Option Bool := none
+  deriving Repr, BEq, Inhabited, FromJson
+
+/-- `readingOnly` is written only when set, so the generated registries change only where a row
+is marked. -/
+instance : ToJson Intro := ⟨fun i => Json.mkObj ([("path", toJson i.path), ("lesson", toJson i.lesson)] ++
+  if i.readingOnly == some true then [("readingOnly", toJson true)] else [])⟩
 
 structure TacticEntry where
   /-- Stable id: `simp`, `simp-only`, `decide-kernel`, … -/
@@ -127,7 +136,7 @@ def availableOn (p : PathList) (intros : Array Intro) (lesson : String) : Bool :
   match p.lessons.findIdx? (· == lesson) with
   | none => false
   | some at_ =>
-    intros.any fun i =>
+    intros.any fun i => i.readingOnly != some true &&
       (i.path == "*" || i.path == p.name) &&
       ((p.lessons.findIdx? (· == i.lesson)).map (fun j => decide (j ≤ at_))).getD false
 
@@ -145,6 +154,9 @@ private def ma : PathList := { name := "math-express", lessons := #["05-01", "05
 #guard availableOnEveryPath #[sw, ma] #[{ path := "software", lesson := "05-02" },
                                          { path := "math-express", lesson := "05-01" }] "05-03"
 #guard !availableOnEveryPath #[sw, ma] #[{ path := "*", lesson := "05-01" }] "09-09"
+#guard !availableOnEveryPath #[sw, ma] #[{ path := "*", lesson := "05-01", readingOnly := some true }] "05-03"
+#guard availableOnEveryPath #[sw, ma] #[{ path := "*", lesson := "04-03", readingOnly := some true },
+                                         { path := "*", lesson := "05-01" }] "05-03"
 
 #guard TacticPredicate.any.admits TacticShape.plain
 #guard !TacticPredicate.any.admits { TacticShape.plain with config := #["+arith"] }

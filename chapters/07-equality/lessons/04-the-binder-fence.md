@@ -27,7 +27,7 @@ This lesson builds on {{lesson 07-02}}, {{lesson 04-03}} and {{lesson 06-02}}: w
 
 ## COMMIT
 
-In {{lesson 01-03}} you wrote functions as values: `fun x => 0 + x` is the function that takes a number, calls it `x`, and returns `0 + x`. Two functions can be the two sides of an equation, like any other values. The library fact {{name Nat.zero_add}} says `0 + n = n` for every number `n`.
+In {{lesson 01-03}} (or {{lesson 01-00}} on the fast lane) you wrote functions as values: `fun x => 0 + x` is the function that takes a number, calls it `x`, and returns `0 + x`. Two functions can be the two sides of an equation, like any other values. The library fact {{name Nat.zero_add}} says `0 + n = n` for every number `n`.
 
 ```commit
 id: a
@@ -82,7 +82,7 @@ example : (fun x : Nat => 0 + x) = (fun x => x) := by
 :::
 
 :::misconception M35 src=chapters/07-equality/demos/BinderFence.lean
-`rw` cannot rewrite a part of the goal that mentions a name bound inside it: the `x` of `fun x =>`, of `∀ x,`, or of a function handed to `List.map`. Name the variable first (`funext x`, `intro x`), then rewrite.
+`rw` cannot rewrite a part of the goal that mentions a name bound inside it: the `x` of `fun x =>`, of `∀ x,`, or of a function handed to {{name List.map}}. Name the variable first (`funext x`, `intro x`), then rewrite.
 :::
 
 :::reveal b
@@ -143,7 +143,7 @@ example : ∀ x : Nat, 0 + x = x := by
 #check List.map
 ```
 
-Read past the universe levels `.{u_1, u_2}`: given a function from `α` to `β` and a list of `α`s, it returns a list of `β`s. The fence is the `fun x =>` handed to it, not `List.map` itself:
+Read past the universe levels `.{u_1, u_2}`: given a function from `α` to `β` and a list of `α`s, it returns a list of `β`s. The fence is the `fun x =>` handed to it, not {{name List.map}} itself:
 
 ```lean src=chapters/07-equality/demos/BinderFence.lean
 /--
@@ -273,7 +273,7 @@ The third fence needs one more idea. Inside `List.map (fun p => p * 1) prices`, 
 Both two-handed examples run in the lab.
 
 :::two-handed math name="the doubling sequence"
-A sequence of natural numbers is a function from `Nat` to `Nat`, and two sequences are equal when they agree term by term. The sequence `2 * n` is the sequence `n + n`, by `Nat.two_mul`:
+A sequence of natural numbers is a function from `Nat` to `Nat`, and two sequences are equal when they agree term by term. The sequence `2 * n` is the sequence `n + n`, by {{name Nat.two_mul}}:
 
 ```lean src=chapters/07-equality/examples/FunctionsEqual.lean
 theorem double_seq : (fun n : Nat => 2 * n) = (fun n => n + n) := by
@@ -296,7 +296,7 @@ theorem price_map (prices : List Nat) :
   rw [hf] -- @at p4 -- @safe
 ```
 
-`hf` is an equation between two functions, so its left side, the whole `fun p => p * 1`, is the pattern. The rewrite replaces it inside the `List.map`, and both sides become the same.
+`hf` is an equation between two functions, so its left side, the whole `fun p => p * 1`, is the pattern. The rewrite replaces it inside the {{name List.map}}, and both sides become the same.
 :::
 
 In the price map, after `rw [hf]` the two sides are identical, and `rw`'s closing `rfl` ends the proof. Before that rewrite, the context holds `hf`:
@@ -309,7 +309,7 @@ Where the fence is, and what opens it:
 |---|---|---|
 | `(fun x => …) = (fun x => …)` | `fun x =>` | `funext x` |
 | `∀ x, …` | `∀ x,` | `intro x` ({{lesson 04-03}}) |
-| `xs.map (fun x => …)` | the `fun x =>` handed to `List.map` | a `have` that proves the function equation by `funext x`, then `rw` with it |
+| `xs.map (fun x => …)` | the `fun x =>` handed to {{name List.map}} | a `have` that proves the function equation by `funext x`, then `rw` with it |
 | any goal, a part that mentions no bound name | none | `rw` directly |
 
 :::preview

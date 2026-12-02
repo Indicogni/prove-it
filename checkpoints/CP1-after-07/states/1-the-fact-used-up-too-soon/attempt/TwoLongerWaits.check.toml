@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint 1 states task 1: the teammate's attempt, read with `./prove goals`. The answers are in
+# the protected mirror, solutions/checkpoints/CP1-after-07/states/1-the-fact-used-up-too-soon/,
+# never here: this file sits next to the task. The attempt elaborates and stops at `sorry`.
+expect = "sorry two_longer_waits"

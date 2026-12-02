@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 A Lean-only mode for `{{output}}`
 
-Status: open question (site owner, engine owner). Recorded 2026-11-30 by the chapter 04 fixer (round 1). Not blocking.
+Status: resolved 2026-12-01 by the site owner (both forms). Before: open question (site owner, engine owner). Recorded 2026-11-30 by the chapter 04 fixer (round 1). Not blocking.
 
 ## Evidence
 
@@ -24,3 +24,5 @@ At its first `{{output}}` (04-01, the `FeedTheWrongFact` fold) the lesson says w
 ## Request
 
 A variant such as `{{output <key> lean}}` (or `:::read-the-error` style rendering for `{{output}}`) that shows only Lean's messages, from the first `<file>:<line>:<col>:` line to the line before the verdict; or a visual split in the rendered box between the checker's header and verdict and Lean's lines.
+
+**Site owner, 2026-12-01: resolved.** Both. Every output box marks Lean's lines (from the first `<file>:<line>:<col>:` message to the line before the checker's verdict) with a rule at the left and mutes the checker's header and verdict, with a one-line key; and `{{output <key> lean}}` shows only Lean's lines, under "Lean says".

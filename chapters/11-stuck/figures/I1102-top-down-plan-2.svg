@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 374" role="img">
   <title>Frame 2: with one lemma still open, the theorem still rests on sorry</title>
-  <desc>Stepped figure, frame 2 of 4. At the top, a card for the theorem: 6 divides n(n+1)(n+2). Below it, the assembly: a card for the lemma six_dvd_of_two_three m, drawn as a function with two sockets, socket 1 needing 2 divides n(n+1)(n+2) and socket 2 needing 3 divides n(n+1)(n+2); an arrow leads from the assembly up to the theorem. Below the sockets, two plug cards, two_dvd_prod n and three_dvd_prod n, each with the statement it proves, and an arrow from each plug up into its socket. A legend says dashed means open, a sorry, and solid with a check means proved. In this frame the assembly lemma and two_dvd_prod are solid with a check, proved; three_dvd_prod is still dashed, sorry: open. The theorem card says not proved: one lemma is open. The assembly did not change.</desc>
+  <desc>Stepped figure, frame 2 of 4. At the top, a card for the theorem: 6 divides n(n+1)(n+2). Below it, the assembly: a card for the lemma six_dvd_of_two_three m, drawn as a function with two sockets, socket 1 needing 2 divides n(n+1)(n+2) and socket 2 needing 3 divides n(n+1)(n+2); an arrow leads from the assembly up to the theorem. Below the sockets, two plug cards, two_dvd_prod n and three_dvd_prod n, each with the statement it proves, and an arrow from each plug up into its socket. A legend says dotted means open, a sorry, and solid with a check means proved. In this frame the assembly lemma and two_dvd_prod are solid with a check, proved; three_dvd_prod is still dotted, sorry: open. The theorem card says not proved: one lemma is open. The assembly did not change.</desc>
   <defs>
     <marker id="i1102m2" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
   </defs>
@@ -27,14 +27,14 @@
   <text class="fig-ink" x="82" y="243" text-anchor="middle">two_dvd_prod n</text>
   <text class="fig-ink" x="82" y="258" text-anchor="middle">2 ∣ n(n+1)(n+2)</text>
   <text class="fig-closed" x="82" y="273" text-anchor="middle">✓ proved</text>
-  <rect class="fig-fence" x="155" y="226" width="125" height="54" rx="6"/>
+  <rect class="fig-open" x="155" y="226" width="125" height="54" rx="6"/>
   <text class="fig-ink" x="217" y="243" text-anchor="middle">three_dvd_prod n</text>
   <text class="fig-ink" x="217" y="258" text-anchor="middle">3 ∣ n(n+1)(n+2)</text>
   <text class="fig-accent" x="217" y="273" text-anchor="middle">sorry: open</text>
   <text class="fig-ink" x="150" y="300" text-anchor="middle">one lemma still open, so the</text>
   <text class="fig-ink" x="150" y="314" text-anchor="middle">theorem still rests on sorry</text>
-  <rect class="fig-fence" x="12" y="336" width="22" height="12" rx="3"/>
-  <text class="fig-muted" x="40" y="346" text-anchor="start">dashed: open, a sorry</text>
+  <rect class="fig-open" x="12" y="336" width="22" height="12" rx="3"/>
+  <text class="fig-muted" x="40" y="346" text-anchor="start">dotted: open, a sorry</text>
   <g class="fig-card closed"><rect x="12" y="354" width="22" height="12" rx="3"/></g>
   <text class="fig-muted" x="40" y="364" text-anchor="start">solid with a check: proved</text>
 </svg>

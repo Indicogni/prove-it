@@ -105,8 +105,12 @@ If you picked a warning, you expected Lean to notice the clash. If you picked a 
 
 In 05-05 the hypotheses were whole propositions, and the clash was a fact next to its negation. Here each hypothesis is an inequality between numbers, and each one alone is reasonable.
 
-:::familiar math
+:::familiar code
 Follow them together. `hMin` says the rate is at least 50, so twice the rate is at least 100. `hBurst` says the burst is at least twice the rate, so the burst is at least 100. `hCap` says the burst is at most 80. No number is at least 100 and at most 80.
+:::
+
+:::familiar math
+On paper this is the clash of an odd multiple of four, the math example of "Two theorems about nobody": `4 ∣ n` makes `n` even, `n % 2 = 1` makes it odd, and each condition alone has solutions while together they have none. In the limiter's numbers the chain is 100 ≤ 2 · rate ≤ burst ≤ 80, and 100 ≤ 80 is false.
 :::
 
 :::figure I1203 caption="What you're looking at: each rule as a bar on the line of possible bursts. At cap 80 the bars leave a gap, so no burst meets every rule; at cap 500 they overlap, and the witness sits in both." misread="a witness for each hypothesis separately is enough"
@@ -194,7 +198,7 @@ This is the **unused-variable linter**. A linter is an extra check that Lean run
 
 Read the warning for what it is. It says the proof did not use `hPaid`. It does not say the theorem is wrong, and it does not check the hypotheses for a clash: in `burst_is_huge` every rule is used, and there is no warning. It can also be silenced. The warning's hint offers a name that starts with `_`, and a proof can mention the hypothesis with `have _ := hPaid` without using it; `demos/LinterSilenced.lean` does both and builds with {{fact 12-honest-statements/demos/LinterSilenced warnings}} warnings. `./prove check` gives the same advice in its own words. In graded items it is advice, not a failure, because a proof that needs less than it was given has not failed.
 
-So the warning is a clue to follow, never a proof of consistency: it sends you to try a witness. If a witness exists, the unused hypothesis is only a note, "the theorem holds without it". In lesson 12-06 this lesson becomes one question of the audit checklist, **Hypotheses: can they all hold at once?**, answered by a witness, with the linter's warning as a clue to look for one.
+So the warning is a clue to follow, never a proof of consistency: it sends you to try a witness. If a witness exists, the unused hypothesis is only a note, "the theorem holds without it". In {{lesson 12-06}} this lesson becomes one question of the audit checklist, **Hypotheses: can they all hold at once?**, answered by a witness, with the linter's warning as a clue to look for one.
 
 :::paper
 Suppose the rate is at least 50, the burst is at least twice the rate, and the burst is at most 80. Twice the rate is at least 100, so the burst is at least 100. But the burst is at most 80, and 100 is more than 80, which is a contradiction. So no rate and burst satisfy all three rules, and every statement about "a limiter that meets the rules" is vacuously true. With the cap raised to 500, the rate 50 and the burst 100 satisfy all three rules, so the fixed rules describe at least one configuration.

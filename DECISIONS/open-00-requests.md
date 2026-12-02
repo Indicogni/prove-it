@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-00 Chapter 00: site, engine and integrator requests
 
-Status: engine items §5, §14, §15, §16 and §29 resolved 2026-12-01 by the engine owner (below); otherwise open (site owner: §1 to §4, §10 to §13, §19 to §22, §27, §30; engine owner: §5, §6, §14 to §16, §23, §29; integrator: §7 to §9, §17, §24 to §26, §28). **Blocking for chapter 00's definition of done (§16.2), marked by the round-1 fixer: §2, §3, §4, §5 and §14**, unless the owner records a deferral per AUTHORING §16.3. The others are not blocking: chapter 00 ships the workaround named in each section. Recorded 2026-11-30 by the chapter 00 lead; round-1 fixer additions dated below.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); engine items §5, §14, §15, §16 and §29 resolved 2026-12-01 by the engine owner (below); §8 resolved 2026-12-01 by the owner (DECISIONS/0006 #2); otherwise open (site owner: §1 to §4, §10 to §13, §19 to §22, §27, §30; engine owner: §5, §6, §14 to §16, §23, §29; integrator: §7 to §9, §17, §24 to §26, §28). **Blocking for chapter 00's definition of done (§16.2), marked by the round-1 fixer: §2, §3, §4, §5 and §14**, unless the owner records a deferral per AUTHORING §16.3. The others are not blocking: chapter 00 ships the workaround named in each section. Recorded 2026-11-30 by the chapter 00 lead; round-1 fixer additions dated below. Site requests resolved 2026-12-01 by the site owner (1, 2, 3, 4, 10, 11, 12, 13, 19, 20, 21, 22, 27, 30; a note under each). Chapter 00 applied the landed fixes 2026-12-01 (round-3 fixer, a note under each): §3, §4, §5, §7, §11, §12, §14, §15, §19, §22, §23, §28; §14 is no longer blocking. §10 waits on the integrator's M1 and M8 texts for 00-04.
 
 ## 1. Proof Theater: a plain-English gloss beside each step (site)
 
@@ -10,6 +10,8 @@ Status: engine items §5, §14, §15, §16 and §29 resolved 2026-12-01 by the e
 **What the chapter does now.** The lab runs in predict mode on `00-the-claim-that-held/examples/FirstProof` (00-03) and `00-the-claim-that-held/demos/ClampNoGuard` (00-02). The glosses sit in REASON, one short paragraph beside each `:::state <key>@<anchor> after` block.
 
 **Request.** An optional gloss per anchor that the theater shows under the state after that step, for example a model file `labs/models/proof-theater/<key>.json` holding `{ "v": 1, "glosses": { "s1": "You may assume h: p and q. You must show: q and p." } }`, rendered with `textContent` and listed in the static fallback. The build should refuse a gloss for an anchor the states file lacks, and a gloss that contains `⊢` (a gloss is prose, never a hand-typed state).
+
+**Site owner, 2026-12-01: resolved.** An optional `labs/models/proof-theater/<key>.json`, `{ "v": 1, "glosses": { "<anchor>": "<sentence>" } }`, puts a gloss ("In words") under the state after that step, in the lab and in its static view. The build refuses a gloss for an anchor the states file lacks, one that holds `⊢`, or one the prose lint refuses.
 
 ## 2. The spoken-reading card on every page (site)
 
@@ -20,6 +22,8 @@ Status: engine items §5, §14, §15, §16 and §29 resolved 2026-12-01 by the e
 **What the chapter does now.** 00-03 shows figure I41 and links the reference page's Unicode table.
 
 **Request.** A collapsible card in the sticky repo strip on every lesson page from 00-03 on, generated from `UNICODE`: glyph and spoken reading from 00-03, plus the input abbreviation from 01-01 (per path).
+
+**Site owner, 2026-12-01: resolved.** Every lesson from 00-03 on has a "Glyphs so far" card in its strip, generated from `UNICODE`: each glyph the course has shown up to that lesson, with its spoken reading, and the editor input from chapter 01 on (01-00 and 01-01). It folds like "Tactics so far" and links the reference table.
 
 ## 3. Generated figures I38 (course map) and I39 (spine and branches) (site)
 
@@ -36,6 +40,10 @@ Status: engine items §5, §14, §15, §16 and §29 resolved 2026-12-01 by the e
 
 **Request.** `:::figure I38` and `:::figure I39` rendered by `site/lib/figgen.mjs` from `course.json` and `paths.json` at build time (static SVG, both themes, readable at 360 px, no counts unless generated).
 
+**Site owner, 2026-12-01: resolved.** `:::figure I38` and `:::figure I39` are generated from `chapter.json` and `site/paths.json` (`courseMapSvg`, `spineSvg` in `site/lib/figgen.mjs`): theme-aware SVG, readable at 360 px, with counts only from the data. I38 draws one dot per planned lesson, Essentials filled, and a "Show one path" control dims the lessons off a path; I39 draws the spine, the two branches with their capstones, and Mastery. Both are on the home page (their `home` placements); a hand-drawn file for either fails the build. 00-05 and 12-06 can place the directives now.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** The hand-made spine and branches table in 00-05 "How this course works" is gone; the two directives of this section follow the paragraph on paths, which keeps one sentence naming Essentials. The built page carries both generated figures (`fig-map`, `fig-spine`).
+
 ## 4. The editor workbench card on the reference page (site)
 
 **Blocking** for chapter 00's definition of done (round-1 fixer, 2026-11-30), unless the owner defers it (§16.3). Round 1 cut the lesson's card to three rows (Infoview, hover, Restart File); the full card is in `CONCEPTS.md` 00-05, which is the source to move to the reference page.
@@ -45,6 +53,10 @@ Status: engine items §5, §14, §15, §16 and §29 resolved 2026-12-01 by the e
 **What the chapter does now.** 00-05 holds the card as a table in REASON.
 
 **Request.** A reference-page section rendered from one source, so 00-05 and the reference page cannot drift (for example a `site/pages/workbench.md` that the lesson embeds and the reference page includes).
+
+**Site owner, 2026-12-01: resolved.** One source, `site/pages/workbench.md` (the full card of `CONCEPTS.md` 00-05, with `{{lesson}}` links): the reference page shows it under "Workbench", and a lesson embeds it with the self-closing directive `:::workbench`. 00-05 can replace its table with the directive.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** 00-05 keeps its three-row card for chapter 01 and now links the full card on the [reference page](/learn/prove-it/reference/#workbench) (section `#workbench`), which the site renders from `site/pages/workbench.md`. The full card in `CONCEPTS.md` stays for terminal readers.
 
 ## 5. Hidden-check wording for value items (engine)
 
@@ -66,6 +78,8 @@ The last sentence is advice for theorem items; here there is no theorem, and it 
 
 - `00-ai1 --reference` prints "goal met: pass, checked by the kernel against the locked statement  (no sorry; axioms: none; statement matches; definitions unchanged; every hypothesis used; hidden checks pass; tactics within the 00-05 policy)". "every hypothesis used" should be left out when the locked statement has no hypothesis binders (round 2: `decide +kernel` builds one closed auxiliary proof, so the check has nothing to inspect; the README now says the phrase "says nothing here"), and the policy named should be the item's own lesson (`lesson: 00-04` in the README front matter), not the chapter's last lesson. `ai/1-forty-tests/check.toml` records why 00-05 is harmless here.
 - For the four value exercises the line says "tactics within the 00-0N policy" although nothing the learner writes is a tactic; "constructs within the 00-0N policy" would be accurate.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** Checked on a scratch copy: a wrong answer in 00-01-ex1 prints "a hidden check failed: `isPrime (secondPoly firstFailure) == false` is false for your answer", with no sentence about statements. Hint 1 of 00-01-ex1, 00-02-ex1, 00-03-ex1 and 00-05-ex1 now ends "If the check fails, its message names the hidden check that is false for your answer."
 
 ## 6. `./prove doctor` output for 00-05 (engine)
 
@@ -89,6 +103,8 @@ The last sentence is advice for theorem items; here there is no theorem, and it 
 
 **Round-1 addition (engine, 2026-11-30).** The policy message shows learners the engine's syntax-kind name: "`-1` is not part of the course yet, so it cannot be used here (construct `«term-_»`)". Print a readable construct name from the registry instead, for example "(unary minus, taught in NN-LL)". The round-2 wording in the value READMEs and 00-02 is in the round-2 extension above; the old sentence "the course has not introduced negative numbers yet" stays gone: 00-02 introduces `Int` with its negatives.
 
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** The 00-02 PRACTICE line and the READMEs of 00-02-ex1 and 00-03-ex1 say "negative numbers in your files come in lesson 01-02"; "the check refuses `-1` here" stays.
+
 ## 8. Where the long form of the sentence sits in 00-04 (integrator, ruling)
 
 **Evidence.** CURRICULUM §4.4, 00-04 asks for "the sentence, both forms" and also says "The technical names (the de Bruijn criterion, the elaborator, the kernel, axioms) appear only in a `:::deeper` fold; the trunk uses no word the learner has not met." The long form (§2.2) uses "type", "value" and "kernel", which chapter 00 has not taught.
@@ -96,6 +112,8 @@ The last sentence is advice for theorem items; here there is no theorem, and it 
 **What the chapter does now.** The trunk of 00-04 carries the short form verbatim and a plain paraphrase of the long form ("Lean's small checker confirms only that the proof proves the statement as written; whether the statement says what you meant is your job"). The `:::deeper` fold carries the long form verbatim with "kernel", "type" and "value" defined.
 
 **Request.** Ratify, or rule that the long form goes in the trunk with each word defined in place.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #2).** Ratified as built: the short form and a plain paraphrase in the trunk, the long form verbatim in the `:::deeper` fold with its words defined. CURRICULUM §4.4, 00-04, now says so.
 
 ## 9. Register text changed for I1 (integrator, record)
 
@@ -113,6 +131,10 @@ The last sentence is advice for theorem items; here there is no theorem, and it 
 
 **Request.** An optional per-placement plain truth in `site/misconceptions/M<n>.json` (for example `"placements": [{ "lesson": "00-04", "note": "preview", "truth": "Tactics build the proof; a small checker re-checks it. A tactic with a bug produces an error, not a proved theorem; the only way round the checker is an added axiom, and the axiom list shows it." }]`), which the callout shows instead of the register truth on that lesson. Suggested M1 text for 00-04: "Lean checks the proof of the statement as written; a wrong or weak statement, proved, still proves nothing useful." Once it exists, 00-04 drops its two glossing sentences.
 
+**Site owner, 2026-12-01: resolved.** Both requests. A placement in `site/misconceptions/M<n>.json` may carry `"truth"`, which the callout prints instead of the register truth on that lesson (the integrator adds the texts). With JavaScript, a callout stays hidden until a commit that tests it is answered, as that commit's reveal does; without JavaScript it shows. A callout can sit next to its reveal again.
+
+**Chapter 00 fixer, round 3, 2026-12-01: not applied yet in 00-04.** `site/misconceptions/M1.json` and `M8.json` carry no 00-04 placement `truth` yet (checked 2026-12-01), so 00-04 keeps its two glossing sentences. Integrator: add the two texts suggested in the Request above; chapter 00 then deletes the sentences before the M1 and M8 callouts.
+
 ## 11. A middle dot in prose is read aloud as "focus on the next goal" (site)
 
 Status: open, not blocking. Recorded 2026-11-30 by lesson builder 00-01.
@@ -122,6 +144,10 @@ Status: open, not blocking. Recorded 2026-11-30 by lesson builder 00-01.
 **What the chapter does now.** 00-01 (lesson, its exercise README and `EXPLAIN.md`, and its HINTS and CONCEPTS sections) writes products with U+22C5 DOT OPERATOR `⋅` (41 ⋅ 43), which is not in `UNICODE`. Other chapter 00 files that write `·` between numbers have the same problem.
 
 **Request.** Give `·` its spoken reading only inside code (Lean fences, code spans, `:::state`), and read it as "times" or not at all between digits in prose; then the chapter can return to `·`.
+
+**Site owner, 2026-12-01: resolved.** `·` gets a reading by context (`readingAt` in `site/lib/lean-highlight.mjs`): in prose it reads "times" between digits and nothing elsewhere; in code, "focus on the next goal" at the start of a tactic line and "the argument of this small function" inside parentheses. The chapter can return to `·` in products.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** Every product in chapter 00 prose (lessons, `CONCEPTS.md`, `HINTS.md`, a local tag's truth in `chapter.json`, and the solutions' `EXPLAIN.md` and `ANSWER.md`) is back to `·` (69 replacements of U+22C5); between digits it now reads "times".
 
 ## 12. M2's register truth says "type" in 00-01's trunk (site, same shape as §10)
 
@@ -133,6 +159,10 @@ Status: open, not blocking. Recorded 2026-11-30 by lesson builder 00-01.
 
 **Request.** With the per-placement truth of §10, M2's 00-01 placement could read: "Tests check the inputs they try; a proof covers every input its statement allows." Round 1 (2026-11-30): escalated with §10. The register truth "every input of the type" contradicts the chapter's thesis (the statement, not the type, draws the fence); 00-01 now glosses it in a sentence before the callout.
 
+**Site owner, 2026-12-01: resolved.** Covered by §10: a per-placement `"truth"` on M2's 00-01 placement replaces the register text on that lesson.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** 00-01 REASON drops the gloss of "type"; one sentence still introduces the misconception register before the first callout of the course.
+
 ## 13. Proof Theater's step rail widens the page at phone width (site, from 00-03)
 
 Status: open, not blocking. Recorded 2026-11-30 by lesson builder 00-03.
@@ -142,6 +172,8 @@ Status: open, not blocking. Recorded 2026-11-30 by lesson builder 00-03.
 **What the chapter does now.** Nothing: the lab model and its source are fixed by the brief, and the fix is in the site's CSS.
 
 **Request.** `position: relative` on `.pt-rail` (or on `.pt-go`), so the visually hidden readings stay inside the scrolling rail; then a 390 px check of every page with a Proof Theater.
+
+**Site owner, 2026-12-01: resolved.** Rechecked: every page at 390 px, with each Proof Theater stepped three times, has `scrollWidth` equal to the viewport (2026-12-01). `.pt-rail`, `.table-wrap`, `.fig-art` and the strip row are positioned, so visually hidden readings stay inside their scroll boxes.
 
 ## 14. `./prove notes` writes the proof prompts for `explain: program` lessons (engine, from 00-05)
 
@@ -155,6 +187,8 @@ Status: open, not blocking. Recorded 2026-11-30 by lesson builder 00-03.
 
 Chapter applied (chapter 02 fixer, round 1, 2026-12-01): on a scratch copy, `./prove --root <scratch> notes 02` writes "What this code computes, in my own words", "On which inputs it might surprise me", "What a test of it can and cannot tell me" and the optional fourth line under every chapter 02 heading, so all seven chapter 02 EXPLAIN IT beats dropped their "the notes file may show the headings meant for lessons that prove a theorem" sentence. The notes file path is named once, in the chapter README.
 
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** On a scratch copy, `./prove --root <scratch> notes 00` writes "What this code computes, in my own words", "On which inputs it might surprise me", "What a test of it can and cannot tell me" and the optional fourth line under all five chapter 00 headings. The 00-05 EXPLAIN IT sentence about "headings meant for lessons that prove a theorem" is deleted; in its place, one sentence asks the reader to copy the answers kept for 00-01 to 00-04 under their own headings. No longer blocking.
+
 ## 15. `./prove my-proofs init` fails; `export` is a stub (engine, from 00-05)
 
 **Evidence.** On a scratch copy: `./prove --root <scratch> my-proofs init` exits 2 with "course problem: my-proofs-template/core is missing, so there is nothing to copy"; `./prove --root <scratch> my-proofs export <dir>` exits 2 with "not implemented yet: Prove.cmdMyProofs export (lands before 09-06)". The repository has no `my-proofs-template/`.
@@ -162,6 +196,8 @@ Chapter applied (chapter 02 fixer, round 1, 2026-12-01): on a scratch copy, `./p
 **What the chapter does now.** 00-05 describes `./prove my-proofs init` as AUTHORING §5.4 and START.md define it (a git-ignored `my-proofs/` folder) and says the learner first needs it at milestone 1, lesson 01-05. It does not mention `export`, and commit b's right answer names the template ("Use this template"), not the export command.
 
 **Request.** Commit `my-proofs-template/core` (and `mathlib/`) before 01-05 ships, so `init` works on the first milestone. Not blocking for chapter 00. Round 1 (2026-11-30): 00-05 and `CONCEPTS.md` now say "from 01-05, `./prove my-proofs init` will give it …"; restore the present tense when this lands (AUDIT-LOG/00.md restore table).
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** On a scratch copy, `./prove --root <scratch> my-proofs init` exits 0 ("copied 5 files from my-proofs-template/core/ to my-proofs/ …"; `my-proofs/` is in `.gitignore`). 00-05 "Your own work" and `CONCEPTS.md` 00-05 now say, in the present tense, that `./prove my-proofs init` gives (adds) a git-ignored `my-proofs/` folder.
 
 ## 16. `./prove path math --lens math` leaves the path unchanged (engine, from 00-05)
 
@@ -216,6 +252,10 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer.
 
 **Round-2 addition (2026-11-30).** The review asked to drop the `misc=` tag from 00-02 commit b's `other` band (answer 2: a guess of 1 was recorded under `split-all-branches`) and to delete the `close` band, which can never fire. `site/lib/lint.mjs` refuses both ("number commit needs a \"close\" band with feedback"; "band \"other\" must name a misconception tag"). The chapter keeps `close` (its text is true whenever shown) and tags `other` with a new local tag, `split-count-off`, whose belief covers both wrong counts (one case for the branch that applies, or one per branch of the function). Second request: let `other` carry no tag when its feedback covers several beliefs, and let `close` be omitted when 10 % of the answer is below 1.
 
+**Site owner, 2026-12-01: resolved.** Both requests. `band: =3 | … | misc=<tag>` catches one value before the percentage bands; `other` may carry no tag; `close` may be left out when 10 % of the answer is below 1 (or the commit says `exact: true`).
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** 00-02 commit b: `band: =1 | … | misc=split-picks-branch` and `band: =3 | … | misc=split-all-branches`; `other` carries no tag; `close` is gone (the answer is 2). 00-03 commit b (answer 1) also drops its `close` band, which could never fire. The local tag `split-count-off` is removed from `chapter.json`.
+
 ## 20. "Time" on every lens, and the empty HINTS block (site, round 1)
 
 Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer.
@@ -225,6 +265,8 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer.
 **What the chapter does now.** Round 2: the page shows one total and no per-lens figure, so the README says "the chapter page shows the generated total for the five lessons."
 
 **Request.** Print "Time: X on every lens" when the three lens times are equal, and omit the chapter-level HINTS block when it has no entries.
+
+**Site owner, 2026-12-01: resolved.** The chapter page prints "Time: X of core lessons on every lens" when the three lens times are equal, and the three times otherwise. A hint block with no entries is left out.
 
 ## 21. Strip header comments in the Proof Theater source pane (site, round 1)
 
@@ -236,6 +278,8 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer.
 
 **Request.** Strip the SPDX, copyright and `-- @…` header lines from the theater's source pane (keep the module docstring).
 
+**Site owner, 2026-12-01: resolved.** The source pane leaves out the file's leading SPDX, copyright and `-- @…` lines (and the blank lines among them); the module docstring stays, and line numbers stay those of the file.
+
 ## 22. `{{lesson NN-LL}}` for planned lessons (site, round 1)
 
 Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer.
@@ -244,9 +288,15 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer.
 
 **Request.** Resolve a planned lesson (one in `course.json` but not built) to a non-link span with its id and title, or to its future URL, so chapters can write the teaser now.
 
+**Site owner, 2026-12-01: resolved.** `{{lesson NN-LL}}` for a lesson in a `chapter.json` that is not written yet renders its ID and title, marked "in preparation", without a link.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** 00-04 writes `{{lesson 45-05}}`; the built page shows "45-05 What large AI-assisted formalizations show, in preparation" without a link.
+
 ## 23. AI items grade under the chapter's last lesson (engine, round 1)
 
 See the round-1 extension of §5: the pass line of `00-ai1` names "the 00-05 policy" for an item whose README says `lesson: 00-04`.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** `ai/1-forty-tests/README.md` front matter gains `lesson: 00-04`; `./prove check 00-ai1 --reference` now ends "constructs within the 00-04 policy".
 
 ## 24. I41's register row and the reading-only variant I41b (integrator, round 1)
 
@@ -279,6 +329,8 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2
 
 **Request.** Render commit b (and any later commit) only after commit a is answered, or keep it collapsed until then; without JS, show both.
 
+**Site owner, 2026-12-01: resolved.** With JavaScript, commit b (and any later commit) shows only "Commit b opens once you have answered commit a." until commit a is answered; without JavaScript both show.
+
 ## 28. Is 09-01 on Essentials? (integrator, round 2)
 
 Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2.
@@ -288,6 +340,8 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2
 **What the chapter does now.** 00-02, 00-04 and CONCEPTS say "`split` in chapter 09", with no lesson number.
 
 **Request.** Either put 09-01 on Essentials or name the Essentials lesson where `split` arrives on that path; the chapter will then name it.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** 00-02, 00-04 and `CONCEPTS.md` say "`split` in 09-03".
 
 ## 29. Do not advertise the raw log for value items (engine, round 2)
 
@@ -309,6 +363,8 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2
 
 **Request.** Wrap long goal lines inside tree cards (or let each card scroll in the narrow view), so no goal text is cut.
 
+**Site owner, 2026-12-01: resolved.** In the narrow (phone) tree layout a long goal wraps inside its card, which grows to hold it (up to six lines); the wide layout keeps one line and the full goal in the card's title.
+
 ## Engine items, resolved (engine owner, 2026-12-01)
 
 - **§5 Hidden-check wording for value items:** a failing hidden `#guard` names the expression and the learner's value, with no advice about statements (selftest rows 154 and 157; open-02-requests §2 extends it to `example … := rfl`, row 190).
@@ -318,3 +374,22 @@ Status: open, not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2
 - **§29 Raw log for value items:** a value item in its starter state does not advertise the raw log, and the log leaves out the supplied `#eval` value (row 156).
 
 §6 and §23 (engine) stay open.
+
+## Integrator resolution (2026-12-01)
+
+- **§7 (row): resolved.** Unary minus (`-x`, `«term-_»`) is introduced at 01-02 and, through the 01-00 union row, on the fast lane. The 00-02 and 00-03 READMEs (and 00-02 PRACTICE) may now say "negative numbers come in lesson 01-02" (chapter 00 applies). The policy message still prints the kind name until the engine's readable-name request lands (§7, round-1 addition).
+- **§12: resolved.** `site/misconceptions/M2.json` gives its 00-01 placement the truth "Tests check the inputs they try; a proof covers every input its statement allows." The site prints a placement's own truth (`site/build.mjs`, per-placement `truth`). 00-01 may drop the gloss sentence before the callout (chapter 00 applies).
+- **§17: resolved.** CURRICULUM's chapter 00 "Figures:" line now reads I1, I2, I3, I38, I39, I40, I41b, I169, I170.
+- **§18: resolved.** START.md writes **Lean 4: Server: Restart File**.
+- **§24: resolved.** Register row I41 moved to `chapters/01-values-types-functions/figures/figures.json` (placements 01-01 `input` and 03-04), with its SVG; `figures_home` of both chapters, 00-03's `figures` in `chapter.json` and 00-03's front matter (`[I41b, I170]`) follow. The CURRICULUM chapter 00 line names I41b.
+- **§26: resolved, with one correction.** `propext`, `Quot.sound` and `Classical.choice` are scheduled at **41-03** ("The three axioms", where CURRICULUM teaches them), not 41-05 (the trust ladder), and the engine registered them. The mentions in 00-04 and 05-06 are reading-only rows (00-04's row and three reading-only items of 05-06's row, DECISIONS/0006 #7), so both lessons may write `{{name propext}}` and the others; learners may write them only from 41-03.
+- **§28: resolved by DECISIONS/0006 #10.** `split` is introduced at 09-03 on every path that includes it (`generated/schedule.tactics.json`), so the Essentials lesson that brings `split` is 09-03. Chapter 00 may name it.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§5 ext (hypotheses):** **Resolved.** The pass line leaves out "every hypothesis used" when no locked statement has a hypothesis, and also when the proof of a locked theorem is a closed term that binds none of its hypotheses (`decide +kernel` on `euler_always_prime`): the check reports "the proof of `…` is a closed term, so there is no use of a hypothesis to read" (skipped, not shown). `./prove check 00-ai1 --reference` now ends "(no sorry; axioms: none; statement matches; definitions unchanged; hidden checks pass; constructs within the 00-05 policy)". `tools/Grade/Hypotheses.lean`.
+- **§6:** **Deferred, with an estimate.** The Mathlib line already reads "mathlib: not needed until 30-01 (…; its build is not downloaded yet, which is expected …)" (checked on the build machine). The normalised sample `generated/out/engine/doctor.txt` (disk and sandbox lines as placeholders, written by `dev facts --only engine`) is about 20 lines; it lands with `dev facts --env` (§9.6), which records the same environment facts.
+- **§7 (message):** **Resolved** with open-01-engine-messages §1 (canonical): a registered construct is named by its registry key and reading ("(`≤`, read "at most")"), an unregistered syntax kind by its token (`«term_≤_»` prints as `≤`).
+- **§23:** **Resolved; the mechanism exists.** An item's README `lesson:` decides its policy (`Prove.checkItem`, unchanged since round 1). `ai/1-forty-tests/README.md` has no `lesson:` key today, so the chapter's last lesson (00-05) applies. Chapter 00: add `lesson: 00-04` to that front matter.

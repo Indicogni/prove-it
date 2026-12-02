@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09-04 Proposal: give `partial_fixpoint` its own lesson
 
-Status: open (owner: curriculum; integrator for the schedule rows). Not blocking: the lesson meets the build's word limits today. Recorded 2026-12-01 by the chapter 09 fixer, round 2.
+Status: resolved 2026-12-01 by the owner (DECISIONS/0006 #9): no split now. Not blocking: the lesson meets the build's word limits today. Recorded 2026-12-01 by the chapter 09 fixer, round 2.
 
 ## Evidence
 
@@ -28,3 +28,5 @@ Split 09-04 when the measured median time (§3.4) of 09-04 exceeds 45 minutes, o
 - **New lesson `partial_fixpoint`:** the fixpoint explanation and figure I909, `FixpointEquations`, `FindFirst` and `partial_correctness`, the axiom paragraph, the five-way table, and the AI item `09-ai1`; it needs its own COMMIT, LAB (a Proof Theater on `FindFirst`) and Core pair.
 
 The schedule would move `partial_fixpoint` (constructs of 09-04) to the new lesson, and 09-05 and 09-06 would be renumbered.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #9).** Not now. §3.4 stands: 09-04 is split when its measured median core time exceeds 45 minutes. The build's counts are within the limits, and a split would give chapter 09 a seventh lesson, which §4.1 and §3.4 forbid without a move to chapter 10's front or into `CONCEPTS.md`. The content division above is recorded as the preferred shape if a measurement triggers the split.

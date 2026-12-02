@@ -3,7 +3,7 @@ elaborated: 2 errors (line 19: Type mismatch)
 chapters/09-recursion-and-specs/demos/PartialRfl.lean:19:49: error: Type mismatch
   rfl
 has type
-  ?m = ?m
+  ?m.1 = ?m.1
 but is expected to have type
   collatzSteps 1 = 0
 chapters/09-recursion-and-specs/demos/PartialRfl.lean:19:8: error: Not a definitional equality: the left-hand side

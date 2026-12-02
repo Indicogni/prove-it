@@ -3,18 +3,22 @@
 import Common
 import Prove.Ctx
 import Prove.Check
+import Prove.Sets
 import Prove.Sandbox
 import Prove.Cmd.Doctor
 import Prove.Cmd.Path
 import Prove.Cmd.Hint
 import Prove.Cmd.Goals
 import Prove.Cmd.Mutate
+import Prove.Cmd.AiCheck
+import Prove.Cmd.Deps
 import Prove.Cmd.MyProofs
 import Prove.Cmd.Live
 import Prove.Dev.Registry
 import Prove.Dev.Facts
 import Prove.Dev.Gen
 import Prove.Dev.Labs
+import Prove.Dev.Names
 import Prove.Dev.Selftest
 import Prove.Dev.Vacuity
 /-!
@@ -39,13 +43,14 @@ structure Command where
   dev : Bool
   run : Ctx → List String → IO UInt32
 
-/-- `check` with a mode flag goes to the mode's handler. -/
-def cmdCheckDispatch (c : Ctx) (args : List String) : IO UInt32 :=
-  if args.contains "--all" then cmdCheckAll c (args.filter (· != "--all"))
-  else if args.contains "--sandbox" then cmdSandbox c args
-  else if args.any (fun a => ["--checkpoint", "--drill", "--capstone"].contains a) then
-    notImplementedIO "Prove.cmdCheck for --checkpoint, --drill and --capstone (land with CP1, the drills and the capstones)"
-  else cmdCheck c args
+/-- `check` with a mode flag goes to the mode's handler; a checkpoint, drill or capstone (by flag,
+ID or folder) to `cmdCheckSet`. -/
+def cmdCheckDispatch (c : Ctx) (args : List String) : IO UInt32 := do
+  if args.contains "--all" then return ← cmdCheckAll c (args.filter (· != "--all"))
+  if args.contains "--sandbox" then return ← cmdSandbox c args
+  match ← setTarget? c args with
+  | some d => cmdCheckSet c d args
+  | none => cmdCheck c args
 
 def commands : List Command := [
   { words := ["doctor"], usage := "./prove doctor [--project <dir>]", dev := false, run := cmdDoctor,
@@ -65,9 +70,13 @@ def commands : List Command := [
   { words := [], usage := "./prove check --gate NN [--twin]", dev := false, run := cmdCheckDispatch,
     help := ["gate grading"] },
   { words := [], usage := "./prove check --checkpoint N [--start] [--twin] | --drill N [--twin] | --capstone <name>",
-    dev := false, run := cmdCheckDispatch, help := [""] },
+    dev := false, run := cmdCheckDispatch,
+    help := ["every graded part of a checkpoint (its blank-page item, or `spec/twin` with --twin),",
+             "a mastery drill or a capstone, then the set's verdict; also `./prove check CP1`;",
+             "--start records a checkpoint's start time (informational only)"] },
   { words := [], usage := "./prove check … --sandbox", dev := false, run := cmdCheckDispatch,
-    help := ["the same item through `lake comparator` (bwrap); prints \"checked in a sandbox\".",
+    help := ["not built yet: it prints \"not implemented yet\". When it lands, it grades",
+             "the same item through `lake comparator` (bwrap) and prints \"checked in a sandbox\".",
              "Works only on a Linux host with unprivileged user namespaces: not inside the dev",
              "container or Codespaces; elsewhere the sandboxed verdict comes from CI"] },
   { words := ["goals"], usage := "./prove goals <file>[:line] [--json]", dev := false, run := cmdGoals,
@@ -76,12 +85,13 @@ def commands : List Command := [
     help := ["each theorem's axiom closure (term walk, never the olean table) against the allow-list"] },
   { words := ["mutate"], usage := "./prove mutate <file> --spec S --impl I", dev := false, run := cmdMutate,
     help := ["systematic mutants of I and a kill report for S (§8.8)"] },
-  { words := ["ai-check"], usage := "./prove ai-check <file> [--against CONTRACT.lean]", dev := false, run := cmdAiCheck,
-    help := ["elaborate in scratch: errors, sorries, axioms, banned constructs, statement drift per name",
-             "against the contract, unused hypotheses, witnesses, kills, mutants if a spec is named;",
-             "no network"] },
-  { words := ["deps"], usage := "./prove deps <file>", dev := false, run := cmdDeps,
-    help := ["declaration dependency graph with sorry status (JSON + text); feeds Blueprint Viewer"] },
+  { words := ["ai-check"], usage := "./prove ai-check <file|folder> [--against CONTRACT.lean] [--spec S --impl I]", dev := false, run := cmdAiCheck,
+    help := ["elaborate in scratch: errors, sorries, axioms, banned constructs, unused hypotheses (a sign",
+             "of a vacuous statement); with --against, statement drift per name against the contract;",
+             "mutants if a spec is named; no network"] },
+  { words := ["deps"], usage := "./prove deps <file> [--json]", dev := false, run := cmdDeps,
+    help := ["declaration dependency graph with sorry status (text; --json writes .prove-out/deps.json);",
+             "feeds Blueprint Viewer"] },
   { words := ["hint"], usage := "./prove hint <ID> [1|2|3|4]", dev := false, run := cmdHint,
     help := ["print a hint from HINTS.md and record the level locally"] },
   { words := ["live"], usage := "./prove live <file>[:decl] | <ID>", dev := false, run := cmdLive,
@@ -106,8 +116,9 @@ def commands : List Command := [
     help := ["elaborate every tactic registry demo on the pin; write generated/tactics.{core,math}.json"] },
   { words := ["dev", "constructs"], usage := "./prove dev constructs [--check]", dev := true, run := cmdDevConstructs,
     help := ["the same for constructs; also generated/structural-kinds.json from its probe file"] },
-  { words := ["dev", "names"], usage := "./prove dev names <prefix>...", dev := true, run := cmdDevNames,
-    help := ["write generated/names/<lesson>.json for Name Forge"] },
+  { words := ["dev", "names"], usage := "./prove dev names [--check] [<lesson>…] | <prefix>…", dev := true, run := cmdDevNames,
+    help := ["write generated/names/<lesson>.json for Name Forge from labs/models/name-forge/<lesson>.json;",
+             "with prefixes (`Nat.Prime`, `Nat.add_`), print the names they cover"] },
   { words := ["dev", "facts"], usage := "./prove dev facts [--check] [--only P] [--env]", dev := true, run := cmdDevFacts,
     help := ["facts/<NN>.json, out/, states/, lean-kinds.json; --only engine: the selftest course; --env: §9.6"] },
   { words := ["dev", "gen"], usage := "./prove dev gen [--check]", dev := true, run := cmdDevGen,

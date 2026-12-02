@@ -5,6 +5,9 @@
   "truth": "`{α}` is filled by unification; with nothing to go on you get an error.",
   "placements": [
     {
+      "lesson": "01-00"
+    },
+    {
       "lesson": "01-04"
     },
     {

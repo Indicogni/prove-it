@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: [#print, show … from, by]
+constructs: ["#print", show … from]
 requires: []
 lens: both
 lab: proof-theater
@@ -23,11 +23,11 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: one from {{lesson 04-04}} on what `have` changes in the proof state, one from {{lesson 04-03}} on when `apply` can go wrong even with a true lemma, and one from lesson 03-03 on what a green build with a `sorry` warning does and does not tell you. This lesson leans on the first and the last: it shows what `have` leaves in the finished proof, and asks what Lean actually checked when a build is green. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
+Three cards come back: one from {{lesson 04-04}} on what `have` changes in the proof state, one from {{lesson 04-03}} on when `apply` can go wrong even with a true lemma, and one from {{lesson 03-03}} on what a green build with a `sorry` warning does and does not tell you. This lesson leans on the first and the last: it shows what `have` leaves in the finished proof, and asks what Lean actually checked when a build is green. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
 
 ## COMMIT
 
-In chapter 03 you wrote proofs as terms: one expression whose type is the statement, such as `⟨hp, hq⟩` for `p ∧ q`. Since lesson 04-02 you have written scripts: a list of tactics, each changing the proof state. These look like two different things. This lesson shows they are one thing, and says who finally checks it.
+In chapter 03 you wrote proofs as terms: one expression whose type is the statement, such as `⟨hp, hq⟩` for `p ∧ q`. Since {{lesson 04-02}} you have written scripts: a list of tactics, each changing the proof state. These look like two different things. This lesson shows they are one thing, and says who finally checks it.
 
 The symbols and commands in this lesson, with the way to read them aloud and to type them:
 
@@ -51,7 +51,7 @@ choice: y | The same term for both. | correct
 choice: z | Two different terms: tactic mode and term mode are separate logics, so each proof is kept in its own form. | misc=M27
 feedback: x | `#print` shows what the name stands for, and a theorem stands for a proof term. The script was a way to write that term; once the term exists, Lean keeps the term and not the script.
 feedback: y | Right. The script built a term, and it is the same term you would write by hand.
-feedback: z | Every theorem is a value of its statement's type (lesson 03-02), however you wrote it. Tactic mode and term mode are two ways of writing that value, not two logics, and here they write the same one.
+feedback: z | Every theorem is a value of its statement's type ({{lesson 03-02}}), however you wrote it. Tactic mode and term mode are two ways of writing that value, not two logics, and here they write the same one.
 ```
 
 ```commit
@@ -109,23 +109,23 @@ Term mode and tactic mode are not two logics. Every tactic writes a piece of one
 :::
 
 :::misconception M8 src=chapters/04-the-proof-state/demos/PrintProofs.lean
-Tactics do not decide whether a proof is right. They build a term, and the kernel, a small checker, re-checks that term against the statement. A tactic that goes wrong fails, or hands the kernel a term the kernel refuses. A tactic can make a statement pass only by putting an axiom into the term, such as `sorryAx` from `sorry` (lesson 03-03), and `#print axioms` lists every one.
+Tactics do not decide whether a proof is right. They build a term, and the kernel, a small checker, re-checks that term against the statement. A tactic that goes wrong fails, or hands the kernel a term the kernel refuses. A tactic can make a statement pass only by putting an axiom into the term, such as `sorryAx` from `sorry` ({{lesson 03-03}}), and `#print axioms` lists every one.
 :::
 
 ## REASON
 
 ### What `#print` shows
 
-If you picked "it shows its tactic script", you took the script for the proof. It is not; it writes the proof. `#print`, read "print", shows what a name stands for. On a theorem it shows the statement and then, after `:=`, the proof **term**: the expression (lesson 04-01) that is the proof.
+If you picked "it shows its tactic script", you took the script for the proof. It is not; it writes the proof. `#print`, read "print", shows what a name stands for. On a theorem it shows the statement and then, after `:=`, the proof **term**: the expression ({{lesson 04-01}}) that is the proof.
 
-Read the output of `#print pair_tactic` in two parts. The statement is `∀ (p q : Prop), p → q → p ∧ q`. The symbol `∀` is read "for all" and typed `\forall`, so the statement reads "for all propositions p and q, p implies (q implies p and q)": everything before the theorem's colon has moved into it. The proof, `fun p q hp hq => ⟨hp, hq⟩`, is a function (chapter 01) whose parameters are those same names and whose body is the pair of lesson 03-02. The proof also takes `p` and `q` themselves: a proof of a statement for all `p` is a function that, given any `p`, returns a proof about that `p`. So a theorem with hypotheses is a function from its objects and from proofs of its hypotheses to a proof of the conclusion, and the script was a way to write its body. Chapter 06 says more about `∀`.
+Read the output of `#print pair_tactic` in two parts. The statement is `∀ (p q : Prop), p → q → p ∧ q`. The symbol `∀` is read "for all" and typed `\forall`, so the statement reads "for all propositions p and q, p implies (q implies p and q)": everything before the theorem's colon has moved into it. The proof, `fun p q hp hq => ⟨hp, hq⟩`, is a function (chapter 01) whose parameters are those same names and whose body is the pair of {{lesson 03-02}}. The proof also takes `p` and `q` themselves: a proof of a statement for all `p` is a function that, given any `p`, returns a proof about that `p`. So a theorem with hypotheses is a function from its objects and from proofs of its hypotheses to a proof of the conclusion, and the script was a way to write its body. Chapter 06 says more about `∀`.
 
 :::familiar code
 If you program, you have seen this shape: a function's parameter list and its return type, then its body. The difference is that the parameters here include proofs, and nobody calls the function; Lean only checks that its type is right.
 :::
 
 :::fold Write something before opening: pair_tactic has four names before its colon. Where does each one appear in the printed statement?
-`p` and `q` appear in `∀ (p q : Prop),`. `hp` appears as the condition of the first arrow, `p →`, and `hq` as the condition of the second, `q →`. The hypotheses lost their names in the statement and kept them in the proof, as the parameters of the `fun`. A parameter whose type is a proposition is a hypothesis, and in the statement it shows up as the condition of an arrow. Lesson 05-01 uses this to turn rules with two conditions into rules with one.
+`p` and `q` appear in `∀ (p q : Prop),`. `hp` appears as the condition of the first arrow, `p →`, and `hq` as the condition of the second, `q →`. The hypotheses lost their names in the statement and kept them in the proof, as the parameters of the `fun`. A parameter whose type is a proposition is a hypothesis, and in the statement it shows up as the condition of an arrow. {{lesson 05-01}} uses this to turn rules with two conditions into rules with one.
 :::
 
 ### A script fills holes in a term
@@ -158,7 +158,7 @@ Every move of this chapter writes a piece of term. `demos/PrintProofs.lean` pins
 
 The term `have h := e; rest` reads "let `h` be the proof `e` in `rest`": the name `h` stands for `e` inside `rest` and nowhere else. When you give no name, Lean uses the name `this`.
 
-The backward proof `may_comment` of the share service (lesson 04-03) prints as one rule applied to another:
+The backward proof `may_comment` of the share service ({{lesson 04-03}}) prints as one rule applied to another:
 
 ```lean
 /--
@@ -190,41 +190,42 @@ fun p q hp hq => hp
 
 A forward proof leaves its `have` in the term, and different terms can prove one statement; different scripts can also build one term.
 
-:::two-handed math name="the chain as a term"
-The divisor chain of lesson 04-04 names its middle fact `hac : a ∣ c` with `have`. The `have` survives into the term. Here is the chain without its `show` line, as `dvd_chain` in the demo:
+:::two-handed math name="the bounded sum as a term"
+The bounded sum of {{lesson 04-04}} names its fact `hsum : d ∣ a + b` with `have`. The `have` survives into the term. Here is the bounded sum without its `show` line, as `sum_bound` in the demo:
 
 ```lean
 /--
-info: theorem PrintProofs.dvd_chain : ∀ (a b c d : Nat), a ∣ b → b ∣ c → c ∣ d → a ∣ d :=
-fun a b c d hab hbc hcd =>
-  have hac := Nat.dvd_trans hab hbc;
-  Nat.dvd_trans hac hcd
+info: theorem PrintProofs.sum_bound : ∀ (d a b : Nat), 0 < a + b → d ∣ a → d ∣ b → d ∣ a + b ∧ d ≤ a + b :=
+fun d a b hpos hda hdb =>
+  have hsum := Nat.dvd_add hda hdb;
+  ⟨hsum, Nat.le_of_dvd hpos hsum⟩
 -/
 #guard_msgs in
-#print dvd_chain
+#print sum_bound
 ```
 
-The chain of lesson 04-04, with its `show a ∣ d` line, prints the same `have`, and wraps the last step in `id`, the function that returns its argument unchanged. `show` leaves that trace and nothing else:
+The bounded sum of {{lesson 04-04}}, with its `show` line, prints the same `have`, and wraps the last step in `id`, the function that returns its argument unchanged. `show` leaves that trace and nothing else:
 
 ```lean
 /--
-info: theorem PrintProofs.dvd_chain_show : ∀ (a b c d : Nat), a ∣ b → b ∣ c → c ∣ d → a ∣ d :=
-fun a b c d hab hbc hcd =>
-  have hac := Nat.dvd_trans hab hbc;
-  id (Nat.dvd_trans hac hcd)
+info: theorem PrintProofs.sum_bound_show : ∀ (d a b : Nat), 0 < a + b → d ∣ a → d ∣ b → d ∣ a + b ∧ d ≤ a + b :=
+fun d a b hpos hda hdb =>
+  have hsum := Nat.dvd_add hda hdb;
+  id ⟨hsum, Nat.le_of_dvd hpos hsum⟩
 -/
 #guard_msgs in
-#print dvd_chain_show
+#print sum_bound_show
 ```
 
-The `suffices` version, which states the last step first, prints exactly the same term as `dvd_chain` (the demo pins it too). And a term with no name for the middle fact is an equally good proof of the same statement (`examples/DivisorChainTerm.lean`):
+The `suffices` version, which states the last step first, prints exactly the same term as `sum_bound` (the demo pins it too). And a term with no name for the fact is an equally good proof of the same statement (`examples/SumBoundTerm.lean`):
 
 ```lean
-theorem dvd_chain_term (a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) : a ∣ d :=
-  Nat.dvd_trans (Nat.dvd_trans hab hbc) hcd
+theorem sum_bound_term (d a b : Nat) (hpos : 0 < a + b) (hda : d ∣ a) (hdb : d ∣ b) :
+    d ∣ a + b ∧ d ≤ a + b :=
+  ⟨Nat.dvd_add hda hdb, Nat.le_of_dvd hpos (Nat.dvd_add hda hdb)⟩
 ```
 
-The inner `Nat.dvd_trans hab hbc` is the proof of `a ∣ c`, written where it is used instead of being named first.
+Without a name, the proof `Nat.dvd_add hda hdb` of `d ∣ a + b` is written where each half uses it: twice. That repetition is what `have` saves.
 :::
 
 :::two-handed code name="the share check three ways"
@@ -267,7 +268,7 @@ fun p q hp hq => ⟨hp, hq⟩
 
 The tactic block inside the term left no trace: it printed as `hq`.
 
-`show t from e` is the term-mode cousin of the `show` tactic of lesson 04-04: it states the type `t` that the term `e` proves, right where `e` is used. The two print differently. The tactic leaves `id`, as in `dvd_chain_show`; the term prints as a `have` named `this`:
+`show t from e` is the term-mode cousin of the `show` tactic of {{lesson 04-04}}: it states the type `t` that the term `e` proves, right where `e` is used. The two print differently. The tactic leaves `id`, as in `dvd_chain_show`; the term prints as a `have` named `this`:
 
 ```lean
 /--
@@ -286,26 +287,26 @@ In a long term it is a signpost: `show canComment from …` tells the reader whi
 
 :::figure I4 caption="What you're looking at: the way from your text to an accepted theorem. The parser and the elaborator report almost every error; the kernel checks the finished term at the end." misread="errors all come from the kernel"
 
-Lean works in stages. The **parser** reads your characters and builds syntax; a missing bracket fails here. The **elaborator** turns that syntax into a term: it fills in what you left out (such as the implicit arguments of {{name Nat.dvd_trans}}, lesson 04-01), runs your tactics, and checks types as it goes. The type mismatches and goals left open of this chapter all came from the elaborator. Last, the **kernel**, the small checker of lesson 00-04, checks the finished term against the statement before the theorem is added. The Lean reference manual calls the kernel a small type checker that checks new definitions "to guard against potential bugs in elaboration" ([Elaboration and Compilation, "The Kernel"](https://lean-lang.org/doc/reference/4.36.0/Elaboration-and-Compilation/#The-Lean-Language-Reference--Elaboration-and-Compilation--The-Kernel)).
+Lean works in stages. The **parser** reads your characters and builds syntax; a missing bracket fails here. The **elaborator** turns that syntax into a term: it fills in what you left out (such as the implicit arguments of {{name Nat.le_of_dvd}}, {{lesson 04-01}}), runs your tactics, and checks types as it goes. The type mismatches and goals left open of this chapter all came from the elaborator. Last, the **kernel**, the small checker of {{lesson 00-04}}, checks the finished term against the statement before the theorem is added. The Lean reference manual calls the kernel a small type checker that checks new definitions "to guard against potential bugs in elaboration" ([Elaboration and Compilation, "The Kernel"](https://lean-lang.org/doc/reference/4.36.0/Elaboration-and-Compilation/#The-Lean-Language-Reference--Elaboration-and-Compilation--The-Kernel)).
 
-So tactics are helpers the kernel does not trust: however clever or buggy, they hand it only a term. `#print axioms`, from lesson 03-03, reads that term too and lists what it rests on:
+So tactics are helpers the kernel does not trust: however clever or buggy, they hand it only a term. `#print axioms`, from {{lesson 03-03}}, reads that term too and lists what it rests on:
 
 ```lean
 /-- info: 'PrintProofs.pair_tactic' does not depend on any axioms -/
 #guard_msgs in
 #print axioms pair_tactic
 
-/-- info: 'PrintProofs.dvd_chain' depends on axioms: [propext] -/
+/-- info: 'PrintProofs.sum_bound' depends on axioms: [propext] -/
 #guard_msgs in
-#print axioms dvd_chain
+#print axioms sum_bound
 ```
 
-The axiom `propext` comes with the library's {{name Nat.dvd_trans}}, not from anything the script did; `demos/LibraryCards.lean` pins the lemma's own list:
+The axiom `propext` comes with the library's divisibility facts, not from anything the script did; `demos/LibraryCards.lean` pins the list of {{name Nat.le_of_dvd}}:
 
 ```lean
-/-- info: 'Nat.dvd_trans' depends on axioms: [propext] -/
+/-- info: 'Nat.le_of_dvd' depends on axioms: [propext] -/
 #guard_msgs in
-#print axioms Nat.dvd_trans
+#print axioms Nat.le_of_dvd
 ```
 
 :::lean src=chapters/04-the-proof-state/demos/PrintProofs.lean
@@ -318,8 +319,8 @@ Term mode reports the same check as tactic mode, phrased for a term. `demos/Term
 
 :::read-the-error 04-the-proof-state/demos/TermModeMismatch
 - Lean underlines `hq` inside the angle brackets, on line {{fact 04-the-proof-state/demos/TermModeMismatch first_error_line}} of the demo: the first argument that did not fit.
-- "Application type mismatch: The argument `hq` has type `q`" is what you gave. "but is expected to have type `p`" is what the first slot of the pair takes. It is the check that `exact hq` failed in lesson 04-02, where the expected type was the first goal.
-- "in the application `And.intro hq`" names the application Lean was building. `⟨hq, hp⟩` is notation for the pair's constructor, the function that builds a proof of `∧`; lesson 05-01 introduces its name.
+- "Application type mismatch: The argument `hq` has type `q`" is what you gave. "but is expected to have type `p`" is what the first slot of the pair takes. It is the check that `exact hq` failed in {{lesson 04-02}}, where the expected type was the first goal.
+- "in the application `And.intro hq`" names the application Lean was building. `⟨hq, hp⟩` is notation for the pair's constructor, the function that builds a proof of `∧`; {{lesson 05-01}} introduces its name.
 - The cause is the order of the halves. The fix is `⟨hp, hq⟩`, as in `pair_term`.
 :::
 
@@ -357,7 +358,7 @@ Let p and q be statements. Assume p and assume q. We show p and q: p holds by th
 :::
 
 :::not-proved
-`#print` and the kernel tell you that a term fits its statement as it is written. They say nothing about whether that statement is the one you meant: Lean checks the proof, and you own the statement. `share_ready` says only that two propositions, once assumed, hold together; it knows nothing about real users. Its axioms: {{fact 04-the-proof-state/examples/ThreeWays axioms}}. `dvd_chain_term` is about `Nat` only; its axioms: {{fact 04-the-proof-state/examples/DivisorChainTerm axioms}}, which come with {{name Nat.dvd_trans}}. The kernel itself is trusted, not checked.
+`#print` and the kernel tell you that a term fits its statement as it is written. They say nothing about whether that statement is the one you meant: Lean checks the proof, and you own the statement. `share_ready` says only that two propositions, once assumed, hold together; it knows nothing about real users. Its axioms: {{fact 04-the-proof-state/examples/ThreeWays axioms}}. `sum_bound_term` is about `Nat` only; its axioms: {{fact 04-the-proof-state/examples/SumBoundTerm axioms}}, which come with {{name Nat.dvd_add}} and {{name Nat.le_of_dvd}}. The kernel itself is trusted, not checked.
 :::
 
 :::from-code
@@ -388,13 +389,13 @@ Before you fill any GAP, each exercise reports "starter state", and the last lin
 
 ## PRACTICE
 
-The **Warm-up** shows a script and the term it builds, then asks you to write the term for a longer script. The **Core** comes in two variants of one skill, writing terms and switching between the modes: the code variant nests a tactic block in a term and a term in a script on the share service, the math variant writes divisibility chains as terms. Do either; both count. The grader checks what each proof proves, not its mode: a GAP that asks for a term with no `by` also passes with a script, so the mode is a self-check until the engine can grade it. Commit b of this lesson checks that you can read a term. The **read the proof state** item is off the clock: a teammate's mixed proof fails inside its tactic block. This lesson also holds the chapter's **Stretch**: the payout release of lesson 04-04 and a share chain, each as a single term. Each item ends with supplied witnesses, as in {{lesson 04-01}}.
+The **Warm-up** shows a script and the term it builds, then asks you to write the term for a longer script. The **Core** comes in two variants of one skill, writing terms and switching between the modes: the code variant nests a tactic block in a term and a term in a script on the share service, the math variant writes facts about divisors as terms. Do either; both count. The grader checks what each proof proves, not its mode: a GAP that asks for a term with no `by` also passes with a script, so the mode is a self-check until the engine can grade it. Commit b of this lesson checks that you can read a term. The **read the proof state** item is off the clock: a teammate's mixed proof fails inside its tactic block. This lesson also holds the chapter's **Stretch**: the payout release of {{lesson 04-04}} and a share chain, each as a single term. Each item ends with supplied witnesses, as in {{lesson 04-01}}.
 
 Open them in your browser, without installing anything:
 
 - Warm-up: {{live 04-the-proof-state/exercises/05-ex1-write-the-term/WriteTheTerm}}
 - Core, code: {{live 04-the-proof-state/exercises/05-ex2-mixed-modes/MixedModes}}
-- Core, math: {{live 04-the-proof-state/exercises/05-ex2m-chain-as-a-term/ChainAsTerm}}
+- Core, math: {{live 04-the-proof-state/exercises/05-ex2m-divisor-facts-as-terms/DivisorTerms}}
 
 :::exercises
 

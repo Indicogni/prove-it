@@ -12,14 +12,14 @@
 #     (∀ n, f n ≠ 4) ∧ (∃ n, f n = 0) ∧ ∀ m, 2 ∣ m → 6 ≤ m → ∃ n, f n = m)`: passes all seven
 #     locked theorems and accepts a map that misses 2 and 4. No finite set of families pins a
 #     definition; the vacuity guard and a human read of the definition stay in the loop.
-# `holds_family` is locked but not listed in `kills`: the vacuity guard would build
-# "f = double ∨ f = subtractC", which does not typecheck (`subtractC` takes `c`); see
-# DECISIONS/open-12-01-vacuity-and-answers.md §1.
+# The vacuity guard's object list is `double` only: `subtractC` takes `c`, so its type does not fit
+# `Nat → Nat` and the guard leaves it out (DECISIONS/open-12-01-vacuity-and-answers.md §1).
+# `solutions/…/vacuity/ListsObjects.lean` refutes `holds_family` for that variant.
 expect       = "sorry"
 goal         = "pass"
 learner_defs = ["CoversEvens"]
 locked       = ["holds_ref", "kills_quadruple", "kills_shifted", "holds_family", "kills_family", "kills_cap", "kills_skip"]
-kills        = ["holds_ref", "kills_quadruple", "kills_shifted", "kills_family", "kills_cap", "kills_skip"]
+kills        = ["holds_ref", "kills_quadruple", "kills_shifted", "holds_family", "kills_family", "kills_cap", "kills_skip"]
 vocabulary   = ["Dvd.dvd"]
 witness      = "none reason=the kills theorems name concrete functions; holds_ref and holds_family show the statement holds somewhere"
 hypotheses   = "all-used"

@@ -2,29 +2,29 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # DivisorShadow
-Core item for lesson 06-02, math lens. A teammate meant "every multiple of `a` is a multiple of 3,
-when 3 divides `a`" and wrote `∀ a : Nat, a ∣ b → 3 ∣ b` under a parameter that was also called
-`a`. Refute what the inner statement says at `b = 1`, then prove what was meant.
+Core item for lesson 06-02, math lens. A teammate meant "every divisor of `a` is positive, when `a`
+is positive" and wrote `∀ a : Nat, a ∣ a → 0 < a` under a parameter that was also called `a`.
+Refute what the inner statement says, at 0, then prove what was meant.
 -/
 namespace DivisorShadow
 
-/-- The teammate's inner statement at `b = 1`, read on its own: every divisor of 1 makes 3 divide
-1. It is false. -/
-theorem inner_claim_false_at_one : ¬ ∀ a : Nat, a ∣ 1 → 3 ∣ 1 := by
+/-- The teammate's inner statement, read on its own: every number that divides itself is
+positive. Every number divides itself, and 0 is not positive, so it is false. -/
+theorem inner_claim_false_at_zero : ¬ ∀ a : Nat, a ∣ a → 0 < a := by
   intro hall
   -- >>> GAP g1 (core): reach False from hall.
-  exact absurd (hall 1 (Nat.dvd_refl 1)) (by decide)
+  exact absurd (hall 0 (Nat.dvd_refl 0)) (by decide)
   -- <<< GAP g1
 
-/-- What the teammate meant: if 3 divides `a`, then 3 divides every multiple `b` of `a`. -/
-theorem multiples_renamed (a : Nat) (h : 3 ∣ a) : ∀ b : Nat, a ∣ b → 3 ∣ b := by
-  -- >>> GAP g2 (core): introduce b and its hypothesis, then chain the two divisibilities.
-  intro b hb
-  exact Nat.dvd_trans h hb
+/-- What the teammate meant: if `a` is positive, then every divisor `d` of `a` is positive. -/
+theorem divisors_renamed (a : Nat) (h : 0 < a) : ∀ d : Nat, d ∣ a → 0 < d := by
+  -- >>> GAP g2 (core): introduce d and its hypothesis, then use the library fact for positivity.
+  intro d hd
+  exact Nat.pos_of_dvd_of_pos hd h
   -- <<< GAP g2
 
-/-- Witness: `multiples_renamed` at `a = 6`, with one `decide` for its hypothesis. -/
-theorem multiples_renamed_witness : ∀ b : Nat, 6 ∣ b → 3 ∣ b :=
-  multiples_renamed 6 (by decide)
+/-- Witness: `divisors_renamed` at `a = 6`, with one `decide` for its hypothesis. -/
+theorem divisors_renamed_witness : ∀ d : Nat, d ∣ 6 → 0 < d :=
+  divisors_renamed 6 (by decide)
 
 end DivisorShadow

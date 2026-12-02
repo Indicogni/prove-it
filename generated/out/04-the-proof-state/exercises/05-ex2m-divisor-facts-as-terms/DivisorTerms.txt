@@ -1,0 +1,6 @@
+04-05-ex2m  DivisorTerms.lean  (theorem le_sum_three, theorem le_both_ways, theorem cycle_ends)
+elaborated: no errors
+chapters/04-the-proof-state/exercises/05-ex2m-divisor-facts-as-terms/DivisorTerms.lean:13:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/05-ex2m-divisor-facts-as-terms/DivisorTerms.lean:20:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/exercises/05-ex2m-divisor-facts-as-terms/DivisorTerms.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cycle_ends cycle_ends_witness le_both_ways le_both_ways_witness le_sum_three le_sum_three_witness); fill the GAP regions next

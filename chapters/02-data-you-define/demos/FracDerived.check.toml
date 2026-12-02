@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-05, math-lens commit c: `deriving Repr` prints the fields as stored (no lowest terms), and
+# `deriving BEq` compares field by field, so `half == alsoHalf` is false while `sameValue` says
+# true. A derived `==` is equality of representations, not of the numbers they name.
+expect = "pass"

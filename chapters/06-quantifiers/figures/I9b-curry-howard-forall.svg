@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 484" role="img">
   <title>A proof of for all x, P x is a dependent function: it takes any x and returns a proof of P x, the general case of the function row p implies q</title>
-  <desc>A table with a header that reads: statement = type, proof = value. Four columns, the programmer's column first: the program type, the statement it matches, what a proof of the statement is, and the chapter that teaches the row. Five rows from earlier chapters are drawn on a shaded background: the function type alpha to beta matches p implies q, a function from proofs of p to proofs of q (chapter 03); the pair type matches p and q, a pair of proofs (03); the sum type matches p or q, one of two tagged cases (05); a function into Empty matches not p (05); a pair of functions matches p if and only if q (05). The sixth row is the new one, drawn as a card with a thick accent outline and the words new in 06-01: the dependent function type, from x of type alpha to beta x, matches for all x, P x, whose proof is a function taking any x to a proof of P x (06). The last row, with grey text in a dashed frame, is still to come: the dependent pair Sigma x, beta x, matching there exists x, P x, a sealed pair of a witness and a proof, which is not data you can take out (06). A footer says: shaded rows, earlier chapters; outlined row, new in 06-01, the for-all row; dashed row, still to come in 06-03 and 06-04.</desc>
+  <desc>A table with a header that reads: statement = type, proof = value. Four columns, the programmer's column first: the program type, the statement it matches, what a proof of the statement is, and the chapter that teaches the row. Five rows from earlier chapters are drawn on a shaded background: the function type alpha to beta matches p implies q, a function from proofs of p to proofs of q (chapter 03); the pair type matches p and q, a pair of proofs (03); the sum type matches p or q, one of two tagged cases (05); a function into Empty matches not p (05); a pair of functions matches p if and only if q (05). The sixth row is the new one, drawn as a card with a thick accent outline and the words new in 06-01: the dependent function type, from x of type alpha to beta x, matches for all x, P x, whose proof is a function taking any x to a proof of P x (06). The last row, with grey text in a dotted frame, is still to come: the dependent pair Sigma x, beta x, matching there exists x, P x, a sealed pair of a witness and a proof, which is not data you can take out (06). A footer says: shaded rows, taught in earlier chapters; outlined row, new in 06-01, the for-all row; dotted row, still to come in 06-03 and 06-04.</desc>
   <text class="fig-goal" x="150" y="16" text-anchor="middle">statement = type, proof = value</text>
   <text class="fig-label" x="8" y="40">program</text>
   <text class="fig-label" x="78" y="40">statement</text>
@@ -56,7 +56,7 @@
   <text class="fig-ink" x="148" y="338">to a proof of P x</text>
   <text class="fig-label" x="148" y="352">new in 06-01</text>
   <text class="fig-tag fig-ink" x="282" y="325" text-anchor="middle">06</text>
-  <rect class="fig-arrow" x="4" y="366" width="292" height="64" rx="6" stroke-dasharray="4 3"/>
+  <rect class="fig-open" x="4" y="366" width="292" height="64" rx="6"/>
   <line class="fig-line" x1="270" y1="371" x2="270" y2="425"/>
   <text class="fig-muted" x="8" y="382">Σ x, β x</text>
   <text class="fig-muted" x="78" y="382">∃ x, P x</text>
@@ -65,7 +65,7 @@
   <text class="fig-muted" x="148" y="408">not data you can</text>
   <text class="fig-muted" x="148" y="421">take out</text>
   <text class="fig-tag fig-muted" x="282" y="382" text-anchor="middle">06</text>
-  <text class="fig-ink" x="150" y="448" text-anchor="middle">shaded rows: earlier chapters</text>
+  <text class="fig-ink" x="150" y="448" text-anchor="middle">shaded rows: taught in earlier chapters</text>
   <text class="fig-label" x="150" y="462" text-anchor="middle">outlined row: new in 06-01, the ∀ row</text>
-  <text class="fig-muted" x="150" y="476" text-anchor="middle">dashed row: still to come, 06-03 and 06-04</text>
+  <text class="fig-muted" x="150" y="476" text-anchor="middle">dotted row: still to come, 06-03 and 06-04</text>
 </svg>

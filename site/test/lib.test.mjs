@@ -139,6 +139,21 @@ test('hand-typed Lean output lint: goals, axiom lines and messages outside gener
   assert.deepEqual(lines, [1, 7, 10, 13], r.errors.map((e) => `${e.line} ${e.msg}`).join('\n'));
 });
 
+test('plain lesson-reference lint: prose and commit text, not code, comments or directives', () => {
+  const r = new lint.Report();
+  lint.lintPlainLessonRefs('f.md', [
+    'As lesson 03-01 showed, and {{lesson 03-02}} too.', // 1: error
+    'Lessons 05-06 and 12-05 return to this.', // 2: error
+    'The tactic `exact` (see `lesson 03-02`) is fine.', // 3: code span
+    '<!-- lesson 03-04 is a note -->', // 4: comment
+    ':::figure I1 caption="from lesson 03-02"', // 5: directive line
+    '```lean', '-- lesson 03-02', '```', // 6-8: lean fence
+    '```commit', 'feedback: x | Back to lesson 03-03.', '```', // 9-11: commit text, error on 10
+    '<!-- lint-allow: lesson-ref reason=quoted -->', 'A quoted "lesson 03-01".', // 12-13: allowed
+  ].join('\n'), 1, r);
+  assert.deepEqual(r.errors.map((e) => e.line), [1, 2, 10], r.errors.map((e) => `${e.line} ${e.msg}`).join('\n'));
+});
+
 test('html and js lints: CSP and asset-path rules', () => {
   const r = new lint.Report();
   lint.lintHtml('p', '<script>x()</script><style>a{}</style><a onclick="x()" href="/other/">x</a><p style="color:red"></p><img src="https://cdn.example/x.png"><iframe src="/learn/prove-it/x"></iframe><script src="/learn/prove-it/assets/ok.js"></script>', r);
@@ -550,4 +565,95 @@ test('livelink: a #url= link for long sources', async () => {
   const u = liveUrlLink('https://raw.githubusercontent.com/x/y/main/a (b).lean');
   assert.equal(u, 'https://live.lean-lang.org/#project=mathlib-stable&url=https%3A%2F%2Fraw.githubusercontent.com%2Fx%2Fy%2Fmain%2Fa%20%28b%29.lean');
   assert.equal(decodeLiveLink(u).url, 'https://raw.githubusercontent.com/x/y/main/a (b).lean');
+});
+
+test('lints: a document may say a ./prove command is missing only while the engine lacks it', () => {
+  const engine = { stubs: new Set(['sandbox']), sets: true };
+  const run = (src, opts) => { const r = new lint.Report(); lint.lintCommandClaims('x.md', src, r, { engine, ...opts }); return r.errors; };
+  // the essentials capstone's documents, round 1: every one of these lines must fail
+  const stale = [
+    'The capstone\'s grader, `./prove check --capstone essentials`, is not available in this build of the engine yet: it stops.',
+    '| `sort/` | option (a) | `./prove check --capstone essentials` (not available yet) |',
+    'That grader is not available yet (capstone README). Until it lands, `./prove axioms` on this file is the check you can run.',
+  ];
+  for (const s of stale) assert.equal(run(s, { setId: 'capstone-essentials' }).length, 1, s);
+  // in a chapter, only a line that names a ./prove command counts
+  assert.equal(run('`./prove axioms` is not implemented yet.').length, 1);
+  assert.equal(run('This option is not available yet at CP1.').length, 0);
+  // a quoted message, a stub command, a pending set, a code fence and a lint-allow marker are left alone
+  assert.equal(run('a function body that throws "not implemented"; `./prove axioms` catches it').length, 0);
+  assert.equal(run('`./prove check --sandbox` is not implemented yet.').length, 0);
+  assert.equal(run('Until it lands, check a copy.', { setId: 'CP2', pending: ['CP2'] }).length, 0);
+  assert.equal(run('```\n./prove check is not available yet\n```').length, 0);
+  assert.equal(run('<!-- lint-allow: command-claim reason=quoting-old-text -->\n`./prove check` was not available yet in v1.').length, 0);
+  // without an engine (the fixture course) the lint is off
+  const r = new lint.Report(); lint.lintCommandClaims('x.md', '`./prove check` is not available yet', r, {}); assert.equal(r.errors.length, 0);
+  // the course itself: engine facts and set IDs
+  const e = lint.engineCommands(join(SITE, '..'));
+  assert.ok(e && e.sets && e.stubs.has('sandbox'));
+  assert.equal(lint.setOfDoc('capstones/essentials/sort/README.md'), 'capstone-essentials');
+  assert.equal(lint.setOfDoc('checkpoints/CP2-after-12/README.md'), 'CP2');
+  assert.equal(lint.setOfDoc('chapters/03-statements-are-types/README.md'), null);
+});
+
+test('lint: a spine chapter from 03 to 12 needs a Mathlib live link inside a :::from-math fold (§2.7)', () => {
+  const run = (n, dirs) => { const r = new lint.Report(); lint.lintChapterLessons({ chapter: n, folder: `chapters/${n}-x` }, [dirs], r); return r.errors.filter((e) => /Mathlib live link/.test(e.msg)).length; };
+  const fm = (body) => ({ name: 'from-math', args: { pos: [], kv: {} }, body });
+  assert.equal(run('06', [fm('words only')]), 1);
+  assert.equal(run('06', [fm('a practice link {{live 06-x/exercises/01-ex1-a/A}}')]), 1);
+  assert.equal(run('06', [{ name: 'deeper', args: { pos: [], kv: {} }, body: '{{live 06-x/live/A}}' }]), 1);
+  assert.equal(run('06', [fm('optional: {{live 06-x/live/SquareNotUniform#square_not_uniform}}')]), 0);
+  assert.equal(run('02', [fm('words only')]), 0);
+  assert.equal(run('13', [fm('words only')]), 0);
+});
+
+/* ---------------- reading-time floor (AUDIT-LOG/09, fixer round 4) ---------------- */
+
+test('readingFloor counts on-clock words, code included, and skips folds, cards and feedback', () => {
+  const words = (n, w = 'word') => Array.from({ length: n }, () => w).join(' ');
+  const beats = [
+    { name: 'COMMIT', text: `\`\`\`commit\nid: a\nprompt: ${words(10)}\nfeedback: x | ${words(50)}\n\`\`\`\n` },
+    { name: 'LAB', text: ':::lab proof-theater model=x\n' },
+    { name: 'REASON', text: `${words(150)}\n\n\`\`\`lean\n${words(40, 'theorem')}\n\`\`\`\n\n:::fold Open me\n${words(500)}\n:::\n` },
+    { name: 'EXPLAIN IT', text: 'Write.' },
+    { name: 'CARDS', text: words(300) },
+  ];
+  const ex = [
+    { id: '09-06-ex1', tier: 'warm-up', minutes: 5 },
+    { id: '09-06-ex2', tier: 'core', minutes: 10 },
+    { id: '09-06-ex2m', tier: 'core', minutes: 8 },
+    { id: '09-06-st', tier: 'read-state', minutes: 8 },
+  ];
+  const t = lint.readingFloor(beats, ex);
+  // "id: a" 2 + "prompt:" and its 10 words 11 + prose 150 + code 40 + "Write." 1 = 204 words (the
+  // directive line `:::lab …` has no quoted text), 2 minutes at 200 a minute.
+  assert.equal(t.words, 204);
+  assert.equal(t.read, 2);
+  assert.equal(t.commits, 1);
+  assert.equal(t.labs, 1);
+  assert.equal(t.practice, 13); // warm-up 5 + the shorter of the lens pair 8; read-state is off the clock
+  assert.equal(t.explain, lint.FLOOR_COST.explain);
+  assert.equal(t.floor, 2 + lint.FLOOR_COST.commit + lint.FLOOR_COST.lab + 13 + lint.FLOOR_COST.explain);
+});
+
+test('lintRouteRefs: a back-reference off some route needs an alternative or a qualifier (AUDIT-LOG/07)', () => {
+  const routes = [
+    { name: 'core', ids: ['01-05', '02-03', '07-01', '08-05', '08-06'] },
+    { name: 'fast lane', ids: ['01-05', '02-00', '07-01', '08-06'] },
+  ];
+  const run = (body, id = '07-01') => { const r = new lint.Report(); lint.lintRouteRefs('f.md', body, 1, id, routes, r); return r.errors; };
+  // Off the fast lane, with nothing to stand in for it.
+  assert.equal(run('The rows of `MyNat.add` in {{lesson 02-03}}.').length, 1);
+  // A plain "lesson NN-LL" counts too, and a code span is not prose.
+  assert.equal(run('Lesson 02-03 called it a row.').length, 1);
+  assert.equal(run('Run `lesson 02-03` here.').length, 0);
+  // An alternative joined by "or", or a qualifier anywhere in the paragraph, is enough.
+  assert.equal(run('The rows in {{lesson 02-03}} (or {{lesson 02-00}} on the fast lane).').length, 0);
+  assert.equal(run('The rows in {{lesson 02-03}} or {{lesson 02-00}}.').length, 0);
+  assert.equal(run('Strong induction (on the core paths, {{lesson 08-05}}) works.', '08-06').length, 0);
+  // A range or an unrelated lesson in the same sentence is not an alternative.
+  assert.equal(run('That is the work of {{lesson 01-05}} to {{lesson 02-03}}.').length, 1);
+  // Forward pointers and lessons on every route are not flagged; neither is code in a fence.
+  assert.equal(run('See {{lesson 08-06}} later.').length, 0);
+  assert.equal(run('```\n{{lesson 02-03}}\n```').length, 0);
 });

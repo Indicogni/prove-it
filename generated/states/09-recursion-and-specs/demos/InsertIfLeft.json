@@ -878,7 +878,7 @@
    "n": 23,
    "messages":
    [{"text":
-     "Application type mismatch: The argument\n  ih\nhas type\n  Sorted (if x ≤ z then x :: z :: rest else z :: insert x rest)\nbut is expected to have type\n  Sorted (x :: z :: rest)\nin the application\n  Sorted.cons y x (z :: rest) ?m ih",
+     "Application type mismatch: The argument\n  ih\nhas type\n  Sorted (if x ≤ z then x :: z :: rest else z :: insert x rest)\nbut is expected to have type\n  Sorted (x :: z :: rest)\nin the application\n  Sorted.cons y x (z :: rest) ?m.1 ih",
      "severity": "error",
      "range": [39, 53, 39, 55]}],
    "label": null,

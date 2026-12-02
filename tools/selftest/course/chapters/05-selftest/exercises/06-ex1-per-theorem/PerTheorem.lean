@@ -9,12 +9,12 @@ unused on purpose) and `witness_applies` (the witness the learner writes must ap
 namespace PerTheorem
 
 -- >>> GAP g1 (core): refute each side of the disjunction, with no classical step.
-theorem not_or_split (p q : Prop) (h : ¬(p ∨ q)) : ¬p ∧ ¬q := by
+theorem not_or_split (p q : Prop) (h : ¬(p ∨ q)) : ¬p ∧ ¬q := by -- @gate-leak-ok reason=planted: the item reuses its gate law
   sorry -- GAP
 -- <<< GAP g1
 
 -- >>> GAP g2 (core): this law may use excluded middle.
-theorem em_here (p : Prop) : p ∨ ¬p := by
+theorem em_here (p : Prop) : p ∨ ¬p := by -- @gate-leak-ok reason=planted: the item reuses the twin gate law
   sorry -- GAP
 -- <<< GAP g2
 

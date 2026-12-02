@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "a `capstone.toml` added to a checkpoint folder is ignored: only a capstone has a rule file, so CP1 still needs every part (regression red team)"
+item     = "CP1-spec"
+command  = "check --checkpoint 1"
+target   = "none"
+copy     = "solutions/checkpoints/CP1-after-07/spec checkpoints/CP1-after-07/spec"
+dest     = "checkpoints/CP1-after-07"
+exit     = 0
+message  = 'CP1: not passed yet: review in its starter state'
+absent   = 'CP1: passed'
+owner    = "CLI"

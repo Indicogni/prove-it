@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [def, fun x => …, →, f x y, f(x, y), if … then … else, (· + 1)]
+constructs: [def, fun x => …, →, f x y, if … then … else, (· + 1)]
 requires: []
 lens: both
 lab: evaluation-stepper
@@ -27,14 +27,14 @@ Three cards come back from {{lesson 01-01}} and {{lesson 01-02}}: one about rewr
 
 ## COMMIT
 
-So far you have read one-line definitions that someone else wrote, such as the `double` of lesson 01-01. From this lesson on, you write them. Here is the one both predictions use:
+So far you have read one-line definitions that someone else wrote, such as the `double` of {{lesson 01-01}}. From this lesson on, you write them. Here is the one both predictions use:
 
 ```lean
 /-- The average of two natural numbers, rounded down. -/
 def average (a b : Nat) : Nat := (a + b) / 2
 ```
 
-Read it aloud as: "`average` takes two natural numbers, `a` and `b`, and returns a natural number; it is defined as `a` plus `b`, divided by 2." Division on `Nat` rounds down, as lesson 01-02 showed.
+Read it aloud as: "`average` takes two natural numbers, `a` and `b`, and returns a natural number; it is defined as `a` plus `b`, divided by 2." Division on `Nat` rounds down, as {{lesson 01-02}} showed.
 
 In most programming languages you would call this function as `average(4, 7)`. Lean writes calls differently. Two predictions.
 
@@ -168,7 +168,7 @@ Lean answers with a type, not an error and not a number. From `demos/FunctionTyp
 
 ### A call, one frame at a time
 
-Lesson 01-01 found a value by rewriting: each frame is equal to the one before it. A call works the same way. To **unfold** a call, replace it by the function's body, with each argument put in place of its parameter's name. Step through `average 4 7`, then `twice double 5`, where the first argument of `twice` is itself a function:
+{{lesson 01-01}} found a value by rewriting: each frame is equal to the one before it. A call works the same way. To **unfold** a call, replace it by the function's body, with each argument put in place of its parameter's name. Step through `average 4 7`, then `twice double 5`, where the first argument of `twice` is itself a function:
 
 :::lab evaluation-stepper model=01-values-types-functions/demos/AverageFrames caption="What you're looking at: average 4 7 and twice double 5, one rewrite per frame: each call is replaced by the function's body with the arguments put in. Lean checked every pair of neighbouring frames."
 Press **Next** and read each "why" before the next frame. In the second trace, watch which `double` is unfolded first.
@@ -199,7 +199,7 @@ This is the definition you would write as double(n) = n + n for n ∈ ℕ (ℕ, 
 
 To **apply** a function, or call it, write its name, a space, and an **argument**, the value you give it: `double 21`. For two arguments, write both, each after a space: `average 4 7`. No parentheses and no commas. Parentheses only group, as in arithmetic: `double (2 + 1)` passes the one argument `2 + 1`.
 
-Application binds tighter than any operator, as lesson 01-01 showed: `double 2 + 1` is `(double 2) + 1`, whose value is {{fact 01-values-types-functions/demos/ApplicationBinds#noParens eval}}, while `double (2 + 1)` is {{fact 01-values-types-functions/demos/ApplicationBinds#parens eval}}.
+Application binds tighter than any operator, as {{lesson 01-01}} showed: `double 2 + 1` is `(double 2) + 1`, whose value is {{fact 01-values-types-functions/demos/ApplicationBinds#noParens eval}}, while `double (2 + 1)` is {{fact 01-values-types-functions/demos/ApplicationBinds#parens eval}}.
 
 :::figure I194 caption="What you're looking at: f (x, y) puts one value, a pair, into f's one slot, which wants a number, so Lean reports a type mismatch; written with no space, f(x, y) is not a call at all." misread="a comma separates arguments, as in most languages"
 
@@ -219,7 +219,7 @@ A function has a type, as a number does. The type of `double` is `Nat → Nat`, 
 #check (double)
 ```
 
-`#check double` prints the **signature**: the full name (the file's namespace, then the short name, as lesson 01-01 explained), the parameters with their types, and the result type. `#check (double)`, with parentheses, treats `double` as an expression and prints its type, the arrow.
+`#check double` prints the **signature**: the full name (the file's namespace, then the short name, as {{lesson 01-01}} explained), the parameters with their types, and the result type. `#check (double)`, with parentheses, treats `double` as an expression and prints its type, the arrow.
 
 ### A function that returns a function
 
@@ -308,7 +308,7 @@ error: could not synthesize a `Repr` or `ToString` instance for type
 #eval 3 - 7
 ```
 
-Plain `3 - 7` stops at zero. `absDiff` asks first, then subtracts in the order that cannot go below zero. The Core exercise uses the same move to repair lesson 01-02's quota check.
+Plain `3 - 7` stops at zero. `absDiff` asks first, then subtracts in the order that cannot go below zero. The Core exercise uses the same move to repair {{lesson 01-02}}'s quota check.
 
 ### Two examples, one idea
 
@@ -333,7 +333,7 @@ Lean writes application by juxtaposition, `f x`, as logic does, without brackets
 :::
 
 :::not-proved
-Every value in this lesson is one evaluation of a function at the inputs written down. `average 4 7` being {{fact 01-values-types-functions/examples/Functions#avg eval}} says nothing about `average 4 8`, and `absDiff 3 7` being {{fact 01-values-types-functions/examples/Functions#absDiff37 eval}} says nothing about whether `absDiff a b` equals `absDiff b a` for every `a` and `b`. Nothing here is a proof, and no kernel checked a claim: `#eval` runs the code through Lean's compiler and evaluator. Lesson 01-05 turns one evaluation into a theorem about one input.
+Every value in this lesson is one evaluation of a function at the inputs written down. `average 4 7` being {{fact 01-values-types-functions/examples/Functions#avg eval}} says nothing about `average 4 8`, and `absDiff 3 7` being {{fact 01-values-types-functions/examples/Functions#absDiff37 eval}} says nothing about whether `absDiff a b` equals `absDiff b a` for every `a` and `b`. Nothing here is a proof, and no kernel checked a claim: `#eval` runs the code through Lean's compiler and evaluator. {{lesson 01-05}} turns one evaluation into a theorem about one input.
 :::
 
 ## IN YOUR EDITOR
@@ -356,10 +356,10 @@ Before you fill any GAP, each exercise reports "starter state": the file is as s
 
 **Core**, in two variants of the same skill, writing a function body that computes the right value at every input the checks try. Do either; both count.
 
-- Code (`01-03-ex2`): repair the quota check of lesson 01-02. Write `canCharge`, which compares before anything is subtracted, and `charge`, which subtracts only when the request is allowed. In the browser: {{live 01-values-types-functions/exercises/03-ex2-fix-the-quota-check/QuotaFix}}
+- Code (`01-03-ex2`): repair the quota check of {{lesson 01-02}}. Write `canCharge`, which compares before anything is subtracted, and `charge`, which subtracts only when the request is allowed. In the browser: {{live 01-values-types-functions/exercises/03-ex2-fix-the-quota-check/QuotaFix}}
 - Math (`01-03-ex2m`): write the closed form of 0 + 1 + … + n as a function, and let the hidden checks compare it with the sum at 101 inputs. In the browser: {{live 01-values-types-functions/exercises/03-ex2m-gauss-closed-form/TriangleForm}}
 
-Write only inside the GAP regions. The code variant compares with the supplied `atMost`, which asks whether one number is at most another (`≤`, typed `\le`, from {{lesson 01-02}}), before it subtracts. The math variant builds the formula from two supplied helpers, `mul` (times) and `next` (plus one), and cannot call `sumTo`, because the point is the shortcut.
+Write only inside the GAP regions. The code variant compares with `≤` (read "is at most", typed `\le`, from {{lesson 01-02}}) before it subtracts. The math variant builds the formula from `*`, `+` and `/`, and may not call `sumTo`, because the point is the shortcut.
 
 :::exercises
 

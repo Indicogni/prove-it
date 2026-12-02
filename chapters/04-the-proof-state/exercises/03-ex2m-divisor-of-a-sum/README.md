@@ -7,10 +7,10 @@ lesson: 04-03
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # The divisor of a sum
 
-Two facts about divisibility on natural numbers, each stated as an implication. The library facts are `Nat.dvd_trans` (a chain of two divisors, lesson 03-04) and `Nat.dvd_add` (the divisor of a sum, this lesson). Fill the three GAPs.
+Two facts about divisibility on natural numbers, each stated as an implication. The library facts are `Nat.dvd_antisymm` (two numbers that divide each other are equal) and `Nat.dvd_add` (the divisor of a sum), both new in this lesson; their `#check` cards are in `chapters/04-the-proof-state/demos/LibraryCards.lean`. Each theorem needs one of the two, and you choose which: read the goal, and pick the fact that ends in it. Fill the two GAPs.
 
-1. `dvd_of_links`: if a divides b and b divides c, then a divides c. The two `intro` lines are supplied, so the goal at the GAP is `a ∣ c`, with `hab` and `hbc` in the context. Work backward from it with `apply Nat.dvd_trans hab`, which names the middle number `b` at once (lesson 04-03), and close what is left with a hypothesis. A forward term such as `exact Nat.dvd_trans hab hbc` also passes the grader; working backward is the practice this item is for.
-2. `dvd_sum_of`: if a divides b and a divides c, then a divides b + c. The two `intro` lines and `apply Nat.dvd_add` are supplied. Put the cursor after the `apply` line and read the two goals, tagged `h₁` and `h₂`. Close each one in its own bullet.
+1. `eq_of_mutual`: if a divides b and b divides a, then a = b. The two `intro` lines are supplied, so the goal at the GAP is `a = b`, with `hab` and `hba` in the context. Work backward from it with `apply`, read the two goals it leaves, and close each one in its own bullet. A forward term also passes the grader; working backward is the practice this item is for.
+2. `dvd_sum_of`: if a divides b and a divides c, then a divides b + c. The two `intro` lines are supplied, so the goal at the GAP is `a ∣ b + c`. Work backward from it with `apply`, put the cursor after your `apply` line and read the two goals, tagged `h₁` and `h₂`. Close each one in its own bullet.
 
 `trivial` is turned off for this item. Each theorem has a witness at the end of the file: the theorem applied to concrete numbers, which `./prove check` proves once your proofs are done.
 

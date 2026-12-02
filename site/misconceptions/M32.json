@@ -5,7 +5,19 @@
   "truth": "Only when both sides compute to the same term.",
   "placements": [
     {
+      "lesson": "02-00",
+      "note": "preview"
+    },
+    {
+      "lesson": "02-02",
+      "note": "preview"
+    },
+    {
       "lesson": "07-01"
+    },
+    {
+      "lesson": "07-05",
+      "note": "revisit"
     }
   ]
 }

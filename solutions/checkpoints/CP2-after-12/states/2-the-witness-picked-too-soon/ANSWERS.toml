@@ -4,6 +4,16 @@
 # number or a lower-case word, so that a right reading cannot fail on its spelling (fixer round:
 # a copied tactic line and a term such as `k + 1` had several right spellings); the lessons to
 # revisit are in EXPLAIN.md.
+#
+# Maintainer notes moved from the shipped `checkpoints/CP2-after-12/states/2-the-witness-picked-too-soon/check.toml` (answer-leak lint):
+# CP2 states task 2 (read the proof state: at which step did the goal become unprovable, and why?).
+# The attempt is attempt/ThreeAttempt.lean: `exists k` picks the witness before `hk` is split, so the
+# goal is false when `m = 3 * k + 2`; `omega` only reports it. New surface for the CHOICE of 05-02 and
+# 06-04 inside an induction step (08-01), read through a failing decider (10-02, 11-02). Answers in
+# solutions/…/ANSWERS.toml. The proof splits `hk` first and picks `k` or `k + 1` per case.
+# `/` and `%` are refused in the proof (fixer round): with them, `exact ⟨n / 3, by omega⟩` proves
+# the statement in one line, with no induction and no choice after the split, and the proof half
+# would not exercise the skill the task reads.
 
 # attempt/ThreeAttempt.lean, line 18: `exists k`.
 [unprovable_at]

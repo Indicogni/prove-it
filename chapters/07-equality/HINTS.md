@@ -308,13 +308,13 @@ In `addr_two`, the first link needs the product `(i + 2) * size` spread over the
 The full solution is `solutions/chapters/07-equality/exercises/05-ex2-the-record-address/RecordAddressCore.lean`.
 
 ### 07-05-ex2m hint 1
-Multiply out `(n + 1) * (n + 1)` as you would on paper, then collect terms: the result is `n * n`, two copies of `n`, and `1`.
+Multiply out `(n + 1) * (n + 1)` as you would on paper, then collect terms: the result is `n * n`, two copies of `n`, and `1`. For `add_le_add_int`: if `a ≤ b`, adding the same `c` to both keeps the order; then do the same for the second terms.
 
 ### 07-05-ex2m hint 2
-Each link has one job. The first spreads the product over the left sum, the second over the right sum (twice, once per product), the third removes the products with `1`, and the fourth is linear in the atom `n * n`, so `omega` finishes. Library names follow the shape of the left side: a sum times something is `add_mul`; something times a sum is `mul_add`.
+Each link has one job. The first spreads the product over the left sum, the second over the right sum (twice, once per product), the third removes the products with `1`, and the fourth is linear in the atom `n * n`, so `omega` finishes. Library names follow the shape of the left side: a sum times something is `add_mul`; something times a sum is `mul_add`. In `add_le_add_int` each link is linear, and its hypothesis is already in the context. `exact hab` is not enough: the link's goal is `a + c ≤ b + c`.
 
 ### 07-05-ex2m hint 3
-`g1` is `rw [Nat.add_mul]` and `g2` is `rw [Nat.mul_add, Nat.mul_add]`. `g3` uses `Nat.mul_one` once and `Nat.one_mul` twice. `g4` is `omega`.
+`g1` is `rw [Nat.add_mul]` and `g2` is `rw [Nat.mul_add, Nat.mul_add]`. `g3` uses `Nat.mul_one` once and `Nat.one_mul` twice. `g4` is `omega`. `g5` and `g6` are `omega` each.
 
 ### 07-05-ex2m hint 4
 The full solution is `solutions/chapters/07-equality/exercises/05-ex2m-the-next-square/NextSquare.lean`.
@@ -323,10 +323,10 @@ The full solution is `solutions/chapters/07-equality/exercises/05-ex2m-the-next-
 The planning questions: a middle line of a `calc` is a claim of its own, so a false one is a dead end however good the reasons are. Put `a = b = c = d = 1` into each candidate and into `(a + b) * (c + d)`. For the second question, `Nat.mul_add` has the pattern `?n * (?m + ?k)`: which part of `(a + b) * (c + d)` plays `?n`? `two_sums`: every term of `a + b` times every term of `c + d`. `consecutive_product`: the same multiplication with `n`, `1`, `n` and `2` in place of `a`, `b`, `c` and `d`.
 
 ### 07-05-ex3 hint 2
-`two_sums` spreads the product twice: over the first sum, then each product over the second. In `consecutive_product`, a theorem you proved is a rewrite rule like any library equation: its left side `(a + b) * (c + d)` is the pattern, and `rw` fills `a`, `b`, `c` and `d` from the goal. The last link is linear in the atom `n * n`.
+`two_sums` spreads the product twice: over the first sum, then each product over the second, so its middle line is candidate `a` or `b` of the planning question. In `consecutive_product`, a theorem you proved is a rewrite rule like any library equation: its left side `(a + b) * (c + d)` is the pattern, and `rw` fills `a`, `b`, `c` and `d` from the goal. The middle line is the left side that rewrite leaves, nothing tidied: `1 * n` stays `1 * n`. The last link is linear in the atom `n * n`.
 
 ### 07-05-ex3 hint 3
-The dead end is candidate `c`: at `a = b = c = d = 1` its right side is 2, and `(a + b) * (c + d)` is 4. After `rw [Nat.mul_add]` the whole left side is `?n * (?m + ?k)` with `?n := a + b`, so it becomes the two products `(a + b) * c` and `(a + b) * d`, added. `g1` is `rw [Nat.add_mul]`, `g2` is `rw [Nat.mul_add, Nat.mul_add]`, `g3` is `rw [two_sums]` and `g4` is `omega`.
+The dead end is candidate `c`: at `a = b = c = d = 1` its right side is 2, and `(a + b) * (c + d)` is 4. After `rw [Nat.mul_add]` the whole left side is `?n * (?m + ?k)` with `?n := a + b`, so it becomes the two products `(a + b) * c` and `(a + b) * d`, added. In `g1`, the middle line `a * (c + d) + b * (c + d)` takes `rw [Nat.add_mul]`, and the second link `rw [Nat.mul_add, Nat.mul_add]`. In `g2`, the middle line is `n * n + n * 2 + (1 * n + 1 * 2)`, by `rw [two_sums]`, and the last link is `omega`.
 
 ### 07-05-ex3 hint 4
 The full solution is `solutions/chapters/07-equality/exercises/05-ex3-multiply-out-two-sums/TwoSums.lean`.
@@ -380,7 +380,7 @@ The fixed proof is `solutions/chapters/07-equality/review/ZeroTimesAnything.lean
 The assistant says the rule `0 + e ⇒ e` is proved and the file builds. Your job is to decide whether that is true, and to collect evidence a reviewer would accept: what Lean says about the file, which of the assistant's sentences that output supports, and a proof that builds.
 
 ### 07-ai1 hint 2
-Read the message in two halves. After "has type" comes what the assistant's term proves; after "but is expected to have type" comes the goal. Both are equations about `e.eval` and `0`: where is the `0` in each? The plan of the proof may still be right. Lesson 07-02 reads library names by their parts: the name spells the left side of the equation. Which name has the left side of this goal?
+Read the message in two halves. After "Did not find an occurrence of the pattern" comes the left side of the cited lemma, `?n` standing for any number; after "in the target expression" comes the goal. `rw` looked for that pattern in the goal and found none: where is the `0` in each? The plan of the proof may still be right. Lesson 07-02 reads library names by their parts: the name spells the left side of the equation. Which name has the left side of this goal?
 
 ### 07-ai1 hint 3
 The goal after the `show` line starts with "zero plus", so the lemma to use is `Nat.zero_add`, not `Nat.add_zero` ("something plus zero"). Both cards are pinned in `chapters/07-equality/demos/PrintEquality.lean`. Replace the assistant's line in the GAP region with `rw [Nat.zero_add]` and delete the marker.
@@ -388,16 +388,30 @@ The goal after the `show` line starts with "zero plus", so the lemma to use is `
 ### 07-ai1 hint 4
 The repaired file is `solutions/chapters/07-equality/ai/1-hallucinated-lemma/ZeroPlusRule.lean`, and the verdict with its evidence is `solutions/chapters/07-equality/ai/1-hallucinated-lemma/ANSWER.md`. Write your own verdict in `NOTES.md` before you open the answer.
 
+## 07-ai2
+
+### 07-ai2 hint 1
+The assistant says the proof builds again with the statement unchanged, and that each of three library lemmas states a given equation. Check each claim with a tool before you change anything; deciding that it is wrong without evidence is the same mistake as accepting it without evidence.
+
+### 07-ai2 hint 2
+A library name in an AI answer is a claim, and so is what the answer says the lemma states (07-ai1). The `#check` card settles both: compare each card in `chapters/07-equality/demos/PrintEquality.lean` with the message, and the card's left side with the goal of the link that uses it. `./prove axioms` reads the axiom list.
+
+### 07-ai2 hint 3
+All three cards say what the message says, and each left side is in its link's goal; the build has no error, the axiom list holds standard axioms only, and both kills are proved. Delete the `-- GAP` marker, leave the assistant's text as it is, and run `./prove check 07-ai2`.
+
+### 07-ai2 hint 4
+The verdict with its evidence is `solutions/chapters/07-equality/ai/2-real-lemmas/ANSWER.md`; the file with the marker deleted is `solutions/chapters/07-equality/ai/2-real-lemmas/MergedLog.lean`. Write your own verdict in `NOTES.md` before you open the answer.
+
 ## 07-gate and 07-gate-twin
 
 ### 07-gate hint 1
-The gate asks for five optimiser rules, each with the claim that it keeps the value of every expression. Part A: a product with its operands swapped (`eval_mul_comm`); a product multiplied out (`eval_distrib`); a common right factor taken out of a sum of products (`eval_factor`). Part B: a sum of an expression with itself is twice it (`eval_double`); one more copy of `b` (`eval_shift`). After each supplied `show` line, the goal is an equation about natural numbers.
+The gate asks for five optimiser rules, each with the claim that it keeps the value of every expression. Part A: a product with its operands swapped (`eval_mul_comm`); a product multiplied out (`eval_distrib`); two neighbouring terms of a sum merged by taking out their common right factor (`eval_factor`). Part B: a sum of an expression with itself is twice it (`eval_double`); one more copy of `b` (`eval_shift`). After each supplied `show` line, the goal is an equation about natural numbers.
 
 ### 07-gate hint 2
 The `show` line has done the computing part: `eval` on a sum or a product unfolds to `+` or `*` of the parts, so the two forms are equal by computation (lesson 07-01). What is left is equal by proof, so it needs a reason. In part A the reason is one library equation per step, used with `rw` (lesson 07-02): find the equation whose left side appears in the goal, or whose right side does, and then use it from right to left with `←`. The names follow the convention of 07-02: `_comm` swaps, `mul_add` multiplies out a product of a sum on the right, `add_mul` one on the left. `eval_factor` is one rewrite list with two rules: read the goal after the first one (put the cursor inside the list) before you choose the second. In a `calc` link the goal is that one link (lesson 07-05). In part B, `omega` finishes once what is left is linear: no product of two unknowns that still has to be multiplied out or reordered (lesson 07-05).
 
 ### 07-gate hint 3
-The key lemmas: g1 `Nat.mul_comm`; g2 `Nat.mul_add`; g3 `Nat.add_mul` from right to left (`←`), then `Nat.add_comm` with the two parts of the sum as arguments (other orders work too, such as `Nat.add_mul` forward on the right side, then `Nat.add_comm`); g4 `omega` (or `Nat.two_mul`); g5 `Nat.add_mul`; g6 `omega`. For the predict question in `ANSWERS.toml`, `rw` fills the pattern's unknowns at the first product it meets in the goal.
+The key lemmas: g1 `Nat.mul_comm`; g2 `Nat.mul_add`; g3 `Nat.add_assoc` from right to left (`←`), which brings the two products into one sum, then `Nat.add_mul` from right to left (the other way round works too: `Nat.add_mul` forward on the right side, then `Nat.add_assoc` forward; factoring first fails, because no sum of two products is in the goal yet); g4 `omega` (or `Nat.two_mul`); g5 `Nat.add_mul`; g6 `omega`. For the predict question in `ANSWERS.toml`, `rw` fills the pattern's unknowns at the first product it meets in the goal.
 
 ### 07-gate hint 4
 The reference solution is `solutions/chapters/07-equality/gate/OptimiserRules.lean`, and the protected answer is `solutions/chapters/07-equality/gate/ANSWERS.toml`. Before you open them, run `./prove check --gate 07` and read which theorem and which check the report names. Opening this hint marks the gate "passed with help"; a pass of the twin without hints 3 and 4 counts for mastery.
@@ -405,12 +419,12 @@ The reference solution is `solutions/chapters/07-equality/gate/OptimiserRules.le
 ### 07-gate paper rubric
 **A complete answer contains these four parts.** If one is missing, reread the lesson named in brackets, then rewrite that part.
 
-1. The chain has one law per line, each with its direction: `x · z + y · z = (x + y) · z` by the distributive law, used from right to left (`Nat.add_mul` with `←`, factoring `z` out); then `= (y + x) · z` because addition is commutative, applied to the sum inside the brackets only (`Nat.add_comm x y`). An answer that multiplies out the right side instead is also complete, as long as each line names one law and says which side it changes. [07-05, proofs by calculation]
-2. Part 2: the `show` line restates the goal in a form that is equal by computation. `eval` of a sum or a product unfolds, by the definition of `eval`, to `+` or `*` of the values of the parts, so Lean checks the new goal against the old one by computing, and no library equation is needed (lesson 07-01). What remains, `x · z + y · z = (y + x) · z`, is equal by proof: computation stops at the variables, so it needs the reasons of part 1. [07-01, and 07-02 for "equal by proof"]
+1. The chain has one law per line, each with its direction: `x · z + (y · z + w) = (x · z + y · z) + w` because addition is associative, used from right to left (`Nat.add_assoc` with `←`, moving the brackets so the two products sit in one sum); then `= (x + y) · z + w` by the distributive law, used from right to left (`Nat.add_mul` with `←`, factoring `z` out of that sum only). An answer that multiplies out the right side instead is also complete, as long as each line names one law and says which side it changes. [07-05, proofs by calculation]
+2. Part 2: the `show` line restates the goal in a form that is equal by computation. `eval` of a sum or a product unfolds, by the definition of `eval`, to `+` or `*` of the values of the parts, so Lean checks the new goal against the old one by computing, and no library equation is needed (lesson 07-01). What remains, `x · z + (y · z + w) = (x + y) · z + w`, is equal by proof: computation stops at the variables, so it needs the reasons of part 1. [07-01, and 07-02 for "equal by proof"]
 3. Part 3, the linear link: in `x · y + 1 · y = x · y + y`, `omega` treats the product `x · y` as one unknown number (an atom), the same on both sides, and `1 · y` as a fixed multiple of `y`. Everything left is addition and multiplication by fixed numbers, which is linear. [07-05, where `omega` stops]
 4. Part 3, the refusal: in `(x + 1) · y = x · y + y`, `(x + 1) · y` is a product of two unknown expressions, which `omega` does not multiply out. It becomes a second atom, unrelated to `x · y`, so as far as `omega` knows the two sides are different unknowns and the equation can fail. The rewrite with `Nat.add_mul` in the first link is what turns the goal into the linear one. [07-05, where `omega` stops]
 
-**A weak answer:** "x·z + y·z = (y + x)·z by algebra. The show line is unfolding, nothing more. omega can't do multiplication."
+**A weak answer:** "x·z + (y·z + w) = (x + y)·z + w by algebra. The show line is unfolding, nothing more. omega can't do multiplication."
 
 **Why it is weak:** "by algebra" names no law and no direction, so nobody can check a line of it; "unfolding, nothing more" does not say why unfolding needs no proof (the two forms are equal by computation); and `omega` handles multiplication by fixed numbers and products it can treat as one unknown. What it cannot do is multiply out a product of two unknowns.
 

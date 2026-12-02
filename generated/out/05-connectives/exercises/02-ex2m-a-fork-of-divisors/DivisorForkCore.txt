@@ -1,4 +1,0 @@
-05-02-ex2m  DivisorForkCore.lean  (theorem dvd_or_dvd)
-elaborated: no errors
-chapters/05-connectives/exercises/02-ex2m-a-fork-of-divisors/DivisorForkCore.lean:12:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry dvd_or_dvd dvd_or_dvd_witness); fill the GAP regions next

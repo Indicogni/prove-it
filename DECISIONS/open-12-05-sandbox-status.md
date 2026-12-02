@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-05 The comparator rung is not in force yet
 
-Status: open question (engine owner: §1; CI owner: §2). Not blocking for the chapter's definition of done; it decides what 12-05, the gate READMEs and figure I60 may say about the top rung. Recorded 2026-12-01 by the chapter 12 fixer (round 1).
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §1; CI owner: §2). Not blocking for the chapter's definition of done; it decides what 12-05, the gate READMEs and figure I60 may say about the top rung. Recorded 2026-12-01 by the chapter 12 fixer (round 1).
 
 ## 1. `./prove check --sandbox` is a stub (engine owner)
 
@@ -23,3 +23,13 @@ not implemented yet: Prove.cmdSandbox (a Phase 0 stub; see tools/ARCHITECTURE.md
 **Evidence.** `.github/workflows/` has no job that runs `lake comparator` on chapter 12 items (AUTHORING §11 lists it).
 
 **Request.** Add the job, or record in AUTHORING §11 when it is expected. Same restore list as §1.
+
+## Integrator resolution (2026-12-01)
+
+- **§2: resolved as a record.** The comparator job exists (`.github/workflows/proofs.yml`, job `comparator`, non-blocking per owner ruling 6) and runs `./prove check --all --sandbox`, which covers chapter 12's references with every other; it grades nothing until the engine's `--sandbox` lands (still a stub). AUTHORING §11 already describes the job, so no date is added there; the engine owner's feature table schedules `--sandbox`.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved (help text); the command is estimated.** `./prove help` now says that `--sandbox` is not built yet and prints "not implemented yet". `Prove.cmdSandbox` (comparator in a self-contained copy, bwrap) is about 200 lines and lands before Release 1's CI sandbox job.

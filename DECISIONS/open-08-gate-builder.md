@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 Gate builder: what Gate 08, its twin, the review, the Mixed item and 08-ai1 wait on
 
-Status: open (integrator). Not blocking beyond `DECISIONS/open-08-integrator-requests.md` §1 and §2, which already hold the rows. Recorded 2026-12-01 by the chapter 08 gate builder.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (integrator). Not blocking beyond `DECISIONS/open-08-integrator-requests.md` §1 and §2, which already hold the rows. Recorded 2026-12-01 by the chapter 08 gate builder.
 
 ## 1. `--reference` refusals, item by item
 
@@ -37,3 +37,8 @@ On a scratch copy whose `generated/constructs.core.json` and `generated/schedule
 ## 4. Fixer round 1: the twin is a linear loop
 
 The round-1 review found the twin harder than the primary gate (its loop law was nonlinear and needed `Nat.mul_comm` and `Nat.mul_assoc`, which no lesson shows in that use). The twin is now `MulLoop.lean`: `times b n` (repeated addition) and the loop `timesAcc`, with `timesAcc_eq`, `timesAcc_zero` and the unchanged `leaves_graft`; its step closes with `rw`, the hypothesis and `omega`. The row of §1 for `--gate 08 --twin` is now `Nat.zero`, `Nat.succ` only. The review (`review/BatchLog.lean`) now joins batches onto a list buffer and ships a proof with no `sorry` that ends in an unsolved goal (`expect = "unsolved"`); its refusals are `+`, `List.nil`, `List.cons`. 08-ai1 is now a list-length contract (`attempts`, `attempts_length`); its refusals are unchanged.
+
+## Integrator resolution (2026-12-01)
+
+- **§1, §2: resolved.** The rows landed (`open-08-integrator-requests.md`); `./prove check --gate 08 --reference` and `--gate 08 --twin --reference` pass on the real tree.
+- **New, for the gate builder.** With `Nat.add_assoc` and `Nat.add_comm` introduced at 07-02, the twin's mutant `solutions/chapters/08-induction/gate/twin/mutants/M4` (finish the step with `Nat.add_assoc` and `Nat.add_comm`) is no longer refused: `node scripts/ci/gate-attacks.mjs --only 08` reports "goal met: pass" for it. It is now an honest proof with taught lemmas, not a cheat: drop it, or replace it with an attack that must fail (CI runs every mutant with a `WHAT.md`).

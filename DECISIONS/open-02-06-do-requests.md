@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02-06 Lesson 02-06 (`do`, `Option`, `Except`, `StateM`): registry, schedule and site requests
 
-Status: open. Section 1 extends the **blocking** registry request in `open-02-registry.md`; sections 2 to 5 are not blocking. Recorded 2026-12-01 by the 02-06 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Section 1 extends the **blocking** registry request in `open-02-registry.md`; sections 2 to 5 are not blocking. Recorded 2026-12-01 by the 02-06 lesson builder. Site requests resolved 2026-12-01 by the site owner (4, 5; a note under each).
 
 ## 1. One more construct row: `doIfProp` (engine and integrator; blocking with `open-02-registry.md`)
 
@@ -48,8 +48,22 @@ A learner who writes `match … with` inside a `do` block (a plausible wrong ans
 
 **Request.** Read `←` as "from" in general, and add "(rewrite right to left)" only inside `rw [← h]` (after `rw [`, `rewrite [`, `simp only [` and the like).
 
+**Site owner, 2026-12-01: resolved.** `←` reads "from" in general, and "from, rewriting right to left" only inside the brackets of `rw`, `rewrite`, `rwa`, `simp` and their variants (`readingAt` in `site/lib/lean-highlight.mjs`).
+
 ## 5. Lesson titles with backticks render the backticks literally (site)
 
 **Evidence.** The built 02-06 page's `<h1>` text is "Effects as values: \`Option\`, \`Except\`, \`State\` and \`do\`", backticks included; the `<title>` too. The title comes from `chapter.json` and the lesson front matter, which CURRICULUM writes with code spans. 02-05 has the same title shape.
 
 **Request.** Render code spans in lesson titles (as code in the heading, plain in `<title>`), or drop the backticks from the titles in `chapter.json`.
+
+**Site owner, 2026-12-01: resolved.** As `open-09-title-backticks.md`.
+
+## Integrator resolution (2026-12-01)
+
+- **§2: resolved.** The 02-06 row drops the duplicate `do` and `Option` (introduced at 02-02). `let` stays: its key is the term-level `let` (`Lean.Parser.Term.let`), which nothing else introduces; `let` inside `do` is part of `do`. `Id.run`, `Except`, `StateM` and `StateT σ (Except ε)` are constants and do not count. 02-06 now counts six (`do`, `←`, `return`, `let`, `>>=`, `(a, b)`) and also lists `pure`, `Option.bind`, `Except.ok`, `Except.error`, `get`, `set`, `modify`, `throw`.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§3:** **Resolved** with open-02-01-front-matter-constructs: inside a flow list an unquoted item may start with `>`, `&`, `*`, `|`, `!`, `%`, `@`, `{` or a backtick; outside a list such a scalar is refused with "write it in double quotes".

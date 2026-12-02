@@ -40,6 +40,23 @@
       "misread": "ℕ subtraction is an error at 0"
     },
     {
+      "id": "I41",
+      "title": "Spoken-reading and Unicode input card (glyph, `\\abbrev`, spoken reading)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "01-01",
+          "note": "input"
+        },
+        {
+          "lesson": "03-04"
+        }
+      ],
+      "misread": "you must type Unicode by hand"
+    },
+    {
       "id": "I45",
       "title": "Filling `{α}` by unification",
       "form": [

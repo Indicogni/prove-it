@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 612" role="img">
   <title>simp rewrites a goal until no lemma in its set matches and leaves a residue for the next tactic; it ends in one of five ways, and only one of them closes the goal on its own</title>
-  <desc>Top part, one worked case. A card before simp: the length of xs appended to ys equals the length of ys plus the length of xs. An arrow marked simp, with the note that the lemma List.length_append fired, leads to a card after simp, the residue: the length of xs plus the length of ys equals the length of ys plus the length of xs. A second arrow marked omega, with the note two unknown numbers added in two orders, leads to a card with a check mark: closed. Bottom part, the five ways simp ends, one per row, each with a word and a shape. First: a circle with a check mark, closed, no goal is left. Second: a solid card, residue, a smaller goal that the next tactic, such as omega, decide or exact h, finishes. Third: a wide dashed card holding False, residue False, the goal as written is false, unless the hypotheses clash. Fourth: a dashed line ending in a cross, error, no progress, no lemma matched and the goal is unchanged. Fifth: a dashed loop ending in a cross, error, recursion limit, the simp set never reaches a normal form. A note at the bottom says that a residue is a goal, not a failure: read it before the next tactic.</desc>
+  <desc>Top part, one worked case. A card before simp: the length of xs appended to ys equals the length of ys plus the length of xs. An arrow marked simp, with the note that the lemma List.length_append fired, leads to a card after simp, the residue: the length of xs plus the length of ys equals the length of ys plus the length of xs. A second arrow marked omega, with the note two unknown numbers added in two orders, leads to a card with a check mark: closed. Bottom part, the five ways simp ends, one per row, each with a word and a shape. First: a check mark, closed, no goal is left. Second: a solid card, residue, a smaller goal that the next tactic, such as omega, decide or exact h, finishes. Third: a wide dashed card holding False, residue False, the goal as written is false, unless the hypotheses clash. Fourth: a dashed line ending in a cross, error, no progress, no lemma matched and the goal is unchanged. Fifth: a dashed loop ending in a cross, error, recursion limit, the simp set never reaches a normal form. A note at the bottom says that a residue is a goal, not a failure: read it before the next tactic.</desc>
   <defs>
     <marker id="i65ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
   </defs>
@@ -27,7 +27,6 @@
   <text class="fig-label" x="150" y="232" text-anchor="middle">The five ways simp ends</text>
   <path class="fig-arrow" d="M20 244 V532"/>
   <path class="fig-arrow" d="M20 266 H35" marker-end="url(#i65ah)"/>
-  <circle class="fig-safe-shape" cx="49" cy="266" r="11"/>
   <text class="fig-closed" x="49" y="270" text-anchor="middle">✓</text>
   <text class="fig-closed" x="80" y="263">closed</text>
   <text class="fig-muted" x="80" y="277">no goal is left</text>

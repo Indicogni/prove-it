@@ -1,6 +1,0 @@
-08-gate-twin  PowerLoop.lean  (theorem powAcc_eq, theorem powAcc_one, theorem leaves_graft)
-elaborated: no errors
-chapters/08-induction/gate/twin/PowerLoop.lean:40:8: warning: declaration uses `sorry`
-chapters/08-induction/gate/twin/PowerLoop.lean:45:8: warning: declaration uses `sorry`
-chapters/08-induction/gate/twin/PowerLoop.lean:50:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry powAcc_eq powAcc_one leaves_graft); fill the GAP regions next

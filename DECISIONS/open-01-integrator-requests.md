@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 Integrator requests from the chapter 01 lead
 
-Status: open question (integrator). Recorded 2026-11-30 by the chapter 01 lead. Evidence: a policy spike on a scratch copy of the course (`./prove --root <scratch> check <ID> --reference`), the chapter's demos (`./prove check chapters/01-values-types-functions`: 28 passed, 3 as expected, 0 not met) and `node scripts/ci/split-check.mjs` ("all data files agree"). Two related requests have their own files: `open-01-construct-rows.md` (blocking for two items) and `open-01-stepper-model-format.md`.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §2 and §9 resolved 2026-12-01 by the owner (DECISIONS/0006 #4, #5); otherwise open question (integrator). Recorded 2026-11-30 by the chapter 01 lead. Evidence: a policy spike on a scratch copy of the course (`./prove --root <scratch> check <ID> --reference`), the chapter's demos (`./prove check chapters/01-values-types-functions`: 28 passed, 3 as expected, 0 not met) and `node scripts/ci/split-check.mjs` ("all data files agree"). Two related requests have their own files: `open-01-construct-rows.md` (blocking for two items) and `open-01-stepper-model-format.md`. Site requests resolved 2026-12-01 by the site owner (#9, Integrator pass; a note under each).
 
 ## 1. Misconception placements for 01-00 (the math fast lane)
 
@@ -18,6 +18,8 @@ Status: open question (integrator). Recorded 2026-11-30 by the chapter 01 lead. 
 **What the chapter does now.** 01-01 and 01-02 show supplied one-line definitions (`double` in `demos/RewriteOrder.lean`; the supplied functions of `01-01-ex2`) with a one-sentence reading ("`double n` is `n + n`; lesson 01-03 shows how to write a definition like this one"). Learners write no `def` header before 01-03: every 01-01 and 01-02 GAP is a value inside a supplied definition, as in chapter 00. 01-02's code example, the quota check, is written as plain `#eval` expressions (`demos/QuotaCheck.lean`), so it needs no definition.
 
 **Request.** Rule that reading a supplied one-line definition with a gloss is allowed before 01-03, or add `def` (reading only) to the 01-01 schedule cell.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #4).** `def` gets a reading-only introduction at 01-01 (the second option), under the reading-only rule of AUTHORING §3.7 rule 5 (ruling 7). 01-01 and 01-02 keep their supplied one-line definitions with a reading; learners write `def` from 01-03 (01-00 on the fast lane). The integrator adds `def` to the 01-01 row marked reading-only once the engine reads the mark, with or after the site's registry-based count.
 
 ## 3. Two notations the demos use before their lessons
 
@@ -45,6 +47,8 @@ The chapter registers five new concept figures, I191 to I195, in `figures/figure
 - **§4, §5, §6 checked.** I191 to I195 are registered in `figures/figures.json` and placed in `chapter.json`; the site build reports no figure warning for chapter 01. 01-05 teaches `#guard`, term `rfl`, `by rfl` and `by decide`; `./prove check 01-review --reference` passes "tactics within the 01-06 policy".
 - **New, site.** The 01-01 title, "Expressions and `#eval`", renders its backticks literally in the page `<title>`, the `h1` and every `{{lesson 01-01}}` link. Same cause and request as `open-02-06-do-requests.md` §5 (02-05 and 02-06 have the same title shape); the title stays as `CURRICULUM.md` writes it until the site renders code spans in titles.
 
+**Site owner, 2026-12-01: resolved.** The "New (site)" item, backticks in titles: resolved as `open-09-title-backticks.md`.
+
 ## Fixer round 1 (2026-12-01, chapter 01 fixer)
 
 ### 7. A constructs row for 01-00 (math-express)
@@ -66,3 +70,22 @@ The chapter registers five new concept figures, I191 to I195, in `figures/figure
 **What the chapter does now.** The third placement question (what `#check (twice)` prints) sits in a "Write something before opening" fold in 01-00's LAB, and the placement rule is stated once, in RECALL: "if you miss two or more of the three, take lessons 01-01 to 01-05". No M10, M11 or M2 callout is added; the trunk teaches each idea.
 
 **Request.** Either allow a third commit in lane lessons (`lane: math-fast`), whose COMMIT is a placement check (§2.7), and then place M10 in 01-00 (`site/misconceptions/M10.json`, `chapter.json`) so the chapter can turn the fold into commit c with its callout; or rule that the fold is the placement question.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #5).** Accepted: a `lane: math-fast` lesson may have three `commit` blocks (AUTHORING §3.1, amended), because its COMMIT is the placement check of §2.7. The integrator places M10 in 01-00; the site lint accepts three blocks for that lane; then the chapter turns the fold into commit c with its M10 callout.
+
+**Site owner, 2026-12-01: resolved.** The COMMIT lint accepts three `commit` blocks in a `lane: math-fast` lesson (DECISIONS/0006 #5).
+
+## Integrator resolution (2026-12-01)
+
+- **§7: resolved.** 01-00's row (schedule and `chapter.json`) is the union of the 01-01 to 01-05 rows, operator items included; the front matter lists the same items. `./prove dev constructs` already repeats a replaced lesson's introduction at 01-00 (`introsOf`), so the row changes no verdict.
+- **§8: resolved with reading-only rows.** These are names to read in 01-06, not to write, which is what the reading-only introduction of DECISIONS/0006 #4 and #7 is for (the engine reads the mark, `reading_only` on a schedule row, this round). 01-06's row lists `Nat.add`, `Nat.succ`, `Nat.gcd`, `Nat.gcd_comm` and `Nat.add_comm` as reading only, so 01-06 may write `{{name …}}` for each while learners still write them only from 07-01, 02-02, 09-01, (not scheduled) and 07-02. `Nat.gcd_comm` has no registry entry yet (engine owner: register it; `./prove dev constructs` lists it as "not registered yet").
+- **Ruling actions (DECISIONS/0006).** #3: done (above). #5: M10 is placed in 01-00 (`site/misconceptions/M10.json` and 01-00's `misconceptions` in `chapter.json`); chapter 01 now turns the placement fold into commit c with its M10 callout. #4 and #7: done. The 00-03 row is marked `reading_only: true`, and `def` is in 01-01's row (and `chapter.json`, front matter) with `reading_only: ["def"]`; 01-01 counts five constructs. The generated registry carries the mark (`readingOnly`) on those introductions only.
+
+## Engine owner, owner rulings 0006 (2026-12-01)
+
+**Owner ruling 0006 #4, engine applied (2026-12-01).** The reading-only mark of ruling 7 is read by the engine (see `open-05-integrator-requests.md`): `def` at 01-01 can be added with `"reading_only": ["def"]` on that row; learners and references then write `def` from 01-03 on (01-00 on the fast lane), while course text shows it from 01-01.
+
+## Chapter actions (2026-12-01, chapter 01 fixer, round 3)
+
+- **§8:** `{{name Nat.succ}}`, `{{name Nat.add}}`, `{{name Nat.add_comm}}` and `{{name Nat.gcd}}` replace the code spans at their first prose mention in 01-06. `Nat.gcd_comm` stays a code span: `node site/build.mjs` reports "unknown constant in {{name Nat.gcd_comm}}" because the constant has no registry entry (engine owner, as the integrator resolution says). Restore when it is registered: write `{{name Nat.gcd_comm}}` in 01-06 REASON ("Theorems have names too").
+- **Ruling 0006 #5:** 01-00's `#check (twice)` fold is now commit c (choices: `Nat` with `misc=M10`, a placeholder (correct), `α` itself with the new local tag `check-shows-the-signature`), with `:::reveal c` (the pinned `ImplicitTwice` line) and the `:::misconception M10` callout after it, in the LAB beside reveals a and b. LAB step 3 now asks for commit c's line. The RECALL sentence names three COMMIT predictions. `node site/build.mjs` reports nothing for 01-00.

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 Prediction tables in LAB beats: wrapping at phone width and a monospace output column (site)
 
-Status: open, not blocking. Owner: site. Recorded 2026-12-01 by the chapter 02 fixer, round 1.
+Status: resolved 2026-12-01 by the site owner. Before: open, not blocking. Owner: site. Recorded 2026-12-01 by the chapter 02 fixer, round 1.
 
 ## Evidence
 
@@ -17,3 +17,5 @@ Nothing beyond the split. The tables are plain pipe tables; no raw HTML.
 ## Request
 
 (1) Let a pipe table whose cells are code spans scroll inside its own box at phone width, as code fences do, instead of wrapping the code; or wrap only between tokens. (2) Render a cell that holds only a `{{fact … eval}}` substitution in the code font, or offer a `{{fact … eval code}}` form.
+
+**Site owner, 2026-12-01: resolved.** Both. A cell that is only code spans keeps its code on one line, and the table scrolls in its own box at phone width; a cell that holds only one `{{fact … eval}}` renders in the code font.

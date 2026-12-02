@@ -12,7 +12,8 @@ through the learner's own declarations, reference only
   allows `List.Perm.cons`; a short name matches by suffix: `Sorted` is `<File>.Sorted`);
 * the logical core: `Eq`, `Ne`, `And`, `Or`, `Not`, `Iff`, `Exists`, `True`, `False`, numerals, the
   arithmetic and order classes (`+ - * / % ^`, `≤ < ≥ >`, `∣`, unary `-`), `Bool` literals;
-* instances Lean inserts (a constant whose last component starts with `inst`), theorems (a proof
+* instances Lean inserts (a constant whose last component starts with `inst`, or whose type is a
+  core class, as Mathlib's `Zero.toOfNat0`), theorems (a proof
   inside a definition names no notion), and the types of the definition's own signature (which
   the starter supplies);
 * three keywords for definition-writing items: `"match"` allows the eliminators of the
@@ -52,6 +53,21 @@ def instanceLike (k : Name) : Bool := match k with
   | .str _ s => s.startsWith "inst"
   | _ => false
 
+/-- The result type of a (possibly dependent) function type. -/
+def resultOf : Expr → Expr
+  | .forallE _ _ b _ => resultOf b
+  | e => e
+
+/-- The arithmetic and order classes of the logical core. -/
+def coreClasses : Array Name := #[``OfNat, ``LE, ``LT, ``Add, ``Sub, ``Mul, ``Div, ``Mod, ``Pow, ``Neg,
+  ``Dvd, ``HAdd, ``HSub, ``HMul, ``HDiv, ``HMod, ``HPow, ``Zero, ``One, ``NatCast]
+
+/-- Does `k` only provide a core class for some type (its type ends in `OfNat α n`, `LE α`, …)?
+Mathlib's numerals and orders reach those through instances not named `inst…` (`Zero.toOfNat0`,
+`Preorder.toLE`; the math package's kills items). -/
+def coreClassInstance (env : Environment) (k : Name) : Bool :=
+  ((env.find? k).bind fun ci => (resultOf ci.type).getAppFn.constName?).any coreClasses.contains
+
 def checkVocabulary : Check := fun c => do
   let vocab := c.req.vocabulary
   let roots := (c.req.learnerDefs ++ c.req.learnerStatements).filterMap fun n => (c.resolveInChallenge n).map (n, ·)
@@ -82,7 +98,12 @@ def checkVocabulary : Check := fun c => do
         eliminatorSuffixes.any fun s => k == t ++ Name.mkSimple s)) ||
       (vocab.contains "constructors" && sigTypes.any fun t =>
         match c.graded.find? t with | some (.inductInfo i) => i.ctors.contains k | _ => false) ||
-      (vocab.contains "if" && [``ite, ``dite, ``Decidable.decide, ``Decidable].contains k)
+      -- the `Decidable` instance of an `if`'s condition, whatever its name (`Nat.decLt`,
+      -- `Nat.decidable_dvd`: open-CP2-requests §4.2), and any `*.match_<n>` a `match` compiles to
+      -- (§3, option c)
+      (vocab.contains "if" && ([``ite, ``dite, ``Decidable.decide, ``Decidable].contains k ||
+        (c.graded.find? k).any fun ci => (resultOf ci.type).getAppFn.constName? == some ``Decidable)) ||
+      (vocab.contains "match" && match k with | .str _ s => s.startsWith "match_" | _ => false)
     let own := fun (k : Name) => c.inGraded k && (!c.challenge.contains k || userDecl k == root) &&
       c.partOf? k != some .appended
     let some rootCi := c.graded.find? root | continue
@@ -109,7 +130,10 @@ def checkVocabulary : Check := fun c => do
         unless vocabAllows vocab k do bad := bad.push (k, via, "a definition the exercise supplies that its vocabulary does not include")
         continue
       let isThm := (c.graded.find? k) matches some (.thmInfo _)
-      unless vocabAllows vocab k || logicalCore.contains k || instanceLike k || isThm || sigConsts.contains k || special k do
+      let core := logicalCore.contains k && !c.req.vocabularyDeny.any (nameMatches · k.toString)
+      -- the structural-recursion plumbing (`PProd`, `PUnit`, `Unit`) is no notion (open-11-01 §3)
+      unless vocabAllows vocab k || core || instanceLike k || coreClassInstance c.graded k || isThm || sigConsts.contains k || special k ||
+          matchPlumbing.contains k do
         bad := bad.push (k, via, "not in this exercise's vocabulary")
     for (k, via, why) in bad do
       let through := if via == root then "" else s!" (through your `{privateToUserName via}`)"

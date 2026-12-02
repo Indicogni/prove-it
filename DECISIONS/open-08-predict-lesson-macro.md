@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 `./prove dev gen` copies `{{lesson …}}` into PREDICT-ANSWERS.md unexpanded
 
-Status: open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 08 integrator.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking. Recorded 2026-12-01 by the chapter 08 integrator.
 
 ## Evidence
 
@@ -14,3 +14,9 @@ Chapter 08 writes lesson references inside COMMIT `prompt:` and `feedback:` line
 ## Request
 
 Have the PREDICT generator expand `{{lesson NN-LL}}` to "NN-LL Title" (or to the lesson ID) in `PREDICT.md` and `PREDICT-ANSWERS.md`, or have `dev gen --check` flag a `{{` in a COMMIT prompt or feedback so authors write plain text.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved.** The PREDICT generator writes `{{lesson NN-LL}}` as "NN-LL Title" in `PREDICT.md` and `PREDICT-ANSWERS.md`; `./prove dev gen` rewrote the files.

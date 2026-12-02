@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11 Engine and site requests from the chapter 11 lead
 
-Status: open (engine owner: §1; site owner: §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the chapter 11 lead.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner: §1; site owner: §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the chapter 11 lead. Site requests resolved 2026-12-01 by the site owner (2; a note under each).
 
 ## 1. Message kinds for four messages chapter 11 quotes
 
@@ -26,6 +26,8 @@ Status: open (engine owner: §1; site owner: §2; integrator: §3). Not blocking
 
 **Request.** As in `open-00-proof-theater-failed-decl.md`: mark a declaration with a failed step in every later frame of that declaration, and start each declaration's frames with its name.
 
+**Site owner, 2026-12-01: resolved.** As `open-00-proof-theater-failed-decl.md`. Each declaration's frames start with its name (the Start frame and the counter), the static view lists every declaration's steps under its name, and the lab names how many declarations the file has.
+
 ## 3. Figure numbers
 
 Chapter 11 takes the block I1100 to I1109 for new concept figures, following chapters 01 (I191 to I199) and 03 (I300 to I309), so that parallel chapter leads do not pick the same numbers. Registered now, in `chapters/11-stuck/figures/figures.json` and the lesson rows of `chapter.json`: I1101 (11-02, sample, box and refutation), I1102 (11-04, a top-down plan), I1103 (11-05, reachable states inside the invariant). `node scripts/ci/split-check.mjs` reports no chapter 11 inconsistency.
@@ -37,3 +39,9 @@ Chapter 11 takes the block I1100 to I1109 for new concept figures, following cha
 **What the chapter does now.** The `show` and `omega` failures of 11-06 moved to `{{output}}` (new demos `RestateTarget`, `RestateWrong`, `TicketStuck`, `SlotStuck`). The recursion-limit messages (`demos/LoopLimits.lean`, `demos/RaisedLimit.lean`) and the heartbeat message (`demos/HeartbeatBudget.lean`, now in a `:::deeper` fold) are still verbatim `#guard_msgs` fences, which the build checks against the committed files.
 
 **Request.** Add a kind `max-recursion` (and `max-heartbeats` for "(deterministic) timeout … maximum number of heartbeats") to the probes; then 11-06 can move to `{{output}}`.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1, fixer:** **Resolved.** Kinds `exact-search-failed`, `max-recursion`, `simp-max-steps` and `max-heartbeats` ("(deterministic) timeout", tag `runtime.maxHeartbeats`; this is the request's `heartbeat-timeout`: one message, one kind) are in `generated/lean-kinds.json`.

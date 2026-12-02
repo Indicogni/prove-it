@@ -16,6 +16,11 @@ Write your answer and how sure you are before you open the lesson.
 - z) It prints 4: it keeps the first number of the pair and drops the second one.
 - y) An error: `(4, 7)` is one value, a pair, and `average` wants a `Nat`.
 
+**01-00-c.** With no argument that could say what `α` is, what does `#check (twice)` show where `α` was?
+- x) `Nat`, the default type for numbers.
+- y) An unknown: a placeholder for the `α` that Lean has not filled.
+- z) `α` itself, as the definition writes it.
+
 ## 01-01 · Expressions and `#eval`
 
 **01-01-a.** Lean evaluates `#eval 2 + 3 * 4`. What number does it print?

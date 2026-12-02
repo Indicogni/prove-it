@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-04 Lesson 10-04 (`try?` and the suggestion workflow): engine, policy and integrator notes
 
-Status: open question (engine owner for §1 and §2; integrator for §3 to §5). Nothing here blocks the lesson's definition of done today: every reference passes `./prove check <ID> --reference` and every starter is in its declared state. Recorded 2026-12-01 by the 10-04 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner for §1 and §2; integrator for §3 to §5). Nothing here blocks the lesson's definition of done today: every reference passes `./prove check <ID> --reference` and every starter is in its declared state. Recorded 2026-12-01 by the 10-04 lesson builder.
 
 ## 1. A `grind => …` script passes the tactic policy
 
@@ -40,3 +40,14 @@ Lesson 10-04 proves these statements in examples and demos; do not lock them in 
 | §2 lands | `chapters/10-automation/exercises/04-ex2m-three-closers/check.toml`: replace `names_used = { four_facts = ["first"] }` by `tactics_require = { four_facts = ["first"] }`; walk four bullets (must fail) and the reference (must pass) |
 | §3 `List.length_append` lands | lesson 10-04 and `CONCEPTS.md` 10-04: `{{name List.length_append}}` for the code spans in prose; `HINTS.md` 10-04-ex1 hint 3 may add `simp only [List.length_append]` then `omega` as an accepted answer |
 | §1 lands | lesson 10-04 READ bullet on `grind =>` may add that the checker refuses it (quote only from a generated output) |
+
+## Integrator resolution (2026-12-01)
+
+- **§3: resolved.** `List.length_append` is at 07-05 and `Nat.gcd` at 09-01 and 10-01.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved.** The worker reads `grind => …` as its own form (shape item `(=> script)`), which no registry entry lists, so it is refused ("this option is not available yet: `(=> script)`") until an entry introduces it.
+- **§2:** **Resolved.** `tactics_require` counts a tactic under `all_goals` or `any_goals` when Lean ran it (`WTactic.ran`); `try`, `first`, `repeat`, `iterate` and `<|>` still do not count.

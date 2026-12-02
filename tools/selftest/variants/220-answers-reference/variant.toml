@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "`--reference` on an answers item grades a file written from the protected answers, whose lists and `lesson` keys a learner's file never has (open-12-06-requests §1)"
+item     = "05-06-ex3"
+command  = "check"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+message  = 'goal met: every answer matches the protected answers \(2 questions\)'
+owner    = "CLI"

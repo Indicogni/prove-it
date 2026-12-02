@@ -1,4 +1,3 @@
 12-ai2  EvenUp.lean  (theorem spec_ref, statement spec)
 elaborated: no errors
-starter state not as expected: expected pass, got 1 failed check
-  policy: `f n % 2` is not part of the course yet, so it cannot be used here (construct `«term_%_»`) (line 21, EvenUp.spec)
+starter state: the AI item as shipped; judge it before you change anything

@@ -7,6 +7,7 @@
   "publisher": "Indicogni LLC",
   "contact": "feedback@indicogni.com",
   "year": 2026,
+  "release_state": "preview",
   "tagline": "Lean checks the proof. You own the statement.",
   "sentence": "A statement is a type, a proof is a value of that type, and Lean's small kernel checks only that the value fits the type. Whether the statement says what you meant is your job.",
   "blurb": "Learn to state what you mean as a theorem, build a proof a machine checks, and say exactly what it does not establish. For programmers and mathematicians. A free course in a Git repository: Lean on your machine or in Codespaces, proof states in your browser, solutions included.",
@@ -33,12 +34,29 @@
   "accent_waivers": [
     { "other": "#0B6B5C", "ruling": "DECISIONS/0000-owner-rulings.md #28: waiver granted, the accent is already live on the indicogni.com course index" }
   ],
+  "_graders_pending": "Checkpoints and capstones whose ./prove check grader has not shipped: their pages and the path pages say \"grader not available yet\". Remove an ID when its grader lands (DECISIONS/open-capstone-essentials-integrator §3).",
+  "graders_pending": [],
   "repo_strip_command": "./prove check",
   "repo": "https://github.com/Indicogni/prove-it",
   "repo_raw": "https://raw.githubusercontent.com/Indicogni/prove-it/main/",
   "paths_info": {
     "essentials": { "line": "The shortest complete route through the spine: statements as types, proof states, connectives, quantifiers, equality, induction, automation, and auditing a proof someone else wrote, with a capstone at the end.", "for": "Anyone who wants the whole idea in the fewest hours." },
-    "software": { "line": "The whole spine, then verified functions, invariants in types, Hoare triples, bits, round trips, refinement and state machines, ending in a software capstone.", "for": "Programmers who want to prove things about code they could ship." },
+    "software": { "line": "The whole spine, then verified functions, invariants in types, Hoare triples, bits, round trips, refinement and state machines, ending in a software capstone.", "for": "Programmers who want to prove things about code they could ship.",
+      "payoffs_note": "What each spine chapter lets you do with code. Lesson 00-05 shows the same lines.", "payoffs_lesson": "00-05",
+      "payoffs": [
+        ["01", "write values, types and functions, and tests as `#guard` lines and `example … := rfl` that every build checks"],
+        ["02", "design data so that a meaningless state cannot be written, with failure and state as ordinary values"],
+        ["03", "tell what a build accepted: a statement as a type, the cost of `sorry`, the axiom list"],
+        ["04", "read a proof state and an error; write an authorization policy's rules as hypotheses"],
+        ["05", "prove requirements built from \"and\", \"or\", \"not\" and \"if and only if\", such as an edit policy"],
+        ["06", "state \"for every request\" and \"for some user\" claims, and catch a swapped order in a contract"],
+        ["07", "prove an optimiser's rewrite rules sound: both sides evaluate to the same value on every expression"],
+        ["08", "prove a loop with an accumulator equal to its specification, by induction"],
+        ["09", "keep a specification apart from its implementation, and run a sort proved to return sorted output as an executable"],
+        ["10", "read what `simp`, `decide`, `omega` and `grind` closed, and what their reports mean"],
+        ["11", "triage a stuck proof, often the first sign that the code or the claim is wrong"],
+        ["12", "audit a teammate's or an assistant's pull request: statement, vacuity, junk values, mutants, axioms"]
+      ] },
     "math": { "line": "The whole spine, then Mathlib: numbers and casts, sets and functions, number theory, combinatorics, limits, and algebraic structures with a blueprint, ending in a formalization you plan.", "for": "Mathematicians and students who want to formalize mathematics." },
     "math-express": { "line": "A shorter road to Mathlib for people who already write proofs: two fast-lane lessons in place of the programming chapters, the proof chapters of the spine, then the Mathematics branch.", "for": "People who write proofs and want Mathlib soon." },
     "mastery-software": { "line": "The Software path, then dependent types, the kernel and its axioms, proof engineering, macros, writing tactics, and proofs in an AI world.", "for": "Engineers who want to own the tool, not only use it." },

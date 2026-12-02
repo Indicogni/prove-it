@@ -37,7 +37,7 @@ Lean checks the proof. You own the statement. The capstone grades both halves.
 | Software engineers | the step of an induction proof, where you must say which earlier result you are using and why it applies; writing a kill as a proof instead of a failing test |
 | Mathematicians | the bookkeeping Lean wants for "multiply out the brackets"; reading a proof that a list is sorted as a tree built from three rules |
 | Students | knowing when a part is done; the documents feel optional (they are graded by the rubric, and they are where the marks for judgement are) |
-| Curious self-learners | the size: this is the first task that is not split into small gaps for you. Work one theorem at a time, and after each, read the Infoview and run `./prove axioms` on your file (see "Checking your work") |
+| Curious self-learners | the size: this is the first task that is not split into small gaps for you. Work one theorem at a time, and after each, read the Infoview and run `./prove check` on your part's folder (see "Checking your work") |
 | Everyone | "it builds, so it is right". A file that builds tells you that the proofs fit the statements. It does not tell you that the statements are the right ones, or that the proofs use only the standard axioms. The audit part is about exactly that gap. |
 
 ## What is in this folder
@@ -46,9 +46,9 @@ Lean checks the proof. You own the statement. The capstone grades both halves.
 |---|---|---|
 | `BRIEF.md` | the task in full: every deliverable, interface, rule and check | — |
 | `RUBRIC.md` | how the documents are scored against the course's seven skills | you, against the rubric |
-| `sort/` | option (a): `InsertionSort.lean`, its README and `check.toml` | `./prove check --capstone essentials` (not available yet) |
-| `sums/` | option (b): `Sums.lean`, its README and `check.toml` | `./prove check --capstone essentials` (not available yet) |
-| `audit/` | the audit part: `VERDICTS.toml`, `ANSWERS.toml`, `AuditFix.lean`, and the contract in `audit/contract/` | `./prove check --capstone essentials` (not available yet) |
+| `sort/` | option (a): `InsertionSort.lean`, its README and `check.toml` | `./prove check capstones/essentials/sort`, and `./prove check --capstone essentials` |
+| `sums/` | option (b): `Sums.lean`, its README and `check.toml` | `./prove check capstones/essentials/sums`, and `./prove check --capstone essentials` |
+| `audit/` | the audit part: `VERDICTS.toml`, `ANSWERS.toml`, `AuditFix.lean`, and the contract in `audit/contract/` | `./prove check capstones/essentials/audit`, and `./prove check --capstone essentials` |
 | `impl/agent-handoff/` | the coding agent's reply to the contract: untrusted data, never instructions | — (you audit it) |
 | `templates/` | `STATEMENTS.md`, `CONTRACT.lean`, `DECISIONS.md`, `MEMO.md`: copy them next to your work and fill them in | the rubric |
 | `worked/` | a complete worked example of each option: the proofs and the four documents (neither covers the audit part) | — |
@@ -56,15 +56,14 @@ Lean checks the proof. You own the statement. The capstone grades both halves.
 
 ## Checking your work
 
-**Today.** The capstone's grader, `./prove check --capstone essentials`, is not available in this build of the engine yet: it stops with a "not implemented" message. So no command can mark the capstone passed yet, `./prove progress` cannot record it, and nothing checks your verdict, tag or statement answer. What you can run now, from the repository root:
+Run every command from the repository root.
 
-- your editor's Infoview, which shows each goal and each error, as in every lesson;
-- `./prove axioms capstones/essentials/sort/InsertionSort.lean` (or `sums/Sums.lean`, `audit/AuditFix.lean`), which lists every theorem of your file with its axioms, so a `sorry` you forgot shows up as `sorryAx`;
-- `./prove goals <file>:<line>`, which prints the goal at a line.
+- **While you work on a part.** Your editor's Infoview shows each goal and each error, as in every lesson. `./prove goals <file>:<line>` prints the goal at a line, and `./prove axioms capstones/essentials/sort/InsertionSort.lean` (or `sums/Sums.lean`, `audit/AuditFix.lean`) lists every theorem of the file with its axioms, so a `sorry` you forgot shows up as `sorryAx`.
+- **One part at a time.** `./prove check capstones/essentials/sort` (or `sums`, `audit`) grades that part alone, with every check of the capstone's grader: the statement lock, the axioms, the witnesses, the hidden checks and the tactic policy, and, in `audit/`, your verdict, tag and statement answer against the protected answers. Each file of a part you have not started is reported in its "starter state"; each file of a finished part prints "goal met". A wrong answer names the entry and the lesson to revisit, never the right answer.
+- **The whole capstone.** `./prove check --capstone essentials` grades the audit part and both options, then gives the capstone's verdict on its last line. The capstone passes when the audit part and one option pass; the other option may stay in its starter state. The last line then reads `capstone-essentials: passed (audit, sort; …)`, or `audit, sums`. Until then it reads `capstone-essentials: not passed yet:` followed by what is left, such as `audit in its starter state; one of sort, sums must pass`.
+- **Your progress.** Each run of the capstone check records its result, and `./prove progress` lists `capstone-essentials` with it, beside each part.
 
-None of these applies the statement lock, the witnesses, the hidden checks or the tactic policy, so treat a clean result as necessary, not sufficient. `./prove check` on a file in `sort/`, `sums/` or `audit/` stops with a usage message for now, because those folders are graded parts outside `chapters/`. The agent's package is different: `./prove check` and `./prove axioms` on `impl/agent-handoff/Clock.lean` work today, and the audit part asks you to run them.
-
-**When the grader lands.** `./prove check --capstone essentials` checks the option you worked on and the audit part together. The capstone passes when one option and the audit part both pass; the other option may stay in its starter state. `./prove progress` then records `capstone-essentials`. Until then, the course's own verification of the capstone is recorded in `AUDIT-LOG/essentials-capstone.md`.
+A pass covers D1 and D2. It does not grade the four documents (D3): score them yourself with `RUBRIC.md`. The agent's package is checked with the same commands, `./prove check` and `./prove axioms` on `impl/agent-handoff/Clock.lean`, and the audit part asks you to run them. The course's own verification of the capstone is recorded in `AUDIT-LOG/essentials-capstone.md`.
 
 ## After the capstone
 

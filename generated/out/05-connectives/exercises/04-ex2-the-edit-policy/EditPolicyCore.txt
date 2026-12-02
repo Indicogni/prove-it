@@ -1,4 +1,5 @@
-05-04-ex2  EditPolicyCore.lean  (theorem policy_swapped)
+05-04-ex2  EditPolicyCore.lean  (theorem suspended_cannot_edit, theorem can_edit_iff)
 elaborated: no errors
-chapters/05-connectives/exercises/04-ex2-the-edit-policy/EditPolicyCore.lean:13:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry policy_swapped policy_swapped_witness); fill the GAP regions next
+chapters/05-connectives/exercises/04-ex2-the-edit-policy/EditPolicyCore.lean:34:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/04-ex2-the-edit-policy/EditPolicyCore.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry suspended_cannot_edit can_edit_iff); fill the GAP regions next

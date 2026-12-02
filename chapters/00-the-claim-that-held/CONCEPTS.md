@@ -15,9 +15,9 @@ A **natural number** is one of 0, 1, 2, … (Lean's `Nat`); an **integer** is on
 
 ## 00-01 · Forty tests and a counterexample
 
-**The idea.** To evaluate a formula at an input is to put a number in and compute the value. A test evaluates code on inputs you chose and compares the result with what you expected. Each evaluation settles its own input and says nothing about any other input. So forty passing evaluations of "n² + n + 41 is prime", for n from 0 to 39, settle forty inputs. The claim is about every natural number, and it fails at n = 40, where the value is 41 ⋅ 41.
+**The idea.** To evaluate a formula at an input is to put a number in and compute the value. A test evaluates code on inputs you chose and compares the result with what you expected. Each evaluation settles its own input and says nothing about any other input. So forty passing evaluations of "n² + n + 41 is prime", for n from 0 to 39, settle forty inputs. The claim is about every natural number, and it fails at n = 40, where the value is 41 · 41.
 
-An argument about the shape of the formula does what no evaluation does: it settles inputs nobody ran. The question to ask is: which input makes every term share a factor? Write n² + n + 41 as n ⋅ (n + 1) + 41. Whenever 41 divides n or n + 1, it divides the whole value, and for n at least 1 the value is bigger than 41, so it is not prime. Written so that every step can be checked, an argument like this is a proof. A proof covers every input its statement allows; the statement draws the fence (figure I1), not the reader's intentions.
+An argument about the shape of the formula does what no evaluation does: it settles inputs nobody ran. The question to ask is: which input makes every term share a factor? Write n² + n + 41 as n · (n + 1) + 41. Whenever 41 divides n or n + 1, it divides the whole value, and for n at least 1 the value is bigger than 41, so it is not prime. Written so that every step can be checked, an argument like this is a proof. A proof covers every input its statement allows; the statement draws the fence (figure I1), not the reader's intentions.
 
 ![Figure I1: tests mark the inputs they tried; a proof covers every input inside the fence its statement draws, and says nothing outside it.](figures/I1-tests-sample-proofs-cover.svg)
 
@@ -25,9 +25,9 @@ An argument about the shape of the formula does what no evaluation does: it sett
 
 **For mathematicians.** You already know that examples prove nothing about the cases not examined. What is new is the distinction the course keeps from here on: an evaluation Lean ran, which settles one closed case, versus a proof Lean checked, which covers a statement with variables in it.
 
-**Worked example: why n = 82 fails.** 82 is a multiple of 41 (82 = 2 ⋅ 41), so n ⋅ (n + 1) = 82 ⋅ 83 is a multiple of 41, and so is 82 ⋅ 83 + 41 = 41 ⋅ (2 ⋅ 83 + 1) = 41 ⋅ 167. Both factors are bigger than 1, so the value is not prime. No evaluation was needed; Lean's evaluations of `euler 82` and of `41 * 167` agree (generated facts `examples/Euler#at82` and `#product41167`). The same argument gives n = 40, 41 and 81; the input n = 0 is a multiple of 41 too, but its value is 41 itself, a prime, because the other factor is 1.
+**Worked example: why n = 82 fails.** 82 is a multiple of 41 (82 = 2 · 41), so n · (n + 1) = 82 · 83 is a multiple of 41, and so is 82 · 83 + 41 = 41 · (2 · 83 + 1) = 41 · 167. Both factors are bigger than 1, so the value is not prime. No evaluation was needed; Lean's evaluations of `euler 82` and of `41 * 167` agree (generated facts `examples/Euler#at82` and `#product41167`). The same argument gives n = 40, 41 and 81; the input n = 0 is a multiple of 41 too, but its value is 41 itself, a prime, because the other factor is 1.
 
-**The surprise.** In `examples/Euler.lean`, the line that evaluates all forty inputs at once answers yes, and `#eval isPrime (euler 40)` answers no. The same file lists every input below 100 where the value is not prime: 40, 41, 81 and 82 are there for the reason above; the others fail with other factors (at n = 44 the value is 43 ⋅ 47, facts `#at44` and `#product4347`).
+**The surprise.** In `examples/Euler.lean`, the line that evaluates all forty inputs at once answers yes, and `#eval isPrime (euler 40)` answers no. The same file lists every input below 100 where the value is not prime: 40, 41, 81 and 82 are there for the reason above; the others fail with other factors (at n = 44 the value is 43 · 47, facts `#at44` and `#product4347`).
 
 **The real mistakes.**
 
@@ -39,11 +39,11 @@ An argument about the shape of the formula does what no evaluation does: it sett
 
 ## 00-02 · A failed proof names the input nobody tested
 
-**The idea.** A proof attempt that fails is not only a "no". For `clamp lo hi x ≤ hi`, the attempt does a case analysis on the first if of `clamp`. In the case where x is below lo, `clamp` returns lo, so the goal becomes "lo is at most hi", and nothing assumed says so. The tactic `omega` cannot close that case and prints a **possible counterexample**: conditions on the inputs, with letters mapped back to names in a `where` block. Here they read "lo is greater than x" and "lo is greater than hi". Pick numbers that fit both, such as lo = 10, hi = 5, x = 3, and evaluate: x is below lo, so `clamp` returns lo, which is above hi. The fix is to state what the tests assumed, the hypothesis `h : lo ≤ hi`; with it, the same steps close every case. The tactics: `unfold` arrives in 07-01, `omega` in 07-05, `split` in chapter 09.
+**The idea.** A proof attempt that fails is not only a "no". For `clamp lo hi x ≤ hi`, the attempt does a case analysis on the first if of `clamp`. In the case where x is below lo, `clamp` returns lo, so the goal becomes "lo is at most hi", and nothing assumed says so. The tactic `omega` cannot close that case and prints a **possible counterexample**: conditions on the inputs, with letters mapped back to names in a `where` block. Here they read "lo is greater than x" and "lo is greater than hi". Pick numbers that fit both, such as lo = 10, hi = 5, x = 3, and evaluate: x is below lo, so `clamp` returns lo, which is above hi. The fix is to state what the tests assumed, the hypothesis `h : lo ≤ hi`; with it, the same steps close every case. The tactics: `unfold` arrives in 07-01, `omega` in 07-05, `split` in 09-03.
 
 ![Figure I40: each point is a pair (lo, hi); every test pair has lo at most hi, and the failed proof points to the half where lo is greater than hi.](figures/I40-clamp-input-plane.svg)
 
-A failed attempt is not always a false claim. `omega` handles linear arithmetic over the integers and natural numbers very well, but its own documentation says it is not yet a full decision procedure: a failure means only that it found no proof. Its constraints are conditions that every input breaking the claim must satisfy, as far as omega worked it out. If no numbers fit them, the claim is true; if numbers fit, evaluate the claim there, and only a failing evaluation settles it (for `clamp`, `clamp 10 5 3` did). A product of two unknowns becomes one new unknown, so omega fails on the true claim that x ⋅ x is never below zero (`demos/SquareOmega.lean`), with a constraint that asks for a square below zero, which no integer has.
+A failed attempt is not always a false claim. `omega` handles linear arithmetic over the integers and natural numbers very well, but its own documentation says it is not yet a full decision procedure: a failure means only that it found no proof. Its constraints are conditions that every input breaking the claim must satisfy, as far as omega worked it out. If no numbers fit them, the claim is true; if numbers fit, evaluate the claim there, and only a failing evaluation settles it (for `clamp`, `clamp 10 5 3` did). A product of two unknowns becomes one new unknown, so omega fails on the true claim that x · x is never below zero (`demos/SquareOmega.lean`), with a constraint that asks for a square below zero, which no integer has.
 
 **For programmers.** The hypothesis is a precondition. A test generator that builds a precondition into its inputs, here "smaller bound first", never tests what happens when it is broken, and branch coverage cannot show the gap: all three branches of `clamp` ran, never with lo greater than hi.
 
@@ -190,7 +190,7 @@ The community maintains Neovim and Emacs modes; the course does not test them.
 **The real mistakes.**
 
 - Pasting a snippet without asking which version it was written for (M13).
-- Keeping your own proofs in a public fork. Use a private repository made with "Use this template"; from 01-05, `./prove my-proofs init` will add a git-ignored `my-proofs/` folder.
+- Keeping your own proofs in a public fork. Use a private repository made with "Use this template"; `./prove my-proofs init` adds a git-ignored `my-proofs/` folder.
 - Treating the dev container as a sandbox. It shares the repository with its `.git/` and forwarded credentials, and reaches the network; macros and `#eval` lines run while Lean reads a file: read code first.
 - Letting an assistant write gate statements: then all you have practised is reading Lean's output.
 

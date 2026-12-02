@@ -2,14 +2,14 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # ProofWritersTour
-Chapter 02 in one file, for readers who write proofs: two structures (fractions and login
-sessions), three inductive types (the phases of a session, Peano's natural numbers, binary
-trees), and functions defined by cases and by structural recursion. Each `#eval` line asks a
-question: predict the answer before you read Lean's.
+Chapter 02 in one file, for readers who write proofs: a structure (fractions), three inductive
+types (the remainders modulo 5, Peano's natural numbers, binary trees), and functions defined by
+cases and by structural recursion. Each `#eval` line asks a question: predict the answer before
+you read Lean's.
 -/
 namespace ProofWritersTour
 
-/-! ## Structures: one value for each choice of every field -/
+/-! ## A structure: one value for each choice of every field -/
 
 /-- A fraction `num / den` with natural-number parts. Nothing stops `den` from being 0. -/
 structure Frac where
@@ -29,49 +29,36 @@ def Frac.sameValue (f g : Frac) : Bool := f.num * g.den == g.num * f.den
 #eval half.den == alsoHalf.den -- @at sameDen
 #eval (⟨0, 0⟩ : Frac).sameValue half -- @at zeroHalf
 
-/-- A login session as three independent flags: is someone signed in, has the session run out of
-time, and has an administrator cancelled it. -/
-structure Session where
-  loggedIn : Bool
-  expired : Bool
-  revoked : Bool
-
-/-- Signed in, still in time, not cancelled. -/
-def current : Session := { loggedIn := true, expired := false, revoked := false }
-
-/-- `current`, with one field replaced. -/
-def afterRevoke : Session := { current with revoked := true }
-
-/-- Revoked, though nobody is signed in: the type allows it, and no situation matches it. -/
-def zombie : Session := { loggedIn := false, expired := false, revoked := true }
-
-/-- May this session act right now? Signed in, in time, and not cancelled. -/
-def Session.mayAct (s : Session) : Bool := s.loggedIn && !s.expired && !s.revoked
-
-#eval current.mayAct -- @at currentMayAct
-#eval afterRevoke.mayAct -- @at afterRevokeMayAct
-#eval current.revoked -- @at currentRevoked
-#eval zombie.mayAct -- @at zombieMayAct
-
 /-! ## Inductive types: every value is a tree of constructors -/
 
-/-- The phase a login session is in. Each constructor is one situation; there is no other value. -/
-inductive Phase where
-  | signedOut
-  | active
-  | expired
-  | revoked
+/-- The five remainders after division by 5, one constructor each, and no other value. -/
+inductive Mod5 where
+  | r0
+  | r1
+  | r2
+  | r3
+  | r4
 
-/-- Can a session in this phase act? One row per constructor, and no wildcard. -/
-def Phase.canAct (p : Phase) : Bool :=
-  match p with
-  | Phase.signedOut => false
-  | Phase.active => true
-  | Phase.expired => false
-  | Phase.revoked => false
+/-- Add one, modulo 5. One row per constructor, and no wildcard. -/
+def Mod5.succ (a : Mod5) : Mod5 :=
+  match a with
+  | Mod5.r0 => Mod5.r1
+  | Mod5.r1 => Mod5.r2
+  | Mod5.r2 => Mod5.r3
+  | Mod5.r3 => Mod5.r4
+  | Mod5.r4 => Mod5.r0
 
-#eval Phase.active.canAct -- @at activeCanAct
-#eval Phase.revoked.canAct -- @at revokedCanAct
+/-- Multiply by 2, modulo 5. -/
+def Mod5.double (a : Mod5) : Mod5 :=
+  match a with
+  | Mod5.r0 => Mod5.r0
+  | Mod5.r1 => Mod5.r2
+  | Mod5.r2 => Mod5.r4
+  | Mod5.r3 => Mod5.r1
+  | Mod5.r4 => Mod5.r3
+
+#eval Mod5.r4.succ -- @at fourSucc
+#eval Mod5.r3.double.succ -- @at threeDoubleSucc
 
 /-- Peano's natural numbers: `zero`, or the successor `succ n` of a natural number `n`. -/
 inductive MyNat where

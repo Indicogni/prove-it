@@ -58,11 +58,11 @@ The program only ever calls the loop with the accumulator 0. So maybe the claim 
 id: b
 kind: choice
 prompt: You want `sumLoop n 0 = sumTo n`, the case the program calls. Which plan works?
-choice: x | Prove exactly that by induction on `n`; a more general claim could only be harder. | misc=stronger-is-harder
+choice: x | Prove exactly that by induction on `n`; a more general claim could only be harder. | misc=M96
 choice: y | Use `decide`: the accumulator is the constant 0, so nothing is left to search. | misc=decide-proves-variables
 choice: z | Prove `sumLoop n acc = sumTo n + acc` for every `acc` first, then take `acc` to be 0. | correct
 feedback: x | In the step, the loop moves on with the accumulator `0 + (k + 1)`, not `0`, so a hypothesis about `sumLoop k 0` does not fit. The special case is stuck for the same reason as commit a.
-feedback: y | `n` is still a variable, and `decide` settles only claims without free variables (lesson 08-01). It refuses this goal.
+feedback: y | `n` is still a variable, and `decide` settles only claims without free variables ({{lesson 08-01}}). It refuses this goal.
 feedback: z | Right. The general claim is the one an induction can carry: its hypothesis covers the accumulator `0 + (k + 1)` that the step needs. The case at 0 then follows in one rewrite.
 ```
 
@@ -334,10 +334,43 @@ The running-total loop. Claim: for every n and every acc, sumLoop(n, acc) = sumT
 
 :::from-code
 An accumulator loop is a `while` loop: `while n > 0 { acc += n; n -= 1 }`. Its loop invariant says that `acc + sumTo(n)` stays equal to the final answer, whatever the current values. `sumLoop_eq` is that invariant, stated for every starting state, and generalizing `acc` is writing the invariant down. Compiler proofs make the same move: the code for `a + b` runs the code for `b` on a stack that already holds the value of `a`, so the correctness lemma must hold for every stack and every code that follows.
+
+Lean's library has this loop built in for lists, the left fold `List.foldl`: a running total over a list, like the `totalAcc` of this chapter's gate, is `List.foldl (· + ·)`, and `revAcc` is `List.foldl` with "put in front". Chapter 20 proves `for` loops correct through `foldl` with this lesson's induction, and the fold at the end of REASON proves the running total.
 :::
 
 :::from-math
 This is strengthening the induction hypothesis: to prove P(n, a₀) for one fixed parameter a₀, prove "for all a, P(n, a)", whose hypothesis is strong enough to carry the step. Textbooks often do it in a single sentence, "we prove the stronger statement…". In Lean the strengthening is visible: it is the `generalizing` clause, or a `∀` in the statement. Other strengthenings change the claim itself, such as proving an exact formula where only a bound was asked for; the same paradox applies.
+:::
+
+:::deeper
+**Your loop is a library fold.** `demos/LoopIsFold.lean` writes a running total over a list as a loop, `sumAcc`, and proves that it is `List.foldl (· + ·)` from any starting total. Before you read the proof, write its first line: which argument changes in the recursive call? First the library function, with its type:
+
+```lean
+/-- info: List.foldl.{u, v} {α : Type u} {β : Type v} (f : α → β → α) (init : α) : List β → α -/
+#guard_msgs in
+#check List.foldl
+```
+
+`f` combines the accumulator with one element, and `init` is the accumulator to start from. `xs.foldl f init` is another way to write `List.foldl f init xs`.
+
+```lean
+/-- A running total over a list: add each amount to `acc`, then go on with the rest. -/
+def sumAcc : List Nat → Nat → Nat
+  | [], acc => acc
+  | x :: rest, acc => sumAcc rest (acc + x)
+```
+
+```lean
+theorem sumAcc_foldl (xs : List Nat) (acc : Nat) : sumAcc xs acc = xs.foldl (· + ·) acc := by
+  induction xs generalizing acc with -- @at f1 -- @safe
+  | nil => rfl -- @at f2 -- @safe
+  | cons x rest ih =>
+    rw [sumAcc] -- @at f3 -- @safe
+    rw [ih] -- @at f4 -- @safe
+    rfl -- @at f5 -- @safe
+```
+
+The accumulator grows from `acc` to `acc + x`, so the induction generalizes it, as in `revAcc_eq`. After `rw [ih]` the goal is {{goals 08-induction/demos/LoopIsFold@f4}}, where Lean prints `(· + ·)` as the function it stands for. Its right side, `List.foldl` on `x :: rest`, computes one step to its left side, so `rfl` closes it. The same file proves `revAcc_foldl`, with `fun acc x => x :: acc` in place of `(· + ·)`. This file is read-only: `List.foldl` is not introduced in the course yet, so no exercise asks for it.
 :::
 
 ## IN YOUR EDITOR

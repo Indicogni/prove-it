@@ -1,6 +1,0 @@
-04-05-ex2m  ChainAsTerm.lean  (theorem dvd_four, theorem dvd_self_and_chain, theorem dvd_five)
-elaborated: no errors
-chapters/04-the-proof-state/exercises/05-ex2m-chain-as-a-term/ChainAsTerm.lean:13:8: warning: declaration uses `sorry`
-chapters/04-the-proof-state/exercises/05-ex2m-chain-as-a-term/ChainAsTerm.lean:20:8: warning: declaration uses `sorry`
-chapters/04-the-proof-state/exercises/05-ex2m-chain-as-a-term/ChainAsTerm.lean:27:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry dvd_four dvd_four_witness dvd_self_and_chain dvd_self_and_chain_witness dvd_five dvd_five_witness); fill the GAP regions next

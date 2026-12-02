@@ -51,6 +51,7 @@
     }
   ],
   "figures_home": [
+    "I63b",
     "I91",
     "I92",
     "I93",
@@ -121,7 +122,7 @@
       ],
       "figures": [
         {
-          "id": "I63"
+          "id": "I63b"
         }
       ],
       "milestone": 0

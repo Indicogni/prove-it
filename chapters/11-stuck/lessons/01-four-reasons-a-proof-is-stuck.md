@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [ite_eq_left, ite_eq_right, Nat.dvd_mul_left]
 requires: []
 lens: both
 lab: proof-theater
@@ -108,7 +108,7 @@ If you picked "`omega` found a counterexample", you read a failed tactic as a ve
 
 :::state 11-stuck/demos/FourStuck@a3 before
 
-`⊢` is read "the goal is"; `case pos` is the case of `by_cases hc : amount ≤ cap` ({{lesson 05-06}}) where the guard holds. `rw [refund, ite_eq_left hc]` unfolded `refund` and replaced the `if` by its first branch: `ite` is Lean's name for `if … then … else`, and `ite_eq_left hc` reads "given `hc`, the `if` equals its first branch" (`ite_eq_right` gives the second when the guard fails).
+`⊢` is read "the goal is"; `case pos` is the case of `by_cases hc : amount ≤ cap` ({{lesson 05-06}}) where the guard holds. `rw [refund, ite_eq_left hc]` unfolded `refund` and replaced the `if` by its first branch: `ite` is Lean's name for `if … then … else`, and `ite_eq_left hc` reads "given `hc`, the `if` equals its first branch": {{name ite_eq_left}}, with {{name ite_eq_right}} giving the second when the guard fails.
 
 :::deeper
 The two library facts, with the types Lean prints for them (`demos/CheckCards.lean`):
@@ -167,7 +167,7 @@ A ring buffer moves its cursor one slot on, wrapping round to slot 0: `nextSlot 
 
 :::state 11-stuck/demos/FourStuck@b2 before
 
-Is there a counterexample? Try the edge, capacity 0. On `Nat`, `n % 0` is `n` ({{lesson 01-02}}), so `nextSlot 0 0` is {{fact 11-stuck/demos/StuckInputs#slotEmpty eval}}, not below 0. Does the code do what you meant there? Yes: a ring with no slots is no ring, and the statement forgot to say so. Add the hypothesis `(h : 0 < capacity)` and keep the code; changing the claim is (b), not (c).
+Is there a counterexample? Try the edge, capacity 0. On `Nat`, `n % 0` is `n` ({{lesson 01-02}}, or {{lesson 01-00}} on the fast lane), so `nextSlot 0 0` is {{fact 11-stuck/demos/StuckInputs#slotEmpty eval}}, not below 0. Does the code do what you meant there? Yes: a ring with no slots is no ring, and the statement forgot to say so. Add the hypothesis `(h : 0 < capacity)` and keep the code; changing the claim is (b), not (c).
 
 #### (c) What the proof carries is too weak: the ticket machine
 
@@ -254,9 +254,9 @@ In these names, `_right` and `_left` say where the new (other) factor of the pro
 |---|---|---|
 | `Nat.dvd_mul_right a b` | `a ∣ a * b` | on the right (`b`) |
 | `Nat.dvd_mul_left a b` | `a ∣ b * a` | on the left (`b`) |
-| `Nat.dvd_mul_right_of_dvd h c` (lesson 11-03) | `a ∣ b * c`, from `h : a ∣ b` | on the right (`c`) |
+| `Nat.dvd_mul_right_of_dvd h c` ({{lesson 11-03}}) | `a ∣ b * c`, from `h : a ∣ b` | on the right (`c`) |
 
-`Nat.dvd_trans` ({{lesson 03-04}}) chains two divisibilities: `2 ∣ n` and `n ∣ n * (n + 1)` give `2 ∣ n * (n + 1)`.
+{{name Nat.dvd_trans}} ({{lesson 03-04}}) chains two divisibilities: `2 ∣ n` and `n ∣ n * (n + 1)` give `2 ∣ n * (n + 1)`.
 :::
 
 ### The questions, in order
@@ -302,11 +302,11 @@ The statement is a test oracle: it says what every output must satisfy. A counte
 :::
 
 :::from-math
-Kind (c) is Pólya's inventor's paradox (*How to Solve It*, 1945): the more ambitious claim can be easier to prove, because in an induction it is also the hypothesis you get back. Lesson 11-05 on the core paths develops it.
+Kind (c) is Pólya's inventor's paradox (*How to Solve It*, 1945): the more ambitious claim can be easier to prove, because in an induction it is also the hypothesis you get back. {{lesson 11-05}} on the core paths develops it.
 :::
 
 :::preview
-The chapter's opening proof, with `split` (lesson 09-01, which the Essentials path skips), stops at the same goal: `omega` fails in the branch where the guard holds.
+The chapter's opening proof, with `split` ({{lesson 09-01}}, which the Essentials path skips), stops at the same goal: `omega` fails in the branch where the guard holds.
 
 ```lean
 theorem refund_le_cap (balance amount cap : Nat) (h : balance ≤ cap) :

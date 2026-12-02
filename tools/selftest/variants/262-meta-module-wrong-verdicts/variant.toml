@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = '`meta = "module"`: a command that reports the wrong verdicts fails a fixture of the course (check 16, with its lesson)'
+item    = "44-05-ex1"
+dest    = "chapters/44-selftest/exercises/05-ex1-audit/Audit"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'fixture `Known.lean` \(line 13\) with your modules(.|\n)*revisit 44-05'
+owner   = "CLI"

@@ -65,8 +65,10 @@ Write your answer and how sure you are before you open the lesson.
 - x) On that line: `exact` is the wrong tactic for this goal.
 - y) Two lines up: `intro` gave the names in the wrong order.
 - z) In the statement: the rule cannot prove `canComment`, so the theorem is false.
+- w) Anywhere: the text under the message's first line is boilerplate, so reread the code from the top.
 
 **04-06-b.** In `ProofEndsEarly`, the goal `verified` is never closed. Where does Lean report the problem?
 - x) On the last line, `exact hMember`, the step after which the proof ran out with `verified` still open.
 - y) At the `by` that opened the proof, at the end of the statement (the line `canComment := by`), above every tactic line.
 - z) On the line `apply commentRule`, the step that made the goal `verified`, which no later line closed.
+- w) Where an assistant's one-line summary puts it: "the proof is incomplete after `exact hMember`".

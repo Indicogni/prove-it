@@ -38,15 +38,16 @@ theorem distrib_at_numbers :
 -- @lesson 07-02
 #guard (Expr.add (Expr.mul (Expr.num 3) (Expr.num 4)) (Expr.mul (Expr.num 3) (Expr.num 5))).eval == 27
 
-/-- Rule A3 at `2 * 7 + 6 * 7`. -/
+/-- Rule A3 at `2 * 7 + (6 * 7 + 3)`. -/
 -- @lesson 07-05
 theorem factor_at_numbers :
-    (Expr.add (Expr.mul (Expr.num 2) (Expr.num 7)) (Expr.mul (Expr.num 6) (Expr.num 7))).eval =
-      (Expr.mul (Expr.add (Expr.num 6) (Expr.num 2)) (Expr.num 7)).eval :=
-  eval_factor (Expr.num 2) (Expr.num 6) (Expr.num 7)
+    (Expr.add (Expr.mul (Expr.num 2) (Expr.num 7))
+        (Expr.add (Expr.mul (Expr.num 6) (Expr.num 7)) (Expr.num 3))).eval =
+      (Expr.add (Expr.mul (Expr.add (Expr.num 2) (Expr.num 6)) (Expr.num 7)) (Expr.num 3)).eval :=
+  eval_factor (Expr.num 2) (Expr.num 6) (Expr.num 7) (Expr.num 3)
 
 -- @lesson 07-05
-#guard (Expr.mul (Expr.add (Expr.num 6) (Expr.num 2)) (Expr.num 7)).eval == 56
+#guard (Expr.add (Expr.mul (Expr.add (Expr.num 2) (Expr.num 6)) (Expr.num 7)) (Expr.num 3)).eval == 59
 
 /-- Rule B1 at an expression that is itself a product. -/
 -- @lesson 07-05

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). AI item 10-ai2, a correct item (AUTHORING §7.12; spine
+# review round 4, which found 2 correct items in 15). The assistant's proof ships in a `-- @shipped`
+# region, so as shipped the item is in its starter state with the neutral AI line and meets
+# `expect = "pass"`. Once the learner deletes the marker the proof is graded as theirs. `simp` and
+# `simp_all` are denied as in 10-ai1, so the pinned form stays pinned, and `simp?` too: the
+# learner's `simp? [elapsedMs]` experiment still prints its suggestion, then fails the policy.
+expect     = "pass"
+goal       = "pass"
+locked     = ["elapsedMs_concat", "kills_m1", "kills_m2"]
+kills      = ["kills_m1", "kills_m2"]
+witness    = "none reason=elapsedMs_concat has no hypotheses; the kills refute two wrong versions"
+hypotheses = "all-used"
+tactics_deny = ["simp", "simp_all", "simp?"]

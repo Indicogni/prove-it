@@ -179,7 +179,7 @@ theorem via_subst (size : Nat) (h : size = 8) (s : Slot size) : s.index < 8 :=
   h ▸ s.inRange
 ```
 
-`▸` is notation. Lean elaborates it to `Eq.rec`, the basic rule for using an equation, the same rule that the library's `Eq.subst` ({{lesson 07-02}}) is built on. Printed without notation:
+`▸` is notation. Lean elaborates it to `Eq.rec`, the basic rule for using an equation, the same rule that the library's {{name Eq.subst}} ({{lesson 07-02}}) is built on. Printed without notation:
 
 ```lean src=chapters/07-equality/demos/DaggerFixes.lean
 /--
@@ -191,7 +191,7 @@ set_option pp.notation false in
 #print via_subst
 ```
 
-`▸` also tries the equation in both directions: with `h : 8 = size` instead, `h ▸ s.inRange` proves the same goal (the same file). Neither way out touches `s`, so no second slot appears. The rule to take away: when a hypothesis is a value whose type mentions the number you want to replace (a slot, a residue, an array of length `n`), rewrite the goal or the proof, not the value. (Lesson 21-02 adds `subst`, which replaces a variable everywhere at once, values included, when one side of the equation is a variable that does not occur in the other side, as `size` is in `h : size = 8`.)
+`▸` also tries the equation in both directions: with `h : 8 = size` instead, `h ▸ s.inRange` proves the same goal (the same file). Neither way out touches `s`, so no second slot appears. The rule to take away: when a hypothesis is a value whose type mentions the number you want to replace (a slot, a residue, an array of length `n`), rewrite the goal or the proof, not the value. ({{lesson 21-02}} adds `subst`, which replaces a variable everywhere at once, values included, when one side of the equation is a variable that does not occur in the other side, as `size` is in `h : size = 8`.)
 
 :::deeper
 Why not copy the slot's proof into a plain hypothesis and rewrite that? `have hs := s.inRange` gives `hs : s.index < size`, a statement with no value in front of the colon, and `rw [h] at hs` looks as if it would produce the goal. Lean refuses (`demos/DaggerFixes.lean`, pinned by `#guard_msgs`); the message starts:
@@ -292,7 +292,7 @@ The dagger is the proof-state version of a refactoring that changes a type-level
 :::
 
 :::from-math
-On paper, "since n = 12" substitutes everywhere at once, so you never notice that an element of ℤ/nℤ carries its modulus. `rw` substitutes only where you say; `subst` (lesson 21-02) does the paper's global substitution, when one side of the equation is a variable. Rewriting `r` gives an element of a different type, `Residue 12`; the old `r` does not move, and a statement about `r` is still a statement about the old element. Rewriting the goal moves the statement to where `r` already lives.
+On paper, "since n = 12" substitutes everywhere at once, so you never notice that an element of ℤ/nℤ carries its modulus. `rw` substitutes only where you say; `subst` ({{lesson 21-02}}, on the software path) does the paper's global substitution, when one side of the equation is a variable. Rewriting `r` gives an element of a different type, `Residue 12`; the old `r` does not move, and a statement about `r` is still a statement about the old element. Rewriting the goal moves the statement to where `r` already lives.
 :::
 
 ## IN YOUR EDITOR

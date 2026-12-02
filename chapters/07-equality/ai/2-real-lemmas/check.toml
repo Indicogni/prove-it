@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). AI item 07-ai2, a correct item (AUTHORING §7.12; spine
+# review round 4, which found 2 correct items in 15 and nine flawed ones in a row). The
+# assistant's `calc` chain ships in a `-- @shipped` region, so as shipped the item is in its
+# starter state with the neutral AI line and meets `expect = "pass"`; once the learner deletes the
+# marker the proof is graded as theirs. Policy lesson 07-05 (README front matter), so `calc` and
+# `omega` are allowed.
+expect     = "pass"
+goal       = "pass"
+locked     = ["merged_length_after_flush", "kills_m1", "kills_m2"]
+kills      = ["kills_m1", "kills_m2"]
+witness    = "none reason=merged_length_after_flush has no hypotheses; the kills refute two wrong versions"
+hypotheses = "all-used"

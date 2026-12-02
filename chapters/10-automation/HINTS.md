@@ -31,7 +31,7 @@ The full solution is `solutions/chapters/10-automation/exercises/01-ex1-shrink-a
 `tries_append` has the shape of `totalWait_append`: an equation about a function on a joined list, proved by induction on the first list (chapter 08), with `simp` doing the unfolding in each case. Copy that proof and change what `simp` must unfold. `tries_snoc` is one `simp` call: the tagged `tries_append` splits the join, and the brackets must let `simp` see inside `tries` for `tries [e]`.
 
 ### 10-01-ex2 hint 3
-The first line of `tries_append` is `induction xs`, then `case nil => simp [tries]`. `tries_snoc` is `simp [tries]`.
+The first line of `tries_append` is `induction xs with`, then `| nil => simp [tries]`. `tries_snoc` is `simp [tries]`.
 
 ### 10-01-ex2 hint 4
 The full solution is `solutions/chapters/10-automation/exercises/01-ex2-teach-simp-a-lemma/RetryTries.lean`.
@@ -43,7 +43,7 @@ The full solution is `solutions/chapters/10-automation/exercises/01-ex2-teach-si
 The first is a statement about every `k`, proved by induction on `k` (chapter 08), like `parity_two_mul` beside it. The tagged lemmas do the arithmetic in the step: `two_mul_succ` writes `2 * (k + 1)` as `2 * k + 2`, and `parity_add_two` steps down by 2. What is left is the induction hypothesis. The second is one `simp`: both parity lemmas are tagged.
 
 ### 10-01-ex2m hint 3
-The proof of `parity_two_mul` works here line for line: `induction k`, then `case zero => simp [parity]`, then `case succ k ih => simp [ih]`. `parity_odd_add_even` is `simp`.
+The proof of `parity_two_mul` works here line for line: `induction k with`, then `| zero => simp [parity]`, then `| succ k ih => simp [ih]`. `parity_odd_add_even` is `simp`.
 
 ### 10-01-ex2m hint 4
 The full solution is `solutions/chapters/10-automation/exercises/01-ex2m-parity-by-simp/ParityStep.lean`.
@@ -107,13 +107,13 @@ The first statement is closed: its `∀` ranges over a fixed list of five status
 The full solution is `solutions/chapters/10-automation/exercises/02-ex2-the-retry-list/RetryCodes.lean`.
 
 ### 10-02-ex2m hint 1
-`not_prime_187`: 187 is not prime, so it has a divisor `m` with `2 ≤ m < 187`. `prime_101`: 101 is prime, so no such divisor exists.
+`not_prime_187`: 187 is not prime, so it has a divisor `m` with `2 ≤ m < 187`. `prime_101`: 101 is prime, so no such divisor exists. `cast_sub_of_le`: if `b ≤ a`, subtracting before or after the cast to `Int` gives the same number. `cast_sub_needs_le`: if `b > a`, `Nat` subtraction stops at 0 and `Int` subtraction does not.
 
 ### 10-02-ex2m hint 2
-Copy the proof of `not_prime_91` into the first GAP and read the error: "maximum recursion depth has been reached". That is the third outcome of a decider, a limit, not a "no". So supply the idea yourself: name a divisor. `¬ Prime 187` means `Prime 187 → False`, so the proof starts with `intro h`. Then `h.2`, the second half of `Prime 187`, says no `m` in range divides 187; apply it to your divisor and three closed checks, and it gives `False`. For `prime_101` there is no divisor to name: every check must pass, so let `decide` evaluate them after unfolding `Prime`.
+Copy the proof of `not_prime_91` into the first GAP and read the error: "maximum recursion depth has been reached". That is the third outcome of a decider, a limit, not a "no". So supply the idea yourself: name a divisor. `¬ Prime 187` means `Prime 187 → False`, so the proof starts with `intro h`. Then `h.2`, the second half of `Prime 187`, says no `m` in range divides 187; apply it to your divisor and three closed checks, and it gives `False`. For `prime_101` there is no divisor to name: every check must pass, so let `decide` evaluate them after unfolding `Prime`. `cast_sub_of_le` has variables, so `decide` refuses it; it is linear arithmetic with casts, which `omega` reads. In `cast_sub_needs_le`, `omega` on the bare goal reports no usable constraints: it does not choose values for a `∀`. Choose them yourself with `have`.
 
 ### 10-02-ex2m hint 3
-187 = 11 · 17. The first GAP is `intro h`, then `exact h.2 11` followed by three `(by decide)`, one for each of `11 < 187`, `2 ≤ 11` and `11 ∣ 187`. The second GAP is `unfold Prime`, then `decide`.
+187 = 11 · 17. The first GAP is `intro h`, then `exact h.2 11` followed by three `(by decide)`, one for each of `11 < 187`, `2 ≤ 11` and `11 ∣ 187`. The second GAP is `unfold Prime`, then `decide`. The third is `omega`. The fourth is `intro hAll`, then `have h01 := hAll 0 1`, then `omega`: at `a = 0`, `b = 1` the left side is the cast of `0 - 1 = 0` and the right side is `-1`.
 
 ### 10-02-ex2m hint 4
 The full solution is `solutions/chapters/10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot.lean`.
@@ -415,6 +415,24 @@ The lemmas the proof needs are `totalWait_cons` and `totalWait_concat`. List bot
 ### 10-ai1 hint 4
 
 The repaired proof is in `solutions/chapters/10-automation/ai/1-simp-everywhere/RetrySchedule.lean`, and the verdict with its evidence in `ANSWER.md` next to it.
+
+## 10-ai2 · AI item
+
+### 10-ai2 hint 1
+
+The assistant claims three things: its `simp only` call is what `simp?` prints for the teammate's line, every name in it exists and is used, and the proof builds on standard axioms only. Check each claim with a tool before you change anything; deciding that it is wrong without evidence is the same mistake as accepting it without evidence.
+
+### 10-ai2 hint 2
+
+`simp?` runs `simp` and prints the `simp only` call that repeats it (lesson 10-01). Run it on the teammate's line, `simp? [elapsedMs]`, in region `g1`, and compare its list with the assistant's. A `simp only` argument that `simp` never uses is reported as unused, so a clean build is evidence too. `./prove axioms` reads the axiom list.
+
+### 10-ai2 hint 3
+
+The suggestion lists the same six names as the assistant, in the same order, and the build shows no warning. The axiom list holds standard axioms only, with no `sorryAx`. Both kills are proved. Put the assistant's two lines back, delete the `-- GAP` marker, and run `./prove check 10-ai2`.
+
+### 10-ai2 hint 4
+
+The verdict with its evidence is `solutions/chapters/10-automation/ai/2-pinned-simp/ANSWER.md`; the file with the marker deleted is `solutions/chapters/10-automation/ai/2-pinned-simp/ElapsedTime.lean`.
 
 ## 10-gate · Gate 10 and its twin
 

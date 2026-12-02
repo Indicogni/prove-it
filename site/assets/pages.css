@@ -92,6 +92,7 @@
 .path-card h3 a, .path-go a { text-decoration: none; }
 .path-card h3 a:hover, .path-go a:hover { color: var(--accent); text-decoration: underline; }
 .path-card > p:nth-of-type(1) { flex: 1; }
+.path-card > p.lbl { flex: none; }
 .path-card .facts { display: flex; flex-wrap: wrap; gap: 0 1rem; padding: 0; margin: 0 0 .75rem; }
 .path-go { margin: .75rem 0 0 !important; font-weight: 600; }
 .path-go a::after { content: " →"; }
@@ -131,3 +132,31 @@
 .map-filter select { max-width: 100%; }
 @media (max-width: 760px) { .lt3 dd { font-size: .95rem; } .btn.big { flex: 1 1 auto; justify-content: center; } }
 .map-filter[hidden], .way-in[hidden], .way-out[hidden], .sec[hidden], .chapters > li[hidden], .lessons > li[hidden] { display: none; }
+/* Checkpoint and capstone pages */
+.body hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
+.set-parts > li { padding: .75rem 0; }
+.set-parts .fold { margin: .4rem 0 0; }
+/* Course map: unwritten branches collapse into one "Coming next" block */
+.coming-g { border-top: 1px solid var(--rule); }
+.coming-g:last-child { border-bottom: 1px solid var(--rule); }
+.coming-g > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; min-height: 2.75rem; padding: .6rem 0; }
+.coming-h { font: 600 1.1rem var(--sans); }
+.coming-g > summary:hover .coming-h { color: var(--accent); }
+.coming-g[hidden] { display: none; }
+.budget { width: 100%; font-size: .9rem; margin: .2rem 0 .5rem; }
+.budget th, .budget td { padding: .3rem .6rem .3rem 0; text-align: left; white-space: nowrap; }
+[data-lens="code"] .budget .l-code th, [data-lens="math"] .budget .l-math th, html:not([data-lens]) .budget .l-both th { color: var(--accent); }
+/* Reference: input sequences are copied whole, so they never break mid-token; the table uses the full body width. */
+.ops td:nth-child(2) code { white-space: nowrap; }
+#unicode .body > .table-wrap { max-width: none; }
+.ops { width: 100%; }
+/* Labs index: one card per lab */
+.labs-list { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.labs-list > li.lab-card { border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.2rem; }
+.lab-card li { padding: .3rem 0; }
+.lab-preview { border-left: 2px solid var(--accent); padding-left: .7rem; font-size: .92rem; }
+#all-labs .body > .labs-list, .sec .body > .labs-list { max-width: none; }
+.glossary { margin: 0; }
+.glossary > div { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: .15rem 0 0; }

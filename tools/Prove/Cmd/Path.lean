@@ -15,6 +15,9 @@ Owner: CLI builder.
 namespace Prove
 open Common System
 
+/-- The lesson an item, lesson or chapter ID belongs to. -/
+def lessonOfId (id : String) : String := String.ofList (id.toList.take 5)
+
 /-- `./prove path [name] [--lens code|math|both] [--list]`. -/
 def cmdPath (c : Ctx) (args : List String) : IO UInt32 := do
   let k ← loadCourse c
@@ -30,17 +33,27 @@ def cmdPath (c : Ctx) (args : List String) : IO UInt32 := do
   unless k.pathNames.contains name do
     throw <| IO.userError s!"usage: ./prove path [{"|".intercalate k.pathNames.toList}] [--lens code|math|both]"
   unless ["code", "math", "both"].contains lens do throw <| IO.userError "usage: --lens code|math|both"
+  let chosen ← (pathFile c).pathExists
   writeJson (pathFile c) (Lean.Json.mkObj [("path", name), ("lens", lens)])
   let vs ← liftExceptStr "paths" (k.expand name)
   let ls := (vs[0]?.getD #[]).filter (k.lesson? · |>.isSome)
   IO.println s!"path: {name}  lens: {lens}  ({ls.size} lessons{if vs.size > 1 then s!", {vs.size} variants" else ""})"
+  -- leaving a path for one with lessons it skipped: `./prove next` walks the new path's order, so
+  -- the skipped lessons still ahead come back (chapter 12 review: math-express to math sent the
+  -- learner back to 09, 10, 11 and 12-04)
+  if chosen && name != cur then
+    let old ← liftExceptStr "paths" (k.expand cur)
+    let done := (← loadProgress c).filter (·.verdict == "pass") |>.map (lessonOfId ·.id)
+    let steps := vs[0]?.getD #[]
+    let from_ := ((steps.zipIdx.filter fun (s, _) => done.contains s).back?.map (·.2 + 1)).getD 0
+    let extra := (steps.extract from_ steps.size).filter fun s => (k.lesson? s).isSome && !old.any (·.contains s)
+    if !extra.isEmpty then
+      let shown := " ".intercalate (extra.extract 0 6).toList ++ (if extra.size > 6 then " …" else "")
+      IO.println s!"note: {extra.size} lesson{if extra.size == 1 then "" else "s"} ahead on {name} {if extra.size == 1 then "is" else "are"} not on {cur} ({shown}); `./prove next` will name {if extra.size == 1 then "it" else "them"}. To keep your place, run `./prove path {cur}`."
   if args.contains "--list" then
     for (v, i) in vs.zipIdx do IO.println s!"variant {i + 1}: {" ".intercalate v.toList}"
   IO.println "next: ./prove next"
   return exitPass
-
-/-- The lesson an item, lesson or chapter ID belongs to. -/
-def lessonOfId (id : String) : String := String.ofList (id.toList.take 5)
 
 /-- `./prove next`: the entry after the furthest lesson with a recorded result. -/
 def cmdNext (c : Ctx) (_args : List String) : IO UInt32 := do

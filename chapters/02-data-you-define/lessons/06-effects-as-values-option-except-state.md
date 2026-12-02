@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [do, ←, return, let, do, Id.run, Option, Except, StateM, StateT σ (Except ε), ">>="]
+constructs: [do, ←, return, let, Id.run, Except, StateM, StateT σ (Except ε), ">>=", "(a, b)", pure, Option.bind, Except.ok, Except.error, get, set, modify, throw]
 requires: []
 lens: both
 lab: none
 figures: [I134, I148]
-recall: [02-05-a, 02-03-a, 02-02-b]
+recall: [02-05-a, 02-03-a|02-00-a, 02-02-b|02-00-b]
 skills: [abstraction, adversarial-inputs]
 milestone: 0
 ---
@@ -28,8 +28,8 @@ Three cards come back, from {{lesson 02-05}}, {{lesson 02-03}} and {{lesson 02-0
 
 A **config file** is a text file of settings that a program reads when it starts. This one holds lines such as `port=8080`: a **port** is the number a network program listens on. The program must **parse** each line, that is, turn its text into data: a key and a port number, or a message that says what is wrong. Two helper functions do one step each, and each step can fail:
 
-- `splitKV line` cuts the line at `=`. With exactly one `=`, it returns `Except.ok (key, value)`. Otherwise it returns `Except.error` with the message `"expected key=value: "` followed by the line.
-- `parsePort s` reads the text `s` as a number. If it is a number below 65536, it returns `Except.ok` with that number. Otherwise it returns `Except.error` with `"not a number: "` followed by `s`, or with a message that the port is out of range.
+- `splitKV line` cuts the line at `=`. With exactly one `=`, it returns `Except.ok (key, value)`. Otherwise it returns {{name Except.error}} with the message `"expected key=value: "` followed by the line.
+- `parsePort s` reads the text `s` as a number. If it is a number below 65536, it returns {{name Except.ok}} with that number. Otherwise it returns {{name Except.error}} with `"not a number: "` followed by `s`, or with a message that the port is out of range.
 
 How to read the type `Except String Nat`: `Except` takes two types, the type of the explanation (`String`) and the type of the result (`Nat`). A value of it is one of two things: `Except.ok n`, a result `n : Nat`, or `Except.error msg`, no result and a message `msg : String` that says why. The function below chains the two steps. Read `←` as "from" (type it as `\l`), and `×` as "times": `String × Nat` is the type of pairs of a string and a number (type it as `\x`).
 
@@ -167,7 +167,7 @@ The same demo pins the whole block, started at 0 and at 10:
 ```
 
 :::reveal a
-"`Except.error "not a number: 80x"`" is right, as the pinned line shows. `splitKV "port=80x"` returned {{fact 02-data-you-define/examples/ConfigParser#splitBadNumber eval}}, so the chain went on to `parsePort "80x"`. That returned an `Except.error`, and the block's value is that error. The `return` line did not run, so no pair was built. If you expected an exception, half of your picture holds: the later steps were skipped, and the first error is what came back. What differs is that the error is an ordinary value, named in the type of `parseLine`, that the caller receives and must handle; nothing jumped out of anything.
+"`Except.error "not a number: 80x"`" is right, as the pinned line shows. `splitKV "port=80x"` returned {{fact 02-data-you-define/examples/ConfigParser#splitBadNumber eval}}, so the chain went on to `parsePort "80x"`. That returned an {{name Except.error}}, and the block's value is that error. The `return` line did not run, so no pair was built. If you expected an exception, half of your picture holds: the later steps were skipped, and the first error is what came back. What differs is that the error is an ordinary value, named in the type of `parseLine`, that the caller receives and must handle; nothing jumped out of anything.
 :::
 
 :::reveal b
@@ -230,7 +230,7 @@ def twoStepsByHand (a b c : Nat) : Option Nat :=
     | some y => some (x + y)
 ```
 
-Each row starts with `|`, read "the case", and `=>` is read "gives". After each step comes a `match` with the same two rows: `none` gives `none`, and `some x` gives "go on with `x`". A third step would add a third copy. When a shape repeats, name it. The library calls it `Option.bind`: give it a first result and a function for the rest of the chain, and it does the looking.
+Each row starts with `|`, read "the case", and `=>` is read "gives". After each step comes a `match` with the same two rows: `none` gives `none`, and `some x` gives "go on with `x`". A third step would add a third copy. When a shape repeats, name it. The library calls it {{name Option.bind}}: give it a first result and a function for the rest of the chain, and it does the looking.
 
 ```lean
 /-- info: Option.bind : Option Nat → (Nat → Option Nat) → Option Nat -/
@@ -251,12 +251,12 @@ def twoStepsBind (a b c : Nat) : Option Nat :=
 `twoStepsBind 100 5 2` is {{fact 02-data-you-define/examples/DivideTwice#bindOk eval}}, the same as `twoStepsByHand 100 5 2`, which is {{fact 02-data-you-define/examples/DivideTwice#handOk eval}}.
 
 :::fold Write something before opening: in twoStepsByHand, where exactly is the second division skipped when the first one fails?
-In the row `| none => none` of the outer `match`. That row gives its answer without mentioning `safeDiv x c`, so the second division is never computed. There is not even an `x` to divide: `x` exists only in the row `some x`. "The later steps never run" is not a rule someone added; it is what this `match` does. `Option.bind` contains the same `match`.
+In the row `| none => none` of the outer `match`. That row gives its answer without mentioning `safeDiv x c`, so the second division is never computed. There is not even an `x` to divide: `x` exists only in the row `some x`. "The later steps never run" is not a rule someone added; it is what this `match` does. {{name Option.bind}} contains the same `match`.
 :::
 
 ### `do` is notation for the chain
 
-Nested `Option.bind` calls are correct and hard to read. `do` writes the same chain as a list of steps:
+Nested {{name Option.bind}} calls are correct and hard to read. `do` writes the same chain as a list of steps:
 
 ```lean
 /-- Two divisions in a row; the second needs the first's result. -/
@@ -410,7 +410,7 @@ Read the first type: from the count to an `Except` whose success case is the (re
 :::
 
 :::deeper the smallest monad: Id.run
-`Id` has no effect: its bind passes the value on. `Id.run do` runs a block of named steps, where `let x := e` (no arrow) names a value that cannot fail:
+`Id` has no effect: its bind passes the value on. {{name Id.run}}, followed by `do`, runs a block of named steps, where `let x := e` (no arrow) names a value that cannot fail:
 
 ```lean
 /-- A `do` block with no effect at all, run with `Id.run`. -/
@@ -506,7 +506,7 @@ Below 40 the search returns {{fact 02-data-you-define/examples/EuclidLog#below40
 Write `f : α → Option β` and `g : β → Option γ`. Their composite is `fun a => f a >>= g`, of type `α → Option γ`. This is called Kleisli composition, and for `Option` it is exactly composition of partial functions. The function `pure : α → Option α` (here, `some`) plays the identity. Three laws make the composition behave like ordinary composition: `pure` is a left and a right identity, and the composition is associative. For `Option` each law is a short case analysis on `some` and `none`, a proof by cases of the kind chapter 05 starts. Monads in this sense came to programming from category theory through Moggi's "Notions of computation and monads" (1991) and Wadler's "Monads for functional programming" (1995). Lean does not check the laws when an instance is declared. The core library states them as a separate class, `LawfulMonad`, and proves them for its own monads, `Option`, `Except` and `StateT` among them.
 :::
 
-What does all this tell you about a function such as `parseLine`? The table in LAB, and every hidden check in today's exercises, are tests: each covers the input it tries and nothing else. The lines `"=80"` and `"port = 80"` were found by asking which input nobody planned for, not by any test that already existed. The types tell you more than tests do in one respect: every caller of `parseLine` must handle `Except.error`, for every input, because the type says a failure can come back. Real input and output, such as reading the line from a file, needs one more monad, `IO`, which lesson 09-06 uses with the same `do`.
+What does all this tell you about a function such as `parseLine`? The table in LAB, and every hidden check in today's exercises, are tests: each covers the input it tries and nothing else. The lines `"=80"` and `"port = 80"` were found by asking which input nobody planned for, not by any test that already existed. The types tell you more than tests do in one respect: every caller of `parseLine` must handle {{name Except.error}}, for every input, because the type says a failure can come back. Real input and output, such as reading the line from a file, needs one more monad, `IO`, which {{lesson 09-06}} uses with the same `do`.
 
 :::not-proved
 The exercises end in a green check from hidden `#guard` checks, which establish the behaviour of your function on the inputs they try, and on no others: they say nothing about the next config line, and nothing about whether the function does what the service intends. The axiom list that `./prove check` prints for `ConfigParser.lean`, {{fact 02-data-you-define/examples/ConfigParser axioms}}, comes from the library's string functions `splitOn` and `toNat?`, whose proofs use these standard axioms. They do not change what the program computes, and this file proves no theorem that could depend on them.
@@ -537,7 +537,7 @@ The list of axioms at the end belongs to a file that proves no theorem; REASON's
 - `02-06-ex2` (code): write `parseLine` with `do`, and add the check this lesson's version lacks: an empty key is an error.
 - `02-06-ex2m` (math): write Euclid's algorithm with a log of every pair it visits, kept in a `StateM`. Logging a pair is a `modify` that adds it to the end of the list with `++`, read "append".
 
-Each file supplies the helpers; you write the body of one function. Write each constructor with its type's name, `Except.error`, as this lesson does.
+Each file supplies the helpers; you write the body of one function. Write each constructor with its type's name, {{name Except.error}}, as this lesson does.
 
 :::exercises
 

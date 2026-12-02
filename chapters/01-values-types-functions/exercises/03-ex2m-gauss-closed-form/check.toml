@@ -1,17 +1,18 @@
 # SPDX-License-Identifier: MIT
 # 01-03-ex2m: the learner writes the body of triangle, the closed form n (n + 1) / 2, as
-# mul n (next n) / 2. The hidden fragment compares it with sumTo at the 101 inputs 0 to 100, and
+# n * (n + 1) / 2. The hidden fragment compares it with sumTo at the 101 inputs 0 to 100, and
 # at 4 by value.
-# Trap (HINTS hint 2): mul n (next n / 2) rounds down before it multiplies and fails at every even
-# n from 2 on.
-# Temporary swap (fixer round 2): `+` and `*` are not yet in the 01-01 schedule row
-# (DECISIONS/open-01-construct-rows.md, integrator half), so `mul` and `next` are supplied outside
-# the GAP. `sumTo` is defined after `triangle`, so `sumTo n` in the GAP is an unknown identifier;
-# that replaces round 1's `constructs_deny = ["app"]`, which would also refuse `mul` and `next`.
-# Restore row in AUDIT-LOG/01.md: when the rows land, drop the helpers, move sumTo back above
-# triangle, restore constructs_deny = ["app"] and the reference n * (n + 1) / 2.
-# Learner walk (AUDIT-LOG/01.md, fixer round 2): see the entry for the verdict lines.
+# Trap (HINTS hint 2): n * ((n + 1) / 2) rounds down before it multiplies and fails at every
+# even n from 2 on.
+# constructs_deny = ["app"]: the GAP may not apply a function, so `sumTo n` (copying the sum
+# instead of writing the shortcut) is refused; the operators are their own kinds and pass.
+# Fixer round 3: the 01-01 schedule row now holds + and * (DECISIONS/open-01-construct-rows.md,
+# integrator resolution), so round 2's supplied mul and next are gone and sumTo is back above
+# triangle.
+# Learner walk (AUDIT-LOG/01.md, fixer round 3): see the entry for the verdict lines.
 expect  = "sorry TriangleForm.triangle"
 goal    = "pass"
 hidden  = "Hidden.lean"
 witness = "none reason=no theorem: the item checks a function by evaluation"
+constructs_deny = ["app"]
+constructs_deny_reason = "write the closed form with *, + and /; calling sumTo copies the sum instead of the shortcut"

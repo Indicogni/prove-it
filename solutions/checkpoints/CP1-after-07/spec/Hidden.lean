@@ -11,12 +11,13 @@
 -- (hidden witness at backoff). The kills catch the swapped order `∀ k, ∃ t`, the swapped
 -- arguments `Covers (s k) t`, `∃ k, ∀ t`, a constant-only reading, `True`, `False`, a list of the
 -- reference objects, and any reading of finitely many fixed indices (not_bounded_of_outgrows
--- against bounded_cappedAt 0): see vacuity/WrongDefinitions.lean. Every honest proof is
--- constructive provided `omega` never closes a goal with a connective in it (it brings in
--- Classical.choice there; split with `constructor` or `⟨by omega, …⟩` first). Policy lesson 07-05
--- on every path; learner lines cannot contain `+`, `*`, `<` or `≤` until the global construct rows
--- land (DECISIONS/open-07-integrator-requests.md §1), so every witness the reference needs is a
--- variable, a numeral or a function of the file applied to one.
+-- against bounded_cappedAt 0): `./prove dev vacuity CP1-spec` runs each of these readings from
+-- vacuity/extra/ (True and False are its own). Every honest proof is constructive provided
+-- `omega` never closes a goal with a connective in it (it brings in Classical.choice there; split
+-- with `constructor` or `⟨by omega, …⟩` first). Policy lesson 07-05 on every path; learner lines
+-- may write `+`, `*`, `<` and `≤` (the construct rows of open-07-integrator-requests.md §1), but
+-- the reference keeps every witness a variable, a numeral or a function of the file applied to
+-- one, with the arithmetic left to `omega` after `unfold`.
 namespace Timeouts.Hidden
 open Timeouts
 

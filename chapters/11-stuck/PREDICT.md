@@ -20,7 +20,7 @@ Write your answer and how sure you are before you open the lesson.
 **11-02-a.** What does `#eval nextSlot 6 0` print, where `nextSlot cursor capacity` is `(cursor + 1) % capacity`?
 (a number)
 
-**11-02-b.** The refund of lesson 11-01 again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
+**11-02-b.** The refund of 11-01 Four reasons a proof is stuck again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
 - x) Which input fails: the message names it.
 - y) That some input in the box fails.
 - z) That most inputs below 4 fail, or `decide` would pass.

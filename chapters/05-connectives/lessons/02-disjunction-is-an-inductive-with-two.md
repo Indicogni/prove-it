@@ -14,7 +14,7 @@ requires: []
 lens: both
 lab: proof-theater
 lab_model: 05-connectives/examples/OrSwap
-figures: [I12, I165]
+figures: [I12, I21, I165]
 recall: [05-01-a, 04-02-b, 03-04-a]
 skills: [reading-goals, intent]
 milestone: 0
@@ -97,6 +97,8 @@ Or.inr : ∀ {a b : Prop}, b → a ∨ b
 #print Or
 ```
 
+:::figure I21 caption="What you're looking at: Or and False drawn as trees of constructors, next to List and Nat." misread="only data types are inductive"
+
 `inductive` means that the values of this type are exactly the ones its constructors build, and nothing else; a type defined that way is called an **inductive type**. `Or` takes two propositions and gives a proposition, and it has two constructors. The prefix `∀ {a b : Prop},` is read "for any propositions `a` and `b`"; chapter 06 teaches `∀` properly, and the braces mean that you never write `a` and `b` yourself, because Lean works them out from the goal. The `#check` cards say the same thing more briefly:
 
 ```lean
@@ -172,13 +174,13 @@ Using an or involves no choice: you get every case. Proving an or is a choice, a
 
 ### Safe moves and choices
 
-{{lesson 05-01}} defined the badges on kinds of move: a move is SAFE if, in every state where it applies, it never turns a provable goal into an unprovable one; otherwise it is a CHOICE. There the choice was `apply` with a rule. Disjunction gives the plainest choices, and a dead end you can draw.
+{{lesson 04-03}} defined the badges on kinds of move: a move is SAFE if, in every state where it applies, it never turns a provable goal into an unprovable one; otherwise it is a CHOICE. There the choice was `apply` with a rule. Disjunction gives the plainest choices, and a dead end you can draw.
 
 :::math src=https://doi.org/10.4230/LIPIcs.ITP.2024.27
 The labels follow Patrick Massot (ITP 2024, §2, cited in {{lesson 05-01}}), for whom an irreversible step "means it can lead to a goal that is not provable". In proof theory the safe ones are the invertible rules.
 :::
 
-Check the moves of `or_swap`. `intro h` only moves the assumption into the context: in every state, the new goal is provable exactly when the old one was. `rcases h with hp | hq` is safe too. Take the `inl` case: you hold `hp : p`, and `Or.inl hp` rebuilds a proof of `p ∨ q`. So whatever you could have done with `h`, you can still do; nothing is lost. The `inr` case is the same with `Or.inr hq`. `exact` either closes the goal or fails on the spot, so it never leaves you somewhere worse.
+Check the moves of `or_swap`. `intro h` only moves the assumption into the context: in every state, the new goal is provable exactly when the old one was. `rcases h with hp | hq` is safe too. Take the `inl` case: you hold `hp : p`, and `Or.inl hp` rebuilds a proof of `p ∨ q`. So whatever you could have done with `h`, you can still do; nothing is lost. The `inr` case is the same with `Or.inr hq`. No goal here has a `?` hole, so `exact` either closes its goal or fails on the spot; it never leaves you somewhere worse.
 
 `left` and `right` are different. In the `inl` case the goal `q ∨ p` is provable (pick the right side). After `left`, the goal is `q`, and the only thing you know is `hp : p`.
 
@@ -213,22 +215,46 @@ theorem or_swap (p q : Prop) : p ∨ q → q ∨ p := by
 
 That is why `exact Or.inr hp` is labelled SAFE while `right` is a CHOICE. Both pick the right side, but `exact` also supplies the proof, so a wrong pick fails on that very line.
 
+`constructor` makes the same kind of choice. A badge belongs to a move on a class of goals: on a conjunction `constructor` is SAFE, because {{name And.intro}} is the only way to build one and nothing is picked. On a disjunction there are two constructors, and `constructor` takes the first that fits, {{name Or.inl}}, so on `p ∨ q` it is a CHOICE, the same one as `left`. Lean warns that {{name Or.inr}} would have fitted too. `demos/ConstructorOnOr.lean` pins the warning and the error that follows:
+
+```lean src=chapters/05-connectives/demos/ConstructorOnOr.lean
+/--
+warning: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+---
+error: Type mismatch
+  hq
+has type
+  q
+but is expected to have type
+  p
+-/
+#guard_msgs in
+example (p q : Prop) (hq : q) : p ∨ q := by
+  constructor
+  exact hq
+```
+
+The warning is on the `constructor` line, where the choice was made; the error is one line later, where `hq` meets the goal `p`. The hint's `constructor!` only hides the warning and makes the same choice. On an "or" goal, write `left` or `right`, so the side you pick is in the file for a reader to see.
+
 ### Same shape, two worlds
 
 The divisor fork and the edit rule have the shape of `or_swap` without its choices: a hypothesis with two routes, and one conclusion that both routes reach. The symbol `∣` is read "divides" and typed `\mid`.
 
 :::two-handed math name="the divisor fork"
-Suppose `a` divides `b` or `a` divides `c`, and both `b` and `c` divide `d`. Whichever of the two holds, a chain of divisibility reaches `d`:
+Suppose `a` divides `b` or `a` divides `c`, and both `b` and `c` are positive. Whichever of the two holds, `a` divides a positive number, so `a` is positive:
 
 ```lean
-theorem dvd_of_dvd_or (a b c d : Nat) (h : a ∣ b ∨ a ∣ c) (hb : b ∣ d) (hc : c ∣ d) :
-    a ∣ d := by
+theorem pos_of_dvd_or (a b c : Nat) (h : a ∣ b ∨ a ∣ c) (hb : 0 < b) (hc : 0 < c) :
+    0 < a := by
   rcases h with hab | hac -- @at f1 -- @safe
-  · exact Nat.dvd_trans hab hb -- @at f2 -- @safe
-  · exact Nat.dvd_trans hac hc -- @at f3 -- @safe
+  · exact Nat.pos_of_dvd_of_pos hab hb -- @at f2 -- @safe
+  · exact Nat.pos_of_dvd_of_pos hac hc -- @at f3 -- @safe
 ```
 
-`rcases` splits `h`, and in each case one use of {{name Nat.dvd_trans}}, the divisibility chain of lesson 04-04, closes the goal. No step is a choice: the goal `a ∣ d` has no "or" in it.
+`rcases` splits `h`, and in each case one use of {{name Nat.pos_of_dvd_of_pos}} ({{lesson 04-02}}: a divisor of a positive number is positive) closes the goal, each time with its own positivity fact. No step is a choice: the goal `0 < a` has no "or" in it.
 :::
 
 :::two-handed code name="the edit rule"
@@ -257,10 +283,10 @@ The row of the grid this lesson fills, with the badges:
 
 | State | Prove (goal) | Use (hypothesis `h`) |
 |---|---|---|
-| `p ∨ q`, read "p or q", typed `\or` | `left` or `right`: CHOICE; `exact Or.inl hp`, `exact Or.inr hq`: SAFE (a wrong side fails on that line) | `rcases h with hp \| hq` or `cases h`: SAFE, one goal per constructor |
+| `p ∨ q`, read "p or q", typed `\or` | `left` or `right`: CHOICE; `constructor`: CHOICE, the same as `left` (Lean warns); `exact Or.inl hp`, `exact Or.inr hq`: SAFE (a wrong side fails on that line) | `rcases h with hp \| hq` or `cases h`: SAFE, one goal per constructor |
 
 :::paper
-Suppose `a` divides `b` or `a` divides `c`. If `a` divides `b`, then since `b` divides `d`, `a` divides `d`. If `a` divides `c`, then since `c` divides `d`, `a` divides `d`. In both cases `a` divides `d`.
+Suppose `a` divides `b` or `a` divides `c`, where `b` and `c` are positive. If `a` divides `b`, write `b = a · k`; were `a` 0, `b` would be 0, so `a` is positive. If `a` divides `c`, the same argument with `c` gives it. In both cases `a` is positive.
 :::
 
 :::not-proved
@@ -268,7 +294,7 @@ Suppose `a` divides `b` or `a` divides `c`. If `a` divides `b`, then since `b` d
 :::
 
 :::from-code
-`p ∨ q` is a sum type, and `rcases` is an exhaustive match on it. One difference matters: you cannot read which variant built a proof of `p ∨ q` at run time, the way you read an enum value; you can only match on it inside a proof. In a real system the letters `owner`, `editor` and `canEdit` would be predicates on a request, such as `canEdit req`; chapter 06's `∀` makes that step.
+`p ∨ q` is a sum type, and `rcases` is an exhaustive match on it. One difference matters: you cannot read which variant built a proof of `p ∨ q` at run time, the way you read an enum value; you can only match on it inside a proof. In a real system `canEdit` would be computed from a user's role: the code Core of {{lesson 05-04}} proves theorems about such a function, `canEdit : Role → Status → Bool`, and `06-01-ex2` extends one to every user in a list.
 :::
 
 :::from-math
@@ -295,11 +321,11 @@ Each exercise reports "starter state" until you fill its GAPs. The worked exampl
 
 ## PRACTICE
 
-The Warm-up has you choose a side and split an or whose sides are equal. The Core gives you the case split and asks you to finish each case: in the code variant, who can view a shared document; in the math variant, a fork of divisors where each case also needs a choice. The read-the-state item uses a three-way split, where reaching the last side takes two choices.
+The Warm-up has you choose a side and split an or whose sides are equal. The Core gives you the case split and asks you to finish each case: in the code variant, who can view a shared document; in the math variant, two positive numbers one of which divides the other, where each case also needs a choice. The read-the-state item uses a three-way split, where reaching the last side takes two choices.
 
 - Warm-up `05-02-ex1` in the browser: {{live 05-connectives/exercises/02-ex1-pick-a-side/OrBasics}}
 - Core `05-02-ex2` in the browser: {{live 05-connectives/exercises/02-ex2-who-can-view/ViewRule}}
-- Core `05-02-ex2m` in the browser: {{live 05-connectives/exercises/02-ex2m-a-fork-of-divisors/DivisorForkCore}}
+- Core `05-02-ex2m` in the browser: {{live 05-connectives/exercises/02-ex2m-which-way-it-divides/DivisorOrderCore}}
 
 :::exercises
 

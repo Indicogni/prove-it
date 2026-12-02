@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 A generated, abridged instance-search tree for 02-05 (engine and site)
 
-Status: open, not blocking. Owner: engine (trace extraction) and site (a `:::tree`-like renderer). Recorded 2026-12-01 by the chapter 02 fixer, round 1.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved 2026-12-01 by the site owner (`:::instances`, read from the pinned trace); the engine half is no longer needed. Before: open, not blocking. Owner: engine (trace extraction) and site (a `:::tree`-like renderer). Recorded 2026-12-01 by the chapter 02 fixer, round 1.
 
 ## Evidence
 
@@ -14,3 +14,11 @@ I34 is redrawn as a concept figure with no Lean names: a goal ("a printer for a 
 ## Request
 
 A generated, abridged tree from a pinned `set_option trace.Meta.synthInstance true in #synth …` block: one node per goal, one edge per `apply` with the instance name, the leaf marked "no instances" or "found", in the I34 visual grammar. Then 02-05 can place it next to the concept figure, as `:::tree` does for goal trees.
+
+**Site owner, 2026-12-01: resolved.** Site renderer, without waiting for an extractor: `:::instances <key>[#n] caption="…" [misread="…"]` reads the n-th `#guard_msgs`-pinned `set_option trace.Meta.synthInstance true in #synth …` block of `chapters/<key>.lean` (Lean's own text, checked on every build), and draws one card per goal, one "apply <instance>" edge per candidate with the goals it opened, and the leaves "no instances" or "found", with a text view (`site/lib/instances.mjs`). On `demos/InstanceSearchTrace` it shows both candidates opening `Repr Session`. The directive may sit in a `:::deeper` fold. The engine half (an extracted data file) is no longer needed for this figure.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request (engine):** **No engine change needed.** The site owner resolved it from the pinned trace (`:::instances`, status line above).

@@ -13,12 +13,12 @@ Chapter 03 gave the rule this chapter runs on: a statement is a type, and a proo
 |---|---|---|
 | `A → B` ("implies", `\to`) | `intro hA`, then prove `B` | `h hA` (give it a proof of `A`), or `apply h` (the goal `B` becomes `A`; CHOICE) |
 | `A ∧ B` ("and", `\and`) | `constructor`, or `⟨hA, hB⟩` | `h.1`, `h.2`, or `obtain ⟨hA, hB⟩ := h` |
-| `A ∨ B` ("or", `\or`) | `left` or `right` (CHOICE), or `Or.inl hA`, `Or.inr hB` | `rcases h with hA \| hB`: one goal per side |
+| `A ∨ B` ("or", `\or`) | `left` or `right` (CHOICE), or `Or.inl hA`, `Or.inr hB`; `constructor` here is `left` (CHOICE, Lean warns) | `rcases h with hA \| hB`: one goal per side |
 | `False` | no move: it has no constructor | `exact False.elim h` or `exact nomatch h`: any goal |
 | `¬A` ("not", `\not`) | `intro hA`, then prove `False` | `h hA` is a proof of `False`; `absurd hA h` |
 | `A ↔ B` ("if and only if", `\iff`) | `constructor`: goals `mp` and `mpr` | `h.mp`, `h.mpr` |
 
-The badges label kinds of move. A kind of move is a tactic together with the named lemma it uses, if any; a hypothesis given as an argument stands for any hypothesis, so `apply h` with a hypothesis is one kind and `apply Classical.byContradiction` another. A kind is **SAFE** if, in every state where it applies, the goals it leaves are provable whenever the goal it started from was; closing a goal counts as safe. Otherwise it is a **CHOICE**: in some state it loses a provable goal. A CHOICE badge stays on even when this particular choice was right; the lessons then call it harmless here. Proof theory calls the SAFE moves invertible rules; Patrick Massot calls them "safe reversible steps", against "risky irreversible steps" (ITP 2024). The table marks the choices. Two more live outside it: `exfalso` (05-03) and picking which rule to `apply`. `apply Classical.byContradiction` is SAFE: its new goal `¬p → False` is provable whenever `p` is (05-06).
+The badges label kinds of move. A kind of move is a tactic together with the named lemma it uses, if any, and the class of goals it is used on; a hypothesis given as an argument stands for any hypothesis, so `apply h` with a hypothesis is one kind and `apply Classical.byContradiction` another. A kind is **SAFE** if, in every state where it applies, the goals it leaves are provable whenever the goal it started from was. `exact` and `assumption` on a goal that shares no `?` hole with another open goal are SAFE (04-03): they close that goal or fail. `constructor` is SAFE on a conjunction and a CHOICE on a disjunction (05-02). Otherwise it is a **CHOICE**: in some state it loses a provable goal. A CHOICE badge stays on even when this particular choice was right; the lessons then call it harmless here. Proof theory calls the SAFE moves invertible rules; Patrick Massot calls them "safe reversible steps", against "risky irreversible steps" (ITP 2024). The table marks the choices. Two more live outside it: `exfalso` (05-03) and picking which rule to `apply`. `apply Classical.byContradiction` is SAFE: its new goal `¬p → False` is provable whenever `p` is (05-06).
 
 ## 05-01 · Implication and conjunction
 
@@ -130,6 +130,7 @@ theorem edit_of_role (owner editor canEdit : Prop) (ownerRule : owner → canEdi
 
 - Building an "or" with angle brackets, as if it were a pair. Lean's message for `demos/OrLikeAnd.lean` (`generated/out/`) starts: ``Invalid `⟨...⟩` notation: The expected type `q ∨ p` has more than one constructor``.
 - Splitting an "or" with a pair pattern, `obtain ⟨hp, hq⟩ := h`. Lean's message for `demos/AndPatternOnOr.lean` is ``Tactic `rcases` failed: `h✝ : p` is not an inductive datatype``. The pattern for an "or" has a bar: `hp | hq`.
+- Letting `constructor` choose. On `p ∨ q` it takes `Or.inl`, the first constructor that fits, and Lean warns: ``Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal``. `demos/ConstructorOnOr.lean` pins the warning and the type mismatch one line later. Write `left` or `right` instead; the hint's `constructor!` makes the same choice without the warning.
 - Choosing the wrong side. `left` succeeds, and the error appears one line later, at the `exact` that cannot fill the chosen side (`generated/out/05-connectives/demos/WrongSide.txt`):
 
 ```text

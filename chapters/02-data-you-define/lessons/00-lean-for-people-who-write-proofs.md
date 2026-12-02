@@ -1,7 +1,7 @@
 ---
 id: 02-00
 title: Lean for people who write proofs, part 2
-minutes: 41
+minutes: 44
 track: core
 branch: spine
 lane: math-fast
@@ -9,10 +9,11 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: []
+constructs: [structure, "{ x := … }", ⟨…⟩, s.f, .1, .2, open, "{ s with x := … }", α × β, "&&", "||", "!", inductive, Option, List, "[a, b]", ::, ++, none, some, List.nil, List.cons, Nat.zero, Nat.succ, match … with, "|", _, ∘, "|>", List.length, List.map, Int.ofNat, Int.negSucc]
 requires: []
 lens: math
-lab: none
+lab: evaluation-stepper
+lab_model: 02-data-you-define/examples/ListLength
 figures: [I21, I44]
 recall: [01-00-a, 01-00-b, 00-04-a]
 skills: [abstraction]
@@ -22,9 +23,9 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: two from {{lesson 01-00}}, on how Lean's numbers and function calls behave, and one from {{lesson 00-04}}, on what a check settles. This lesson uses all of it. It evaluates functions with `#eval`, tests them with `#guard` and `example … := rfl`, and keeps apart what a test settles (the inputs it tried) and what a proof settles (every input its statement allows).
+Three cards come back: two from {{lesson 01-00}}, on how Lean's numbers and function calls behave, and one from {{lesson 00-04}}, on what a check settles. This lesson tests functions with `#eval`, `#guard` and `example … := rfl`, and keeps apart what a test settles and what a proof settles.
 
-This is the second half of the fast lane for readers who already write proofs. It replaces {{lesson 02-01}} to {{lesson 02-04}}: the same ideas, in one sitting, each one mapped to mathematics you know. The programming side is explained from zero. {{lesson 02-05}} and {{lesson 02-06}} are not replaced, and they assume the two types this lesson builds, `Session` and `Phase`.
+This is the second half of the fast lane for readers who already write proofs. It replaces {{lesson 02-01}} to {{lesson 02-04}}: the same ideas in one sitting, mapped to mathematics you know, with the programming side explained from zero. The lessons after it are not replaced. {{lesson 02-05}} also uses a login session, the running example of the software lessons, and REASON gives it in one paragraph.
 
 ## COMMIT
 
@@ -54,34 +55,36 @@ feedback: y | Right. Both sides are finished trees of constructors, and they are
 feedback: z | `rfl` knows nothing about what you meant by `add`. It computes both sides, and here neither side computes: each is already a tree of constructors, and the trees differ.
 ```
 
-The second type lists the situations of a login session. `Phase` has four constructors and nothing else. The function `label` gives each phase a word to print, by cases: `match p with` looks at which constructor built `p` and uses that row, and `=>` is read "gives".
+The second type lists the remainders after division by 5. `Mod5` has five constructors and nothing else, one per remainder: `r0` is the remainder 0, `r1` the remainder 1, and so on. The function `double` multiplies a remainder by 2, modulo 5. It is defined by cases: `match a with` looks at which constructor built `a` and uses that row, and `=>` is read "gives". So the row for `Mod5.r3` gives `Mod5.r1`, since 2 ⋅ 3 = 6 leaves the remainder 1.
 
 ```lean
-inductive Phase where
-  | signedOut
-  | active
-  | expired
-  | revoked
+inductive Mod5 where
+  | r0
+  | r1
+  | r2
+  | r3
+  | r4
 ```
 
 ```lean
-def label (p : Phase) : String :=
-  match p with
-  | Phase.signedOut => "signed out"
-  | Phase.active => "active"
-  | Phase.expired => "expired"
+def double (a : Mod5) : Mod5 :=
+  match a with
+  | Mod5.r0 => Mod5.r0
+  | Mod5.r1 => Mod5.r2
+  | Mod5.r2 => Mod5.r4
+  | Mod5.r3 => Mod5.r1
 ```
 
 ```commit
 id: b
 kind: choice
-prompt: The `match` in `label` lists three of the four constructors of `Phase`. What does Lean do with this definition?
-choice: x | It accepts it, and `label Phase.revoked` fails when it is run. | misc=missing-case-runtime
+prompt: The `match` in `double` lists four of the five constructors of `Mod5`. What does Lean do with this definition?
+choice: x | It accepts it, and `double Mod5.r4` fails when it is run. | misc=missing-case-runtime
 choice: y | It accepts it, with a warning that a case is missing. | misc=missing-case-warning
 choice: z | It refuses the definition, and names the constructor that is missing. | correct
-choice: w | It accepts it, and `label Phase.revoked` returns the empty string as a default. | misc=missing-case-default
+choice: w | It accepts it, and `double Mod5.r4` returns `Mod5.r0`, the first constructor, as a default. | misc=missing-case-default
 feedback: x | That is how many programming languages behave, and Lean does not. Lean asks a function to give a value for every input of its type before it accepts the definition; with one case missing there is no function, so there is nothing to run.
-feedback: y | A missing case is an error in Lean, not a warning. A definition that leaves an input without a value is not a function from `Phase` to `String`, and Lean does not accept it.
+feedback: y | A missing case is an error in Lean, not a warning. A definition that leaves an input without a value is not a function from `Mod5` to `Mod5`, and Lean does not accept it.
 feedback: z | Right. A function must give a value for every input, so Lean checks the cases against the constructors before it accepts the definition, and the error names the one that is missing.
 feedback: w | Lean invents no default value. A missing case is reported where the definition is written, and the definition is refused.
 ```
@@ -92,42 +95,35 @@ Open the lesson's file in the Lean playground, with nothing installed:
 
 {{live 02-data-you-define/examples/ProofWritersTour}}
 
-`ProofWritersTour.lean` is this whole chapter in one file: two structures (fractions and sessions), three inductive types (`Phase`, Peano's natural numbers `MyNat`, and binary trees `BinTree`), and functions defined by cases and by recursion. The lines below use three of its functions. A fraction `Frac` holds a numerator `num` and a denominator `den`; `half` is the fraction with numerator 1 and denominator 2, and `alsoHalf` has 2 and 4. `Frac.sameValue` asks whether two fractions name the same number:
+`ProofWritersTour.lean` is this whole chapter in one file. A fraction `Frac` holds a numerator `num` and a denominator `den`; `half` is the fraction with numerator 1 and denominator 2, and `alsoHalf` has 2 and 4. `Frac.sameValue` asks whether two fractions name the same number:
 
 ```lean src=chapters/02-data-you-define/examples/ProofWritersTour.lean
 /-- Do `f` and `g` name the same number? Cross-multiply: a/b = c/d when a ⋅ d = c ⋅ b. -/
 def Frac.sameValue (f g : Frac) : Bool := f.num * g.den == g.num * f.den
 ```
 
-A session is three flags (signed in, expired, revoked); `current` is signed in with the other two flags off, and `afterRevoke` is `current` with `revoked` turned on. `Session.mayAct` asks whether a session may act now (`&&` is "and", `!` is "not"):
+`Mod5.succ` adds one, modulo 5. Like `double` in commit b, it is defined by cases:
 
 ```lean src=chapters/02-data-you-define/examples/ProofWritersTour.lean
-/-- May this session act right now? Signed in, in time, and not cancelled. -/
-def Session.mayAct (s : Session) : Bool := s.loggedIn && !s.expired && !s.revoked
+/-- Add one, modulo 5. One row per constructor, and no wildcard. -/
+def Mod5.succ (a : Mod5) : Mod5 :=
+  match a with
+  | Mod5.r0 => Mod5.r1
+  | Mod5.r1 => Mod5.r2
+  | Mod5.r2 => Mod5.r3
+  | Mod5.r3 => Mod5.r4
+  | Mod5.r4 => Mod5.r0
 ```
 
-`Phase.canAct` answers the same question for a phase, by cases, as `label` did in commit b:
-
-```lean src=chapters/02-data-you-define/examples/ProofWritersTour.lean
-/-- Can a session in this phase act? One row per constructor, and no wildcard. -/
-def Phase.canAct (p : Phase) : Bool :=
-  match p with
-  | Phase.signedOut => false
-  | Phase.active => true
-  | Phase.expired => false
-  | Phase.revoked => false
-```
-
-The last line adds Peano's two and three with `MyNat.add`, which REASON defines, and `toNat` reads the result as an ordinary number. Read each `#eval` line and write down your prediction before you look at Lean's answers:
+`Mod5.double` is commit b's `double` with its fifth row, `Mod5.r4 => Mod5.r3`. `Mod5.r3.double.succ` doubles first, then adds one. The last line adds Peano's two and three with `MyNat.add`, which REASON defines, and `toNat` reads the result as an ordinary number. Read each `#eval` line and write down your prediction before you look at Lean's answers:
 
 | Line | Your prediction |
 |---|---|
 | `#eval half.sameValue alsoHalf` | |
 | `#eval half.den == alsoHalf.den` | |
 | `#eval (⟨0, 0⟩ : Frac).sameValue half` | |
-| `#eval current.mayAct` | |
-| `#eval afterRevoke.mayAct` | |
-| `#eval Phase.revoked.canAct` | |
+| `#eval Mod5.r4.succ` | |
+| `#eval Mod5.r3.double.succ` | |
 | `#eval (MyNat.add two three).toNat` | |
 
 :::fold Write something before opening: your prediction for each line, then compare with what Lean printed
@@ -136,17 +132,16 @@ The last line adds Peano's two and three with `MyNat.add`, which REASON defines,
 | `#eval half.sameValue alsoHalf` | {{fact 02-data-you-define/examples/ProofWritersTour#halves eval}} |
 | `#eval half.den == alsoHalf.den` | {{fact 02-data-you-define/examples/ProofWritersTour#sameDen eval}} |
 | `#eval (⟨0, 0⟩ : Frac).sameValue half` | {{fact 02-data-you-define/examples/ProofWritersTour#zeroHalf eval}} |
-| `#eval current.mayAct` | {{fact 02-data-you-define/examples/ProofWritersTour#currentMayAct eval}} |
-| `#eval afterRevoke.mayAct` | {{fact 02-data-you-define/examples/ProofWritersTour#afterRevokeMayAct eval}} |
-| `#eval Phase.revoked.canAct` | {{fact 02-data-you-define/examples/ProofWritersTour#revokedCanAct eval}} |
+| `#eval Mod5.r4.succ` | {{fact 02-data-you-define/examples/ProofWritersTour#fourSucc eval}} |
+| `#eval Mod5.r3.double.succ` | {{fact 02-data-you-define/examples/ProofWritersTour#threeDoubleSucc eval}} |
 | `#eval (MyNat.add two three).toNat` | {{fact 02-data-you-define/examples/ProofWritersTour#twoPlusThree eval}} |
 :::
 
-`#eval two` prints the number two the way it was built: {{fact 02-data-you-define/examples/ProofWritersTour#twoTree eval}}. Two things in that output are new. Every constructor carries the prefix `ProofWritersTour.`, the namespace the course file opens (a namespace is a prefix for names, {{lesson 01-06}}); in your own copy of the file the prefix is the same. And every argument is wrapped in parentheses, even `MyNat.zero`, which needs none: the printer Lean builds for a type you define writes each argument that way, which is harmless.
+Every constructor Lean printed carries the prefix `ProofWritersTour.`, the namespace the course file opens (a namespace is a prefix for names, {{lesson 01-00}}; {{lesson 01-06}}, off the Essentials path, has more).
 
 ### One recursion, frame by frame
 
-Here is how a recursive function computes. This `length` counts the elements of a list of natural numbers. A list is either empty, written `[]`, or an element in front of a shorter list, written `x :: rest` (`::` is read "cons"). In the second case the pattern says `_` (read "anything") instead of `x`, because `length` never looks at the element.
+This `length` counts the elements of a list. A list is either empty, `[]`, or an element in front of a shorter list, `x :: rest` (`::` is read "cons"). The pattern says `_` (read "anything") for the element, which `length` never looks at.
 
 ```lean
 def length (xs : List Nat) : Nat :=
@@ -159,35 +154,24 @@ Write the two cases as equations: length [] = 0, and length (x :: rest) = length
 
 1. length [10, 20, 30] = length [20, 30] + 1, by the second equation (x is 10, rest is [20, 30]).
 
-Write the next frames yourself, one equation per line, each naming the equation it uses, until no call of `length` is left and only arithmetic remains. Then open the fold.
+Write the next frames yourself, one per line, each naming its equation, until only arithmetic remains. Then step through the trace below, which names each step by its row of the code, and compare. Its second trace joins two lists with `append`, whose rows are `[] => ys` and `x :: rest => x :: append rest ys`.
 
-:::fold Write something before opening: frames 2 to 5 of length [10, 20, 30]
-2. = (length [30] + 1) + 1, by the second equation again, inside.
-3. = ((length [] + 1) + 1) + 1, by the second equation, on the list [30].
-4. = ((0 + 1) + 1) + 1, by the first equation: the list is empty, and no call remains.
-5. = {{fact 02-data-you-define/demos/LengthSteps#lengthValue eval}}, by arithmetic.
+:::lab evaluation-stepper model=02-data-you-define/examples/ListLength caption="What you're looking at: length [10, 20, 30] and append [1, 2] [3], one row of the definition per frame, until no call is left. Lean checked every pair of neighbouring frames by rfl."
+Press **Next** and read each "why" before the next frame. Compare frames 2 to 5 of the first trace with yours.
+:::
 
-The course file `demos/LengthSteps.lean` states each frame and the next as an equation, and `rfl` accepts every line:
-
-```lean
-example : length [10, 20, 30] = length [20, 30] + 1 := rfl
-example : length [20, 30] + 1 = (length [30] + 1) + 1 := rfl
-example : (length [30] + 1) + 1 = ((length [] + 1) + 1) + 1 := rfl
-example : ((length [] + 1) + 1) + 1 = ((0 + 1) + 1) + 1 := rfl
-example : ((0 + 1) + 1) + 1 = 3 := rfl
-```
-
-Read those lines for what they check. Each is a true equation because both sides compute to {{fact 02-data-you-define/demos/LengthSteps#lengthValue eval}}. `rfl` does not check that the right side is one rewriting step away from the left. The same file has two more lines that `rfl` accepts, one that skips three frames and one that is no step of `length` at all:
+:::fold Write something before opening: Lean accepted each pair of neighbouring frames by rfl. Does that check that each frame is one equation away from the last?
+No. `rfl` checks that both sides compute to the same value, not that the right side is one rewriting step away from the left. The course file `demos/LengthSteps.lean` has two lines that `rfl` accepts although neither is one step: the first skips three frames, and the second is no step of `length` at all:
 
 ```lean
 example : length [10, 20, 30] = ((0 + 1) + 1) + 1 := rfl
 example : length [10, 20, 30] = length [7, 8, 9] := rfl
 ```
 
-So the frames are your reading of the definition, and the `rfl` lines confirm that no frame changed the value.
+Both sides of each line compute to {{fact 02-data-you-define/demos/LengthSteps#lengthValue eval}}. So the frames are your reading of the definition, and the `rfl` checks confirm only that no frame changed the value.
 :::
 
-`#eval length [10, 20, 30]` prints {{fact 02-data-you-define/demos/LengthSteps#lengthValue eval}}. Each call received a shorter list than the one before, and the lists ran out at `[]`. Keep that in mind for REASON.
+Each call received a shorter list than the one before, and the lists ran out at `[]`: REASON comes back to that.
 
 :::reveal a
 "No, because the left side is a node `add`" is right. Lean refuses, in `demos/ConstructorsStore.lean`:
@@ -205,20 +189,60 @@ but is expected to have type
 example : Expr.add (Expr.num 2) (Expr.num 3) = Expr.num 5 := rfl
 ```
 
-`?m.9` is a placeholder for a value Lean has not worked out; `rfl` proves "something equals itself", and Lean could not make the two sides that same something. The left side is printed with dot notation, `(Expr.num 2).add (Expr.num 3)`, which REASON explains; it is the same tree. On paper, "2 + 3" and "5" name one number. In Lean, `Expr.add (Expr.num 2) (Expr.num 3)` is a tree, and what it means is decided later, by a function.
+`rfl` proves "something equals itself" (`?m.9` is that something, not yet worked out), and Lean could not make the two sides one thing. The left side is printed with dot notation, which REASON explains; it is the same tree. On paper, "2 + 3" and "5" name one number. In Lean, `Expr.add (Expr.num 2) (Expr.num 3)` is a tree, and what it means is decided later, by a function.
 :::
 
 :::reveal b
-"It refuses the definition, and names the constructor that is missing" is right. Lean's message, pinned in `demos/MissingCase.lean`, is shown in REASON: it names `Phase.revoked`. Lean prints the error, and keeps the name `label` with a placeholder in place of the refused body, so that the rest of the file can still be checked.
+"It refuses the definition, and names the constructor that is missing" is right. Lean's message, pinned in `demos/ResidueCases.lean`, is shown in REASON: it names `Mod5.r4`.
 
-**Placement.** If you got both a and b right, stay on this lesson. If you missed exactly one, stay too, and read its section of REASON slowly: "Inductive types are freely generated" for a, "Definitions by cases" for b; {{lesson 02-02}} and {{lesson 02-03}} teach the same two points step by step if you want more. If you missed both, take {{lesson 02-01}} to {{lesson 02-04}} instead of this lesson: the same ideas, more slowly. Your answers are recorded only in this browser.
+**Placement.** Count the predictions you missed. If you missed two or more (here, both), take {{lesson 02-01}} to {{lesson 02-04}} instead of this lesson: the same ideas, more slowly. If you missed one, stay, and read its section of REASON slowly: "Inductive types are freely generated" for a, "Definitions by cases" for b; {{lesson 02-02}} and {{lesson 02-03}} teach the same two points step by step. Your answers are recorded only in this browser.
 :::
 
 ## REASON
 
 ### Structures are products
 
-A **structure** bundles named **fields**, each with its own type, and one value of the structure holds one value for each field. Here is a login session, stored the way many services store one: as three yes-or-no flags. `Bool` is the type with two values, `true` and `false`.
+A **structure** bundles named **fields**, each with its own type, and one value of the structure holds one value for each field. Here is the fraction of the LAB:
+
+```lean src=chapters/02-data-you-define/examples/ProofWritersTour.lean
+/-- A fraction `num / den` with natural-number parts. Nothing stops `den` from being 0. -/
+structure Frac where
+  num : Nat
+  den : Nat
+```
+
+:::familiar math
+A structure with fields of types A, B and C is the cartesian product A × B × C (`×` is read "times", typed `\x`), with names on the coordinates. Its values are triples, and the product rule counts them: |A × B × C| = |A| ⋅ |B| ⋅ |C|.
+:::
+
+So `Frac` is ℕ × ℕ with named coordinates.
+
+You build a value with field names, `{ num := 2, den := 4 }` (that is `alsoHalf`), or with the **anonymous constructor** `⟨1, 2⟩` (that is `half`), which takes the fields in declaration order (`⟨ ⟩` is read "angle brackets", typed `\<` and `\>`). You read a field with a dot, `half.den`. The dot is not a method call: each field is a function from the structure to the field's type, here applied to `half` (`demos/FracFields.lean`):
+
+```lean
+/-- info: Frac.den : Frac → Nat -/
+#guard_msgs in
+#check @Frac.den
+```
+
+The same dot finds any function whose name starts with the type's name: `half.sameValue alsoHalf` means `Frac.sameValue half alsoHalf`, defined after the structure. (That is why reveal a printed `(Expr.num 2).add (Expr.num 3)`.) You can also read fields by position: `half.1` is the first field, and `half.2` evaluates to {{fact 02-data-you-define/demos/FracFields#halfSecond eval}}.
+
+A value has no identity, so "changing a field" builds a new value: `{ half with den := 3 }`, while `half` is unchanged. After that line, `half.den` still evaluates to {{fact 02-data-you-define/demos/FracFields#halfDen eval}} and the new value's `den` to {{fact 02-data-you-define/demos/FracFields#thirdDen eval}}. Two values with the same fields are equal, however they were built:
+
+```lean
+/-- The same fields, written with field names in another place. -/
+def sameFields : Frac := { num := 1, den := 2 }
+
+example : half = sameFields := rfl
+```
+
+**Same number, different values.** `half` and `alsoHalf` name the same number, and they are different values of `Frac`, since two structure values are equal only when every field is. `Frac.sameValue` cross-multiplies: a/b and c/d name the same number when a ⋅ d = c ⋅ b, which is the equation a/b = c/d multiplied by b ⋅ d, valid when b and d are not 0. For `half` and `alsoHalf` it compares 1 ⋅ 4 with 2 ⋅ 2, and says {{fact 02-data-you-define/demos/FracJunk#halves eval}}.
+
+The type also holds a value that names no number, `⟨0, 0⟩`: a **junk value**. Cross-multiplication accepts it next to every fraction: against `⟨5, 7⟩` it compares 0 ⋅ 7 with 5 ⋅ 0 and says {{fact 02-data-you-define/demos/FracJunk#zeroZero eval}}. So the relation stops being transitive. With `zz` for `⟨0, 0⟩` and `fiveSevenths` for `⟨5, 7⟩`, and `&&` read "and", `half.sameValue zz && zz.sameValue fiveSevenths` evaluates to {{fact 02-data-you-define/demos/FracFields#chain eval}}, while `half.sameValue fiveSevenths` evaluates to {{fact 02-data-you-define/demos/FracFields#ends eval}}, since 1 ⋅ 7 and 5 ⋅ 2 differ. (The other operations on `Bool` are `||`, read "or", and `!`, read "not".) The rule needed b and d not 0, and one junk value breaks exactly that.
+
+On paper a fraction is an equivalence class of pairs, and passing to classes may go unstated. In Lean you build the identification, in one of two ways. Keep one pair per class, a normal form: Lean's own `Rat` does this, with two more fields holding proofs that the denominator is not 0 and that the fraction is in lowest terms. Or divide by the relation, a **quotient** (chapter 41); a quotient needs an equivalence relation, so `⟨0, 0⟩` has to go first.
+
+**A session, for {{lesson 02-05}}.** That lesson reuses the running example of the software lessons, a login session stored as three yes-or-no flags.
 
 ```lean src=chapters/02-data-you-define/demos/SessionHook.lean
 structure Session where
@@ -227,80 +251,23 @@ structure Session where
   revoked : Bool
 ```
 
-:::familiar math
-A structure with fields of types A, B and C is the cartesian product A × B × C (`×` is read "times", typed `\x`), with names on the coordinates. Its values are triples, and the product rule counts them: |A × B × C| = |A| ⋅ |B| ⋅ |C|. Two triples are equal exactly when they agree in every coordinate.
-:::
-
-So `Session` has 2 ⋅ 2 ⋅ 2 values. The service means four situations by it: signed out, active, expired, revoked. The other values are **zombie sessions**: values the type allows that match no situation, such as "revoked, though nobody is signed in".
-
-:::preview how the course lists the sessions
-Read, do not write yet. This is part of `demos/CountSessions.lean`; it uses list functions that this lesson does not teach.
-
-```lean
-/-- Every value of `Session`: for each choice of `loggedIn`, each choice of `expired`, and each
-choice of `revoked`, build one session. -/
-def allSessions : List Session :=
-  bools.flatMap fun a => bools.flatMap fun b => bools.map fun c => ⟨a, b, c⟩
-```
-
-`bools` is the list `[false, true]`. Read the line as a triple loop: for each value a of the first field, each value b of the second and each value c of the third, build the session `⟨a, b, c⟩`. The author wrote this list; Lean computes its length, {{fact 02-data-you-define/demos/CountSessions#count eval}}. That the list holds every value, and none of them twice, is a separate claim. The same file proves the first half as a theorem, `every_session_listed` (each of the three flags split into its two values), and checks the second: `decide allSessions.Nodup`, "the list has no duplicates", evaluates to {{fact 02-data-you-define/demos/CountSessions#noDuplicates eval}}.
-:::
-
-The programming side, from zero. You build a value with field names, `{ loggedIn := true, expired := false, revoked := false }` (that is `current`, the active session), or with the **anonymous constructor** `⟨true, false, false⟩`, which takes the fields in declaration order (`⟨ ⟩` is read "angle brackets", typed `\<` and `\>`). You read a field with a dot, `current.revoked`. The dot is not a method call: each field is a function from the structure to the field's type, applied to `current`:
-
-```lean
-/-- info: Session.revoked : Session → Bool -/
-#guard_msgs in
-#check @Session.revoked
-```
-
-The same dot finds any function whose name starts with the type's name: `current.mayAct` means `Session.mayAct current`, defined after the structure. (That is why reveal a printed `(Expr.num 2).add (Expr.num 3)`.) You can also read fields by position: `s.1` is the first field, `s.2` the second, `s.3` the third.
-
-A value has no identity, so "changing a field" builds a new value. `{ current with revoked := true }` is `current` with one field replaced, and `current` itself is unchanged: after that line, `current.revoked` still evaluates to {{fact 02-data-you-define/demos/StructUpdate#currentRevoked eval}} and the new value's `revoked` to {{fact 02-data-you-define/demos/StructUpdate#afterRevoked eval}}. Two values with the same fields are equal, however they were built:
-
-```lean
-/-- The same fields, written with the anonymous constructor in another place. -/
-def sameFields : Session := ⟨true, false, false⟩
-
-example : current = sameFields := rfl
-```
-
-:::two-handed math name="the fraction example"
-Store a fraction as two natural numbers. `half` is `⟨1, 2⟩` and `alsoHalf` is `⟨2, 4⟩`:
-
-```lean
-/-- A fraction `num / den` with natural-number parts. Nothing stops `den` from being 0. -/
-structure Frac where
-  num : Nat
-  den : Nat
-```
-
-`Frac.sameValue` cross-multiplies: a/b and c/d name the same number when a ⋅ d = c ⋅ b, which is the equation a/b = c/d multiplied by b ⋅ d, valid when b and d are not 0. For `half` and `alsoHalf` it compares 1 ⋅ 4 with 2 ⋅ 2, and says {{fact 02-data-you-define/demos/FracJunk#halves eval}}. As values of `Frac` they differ, since two structure values are equal only when every field is. On paper, passing to equivalence classes may go unstated; in Lean it is a construction you make.
-
-The type also holds a value that names no number: `⟨0, 0⟩`. Cross-multiplication accepts it next to every fraction: against `⟨5, 7⟩` it compares 0 ⋅ 7 with 5 ⋅ 0 and says {{fact 02-data-you-define/demos/FracJunk#zeroZero eval}}, and against `half` it says {{fact 02-data-you-define/examples/ProofWritersTour#zeroHalf eval}}. So the relation stops being transitive: 1/2 is related to 0/0, and 0/0 to 5/7, while 1 ⋅ 7 and 5 ⋅ 2 differ. The rule needed b and d not 0, and one junk value breaks exactly that.
-:::
-
-:::two-handed code name="the session example"
-`Session` has {{fact 02-data-you-define/demos/CountSessions#count eval}} values and the service meant {{fact 02-data-you-define/demos/CountSessions#situations eval}}: signed out ⟨false, false, false⟩, active ⟨true, false, false⟩, expired ⟨true, true, false⟩ and revoked ⟨true, false, true⟩. The other four are zombie sessions: ⟨false, true, false⟩, ⟨false, false, true⟩, ⟨false, true, true⟩ and ⟨true, true, true⟩. The flagship is `zombie`, revoked though nobody is signed in. Every function on `Session` must decide what to do with each, or give whatever its formula happens to give: `zombie.mayAct` evaluates to {{fact 02-data-you-define/examples/ProofWritersTour#zombieMayAct eval}}, which is safe here, by luck of the formula and not by design.
-:::
-
-Both examples have the same defect: independent fields hold every combination, including meaningless ones. The last section chooses types without them.
+It has 2 ⋅ 2 ⋅ 2 = {{fact 02-data-you-define/demos/CountSessions#count eval}} values, and the service means {{fact 02-data-you-define/demos/CountSessions#situations eval}} situations by it: signed out, active, expired and revoked. The others are junk. The software lessons list the four situations as a type `Phase` with the four constructors `Phase.signedOut`, `Phase.active`, `Phase.expired` and `Phase.revoked`; {{lesson 02-04}}, off your path, redesigns the session so that junk cannot be written.
 
 ### Inductive types are freely generated
 
-An inductive type is given by its constructors, and nothing else is a value. `Phase` has four constructors without arguments, so it has exactly four values. Lean prints a constructor with its namespace, here the demo file's `PhaseEnum`:
+An inductive type is given by its constructors, and nothing else is a value. `Mod5` has five constructors without arguments, so it has exactly five values, the five remainders. Lean prints a constructor with its namespace, here the demo file's `ResidueCases`:
 
 ```lean
-/-- info: PhaseEnum.Phase.active -/
+/-- info: ResidueCases.Mod5.r2 -/
 #guard_msgs in
-#eval Phase.active
+#eval Mod5.r2
 ```
 
 A constructor may take arguments, even of the type being defined; then values are trees.
 
-**`Option`.** `Option Nat` is the type of "a number, or no number". It has two constructors: `none`, and `some n`, holding one `Nat`. A lookup that finds nothing returns `none`. `Option` on its own is not a type: it takes a type and returns one, so `Option Nat`, `Option Phase` and `Option String` are three types. `List` works the same way.
+**`Option`.** `Option Nat` is the type of "a number, or no number". It has two constructors: `none`, and `some n`, holding one `Nat`. `Option` takes a type and returns one: `Option Nat` and `Option Mod5` are two types. `List` works the same way.
 
-**`List`.** `List Nat` has two constructors: the empty list `List.nil`, written `[]`, and `List.cons x rest`, written `x :: rest`, which holds an element and a whole list. The list literal is notation for that tree:
+**`List`.** `List Nat` has two constructors: the empty list {{name List.nil}}, written `[]`, and `List.cons x rest`, written `x :: rest`, which holds an element and a whole list. The list literal is notation for that tree:
 
 ```lean
 example : [1, 2, 3] = List.cons 1 (List.cons 2 (List.cons 3 List.nil)) := rfl
@@ -314,13 +281,13 @@ example : [1, 2, 3] = List.cons 1 (List.cons 2 (List.cons 3 List.nil)) := rfl
 #eval [1, 2] ++ [3]
 ```
 
-**`Nat`.** `Nat` itself is inductive, with the two constructors `Nat.zero` and `Nat.succ`, and a numeral is notation for a chain of them:
+**`Nat`.** `Nat` itself is inductive, with the two constructors {{name Nat.zero}} and {{name Nat.succ}}, and a numeral is notation for a chain of them:
 
 ```lean
 example : (3 : Nat) = Nat.succ (Nat.succ (Nat.succ Nat.zero)) := rfl
 ```
 
-Compiled programs store a `Nat` in a fast binary form; the definition is still zero and successors. Define the type yourself, as Peano did, and Lean prints a value as the tree it is:
+Define the type yourself, as Peano did, and Lean prints a value as the tree it is:
 
 ```lean
 /-- info: MyNatPeano.MyNat.succ (MyNatPeano.MyNat.succ (MyNatPeano.MyNat.zero)) -/
@@ -329,61 +296,36 @@ Compiled programs store a `Nat` in a fast binary form; the definition is still z
 ```
 
 :::familiar math
-"Freely generated" has two halves. **No junk:** every value is a finite tree of constructors, so a property that holds for each constructor, assuming it of the arguments, holds for every value; that is structural induction. **No confusion:** different trees are different values, so `succ m = succ n` forces `m = n`, and `zero` is never a successor. Peano's axioms for ℕ are exactly these two halves for the type with constructors zero and succ. Reveal a shows only that the two trees do not compute to one value; a failing `rfl` alone never shows that two things differ. "No confusion" is a separate rule that Lean derives from the declaration, and the proof step `injection` (lesson 24-03) uses it.
+"Freely generated" has two halves. **No junk:** every value is a finite tree of constructors, so a property that holds for each constructor, assuming it of the arguments, holds for every value; that is structural induction. **No confusion:** different trees are different values, so `succ m = succ n` forces `m = n`, and `zero` is never a successor. Peano's axioms for ℕ are exactly these two halves for the type with constructors zero and succ. Reveal a shows only that the two trees do not compute to one value; a failing `rfl` alone never shows that two things differ. "No confusion" is a separate rule that Lean derives from the declaration. `cases` uses it in {{lesson 08-06}} to drop every rule whose conclusion cannot match, and Lean names the injective half for each constructor: `MyNat.succ.inj` turns `succ m = succ n` into `m = n`.
 :::
 
-**Constructors are a disjoint union.** A value is built by exactly one constructor, and constructors with different names never build the same value. So the values of an inductive type are the disjoint union, over its constructors, of the ways to fill each one. `Option Phase` has 1 + 4 values: `none`, and `some` of each phase. A recursive constructor gives an equation instead of a number, List A ≅ 1 + A × List A, whose solution is infinite. Products for structures, sums for constructors.
+**Constructors are a disjoint union.** A value is built by exactly one constructor, and different constructors never build the same value, so the values are the disjoint union, over the constructors, of the ways to fill each one. `Option Mod5` has 1 + 5 values: `none`, and `some` of each remainder. A recursive constructor gives an equation instead of a number, List A ≅ 1 + A × List A; the inductive type is its least solution, the finite lists ⋃ₙ Aⁿ (infinite lists also satisfy the equation, but finitely many constructor steps never build them). Products for structures, sums for constructors.
 
 :::figure I21 caption="What you're looking at: values of four inductive types drawn as trees of their constructors; each branch is an argument, every tree ends, and False has no tree at all." misread="only data types are inductive"
 
-In figure I21, `[1, 2]` is a `cons` node holding 1 and a smaller list, ending in `nil`, and 2 is a chain of `succ` ending in `zero`. The last two panels are statements. A proof of p ∨ q (read "p or q") is built by one of two constructors, `Or.inl` from a proof of p and `Or.inr` from a proof of q: these are the ∨-introduction rules. `False` has no constructor, so it has no introduction rule and no proof can be built. Chapter 05 returns to them.
+The last two panels of figure I21 are statements: a proof of p ∨ q (read "p or q") is built by `Or.inl` from a proof of p or by `Or.inr` from a proof of q, the ∨-introduction rules, and `False` has no constructor, so no proof of it can be built. Chapter 05 returns to them.
 
 ### Definitions by cases, and by recursion on the pieces
 
-A `match` takes a value apart by its constructor. Its rows are tried from top to bottom, and the first row whose pattern fits wins; a row `_` fits anything, so it means "otherwise". Commit b asked what happens when a case is missing. Lean refuses the definition at the place it is written:
+A `match` takes a value apart by its constructor. Its rows are tried from top to bottom, and the first row whose pattern fits wins; a row `_` fits anything. A missing case is refused where the definition is written:
 
 ```lean
 /--
 error: Missing cases:
-Phase.revoked
+Mod5.r4
 -/
 #guard_msgs in
-def label (p : Phase) : String :=
-  match p with
-  | Phase.signedOut => "signed out"
-  | Phase.active => "active"
-  | Phase.expired => "expired"
+def double (a : Mod5) : Mod5 :=
+  match a with
+  | Mod5.r0 => Mod5.r0
+  | Mod5.r1 => Mod5.r2
+  | Mod5.r2 => Mod5.r4
+  | Mod5.r3 => Mod5.r1
 ```
 
-If you picked "fails when it is run" or "returns the empty string", you expected languages that accept partial functions. A Lean `label : Phase → String` must give a value at every input.
+If you picked "fails when it is run" or "returns `Mod5.r0`", you expected languages that accept partial functions. A Lean `double : Mod5 → Mod5` must give a value at every input. A row `_` would silence the message, and would also catch, silently, any constructor added later ({{lesson 02-03}} shows the cost).
 
-:::fold Write something before opening: in a pattern, is `zero` written without `MyNat.` the constructor `MyNat.zero`?
-Not unless Lean can find the name. In a pattern, a bare name that is not a constructor Lean can find is a new variable, and a variable fits everything. Lean finds `zero` as `MyNat.zero` only inside a definition whose name starts with `MyNat.`, such as `def MyNat.add`: there it also looks names up in `MyNat`. Anywhere else a bare `zero` is a new variable. Here `zero` is written without `MyNat.` in a function named `isZero`, in the course file `demos/BareNamePattern.lean`:
-
-```lean
-/--
-warning: Variable name `zero` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _zero
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
----
-warning: Local variable 'zero' resembles constructor 'BareNamePattern.MyNat.zero' - write '.zero' (with a dot) or 'BareNamePattern.MyNat.zero' to use the constructor.
-
-Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
--/
-#guard_msgs in
-def isZero (n : MyNat) : Bool :=
-  match n with
-  | MyNat.succ _ => false
-  | zero => true
-```
-
-Two warnings, no error: the definition is accepted, and its last row fits every value that reaches it. Here that happens to be right; with the rows in the other order the `zero` row would catch every number. Both spellings the warning offers name the constructor: `MyNat.zero`, which this course writes, and `.zero`, which means "the constructor `zero` of the type expected here". The same file puts a bare `zero` first in a definition named `MyNat.isZeroInside`, and Lean prints nothing: there `zero` is the constructor, so the `succ` row after it is still reachable. The course writes `MyNat.zero` everywhere, so that a pattern means the same thing whatever the function is called.
-:::
-
-One exception: Lean makes `some` and `none` available everywhere as short names for `Option.some` and `Option.none`, so the course writes them bare. A row can return either (`demos/BareNamePattern.lean`):
+Write each constructor with its type's name, `MyNat.zero`: in a pattern, a bare name Lean cannot find as a constructor is a new variable, which fits everything. One exception: Lean makes `some` and `none` available everywhere as short names for {{name Option.some}} and {{name Option.none}}, so the course writes them bare. A row can return either (`demos/BareNamePattern.lean`):
 
 ```lean
 /-- The first element of a list, if it has one. -/
@@ -391,17 +333,9 @@ def first (xs : List Nat) : Option Nat :=
   match xs with
   | [] => none
   | x :: _ => some x
-
-/-- info: some 10 -/
-#guard_msgs in
-#eval first [10, 20, 30]
-
-/-- info: none -/
-#guard_msgs in
-#eval first []
 ```
 
-A row may also bind the arguments of its constructor and call the function being defined on them. That is **structural recursion**: each recursive call receives a piece of the input, an argument of its outermost constructor.
+A row may call the function being defined on the arguments of its constructor. That is **structural recursion**: each recursive call receives a piece of the input.
 
 :::familiar math
 This is the recursion theorem. On a freely generated type, a value for each constructor, given the values already computed on its arguments, determines exactly one function: define f(0) and f(n + 1) from f(n), and f exists and is unique. Every chain of calls reaches a constructor without recursive arguments, because a tree is finite.
@@ -416,7 +350,6 @@ def MyNat.add (m n : MyNat) : MyNat :=
   | MyNat.succ k => MyNat.succ (MyNat.add m k)
 ```
 
-Each row is a rewriting rule, and Lean computes with them.
 
 :::fold Write something before opening: for a variable `n`, does `rfl` accept `MyNat.add n MyNat.zero = n`? And `MyNat.add MyNat.zero n = n`?
 The first, not the second: with a variable `n`, one equation is a row of `add` and the other is not (`demos/MyNatPeano.lean`):
@@ -441,124 +374,19 @@ example (n : MyNat) : MyNat.add MyNat.zero n = n := rfl
 
 :::figure I44 caption="What you're looking at: the calls of a function on a list, each on a smaller piece, and of a function on a tree, one call per subtree; the dashed calls make no further call." misread="recursion needs a loop counter"
 
-Figure I44 draws the shape of `length` from the LAB, and of a function on a tree. Nothing counts down. The calls stop because the pieces run out.
+Nothing counts down in figure I44: the calls stop because the pieces run out.
 
 :::fold Write something before opening: what if the recursive call gets the same list back, `badLength (x :: rest)` instead of a piece of it?
-Lean refuses the definition. It runs nothing; it reads the definition and looks for an argument that shrinks. Its message, from the course file `demos/NotSmaller.lean`, is below. "Failed to infer structural recursion" says that no argument is passed a piece of itself, and "failed to eliminate recursive application" names the call that is not on a piece. Lean then tries a second method: it looks for a **measure**, a number computed from the arguments that gets smaller at every call, and the last lines show what it was left to prove, `False`. No such proof exists, since a list is not smaller than itself. The "possible solutions" in the message are tools of lesson 09-03, for a decrease that is real but not structural.
+Lean refuses the definition. It runs nothing; it reads the definition and looks for an argument that shrinks. Its message, from the course file `demos/NotSmaller.lean`, is below. "Failed to infer structural recursion" says that no argument is passed a piece of itself, and "failed to eliminate recursive application" names the call that is not on a piece. Lean then tries a second method: it looks for a **measure**, a number computed from the arguments that gets smaller at every call, and the last lines show what it was left to prove, `False`. No such proof exists, since a list is not smaller than itself. The "possible solutions" in the message are tools of {{lesson 09-03}}, for a decrease that is real but not structural.
 
 {{output 02-data-you-define/demos/NotSmaller}}
 :::
 
-The tournament tree is a second recursion, on a type with two recursive arguments. Read `BinTree` as a knockout tree: each `leaf` is a player and each `node` a match whose winner moves up. `leaves` and `nodes` count each, with one recursive call per subtree:
-
-```lean src=chapters/02-data-you-define/examples/ProofWritersTour.lean
-/-- A binary tree: a leaf, or a node with a left and a right subtree. Read it as a knockout
-tournament: each leaf is a player, each node a match. -/
-inductive BinTree where
-  | leaf
-  | node (l r : BinTree)
-
-/-- The number of leaves (players). -/
-def BinTree.leaves (t : BinTree) : Nat :=
-  match t with
-  | BinTree.leaf => 1
-  | BinTree.node l r => l.leaves + r.leaves
-
-/-- The number of nodes (matches). -/
-def BinTree.nodes (t : BinTree) : Nat :=
-  match t with
-  | BinTree.leaf => 0
-  | BinTree.node l r => l.nodes + r.nodes + 1
-```
-
-The tour file builds three trees from them:
-
-```lean src=chapters/02-data-you-define/examples/ProofWritersTour.lean
-/-- Two players, one match. -/
-def final : BinTree := BinTree.node BinTree.leaf BinTree.leaf
-
-/-- Three players: one waits for the final. -/
-def threePlayers : BinTree := BinTree.node final BinTree.leaf
-
-/-- Five players, unbalanced. -/
-def five : BinTree := BinTree.node (BinTree.node final BinTree.leaf) final
-```
-
-:::fold Write something before opening: what do `#eval five.leaves` and `#eval five.nodes` print?
-`five.leaves` prints {{fact 02-data-you-define/examples/ProofWritersTour#fiveLeaves eval}} and `five.nodes` prints {{fact 02-data-you-define/examples/ProofWritersTour#fiveNodes eval}}. Count from the inside: `final` is one match between two players, the left subtree adds a third player and a second match, and the outer `node` joins that subtree with a second `final`.
-:::
-
-It also checks a pattern on all three:
-
-```lean src=chapters/02-data-you-define/examples/ProofWritersTour.lean
-#guard final.leaves == final.nodes + 1
-#guard threePlayers.leaves == threePlayers.nodes + 1
-#guard five.leaves == five.nodes + 1
-```
-
-These lines are tests: they settle three trees and no others. The pattern is the fact "a full binary tree has one more leaf than internal nodes"; for every tree it is a theorem, which chapter 08 proves by induction on trees.
-
-:::preview chaining functions: ∘ and |>
-Two notations chain functions. `f ∘ g` (read "composed with", typed `\comp`) applies g first, as on paper. With `double n = n + n` and `addOne n = n + 1` (from `demos/ChainFunctions.lean`), `(double ∘ addOne) 3` evaluates to {{fact 02-data-you-define/demos/ChainFunctions#composed eval}}. `|>` (read "pipe into") writes a chain in running order: `3 |> double |> addOne` doubles first and evaluates to {{fact 02-data-you-define/demos/ChainFunctions#piped eval}}.
-:::
+On a tree, a recursion makes one call per subtree: the tour file's `BinTree.leaves` and `BinTree.nodes` count leaves and nodes that way. Its `#guard` lines test "one more leaf than nodes" on three trees only; for every tree it is a theorem, proved by induction in chapter 08.
 
 ### Choosing a type without junk
 
-Store an integer as a sign flag and a size, and zero has two values, plus zero and minus zero. Lean's `Int` avoids that with two constructors: `Int.ofNat n` is n, and `Int.negSucc n` is −(n + 1). Because of the + 1, zero is only `Int.ofNat 0`, and every integer has exactly one value:
-
-```lean
-/-- info: -5 -/
-#guard_msgs in
-#eval Int.negSucc 4
-```
-
-The session gets the same treatment. Give it one constructor per situation, and let each constructor hold only the data of its situation, from `examples/SessionStates.lean`:
-
-```lean src=chapters/02-data-you-define/examples/SessionStates.lean
-inductive SessionState where
-  | signedOut
-  | active (user : String) (token : Nat) (expiresAt : Nat)
-  | revoked (user : String) (reason : RevokeReason)
-```
-
-`RevokeReason` lists the reasons a session can be revoked. A signed-out value holds nothing; a revoked value holds a user and a reason, and no token at all. There is no "expired" constructor: expiry depends on the clock, so a function computes it from `expiresAt`. Zombie sessions are not rejected by a check; they cannot be written. {{lesson 02-04}} builds this type step by step; it is off your path, so open it if you want the software design argument in full.
-
-:::fold Write something before opening: the team adds a fifth constructor, `locked`, to `Phase`. Which functions does Lean stop at: one that lists every phase, one that ends with a wildcard row `_`, or both?
-Only the first. Exhaustiveness checking protects you only while you let it. A function that lists every phase stops the build at the new case:
-
-```lean
-/--
-error: Missing cases:
-Phase.locked
--/
-#guard_msgs in
-def labelListed (p : Phase) : String :=
-  match p with
-  | Phase.signedOut => "signed out"
-  | Phase.active => "active"
-  | Phase.expired => "expired"
-  | Phase.revoked => "revoked"
-```
-
-A function that ends with a **wildcard** row `_` compiles with no message at all (the empty comment above it pins "no message"), and grants the new phase what nobody decided:
-
-```lean
-/-- -/
-#guard_msgs in
-def mayAct (p : Phase) : Bool :=
-  match p with
-  | Phase.signedOut => false
-  | Phase.expired => false
-  | Phase.revoked => false
-  | _ => true
-
-/-- info: true -/
-#guard_msgs in
-#eval mayAct Phase.locked
-```
-
-When a type may grow, list every constructor in the functions that grant something, and let Lean name every place to update.
-:::
+Stored as a sign flag and a size, an integer has two zeros. Lean's `Int` has two constructors instead, {{name Int.ofNat}} n for n and {{name Int.negSucc}} n for −(n + 1), so zero is only `Int.ofNat 0` and every integer has one value ({{lesson 02-04}} has the details). Remainders get the same choice. `Mod5` has one constructor per remainder and no other value. Stored instead as a natural number, in a structure with one field `val : Nat`, a remainder has junk: `⟨7⟩` is a value, though 7 is not a remainder. {{lesson 02-05}} stores remainders that way, under the same name `Mod5`, because a numeral `n` then becomes `n % 5` in one line.
 
 :::not-proved
 Nothing new beyond {{lesson 01-00}}.
@@ -567,7 +395,7 @@ Nothing new beyond {{lesson 01-00}}.
 :::deeper
 **Initial algebras.** Read the constructors of `MyNat` as a signature: one constant and one unary operation. A set with a chosen constant and operation is an algebra for that signature, and `MyNat` is the initial one: for any algebra (A, a, s) there is exactly one map f with f(zero) = a and f(succ n) = s(f(n)). That unique map is definition by structural recursion, and its uniqueness is proof by structural induction. Read through the closed constructor terms: "no junk" says every value is denoted by such a term, and "no confusion" says different terms denote different values. The phrase "no junk, no confusion" comes from the algebraic specification of abstract data types, which studies data types as initial algebras of their constructors.
 
-The same reading covers lists (a constant and an operation taking an element and a list) and binary trees (a constant and a binary operation). It also explains why `Frac` misbehaves. `Frac` has one constructor with two `Nat` arguments and no recursive argument, so the initial-algebra reading gives the plain product ℕ × ℕ: every pair is a value, and different pairs are different values. Nothing in it imposes the equation a/b = (k ⋅ a)/(k ⋅ b). Imposing equations is a quotient, which chapter 41 builds.
+The same reading covers lists (a constant and an operation taking an element and a list) and binary trees (a constant and a binary operation). It also explains why `Frac` misbehaves. `Frac` has one constructor with two `Nat` arguments and no recursive argument, so the initial-algebra reading gives the plain product ℕ × ℕ: every pair is a value, and different pairs are different values. Nothing in it imposes the equation a/b = (k ⋅ a)/(k ⋅ b). Imposing it takes the quotient that REASON names, which chapter 41 builds.
 :::
 
 ## IN YOUR EDITOR

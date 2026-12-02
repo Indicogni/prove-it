@@ -1,7 +1,7 @@
 ---
 id: 09-04
 title: "`partial`, fuel and `partial_fixpoint`"
-minutes: 38
+minutes: 42
 track: core
 branch: spine
 lane: none
@@ -240,7 +240,7 @@ theorem collatzSteps_one : collatzSteps 1 = 0 := rfl
 
 ### Fuel: a budget that makes the recursion structural
 
-**Fuel** is an extra argument that counts down by one at every call; at `0` the function stops and reports that it is **out of fuel**. Each call is on a smaller fuel, so the recursion is structural ({{lesson 02-03}}), and everything structural recursion gives you comes back: `decide` and `rfl` compute it, and induction on the fuel proves things about it.
+**Fuel** is an extra argument that counts down by one at every call; at `0` the function stops and reports that it is **out of fuel**. Each call is on a smaller fuel, so the recursion is structural ({{lesson 02-03}}, or {{lesson 02-00}} on the fast lane), and everything structural recursion gives you comes back: `decide` and `rfl` compute it, and induction on the fuel proves things about it.
 
 The fuel-blind version in commit b gave two failures one name; the lab's `collatzFuel` gives each its own, through `Outcome`. With a budget of `10`, the walk from `6` gives {{fact 09-recursion-and-specs/examples/FuelSound#run10 eval}}; with `5`, it gives {{fact 09-recursion-and-specs/examples/FuelSound#run5 eval}}. `collatzFuel` has two answers. A search over a finite space has a third, *exhausted*: it looked everywhere and found nothing; the code example below has it.
 

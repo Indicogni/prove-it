@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 Integrator requests for chapter 08: construct rows, dependencies, one Stretch, figure IDs
 
-Status: open (integrator). **BLOCKING** for chapter 08's definition of done (§16.2): §1 (with the fast-lane lessons of §7) and §2, restated in §9 after fixer round 1 and again in §9a after fixer round 2. Every `induction … with | zero … | succ …` and `| nil … | cons …` in a learner region is refused until they land. Recorded 2026-12-01 by the chapter 08 lead; §8 and §9 added by the chapter 08 fixer, round 1.
+Status: resolved 2026-12-01. Integrator requests resolved by the integrator ("Integrator resolution", below); §5 and the §9 follow-up resolved by the chapter 08 fixer, round 3 ("Chapter fixer resolution", below). Not blocking. Recorded 2026-12-01 by the chapter 08 lead; §8 and §9 added by the chapter 08 fixer, round 1.
 
 ## 1. Rows chapter 08 depends on (already requested by earlier chapters)
 
@@ -120,3 +120,16 @@ Nothing in §1 or §2 has landed: on the repository, `./prove check 08-01-ex2 --
 **The 14 graded items that fail today with `policy:` findings only:** 08-01-ex2, 08-01-ex2m, 08-02-ex2, 08-02-ex2m, 08-02-ex3, 08-04-ex2, 08-04-ex2m, 08-04-st, 08-05-ex2m, 08-mx, 08-review, 08-ai1, `--gate 08`, `--gate 08 --twin`. (08-01-ex2 is now "Room in a growing buffer", folder `exercises/01-ex2-buffer-room`; it needs the same `Nat.zero`/`Nat.succ` rows and `≤`. 08-05-ex2m now also requires the name `Nat.strongRecOn` in the learner's part, `names_used`.)
 
 **What the chapter does once the rows land, in one change** (unchanged from §9, steps 1 to 4): add `Nat.mul_add`, `Nat.add_mul`, `Nat.mul_comm` to the `constructs` of 08-02 and `Nat.strongRecOn` to those of 08-05 (lesson front matter and `chapters/08-induction/chapter.json` together) and write them as `{{name …}}`; re-run every `--reference` of the chapter and both gates on the real repository; copy the gate mutants M1 to M6 of both gates over the starters on a scratch copy of the real repository and record each verdict line in `AUDIT-LOG/08.md`; only then tick the tactic-and-construct box of §16.2. Until then chapter 08 is not done.
+
+## Integrator resolution (2026-12-01)
+
+- **§1, §7, §9a: resolved.** `Nat.zero`, `Nat.succ`, `List.nil`, `List.cons` at 02-02 (and 02-00 through the union row and `introsOf`); `+`, `*` at 01-01, `≤`, `<` at 01-02, term `rfl` at 01-05, all with 01-00.
+- **§2: resolved.** `Nat.strongRecOn` is at 08-05 (registered by the engine). `Nat.mul_add`, `Nat.mul_comm` (07-02) and `Nat.add_mul` (07-05) are introduced before 08-02 on every path through it (Essentials takes 07-02 and 07-05; math-express takes chapter 07), so 08-02 gets no row and needs no new concept figure; the `{{name …}}` links work now.
+- **§3: resolved.** CURRICULUM's chapter 08 Exercises line names one Stretch (`sumTo` and `sumOdd`), and 08-03's entry calls the list-of-children tree proof a worked example in REASON.
+- **§8: resolved.** The 08-01 placement is gone from row I9.
+- Verified: `./prove check chapters/08-induction --reference` reports 0 not met.
+
+## Chapter fixer resolution (2026-12-01, round 3)
+
+- **§5: resolved.** `math/chapters/08-induction/live/SumFormulasRing.lean` (namespace `SumFormulasRing`, `import Mathlib`) holds `gauss` and `odd_squares` as proposed. Each is proved by `induction n`; the zero case by `simp`, the step by `rw [Finset.sum_range_succ, …]` with the hypothesis, then `ring`. `lake env lean chapters/08-induction/live/SumFormulasRing.lean` in `math/` (Mathlib `v4.36.0`, oleans from the cache) prints nothing, and `#print axioms` gives `[propext, Classical.choice, Quot.sound]` for both. Lesson 08-02's `:::from-math` fold now carries `{{live 08-induction/live/SumFormulasRing#gauss}}` and describes the proof as the file has it: one `rw` splits off the last term, multiplies the `2` in and uses the hypothesis, then `ring` closes the rest.
+- **§9 (after the rows): resolved.** `Nat.strongRecOn` was already in the 08-05 `constructs` (front matter and `chapter.json`). It is now written `{{name Nat.strongRecOn}}` in 08-05's reveal b. Per the integrator's §2 resolution, `Nat.mul_add`, `Nat.mul_comm` (07-02) and `Nat.add_mul` (07-05) need no 08-02 row, so 08-02's `constructs` stays empty. Its prose now writes all three as `{{name …}}`. Reruns on the repository: `./prove check chapters/08-induction --reference` → "0 in starter state, 62 passed, 26 as expected, 0 not met". `--gate 08 --reference` and `--gate 08 --twin --reference` → "goal met: pass … hidden checks pass; tactics within the 08-06 policy". The hand mutants M1 to M6 of both gates were rerun on a scratch copy (`.prove-out/scratch/fix08/root`), and the verdict lines are in `AUDIT-LOG/08.md`. Eleven of the twelve fail for the reason in their `WHAT.md`. Twin M4 (`Nat.add_assoc`, `Nat.add_comm`) now passes: both facts are introduced at 07-02, so the mutant had become an honest proof. It is replaced by a step that uses `Nat.add_right_comm`, which the course does not introduce, and is refused by the policy.

@@ -23,6 +23,9 @@ structure GradeCtx where
   gradedIdx : ModuleIdx
   challengeOut : WorkerOutput
   gradedOut : WorkerOutput
+  /-- Check 16's reference: the protected solution with the hidden fragment appended, compiled
+  before learner code ran (`GradeRequest.hiddenRefModule`), with its worker output. -/
+  hiddenRef : Option (Environment × ModuleIdx × WorkerOutput) := none
 
 /-- A check that runs in the clean process. -/
 abbrev Check := GradeCtx → IO (Array Finding)

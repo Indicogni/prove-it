@@ -382,13 +382,13 @@ Each GAP is one line: `rfl`. `decide` works as well.
 The full solution is `solutions/chapters/09-recursion-and-specs/exercises/06-ex1-reading-an-array/ArrayReads.lean`.
 
 ### 09-06-ex2 hint 1
-`sortUpTo limit lines` and `addReading x lines` are sorted, for every limit, reading and input. Neither statement asks anything about which lines count as numbers.
+`addReading x lines` is sorted, for every reading and input. `addChecked_ok` starts from a hypothesis: the stricter program returned `Except.ok out`. Neither statement asks anything about which lines count as numbers.
 
 ### 09-06-ex2 hint 2
-Unfold the program's name and read the goal. For `sortUpTo`, the outermost function is `insertionSort`, applied to some list: the model's last line shows which theorem covers that, for any list. For `addReading`, the outermost function is `insert`, and `insert_sorted` needs a proof that the list it inserts into is sorted; one theorem in the file says exactly that about `sortNumbers lines`.
+For `addReading`, unfold the program's name and read the goal: the outermost function is `insert`, and `insert_sorted` needs a proof that the list it inserts into is sorted; one theorem in the file says exactly that about `sortNumbers lines`. For `addChecked_ok`, follow `checkRange_ok` in `examples/CheckedRange.lean`: the definitions are in `h`, not in the goal, so unfold them `at h`, and split the `if` `at h`. In the case where the check fails, `h` says that an error became `Except.ok out`. In the other case, `cases h` replaces `out` by what the program returns.
 
 ### 09-06-ex2 hint 3
-`unfold sortUpTo`, then `exact insertionSort_sorted (parseUpTo limit lines)`. For the second: `unfold addReading`, then `exact insert_sorted x (sortNumbers lines) (sortNumbers_sorted lines)`.
+`unfold addReading`, then `exact insert_sorted x (sortNumbers lines) (sortNumbers_sorted lines)`. For the second: `unfold addChecked checkReading at h`, then `split at h`. In the first case, `cases h`, then `constructor`, then `assumption` for the limit and `exact addReading_sorted x lines` for the sort. In the second case, `cases h` alone.
 
 ### 09-06-ex2 hint 4
 The full solution is `solutions/chapters/09-recursion-and-specs/exercises/06-ex2-the-sorted-output/SortedOutput.lean`.
@@ -420,9 +420,9 @@ The full solution is `solutions/chapters/09-recursion-and-specs/exercises/06-st-
 ### 09-06 check your explanation
 **A good answer, for 09-06-ex2 (the sorted output):**
 
-- *What I proved, and why the statement says what I meant:* "Whatever lines come in, `sortUpTo` and `addReading` return sorted lists. The statements quantify over every limit, reading and array of lines, and say `Sorted` of the program's pure output, which is what I want from a sorting tool's order."
-- *Which hypothesis or definition, if changed, breaks it:* "Changing `insert` or `insertionSort` can break it, because both proofs end in their theorems. Changing the parsing cannot: the proofs never look at it, since sortedness holds for every list."
-- *What this proof does not establish:* "That the right lines are read as numbers, that no number is lost or added (the permutation half, 10-05), or anything about reading input, printing, the compiler or the runtime."
+- *What I proved, and why the statement says what I meant:* "Whatever lines come in, `addReading` returns a sorted list, and whenever `addChecked` returns `Except.ok out`, the reading was within the limit and `out` is sorted. The statements quantify over every limit, reading and array of lines; the second speaks only about successes, which is what the check promises, and the witness shows a success can happen."
+- *Which hypothesis or definition, if changed, breaks it:* "Changing `insert` or `insertionSort` can break it, because both proofs end in their theorems; so can changing the test in `checkReading`, which gives the limit half. Changing the parsing cannot: the proofs never look at it, since sortedness holds for every list."
+- *What this proof does not establish:* "That the right lines are read as numbers, that no number is lost or added (the permutation half, 10-05), that the error message is the right one, or anything about reading input, printing, the compiler or the runtime."
 
 **A good answer, for 09-06-ex2m (the gcd tool):**
 

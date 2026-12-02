@@ -183,7 +183,9 @@ structure LineFacts where
 does not fail is advice ("refused in gates"). -/
 def judgeLine (cfg : CheckConfig) (gate : Bool) (scan : Gap.GapScan) (ln : Nat) (lf : LineFacts) :
     Array (String × String × Bool) := Id.run do
-  let mut found := lf.hard.map fun t => (t, hardMessage t, true)
+  -- `meta = "module"` (§7.9): `initialize` registers the attribute, in a region with no locked statement
+  let moduleInit := cfg.metaMode == .module && (scan.regionAt? ln).any fun r => !declaresOneOf (scan.body r) cfg.locked
+  let mut found := (lf.hard.filter fun t => !(moduleInit && t == "initialize")).map fun t => (t, hardMessage t, true)
   if lf.hidden then found := found.push ("Hidden", hiddenMessage, true)
   let some r := scan.regionAt? ln | return found
   let helpers := r.kind == .helpers

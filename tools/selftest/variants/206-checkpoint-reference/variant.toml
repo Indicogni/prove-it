@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "`check --checkpoint 1 --reference`: each part's solution passes at the CP1 step of the paths, where `rw … at` (07-03, off the Essentials path) is available on every path through CP1"
+item     = "CP1-spec"
+command  = "check --checkpoint 1"
+target   = "none"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+message  = 'tactics within the CP1 policy'
+also     = 'CP1: passed \(review, spec;'
+owner    = "CLI"

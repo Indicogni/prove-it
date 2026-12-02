@@ -1,0 +1,5 @@
+06-01-ex2m  DivisorsBounded.lean  (theorem divisors_bounded, theorem thirty_bound)
+elaborated: no errors
+chapters/06-quantifiers/exercises/01-ex2m-every-divisor/DivisorsBounded.lean:13:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/01-ex2m-every-divisor/DivisorsBounded.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry divisors_bounded divisors_bounded_witness thirty_bound); fill the GAP regions next

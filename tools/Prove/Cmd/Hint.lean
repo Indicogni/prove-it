@@ -32,20 +32,31 @@ def cmdHint (c : Ctx) (args : List String) : IO UInt32 := do
   let recorded := ((← loadProgress c).find? (·.id == sid)).map (·.hint) |>.getD 0
   let level := (args[1]? >>= String.toNat?).getD (min 4 (recorded + 1))
   unless 1 ≤ level && level ≤ 4 do throw <| IO.userError "usage: a hint level is 1, 2, 3 or 4"
-  let some (_, dir) ← findChapterDir c.layout id.chapter | throw <| IO.userError s!"usage: no chapter folder for {sid}"
+  -- a capstone's or drill's hints sit in its set folder; a checkpoint has none on purpose
+  let dir ← match id.kind with
+    | .part scope path => do
+      let some (_, d, _) ← setDir? c.layout scope path | throw <| IO.userError s!"usage: no folder for {sid}"
+      pure d
+    | _ => do
+      let some (_, d) ← findChapterDir c.layout id.chapter | throw <| IO.userError s!"usage: no chapter folder for {sid}"
+      pure d
   let hints := dir / "HINTS.md"
-  unless ← hints.pathExists do throw <| IO.userError s!"course problem: {relativeTo? c.layout.root hints |>.getD ""} is missing"
+  unless ← hints.pathExists do
+    if id.isPart then throw <| IO.userError s!"usage: {sid} is part of a checkpoint, which has no hints on purpose (its README says why); the answer keys under solutions/ name the lesson to reread once you have finished"
+    throw <| IO.userError s!"course problem: {relativeTo? c.layout.root hints |>.getD ""} is missing"
   let some body := sectionUnder (← IO.FS.readFile hints) s!"### {sid} hint {level}"
     | throw <| IO.userError s!"course problem: no `### {sid} hint {level}` in HINTS.md"
   IO.println s!"{sid} hint {level} of 4\n{body}"
   recordProgress c sid none level
   if level ≥ 3 then IO.println "Opening hint 3 or 4 marks this item \"passed with help\"."
-  IO.println s!"page: {shortUrl sid}"
+  unless id.isPart do IO.println s!"page: {shortUrl sid}"
   return exitPass
 
 /-- `./prove notes NN`: write a missing NOTES.md (§7.7). -/
 def cmdNotes (c : Ctx) (args : List String) : IO UInt32 := do
-  let some (.chapter nn) := args.head? >>= Target.parse | throw <| IO.userError "usage: ./prove notes NN"
+  -- `--help` or any other extra word writes nothing (open-02-requests §10)
+  let [a] := args | throw <| IO.userError "usage: ./prove notes NN"
+  let some (.chapter nn) := Target.parse a | throw <| IO.userError "usage: ./prove notes NN"
   let some (_, dir) ← findChapterDir c.layout nn | throw <| IO.userError s!"usage: no chapter folder for {pad2 nn}"
   let out := dir / "NOTES.md"
   if ← out.pathExists then
@@ -69,6 +80,12 @@ def cmdNotes (c : Ctx) (args : List String) : IO UInt32 := do
     let body := String.join ((prompts ++ ["(Optional) Where the same shape appears in my work or coursework:"]).map
       fun p => s!"**{p}**\n\n")
     sections := sections.push s!"## {l.id} · {l.title}\n{(body.dropSuffix "\n").toString}"
+  -- a section for each review, AI item and the gate's paper proof too (open-10-engine §5.8)
+  let extra := ((← listDir dir).filter (· == "review")).map (fun _ => s!"{pad2 nn}-review · The review") ++
+    ((← listDir (dir / "ai")).filterMap fun n => ((n.splitOn "-").head?.bind String.toNat?).map fun k => s!"{pad2 nn}-ai{k} · AI item {k}") ++
+    (if ← (dir / "gate" / "PAPER.md").pathExists then #[s!"{pad2 nn}-gate · The paper proof"] else #[])
+  for t in extra do
+    sections := sections.push s!"## {t}\n**What I checked, and with which command:**\n\n**What I would tell the author:**\n"
   IO.FS.writeFile out ("<!-- Your notes for chapter " ++ pad2 nn ++ ". Written once by ./prove notes; yours from now on. -->\n\n" ++ "\n".intercalate sections.toList)
   IO.println s!"wrote {relativeTo? c.layout.root out |>.getD ""} ({ls.size} lessons)"
   return exitPass

@@ -108,13 +108,17 @@ def runVariant (c : Ctx) (k : Corpus) (dir : FilePath) : IO (Option String) := d
   copyTree k.course root
   let item := (get "item").getD ""
   let some id := ItemId.parse? item | return some s!"bad item `{item}` in variant.toml"
+  -- `copy = "<from> <to>"`: copy a folder inside the scratch course (a learner's backup copy, or
+  -- the planted chapter under another number so that its item sits at a later lesson), before
+  -- the item is resolved
+  -- (several pairs in a row: `"<from> <to> <from2> <to2>"`)
+  if let some cp := get "copy" then
+    let ws := (cp.splitOn " ").filter (· != "")
+    if ws.isEmpty || ws.length % 2 != 0 then return some s!"bad copy `{cp}` in variant.toml"
+    for i in [0:ws.length / 2] do
+      copyTree (root / ws[2 * i]!) (root / ws[2 * i + 1]!)
   let .ok f ← resolveItem { root } id | return some s!"item {item} is not in the planted course"
   let reference := get "role" == some "reference"
-  -- `copy = "<from> <to>"`: copy a folder inside the scratch course (a learner's backup copy)
-  if let some cp := get "copy" then
-    match cp.splitOn " " with
-    | [a, b] => copyTree (root / a) (root / b)
-    | _ => return some s!"bad copy `{cp}` in variant.toml"
   -- `remove = ["A.lean"]`: delete files from the item folder (a deleted or renamed learner file)
   for n in ((get "remove").map parseList).getD #[] do
     if ← (f.dir / n).pathExists then IO.FS.removeFile (f.dir / n)
@@ -214,12 +218,18 @@ def cmdDevSelftest (c : Ctx) (args : List String) : IO UInt32 := do
   for k in corpora c do
     for n in ← listDir k.cases do
       if args.isEmpty || args.contains n then rows := rows.push (k, k.cases / n)
-  let rs ← parMap 8 rows fun (k, d) => runVariant c k d
+  -- `needs = "math"`: a row on a Mathlib item runs only where the math package is set up
+  let math ← try discard <| mathLeanPath c; pure true catch _ => pure false
+  let needsMath := fun (d : FilePath) => do
+    return ((parseVariant (← IO.FS.readFile (d / "variant.toml"))).find? (·.1 == "needs")).map (·.2) == some "math"
+  let rs ← parMap 8 rows fun (k, d) => do
+    if !math && (← needsMath d) then return some "@skip" else runVariant c k d
   let mut bad := 0
   for ((k, d), r) in rows.zip rs do
     let slug := s!"{k.name}/{d.fileName.getD ""}"
     let row := ((parseVariant (← IO.FS.readFile (d / "variant.toml"))).find? (·.1 == "row")).map (·.2) |>.getD ""
     match r with
+    | .ok (some "@skip") => IO.println s!"skip  {slug}  (the math package is not set up: cd math && lake exe cache get)"
     | .ok none => IO.println s!"ok    {slug}  {row}"
     | .ok (some why) => bad := bad + 1; IO.println s!"FAIL  {slug}  {row}\n      {why}"
     | .error e => bad := bad + 1; IO.println s!"FAIL  {slug}  {e}"
@@ -229,8 +239,10 @@ def cmdDevSelftest (c : Ctx) (args : List String) : IO UInt32 := do
   if args.isEmpty then
     for k in corpora c do
       let kc := { c with layout := { root := k.course } }
-      for n in ← listDir (kc.layout.chaptersDir .core) do
-        lint := lint ++ (← lintItems kc (kc.layout.chaptersDir .core / n))
+      for pkg in [Package.core, .math] do
+        for n in ← listDir (kc.layout.chaptersDir pkg) do
+          lint := lint ++ (← lintItems kc (kc.layout.chaptersDir pkg / n))
+      for d in ← setFolders kc do lint := lint ++ (← lintItems kc d)
     for p in lint do IO.println s!"FAIL  lint: {p}"
     IO.println s!"authoring lints on the planted courses: {if lint.isEmpty then "clean" else s!"{lint.size} problems"}"
   bad := bad + lint.size

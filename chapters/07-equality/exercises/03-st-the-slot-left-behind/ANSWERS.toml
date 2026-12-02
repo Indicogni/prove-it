@@ -2,8 +2,7 @@
 # Write each answer between the quotes. Read the teammate's attempt,
 # chapters/07-equality/demos/SlotLeftBehindAttempt.lean, first.
 
-# The tactic line after which the goal talks about a slot you cannot name: copy the tactic, without
-# the trailing `--` comment, with `←` as written.
+# The tactic line after which the goal talks about a slot you cannot name: copy the tactic.
 [stale_line]
 answer = ""
 

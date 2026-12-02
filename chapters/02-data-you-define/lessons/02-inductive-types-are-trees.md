@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [inductive, Option, List, ::, ++, mutual, :::deeper]
+constructs: [inductive, Option, List, "[a, b]", ::, ++, none, some, List.nil, List.cons, Nat.zero, Nat.succ]
 requires: []
 lens: both
 lab: none
@@ -26,7 +26,7 @@ Three cards come back: two from {{lesson 02-01}}, on building a structure value 
 
 ## COMMIT
 
-In {{lesson 02-01}} a structure had one way to build a value: give every field. This lesson meets types with several ways to build a value. Each way is called a **constructor**. Lean's lists have two constructors: `List.nil` is the empty list, and `List.cons x xs` is a list with the element `x` in front of the list `xs`.
+In {{lesson 02-01}} a structure had one way to build a value: give every field. This lesson meets types with several ways to build a value. Each way is called a **constructor**. Lean's lists have two constructors: {{name List.nil}} is the empty list, and `List.cons x xs` is a list with the element `x` in front of the list `xs`.
 
 ```commit
 id: a
@@ -136,7 +136,7 @@ The M39 callout uses a word you meet in chapter 08, **induction**: a way of prov
 If you picked "only `Nat` is built from constructors", you have met constructor-built values only as numbers so far. Every type defined with `inductive` is built the same way. The course file `demos/BinTreeCount.lean` counts the players and the matches of a knockout tree with functions that take a tree apart into its two halves; {{lesson 02-03}} teaches how to write them, and chapter 08 proves facts about every tree by induction, as it does for numbers.
 :::
 
-If you picked `List.cons 1 (List.cons 2 3)`, you read the last `cons` as holding the last element on its own. Every `cons` holds an element and a whole list, and the list ends with `List.nil`: every value is a tree of constructors, whose leaves hold no smaller value.
+If you picked `List.cons 1 (List.cons 2 3)`, you read the last `cons` as holding the last element on its own. Every `cons` holds an element and a whole list, and the list ends with {{name List.nil}}: every value is a tree of constructors, whose leaves hold no smaller value.
 
 ### An enum: constructors with no data
 
@@ -179,7 +179,7 @@ A constructor may hold data. Lean's `Option` type has two constructors. `none` h
 #check (Option.none : Option Nat)
 ```
 
-The ascription `: Nat → Option Nat` picks the version of `some` for numbers; alone, `Option.some` works for every type. The arrow `→` is read "to", as in chapter 01: `some` is a function from `Nat` to `Option Nat`. Give it a number and you get an `Option Nat`. A value of `Option Nat` is either `none` or `some n` for some number `n`. You use it for an answer that may be missing: a lookup that finds nothing returns `none`, and the type says so before the program runs.
+The ascription `: Nat → Option Nat` picks the version of `some` for numbers; alone, {{name Option.some}} works for every type. The arrow `→` is read "to", as in chapter 01: `some` is a function from `Nat` to `Option Nat`. Give it a number and you get an `Option Nat`. A value of `Option Nat` is either `none` or `some n` for some number `n`. You use it for an answer that may be missing: a lookup that finds nothing returns `none`, and the type says so before the program runs.
 
 `Option` on its own is not a type. It takes a type and returns a type, the way a function takes a value and returns a value, and `Option Nat` is `Option` applied to `Nat`. `List`, met below, works the same way:
 
@@ -206,7 +206,7 @@ example : Expr.add (Expr.num 2) (Expr.num 3) = Expr.num 5 := rfl
 Lean refuses: this is commit b. `rfl` would need both sides to compute to the same value, and neither side computes at all: each is already a finished tree, and the two trees differ. `?m.9` is a placeholder for a value Lean has not worked out yet. (Lean prints the left side with the dot notation of {{lesson 02-01}}, `(Expr.num 2).add (Expr.num 3)`; it is the same tree.) What the tree means is decided later, by a function such as `eval` in {{lesson 02-03}}.
 
 :::fold Write something before opening: how many values does `Option Phase` have?
-Five. `none` is one value, and `some` builds one value for each of the four phases: `some Phase.signedOut`, `some Phase.active`, `some Phase.expired` and `some Phase.revoked`. Counting values by constructors works for every inductive type: add up, over the constructors, the number of ways to fill each one. When a constructor holds a value of the type being defined, as `List.cons` and `Nat.succ` do below, the count never ends: there are infinitely many lists and numbers. The core exercise of this lesson returns an `Option Phase`.
+Five. `none` is one value, and `some` builds one value for each of the four phases: `some Phase.signedOut`, `some Phase.active`, `some Phase.expired` and `some Phase.revoked`. Counting values by constructors works for every inductive type: add up, over the constructors, the number of ways to fill each one. When a constructor holds a value of the type being defined, as {{name List.cons}} and {{name Nat.succ}} do below, the count never ends: there are infinitely many lists and numbers. The core exercise of this lesson returns an `Option Phase`.
 :::
 
 :::fold Write something before opening: `#eval` printed `some 3` in the LAB. Can it print `(some Phase.active : Option Phase)`?
@@ -231,7 +231,7 @@ to `IO` or `Lean.Elab.Command.CommandElabM`.
 
 ### Constructors that hold the same type: List and Nat
 
-The interesting constructors hold a smaller value of the very type they build. `List.cons` takes an element and a list, and gives a list (`demos/ListsAreTrees.lean` again):
+The interesting constructors hold a smaller value of the very type they build. {{name List.cons}} takes an element and a list, and gives a list (`demos/ListsAreTrees.lean` again):
 
 ```lean
 /-- info: List.cons : Nat → List Nat → List Nat -/
@@ -243,7 +243,7 @@ The interesting constructors hold a smaller value of the very type they build. `
 #check (List.nil : List Nat)
 ```
 
-Read `Nat → List Nat → List Nat` as "give a number, then a list of numbers, and get a list of numbers". The empty list `List.nil` prints as `[]`. So a list is built from the inside out: start from `List.nil`, put 3 in front, then 2, then 1. Lean has two shorter notations for the same value. `x :: xs` (read "cons") is `List.cons x xs`, and `[1, 2, 3]` is the whole chain at once. All three are one value, and Lean accepts each equation by `rfl`:
+Read `Nat → List Nat → List Nat` as "give a number, then a list of numbers, and get a list of numbers". The empty list {{name List.nil}} prints as `[]`. So a list is built from the inside out: start from {{name List.nil}}, put 3 in front, then 2, then 1. Lean has two shorter notations for the same value. `x :: xs` (read "cons") is `List.cons x xs`, and `[1, 2, 3]` is the whole chain at once. All three are one value, and Lean accepts each equation by `rfl`:
 
 ```lean
 example : [1, 2, 3] = 1 :: 2 :: 3 :: [] := rfl
@@ -251,7 +251,7 @@ example : [1, 2, 3] = 1 :: 2 :: 3 :: [] := rfl
 
 `::` groups to the right: `1 :: 2 :: 3 :: []` means `1 :: (2 :: (3 :: []))`, so every `::` has a whole list on its right. One more operation, `++` (read "append"), joins two lists: `[1, 2] ++ [3]` evaluates to {{fact 02-data-you-define/examples/Trees#append eval}}, and the length of that list is {{fact 02-data-you-define/demos/ListsAreTrees#appendLength eval}}. Unlike `::`, `++` is not a constructor. It is a function that rebuilds the left list in front of the right one, and {{lesson 02-03}} shows how it works.
 
-The natural numbers are built the same way. `Nat.zero` is zero, and `Nat.succ n` is "the successor of `n`", one more than `n`:
+The natural numbers are built the same way. {{name Nat.zero}} is zero, and `Nat.succ n` is "the successor of `n`", one more than `n`:
 
 ```lean
 /-- info: Nat.succ (n : Nat) : Nat -/
@@ -275,7 +275,7 @@ No: `Nat` is not a fixed-width machine integer, of 64 bits or any other size. Wh
 
 ### Every value is a finite tree
 
-Put the pieces together. A value of an inductive type is one constructor applied to its arguments; an argument of the same type is again a constructor applied to arguments; and so on, until you reach constructors that hold no value of the type, such as `List.nil`, `Nat.zero` or `Phase.active`. Drawn on paper, that is a tree. It is finite, because you build it in finitely many steps.
+Put the pieces together. A value of an inductive type is one constructor applied to its arguments; an argument of the same type is again a constructor applied to arguments; and so on, until you reach constructors that hold no value of the type, such as {{name List.nil}}, {{name Nat.zero}} or `Phase.active`. Drawn on paper, that is a tree. It is finite, because you build it in finitely many steps.
 
 :::figure I21 caption="What you're looking at: values drawn as trees of constructors. The list [1, 2] and the number 2 are data; Or and False are statements, built the same way, which you meet in chapter 05." misread="only data types are inductive"
 
@@ -303,7 +303,7 @@ Back in the playground, add `#eval BinTree.node bracket bracket`, a six-player t
 
 Figure I21b draws `bracket` on the left, where players A and B meet first, and the other knockout tree with three players on the right, where B and C meet first. The players are the same, the shapes differ, so the values differ: a value records how it was built. The lower panel is the expression tree of the code example below.
 
-Two rules follow from "a value is the tree its constructors build", and mathematicians call them **no junk** and **no confusion**. No junk: every value is built by the constructors, so a function that handles each constructor handles every value. No confusion: two different trees are two different values. The `rfl` failure above does not show that: it shows only that the two sides do not compute to the same value. That distinct constructor trees are never equal is a separate rule, which Lean derives from the declaration of the type; lesson 24-03 introduces `injection`, the proof step that uses it. An `rfl` failure alone never shows that two things are unequal.
+Two rules follow from "a value is the tree its constructors build", and mathematicians call them **no junk** and **no confusion**. No junk: every value is built by the constructors, so a function that handles each constructor handles every value. No confusion: two different trees are two different values. The `rfl` failure above does not show that: it shows only that the two sides do not compute to the same value. That distinct constructor trees are never equal is a separate rule, which Lean derives from the declaration of the type; `cases` uses it in {{lesson 08-06}}, and `MyNat.succ.inj` is its injective half for `succ`. An `rfl` failure alone never shows that two things are unequal.
 
 
 :::two-handed math name="the Peano example"
@@ -388,7 +388,7 @@ The file's `project` holds a README at the top and two files in a `src` folder. 
 
 ### What the tests in this lesson cover
 
-Every `rfl` example and `#eval` above checks one value: one list, one number, one tree. `rfl` showed that `[1, 2, 3]` and its chain of `cons` are the same value; it says nothing about other lists. The facts about every value, such as "every list ends in `List.nil`", come from the definition of the type, not from the tests. The exercises below are graded the same way, by hidden checks on the inputs they try.
+Every `rfl` example and `#eval` above checks one value: one list, one number, one tree. `rfl` showed that `[1, 2, 3]` and its chain of `cons` are the same value; it says nothing about other lists. The facts about every value, such as "every list ends in {{name List.nil}}", come from the definition of the type, not from the tests. The exercises below are graded the same way, by hidden checks on the inputs they try.
 
 :::not-proved
 Nothing new beyond {{lesson 01-05}}.

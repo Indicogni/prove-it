@@ -163,12 +163,59 @@ structure ItemFiles where
   copies : Array String := #[]
   deriving Repr, Inhabited
 
-/-- The solution file for one learner file of the item. -/
+/-- The solution file for one learner file of the item (a file in a module folder of a
+`meta = "module"` item, `Audit/Attr.lean`, keeps its folder). -/
 def ItemFiles.solutionFor (f : ItemFiles) (learner : FilePath) : FilePath :=
-  f.solutionDir / (learner.fileName.getD "")
+  match Text.dropPrefix? learner.toString (f.dir.toString ++ "/") with
+  | some rel => f.solutionDir / rel
+  | none => f.solutionDir / (learner.fileName.getD "")
+
+/-- The set folder of a checkpoint (`checkpoints/CP1-after-07`), a mastery drill
+(`drills/mastery/D1`) or a capstone (`capstones/essentials`, the longest name whose folder exists,
+since a capstone name may hold `-`), with its package and the words of the path left for the
+part. `scope` and `path` as in `ItemKind.part`; for a checkpoint or drill `path` is all part. -/
+def setDir? (l : Layout) (scope path : String) : IO (Option (Package × FilePath × List String)) := do
+  for pkg in [Package.core, .math] do
+    let base := l.pkgRoot pkg
+    let ws := if path.isEmpty then [] else path.splitOn "-"
+    if scope == "capstone" then
+      for n in (List.range ws.length).reverse do
+        let d := base / "capstones" / "-".intercalate (ws.take (n + 1))
+        if ← d.isDir then return some (pkg, d, ws.drop (n + 1))
+    else if scope.startsWith "CP" then
+      if let some d := (← listDir (base / "checkpoints")).find? (·.startsWith (scope ++ "-")) then
+        return some (pkg, base / "checkpoints" / d, ws)
+    else if ← (base / "drills" / "mastery" / scope).isDir then
+      return some (pkg, base / "drills" / "mastery" / scope, ws)
+  return none
+
+/-- The folder of a part inside its set folder: `st<k>` is `states/<k>-…`, a last word `twin` is
+the `twin/` folder of the part before it, anything else is the folder of that name. -/
+def partDir (set : FilePath) (ws : List String) : IO FilePath := do
+  let twin := ws.getLast? == some "twin" && ws.length > 1
+  let ws := if twin then ws.dropLast else ws
+  let name := "-".intercalate ws
+  let d ← match Text.dropPrefix? name "st" with
+    | some k =>
+      if k.isEmpty || !k.toList.all Char.isDigit then pure (set / name) else
+      let m := (← listDir (set / "states")).find? (·.startsWith (k ++ "-"))
+      pure (m.map (set / "states" / ·) |>.getD (set / name))
+    | none => pure (set / name)
+  return if twin then d / "twin" else d
 
 /-- Resolve an item ID to its files. `Except` carries a learner-facing message. -/
 def resolveItem (l : Layout) (id : ItemId) : IO (Except String ItemFiles) := do
+  if let .part scope path := id.kind then
+    let some (pkg, set, ws) ← setDir? l scope path
+      | return .error s!"no folder for {id} (looked under checkpoints/, capstones/ and drills/mastery/)"
+    if ws.isEmpty then return .error s!"usage: {id} is a whole capstone; run ./prove check --capstone {(set.fileName.getD "")}"
+    let dir ← partDir set ws
+    unless ← (dir / "check.toml").pathExists do return .error s!"no folder for {id} under {(relativeTo? l.root set).getD set.toString}"
+    let some rel := relativeTo? l.root dir | return .error s!"{dir} is outside the course root"
+    let some solRel := solutionRelPath? rel | return .error s!"{rel} has no solution mirror"
+    let names ← listDir dir
+    let leanFiles : Array FilePath := (names.filter fun n => n.endsWith ".lean" && !n.startsWith ".").map fun (n : String) => dir / n
+    return .ok { id, pkg, dir, relDir := rel, checkToml := dir / "check.toml", leanFiles, solutionDir := l.root / solRel }
   let some (pkg, chDir) ← findChapterDir l id.chapter
     | let names ← chapterCandidates l (chapterPackage id.chapter) id.chapter
       if names.size > 1 then

@@ -34,7 +34,7 @@ Chapter 00's predictions never count toward your calibration, the record of how 
 ```commit
 id: a
 kind: choice
-prompt: An old web page shows a proof of the swap from lesson 00-03, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
+prompt: An old web page shows a proof of the swap from {{lesson 00-03}}, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
 choice: x | Lean rejects it, and the messages complain about words like begin, not about versions. | correct
 choice: y | It works: a proof that Lean accepted once stays correct in every later version. | misc=M13
 choice: z | It works, and Lean prints a warning that the syntax is out of date. | misc=old-syntax-warns
@@ -119,7 +119,7 @@ Every way ends at the same command, at the repository root:
 ./prove doctor
 ```
 
-It prints one line per check (the Lean build, Mathlib, disk space, a tiny Lean file, the sandboxed check, your editor) and a last line that says the workbench is ready. If a line names a problem, fix it first; `START.md` ends with the usual ones. The lines differ between machines, so this page quotes none. Two lines are expected before chapter 30: Mathlib's cache is not downloaded, and, in Codespaces and the dev container, the sandboxed check is unavailable (a sandbox is defined at the end of REASON).
+It prints one line per check (the Lean build, Mathlib, disk space, a tiny Lean file, the sandboxed check, your editor) and a last line that says the workbench is ready. If a line names a problem, fix it first; `START.md` ends with the usual ones. Two lines are expected before chapter 30: Mathlib's cache is not downloaded, and, in Codespaces and the dev container, the sandboxed check is unavailable (a sandbox is defined at the end of REASON).
 
 Then run your first check:
 
@@ -129,9 +129,11 @@ Then run your first check:
 
 It reports the *starter state*: the file is as shipped, and its gap, the part that is yours to fill, is still open. PRACTICE fills it.
 
+Most exercises also lock the statement you must prove. `./prove check` compares each locked statement, symbol by symbol, with a protected copy, so editing a statement fails the check even when the proof builds. This is the course's **statement lock**.
+
 ### The editor workbench card
 
-The course uses VS Code with the official Lean 4 extension. Three moves cover chapter 01; `CONCEPTS.md` has the full card (pinning, filters, documentation, inspection commands).
+The course uses VS Code with the official Lean 4 extension. Three moves cover chapter 01; the [reference page](/learn/prove-it/reference/#workbench) has the full card.
 
 | What | How | When you need it |
 |---|---|---|
@@ -152,16 +154,35 @@ Whatever the editor shows, verdicts come from `./prove`.
 | Paths | `./prove path` shows or switches your path; `./prove next` names your next lesson |
 | Lenses | Code, Math or Both: which examples come first, and which side notes open |
 
-A *path* is the list of lessons you take. Every path starts with the same spine; after it, the paths branch:
+A *path* is the list of lessons you take. Every path starts with the same spine, and **Essentials** is its shortest complete route; the paths branch after it.
 
-| Part of the course | Chapters | Who takes it |
-|---|---|---|
-| The spine | 00 to 12 | every path; **Essentials** is its shortest complete route |
-| The software branch | 20 to 26 | **Core: Software**: proofs about programs |
-| The mathematics branch | 30 to 36 | **Core: Mathematics** and **Mathematics express**: proofs with Mathlib |
-| Mastery | 40 to 46 | **Mastery (software)** and **Mastery (mathematics)**, after a branch: how Lean itself works |
+:::figure I38 caption="What you're looking at: every lesson of the course, grouped by part, with the Essentials lessons marked; the filter shows one path at a time." misread="the order is fixed for everyone"
 
-The *lens* is separate from the path. `CONCEPTS.md` explains each part, and the [path pages](/learn/prove-it/paths/) list every lesson.
+:::figure I39 caption="What you're looking at: the spine every learner takes, the two branches after it, and Mastery after a branch." misread="the branches are separate courses"
+
+`CONCEPTS.md` explains each part, and the [path pages](/learn/prove-it/paths/) list every lesson.
+
+<!-- lint-allow: lens reason=a map of what each spine chapter buys a programmer; the math side is the Mathematics path page -->
+
+:::from-code What each spine chapter buys a programmer
+The same lines are on the [Software path page](/learn/prove-it/paths/software/).
+
+<!-- lint-allow: number reason=chapter numbers in the table, not counts -->
+| Chapter | What you can do after it |
+|---|---|
+| 01 | write values, types and functions, and tests as `#guard` lines and `example … := rfl` that every build checks |
+| 02 | design data so that a meaningless state cannot be written, with failure and state as ordinary values |
+| 03 | tell what a build accepted: a statement as a type, the cost of `sorry`, the axiom list |
+| 04 | read a proof state and an error; write an authorization policy's rules as hypotheses |
+| 05 | prove requirements built from "and", "or", "not" and "if and only if", such as an edit policy |
+| 06 | state "for every request" and "for some user" claims, and catch a swapped order in a contract |
+| 07 | prove an optimiser's rewrite rules sound: both sides evaluate to the same value on every expression |
+| 08 | prove a loop with an accumulator equal to its specification, by induction |
+| 09 | keep a specification apart from its implementation, and run a sort proved to return sorted output as an executable |
+| 10 | read what `simp`, `decide`, `omega` and `grind` closed, and what their reports mean |
+| 11 | triage a stuck proof, often the first sign that the code or the claim is wrong |
+| 12 | audit a teammate's or an assistant's pull request: statement, vacuity, junk values, mutants, axioms |
+:::
 
 ### Versions matter
 
@@ -184,7 +205,7 @@ Why does `./prove doctor` compare a commit and not the version number? A version
 
 ### AI in this course
 
-You may use AI assistants for explanations and for Warm-up and Core practice, but not for gate proofs or statements, checkpoints or mastery drills: the graded tests that end chapters and parts of the course. If an AI writes your gate statements, the only thing you have practised is reading Lean's output. No exercise needs an API key, an account or a network call; every "AI output" here, such as the item `00-ai1`, is a committed file.
+You may use AI assistants for explanations and for Warm-up and Core practice, but not for gate proofs or statements, checkpoints or mastery drills: the graded tests that end chapters and parts of the course. No exercise needs an API key, an account or a network call; every "AI output" here, such as the item `00-ai1`, is a committed file.
 
 :::fold Write something before opening: a classmate says assistants may write gate statements, because Lean checks the proofs anyway. What is wrong with that?
 Lean checks that a proof proves the statement as written ({{lesson 00-04}}). It never checks that the statement says what the task meant. That part is yours, and it is what a gate measures. If an assistant writes the statements, a green check says the assistant's statement has a proof. It says nothing about whether you can state a claim precisely, which is the skill the course is for.
@@ -200,7 +221,7 @@ The checklist:
 
 ### Your own work, and what the container does not isolate
 
-From lesson 01-05 on, milestones ask you to prove something from your own work or coursework. Keep it in a private repository: on GitHub, create your copy with **Use this template** and make it private (`START.md`). Never use a public fork: a fork of a public repository is public. From 01-05, `./prove my-proofs init` will give your work a folder that git ignores, `my-proofs/`.
+From {{lesson 01-05}} on, milestones ask you to prove something from your own work or coursework. Keep it in a private repository: on GitHub, create your copy with **Use this template** and make it private (`START.md`). Never use a public fork: a fork of a public repository is public. `./prove my-proofs init` gives your work a folder that git ignores, `my-proofs/`.
 
 A **sandbox** is a walled-off place where code you do not trust cannot reach your files, your network or your passwords. `./prove check --sandbox` runs a check in one, but only on a local install on Linux (`START.md`). The dev container is not a sandbox. Open code you did not write there or in a codespace, after reading it, away from your other files, and know what the container does not isolate:
 
@@ -248,7 +269,7 @@ The last line lists the basic principles the proof relied on; {{lesson 00-04}} s
 
 ## EXPLAIN IT
 
-Answer the three EXPLAIN IT prompts about the `#eval` line in `Workbench.lean`, under 00-05 in your notes. Run `./prove notes 00` once: it writes `chapters/00-the-claim-that-held/NOTES.md`, with a section for each lesson of this chapter, and never overwrites your answers after that. For now its headings are the ones meant for lessons that prove a theorem; write your three answers under them, in the order of the prompts, and do the same for the answers you wrote for 00-01 to 00-04.
+Answer the three EXPLAIN IT prompts about the `#eval` line in `Workbench.lean`, under 00-05 in your notes. Run `./prove notes 00` once: it writes `chapters/00-the-claim-that-held/NOTES.md`, with a section for each lesson of this chapter, and never overwrites your answers after that. Copy the answers you wrote for 00-01 to 00-04 under their own headings.
 
 Then open "Check your explanation" below; it is also "00-05 check your explanation" in `chapters/00-the-claim-that-held/HINTS.md`.
 

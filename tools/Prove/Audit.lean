@@ -19,15 +19,20 @@ evidence = ""          # for example "./prove axioms chapters/…/audit/pr1/Sort
 ```
 
 Protected file: the same tables with `verdict`, `evidence` (the accepted subcommands, such as
-`["axioms"]`), optional `target` (a path the evidence command must name, such as `audit/pr1`) and
+`["axioms"]`), optional `target` (a file or folder the evidence command must name, found from the
+item folder up: `audit/pr1` in the item, `impl/agent-handoff/Clock.lean` beside a capstone part;
+the command names it from the course root, and the path must exist, open-CP2-requests §13) and
 optional `lesson` (remediation). A file with every verdict empty is in its starter state; once one
 is filled, every table must be. A wrong verdict or evidence names the fixture and its lesson, never
 the right answer.
 
 Answer files (`<item>/ANSWERS.toml`, open-04-gate-skill-checks §6; the "name the step" and
 "predict the goal" items of 04, 07 and 10): one table per question with `answer = ""`; the
-protected file gives `answer` (a string or a list of accepted strings) and optional `lesson`.
-Answers are compared after trimming and collapsing spaces; case counts. Owner: engine owner.
+protected file gives `answer` (a string or a list of accepted strings), optional `lesson` and
+optional `hint` (the sentence a wrong answer prints). Answers are compared by `normAnswer`; case
+counts. Under `--reference` (and `check --all`) the learner's file is written from the protected
+one (first answer; the verdict and its first evidence command on the target), so a reference run
+checks that the protected file grades itself (open-12-06-requests §1). Owner: engine owner.
 -/
 
 namespace Prove
@@ -105,41 +110,78 @@ def namesPath (x t : String) : Bool :=
 #guard namesPath "chapters/12/gate/audit/pr1/Sort.lean" "audit/pr1" && namesPath "audit/pr1" "audit/pr1"
 #guard !namesPath "chapters/12/gate/audit/pr10/Sort.lean" "audit/pr1" && !namesPath "xaudit/pr1/A.lean" "audit/pr1"
 
+/-- A path argument as the course root sees it: `/` separators, no leading `./`. -/
+def normArg (x : String) : String :=
+  let x := x.replace "\\" "/"
+  ((Text.dropPrefix? x "./").getD x)
+
+/-- The argument of a learner's evidence command that names the answer's target (a path relative
+to the course root: the target itself, or a path inside a target folder). -/
+def targetArg? (cmd : String) (a : AuditAnswer) : Option String := do
+  let t ← a.target
+  let _ :: args ← proveWords cmd | none
+  (args.map normArg).find? fun x => x == t || x.startsWith (t ++ "/")
+
 /-- Does a learner's evidence command fit an answer? Its subcommand is one of the accepted ones
 (`dev facts` counts as `dev`), and it names the target path when the answer has one. -/
 def evidenceFits (cmd : String) (a : AuditAnswer) : Bool :=
   match proveWords cmd with
   | some (sub :: args) =>
-    a.evidence.any (fun e => e == sub || e == s!"{sub} {args.headD ""}") &&
-      (a.target.map fun t => args.any (namesPath · t)).getD true
+    a.evidence.any (fun e => e == sub || e == s!"{sub} {args.headD ""}") && (a.target.isNone || (targetArg? cmd a).isSome)
   | _ => false
 
-#guard evidenceFits "./prove axioms chapters/12/gate/audit/pr1/Sort.lean"
-  { id := "pr1", verdict := "reject", evidence := #["axioms"], target := some "audit/pr1", lesson := none }
-#guard !evidenceFits "./prove check chapters/12/gate/audit/pr1/Sort.lean"
-  { id := "pr1", verdict := "reject", evidence := #["axioms"], target := some "audit/pr1", lesson := none }
-#guard !evidenceFits "./prove axioms chapters/12/gate/audit/pr2/Sort.lean"
-  { id := "pr1", verdict := "reject", evidence := #["axioms"], target := some "audit/pr1", lesson := none }
+private def pr1 : AuditAnswer :=
+  { id := "pr1", verdict := "reject", evidence := #["axioms"], target := some "chapters/12/gate/audit/pr1", lesson := none }
+#guard evidenceFits "./prove axioms chapters/12/gate/audit/pr1/Sort.lean" pr1
+#guard !evidenceFits "./prove check chapters/12/gate/audit/pr1/Sort.lean" pr1
+#guard !evidenceFits "./prove axioms chapters/12/gate/audit/pr2/Sort.lean" pr1
+#guard !evidenceFits "./prove axioms audit/pr1/Sort.lean" pr1 && !evidenceFits "./prove axioms x/chapters/12/gate/audit/pr1" pr1
 
-/-- Grade a learner's `VERDICTS.toml` against the protected one. -/
+/-- The target of a protected verdict, relative to the course root: `t` under the item folder or
+the nearest folder above it that holds it. -/
+def findTarget (root dir : FilePath) (t : String) : IO (Option String) := do
+  let mut d := dir
+  for _ in [0:12] do
+    if ← (d / t).pathExists then return relativeTo? root (d / t)
+    if d.normalize == root.normalize then return none
+    d := d.parent.getD root
+  return none
+
+/-- A TOML basic string. -/
+def tomlStr (s : String) : String := "\"" ++ (s.replace "\\" "\\\\").replace "\"" "\\\"" ++ "\""
+
+#guard tomlStr "a\"b" == "\"a\\\"b\""
+
+/-- Grade a learner's `VERDICTS.toml` against the protected one (with `reference`, a file written
+from the protected one). -/
 def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath solutionPath : FilePath)
-    (rel : String) : IO ItemResult := do
+    (rel : String) (reference : Bool := false) : IO ItemResult := do
   let base : ItemResult := { id := toString f.id, file := rel, lesson, starter := false,
                              target := .pass, observed := {}, met := false, findings := #[], log := "" }
   let fail := fun (fs : Array Finding) =>
     { base with findings := fs, observed := { failedChecks := fs.map fun x => s!"{x.check.slug}: {x.message}" } }
-  let protected_ ← match ← parseVerdictTables (← IO.FS.readFile solutionPath) ((relativeTo? c.layout.root solutionPath).getD solutionPath.toString) with
+  let solRel := (relativeTo? c.layout.root solutionPath).getD solutionPath.toString
+  let protected_ ← match ← parseVerdictTables (← IO.FS.readFile solutionPath) solRel with
     | .ok t => pure t
     | .error e => throw <| IO.userError s!"course problem: {e}"
-  let answers : Array AuditAnswer := protected_.map fun (id, t) =>
-    { id, verdict := ((t.find? `verdict).bind strOf?).getD "",
-      evidence := ((t.find? `evidence).bind strsOf?).getD #[],
-      target := (t.find? `target).bind strOf?, lesson := (t.find? `lesson).bind strOf? }
-  unless ← learnerPath.pathExists do
-    return fail #[Finding.mk' .overlay .fail s!"{auditFile} is missing from {f.relDir}; restore it from the course (for example `git checkout -- {f.relDir}/{auditFile}`)"]
-  let text ← match ← readLearnerToml learnerPath rel with
-    | .ok t => pure t
-    | .error e => return fail #[Finding.mk' .overlay .fail e]
+  let answers ← protected_.mapM fun (id, t) => do
+    let target ← match (t.find? `target).bind strOf? with
+      | none => pure none
+      | some x => match ← findTarget c.layout.root f.dir x with
+        | some r => pure (some r)
+        | none => throw <| IO.userError s!"course problem: {solRel}: the target `{x}` of `{id}` is no file or folder at or above {f.relDir}"
+    return ({ id, verdict := ((t.find? `verdict).bind strOf?).getD "",
+              evidence := ((t.find? `evidence).bind strsOf?).getD #[],
+              target, lesson := (t.find? `lesson).bind strOf? } : AuditAnswer)
+  let text ← if reference then
+      pure ("\n".intercalate (answers.toList.map fun a =>
+        s!"[{a.id}]\nverdict = {tomlStr a.verdict}\nevidence = {tomlStr s!"./prove {a.evidence[0]?.getD "check"} {a.target.getD f.relDir}"}\n"))
+    else do
+      unless ← learnerPath.pathExists do
+        return fail #[Finding.mk' .overlay .fail s!"{auditFile} is missing from {f.relDir}; restore it from the course (for example `git checkout -- {f.relDir}/{auditFile}`)"]
+      match ← readLearnerToml learnerPath rel with
+      | .ok t => pure t
+      | .error e => return fail #[Finding.mk' .overlay .fail e]
   let mine ← match ← parseVerdictTables text rel with
     | .ok t => pure t
     | .error e => return fail #[Finding.mk' .syntaxLints .fail s!"{auditFile} does not parse as TOML: {e}"]
@@ -171,29 +213,42 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
         s!"`{a.id}`: this verdict does not match the evidence; run the commands again and read what they say about this pull request" (lesson := a.lesson))
     else if (Text.trim ev).isEmpty then
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: the verdict needs its evidence, the `./prove` command whose output shows it")
-    else if !evidenceFits ev a then
+    else if !evidenceFits ev a || !(← ((targetArg? ev a).map fun x => (c.layout.root / x).pathExists).getD (pure true)) then
       let why := if (proveWords ev).isNone then "it is not a `./prove` command"
-        else "its output does not show what decides this verdict, or it does not name this pull request's files"
+        else "its output does not show what decides this verdict, or it does not name this pull request's files (name them from the course root, as `./prove` runs there)"
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: `{Text.trim ev}` is not the evidence: {why}" (lesson := a.lesson))
   if fs.isEmpty then
     return { base with met := true, decls := ids,
-                       note := some s!"goal met: every verdict matches the protected verdicts, each with its evidence command ({ids.size} pull requests)" }
+                       note := some s!"goal met: every verdict matches the protected verdicts, each with its evidence command ({ids.size} {if ids.size == 1 then "entry" else "entries"})" }
   return { fail fs with decls := ids }
 
 def answersFile : String := "ANSWERS.toml"
 
-/-- An answer as compared: trimmed, inner whitespace collapsed. Case is kept: `p` and `P` are
-different names in a goal (regression red team). -/
+/-- A character that is not part of a name (an operator or a bracket): spaces next to it do not
+change what Lean reads (`k+1` is `k + 1`). -/
+def opChar (ch : Char) : Bool :=
+  if ch.val < 128 then !(ch.isAlphanum || "_'.!?".contains ch) else "∧∨¬→←↔∀∃≤≥≠∣⊢×∘∈∉⊆∪∩⟨⟩▸·•".contains ch
+
+/-- An answer as compared: a trailing `-- comment` dropped, `<-` and `->` read as `←` and `→`,
+inner whitespace collapsed, and spaces next to an operator dropped (open-10-engine-requests §6.1,
+open-07-gate-answers-reference round 1). Case is kept: `p` and `P` are different names in a goal
+(regression red team). -/
 def normAnswer (s : String) : String :=
-  " ".intercalate ((s.split Char.isWhitespace).toList.map (·.toString) |>.filter (!·.isEmpty))
+  let s := (((s.splitOn " --").headD s).replace "<-" "←").replace "->" "→"
+  let ws := ((s.split Char.isWhitespace).toList.map (·.toString) |>.filter (!·.isEmpty))
+  let joined := ws.foldl (fun acc w => if acc.isEmpty then w
+    else if opChar (acc.toList.getLastD ' ') || opChar (w.toList.headD ' ') then acc ++ w else acc ++ " " ++ w) ""
+  joined
 
 #guard normAnswer "  s3 \n" == "s3"
 #guard normAnswer "P" != normAnswer "p"
-#guard normAnswer "a  ∧\tb" == "a ∧ b"
+#guard normAnswer "a  ∧\tb" == normAnswer "a∧b" && normAnswer "k+1" == normAnswer "k + 1"
+#guard normAnswer "rw [<- h] -- why" == normAnswer "rw [← h]" && normAnswer "f x" != normAnswer "fx"
 
-/-- Grade a learner's `ANSWERS.toml` against the protected one. -/
+/-- Grade a learner's `ANSWERS.toml` against the protected one (with `reference`, a file written
+from the protected one). -/
 def gradeAnswers (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath solutionPath : FilePath)
-    (rel : String) : IO ItemResult := do
+    (rel : String) (reference : Bool := false) : IO ItemResult := do
   let base : ItemResult := { id := toString f.id, file := rel, lesson, starter := false,
                              target := .pass, observed := {}, met := false, findings := #[], log := "" }
   let fail := fun (fs : Array Finding) =>
@@ -201,11 +256,15 @@ def gradeAnswers (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath
   let protected_ ← match ← parseVerdictTables (← IO.FS.readFile solutionPath) ((relativeTo? c.layout.root solutionPath).getD solutionPath.toString) with
     | .ok t => pure t
     | .error e => throw <| IO.userError s!"course problem: {e}"
-  unless ← learnerPath.pathExists do
-    return fail #[Finding.mk' .overlay .fail s!"{answersFile} is missing from {f.relDir}; restore it from the course (for example `git checkout -- {f.relDir}/{answersFile}`)"]
-  let text ← match ← readLearnerToml learnerPath rel with
-    | .ok t => pure t
-    | .error e => return fail #[Finding.mk' .overlay .fail e]
+  let text ← if reference then
+      pure ("\n".intercalate (protected_.toList.map fun (id, t) =>
+        s!"[{id}]\nanswer = {tomlStr ((((t.find? `answer).bind strsOf?).getD #[])[0]?.getD "")}\n"))
+    else do
+      unless ← learnerPath.pathExists do
+        return fail #[Finding.mk' .overlay .fail s!"{answersFile} is missing from {f.relDir}; restore it from the course (for example `git checkout -- {f.relDir}/{answersFile}`)"]
+      match ← readLearnerToml learnerPath rel with
+      | .ok t => pure t
+      | .error e => return fail #[Finding.mk' .overlay .fail e]
   let mine ← match ← parseVerdictTables text rel with
     | .ok t => pure t
     | .error e => return fail #[Finding.mk' .syntaxLints .fail s!"{answersFile} does not parse as TOML: {e}"]
@@ -224,9 +283,13 @@ def gradeAnswers (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath
     let a := normAnswer (answerOf t)
     let accepted := (((pt.find? `answer).bind strsOf?).getD #[]).map normAnswer
     let lesson := (pt.find? `lesson).bind strOf?
+    -- the same answer up to brackets and case: the form, not the reading, is off (open-CP2 §14)
+    let loose := fun (x : String) => (x.toList.filter (!"()".contains ·)).map Char.toLower
+    let why := if accepted.any (loose · == loose a) then "check the form the task asks for (brackets, case)"
+      else ((pt.find? `hint).bind strOf?).getD "look at the proof state again"
     if a.isEmpty then fs := fs.push (Finding.mk' .markers .fail s!"`{id}` has no answer yet")
     else unless accepted.contains a do
-      fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{id}`: `{Text.trim (answerOf t)}` is not the answer; look at the proof state again" (lesson := lesson))
+      fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{id}`: `{Text.trim (answerOf t)}` is not the answer; {why}" (lesson := lesson))
   if fs.isEmpty then
     return { base with met := true, decls := ids,
                        note := some s!"goal met: every answer matches the protected answers ({ids.size} question{if ids.size == 1 then "" else "s"})" }

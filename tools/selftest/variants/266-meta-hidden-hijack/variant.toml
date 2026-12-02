@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = '`meta = "same-file"`: a `macro_rules` that turns only the hidden suite statement `a = 1 ∧ b` into `True` (the locked statement untouched) fails check 16: each hidden declaration must state what the fragment of the course states (regression red team)'
+item    = "43-03-ex1"
+file    = "Both.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'the hidden check `Both.Hidden.hidden_both` no longer states what the course wrote: after your file it reads `∀ \(a b : Nat\), a = 1 → b = 2 → True`'
+owner   = "GRADE"

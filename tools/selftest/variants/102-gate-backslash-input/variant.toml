@@ -5,6 +5,6 @@ file    = "DeMorgan.lean"
 command = "check"
 verdict = "fail"
 exit    = 1
-message = 'line 12, column 13: unexpected token(.|\n)*`\\not` is how an editor with Lean support types `¬`'
+message = 'line 12, column 12: unexpected token(.|\n)*`\\not` is how an editor with Lean support types `¬`'
 absent  = 'elaborated: [^\n]*Missing cases|got parse-error'
 owner   = "CLI"

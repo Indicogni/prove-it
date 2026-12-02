@@ -7,8 +7,12 @@ import Common.Text
 The restricted YAML subset of AUTHORING §7.3, parsed by our own code: `key: value` lines between
 two `---` lines, where a value is a string, an integer, a boolean or a flow list `[a, b]`. No
 nesting, anchors or multi-line strings; anything else is rejected. A ` #` (space then hash)
-starts a trailing comment; a string that needs `#` or leading/trailing spaces is written in
-double quotes. FROZEN.
+outside double quotes and outside a flow list starts a trailing comment; a string that needs `#`
+or leading/trailing spaces is written in double quotes. A flow-list item is split at commas
+outside double quotes, so a construct token with `,`, `[`, `]`, `{` or `}` is written quoted
+(`"{ x := … }"`, `"⟨hp, hq⟩"`, `"[C α]"`); unquoted items may start with `{`, `@`, `!`, `%`,
+`*`, `>`, `&`, `|` or a backtick (`{α}`, `@f`, `>>=`), which a scalar outside a list may not
+(open-02-01-front-matter-constructs, open-02-06-do-requests §3). FROZEN.
 -/
 
 namespace Common
@@ -56,10 +60,30 @@ def list? (fm : FrontMatter) (k : String) : Option (Array String) :=
 
 end FrontMatter
 
-private def stripComment (s : String) : String :=
-  match s.splitOn " #" with
-  | first :: _ :: _ => first
-  | _ => s
+/-- `s` up to a ` #` comment that starts outside double quotes and outside `[…]`. -/
+private def stripComment (s : String) : String := Id.run do
+  let cs := s.toList.toArray
+  let mut q := false
+  let mut d : Int := 0
+  for h : i in [0:cs.size] do
+    let ch := cs[i]
+    if ch == '"' then q := !q
+    else if !q && ch == '[' then d := d + 1
+    else if !q && ch == ']' then d := d - 1
+    else if !q && d ≤ 0 && ch == '#' && i > 0 && cs[i - 1]! == ' ' then
+      return String.ofList (cs.extract 0 (i - 1)).toList
+  return s
+
+/-- A flow list's inside, split at the commas outside double quotes. -/
+private def splitItems (s : String) : Array String := Id.run do
+  let mut out := #[]
+  let mut cur : List Char := []
+  let mut q := false
+  for ch in s.toList do
+    if ch == '"' then q := !q
+    if ch == ',' && !q then out := out.push (String.ofList cur.reverse); cur := []
+    else cur := ch :: cur
+  return out.push (String.ofList cur.reverse)
 
 private def unquote? (s : String) : Option String :=
   if s.length ≥ 2 && s.startsWith "\"" && s.endsWith "\"" then
@@ -67,7 +91,7 @@ private def unquote? (s : String) : Option String :=
     if inner.contains '"' then none else some inner
   else none
 
-private def scalar (s : String) : Except String FMValue := do
+private def scalar (s : String) (inList : Bool := false) : Except String FMValue := do
   let s := Text.trim s
   if s.startsWith "\"" then
     match unquote? s with
@@ -78,8 +102,9 @@ private def scalar (s : String) : Except String FMValue := do
   if !s.isEmpty && s.toList.all Char.isDigit then return .int s.toNat!
   if s.startsWith "-" && s.length > 1 && (s.toList.drop 1).all Char.isDigit then
     return .int (-(String.ofList (s.toList.drop 1)).toNat!)
-  for bad in ["{", "&", "*", "|", ">", "!", "%", "@", "`"] do
-    if s.startsWith bad then throw s!"unsupported YAML value `{s}`"
+  unless inList do
+    for bad in ["{", "&", "*", "|", ">", "!", "%", "@", "`"] do
+      if s.startsWith bad then throw s!"unsupported YAML value `{s}`; write it in double quotes"
   return .str s
 
 private def parseValue (raw : String) : Except String FMValue := do
@@ -88,9 +113,9 @@ private def parseValue (raw : String) : Except String FMValue := do
     unless v.endsWith "]" do throw s!"a flow list must end with `]`: {v}"
     let inner := Text.trim (String.ofList ((v.toList.drop 1).dropLast))
     if inner.isEmpty then return .list #[]
-    let items ← (inner.splitOn ",").toArray.mapM fun it => do
-      if (Text.trim it).startsWith "[" then throw "nested lists are not allowed"
-      match ← scalar it with
+    let items ← (splitItems inner).mapM fun it => do
+      if (Text.trim it).startsWith "[" then throw s!"nested lists are not allowed (write `{Text.trim it}` in double quotes)"
+      match ← scalar it (inList := true) with
       | .str s => pure s
       | _ => pure (Text.trim it)   -- numbers and booleans keep their text (`[04-02-a, 7]`)
     return .list items
@@ -147,5 +172,9 @@ lab_model: 05-connectives/examples/OrSwap
 #guard (FrontMatter.parse "---\na:\n  b: 1\n---\n").toBool == false
 #guard (FrontMatter.parse "---\na: &x\n---\n").toBool == false
 #guard (FrontMatter.parse "---\na: 1\n").toBool == false
+#guard (FrontMatter.parse "---\nc: [structure, \"{ x := … }\", \"⟨hp, hq⟩\", {α}, @f, #eval, \"[C α]\"]  # x\n---\n").toOption.map (·.list? "c") ==
+  some (some #["structure", "{ x := … }", "⟨hp, hq⟩", "{α}", "@f", "#eval", "[C α]"])
+#guard (FrontMatter.parse "---\nc: [a, [b]]\n---\n").toBool == false
+#guard (FrontMatter.parse "---\nc: @f\n---\n").toBool == false
 
 end Common

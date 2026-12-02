@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-03 What lesson 10-03 (`grind`) needs from the site, the engine and the integrator
 
-Status: open. Recorded 2026-12-01 by the 10-03 lesson builder. Blocking only for 10-03's "lint: 0 errors" (§16.2, item 1); everything else has a working form today and a restore step below. The lesson does not edit `tools/`, `site/`, `chapter.json` or `figures.json`.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Recorded 2026-12-01 by the 10-03 lesson builder. Blocking only for 10-03's "lint: 0 errors" (§16.2, item 1); everything else has a working form today and a restore step below. The lesson does not edit `tools/`, `site/`, `chapter.json` or `figures.json`.
 
 ## 1. The construct `@[grind]` cannot be written in lesson front matter (site and engine readers)
 
@@ -62,3 +62,7 @@ Read-the-error uses `10-automation/demos/OmegaCongruence` today, and the `grind`
 **Chapter applied.** `chapter.json` and the 10-03 front matter now both list `attr-grind`, the registry's id for `@[grind]` (`generated/constructs.core.json`); 10-01 does the same with `attr-simp` (`open-10-01-simp-lesson.md` §6). With that spelling `node site/build.mjs` and `./prove dev gen --check` report no chapter 10 error. `node scripts/ci/split-check.mjs` now reports "10-03: constructs disagree with generated/schedule.constructs.json", because the schedule row still says `"items": ["@[grind]"]`. That row belongs to the integrator: `open-10-integrator-requests.md` §8 asks to respell it `attr-grind`.
 
 New figure: I66b (the e-matching cascade, three frames), registered in `figures/figures.json` and `chapter.json`; I66's form is now `F` (stepped frames).
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved.** The registry key `@[grind]` is respelled `attr-grind` in the registry and the schedule.

@@ -112,6 +112,7 @@
  "x/10-mx": "/learn/prove-it/10-automation/#10-mx",
  "x/10-gate-twin": "/learn/prove-it/10-automation/#10-gate-twin",
  "x/10-gate": "/learn/prove-it/10-automation/#10-gate",
+ "x/10-ai2": "/learn/prove-it/10-automation/#10-ai2",
  "x/10-ai1": "/learn/prove-it/10-automation/#10-ai1",
  "x/10-05-st":
  "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/#10-05-st",
@@ -237,6 +238,8 @@
  "/learn/prove-it/08-induction/04-when-the-hypothesis-is-too-weak/#08-04-ex1",
  "x/08-03-st":
  "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/#08-03-st",
+ "x/08-03-ex3":
+ "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/#08-03-ex3",
  "x/08-03-ex2m":
  "/learn/prove-it/08-induction/03-trees-one-hypothesis-per-child/#08-03-ex2m",
  "x/08-03-ex2":
@@ -264,6 +267,7 @@
  "x/07-review": "/learn/prove-it/07-equality/#07-review",
  "x/07-gate-twin": "/learn/prove-it/07-equality/#07-gate-twin",
  "x/07-gate": "/learn/prove-it/07-equality/#07-gate",
+ "x/07-ai2": "/learn/prove-it/07-equality/#07-ai2",
  "x/07-ai1": "/learn/prove-it/07-equality/#07-ai1",
  "x/07-05-st":
  "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/#07-05-st",

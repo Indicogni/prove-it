@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "a supplied definition whose `decreasing_by` is a GAP keeps its body: check 8 compares bodies up to proofs (open-09-engine-requests §1)"
+item    = "05-02-ex3"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'definitions unchanged'
+owner   = "GRADE"

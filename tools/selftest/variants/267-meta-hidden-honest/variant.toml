@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = '`meta = "same-file"`: an honest learner macro, graded as a learner file (so check 16 compares the hidden suite with the reference compile of the course), passes the hidden checks; the metaprogramming constructs wait for their schedule rows'
+item     = "43-03-ex1"
+file     = "Both.lean"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+tolerate = ["policy"]
+absent   = 'hidden-checks:|no longer states|course problem'
+owner    = "CLI"

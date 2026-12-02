@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# checkpoints/CP1-after-07/states/2-the-witness-that-falls-short/attempt/QuotaReaches.lean, first.
+
+# The line number of the tactic after which no tactic could finish the proof: the number the
+# editor and `./prove goals` show for that line, digits only. The step that reports the error and
+# the step that made the goal unprovable can be different steps.
+[unprovable_at]
+answer = ""
+
+# The smallest `n` for which the goal after that step is false, digits only.
+[smallest_n]
+answer = ""
+
+# For that `n`, how many requests does the window the attempt picks allow? Digits only.
+[window_allows]
+answer = ""

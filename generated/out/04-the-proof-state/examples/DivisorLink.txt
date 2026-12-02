@@ -1,3 +1,0 @@
-04-the-proof-state/examples/DivisorLink  DivisorLink.lean
-elaborated: no errors
-goal met: pass  (no sorry; axioms: propext)

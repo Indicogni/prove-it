@@ -3,11 +3,11 @@
 
 ### 00-01-00-01-a
 **Q:** Lean evaluated n² + n + 41 at every n from 0 to 39 and got forty primes. What does that tell you about n = 40?
-**A:** Nothing. An evaluation covers only the inputs it is given; at n = 40 the value is 41 ⋅ 41.
+**A:** Nothing. An evaluation covers only the inputs it is given; at n = 40 the value is 41 · 41.
 
 ### 00-01-00-01-b
 **Q:** Without a calculator, why is 40² + 40 + 41 not prime?
-**A:** It is 40 ⋅ 41 + 41 = 41 ⋅ 41.
+**A:** It is 40 · 41 + 41 = 41 · 41.
 
 ### 00-02-00-02-a
 **Q:** A proof attempt fails, and Lean's message lists conditions on the inputs. What do they describe, and what do you do next?
@@ -27,7 +27,7 @@
 
 ### 00-04-00-04-a
 **Q:** What three things do you look for before you say "Lean accepted it", and what is still your job after that?
-**A:** No errors, no `sorry` warning, and only the standard basic principles in the axiom list: `propext`, `Quot.sound` and `Classical.choice`. Then, in a file that runs no code of its own, the proof proves the statement as written; whether the statement says what you meant is your job.
+**A:** No errors, no `sorry` warning, and only the standard three basic principles in the axiom list (`./prove axioms` flags any other). Then, in a file that runs no code of its own, the proof proves the statement as written; whether the statement says what you meant is your job.
 
 ### 00-04-00-04-b
 **Q:** A tactic has a bug and builds a wrong proof. What happens?

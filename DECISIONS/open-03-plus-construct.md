@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 `+` (and `*`) written in a learner's answer is refused as "not part of the course yet"
 
-Status: open (integrator, construct registry). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (integrator, construct registry). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
 
 ## Evidence
 
@@ -22,3 +22,7 @@ HINTS `03-02-ex3 hint 3` says (round 2 wording, a plain course rule): "If you ap
 ## Request
 
 Construct rows for `«term_+_»` and `«term_*_»` (binary `+` and `*` on numbers) at chapter 01 (01-01, where `#eval 2 + 3` first appears), so learners may write arithmetic in answers from then on.
+
+## Integrator resolution (2026-12-01)
+
+**Resolved** (canonical: `open-01-construct-rows.md`): `+` and `*` are introduced at 01-01 and 01-00.

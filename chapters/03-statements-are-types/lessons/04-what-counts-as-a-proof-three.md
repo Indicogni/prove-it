@@ -63,7 +63,7 @@ Start with commit b. `demos/AsciiBar.lean` contains the line of the prompt, type
 
 {{output 03-statements-are-types/demos/AsciiBar}}
 
-Now commit a. `decide` proves `3 ∣ 12` by running the library's decision procedure for `∣` (lesson 01-05). So why not prove the divisibility chain the same way? Here is the attempt, and the message Lean prints, locked in the comment by `#guard_msgs` (`demos/DecideNeedsNumbers.lean`):
+Now commit a. `decide` proves `3 ∣ 12` by running the library's decision procedure for `∣` ({{lesson 01-05}}, or {{lesson 01-00}} on the fast lane). So why not prove the divisibility chain the same way? Here is the attempt, and the message Lean prints, locked in the comment by `#guard_msgs` (`demos/DecideNeedsNumbers.lean`):
 
 ```lean
 /--
@@ -77,7 +77,7 @@ theorem chain (a b c : Nat) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c := by
   decide
 ```
 
-A **free variable** is a name such as `a` that stands for no particular number. Here the goal mentions `a`, `b` and `c`, so there is nothing fixed to compute with. And even the claim for every `a`, `b` and `c` ranges over all of ℕ, which no decision procedure can run through (lesson 03-01 showed a claim about every `n` below a bound, which `decide` can settle). (The hint names an option of `decide` that this lesson does not use.) Checking examples, by hand or by machine, is not proving the general claim.
+A **free variable** is a name such as `a` that stands for no particular number. Here the goal mentions `a`, `b` and `c`, so there is nothing fixed to compute with. And even the claim for every `a`, `b` and `c` ranges over all of ℕ, which no decision procedure can run through ({{lesson 03-01}} showed a claim about every `n` below a bound, which `decide` can settle). (The hint names an option of `decide` that this lesson does not use.) Checking examples, by hand or by machine, is not proving the general claim.
 
 With both settled, practise reading divisibility goals:
 
@@ -85,7 +85,7 @@ With both settled, practise reading divisibility goals:
 Before each step, read the goal aloud and say which hypothesis or named fact the step uses. The last proof has no hypothesis and no named fact. What does `decide` do there instead?
 :::
 
-Every step carries the SAFE badge of lesson 03-01.
+Every step carries the SAFE badge of {{lesson 03-01}}.
 
 :::reveal a
 The correct answer is the one that starts "b = a · k and c = b · m". It unpacks the definition, uses both assumptions, does one piece of algebra, and ends with the claim. REASON builds this proof line by line and grades it.
@@ -98,7 +98,7 @@ A Lean proof and a paper proof meet the same standard, but one does not turn int
 :::
 
 :::reveal b
-Lean stops with a parse error (lesson 03-02): it could not even read the line as Lean, so nothing was checked. Read the first line of the LAB output that contains `error:`. Lean read the keyboard bar as the start of one case of a `match`, like the line `| 0 => true` in the definition of `isEven` (lesson 03-01; chapter 02 taught definitions by cases). After a case's pattern Lean waits for `=>`, so it stopped at `:=`. The second error comes from the same misreading: Lean took `3` alone as the type of the theorem, and a number is not a type (`Sort ?u` in the message means "some type").
+Lean stops with a parse error ({{lesson 03-02}}): it could not even read the line as Lean, so nothing was checked. Read the first line of the LAB output that contains `error:`. Lean read the keyboard bar as the start of one case of a `match`, like the line `| 0 => true` in the definition of `isEven` ({{lesson 03-01}}; chapter 02 taught definitions by cases). After a case's pattern Lean waits for `=>`, so it stopped at `:=`. The second error comes from the same misreading: Lean took `3` alone as the type of the theorem, and a number is not a type (`Sort ?u` in the message means "some type").
 :::
 
 :::misconception M88 src=chapters/03-statements-are-types/demos/AsciiBar.lean
@@ -119,7 +119,7 @@ A **proof** of a claim is a finite list of statements. Each one is:
 - a **hypothesis**: something the claim lets you assume ("assume a divides b");
 - a **definition**, unpacked ("a divides b means b = a · k for some k");
 - a **named fact**, a lemma proved before, applied to earlier statements ("by associativity of multiplication", or {{name Nat.dvd_trans}});
-- a statement that follows from earlier statements in the list by a rule of logic: from "if P then Q" and P, conclude Q (in Lean, applying a function, lesson 03-02).
+- a statement that follows from earlier statements in the list by a rule of logic: from "if P then Q" and P, conclude Q (in Lean, applying a function, {{lesson 03-02}}).
 
 The last statement is the claim. "It is clear that" is fine on paper when the reader can supply the step; "a few numbers worked" never is.
 :::
@@ -137,7 +137,7 @@ The question about unpacking definitions is this course's standard for paper exe
 
 ### The symbol `∣`
 
-`a ∣ b` is read "a divides b"; you type `∣` as `\mid`, never with the bar key (commit b). It is a statement, of type `Prop` (lesson 03-01), as `demos/DvdCards.lean` shows:
+`a ∣ b` is read "a divides b"; you type `∣` as `\mid`, never with the bar key (commit b). It is a statement, of type `Prop` ({{lesson 03-01}}), as `demos/DvdCards.lean` shows:
 
 ```lean
 /-- info: 3 ∣ 12 : Prop -/
@@ -181,7 +181,7 @@ info: @[instance_reducible] def Nat.instDvd : Dvd Nat :=
 #print Nat.instDvd
 ```
 
-Ignore the bracketed tag, the name `Nat.instDvd` and the wrapper `Dvd Nat`: they say how Lean attaches the symbol `∣` to `Nat`. The part after `dvd :=` is a function that takes `a` and `b` and returns the statement "there exists a `c` with `b = a * c`" (`∃` is read "there exists", from the card in lesson 00-03; chapter 06 teaches it). That is the textbook definition, word for word. The paper proof in this lesson unpacks exactly this.
+Ignore the bracketed tag, the name `Nat.instDvd` and the wrapper `Dvd Nat`: they say how Lean attaches the symbol `∣` to `Nat`. The part after `dvd :=` is a function that takes `a` and `b` and returns the statement "there exists a `c` with `b = a * c`" (`∃` is read "there exists", from the card in {{lesson 00-03}}; chapter 06 teaches it). That is the textbook definition, word for word. The paper proof in this lesson unpacks exactly this.
 :::
 
 ### Two library facts
@@ -198,7 +198,7 @@ The library proves the two facts this lesson needs. `#check` prints them (`demos
 #check Nat.dvd_trans
 ```
 
-Read the first card aloud: "for any natural number a, a divides a", so `Nat.dvd_refl 6` proves `6 ∣ 6`. Read the second: "give me proofs that a divides b and that b divides c, and I give you a proof that a divides c", a function from proofs to a proof (lesson 03-02). The curly braces mark `a`, `b` and `c` as **implicit arguments** (lesson 01-04): Lean fills them in from the proofs you pass.
+Read the first card aloud: "for any natural number a, a divides a", so `Nat.dvd_refl 6` proves `6 ∣ 6`. Read the second: "give me proofs that a divides b and that b divides c, and I give you a proof that a divides c", a function from proofs to a proof ({{lesson 03-02}}). The curly braces mark `a`, `b` and `c` as **implicit arguments** ({{lesson 01-04}}, or {{lesson 01-00}} on the fast lane): Lean fills them in from the proofs you pass.
 
 The order of the two proofs matters. `demos/ChainWrongOrder.lean` gives the link to `c` first:
 
@@ -290,9 +290,9 @@ The Lean proof cites {{name Nat.dvd_trans}}; the paper proof unpacks the definit
 
 A **proof pattern** is the overall shape of an argument. Every proof in this chapter is a **direct proof**: start from the hypotheses and chain named facts until you reach the claim. Other shapes have their own Lean moves, mostly in later chapters.
 
-:::figure I149 caption="What you're looking at: proof patterns, each with its idea, Lean move and lesson. Solid cards are usable now; dashed cards come later." misread="contradiction and contrapositive are the same move"
+:::figure I149 caption="What you're looking at: proof patterns, each with its idea, Lean move and lesson. Solid cards are usable now; dotted cards come later." misread="contradiction and contrapositive are the same move"
 
-Two cards are yours now. A direct proof is a term, often written with `exact`. **Refuting by computing** shows that a claim about fixed values is false: its decision procedure answers `false`, and you prove `decide P = false`, its Bool form (lesson 03-01). That is one case, settled by running a program. A **counterexample** is a different move: it refutes a claim about every case with one case where it fails, as "every odd number is prime" fails at 9. In Lean that waits for chapter 06. Cases ({{lesson 05-02}}), proving not P ({{lesson 05-03}}), contradiction and contrapositive ({{lesson 05-06}}) and induction (chapter 08) come later. On the map, proving not P stops at the wall, False, because False is what it must reach; contradiction stops at the same wall and turns back, because from False it still has to get to C.
+Two cards are yours now. A direct proof is a term, often written with `exact`. **Refuting by computing** shows that a claim about fixed values is false: its decision procedure answers `false`, and you prove `decide P = false`, its Bool form ({{lesson 03-01}}). That is one case, settled by running a program. A **counterexample** is a different move: it refutes a claim about every case with one case where it fails, as "every odd number is prime" fails at 9. In Lean that waits for chapter 06. Cases ({{lesson 05-02}}), proving not P ({{lesson 05-03}}), contradiction and contrapositive ({{lesson 05-06}}) and induction (chapter 08) come later. On the map, proving not P stops at the wall, False, because False is what it must reach; contradiction stops at the same wall and turns back, because from False it still has to get to C.
 
 :::fold Write something before opening: contradiction and contrapositive both involve "not". How do they differ?
 A proof by **contradiction** of a claim C assumes "not C" and ends at an impossibility, such as a statement and its opposite both holding. It proves C itself.
@@ -311,7 +311,7 @@ Lean's `∣` on `Nat` is the textbook definition: `a ∣ b` when `b = a * c` for
 :::
 
 :::not-proved
-`dvd_chain` and `batch_chain` are about `Nat` only, not `Int`. Both rest on the library lemma {{name Nat.dvd_trans}} and its axioms. The file's axioms: {{fact 03-statements-are-types/examples/DivisibilityChain axioms}}: propositional extensionality, which says that two statements that imply each other are equal; it comes with the library's divisibility facts (lesson 03-03 reads axiom lists). The batch chain says nothing about how a real export job splits its records: the job's code is not in the file.
+`dvd_chain` and `batch_chain` are about `Nat` only, not `Int`. Both rest on the library lemma {{name Nat.dvd_trans}} and its axioms. The file's axioms: {{fact 03-statements-are-types/examples/DivisibilityChain axioms}}: propositional extensionality, which says that two statements that imply each other are equal; it comes with the library's divisibility facts ({{lesson 03-03}} reads axiom lists). The batch chain says nothing about how a real export job splits its records: the job's code is not in the file.
 :::
 
 ## IN YOUR EDITOR
@@ -336,7 +336,7 @@ For the example file itself, `./prove check chapters/03-statements-are-types/exa
 
 ## PRACTICE
 
-The **Warm-up** gives you a worked proof that cites {{name Nat.dvd_refl}}, then two gaps: one cites a fact, one chains two links. The **Core** comes in two variants of the same skill, citing the two library facts in the right order and building a pair. The code variant works on batch sizes, the math variant on a chain of divisors. Do either; both count. Each graded theorem with hypotheses ends with a supplied **witness**: the theorem applied to concrete numbers, which shows that its hypotheses can all hold at once.
+The **Warm-up** gives you a worked proof that cites {{name Nat.dvd_refl}}, then two gaps: one cites a fact, one chains two links. The **Core** comes in two variants of the same skill, citing the two library facts in the right order and building a pair. The code variant works on batch sizes, the math variant on a chain of divisors. Do either; both count. Each graded theorem with hypotheses ends with a supplied witness ({{lesson 03-02}}): the theorem applied to concrete numbers, which shows that its hypotheses can all hold at once.
 
 Open them in your browser, without installing anything:
 
@@ -365,13 +365,13 @@ Compare your answers with "03-04 check your explanation" in `chapters/03-stateme
 
 ## YOUR THEOREM
 
-This is milestone 2 of your own theorem. In {{lesson 01-05}} you tested a function or a formula from your own work or coursework, and you wrote down a claim about every input that you would like to prove. Now write that claim in the three languages of this lesson:
+This is milestone 2 of your own theorem. In {{lesson 01-05}} you tested a function or a formula from your own work or coursework, and you wrote down a claim about every input that you would like to prove. The fast lane skips that milestone: if you came by {{lesson 01-00}}, pick such a function or formula now and test it on a few inputs. Now write that claim in the three languages of this lesson:
 
 1. One sentence of prose, as you would say it to a colleague.
 2. One line of logic, with `∀` for "for all" and `→` for "implies".
 3. One Lean statement, with `sorry` as its proof for now.
 
-If you have no `my-proofs/` folder yet, run `./prove my-proofs init`; it copies the course's template, with `my-proofs/MyProofs.lean`, into the folder that git ignores. Put the Lean statement in your file from milestone 1 (`MyProofs.lean` from the template, or the file you made in lesson 01-05), below your tests and inside its `namespace`. A shape to fill in:
+If you have no `my-proofs/` folder yet, run `./prove my-proofs init`; it copies the course's template, with `my-proofs/MyProofs.lean`, into the folder that git ignores. Put the Lean statement in your file from milestone 1 (`MyProofs.lean` from the template, or the file you made in {{lesson 01-05}} on the core paths), below your tests and inside its `namespace`. A shape to fill in:
 
 ```text
 theorem my_claim (x : Nat) (h : …) : … := sorry
@@ -384,7 +384,7 @@ The binders before the colon are the "for all" part, each `h` is one "if" part, 
 ./prove axioms my-proofs/MyProofs.lean
 ```
 
-Read what the check says about your theorem, and find `sorryAx` in its axiom list: the hole, as in lesson 03-03.
+Read what the check says about your theorem, and find `sorryAx` in its axiom list: the hole, as in {{lesson 03-03}}.
 
 Compare your three versions. Which words of the sentence became binders, which became named hypotheses, and which became the type after the colon? Did writing the Lean line force you to decide something the sentence left open, such as the type of a number, or what happens at 0? Keep your own work in a private repository, never in a public fork of this course.
 

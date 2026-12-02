@@ -39,6 +39,9 @@ structure PolicyInput where
   /-- Inclusive line ranges of the `helpers` region's body, where `@[simp]` and `@[grind]` on the
   learner's own declarations are always allowed (§7.6). -/
   helpers : Array (Nat × Nat) := #[]
+  /-- Declarations of the course modules compiled for this run (a `libs` variant, the item's own
+  modules in `meta = "module"`): supplied, so not library constants. -/
+  localNames : Array String := #[]
 
 /-- The body lines of the `helpers` region of a learner file (empty when it has none or the
 markers are damaged). -/
@@ -58,16 +61,18 @@ def isAttributeKind (k : String) : Bool :=
   k == "Lean.Parser.Term.attributes" || k == "Lean.Parser.Term.attrInstance" ||
     k == "Lean.Parser.Term.attrKind" || k.startsWith "Lean.Parser.Attr."
 
-/-- The lines the learner writes: each GAP region's body in the learner file, minus the leading
-header lines the challenge keeps for that region (`Gap.reconstructChallenge`). -/
+/-- The lines the learner writes: each GAP region's body in the learner file, minus the lines
+equal to a header line the challenge keeps for that region (`Gap.reconstructChallenge`), wherever
+the learner's own lines moved them (open-04-policy-shifted-lines). -/
 def learnerRanges (learner challenge : Gap.GapScan) : Array (Nat × Nat) :=
-  learner.regions.map fun r =>
+  learner.regions.flatMap fun r =>
     let kept := match challenge.regions.find? (·.id == r.id) with
       | some cr => (challenge.body cr).filter (!Gap.isPlaceholder ·)
       | none => #[]
     let body := learner.body r
-    let h := if body.extract 0 kept.size == kept then kept.size else 0
-    (r.openLine + 1 + h, r.closeLine - 1)
+    if kept.isEmpty then #[(r.openLine + 1, r.closeLine - 1)] else
+    ((List.range body.size).filter (fun i => !kept.contains body[i]!)).toArray.map fun i =>
+      (r.openLine + 1 + i, r.openLine + 1 + i)
 
 /-- The source at a range, on one line, at most 40 characters (`none` without source). -/
 def quoteAt (src : Array String) (r : Range) : Option String := do
@@ -77,24 +82,39 @@ def quoteAt (src : Array String) (r : Range) : Option String := do
   guard !t.isEmpty
   return if t.length > 40 then (t.take 40).toString ++ "…" else t
 
+/-- `lesson 05-02`, or a set's step as it is (`CP1`, `capstone-essentials`, `drills`). -/
+def pointName (l : String) : String :=
+  if (l.take 2).all Char.isDigit then s!"lesson {l}" else l
+
 /-- The lessons that introduce an entry, for "introduced in …". -/
 def introLessons (is : Array Intro) : String :=
-  ", ".intercalate ((is.map (·.lesson)).toList.eraseDups)
+  ", ".intercalate (((is.filter (·.readingOnly != some true)).map (·.lesson)).toList.eraseDups)
 
 /-- Why something introduced by `is` cannot be used at the item's lesson: introduced later, or
 introduced earlier on some paths but skipped by others (red-team round 2: "`let` is not
 available yet at 05-06: it is introduced in 02-06" read as a contradiction; the Essentials path
 skips 02-06). -/
 def notYet (inp : PolicyInput) (is : Array Intro) : String :=
-  let missing := ((pathsThrough inp.paths inp.lesson).filter (!availableOn · is inp.lesson)).map (·.name)
-  let names := missing.toList.eraseDups
-  let earlier := is.all fun i => i.lesson < inp.lesson
-  if earlier && !names.isEmpty then
+  let missing := (pathsThrough inp.paths inp.lesson).filter (!availableOn · is inp.lesson)
+  let names := (missing.map (·.name)).toList.eraseDups
+  -- skipped: none of those paths holds an introducing lesson at all (the Essentials path and
+  -- 02-06); otherwise it comes later on some path
+  let skipped := missing.all fun p => !is.any fun i => (i.path == "*" || i.path == p.name) && p.lessons.contains i.lesson
+  if skipped && !names.isEmpty then
     let list := match names.reverse with
       | last :: (rest@(_ :: _)) => s!"{", ".intercalate rest.reverse} and {last}"
       | _ => ", ".intercalate names
-    s!"is introduced in {introLessons is}, which the {list} path{if names.length == 1 then "" else "s"} through lesson {inp.lesson} {if names.length == 1 then "does" else "do"} not include, so it cannot be used here"
-  else s!"is not available yet at lesson {inp.lesson}: it is introduced in {introLessons is}"
+    s!"is introduced in {introLessons is}, which the {list} path{if names.length == 1 then "" else "s"} through {pointName inp.lesson} {if names.length == 1 then "does" else "do"} not include, so it cannot be used here"
+  else s!"is not available yet at {pointName inp.lesson}: it is introduced in {introLessons is}"
+
+/-- A syntax kind as a reader sees it: `«term_≤_»` is `≤`, `Lean.Parser.Term.doMatch` is
+`doMatch` (open-01-engine-messages §1). -/
+def prettyKind (k : String) : String :=
+  match Text.dropPrefix? k "«term" with
+  | some r => String.ofList (((r.dropSuffix "»").toString.toList.dropWhile (· == '_')).reverse.dropWhile (· == '_')).reverse
+  | none => (k.splitOn ".").getLastD k
+
+#guard prettyKind "«term_≤_»" == "≤" && prettyKind "«term-_»" == "-" && prettyKind "Lean.Parser.Term.doMatch" == "doMatch"
 
 /-- What to write instead of a construct the item's lesson cannot use, when an earlier construct
 does the same job. -/
@@ -102,24 +122,57 @@ def termAlternative : String → Option String
   | "let-term" => some "a term `have h : T := v; e` (introduced in 04-04) does the same job here"
   | _ => none
 
-/-- Why one tactic node is refused, or `none`. -/
-def tacticProblem (inp : PolicyInput) (t : WTactic) : Option String :=
+/-- What to write instead of a tactic the item's lesson cannot use, when tactics available there do
+the same job: the ids those tactics need, and the advice (open-12-split-simpa-paths: `split` and
+`simpa` are refused from 11-03 on because math-express skips 09 and 10-05). -/
+def tacticAlternative : String → Option (Array String × String)
+  | "split" => some (#["by_cases", "simp"],
+      "split the `if` yourself with `by_cases h : c` (`c` its condition), then close each case with `simp [f, h]` (`f` the function that holds the `if`)")
+  | "simpa" => some (#["simp", "exact"],
+      "simplify first with `simp [...] at h ⊢`, then close the goal with `exact h`")
+  | _ => none
+
+/-- The registry kind of a tactic the file declares itself (`macro-defined`). -/
+def fileSyntaxKind : String := "@file-syntax"
+
+/-- Why one tactic node is refused, or `none`. A denied tactic (`tactics_deny`, or
+`tactics_deny_by_name` for its theorem) also refuses the forms of its kind that differ from it only
+in config items (`decide` denies `decide +kernel`), and is "not allowed in this exercise"
+(open-03-03-decide-deny-message, open-06-04-deny-shares-kind, open-10-01-simp-lesson §4). -/
+def tacticProblem (inp : PolicyInput) (t : WTactic) (own : Array String := #[]) : Option String :=
+  -- a tactic the file itself declares (a learner `macro`, `syntax` or `elab`, chapter 43 on) is
+  -- the registry's `macro-defined` entry, whatever its parser kind
+  let t := if own.contains t.kind then { t with kind := fileSyntaxKind } else t
   let avail (e : TacticEntry) := inp.cfg.tacticsAllow.contains e.id ||
     availableOnEveryPath inp.paths e.introducedBy inp.lesson
-  let entries := inp.tactics.entries.filter fun e =>
-    e.kind == t.kind && !inp.cfg.tacticsDeny.any (fun d => d == e.id || d == e.kind)
+  let deny := inp.cfg.tacticsDeny ++ (inp.cfg.tacticsDenyByName.filter (nameMatches ·.1 t.decl)).flatMap (·.2)
+  let entries := inp.tactics.entries.filter (·.kind == t.kind)
   let open_ := entries.filter avail
   let noConfig := { t.shape with config := #[] }
-  if inp.structural.kinds.contains t.kind then none
+  -- a denied entry takes the forms of its kind that differ only in config items with it
+  -- (`decide` denies `decide +kernel`), never another form (`simp` leaves `simp only`)
+  if deny.any fun d => d == t.kind || entries.any fun e => e.id == d && e.predicate.admits noConfig then
+    some s!"`{t.text}` is not allowed in this exercise"
+  else if inp.structural.kinds.contains t.kind then none
   else if !inp.tactics.entries.any (·.kind == t.kind) then
     some s!"`{t.text}` is unknown to the course registry (it is not a tactic this course teaches), so it cannot be used here"
   else if entries.isEmpty then some s!"`{t.text}` is not allowed in this exercise"
   else if open_.any (·.predicate.admits t.shape) then none
+  -- the same form in both registries (`ext` in core at 21-02, in math at 32-01 on the math paths):
+  -- each path may take it from either entry
+  else if availableOnEveryPath inp.paths ((entries.filter (·.predicate.admits t.shape)).flatMap (·.introducedBy)) inp.lesson then none
   else if open_.any (·.predicate.admits noConfig) then
     let bad := t.shape.config.filter fun c => !open_.any (·.predicate.config.contains c)
     some s!"this option is not available yet: `{", ".intercalate bad.toList}` in `{t.text}`"
   else if entries.any (·.predicate.admits t.shape) then
-    some s!"`{t.text}` {notYet inp (entries.flatMap (·.introducedBy))}"
+    -- the lessons of the forms that fit this node only (`rw … at` is 07-03, not 07-02 and 07-03:
+    -- open-07-engine-requests §4)
+    -- the alternative only when every tactic it names is available here
+    let alt := match (entries.filter (·.predicate.admits t.shape))[0]?.bind (tacticAlternative ·.id) with
+      | some (needs, a) =>
+        if needs.all fun id => inp.tactics.entries.any fun e => e.id == id && avail e then s!"; {a}" else ""
+      | none => ""
+    some s!"`{t.text}` {notYet inp ((entries.filter (·.predicate.admits t.shape)).flatMap (·.introducedBy))}{alt}"
   else some s!"this form of `{t.text}` is not available yet"
 
 /-- Did the file itself add `k` (a supplied definition, a locked theorem, the learner's own
@@ -150,11 +203,24 @@ def skillProblems (inp : PolicyInput) (w : WorkerOutput) (mine : Part → Range 
   let tacs := w.tactics.filter fun t => mine t.part t.range
   let mut out := #[]
   -- constructs refused in the item, or in one theorem
-  for n in nodes do
+  let hits := nodes.filterMap fun n =>
     let denied := (cfg.constructsDeny ++ (cfg.constructsDenyByName.filter (nameMatches ·.1 n.decl)).flatMap (·.2))
-    if let some d := denied.find? (kindOf · == n.kind) then
-      let what := (quoteAt inp.source n.range).map (s!"`{·}`") |>.getD s!"`{d}`"
-      out := out.push (n.decl, n.range.line, s!"{what} (`{d}`) is not allowed in this exercise")
+    (denied.find? (kindOf · == n.kind)).map (n, ·)
+  -- one line per outermost span, naming every denied construct inside it (§6.2)
+  let le := fun (a b c d : Nat) => a < c || (a == c && b ≤ d)
+  let within := fun (a b : Range) => le b.line b.col a.line a.col && le a.endLine a.endCol b.endLine b.endCol
+  for (n, _) in hits do
+    if hits.any fun (m, _) => m.range != n.range && within n.range m.range then continue
+    let ds := ((hits.filter fun (m, _) => within m.range n.range).map (·.2)).toList.eraseDups
+    let what := (quoteAt inp.source n.range).map (s!"`{·}`") |>.getD s!"`{ds.headD ""}`"
+    unless out.any (·.2.2.startsWith what) do
+      out := out.push (n.decl, n.range.line, s!"{what} ({", ".intercalate (ds.map (s!"`{·}`"))}) is not allowed in this exercise")
+  -- a library constant named in `constructs_deny` (open-08-engine-requests §2): refused wherever
+  -- an identifier of the learner's lines resolved to it
+  for k in w.constants.filter (fun k => mine k.part k.range && !k.inFile) do
+    let denied := (cfg.constructsDeny ++ (cfg.constructsDenyByName.filter (nameMatches ·.1 k.decl)).flatMap (·.2))
+    if denied.contains k.name && !out.any (·.2.1 == k.range.line) then
+      out := out.push (k.decl, k.range.line, s!"`{k.name}` is not allowed in this exercise")
   -- term-only theorems: no `by`, no tactic
   for thm in cfg.termOnly do
     let bys := (nodes.filter fun n => nameMatches thm n.decl && n.kind == "Lean.Parser.Term.byTactic").map (·.range.line)
@@ -163,7 +229,9 @@ def skillProblems (inp : PolicyInput) (w : WorkerOutput) (mine : Part → Range 
       out := out.push (thm, l, s!"`{short thm}` asks for a term: write your part without `by` and without tactics")
   -- required tactics, per theorem: an occurrence inside `try`, `first`, `repeat`, `any_goals`,
   -- `all_goals`, `<|>` or `iterate` may never run, so it does not count (regression red team)
-  let mayNotRun := fun (k : String) => ["Try", "first", "Repeat", "Goals", "<|>", "terate"].any fun w => (k.splitOn w).length > 1
+  -- (`all_goals`/`any_goals` run their tactic on goals: one that ran there counts,
+  -- open-10-04-try-workflow §2)
+  let mayNotRun := fun (k : String) => ["Try", "first", "Repeat", "<|>", "terate"].any fun w => (k.splitOn w).length > 1
   let before := fun (a b c d : Nat) => a < c || (a == c && b ≤ d)
   let inside := fun (r o : Range) => before o.line o.col r.line r.col && before r.endLine r.endCol o.endLine o.endCol && r != o
   -- and a tactic Lean never ran does not count either: `exact h <;> constructor` writes
@@ -196,7 +264,8 @@ def skillProblems (inp : PolicyInput) (w : WorkerOutput) (mine : Part → Range 
     let words := ((Text.blankCommentsAndStrings ("\n".intercalate (ls.toList.map fun l => inp.source[l - 1]?.getD ""))).splitOn "\n").toArray.flatMap lineWords
     for n in names do
       unless words.contains n do
-        out := out.push (thm, (ls[0]?).getD 0, s!"`{short thm}` must use `{n}` in your part of its proof (the step the exercise sets up); rebuilding the same fact another way skips the skill")
+        let part := if (w.decls.find? (nameMatches thm ·.name)).any (·.kind == "def") then "definition" else "proof"
+        out := out.push (thm, (ls[0]?).getD 0, s!"`{short thm}` must use `{n}` in your part of its {part} (the step the exercise sets up); rebuilding the same fact another way skips the skill")
   -- local declarations a theorem may not cite, directly or through a learner helper
   for (thm, forbidden) in cfg.forbidLocal do
     let cites := fun (d : String) => (w.constants.filter fun k => mine k.part k.range && k.inFile && k.decl == d).map (·.name)
@@ -213,8 +282,9 @@ def skillProblems (inp : PolicyInput) (w : WorkerOutput) (mine : Part → Range 
     for f in forbidden do
       if let some hit := seen.find? (nameMatches f ·) then
         let k? := w.constants.find? fun k => k.name == hit && mine k.part k.range
+        let what := if (w.decls.find? (nameMatches thm ·.name)).any (·.kind == "def") then "write it" else "prove the step"
         out := out.push (thm, (k?.map (·.range.line)).getD 0,
-          s!"`{short thm}` may not use `{short f}` (directly or through a helper): this exercise asks you to prove the step yourself")
+          s!"`{short thm}` may not use `{short f}` (directly or through a helper): this exercise asks you to {what} yourself")
   return out
 
 /-- Check 12 on the learner part of `w`. -/
@@ -226,7 +296,7 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
     (inp.ranges.map (·.any fun (a, b) => a ≤ r.line && r.line ≤ b)).getD true
   let mut raw : Array (String × Nat × String) := #[]   -- decl, line, message
   for t in w.tactics.filter (fun t => mine t.part t.range) do
-    if let some m := tacticProblem inp t then raw := raw.push (t.decl, t.range.line, m)
+    if let some m := tacticProblem inp t (w.decls.map (·.name)) then raw := raw.push (t.decl, t.range.line, m)
   -- one line per use: of the refused construct nodes on one line, only the outermost is named
   let mut seenLines : Array Nat := #[]
   let nodes := (w.syntaxNodes.filter (fun n => mine n.part n.range)).qsort fun a b =>
@@ -246,7 +316,7 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
       let bad := names.filterMap fun a =>
         match inp.constructs.entries.find? (·.id == s!"attr-{a}") with
         | some e => if avail e.introducedBy then none
-          else some s!"`@[{a}]` is not available yet at lesson {inp.lesson}: it is introduced in {introLessons e.introducedBy}{rule}"
+          else some s!"`@[{a}]` is not available yet at {pointName inp.lesson}: it is introduced in {introLessons e.introducedBy}{rule}"
         | none => some s!"`@[{a}]` is not part of the course yet, so it cannot be used here{rule}"
       if names.isEmpty || !bad.isEmpty then
         seenLines := seenLines.push n.range.line
@@ -262,7 +332,7 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
         raw := raw.push (n.decl, n.range.line, s!"`{tid}` {notYet inp (es.flatMap (·.introducedBy))}")
         continue
     let es := inp.constructs.entries.filter (·.kind == some n.kind)
-    if !es.isEmpty && es.any (avail ·.introducedBy) then continue
+    if !es.isEmpty && avail (es.flatMap (·.introducedBy)) then continue
     seenLines := seenLines.push n.range.line
     let what := match quoteAt inp.source n.range with
       | some q => s!"`{q}`"
@@ -276,32 +346,55 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
           | some k => s!"; write the full name `{k.name}` instead of {what}"
           | none => s!"; write the full name instead of {what} (for example `Or.inl` for `.inl`)"
         else ""
-      raw := raw.push (n.decl, n.range.line, s!"{what} is not part of the course yet, so it cannot be used here (construct `{n.kind}`){alt}")
+      raw := raw.push (n.decl, n.range.line, s!"{what} is not part of the course yet, so it cannot be used here (construct `{prettyKind n.kind}`){alt}")
     | es =>
-      let named := if what == s!"`{es[0]!.id}`" then what else s!"{what} (`{es[0]!.id}`)"
+      -- the registry's key and reading, never the parser's kind name (open-01-engine-messages §1)
+      let key := es[0]!.name.getD es[0]!.id
+      let reading := (es[0]!.reading.map (s!", read \"{·}\"")).getD ""
+      let named := if what == s!"`{key}`" then what else s!"{what} (`{key}`{reading})"
+      -- the alternative only when it is itself available here (open-01-review-let-policy-hint)
+      let haveOk := inp.tactics.entries.any fun e => e.id == "have" && avail e.introducedBy
       let alt := match termAlternative es[0]!.id with
-        | some a => s!"; {a}"
+        | some a => if haveOk then s!"; {a}" else ""
         | none => ""
       raw := raw.push (n.decl, n.range.line, s!"{named} {notYet inp (es.flatMap (·.introducedBy))}{alt}")
+  -- a case tag (`| zero =>`, `| inl h =>`) names a constructor the learner did not write as a
+  -- constant (open-CP1-engine-requests §6): the pattern part of an alternative line, unqualified
+  let caseTag := fun (k : WConstant) =>
+    let line := inp.source[k.range.line - 1]?.getD ""
+    let arrow := ((line.splitOn "=>").headD line).length
+    (Text.trim line).startsWith "|" && k.range.col < arrow &&
+      !((quoteAt inp.source k.range).getD ".").contains '.'
   unless inp.cfg.search do
-    for k in w.constants.filter (fun k => mine k.part k.range) do
+    for k in w.constants.filter (fun k => mine k.part k.range && !caseTag k) do
       let es := inp.constructs.entries.filter (·.constant == some k.name)
       if es.isEmpty then
         -- a constant the file declares (a supplied definition, a locked theorem, the learner's
         -- own helper, a constructor of a supplied type) is not a library constant, and the
         -- `And.left` behind `(e).1` is the projection construct, policed by its own kind
-        if localConstant k then continue
+        if localConstant k || inp.localNames.contains k.name then continue
         if w.syntaxNodes.any fun n => n.kind == "fieldIdx" && n.range == k.range then continue
         -- a library lemma the course has not introduced (chapter 05: `not_or`, `and_or_left`
         -- proved gate laws in one line, open-05-library-constants)
-        raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced")
-      else unless es.any (avail ·.introducedBy) do
-        raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is not available yet at lesson {inp.lesson}; it is introduced later")
+        let isDef := (w.decls.find? (·.name == k.decl)).any (·.kind == "def")
+        -- the name exists (Lean resolved it): an honest guess, not a mistake (open-07 §5)
+        raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is a real library name, but it is not introduced in the course yet, so it cannot be used here; {if isDef then "write it" else "prove the step"} from what the course has introduced")
+      else unless avail (es.flatMap (·.introducedBy)) do
+        -- the term `rfl` or `trivial` where the tactic of that name is taught (open-09-term-rfl,
+        -- open-03-integrator-requests §1)
+        let tac := if ["rfl", "trivial"].contains k.name &&
+            inp.tactics.entries.any (fun e => e.id == k.name && avail e.introducedBy) then s!"; write `by {k.name}`, the tactic" else ""
+        raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is not available yet at {pointName inp.lesson}; it is introduced later{tac}")
   raw := raw ++ skillProblems inp w mine
   let mut fs := #[]
   for (d, l, m) in raw do
     unless fs.any (fun (f : Finding) => f.line == some l && f.message == m) do
       fs := fs.push (Finding.mk' .policy .fail m (decl := if d.isEmpty then none else some d) (line := some l))
+  -- the exercise's reason, once, after its last denied line (open-01-engine-messages §6.1)
+  if let some r := inp.cfg.constructsDenyReason then
+    let denied := fs.zipIdx.filter fun (f, _) => (f.message.splitOn "is not allowed in this exercise").length > 1
+    if let some (_, i) := denied.back? then
+      fs := fs.modify i fun f => { f with message := s!"{f.message}: {r}" }
   -- a file whose learner lines hold no tactic (a value item, a term) is within the construct policy
   let what := if w.tactics.any (fun t => mine t.part t.range && !inp.structural.kinds.contains t.kind) then "tactics" else "constructs"
   if fs.isEmpty then fs := #[Finding.mk' .policy .pass s!"{what} within the {inp.lesson} policy"]

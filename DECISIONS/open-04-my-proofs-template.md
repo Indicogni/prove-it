@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 `./prove my-proofs init` has nothing to copy
 
-Status: resolved 2026-12-01 by the engine owner (below). Recorded 2026-11-30 by the chapter 04 fixer (round 2).
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved 2026-12-01 by the engine owner (below). Recorded 2026-11-30 by the chapter 04 fixer (round 2).
 
 ## Evidence
 
@@ -54,3 +54,12 @@ theorem double_21 : double 21 = 42 := by decide
 
 When it lands, 01-05 YOUR THEOREM step 2 drops the clause "(it uses notation from later chapters)".
 
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request from chapter 01:** **Resolved.** `my-proofs-template/core/MyProofs.lean` now shows `def double (n : Nat) : Nat := n + n`, `#guard double 21 == 42` and `theorem double_21 : double 21 = 42 := by decide`, all readable at 01-05 (`./prove check` on a copy: "goal met: pass"). Chapter 01: drop "(it uses notation from later chapters)".
+
+## Chapter 01 restore (2026-12-01, chapter 01 fixer, round 3)
+
+Applied: 01-05 YOUR THEOREM step 2 no longer says the example "uses notation from later chapters"; it says the example shows the shape (a `def`, a `#guard` line and a test written as a theorem). `node site/build.mjs` reports nothing for 01-05. The restore row in `AUDIT-LOG/01.md` is struck.

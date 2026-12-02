@@ -1,0 +1,3 @@
+02-data-you-define/demos/ResidueCases  ResidueCases.lean
+elaborated: no errors
+as expected: sorry ResidueCases.double

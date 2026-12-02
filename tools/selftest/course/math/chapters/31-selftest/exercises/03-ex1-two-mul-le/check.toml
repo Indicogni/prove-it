@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Planted math-package item: a Mathlib exercise (worker and grader through the math package).
+expect  = "sorry two_mul_le"
+goal    = "pass"
+locked  = ["two_mul_le"]
+witness = ["hyps_sat"]

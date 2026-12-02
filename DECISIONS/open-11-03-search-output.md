@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-03 `./prove check` does not echo the search tactics' `Try this:` lines
 
-Status: open question (engine owner). Not blocking for §16.2; it blocks the CLI and browser learner's core task in lesson 11-03 until it lands, and the chapter works around it in text. Recorded 2026-12-01 by the chapter 11 fixer, round 1.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking for §16.2; it blocks the CLI and browser learner's core task in lesson 11-03 until it lands, and the chapter works around it in text. Recorded 2026-12-01 by the chapter 11 fixer, round 1.
 
 ## Evidence
 
@@ -33,3 +33,10 @@ Fixer round 2, 2026-12-01. `./prove check 11-06-ex1` on the starter prints only 
 What the chapter does now: lesson 11-06's `trace_state` fold says the state goes into Lean's messages (the Infoview, `#guard_msgs`, a question you write); it no longer says `./prove check` prints it. The 06-ex1 README sends the learner to the Infoview or to `./prove goals …:26`.
 
 Request: let `information` and `trace` messages from a learner file reach the check output and the raw log's "learner messages", whether the line that prints them is in a GAP or supplied around it (`trace_state` is supplied in 11-06-ex1). Selftest: an item whose supplied `trace_state` sits next to a GAP prints the state in the report.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved** with open-10-engine-requests §5.7.
+- **Round 2:** **Resolved for the learner's own lines.** `trace_state` and other information messages in a GAP reach the check output and the raw log's "learner messages". Messages from supplied lines next to a GAP stay out, as open-00-requests §29 requires (a supplied `#eval` may print the answer).

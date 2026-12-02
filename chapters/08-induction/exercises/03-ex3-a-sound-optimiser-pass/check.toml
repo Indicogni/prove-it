@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Stretch 08-03-ex3 (AUDIT-LOG/07 spine fix: the payoff of gate 07, a whole optimiser pass proved
+# sound from the soundness of its rule; DECISIONS/open-07-spine-fix-stretch.md records the second
+# Stretch in chapter 08). eval_expand is the witness: it applies eval_simplify to a real rule, so
+# `hstep` can hold.
+expect          = "sorry eval_distribStep eval_expand eval_simplify"
+goal            = "pass"
+locked          = ["eval_distribStep", "eval_simplify"]
+witness         = ["eval_expand"]
+witness_applies = { eval_expand = "eval_simplify" }
+hypotheses      = "all-used"

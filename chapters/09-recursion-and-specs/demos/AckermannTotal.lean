@@ -26,12 +26,13 @@ def ack : Nat → Nat → Nat
 def ackCalls : Nat → Nat → Nat × Nat
   | 0, n => (n + 1, 1)
   | m + 1, 0 =>
-    let r := ackCalls m 1
-    (r.1, r.2 + 1)
+    match ackCalls m 1 with
+    | (v, c) => (v, c + 1)
   | m + 1, n + 1 =>
-    let r1 := ackCalls (m + 1) n
-    let r2 := ackCalls m r1.1
-    (r2.1, r1.2 + r2.2 + 1)
+    match ackCalls (m + 1) n with
+    | (v1, c1) =>
+      match ackCalls m v1 with
+      | (v2, c2) => (v2, c1 + c2 + 1)
 
 /-- info: (9, 44) -/
 #guard_msgs in

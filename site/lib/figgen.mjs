@@ -35,6 +35,10 @@ export function validateFigure(svg) {
     if (!/^(none|currentColor|url\(#[^)]+\)|inherit|transparent)$/i.test(m[2].trim())) p.push(`hard-coded colour ${m[1]}="${m[2]}" (use a class bound to a token, or currentColor)`);
   }
   if (/\b(rgba?|hsla?)\(/i.test(s.replace(/<title[\s\S]*?<\/title>|<desc[\s\S]*?<\/desc>/g, ''))) p.push('hard-coded colour function');
+  // §3.5: the circle means SAFE and only with the word SAFE (beside it, or as the figure's legend);
+  // a generic "good" mark is a check mark (fig-closed) or a neutral dot (fig-dot) (open-site-fixer §4).
+  const body = s.replace(/<title[\s\S]*?<\/title>|<desc[\s\S]*?<\/desc>/g, '');
+  if (/class="[^"]*\bfig-safe-shape\b/.test(body) && !/<text\b[^>]*>[^<]*\bSAFE\b/.test(body)) p.push('fig-safe-shape (the SAFE circle) without the word SAFE in a <text>; use ✓ (fig-closed) or a neutral dot (fig-dot) for other marks (§3.5)');
   return p;
 }
 
@@ -128,6 +132,9 @@ export function inlineFigure(svg, id) {
 
 const W = 190, GX = 26, GY = 66, PAD = 12;
 const CH = 6.6; // average advance of an 11 px mono glyph
+// Goal Tree text is 13 px (figures.css), so its cards measure with a 13 px advance; a card grows
+// with its goal up to W_MAX before the goal wraps, and wraps before it is cut (open-site-fixer §19).
+const CH_T = 7.8, W_MAX = 340, TREE_LINES = 3;
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
 const first = (t) => String(t).split('\n')[0];
 const hypList = (g) => (g ? g.hyps.flatMap((h) => h.names.map((n) => ({ name: n, type: h.type }))) : []);
@@ -143,21 +150,46 @@ export function hypDelta(parent, goal) {
 }
 export const deltaText = (d) => [...d.added.map((x) => `+ ${x}`), ...d.removed.map((x) => `− ${x}`)].join(', ');
 
-function grow(decl, node, stepBase = 0) {
+const holds = (outer, inner) => outer.range && inner.range && outer !== inner &&
+  (inner.range[0] > outer.range[0] || (inner.range[0] === outer.range[0] && inner.range[1] >= outer.range[1])) &&
+  (inner.range[2] < outer.range[2] || (inner.range[2] === outer.range[2] && inner.range[3] <= outer.range[3]));
+/** `| ctor … =>`, `case … =>` and `next =>` focus a goal; they do not prove it. */
+const FOCUS = /^\s*(\||case\b|next\b)/;
+const REWRITE = /^\s*(rw|rewrite|rwa|erw|nth_rewrite|nth_rw|simp_rw|rw_mod_cast)\b/;
+
+function grow(decl, node, stepBase = 0, has = () => false) {
   let root = null;
+  const at = new Map(); // step -> the node it acted on
   decl.steps.forEach((s, k) => {
     const g = s.before[0];
     if (!g) return;
+    // One rule of a rewrite is part of its rewrite step, not a step of its own.
+    if (decl.steps.slice(0, k).some((p) => holds(p, s) && REWRITE.test(p.tactic))) return;
+    const fresh = !has(g);
     const n = node(g);
     if (!root) root = n;
+    at.set(s, n);
+    // A goal that first appears inside a block (`induction … with | … =>`, `case … =>`) hangs
+    // under the goal of the step whose source holds it (DECISIONS/open-08-03-goal-tree-case).
+    if (fresh && n !== root && !n.via) {
+      const outer = decl.steps.slice(0, k).reverse().find((p) => holds(p, s) && at.has(p) && at.get(p) !== n);
+      if (outer) {
+        const p = at.get(outer);
+        n.via = outer; n.born = stepBase + k; n.delta = hypDelta(p.goal, g);
+        p.kids.push(n);
+        if (p.closedBy === outer) { p.closedBy = null; p.closedAt = null; p.sorry = false; }
+      }
+    }
     if (s.failed) { n.failedBy = s.tactic; n.failedAt = stepBase + k + 1; return; }
+    if (FOCUS.test(s.tactic)) return;
     const born = s.after.filter((x) => s.new.includes(x.mvar));
     for (const b of born) {
       if (b.mvar === n.id) continue;
       const c = node(b);
       if (!c.via) { c.via = s; c.born = stepBase + k + 1; c.delta = hypDelta(g, b); n.kids.push(c); }
     }
-    if (!born.length && s.closed.includes(g.mvar)) { n.closedBy = s; n.closedAt = stepBase + k + 1; n.sorry = /^sorry\b/.test(s.tactic.trim()); }
+    if (born.length && n.closedBy) { n.closedBy = null; n.closedAt = null; n.sorry = false; }
+    if (!born.length && s.closed.includes(g.mvar) && !n.kids.length) { n.closedBy = s; n.closedAt = stepBase + k + 1; n.sorry = /^sorry\b/.test(s.tactic.trim()); }
   });
   return root;
 }
@@ -174,7 +206,7 @@ export function goalTree(decl, { dead = [] } = {}) {
     if (!nodes.has(id)) nodes.set(id, { id, goal: g, kids: [], via: null, born: 0, delta: { added: [], removed: [] }, closedBy: null, closedAt: null, failedBy: null, failedAt: null, sorry: false, dead: false });
     return nodes.get(id);
   };
-  const root = grow(decl, (g) => node(g));
+  const root = grow(decl, (g) => node(g), 0, (g) => nodes.has(g.mvar));
   const problems = [];
   dead.forEach((d, j) => {
     const k = d.decl.steps.findIndex((s) => s.anchor === d.anchor);
@@ -185,9 +217,17 @@ export function goalTree(decl, { dead = [] } = {}) {
     if (!host) { problems.push(`dead branch ${d.anchor}: the goal it acts on is not in this tree`); return; }
     // The host's own move in the main proof decides when the alternative appears.
     const sib = host.kids[0]?.born || host.closedAt || host.failedAt || 0;
+    // A step that fails (an error, or a pinned one that leaves the same goal and no new one) is
+    // drawn as a dead-end leaf under its goal: "fails here" (DECISIONS/open-07-site-requests §1).
+    if (at.failed || (!at.new.length && at.after.some((g) => g.mvar === at.before[0].mvar))) {
+      const leaf = node({ ...at.before[0], mvar: `fail-${j}` }, `d${j}:`);
+      Object.assign(leaf, { via: at, born: sib, dead: true, failedBy: at.tactic, failedAt: sib, failsHere: true });
+      host.kids.push(leaf);
+      return;
+    }
     const sub = new Map();
     const dnode = (g) => { const n = node(g, `d${j}:`); sub.set(n.id, n); return n; };
-    grow({ steps: d.decl.steps.slice(k) }, dnode, 0);
+    grow({ steps: d.decl.steps.slice(k) }, dnode, 0, (g) => sub.has(`d${j}:${g.mvar}`));
     const first2 = sub.get(`d${j}:${at.before[0].mvar}`);
     for (const n of sub.values()) { n.dead = true; n.born = sib; if (n.closedAt) n.closedAt = sib; }
     for (const c of first2 ? first2.kids : []) host.kids.push(c);
@@ -219,17 +259,37 @@ const groupsOf = (n) => {
   return gs;
 };
 
-function cardSvg(n, x, y, w, h, { hasDelta }) {
+/** Break a goal into lines of at most `per` characters, at spaces where it can (open-00-requests §30). */
+export function wrapGoal(text, per, max = 6) {
+  const words = String(text).replace(/\s+/g, ' ').split(' ');
+  const lines = [];
+  let cur = '';
+  for (let w of words) {
+    while (w.length > per) { if (cur) { lines.push(cur); cur = ''; } lines.push(w.slice(0, per)); w = w.slice(per); }
+    if (!cur) cur = w; else if (cur.length + 1 + w.length <= per) cur += ` ${w}`; else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > max) { lines.length = max; lines[max - 1] = clip(`${lines[max - 1]} …`, per); }
+  return lines;
+}
+const WRAP_LINE = 14;
+const goalLines = (n, w, wrap, max = 6) => (wrap ? wrapGoal(`⊢ ${n.goal.target}`, Math.floor((w - 16) / CH_T), max) : [clip(`⊢ ${n.goal.target}`, Math.floor((w - 16) / CH_T))]);
+
+function cardSvg(n, x, y, w, h, { hasDelta, wrap = false, max = 6 }) {
   const tcase = n.goal.case ? `case ${n.goal.case}` : '';
-  const per = Math.floor((w - 16) / CH);
-  const tgt = clip(`⊢ ${n.goal.target}`, per);
+  const per = Math.floor((w - 16) / CH_T);
+  const tl = goalLines(n, w, wrap, max);
+  const tgt = tl[0];
   const cls = n.dead ? ' failed dead' : n.sorry ? ' failed' : n.closedBy ? ' closed' : n.failedBy ? ' failed' : '';
   const delta = deltaText(n.delta);
   let ty = y + (tcase ? 15 : 0);
   const rows = [];
   if (tcase) rows.push(`<text class="fig-muted" x="${x + 8}" y="${ty}">${escapeHtml(clip(tcase, per))}</text>`);
   ty += tcase ? 18 : 27;
-  rows.push(`<text class="fig-goal" x="${x + 8}" y="${ty}">${escapeHtml(tgt)}</text>`);
+  // ∣ (divides) is tinted so it never reads as | (DECISIONS/open-04-site-requests §5).
+  const mid = (t) => escapeHtml(t).replace(/∣/g, '<tspan class="fig-mid">∣</tspan>');
+  rows.push(`<text class="fig-goal" x="${x + 8}" y="${ty}">${mid(tgt)}${tl.slice(1).map((l) => `<tspan x="${x + 8}" dy="${WRAP_LINE}">${mid(l)}</tspan>`).join('')}</text>`);
+  ty += (tl.length - 1) * WRAP_LINE;
   if (hasDelta && delta) rows.push(`<text class="fig-delta" x="${x + 8}" y="${ty + 16}">${escapeHtml(clip(delta, per))}</text>`);
   const born = ` data-node="${escapeHtml(n.id)}" data-born="${n.born}"`;
   return `<g class="fig-card${cls}"${born}><title>${escapeHtml(n.goal.text)}${delta ? `\n(${escapeHtml(delta)})` : ''}${n.dead ? '\n(dead end: a wrong choice)' : ''}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${rows.join('')}</g>`;
@@ -237,7 +297,9 @@ function cardSvg(n, x, y, w, h, { hasDelta }) {
 
 function endMark(n, x, y) {
   const at = ` data-born="${n.closedAt ?? n.failedAt ?? n.born}"`;
-  if (n.dead && (n.sorry || !n.kids.length)) return `<text class="fig-failed"${at} x="${x}" y="${y}" text-anchor="middle">✗ dead end${n.sorry ? ': sorry' : ''}</text>`;
+  // A dead leaf is labelled as a dead end, never with the placeholder it was closed by (open-04-site-requests §2).
+  if (n.failsHere) return `<text class="fig-failed"${at} x="${x}" y="${y}" text-anchor="middle">✗ fails here: ${escapeHtml(clip(first(n.failedBy), 16))}</text>`;
+  if (n.dead && (n.sorry || !n.kids.length)) return `<text class="fig-failed"${at} x="${x}" y="${y}" text-anchor="middle">✗ dead end</text>`;
   if (n.sorry) return `<text class="fig-failed"${at} x="${x}" y="${y}" text-anchor="middle">✗ sorry: not proved</text>`;
   if (n.closedBy) return `<text class="fig-closed"${at} x="${x}" y="${y}" text-anchor="middle">✓ closed by ${escapeHtml(clip(first(n.closedBy.tactic), 18))}</text>`;
   if (n.failedBy) return `<text class="fig-failed"${at} x="${x}" y="${y}" text-anchor="middle">✗ failed: ${escapeHtml(clip(first(n.failedBy), 18))}</text>`;
@@ -255,7 +317,7 @@ export function goalTreeSvg(decl, { id = 'tree', title, dead = [], layout = 'lay
   const walkAll = (n) => { all.push(n); n.kids.forEach(walkAll); };
   walkAll(root);
   const hasDelta = all.some((n) => deltaText(n.delta));
-  const H = hasDelta ? 62 : 46;
+  const H = hasDelta ? 66 : 50;
   const parts = [];
   const lab = (via, x, y, anchor, born, dashed) => `<text class="fig-label" data-born="${born}" x="${x}" y="${y}" text-anchor="${anchor}">${escapeHtml(clip(first(via.tactic), 26))}</text>` +
     (via.label ? `<text class="fig-tag fig-${via.label}" data-born="${born}" x="${x}" y="${y + 13}" text-anchor="${anchor}">${tagFor(via)}</text>` : '') + (dashed ? '' : '');
@@ -264,12 +326,15 @@ export function goalTreeSvg(decl, { id = 'tree', title, dead = [], layout = 'lay
     const IND = 18, WI = 236, LBL = 30, END = 18;
     let y = PAD;
     let maxD = 0;
+    // On a phone a long goal wraps inside its card, which grows to hold it.
+    const hOf = (n) => H + (goalLines(n, WI, true).length - 1) * WRAP_LINE;
     const place = (n, d, viaShown) => {
       maxD = Math.max(maxD, d);
       n.d = d;
       if (n.via && viaShown) y += LBL;
       n.y = y;
-      y += H + (n.closedBy || n.failedBy || n.sorry || (n.dead && !n.kids.length) ? END : 0) + 10;
+      n.h = hOf(n);
+      y += n.h + (n.closedBy || n.failedBy || n.sorry || (n.dead && !n.kids.length) ? END : 0) + 10;
       for (const g of groupsOf(n)) g.kids.forEach((k, i) => place(k, d + 1, i === 0));
     };
     place(root, 0, false);
@@ -280,29 +345,33 @@ export function goalTreeSvg(decl, { id = 'tree', title, dead = [], layout = 'lay
       for (const g of groupsOf(n)) {
         g.kids.forEach((k, i) => {
           const x1 = px(n) + 8, x2 = px(k);
-          const y2 = k.y + H / 2;
-          parts.push(`<path class="fig-arrow${k.dead ? ' dead' : ''}" data-born="${k.born}" d="M${x1} ${n.y + H} V${y2} H${x2 - 3}" marker-end="url(#ah)"/>`);
+          const y2 = k.y + Math.min(k.h, H) / 2;
+          parts.push(`<path class="fig-arrow${k.dead ? ' dead' : ''}" data-born="${k.born}" d="M${x1} ${n.y + n.h} V${y2} H${x2 - 3}" marker-end="url(#ah)"/>`);
           if (i === 0) parts.push(lab(g.via, px(k), k.y - LBL + 11, 'start', k.born));
           draw(k);
         });
       }
-      parts.push(cardSvg(n, px(n), n.y, WI, H, { hasDelta }));
-      const mark = endMark(n, px(n) + WI / 2, n.y + H + 13);
+      parts.push(cardSvg(n, px(n), n.y, WI, n.h, { hasDelta, wrap: true }));
+      const mark = endMark(n, px(n) + WI / 2, n.y + n.h + 13);
       if (mark) parts.push(mark);
     };
     draw(root);
   } else {
     const { leaves, depth } = layered(root);
+    const longest = Math.max(...all.map((n) => `⊢ ${n.goal.target}`.length));
+    const W = Math.min(W_MAX, Math.max(190, Math.ceil(longest * CH_T) + 16));
+    const lines = Math.max(...all.map((n) => goalLines(n, W, true, TREE_LINES).length));
+    const HL = H + (lines - 1) * WRAP_LINE;
     width = PAD * 2 + leaves * W + (leaves - 1) * GX;
-    height = PAD * 2 + (depth + 1) * H + depth * GY + 22;
+    height = PAD * 2 + (depth + 1) * HL + depth * GY + 22;
     const px = (n) => PAD + n.x * (W + GX);
-    const py = (n) => PAD + n.d * (H + GY);
+    const py = (n) => PAD + n.d * (HL + GY);
     const draw = (n) => {
       const gs = groupsOf(n);
       for (const g of gs) {
         // One tactic that opens several goals is labelled once, under the goal it acted on.
         const split = g.kids.length > 1;
-        const x = px(n) + W / 2, y = py(n) + H;
+        const x = px(n) + W / 2, y = py(n) + HL;
         if (split) parts.push(lab(g.via, x, y + 14, 'middle', g.kids[0].born));
         for (const k of g.kids) {
           const x1 = x, y1 = y + (split ? 32 : 0), x2 = px(k) + W / 2, y2 = py(k);
@@ -312,8 +381,8 @@ export function goalTreeSvg(decl, { id = 'tree', title, dead = [], layout = 'lay
           draw(k);
         }
       }
-      parts.push(cardSvg(n, px(n), py(n), W, H, { hasDelta }));
-      const mark = endMark(n, px(n) + W / 2, py(n) + H + 16);
+      parts.push(cardSvg(n, px(n), py(n), W, HL, { hasDelta, wrap: true, max: TREE_LINES }));
+      const mark = endMark(n, px(n) + W / 2, py(n) + HL + 16);
       if (mark) parts.push(mark);
     };
     draw(root);
@@ -322,13 +391,98 @@ export function goalTreeSvg(decl, { id = 'tree', title, dead = [], layout = 'lay
   const deadN = all.filter((n) => n.dead).length;
   const t = title || `Goal tree of ${decl.decl}`;
   const desc = `${all.length - deadN} goals; ${closed} closed${deadN ? `; a wrong choice adds ${deadN} goal${deadN === 1 ? '' : 's'} that end${deadN === 1 ? 's' : ''} in a dead end` : ''}. Each arrow is one tactic; it turns the goal above it into the goals below it.${hasDelta ? ' The small line on a card lists the hypotheses the step added (+) or removed (−).' : ''}`;
-  const svg = `<svg class="fig goal-tree ${layout}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+  const svg = `<svg class="fig goal-tree ${layout}" viewBox="0 0 ${width} ${height}"${layout === 'indented' ? '' : ` width="${width}" height="${height}"`} role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
     `<title id="${id}-t">${escapeHtml(t)}</title><desc id="${id}-d">${escapeHtml(desc)}</desc>` +
     `<defs><marker id="${id}-ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>` +
     parts.join('').replace(/url\(#ah\)/g, `url(#${id}-ah)`) + '</svg>';
   const li = (n) => `<li${n.dead ? ' class="dead"' : ''}><code>${escapeHtml(`⊢ ${n.goal.target}`)}</code>${n.goal.case ? ` <span class="muted">(case ${escapeHtml(n.goal.case)})</span>` : ''}` +
     `${deltaText(n.delta) ? ` <span class="muted">${escapeHtml(deltaText(n.delta))}</span>` : ''}` +
-    `${n.dead && (n.sorry || !n.kids.length) ? ' <span class="bad">dead end: a wrong choice</span>' : n.sorry ? ' <span class="bad">left as sorry</span>' : n.closedBy ? ` <span class="ok">closed by <code>${escapeHtml(first(n.closedBy.tactic))}</code></span>` : ''}` +
+    `${n.failsHere ? ` <span class="bad">fails here: <code>${escapeHtml(first(n.failedBy))}</code></span>` : n.dead && (n.sorry || !n.kids.length) ? ' <span class="bad">dead end: a wrong choice</span>' : n.failedBy ? ` <span class="bad">failed: <code>${escapeHtml(first(n.failedBy))}</code></span>` : n.sorry ? ' <span class="bad">left as sorry</span>' : n.closedBy ? ` <span class="ok">closed by <code>${escapeHtml(first(n.closedBy.tactic))}</code></span>` : ''}` +
     `${n.kids.length ? `<ul>${n.kids.map((k) => `<li>${k.dead ? 'a wrong choice, ' : ''}after <code>${escapeHtml(first(k.via.tactic))}</code>${k.via.label ? ` (${k.via.label === 'safe' ? 'SAFE' : 'CHOICE'})` : ''}:<ul>${li(k)}</ul></li>`).join('')}</ul>` : ''}</li>`;
   return { svg, text: `<ul class="tree-text">${li(root)}</ul>`, problems, nodes: all };
+}
+
+/* ------------------------------------------------------------------ */
+/* Course figures generated from the course data (I38, I39)            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * I38, the course map (DECISIONS/open-00-requests §3): one row per chapter, grouped by part or
+ * branch, one dot per planned lesson; a filled dot is an Essentials lesson. Every dot carries the
+ * paths that include its lesson (data-paths), so the page can show one path at a time.
+ * model: { paths: [name], groups: [{ label, chapters: [{ n, title, built, lessons: [{ id, title, essentials, paths: [name] }] }] }] }
+ */
+export function courseMapSvg(model, { id = 'map', links = false } = {}) {
+  const WIDTH = 360, ROW = 17, HEAD = 26, DOT = 8.5, R = 3.1;
+  const maxDots = Math.max(1, ...model.groups.flatMap((g) => g.chapters.map((c) => c.lessons.length)));
+  const dotsW = maxDots * DOT + 4;
+  const titleChars = Math.floor((WIDTH - 12 - 24 - dotsW - 10) / CH);
+  const parts = [];
+  let y = 8;
+  parts.push(`<circle class="fig-map-dot ess" cx="14" cy="${y + 8}" r="${R}"/><text class="fig-muted" x="22" y="${y + 12}">Essentials lesson</text>` +
+    `<circle class="fig-map-dot" cx="150" cy="${y + 8}" r="${R}"/><text class="fig-muted" x="158" y="${y + 12}">other lesson</text>`);
+  y += 22;
+  let lessons = 0;
+  for (const [gi, g] of model.groups.entries()) {
+    y += gi ? HEAD - 8 : 4;
+    parts.push(`<text class="fig-label" x="8" y="${y + 10}">${escapeHtml(clip(g.label, 52))}</text>`);
+    y += 10;
+    for (const c of g.chapters) {
+      y += ROW;
+      lessons += c.lessons.length;
+      // data-p: the paths that include the lesson, as bits over model.paths (kept small: §3.6's 30 KB).
+      const bits = (l) => (model.paths || []).reduce((b, p, k) => (l.paths.includes(p) ? b | (1 << k) : b), 0);
+      const dots = c.lessons.map((l, k) => `<circle class="fig-map-dot${l.essentials ? ' ess' : ''}" data-p="${bits(l)}" cx="${WIDTH - dotsW + 4 + k * DOT}" cy="${y - 4}" r="${R}"/>`).join('');
+      // A long title wraps onto a second line rather than being cut (open-site-fixer §23); on the
+      // home page each row links to its chapter in the list below the figure.
+      const tl = wrapGoal(c.title.replace(/`/g, ''), titleChars, 2);
+      const more = tl.slice(1).map((l) => `<tspan x="30" dy="${ROW - 3}">${escapeHtml(l)}</tspan>`).join('');
+      const row = `<g class="fig-map-ch" data-ch="${escapeHtml(c.n)}"><title>${escapeHtml(`Chapter ${c.n}: ${c.title}${c.built ? '' : ' (in preparation)'}`)}</title>` +
+        `<text class="fig-accent" x="8" y="${y}">${escapeHtml(c.n)}</text><text class="${c.built ? 'fig-ink' : 'fig-muted'}" x="30" y="${y}">${escapeHtml(tl[0])}${more}</text>${dots}</g>`;
+      parts.push(links ? `<a href="#ch-${escapeHtml(c.n)}">${row}</a>` : row);
+      y += (tl.length - 1) * (ROW - 3);
+    }
+  }
+  const height = y + 12;
+  const chapters = model.groups.reduce((n, g) => n + g.chapters.length, 0);
+  const svg = `<svg class="fig fig-map" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+    `<title id="${id}-t">The course map: every chapter and its planned lessons</title>` +
+    `<desc id="${id}-d">${escapeHtml(`${chapters} chapters and ${lessons} planned lessons, grouped by part and branch. One dot per lesson; a filled dot is an Essentials lesson. Generated from the course data.`)}</desc>${parts.join('')}</svg>`;
+  return { svg, chapters, lessons };
+}
+
+/**
+ * I39, spine and branches: the spine every path takes, the two branches after it with their
+ * capstones, and Mastery after a branch. Counts come from the course data.
+ * model: { spine: { first, last, lessons, chapters }, essentials: { lessons, capstone },
+ *          branches: [{ title, first, last, chapters, lessons, capstones: [] }], mastery: { first, last, chapters, lessons, capstones } }
+ */
+export function spineSvg(model, { id = 'spine' } = {}) {
+  const WIDTH = 360;
+  const parts = [];
+  const box = (x, y, w, lines, cls = '') => {
+    const h = 12 + lines.length * 15;
+    parts.push(`<g class="fig-card${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>` +
+      lines.map((l, k) => `<text class="${k ? 'fig-muted' : 'fig-goal'}" x="${x + 8}" y="${y + 18 + k * 15}">${escapeHtml(clip(l, Math.floor((w - 14) / CH)))}</text>`).join('') + '</g>');
+    return h;
+  };
+  const arrow = (x1, y1, x2, y2) => parts.push(`<path class="fig-arrow" d="M${x1} ${y1} C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2 - 4}" marker-end="url(#${id}-ah)"/>`);
+  const s = model.spine;
+  let y = 8;
+  const hs = box(8, y, WIDTH - 16, [`The spine: chapters ${s.first} to ${s.last}`, `${s.chapters} chapters, ${s.lessons} lessons, every path`,
+    `Essentials: ${model.essentials.lessons} of them, then the`, `${model.essentials.capstone} capstone`], ' closed');
+  const by = y + hs + 34;
+  const bw = (WIDTH - 16 - 10) / 2;
+  const bh = Math.max(...model.branches.map((b, k) => box(8 + k * (bw + 10), by, bw, [b.title, `chapters ${b.first} to ${b.last}`, `${b.chapters} chapters, ${b.lessons} lessons`, `capstone: ${b.capstones[0] || ''}`, ...b.capstones.slice(1).map((c) => `or ${c}`)])));
+  model.branches.forEach((b, k) => arrow(WIDTH / 2, y + hs, 8 + k * (bw + 10) + bw / 2, by));
+  const my = by + bh + 34;
+  const m = model.mastery;
+  const hm = box(8, my, WIDTH - 16, ['Mastery, after either branch', `chapters ${m.first} to ${m.last}: ${m.chapters} chapters, ${m.lessons} lessons`, `capstone: ${m.capstones.join(' or ')}`]);
+  model.branches.forEach((b, k) => arrow(8 + k * (bw + 10) + bw / 2, by + bh, WIDTH / 2, my));
+  const height = my + hm + 10;
+  const svg = `<svg class="fig fig-spine" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+    `<title id="${id}-t">The spine, the two branches and Mastery</title>` +
+    `<desc id="${id}-d">${escapeHtml(`Every path starts with the spine, chapters ${s.first} to ${s.last}. After it, one branch: ${model.branches.map((b) => `${b.title}, chapters ${b.first} to ${b.last}, ending in ${b.capstones.join(' or ')}`).join('; ')}. Mastery, chapters ${m.first} to ${m.last}, comes after a branch. Generated from the course data.`)}</desc>` +
+    `<defs><marker id="${id}-ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>${parts.join('')}</svg>`;
+  return { svg };
 }

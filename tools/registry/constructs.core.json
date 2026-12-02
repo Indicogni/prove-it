@@ -342,7 +342,7 @@
       "constant": null,
       "reading": null,
       "meaning": "the second field",
-      "counts": true
+      "counts": false
     },
     {
       "key": "h.1",
@@ -705,7 +705,7 @@
       "counts": true
     },
     {
-      "key": "@[simp]",
+      "key": "attr-simp",
       "id": "attr-simp",
       "kind": null,
       "constant": null,
@@ -714,7 +714,7 @@
       "counts": true
     },
     {
-      "key": "@[grind]",
+      "key": "attr-grind",
       "id": "attr-grind",
       "kind": null,
       "constant": null,
@@ -747,7 +747,7 @@
       "constant": null,
       "reading": "minus, negative",
       "meaning": "negation; on Int",
-      "counts": true
+      "counts": false
     },
     {
       "key": "%",
@@ -774,7 +774,7 @@
       "constant": null,
       "reading": "at most (typed \\le)",
       "meaning": "a comparison",
-      "counts": true
+      "counts": false
     },
     {
       "key": ">",
@@ -783,7 +783,7 @@
       "constant": null,
       "reading": "greater than",
       "meaning": "a comparison",
-      "counts": true
+      "counts": false
     },
     {
       "key": "≥",
@@ -792,16 +792,16 @@
       "constant": null,
       "reading": "at least (typed \\ge)",
       "meaning": "a comparison",
-      "counts": true
+      "counts": false
     },
     {
-      "key": "\"…\"",
+      "key": "string literal",
       "id": "str-lit",
       "kind": "str",
       "constant": null,
       "reading": null,
       "meaning": "a String literal",
-      "counts": true
+      "counts": false
     },
     {
       "key": "true",
@@ -837,7 +837,7 @@
       "constant": null,
       "reading": "or (on Bool)",
       "meaning": "true when either side is true",
-      "counts": true
+      "counts": false
     },
     {
       "key": "!",
@@ -846,7 +846,7 @@
       "constant": null,
       "reading": "not (on Bool)",
       "meaning": "flips a Bool",
-      "counts": true
+      "counts": false
     },
     {
       "key": "!=",
@@ -1017,7 +1017,7 @@
       "constant": null,
       "reading": "times",
       "meaning": "the type of pairs",
-      "counts": true
+      "counts": false
     },
     {
       "key": "(a, b)",
@@ -1209,7 +1209,7 @@
       "counts": false
     },
     {
-      "key": "deriving Repr, BEq, DecidableEq, Hashable",
+      "key": "deriving",
       "id": "deriving",
       "kind": "Lean.Parser.Command.optDeriving",
       "constant": null,
@@ -1218,7 +1218,7 @@
       "counts": true
     },
     {
-      "key": "deriving Repr, BEq, DecidableEq, Hashable",
+      "key": "deriving",
       "id": "deriving-class",
       "kind": "Lean.Parser.Command.derivingClass",
       "constant": null,
@@ -1488,7 +1488,7 @@
       "counts": false
     },
     {
-      "key": "∀ n ≥ N,",
+      "key": "∀ n ≥ N",
       "id": "forall-binder-pred",
       "kind": "Lean.«term∀__,_»",
       "constant": null,
@@ -1497,7 +1497,7 @@
       "counts": true
     },
     {
-      "key": "∀ n ≥ N,",
+      "key": "∀ n ≥ N",
       "id": "binder-pred-ge",
       "kind": "Lean.«binderPred≥_»",
       "constant": null,
@@ -1506,7 +1506,7 @@
       "counts": false
     },
     {
-      "key": "∀ n ≥ N,",
+      "key": "∀ n ≥ N",
       "id": "binder-pred-gt",
       "kind": "Lean.«binderPred>_»",
       "constant": null,
@@ -1515,7 +1515,7 @@
       "counts": false
     },
     {
-      "key": "∀ n ≥ N,",
+      "key": "∀ n ≥ N",
       "id": "binder-pred-le",
       "kind": "Lean.«binderPred≤_»",
       "constant": null,
@@ -1524,7 +1524,7 @@
       "counts": false
     },
     {
-      "key": "∀ n ≥ N,",
+      "key": "∀ n ≥ N",
       "id": "binder-pred-lt",
       "kind": "Lean.«binderPred<_»",
       "constant": null,
@@ -1533,7 +1533,7 @@
       "counts": false
     },
     {
-      "key": "∀ n ≥ N,",
+      "key": "∀ n ≥ N",
       "id": "binder-pred-ne",
       "kind": "Lean.«binderPred≠_»",
       "constant": null,
@@ -1542,7 +1542,7 @@
       "counts": false
     },
     {
-      "key": "∀ x ∈ xs,",
+      "key": "∀ x ∈ xs",
       "id": "binder-pred-mem",
       "kind": "Lean.«binderPred∈_»",
       "constant": null,
@@ -1560,7 +1560,7 @@
       "counts": false
     },
     {
-      "key": "∃ x > 0,",
+      "key": "∃ x > 0",
       "id": "exists-binder-pred",
       "kind": "Lean.«term∃__,_»",
       "constant": null,
@@ -1891,6 +1891,843 @@
       "reading": null,
       "meaning": "a relation holds between every two elements in order",
       "counts": false
+    },
+    {
+      "key": "Option.bind",
+      "id": "Option.bind",
+      "kind": null,
+      "constant": "Option.bind",
+      "reading": null,
+      "meaning": "runs a function on the value inside `some`, and gives `none` for `none`",
+      "counts": false
+    },
+    {
+      "key": "Int.ofNat",
+      "id": "Int.ofNat",
+      "kind": null,
+      "constant": "Int.ofNat",
+      "reading": null,
+      "meaning": "the integer constructor for a natural number: `Int.ofNat n` is `n`",
+      "counts": false
+    },
+    {
+      "key": "Int.negSucc",
+      "id": "Int.negSucc",
+      "kind": null,
+      "constant": "Int.negSucc",
+      "reading": null,
+      "meaning": "the integer constructor for the negatives: `Int.negSucc n` is `-(n + 1)`",
+      "counts": false
+    },
+    {
+      "key": "Add",
+      "id": "Add",
+      "kind": null,
+      "constant": "Add",
+      "reading": null,
+      "meaning": "the class of types with a `+`",
+      "counts": false
+    },
+    {
+      "key": "Mul",
+      "id": "Mul",
+      "kind": null,
+      "constant": "Mul",
+      "reading": null,
+      "meaning": "the class of types with a `*`",
+      "counts": false
+    },
+    {
+      "key": "BEq",
+      "id": "BEq",
+      "kind": null,
+      "constant": "BEq",
+      "reading": null,
+      "meaning": "the class of types with a Boolean equality test `==`",
+      "counts": false
+    },
+    {
+      "key": "Repr",
+      "id": "Repr",
+      "kind": null,
+      "constant": "Repr",
+      "reading": null,
+      "meaning": "the class of types that `#eval` can print",
+      "counts": false
+    },
+    {
+      "key": "ToString",
+      "id": "ToString",
+      "kind": null,
+      "constant": "ToString",
+      "reading": null,
+      "meaning": "the class of types with a conversion to `String`",
+      "counts": false
+    },
+    {
+      "key": "Hashable",
+      "id": "Hashable",
+      "kind": null,
+      "constant": "Hashable",
+      "reading": null,
+      "meaning": "the class of types with a hash function",
+      "counts": false
+    },
+    {
+      "key": "Nat.lt_add_one",
+      "id": "Nat.lt_add_one",
+      "kind": null,
+      "constant": "Nat.lt_add_one",
+      "reading": null,
+      "meaning": "`n < n + 1`",
+      "counts": false
+    },
+    {
+      "key": "Nat.zero_le",
+      "id": "Nat.zero_le",
+      "kind": null,
+      "constant": "Nat.zero_le",
+      "reading": null,
+      "meaning": "`0 ≤ n` for every natural number",
+      "counts": false
+    },
+    {
+      "key": "Nat.le_refl",
+      "id": "Nat.le_refl",
+      "kind": null,
+      "constant": "Nat.le_refl",
+      "reading": null,
+      "meaning": "`n ≤ n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.le_trans",
+      "id": "Nat.le_trans",
+      "kind": null,
+      "constant": "Nat.le_trans",
+      "reading": null,
+      "meaning": "from `a ≤ b` and `b ≤ c`, `a ≤ c`",
+      "counts": false
+    },
+    {
+      "key": "Nat.lt_irrefl",
+      "id": "Nat.lt_irrefl",
+      "kind": null,
+      "constant": "Nat.lt_irrefl",
+      "reading": null,
+      "meaning": "`¬ n < n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.not_lt_zero",
+      "id": "Nat.not_lt_zero",
+      "kind": null,
+      "constant": "Nat.not_lt_zero",
+      "reading": null,
+      "meaning": "no natural number is below `0`",
+      "counts": false
+    },
+    {
+      "key": "Exists.intro",
+      "id": "Exists.intro",
+      "kind": null,
+      "constant": "Exists.intro",
+      "reading": null,
+      "meaning": "the constructor of `∃`: a witness and a proof about it",
+      "counts": false
+    },
+    {
+      "key": "Nat.lt_trans",
+      "id": "Nat.lt_trans",
+      "kind": null,
+      "constant": "Nat.lt_trans",
+      "reading": null,
+      "meaning": "from `a < b` and `b < c`, `a < c`",
+      "counts": false
+    },
+    {
+      "key": "List.max?",
+      "id": "List.max?",
+      "kind": null,
+      "constant": "List.max?",
+      "reading": null,
+      "meaning": "the largest element of a list, or `none` for the empty list",
+      "counts": false
+    },
+    {
+      "key": "List.max?_eq_none_iff",
+      "id": "List.max?_eq_none_iff",
+      "kind": null,
+      "constant": "List.max?_eq_none_iff",
+      "reading": null,
+      "meaning": "`xs.max? = none` exactly when `xs` is empty",
+      "counts": false
+    },
+    {
+      "key": "List.max?_eq_some_iff",
+      "id": "List.max?_eq_some_iff",
+      "kind": null,
+      "constant": "List.max?_eq_some_iff",
+      "reading": null,
+      "meaning": "what `xs.max? = some a` says: `a` is in `xs` and no element is larger",
+      "counts": false
+    },
+    {
+      "key": "Option.eq_none_or_eq_some",
+      "id": "Option.eq_none_or_eq_some",
+      "kind": null,
+      "constant": "Option.eq_none_or_eq_some",
+      "reading": null,
+      "meaning": "an option is `none` or `some a` for some `a`",
+      "counts": false
+    },
+    {
+      "key": "Nat.add",
+      "id": "Nat.add",
+      "kind": null,
+      "constant": "Nat.add",
+      "reading": null,
+      "meaning": "addition of natural numbers, defined by recursion on the second argument",
+      "counts": false
+    },
+    {
+      "key": "Nat.add_assoc",
+      "id": "Nat.add_assoc",
+      "kind": null,
+      "constant": "Nat.add_assoc",
+      "reading": null,
+      "meaning": "`a + b + c = a + (b + c)`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mul_comm",
+      "id": "Nat.mul_comm",
+      "kind": null,
+      "constant": "Nat.mul_comm",
+      "reading": null,
+      "meaning": "`a * b = b * a`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mul_assoc",
+      "id": "Nat.mul_assoc",
+      "kind": null,
+      "constant": "Nat.mul_assoc",
+      "reading": null,
+      "meaning": "`a * b * c = a * (b * c)`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mul_one",
+      "id": "Nat.mul_one",
+      "kind": null,
+      "constant": "Nat.mul_one",
+      "reading": null,
+      "meaning": "`a * 1 = a`",
+      "counts": false
+    },
+    {
+      "key": "Nat.one_mul",
+      "id": "Nat.one_mul",
+      "kind": null,
+      "constant": "Nat.one_mul",
+      "reading": null,
+      "meaning": "`1 * a = a`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mul_zero",
+      "id": "Nat.mul_zero",
+      "kind": null,
+      "constant": "Nat.mul_zero",
+      "reading": null,
+      "meaning": "`a * 0 = 0`",
+      "counts": false
+    },
+    {
+      "key": "Nat.zero_mul",
+      "id": "Nat.zero_mul",
+      "kind": null,
+      "constant": "Nat.zero_mul",
+      "reading": null,
+      "meaning": "`0 * a = 0`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mul_add",
+      "id": "Nat.mul_add",
+      "kind": null,
+      "constant": "Nat.mul_add",
+      "reading": null,
+      "meaning": "`a * (b + c) = a * b + a * c`",
+      "counts": false
+    },
+    {
+      "key": "Nat.two_mul",
+      "id": "Nat.two_mul",
+      "kind": null,
+      "constant": "Nat.two_mul",
+      "reading": null,
+      "meaning": "`2 * a = a + a`",
+      "counts": false
+    },
+    {
+      "key": "Eq.subst",
+      "id": "Eq.subst",
+      "kind": null,
+      "constant": "Eq.subst",
+      "reading": null,
+      "meaning": "from `a = b` and a property of `a`, the same property of `b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.add_mul",
+      "id": "Nat.add_mul",
+      "kind": null,
+      "constant": "Nat.add_mul",
+      "reading": null,
+      "meaning": "`(a + b) * c = a * c + b * c`",
+      "counts": false
+    },
+    {
+      "key": "List.append_nil",
+      "id": "List.append_nil",
+      "kind": null,
+      "constant": "List.append_nil",
+      "reading": null,
+      "meaning": "`xs ++ [] = xs`",
+      "counts": false
+    },
+    {
+      "key": "List.append_assoc",
+      "id": "List.append_assoc",
+      "kind": null,
+      "constant": "List.append_assoc",
+      "reading": null,
+      "meaning": "`xs ++ ys ++ zs = xs ++ (ys ++ zs)`",
+      "counts": false
+    },
+    {
+      "key": "List.length_append",
+      "id": "List.length_append",
+      "kind": null,
+      "constant": "List.length_append",
+      "reading": null,
+      "meaning": "the length of `xs ++ ys` is the sum of the lengths",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd",
+      "id": "Nat.gcd",
+      "kind": null,
+      "constant": "Nat.gcd",
+      "reading": null,
+      "meaning": "the greatest common divisor of two natural numbers",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd_dvd_left",
+      "id": "Nat.gcd_dvd_left",
+      "kind": null,
+      "constant": "Nat.gcd_dvd_left",
+      "reading": null,
+      "meaning": "`Nat.gcd a b ∣ a`",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd_dvd_right",
+      "id": "Nat.gcd_dvd_right",
+      "kind": null,
+      "constant": "Nat.gcd_dvd_right",
+      "reading": null,
+      "meaning": "`Nat.gcd a b ∣ b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_gcd",
+      "id": "Nat.dvd_gcd",
+      "kind": null,
+      "constant": "Nat.dvd_gcd",
+      "reading": null,
+      "meaning": "a common divisor of `a` and `b` divides `Nat.gcd a b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_zero",
+      "id": "Nat.dvd_zero",
+      "kind": null,
+      "constant": "Nat.dvd_zero",
+      "reading": null,
+      "meaning": "every number divides `0`",
+      "counts": false
+    },
+    {
+      "key": "List.mem_cons",
+      "id": "List.mem_cons",
+      "kind": null,
+      "constant": "List.mem_cons",
+      "reading": null,
+      "meaning": "`a ∈ b :: xs` exactly when `a = b` or `a ∈ xs`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mod_lt",
+      "id": "Nat.mod_lt",
+      "kind": null,
+      "constant": "Nat.mod_lt",
+      "reading": null,
+      "meaning": "for `0 < b`, `a % b < b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_mod_iff",
+      "id": "Nat.dvd_mod_iff",
+      "kind": null,
+      "constant": "Nat.dvd_mod_iff",
+      "reading": null,
+      "meaning": "for `k ∣ n`, `k ∣ m % n` exactly when `k ∣ m`",
+      "counts": false
+    },
+    {
+      "key": "IO.getStdin",
+      "id": "IO.getStdin",
+      "kind": null,
+      "constant": "IO.getStdin",
+      "reading": null,
+      "meaning": "the program's standard input stream",
+      "counts": false
+    },
+    {
+      "key": "IO.FS.Stream.lines",
+      "id": "IO.FS.Stream.lines",
+      "kind": null,
+      "constant": "IO.FS.Stream.lines",
+      "reading": null,
+      "meaning": "every line of a stream, read to its end",
+      "counts": false
+    },
+    {
+      "key": "String.toNat?",
+      "id": "String.toNat?",
+      "kind": null,
+      "constant": "String.toNat?",
+      "reading": null,
+      "meaning": "a string read as a natural number, or `none`",
+      "counts": false
+    },
+    {
+      "key": "List.filterMap",
+      "id": "List.filterMap",
+      "kind": null,
+      "constant": "List.filterMap",
+      "reading": null,
+      "meaning": "applies a function that may give `none` and keeps the `some` results",
+      "counts": false
+    },
+    {
+      "key": "Array.toList",
+      "id": "Array.toList",
+      "kind": null,
+      "constant": "Array.toList",
+      "reading": null,
+      "meaning": "the list of an array's elements, in order",
+      "counts": false
+    },
+    {
+      "key": "List.toArray",
+      "id": "List.toArray",
+      "kind": null,
+      "constant": "List.toArray",
+      "reading": null,
+      "meaning": "an array of a list's elements, in order",
+      "counts": false
+    },
+    {
+      "key": "Array.push",
+      "id": "Array.push",
+      "kind": null,
+      "constant": "Array.push",
+      "reading": null,
+      "meaning": "an array with one more element at the end",
+      "counts": false
+    },
+    {
+      "key": "Array.size",
+      "id": "Array.size",
+      "kind": null,
+      "constant": "Array.size",
+      "reading": null,
+      "meaning": "the number of elements of an array",
+      "counts": false
+    },
+    {
+      "key": "List.length_cons",
+      "id": "List.length_cons",
+      "kind": null,
+      "constant": "List.length_cons",
+      "reading": null,
+      "meaning": "`(a :: xs).length = xs.length + 1`",
+      "counts": false
+    },
+    {
+      "key": "List.length_nil",
+      "id": "List.length_nil",
+      "kind": null,
+      "constant": "List.length_nil",
+      "reading": null,
+      "meaning": "`[].length = 0`",
+      "counts": false
+    },
+    {
+      "key": "List.length_singleton",
+      "id": "List.length_singleton",
+      "kind": null,
+      "constant": "List.length_singleton",
+      "reading": null,
+      "meaning": "`[a].length = 1`",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd_zero_left",
+      "id": "Nat.gcd_zero_left",
+      "kind": null,
+      "constant": "Nat.gcd_zero_left",
+      "reading": null,
+      "meaning": "`Nat.gcd 0 n = n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd_zero_right",
+      "id": "Nat.gcd_zero_right",
+      "kind": null,
+      "constant": "Nat.gcd_zero_right",
+      "reading": null,
+      "meaning": "`Nat.gcd n 0 = n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd_mul_right_right",
+      "id": "Nat.gcd_mul_right_right",
+      "kind": null,
+      "constant": "Nat.gcd_mul_right_right",
+      "reading": null,
+      "meaning": "`Nat.gcd m (n * m) = m`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_mul_right",
+      "id": "Nat.dvd_mul_right",
+      "kind": null,
+      "constant": "Nat.dvd_mul_right",
+      "reading": null,
+      "meaning": "`a ∣ a * b`",
+      "counts": false
+    },
+    {
+      "key": "DecidableEq",
+      "id": "DecidableEq",
+      "kind": null,
+      "constant": "DecidableEq",
+      "reading": null,
+      "meaning": "the class of types whose equality a program can decide",
+      "counts": false
+    },
+    {
+      "key": "DecidablePred",
+      "id": "DecidablePred",
+      "kind": null,
+      "constant": "DecidablePred",
+      "reading": null,
+      "meaning": "a predicate that a program can decide at every value",
+      "counts": false
+    },
+    {
+      "key": "Nat.decEq",
+      "id": "Nat.decEq",
+      "kind": null,
+      "constant": "Nat.decEq",
+      "reading": null,
+      "meaning": "the program that decides equality of natural numbers",
+      "counts": false
+    },
+    {
+      "key": "List.Perm.refl",
+      "id": "List.Perm.refl",
+      "kind": null,
+      "constant": "List.Perm.refl",
+      "reading": null,
+      "meaning": "every list is a permutation of itself",
+      "counts": false
+    },
+    {
+      "key": "List.Perm.cons",
+      "id": "List.Perm.cons",
+      "kind": null,
+      "constant": "List.Perm.cons",
+      "reading": null,
+      "meaning": "putting the same element in front keeps a permutation",
+      "counts": false
+    },
+    {
+      "key": "List.Perm.trans",
+      "id": "List.Perm.trans",
+      "kind": null,
+      "constant": "List.Perm.trans",
+      "reading": null,
+      "meaning": "a permutation of a permutation is a permutation",
+      "counts": false
+    },
+    {
+      "key": "List.Perm.swap",
+      "id": "List.Perm.swap",
+      "kind": null,
+      "constant": "List.Perm.swap",
+      "reading": null,
+      "meaning": "swapping the first two elements gives a permutation",
+      "counts": false
+    },
+    {
+      "key": "ite_eq_left",
+      "id": "ite_eq_left",
+      "kind": null,
+      "constant": "ite_eq_left",
+      "reading": null,
+      "meaning": "an `if` whose condition holds equals its first branch",
+      "counts": false
+    },
+    {
+      "key": "ite_eq_right",
+      "id": "ite_eq_right",
+      "kind": null,
+      "constant": "ite_eq_right",
+      "reading": null,
+      "meaning": "an `if` whose condition fails equals its second branch",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_mul_left",
+      "id": "Nat.dvd_mul_left",
+      "kind": null,
+      "constant": "Nat.dvd_mul_left",
+      "reading": null,
+      "meaning": "`a ∣ b * a`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_add",
+      "id": "Nat.dvd_add",
+      "kind": null,
+      "constant": "Nat.dvd_add",
+      "reading": null,
+      "meaning": "a common divisor of `a` and `b` divides `a + b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_mul_right_of_dvd",
+      "id": "Nat.dvd_mul_right_of_dvd",
+      "kind": null,
+      "constant": "Nat.dvd_mul_right_of_dvd",
+      "reading": null,
+      "meaning": "from `a ∣ b`, `a ∣ b * c`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_mul_left_of_dvd",
+      "id": "Nat.dvd_mul_left_of_dvd",
+      "kind": null,
+      "constant": "Nat.dvd_mul_left_of_dvd",
+      "reading": null,
+      "meaning": "from `a ∣ b`, `a ∣ c * b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.le_of_dvd",
+      "id": "Nat.le_of_dvd",
+      "kind": null,
+      "constant": "Nat.le_of_dvd",
+      "reading": null,
+      "meaning": "a divisor of a positive number is at most that number: from `0 < n` and `m ∣ n`, `m ≤ n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.pos_of_dvd_of_pos",
+      "id": "Nat.pos_of_dvd_of_pos",
+      "kind": null,
+      "constant": "Nat.pos_of_dvd_of_pos",
+      "reading": null,
+      "meaning": "a divisor of a positive number is positive: from `m ∣ n` and `0 < n`, `0 < m`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_antisymm",
+      "id": "Nat.dvd_antisymm",
+      "kind": null,
+      "constant": "Nat.dvd_antisymm",
+      "reading": null,
+      "meaning": "two numbers that divide each other are equal: from `m ∣ n` and `n ∣ m`, `m = n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_add_right",
+      "id": "Nat.dvd_add_right",
+      "kind": null,
+      "constant": "Nat.dvd_add_right",
+      "reading": null,
+      "meaning": "when `a ∣ b`, `a ∣ b + c` holds exactly when `a ∣ c`",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-doMatch",
+      "kind": "Lean.Parser.Term.doMatch",
+      "constant": null,
+      "reading": null,
+      "meaning": "a `match` inside a `do` block",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-doNested",
+      "kind": "Lean.Parser.Term.doNested",
+      "constant": null,
+      "reading": null,
+      "meaning": "a `do` block nested inside another",
+      "counts": false
+    },
+    {
+      "key": "do",
+      "id": "do-doPatDecl",
+      "kind": "Lean.Parser.Term.doPatDecl",
+      "constant": null,
+      "reading": null,
+      "meaning": "a pattern on the left of `←`: `let (a, b) ← …`",
+      "counts": false
+    },
+    {
+      "key": "∈",
+      "id": "mem",
+      "kind": "«term_∈_»",
+      "constant": null,
+      "reading": "is in",
+      "meaning": "membership: `a ∈ xs` says `a` is an element of `xs`",
+      "counts": true
+    },
+    {
+      "key": "trivial",
+      "id": "trivial",
+      "kind": null,
+      "constant": "trivial",
+      "reading": null,
+      "meaning": "the proof of `True`",
+      "counts": false
+    },
+    {
+      "key": "True.intro",
+      "id": "True.intro",
+      "kind": null,
+      "constant": "True.intro",
+      "reading": null,
+      "meaning": "the constructor of `True`, the same proof as `trivial`",
+      "counts": false
+    },
+    {
+      "key": "Nat.instDvd",
+      "id": "Nat.instDvd",
+      "kind": null,
+      "constant": "Nat.instDvd",
+      "reading": null,
+      "meaning": "the instance that makes `a ∣ b` mean `∃ c, b = a * c` on natural numbers",
+      "counts": false
+    },
+    {
+      "key": "Int.lt_trichotomy",
+      "id": "Int.lt_trichotomy",
+      "kind": null,
+      "constant": "Int.lt_trichotomy",
+      "reading": null,
+      "meaning": "for integers, `a < b ∨ a = b ∨ b < a`",
+      "counts": false
+    },
+    {
+      "key": "Classical.propDecidable",
+      "id": "Classical.propDecidable",
+      "kind": null,
+      "constant": "Classical.propDecidable",
+      "reading": null,
+      "meaning": "the classical instance: every proposition is decidable, by `Classical.choice`",
+      "counts": false
+    },
+    {
+      "key": "Nat.strongRecOn",
+      "id": "Nat.strongRecOn",
+      "kind": null,
+      "constant": "Nat.strongRecOn",
+      "reading": null,
+      "meaning": "strong recursion: define a value at `n` from the values at every smaller number",
+      "counts": false
+    },
+    {
+      "key": "Nat.mul_dvd_mul",
+      "id": "Nat.mul_dvd_mul",
+      "kind": null,
+      "constant": "Nat.mul_dvd_mul",
+      "reading": null,
+      "meaning": "from `a ∣ b` and `c ∣ d`, `a * c ∣ b * d`",
+      "counts": false
+    },
+    {
+      "key": "List.count",
+      "id": "List.count",
+      "kind": null,
+      "constant": "List.count",
+      "reading": null,
+      "meaning": "how many times an element occurs in a list",
+      "counts": false
+    },
+    {
+      "key": "propext",
+      "id": "propext",
+      "kind": null,
+      "constant": "propext",
+      "reading": null,
+      "meaning": "the axiom that two equivalent propositions are equal",
+      "counts": false
+    },
+    {
+      "key": "Quot.sound",
+      "id": "Quot.sound",
+      "kind": null,
+      "constant": "Quot.sound",
+      "reading": null,
+      "meaning": "the axiom that related elements have equal quotient classes",
+      "counts": false
+    },
+    {
+      "key": "Classical.choice",
+      "id": "Classical.choice",
+      "kind": null,
+      "constant": "Classical.choice",
+      "reading": null,
+      "meaning": "the axiom that picks an element of any nonempty type",
+      "counts": false
+    },
+    {
+      "key": "Type",
+      "id": "type",
+      "kind": "Lean.Parser.Term.type",
+      "constant": null,
+      "reading": null,
+      "meaning": "the type of types such as `Nat`, `String` and `Bool`",
+      "counts": true
+    },
+    {
+      "key": "≠",
+      "id": "ne",
+      "kind": "«term_≠_»",
+      "constant": null,
+      "reading": "is not equal to",
+      "meaning": "`a ≠ b` is `¬ (a = b)`",
+      "counts": true
     }
   ]
 }

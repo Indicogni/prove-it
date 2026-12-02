@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 A number commit whose answer is exact counts "close" as right
 
-Status: open question (site owner). Not blocking. Recorded 2026-12-01 by the chapter 01 fixer (round 2).
+Status: resolved 2026-12-01 by the site owner (`exact: true`). Before: open question (site owner). Not blocking. Recorded 2026-12-01 by the chapter 01 fixer (round 2).
 
 ## Evidence
 
@@ -14,3 +14,9 @@ Status: open question (site owner). Not blocking. Recorded 2026-12-01 by the cha
 ## Request
 
 Let a number commit declare that its answer is exact (for example `exact: true`, or by default when the answer is a Lean value), and then treat `close` as wrong in `course.js` and drop the lint's requirement for a `close` band.
+
+**Site owner, 2026-12-01: resolved.** A number commit may say `exact: true`: only the exact answer is right, a `close` guess is shown as "Close, but not exact." and counted wrong, the band is labelled "Within 10 %, but not exact" and must name a tag, and the lint no longer requires a `close` band. 01-01 commit a can add `exact: true` and drop its `close` band.
+
+## Chapter restore (2026-12-01, chapter 01 fixer, round 3)
+
+01-01 commit a declares `exact: true` and has no `close` band. A guess of 13 or 15 now falls to `other`, whose feedback starts "Precedence gives the line exactly one value, so a near guess is still wrong", then the 20 (left-to-right) case. `node site/build.mjs` reports nothing for 01-01.

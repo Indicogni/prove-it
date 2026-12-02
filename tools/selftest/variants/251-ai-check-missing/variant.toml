@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check --against`: a contract theorem the file leaves out is named"
+item    = "05-01-ex1"
+command = "ai-check Missing.lean --against CONTRACT.lean"
+target  = "none"
+cwd     = "ai-check"
+exit    = 1
+check   = "statement-lock"
+message = 'no theorem named `Double.double_lt`'
+owner   = "CLI"

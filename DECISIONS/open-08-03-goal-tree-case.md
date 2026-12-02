@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08-03 Goal Tree: the goals inside `induction … with` and `case … =>` are not drawn
 
-Status: open (engine and site owner). Not blocking. Recorded 2026-12-01 by the 08-03 builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved 2026-12-01 by the site owner, in `grow`; the engine half is no longer needed. Before: open (engine and site owner). Not blocking. Recorded 2026-12-01 by the 08-03 builder.
 
 ## Evidence
 
@@ -17,3 +17,11 @@ Lesson 08-03's `:::lab goal-tree` uses `size_mirror_case`, the first declaration
 ## Request
 
 In the extractor (or in `grow`), link the goal a `case … =>` (or a `| ctor … =>` alternative) focuses on to the goal it renames, so that the steps inside each case hang under the case's card. The same applies to `induction … with` and `cases … with` blocks (BUILDER-NOTES already records that they are one extractor step).
+
+**Site owner, 2026-12-01: resolved.** In `grow` (`site/lib/figgen.mjs`): a goal that first appears inside a block hangs under the goal of the step whose source range holds it, labelled with that step; `| ctor =>`, `case … =>` and `next =>` steps focus a goal without closing it. `size_mirror` now draws its `leaf` and `node` cases with their inner steps. The engine half is not needed for the tree.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request (engine):** **No engine change needed.** The site owner resolved it in `grow` (status line above).

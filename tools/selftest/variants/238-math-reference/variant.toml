@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: a Mathlib exercise's reference solution passes; the worker and the clean grader run with the math package's search path (§8.1)"
+item    = "31-03-ex1"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'checked by the kernel against the locked statement'
+owner   = "CLI"
+needs   = "math"

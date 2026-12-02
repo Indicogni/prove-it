@@ -2,9 +2,10 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # StatesEvidence
-Maintainer evidence for `ANSWERS.md` (not a learner file). Every claim the answers make about the
-two attempts is a theorem here: the context after the losing step is satisfiable while its goal
-is false, the goal after the losing witness is false at `n = 2`, and the repaired proofs build.
+Maintainer evidence for the two states tasks' `EXPLAIN.md` and protected `ANSWERS.toml` (not a
+learner file). Every claim they make about the two attempts is a theorem here: the context after
+the losing step is satisfiable while its goal is false, the goal after the losing witness is false
+at `n = 2`, where the window allows 1 request, and the repaired proofs build.
 Checked by `./prove check` with `StatesEvidence.check.toml` (`expect = "pass"`).
 -/
 namespace StatesEvidence
@@ -35,6 +36,9 @@ def quota (w : Nat) : Nat := 4 * w + 1
 
 /-- The goal after `exists n / 4` is false at `n = 2`: window `2 / 4 = 0` allows 1 request. -/
 theorem task2_goal_false_at_two : ¬ (2 ≤ quota (2 / 4)) := by decide
+
+/-- At `n = 2` the window the attempt picks allows exactly 1 request. -/
+theorem task2_window_allows_one : quota (2 / 4) = 1 := by decide
 
 /-- It holds at `n = 0` and `n = 1`, so 2 is the smallest counterexample. -/
 theorem task2_goal_true_below_two : 0 ≤ quota (0 / 4) ∧ 1 ≤ quota (1 / 4) := by decide

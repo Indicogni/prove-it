@@ -48,9 +48,9 @@ prompt: In a proof you hold `h : Ev 1`, a proof that 1 is even by the rules, and
 choice: x | None: neither rule can conclude `Ev 1`. | correct
 choice: y | Two, one for each rule of `Ev`. | misc=cases-goal-per-rule
 choice: z | It fails: `cases` splits data, not a proof. | misc=cases-on-proof-impossible
-feedback: x | Right. No rule fits, so there is nothing left to prove. As with `False` in lesson 05-03, a hypothesis that nothing could have built ends the proof.
+feedback: x | Right. No rule fits, so there is nothing left to prove. As with `False` in {{lesson 05-03}}, a hypothesis that nothing could have built ends the proof.
 feedback: y | `cases` keeps a goal only for a rule whose conclusion can be `Ev 1`. The rule `zero` concludes `Ev 0`, and `add_two` concludes `Ev` of a number that is at least 2. Neither can be `Ev 1`, so both are dropped.
-feedback: z | In lesson 05-02, `rcases` split a proof of `p ∨ q` into one case per constructor. A proof of `Ev 1` is a value of an inductive type too, so `cases` can ask which constructor built it.
+feedback: z | In {{lesson 05-02}}, `rcases` split a proof of `p ∨ q` into one case per constructor. A proof of `Ev 1` is a value of an inductive type too, so `cases` can ask which constructor built it.
 ```
 
 ## LAB
@@ -185,7 +185,7 @@ There is no `| zero` line, because that rule was dropped. In the `add_two` case 
 :::
 
 :::two-handed code name="sorted by rules"
-`Sorted` says a list of numbers is in non-decreasing order (each element at most the next), with three rules. `≤` is read "at most" and typed `\le`; `::` is read "cons" ({{lesson 02-02}}).
+`Sorted` says a list of numbers is in non-decreasing order (each element at most the next), with three rules. `≤` is read "at most" and typed `\le`; `::` is read "cons" ({{lesson 02-02}}, or {{lesson 02-00}} on the fast lane).
 
 ```lean
 inductive Sorted : List Nat → Prop where
@@ -265,7 +265,7 @@ Why induct on the proof and not on the number? The demo `demos/EvInductOnNumber.
 :::state 08-induction/demos/EvInductOnNumber@stuck before
 
 :::fold Write something before opening: can this step case be finished? What does ih need, and what do you hold?
-Not with this hypothesis. `ih` gives the claim for `m` only if you hand it a proof of `Ev m`, and you hold `h : Ev (m + 1)`. Nothing turns a proof about `m + 1` into one about `m`: the rules move by two, and `induction n` moves by one. Inducting on `h` follows the rules, so its hypothesis is about the premise the last rule used, the number two below. Induction on the number can still work with a different hypothesis: strong induction ({{lesson 08-05}}) followed by `cases h`, or a claim strengthened to cover two numbers at once, `n` and `n + 1`. `demos/EvOnNumberAlternatives.lean` proves both.
+Not with this hypothesis. `ih` gives the claim for `m` only if you hand it a proof of `Ev m`, and you hold `h : Ev (m + 1)`. Nothing turns a proof about `m + 1` into one about `m`: the rules move by two, and `induction n` moves by one. Inducting on `h` follows the rules, so its hypothesis is about the premise the last rule used, the number two below. Induction on the number can still work with a different hypothesis: strong induction (on the core paths, {{lesson 08-05}}) followed by `cases h`, or a claim strengthened to cover two numbers at once, `n` and `n + 1`. `demos/EvOnNumberAlternatives.lean` proves both.
 :::
 
 ### Read the error

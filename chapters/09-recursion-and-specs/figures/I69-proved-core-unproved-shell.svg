@@ -18,7 +18,7 @@
   <text class="fig-ink" x="150" y="128" text-anchor="middle">parse: String.toNat?, filterMap</text>
   <path class="fig-arrow" d="M150 136 V150" marker-end="url(#i69ah)"/>
   <g class="fig-card closed"><rect x="36" y="154" width="228" height="84" rx="8"/></g>
-  <text class="fig-closed" x="48" y="172">✓ PROVED</text>
+  <text class="fig-closed" x="48" y="172">✓ proved</text>
   <text class="fig-goal" x="150" y="192" text-anchor="middle">sort: insertionSort</text>
   <text class="fig-goal" x="150" y="210" text-anchor="middle">Sorted (insertionSort xs)</text>
   <text class="fig-muted" x="150" y="228" text-anchor="middle">for every list xs</text>

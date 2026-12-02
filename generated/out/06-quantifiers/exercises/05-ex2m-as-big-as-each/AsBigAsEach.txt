@@ -1,5 +1,7 @@
-06-05-ex2m  AsBigAsEach.lean  (theorem each_has_bigger_member, theorem has_multiple_at_least)
+06-05-ex2m  AsBigAsEach.lean  (theorem each_has_bigger_member, theorem has_multiple_at_least, theorem eventually_at_least, theorem no_threshold_for_every_bound)
 elaborated: no errors
-chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:13:8: warning: declaration uses `sorry`
-chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:20:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry each_has_bigger_member has_multiple_at_least); fill the GAP regions next
+chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:15:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:22:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:30:8: warning: declaration uses `sorry`
+chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean:38:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry each_has_bigger_member has_multiple_at_least eventually_at_least no_threshold_for_every_bound); fill the GAP regions next

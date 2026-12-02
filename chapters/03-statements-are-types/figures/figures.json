@@ -15,12 +15,6 @@
         },
         {
           "lesson": "05-01"
-        },
-        {
-          "lesson": "06-01"
-        },
-        {
-          "lesson": "08-01"
         }
       ],
       "misread": "`∃` in `Prop` is data you can extract"
@@ -69,6 +63,12 @@
         },
         {
           "lesson": "05-06"
+        },
+        {
+          "lesson": "06-06"
+        },
+        {
+          "lesson": "08-01"
         }
       ],
       "misread": "contradiction and contrapositive are the same move"

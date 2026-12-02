@@ -5,10 +5,23 @@
   "truth": "Tests check sample inputs; a proof covers every input of the type.",
   "placements": [
     {
-      "lesson": "00-01"
+      "lesson": "00-01",
+      "truth": "Tests check the inputs they try; a proof covers every input its statement allows."
+    },
+    {
+      "lesson": "00-02",
+      "note": "revisit"
     },
     {
       "lesson": "01-05"
+    },
+    {
+      "lesson": "03-04",
+      "note": "revisit"
+    },
+    {
+      "lesson": "09-02",
+      "note": "revisit"
     },
     {
       "lesson": "20-04"

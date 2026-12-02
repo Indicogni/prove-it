@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry cycle_ends cycle_ends_witness le_both_ways le_both_ways_witness le_sum_three le_sum_three_witness"
+goal       = "pass"
+locked     = ["le_sum_three", "le_both_ways", "cycle_ends"]
+witness    = ["le_sum_three_witness", "le_both_ways_witness", "cycle_ends_witness"]
+witness_applies = { le_sum_three_witness = "le_sum_three", le_both_ways_witness = "le_both_ways", cycle_ends_witness = "cycle_ends" }
+hypotheses = "all-used"
+tactics_deny = ["trivial"]

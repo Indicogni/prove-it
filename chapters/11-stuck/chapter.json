@@ -107,12 +107,6 @@
       "truth": "A plan that checks shows only that the lemmas fit together; each `sorry` is an unproved claim until its lemma is proved."
     },
     {
-      "tag": "stronger-is-harder",
-      "lesson": "11-05",
-      "belief": "A stronger statement is always harder to prove than a weaker one.",
-      "truth": "In an induction the statement is also the hypothesis you get back; a stronger statement gives a stronger hypothesis, and a step that was stuck can go through."
-    },
-    {
       "tag": "dagger-is-name",
       "lesson": "11-06",
       "belief": "`n✝` in the Infoview is a name you can type in the next line.",
@@ -166,7 +160,11 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "ite_eq_left",
+        "ite_eq_right",
+        "Nat.dvd_mul_left"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -218,7 +216,11 @@
         "rw?",
         "show_term"
       ],
-      "constructs": [],
+      "constructs": [
+        "Nat.dvd_mul_right_of_dvd",
+        "Nat.dvd_mul_left_of_dvd",
+        "Nat.mod_lt"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -246,7 +248,9 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Nat.mul_dvd_mul"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -275,6 +279,10 @@
       "misconceptions": [
         {
           "id": "M40"
+        },
+        {
+          "id": "M96",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -296,13 +304,18 @@
       "experimental": false,
       "introduces": [
         "trace_state",
-        "rename_i"
+        "rename_i",
+        "set_option (pp)"
       ],
       "constructs": [],
       "requires": [],
       "misconceptions": [
         {
           "id": "M77"
+        },
+        {
+          "id": "M44",
+          "note": "revisit"
         }
       ],
       "figures": [

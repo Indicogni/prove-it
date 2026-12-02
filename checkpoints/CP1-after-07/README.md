@@ -1,9 +1,9 @@
 ---
 id: CP1
 tier: checkpoint
-minutes: 126
+minutes: 130
 after: "07"
-covers: ["00", "01", "02", "03", "04", "05", "06", "07"]
+covers: [00-02, 01-05, 02-01, 03-01, 04-02, 04-03, 04-04, 05-01, 05-02, 05-03, 05-04, 05-05, 05-06, 06-01, 06-03, 06-04, 06-05, 06-06, 07-01, 07-02, 07-05]
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 
@@ -14,10 +14,9 @@ there when nothing tells you which chapter a question comes from. The parts are 
 a question about quantifier order sits next to one about `rfl`, and the blank-page item needs
 both. That mixing is what makes it a test of what you can do, not of what you read last.
 
-> **The grader cannot check this checkpoint in place yet.** `./prove check --checkpoint 1` prints
-> "not implemented yet", and `./prove check` on the `review` or `spec` folder prints "nothing to
-> check" without grading anything, even though it exits without an error. Until the checkpoint
-> check lands, read "How to check today" below: it says what works and how far it goes.
+**Who this is for.** Everyone on a core path (Software or Mathematics) and on Mathematics express
+takes it after chapter 07. The Essentials path does not include it: on Essentials it is optional,
+and every graded part uses only lessons that path includes (see "What it covers").
 
 ## Rules
 
@@ -41,40 +40,29 @@ estimate of its own.
 |---|---|---|---|---|
 | 1 | `transfer/PROBES.md` | two questions from earlier chapters, answered first | 5 | nobody: not recorded |
 | 2 | `classify/QUESTIONS.md` | ten short questions, answered by reading | 20 | you, against the answer key |
-| 3 | `states/` | two proof attempts: find the step after which no tactic could finish | 16 | you, against the answer key |
-| 4 | `review/` | a teammate's pull request with one flaw: find it with the tools, fix it, comment | 15 | `./prove`, and your comment by you |
-| 5 | `spec/` | blank page: prove or refute four claims, write one definition from prose | 50 | `./prove`, like a gate |
-| 6 | `paper/` | two proofs in prose, one in each direction | 20 | you, against the rubric |
+| 3 | `states/1-the-fact-used-up-too-soon/` | read a stuck proof's states, answer three questions, write the proof | 10 | `./prove`, see the task |
+| 4 | `states/2-the-witness-that-falls-short/` | the same, for a proof whose witness falls short | 10 | `./prove`, see the task |
+| 5 | `review/` | a teammate's pull request with one flaw: find it with the tools, fix it, comment | 15 | `./prove`, and your comment by you |
+| 6 | `spec/` | blank page: prove or refute four claims, write one definition from prose | 50 | `./prove`, like a gate |
+| 7 | `paper/` | two proofs in prose, one in each direction | 20 | you, against the rubric |
 
 About two hours in all. You may split it over two sittings, between parts.
 
 ## Commands
 
 ```sh
-./prove check --checkpoint 1                    # not yet: the review, the blank page and the two states files
-./prove check --checkpoint 1 --twin             # not yet: the twin of the blank-page item
-./prove check checkpoints/CP1-after-07/review   # not yet: one part on its own
-./prove goals <file>:<line>                     # works: the goals before and after the step on that line
-./prove axioms <file>                           # works: what each theorem depends on
+./prove check --checkpoint 1                    # the states tasks, the review and the blank page, then a verdict for the checkpoint
+./prove check --checkpoint 1 --twin             # the same, with the twin of the blank-page item
+./prove check checkpoints/CP1-after-07/review   # one part on its own
+./prove check CP1-st1                           # one states task on its own (CP1-st2 for the other)
+./prove goals <file>:<line>                     # the goals before and after the step on that line
+./prove axioms <file>                           # what each theorem depends on
 ```
 
-## How to check today
-
-The checkpoint check is not in the grader yet (`DECISIONS/open-CP1-engine-requests.md`). Until
-it is, these work:
-
-- `./prove goals <file>:<line>` and `./prove axioms <file>` on any file of the checkpoint.
-- `./prove check checkpoints/CP1-after-07/states` runs the two teammates' attempts.
-- For the review and the blank page, check a copy. `./prove my-proofs init` makes the folder
-  `my-proofs/` once; copy the Lean file there (for example `QuotaWindows.lean`) and run
-  `./prove check my-proofs/QuotaWindows.lean`. The report lists every warning, `sorry` and
-  axiom of the copy. Work in the copy, then put your GAP regions back into the checkpoint file.
-  For the blank page the copy always reports the `sorry` of the slots you leave as shipped;
-  `./prove axioms my-proofs/Timeouts.lean` shows which theorems still rest on `sorryAx`.
-
-A copy is not graded against the locked statements, the hidden checks or the tactic policy, so
-"goal met" on a copy means only that the file elaborates with no `sorry` and within the standard
-axioms. The full verdict needs the checkpoint check.
+Before you start, `./prove check --checkpoint 1` reports each graded part "in its starter
+state" and ends "CP1: not passed yet". The graded parts are the two states tasks (`CP1-st1`,
+`CP1-st2`), the review (`CP1-review`) and the blank page (`CP1-spec`, or `CP1-spec-twin` with
+`--twin`). It ends "CP1: passed" once each of them prints "goal met" on every file.
 
 ## What it covers
 
@@ -84,21 +72,22 @@ the first goal (04-02), backward and forward moves (04-03, 04-04), every connect
 05-06), `∀` and `∃` and their order (06-01, 06-03 to 06-06), and equality, `rw`, `calc` and
 `omega` (07-01, 07-02, 07-05). The tactic policy of every graded part is that of lesson 07-05 on
 every path, so lessons 06-02, 07-03 and 07-04, which the Essentials path skips, are not needed.
+The front matter lists these lessons; a wrong answer in a states task names the one to revisit.
 
 ## Pass criteria
 
 - **Blank page (`spec/`):** `./prove check --checkpoint 1` prints "goal met: pass" for `spec`, or
-  `--twin` does on a retake. (Not checkable yet: see "How to check today".)
+  `--twin` does on a retake.
 - **Review:** the check prints "goal met: pass" for `review`, and your three-sentence comment
-  names the flaw, the evidence the tools gave, and how to avoid it. (Not checkable yet either.)
+  names the flaw, the evidence the tools gave, and how to avoid it.
 - **Classify:** at least eight of ten right, each with a reason that matches the answer key.
-- **States:** both steps named, and for each a context in which the hypotheses hold and the goal
-  is false.
+- **States:** the check prints "goal met" for both files of each task: the answers in
+  `ANSWERS.toml` match the protected ones, and the proof in the task's fix file passes.
 - **Paper:** every part of the rubric present in both proofs.
 
 The tool-graded parts are checked by the kernel against locked statements; the rest is an honour
 system, and only you know whether you peeked. If you miss a part, its answer key names the lesson
-to reread, and for the blank page so does the check report. Retake the blank page on the twin after at least a day.
+to reread, and for the states tasks and the blank page so does the check report. Retake the blank page on the twin after at least a day.
 
 ## Who finds this checkpoint hard, and why
 

@@ -14,7 +14,7 @@ requires: []
 lens: both
 lab: proof-theater
 lab_model: 00-the-claim-that-held/examples/FirstProof
-figures: [I41, I41b, I170]
+figures: [I41b, I170]
 recall: [00-02-a, 00-01-a, 00-02-b]
 skills: [evidence]
 milestone: 0
@@ -53,7 +53,6 @@ kind: number
 prompt: A proof of "if p and q, then q and p" first assumes "p and q", then unpacks it into two facts, p and q. Right after unpacking, how many goals are left?
 answer: {{fact 00-the-claim-that-held/examples/FirstProof#s2 goals_after}}
 band: exact | Right: one goal. "q and p" is one thing to show, drawn as one card, until a step builds it. Holding p and q does not build it on its own.
-band: close | Goal counts are exact. Count the things still to be shown, not the facts you hold.
 band: low | Holding the pieces is not the same as having built the goal. After unpacking you hold p and q, but "q and p" still has to be put together, q first, by one more step. | misc=unpacking-proves
 band: high | Too many. The facts you hold, p and q, are what you may assume, not things left to show; "q and p" is one goal. | misc=facts-are-goals
 band: other | If you said two, you counted the two halves of "q and p" as two goals. Lean shows one goal, one card, until a step splits it, and the last step of this proof builds both halves at once, without splitting. | misc=and-goal-is-two
@@ -197,7 +196,7 @@ Read `→` as "implies" or as "if … then", never as "hence". "p → q" does no
 
 ## IN YOUR EDITOR
 
-Once your workbench is set up (lesson 00-05), open `chapters/00-the-claim-that-held/examples/FirstProof.lean`. Comments that start with `-- @` are labels the course's tools use; ignore them. Put the cursor at the end of the `intro h` line (line {{fact 00-the-claim-that-held/examples/FirstProof#s1 line}}). The Infoview, the panel beside your code, shows the state after that line:
+Once your workbench is set up ({{lesson 00-05}}), open `chapters/00-the-claim-that-held/examples/FirstProof.lean`. Comments that start with `-- @` are labels the course's tools use; ignore them. Put the cursor at the end of the `intro h` line (line {{fact 00-the-claim-that-held/examples/FirstProof#s1 line}}). The Infoview, the panel beside your code, shows the state after that line:
 
 :::state 00-the-claim-that-held/examples/FirstProof@s1 after
 
@@ -211,7 +210,7 @@ You should see:
 
 :::expected 00-the-claim-that-held/examples/FirstProof
 
-"goal met: pass" means the proof is complete and Lean confirmed every step. The bracket after it says that no step was left out with `sorry`, and lists the basic principles the proof relied on; lesson 00-04 says more about both. In a terminal, `./prove goals` with the file path, a colon and a line number prints the state at that line, the same one the Infoview shows.
+"goal met: pass" means the proof is complete and Lean confirmed every step. The bracket after it says that no step was left out with `sorry`, and lists the basic principles the proof relied on; {{lesson 00-04}} says more about both. In a terminal, `./prove goals` with the file path, a colon and a line number prints the state at that line, the same one the Infoview shows.
 
 Until then, open the proof in your browser: {{live 00-the-claim-that-held/examples/FirstProof}}
 
@@ -223,7 +222,7 @@ Until then, open the proof in your browser: {{live 00-the-claim-that-held/exampl
 In Java or Go, `(lo + hi) / 2` overflows when `lo + hi` is larger than the biggest `int`, and the result goes negative. That bug sat for about nine years in the binary search of Java's standard library (Joshua Bloch, "Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are Broken", Google Research blog, 2 June 2006, [research.google/blog](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/)). Lean's `Int` has no size limit: in `demos/MidpointClaims.lean`, the largest signed 64-bit integer, {{fact 00-the-claim-that-held/demos/MidpointClaims#max64 eval}}, plus 1 evaluates to {{fact 00-the-claim-that-held/demos/MidpointClaims#big eval}}. Lean's fixed-width types, such as `Int64`, do wrap: there the same sum is {{fact 00-the-claim-that-held/demos/MidpointClaims#wrap eval}}. So these four claims are about the mathematics of the midpoint, not about fixed-width integers. Rounding differs too: Java's `(-3 + 0) / 2` gives −1, because Java rounds toward zero; Lean's `Int` gives {{fact 00-the-claim-that-held/demos/MidpointClaims#negative eval}}.
 :::
 
-The `./prove` commands need your workbench (lesson 00-05). Until then, use the browser version linked on the exercise card, which shows Lean's messages beside the code; the exercise README says what the course checks.
+The `./prove` commands need your workbench ({{lesson 00-05}}). Until then, use the browser version linked on the exercise card, which shows Lean's messages beside the code; the exercise README says what the course checks.
 
 **Lean's four attempts.** `demos/MidpointClaims.lean` tries to prove each claim with the same two steps: replace `midpoint` by its definition, then hand the rest to an automatic tactic for arithmetic, `omega` (division by 2 included; you met its messages in {{lesson 00-02}}). Here are the four states after the first step, one per claim, in the order of the claims. Read each one aloud; `≤` is read "is at most", `<` "is less than", and `Int` means the integers.
 

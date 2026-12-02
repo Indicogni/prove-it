@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check` on an empty folder is a usage problem that names the folder, not a crash on reading a folder as a file (regression red team)"
+item    = "05-01-ex1"
+command = "ai-check empty"
+target  = "none"
+cwd     = "ai-check"
+dest    = "ai-check/empty"
+exit    = 2
+message = 'usage: empty holds no .lean or .lean.txt file'
+absent  = 'illegal operation|setup problem'
+owner   = "CLI"

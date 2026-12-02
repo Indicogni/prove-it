@@ -5,13 +5,13 @@
 
 **11-01-a.** `omega` stops on `2 ∣ n * (n + 1)`, "the product of two consecutive numbers is even", and prints "a possible counterexample may satisfy the constraints". What does this tell you about the claim?
 answer: y) Nothing yet: `omega` reads linear arithmetic only.
-- x: `omega` treats `n * (n + 1)` as one unknown number, as {{lesson 10-02}} showed for products. Its values are for that unknown, not for `n`. The reveal checks what such a value would have to be.
+- x: `omega` treats `n * (n + 1)` as one unknown number, as 10-02 Deciders: `decide`, `Decidable`, `omega` showed for products. Its values are for that unknown, not for `n`. The reveal checks what such a value would have to be.
 - y: Right. A failed tactic is a statement about the tactic and the goal; the claim may still be true. The reveal shows what `omega` was looking at, and REASON finishes the proof.
 - z: The message is accurate about what `omega` could see: it found no proof among the facts it can read. It is not a verdict on the claim, true or false.
 
 **11-01-b.** In the refund proof, Lean underlines the `omega` of the case where the guard holds. A wallet holds 80 credits under a cap of 100, and 50 credits are refunded. Where is the mistake?
 answer: y) In `def refund`: its guard tests the wrong thing.
-- x: The underline marks where Lean noticed, not where the mistake is ({{lesson 04-06}}). Try the numbers in the prompt: no tactic can close a case that is false for them.
+- x: The underline marks where Lean noticed, not where the mistake is (04-06 Reading errors). Try the numbers in the prompt: no tactic can close a case that is false for them.
 - y: Right. Run the numbers: the guard asks whether 50 is at most 100. It is, so the whole refund goes in and the wallet ends past the cap. The guard should test the new balance.
 - z: The cap is the reason the wallet exists. Changing the promise to fit the code would prove that the bug is there. Decide first what you meant; the code has to follow.
 
@@ -21,11 +21,11 @@ answer: y) In `def refund`: its guard tests the wrong thing.
 answer: {{fact 11-stuck/demos/StuckInputs#slotSixEmpty eval}}
 
 
-**11-02-b.** The refund of lesson 11-01 again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
+**11-02-b.** The refund of 11-01 Four reasons a proof is stuck again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
 answer: y) That some input in the box fails.
 - x: `decide` evaluates the whole bounded claim to one answer, true or false, and its message repeats the claim. It keeps no record of which case came out false. You find that input yourself.
 - z: One input that keeps the hypothesis and breaks the conclusion is enough to make the claim false. `decide` says nothing about how many such inputs there are; there may be one.
-- w: "proved that the proposition … is false" is a result, not a failure to find a proof ({{lesson 10-02}}). `decide` computed the answer, and the answer is no. No tactic can prove this claim now.
+- w: "proved that the proposition … is false" is a result, not a failure to find a proof (10-02 Deciders: `decide`, `Decidable`, `omega`). `decide` computed the answer, and the answer is no. No tactic can prove this claim now.
 
 ## 11-03 · Find the lemma: hover, `#check`, the naming convention, `exact?`, Loogle
 
@@ -33,7 +33,7 @@ answer: y) That some input in the box fails.
 answer: z) No lemma matched the goal as it is written; after `unfold nextSlot`, one might.
 - x: The search did not find a lemma. That is a fact about the search, not about the library. A library lemma about remainders exists, and the reveal shows it closing this very goal.
 - y: A failed search says nothing about truth. A remainder after dividing by `capacity` is always below `capacity`, so the claim holds; the search failed for a reason that has nothing to do with whether it is true.
-- z: Right. No library lemma mentions `nextSlot`, a name defined in this file. `unfold` ({{lesson 07-01}}) replaces it with its definition, and then the goal has a shape a library lemma can match.
+- z: Right. No library lemma mentions `nextSlot`, a name defined in this file. `unfold` (07-01 Why n + 0 reduces and 0 + n does not) replaces it with its definition, and then the goal has a shape a library lemma can match.
 
 **11-03-b.** After `unfold nextSlot`, `exact?` closes the goal and prints `Try this: exact Nat.mod_lt (cursor + 1) h`. You leave `exact?` in the file, and it builds. What do you now know?
 answer: y) Which lemma closes it, not why.
@@ -49,7 +49,7 @@ answer: {{fact 11-stuck/demos/SixDvdPlan warnings}}
 
 **11-04-b.** The plan checks: no errors, only `sorry` warnings. What has been shown?
 answer: y) That the lemmas, if true, give the theorem; each `sorry` is still an open claim.
-- x: A `sorry` is not a detail. It is the axiom `sorryAx`, which proves any statement, false ones included ({{lesson 03-03}}). Until each lemma has a proof, the theorem rests on claims nobody has checked.
+- x: A `sorry` is not a detail. It is the axiom `sorryAx`, which proves any statement, false ones included (03-03 Holes and what they cost). Until each lemma has a proof, the theorem rests on claims nobody has checked.
 - z: It proves less than the theorem, but not nothing: Lean checked that each lemma's statement fits where the assembly uses it. That is not automatic. REASON shows a plan that fails this check before any lemma is proved.
 
 ## 11-05 · Strengthen the statement
@@ -58,7 +58,7 @@ answer: y) That the lemmas, if true, give the theorem; each `sorry` is still an 
 answer: y) It can go through: what you prove is also the hypothesis at each step.
 - x: Outside an induction, yes: the same hypotheses and a bigger goal. Inside one, the claim you prove is also the hypothesis you get back at the next step, so a stronger claim hands the step more information. The lab and REASON show that it is exactly the information the stuck step lacks.
 - z: The hypothesis of the step is the statement you prove, at the run one event shorter. Prove `completed + inFlight = submitted`, and the step's hypothesis says that too, including how many requests are in flight.
-- w: `omega`'s possible counterexample is about one step, not the claim ({{lesson 11-01}}). To show the claim false you need a run that completes more than it submits, a counterexample to the theorem ({{lesson 11-02}}). There is none: this lesson proves the claim.
+- w: `omega`'s possible counterexample is about one step, not the claim (11-01 Four reasons a proof is stuck). To show the claim false you need a run that completes more than it submits, a counterexample to the theorem (11-02 Find the counterexample first). There is none: this lesson proves the claim.
 
 **11-05-b.** In the stuck step, the hypothesis says completed ≤ submitted and something is in flight; the goal says completed + 1 ≤ submitted. Which state satisfies the hypothesis and breaks the goal? States are written (submitted, completed, in flight).
 answer: x) (5, 5, 1)
@@ -76,5 +76,5 @@ answer: y) The same error at 5000: each rule undoes the other.
 **11-06-b.** In a proof about the ticket machine of 11-01, after `induction n` (no `with`), the Infoview shows the hypothesis `a✝ : ticket n✝ % 2 = 0`. The next line is `have h := a✝`. What does Lean do?
 answer: y) It refuses the line: no line can type a name with a dagger.
 - x: The Infoview shows `a✝` so that you can tell the hypotheses apart. The dagger says the name is inaccessible: Lean will not let a line refer to it.
-- y: Right. Lesson 04-01 met the same dagger on `x✝`; REASON shows four ways to give the hypothesis a name first.
+- y: Right. 04-01 Anatomy of a proof state met the same dagger on `x✝`; REASON shows four ways to give the hypothesis a name first.
 - z: However you enter the symbol, `✝` is not part of any name a line can write. The hypothesis needs a name you choose: `rename_i`, `case`, `next` or `with`.

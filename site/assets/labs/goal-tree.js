@@ -56,7 +56,7 @@ export function mount(fig, data, api) {
     cards.forEach((g) => g.classList.toggle('gt-sel', g.dataset.node === id));
     const n = nodes.get(id);
     if (!n) return;
-    const how = n.dead && !n.closedBy ? 'A dead end: a wrong choice left a goal that nothing proves.'
+    const how = n.failsHere ? `A dead end: ${n.failedBy} fails here, on this goal.` : n.dead && !n.closedBy ? 'A dead end: a wrong choice left a goal that nothing proves.'
       : n.sorry ? (n.dead ? 'A dead end: the proof cannot continue here, so it says sorry.' : 'Left as sorry: not proved.')
         : n.closedAt && n.closedAt <= pos ? `Closed by ${n.closedBy}.`
           : n.failedBy ? `The tactic ${n.failedBy} failed on it.` : 'Still open at this point.';

@@ -83,8 +83,19 @@ export function changedFiles(base) {
   }
 }
 
-/** Untrusted fixture folders (AI items and reviews, AUTHORING §13.6, AGENTS.md). */
-export const UNTRUSTED = [/^(math\/)?chapters\/[^/]+\/ai\//, /^(math\/)?chapters\/[^/]+\/review\//];
+/**
+ * Untrusted fixture folders (AUTHORING §7.12, §13.6; root AGENTS.md names the same paths): AI
+ * items, reviews, checkpoint reviews, the audit fixtures of gates, exercises and checkpoints, and
+ * capstone implementations.
+ */
+export const UNTRUSTED = [
+  /^(math\/)?chapters\/[^/]+\/ai\//,
+  /^(math\/)?chapters\/[^/]+\/review\//,
+  /^(math\/)?checkpoints\/[^/]+\/review\//,
+  /^(math\/)?checkpoints\/.+\/audit\//,
+  /^(math\/)?chapters\/[^/]+\/(gate|exercises)\/.*audit\//,
+  /^(math\/)?capstones\/.+\/impl\//,
+];
 export const isUntrusted = (p) => UNTRUSTED.some((rx) => rx.test(p));
 
 /** Generated files: owned by `./prove dev …`, never hand-edited (AUTHORING §9.7). */

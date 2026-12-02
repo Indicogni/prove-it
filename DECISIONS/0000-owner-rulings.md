@@ -16,3 +16,7 @@ Recorded 2026-11-29 by the build orchestrator, acting for the course owner, who 
 | 30 | Retire the old course | Yes. Every old URL under /learn/prove-it/ gets a redirect to its nearest new page. |
 | pilot | Human persona pilot (§16.1 step 7) | Replaced for this build by simulated persona reviewers (engineer, mathematician, student, self-learner) who walk chapters 00, 04 and 05 adversarially. A human pilot remains recommended before wide promotion. |
 | branch | Where the rebuild happens | Branch `v2`, pushed to origin regularly. `main` is replaced only when the whole course passes validation. |
+
+## Addendum 2026-12-01: engine size ceiling
+
+The engine measures 13,611 lines against the 15,000 ceiling set in 0006 #24, and the remaining scheduled features are estimated at about 1,900 lines. Ruling: the ceiling is raised to 17,000 lines for Releases 2 and 3. Learner-facing features and grader soundness take priority over the line budget. A consolidation pass (shared helpers, dead-code removal) is scheduled after Release 3, not before Phase 3.

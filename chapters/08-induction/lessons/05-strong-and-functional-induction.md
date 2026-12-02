@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [induction (using), fun_induction, fun_cases]
-constructs: []
+constructs: [Nat.strongRecOn]
 requires: []
 lens: both
 lab: proof-theater
@@ -37,7 +37,7 @@ def pairs {α : Type} : List α → Nat
   | _ :: _ :: rest => pairs rest + 1 -- case3
 ```
 
-`[_]` is a list with one element, and `_` means "some value, not named". The `::` is read "cons" ({{lesson 02-02}}). The comments name the three equations; the names come back in REASON. The claim is that each pair uses two elements, so twice the number of pairs is at most the length: `2 * pairs xs ≤ length xs`, where `≤` is read "at most" and typed `\le`. Here `length` is the chapter's own, defined as in {{lesson 08-02}}. A first proof, `demos/JumpBackStuck.lean`, inducts on `xs` the way {{lesson 08-02}} did. Here is its step case after `rw [length]`:
+`[_]` is a list with one element, and `_` means "some value, not named". The `::` is read "cons" ({{lesson 02-02}}, or {{lesson 02-00}} on the fast lane). The comments name the three equations; the names come back in REASON. The claim is that each pair uses two elements, so twice the number of pairs is at most the length: `2 * pairs xs ≤ length xs`, where `≤` is read "at most" and typed `\le`. Here `length` is the chapter's own, defined as in {{lesson 08-02}}. A first proof, `demos/JumpBackStuck.lean`, inducts on `xs` the way {{lesson 08-02}} did. Here is its step case after `rw [length]`:
 
 :::state 08-induction/demos/JumpBackStuck@stuck after
 
@@ -88,7 +88,7 @@ REASON reads this message line by line.
 :::
 
 :::reveal b
-Nothing extra. Strong induction on `Nat` is `Nat.strongRecOn`, a definition in core Lean built by well-founded recursion on `<`, and its axiom list is empty. The outputs are pinned in `demos/ChapterCards.lean`:
+Nothing extra. Strong induction on `Nat` is {{name Nat.strongRecOn}}, a definition in core Lean built by well-founded recursion on `<`, and its axiom list is empty. The outputs are pinned in `demos/ChapterCards.lean`:
 
 ```lean
 /--
@@ -276,7 +276,7 @@ Why are 8, 9 and 10 done by hand? `ih` covers amounts from 8 on only. Asking it 
 
 :::state 08-induction/examples/Postage@s7 before
 
-`ih (n - 3) (by omega) (by omega)` gives `ih` its three arguments: the amount `m`, here `n - 3`; a proof of `n - 3 < n`; and a proof of `8 ≤ n - 3`. Each `by omega` proves its fact from `hn : ¬n ≤ 10` in the context. On `Nat`, subtraction stops at 0 ({{lesson 01-02}}), so `n - 3 < n` is not automatic; it holds here because `n` is at least 11.
+`ih (n - 3) (by omega) (by omega)` gives `ih` its three arguments: the amount `m`, here `n - 3`; a proof of `n - 3 < n`; and a proof of `8 ≤ n - 3`. Each `by omega` proves its fact from `hn : ¬n ≤ 10` in the context. On `Nat`, subtraction stops at 0 ({{lesson 01-02}}, or {{lesson 01-00}} on the fast lane), so `n - 3 < n` is not automatic; it holds here because `n` is at least 11.
 
 | Amount | paid as |
 |---|---|

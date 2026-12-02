@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Callouts on a generated proof state
 
-Status: open question (site owner). Recorded 2026-11-30 by the chapter 04 fixer (round 1). Not blocking.
+Status: resolved 2026-12-01 by the site owner (`labels=` on `:::state`). Before: open question (site owner). Recorded 2026-11-30 by the chapter 04 fixer (round 1). Not blocking.
 
 ## Evidence
 
@@ -20,3 +20,5 @@ An optional label list on `:::state`, for example
 ```
 
 rendered as callouts beside the matching lines, keyed by the line's first name.
+
+**Site owner, 2026-12-01: resolved.** `:::state <key>@<anchor> before labels="case=…; p q r=…; hp=…; x✝=…; goal=…"`: each key names a line by its hypothesis names (all of them, or the first), `case` or `goal`, and the label shows beside that line; a key no line matches fails the build.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Warm-up 07-05-ex1: reasons only; every link's terms are course text (integrator request §1).
+# Warm-up 07-05-ex1: reasons only; every link's terms are course text (stage I of the fade, AUTHORING §3.3).
 # omega is denied so that each reason in zero_one_swap is a rewrite or a hypothesis.
 expect          = "sorry chain3 chain3_witness zero_one_swap"
 goal            = "pass"

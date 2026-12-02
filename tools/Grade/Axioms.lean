@@ -27,10 +27,14 @@ def hiddenTheorems (c : GradeCtx) : Array Name :=
     let n := d.name.toName
     if c.graded.contains n && !isMutationProbe n then some n else none
 
-/-- Every theorem whose axioms are graded: locked, kills, witnesses and hidden theorems. -/
+/-- Every theorem whose axioms are graded: locked, kills, witnesses and hidden theorems; for
+`./prove ai-check` (role `ai-check`) also every other theorem of the file. -/
 def gradedTheorems (c : GradeCtx) : Array Name :=
-  (c.req.locked ++ c.req.kills).filterMap c.resolveInChallenge ++
+  let named := (c.req.locked ++ c.req.kills).filterMap c.resolveInChallenge ++
     c.req.witness.filterMap c.resolveWitness ++ hiddenTheorems c
+  if c.req.role != "ai-check" then named else
+  named ++ ((c.gradedOut.learnerDecls.filter (·.kind == "theorem")).map (·.name.toName)).filter
+    fun n => c.graded.contains n && !named.contains n
 
 def axiomMessage (a : Name) (allowed : Array String) : String :=
   if a == ``sorryAx then "the proof still contains `sorry`"
@@ -72,6 +76,13 @@ def allowedFor (c : GradeCtx) (n : Name) : Array String :=
   | some (_, a) => a
   | none => c.req.allowedAxioms
 
+/-- Did Lean report an error inside declaration `n`? Its `sorry` then comes from error recovery,
+not from the learner (open-03-witness-message, open-10-engine-requests §5.9, CP2 §15). -/
+def hasError (w : WorkerOutput) (n : Name) : Bool :=
+  match (w.decls.find? (·.name == (userDecl n).toString)).bind (·.range) with
+  | some r => w.messages.any fun m => m.severity == "error" && r.line ≤ m.range.line && m.range.line ≤ r.endLine
+  | none => false
+
 /-- Check 9's rule for one theorem, reported under `check`. `what` names the theorem's role in a
 failure (`""` for a locked theorem); `passWhat` in a pass. A theorem that does not exist is left to
 the check that looks it up (statement lock, witnesses, kills). A `sorry` that sits in another
@@ -95,8 +106,9 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
       else
         let hl := lineOf c.gradedOut h
         let at_ := (hl.map (s!" (line {·})")).getD ""
-        Finding.mk' check .fail
-          s!"{what}`{shortName h}`{at_} still contains `sorry`, and `{shortName n}` uses it"
+        let msg := if hasError c.gradedOut h then s!"not checked: `{shortName h}`{at_} has an error (see above), and `{shortName n}` uses it"
+          else s!"`{shortName h}`{at_} still contains `sorry`, and `{shortName n}` uses it"
+        Finding.mk' check .fail s!"{what}{msg}"
           (decl := h.toString) (line := hl.orElse fun _ => line) (lesson := c.lessonOf? n)
     | none => Finding.mk' check .fail (what ++ axiomMessage a allowed) (decl := n.toString)
         (line := line) (lesson := c.lessonOf? n)

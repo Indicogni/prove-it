@@ -5,6 +5,6 @@ file    = "DeMorgan.lean"
 command = "check"
 verdict = "fail"
 exit    = 1
-message = 'the parse error, line 14, column 12: unexpected token(.|\n)*write `h \(…\)`, not `h\(…\)`'
+message = 'the parse error, line 14, column 11: unexpected token(.|\n)*write `h \(…\)`, not `h\(…\)`'
 absent  = 'elaborated: [^\n]*Type mismatch|got parse-error'
 owner   = "CLI"

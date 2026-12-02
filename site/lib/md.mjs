@@ -35,7 +35,7 @@
 //   base                           the site base path, default /learn/prove-it/
 //   collect                        object that receives commits, cards, fences, directives, allows, subs
 
-import { escapeHtml, glyphs, highlightLabelled } from './lean-highlight.mjs';
+import { escapeHtml, glyphs, codeGlyphs, glyphAt, highlightLabelled } from './lean-highlight.mjs';
 
 export { escapeHtml };
 
@@ -52,9 +52,56 @@ function fmScalar(raw) {
   return v;
 }
 
+/** Drop a trailing " # comment" that sits outside quotes. */
+function fmStripComment(v) {
+  let q = null;
+  for (let k = 0; k < v.length; k++) {
+    const c = v[k];
+    if (q) { if (c === q) q = null; continue; }
+    if (c === '"') { q = c; continue; }
+    if (c === '#' && k > 0 && /\s/.test(v[k - 1]) && (k + 1 === v.length || /\s/.test(v[k + 1]))) return v.slice(0, k).trimEnd();
+  }
+  return v;
+}
+
+/**
+ * The items of a flow list's inner text, split at the commas outside double quotes, as the
+ * engine's reader (tools/Common/FrontMatter.lean) splits them. A double-quoted item may hold `,`,
+ * `[`, `]`, `{` and `}` (`"{ x := … }"`, `"⟨hp, hq⟩"`) and is compared without its quotes; an
+ * unquoted item may hold anything but a comma, and may not start with `[` (no nested lists).
+ * Returns { items, error }.
+ */
+export function splitFlowList(inner) {
+  const raw = [];
+  let cur = '';
+  let q = false;
+  for (const ch of inner) {
+    if (ch === '"') q = !q;
+    if (ch === ',' && !q) { raw.push(cur); cur = ''; } else cur += ch;
+  }
+  if (q) return { items: [], error: 'a quoted item is not closed' };
+  raw.push(cur);
+  if (raw.length === 1 && !raw[0].trim()) return { items: [], error: null };
+  const items = [];
+  for (const r of raw) {
+    const t = r.trim();
+    if (!t) return { items, error: raw.length > 1 && r === raw[raw.length - 1] ? 'a flow list ends with a comma' : 'a flow list item is empty' };
+    if (t.startsWith('"')) {
+      if (!/^"[^"]*"$/.test(t)) return { items, error: `text after a quoted item: ${t}` };
+      items.push({ text: t.slice(1, -1), quoted: true });
+    } else {
+      if (t.startsWith('[')) return { items, error: `nested lists are not allowed: ${t}` };
+      if (t.includes('"')) return { items, error: `a double quote inside an unquoted item: ${t}` };
+      items.push({ text: t, quoted: false });
+    }
+  }
+  return { items, error: null };
+}
+
 /**
  * Parse the restricted front-matter subset: "key: value" lines whose value is a
  * string, an integer or a flow list [a, b]. A trailing " # comment" is dropped.
+ * Flow-list items may be double-quoted to hold `,`, `[`, `]`, `{` or `}`.
  * Returns { data, body, bodyLine, errors }.
  */
 export function parseFrontMatter(src) {
@@ -76,16 +123,15 @@ export function parseFrontMatter(src) {
     if (/^\s/.test(raw)) { errors.push({ line, msg: 'front matter does not allow nesting or indented lines' }); return; }
     const m = FM_KEY.exec(raw);
     if (!m) { errors.push({ line, msg: `front matter line is not "key: value": ${raw}` }); return; }
-    let v = m[2].replace(/\s+#(\s.*)?$/, '').trim();
+    const v = fmStripComment(m[2].trim()).trim();
     if (!v) { errors.push({ line, msg: `front matter key "${m[1]}" has no value` }); return; }
     if (/^[&*!|>{]/.test(v)) { errors.push({ line, msg: `front matter value for "${m[1]}" uses YAML features outside the subset` }); return; }
     if (m[1] in data) { errors.push({ line, msg: `front matter key "${m[1]}" is repeated` }); return; }
     if (v.startsWith('[')) {
       if (!v.endsWith(']')) { errors.push({ line, msg: `flow list for "${m[1]}" is not closed` }); return; }
-      const inner = v.slice(1, -1).trim();
-      const items = inner ? inner.split(',').map((x) => x.trim()) : [];
-      if (items.some((x) => !x || /[[\]{}]/.test(x))) { errors.push({ line, msg: `flow list for "${m[1]}" may hold only scalars` }); return; }
-      data[m[1]] = items.map(fmScalar);
+      const { items, error } = splitFlowList(v.slice(1, -1));
+      if (error) { errors.push({ line, msg: `flow list for "${m[1]}" may hold only scalars: ${error}` }); return; }
+      data[m[1]] = items.map((x) => (x.quoted ? x.text : fmScalar(x.text)));
     } else data[m[1]] = fmScalar(v);
   });
   const bodyStart = end < 0 ? text.length : end + 5;
@@ -105,6 +151,15 @@ export function slugify(s) {
 export function stripInline(s) {
   return String(s).replace(/`([^`]*)`/g, '$1').replace(/\*\*?([^*]+)\*\*?/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
 }
+
+/**
+ * Lesson and chapter titles may hold code spans (`` `rw` is find and replace ``): pages show them
+ * as <code> (DECISIONS/open-09-title-backticks); <title>, descriptions and JSON get plain text.
+ */
+export function titleHtml(t) {
+  return String(t).split(/(`[^`]+`)/).map((p) => (/^`[^`]+`$/.test(p) ? `<code>${codeGlyphs(p.slice(1, -1))}</code>` : glyphs(p))).join('');
+}
+export const titleText = (t) => String(t).replace(/`([^`]+)`/g, '$1');
 
 /** Parse directive arguments: positional words and key=value / key="quoted value". */
 export function parseArgs(s) {
@@ -159,7 +214,7 @@ export function renderInline(s, ctx = {}, line) {
       if (e > 0) {
         let code = s.slice(k, e);
         if (/^ .* $/.test(code) && code.trim()) code = code.slice(1, -1);
-        out += `<code>${glyphs(code)}</code>`;
+        out += `<code>${codeGlyphs(code)}</code>`;
         i = e + run.length;
         continue;
       }
@@ -168,8 +223,10 @@ export function renderInline(s, ctx = {}, line) {
     if (c === '\\' && ESCAPABLE.includes(s[i + 1] || '\0')) { out += escapeHtml(s[i + 1]); i += 2; continue; }
     if (c !== '<' && c !== '>' && c !== '&' && c !== '"' && /[^\x00-\x7f]/.test(c)) {
       const cp = String.fromCodePoint(s.codePointAt(i));
-      out += glyphs(s.slice(i, i + cp.length + (s[i + cp.length] === '¹' ? 1 : 0)));
-      i += cp.length + (s[i + cp.length] === '¹' ? 1 : 0);
+      const n = cp.length + (s[i + cp.length] === '¹' ? 1 : 0);
+      // `·` between digits reads "times"; elsewhere in prose it has no reading (lean-highlight readingAt).
+      out += n > cp.length ? glyphs(s.slice(i, i + n)) : glyphAt(s, i, 'prose');
+      i += n;
       continue;
     }
     if (s.startsWith('{{', i)) {
@@ -255,14 +312,20 @@ function substitute(expr, ctx, line, block) {
       const bad = need(2, 'one lesson ID'); if (bad) return bad;
       const l = ctx.lesson ? ctx.lesson(key, { line }) : null;
       if (!l) return fail(`unknown lesson in {{lesson ${key}}}`);
-      return `<a class="lesson-ref" href="${escapeHtml(l.href)}"><span class="lid">${escapeHtml(key)}</span> ${escapeHtml(l.title)}</a>`;
+      // A planned lesson (scheduled, not written yet) is named without a link (DECISIONS/open-00-requests §22).
+      if (!l.href) return `<span class="lesson-ref planned"${l.planned ? ' title="in preparation"' : ''}><span class="lid">${escapeHtml(key)}</span>${l.title ? ` ${titleHtml(l.title)}` : ''}${l.planned ? ' <span class="prep">in preparation</span>' : ''}</span>`;
+      return `<a class="lesson-ref" href="${escapeHtml(l.href)}"><span class="lid">${escapeHtml(key)}</span> ${titleHtml(l.title)}</a>`;
     }
     case 'output': case 'steps': {
-      const bad = need(2, 'one key'); if (bad) return bad;
-      if (!block) return fail(`{{${kind}}} must stand on its own line`);
+      // {{output <key> lean}} shows only Lean's own messages, without the checker's lines (open-04-output-wrapper).
+      const lean = kind === 'output' && parts.length === 3 && field === 'lean';
+      const bad = lean ? null : need(2, kind === 'output' ? 'one key, optionally followed by lean' : 'one key'); if (bad) return bad;
+      // Inside a sentence (a card's q or a), {{output <key> lean}} quotes Lean's first message (open-11-integrator-requests §5).
+      if (!block && lean && ctx.outputInline) return ctx.outputInline(key, { line }) ?? '';
+      if (!block) return fail(`{{${kind}}} must stand on its own line${kind === 'output' ? ' (inside a card, write {{output <key> lean}})' : ''}`);
       const f = ctx[kind];
       if (!f) return fail(`${kind} is not available here`);
-      return f(key, { line }) ?? '';
+      return f(key, { line, lean }) ?? '';
     }
     case 'goals': {
       const bad = need(2, 'key@anchor'); if (bad) return bad;
@@ -275,13 +338,13 @@ function substitute(expr, ctx, line, block) {
       const bad = need(2, 'one tactic name'); if (bad) return bad;
       const r = ctx.tactic ? ctx.tactic(key, { line }) : null;
       if (!r) return fail(`unknown tactic in {{tactic ${key}}}`);
-      return `<a class="tactic-ref" href="${escapeHtml(r.href)}"${r.title ? ` title="${escapeHtml(r.title)}"` : ''}><code>${glyphs(key)}</code></a>`;
+      return `<a class="tactic-ref" href="${escapeHtml(r.href)}"${r.title ? ` title="${escapeHtml(r.title)}"` : ''}><code>${codeGlyphs(key)}</code></a>`;
     }
     case 'name': {
       const bad = need(2, 'one constant name'); if (bad) return bad;
       const r = ctx.name ? ctx.name(key, { line }) : null;
       if (!r) return fail(`unknown constant in {{name ${key}}}`);
-      return `<a class="name-ref" href="${escapeHtml(r.href)}"${r.title ? ` title="${escapeHtml(r.title)}"` : ''}><code>${glyphs(key)}</code></a>`;
+      return `<a class="name-ref" href="${escapeHtml(r.href)}"${r.title ? ` title="${escapeHtml(r.title)}"` : ''}><code>${codeGlyphs(key)}</code></a>`;
     }
     case 'time': {
       // {{time NN code|math|both}}: the generated core time of a chapter for one lens (§3.4).
@@ -336,7 +399,7 @@ const splitBar = (v) => v.split(/\s\|\s/).map((x) => x.trim());
 export const BANDS = ['exact', 'close', 'low', 'high', 'other'];
 
 export function parseCommit(text, line0, err = NOOP) {
-  const c = { id: null, kind: null, prompt: null, choices: [], feedback: {}, answer: null, bands: {}, line: line0 };
+  const c = { id: null, kind: null, prompt: null, choices: [], feedback: {}, answer: null, bands: {}, values: [], exact: false, line: line0 };
   for (const l of dataLines(text, line0)) {
     if (!l.key) { err(`commit block line is not "key: value": ${l.value}`, l.line); continue; }
     switch (l.key) {
@@ -366,9 +429,21 @@ export function parseCommit(text, line0, err = NOOP) {
           if (f.startsWith('misc=')) b.misc = f.slice(5);
           else err(`unknown band flag "${f}"`, l.line);
         }
-        if (!BANDS.includes(name)) err(`unknown band "${name}" (use ${BANDS.join(', ')})`, l.line);
+        // A per-value band (`band: =3 | … | misc=…`) catches one wrong answer exactly; it is
+        // matched before the percentage bands (DECISIONS/open-00-requests §19).
+        if (/^=/.test(name || '')) {
+          if (!/^=-?\d+$/.test(name)) err(`a per-value band is "=" and a whole number (got "${name}")`, l.line);
+          else if (c.values.some((v) => v.value === Number(name.slice(1)))) err(`band "${name}" is repeated`, l.line);
+          else c.values.push({ ...b, value: Number(name.slice(1)) });
+          break;
+        }
+        if (!BANDS.includes(name)) err(`unknown band "${name}" (use ${BANDS.join(', ')}, or =<number> for one value)`, l.line);
         c.bands[name] = b; break;
       }
+      case 'exact':
+        // `exact: true`: only the exact answer is right; a guess within 10 % is still wrong (open-01-number-commit-close).
+        if (!['true', 'false'].includes(l.value)) err('commit key "exact" is true or false', l.line);
+        c.exact = l.value === 'true'; break;
       default: err(`unknown commit key "${l.key}"`, l.line);
     }
   }
@@ -386,6 +461,26 @@ export function parseCard(text, line0, err = NOOP) {
 }
 
 const BAND_LABEL = { exact: 'Exactly right', close: 'Within 10 %', low: 'Under by more than half', high: 'More than double', other: 'Anything else' };
+
+/**
+ * Can some whole-number guess land in this band (course.js bandFor: exact, then within 10 %, then
+ * under half, then over double, then anything else)? "close" needs a whole number other than the
+ * answer within 10 % of it; "other" needs one between half and double that is not close
+ * (open-site-fixer §16).
+ */
+export function bandReachable(band, answer) {
+  const a = Number(answer);
+  if (!Number.isInteger(a)) return true;
+  const close = (g) => g !== a && Math.abs(g - a) <= Math.abs(a) * 0.1;
+  if (band === 'exact' || band === 'low' || band === 'high') return true;
+  if (band === 'close') return Math.floor(Math.abs(a) * 0.1) >= 1;
+  if (band === 'other') {
+    const lo = Math.min(a / 2, a * 2), hi = Math.max(a / 2, a * 2);
+    for (let g = Math.ceil(lo); g <= Math.floor(hi); g++) if (g !== a && !close(g) && !(g < a / 2) && !(g > a * 2)) return true;
+    return false;
+  }
+  return true;
+}
 
 function renderCommit(c, ctx) {
   const id = escapeHtml(c.id || 'x');
@@ -408,10 +503,20 @@ function renderCommit(c, ctx) {
       }).join('') + `</dl>`;
   } else if (c.kind === 'number') {
     attrs.push(`data-answer="${escapeHtml(c.answer ?? '')}"`);
+    if (c.exact) attrs.push('data-exact=""');
     body = `<p class="numhint">Your answer is a whole number.</p>`;
+    const label = (b) => (b === 'close' && c.exact ? 'Within 10 %, but not exact' : BAND_LABEL[b]);
+    // The exact explanation shows; the band the learner hit is copied beside it (course.js); every
+    // other band waits behind "Other answers". A band no whole number can reach is left out.
+    const reach = (b) => bandReachable(b, c.answer);
+    const rest = BANDS.filter((b) => c.bands[b] && b !== 'other' && b !== 'exact' && reach(b)).map((b) =>
+      `<div data-for="${b}"><dt>${label(b)}</dt><dd>${inl(c.bands[b].text)}</dd></div>`).join('') +
+      c.values.map((v) => `<div data-for="=${v.value}"><dt>If you said ${v.value}</dt><dd>${inl(v.text)}</dd></div>`).join('') +
+      (c.bands.other && reach('other') ? `<div data-for="other"><dt>${BAND_LABEL.other}</dt><dd>${inl(c.bands.other.text)}</dd></div>` : '');
     answers = `<p class="answer-line"><span class="lbl">Answer</span> <span class="fact">${escapeHtml(c.answer ?? '')}</span></p>` +
-      `<dl class="feedback">` + BANDS.filter((b) => c.bands[b]).map((b) =>
-        `<div data-for="${b}"><dt>${BAND_LABEL[b]}</dt><dd>${inl(c.bands[b].text)}</dd></div>`).join('') + `</dl>`;
+      `<dl class="feedback">${c.bands.exact ? `<div data-for="exact"><dt>${label('exact')}</dt><dd>${inl(c.bands.exact.text)}</dd></div>` : ''}</dl>` +
+      `<dl class="feedback band-hit"></dl>` +
+      (rest ? `<details class="fold other-bands"><summary><span class="fold-q">Other answers</span></summary><div class="fold-body"><dl class="feedback">${rest}</dl></div></details>` : '');
   }
   return `<div ${attrs.join(' ')}>` +
     `<p class="kicker"><span>Commit</span> <span class="cid">${id}</span></p>` +
@@ -424,9 +529,9 @@ function renderCommit(c, ctx) {
 /* ------------------------------------------------------------------ */
 
 export const DIRECTIVES = ['reveal', 'fold', 'math', 'lean', 'misconception', 'paper', 'read-the-error', 'not-proved', 'built-but',
-  'familiar', 'from-code', 'from-math', 'deeper', 'preview', 'two-handed', 'lab', 'state', 'steps', 'tree', 'figure', 'exercises', 'expected'];
-/** §3.2: these four have no body and no closing :::. */
-export const SELF_CLOSING = new Set(['exercises', 'expected', 'state', 'figure']);
+  'familiar', 'from-code', 'from-math', 'deeper', 'preview', 'two-handed', 'lab', 'state', 'steps', 'tree', 'figure', 'exercises', 'expected', 'workbench', 'instances'];
+/** §3.2: these have no body and no closing :::. `:::workbench` embeds the reference page's editor card. */
+export const SELF_CLOSING = new Set(['exercises', 'expected', 'state', 'figure', 'workbench', 'instances']);
 /** Retired names from the draft and the TLA+ course, with the directive that replaced them. */
 const RETIRED = { 'did-not-show': 'not-proved', 'doesnt-buy': 'not-proved scope=system', 'first-time': 'a first-time lesson NN-00 (§2.7)', tlc: 'lean', lying: 'built-but' };
 
@@ -494,7 +599,8 @@ function renderDirective(name, argStr, bodyLines, line, ctx) {
       if (!kv.src) err(':::misconception needs src=<path>', line);
       const m = ctx.misconception ? ctx.misconception(id, o) : null;
       if (!m) err(`unknown misconception ${id} (site/misconceptions/${id}.json)`, line);
-      return `<aside class="callout misc" id="misc-${escapeHtml(id.toLowerCase())}"><p class="callout-h"><span class="g" aria-hidden="true">✗</span>Misconception <span class="lid">${escapeHtml(id)}</span></p>` +
+      // data-misc lets the page hold the callout back until a commit that tests it is answered (§4.9).
+      return `<aside class="callout misc" id="misc-${escapeHtml(id.toLowerCase())}" data-misc="${escapeHtml(id)}"><p class="callout-h"><span class="g" aria-hidden="true">✗</span>Misconception <span class="lid">${escapeHtml(id)}</span></p>` +
         (m ? `<p class="misc-belief"><span class="lbl">The belief</span> ${renderInline(m.belief, ctx, line)}</p><p class="misc-truth"><span class="lbl">What Lean does</span> ${renderInline(m.truth, ctx, line)}</p>` : '') +
         `${inner()}${renderSource(kv.src, ctx, line)}</aside>`;
     }
@@ -535,7 +641,7 @@ function renderDirective(name, argStr, bodyLines, line, ctx) {
       const which = pos[1] || 'after';
       if (!['before', 'after', 'both'].includes(which)) err(`:::state takes before, after or both (got "${which}")`, line);
       if (!ctx.state) { err('proof states are not available here', line); return ''; }
-      return ctx.state(m[1], m[2], which, o) || '';
+      return ctx.state(m[1], m[2], which, { ...o, labels: kv.labels }) || '';
     }
     case 'steps': case 'tree': {
       if (!pos[0]) { err(`:::${name} needs a states key`, line); return ''; }
@@ -551,6 +657,16 @@ function renderDirective(name, argStr, bodyLines, line, ctx) {
     case 'exercises':
       if (!ctx.exercises) { err('exercise cards are not available here', line); return ''; }
       return ctx.exercises(line) || '';
+    case 'instances': {
+      // :::instances <key>[#n]: the instance-search tree of the n-th pinned synthInstance trace in chapters/<key>.lean.
+      if (!pos[0]) { err(':::instances needs a demo key, optionally #n for its n-th pinned trace', line); return ''; }
+      if (!ctx.instances) { err('instance-search trees are not available here', line); return ''; }
+      return ctx.instances(pos[0], kv, o) || '';
+    }
+    case 'workbench':
+      // The editor workbench card, from one source (site/pages/workbench.md) shared with the reference page.
+      if (!ctx.workbench) { err('the workbench card is not available here', line); return ''; }
+      return ctx.workbench(line) || '';
     case 'expected': {
       if (!pos[0]) { err(':::expected needs an output key', line); return ''; }
       if (!ctx.output) { err('generated output is not available here', line); return ''; }
@@ -571,7 +687,7 @@ const RX = {
   dirOpen: /^:::([a-z][a-z-]*)(?:\s+(.*))?$/,
   dirClose: /^:::\s*$/,
   heading: /^(#{1,6})\s+(.*?)\s*#*\s*$/,
-  blockSub: /^\{\{\s*(output|steps|live)\s+(\S+)\s*\}\}$/,
+  blockSub: /^\{\{\s*(output|steps|live)\s+(\S+(?:\s+lean)?)\s*\}\}$/,
   bullet: /^([-*])\s+(.*)$/,
   ordered: /^(\d{1,3})[.)]\s+(.*)$/,
   nested: /^\s{2,}([-*]|\d+[.)])\s+/,
@@ -580,6 +696,9 @@ const RX = {
   comment: /^<!--/,
   hr: /^(\*\s*){3,}$|^(-\s*){3,}$|^(_\s*){3,}$/,
 };
+
+/** The one exception to "directives never nest": a body-less :::figure in a :::deeper or :::preview fold (open-02-05 §2). */
+const nestable = (outer, inner) => (inner === 'figure' || inner === 'instances') && (outer === 'deeper' || outer === 'preview');
 
 function isBlockStart(line) {
   return RX.fence.test(line) || RX.dirOpen.test(line) || RX.dirClose.test(line) || RX.heading.test(line) ||
@@ -670,7 +789,7 @@ function renderBlocks(lines, ctx) {
     m = RX.dirOpen.exec(line);
     if (m) {
       const name = m[1];
-      if (ctx.inDirective) err(`directives never nest (:::${name} inside :::${ctx.inDirective})`, L(i));
+      if (ctx.inDirective && !nestable(ctx.inDirective, name)) err(`directives never nest (:::${name} inside :::${ctx.inDirective})`, L(i));
       if (SELF_CLOSING.has(name)) { out += renderDirective(name, m[2], [], L(i), ctx); i++; continue; }
       const start = i;
       const body = [];
@@ -680,7 +799,7 @@ function renderBlocks(lines, ctx) {
         const f = RX.fence.exec(lines[i]);
         if (f && !fenced) fenced = f[1]; else if (fenced && lines[i].startsWith(fenced)) fenced = null;
         if (!fenced && RX.dirClose.test(lines[i])) break;
-        if (!fenced && RX.dirOpen.test(lines[i])) err(`directives never nest (:::${RX.dirOpen.exec(lines[i])[1]} inside :::${name})`, L(i));
+        if (!fenced && RX.dirOpen.test(lines[i]) && !nestable(name, RX.dirOpen.exec(lines[i])[1])) err(`directives never nest (:::${RX.dirOpen.exec(lines[i])[1]} inside :::${name})`, L(i));
         body.push(lines[i++]);
       }
       if (i >= lines.length) err(`:::${name} is not closed with :::`, L(start));
@@ -718,7 +837,13 @@ function renderBlocks(lines, ctx) {
     m = RX.blockSub.exec(line.trim());
     if (m) { out += substitute(`${m[1]} ${m[2]}`, ctx, L(i), true); i++; continue; }
 
-    if (RX.hr.test(line.trim())) { err('horizontal rules are not part of the markdown subset', L(i)); i++; continue; }
+    if (RX.hr.test(line.trim())) {
+      // Repository documents (checkpoint and capstone task files, read first in a terminal) may use
+      // rules and nested lists, which lessons may not (ctx.doc).
+      if (ctx.doc) out += '<hr>'; else err('horizontal rules are not part of the markdown subset', L(i));
+      i++;
+      continue;
+    }
 
     // Tables
     if (line.trim().startsWith('|') && i + 1 < lines.length && RX.tableSep.test(lines[i + 1].trim())) {
@@ -728,7 +853,15 @@ function renderBlocks(lines, ctx) {
       i += 2;
       const rows = [];
       while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(splitRow(lines[i++]));
-      const cell = (tag, c, k) => `<${tag}${align[k] ? ` class="a${align[k]}"` : ''}>${renderInline(c, ctx, L(start))}</${tag}>`;
+      // A cell that is only code (code spans, or one {{fact … eval}}, which is Lean's output) keeps
+      // its code on one line; the table then scrolls in its box at phone width (open-02-site-tables).
+      const evalOnly = /^\{\{\s*fact\s+\S+\s+eval\s*\}\}$/;
+      const codeOnly = (c) => evalOnly.test(c.trim()) || /^(`[^`]+`\s*)+$/.test(c.trim());
+      const cell = (tag, c, k) => {
+        const cls = [align[k] ? `a${align[k]}` : '', codeOnly(c) ? 'cc' : ''].filter(Boolean).join(' ');
+        const html = renderInline(c, ctx, L(start));
+        return `<${tag}${cls ? ` class="${cls}"` : ''}>${evalOnly.test(c.trim()) ? `<code>${html}</code>` : html}</${tag}>`;
+      };
       out += `<div class="table-wrap"><table><thead><tr>${head.map((c, k) => cell('th', c, k)).join('')}</tr></thead><tbody>` +
         rows.map((r) => `<tr>${r.map((c, k) => cell('td', c, k)).join('')}</tr>`).join('') + `</tbody></table></div>`;
       continue;
@@ -754,13 +887,19 @@ function renderBlocks(lines, ctx) {
       while (i < lines.length) {
         const l = lines[i];
         const im = rx.exec(l);
-        if (im) { items.push({ text: im[2], line: L(i) }); i++; continue; }
+        if (im && !(ctx.doc && /^\s{2,}/.test(l))) { items.push({ text: im[2], line: L(i), sub: [] }); i++; continue; }
         if (!l.trim()) {
           // A blank line continues the list only if another item follows.
           if (i + 1 < lines.length && rx.test(lines[i + 1])) { i++; continue; }
           break;
         }
-        if (RX.nested.test(l)) { err('lists may be only one level deep', L(i)); i++; continue; }
+        if (RX.nested.test(l)) {
+          if (ctx.doc && items.length) { items[items.length - 1].sub.push({ text: l.trim().replace(/^([-*]|\d+[.)])\s+/, ''), line: L(i) }); i++; continue; }
+          err('lists may be only one level deep', L(i)); i++; continue;
+        }
+        if (ctx.doc && /^\s+\S/.test(l) && items.length && items[items.length - 1].sub.length) { const sub = items[items.length - 1].sub; sub[sub.length - 1].text += ' ' + l.trim(); i++; continue; }
+        // An indented table under an item ends the list; the table renders after it.
+        if (/^\s+\|/.test(l) && i + 1 < lines.length && RX.tableSep.test(lines[i + 1].trim())) break;
         if (/^\s+\S/.test(l) && items.length) { items[items.length - 1].text += ' ' + l.trim(); i++; continue; }
         if (isBlockStart(l)) break;
         if (items.length) { items[items.length - 1].text += ' ' + l.trim(); i++; continue; }
@@ -768,7 +907,7 @@ function renderBlocks(lines, ctx) {
       }
       const tag = ordered ? 'ol' : 'ul';
       const st = ordered && startNum !== 1 ? ` start="${startNum}"` : '';
-      out += `<${tag}${st}>` + items.map((it) => `<li>${renderInline(it.text, ctx, it.line)}</li>`).join('') + `</${tag}>`;
+      out += `<${tag}${st}>` + items.map((it) => `<li>${renderInline(it.text, ctx, it.line)}${it.sub && it.sub.length ? `<ul>${it.sub.map((x) => `<li>${renderInline(x.text, ctx, x.line)}</li>`).join('')}</ul>` : ''}</li>`).join('') + `</${tag}>`;
       void start;
       continue;
     }

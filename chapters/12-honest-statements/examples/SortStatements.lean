@@ -2,10 +2,10 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # SortStatements
-Lesson 12-01: three rungs of a ladder of statements about a sort. "Sorted" accepts the always-empty
-`mySort`. Does the length clause reject it, and on which input? Does the counts clause reject
-`padSort`, which keeps sortedness and length? Step through each proof and watch the hypothesis
-that carries the claim.
+Lesson 12-01: three tiers of a statement sieve for a sort, each clause finer than the last.
+"Sorted" accepts the always-empty `mySort`. Does the length clause reject it, and on which input?
+Does the counts clause reject `padSort`, which keeps sortedness and length? Step through each
+proof and watch the hypothesis that carries the claim.
 -/
 namespace SortStatements
 
@@ -32,15 +32,14 @@ def dedupSort : List Nat → List Nat
 
 /-- `dedupSort`, then padded with its last value until the length matches. -/
 def padSort (xs : List Nat) : List Nat :=
-  let ys := dedupSort xs
-  ys ++ List.replicate (xs.length - ys.length) (ys.getLastD 0)
+  dedupSort xs ++ List.replicate (xs.length - (dedupSort xs).length) ((dedupSort xs).getLastD 0)
 
-/-- Rung 1: "sorted" accepts `mySort` for every input. -/
+/-- Tier 1: "sorted" accepts `mySort` for every input. -/
 theorem mySort_sorted (xs : List Nat) : Sorted (mySort xs) := by
   unfold Sorted mySort -- @at r1
   constructor -- @at r2
 
-/-- Rung 2: the length clause rejects `mySort`. Which input does the proof pick? -/
+/-- Tier 2: the length clause rejects `mySort`. Which input does the proof pick? -/
 theorem mySort_wrong_length : ¬ ∀ xs : List Nat, (mySort xs).length = xs.length := by
   intro h -- @at s1
   have h1 := h [1] -- @at s2
@@ -53,13 +52,13 @@ theorem mySort_not_sortsTo : ¬ ∀ xs : List Nat, SortsTo xs (mySort xs) := by
   unfold SortsTo Sorted at h1 -- @at u1
   contradiction
 
-/-- Rung 3: `padSort` passes "sorted" and "same length" on `[1, 1, 2]`. -/
+/-- Tier 3: `padSort` passes "sorted" and "same length" on `[1, 1, 2]`. -/
 theorem padSort_sample_sorted_length :
     Sorted (padSort [1, 1, 2]) ∧ (padSort [1, 1, 2]).length = [1, 1, 2].length := by
   unfold Sorted -- @at p1
   decide -- @at p2
 
-/-- Rung 3: the counts clause of `SortsTo` rejects `padSort` on the same input. -/
+/-- Tier 3: the counts clause of `SortsTo` rejects `padSort` on the same input. -/
 theorem padSort_not_sortsTo : ¬ SortsTo [1, 1, 2] (padSort [1, 1, 2]) := by
   unfold SortsTo Sorted -- @at k1
   decide -- @at k2

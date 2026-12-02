@@ -15,7 +15,7 @@ lens: both
 lab: goal-tree
 lab_model: 08-induction/examples/TreeMirror
 figures: [I21, I56, I802, I803]
-recall: [08-02-a, 02-02-b, 08-01-a]
+recall: [08-02-a, 02-02-b|02-00-b, 08-01-a]
 skills: [reading-goals, abstraction]
 milestone: 0
 ---
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back before you start: one from {{lesson 08-02}} on induction over a list, one from {{lesson 02-02}} on what a constructor does with its arguments, and one from {{lesson 08-01}} on the induction hypothesis. Rate each one honestly. This lesson puts all three together.
+Three cards come back before you start: one from {{lesson 08-02}} on induction over a list, one from {{lesson 02-02}} (or {{lesson 02-00}} on the fast lane) on what a constructor does with its arguments, and one from {{lesson 08-01}} on the induction hypothesis. Rate each one honestly. This lesson puts all three together.
 
 ## COMMIT
 
@@ -96,11 +96,11 @@ After `induction t`:
 
 ### A tree of constructors, a proof for each constructor
 
-{{lesson 02-02}} drew every value of an inductive type as a finite tree of its constructors.
+{{lesson 02-02}} (or {{lesson 02-00}} on the fast lane) drew every value of an inductive type as a finite tree of its constructors.
 
 :::figure I21 caption="What you're looking at: values of inductive types drawn as trees of constructors. Each branch is an argument, and every tree ends." misread="only data types are inductive"
 
-A function defined by pattern matching has one row per constructor, and **structural recursion** calls the function on the smaller pieces inside a constructor ({{lesson 02-03}}). Induction is the same idea, with a proof in place of a value ({{lesson 08-01}}): one case per constructor, and in each case you may use the claim for the smaller pieces of the same type. Those uses are the induction hypotheses. For `Nat`, the constructor `succ` holds one smaller number, so the step case has one hypothesis. For `List`, `cons` holds an element and one smaller list, so again one. For `Tree`, `node` holds two smaller trees.
+A function defined by pattern matching has one row per constructor, and **structural recursion** calls the function on the smaller pieces inside a constructor ({{lesson 02-03}}, or {{lesson 02-00}} on the fast lane). Induction is the same idea, with a proof in place of a value ({{lesson 08-01}}): one case per constructor, and in each case you may use the claim for the smaller pieces of the same type. Those uses are the induction hypotheses. For `Nat`, the constructor `succ` holds one smaller number, so the step case has one hypothesis. For `List`, `cons` holds an element and one smaller list, so again one. For `Tree`, `node` holds two smaller trees.
 
 :::figure I56 caption="What you're looking at: the node case of an induction on a tree, with a hypothesis for each subtree and none for the value; below, the same rule for succ and cons." misread="induction gives one hypothesis"
 
@@ -229,7 +229,7 @@ def flattenAll : List Rose → List Nat
 end
 ```
 
-`mutual … end` ({{lesson 02-02}}) declares definitions that call each other: `flatten` calls `flattenAll` on the children, and `flattenAll` calls `flatten` on the first tree and itself on the rest. `Rose.size` and `sizeAll` count nodes the same way, and `t.size` is dot notation for `Rose.size t`. The proof that the flat list is as long as the tree has nodes is a pair of theorems that call each other in the same places:
+`mutual … end` ({{lesson 02-02}}, on the core paths) declares definitions that call each other: `flatten` calls `flattenAll` on the children, and `flattenAll` calls `flatten` on the first tree and itself on the rest. `Rose.size` and `sizeAll` count nodes the same way, and `t.size` is dot notation for `Rose.size t`. The proof that the flat list is as long as the tree has nodes is a pair of theorems that call each other in the same places:
 
 ```lean
 mutual
@@ -291,7 +291,7 @@ Each exercise reports "starter state" until you fill its GAPs. The worked exampl
 
 ## PRACTICE
 
-The Warm-up gives you the induction and the leaf case of "mirroring twice changes nothing"; you write the node case. The Core supplies the worked proof of this lesson as a model and asks you to change it for a new statement: in the code variant, that mirroring keeps the depth of a tree; in the math variant, that a tree is never deeper than it has nodes, an inequality where `omega` reads the hypotheses from the context. The read-the-state item asks what the teammate's proof in `demos/OneChildForgotten.lean` left behind, then has you repair it.
+The Warm-up gives you the induction and the leaf case of "mirroring twice changes nothing"; you write the node case. The Core supplies the worked proof of this lesson as a model and asks you to change it for a new statement: in the code variant, that mirroring keeps the depth of a tree; in the math variant, that a tree is never deeper than it has nodes, an inequality where `omega` reads the hypotheses from the context. The read-the-state item asks what the teammate's proof in `demos/OneChildForgotten.lean` left behind, then has you repair it. The Stretch, off the clock, takes gate 07's rule A2 from one node to a whole optimiser pass: `simplify` applies a rule at every node of an expression tree, children first, and you prove that the pass keeps the value whenever its rule does.
 
 :::exercises
 

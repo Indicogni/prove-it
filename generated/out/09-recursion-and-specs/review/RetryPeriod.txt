@@ -3,7 +3,7 @@ elaborated: 1 error (line 27: Type mismatch)
 chapters/09-recursion-and-specs/review/RetryPeriod.lean:27:2: error: Type mismatch
   rfl
 has type
-  ?m = ?m
+  ?m.1 = ?m.1
 but is expected to have type
   gcdSub 21 14 = 7
 starter state: as shipped, as expected (error type-mismatch); fill the GAP regions next

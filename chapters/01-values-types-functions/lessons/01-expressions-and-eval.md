@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [#eval, \and, \to, namespace … end, +, "*"]
+constructs: ["#eval", \and, \to, namespace … end, +, "*", def]
 requires: []
 lens: both
 lab: evaluation-stepper
@@ -36,11 +36,11 @@ id: a
 kind: number
 prompt: Lean evaluates `#eval 2 + 3 * 4`. What number does it print?
 answer: {{fact 01-values-types-functions/demos/EvalArithmetic#noParens eval}}
+exact: true
 band: exact | Right. Multiplication binds tighter than addition, so Lean reads the line as `2 + (3 * 4)`.
-band: close | Not right, though near it. Precedence gives the line exactly one value, with no rounding: multiply 3 by 4, then add 2, and compare. | misc=misreads-the-tree
 band: low | Too low. Both operations make the number larger, so the value is more than any of the numbers in the line. Multiply 3 by 4 first, then add 2. | misc=misreads-the-tree
 band: high | Too high. There is one multiplication and one addition, each done once: 3 times 4, then 2 more. | misc=misreads-the-tree
-band: other | Not the value Lean prints. If you said 20, you added first, then multiplied: you read the line from left to right, as `(2 + 3) * 4`. Lean does what school algebra does, multiplication before addition. For any other number, draw the line as a tree first, as REASON does, then compute from the bottom up. | misc=reads-left-to-right
+band: other | Not the value Lean prints. Precedence gives the line exactly one value, so a near guess is still wrong. If you said 20, you added first, then multiplied: you read the line from left to right, as `(2 + 3) * 4`. Lean does what school algebra does, multiplication before addition. For any other number, draw the line as a tree first, as REASON does, then compute from the bottom up. | misc=reads-left-to-right
 ```
 
 The second prediction uses a function. The line `def double (n : Nat) : Nat := n + n` defines `double`: given a natural number `n`, it returns `n + n`. {{lesson 01-03}} teaches you to write lines like it; here you only read it.
@@ -198,7 +198,7 @@ At n = 40, Euler's polynomial is `40 * 40 + 40 + 41`. Rewriting it from the tree
 :::
 
 :::from-math
-Evaluation is substitution and simplification, as in algebra: replace a defined symbol by its definition, replace an arithmetic expression by its value. `Nat` is ℕ, the natural numbers 0, 1, 2 and so on, of any size: `#eval 2 ^ 64` prints {{fact 01-values-types-functions/examples/FirstEvals#big eval}} exactly. Lesson 01-02 shows where `Nat` arithmetic departs from the arithmetic you know.
+Evaluation is substitution and simplification, as in algebra: replace a defined symbol by its definition, replace an arithmetic expression by its value. `Nat` is ℕ, the natural numbers 0, 1, 2 and so on, of any size: `#eval 2 ^ 64` prints {{fact 01-values-types-functions/examples/FirstEvals#big eval}} exactly. {{lesson 01-02}} shows where `Nat` arithmetic departs from the arithmetic you know.
 :::
 
 ### The shape of a course file
@@ -207,7 +207,7 @@ Look again at `FirstEvals.lean`. Every `.lean` file in this course has the same 
 
 - Two comment lines at the top say who may use the file and how (the licence). A line comment starts with `--` and runs to the end of the line.
 - A block between `/-!` and `-/` describes the file. A comment between `/--` and `-/` sits right above a definition and describes it.
-- `namespace FirstEvals` opens a **namespace**: a named area for definitions. `end FirstEvals` closes it. Inside, `double` is really `FirstEvals.double`. Several course files define a `double`, among them this one and `demos/RewriteOrder.lean`; the namespaces keep the names apart. Every course file opens a namespace named after the file. Lesson 01-06 explains namespaces in full.
+- `namespace FirstEvals` opens a **namespace**: a named area for definitions. `end FirstEvals` closes it. Inside, `double` is really `FirstEvals.double`. Several course files define a `double`, among them this one and `demos/RewriteOrder.lean`; the namespaces keep the names apart. Every course file opens a namespace named after the file. {{lesson 01-06}} explains namespaces in full.
 
 ### Typing symbols
 
@@ -215,10 +215,10 @@ Chapter 00 gave you the spoken reading of six symbols. In the editor you type ea
 
 :::figure I41 caption="What you're looking at: the reading card from chapter 00 with a third column: the backslash abbreviation that types each symbol, kept in one place for every later lesson." misread="you must type Unicode by hand"
 
-The card is your reference; you need no symbol from it today. Lesson 01-02 uses `\le` and `\ge` for `≤` and `≥`, and lesson 01-04 uses `\a` for `α`.
+The card is your reference; you need no symbol from it today. {{lesson 01-02}} uses `\le` and `\ge` for `≤` and `≥`, and {{lesson 01-04}} uses `\a` for `α`.
 
 :::not-proved
-An `#eval` shows one value of one expression. It covers no other input: the value of `double (1 + 2)` says nothing about `double 1000`, just as forty evaluations of Euler's polynomial said nothing about the forty-first. It also produces no proof: `#eval` runs the code through Lean's compiler and evaluator, no proof is built, and so the kernel checks nothing. Lesson 01-05 contrasts this with a test written as a theorem.
+An `#eval` shows one value of one expression. It covers no other input: the value of `double (1 + 2)` says nothing about `double 1000`, just as forty evaluations of Euler's polynomial said nothing about the forty-first. It also produces no proof: `#eval` runs the code through Lean's compiler and evaluator, no proof is built, and so Lean's small checker, the kernel ({{lesson 00-04}}), checks nothing. {{lesson 01-05}} contrasts this with a test written as a theorem.
 :::
 
 ## IN YOUR EDITOR

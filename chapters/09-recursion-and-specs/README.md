@@ -29,9 +29,9 @@ The chapter also separates what a function should do, its **specification**, fro
 
 ## Before you start
 
-**Assumed knowledge:** chapter 08 (induction on numbers and lists, `generalizing`, inductive predicates such as `Ev`); chapter 07 (`rw`, `unfold`, `omega`); chapter 06 (`∀`, `∃`); structural recursion (02-03). Lesson 09-06 also uses `do` (02-06).
+**Assumed knowledge:** chapter 08 (induction on numbers and lists, `generalizing`, inductive predicates such as `Ev`); chapter 07 (`rw`, `unfold`, `omega`); chapter 06 (`∀`, `∃`); structural recursion (02-03). Lesson 09-06 also uses `do` and `Except` (02-06), in a program and in a proof.
 
-**Time:** about {{time 09 code}} minutes on the Code lens, {{time 09 math}} on the Math lens and {{time 09 both}} on Both.
+**Time:** about {{time 09 code}} on the Code lens, {{time 09 math}} on the Math lens and {{time 09 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -43,7 +43,7 @@ The chapter also separates what a function should do, its **specification**, fro
 
 ## Lessons
 
-Lessons marked [E] are on the Essentials path; 09-06 is optional on the math paths.
+[E] marks the Essentials lessons. Lessons marked [E] are on the Essentials path; 09-06 is optional on the math paths.
 
 | ID | Lesson | What it covers |
 |---|---|---|
@@ -52,7 +52,7 @@ Lessons marked [E] are on the Essentials path; 09-06 is optional on the math pat
 | 09-03 [E] | Termination | measures, `termination_by`, `decreasing_by`; Ackermann; proving through the equation where `rfl` does not compute |
 | 09-04 | `partial`, fuel and `partial_fixpoint` | three ways to run a recursion with no known measure, and what each lets you prove |
 | 09-05 | Verifying `insert` | insertion sort returns a sorted list, by rule induction; `split at` on the induction hypothesis |
-| 09-06 | Run it | the sort in a program; arrays; a proved core and a tested shell; your own Lake project |
+| 09-06 | Run it | the sort in a program; arrays; a proved core and a tested shell; a proof through an `Except` check; your own Lake project |
 
 Also here: a Mixed item (`09-mx`), the review (`09-review`), an AI item (`09-ai1`), and Gate 09 with its twin.
 

@@ -1,0 +1,386 @@
+{
+  "v": 1,
+  "_comment": "Registry source for generated/tactics.math.json (AUTHORING 3.7 rule 4, 9.4): one entry per math-package tactic of generated/schedule.tactics.json, with the syntax kind its demo in tools/registry/math/Tactics.lean produces on the pin (Mathlib v4.36.0). `./prove dev tactics` confirms each kind in the math package.",
+  "entries": [
+    {
+      "key": "use",
+      "id": "use",
+      "kind": "Mathlib.Tactic.useSyntax",
+      "predicate": {},
+      "meaning": "supplies a witness for an existential goal and tries to close what is left",
+      "territory": "goals of the form ∃ x, P x when you know the x",
+      "fails": "leaves the remaining goal open when the closing tactics it tries cannot finish it",
+      "version_scoped": false
+    },
+    {
+      "key": "by_contra",
+      "id": "by_contra",
+      "kind": "Batteries.Tactic.byContra",
+      "predicate": {},
+      "meaning": "assumes the negation of the goal and asks for False",
+      "territory": "any proposition, using classical logic",
+      "fails": "the goal is already False, or the hypothesis name is taken",
+      "version_scoped": false
+    },
+    {
+      "key": "push Not",
+      "id": "push-not",
+      "kind": "Mathlib.Tactic.Push.pushStx",
+      "predicate": {},
+      "meaning": "moves negations inward through quantifiers and connectives",
+      "territory": "goals and hypotheses that start with ¬",
+      "fails": "\"push made no progress\" when there is no negation to move",
+      "version_scoped": false
+    },
+    {
+      "key": "hint",
+      "id": "hint",
+      "kind": "Mathlib.Tactic.Hint.hintStx",
+      "predicate": {},
+      "meaning": "tries a list of closing tactics and reports which ones succeed",
+      "territory": "finding a first tactic to try on an unfamiliar goal",
+      "fails": "no listed tactic makes progress",
+      "version_scoped": false
+    },
+    {
+      "key": "push_cast",
+      "id": "push_cast",
+      "kind": "Lean.Parser.Tactic.pushCast",
+      "predicate": {},
+      "meaning": "moves casts toward the leaves of an expression",
+      "territory": "goals with casts around sums and products",
+      "fails": "no cast to move",
+      "version_scoped": false
+    },
+    {
+      "key": "norm_cast",
+      "id": "norm_cast",
+      "kind": "Lean.Parser.Tactic.tacticNorm_cast__",
+      "predicate": {},
+      "meaning": "removes casts by moving them to the outside and cancelling them",
+      "territory": "equalities and inequalities that hold before the casts",
+      "fails": "the statement does not hold without the casts",
+      "version_scoped": false
+    },
+    {
+      "key": "exact_mod_cast",
+      "id": "exact_mod_cast",
+      "kind": "Lean.Parser.Tactic.tacticExact_mod_cast_",
+      "predicate": {},
+      "meaning": "closes the goal with a term whose type matches up to casts",
+      "territory": "a fact proved in ℕ used for its cast in ℤ, ℚ or ℝ",
+      "fails": "\"Type mismatch\" when the types differ by more than casts",
+      "version_scoped": false
+    },
+    {
+      "key": "zify",
+      "id": "zify",
+      "kind": "Mathlib.Tactic.Zify.zify",
+      "predicate": {},
+      "meaning": "moves a goal about ℕ into ℤ, using hypotheses to drop truncated subtraction",
+      "territory": "ℕ subtraction you can justify with b ≤ a",
+      "fails": "the ℕ subtraction stays when no hypothesis justifies it",
+      "version_scoped": false
+    },
+    {
+      "key": "ring",
+      "id": "ring",
+      "kind": "Mathlib.Tactic.RingNF.ring",
+      "predicate": {},
+      "meaning": "proves equalities of commutative (semi)ring expressions",
+      "territory": "polynomial identities",
+      "fails": "\"ring failed\" and a ring_nf normal form when the two sides differ",
+      "version_scoped": false
+    },
+    {
+      "key": "linarith",
+      "id": "linarith",
+      "kind": "Mathlib.Tactic.linarith",
+      "predicate": {},
+      "meaning": "finds a linear combination of hypotheses that proves the goal",
+      "territory": "linear inequalities over ordered fields",
+      "fails": "\"linarith failed to find a contradiction\"",
+      "version_scoped": false
+    },
+    {
+      "key": "norm_num",
+      "id": "norm_num",
+      "kind": "Mathlib.Tactic.normNum",
+      "predicate": {},
+      "meaning": "evaluates numerical expressions and closes numeric facts",
+      "territory": "arithmetic on numerals, divisibility and primality of small numbers",
+      "fails": "leaves a goal it could not normalise",
+      "version_scoped": false
+    },
+    {
+      "key": "positivity",
+      "id": "positivity",
+      "kind": "Mathlib.Tactic.Positivity.positivity",
+      "predicate": {},
+      "meaning": "proves 0 ≤ e or 0 < e from the shape of e",
+      "territory": "sums of squares, products of positives, absolute values",
+      "fails": "\"failed to prove positivity\"",
+      "version_scoped": false
+    },
+    {
+      "key": "field_simp",
+      "id": "field_simp",
+      "kind": "Mathlib.Tactic.FieldSimp.fieldSimp",
+      "predicate": {},
+      "meaning": "clears denominators using hypotheses that they are nonzero",
+      "territory": "equations with division",
+      "fails": "denominators stay when no hypothesis says they are nonzero",
+      "version_scoped": false
+    },
+    {
+      "key": "nlinarith",
+      "id": "nlinarith",
+      "kind": "Mathlib.Tactic.nlinarith",
+      "predicate": {},
+      "meaning": "linarith after multiplying hypotheses together",
+      "territory": "inequalities that need products of hypotheses or squares",
+      "fails": "\"linarith failed to find a contradiction\"",
+      "version_scoped": false
+    },
+    {
+      "key": "qify",
+      "id": "qify",
+      "kind": "Mathlib.Tactic.Qify.qify",
+      "predicate": {},
+      "meaning": "moves a goal about ℕ or ℤ into ℚ",
+      "territory": "division you want to treat exactly",
+      "fails": "casts stay when the division is not exact",
+      "version_scoped": false
+    },
+    {
+      "key": "lift",
+      "id": "lift",
+      "kind": "Mathlib.Tactic.lift",
+      "predicate": {},
+      "meaning": "replaces a variable by the cast of one from a smaller type",
+      "territory": "an integer known to be nonnegative",
+      "fails": "the side condition is not provable",
+      "version_scoped": false
+    },
+    {
+      "key": "gcongr",
+      "id": "gcongr",
+      "kind": "Mathlib.Tactic.GCongr.gcongr",
+      "predicate": {},
+      "meaning": "reduces an inequality between two similar expressions to inequalities between their differing parts",
+      "territory": "monotone expressions such as sums and products of nonnegatives",
+      "fails": "the two sides do not have the same shape",
+      "version_scoped": false
+    },
+    {
+      "key": "linear_combination",
+      "id": "linear_combination",
+      "kind": "Mathlib.Tactic.LinearCombination.linearCombination",
+      "predicate": {},
+      "meaning": "proves an equality from a linear combination of hypotheses, checked by ring",
+      "territory": "equalities that follow from equations",
+      "fails": "ring fails on what is left",
+      "version_scoped": false
+    },
+    {
+      "key": "ring_nf",
+      "id": "ring_nf",
+      "kind": "Mathlib.Tactic.RingNF.ringNF",
+      "predicate": {},
+      "meaning": "puts ring expressions into a normal form",
+      "territory": "simplifying polynomial expressions in goals and hypotheses",
+      "fails": "no change",
+      "version_scoped": false
+    },
+    {
+      "key": "nth_rw",
+      "id": "nth_rw",
+      "kind": "Mathlib.Tactic.tacticNth_rw_____",
+      "predicate": {},
+      "meaning": "rewrites only the chosen occurrence",
+      "territory": "goals where rw would rewrite too much",
+      "fails": "the occurrence number is out of range",
+      "version_scoped": false
+    },
+    {
+      "key": "ext",
+      "id": "ext-math",
+      "kind": "Lean.Elab.Tactic.Ext.ext",
+      "predicate": {},
+      "meaning": "proves two sets or functions equal by proving them equal at every element",
+      "territory": "set and function equality",
+      "fails": "no extensionality lemma applies",
+      "version_scoped": false
+    },
+    {
+      "key": "aesop",
+      "id": "aesop",
+      "kind": "Aesop.Frontend.Parser.aesopTactic",
+      "predicate": {},
+      "meaning": "searches for a proof with rules and simp",
+      "territory": "logical bookkeeping goals",
+      "fails": "\"aesop: failed to prove the goal\"",
+      "version_scoped": false
+    },
+    {
+      "key": "tauto",
+      "id": "tauto",
+      "kind": "Mathlib.Tactic.Tauto.tauto",
+      "predicate": {},
+      "meaning": "proves propositional tautologies from the hypotheses",
+      "territory": "goals that follow by propositional logic alone",
+      "fails": "\"tauto failed to solve some goals\"",
+      "version_scoped": false
+    },
+    {
+      "key": "convert",
+      "id": "convert",
+      "kind": "Mathlib.Tactic.convert",
+      "predicate": {},
+      "meaning": "closes the goal with a term whose type nearly matches and leaves the differences as goals",
+      "territory": "a lemma that almost fits",
+      "fails": "leaves goals that are false when the term does not fit",
+      "version_scoped": false
+    },
+    {
+      "key": "convert (convert_to)",
+      "id": "convert_to",
+      "kind": "Mathlib.Tactic.convertTo",
+      "predicate": {},
+      "meaning": "changes the goal to a nearly equal one and leaves the differences as goals",
+      "territory": "restating a goal in a shape a lemma fits",
+      "fails": "leaves goals that are false when the shapes differ too much",
+      "version_scoped": false
+    },
+    {
+      "key": "congr!",
+      "id": "congr-bang",
+      "kind": "Congr!.congr!",
+      "predicate": {},
+      "meaning": "reduces an equality of applications to equalities of their arguments",
+      "territory": "f a = f b and similar",
+      "fails": "leaves goals that do not hold",
+      "version_scoped": false
+    },
+    {
+      "key": "choose",
+      "id": "choose",
+      "kind": "Mathlib.Tactic.Choose.choose",
+      "predicate": {},
+      "meaning": "turns ∀ x, ∃ y, P x y into a function f and a proof of ∀ x, P x (f x)",
+      "territory": "hypotheses of the ∀∃ shape",
+      "fails": "the hypothesis is not of the ∀∃ shape",
+      "version_scoped": false
+    },
+    {
+      "key": "contrapose!",
+      "id": "contrapose-bang",
+      "kind": "Mathlib.Tactic.Contrapose.contrapose!",
+      "predicate": {},
+      "meaning": "replaces the goal by its contrapositive and pushes negations",
+      "territory": "proofs that are easier from the negated conclusion",
+      "fails": "the hypothesis is not a proposition",
+      "version_scoped": false
+    },
+    {
+      "key": "split",
+      "id": "split-math",
+      "kind": "Lean.Parser.Tactic.split",
+      "predicate": {},
+      "meaning": "splits a goal on the cases of an if or a match",
+      "territory": "goals with if-then-else or match",
+      "fails": "no if or match to split",
+      "version_scoped": false
+    },
+    {
+      "key": "plausible",
+      "id": "plausible",
+      "kind": "plausibleSyntax",
+      "predicate": {},
+      "meaning": "tests a statement on random examples and reports a counterexample",
+      "territory": "checking a statement before proving it",
+      "fails": "reports a counterexample when the statement is false; a test is never a proof",
+      "version_scoped": false
+    },
+    {
+      "key": "set",
+      "id": "set",
+      "kind": "Mathlib.Tactic.setTactic",
+      "predicate": {},
+      "meaning": "names an expression and replaces it everywhere",
+      "territory": "long expressions that repeat",
+      "fails": "the expression does not occur",
+      "version_scoped": false
+    },
+    {
+      "key": "interval_cases",
+      "id": "interval_cases",
+      "kind": "Mathlib.Tactic.intervalCases",
+      "predicate": {},
+      "meaning": "splits a bounded integer variable into its finitely many values",
+      "territory": "variables with explicit lower and upper bounds",
+      "fails": "\"interval_cases failed: could not find upper bound\"",
+      "version_scoped": false
+    },
+    {
+      "key": "wlog",
+      "id": "wlog",
+      "kind": "Mathlib.Tactic.wlog",
+      "predicate": {},
+      "meaning": "proves a goal under an extra assumption, then shows the other case reduces to it",
+      "territory": "symmetric statements",
+      "fails": "the reduction goal is not provable",
+      "version_scoped": false
+    },
+    {
+      "key": "fin_cases",
+      "id": "fin_cases",
+      "kind": "Lean.Elab.Tactic.finCases",
+      "predicate": {},
+      "meaning": "splits a variable of a finite type into its values",
+      "territory": "variables of Fin n, Bool and small finite sets",
+      "fails": "the type is not finite",
+      "version_scoped": false
+    },
+    {
+      "key": "filter_upwards",
+      "id": "filter_upwards",
+      "kind": "Mathlib.Tactic.filterUpwards",
+      "predicate": {},
+      "meaning": "combines eventually statements and reduces to a pointwise goal",
+      "territory": "goals of the form ∀ᶠ x in F, p x",
+      "fails": "the hypotheses are about another filter",
+      "version_scoped": false
+    },
+    {
+      "key": "group",
+      "id": "group",
+      "kind": "Mathlib.Tactic.Group.group",
+      "predicate": {},
+      "meaning": "proves equalities in groups by normalising products and inverses",
+      "territory": "group identities",
+      "fails": "\"group failed\" when the identity does not hold in every group",
+      "version_scoped": false
+    },
+    {
+      "key": "noncomm_ring",
+      "id": "noncomm_ring",
+      "kind": "Mathlib.Tactic.NoncommRing.noncomm_ring",
+      "predicate": {},
+      "meaning": "proves equalities in rings that need not be commutative",
+      "territory": "ring identities without commutativity",
+      "fails": "the identity needs commutativity",
+      "version_scoped": false
+    },
+    {
+      "key": "abel",
+      "id": "abel",
+      "kind": "Mathlib.Tactic.Abel.abel",
+      "predicate": {},
+      "meaning": "proves equalities in additive commutative groups",
+      "territory": "sums and differences in abelian groups",
+      "fails": "\"abel failed\" and a normal form",
+      "version_scoped": false
+    }
+  ]
+}

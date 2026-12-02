@@ -1,5 +1,5 @@
-09-06-ex2  SortedOutput.lean  (theorem sortUpTo_sorted, theorem addReading_sorted)
+09-06-ex2  SortedOutput.lean  (theorem addReading_sorted, theorem addChecked_ok)
 elaborated: no errors
-chapters/09-recursion-and-specs/exercises/06-ex2-the-sorted-output/SortedOutput.lean:92:8: warning: declaration uses `sorry`
-chapters/09-recursion-and-specs/exercises/06-ex2-the-sorted-output/SortedOutput.lean:98:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry sortUpTo_sorted addReading_sorted); fill the GAP regions next
+chapters/09-recursion-and-specs/exercises/06-ex2-the-sorted-output/SortedOutput.lean:95:8: warning: declaration uses `sorry`
+chapters/09-recursion-and-specs/exercises/06-ex2-the-sorted-output/SortedOutput.lean:101:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry addReading_sorted addChecked_ok addChecked_ok_witness); fill the GAP regions next

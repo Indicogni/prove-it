@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 436" role="img">
   <title>This lesson fills the first two blocks of the grid: implication and conjunction, each with a move that proves it and a different move that uses it</title>
-  <desc>A preview of the chapter's state, prove, use grid. The two blocks this lesson covers are filled in. In each, the first line states the connective, how to read it and how to type it; the left column lists the moves that prove it when it is the goal and the right column the moves that use a hypothesis h of that shape. A circle marks a SAFE move and a diamond marks a CHOICE. Implication p → q: prove with intro hp (assume p, prove q); use with h hp (give it a proof of p) or apply h (the goal q becomes p), a CHOICE. Conjunction p ∧ q: prove with constructor or ⟨hp, hq⟩ (both halves); use with h.1 and h.2 or obtain ⟨hp, hq⟩ := h (take the halves out). Below them, four dashed blocks are still empty and name the lesson that fills each: p ∨ q in 05-02, ¬p and False in 05-03, p ↔ q in 05-04. A footer says: same symbol, two different moves.</desc>
+  <desc>A preview of the chapter's state, prove, use grid. The two blocks this lesson covers are filled in. In each, the first line states the connective, how to read it and how to type it; the left column lists the moves that prove it when it is the goal and the right column the moves that use a hypothesis h of that shape. A circle marks a SAFE move and a diamond marks a CHOICE. Implication p → q: prove with intro hp (assume p, prove q); use with h hp (give it a proof of p) or apply h (the goal q becomes p), a CHOICE. Conjunction p ∧ q: prove with constructor or ⟨hp, hq⟩ (both halves); use with h.1 and h.2 or obtain ⟨hp, hq⟩ := h (take the halves out). Below them, four dotted blocks are still empty and name the lesson that fills each: p ∨ q in 05-02, ¬p and False in 05-03, p ↔ q in 05-04. A footer says: same symbol, two different moves.</desc>
   <circle class="fig-safe-shape" cx="14" cy="12" r="4.5"/>
   <text x="24" y="16">SAFE</text>
   <polygon class="fig-choice-shape" points="72,6.5 77.5,12 72,17.5 66.5,12"/>
@@ -35,19 +35,19 @@
   <circle class="fig-safe-shape" cx="151" cy="176" r="4.5"/>
   <text class="fig-goal" x="159" y="180">obtain <tspan font-size="14">⟨</tspan>hp, hq<tspan font-size="14">⟩</tspan> := h</text>
   <text class="fig-muted" x="159" y="194">take the halves out</text>
-  <rect class="fig-arrow" x="4" y="206" width="292" height="40" rx="6" stroke-dasharray="4 3"/>
+  <rect class="fig-open" x="4" y="206" width="292" height="40" rx="6"/>
   <text class="fig-goal" x="10" y="221">p ∨ q</text>
   <text class="fig-muted" x="56.9" y="221">or · \or</text>
   <text class="fig-muted" x="10" y="238">lesson 05-02 fills this block</text>
-  <rect class="fig-arrow" x="4" y="252" width="292" height="40" rx="6" stroke-dasharray="4 3"/>
+  <rect class="fig-open" x="4" y="252" width="292" height="40" rx="6"/>
   <text class="fig-goal" x="10" y="267">¬p</text>
   <text class="fig-muted" x="36.8" y="267">not · \not</text>
   <text class="fig-muted" x="10" y="284">lesson 05-03 fills this block</text>
-  <rect class="fig-arrow" x="4" y="298" width="292" height="40" rx="6" stroke-dasharray="4 3"/>
+  <rect class="fig-open" x="4" y="298" width="292" height="40" rx="6"/>
   <text class="fig-goal" x="10" y="313">False</text>
   <text class="fig-muted" x="56.9" y="313">the empty proposition</text>
   <text class="fig-muted" x="10" y="330">lesson 05-03 fills this block</text>
-  <rect class="fig-arrow" x="4" y="344" width="292" height="40" rx="6" stroke-dasharray="4 3"/>
+  <rect class="fig-open" x="4" y="344" width="292" height="40" rx="6"/>
   <text class="fig-goal" x="10" y="359">p <tspan font-size="14">↔</tspan> q</text>
   <text class="fig-muted" x="56.9" y="359">iff · \iff</text>
   <text class="fig-muted" x="10" y="376">lesson 05-04 fills this block</text>

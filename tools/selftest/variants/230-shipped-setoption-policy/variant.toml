@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = 'a banned construct inside a `-- @shipped` region is the shipped content: expect = "policy set_option" is met in the starter state (open-11-gate-requests §3)'
+item    = "05-review"
+file    = "Shipped.lean"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: as shipped, as expected \(policy set_option\)'
+owner   = "CLI"

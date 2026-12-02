@@ -22,8 +22,6 @@ Both options end here. In lesson 12-06 you audited pull requests from teammates.
    ./prove axioms capstones/essentials/impl/agent-handoff/Clock.lean
    ```
 
-   These two work today, unlike `./prove check` on the graded part folders.
-
 2. **Go down the six questions** of lesson 12-06 for the theorem `toClock_roundtrip`: statement, strength, hypotheses, junk, axioms, constructs. Write your answers in `MEMO.md` (from `templates/`) as you go. Two rules of 12-06 decide what you do with each answer.
    - **The package is judged against the contract.** The contract is what was agreed. Question 1 asks whether the package states the contract's theorems; question 2 asks whether its statements reject the wrong `toClock`s you try, among the behaviours the contract speaks about. A wrong `toClock` that the contract's own theorems let through is a gap in the contract, not a flaw in the package, since the agent was asked for exactly those theorems. It is not a "no" here: it belongs to the hand-off questions of step 8.
    - **A "no" found by hand has no command.** Any "no" means reject. A "no" at question 1, 2 or 4 comes from reading or trying by hand: write it in your notes with what shows it, and keep going, since a later question gives the command. Your evidence is the first `./prove` command on the package's file whose output shows a "no". If all six answers are "yes", the verdict is accept, with `./prove check` and `./prove axioms` on the file as evidence.
@@ -54,4 +52,4 @@ Both options end here. In lesson 12-06 you audited pull requests from teammates.
 
 The MEMO is not graded by a tool: score it with `RUBRIC.md`.
 
-Done when: `./prove check --capstone essentials` prints "goal met" for `AuditFix.lean`, `VERDICTS.toml` and `ANSWERS.toml`. That grader is not available yet (capstone README, "Checking your work"). Until it lands, `./prove axioms capstones/essentials/audit/AuditFix.lean` listing only standard axioms is the check you can run on the Lean file, and nothing checks the verdict, the tag or the statement answer: compare your reasoning with `HINTS.md` if you are unsure.
+Done when: `./prove check capstones/essentials/audit` prints "goal met" for `AuditFix.lean`, `VERDICTS.toml` and `ANSWERS.toml`, and then `./prove check --capstone essentials`, which grades this part with your option, ends with "capstone-essentials: passed" (capstone README, "Checking your work").

@@ -1,7 +1,7 @@
 ---
 id: 02-05
 title: How Lean finds `+`, `==` and a printer: classes and instances
-minutes: 38
+minutes: 40
 track: essentials
 branch: spine
 lane: none
@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [class, instance, "#synth", OfNat]
+constructs: [class, instance, deriving, "[C α]", "#synth", OfNat, Add, Mul, BEq, Repr, ToString, Hashable]
 requires: []
 lens: both
 lab: none
 figures: [I18, I34, I153]
-recall: [02-01-a, 02-03-b, 01-04-b]
+recall: [02-01-a|02-00-b, 02-03-b|02-00-a, 01-04-b|01-00-a]
 skills: [abstraction]
 milestone: 0
 ---
@@ -26,7 +26,10 @@ Three cards come back: from {{lesson 02-01}}, how many values a structure has; f
 
 ## COMMIT
 
-Two types from this chapter come back. A **session** is a login session stored as three yes-or-no flags, the structure from {{lesson 02-01}} (or {{lesson 02-00}} on the fast lane). A **phase** is one of its four situations, the enum `Phase` from {{lesson 02-02}} (or {{lesson 02-00}}): signed out, active, expired or revoked. Here is the session again, with two values, as `demos/ReprMissing.lean` writes it:
+Two structures from this chapter come back, one for each lens, and commit a asks the same question of both. Each has two values and no `deriving` clause.
+
+:::two-handed code name="the session lines"
+A **session** is a login session stored as three yes-or-no flags, the structure from {{lesson 02-01}} (or {{lesson 02-00}} on the fast lane). Here it is again, with two values, as `demos/ReprMissing.lean` writes it:
 
 ```lean
 /-- A login session as three independent flags, with no `deriving` clause. -/
@@ -41,24 +44,42 @@ def current : Session := ⟨true, false, false⟩
 /-- Cancelled by an administrator. -/
 def revokedOne : Session := ⟨true, false, true⟩
 ```
+:::
 
-`⟨ ⟩` is read "angle brackets" and builds a structure value from its fields in order; type it as `\<` and `\>`. As in {{lesson 02-01}} and {{lesson 02-00}}, the line `#eval current` prints the session with its three fields. Now two more lines.
+:::two-handed math name="the fraction lines"
+A **fraction** is stored as two natural numbers, the structure `Frac` from {{lesson 02-01}} (or {{lesson 02-00}} on the fast lane). Here it is again, with one half written two ways, as `demos/FracMissing.lean` writes it:
+
+```lean
+/-- A fraction `num / den` with natural-number parts, with no `deriving` clause. -/
+structure Frac where
+  num : Nat
+  den : Nat
+
+/-- One half. -/
+def half : Frac := ⟨1, 2⟩
+
+/-- Two quarters. -/
+def alsoHalf : Frac := ⟨2, 4⟩
+```
+:::
+
+`⟨ ⟩` is read "angle brackets" and builds a structure value from its fields in order; type it as `\<` and `\>`. As in {{lesson 02-01}} and {{lesson 02-00}}, the line `#eval current` prints the session with its three fields, and `#eval half` prints the fraction with its two. Now two more lines for each type. A **phase**, which comes back later, is one of the four situations of a session, the enum `Phase` from {{lesson 02-02}} (or {{lesson 02-00}}): signed out, active, expired or revoked.
 
 ```commit
 id: a
 kind: choice
-prompt: `#eval current` prints the three fields of `current`. Which of these two lines does Lean also accept: `#eval [current, revokedOne]`, which prints a list of both sessions, and `#eval current == revokedOne`, which asks whether the two are equal?
-choice: x | Both, because Lean can print any value and compare any two values of the same type. | misc=everything-printable
-choice: y | Only the list, because a list prints each element the way Lean printed `current`. | misc=M55
-choice: z | Only the comparison, because `==` compares the three fields one by one. | misc=beq-builtin
-choice: w | Neither, because the one printed session gave `Session` no printer, and nothing gave it `==`. | correct
-feedback: x | Lean can do neither out of the box. Printing a value needs a printer for its type, and `==` needs a comparison for its type. `Session` was given neither; the LAB shows what Lean says.
-feedback: y | A list does print its elements with its elements' printer. But `Session` has no printer: Lean made one up for the single line `#eval current` and kept nothing. When the list asks for a printer for `Session`, there is none to find. Nothing is inherited from that one line.
+prompt: `#eval current` prints the fields of the session `current`, and `#eval half` the fields of the fraction `half`. Which other lines does Lean accept: a list of the two values of a type (`#eval [current, revokedOne]`, `#eval [half, alsoHalf]`), and `==` between them (`#eval current == revokedOne`, `#eval half == alsoHalf`)?
+choice: x | Both kinds, because Lean can print any value and compare any two values of the same type. | misc=everything-printable
+choice: y | Only the lists, because a list prints each element the way Lean printed the single value. | misc=M55
+choice: z | Only the comparisons, because `==` compares the fields one by one. | misc=beq-builtin
+choice: w | Neither, because one printed value gave its type no printer, and nothing gave the type `==`. | correct
+feedback: x | Lean can do neither out of the box. Printing a value needs a printer for its type, and `==` needs a comparison for its type. Neither `Session` nor `Frac` was given one; the LAB shows what Lean says.
+feedback: y | A list does print its elements with its elements' printer. But neither type has a printer: Lean made one up for the single line `#eval current` or `#eval half`, and kept nothing. When the list asks for a printer for the element type, there is none to find. Nothing is inherited from that one line.
 feedback: z | Comparing field by field is what a derived `==` would do, but nobody asked Lean to write one. `==` is not built into every type; a type gets it from an instance.
-feedback: w | Right. Lean refuses both lines, with two different messages. One printed value did not give `Session` a printer, and no line gave it `==`.
+feedback: w | Right. Lean refuses both kinds of line, with two different messages. One printed value did not give its type a printer, and no line gave the type `==`.
 ```
 
-Second, a type of your own for remainders. Divide a natural number by 5 and the remainder is 0, 1, 2, 3 or 4. `n % 5` (read "n mod 5") computes it. `Mod5` stores one remainder in its field `val`; `deriving Repr` gives it a printer, which REASON explains.
+Commit b is about a type of your own for remainders. Divide a natural number by 5 and the remainder is 0, 1, 2, 3 or 4. `n % 5` (read "n mod 5") computes it. `Mod5` stores one remainder in its field `val` (not the five-constructor `Mod5` that {{lesson 02-00}} builds on the math fast lane); `deriving Repr` gives it a printer, which REASON explains.
 
 ```lean
 /-- A remainder modulo 5, stored as a natural number. -/
@@ -97,7 +118,10 @@ This lesson has two example files. Open each in the Lean playground, with nothin
 
 {{live 02-data-you-define/examples/Remainders}}
 
-**Printing and comparing a session.** Here is what Lean says to the lines of commit a, pinned in `demos/ReprMissing.lean`. As in chapter 01, the comment above each `#eval` is what Lean printed, and `#guard_msgs` makes the course's build fail if Lean ever prints something else.
+**Printing and comparing.** Here is what Lean says to the lines of commit a. As in chapter 01, the comment above each `#eval` is what Lean printed, and `#guard_msgs` makes the course's build fail if Lean ever prints something else.
+
+:::two-handed code name="the session lines"
+From `demos/ReprMissing.lean`:
 
 ```lean
 /-- info: { loggedIn := true, expired := false, revoked := false } -/
@@ -145,9 +169,58 @@ info: [{ loggedIn := true, expired := false, revoked := false }, { loggedIn := t
 #guard_msgs in
 #eval current == revokedOne
 ```
+:::
+
+:::two-handed math name="the fraction lines"
+From `demos/FracMissing.lean`:
+
+```lean
+/-- info: { num := 1, den := 2 } -/
+#guard_msgs in
+#eval half
+
+/--
+error: could not synthesize a `Repr` or `ToString` instance for type
+  List Frac
+-/
+#guard_msgs in
+#eval [half, alsoHalf]
+
+/--
+error: failed to synthesize instance of type class
+  BEq Frac
+
+Hint: Adding the command `deriving instance BEq for FracMissing.Frac` may allow Lean to derive the missing instance.
+-/
+#guard_msgs in
+#eval half == alsoHalf
+```
+
+Now the same structure with one more line, from `demos/FracDerived.lean`. The values `half` and `alsoHalf` are defined as before.
+
+```lean
+/-- A fraction `num / den` with natural-number parts, with derived instances. -/
+structure Frac where
+  num : Nat
+  den : Nat
+  deriving Repr, BEq
+```
+
+Before you read on, predict `#eval half == alsoHalf`: both values name one half. The same two lines now print:
+
+```lean
+/-- info: [{ num := 1, den := 2 }, { num := 2, den := 4 }] -/
+#guard_msgs in
+#eval [half, alsoHalf]
+
+/-- info: false -/
+#guard_msgs in
+#eval half == alsoHalf
+```
+:::
 
 :::reveal a
-"Neither" is right. Without instances, Lean prints one session and refuses the list and `==`. With the `deriving` line both work: the list prints, and `==` answers `false`, since the two sessions differ in `revoked`. If you picked "only the list", REASON's M55 callout is for you.
+"Neither" is right. Without instances, Lean prints one value of each type and refuses both lists and both `==` lines. With the `deriving` line all four work. The lists print each value with its fields as stored: two quarters stay `{ num := 2, den := 4 }`. `current == revokedOne` answers `false`, since the two sessions differ in `revoked`. `half == alsoHalf` answers `false` too, though both name one half: the derived `==` compares the fields, and 1 is not 2. If you picked "only the lists", REASON's M55 callout is for you.
 :::
 
 **Numerals at a type of your own.** The file `examples/Remainders.lean` defines `Mod5` with three instances: what a numeral means, how to add, and how to multiply. In each, the result is the remainder after division by 5. Predict each line:
@@ -215,7 +288,7 @@ If you picked `{ val := 7 }` or `7` in commit b, you read the numeral as one fix
 :::
 
 :::misconception M55 src=chapters/02-data-you-define/demos/AddInstance.lean
-If you picked "only the list" in commit a, you expected the list to inherit a printer from `Session`. Lean's classes are not classes in the object-oriented sense: a class is a structure of operations, and Lean finds a value of it by search, separately for every type it needs. An instance for a type is never inherited by a list of it; the list's printer has to find the element's printer anew, and one printed value leaves nothing behind to find.
+If you picked "only the lists" in commit a, you expected a list to inherit a printer from `Session` or `Frac`. Lean's classes are not classes in the object-oriented sense: a class is a structure of operations, and Lean finds a value of it by search, separately for every type it needs. An instance for a type is never inherited by a list of it; the list's printer has to find the element's printer anew, and one printed value leaves nothing behind to find.
 :::
 
 ### How Lean finds `+`
@@ -287,7 +360,7 @@ instance : Size String where
 Read it as: for a type `α`, given an instance of `Size α`, from a value of `α` to a `Nat`.
 :::
 
-Square brackets in a type, such as `[Add α]` in `double` below, mark a new kind of argument. `[ ]` is read "instance-implicit": an argument that Lean fills in by instance search. In {{lesson 01-04}} you met the other two binder kinds:
+Square brackets in a type, such as `[Add α]` in `double` below, mark a new kind of argument. `[ ]` is read "instance-implicit": an argument that Lean fills in by instance search. In {{lesson 01-04}} (or {{lesson 01-00}} on the fast lane) you met the other two binder kinds:
 
 | Binder | Read | Who fills the argument |
 |---|---|---|
@@ -297,7 +370,7 @@ Square brackets in a type, such as `[Add α]` in `double` below, mark a new kind
 
 :::figure I153 caption="What you're looking at: the three bracket shapes of a signature, ( ), { } and [ ], and who fills each kind of argument at a call: you, Lean by unification, or Lean by instance search." misread="implicit means optional"
 
-Figure I153, from {{lesson 01-04}}, draws the same three rows. Its last row is the new one: an argument in square brackets is required like the others, and the search fills it.
+Figure I153, from {{lesson 01-04}} on the core paths, draws the same three rows. Its last row is the new one: an argument in square brackets is required like the others, and the search fills it.
 
 You can write the brackets yourself. `Vectors.lean` defines `double` once, for every type that has `+`:
 
@@ -375,12 +448,14 @@ If you write proofs, this is arithmetic modulo 5: numerals name residues, and 3 
 
 ### `==`, a printer, and `deriving`
 
-Back to the session. Its messages in the LAB name the missing instances: `Repr` or `ToString` for printing, `BEq` for `==`. The `BEq` message even names the fix. A `deriving` clause asks Lean to write such instances from the type's definition:
+Back to the session and the fraction. Their messages in the LAB name the missing instances: `Repr` or `ToString` for printing, `BEq` for `==`. The `BEq` message even names the fix. A `deriving` clause asks Lean to write such instances from the type's definition:
 
 | You write | Lean writes an instance of | Which gives you |
 |---|---|---|
 | `deriving Repr` | `Repr Session` | a printer for `#eval`, also inside lists |
 | `deriving BEq` | `BEq Session` | `==`, comparing field by field |
+
+The same rows hold for `Frac`. "Field by field" is the whole of a derived `==`: it compares what is stored, not what the value stands for, which is why `half == alsoHalf` answered `false`. A `BEq Frac` that cross-multiplies can be written by hand, and Lean checks no law for it; on this type it would also answer `true` for `⟨0, 0⟩` against every fraction, the junk value of {{lesson 02-01}} (or {{lesson 02-00}} on the fast lane).
 
 The same clause can derive more classes; {{lesson 03-01}} adds the one that lets Lean decide a statement `s = t`.
 
@@ -398,7 +473,7 @@ Two classes print. `Repr` writes a value the way Lean code would write it, and `
 
 The same demo shows the `deriving` attempt for `ToString` failing, and `#eval` falling back to a hand-written `ToString` for a type with no `Repr`. Lists get either printer from their elements. The core exercise writes a `ToString` for `Phase`.
 
-Why did one session print with no instance? For a single value whose type has no printer, `#eval` tries to build one for that one command. For `Session` that works, and Lean keeps nothing for later lines. The list line gets no such help: it asks for a printer for `List Session`, and the library's list printer asks in turn for a printer for `Session`.
+Why did one session, and one fraction, print with no instance? For a single value whose type has no printer, `#eval` tries to build one for that one command. For `Session` and `Frac` that works, and Lean keeps nothing for later lines. The list line gets no such help: it asks for a printer for `List Session`, and the library's list printer asks in turn for a printer for `Session`.
 
 ### Instance search is a search
 
@@ -446,7 +521,7 @@ Read the indentation as the tree of figure I34. The library has two list printer
 :::
 
 :::two-handed math name="the remainder example"
-`Mod5` is your type; numerals and `*` are the library's notation. Three instances give them meaning modulo 5. The numeral 7 means the remainder 2, `(3 : Mod5) * 4` evaluates to {{fact 02-data-you-define/examples/Remainders#threeTimesFour eval}}, and `(2 : Mod5) * 3` to {{fact 02-data-you-define/examples/Remainders#twoTimesThree eval}}, so 2 and 3 are inverses modulo 5. Each instance reduces its result, so the arithmetic never leaves the remainders 0 to 4. The type itself still allows `⟨7⟩`, a value no instance produces; a type that rules it out needs a proof inside it, which chapter 21 builds.
+`Mod5` is your type; numerals and `*` are the library's notation. Three instances give them meaning modulo 5. The numeral 7 means the remainder 2, `(3 : Mod5) * 4` evaluates to {{fact 02-data-you-define/examples/Remainders#threeTimesFour eval}}, and `(2 : Mod5) * 3` to {{fact 02-data-you-define/examples/Remainders#twoTimesThree eval}}, so 2 and 3 are inverses modulo 5. Each instance reduces its result, so the arithmetic never leaves the remainders 0 to 4. The type itself still allows `⟨7⟩`, a value no instance produces; a type that rules it out needs a proof inside it: `Residue n` in {{lesson 07-03}} (on the core and express paths) carries one, `val < n`.
 :::
 
 Both examples make the same move: the type is yours, the notation is shared, and an instance connects them.
@@ -460,7 +535,7 @@ Both examples make the same move: the type is yours, the notation is shared, and
 Today's exercises are graded by hidden checks such as "`-(2 : Mod5) == ⟨3⟩` evaluates to `true`". Each check settles the one expression it evaluates. Six checks on `Mod5` say nothing about the numerals they skip, and none of them tries a value such as `⟨7⟩`, which never went through an instance. The printer for `Phase` is the exception: its type has four values, and its checks try all four.
 
 :::not-proved
-Nothing new beyond {{lesson 02-03}}.
+Nothing new beyond {{lesson 02-03}} (or {{lesson 02-00}} on the fast lane).
 :::
 
 :::deeper Every type has a type
@@ -496,7 +571,7 @@ Nothing new beyond {{lesson 02-03}}.
 #check Sort 1
 ```
 
-Values live in types: `3` in `Nat`. Types such as `Nat`, `List Nat` and `Vec2` are themselves terms, of the type `Type`. `Type` has a type too, `Type 1`, one floor up, and so on without end; the floors are called **universes**. Why not `Type : Type`? That would make the system inconsistent: Girard showed that a type of all types lets you prove `False`. `Type u_1` in `List.cons` means "a type on any floor": `u_1` is a floor number Lean leaves open, so lists work on every floor. Statements live in `Prop`, one floor below `Type`: Lean's name for every floor is `Sort n`, `Prop` is `Sort 0` and `Type` is `Sort 1`, as the last two lines show, and `Prop` itself has the type `Type`. Chapter 03 meets `Prop`. Chapter 41 returns to the tower.
+Values live in types: `3` in `Nat`. Types such as `Nat`, `List Nat` and `Vec2` are themselves terms, of the type `Type`. `Type` has a type too, `Type 1`, one floor up, and so on without end; the floors are called **universes**. Why not `Type : Type`? That would make the system inconsistent: Girard showed that a type of all types lets you prove `False`. `Type u_1` in {{name List.cons}} means "a type on any floor": `u_1` is a floor number Lean leaves open, so lists work on every floor. Statements live in `Prop`, one floor below `Type`: Lean's name for every floor is `Sort n`, `Prop` is `Sort 0` and `Type` is `Sort 1`, as the last two lines show, and `Prop` itself has the type `Type`. Chapter 03 meets `Prop`. Chapter 41 returns to the tower.
 :::
 
 :::figure I18 caption="What you're looking at: the tower of the fold above: values have types, ordinary types have the type Type, and Type has the type Type 1, one floor up, with no top floor." misread="you need universes to write ordinary proofs"

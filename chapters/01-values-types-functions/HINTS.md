@@ -147,22 +147,22 @@ The full solution is `solutions/chapters/01-values-types-functions/exercises/03-
 `canCharge remaining cost` answers one question: is `cost` at most `remaining`? `charge remaining cost` gives the new balance: the cost taken off when the request is allowed, and the balance unchanged when it is not. The hidden checks use a cost of 500 with 0, 499, 500 and 1000 tokens remaining, and small costs on either side of a small balance.
 
 ### 01-03-ex2 hint 2
-Lesson 01-02's check subtracted first and asked afterwards, and `Nat` subtraction had already stopped at zero, so the question could not see the problem. Ask first. The supplied `atMost a b` asks whether `a` is at most `b` and answers with a `Bool`, so one call of it can be the whole body of `canCharge`. For `charge`, use `if … then … else`, as `absDiff` does in lesson 01-03, so that the subtraction runs only when it cannot go below zero.
+Lesson 01-02's check subtracted first and asked afterwards, and `Nat` subtraction had already stopped at zero, so the question could not see the problem. Ask first. One comparison `… ≤ …` can be the whole body of `canCharge`: where a `Bool` is expected, Lean decides the comparison for you and gives `true` or `false` (lesson 03-01 shows how). `decide` is not needed here, and this exercise does not accept it yet. For `charge`, use `if … then … else`, as `absDiff` does in lesson 01-03, so that the subtraction runs only when it cannot go below zero.
 
 ### 01-03-ex2 hint 3
-`canCharge` is one call `atMost … …` with `cost` and `remaining`; mind which goes first, since the question is whether the cost is at most what remains, and "exactly enough" counts (the check at 500 and 500 says so). `charge` starts `if canCharge remaining cost then`. If a check fails at 499 tokens, look at your `else` branch: a refused request keeps the balance as it was.
+`canCharge` is one comparison `… ≤ …` of `cost` and `remaining`; mind which side is which, since the question is whether the cost is at most what remains, and "exactly enough" counts (the check at 500 and 500 says so). `charge` starts `if canCharge remaining cost then`. If a check fails at 499 tokens, look at your `else` branch: a refused request keeps the balance as it was.
 
 ### 01-03-ex2 hint 4
 The full solution is `solutions/chapters/01-values-types-functions/exercises/03-ex2-fix-the-quota-check/QuotaFix.lean`. Before you open it, run your own `charge` at 499 tokens and a cost of 500, and at 4 tokens and a cost of 10.
 
 ### 01-03-ex2m hint 1
-`triangle n` must give the same number as `sumTo n`, 0 + 1 + … + n, but as one expression in `n`, with no recursion: the formula n(n + 1)/2. The hidden checks compare `triangle n` with `sumTo n` at every `n` from 0 to 100, and `triangle 4` with 10. `sumTo` comes after `triangle` in the file, so `triangle` cannot call it: the point is the formula.
+`triangle n` must give the same number as `sumTo n`, 0 + 1 + … + n, but as one expression in `n`, with no recursion: the formula n(n + 1)/2. The hidden checks compare `triangle n` with `sumTo n` at every `n` from 0 to 100, and `triangle 4` with 10. The check refuses a call of `sumTo`, or of any function, in your answer: the point is the formula.
 
 ### 01-03-ex2m hint 2
-The formula needs a product, the number after `n`, and a division: the supplied `mul a b` is a times b, `next n` is n + 1, and `/` divides. On `Nat`, division rounds down (lesson 01-02), so the place of the division matters. `mul n (next n / 2)` divides before it multiplies: when `n` is even, n + 1 is odd, the half is dropped, and the result is too small at every even `n` from 2 on. `mul (n / 2) (next n)` fails the same way at every odd `n`, which `triangle 4` does not show but the comparison at 101 inputs does.
+The formula needs a product, the number after `n`, and a division: `*` multiplies, `n + 1` is the number after `n`, and `/` divides. On `Nat`, division rounds down (lesson 01-02), so the place of the division matters. `n * ((n + 1) / 2)` divides before it multiplies: when `n` is even, n + 1 is odd, the half is dropped, and the result is too small at every even `n` from 2 on. `n / 2 * (n + 1)` fails the same way at every odd `n`, which `triangle 4` does not show but the comparison at 101 inputs does.
 
 ### 01-03-ex2m hint 3
-Multiply first, divide last: the product of `n` and n + 1 is always even, because one of two neighbouring numbers is even, so dividing it by 2 loses nothing. The body is one line that starts `mul n (next n)`.
+Multiply first, divide last: the product of `n` and n + 1 is always even, because one of two neighbouring numbers is even, so dividing it by 2 loses nothing. The body is one line that starts `n * (n + 1)`.
 
 ### 01-03-ex2m hint 4
 The full solution is `solutions/chapters/01-values-types-functions/exercises/03-ex2m-gauss-closed-form/TriangleForm.lean`. Before you open it, evaluate your `triangle` at 2 and at 3 and compare with `sumTo`.

@@ -8,7 +8,7 @@
 //    status, keyboard helpers, reduced-motion flag
 // Content is written with textContent only. No eval, no inline styles, no innerHTML.
 
-import { UNICODE } from './lean-highlight.js';
+import { UNICODE, readingAt } from './lean-highlight.js';
 
 const BASE = '/learn/prove-it/';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,14 +35,22 @@ export function announce(fig, msg) {
 const GLYPH = new Map(UNICODE.map(([g, ab, say]) => [g, { ab, say }]));
 const GLYPH_RX = new RegExp(`(${[...GLYPH.keys()].sort((a, b) => b.length - a.length).map((g) => g.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'u');
 
-/** Text as DOM nodes, every known glyph with its spoken reading and input hint (§10.3). */
+/**
+ * Text as DOM nodes, every known glyph with its spoken reading and input hint (§10.3). Labs show
+ * Lean text, so `·` and `←` are read as code, by context (lean-highlight readingAt).
+ */
 export function glyphs(text) {
   const f = document.createDocumentFragment();
-  for (const part of String(text).split(GLYPH_RX)) {
+  const s = String(text);
+  let at = 0;
+  for (const part of s.split(GLYPH_RX)) {
     if (!part) continue;
     const g = GLYPH.get(part);
+    const i = at;
+    at += part.length;
     if (!g) { f.append(document.createTextNode(part)); continue; }
-    f.append(h('span', { class: 'u' }, h('span', { 'aria-hidden': 'true', text: part }), h('span', { class: 'vh', text: ` ${g.say} ` }), h('span', { class: 'ih', 'aria-hidden': 'true', text: g.ab })));
+    const say = readingAt(s, i, true) ?? g.say;
+    f.append(h('span', { class: part === '∣' ? 'u u-mid' : 'u' }, h('span', { 'aria-hidden': 'true', text: part }), h('span', { class: 'vh', text: ` ${say} ` }), h('span', { class: 'ih', 'aria-hidden': 'true', text: g.ab })));
   }
   return f;
 }
@@ -61,7 +69,7 @@ export function goalCard(g, main) {
   String(g.text).split('\n').forEach((line, k) => {
     let cls = 'iv-l';
     const span = h('span');
-    if (k) span.append('\n');
+    if (k) pre.append('\n'); // between lines, as goal.mjs writes it, so lines can wrap as blocks
     if (/^case\s/.test(line) && !inTarget) { cls += ' iv-case'; span.append(h('span', { title: EXPLAIN.case }, glyphs(line))); } else if (/^⊢/.test(line) || inTarget) { inTarget = true; cls += ' iv-tgt'; span.append(marked(line)); } else if (/^\s/.test(line) && k) { cls = lastCls; span.append(marked(line)); } else {
       const m = /^(.*?)( : )([\s\S]*)$/.exec(line);
       if (m) { if (/^inst/.test(m[1])) cls += ' iv-inst'; span.append(h('span', { class: 'iv-hn' }, marked(m[1])), m[2], marked(m[3])); } else span.append(marked(line));
@@ -93,7 +101,7 @@ export function goalList(goals, label = 'Goals') {
 
 export function badge(label) {
   if (label !== 'safe' && label !== 'choice') return null;
-  return h('span', { class: `badge ${label}`, title: label === 'safe' ? 'A reversible step: it cannot make the goal unprovable.' : 'A creative step: a choice that can lead to a dead end.' },
+  return h('span', { class: `badge ${label}`, title: label === 'safe' ? 'SAFE: this kind of move never loses a provable goal.' : 'CHOICE: this kind of move can lose a provable goal if chosen badly.' },
     h('span', { class: 'shape', 'aria-hidden': 'true' }), label === 'safe' ? 'SAFE' : 'CHOICE');
 }
 
@@ -124,9 +132,16 @@ async function load(fig) {
     if (!r.ok) throw new Error(String(r.status));
     const data = await r.json();
     const m = await import(mod);
+    // A lab above the viewport that changes height on mount must not move what the reader sees.
+    // Browsers with scroll anchoring do this themselves; elsewhere, scroll by the difference.
+    const before = fig.getBoundingClientRect();
     m.mount(fig, data, api);
+    fig.classList.add('mounted');
+    const anchored = window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto');
+    if (!anchored && before.bottom <= 0) window.scrollBy(0, fig.getBoundingClientRect().height - before.height);
   } catch {
     announce(fig, 'The interactive view could not load. The static view is still here.');
+    fig.querySelector('.lab-status')?.classList.add('shown');
   }
 }
 

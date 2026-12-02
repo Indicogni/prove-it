@@ -61,7 +61,7 @@ choice: y | Yes: the two sides are one statement spelled two ways; a bound name 
 choice: z | Yes, because both sides are true, and `rfl` equates any two true statements. | misc=rfl-compares-truth
 feedback: x | Read both sides aloud: "every natural number is less than its successor". The letter is not part of what is claimed. Lean agrees, and the reveal shows its verdict.
 feedback: y | Right. `x` and `y` only mark the places that the `∀` fills, so both sides are the same statement, and `rfl` accepts it.
-feedback: z | `rfl` does not ask whether the two sides are true. It checks that they are the same after unfolding definitions and computing, which lesson 03-01 called definitionally equal. The reveal shows two true statements that `rfl` refuses to equate.
+feedback: z | `rfl` does not ask whether the two sides are true. It checks that they are the same after unfolding definitions and computing, which {{lesson 03-01}} called definitionally equal. The reveal shows two true statements that `rfl` refuses to equate.
 ```
 
 ## LAB
@@ -96,7 +96,7 @@ Two different true statements are another matter. `demos/TrueButDifferent.lean` 
 
 {{output 06-quantifiers/demos/TrueButDifferent}}
 
-The last line names what `rfl` checks: a definitional equality, the same term after unfolding and computing (lesson 03-01). Truth does not enter into it. The same file's `notation_only` shows the other side: `rfl` does equate `∀ x : Nat, x > 0` with `∀ x : Nat, 0 < x`, because `x > 0` unfolds to `0 < x`. Two true propositions are equal in Lean all the same, by `propext` (lesson 05-06), which turns "each implies the other" into `=`; but that takes an argument for each direction, not `rfl`.
+The last line names what `rfl` checks: a definitional equality, the same term after unfolding and computing ({{lesson 03-01}}). Truth does not enter into it. The same file's `notation_only` shows the other side: `rfl` does equate `∀ x : Nat, x > 0` with `∀ x : Nat, 0 < x`, because `x > 0` unfolds to `0 < x`. Two true propositions are equal in Lean all the same, by `propext` ({{lesson 05-06}}), which turns "each implies the other" into `=`; but that takes an argument for each direction, not `rfl`.
 :::
 
 ## REASON
@@ -115,7 +115,7 @@ In the sum ∑ i for i from 1 to n, the index i is bound: the sum supplies its v
 In `fun x => x + y`, the parameter `x` is bound by `fun` and `y` is free: the function's meaning depends on whatever `y` is where the function is written. Rename `x` to `z` everywhere in the function and it computes the same thing.
 :::
 
-Lean has three binders that matter here: `∀ x` ({{lesson 06-01}}), `fun x =>` ({{lesson 01-03}}), and `∃ x`, which {{lesson 06-03}} opens. The parameters of a theorem are binders too: `(x : Nat)` before the colon binds `x` for the whole statement and the whole proof.
+Lean has three binders that matter here: `∀ x` ({{lesson 06-01}}), `fun x =>` ({{lesson 01-03}}, or {{lesson 01-00}} on the fast lane), and `∃ x`, which {{lesson 06-03}} opens. The parameters of a theorem are binders too: `(x : Nat)` before the colon binds `x` for the whole statement and the whole proof.
 
 ### Every name must be bound somewhere
 
@@ -132,7 +132,7 @@ example : x > 0 := by
   sorry
 ```
 
-The note is about plain Lean, which by default turns an unknown name into an extra argument; the course switches that off, so the slip is an error (lesson 01-04).
+The note is about plain Lean, which by default turns an unknown name into an extra argument; the course switches that off, so the slip is an error ({{lesson 01-04}}, or {{lesson 01-00}} on the fast lane).
 
 :::lean src=chapters/06-quantifiers/demos/NamesInScope.lean
 A free name in a statement must be bound outside it, by a parameter before the colon or by a definition. With `autoImplicit` off, a name that nothing binds is an "Unknown identifier" error.
@@ -140,7 +140,7 @@ A free name in a statement must be bound outside it, by a parameter before the c
 
 ### Renaming a bound variable changes nothing
 
-Commit b showed `rfl` proving `(∀ x : Nat, x < x + 1) = (∀ y : Nat, y < y + 1)`. A bound name only marks the places its binder fills, so renaming it, consistently, gives the same statement. On paper this is called **alpha-equivalence**. The course's statement lock works the same way: it compares the terms Lean built, not the text, so bound names do not matter to it. Separately, `./prove check` refuses any edit outside a GAP region, so in an exercise you cannot rename a bound variable in a locked statement at all; `rfl`, as in commit b, is where you can watch a renaming change nothing.
+Commit b showed `rfl` proving `(∀ x : Nat, x < x + 1) = (∀ y : Nat, y < y + 1)`. A bound name only marks the places its binder fills, so renaming it, consistently, gives the same statement. On paper this is called **alpha-equivalence**. The course's statement lock ({{lesson 00-05}}) works the same way: it compares the terms Lean built, not the text, so bound names do not matter to it. Separately, `./prove check` refuses any edit outside a GAP region, so in an exercise you cannot rename a bound variable in a locked statement at all; `rfl`, as in commit b, is where you can watch a renaming change nothing.
 
 Renaming must be consistent, and it must not grab a name that already means something inside the body. That second rule is where today's trouble starts.
 
@@ -152,7 +152,7 @@ How can `rfl` ignore names? Inside Lean, a term refers to a bound variable by it
 
 A binder may reuse a name that is already in scope. Inside its scope the name means the new variable, and the outer one is **shadowed**: still there, but out of reach by that name. Lean allows this, which is why commit a's statement was accepted.
 
-After `intro x` in `all_above_five`, the context holds two variables written `x`: the parameter and the new arbitrary number. The state shows the older one with a dagger, `x✝`, read "x dagger": lesson 04-01's mark for a name no text you write can refer to. It is the same variable, with the same hypothesis `h` about it; only its label changed.
+After `intro x` in `all_above_five`, the context holds two variables written `x`: the parameter and the new arbitrary number. The state shows the older one with a dagger, `x✝`, read "x dagger": {{lesson 04-01}}'s mark for a name no text you write can refer to. It is the same variable, with the same hypothesis `h` about it; only its label changed.
 
 :::figure I53 caption="What you're looking at: the parameter x and the bound x drawn as nested scopes, with h tied to the outer one; after intro x, the card relabels the parameter x✝, and h still points to it." misread="`x✝` is a bug"
 
@@ -160,7 +160,7 @@ After `intro x` in `all_above_five`, the context holds two variables written `x`
 
 :::state 06-quantifiers/demos/NamesInScope@s1 after
 
-You cannot type `n✝`, and here you do not need to: `exact Nat.lt_add_one _` closes the goal, the `_` filled from the goal (lesson 03-03). A dagger is not a bug. It says that a variable exists but has no name you can write.
+You cannot type `n✝`, and here you do not need to: `exact Nat.lt_add_one _` closes the goal, the `_` filled from the goal ({{lesson 03-03}}). A dagger is not a bug. It says that a variable exists but has no name you can write.
 
 It matters when a proof has to name the hidden variable. `demos/ReusedNameFails.lean` takes the statement of the lab's third proof, `param_needed_same`, reuses the parameter's name with `intro n`, and then types `n` where it means the parameter:
 
@@ -182,16 +182,16 @@ Now commit a's error, line by line.
 ### The same trap, in mathematics and in code
 
 :::two-handed math name="the divisor that hid"
-A teammate wants to record: "if 3 divides `a`, then 3 divides every multiple of `a`" (`∣` is read "divides", typed `\mid`). They write `demos/DivisorHid.lean`:
+A teammate wants to record: "if `a` is positive, then every divisor of `a` is positive" (`∣` is read "divides", typed `\mid`). They write `demos/DivisorHid.lean`:
 
 ```lean
--- Meant: if 3 divides `a`, then 3 divides every multiple of `a`.
-theorem multiples_of_a (a : Nat) (h : 3 ∣ a) : ∀ a : Nat, 3 ∣ a := by
+-- Meant: if `a` is positive, then every divisor of `a` is positive.
+theorem divisors_of_a (a : Nat) (h : 0 < a) : ∀ a : Nat, a ∣ a → 0 < a := by
   intro a -- @at s1 -- @safe
   sorry
 ```
 
-The `∀` reuses the name `a`, so it binds a new variable, unrelated to the parameter, and the multiple never appears. Rename the bound `a` to `b`: every natural number is divisible by 3. That is false at 1, and no proof can finish it. The statement they meant names the multiple `b` and keeps `a` for the parameter: `∀ b : Nat, a ∣ b → 3 ∣ b`.
+The `∀` reuses the name `a`, so it binds a new variable, unrelated to the parameter, and the divisor never meets the number it should divide. Rename the bound `a` to `d`: every `d` that divides itself is positive. Every number divides itself, so that says every natural number is positive. That is false at 0, and no proof can finish it. The statement they meant names the divisor `d` and keeps `a` for the parameter: `∀ d : Nat, d ∣ a → 0 < d`.
 :::
 
 :::two-handed code name="the limit that hid"
@@ -229,7 +229,7 @@ A library lemma's letters are bound, like the `x` of a `∀`. Transitivity of di
 #check @Nat.dvd_trans
 ```
 
-Curly braces mark implicit arguments, which Lean fills in (lesson 01-04). With other letters, the law is the same statement, and `rfl` agrees:
+Curly braces mark implicit arguments, which Lean fills in ({{lesson 01-04}}, or {{lesson 01-00}} on the fast lane). With other letters, the law is the same statement, and `rfl` agrees:
 
 ```lean
 /-- The same law with other letters, compared by `rfl`. -/

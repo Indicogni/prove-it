@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-04 Vocabulary and vacuity-guard findings from lesson 12-04
 
-Status: open question (engine owner). Not blocking: every 12-04 item ships with the workaround below and passes `./prove dev vacuity`. Recorded 2026-12-01 by the 12-04 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §3 resolved 2026-12-01 by the owner (DECISIONS/0006 #14); otherwise open question (engine owner). Not blocking: every 12-04 item ships with the workaround below and passes `./prove dev vacuity`. Recorded 2026-12-01 by the 12-04 lesson builder.
 
 ## 1. Check 11's logical core admits `Dvd.dvd`
 
@@ -27,6 +27,16 @@ Status: open question (engine owner). Not blocking: every 12-04 item ships with 
 
 **Request.** Decide whether the probe should accept a policy failure as "caught", or whether pure-arithmetic implementations are exempt from it (with the item README saying so).
 
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #14).** A policy failure never counts as catching the copy. When the implementation's body uses only the logical core of check 11, the probe is reported as not applicable, and the item README says that a statement which recomputes the function passes the grader and inherits its bugs (AUTHORING §7.10, amended). The engine owner implements the report; 12-04-ex1 may then return to the brief's `roundToTen n := (n + 5) / 10 * 10`.
+
 ## 4. Construct rows
 
 `12-04-ex1` (`%`), `12-04-ex2` (`*`) and `12-04-ex2m` (`*`) are refused only by the rows `open-12-requests.md` §1 asks for; each is otherwise met on `--reference` (mutation: "4 written by hand, 12 systematic" and "4 written by hand, 4 systematic"; every kill proved).
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved by a key.** `vocabulary_deny = ["Dvd.dvd"]` removes logical-core names for one item (check 11); the core itself keeps `Dvd.dvd`, so no other item changes. 12-04-ex2m can replace its `constructs_deny` with it.
+- **§2:** **Resolved.** An explicit `vocabulary = []` is accepted ("the logical core only"); only a missing key is reported.
+- **§3 (owner ruling 0006 #14, engine applied):** `./prove dev vacuity` reports "inlines a copy of the implementation: not applicable (the implementation uses only the logical core of check 11, …)" when a copy passes check 11 even with an empty vocabulary, and counts only a check-11 failure as catching a copy (selftest row 226). 12-04-ex1 may return to `roundToTen n := (n + 5) / 10 * 10`; its README needs the sentence of AUTHORING §7.10.

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 06-01-ex2m (math). `names_used` asks `thirty_bound` to cite `divisors_bounded`, so that the
+# second theorem uses the first as a function (`constructs_deny_by_name` matches syntax kinds only,
+# so it cannot refuse `Nat.le_of_dvd`).
+expect     = "sorry divisors_bounded divisors_bounded_witness thirty_bound"
+goal       = "pass"
+locked     = ["divisors_bounded", "thirty_bound"]
+witness    = ["divisors_bounded_witness"]
+witness_applies = { divisors_bounded_witness = "divisors_bounded" }
+hypotheses = "all-used"
+names_used = { thirty_bound = ["divisors_bounded"] }

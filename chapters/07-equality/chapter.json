@@ -32,6 +32,16 @@
         "hallucinated-lemma"
       ],
       "revealed_by": "elab-error"
+    },
+    {
+      "id": "07-ai2",
+      "folder": "ai/2-real-lemmas",
+      "kind": "repair",
+      "verdict": "correct",
+      "tags": [
+        "correct"
+      ],
+      "revealed_by": "axioms"
     }
   ],
   "checkpoint_after": {
@@ -329,6 +339,10 @@
         {
           "id": "M46",
           "note": "preview"
+        },
+        {
+          "id": "M32",
+          "note": "revisit"
         }
       ],
       "figures": [

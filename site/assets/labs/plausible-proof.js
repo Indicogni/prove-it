@@ -15,13 +15,17 @@ export function mount(fig, data, api) {
   const flagged = new Set();
   const name = `pp-${fig.id}`;
 
-  const lines = [...src.querySelectorAll('.ln[data-line]')];
+  // The label is the raw source line from the lab data: the rendered line also holds the glyph
+  // readings and the hidden input hints, which a screen reader would hear twice. Blank lines are
+  // not buttons (open-site-fixer §15).
+  const rawLine = new Map((data.lines || []).map((l) => [Number(l.n), String(l.text || '')]));
+  const lines = [...src.querySelectorAll('.ln[data-line]')].filter((ln) => (rawLine.get(Number(ln.dataset.line)) ?? ln.textContent).trim());
   for (const ln of lines) {
     const n = Number(ln.dataset.line);
     ln.setAttribute('role', 'button');
     ln.setAttribute('tabindex', '0');
     ln.setAttribute('aria-pressed', 'false');
-    ln.setAttribute('aria-label', `Line ${n}: ${ln.textContent.trim() || 'blank'}. Mark it as suspect.`);
+    ln.setAttribute('aria-label', `Line ${n}: ${(rawLine.get(n) ?? ln.textContent).trim()}. Mark it as suspect.`);
     const toggle = () => {
       if (done) return;
       if (flagged.has(n)) flagged.delete(n); else flagged.add(n);

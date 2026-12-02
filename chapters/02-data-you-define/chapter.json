@@ -225,9 +225,48 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "structure",
+        "{ x := … }",
+        "⟨…⟩",
+        "s.f",
+        ".1",
+        ".2",
+        "open",
+        "{ s with x := … }",
+        "α × β",
+        "&&",
+        "||",
+        "!",
+        "inductive",
+        "Option",
+        "List",
+        "[a, b]",
+        "::",
+        "++",
+        "none",
+        "some",
+        "List.nil",
+        "List.cons",
+        "Nat.zero",
+        "Nat.succ",
+        "match … with",
+        "|",
+        "_",
+        "∘",
+        "|>",
+        "List.length",
+        "List.map",
+        "Int.ofNat",
+        "Int.negSucc"
+      ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M32",
+          "note": "preview"
+        }
+      ],
       "figures": [
         {
           "id": "I21"
@@ -256,7 +295,12 @@
         "s.f",
         ".1",
         ".2",
-        "open"
+        "open",
+        "{ s with x := … }",
+        "α × β",
+        "&&",
+        "||",
+        "!"
       ],
       "requires": [],
       "misconceptions": [
@@ -294,13 +338,21 @@
         "[a, b]",
         "::",
         "++",
-        "mutual",
-        ":::deeper"
+        "none",
+        "some",
+        "List.nil",
+        "List.cons",
+        "Nat.zero",
+        "Nat.succ"
       ],
       "requires": [],
       "misconceptions": [
         {
           "id": "M39",
+          "note": "preview"
+        },
+        {
+          "id": "M32",
           "note": "preview"
         }
       ],
@@ -329,7 +381,9 @@
         "|",
         "_",
         "∘",
-        "|>"
+        "|>",
+        "List.length",
+        "List.map"
       ],
       "requires": [],
       "misconceptions": [],
@@ -350,7 +404,10 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Int.ofNat",
+        "Int.negSucc"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -377,10 +434,16 @@
       "constructs": [
         "class",
         "instance",
-        "deriving Repr, BEq, DecidableEq, Hashable",
+        "deriving",
         "[C α]",
         "#synth",
-        "OfNat"
+        "OfNat",
+        "Add",
+        "Mul",
+        "BEq",
+        "Repr",
+        "ToString",
+        "Hashable"
       ],
       "requires": [],
       "misconceptions": [
@@ -421,13 +484,20 @@
         "←",
         "return",
         "let",
-        "do",
         "Id.run",
-        "Option",
         "Except",
         "StateM",
         "StateT σ (Except ε)",
-        ">>="
+        ">>=",
+        "(a, b)",
+        "pure",
+        "Option.bind",
+        "Except.ok",
+        "Except.error",
+        "get",
+        "set",
+        "modify",
+        "throw"
       ],
       "requires": [],
       "misconceptions": [

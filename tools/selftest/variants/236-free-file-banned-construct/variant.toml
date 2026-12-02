@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a check of a file on its own names a banned construct as advice (open-12-requests §9, open-00-kernel-bypass-free-file request 1)"
+item    = "05-01-ex1"
+command = "check"
+dest    = "chapters/05-selftest/examples"
+cwd     = "."
+target  = "chapters/05-selftest/examples/Heartbeats.lean"
+exit    = 0
+message = 'advice: banned construct in graded work: `set_option maxHeartbeats 0`'
+owner   = "CLI"

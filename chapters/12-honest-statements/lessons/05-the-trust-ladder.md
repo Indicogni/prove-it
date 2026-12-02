@@ -166,7 +166,11 @@ theorem mySort_sortsTo (xs : List Nat) : SortsTo xs (mySort xs) :=
 Graded work accepts exactly `propext`, `Quot.sound` and `Classical.choice`. Why not refuse a list of bad names instead? Such a **deny-list** cannot foresee a new name: anyone can declare an axiom under any name, as the lab's `length_cons'` did. An **allow-list**, the names to accept, refuses every name it does not know, including names nobody has invented yet.
 
 :::familiar math
-If you write proofs, you already work this way. ZFC is an allow-list of axioms, and a paper that needs one more says so in its statement: "assuming the Riemann hypothesis". The three names sit on top of Lean's logic itself, a type theory roughly as strong as ZFC with some inaccessible cardinals; the list shows the additions, not the foundation. Lean's standard three hold in ordinary mathematics; any other name in the list is a hypothesis the theorem's statement does not show.
+If you write proofs, you already work this way. ZFC is an allow-list of axioms, and a paper that needs one more says so in its statement: "assuming the Riemann hypothesis". The three names sit on top of Lean's logic itself, a dependent type theory with universes. Lean 3's version of it, with exactly these three axioms, is equiconsistent with ZFC + {there are n inaccessible cardinals | n < ω}; sources and the Lean 4 caveat are in the box below. The list shows the additions, not the foundation. Lean's standard three hold in ordinary mathematics; any other name in the list is a hypothesis the theorem's statement does not show.
+:::
+
+:::deeper
+**How strong is Lean's logic?** Mario Carneiro, *The Type Theory of Lean* (MSc thesis, Carnegie Mellon University, 2019), builds a set-theoretic model of Lean 3's type theory with `propext`, `Quot.sound` and `Classical.choice` in ZFC + {there are n inaccessible cardinals | n < ω} (Corollary 6.8). Werner's model of set theory in type theory gives the converse, so the two theories are equiconsistent (§1.2). Lean 4 keeps the same three axioms but adds kernel features, nested inductive types and eta for structures, that the thesis's proof does not cover directly (M. Carneiro, *Lean4Lean*, arXiv:2403.14064, 2024).
 :::
 
 ### The upper rungs: what `./prove check` adds
@@ -184,7 +188,7 @@ The first three rungs work on any Lean file. A course exercise also has an agree
 Climb every rung and you know this much: your proof proves the agreed statement, from the definitions as written, with only the standard axioms, and nothing interfered with the check. You still do not know whether the agreed statement says what anyone meant. `mySort_sorted` from {{lesson 12-01}} passes every rung. So does a theorem whose hypotheses can never hold ({{lesson 12-02}}) and one that is true only because of a junk value ({{lesson 12-03}}).
 
 :::fold Write something before opening: a proof passes every rung. Name two ways it can still be the wrong result.
-The statement can be weak: it accepts a wrong answer, as "sorted" accepts the empty list. Its hypotheses can clash, so it is about nobody. It can hit a junk value, as an unguarded withdrawal does. The definitions can model the wrong thing, and the compiled program is a different object from the definition the proof is about. The ladder checks the proof against the statement; lessons 12-01 to 12-04 check the statement against what was meant, and 12-06 puts both into one audit.
+The statement can be weak: it accepts a wrong answer, as "sorted" accepts the empty list. Its hypotheses can clash, so it is about nobody. It can hit a junk value, as an unguarded withdrawal does. The definitions can model the wrong thing, and the compiled program is a different object from the definition the proof is about. The ladder checks the proof against the statement; {{lesson 12-01}} to {{lesson 12-03}}, and on the core paths {{lesson 12-04}}, check the statement against what was meant, and {{lesson 12-06}} puts both into one audit.
 :::
 
 ### Two results that rest on nothing proved
@@ -244,7 +248,7 @@ Claim: insertion sort keeps the length of its input. By induction on the list. T
 :::
 
 :::not-proved
-A proof that climbs every rung rests on the kernel, a small program that is trusted, not proved, and on `propext`, `Quot.sound` and `Classical.choice`. It says nothing about the compiled program: the kernel checks the definition, never the compiler. Kernel replay and the statement lock read what your file's build wrote, and code the file runs while it builds could tamper with that; comparator's sandbox is meant to guard against it, and it is not in force yet. And no rung checks the statement against what was meant: that is the work of {{lesson 12-01}} to {{lesson 12-04}}.
+A proof that climbs every rung rests on the kernel, a small program that is trusted, not proved, and on `propext`, `Quot.sound` and `Classical.choice`. It says nothing about the compiled program: the kernel checks the definition, never the compiler. Kernel replay and the statement lock read what your file's build wrote, and code the file runs while it builds could tamper with that; comparator's sandbox is meant to guard against it, and it is not in force yet. And no rung checks the statement against what was meant: that is the work of {{lesson 12-01}} to {{lesson 12-03}}, and on the core paths of {{lesson 12-04}}.
 :::
 
 :::from-code
@@ -269,7 +273,7 @@ theorem big_sum : (List.range 1000).sum = 499500 := by
   decide
 ```
 
-The limit is the elaborator's, not the kernel's. `decide +kernel` skips that first evaluation and hands the whole check to the kernel, which proves the sum with no axiom at all. Read, do not write: `demos/DecideKernelSum.lean` pins it, and lesson 23-05 introduces it.
+The limit is the elaborator's, not the kernel's. `decide +kernel` skips that first evaluation and hands the whole check to the kernel, which proves the sum with no axiom at all. Read, do not write: `demos/DecideKernelSum.lean` pins it, and {{lesson 23-05}} introduces it.
 
 ```lean
 theorem big_sum : (List.range 1000).sum = 499500 := by
@@ -293,7 +297,7 @@ It runs the compiled decision procedure outside the kernel and believes the answ
 :::deeper
 **Replay and the sandbox.** {{lesson 00-04}}'s `demos/KernelBypass.lean` runs code while it builds that switches the kernel off for one declaration, then proves `1 = 2` from it. Checked on its own, that file reports {{fact 00-the-claim-that-held/demos/KernelBypass verdict}}, with {{fact 00-the-claim-that-held/demos/KernelBypass warnings}} warnings and no axiom outside the standard three. The axioms rung cannot see it. The graded check refuses `import Lean` in an exercise and replays every constant through the kernel in a separate process that loads the compiled file without running any of its code, and that replay fails.
 
-Code a file runs at build time can also read and write files, including the challenge itself. A grader that runs in the same process as the file is not a sandbox. `lake comparator` builds the challenge and the solution in a sandbox and checks names, statements and axioms there. That is the course's plan for the top rung; its CI job and `./prove check --sandbox` are still being brought up, and until they land, no sandboxed verdict is in force. Lessons 41-05 and 45-04 build on this.
+Code a file runs at build time can also read and write files, including the challenge itself. A grader that runs in the same process as the file is not a sandbox. `lake comparator` builds the challenge and the solution in a sandbox and checks names, statements and axioms there. That is the course's plan for the top rung; its CI job and `./prove check --sandbox` are still being brought up, and until they land, no sandboxed verdict is in force. {{lesson 41-05}} and {{lesson 45-04}} build on this.
 :::
 
 ## IN YOUR EDITOR

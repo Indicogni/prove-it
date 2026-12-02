@@ -37,7 +37,7 @@ choice: x | `grind [= clampBackoffMs]` | misc=accept-first-suggestion
 choice: y | `grind only [clampBackoffMs, #5cb9, #99a5]` | misc=anchors-are-names
 choice: z | `grind only [clampBackoffMs]` | correct
 choice: w | `grind => instantiate only [clampBackoffMs]; cases #5cb9 <;> cases #99a5` | misc=script-shows-work
-feedback: x | It was printed first, it works, and the checker accepts it, but the `=` in it is a modifier this course has not taught, so you could not say what it adds. The order of the list is not a ranking.
+feedback: x | It was printed first, it works, and the course's check accepts it, but the `=` in it is a modifier this course has not taught, so you could not say what it adds. The order of the list is not a ranking.
 feedback: y | It names the most, but `#5cb9` and `#99a5` are not lemmas. They are anchors, names `grind` invents to refer to a term during its own search. Nothing in your file carries them, so no reader can check what they refer to.
 feedback: z | Right. It names the one definition the proof needs, and `only` says "use nothing else". Every word in it is one {{lesson 10-03}} taught.
 feedback: w | It spells out steps, but it is a script in `grind`'s own small language, which this course has not taught, and it refers to the same invented anchors. Showing steps you cannot read explains nothing.
@@ -132,7 +132,7 @@ example (xs ys : List Nat) : (xs ++ ys).length = ys.length + xs.length := by
   try?
 ```
 
-The first call uses `+arith`, an option of `simp` that adds arithmetic. Pasted into a course exercise, it fails: the checker refuses the `+arith` option because the course has not introduced it. The tactic policy is a test a call can fail even after it closed the goal, which is why "it works" is never the whole check.
+The first call uses `+arith`, an option of `simp` that adds arithmetic. Pasted into a course exercise, it fails: the course's check (`./prove check`) refuses the `+arith` option because the course has not introduced it. The tactic policy is a test a call can fail even after it closed the goal, which is why "it works" is never the whole check.
 
 :::lean src=chapters/10-automation/demos/TrySuggestions.lean
 `try?` prints only calls that closed the goal when it ran them, and the order of the list says nothing about which call to keep. Its suggestions may use syntax this course has not taught: options such as `+arith`, modifiers such as `=`, anchors such as `#5cb9`, and `grind =>` scripts.
@@ -142,7 +142,7 @@ The first call uses `+arith`, an option of `simp` that adds arithmetic. Pasted i
 
 The workflow has four stations. You have seen the first, **ask**: run `try?` in place of the proof. The second, **read**, asks three questions of every call on the list:
 
-1. Has the course taught everything in it? The checker refuses an option it has not introduced, such as `+arith`, and a library lemma it has not introduced. It does not refuse every modifier or anchor: `=` and `#5cb9` pass the check, so this part of the test is yours.
+1. Has the course taught everything in it? The course's check refuses an option it has not introduced, such as `+arith`, and a library lemma it has not introduced. It does not refuse every modifier or anchor: `=` and `#5cb9` pass the check, so this part of the test is yours.
 2. What does it name? A call that names the definitions and lemmas the proof uses tells a reader what the proof depends on.
 3. Can you say why it works? If you cannot, you have a proof but no explanation.
 
@@ -154,7 +154,7 @@ One rule decides what to keep. A `grind only [names]` call in which the course h
 
 You have done this before. `simp?` in {{lesson 10-01}} printed a `simp only […]` call for you to paste in place of `simp`: the same workflow for one tactic. `try?` asks several tactics at once.
 
-Now read and shrink the lengths list. The first two calls use `+arith`, which the checker refuses. Plain `grind` passes, and it names nothing. The last two name `List.length_append`, the library lemma that {{lesson 07-05}} introduced and {{lesson 08-02}} proved by hand: the length of `xs ++ ys` is the length of `xs` plus the length of `ys`. But they add a modifier and a script this course has not taught. So take the second call apart instead. Drop `+arith`: what is left, `simp only [List.length_append]`, rewrites the length of the append into a sum and leaves a goal in linear arithmetic, which `omega` closes. The pinned file keeps that version:
+Now read and shrink the lengths list. The first two calls use `+arith`, which the course's check refuses. Plain `grind` passes, and it names nothing. The last two name `List.length_append`, the library lemma that {{lesson 07-05}} introduced and {{lesson 08-02}} proved by hand: the length of `xs ++ ys` is the length of `xs` plus the length of `ys`. But they add a modifier and a script this course has not taught. So take the second call apart instead. Drop `+arith`: what is left, `simp only [List.length_append]`, rewrites the length of the append into a sum and leaves a goal in linear arithmetic, which `omega` closes. The pinned file keeps that version:
 
 ```lean
 theorem length_append_comm (xs ys : List Nat) : (xs ++ ys).length = ys.length + xs.length := by
@@ -260,7 +260,7 @@ A proof that came from `try?` is a proof like any other: it establishes the stat
 :::
 
 :::from-code
-`try?` is an IDE quick-fix list: each entry would make the red squiggle go away. You accept a quick fix only after reading its diff, because "it compiles" is not "it is what I meant". The checker's refusal of `+arith` is your project's lint rule refusing a fix the IDE offered. `try t` is an empty `catch` block, with the same risk: the failure surfaces later, somewhere else.
+`try?` is an IDE quick-fix list: each entry would make the red squiggle go away. You accept a quick fix only after reading its diff, because "it compiles" is not "it is what I meant". The course's check refusing `+arith` is your project's lint rule refusing a fix the IDE offered. `try t` is an empty `catch` block, with the same risk: the failure surfaces later, somewhere else.
 :::
 
 :::from-math

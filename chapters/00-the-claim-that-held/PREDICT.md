@@ -40,7 +40,7 @@ Write your answer and how sure you are before you open the lesson.
 
 ## 00-04 · Who checks the checker
 
-**00-04-a.** In lesson 00-02, Lean accepted the claim about clamp once the assumption lo ≤ hi was added: the check passed. Which statement is now established?
+**00-04-a.** In 00-02 A failed proof names the input nobody tested, Lean accepted the claim about clamp once the assumption lo ≤ hi was added: the check passed. Which statement is now established?
 - x) clamp never returns more than hi, whatever the caller passes.
 - y) For every input with lo at most hi, clamp's result is at most hi.
 - z) The tactic that finished each case raised no objection, and that tactic is what decides whether a proof is right.
@@ -52,7 +52,7 @@ Write your answer and how sure you are before you open the lesson.
 
 ## 00-05 · Your workbench and how this course works
 
-**00-05-a.** An old web page shows a proof of the swap from lesson 00-03, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
+**00-05-a.** An old web page shows a proof of the swap from 00-03 Your first proof, step by step, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
 - x) Lean rejects it, and the messages complain about words like begin, not about versions.
 - y) It works: a proof that Lean accepted once stays correct in every later version.
 - z) It works, and Lean prints a warning that the syntax is out of date.

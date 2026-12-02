@@ -24,7 +24,7 @@ The statement and the `show` line are copied unchanged into `ZeroPlusRule.lean`,
    ./prove check 07-ai1
    ```
 
-   After "has type" comes the statement of the term the assistant handed over; after "but is expected to have type" comes the goal. Where do the two differ?
+   After "Did not find an occurrence of the pattern" comes the left side of the lemma the assistant cited, with `?n` for the part `rw` was to fill; after "in the target expression" comes the goal. Where is the `0` in each?
 2. Read the card of the lemma the assistant cited: `#check Nat.add_zero` is pinned in `chapters/07-equality/demos/PrintEquality.lean`, and lesson 07-02 shows it. Does it say what `output/MESSAGE.md` says it says?
 3. Read `output/MESSAGE.md` one sentence at a time. For each sentence, write in your notes whether Lean's output supports it, contradicts it, or says nothing about it.
 4. Pick the lemma whose left side is in the goal, by the naming convention of lesson 07-02: the name spells the left side. Confirm it with its `#check` card before you use it. Then repair the proof inside the GAP region and delete the `-- GAP` marker. The statement and the `show` line stay as they are.

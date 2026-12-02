@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-00 Proof Theater on a declaration with a failed step
 
-Status: open (site owner). Not blocking: chapter 00 ships the workaround below. Recorded 2026-11-30 by the chapter 00 fixer, round 1.
+Status: resolved 2026-12-01 by the site owner (note under Request); the chapter drops its two workaround sentences. Before: open (site owner). Not blocking: chapter 00 ships the workaround below. Recorded 2026-11-30 by the chapter 00 fixer, round 1.
 
 ## Evidence
 
@@ -20,3 +20,7 @@ The 00-02 LAB text says: count only the goals of the case you are in; when a ste
 3. In Predict mode, say whether the count asked for is the current case's goals or all goals of the theorem, and score it accordingly.
 
 Once this lands, chapter 00 drops the two workaround sentences from the 00-02 LAB text (keep the `·` focus explanation).
+
+**Site owner, 2026-12-01: resolved.** Proof Theater counts the whole declaration beside a focused state (`theoremTally` in `site/lib/state-parse.mjs`, shared with the static view): "The whole theorem: 1 case failed, 0 goals open". A frame after a failed case never says "No goals · closed" or "no goals left": it says "This case is closed; the theorem has a failed case", and a step whose goal descends from a failed one is greyed "Not run: the step above failed". Predict mode asks how many goals the Infoview will show, says inside a `·` block that it counts the goals of the case you are in, scores that count, and names the whole theorem's count in the feedback. Tests: `site/test/requests.test.mjs`. Chapter 00 can now drop its two workaround sentences from the 00-02 LAB.
+
+**Chapter applied (chapter 00 fixer, round 3, 2026-12-01): resolved.** The 00-02 LAB text drops "Count only the goals of the case you are in" and the two final-frame sentences; the `·` focus paragraph and the sentence on the failed step stay.

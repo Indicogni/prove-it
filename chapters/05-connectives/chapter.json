@@ -149,12 +149,17 @@
         "h.1",
         "h.2",
         "∧",
-        "And.intro"
+        "And.intro",
+        "Nat.instDvd"
       ],
       "requires": [],
       "misconceptions": [
         {
           "id": "M14"
+        },
+        {
+          "id": "M28",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -225,12 +230,18 @@
         "False",
         "absurd",
         "nomatch",
-        "False.elim"
+        "False.elim",
+        "≠",
+        "Int.lt_trichotomy"
       ],
       "requires": [],
       "misconceptions": [
         {
           "id": "M24"
+        },
+        {
+          "id": "M22",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -262,10 +273,16 @@
         "↔",
         ".mp",
         ".mpr",
-        "Iff.intro"
+        "Iff.intro",
+        "Nat.dvd_add_right"
       ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M25",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I7"
@@ -315,12 +332,20 @@
       "constructs": [
         "Classical.em",
         "Classical.byContradiction",
-        "mt"
+        "mt",
+        "Classical.propDecidable",
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
       ],
       "requires": [],
       "misconceptions": [
         {
           "id": "M23"
+        },
+        {
+          "id": "M3",
+          "note": "revisit"
         }
       ],
       "figures": [

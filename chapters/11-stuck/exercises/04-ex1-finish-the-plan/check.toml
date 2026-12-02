@@ -3,8 +3,8 @@
 # 2 * 2 is 4 by computation). g1 and g2: `have h : 2 ∣ … ∨ 2 ∣ … := by omega`, `rcases`, then
 # Nat.dvd_mul_right_of_dvd / Nat.dvd_mul_left_of_dvd, as in examples/SixDvd two_dvd_prod. The
 # starter has two sorries and three dependents (four_dvd_prod4 rests on both); one filled gap
-# leaves two. `search = true`: the _of_dvd lemmas and Nat.mul_dvd_mul are not registered yet
-# (DECISIONS/open-11-construct-rows.md); the lesson shows their #check cards.
+# leaves two. The _of_dvd lemmas are 11-03 rows and Nat.mul_dvd_mul an 11-04 row
+# (DECISIONS/open-11-construct-rows.md), so the item needs no `search`.
 # Fixer round 1: the pairs are the outer (n, n + 3) and inner (n + 1, n + 2) ones, so neither lemma
 # is a statement proved earlier in the chapter (the old first pair was even_product).
 expect     = "sorry two_dvd_outer_pair two_dvd_inner_pair four_dvd_prod4"
@@ -12,4 +12,3 @@ goal       = "pass"
 locked     = ["four_dvd_mul_of_two", "two_dvd_outer_pair", "two_dvd_inner_pair", "four_dvd_prod4"]
 witness    = "none reason=the two lemmas the learner proves and the assembled theorem have no hypotheses"
 hypotheses = "all-used"
-search     = true

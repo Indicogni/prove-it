@@ -15,4 +15,4 @@ def Expr.eval (e : Expr) : Nat :=
 
 theorem eval_zero_add (e : Expr) : (Expr.add (Expr.num 0) e).eval = e.eval := by
   show 0 + e.eval = e.eval
-  exact Nat.add_zero e.eval
+  rw [Nat.add_zero]

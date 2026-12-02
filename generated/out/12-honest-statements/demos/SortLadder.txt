@@ -1,3 +1,0 @@
-12-honest-statements/demos/SortLadder  SortLadder.lean
-elaborated: no errors
-goal met: pass  (no sorry; axioms: none)

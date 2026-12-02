@@ -35,7 +35,7 @@ Could you build the swapped "or" the way the first proof builds the swapped pair
 
 **Assumed knowledge:** chapters 03 and 04: a statement is a type and a proof is a value; reading a proof state; `intro`, `apply`, `exact`, `constructor`, `have`. No logic course is assumed.
 
-**Time:** the chapter page shows the generated estimate per lens (Code, Math, Both).
+**Time:** about {{time 05 code}} on the Code lens, {{time 05 math}} on the Math lens and {{time 05 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -47,16 +47,16 @@ Could you build the swapped "or" the way the first proof builds the swapped pair
 
 ## Lessons
 
-All six are on the Essentials path. Each has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 05-04 adds a Stretch.
+[E] marks the Essentials lessons. All six are on the Essentials path. Each has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 05-04 adds a Stretch.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 05-01 | Implication and conjunction | an arrow is a function; a conjunction is a pair; the grid |
-| 05-02 | Disjunction is an inductive with two constructors | using an "or" splits into cases; SAFE and CHOICE moves |
-| 05-03 | False has no constructors; ¬P is P → False | why `False` proves anything; negation as an arrow |
-| 05-04 | If and only if | `↔` as two arrows; goals with names |
-| 05-05 | Vacuous truth | truth tables; hypotheses that never hold; witnesses |
-| 05-06 | Contradiction, contrapositive and classical reasoning | four moves that look alike; the classical de Morgan law |
+| 05-01 [E] | Implication and conjunction | an arrow is a function; a conjunction is a pair; the grid |
+| 05-02 [E] | Disjunction is an inductive with two constructors | using an "or" splits into cases; SAFE and CHOICE moves |
+| 05-03 [E] | False has no constructors; ¬P is P → False | why `False` proves anything; negation as an arrow |
+| 05-04 [E] | If and only if | `↔` as two arrows; goals with names |
+| 05-05 [E] | Vacuous truth | truth tables; hypotheses that never hold; witnesses |
+| 05-06 [E] | Contradiction, contrapositive and classical reasoning | four moves that look alike; the classical de Morgan law |
 
 Also here: the review (`05-review`), two AI items (`05-ai1`, `05-ai2`), and Gate 05 with its twin.
 

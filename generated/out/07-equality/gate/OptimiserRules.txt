@@ -2,7 +2,7 @@
 elaborated: no errors
 chapters/07-equality/gate/OptimiserRules.lean:29:8: warning: declaration uses `sorry`
 chapters/07-equality/gate/OptimiserRules.lean:36:8: warning: declaration uses `sorry`
-chapters/07-equality/gate/OptimiserRules.lean:44:8: warning: declaration uses `sorry`
-chapters/07-equality/gate/OptimiserRules.lean:54:8: warning: declaration uses `sorry`
-chapters/07-equality/gate/OptimiserRules.lean:61:8: warning: declaration uses `sorry`
+chapters/07-equality/gate/OptimiserRules.lean:45:8: warning: declaration uses `sorry`
+chapters/07-equality/gate/OptimiserRules.lean:56:8: warning: declaration uses `sorry`
+chapters/07-equality/gate/OptimiserRules.lean:63:8: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry eval_mul_comm eval_distrib eval_factor eval_double eval_shift); fill the GAP regions next

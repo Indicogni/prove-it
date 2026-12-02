@@ -23,13 +23,13 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: what a proof value is (lesson 03-02), what to look for before you say "Lean accepted it" ({{lesson 00-04}}), and one from lesson 03-01 on statements and computed answers. This lesson leans on the first two. `sorry` turns out to be a value of every statement, and the warning it leaves is one of the three things lesson 00-04 told you to look for. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
+Three cards come back: what a proof value is ({{lesson 03-02}}), what to look for before you say "Lean accepted it" ({{lesson 00-04}}), and one from {{lesson 03-01}} on statements and computed answers. This lesson leans on the first two. `sorry` turns out to be a value of every statement, and the warning it leaves is one of the three things {{lesson 00-04}} told you to look for. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
 
 ## COMMIT
 
-The chapter opened with a theorem that says two plus two is five, and its proof was the word `sorry`. Lesson 00-04 showed that `sorry` closes any goal and leaves a warning. This lesson asks what happens to the theorems you build *on* a `sorry`.
+The chapter opened with a theorem that says two plus two is five, and its proof was the word `sorry`. {{lesson 00-04}} showed that `sorry` closes any goal and leaves a warning. This lesson asks what happens to the theorems you build *on* a `sorry`.
 
-These lines come from `demos/SorrySpreads.lean`. `IsEven n` is the chapter's statement "`n` is even", and `even_add_two` says that adding 2 to an even number gives an even number (lesson 03-02 proved it with `fun h => h`).
+These lines come from `demos/SorrySpreads.lean`. `IsEven n` is the chapter's statement "`n` is even", and `even_add_two` says that adding 2 to an even number gives an even number ({{lesson 03-02}} proved it with `fun h => h`).
 
 ```lean
 theorem even_add_two (n : Nat) : IsEven n → IsEven (n + 2) := fun h => h
@@ -48,7 +48,7 @@ prompt: `demos/SorrySpreads.lean` proves `even_ten : IsEven 10` with `sorry`, th
 answer: {{fact 03-statements-are-types/demos/SorrySpreads warnings}}
 band: exact | Right: Lean warns only at the declaration whose text contains the word `sorry`. `even_twelve` gets no warning, although it rests on the same hole.
 band: close | Close, but a count of warnings is exact. Look for the word `sorry` in each theorem.
-band: low | Too few. As lesson 00-04 showed, a `sorry` always leaves a warning: it is how Lean marks a proof that is missing. | misc=M7
+band: low | Too few. As {{lesson 00-04}} showed, a `sorry` always leaves a warning: it is how Lean marks a proof that is missing. | misc=M7
 band: high | Too many. `even_add_two` has a full proof, and Lean does not warn at a theorem because of what it uses. | misc=sorry-warns-downstream
 band: other | If you said two, you expected a warning at every theorem that rests on the hole; Lean warns only where the word `sorry` is written. | misc=sorry-warns-downstream
 ```
@@ -56,7 +56,7 @@ band: other | If you said two, you expected a warning at every theorem that rest
 ```commit
 id: b
 kind: choice
-prompt: In the same file, what does `#print axioms even_twelve` report? (Lesson 00-04 used this command: it lists the axioms a theorem rests on.)
+prompt: In the same file, what does `#print axioms even_twelve` report? ({{lesson 00-04}} used this command: it lists the axioms a theorem rests on.)
 choice: x | That it depends on no axioms: `even_twelve` has no `sorry` of its own. | misc=sorry-local
 choice: y | That it depends on `sorryAx`. | correct
 choice: z | An error: `even_twelve` is not proved. | misc=sorry-fails-build
@@ -81,7 +81,7 @@ You should see:
 
 Read it one line at a time. "elaborated: no errors" means Lean read the whole file and found no error. Each warning line gives the file, the line and the column where Lean put the warning, then the warning itself. The last line is the course's verdict on its own demo: this file is meant to contain a hole, and "as expected" names every declaration that rests on one.
 
-Now ask what each theorem rests on. The file asks Lean with `#print axioms` (read "print axioms"), the command of lesson 00-04, and locks in its answers with `#guard_msgs`, so each comment is Lean's own output on the course's toolchain:
+Now ask what each theorem rests on. The file asks Lean with `#print axioms` (read "print axioms"), the command of {{lesson 00-04}}, and locks in its answers with `#guard_msgs`, so each comment is Lean's own output on the course's toolchain:
 
 ```lean
 /-- info: 'SorrySpreads.even_ten' depends on axioms: [sorryAx] -/
@@ -121,7 +121,7 @@ If you picked "that `even_twelve` depends on no axioms, because `sorry` is skipp
 
 ### Why sorry proves anything
 
-Go back to the chapter's opening theorem, `two_plus_two : 2 + 2 = 5 := sorry`. Lesson 03-02 said that a proof is a value whose type is the statement. So here `sorry` is a value of type `2 + 2 = 5`, a statement that has no proof at all. Where does such a value come from? Ask Lean what stands behind the word (`demos/SorryAxiom.lean`):
+Go back to the chapter's opening theorem, `two_plus_two : 2 + 2 = 5 := sorry`. {{lesson 03-02}} said that a proof is a value whose type is the statement. So here `sorry` is a value of type `2 + 2 = 5`, a statement that has no proof at all. Where does such a value come from? Ask Lean what stands behind the word (`demos/SorryAxiom.lean`):
 
 ```lean
 /-- info: sorryAx.{u} (α : Sort u) (synthetic : Bool) : α -/
@@ -129,9 +129,9 @@ Go back to the chapter's opening theorem, `two_plus_two : 2 + 2 = 5 := sorry`. L
 #check sorryAx
 ```
 
-Read it as the type of a function. `sorryAx` takes a type `α` and returns a value of `α`. `(α : Sort u)` means α is any type at all, a data type or a statement (`Sort u` is the sort of such types, lesson 03-02); ignore `.{u}` until chapter 41. The second argument, a `Bool`, is bookkeeping for Lean, and you never write it. Give `sorryAx` the statement `2 + 2 = 5`, and it returns a proof of `2 + 2 = 5`.
+Read it as the type of a function. `sorryAx` takes a type `α` and returns a value of `α`. `(α : Sort u)` means α is any type at all, a data type or a statement (`Sort u` is the sort of such types, {{lesson 03-02}}); ignore `.{u}` until chapter 41. The second argument, a `Bool`, is bookkeeping for Lean, and you never write it. Give `sorryAx` the statement `2 + 2 = 5`, and it returns a proof of `2 + 2 = 5`.
 
-No function you could define has that type. A definition must build its result from something, and nothing builds a proof of `2 + 2 = 5`. `sorryAx` is an **axiom**: a constant the kernel, Lean's small checker, accepts without a definition and without a proof. Lesson 00-04 met three axioms that ordinary mathematics accepts, the standard axioms. `sorryAx` is an axiom of another kind: its type promises a value of *every* type, and nobody accepts it as a principle. Where you write `sorry`, Lean puts `sorryAx` applied to the goal, and prints a warning.
+No function you could define has that type. A definition must build its result from something, and nothing builds a proof of `2 + 2 = 5`. `sorryAx` is an **axiom**: a constant the kernel, Lean's small checker, accepts without a definition and without a proof. {{lesson 00-04}} met three axioms that ordinary mathematics accepts, the standard axioms. `sorryAx` is an axiom of another kind: its type promises a value of *every* type, and nobody accepts it as a principle. Where you write `sorry`, Lean puts `sorryAx` applied to the goal, and prints a warning.
 
 :::lean src=chapters/03-statements-are-types/demos/TwoPlusTwo.lean
 `sorry` stands for a use of the axiom `sorryAx`. The file builds with a warning at the declaration that contains it, and `#print axioms` of that declaration lists `sorryAx`; the chapter's opening file locks in that line.
@@ -162,7 +162,7 @@ theorem both_ok : isSuccess 200 = true ∧ isSuccess 201 = true := ⟨ok_200, cr
 #print axioms both_ok
 ```
 
-`both_ok` is a pair (lesson 03-02) whose right half is the hole. The build warns at `created_201` only.
+`both_ok` is a pair ({{lesson 03-02}}) whose right half is the hole. The build warns at `created_201` only.
 :::
 
 :::two-handed math name="the even gap"
@@ -198,7 +198,7 @@ The hook's theorem, from its locked-in block:
 #print axioms two_plus_two
 ```
 
-You need not predict these lists; read them. Lesson 00-04 named the three standard axioms. Here is what each name in a list tells you about the proof:
+You need not predict these lists; read them. {{lesson 00-04}} named the three standard axioms. Here is what each name in a list tells you about the proof:
 
 - **No axioms.** The proof is built from its hypotheses and definitions alone, by steps the kernel checks.
 - **`propext`**, short for propositional extensionality: two statements that imply each other are equal. It appears when anything the theorem mentions or uses, a definition or a library proof, relies on it. In `join_strings` it comes from the definition of `++` on strings: the same list appears with `rfl`, and `demos/AxiomsFromDefinitions.lean` pins `#print axioms String.append` with the same answer. It does not make a proof classical. Which definition or library proof uses which axiom can change between Lean releases, so the course reads every list from its pinned toolchain, never from memory.
@@ -310,7 +310,7 @@ Open `chapters/03-statements-are-types/examples/HoleRepaired.lean` and put the c
 
 :::state 03-statements-are-types/examples/HoleRepaired@h1 before
 
-The badge on that line is SAFE (lesson 03-01). Hover over `_` in `even_twelve`, then replace `trivial` with `sorry` and read every message that changes. Put `trivial` back before you go on.
+The badge on that line is SAFE ({{lesson 03-01}}). Hover over `_` in `even_twelve`, then replace `trivial` with `sorry` and read every message that changes. Put `trivial` back before you go on.
 
 Check the worked file from the repository root:
 

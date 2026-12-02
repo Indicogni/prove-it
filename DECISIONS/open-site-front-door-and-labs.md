@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site Site features before chapters 00 to 04: what to ratify, and what other owners need to do
 
-Status: open question (integrator: syntax and data shapes to ratify; engine owner: the Spot the Plausible Proof generator; workflow owner: the labs job). Recorded 2026-11-30 by the site owner. Everything below builds, and `node --test site/test/*.test.mjs` passes (31 tests); the evidence is in `site/test/` and `site/test-fixtures/`.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §1 and §4 resolved 2026-12-01 by the owner (DECISIONS/0006 #25, #26); otherwise open question (integrator: data shapes; engine owner: the Spot the Plausible Proof generator; workflow owner: the labs job). Recorded 2026-11-30 by the site owner. Everything below builds, and `node --test site/test/*.test.mjs` passes (31 tests); the evidence is in `site/test/` and `site/test-fixtures/`.
 
 ## 1. New lesson syntax (`site/README.md`, "Syntax this generator settles")
 
@@ -17,6 +17,8 @@ Status: open question (integrator: syntax and data shapes to ratify; engine owne
 Course labels (`-- @at s1 -- @safe`) now render as badges and never reach displayed or copied code. A `-- @shipped` marker (the engine's, on a GAP open line) is not a course label and stays visible, because the learner meets it in the file.
 
 **Request (integrator):** ratify these, or name the change; chapter builders should not rely on them before that.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #25).** Ratified: the six forms above are in AUTHORING §3.2 (the `:::lab` and `:::tree` rows, `{{time}}`) and §9.1 (the `line` fact). Chapter builders may rely on them.
 
 ## 2. Data contracts other owners write (`site/lib/labdata.mjs`)
 
@@ -41,9 +43,23 @@ Course labels (`-- @at s1 -- @safe`) now render as badges and never reach displa
 
 §10.2 asks for a sticky repo strip. Below 760 px it is now static (it still starts collapsed), because on a phone the sticky strip covered Proof Theater's controls (`open-05-integrator-requests.md` §6.5). Above 760 px it stays sticky. **Request (owner or integrator):** accept, or ask for a different fix (for example, a strip that hides while a lab has focus).
 
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #26).** Accepted: below 760 px the repo strip is static (AUTHORING §10.2, amended).
+
 ## 5. Not done here
 
 - The weekly live-link check (§10.6, §11) is a workflow; every link the build makes is already round-trip checked at build time (`decodeLiveLink`), and a source over 6,000 characters gets a `#url=` link to the raw file (`site.json` `repo_raw`).
 - Quantifier Game, Mutation Arena, Name Forge and Blueprint Viewer are later features (§16.1); `site.json` keeps them at their phase, and the labs page says "In preparation".
 - `NOTICE.md` needs the JuliaMono entry (`open-05-glyph-font.md`).
 - The reference page now shows each registry entry's meaning, territory and failure, so the build runs the prose lint over that text (warnings only). Today it reports one line for the engine owner: `generated/tactics.core.json`, entry `exists`, territory "∃ goals with an easy remainder" ("easy" as a judgement, §2.8). Suggested: "∃ goals whose remainder a tactic can close".
+
+## Integrator resolution (2026-12-01)
+
+- **§2 (workflow): resolved.** `proofs.yml` runs `node site/tools/evaluation-stepper-lean.mjs --run` beside `scripts/ci/truth-table-check.sh` (three models, every frame pair checked by `rfl`).
+- **§3: resolved as a standing check.** BUILDER-NOTES ("Schedule, checkpoint and CI conventions") tells the integrator to compare `site/site.json` `paths_info` and `personas` with CURRICULUM.md when a branch lands; checked today, they agree.
+- **§5 NOTICE: resolved** (`open-05-glyph-font.md`).
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§5 (registry wording):** **Resolved.** `exists` territory reads "∃ goals whose remainder a tactic can close" (`tools/registry/tactics.core.json`; `generated/tactics.core.json` regenerated).

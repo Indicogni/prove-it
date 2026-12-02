@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 The RECALL block shows cards from lessons that are not on the viewer's path
 
-Status: open question (site owner). Not blocking for the chapter files; it changes what every lesson's RECALL shows. Recorded 2026-12-01 by the chapter 01 fixer (round 1).
+Status: resolved 2026-12-01 by the site owner. Before: open question (site owner). Not blocking for the chapter files; it changes what every lesson's RECALL shows. Recorded 2026-12-01 by the chapter 01 fixer (round 1).
 
 ## Evidence
 
@@ -15,6 +15,8 @@ Nothing in the chapter files: each RECALL paragraph names the cards of its own f
 
 1. When no cards are due, keep the author's front-matter cards; use the 1/3/7-lessons-back fallback only for a lesson whose front matter lists none.
 2. Wherever a fallback is used, count back along the viewer's path (`site/paths.json`), never in global course order, and never pick a card from a lesson that is not on that path.
+
+**Site owner, 2026-12-01: resolved.** Both points. RECALL shows due cards first (only from earlier lessons), and otherwise keeps the front-matter cards; it never replaces them with a fallback. Only a lesson whose front matter lists no card gets a fallback, computed at build time along each path and lens route that holds the lesson (1, 3 and 7 lessons back), and the page picks the reader's route. Card 01-00-a no longer shows on 01-01 or 01-03.
 
 ## Round 2 evidence (2026-12-01, chapter 01 fixer)
 

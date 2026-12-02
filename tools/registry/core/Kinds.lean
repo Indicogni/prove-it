@@ -11,6 +11,29 @@ kind from memory. The parse error comes last: the parser skips to the next comma
 -/
 namespace Kinds
 
+inductive Rose where
+  | node : List Rose → Rose
+
+def pairs : List Nat → Nat
+  | [] => 0
+  | [_] => 0
+  | _ :: _ :: rest => 1 + pairs rest
+
+def wfHalf (n : Nat) : Nat := if n = 0 then 0 else wfHalf (n / 2)
+termination_by n
+decreasing_by omega
+
+partial def loopUp (n : Nat) : Nat := loopUp (n + 1)
+
+theorem loopA (n : Nat) : n + 0 = 0 + n := by omega
+theorem loopB (n : Nat) : 0 + n = n + 0 := by omega
+
+-- @kind try-failed | Tactic `try?` failed
+example (p : Prop) : p := by try?
+
+-- @kind exact-search-failed | `exact?` could not close the goal
+example (p q : Prop) : p → q := by exact?
+
 -- @kind unsolved-goals | unsolved goals
 theorem unsolved (p q : Prop) (hp : p) : p ∧ q := by
   constructor
@@ -115,6 +138,103 @@ example (p q : Prop) (hp : p) : q := by assumption
 example : 1 + 1 = 2 := by
   show 2 = 3
   rfl
+
+-- @kind rewrite-no-occurrence | Tactic `rewrite` failed: Did not find an occurrence of the pattern
+example (a b : Nat) (h : a = b) : b + 0 = b := by
+  rw [h]
+
+-- @kind rewrite-motive | Tactic `rewrite` failed: motive is not type correct
+example (n m : Nat) (h : n = m) (hp : 0 < n) : (⟨0, hp⟩ : Fin n).val = 0 := by
+  rw [h]
+
+-- @kind rewrite-invalid-argument | Invalid rewrite argument
+example (a : Nat) (ih : Nat) : a = a := by
+  rw [ih]
+
+-- @kind rewrite-equations-failed | Failed to rewrite using equation theorems
+example (x : Nat) (rest : List Nat) : pairs (x :: rest) = pairs (x :: rest) := by
+  rw [pairs]
+
+-- @kind change-failed | 'change' tactic failed
+example : 1 + 1 = 2 := by
+  change 3 = 2
+  rfl
+
+-- @kind calc-invalid-step | invalid 'calc' step
+example (a b : Nat) (h : a = b) : a = b :=
+  calc a = a := rfl
+    _ = a := rfl
+
+-- @kind intro-failed | Tactic `introN` failed
+example : (fun x : Nat => x) = (fun x => x) := by
+  intro x
+  rfl
+
+-- @kind induction-nested | The `induction` tactic does not support the type
+example (r : Rose) : True := by
+  induction r with
+  | node cs ih => trivial
+
+-- @kind invalid-alternative | Invalid alternative name
+example (n : Nat) : n + 0 = n := by
+  induction n with
+  | zero => rfl
+  | suc k ih => rfl
+
+-- @kind alternative-missing | Alternative `
+example (n : Nat) : n + 0 = n := by
+  induction n with
+  | succ k ih => rfl
+
+-- @kind clear-failed | Tactic `clear` failed
+example (acc : Nat) (h : acc = 0) : True := by
+  clear acc
+  trivial
+
+-- @kind termination-unproved | failed to prove termination
+def badDiv (a b : Nat) : Nat := if b = 0 then a else badDiv (a - b) b
+termination_by a
+
+-- @kind decide-stuck | Tactic `decide` failed to reduce
+example : wfHalf 4 = 0 := by decide
+
+-- @kind unfold-failed | Tactic `unfold` failed to unfold
+example : loopUp 0 = loopUp 0 := by
+  unfold loopUp
+  rfl
+
+-- @kind not-monotone | Could not prove '
+def notMono (n : Nat) : Option Nat := (notMono (n + 1)).map (fun _ => 0) |>.orElse fun _ => if (notMono n).isSome then none else some 0
+partial_fixpoint
+
+-- @kind index-unproved | failed to prove index is valid
+def badIndex (a : Array Nat) (i : Nat) : Nat := a[i]
+
+-- @kind partial-uninhabited | failed to compile 'partial' definition
+partial def emptyLoop (n : Nat) : Empty := emptyLoop n
+
+-- @kind simp-no-progress | `simp` made no progress
+example (a b : Nat) (h : a = b) : a = b := by
+  simp
+  exact h
+
+-- @kind simp-failed | Tactic `simp` failed with a nested error
+example (n : Nat) : n + 0 = n := by
+  simp only [loopA, loopB]
+
+-- @kind max-recursion | maximum recursion depth has been reached
+example : (List.range 5000).length = 5000 := by decide
+
+-- @kind max-heartbeats | (deterministic) timeout
+set_option maxHeartbeats 1 in
+example : (List.range 50).foldl (· + ·) 0 = 1225 := by simp
+
+-- @kind simp-max-steps | `simp` failed: maximum number of steps exceeded
+example (n : Nat) : n + 0 = n := by
+  simp (config := { maxSteps := 1 }) only [Nat.add_zero, Nat.zero_add, Nat.add_comm]
+
+-- @kind grind-failed | `grind` failed
+example (p q : Prop) (hp : p) : q := by grind
 
 end Kinds
 

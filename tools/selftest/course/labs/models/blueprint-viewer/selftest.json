@@ -1,0 +1,5 @@
+{
+  "_comment": "Selftest Blueprint Viewer model: two stages of one development; the sorry count falls from 2 to 1.",
+  "title": "A bound and its two lemmas",
+  "stages": ["blueprint/Stage1.lean", "blueprint/Stage2.lean"]
+}

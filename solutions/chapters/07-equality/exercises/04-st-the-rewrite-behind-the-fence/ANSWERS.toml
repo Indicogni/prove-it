@@ -2,4 +2,5 @@
 # Protected answers of 07-04-st.
 
 [why]
-answer = "c"
+answer = ["c", "C"]
+lesson = "07-04"

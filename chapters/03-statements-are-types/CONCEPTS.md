@@ -227,7 +227,7 @@ error: Application type mismatch: The argument
 has type
   a ∣ b
 but is expected to have type
-  ?m ∣ c
+  ?m.1 ∣ c
 ```
 
 - Typing the keyboard bar in place of `∣` (`demos/AsciiBar.lean`):

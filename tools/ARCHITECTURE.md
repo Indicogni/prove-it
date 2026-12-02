@@ -11,11 +11,18 @@ features it schedules before chapters 06–12** (2026-12-01: `either` slots, `#g
 `my-proofs` templates with `export` and `doctor --project`, systematic mutants with checks 11 and 17,
 `./prove mutate`, the vacuity guard (`dev vacuity`), audit verdict files and graded answer files,
 the skill checks of check 12, and lab data for the Mutation Arena and Spot the Plausible Proof; the
-record is `DECISIONS/open-engine-06-12.md`). `lake build` succeeds with no warnings; `./prove check`
+record is `DECISIONS/open-engine-06-12.md`), **and the checkpoint, drill and capstone commands with
+the spine's engine requests** (2026-12-01, round 2: `Prove.Sets`, part IDs, `--reference` on answer
+and verdict files, reading-only introductions, the `survives` outcome; the record is the "Engine owner
+resolution" section of each `DECISIONS/open-*.md` file and `AUDIT-LOG/engine.md`), **and the features
+§16.1 schedules for the branches and Mastery** (2026-12-01, round 3, `DECISIONS/open-engine-branches.md`:
+the math package through `LEAN_PATH` with its registries, `./prove ai-check --against`, `./prove deps` and
+Blueprint Viewer data, `./prove dev names` and Name Forge data, library variants (`libs`, check 19),
+and the `meta = "same-file"` and `meta = "module"` modes). `lake build` succeeds with no warnings; `./prove check`
 runs the whole §8.3 pipeline; `./prove dev selftest` passes every planted row (CLI rows on
 `tools/selftest/course/`, the grader's attack corpus, the authoring lints on both planted courses and
 the extractor golden cases). What is still a stub fails with `not implemented yet: …` and exit code 2
-(`ai-check`, `deps`, `--sandbox`, library variants). `scripts/ci/check-all.sh` runs every local CI
+(`--sandbox`, `dev facts --env`). `scripts/ci/check-all.sh` runs every local CI
 step, including `dev labs --check` and the Truth Table and Quantifier Game cross-checks.
 
 ## 1. Package and libraries
@@ -113,9 +120,23 @@ prove (orchestrator, never elaborates learner code)
   a monotonic nanosecond reading (`Common.wsFolderName`), so parallel checks of the same item, CI
   shards and several terminals never share a folder. A workspace is removed after the check unless
   `--keep` is given.
-* **Math items.** The CLI runs both worker modes as `lake env <prove-worker> …` with `cwd = math/`, so
-  `LEAN_PATH` sees Mathlib; `initSearchPath` reads `LEAN_PATH` in both modes. `GradeRequest.searchPath`
-  is reserved for a later optimisation and is empty today.
+* **Math items.** `Prove.mathLeanPath` runs `lake env printenv LEAN_PATH` once per process inside the
+  engine checkout's `math/` (also for a fixture course given with `--root`, as `lean-kinds.json` comes
+  from the engine checkout) and `Prove.pkgEnv` passes it to every worker and to the clean grader;
+  `initSearchPath` reads `LEAN_PATH` in both modes. Without Mathlib's build (`math/.lake/packages/
+  mathlib/.lake/build/lib/lean/Mathlib.olean`) a math item stops with "setup problem: the math package
+  is not set up; run `cd math && lake exe cache get` once". Measured on the pin: a worker with narrow
+  Mathlib imports holds about 1.9 GB resident, with `import Mathlib` about 7.4 GB (mostly mapped
+  `.olean` files), and starts in under 3 s; so a run with math items checks at most
+  `PROVE_MATH_JOBS` (default 2) items at a time instead of 4. Check 12 reads `tactics.math.json` and
+  `constructs.math.json` beside the core registries; an entry of one form in both (`ext`, `split`) is
+  available on a path when either entry introduces it there. `GradeRequest.searchPath` is still empty.
+* **Compiled course modules (`libs/`).** A library variant (check 19) or a `meta = "module"` item's
+  own modules are compiled by the worker into `<workspace>/libs/` (`Prove.compileLib`, module `A.B` at
+  `libs/A/B.olean`) before the challenge, put on the workers' and the grader's `LEAN_PATH`, pinned like
+  the challenge's files, and named in `GradeRequest.libModules`: the one kind of import the clean
+  grader accepts from inside the workspace (`Grade.loadProblem?`). Check 5 allows them, and check 12
+  treats their declarations as supplied (`PolicyInput.localNames`).
 * **Where the engine writes.** Only `<course root>/.prove-out/` (workspaces, logs, progress), `.lake/`,
   and the generated files the `dev` commands own (§8.1). With `--root <dir>` (fixture courses, the
   selftest) the scratch space is `<dir>/.prove-out/`.
@@ -133,8 +154,8 @@ section 9 below and works around it in their own files until it is merged.
 | `Common.Gap` | GAP marker scanners (checked against the §7.6 regexes), `scan`, `markersLeft`, `placeholdersOutside`, the overlay rule, `reconstructChallenge`, `-- @shipped` regions and `expectedStarter` | §7.6, §8.3 step 2 |
 | `Common.Outcome` | the outcome grammar, `Observed`, `Outcome.satisfiedBy`, `Observed.describe` | §7.8 |
 | `Common.CheckToml` | `CheckConfig`, the strict decoder on Lake's TOML parser, `allowedAxioms`, `allowedAxiomsFor` (`axioms_by_name`), `hypothesesOff` (the `hypotheses` table), `witnessApplies`, `importRoots`, `authoringProblems` | §7.8 |
-| `Common.Id` | item IDs and lesson/chapter targets, the folder of each item kind | §7.1 |
-| `Common.Paths` | `Layout` (every engine path; `statesFile`/`outFile` are `generated/{states,out}/<key>`, the key's `/` as folders), fact keys, solution mirror paths, workspace names, `findCourseRoot`, `resolveItem` | §6, §7.1, §7.2, §9.1, §9.2 |
+| `Common.Id` | item IDs and lesson/chapter targets, the folder of each item kind; `ItemKind.part` for a part of a checkpoint, drill or capstone (`CP1-spec`, `CP1-spec-twin`, `CP2-st1`, `D1-software`, `capstone-essentials-sort`) and `Target.set` (`CP1`, `D1`) | §7.1 |
+| `Common.Paths` | `Layout` (every engine path; `statesFile`/`outFile` are `generated/{states,out}/<key>`, the key's `/` as folders), fact keys, solution mirror paths, workspace names, `findCourseRoot`, `resolveItem` (with `setDir?` and `partDir` for parts: `checkpoints/CP<n>-*`, `capstones/<name>` (the longest name with a folder), `drills/mastery/D<n>`; `st<k>` is `states/<k>-…`, a last word `twin` is the `twin/` folder) | §6, §7.1, §7.2, §9.1, §9.2 |
 | `Common.WorkerSchema` | `WorkerOutput` and its parts (`WMessage`, `WDecl`, `WTactic`, `TacticShape`, `WSyntaxNode`, `WConstant`, `WStep`, `WGoal`, `WEval`, `WPrediction`, `WCandidate`), the worker command line `WorkerCommand` | §8.4, §9.2, §7.13 |
 | `Common.GradeSchema` | `CheckId` (the 19 checks of §8.5, numbered), `Finding`, `GradeRequest`, `GradeReport` | §8.5, §8.3 |
 | `Common.Registry` | tactic and construct registry schemas (each entry with the `name` prose uses), `TacticPredicate.admits`, `PathList`, `availableOnEveryPath` | §3.7, §9.4 |
@@ -182,9 +203,10 @@ Exit code 0 when the JSON document was written (whatever the file's own errors),
 | 4 workspace, `Graded.lean` | `Workspace.create`, `Prove.gradedText`, `Prove.appendedFragments` | Prove/Workspace.lean, Prove/Check.lean | working (hidden fragment; mutation probes later) |
 | 5 elaborate both files | `Prove.elaborate` → `Prove.runWorker` → `Worker.run` (challenge first, pinned; `Worker.EvalGuard` in gates) | Prove/Check.lean, Worker/Run.lean, Worker/EvalGuard.lean | working |
 | 6 clean constant read | `Prove.gradeClean` (lessons from `Prove.fragmentLessons`) → `Grade.runGrade` → `Grade.loadCtx` | Prove/Check.lean, Grade/Cli.lean, Grade/Env.lean | working |
-| 7 `meta = "module"` | not started (lands before the `audit-tool` capstone) | — | later |
+| 7 `meta = "module"` | `Prove.itemModules`, `Prove.moduleDeps` (each file is graded with the item modules it imports compiled first), `Prove.moduleFixtures` (check 16: `solutions/<item>/fixtures/*.lean` run in a worker with initializers enabled, once no file is in its starter state) | Prove/Check.lean | working |
 | 8 `--sandbox` | `Prove.cmdSandbox` | Prove/Sandbox.lean | stub |
 | verdict | `Prove.observe`, `Outcome.satisfiedBy`, `Prove.render` | Prove/Verdict.lean | working |
+| sets | `Prove.cmdCheckSet` (`--checkpoint N [--twin] [--start]`, `--drill N [--twin]`, `--capstone <name>`, or the set's ID or folder): `setJobs` (every part; a checkpoint's plain files too), `runJobs`, the set's rule (every part; one variant of a drill; a capstone's `capstone.toml`, `required` and `one_of`; a `capstone.toml` elsewhere is ignored), over the parts the learner's folder holds and every part the protected mirror holds (`mirrorParts`: a mirror folder with a `.lean` file that has no `.check.toml` sidecar, or an answers or verdicts file; `states/<k>-…` is `st<k>`), so a part whose folder is gone is missing, never left out of the rule (exit 1); `dev gen` checks that every mirror part has a part folder; progress for each part and the set | Prove/Sets.lean, Prove/Check.lean | working |
 
 §8.5 checks (`CheckId`, stage = where it runs):
 
@@ -201,18 +223,41 @@ Exit code 0 when the JSON document was written (whatever the file's own errors),
 | 9 | axioms | clean | `Grade.checkAxioms`, `Common.axiomsOf` | Grade/Axioms.lean | working (prints the allow-list; `axioms_by_name` gives one theorem its own) |
 | 10 | forbidden constants | clean | `Grade.checkForbidden` | Grade/Forbid.lean | working |
 | 11 | vocabulary | clean | `Grade.checkVocabulary` | Grade/Vocabulary.lean | working (`learner_defs` and `learner_statements` bodies; the implementation, mutants and objects are forbidden automatically) |
-| 12 | tactic and construct policy | cli | `Grade.checkPolicy` (called by `Prove.cliChecks`, lines from `Prove.policedRanges`) | Grade/Policy.lean | working (an unregistered library constant is refused unless `search = true`; the skill checks `constructs_deny`, `constructs_deny_by_name`, `tactics_require`, `term_only`, `names_used`, `forbid_local` and `one_tactic` in `Grade.skillProblems`; a required tactic counts only if Lean ran it (`WTactic.ran`, from the InfoTree) outside `try`/`first`/`<|>`/`repeat`/`iterate`/`*_goals`) |
+| 12 | tactic and construct policy | cli | `Grade.checkPolicy` (called by `Prove.cliChecks`, lines from `Prove.policedRanges`) | Grade/Policy.lean | working (an unregistered library constant is refused unless `search = true`; the skill checks `constructs_deny`, `constructs_deny_by_name`, `tactics_require`, `term_only`, `names_used`, `forbid_local` and `one_tactic` in `Grade.skillProblems`; a required tactic counts only if Lean ran it (`WTactic.ran`, from the InfoTree) outside `try`/`first`/`<|>`/`repeat`/`iterate`; `constructs_deny` may name a library constant; `tactics_deny`/`tactics_deny_by_name` also refuse the config variants of a denied form (`decide` denies `decide +kernel`, a denied `simp` leaves `simp only`); `constructs_deny_reason` follows the last denied line; a refused `split` or `simpa` names the route available on every path, `Grade.tacticAlternative`, open-12-split-simpa-paths) |
 | 13 | hypotheses used | clean | `Grade.checkHypotheses` | Grade/Hypotheses.lean | working (advice; a gate with `--reference`; the `hypotheses` table exempts named theorems) |
 | 14 | witnesses | clean | `Grade.checkWitnesses`, `Grade.appliesFindings` | Grade/Witness.lean | working (`witness_applies`: the proof's head constant is the named theorem) |
 | 15 | kills | clean | `Grade.checkKills` | Grade/Witness.lean | working |
-| 16 | hidden checks | clean | `Grade.checkHidden` | Grade/Witness.lean | working (remediation lesson on each failure, also on a `#guard_msgs` pin through `GradeRequest.lessonSpans`; an override the challenge records too, such as `T.ctorIdx`'s `@[implemented_by]`, is course text) |
+| 16 | hidden checks | clean | `Grade.checkHidden`, `Grade.hiddenDrift` | Grade/Witness.lean | working (each hidden declaration must state what the course wrote: when the item is `meta` (not `module`) or the learner's lines hold syntax, macros, notation, an instance, an attribute, `open`, `variable` or an option (`Prove.readsFragment`), the CLI compiles `HiddenRef` (the protected solution with the fragment appended) into the workspace before learner code runs, pins it, and names it in `GradeRequest.hiddenRefModule`; a hidden theorem's type, or a hidden definition's type and body up to proofs, that differs fails (regression red team: a `macro_rules` turned a hidden statement into `True`); remediation lesson on each failure, also on a `#guard_msgs` pin through `GradeRequest.lessonSpans`; an override the challenge records too, such as `T.ctorIdx`'s `@[implemented_by]`, is course text) |
 | 17 | mutation | clean | `Grade.checkMutation` (plan: `Prove.planMutation`) | Grade/Mutation.lean, Prove/MutationRun.lean | working (hand mutants and killable systematic mutants; feedback names a systematic survivor only by the definition it touched; only `decide` finding the statement true for a mutant is a survivor, a probe that cannot apply the statement to an input is named as a shape problem) |
 | 18 | `either` slots | cli | `Prove.Either` | Prove/Either.lean | working |
-| 19 | library variants | cli | not started | — | later (before 42) |
+| 19 | library variants | cli | `Prove.checkFileLibs`, `Prove.compileLib` | Prove/Check.lean | working (each `libs` entry `M.vK` is `solutions/<item>/libs/M.vK.lean`, compiled as module `M` in its own workspace; the first variant that fails gives the result, its failures named with the variant) |
 
 Which clean checks an item runs is decided by `Prove.cleanChecks` from its `check.toml`.
+
+**Metaprogramming modes (`meta`, §7.8).** A GAP whose solution body starts with a command of
+`Gap.metaStarts` (`macro`, `macro_rules`, `syntax`, `notation`, `infix`, `elab`, `elab_rules`,
+`declare_syntax_cat`, `initialize`) ships the comment line `-- GAP` (a marker that elaborates); a
+region holding only that marker is unanswered, not "answers in, marker left". In `same-file` and
+`module` items the graded worker runs with `--skip-io` instead of a gate's `--deny-io`, so learner
+syntax, macro and elaborator attributes are accepted (learner elaborators then run while the file is
+elaborated: §8.6's limit); check 3 relaxes the metaprogramming commands, and in `module` items
+`initialize`, only in regions that hold no locked statement. A tactic whose kind the file declares
+(a learner `macro … : tactic`) is the registry entry `macro-defined` (kind `@file-syntax`,
+`Grade.fileSyntaxKind`), introduced at 43-03 by the schedule. The statement lock and the axiom and
+definition-body checks read constants without the learner's extensions as always, so a
+`macro_rules` override of a locked statement's notation fails check 7 (selftest row 259).
 `./prove check <ID> --reference` grades the protected solution with role `reference`, as
-`check --all` does for every item.
+`check --all` does for every item; an answers or verdicts file is then written from its protected
+copy (first answer; verdict plus `./prove <first evidence> <target>`) and graded against it.
+
+**Policy point.** Check 12 decides availability at the item's lesson on every path through it. A
+part of a checkpoint, drill or capstone uses its set's step on the paths instead (`Prove.setStep`:
+`CP1`, `CP3-S`, `capstone-essentials`, `drills`), so the paths that include the set decide. An
+introduction marked reading-only in the schedule (`reading_only: true`, or a list of the row's
+items) is carried into `Intro.readingOnly`; the policy skips it (owner rulings 0006 #4 and #7) while
+the site still reads it. Shape items that no ordinary entry lists make a form of its own: `(h : e)`
+for `cases h : e`, `(e)` for `induction` on an expression, `(=> script)` for `grind => …`,
+`(pp)`/`(option)` for the tactic `set_option … in`.
 
 ### Generated data (`./prove goals --json`, `./prove dev facts`)
 
@@ -236,7 +281,17 @@ Which clean checks an item runs is decided by `Prove.cleanChecks` from its `chec
   the verdict (what `:::expected` and `:::read-the-error` show). A demo or example whose outcome is
   not `pass` prints "as expected: <outcome>"; a run of several files ends "N in starter state, M
   passed[, J as expected], K not met".
-* **Facts per anchor** carry the anchor's `line` (`{{fact <key>#<anchor> line}}`).
+* **Facts per anchor** carry the anchor's `line` (`{{fact <key>#<anchor> line}}`). A file's
+  `axioms` fact is the union of its declarations' axioms other than `sorryAx`; a `sorry` shows in
+  the fact's verdict and `sorry` names (open-12-05-print-axioms-probe §2). `dev facts` deletes an
+  output or states file whose source `.lean` file is gone (`--check` reports it), and also scans
+  each exercise's protected solution for gate laws.
+* **Tactic Predictor and search tactics.** A candidate runs with the environment of its step's
+  `ContextInfo`, which already holds the declaration being proved and the file's later
+  declarations; a search tactic (`exact?`, `apply?`) can find them. Put an anchor for a search
+  tactic in an `example` (open-11-03-predictor-environment).
+* **Width.** The worker prints at 100 columns (`Common.ppWidth`), the editor at 120: keep every
+  `#guard_msgs` pin under 100 columns (open-04-engine-requests §3).
 * **Lab data (`./prove dev labs`, `Prove.Dev.Labs`).** Models live in `labs/models/<lab>/<key>.json`,
   data in `generated/labs/<lab>/<key>.json`. *Tactic Predictor*: the model names anchors of the
   course file `chapters/<key>.lean` and candidate tactics; the worker runs each candidate in the
@@ -256,6 +311,71 @@ Which clean checks an item runs is decided by `Prove.cleanChecks` from its `chec
   reference run per statement (`Prove.runProbes`, as `./prove mutate`) decides it on the
   implementation and every mutant. *Tactic Predictor* models may set `mode` (`rewrite`,
   `territory`).
+* **Blueprint Viewer (`./prove deps`, `Prove.Cmd.Deps`; lab `blueprint-viewer`).** `./prove deps
+  <file> [--json]` elaborates one file (its `IO` skipped) and prints its declaration graph; `--json`
+  writes `.prove-out/deps.json`. A model `labs/models/blueprint-viewer/<key>.json` is
+  `{ "title": "…", "stages": ["<repository path>", …] }` (the same development at successive points,
+  statements first); `./prove dev labs` writes `generated/deps/<key>.json` (§7.13):
+
+  ```
+  { "v": 1, "toolchain": "<lean commit>", "key": "<key>", "title": "…",
+    "stages": [ { "v": 1, "file": "<repository path>",
+                  "nodes": [ { "name": "Ns.lemma", "kind": "theorem|def|inductive|axiom|opaque",
+                               "line": 11, "statement": "<pretty type>",
+                               "status": "proved|defined|sorry|blocked",
+                               "axioms": ["propext", …], "uses": ["Ns.other", …] } ],
+                  "edges": [ { "from": "Ns.lemma", "to": "Ns.other" } ],
+                  "sorry": 1, "blocked": 1, "errors": 0 } ] }
+  ```
+
+  Nodes come in line order; constructors, fields and recursors fold into their type. `sorry`: Lean
+  reported "declaration uses `sorry`" inside the declaration; `blocked`: its axioms hold `sorryAx`
+  only through another declaration; `proved` (a theorem) or `defined` otherwise. An edge `a → b`: an
+  identifier written in `a`'s statement or proof resolved to `b` (lemmas a search tactic found are not
+  edges). `sorry` and `blocked` count nodes, so the viewer shows the count fall across stages. A stage
+  with an error is a problem for `dev labs`.
+* **Name Forge (`./prove dev names`, `Prove.Dev.Names`).** A model
+  `labs/models/name-forge/<lesson>.json` is `{ "names": [exact names], "prefixes": [a namespace such as
+  "Nat.Prime", or a name start ending in "_" such as "Nat.add_"], "imports": [optional, default
+  "Mathlib"], "package": "math" (default) | "core" }`. `./prove dev names [--check] [<lesson>…]`
+  writes `generated/names/<lesson>.json` (§7.13), read from the pinned library by a generated course
+  file that the worker elaborates:
+
+  ```
+  { "v": 1, "toolchain": "<lean commit>", "mathlib": "<mathlib commit>", "lesson": "30-02",
+    "imports": ["Mathlib"],
+    "names": [ { "name": "Nat.add_comm", "kind": "theorem|def|inductive|other",
+                 "type": "∀ (n m : ℕ), n + m = m + n", "deprecated": "<new name> | yes" (only when set) } ],
+    "prefixes": [ { "prefix": "Nat.add_le_", "names": [ same records ] } ] }
+  ```
+
+  `names` keeps only the model's exact names; each prefix lists every theorem, definition and
+  inductive it covers, in name order (a guess is checked against this list, never against the
+  browser's idea of Mathlib). Problems: a name the pin lacks, a prefix that covers nothing, data over
+  the 150 KB budget. `./prove dev names <prefix>…` prints what prefixes cover, for the author. Without
+  the math package the model is skipped with a note.
+* **`./prove ai-check` (`Prove.Cmd.AiCheck`).** `ai-check <file|folder> [--against CONTRACT.lean]
+  [--spec S --impl I]`: the file (`.lean`, or a `.lean.txt` fixture) is copied into a scratch
+  workspace as `Graded.lean` and elaborated with `--deny-io`; the challenge is the contract, its
+  namespaces renamed to the file's when the file declares the contract's names in another namespace
+  (`ClockContract` → `Clock`, by the names each declares). The contract's theorems are `locked`, its
+  definitions with a `sorry` body are `learner_defs`, its other definitions must be unchanged (check
+  8), and the clean process (role `ai-check`) runs checks 5–8 and 13 and lists every theorem's axioms
+  (`axiomRows` covers all of the file's theorems for that role). Check 7 then turns a difference of
+  reducible notation only (`1440 > m` for `m < 1440`, decided by `isDefEq` at reducible transparency
+  in the clean process) into advice. Banned constructs (§7.9 and the hard bans) are reported on every
+  line. Without `--against` the challenge is the file's allowed imports, so the file gets kernel
+  replay in the clean process and its axioms (open-00-kernel-bypass-free-file request 2), and check 13
+  on the file's own theorems (for role `ai-check`, `Grade.checkHypotheses` reads a name the challenge
+  lacks from `Graded.lean`). An unused hypothesis is advice that names lesson 12-02, and a run with
+  such advice ends "nothing failed, but N hypotheses are never used", never "no problems found". `--spec`
+  and `--impl` add `./prove mutate` on a copy. Exit 0 when nothing fails. The output is for the
+  terminal; no site data is generated from it.
+* **Math registries.** `tools/registry/tactics.math.json` and `constructs.math.json` (sources),
+  demos in `tools/registry/math/{Tactics,Constructs}.lean` (`import Mathlib`), give
+  `generated/tactics.math.json` and `generated/constructs.math.json` through `dev tactics` and `dev
+  constructs` when the math package is set up (kinds read from the worker's nodes, since an
+  in-process parse would load Mathlib into `prove`); without it, `--check` says "not checked".
 * **Graded TOML files (`Prove.Audit`).** `VERDICTS.toml` (audit items: a verdict and its evidence
   command per pull request) and `ANSWERS.toml` (read-the-state and predict items: one answer per
   question) are graded with the item's other files against the protected copy under `solutions/`;
@@ -373,9 +493,12 @@ Each was run during Phase 0; re-run them on a toolchain bump.
 
 ## 8. Known gaps and decisions still open
 
-* **Engine budget.** `tools/` holds about 9,200 lines of engine Lean (roots included; about 8,000
-  without blank and `--` comment lines) after the red-team round 3 fixes; the §16.1 step 5 limit is 6,000 "lines of Lean". The registry probes (about 740) and the selftest fixtures are
-  data. Decision for the owner: count code lines, or trim.
+* **Engine budget.** Owner ruling 0006 #24 sets 15,000 lines for the full engine, measured as
+  `find tools -name '*.lean' -not -path 'tools/selftest/*' -not -path 'tools/registry/*' | xargs wc -l`;
+  each round records the count in `AUDIT-LOG/engine.md`, and each remaining feature has a line
+  estimate in its `DECISIONS/` entry. The estimates recorded on 2026-12-01 are listed in the
+  AUDIT-LOG entry of that day; if they add up to more than 15,000, the engine owner proposes a
+  consolidation before Phase 3.
 * **Compile-time I/O outside gates.** §7.9 makes `#eval` with `IO`, `@[implemented_by]` and
   `unsafe` warnings in ordinary exercises; since red-team round 3 the worker does not run such
   code there either (section 2). Items that import `Lean` (`meta` items) can define elaborators,
@@ -419,6 +542,14 @@ Each was run during Phase 0; re-run them on a toolchain bump.
 * **Comparator** (`--sandbox`, CI) is not started; the challenge format (`theorem n : S := by sorry`)
   already matches comparator's. The CI job exists, non-blocking (owner ruling 6).
 * **`check --all` sharding** by chapter and the math package job land with the chapters.
+* **Branch and Mastery items and check 12** (open-engine-branches §1 to §3). The modes work, but no
+  schedule row yet introduces the metaprogramming commands of 43 and 44 (`macro`, `syntax`, `elab`,
+  `initialize`, quotations), the Lean API constants they name, `^`, or any Mathlib lemma; until the
+  integrator adds rows (and the engine owner registers them), such items fail check 12 unless they set
+  `search = true` for constants. The selftest rows of the `meta` modes tolerate check 12 for that
+  reason only. The Name Forge and Blueprint Viewer site labs are requested of the site owner (§4).
+* **`ai-check` limits.** A folder is checked file by file; Blueprint edges are written identifiers
+  only; the fixtures of a `meta = "module"` item report on its last file, and its raw log omits them.
 * **Proof Theater, own file.** `goals --json` carries no source text, so a learner's file shows
   tactics without the source pane.
 * Hostnames are not normalised (§8.10 lists them); no engine output contains one today.
@@ -426,6 +557,36 @@ Each was run during Phase 0; re-run them on a toolchain bump.
 ## 9. Change requests to `Common`
 
 Add a dated entry: who, which module, what change, why. The architect merges or answers here.
+
+* 2026-12-01, engine owner (branch preparation, round 3), merged; every caller updated, `lake build`
+  and `./prove dev selftest` green:
+  * `Common.Gap`: a gap whose body starts with a metaprogramming command (`metaStarts`) ships the
+    placeholder `-- GAP`. Why: `meta` items (43, 44, `reflect`, `audit-tool`) have gaps of commands,
+    and `sorry -- GAP` is not a command.
+  * `Common.Paths`: `ItemFiles.solutionFor` keeps a file's folder inside the item (`Audit/Attr.lean`).
+    Why: `meta = "module"` items have module folders.
+  * `Common.GradeSchema`: `GradeRequest.libModules`. Why: library variants (check 19) and the
+    modules of `meta = "module"` are compiled into the workspace, and the clean grader must accept
+    exactly those imports from there.
+
+* 2026-12-01, engine owner (spine round 2), merged; every caller updated, `lake build` and
+  `./prove dev selftest` green:
+  * `Common.Id`: `ItemKind.part`, `Target.set`, `setScope?`, `ItemId.isPart`; `isGate` holds for
+    parts. Why: checkpoints, drills and capstones (open-CP1-engine-requests §1).
+  * `Common.Paths`: `setDir?`, `partDir`, `resolveItem` for parts. Why: the same.
+  * `Common.Outcome`: `survives <Name>`; `error unclassified` matches an empty kind. Why:
+    open-12-gate-requests §3, open-10-engine-requests §2.
+  * `Common.CheckToml`: keys `constructs_deny_reason`, `tactics_deny_by_name`, `vocabulary_deny`,
+    `version_scoped`, `helpers_checked`, `simp_args`; `vocabularySet` (an explicit `[]`); by-name
+    table keys read unescaped; the by-name names may be any declaration (`dev gen` checks them); a
+    `learner_defs` item graded by hidden checks or mutation needs no `kills`. Why: the requests of
+    those names; AUTHORING §7.8 should list the new keys (owner).
+  * `Common.GradeSchema`: `GradeRequest.vocabularyDeny`. Why: open-12-04-vocabulary §1.
+  * `Common.Registry`: `Intro.readingOnly` (written only when set). Why: owner rulings 0006 #4, #7.
+  * `Common.FrontMatter`: quote-aware flow lists. Why: open-02-01-front-matter-constructs.
+  * `Common.Normalize`: `?m.<k>` numbered by first appearance. Why: open-04-engine-messages §4.
+  * `Common.Gap`: a definition by equations in a statement GAP; the overlay names a ` by` added to
+    a statement line. Why: open-CP2-requests §4.1, open-03-engine-requests §4.
 
 * 2026-11-30, engine owner (chapter 05 requests), merged; every caller updated, `lake build` and
   `./prove dev selftest` green:

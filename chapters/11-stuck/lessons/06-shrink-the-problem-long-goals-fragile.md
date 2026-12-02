@@ -8,7 +8,7 @@ lane: none
 for_paths: []
 experimental: false
 explain: proof
-introduces: [trace_state, rename_i]
+introduces: [trace_state, rename_i, set_option (pp)]
 constructs: []
 requires: []
 lens: both
@@ -67,7 +67,7 @@ choice: x | It accepts the line: `a✝` is the name the Infoview gives that hypo
 choice: y | It refuses the line: no line can type a name with a dagger. | correct
 choice: z | It accepts the line if you enter the dagger as `\dag`, so that the name matches exactly. | misc=dagger-typed-as-dag
 feedback: x | The Infoview shows `a✝` so that you can tell the hypotheses apart. The dagger says the name is inaccessible: Lean will not let a line refer to it.
-feedback: y | Right. Lesson 04-01 met the same dagger on `x✝`; REASON shows four ways to give the hypothesis a name first.
+feedback: y | Right. {{lesson 04-01}} met the same dagger on `x✝`; REASON shows four ways to give the hypothesis a name first.
 feedback: z | However you enter the symbol, `✝` is not part of any name a line can write. The hypothesis needs a name you choose: `rename_i`, `case`, `next` or `with`.
 ```
 
@@ -120,7 +120,7 @@ theorem double_eq (n : Nat) : double n = 2 * n := by
 :::
 
 :::reveal b
-Lean refuses the line. Lesson 04-01 found the same with `x✝`, and `demos/DaggerTyped.lean` shows it for this proof:
+Lean refuses the line. {{lesson 04-01}} found the same with `x✝`, and `demos/DaggerTyped.lean` shows it for this proof:
 
 {{output 11-stuck/demos/DaggerTyped}}
 
@@ -207,7 +207,7 @@ theorem three_refunds (balance a b c : Nat) :
   exact refundFixed_le_cap (refundFixed (refundFixed balance a 100) b 100) c 100 -- @at s2
 ```
 
-`refundFixed_le_cap` (lesson 11-04) assumes nothing about the balance before the refund, so one use, on the outermost refund, closes the goal: whatever the inner refunds produced, the last one ends within the cap.
+`refundFixed_le_cap` ({{lesson 11-04}}) assumes nothing about the balance before the refund, so one use, on the outermost refund, closes the goal: whatever the inner refunds produced, the last one ends within the cap.
 :::
 
 After `show`, the ticket step and the refund tower read:

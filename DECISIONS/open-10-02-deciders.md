@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-02 Lesson 10-02 (deciders): constant links, lesson links and deviations from the brief
 
-Status: open question (integrator). Not blocking: every item passes today, and the lesson builds with no 10-02 error. Recorded 2026-12-01 by the 10-02 lesson builder. The lesson does not edit `chapter.json`, `figures/figures.json`, the README or the lead's demos.
+Status: resolved 2026-12-01 by the chapter 10 fixer (round 3, below): §1 and the open rows of §4 are applied; no open request. Not blocking: every item passes today, and the lesson builds with no 10-02 error. Recorded 2026-12-01 by the 10-02 lesson builder. The lesson does not edit `chapter.json`, `figures/figures.json`, the README or the lead's demos. Site requests resolved 2026-12-01 by the site owner (5; a note under each).
 
 ## 1. `{{name}}` for the 10-02 constants
 
@@ -54,3 +54,11 @@ Gate leak check after the changes: `./prove dev facts --only 10` prints no `prob
 `:::misconception M3 is not tested by a commit in this lesson`. M3 is a revisit at 10-02 (its first placement is 03-01); the brief asks for a callout, card or practice line, and the callout sits in REASON after the `if` section. Commit b's distractor `if p` on a `Prop` is tagged M48, its first placement, which the brief requires. No change requested unless the integrator wants revisit callouts exempted from the warning.
 
 **Chapter applied (integrator, 2026-12-01).** §4 row "10-01 and 07-05 build": 10-01 builds now. RECALL links `{{lesson 03-01}}`, `{{lesson 08-04}}` and `{{lesson 10-01}}`. The 07-05 card was replaced: `recall` listed `07-05-b`, which is about `calc` chains, while the prose promised a card on `omega`. 10-01 already recalls `07-05-a`, so `recall` is now `[03-01-a, 08-04-b, 10-01-a]`. Card 08-04-b says what an `omega` report does and does not tell you, which is what this lesson's read-the-error teaches. The other rows (constants, the live file) are still open.
+
+**Site owner, 2026-12-01: resolved.** A callout at a revisit (an earlier placement of the tag, or a placement noted "revisit") no longer warns "not tested by a commit".
+
+## Chapter fixer round 3 (2026-12-01): resolved
+
+- **§1 and §4 row 1: resolved.** The 10-02 rows landed; "`decide`, opened" now writes `{{name DecidableEq}}`, `{{name DecidablePred}}` and `{{name Nat.decEq}}` (each renders as a reference link).
+- **§4 row 3: resolved.** `math/chapters/10-automation/live/PrimeByNormNum.lean` exists in the math package (theorems `not_prime_221` and `prime_173`, each `by norm_num` on Mathlib's `Nat.Prime`); `cd math && lake env lean chapters/10-automation/live/PrimeByNormNum.lean` exits 0 with no message, and `#print axioms` on a scratch copy shows `propext` (221) and `propext, Classical.choice, Quot.sound` (173). The `:::from-math` fold ends with `{{live 10-automation/live/PrimeByNormNum}}` after the `norm_num` sentence.
+- **`omega` wording** (`open-11-integrator-requests.md` §5): REASON's "`omega`, opened" now says `omega` usually proves a true claim built from what it reads, not always, citing `chapters/11-stuck/demos/RemainderSplit.lean`; the `OmegaTerritory.lean` docstring ("What `omega` usually proves") and CONCEPTS 10-02 say the same. REASON stays at 1,600 words (lint count) after trimming four sentences.

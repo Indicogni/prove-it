@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 Construct schedule and cap: what chapter 01 needs from the integrator (round 2)
 
-Status: open question (integrator; the site owner for the lint items 2 and 3). **Blocking** for chapter 01's "lint: 0 errors" (§16.2). Recorded 2026-12-01 by the chapter 01 fixer (round 2). Builds on `open-01-02-construct-count.md`, `open-01-03-front-matter-constructs.md`, `open-01-04-front-matter-constructs.md`, `open-01-06-construct-count.md`, `open-01-integrator-requests.md` §7 and `open-01-construct-rows.md`; one file so that one change can settle them together.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); item 5 resolved 2026-12-01 by the owner (DECISIONS/0006 #3); otherwise open question (integrator; the site owner for the lint items 2 and 3). **Blocking** for chapter 01's "lint: 0 errors" (§16.2). Recorded 2026-12-01 by the chapter 01 fixer (round 2). Builds on `open-01-02-construct-count.md`, `open-01-03-front-matter-constructs.md`, `open-01-04-front-matter-constructs.md`, `open-01-06-construct-count.md`, `open-01-integrator-requests.md` §7 and `open-01-construct-rows.md`; one file so that one change can settle them together. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
 
 ## Evidence
 
@@ -31,3 +31,13 @@ and `node scripts/ci/split-check.mjs` reports that 01-00, 01-01, 01-02 and 01-06
 4. **01-04's `{α}`**, as `open-01-04-front-matter-constructs.md`: re-tested in round 2, the site parser still refuses braces even inside quotes.
 5. **01-00's cap.** A fast-lane lesson covers 01-01 to 01-05 by design; exempt `lane: math-fast` from the cap of six (§7 of `open-01-integrator-requests.md`).
 6. **01-02 after items 1 and 2.** Counted by the registry, 01-02 holds `#check`, `(e : T)`, `/`, `-`, `<`, `≤`, `≥`, `-x`: eight, still over six. The chapter cannot move a section to fix it without losing what the lesson is for: the cast-and-refund part of REASON (the fixer's first candidate) introduces no listed construct, so moving it changes no count. Pick one: (a) one registry entry for the comparison family `<`, `≤`, `≥` (one reading, "compare"), which brings 01-02 to six; (b) schedule `<`, `≤`, `≥` at 01-03, where `if` first uses a comparison, and move 01-02's "Comparisons answer yes or no" section and the quota check's `≥` there (01-03 is at the cap too, so this needs item 3 first); or (c) rule that `-x` and the numeric literals it decorates count as one with `Int`. The chapter will apply whichever you choose in the same change.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #3).** Item 5 accepted with a bound. A `lane: math-fast` lesson is exempt from the cap of six new constructs, and its `constructs` may list only items that the lessons it replaces introduce (AUTHORING §3.7 rule 1, amended). The site lint needs the exemption and the subset check; the integrator gives 01-00 the union row (item 1).
+
+**Site owner, 2026-12-01: resolved.** Items 2 and 3 (site). 2: the cap reads the registry's `counts` field (`Nat`, `Int`, `Bool`, `String`, `true`, `false`, `\and`, `\to` and `f(x, y)` do not count). 3: quoted items with commas parse, and the mismatch message prints the difference ("missing …; not in the schedule …; repeated …"), not two lists. Item 5: a `lane: math-fast` lesson is exempt from the cap and is checked against the union of the `constructs` of the lessons it replaces (`site/paths.json` `math_fast_lane`).
+
+## Integrator resolution (2026-12-01)
+
+- **1: resolved.** The proposals are promoted: the operator items at 01-01 and 01-02, the 01-06 drop, and a 01-00 row that is the union of the 01-01 to 01-05 rows (DECISIONS/0006 #3). `split-check` reports none of 01-00, 01-01, 01-02, 01-06.
+- **3 (keys): resolved.** `f(x, y)` is dropped (`open-01-03-front-matter-constructs.md`). The two registry entries `cdot-fun` and `cdot-dot` share the key `(· + 1)` by design: one key may name several syntax kinds, as `do` and `structure` do, and the cap counts the key once. No respelling.
+- **6: resolved, option (a) with (c).** The registry counts the comparison family once, on `<` (`≤`, `>`, `≥` are `counts: false`), and counts `-x` and string literals with their types (`counts: false`). 01-02 counts six: `#check`, `(e : T)`, `/`, `%`, `-`, `<`. No section moves. The site's cap reads `counts` from the registry (site owner, this round).

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint 1 states task 2: the teammate's attempt, read with `./prove goals`. The answers are in
+# the protected mirror, solutions/checkpoints/CP1-after-07/states/2-the-witness-that-falls-short/,
+# never here: this file sits next to the task. The attempt fails in `omega`.
+expect = "error omega-failed"

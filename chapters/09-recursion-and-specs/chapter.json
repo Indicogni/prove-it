@@ -277,6 +277,10 @@
       "misconceptions": [
         {
           "id": "M71"
+        },
+        {
+          "id": "M2",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -416,7 +420,12 @@
         "Array.size"
       ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M1",
+          "note": "preview"
+        }
+      ],
       "figures": [
         {
           "id": "I69"

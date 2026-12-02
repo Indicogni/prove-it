@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "_comment": "Lessons 02-03 and 02-00: length [10, 20, 30] and append [1, 2] [3], one row of the definition per frame, until no call is left. Every pair of neighbouring frames is checked by rfl (./prove dev labs). rfl accepts any two frames of the same value, so the frames are a reading of the rows, not something rfl checks; demos/LengthSteps.lean shows two lines it accepts that are no single step.",
+  "source": "chapters/02-data-you-define/examples/ListLength.lean",
+  "defs": ["length", "append"],
+  "open": "ListLength",
+  "traces": [
+    { "id": "length", "title": "length [10, 20, 30], one row at a time", "type": "Nat",
+      "frames": [
+        { "expr": "length [10, 20, 30]" },
+        { "expr": "length [20, 30] + 1", "why": "the row _ :: rest gives length rest + 1, with rest = [20, 30]" },
+        { "expr": "(length [30] + 1) + 1", "why": "the same row, on [20, 30]; rest is [30]" },
+        { "expr": "((length [] + 1) + 1) + 1", "why": "the same row, on [30]; this time rest is []" },
+        { "expr": "((0 + 1) + 1) + 1", "why": "the row [] gives 0, and no call of length is left" },
+        { "expr": "3", "why": "arithmetic" } ] },
+    { "id": "append", "title": "append [1, 2] [3], one row at a time", "type": "List Nat",
+      "frames": [
+        { "expr": "append [1, 2] [3]" },
+        { "expr": "1 :: append [2] [3]", "why": "the row x :: rest keeps x in front and appends the tail" },
+        { "expr": "1 :: 2 :: append [] [3]", "why": "the same row, on [2]" },
+        { "expr": "[1, 2, 3]", "why": "the row [] gives ys, here [3]; 1 :: 2 :: [3] is written [1, 2, 3]" } ] }
+  ]
+}

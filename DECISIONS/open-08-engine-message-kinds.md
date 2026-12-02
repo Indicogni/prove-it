@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 Message kinds chapter 08 quotes that `generated/lean-kinds.json` does not have
 
-Status: open (engine owner). Not blocking: each message is pinned today under `#guard_msgs` and quoted through the demo's `lean` fence. Recorded 2026-12-01 by the chapter 08 lead.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: each message is pinned today under `#guard_msgs` and quoted through the demo's `lean` fence. Recorded 2026-12-01 by the chapter 08 lead.
 
 ## Evidence
 
@@ -23,3 +23,9 @@ Each of these demos pins its message with `#guard_msgs` and its sidecar expects 
 ## Request
 
 Probes in `tools/registry/core/Kinds.lean` and rows in `generated/lean-kinds.json` for the six kinds above. When they land, the chapter adds an error-expecting twin of `NestedInduction` and `ShiftedNames` (08-03 may then switch its `:::read-the-error` to the nested-induction refusal) and keeps the `#guard_msgs` versions for the fences.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved.** Kinds `induction-nested`, `rewrite-invalid-argument`, `invalid-alternative`, `alternative-missing`, `clear-failed` and `rewrite-equations-failed` are in `generated/lean-kinds.json`, each with a probe.

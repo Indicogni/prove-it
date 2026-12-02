@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "a checkpoint part whose folder lost its `check.toml` and its file (deleted or renamed) is missing from the set, so the other parts passing do not pass CP1; its parts come from the protected mirror (regression red team)"
+item     = "CP1-review"
+command  = "check --checkpoint 1"
+target   = "none"
+copy     = "solutions/checkpoints/CP1-after-07/spec checkpoints/CP1-after-07/spec"
+remove   = ["check.toml", "FirstOf.lean"]
+exit     = 1
+message  = 'CP1: not passed yet: review is missing from checkpoints/CP1-after-07'
+absent   = 'CP1: passed'
+owner    = "CLI"

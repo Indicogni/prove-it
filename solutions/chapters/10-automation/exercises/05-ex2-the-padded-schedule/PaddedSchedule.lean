@@ -34,7 +34,7 @@ theorem totalWait_doubleDelays (ds : List Nat) :
     omega
 
 /-- Padding every delay adds the padding once per delay to the total wait. -/
--- >>> GAP g1 (core): adapt the worked proof; make the step's products match the hypothesis.
+-- >>> GAP g1 (core): adapt the worked proof; make the step's length match the hypothesis.
 theorem totalWait_padDelays (pad : Nat) (ds : List Nat) :
     totalWait (padDelays pad ds) = totalWait ds + pad * ds.length := by
   induction ds with

@@ -374,4 +374,29 @@ example (p : Prop) (h : p) : p ∧ p := by
   constructor
   iterate 2 exact h
 
+-- @entry cases-eq
+example (xs : List Nat) : xs.length = 0 ∨ 0 < xs.length := by
+  cases h : xs.length with
+  | zero => exact Or.inl rfl
+  | succ k => exact Or.inr (Nat.succ_pos k)
+
+-- @entry induction-expr
+example (k : Nat) : 0 + k / 2 = k / 2 := by
+  induction k / 2 with
+  | zero => rfl
+  | succ m ih => omega
+
+-- @entry set-option-pp
+example (xs : List Nat) : xs ++ [] = xs := by
+  set_option pp.explicit true in
+  simp
+
+-- @entry macro-defined
+macro "split_and" : tactic => `(tactic| constructor)
+
+example (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
+  split_and
+  exact hp
+  exact hq
+
 end Tactics

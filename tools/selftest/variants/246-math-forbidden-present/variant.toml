@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: a forbidden constant present under the item's imports (authoring error): CI fails the item"
+item    = "33-01-ex1"
+command = "check"
+role    = "reference"
+verdict = "fail"
+exit    = 1
+check   = "forbidden-constants"
+message = 'course problem: the forbidden constant `Nat.minFac_prime` is present under this item'
+owner   = "GRADE"
+needs   = "math"

@@ -7,10 +7,10 @@
 answer: w) `2 + 2 = 5 : Prop`
 - x: `false` is a value, the answer a computation gives. `#check` computes nothing: it reports a type. The claim `2 + 2 = 5` is wrong, but a wrong claim is not the same thing as the value `false`. The LAB shows which command does compute.
 - y: Lean writes down a false claim without complaint. What it refuses is a proof of one, because none exists. "Is this a well-formed claim?" and "is this claim true?" are two different questions.
-- z: A comparison that computes a `Bool` is written `==`, the operator from the class `BEq` (lesson 02-05). `=` is a different symbol with a different job. The LAB puts the two side by side.
+- z: A comparison that computes a `Bool` is written `==`, the operator from the class `BEq` (02-05 How Lean finds `+`, `==` and a printer: classes and instances). `=` is a different symbol with a different job. The LAB puts the two side by side.
 - w: Right. `=` builds a statement. Lean gives it the type `Prop` whether it holds or not; REASON says what `Prop` is.
 
-**03-01-b.** Lesson 01-05 proved `theorem double_three : double 3 = 6 := by rfl`. A later line reads `theorem again : double 3 = 6 := double_three`, with no `by` and no `rfl`. What does Lean do with that line?
+**03-01-b.** 01-05 A test is a theorem about one input proved `theorem double_three : double 3 = 6 := by rfl`. A later line reads `theorem again : double 3 = 6 := double_three`, with no `by` and no `rfl`. What does Lean do with that line?
 answer: y) Accepts it: `double_three` has type `double 3 = 6`, the type `again` asks for.
 - x: Nothing here computes a `Bool`. `rfl` checked that both sides of the equation compute to the same number, and what it produced is evidence for the claim, not an answer to a question.
 - y: Right. The colon means "has type", here as everywhere. The type of `double_three` is the statement, so `double_three` is a proof of it, and a proof can be handed on like any other value.
@@ -38,7 +38,7 @@ answer: y) `⟨hq, hp⟩`: both proofs, in this order
 answer: {{fact 03-statements-are-types/demos/SorrySpreads warnings}}
 
 
-**03-03-b.** In the same file, what does `#print axioms even_twelve` report? (Lesson 00-04 used this command: it lists the axioms a theorem rests on.)
+**03-03-b.** In the same file, what does `#print axioms even_twelve` report? (00-04 Who checks the checker used this command: it lists the axioms a theorem rests on.)
 answer: y) That it depends on `sorryAx`.
 - x: `even_twelve` has no `sorry` in its text, but its proof uses `even_ten`, whose proof is `sorry`. A proof is only as complete as the proofs it uses, and `#print axioms` follows every one of them.
 - y: Right. The hole in `even_ten` travels into every theorem that uses it, and the axiom list is where it shows.

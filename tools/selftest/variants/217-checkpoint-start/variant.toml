@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "`check --checkpoint 1 --start` records the start time and grades nothing (CURRICULUM §4.8)"
+item     = "CP1-spec"
+command  = "check --checkpoint 1 --start"
+target   = "none"
+exit     = 0
+message  = 'CP1: started at .*informational only'
+absent   = 'starter state'
+owner    = "CLI"

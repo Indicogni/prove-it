@@ -25,7 +25,7 @@ theorem refund_le_cap (balance amount cap : Nat) (h : balance ≤ cap) :
 
 **Assumed knowledge:** reading a proof state and an error (chapter 04); `by_cases` (05-06); `rw` and `omega` (chapter 07); `induction … with` (chapter 08); `simp only`, `decide` and `omega`'s territory (10-01, 10-02); `#eval` and `%` (chapter 01). Only the opening uses `split`.
 
-**Time:** about {{time 11 code}} minutes on the Code lens, {{time 11 math}} on the Math lens and {{time 11 both}} on Both, generated from the lessons' estimates.
+**Time:** about {{time 11 code}} on the Code lens, {{time 11 math}} on the Math lens and {{time 11 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -37,13 +37,13 @@ theorem refund_le_cap (balance amount cap : Nat) (h : balance ≤ cap) :
 
 ## Lessons
 
-11-01 to 11-03 are on the Essentials path; 11-04 to 11-06 are on every core path. Each lesson has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 11-05 adds a Stretch.
+[E] marks the Essentials lessons. 11-01 to 11-03 are on the Essentials path; 11-04 to 11-06 are on every core path. Each lesson has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 11-05 adds a Stretch.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 11-01 | Four reasons a proof is stuck | four kinds, three questions |
-| 11-02 | Find the counterexample first | `#eval`, bounded `decide`, `¬ claim` |
-| 11-03 | Find the lemma | the search ladder |
+| 11-01 [E] | Four reasons a proof is stuck | four kinds, three questions |
+| 11-02 [E] | Find the counterexample first | `#eval`, bounded `decide`, `¬ claim` |
+| 11-03 [E] | Find the lemma | the search ladder |
 | 11-04 | Extract a lemma: top-down with `sorry` | plans, `have` to lemma |
 | 11-05 | Strengthen the statement | bad states, invariants |
 | 11-06 | Shrink the problem | names, `show`, limits, MWE |

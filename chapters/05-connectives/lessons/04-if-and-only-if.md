@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [case, next, all_goals, <;>]
-constructs: [↔, .mp, .mpr, Iff.intro]
+constructs: [↔, .mp, .mpr, Iff.intro, Nat.dvd_add_right]
 requires: []
 lens: both
 lab: proof-theater
 lab_model: 05-connectives/examples/EditPolicy
-figures: [I50]
+figures: [I7, I50]
 recall: [05-03-a, 04-02-a, 05-01-b]
 skills: [reading-goals, intent]
 milestone: 0
@@ -74,6 +74,8 @@ After `constructor` on `p ↔ q`, Lean shows {{fact 05-connectives/demos/IffGoal
 Now the same start with one change: `constructor <;> intro h`. `<;>` is a **combinator**: not a step of its own, but a way to combine two tactics. It runs `intro h` on every goal that `constructor` produced, so both goals gain an `h`, each of its own type:
 
 :::state 05-connectives/demos/IffGoals@c1 after
+
+:::figure I7 caption="What you're looking at: the goal stack; a tactic acts on the first card unless a combinator says otherwise." misread="a tactic acts on every goal"
 
 ## REASON
 
@@ -172,7 +174,7 @@ It is the wrong function. `hPolicy.mp` goes from `canEdit` to `owner ∨ editor`
 
 ### Goals with names
 
-`constructor` on an iff leaves one goal per field, and Lean names each goal after its field: `mp` and `mpr`. You met the `case` line above a goal in lesson 04-01.
+`constructor` on an iff leaves one goal per field, and Lean names each goal after its field: `mp` and `mpr`. You met the `case` line above a goal in {{lesson 04-01}}.
 
 Four tactics use those names, or the order of the goal list. They manage goals, so they work on any goals, not only an iff's. Like `<;>`, they are combinators: tactics that run other tactics.
 
@@ -205,14 +207,22 @@ None of this changes the rule from 04-02: **a tactic on its own line acts on the
 
 When are the combinators worth it? When both directions have the same shape. Compare two examples.
 
-:::two-handed math name="the mutual divisors"
-Read `a ∣ b` as "a divides b" (typed `\mid`; {{lesson 05-01}} shows what it means). Suppose `a ∣ b` and `b ∣ a`. Then `a` and `b` divide the same numbers: for every `c`, `a ∣ c ↔ b ∣ c`. Both directions have one shape, "assume one divisibility, chain it with a hypothesis", so one line sets up both, and each bullet chains with {{name Nat.dvd_trans}} (lesson 04-04):
+:::two-handed math name="the divisor of a sum"
+Read `a ∣ b` as "a divides b" (typed `\mid`; {{lesson 05-01}} shows what it means). Suppose `d ∣ a`. Then `d` divides `b` exactly when it divides `a + b`: `d ∣ b ↔ d ∣ a + b`. That is the step behind Euclid's algorithm, which replaces a pair `a, a + b` by `a, b` without changing its common divisors. Both directions start the same way, "assume one divisibility, combine it with `hda`", so one line sets up both. The forward bullet uses {{name Nat.dvd_add}} ({{lesson 04-03}}). The backward bullet uses {{name Nat.dvd_add_right}}, new in this lesson, a library fact that is itself an iff; `.mp` takes its arrow out:
 
 ```lean
-theorem dvd_iff_of_mutual (a b c : Nat) (hab : a ∣ b) (hba : b ∣ a) : a ∣ c ↔ b ∣ c := by
+theorem dvd_iff_dvd_add (d a b : Nat) (hda : d ∣ a) : d ∣ b ↔ d ∣ a + b := by
   constructor <;> intro h -- @at s1 -- @safe
-  · exact Nat.dvd_trans hba h -- @at s2 -- @safe
-  · exact Nat.dvd_trans hab h -- @at s3 -- @safe
+  · exact Nat.dvd_add hda h -- @at s2 -- @safe
+  · exact (Nat.dvd_add_right hda).mp h -- @at s3 -- @safe
+```
+
+Its card (`examples/DivisorOfSumIff.lean`):
+
+```lean
+/-- info: Nat.dvd_add_right {a b c : Nat} (h : a ∣ b) : a ∣ b + c ↔ a ∣ c -/
+#guard_msgs in
+#check Nat.dvd_add_right
 ```
 :::
 
@@ -228,27 +238,27 @@ theorem edit_policy (owner editor canEdit : Prop) (grantRule : owner ∨ editor 
 ```
 :::
 
-In the mutual divisors, after `constructor <;> intro h` each goal has its own `h`, and the two `h` have different types:
+In the divisor of a sum, after `constructor <;> intro h` each goal has its own `h`, and the two `h` have different types:
 
-:::state 05-connectives/examples/MutualDivisors@s1 after
+:::state 05-connectives/examples/DivisorOfSumIff@s1 after
 
 Every step in both proofs is SAFE: `constructor` on an iff loses nothing in any state, because the iff is exactly its two directions, and `intro` and a closing `exact` are SAFE as in {{lesson 05-02}}. No step here is a CHOICE.
 
 :::fold Write something before opening: would `constructor <;> exact needRule` prove the edit policy?
-No. `<;>` runs the same tactic on both goals. `exact needRule` fits `case mp`, whose goal is `canEdit → owner ∨ editor`, but not `case mpr`, whose goal is the other direction, so the combined step fails. `demos/IffGoals.lean` locks in Lean's message: a type mismatch on `needRule`, which has type `canEdit → owner ∨ editor` where the `mpr` goal expects `owner ∨ editor → canEdit`. `<;>` pays off when the directions share a shape, as in the mutual divisors.
+No. `<;>` runs the same tactic on both goals. `exact needRule` fits `case mp`, whose goal is `canEdit → owner ∨ editor`, but not `case mpr`, whose goal is the other direction, so the combined step fails. `demos/IffGoals.lean` locks in Lean's message: a type mismatch on `needRule`, which has type `canEdit → owner ∨ editor` where the `mpr` goal expects `owner ∨ editor → canEdit`. `<;>` pays off when the directions share a shape, as in the divisor of a sum.
 :::
 
-The mutual divisors also read well with `all_goals` and `next`, in `examples/MutualDivisors.lean`:
+The divisor of a sum also reads well with `all_goals` and `next`, in `examples/DivisorOfSumIff.lean`:
 
 ```lean
-theorem dvd_iff_of_mutual' (a b c : Nat) (hab : a ∣ b) (hba : b ∣ a) : a ∣ c ↔ b ∣ c := by
+theorem dvd_iff_dvd_add' (d a b : Nat) (hda : d ∣ a) : d ∣ b ↔ d ∣ a + b := by
   constructor -- @at t1 -- @safe
   all_goals intro h -- @at t2 -- @safe
-  next => exact Nat.dvd_trans hba h -- @at t3 -- @safe
-  next => exact Nat.dvd_trans hab h -- @at t4 -- @safe
+  next => exact Nat.dvd_add hda h -- @at t3 -- @safe
+  next => exact (Nat.dvd_add_right hda).mp h -- @at t4 -- @safe
 ```
 
-:::lean src=chapters/05-connectives/examples/MutualDivisors.lean
+:::lean src=chapters/05-connectives/examples/DivisorOfSumIff.lean
 `all_goals intro h` introduces `h` in both goals; each `next` then takes the first open goal.
 :::
 
@@ -263,11 +273,11 @@ The block of the grid this lesson fills, with the badges:
 | `p ↔ q`, read "p if and only if q", typed `\iff` | `constructor`: goals `mp` and `mpr`, SAFE; or `Iff.intro hpq hqp` | `h.mp` or `h.mpr`: take one arrow out, then use it as an arrow |
 
 :::paper
-Suppose a divides b and b divides a. If a divides c, then b divides a and a divides c, so b divides c. Conversely, if b divides c, then a divides b and b divides c, so a divides c. So a divides c exactly when b divides c.
+Suppose d divides a, say a = d · k. If d divides b, say b = d · l, then a + b = d · (k + l), so d divides a + b. Conversely, if d divides a + b, say a + b = d · m, then d · m ≥ d · k, so m ≥ k, and b = d · m − d · k = d · (m − k): d divides b. So d divides b exactly when it divides a + b.
 :::
 
 :::not-proved
-`dvd_iff_of_mutual` assumes `a ∣ b` and `b ∣ a`. It does not prove `a = b`, which holds for `Nat` but plays no part. Its only library fact is {{name Nat.dvd_trans}}, so its axioms, {{fact 05-connectives/examples/MutualDivisors axioms}}, came with that lemma. `edit_policy` takes both directions of the policy as hypotheses, so it says nothing about whether deployed code grants edit access to exactly these roles; it only shows that the two rules and the iff say the same thing. `edit_of_owner` assumes the policy holds.
+`dvd_iff_dvd_add` assumes `d ∣ a`; without it the converse fails (2 divides 1 + 1 and not 1). It is about `Nat` only, and its library facts are {{name Nat.dvd_add}} and {{name Nat.dvd_add_right}}, so its axioms, {{fact 05-connectives/examples/DivisorOfSumIff axioms}}, came with those lemmas. `edit_policy` takes both directions of the policy as hypotheses, so it says nothing about whether deployed code grants edit access to exactly these roles; it only shows that the two rules and the iff say the same thing. `edit_of_owner` assumes the policy holds.
 :::
 
 :::from-code
@@ -275,7 +285,7 @@ An iff is a pair of conversion functions, like an `encode : A → B` and a `deco
 :::
 
 :::from-math
-On paper an "iff" proof is two proofs, (⇒) and (⇐), and Lean's `↔` is that pair. It is not equality of propositions: `p ↔ q` and `p = q` are different statements in Lean. An axiom called propositional extensionality says that equivalent propositions are equal; chapter 41 shows where it sits among Lean's axioms. Rewriting with an iff, as in "replace a ∣ c by b ∣ c", arrives in 07.
+On paper an "iff" proof is two proofs, (⇒) and (⇐), and Lean's `↔` is that pair. It is not equality of propositions: `p ↔ q` and `p = q` are different statements in Lean. An axiom called propositional extensionality says that equivalent propositions are equal; chapter 41 shows where it sits among Lean's axioms. Rewriting with an iff, as in "replace d ∣ a + b by d ∣ b", arrives in 07.
 :::
 
 :::deeper
@@ -304,8 +314,8 @@ The examples themselves pass; for the edit policy file the check prints:
 
 **Core** (8 minutes), in the variant you prefer; both count:
 
-- `05-04-ex2`, code: prove the edit policy with the roles in the other order. {{live 05-connectives/exercises/04-ex2-the-edit-policy/EditPolicyCore}}
-- `05-04-ex2m`, math: numbers that divide each other have the same divisors. {{live 05-connectives/exercises/04-ex2m-mutual-divisors/MutualDivisorsCore}}
+- `05-04-ex2`, code: the edit policy as code, a function `canEdit : Role → Status → Bool`; prove that suspension overrides every role, and an iff that says exactly who can edit. {{live 05-connectives/exercises/04-ex2-the-edit-policy/EditPolicyCore}}
+- `05-04-ex2m`, math: the common divisors of `a` and `b` are those of `a` and `a + b`. {{live 05-connectives/exercises/04-ex2m-common-divisors-of-a-sum/CommonDivisorsShiftCore}}
 
 **Off the clock:** `05-04-st` asks which line Lean blames in `demos/WrongDirection.lean`, and why. `05-04-ex3` is the chapter's Stretch: "and" distributes over "or". The two directions and the lines that take each hypothesis apart are supplied; you build each goal from its parts.
 

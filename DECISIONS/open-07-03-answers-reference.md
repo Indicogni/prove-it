@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07-03 `--reference` does not grade a read-the-state item's ANSWERS.toml
 
-Status: open question (engine owner). Recorded 2026-12-01 by the 07-03 lesson builder. Not blocking: the answers were checked by a learner walk on a scratch copy.
+Status: workaround dropped 2026-12-01 by the chapter 07 fixer (note below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the 07-03 lesson builder. Not blocking: the answers were checked by a learner walk on a scratch copy.
 
 ## Evidence
 
@@ -16,3 +16,11 @@ Nothing changes in the item. The AUDIT-LOG entry for 07-03 records the scratch-c
 Under `--reference` (and `check --all`), grade an `ANSWERS.toml` item by checking that the protected file parses and that its first accepted answer for each table satisfies the comparison, so CI catches a broken answers file.
 
 **Chapter integrator (2026-12-01).** The protected file now holds one string per question and no `lesson` (`stale_line = "rw [← h] at s"`, `goal_slot = "old"`), like the other chapter 07 answers items, so `./prove check 07-03-st --reference` meets the goal for the answers file. The list to restore is in `DECISIONS/open-07-gate-answers-reference.md`.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221).
+
+**Chapter 07 fixer, 2026-12-01: resolved.** The protected answers of 07-03-st are the lists of `open-07-gate-answers-reference.md` with `lesson = "07-03"`; `./prove check 07-03-st --reference` meets the goal for both files.

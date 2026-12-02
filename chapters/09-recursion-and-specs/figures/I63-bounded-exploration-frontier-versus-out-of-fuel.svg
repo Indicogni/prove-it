@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 296" role="img">
   <title>A bounded search walks the numbers from n up to the bound and gives one of three answers; out of fuel says nothing about the numbers it never reached</title>
-  <desc>Three strips, each a row of nine cells for the numbers n, n plus 1, and so on up to the bound, read left to right. Top strip, Search.found m: the first three cells are shaded cards with a cross, checked and the property false; the fourth is shaded with a check mark, the property true, labelled m, and the search stops there; the remaining cells are dashed and empty. Note: p is true at m. Middle strip, Search.exhausted: all nine cells are shaded with a cross. Note: none of the cells has p. Bottom strip, Search.outOfFuel: the first five cells are shaded with a cross, then a dashed vertical line labelled fuel ran out, then four dashed cells with a question mark, never checked. Note: says nothing about the question-mark cells. A legend below: a shaded cell with a cross, checked and the property false; a cell with a check mark, checked and the property true; a dashed cell, never checked (in the bottom strip it holds a question mark); a dashed vertical line, the fuel cut.</desc>
+  <desc>Three strips, each a row of nine cells for the numbers n, n plus 1, and so on up to the bound, read left to right. Top strip, Search.found m: the first three cells are shaded cards with a cross, checked and the property false; the fourth is shaded with a check mark, the property true, labelled m, and the search stops there; the remaining cells are dotted and empty. Note: p is true at m. Middle strip, Search.exhausted: all nine cells are shaded with a cross. Note: none of the cells has p. Bottom strip, Search.outOfFuel: the first five cells are shaded with a cross, then a dashed vertical line labelled fuel ran out, then four dotted cells with a question mark, never checked. Note: says nothing about the question-mark cells. A legend below: a shaded cell with a cross, checked and the property false; a cell with a check mark, checked and the property true; a dotted cell, never checked (in the bottom strip it holds a question mark); a dashed vertical line, the fuel cut.</desc>
   <text class="fig-goal" x="8" y="18">Search.found m</text>
   <text class="fig-muted" x="292" y="18" text-anchor="end">p is true at m</text>
   <g class="fig-card"><rect x="20" y="26" width="26" height="22"/></g>
@@ -12,11 +12,11 @@
   <text class="fig-ink" x="85" y="41" text-anchor="middle">×</text>
   <g class="fig-card closed"><rect x="98" y="26" width="26" height="22"/></g>
   <text class="fig-closed" x="111" y="41" text-anchor="middle">✓</text>
-  <rect class="fig-fence" x="124" y="26" width="26" height="22"/>
-  <rect class="fig-fence" x="150" y="26" width="26" height="22"/>
-  <rect class="fig-fence" x="176" y="26" width="26" height="22"/>
-  <rect class="fig-fence" x="202" y="26" width="26" height="22"/>
-  <rect class="fig-fence" x="228" y="26" width="26" height="22"/>
+  <rect class="fig-open" x="124" y="26" width="26" height="22"/>
+  <rect class="fig-open" x="150" y="26" width="26" height="22"/>
+  <rect class="fig-open" x="176" y="26" width="26" height="22"/>
+  <rect class="fig-open" x="202" y="26" width="26" height="22"/>
+  <rect class="fig-open" x="228" y="26" width="26" height="22"/>
   <text class="fig-muted" x="33" y="62" text-anchor="middle">n</text>
   <text class="fig-label" x="111" y="62" text-anchor="middle">m</text>
   <text class="fig-muted" x="241" y="62" text-anchor="middle">bound</text>
@@ -54,13 +54,13 @@
   <text class="fig-ink" x="111" y="189" text-anchor="middle">×</text>
   <g class="fig-card"><rect x="124" y="174" width="26" height="22"/></g>
   <text class="fig-ink" x="137" y="189" text-anchor="middle">×</text>
-  <rect class="fig-fence" x="150" y="174" width="26" height="22"/>
+  <rect class="fig-open" x="150" y="174" width="26" height="22"/>
   <text class="fig-muted" x="163" y="189" text-anchor="middle">?</text>
-  <rect class="fig-fence" x="176" y="174" width="26" height="22"/>
+  <rect class="fig-open" x="176" y="174" width="26" height="22"/>
   <text class="fig-muted" x="189" y="189" text-anchor="middle">?</text>
-  <rect class="fig-fence" x="202" y="174" width="26" height="22"/>
+  <rect class="fig-open" x="202" y="174" width="26" height="22"/>
   <text class="fig-muted" x="215" y="189" text-anchor="middle">?</text>
-  <rect class="fig-fence" x="228" y="174" width="26" height="22"/>
+  <rect class="fig-open" x="228" y="174" width="26" height="22"/>
   <text class="fig-muted" x="241" y="189" text-anchor="middle">?</text>
   <text class="fig-muted" x="33" y="210" text-anchor="middle">n</text>
   <text class="fig-muted" x="241" y="210" text-anchor="middle">bound</text>
@@ -73,7 +73,7 @@
   <g class="fig-card closed"><rect x="156" y="246" width="16" height="16"/></g>
   <text class="fig-closed" x="164" y="258" text-anchor="middle">✓</text>
   <text class="fig-muted" x="178" y="258">checked, p true</text>
-  <rect class="fig-fence" x="8" y="270" width="16" height="16"/>
+  <rect class="fig-open" x="8" y="270" width="16" height="16"/>
   <text class="fig-muted" x="16" y="282" text-anchor="middle">?</text>
   <text class="fig-muted" x="30" y="282">never checked</text>
   <path class="fig-line-accent" d="M164 268 V288" stroke-dasharray="3 3"/>

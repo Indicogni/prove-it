@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-01 "Fix the code" items: shipping the buggy definition, and the checks around it
 
-Status: open question (engine owner: §1, §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the lesson builder for 11-01.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §1, §2; integrator: §3). Not blocking: each item has a workaround in place. Recorded 2026-12-01 by the lesson builder for 11-01.
 
 ## 1. A starter cannot ship a buggy definition inside a GAP
 
@@ -34,3 +34,11 @@ Status: open question (engine owner: §1, §2; integrator: §3). Not blocking: e
 | §1 lands | the three `.lean` starters and solutions, READMEs | buggy version in the doc comment; README step 1 "type it into the gap" | `-- @shipped` region holding the buggy body with `-- GAP` on its last line; drop README step 1 and the quotation |
 | `DECISIONS/open-07-01-answers-reference.md` lands | `solutions/…/01-st-name-the-kind/ANSWERS.toml` | single strings, no `lesson` | `answer = ["a", "(a)"]` (and so on) with `lesson = "11-01"`; README may drop "without brackets" |
 | §3 lands | `vocabulary` in `01-ex2m-the-triangle-off-by-one/check.toml` | seven recursion constants | drop them |
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved.** `dev gen` accepts `-- @shipped` on a region that holds a `learner_defs` definition in any item (`Prove.lintItems`), so a fix-the-code starter can ship the buggy body.
+- **§2:** **Resolved.** `./prove dev vacuity` tries, for a `learner_defs` definition with a data result, a constant (`default`) and the identity (when it fits the types); each is caught by a hidden evaluation that fails (`#guard`, `example … := rfl`) or a refuted locked theorem (`./prove dev vacuity 11-gate`: "admitCar  a constant (`default`): caught (a hidden check fails for it: `admitCar 4 5 == 5` is false for your answer …)").
+- **§3:** **Resolved.** The structural-recursion plumbing (`PProd`, `PUnit`, `Unit`, `PSigma` and their parts) is always allowed by check 11, and the `match` keyword also allows any `*.match_<n>`; the eliminators of the signature's types stay under `match`. 01-ex2m can drop the listed constants.

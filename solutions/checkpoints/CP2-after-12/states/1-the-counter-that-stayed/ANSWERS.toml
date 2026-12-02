@@ -4,6 +4,14 @@
 # number or a lower-case word, so that a right reading cannot fail on its spelling (fixer round:
 # a copied tactic line and a term such as `k + 1` had several right spellings); the lessons to
 # revisit are in EXPLAIN.md.
+#
+# Maintainer notes moved from the shipped `checkpoints/CP2-after-12/states/1-the-counter-that-stayed/check.toml` (answer-leak lint):
+# CP2 states task 1 (read the proof state; CURRICULUM §4.8 CP2: the step where `induction` without
+# `generalizing` lost the needed hypothesis). The attempt is attempt/CountAttempt.lean: `n` sits
+# before the colon, `induction xs with` keeps it fixed, and in the branch where the reading is above
+# 100 the goal needs `countGo (n + 1) rest` while `ih` is about `countGo n rest`. Answers in
+# solutions/…/ANSWERS.toml. The proof inducts with `generalizing n`; copying the attempt fails in
+# that branch. New surface for 08-04: a counter with a guard, where one branch still closes by `ih`.
 
 # attempt/CountAttempt.lean, line 25: `induction xs with`.
 [lost_at]

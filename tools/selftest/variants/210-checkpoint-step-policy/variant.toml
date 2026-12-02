@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "a tactic introduced after the checkpoint's step (`simp_all`, 10-01) is refused at CP1, named as such (open-CP2-requests §2)"
+item     = "CP1-spec"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+check    = "policy"
+message  = 'not available yet at CP1: it is introduced in 10-01'
+owner    = "CLI"

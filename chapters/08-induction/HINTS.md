@@ -206,6 +206,18 @@ The answers are a hypothesis name and a term of the form `size (mirror …)`. Th
 ### 08-03-st hint 4
 The protected answers are `solutions/chapters/08-induction/exercises/03-st-one-child-forgotten/ANSWERS.toml`; the full proof is `OneChild.lean` in the same folder, and `EXPLAIN.md` there explains both.
 
+### 08-03-ex3 hint 1
+Two theorems. The first says that one rule, applied at the root of an expression, keeps its value. The second says that applying any such rule at every node, children first, keeps the value of the whole expression.
+
+### 08-03-ex3 hint 2
+For `eval_distribStep`, follow the rows of `distribStep`: `cases e`, and in the `mul` case `cases` on the right operand. Where `distribStep` returns its input, both sides compute to the same number (lesson 07-01). In the one row that rewrites, a `show` line restates the goal with `.eval` of the parts, and a library equation that multiplies out a product of a sum on the right finishes (lesson 07-02). For `eval_simplify`, induct on `e` (lesson 08-03); in each case open `simplify`, then use `hstep`, then open `Expr.eval`, then the hypotheses of the children.
+
+### 08-03-ex3 hint 3
+`eval_distribStep`: the rewriting case is `show a.eval * b.eval + a.eval * c.eval = a.eval * (b.eval + c.eval)` then `rw [Nat.mul_add]`; the other four are `rfl`. `eval_simplify`: the `num` case is `rw [simplify, hstep]`; the `add` and `mul` cases are `rw [simplify, hstep, Expr.eval, Expr.eval, iha, ihb]`.
+
+### 08-03-ex3 hint 4
+The full solution is `solutions/chapters/08-induction/exercises/03-ex3-a-sound-optimiser-pass/SoundPass.lean`, with a model explanation in `EXPLAIN.md` beside it.
+
 ### 08-03 check your explanation
 **A good answer, for 08-03-ex2 (depth of a mirror):**
 

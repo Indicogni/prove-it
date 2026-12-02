@@ -12,6 +12,5 @@ witness         = ["spend_ok_witness", "spend_refused_witness"]
 witness_applies = { spend_ok_witness = "spend_ok", spend_refused_witness = "spend_refused" }
 hypotheses      = "all-used"
 vocabulary      = ["ite", "Nat.decLe", "Nat.decLt", "instDecidableNot"]
-# Fixer round 1: `search = true` is a workaround (DECISIONS/open-11-construct-rows.md, restore table):
-# ite_eq_left and ite_eq_right have no 11-01 row yet. Remove it when the row lands.
-search     = true
+# The round-1 `search = true` workaround is gone: ite_eq_left and ite_eq_right are 11-01 rows
+# (DECISIONS/open-11-construct-rows.md, restore table).

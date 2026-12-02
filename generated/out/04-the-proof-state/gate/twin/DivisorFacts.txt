@@ -1,9 +1,9 @@
-04-gate-twin  DivisorFacts.lean  (theorem refl_and_links, theorem dvd_backward, theorem dvd_forward, theorem dvd_term, theorem dvd_sum_now, theorem dvd_end_now)
+04-gate-twin  DivisorFacts.lean  (theorem refl_and_bounds, theorem eq_backward, theorem sum_forward, theorem mutual_term, theorem dvd_sum_now, theorem dvd_end_now)
 elaborated: no errors
-chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:14:8: warning: declaration uses `sorry`
-chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:29:8: warning: declaration uses `sorry`
-chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:36:8: warning: declaration uses `sorry`
-chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:49:8: warning: declaration uses `sorry`
-chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:55:8: warning: declaration uses `sorry`
-chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:60:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry refl_and_links dvd_backward dvd_forward dvd_term dvd_sum_now dvd_end_now); fill the GAP regions next
+chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:16:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:31:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:38:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:51:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:57:8: warning: declaration uses `sorry`
+chapters/04-the-proof-state/gate/twin/DivisorFacts.lean:62:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry refl_and_bounds eq_backward sum_forward mutual_term dvd_sum_now dvd_end_now); fill the GAP regions next

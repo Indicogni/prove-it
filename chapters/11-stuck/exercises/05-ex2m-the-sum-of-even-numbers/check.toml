@@ -2,13 +2,11 @@
 # 11-05 core (math), kind (c) repaired by an exact value, the shape of examples/SumOddSquare.
 # g1: `rw [sumEven, ih]`, `simp only [Nat.add_mul, Nat.mul_add]` (or `rw [Nat.add_mul,
 # Nat.mul_add, …]`), `omega`; omega alone fails on the products (10-02: they are atoms). g2:
-# `exact ⟨n, sumEven_eq n⟩`. search = true only for Nat.add_mul and Nat.mul_add, proposed at 07-02
-# and not registered yet (DECISIONS/open-11-construct-rows.md); restore to the default when they
-# land. A direct induction on sumEven_pronic stops: ih gives some k with sumEven m = k * (k + 1)
+# `exact ⟨n, sumEven_eq n⟩`. Nat.add_mul and Nat.mul_add are introduced at 07-02 and 07-05
+# (DECISIONS/open-11-construct-rows.md), so the item needs no `search`. A direct induction on sumEven_pronic stops: ih gives some k with sumEven m = k * (k + 1)
 # and nothing ties k to m (at m = 1, a sum of 0 is 0 * 1, and 0 + 4 is no such product).
 expect     = "sorry sumEven_eq sumEven_pronic"
 goal       = "pass"
 locked     = ["sumEven_eq", "sumEven_pronic"]
 witness    = "none reason=neither theorem has a hypothesis"
 hypotheses = "all-used"
-search     = true

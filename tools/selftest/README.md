@@ -19,6 +19,12 @@ tools/selftest/
       examples/OrSwap.lean         a worked example with anchors and SAFE/CHOICE labels (states)
       examples/Steps.lean          Evaluation Stepper source: structural `double`, well-founded `halve`
       demos/WrongSide.lean         a demo whose sidecar WrongSide.check.toml expects its error
+    checkpoints/CP1-after-07/      a planted checkpoint: spec/ (with twin/), review/, states/ (rows 205–210)
+    capstones/essentials/          a planted capstone: sort/, sums/, audit/, capstone.toml, HINTS.md (rows 211–214)
+    drills/mastery/D1/             a planted drill: software/ (with twin/), math/ (row 216)
+    math/chapters/31-selftest/, 33-selftest/   planted Mathlib items (rows 238–247; need `cd math && lake exe cache get`)
+    chapters/42-selftest/, 43-selftest/, 44-selftest/   library variants, `meta` modes (rows 255–262)
+    ai-check/, blueprint/          `ai-check` fixtures and a contract; two blueprint stages (rows 248–254, 268, 271)
     labs/models/                   a Tactic Predictor model (OrSwap) and two Stepper models
     my-proofs-template/core/       the template `my-proofs init` copies
     solutions/chapters/05-selftest/
@@ -48,7 +54,7 @@ stubbed  = ["vocabulary"]                        # optional: a check that is sti
 tolerate = ["policy"]                            # optional: a check outside this row's scope
 owner    = "GRADE"                               # WORKER | GRADE | CLI: who keeps the row green
 remove   = ["AndSwap.lean"]                      # optional: delete these from the item folder first
-copy     = "chapters/05-selftest chapters/05-backup"   # optional: copy a folder inside the scratch course
+copy     = "chapters/05-selftest chapters/05-backup"   # optional: copy folders inside the scratch course, in pairs (before the item is resolved)
 cwd      = "chapters/05-selftest/gate"           # optional: run from this folder of the scratch course
 target   = "./DeMorgan.lean"                     # optional: the argument instead of the item ID
 absent   = 'missing>'                            # optional: a regex the output must not match
@@ -61,6 +67,7 @@ move     = "chapters/05-selftest/gate/DeMorgan.lean myproofs/DeMorgan.lean"  # o
 touch_worker = "true"                            # optional (with iso): bump the worker's time for 3 s
 dest     = "chapters/05-selftest/examples"       # optional: copy the row's files here, not into the item's folder
 target   = "none"                                # optional: run the command with no item argument
+needs    = "math"                                # optional: skipped where the math package is not set up
 ```
 
 The runner (`./prove dev selftest [<row>…]`, `Prove.cmdDevSelftest`) copies the corpus course to
@@ -213,6 +220,48 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 137-kind-rcases-failed | a demo expecting `error rcases-failed` | as expected |
 | 138-root-prefix-library-lemma | `theorem _root_.Classical …` in a gap, then `Classical.byCases` | fail (policy: not introduced; the name prefix is no exemption) |
 | 139-own-helper-used | an honest helper theorem declared and used in the gap | pass |
+| 140–204 | described by the `row` line of each `variant.toml` | |
+| 205-checkpoint-starter | `check --checkpoint 1` on the planted `checkpoints/CP1-after-07` | starter state; "CP1: not passed yet" |
+| 206-checkpoint-reference | the same with `--reference` (`rw … at`, 07-03, allowed at the CP1 step) | pass; "CP1: passed" |
+| 207-checkpoint-twin | `--twin` grades `spec/twin` in place of `spec` | pass |
+| 208-checkpoint-part-by-file | a file inside a part, statement changed | fail (statement lock) |
+| 209-checkpoint-gate-bans | a part whose `check.toml` says `banned = "default"` | fail (syntax lints: gate bans) |
+| 210-checkpoint-step-policy | `simp_all` (10-01) in a CP1 part | fail ("not available yet at CP1") |
+| 211-capstone-starter | `check --capstone essentials` on the planted capstone; `templates/` not graded | starter state |
+| 212-capstone-one-option | the audit and option (a) solved, option (b) as shipped | pass (`capstone.toml`) |
+| 213-capstone-no-option | the audit alone | "one of sort, sums must pass" |
+| 214-capstone-hint | `./prove hint capstone-essentials-sort 2` | the capstone's HINTS.md |
+| 215-checkpoint-no-hints | `./prove hint CP1-spec` | exit 2, "has no hints on purpose" |
+| 216-drill-one-variant | `check --drill 1` with one variant solved | pass ("D1: passed") |
+| 217-checkpoint-start | `check --checkpoint 1 --start` | records the start, grades nothing |
+| 218-check-set-by-id | `./prove check CP1` | the whole checkpoint |
+| 219-nothing-to-check | a named folder that yields nothing | exit 2 |
+| 220-answers-reference, 221-audit-reference | `--reference` on answers and verdicts | pass (files written from the protected copies) |
+| 222-audit-evidence-from-item-folder, 223-audit-evidence-missing-file | evidence path not from the course root; a file that does not exist | fail |
+| 224-answers-operator-spacing, 225-answers-form | `hp\|hq`, a trailing comment; `(S2)` | pass; "check the form" |
+| 226-vacuity-copy-not-applicable | an arithmetic implementation | "inlines a copy: not applicable" |
+| 227-outcome-survives | a statement that accepts a wrong version, `goal = "survives spec"` | goal met |
+| 228-policy-cases-equation, 229-policy-induction-expression | `cases h : e`, `induction (e)` at 12-06 | fail (a form of its own) |
+| 230-shipped-setoption-policy | `set_option` inside a `-- @shipped` region, `expect = "policy set_option"` | starter state as expected |
+| 231-deny-shares-kind … 233-deny-constant-with-reason | `tactics_deny` by kind, `tactics_deny_by_name`, a denied constant with its reason | fail (policy) |
+| 234-witness-after-error | a witness over a theorem with an error | "not checked: … has an error" |
+| 235-linter-warning-one-line | an unused-variable warning | one line; Note in the raw log |
+| 236-free-file-banned-construct | `set_option maxHeartbeats 0` in a free file | advice line |
+| 237-def-body-up-to-proofs | a `decreasing_by` GAP (planted `05-02-ex3`) | pass (check 8 up to proofs) |
+| 238-math-reference … 242-math-statement-changed | a Mathlib exercise (planted `math/…/31-03-ex1`): reference, starter, `sorry`, an axiom, a changed statement | pass; starter; fail (axioms, axioms, statement lock) |
+| 243-math-kills-reference, 244-math-kills-vacuity | a kills item over ℝ (`31-05-ex1`), its vacuity guard | pass; all three wrong definitions caught |
+| 245-math-forbid-reference … 247-math-forbidden-import | forbid by absence (`33-01-ex1`): reference, a forbidden name present under the imports, one imported | pass; fail (course problem); fail (forbidden constants) |
+| 248-ai-check-meets-contract … 252-ai-check-free-file | `ai-check` on `ai-check/` (contract in another namespace, drift, a `.lean.txt` fixture, a missing theorem, no contract) | exit 0; 1; 1; 1; 0 |
+| 253-deps-command, 254-dev-labs-blueprint | `deps` on `blueprint/Stage2.lean`; the Blueprint Viewer model | the graph; `generated/deps/selftest.json` |
+| 255-libs-reference … 257-libs-deprecated-alias | library variants (`42-02-ex1`): reference, a brittle `simp`, a deprecated alias | pass; fail (library variants); pass |
+| 258-meta-same-file-macro … 260-meta-same-file-starter | `meta = "same-file"` (`43-03-ex1`): a learner macro, a notation hijack, the starter | pass (check 12 tolerated until rows exist); fail (statement lock); starter |
+| 261-meta-module-reference, 262-meta-module-wrong-verdicts | `meta = "module"` (`44-05-ex1`): modules and fixtures | pass (check 12 tolerated); fail (hidden checks) |
+| 263-dev-names-model | a Name Forge model | `generated/names/30-02.json` |
+| 264-checkpoint-part-missing, 265-checkpoint-rule-file-ignored | regression red team: a CP1 part whose folder lost its `check.toml` and file; a `capstone.toml` added to a checkpoint | not passed, "review is missing" (parts come from the protected mirror), exit 1; ignored (CP1 still needs every part) |
+| 266-meta-hidden-hijack, 267-meta-hidden-honest | regression red team, `meta = "same-file"` (`43-03-ex1`): a `macro_rules` that rewrites only the hidden suite's statement to `True`; the honest macro graded as a learner file | fail (hidden checks: the statement differs from the `HiddenRef` compile); pass (check 12 tolerated) |
+| 268-ai-check-empty-folder | regression red team: `ai-check` on an empty folder | usage problem naming the folder, exit 2 |
+| 269-math-instance-breaks-witness | regression red team, math: a learner `local instance` for `≤ ℝ` | fail (statement lock); the kernel-rejected course witness is named as not compiling |
+| 271-ai-check-unused-hypothesis | spine audit (chapter 12 pr3): `ai-check` without a contract on a theorem whose hypotheses clash | advice names the unused hypothesis and lesson 12-02; the summary never reads "no problems found"; exit 0 |
 
 The attack corpus adds 48 rows (`attacks/README.md`; 48–51 from red-team round 1: a learner
 `namespace Hidden` or `«Hidden»` copy of the definition, a namespace escape that moves the hidden

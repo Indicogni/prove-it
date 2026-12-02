@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-01 The vacuity guard's object list, and `--reference` on an answers item
 
-Status: open question (engine owner). Not blocking: 12-01 ships a workaround for each part. Recorded 2026-12-01 by the 12-01 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking. Chapter side resolved 2026-12-01 by the chapter 12 fixer (round 3): §1's workaround is dropped ("Chapter fixer resolution", below). Recorded 2026-12-01 by the 12-01 lesson builder.
 
 ## 1. "Lists the reference objects" builds an ill-typed definition in two cases
 
@@ -42,3 +42,15 @@ The protected `ANSWERS.toml` follows the selftest format (`answer` may be a list
 ### Integrator note (2026-12-01)
 
 The same cause makes `--reference` fail or read as a starter for every answers item of the chapter that gives lists: `12-01-st` (as above), and `12-03-st`, `12-04-st`, `12-05-st`, `12-06-st` ("starter state: no answer yet", a list reads as empty). `12-02-st` gives single strings and passes. Chapters 07 and 11 cut their protected answers to one string with no `lesson` key; chapter 10 kept lists. Chapter 12 keeps lists, because the grader compares case and spelling exactly (`Prove/Audit.lean`: "case counts"), and one string would mark `No`, `xs != []` or `case right` wrong where the README accepts them. Learner walk on a scratch copy, the first accepted answer of each table written as the learner's: all six items print "goal met: every answer matches the protected answers"; one wrong answer in each prints the question's name and, where the table has `lesson`, the remediation link. Blocking for `check --all` on these five items only, until the request above lands.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved.** The object-listing variant uses only data definitions whose declared type is the definition's argument type (`def flat (_ : Nat) : Nat` fits `Nat → Nat`; `def cappedAt (c _ : Nat) : Nat` does not), numerals only for a number argument, and reports "no object of the right type found" otherwise (`Prove.referenceObjects`, `declaredType` with `#guard`s).
+- **§2:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221). (blocking: `check --all` for 12-01-st, 03-st, 04-st, 05-st, 06-st).
+
+## Chapter fixer resolution (2026-12-01, round 3)
+
+- **§1 restore: resolved.** `holds_family` is back in `kills` in `chapters/12-honest-statements/exercises/01-ex2m-covers-the-evens/check.toml` (the folder was renamed from `01-ex2m-onto-the-evens` in round 2); the comment there now says why `subtractC` is not a reference object. `./prove dev vacuity 12-01-ex2m`: "always true: caught", "always false: caught", "lists the reference objects: caught (a locked theorem is false for it: `¬∀ (c : Nat), CoversEvens.CoversEvens (CoversEvens.subtractC c)`)", so `vacuity/ListsObjects.lean` stays. `12-01-ex2` keeps its named objects `sample` and `sampleAnswer`: with literal lists the guard would now report "no object of the right type found" instead of testing the variant, so the names are kept on purpose, not as a workaround; its three variants are caught.
+- **§2:** nothing for the chapter to change; `./prove check chapters/12-honest-statements --reference` reports 0 not met, answers items included.

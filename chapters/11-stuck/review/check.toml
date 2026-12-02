@@ -5,14 +5,12 @@
 # theorem and the witness carry `sorryAx` without a warning of their own (local tag
 # `sorry-warns-users`), which `./prove axioms` shows. The fix proves the `have` with
 # `rw [refill, ite_eq_right hc]`. Policy: lesson 11-06 (the chapter's last lesson, core paths).
-# The fix's `by_cases hc : tokens + amount ≤ cap` waits on the `«term_+_»` and `«term_≤_»`
-# rows, and `ite_eq_right` on DECISIONS/open-11-construct-rows.md (open-11-gate-requests.md §1).
+# The fix's `by_cases hc : tokens + amount ≤ cap` uses the 01-01/01-02 operator rows and
+# `ite_eq_right` its 11-01 row (DECISIONS/open-11-construct-rows.md).
 expect          = "sorry refill_le refillAll_le refillAll_le_witness"
 goal            = "pass"
 locked          = ["refill_le", "refillAll_le"]
 witness         = ["refillAll_le_witness"]
 witness_applies = { refillAll_le_witness = "refillAll_le" }
 hypotheses      = "all-used"
-# Fixer round 1: `search = true` is a workaround (DECISIONS/open-11-construct-rows.md, restore table):
-# ite_eq_left and ite_eq_right have no row yet. Remove it when the 11-01 row lands.
-search          = true
+# The round-1 `search = true` workaround was removed when the 11-01 rows landed.

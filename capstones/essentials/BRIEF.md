@@ -7,11 +7,11 @@ This brief is the whole task. `README.md` is the overview; `RUBRIC.md` scores th
 
 | # | Deliverable | Where | Graded by |
 |---|---|---|---|
-| D1 | **One option, proved**: (a) the sort, or (b) the sums | `sort/InsertionSort.lean` or `sums/Sums.lean` | `./prove check --capstone essentials` (not available yet: README, "Checking your work") |
-| D2 | **The audit part**: a verdict with its evidence, a taxonomy tag, a statement comparison, the contract's round trip proved honestly, and a witness | `audit/VERDICTS.toml`, `audit/ANSWERS.toml`, `audit/AuditFix.lean` | `./prove check --capstone essentials` (not available yet) |
+| D1 | **One option, proved**: (a) the sort, or (b) the sums | `sort/InsertionSort.lean` or `sums/Sums.lean` | `./prove check --capstone essentials` (README, "Checking your work") |
+| D2 | **The audit part**: a verdict with its evidence, a taxonomy tag, a statement comparison, the contract's round trip proved honestly, and a witness | `audit/VERDICTS.toml`, `audit/ANSWERS.toml`, `audit/AuditFix.lean` | `./prove check --capstone essentials` |
 | D3 | **Four documents**: statements, contract, decisions, memo | copies of `templates/*` in your private work folder | you, against `RUBRIC.md` |
 
-D1 and D2 are graded by tools, once the grader lands. D3 is self-graded: no tool can tell whether your English sentence says what your Lean statement says, and that comparison is the skill the documents train.
+D1 and D2 are graded by tools: `./prove check capstones/essentials/<part>` grades one part, and `./prove check --capstone essentials` grades the audit part with your option and records the result for `./prove progress`. D3 is self-graded: no tool can tell whether your English sentence says what your Lean statement says, and that comparison is the skill the documents train.
 
 ## The rules for D1 and D2
 

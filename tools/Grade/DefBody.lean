@@ -63,6 +63,19 @@ def generatedFor (t : Name) (n : Name) (ci : ConstantInfo) : Bool :=
         "ctorIdx", "injEq", "inj", "sizeOf_spec"].contains s | _ => false) ||
     (match ci with | .defnInfo d => (body d.value matches .proj ..) | _ => false))
 
+/-- `e` with every proof in it replaced by one placeholder, read in `env`; `none` when it cannot
+be read. Two bodies that differ only in proofs are the same definition (proof irrelevance): a
+`decreasing_by` proved by `sorry` is inlined, a real one becomes an auxiliary theorem
+(open-09-engine-requests §1). -/
+def eraseProofs (env : Environment) (e : Expr) : IO (Option Expr) := do
+  try
+    let ctx : Core.Context := { fileName := "<grader>", fileMap := default, maxHeartbeats := 0 }
+    let x : MetaM Expr := Meta.transform e (pre := fun t => do
+      if ← (try Meta.isProof t catch _ => pure false) then return .done (.const `_proof []) else return .continue)
+    let (r, _) ← (x.run' {} {}).toIO ctx { env }
+    return some r
+  catch _ => return none
+
 def checkDefBodies : Check := fun c => do
   let (thms, roots) := e1Roots c
   let reached := (reach c.challenge c.challengeIdx roots).filter fun n =>
@@ -91,6 +104,12 @@ def checkDefBodies : Check := fun c => do
       | none => some "it is missing from your file"
       | some b => if !c.inGraded n then some "it is not declared in your file" else
         infoDiff (exempt n) a b (match a with | .inductInfo i => ctorsSame i.ctors | _ => true)
+    -- a body that differs only in its proofs is the same definition
+    let why? ← match why?, a, c.graded.find? n with
+      | some "its body changed", .defnInfo x, some (.defnInfo y) => do
+        let (ex, ey) := (← eraseProofs c.challenge x.value, ← eraseProofs c.graded y.value)
+        pure (if ex.isSome && ex == ey then none else why?)
+      | w, _, _ => pure w
     if let some (_, msg) := defChanges.find? (·.1 == n) then
       -- a learner's own definition with another type: name it as theirs (red-team round 3)
       reported := reported.insert u

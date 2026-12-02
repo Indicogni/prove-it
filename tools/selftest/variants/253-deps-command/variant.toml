@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`./prove deps`: the declaration graph with `sorry` status (a lemma with `sorry`, a theorem blocked by it, the edges it uses)"
+item    = "05-01-ex1"
+command = "deps Stage2.lean"
+target  = "none"
+cwd     = "blueprint"
+exit    = 0
+message = '4 declarations, 1 with `sorry`, 1 blocked(.|\n)*bound_pos \(theorem, line 11\): proved; uses bound(.|\n)*lt_bound \(theorem, line 15\): sorry(.|\n)*main \(theorem, line 18\): blocked; uses bound, bound_pos, lt_bound'
+owner   = "CLI"

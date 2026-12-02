@@ -14,7 +14,7 @@ Addition on `Nat` is defined by two equations, both about the number on the righ
 3. In the step case, read the goal and `ih`. The goal has `k + 1` on the right of two sums; use `show` to write the goal as the definition of `+` computes it, so that the left side of `ih` appears in it. The rule: `a + (k + 1)` computes to `(a + k) + 1`, whatever `a` is. On the left, `(m + 1) + (k + 1)` becomes `(m + 1 + k) + 1`; work out the right side the same way. Then use `ih`.
 4. Delete the `-- GAP` marker.
 
-The step uses only the definition of `+`. `omega` would prove the theorem in one line, because it is linear arithmetic, so this exercise turns `omega` off and asks for `induction`.
+The step uses only the definition of `+`. `omega` would prove the theorem in one line, because it is linear arithmetic, so this exercise turns `omega` off and asks for `induction`. It also turns off {{name Nat.add_comm}} and {{name Nat.add_assoc}} from {{lesson 07-02}}: with them, the step could reach `rfl` without `ih`.
 
 File: `chapters/08-induction/exercises/01-ex2m-successor-on-the-left/SuccAdd.lean`
 

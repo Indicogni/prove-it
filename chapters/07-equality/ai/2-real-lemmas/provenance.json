@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 07-05 as a correct item, the counterpart of 07-ai1. The assistant's repair is a three-link `calc` chain citing `List.append_nil`, `List.length_append` and `Nat.add_comm`; each exists, states what the message says, and matches its link. The evidence is the three `#check` cards, the build and the axiom list, with two kills for the statement."
+}

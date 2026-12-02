@@ -86,13 +86,13 @@ The **focus dot** `·` (typed `\.`) starts a block that sees the first goal alon
 
 **For mathematicians.** A `·` block is one claim of "We prove both claims. Claim 1: … Claim 2: …"; nested dots are sub-claims.
 
-**Worked example** (`examples/CommonDivisor.lean`):
+**Worked example** (`examples/DivisorBetween.lean`):
 
 ```lean
-theorem common_divisor (a b c : Nat) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ b ∧ a ∣ c := by
+theorem divisor_between (d n : Nat) (hn : 0 < n) (hd : d ∣ n) : 0 < d ∧ d ≤ n := by
   constructor -- @at c1 -- @safe
-  · exact hab -- @at c2 -- @safe
-  · exact Nat.dvd_trans hab hbc -- @at c3 -- @safe
+  · exact Nat.pos_of_dvd_of_pos hd hn -- @at c2 -- @safe
+  · exact Nat.le_of_dvd hn hd -- @at c3 -- @safe
 ```
 
 **The real mistakes.**
@@ -194,14 +194,14 @@ Naming a fact pays when it is used twice: worked backward, `examples/PayoutRelea
 
 **For mathematicians.** `have` is "We first show that …", `suffices` is "It suffices to show that …", `show` is "We must show that …"; in Lean each one is checked.
 
-**Worked example** (`examples/DivisorChainForward.lean`):
+**Worked example** (`examples/SumBoundForward.lean`):
 
 ```lean
-theorem dvd_chain_suffices (a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) :
-    a ∣ d := by
-  suffices hac : a ∣ c by -- @at r1 -- @choice
-    exact Nat.dvd_trans hac hcd -- @at r2 -- @safe
-  exact Nat.dvd_trans hab hbc -- @at r3 -- @safe
+theorem sum_le_suffices (d a b : Nat) (hpos : 0 < a + b) (hda : d ∣ a) (hdb : d ∣ b) :
+    d ≤ a + b := by
+  suffices hsum : d ∣ a + b by -- @at r1 -- @choice
+    exact Nat.le_of_dvd hpos hsum -- @at r2 -- @safe
+  exact Nat.dvd_add hda hdb -- @at r3 -- @safe
 ```
 
 **The real mistakes.**
@@ -210,11 +210,11 @@ theorem dvd_chain_suffices (a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd 
 
 ```text
 error: Type mismatch
-  hbc
+  hda
 has type
-  b ∣ c
+  d ∣ a
 but is expected to have type
-  a ∣ c
+  d ∣ a + b
 ```
 
 - Writing a goal that is not the goal: `show verified ∧ signedIn` on `signedIn ∧ verified` fails (`demos/ShowChecksTheGoal.lean`).
@@ -242,11 +242,12 @@ fun p q hp hq => ⟨hp, hq⟩
 
 **For mathematicians.** Curry–Howard: a proof of an implication is a function, and a proof of a conjunction is a pair.
 
-**Worked example** (`examples/DivisorChainTerm.lean`):
+**Worked example** (`examples/SumBoundTerm.lean`):
 
 ```lean
-theorem dvd_chain_term (a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) : a ∣ d :=
-  Nat.dvd_trans (Nat.dvd_trans hab hbc) hcd
+theorem sum_bound_term (d a b : Nat) (hpos : 0 < a + b) (hda : d ∣ a) (hdb : d ∣ b) :
+    d ∣ a + b ∧ d ≤ a + b :=
+  ⟨Nat.dvd_add hda hdb, Nat.le_of_dvd hpos (Nat.dvd_add hda hdb)⟩
 ```
 
 **The real mistakes.**

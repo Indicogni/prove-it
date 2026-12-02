@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Getting set up
 
+<!-- build-phase -->
 > **Version 2 is being built.** The setup below is the finished design. Until the first release, `./prove` and its commands are under construction on this branch, and some steps may stop with a message saying a command is not built yet.
+<!-- /build-phase -->
 
 You need Lean 4, pinned to one exact build, and the course engine `./prove`. Chapter 00 needs neither: it runs in your browser at [indicogni.com/learn/prove-it/](https://indicogni.com/learn/prove-it/). From chapter 01 on, pick one of three ways in. Each ends with `./prove doctor` printing "Ready."
 
@@ -9,7 +11,9 @@ The course repository is [github.com/Indicogni/prove-it](https://github.com/Indi
 
 ## What it takes
 
+<!-- build-phase -->
 These are the design-time measurements. They are replaced by figures measured on a clean machine (`generated/env.json`) before the first release.
+<!-- /build-phase -->
 
 | Part | Disk | Memory | When you need it |
 |---|---|---|---|
@@ -75,6 +79,6 @@ The same care applies to AI tools: do not paste proprietary code, unpublished re
 
 - `lake: command not found`: add `~/.elan/bin` to your `PATH`, or open a new terminal after running `get-tools`.
 - `SHA-256 mismatch`: the download was damaged or changed upstream. Run `get-tools` again; if it still fails, write to feedback@indicogni.com.
-- "imports are out of date" in the editor: use **Lean 4: Restart File** from the command palette.
+- "imports are out of date" in the editor: use **Lean 4: Server: Restart File** from the command palette.
 - Exit codes of `./prove`: 0 means passed or the expected outcome was met, 1 means the file does not do what its header says, 2 means a setup problem.
 - Every run keeps its raw log under `.prove-out/`.

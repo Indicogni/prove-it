@@ -79,3 +79,11 @@ jobs:
       - name: DECISIONS.md index is current
         if: ${{ !cancelled() }}
         run: node scripts/ci/decisions-index.mjs --check
+
+      - name: Untrusted fixtures are bannered and inert (§7.12, §13.6)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/fixture-lint.mjs
+
+      - name: No answers in shipped checkpoint check.toml comments
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/answer-leak-lint.mjs

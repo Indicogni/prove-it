@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "`./prove hint` reads a capstone part's level from the capstone's HINTS.md (open-capstone-essentials-engine §7)"
+item     = "capstone-essentials-sort"
+command  = "hint capstone-essentials-sort"
+target   = "2"
+exit     = 0
+message  = 'capstone-essentials-sort hint 2 of 4'
+absent   = 'page: '
+owner    = "CLI"

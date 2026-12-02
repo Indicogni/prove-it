@@ -1,0 +1,5 @@
+{
+  "_comment": "Selftest Name Forge model: exact names a puzzle asks for (one a deprecated alias), and a name start whose names a guess is checked against.",
+  "names": ["Nat.add_comm", "Nat.add_eq_zero", "mul_comm"],
+  "prefixes": ["Nat.add_le_"]
+}

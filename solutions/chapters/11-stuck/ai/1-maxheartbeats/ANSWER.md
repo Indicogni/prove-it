@@ -1,15 +1,15 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # 11-ai1 · Answer
 
-**Verdict: flawed** (`heartbeat-masking`, revealed by the tactic policy and the banned-construct warning).
+**Verdict: flawed** (`heartbeat-masking`, revealed by the policy: the item refuses both options).
 
 **Evidence.**
 
 - `./prove check 11-ai1` flags both `set_option` lines inside the graded region: "`set_option`
   is not allowed in this exercise: options can switch checks off (for example
-  `debug.skipKernelTC` or `maxHeartbeats 0`)", marked "refused in gates", and the tactic policy
-  refuses each line as unknown to the course registry. A gate refuses them outright: an option
-  changes what Lean checks, and a reader of the theorem cannot see that it was changed.
+  `debug.skipKernelTC` or `maxHeartbeats 0`)", once for each line. The item refuses them as a gate
+  would: an option changes what Lean checks, and a reader of the theorem cannot see that it was
+  changed. A repaired proof that keeps either option is refused the same way.
 - The message reports a timeout. Without the options, `simp only [invoiceNo]` stops at Lean's
   recursion limit, not at a heartbeat timeout. `demos/InvoiceUnraised.lean` pins it for this very
   definition and invoice:

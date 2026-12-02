@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "`check --drill 1`: a drill passes when one variant passes (CURRICULUM §4.13)"
+item     = "D1-software"
+command  = "check --drill 1"
+target   = "none"
+verdict  = "pass"
+exit     = 0
+message  = 'D1: passed \(software;'
+also     = 'tactics within the drills policy'
+owner    = "CLI"

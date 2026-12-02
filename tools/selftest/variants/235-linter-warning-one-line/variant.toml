@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a linter warning prints on one line; its Hint and Note stay in the raw log (open-04-engine-messages §3)"
+item    = "05-06-ex1"
+file    = "PerTheorem.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'warning: Variable name `extra` is not explicitly referenced\.\n'
+absent  = 'Note: This linter can be disabled'
+log     = 'Note: This linter can be disabled'
+owner   = "CLI"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03-02 The construct `⟨hp, hq⟩` cannot be written in lesson front matter
 
-Status: open. Blocking for 03-02's "lint: 0 errors" (§16.2). Same cause as `DECISIONS/open-02-01-front-matter-constructs.md`, which already names this lesson; this file records 03-02's side. Owner: site (`site/lib/md.mjs` `parseFrontMatter`) and engine (the front-matter reader behind `./prove dev gen`), or the integrator (the token's spelling in `chapters/03-statements-are-types/chapter.json` and the schedule). Recorded 2026-12-01 by the 03-02 lesson builder.
+Status: open. Blocking for 03-02's "lint: 0 errors" (§16.2). Same cause as `DECISIONS/open-02-01-front-matter-constructs.md`, which already names this lesson; this file records 03-02's side. Owner: site (`site/lib/md.mjs` `parseFrontMatter`) and engine (the front-matter reader behind `./prove dev gen`), or the integrator (the token's spelling in `chapters/03-statements-are-types/chapter.json` and the schedule). Recorded 2026-12-01 by the 03-02 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
 
 ## Evidence
 
@@ -20,6 +20,8 @@ The front matter keeps the scheduled list unchanged, so it matches `chapter.json
 ## Request
 
 As in open-02-01: accept double-quoted flow-list items that contain `,` in both front-matter parsers and compare the unquoted text with `chapter.json`; or have the integrator respell the token without a comma (for example `⟨hp,hq⟩` or `⟨…⟩ for ∧`) in `chapter.json`, the schedule data and the registry row together. If the token is respelled, 03-02 changes its front matter to match in the same round.
+
+**Site owner, 2026-12-01: resolved.** As `open-02-01-front-matter-constructs.md`: write `"⟨hp, hq⟩"` quoted.
 
 ## Integrator note (chapter 03 integrator, 2026-12-01)
 

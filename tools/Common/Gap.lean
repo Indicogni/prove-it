@@ -241,6 +241,9 @@ def editedMessage (ln : Nat) (expected found : String) : String :=
   else if trim expected == trim found then
     s!"{base} Only its indentation differs; restore it as `{expected}`."
   else if isBlank expected then s!"{base} The original line is blank."
+  -- a ` by` added to a statement's last line (open-03-engine-requests §4)
+  else if trimRight found == trimRight expected ++ " by" then
+    s!"{base} The original line is `{trim expected}`: leave it as it is, and to write a tactic proof put `by` at the start of the GAP region below it."
   else s!"{base} The original line is `{trim expected}`."
 
 /-- Outside GAP regions the learner file equals the solution file byte for byte, after
@@ -311,6 +314,8 @@ Each region body of the solution is replaced by the starter's placeholder:
   including the first line whose code ends with `:=` or `:= by` are kept (the header), and the
   rest becomes one line `<indent>sorry -- GAP`, with the indentation of the first line after the
   header (or the header's indentation plus two spaces).
+* A body whose first non-blank line is a metaprogramming command (`macro`, `syntax`, `notation`,
+  `elab`, …; `meta` items): one comment line `<indent>-- GAP`, a marker that elaborates.
 * Any other body (a gap around a proof body only): one line `<indent>sorry -- GAP`, with the
   indentation of the body's first non-blank line.
 
@@ -325,6 +330,12 @@ private def startsDecl (line : String) : Bool :=
   let t := trimLeft line
   declStarts.any (fun p => t.startsWith p)
 
+/-- Commands of the metaprogramming items (`meta`, §7.8): a gap that starts with one is a list of
+commands, so its starter placeholder is a comment line `-- GAP` (a marker that elaborates). -/
+private def metaStarts : List String :=
+  ["macro ", "macro_rules", "syntax ", "notation", "infix", "prefix ", "postfix ", "elab ", "elab_rules",
+   "declare_syntax_cat", "initialize "]
+
 private def endsHeader (line : String) : Bool :=
   let t := trimRight (blankCommentsAndStrings line)
   t.endsWith ":=" || t.endsWith ":= by"
@@ -334,7 +345,13 @@ def placeholderBody (r : GapRegion) (body : Array String) : Except GapError (Arr
   if r.kind == .helpers then return #[]
   if body.any isPlaceholder then return body
   let some start := body.findIdx? (!isBlank ·) | return #["  " ++ placeholderText]
+  if metaStarts.any (fun (p : String) => (trimLeft body[start]!).startsWith p) then return #[indentOf body[start]! ++ "-- GAP"]
   if startsDecl body[start]! then
+    -- a definition by equations (`def f : A → B` then `| … => …` lines, open-CP2-requests §4.1):
+    -- its header is kept and the alternatives become `:= sorry`
+    if let some eq := (body.extract start body.size).findIdx? (fun l => (trimLeft l).startsWith "| ") then
+      if !((body.extract start (start + eq)).any endsHeader) && eq > 0 then
+        return (body.extract 0 (start + eq)).push (indentOf body[start]! ++ "  := " ++ placeholderText)
     let some h := (body.extract start body.size).findIdx? endsHeader
       | throw { line := r.openLine + 1 + start,
                 msg := s!"GAP {r.id}: no line of the declaration header ends with `:=` or `:= by`, so the starter cannot be reconstructed" }
@@ -375,6 +392,9 @@ def expectedStarter (solution starter : String) : Except GapError String := do
   reconstructWith solution fun id => (st.regions.find? (·.id == id)).map st.body
 
 /-! ## Tests -/
+
+#guard (reconstructChallenge "-- >>> GAP s1 (core): x\ndef f : Nat → Nat\n  | 0 => 1\n  | n + 1 => n\n-- <<< GAP s1\n").toOption ==
+  some "-- >>> GAP s1 (core): x\ndef f : Nat → Nat\n  := sorry -- GAP\n-- <<< GAP s1\n"
 
 private def solA : String := "namespace AndSwap
 -- >>> GAP g1 (warm-up): split the conjunction, then use each hypothesis.
@@ -446,8 +466,10 @@ end AndSwap
 -- an `either` false slot keeps its placeholder
 #guard reconstructChallenge "-- >>> GAP s2 (core): x\ntheorem t : False := by\n  sorry -- GAP\n-- <<< GAP s2" ==
   .ok "-- >>> GAP s2 (core): x\ntheorem t : False := by\n  sorry -- GAP\n-- <<< GAP s2"
--- a declaration without a `:=` header is an authoring error
-#guard (reconstructChallenge "-- >>> GAP s1 (core): x\ndef f : Nat → Nat\n  | n => n\n-- <<< GAP s1").toBool == false
+-- a declaration without a `:=` header and without equations is an authoring error
+#guard (reconstructChallenge "-- >>> GAP s1 (core): x\ndef f : Nat → Nat\n-- <<< GAP s1").toBool == false
+#guard (reconstructChallenge "-- >>> GAP s1 (core): x\nmacro \"t\" : tactic => `(tactic| rfl)\n-- <<< GAP s1").toOption ==
+  some "-- >>> GAP s1 (core): x\n-- GAP\n-- <<< GAP s1"
 -- a `-- @shipped` region: the challenge gets the placeholder, the expected starter keeps the
 -- starter's body, and the marker is not part of the task
 private def solR : String := "theorem t (p : Prop) (hp : p) : p ∧ p := by\n  -- >>> GAP g1 (review): fix it. -- @shipped\n  exact ⟨hp, hp⟩\n  -- <<< GAP g1\n"

@@ -1,4 +1,5 @@
-07-05-ex2m  NextSquare.lean  (theorem next_square)
+07-05-ex2m  NextSquare.lean  (theorem next_square, theorem add_le_add_int)
 elaborated: no errors
-chapters/07-equality/exercises/05-ex2m-the-next-square/NextSquare.lean:12:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry next_square); fill the GAP regions next
+chapters/07-equality/exercises/05-ex2m-the-next-square/NextSquare.lean:13:8: warning: declaration uses `sorry`
+chapters/07-equality/exercises/05-ex2m-the-next-square/NextSquare.lean:33:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry next_square add_le_add_int add_le_add_int_witness); fill the GAP regions next

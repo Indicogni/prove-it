@@ -44,7 +44,7 @@ theorem one_outgrows_all : ∃ k : Nat, ∀ t : Nat, t < backoff k := by
 theorem one_outgrows_all_neg : ¬ ∃ k : Nat, ∀ t : Nat, t < backoff k := by
   -- >>> GAP g4 (gate): refute claim 2, or leave it as shipped and prove claim 2 above.
   rintro ⟨k, hk⟩
-  exact Nat.lt_irrefl (backoff k) (hk (backoff k))
+  exact Nat.lt_asymm (hk (backoff k)) (hk (backoff k))
   -- <<< GAP g4
 
 /-- Claim 3: every wait of the backoff is an odd number of seconds, or a whole number of

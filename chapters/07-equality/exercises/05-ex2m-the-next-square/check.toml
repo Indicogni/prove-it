@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: MIT
-# Core 07-05-ex2m (math variant). Link terms are course text (integrator request §1). omega alone
+# Core 07-05-ex2m (math variant). Link terms are course text (stage I of the fade, AUTHORING §3.3). omega alone
 # refuses the whole statement (products of unknowns), and the first three links each have a product
 # to multiply out or tidy, so the rewrites are needed; tactics_require keeps one in the proof.
-expect          = "sorry next_square"
+# add_le_add_int (spine review round 4, Mathlib readiness): a `calc` chain of `≤` over `Int`; each
+# link uses one hypothesis. The witness applies it at values where both hypotheses hold.
+expect          = "sorry next_square add_le_add_int add_le_add_int_witness"
 goal            = "pass"
-locked          = ["next_square"]
-witness         = "none reason=no hypotheses: the statement is about every n"
+locked          = ["next_square", "add_le_add_int"]
+witness         = ["add_le_add_int_witness"]
+witness_applies = { add_le_add_int_witness = "add_le_add_int" }
 hypotheses      = "all-used"
 tactics_require = { next_square = ["rw"] }

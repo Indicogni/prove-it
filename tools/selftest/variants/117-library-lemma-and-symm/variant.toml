@@ -6,5 +6,5 @@ command = "check"
 verdict = "fail"
 exit    = 1
 check   = "policy"
-message = '`And.symm` is not introduced in the course yet'
+message = '`And.symm` is a real library name, but it is not introduced in the course yet'
 owner   = "GRADE"

@@ -28,7 +28,7 @@ theorem one_exceeds_all : ∃ n : Nat, ∀ m : Nat, m < a n := by
 theorem one_exceeds_all_neg : ¬ ∃ n : Nat, ∀ m : Nat, m < a n := by
   -- >>> GAP g2 (gate): refute claim 1, or leave it as shipped and prove claim 1 above.
   rintro ⟨n, hn⟩
-  exact Nat.lt_irrefl (a n) (hn (a n))
+  exact Nat.lt_asymm (hn (a n)) (hn (a n))
   -- <<< GAP g2
 
 /-- Claim 2: for any sequence `u`, the terms `u (0 + n)` and `u (n + 0)` are equal. -/

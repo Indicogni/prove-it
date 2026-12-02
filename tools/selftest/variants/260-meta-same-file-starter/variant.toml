@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "`meta` items: a gap of commands (`macro`, `elab`, `initialize`) ships a `-- GAP` comment line, so the starter elaborates and is in its starter state"
+item    = "43-03-ex1"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: as shipped, as expected'
+owner   = "CLI"

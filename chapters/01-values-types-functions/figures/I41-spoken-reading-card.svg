@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 282" role="img">
+  <title>Each of six symbols in a proof state has a spoken reading: ⊢ the goal is, ∧ and, → to between types and implies between statements, ∀ for all, ∃ there exists, ¬ not</title>
+  <desc>A reference card with three columns: the symbol, how to read it aloud, and how to type it in the editor. Row 1: the turnstile ⊢ is read "the goal is" and typed backslash, vertical bar, hyphen. Row 2: the wedge ∧ is read "and" and typed backslash and. Row 3: the arrow → is read "to" between types, as in Nat → Nat, and "implies", or "if … then", between statements; it is typed backslash to. Row 4: the turned A ∀ is read "for all" and typed backslash forall. Row 5: the turned E ∃ is read "there exists" and typed backslash exists. Row 6: the hook ¬ is read "not" and typed backslash not. The typing column is drawn in a lighter colour and labelled "type it", because reading comes first and typing comes later.</desc>
+  <g class="fig-card"><rect x="4" y="4" width="292" height="274" rx="8"/></g>
+  <text class="fig-label" x="38" y="26" text-anchor="middle">symbol</text>
+  <text class="fig-label" x="78" y="26">read aloud</text>
+  <text class="fig-muted" x="206" y="26">type it</text>
+  <path class="fig-line" d="M14 36 H286"/>
+  <text class="fig-goal" x="38" y="61" text-anchor="middle"><tspan font-size="17">⊢</tspan></text>
+  <text class="fig-ink" x="78" y="60">the goal is</text>
+  <text class="fig-muted" x="206" y="60">\|-</text>
+  <text class="fig-goal" x="38" y="95" text-anchor="middle"><tspan font-size="17">∧</tspan></text>
+  <text class="fig-ink" x="78" y="94">and</text>
+  <text class="fig-muted" x="206" y="94">\and</text>
+  <text class="fig-goal" x="38" y="129" text-anchor="middle"><tspan font-size="17">→</tspan></text>
+  <text class="fig-ink" x="78" y="128">to <tspan class="fig-muted">(between types)</tspan></text>
+  <text class="fig-ink" x="78" y="146">implies, or if … then</text>
+  <text class="fig-muted" x="78" y="164">(between statements)</text>
+  <text class="fig-muted" x="206" y="128">\to</text>
+  <text class="fig-goal" x="38" y="199" text-anchor="middle"><tspan font-size="17">∀</tspan></text>
+  <text class="fig-ink" x="78" y="198">for all</text>
+  <text class="fig-muted" x="206" y="198">\forall</text>
+  <text class="fig-goal" x="38" y="233" text-anchor="middle"><tspan font-size="17">∃</tspan></text>
+  <text class="fig-ink" x="78" y="232">there exists</text>
+  <text class="fig-muted" x="206" y="232">\exists</text>
+  <text class="fig-goal" x="38" y="267" text-anchor="middle"><tspan font-size="17">¬</tspan></text>
+  <text class="fig-ink" x="78" y="266">not</text>
+  <text class="fig-muted" x="206" y="266">\not</text>
+</svg>

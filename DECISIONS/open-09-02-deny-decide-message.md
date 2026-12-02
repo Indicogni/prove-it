@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09-02 A `decide` refused by `tactics_deny` is reported as "introduced in 23-05"
 
-Status: open (engine owner). Not blocking: the item grades correctly; only the wording misleads. Recorded 2026-12-01 by the 09-02 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: the item grades correctly; only the wording misleads. Recorded 2026-12-01 by the 09-02 lesson builder.
 
 ## Evidence
 
@@ -21,3 +21,9 @@ The item keeps the deny. Its README says that the check refuses `decide` and `tr
 ## Request
 
 When a tactic in `tactics_deny` matches, report it as denied ("`decide` is not allowed in this exercise"), before looking for another registry entry of the same kind.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved** with open-03-03-decide-deny-message (row 231).

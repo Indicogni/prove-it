@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09 Schedule rows chapter 09 needs: `split` on the Essentials path, and the constants it introduces
 
-Status: **BLOCKING** for chapter 09's definition of done (§16.2, "every reference solution passes its policy"). Open: the owner ruling below first, then the integrator (`generated/schedule.tactics.json`, `generated/schedule.constructs.json`) and the engine owner (registry entries). Recorded 2026-12-01 by the chapter 09 lead; re-checked on the real tree by the chapter 09 fixer, round 2, 2026-12-01 (nothing below has landed yet).
+Status: **resolved** 2026-12-01. Engine requests resolved by the engine owner and integrator requests by the integrator (sections below); owner ruling yes (DECISIONS/0006 #10); §5 (the Mathlib live link) resolved by the chapter 09 fixer, round 3 ("Chapter 09 fixer resolution", below), who re-ran every reference on the real tree and recorded the verdicts in `AUDIT-LOG/09.md`. Nothing in this file blocks chapter 09 any more.
 
 ## Owner ruling needed (yes or no)
 
@@ -13,6 +13,8 @@ Status: **BLOCKING** for chapter 09's definition of done (§16.2, "every referen
 No ruling had been recorded in `DECISIONS/0000-owner-rulings.md` on 2026-12-01, so the chapter still ships the `split` version.
 
 **Also affected: the Essentials capstone** (added 2026-12-01 by the essentials capstone fixer). Its option (a) and its hand mutant `solutions/capstones/essentials/sort/mutants/M1` (`split` in `insert_sorted`) relied on `split` being off the Essentials path. Either ruling is now safe for it: `capstones/essentials/sort/check.toml` denies `split` per item (`tactics_deny = ["split"]`, message "`split` is not allowed in this exercise"), and the capstone's prose states the ban as a capstone rule, not as a fact about the path. With a "yes", nothing in the capstone changes; CURRICULUM §4.12's sentence "never `split`, which 09-01 introduces off the Essentials path" then needs its reason reworded, not its rule.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #10).** **Yes.** `split` is introduced at 09-03 on every path that includes 09-03, beside 09-01. CURRICULUM §4.4 (09-03) and §4.12 (the capstone keeps its ban as a capstone rule) are amended. The integrator adds `{"lesson": "09-03"}` to the `split` row; the chapter keeps the `split` version and re-runs the references above on the real tree when the row lands.
 
 ## Every policy message on the real tree, 2026-12-01 (fixer round 2)
 
@@ -133,3 +135,22 @@ AUTHORING §2.7 asks every spine chapter from 03 to 12 for at least one `:::from
 - Demos and examples are not policed by check 12; they use the constructs of their lesson as planned.
 - Exercise, gate, review and AI references are written to this proposal and verified with `./prove --root <scratch> check <ID> --reference` on a patched scratch copy.
 - Prose writes the constants above as `{{name …}}` only after their rows land; until then, code spans, with a restore table in the lesson's AUDIT-LOG entry.
+
+## Integrator resolution (2026-12-01)
+
+- **§1 (tactic row): resolved** (DECISIONS/0006 #10). `generated/schedule.tactics.json` introduces `split` at 09-01 and 09-03; `./prove dev tactics` regenerated the registry and `split-check` no longer reports 09-03. The `--reference` runs this file lists pass on the real tree (chapter 09 folder: 0 not met; `--gate 09` and its twin pass); chapter 09 records them in `AUDIT-LOG/09.md`.
+- **§2 (schedule): resolved.** 09-01: `Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `Nat.dvd_mod_iff`; 09-02: `List.mem_cons`; 09-03: `Nat.mod_lt`; 09-06: `IO.getStdin`, `IO.FS.Stream.lines`, `String.toNat?`, `List.filterMap`, `Array.toList`, `List.toArray`, `Array.push`, `Array.size`; `∈` at 06-01.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§2 (registry):** **Resolved (engine half).** Registered with `#check` demo regions: `Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `List.mem_cons`, `Nat.mod_lt`, `Nat.dvd_mod_iff`, `IO.getStdin`, `IO.FS.Stream.lines`, `String.toNat?`, `List.filterMap`, `Array.toList`, `List.toArray`, `Array.push`, `Array.size`, and the term `x ∈ xs` (`mem`, kind `«term_∈_»`, read "is in"). Each enters the generated registry with its schedule row.
+
+## Chapter 09 fixer resolution (2026-12-01, round 3)
+
+- **§5 (Mathlib live link): resolved.** `math/chapters/09-recursion-and-specs/live/MathlibSort.lean` (namespace `MathlibSort`, `import Mathlib.Data.List.Sort`, the narrowest module that holds every name; BUILDER-NOTES "Math package"). Names confirmed on the pin (Mathlib `v4.36.0`, rev `fc4f59e5`, file `Mathlib/Data/List/Sort.lean`), each card pinned with `#check` under `#guard_msgs`: `List.SortedLE` (sortedness, `[Preorder α]`, defined as `Monotone l.get`), `List.insertionSort`, `List.sortedLE_insertionSort` (the order half, `[LinearOrder α]`), `List.perm_insertionSort` (the permutation half), and `List.sortedLE_iff_pairwise` (Mathlib's sortedness is core's `List.Pairwise (· ≤ ·)`). The proposal's "sortedness predicate" is `List.SortedLE` on this pin; there is no `List.Sorted`. The file evaluates `[3, 1, 2].insertionSort (· ≤ ·)` (`[1, 2, 3]`, pinned), proves both halves on that list, and proves `insertionSort_sorts`: both halves for every list in any linear order. `cd math && lake env lean chapters/09-recursion-and-specs/live/MathlibSort.lean`: no messages, exit 0. `./prove dev facts --only 09` elaborates it in the math package: fact `09-recursion-and-specs/live/MathlibSort`, verdict `pass`, axioms `propext, Classical.choice, Quot.sound`.
+- **09-02 `:::from-math` fold:** now carries `{{live 09-recursion-and-specs/live/MathlibSort}}` with an optional, ungraded live-link item (state and prove the same pair for `(· ≥ ·)`; verified on the pin with `List.sortedGE_insertionSort` and `List.SortedGE`). As the 09-02 restore table asked, the prose describes what Mathlib does and names no Mathlib constant; the names are in the linked file. The built page's link decodes to the file (`project=mathlib-stable`).
+- **Workarounds dropped** now that the schedule rows of §1-2 have landed: the restore tables of `AUDIT-LOG/09.md` are applied in the lessons (`{{name …}}` for `Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `Nat.dvd_mod_iff` in 09-01; `List.mem_cons` in 09-02; `Nat.mod_lt` in 09-03; `IO.println`, `IO.getStdin`, `IO.FS.Stream.lines`, `Array.toList`, `List.filterMap`, `String.toNat?` and the three gcd facts in 09-06; `{{tactic split}}` in 09-03 "Past the `if`"). The build checks each on every path through its lesson: 0 errors.
+- **Engine note (fixed during this round by another session):** a spine chapter's `math/chapters/NN-…/live/` folder made `dev facts` delete every `generated/out/NN-…` and `generated/states/NN-…` file (its stale-output pass looked for sources only under `math/chapters/`) and write `generated/facts/NN.json` twice, the math folder's one fact last. `tools/Prove/Dev/Facts.lean` now merges the two folders of a chapter into one shard and accepts a source in either package; `dev facts --only 09` gives 288 facts (287 plus the live file) and `--check` is up to date.
+

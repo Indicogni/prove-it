@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09 Goal Tree: expand `case`, `next` and `induction … with |` blocks into their steps
 
-Status: open (engine owner: the step extractor behind `generated/states/` and `:::tree`; site owner: the tree renderer). Not blocking. Recorded 2026-12-01 by the chapter 09 fixer, round 1.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner: the step extractor behind `generated/states/` and `:::tree`; site owner: the tree renderer). Not blocking. Recorded 2026-12-01 by the chapter 09 fixer, round 1.
 
 ## Evidence
 
@@ -14,3 +14,9 @@ Lesson 09-05 no longer embeds the tree, and the sentence that promised the pairi
 ## Request
 
 Make the Goal Tree descend into the body of a `case … =>`, `next … =>` or `induction … with | … =>` block: the block's goal is the parent, and the steps inside it are its children, as for a `·` bullet. The chapter then restores the `:::tree` in 09-05 LAB with its sentence.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **No engine change needed** for the tree: the site resolved open-08-03-goal-tree-case in `grow`. The engine half (link each `case`/alternative goal to the goal it renames in the extractor) stays an option, about 40 lines, only if the site's linking proves insufficient.

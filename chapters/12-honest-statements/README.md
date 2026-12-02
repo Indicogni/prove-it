@@ -40,7 +40,7 @@ The kernel checked both. Is `mySort` a verified sort? Is `1 = 2` a theorem? Less
 
 **Assumed knowledge:** chapters 03 to 07 (statements as types, the proof state, the connectives, `∀` and `∃`, `omega`); `induction` from 08-01; `simp` from 10-01; `#check` and `exact?` from 11-03. Chapter 09 is not assumed.
 
-**Time:** generated per lens on the chapter page.
+**Time:** about {{time 12 code}} on the Code lens, {{time 12 math}} on the Math lens and {{time 12 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -52,16 +52,16 @@ The kernel checked both. Is `mySort` a verified sort? Is `1 = 2` a theorem? Less
 
 ## Lessons
 
-12-04 is on the core paths, the rest on Essentials.
+[E] marks the Essentials lessons. 12-04 is on the core paths, the rest on Essentials.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 12-01 | A proof is only as good as its statement | the always-empty sort; the statement card; kills |
-| 12-02 | Vacuity and witnesses | hypotheses that clash; a witness |
-| 12-03 | Junk values | `7 / 0 = 0`; guards; the paper-reading rule |
+| 12-01 [E] | A proof is only as good as its statement | the always-empty sort; the statement card; kills |
+| 12-02 [E] | Vacuity and witnesses | hypotheses that clash; a witness |
+| 12-03 [E] | Junk values | `7 / 0 = 0`; guards; the paper-reading rule |
 | 12-04 | Mutants and kills | `./prove mutate`; kills and families |
-| 12-05 | The trust ladder | the checks from build to comparator |
-| 12-06 | Audit someone else's proof, then choose your branch | six audit questions; a verdict with evidence; the branches |
+| 12-05 [E] | The trust ladder | the checks from build to comparator |
+| 12-06 [E] | Audit someone else's proof, then choose your branch | six audit questions; a verdict with evidence; the branches |
 
 Also: `12-review`, three AI items, `12-mx`, and Gate 12 with its twin. Checkpoint CP2 follows.
 

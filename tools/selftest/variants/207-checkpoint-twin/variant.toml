@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = "`check --checkpoint 1 --twin`: the twin is graded in place of the blank-page item"
+item     = "CP1-spec-twin"
+command  = "check --checkpoint 1 --twin"
+target   = "none"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+message  = 'CP1-spec-twin  SameFour.lean'
+absent   = 'CP1-spec  SameThree'
+owner    = "CLI"

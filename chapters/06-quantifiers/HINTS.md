@@ -27,28 +27,28 @@ A `∀` in a hypothesis is used by giving it a value: `h 3` is what `h` says abo
 The full solution is `solutions/chapters/06-quantifiers/exercises/01-ex1-give-it-a-value/ForallBasics.lean`. Compare `use_at_three` with the worked `use_at_two` above it.
 
 ### 06-01-ex2 hint 1
-`owner_or_editor_can_edit`: in each case you hold one user `u` and one fact about `u` (an owner, or an editor), and must show that `u` may edit. `all_can_edit`: every user is an editor, and editors may edit; show that every user may edit.
+`owner_or_editor_can_edit`: in each case you hold one user `u` and one fact about `u` (an owner, or an editor), and must show that `u` may edit. `suspended_team_cannot_edit`: everyone on the team is suspended, and a suspended status overrides every role; show that the edit check says `false` for everyone on the team.
 
 ### 06-01-ex2 hint 2
-The rules are `∀` facts: use each one by applying it to the user you hold, then to the fact about that user. The goal of `all_can_edit` is a `∀`, so it starts with `intro`, which names an arbitrary user; `allEditors` is also a `∀`, used by applying it to that user.
+The rules are `∀` facts: use each one by applying it to the user you hold, then to the fact about that user. The goal of `suspended_team_cannot_edit` is a `∀ u ∈ team`, so it starts with `intro`, which names an arbitrary user and gives the fact that the user is on the list. `allSuspended` is used the same way: apply it to that user and that fact.
 
 ### 06-01-ex2 hint 3
-GAP g1 is one line that starts `exact ownerRule u`. GAP g3 starts `intro u`, and its last line starts `exact editorRule u (allEditors`.
+GAP g1 is one line that starts `exact ownerRule u`. GAP g3 starts `intro u hu`, and its last line starts `exact suspended_cannot_edit u.role u.status`.
 
 ### 06-01-ex2 hint 4
 The full solution is `solutions/chapters/06-quantifiers/exercises/01-ex2-every-user-can-edit/EveryUserRule.lean`.
 
 ### 06-01-ex2m hint 1
-`multiples_of_multiple`: given that `a` divides `b`, show that every number `b` divides is also divided by `a`. `twelve_three`: every multiple of 12 is a multiple of 3, which is the first theorem at `a := 3` and `b := 12`.
+`divisors_bounded`: given that `n` is positive, show that every number that divides `n` is at most `n`. `thirty_bound`: every divisor of 30 is at most 30, which is the first theorem at `n := 30`.
 
 ### 06-01-ex2m hint 2
-The goal of `multiples_of_multiple` is a `∀` followed by an arrow: prove it with `intro`, naming the number and its hypothesis, then chain the two divisibilities with `Nat.dvd_trans`. A theorem is a function of everything before its colon, so `twelve_three` is `multiples_of_multiple` applied to numbers and to one proof.
+The goal of `divisors_bounded` is a `∀` followed by an arrow: prove it with `intro`, naming the number and its hypothesis, then use the library fact that ends in `≤`. A theorem is a function of everything before its colon, so `thirty_bound` is `divisors_bounded` applied to a number and to one proof.
 
 ### 06-01-ex2m hint 3
-GAP g1 starts `intro n hn` and ends `exact Nat.dvd_trans hab hn`. GAP g2 is one line that starts `exact multiples_of_multiple 3 12`; the last argument is a proof of `3 ∣ 12`, and `decide` can give it.
+GAP g1 starts `intro d hd` and ends `exact Nat.le_of_dvd hn hd`. GAP g2 is one line that starts `exact divisors_bounded 30`; the last argument is a proof of `0 < 30`, and `decide` can give it.
 
 ### 06-01-ex2m hint 4
-The full solution is `solutions/chapters/06-quantifiers/exercises/01-ex2m-every-multiple/MultiplesChain.lean`.
+The full solution is `solutions/chapters/06-quantifiers/exercises/01-ex2m-every-divisor/DivisorsBounded.lean`.
 
 ### 06-01-st hint 1
 The goal is a pair: `alice` can edit, and `bob` can edit. `h` says that every user can edit, so it covers both, if you keep it general.
@@ -65,15 +65,15 @@ The full solution is `solutions/chapters/06-quantifiers/exercises/01-st-the-spec
 ### 06-01 check your explanation
 **A good answer, for 06-01-ex2 (the share policy over users):**
 
-- *What I proved, and why the statement says what I meant:* "If owners may edit and editors may edit, then every user who is an owner or an editor may edit; and if every user is an editor, every user may edit. The statements say what I meant because each rule starts with `∀ u`, so it speaks about every user, and the proof named an arbitrary `u` instead of checking particular users."
-- *Which hypothesis or definition, if changed, breaks it:* "If `editorRule` were dropped, the editor case of the first theorem and all of the second would have nothing to conclude `canEdit` from. If `allEditors` said only that `alice` is an editor, `all_can_edit` would be false for other users."
-- *What this proof does not establish:* "That the rules are right, that any real user is an owner or an editor, or how a service decides `canEdit`: the predicates are names, and the rules are assumed."
+- *What I proved, and why the statement says what I meant:* "If owners may edit and editors may edit, then every user who is an owner or an editor may edit; and if everyone on a team is suspended, the edit check `canEdit` says `false` for everyone on that team. The statements say what I meant because each starts with `∀ u`, so it speaks about every user, and the proof named an arbitrary `u` instead of checking particular users."
+- *Which hypothesis or definition, if changed, breaks it:* "If `editorRule` were dropped, the editor case of the first theorem would have nothing to conclude `canEdit` from. If `allSuspended` spoke only about the first user on the list, the second theorem would be false for the others; and if a suspended row of `canEdit` said `true`, it would be false for that role."
+- *What this proof does not establish:* "That the rules of the first theorem are right, or that a deployed service calls `canEdit` before every edit, or that `team` lists every real user."
 
-**A good answer, for 06-01-ex2m (multiples):**
+**A good answer, for 06-01-ex2m (bounded divisors):**
 
-- *What I proved:* "If `a` divides `b`, every multiple of `b` is a multiple of `a`, for every number, and in particular every multiple of 12 is a multiple of 3."
-- *What breaks it:* "Without `hab` the first statement is false: 2 divides 2, and 5 does not. `twelve_three` would also break if 3 did not divide 12, because then no proof could be passed to the first theorem."
-- *What it does not establish:* "Anything about `Int`. It rests on the library lemma `Nat.dvd_trans`, and it says nothing about which numbers divide which beyond these."
+- *What I proved:* "Every divisor of a positive number `n` is at most `n`, for every such `n`, and in particular every divisor of 30 is at most 30."
+- *What breaks it:* "Without `hn` the first statement is false: 5 divides 0, and 5 is not at most 0. `thirty_bound` would also break if 30 were not positive, because then no proof could be passed to the first theorem."
+- *What it does not establish:* "Anything about `Int`, or which numbers divide 30. It rests on the library lemma `Nat.le_of_dvd`."
 
 **A weak answer:** "I used intro and then the rule, and Lean accepted it."
 
@@ -106,13 +106,13 @@ The first GAP is `exact absurd (hall 101) (by decide)`. The second starts `intro
 The full solution is `solutions/chapters/06-quantifiers/exercises/02-ex2-the-limit-that-hid/LimitShadow.lean`.
 
 ### 06-02-ex2m hint 1
-`inner_claim_false_at_one`: `hall` claims that whenever a number divides 1, 3 divides 1. Some number does divide 1, and 3 does not. `multiples_renamed`: 3 divides `a` and `a` divides `b`, so 3 divides `b`.
+`inner_claim_false_at_zero`: `hall` claims that every number that divides itself is positive. 0 divides itself, and 0 is not positive. `divisors_renamed`: `d` divides `a`, and `a` is positive, so `d` is positive.
 
 ### 06-02-ex2m hint 2
-`hall` is a `∀` over `a` followed by an arrow, so it takes a number and then a proof that the number divides 1: `Nat.dvd_refl 1` is a proof of `1 ∣ 1`. What comes out is a proof of `3 ∣ 1`, which is false and closed, so `decide` proves its negation, and `absurd` (lesson 05-03) gives `False`. In `multiples_renamed`, `intro` names the multiple and its hypothesis, then divisibility chains: `Nat.dvd_trans` takes `3 ∣ a` first, then `a ∣ b`.
+`hall` is a `∀` over `a` followed by an arrow, so it takes a number and then a proof that the number divides itself: `Nat.dvd_refl 0` is a proof of `0 ∣ 0`. What comes out is a proof of `0 < 0`, which is false and closed, so `decide` proves its negation, and `absurd` (lesson 05-03) gives `False`. In `divisors_renamed`, `intro` names the divisor and its hypothesis, then `Nat.pos_of_dvd_of_pos` takes the divisibility first and the positivity second.
 
 ### 06-02-ex2m hint 3
-The first GAP is `exact absurd (hall 1 (Nat.dvd_refl 1)) (by decide)`. The second starts `intro b hb`; the last line applies `Nat.dvd_trans` to `h` and `hb`.
+The first GAP is `exact absurd (hall 0 (Nat.dvd_refl 0)) (by decide)`. The second starts `intro d hd`; the last line applies `Nat.pos_of_dvd_of_pos` to `hd` and `h`.
 
 ### 06-02-ex2m hint 4
 The full solution is `solutions/chapters/06-quantifiers/exercises/02-ex2m-the-divisor-that-hid/DivisorShadow.lean`.
@@ -138,9 +138,9 @@ The full solution is `solutions/chapters/06-quantifiers/exercises/02-st-which-x/
 
 **A good answer, for 06-02-ex2m (the divisor that hid):**
 
-- *What I proved:* "If 3 divides `a`, then 3 divides every multiple of `a`. The multiple is named `b` and bound by the `∀`; `a` stays the parameter that `h` is about."
-- *What breaks it:* "Without `h`, `a = 1` gives a counterexample at `b = 1`. Reusing `a` as the bound name makes the inner claim 'every divisor of `b` gives 3 ∣ b', which fails at `b = 1`, as `inner_claim_false_at_one` shows."
-- *What it does not establish:* "Anything about `Int`, or about divisors other than 3 without restating it; it rests on `Nat.dvd_trans` and on `decide` for the witness."
+- *What I proved:* "If `a` is positive, then every divisor of `a` is positive. The divisor is named `d` and bound by the `∀`; `a` stays the parameter that `h` is about."
+- *What breaks it:* "Without `h`, `a = 0` gives a counterexample: 0 divides 0. Reusing `a` as the bound name makes the inner claim 'every number is positive', which fails at 0, as `inner_claim_false_at_zero` shows."
+- *What it does not establish:* "Anything about `Int`, or how large a divisor can be; it rests on `Nat.pos_of_dvd_of_pos` and on `decide` for the witness."
 
 **A weak answer:** "I renamed the variable and then used le_trans."
 
@@ -307,13 +307,13 @@ In `per_request_budget` the order is `∀ r, ∃ t`: after `intro r`, the timeou
 The full solution is `solutions/chapters/06-quantifiers/exercises/05-ex2-a-timeout-per-request/TimeoutPerRequest.lean`.
 
 ### 06-05-ex2m hint 1
-`each_has_bigger_member`: in any list, each member `x` has a member `m` of the same list with `x ≤ m`. `has_multiple_at_least`: each number `a` has a multiple `b` that is at least `a`.
+`each_has_bigger_member`: in any list, each member `x` has a member `m` of the same list with `x ≤ m`. `has_multiple_at_least`: each number `a` has a multiple `b` that is at least `a`. `eventually_at_least`: for each bound `k`, every number from some point `N` on is at least `k`. `no_threshold_for_every_bound`: no single `N` does that for every bound at once.
 
 ### 06-05-ex2m hint 2
-Both goals are `∃`, and both witnesses may depend on the names introduced before them. `∃ m ∈ xs, P m` asks for three parts: a number, a proof that it is in `xs`, and a proof of `P` at that number; `⟨m, hm, hp⟩` packs them. Which member of `xs` do you already have a membership proof for? For the multiple: which multiple of `a` is easiest to prove is a multiple? `Nat.dvd_refl a : a ∣ a` (03-04) and `Nat.le_refl a : a ≤ a` (06-01) are the facts you need.
+Both goals are `∃`, and both witnesses may depend on the names introduced before them. `∃ m ∈ xs, P m` asks for three parts: a number, a proof that it is in `xs`, and a proof of `P` at that number; `⟨m, hm, hp⟩` packs them. Which member of `xs` do you already have a membership proof for? For the multiple: which multiple of `a` is easiest to prove is a multiple? `Nat.dvd_refl a : a ∣ a` (03-04) and `Nat.le_refl a : a ≤ a` (06-01) are the facts you need. For the threshold: which `N` makes `N ≤ n` already say `k ≤ n`? For the swap, after `rintro ⟨N, hN⟩`, `hN` takes a bound, a number and a proof of `N ≤ n`: pick the number `N` itself, and a bound just above it.
 
 ### 06-05-ex2m hint 3
-`each_has_bigger_member`: `exact ⟨x, hx, Nat.le_refl x⟩`. `has_multiple_at_least`: the witness is `a` itself.
+`each_has_bigger_member`: `exact ⟨x, hx, Nat.le_refl x⟩`. `has_multiple_at_least`: the witness is `a` itself. `eventually_at_least`: `exact ⟨k, fun n hn => hn⟩`. `no_threshold_for_every_bound`: `hN (N + 1) N (Nat.le_refl N)` is a proof of `N + 1 ≤ N`, which is `N < N` on `Nat`; pass it to `Nat.lt_irrefl N`.
 
 ### 06-05-ex2m hint 4
 The full solution is `solutions/chapters/06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach.lean`.
@@ -351,7 +351,7 @@ The full solution is `solutions/chapters/06-quantifiers/exercises/05-st-one-time
 
 **A good answer, for 06-05-ex2m (as big as each):**
 
-- *What I proved:* "In every list, each member has a member at least as big, namely itself; and every number `a` has a multiple at least as large, namely `a`. Each witness depends on the names introduced before it."
+- *What I proved:* "In every list, each member has a member at least as big, namely itself; every number `a` has a multiple at least as large, namely `a`; and for every bound `k`, every number from `k` on is at least `k`. Each witness depends on the names introduced before it. With `∃ N` in front of `∀ k`, the threshold statement is false, and I proved its negation."
 - *What breaks it:* "Swapping the quantifiers. `∃ m ∈ xs, ∀ x ∈ xs, x ≤ m` is false for the empty list. `∃ b, ∀ a, a ∣ b ∧ a ≤ b` is false: any `b` fails at `a = b + 1`."
 - *What it does not establish:* "That a list has a largest member; that is the swapped order, and the Stretch proves it for non-empty lists."
 

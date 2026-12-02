@@ -1,7 +1,7 @@
 ---
 id: 09-01
 title: A short spec and a fast implementation
-minutes: 37
+minutes: 40
 track: core
 branch: spine
 lane: none
@@ -15,7 +15,7 @@ lens: both
 lab: proof-theater
 lab_model: 09-recursion-and-specs/examples/FibTwoWays
 figures: [I906, I907, I24]
-recall: [08-04-a, 07-05-a, 02-03-b]
+recall: [08-04-a, 07-05-a, 02-03-b|02-00-a]
 skills: [intent, abstraction]
 milestone: 0
 ---
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back before you start: one from {{lesson 08-04}} on an induction whose hypothesis was about the wrong accumulator, one from {{lesson 07-05}} on what `omega` does with a term it does not understand, and one from {{lesson 02-03}} on why a recursive function stops. This lesson uses all three.
+Three cards come back before you start: one from {{lesson 08-04}} on an induction whose hypothesis was about the wrong accumulator, one from {{lesson 07-05}} on what `omega` does with a term it does not understand, and one from {{lesson 02-03}} (or {{lesson 02-00}} on the fast lane) on why a recursive function stops. This lesson uses all three.
 
 ## COMMIT
 
@@ -59,7 +59,7 @@ prompt: The test `p x` gives a `Bool`, `true` or `false`; inside an `if`, Lean s
 choice: x | Yes: apart from the `if`s it is sums and one equation, which is `omega`'s territory. | misc=omega-sees-if
 choice: y | No: to `omega`, each `if` is an unknown number. | correct
 choice: z | Not directly; `simp` first, and then `omega` closes it. | misc=simp-splits-if
-feedback: x | `omega` handles sums and equations of natural numbers, but an `if` is not arithmetic. Like `x * y` in lesson 07-05, it becomes an atom, a letter `omega` knows nothing about. Nothing then ties the two `if`s together, although both test `p x`.
+feedback: x | `omega` handles sums and equations of natural numbers, but an `if` is not arithmetic. Like `x * y` in {{lesson 07-05}}, it becomes an atom, a letter `omega` knows nothing about. Nothing then ties the two `if`s together, although both test `p x`.
 feedback: y | Right. The goal is true, but `omega` cannot see why: the two `if`s become two unrelated unknowns. REASON shows its message, and the tactic that takes an `if` apart.
 feedback: z | `simp` makes no progress on this goal: it does not take apart an `if` whose test it cannot decide. `demos/SimpLeavesIf.lean` pins Lean's answer. The tactic for the job is `split`, in REASON.
 ```
@@ -287,7 +287,7 @@ def IsGcd (d a b : Nat) : Prop := d ∣ a ∧ d ∣ b ∧ ∀ e, e ∣ a → e �
 No, and that matters: a spec that two different answers could meet would be a weak one, the theme of this chapter. If `d` and `d'` both meet it, the third clause of each says that each divides the other, and two natural numbers that divide each other are equal. (On the integers, `d` and `-d` would both pass.) So every function that meets `IsGcd` computes the same number.
 :::
 
-Core Lean has such a function, `Nat.gcd`, and a bridge theorem says it meets the spec for every pair:
+Core Lean has such a function, {{name Nat.gcd}}, and a bridge theorem says it meets the spec for every pair:
 
 ```lean
 /-- Core's `Nat.gcd` meets the divisibility spec, for every pair. -/
@@ -325,9 +325,9 @@ The bridge never looks inside `Nat.gcd`: three library facts about it are enough
 #check Nat.dvd_gcd
 ```
 
-- `Nat.gcd_dvd_left`: the gcd divides the first number, the first clause of `IsGcd`.
-- `Nat.gcd_dvd_right`: it divides the second number, the second clause.
-- `Nat.dvd_gcd`: a number `k` that divides both divides the gcd, the third clause.
+- {{name Nat.gcd_dvd_left}}: the gcd divides the first number, the first clause of `IsGcd`.
+- {{name Nat.gcd_dvd_right}}: it divides the second number, the second clause.
+- {{name Nat.dvd_gcd}}: a number `k` that divides both divides the gcd, the third clause.
 
 The Stretch proves the same spec for Euclid's algorithm, written out in its file.
 
@@ -339,7 +339,7 @@ That reading is a spec too:
 def GreatestDiv (d a b : Nat) : Prop := d ∣ a ∧ d ∣ b ∧ ∀ e, e ∣ a → e ∣ b → e ≤ d
 ```
 
-It fails at `0` and `0`: every number divides `0`, so there is no largest one. `no_greatest_zero` in `examples/GcdSpec.lean` proves it with `Nat.dvd_zero`, which says that every number divides `0`:
+It fails at `0` and `0`: every number divides `0`, so there is no largest one. `no_greatest_zero` in `examples/GcdSpec.lean` proves it with {{name Nat.dvd_zero}}, which says that every number divides `0`:
 
 ```lean
 /-- info: Nat.dvd_zero (a : Nat) : a ∣ 0 -/
@@ -363,7 +363,7 @@ Euclid, *Elements*, Book VII, Proposition 2, finds the greatest common measure o
 :::
 
 :::fold Write something before opening: Euclid replaces the pair `(a, b)` with `(b, a % b)`. Why does that keep the common divisors?
-A number that divides `b` divides `a % b` exactly when it divides `a`, because `a` and `a % b` differ by a multiple of `b`. Core states it as `Nat.dvd_mod_iff`, the fact the Stretch needs:
+A number that divides `b` divides `a % b` exactly when it divides `a`, because `a` and `a % b` differ by a multiple of `b`. Core states it as {{name Nat.dvd_mod_iff}}, the fact the Stretch needs:
 
 ```lean
 /-- info: Nat.dvd_mod_iff {k m n : Nat} (h : k ∣ n) : k ∣ m % n ↔ k ∣ m -/
@@ -400,7 +400,7 @@ Memoisation is a third way to make `fib` fast: cache each answer. It would need 
 :::
 
 :::from-math
-`fib` is well defined by the recursion theorem. Each call is on `n` or `n + 1` inside `n + 2`, a piece of the argument, so Lean accepts it as structural recursion ({{lesson 02-03}}). Recursion on any smaller number is equally well defined mathematically, but then Lean asks for a proof that the argument shrinks ({{lesson 09-03}}). `IsGcd` reads "greatest" in the divisibility order, where `a` is below `b` when `a ∣ b`. In that order every number divides `0`, so `0` is the top element, and `IsGcd 0 0 0` holds while `GreatestDiv` has no answer at `0` and `0`.
+`fib` is well defined by the recursion theorem. Each call is on `n` or `n + 1` inside `n + 2`, a piece of the argument, so Lean accepts it as structural recursion ({{lesson 02-03}}, or {{lesson 02-00}} on the fast lane). Recursion on any smaller number is equally well defined mathematically, but then Lean asks for a proof that the argument shrinks ({{lesson 09-03}}). `IsGcd` reads "greatest" in the divisibility order, where `a` is below `b` when `a ∣ b`. In that order every number divides `0`, so `0` is the top element, and `IsGcd 0 0 0` holds while `GreatestDiv` has no answer at `0` and `0`.
 :::
 
 ## IN YOUR EDITOR

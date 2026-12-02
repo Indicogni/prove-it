@@ -59,7 +59,7 @@ Third, expecting `simp` to find a proof. On `a ∣ a * b`, which `Nat.dvd_mul_ri
 
 `decide` works on closed statements: no free variables (a variable bound by `∀` or `∃` inside the statement is fine). Instance search finds a `Decidable` instance by the goal's shape, without unfolding your definitions; evaluation then runs every definition it meets. An instance holds a `Bool`, the computed answer, and `reflects_decide`, evidence that the `Bool` tells the truth. Closed is not enough: `∀ n : Nat, n + 0 = n` has no instance (`demos/DecideUnbounded.lean`), while a `∀` over a bounded range does. A program's `if p` reads the same `Bool`, so an `if` on an arbitrary proposition does not compile without classical logic; with `open Classical` it compiles as `noncomputable`, and nothing can run it (`demos/IfClassical.lean`).
 
-`omega` handles linear arithmetic over `Nat` and `Int`, with variables. Everything else, such as `x * y`, `f x` or `xs.length`, is an atom, an unknown number. Its documentation says it is not yet a full decision procedure.
+`omega` handles linear arithmetic over `Nat` and `Int`, with variables. Everything else, such as `x * y`, `f x` or `xs.length`, is an atom, an unknown number. Its documentation says it is not yet a full decision procedure: it usually proves a true claim of this kind, not always (`chapters/11-stuck/demos/RemainderSplit.lean` pins one it does not prove in one step).
 
 **For readers who program.** A `Decidable` instance is a function that returns a `Bool` with a proof that the `Bool` is right; `if p` needs one to branch on. A limit works like a timeout: the run was cut short, no test failed.
 

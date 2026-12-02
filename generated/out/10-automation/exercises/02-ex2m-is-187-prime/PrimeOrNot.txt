@@ -1,5 +1,7 @@
-10-02-ex2m  PrimeOrNot.lean  (theorem not_prime_91, theorem not_prime_187, theorem prime_101)
+10-02-ex2m  PrimeOrNot.lean  (theorem not_prime_91, theorem not_prime_187, theorem prime_101, theorem cast_sub_of_le, theorem cast_sub_needs_le)
 elaborated: no errors
-chapters/10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot.lean:20:8: warning: declaration uses `sorry`
-chapters/10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot.lean:26:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry not_prime_187 prime_101); fill the GAP regions next
+chapters/10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot.lean:21:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot.lean:27:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot.lean:34:8: warning: declaration uses `sorry`
+chapters/10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot.lean:44:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_prime_187 prime_101 cast_sub_of_le cast_sub_witness cast_sub_needs_le); fill the GAP regions next

@@ -14,3 +14,4 @@ The complete design the rules were split from is kept as [`DECISIONS/AUTHORING.f
 | [0003](DECISIONS/0003-round1-rulings.md) | Arbitration log, round 1 rulings (former §18 and §18.1) | binding ruling record, unless amended by `0004-round2-red-team-rulings.md` or `0000-owner-rulings.md` |
 | [0004](DECISIONS/0004-round2-red-team-rulings.md) | Arbitration log, round 2 red-team findings and rulings (former §18.2) | binding ruling record |
 | [0005](DECISIONS/0005-split-discrepancies.md) | Differences between the curriculum prose and the data tables at the split | open question (integrator) |
+| [0006](DECISIONS/0006-owner-rulings-spine.md) | Owner rulings on the spine build's open questions | binding ruling record |

@@ -7,10 +7,10 @@ lesson: 04-04
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # A fact used twice
 
-Divisibility on natural numbers chains, and the only library fact you need is `Nat.dvd_trans`: from `a ∣ b` and `b ∣ c` it gives `a ∣ c`.
+Two facts about divisibility on natural numbers. The library facts are `Nat.dvd_trans` (from `a ∣ b` and `b ∣ c`, `a ∣ c`), `Nat.le_of_dvd` (a divisor of a positive number is at most it) and `Nat.dvd_antisymm` (two numbers that divide each other are equal); their `#check` cards are in `chapters/04-the-proof-state/demos/LibraryCards.lean`.
 
-1. `dvd_both`: from three links `a ∣ b`, `b ∣ c` and `c ∣ d`, prove `a ∣ c ∧ a ∣ d`. The fact `a ∣ c` is needed in both halves, so it is named once: the line `have hac : a ∣ c :=` is supplied. Fill GAP g1 with its proof (a term). Then fill g2: split the pair into its two halves, and use `hac` in each.
-2. `dvd_far`: four links, goal `a ∣ e`. The line `suffices had : a ∣ d by` is supplied: it says a proof of `a ∣ d` is enough. Fill g3, inside its block, with the step from `had` to `a ∣ e`. Then fill g4: start it with the checkpoint `show a ∣ d`, then prove `a ∣ d`, the statement that was said to suffice.
+1. `dvd_and_le`: from `0 < c`, `a ∣ b` and `b ∣ c`, prove `a ∣ c ∧ a ≤ c`. The fact `a ∣ c` is needed in both halves, so it is named once: the line `have hac : a ∣ c :=` is supplied. Fill GAP g1 with its proof (a term). Then fill g2: split the pair into its two halves, and use `hac` in each.
+2. `cycle_eq`: `a ∣ b`, `b ∣ c` and `c ∣ a`, a cycle; the goal is `a = b`. The line `suffices hba : b ∣ a by` is supplied: it says a proof of `b ∣ a` is enough. Fill g3, inside its block, with the step from `hba` to `a = b`. Then fill g4: start it with the checkpoint `show b ∣ a`, then prove `b ∣ a`, the statement that was said to suffice.
 
 The grader checks what each proof proves, not which moves it uses; the named fact, the `suffices` order and the `show` checkpoint are the practice this item is for.
 

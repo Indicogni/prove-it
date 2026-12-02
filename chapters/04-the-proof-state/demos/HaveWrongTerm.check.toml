@@ -1,4 +1,4 @@
 # SPDX-License-Identifier: MIT
-# 04-04 read-the-error: the type after `have hac :` is a promise; the term after `:=` must have
-# exactly that type. hab is unused because the wrong term replaced `Nat.dvd_trans hab hbc`.
+# 04-04 read-the-error: the type after `have hsum :` is a promise; the term after `:=` must have
+# exactly that type. hdb is unused because the wrong term replaced `Nat.dvd_add hda hdb`.
 expect = "error type-mismatch"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03-01 One spoken reading for `=` and one for `==`
 
-Status: open question (chapter 01 owner). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
+Status: resolved 2026-12-01: chapter 01 aligned 01-05; chapter 03 applied the restore (chapter 03 fixer, round 3, below). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
 
 ## Evidence
 
@@ -16,3 +16,5 @@ Status: open question (chapter 01 owner). Recorded 2026-12-01 by the chapter 03 
 ## Request
 
 Chapter 01 owner: align 01-05 (and the `==` row of card I41) with the readings above: `=` "equals", `==` "test-equals" or "beq". When that lands, 03-01 can drop its "In lesson 01-05 you read…" sentence.
+
+**Chapter applied (2026-12-01, chapter 03 fixer, round 3).** Resolved. 01-05 (line 101) reads `==` as "test-equals" (its library name `beq`) and `=` as "equals", and I41 has no `==` row. 03-01's sentence "In lesson 01-05 you read `==` as "equals"" is gone; the section now reads "As in lesson 01-05, read `=` as "equals" and `==` as "test-equals" (or "beq", after its class)." No other chapter 03 file carried the old reading (`grep` for "01-05 you read" and "read `==` as").

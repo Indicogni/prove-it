@@ -15,7 +15,7 @@ lens: both
 lab: evaluation-stepper
 lab_model: 07-equality/demos/AddFrames
 figures: [I16, I701]
-recall: [01-01-b, 02-03-b, 04-01-a]
+recall: [01-01-b|01-00-a, 02-03-b|02-00-a, 04-01-a]
 skills: [reading-goals, evidence]
 milestone: 0
 ---
@@ -23,11 +23,11 @@ milestone: 0
 
 ## RECALL
 
-This lesson builds on {{lesson 01-01}}, {{lesson 02-03}} and {{lesson 04-01}}: evaluation replaces an expression by an equal one, step by step; a recursive definition takes one argument apart, one constructor at a time; and a statement is different from a proof of it. This lesson asks what happens when evaluation reaches a variable in the argument that the definition takes apart.
+This lesson builds on {{lesson 01-01}}, {{lesson 02-03}} and {{lesson 04-01}} (on the fast lane, {{lesson 01-00}} and {{lesson 02-00}} in place of the first two): evaluation replaces an expression by an equal one, step by step; a recursive definition takes one argument apart, one constructor at a time; and a statement is different from a proof of it. This lesson asks what happens when evaluation reaches a variable in the argument that the definition takes apart.
 
 ## COMMIT
 
-`rfl` ({{lesson 01-05}}) is the proof that a thing equals itself. You used it on closed tests such as `double 3 = 6`, where every input is a number. Now the equation has a variable `n`, a natural number nobody has chosen, and two ways to add zero to it.
+`rfl` ({{lesson 01-05}}, or {{lesson 01-00}} on the fast lane) is the proof that a thing equals itself. You used it on closed tests such as `double 3 = 6`, where every input is a number. Now the equation has a variable `n`, a natural number nobody has chosen, and two ways to add zero to it.
 
 ```commit
 id: a
@@ -43,7 +43,7 @@ feedback: z | `rfl` looks nothing up. It computes both sides with the definition
 feedback: w | Both answers are correct. `rfl` refusing an equation means "not by computation", not "false". `0 + n = n` is true, and it has a proof; that proof is not a computation.
 ```
 
-Lesson {{lesson 02-03}} said that `append` takes apart its first list and passes the second one along. Lean's `xs ++ ys`, read "xs append ys", is defined the same way.
+{{lesson 02-03}} (or {{lesson 02-00}} on the fast lane) said that `append` takes apart its first list and passes the second one along. Lean's `xs ++ ys`, read "xs append ys", is defined the same way.
 
 ```commit
 id: b
@@ -61,9 +61,9 @@ feedback: w | `rfl` works with variables whenever the computation never needs to
 
 ## LAB
 
-Lean computes by **reducing**, as in {{lesson 01-01}}: it replaces an expression by an equal one, using one line of a definition at a time. Each expression in the sequence is a **frame**.
+Lean computes by **reducing**, as in {{lesson 01-01}} (or {{lesson 01-00}} on the fast lane): it replaces an expression by an equal one, using one line of a definition at a time. Each expression in the sequence is a **frame**.
 
-Two definitions run in the lab. The first is `+` on `Nat`, with two lines: `n + 0 = n` and `n + (m + 1) = (n + m) + 1`. They are the two rows of Peano's `MyNat.add` from {{lesson 02-03}}, written with `0` and `m + 1` in place of `zero` and `succ m`. The trailing `+ 1` is that `succ`, read "successor" ({{lesson 02-02}}): `Nat.succ m` is one more than `m`. It is a constructor, so `Nat.succ m` is a finished value, and nothing is left to compute in it. A numeral counts as one more than the numeral before it: when it computes, Lean reads `2` as `1 + 1`, so the second row applies to `n + 2` with `m = 1`.
+Two definitions run in the lab. The first is `+` on `Nat`, with two lines: `n + 0 = n` and `n + (m + 1) = (n + m) + 1`. They are the two rows of Peano's `MyNat.add` from {{lesson 02-03}} (or {{lesson 02-00}} on the fast lane), written with `0` and `m + 1` in place of `zero` and `succ m`. The trailing `+ 1` is that `succ`, read "successor" ({{lesson 02-02}}): `Nat.succ m` is one more than `m`. It is a constructor, so `Nat.succ m` is a finished value, and nothing is left to compute in it. A numeral counts as one more than the numeral before it: when it computes, Lean reads `2` as `1 + 1`, so the second row applies to `n + 2` with `m = 1`.
 
 The second is the evaluator of chapter 02's expression tree. Some traces run the rules of an **optimiser**: a compiler pass that replaces code by faster code with the same meaning. A rule such as `e + 0 ⇒ e`, read "replace `e + 0` by `e`", is about a tree, so here is the tree and its evaluator, as `examples/FreeRules.lean` defines them:
 
@@ -142,7 +142,7 @@ So the question about `0 + n` is a question about the definition of `+`.
 
 ### How `+` is defined
 
-`+` on `Nat` is the function `Nat.add`, and it is defined by the two rows the Stepper used. Both look at the second number:
+`+` on `Nat` is the function {{name Nat.add}}, and it is defined by the two rows the Stepper used. Both look at the second number:
 
 - `a + 0 = a`;
 - `a + (b + 1) = (a + b) + 1`, where both `+ 1`s are `succ`.
@@ -150,7 +150,7 @@ So the question about `0 + n` is a question about the definition of `+`.
 The first number, `a`, is carried along and never inspected.
 
 :::familiar math
-These are Peano's equations for addition, and the rows of `MyNat.add` in {{lesson 02-03}}. On paper they define `a + b` for every `b`, by recursion on `b`.
+These are Peano's equations for addition, and the rows of `MyNat.add` in {{lesson 02-03}} or {{lesson 02-00}}. On paper they define `a + b` for every `b`, by recursion on `b`.
 :::
 
 Now run the two sums through the rows. In `n + 0`, the second number is `0`, so the first row applies whatever `n` is, and the result is `n`. In `0 + n`, the second number is `n`. Is `n` zero? Is it `b + 1` for some `b`? Nobody said, so neither row applies. Lean has nothing to do, and the computation is **stuck**.
@@ -209,7 +209,7 @@ fun x x_1 => Nat.brecOn (motive := fun x => Nat → Nat) x_1 Nat.add._f x
 #print Nat.add
 ```
 
-Most of it is machinery. One part is worth reading: `Nat.brecOn … x_1`. `brecOn` is the recursion, and it runs on `x_1`, the **second** argument; the first, `x`, is passed along at the end. `@[instance_reducible]` is a status of its own, about how type-class search may unfold the definition; it is not the "reducible" status that lesson 07-02's cheap `rfl` unfolds.
+Most of it is machinery. One part is worth reading: `Nat.brecOn … x_1`. `brecOn` is the recursion, and it runs on `x_1`, the **second** argument; the first, `x`, is passed along at the end. `@[instance_reducible]` is a status of its own, about how type-class search may unfold the definition; it is not the "reducible" status that {{lesson 07-02}}'s cheap `rfl` unfolds.
 
 `#reduce` on `0 + n` prints the stuck recursion itself:
 
@@ -309,7 +309,7 @@ The mirror rule `0 + e ⇒ e` reaches `0 + e.eval` and stops, because `e.eval` i
 :::
 
 :::two-handed math name="zero and self divisibility"
-`d ∣ n` ({{lesson 03-04}}), read "d divides n" and typed `\mid`, is defined as `∃ c, n = d * c` ({{lesson 05-01}}). Multiplication, like addition, looks at its second number: `d * 0 = 0` and `d * (m + 1) = d * m + d` (`#check Nat.mul.eq_def` in `demos/MulOneComputes.lean`). So every `d` divides `0`, with witness `0`, by computation. `exists 0` names the witness, then runs `trivial` on what is left, as {{lesson 06-04}} showed. Lesson 06-04 warned that when the rest mentions a variable, `trivial` may not close it. Here it does: `trivial` tries `rfl`, and `rfl` computes, so `0 = d * 0` closes because `d * 0` computes to `0` (`demos/MulOneComputes.lean` checks `0 = d * 0` by `trivial`):
+`d ∣ n` ({{lesson 03-04}}), read "d divides n" and typed `\mid`, is defined as `∃ c, n = d * c` ({{lesson 05-01}}). Multiplication, like addition, looks at its second number: `d * 0 = 0` and `d * (m + 1) = d * m + d` (`#check Nat.mul.eq_def` in `demos/MulOneComputes.lean`). So every `d` divides `0`, with witness `0`, by computation. `exists 0` names the witness, then runs `trivial` on what is left, as {{lesson 06-04}} showed. {{lesson 06-04}} warned that when the rest mentions a variable, `trivial` may not close it. Here it does: `trivial` tries `rfl`, and `rfl` computes, so `0 = d * 0` closes because `d * 0` computes to `0` (`demos/MulOneComputes.lean` checks `0 = d * 0` by `trivial`):
 
 ```lean
 theorem dvd_zero_free (d : Nat) : d ∣ 0 := by
@@ -351,7 +351,7 @@ Claim: n + 0 = n for every natural number n. This is the first defining equation
 :::
 
 :::from-code
-Definitional equality is what an evaluator can do with some inputs unknown. Constant folding (a compiler computing the parts of an expression whose values are known when it compiles) and partial evaluation (running a whole program with only some of its inputs known) can take a branch only when the value it branches on is known. `n + 0` branches on `0`; `0 + n` branches on `n`, so it stops. A compiler that rewrites `0 + x` to `x` uses an algebraic law that someone proved, not evaluation. Lesson 07-02 gives you such laws.
+Definitional equality is what an evaluator can do with some inputs unknown. Constant folding (a compiler computing the parts of an expression whose values are known when it compiles) and partial evaluation (running a whole program with only some of its inputs known) can take a branch only when the value it branches on is known. `n + 0` branches on `0`; `0 + n` branches on `n`, so it stops. A compiler that rewrites `0 + x` to `x` uses an algebraic law that someone proved, not evaluation. {{lesson 07-02}} gives you such laws.
 :::
 
 :::from-math

@@ -1,0 +1,4 @@
+05-02-ex2m  DivisorOrderCore.lean  (theorem le_or_le_of_dvd)
+elaborated: no errors
+chapters/05-connectives/exercises/02-ex2m-which-way-it-divides/DivisorOrderCore.lean:12:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry le_or_le_of_dvd le_or_le_of_dvd_witness); fill the GAP regions next

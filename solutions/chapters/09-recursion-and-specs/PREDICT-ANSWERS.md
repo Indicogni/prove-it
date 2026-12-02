@@ -9,7 +9,7 @@ answer: {{fact 09-recursion-and-specs/examples/FibTwoWays#calls25 eval}}
 
 **09-01-b.** The test `p x` gives a `Bool`, `true` or `false`; inside an `if`, Lean shows it as the statement `p x = true`. Does `omega` close this goal?
 answer: y) No: to `omega`, each `if` is an unknown number.
-- x: `omega` handles sums and equations of natural numbers, but an `if` is not arithmetic. Like `x * y` in lesson 07-05, it becomes an atom, a letter `omega` knows nothing about. Nothing then ties the two `if`s together, although both test `p x`.
+- x: `omega` handles sums and equations of natural numbers, but an `if` is not arithmetic. Like `x * y` in 07-05 Proofs by calculation, and a first arithmetic closer, it becomes an atom, a letter `omega` knows nothing about. Nothing then ties the two `if`s together, although both test `p x`.
 - y: Right. The goal is true, but `omega` cannot see why: the two `if`s become two unrelated unknowns. REASON shows its message, and the tactic that takes an `if` apart.
 - z: `simp` makes no progress on this goal: it does not take apart an `if` whose test it cannot decide. `demos/SimpLeavesIf.lean` pins Lean's answer. The tactic for the job is `split`, in REASON.
 
@@ -77,13 +77,13 @@ answer: y) Take apart the `if` in `ih` too, and pair its cases with the goal's.
 **09-06-a.** What is the value of `#[10, 20, 30][5]?`?
 answer: y) `none`.
 - x: Stopping is what many languages do on a bad index. The `?` asks for the other behaviour: an answer that says "nothing there", which the program must then handle.
-- y: Right. `a[i]?` returns an `Option` (lesson 02-06): `some` of the element when the index is in range, `none` when it is not.
+- y: Right. `a[i]?` returns an `Option` (02-06 Effects as values: `Option`, `Except`, `State` and `do`): `some` of the element when the index is in range, `none` when it is not.
 - z: `0` with no wrapper is what the other reader, `a[i]!`, gives, and it reports a problem first. With `?` the answer is an `Option`, so it cannot be a bare number.
 - w: `some 0` would say "the element at index 5 is `0`", which is false: there is no element there. `none` cannot be mistaken for any element.
 
 **09-06-b.** `insertionSort_sorted` is proved. `sortlines` reads lines, keeps the numbers, sorts them with `insertionSort`, and prints them. What does the theorem cover?
 answer: y) The output of the pure function `insertionSort`, for every list.
 - x: The output also depends on which lines were read as numbers and on how they were printed. The theorem mentions neither; it is about `insertionSort` and nothing else.
-- y: Right. It says `Sorted (insertionSort xs)` for every list `xs`, whatever list the program hands it. Everything around that call is outside the statement. And it is only one half of a sort's spec, the half that `badSort` also meets (lesson 09-02).
+- y: Right. It says `Sorted (insertionSort xs)` for every list `xs`, whatever list the program hands it. Everything around that call is outside the statement. And it is only one half of a sort's spec, the half that `badSort` also meets (09-02 Specifying a sort).
 - z: Being in the same file proves nothing. A theorem covers what its statement says, and `Sorted (insertionSort xs)` does not mention how lines become numbers.
 - w: The theorem is about the function as Lean's logic defines it. Turning that function into machine code is the compiler's job, and no theorem in the file is about the compiler.

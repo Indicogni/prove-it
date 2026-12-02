@@ -1,3 +1,0 @@
-06-quantifiers/examples/EveryMultiple  EveryMultiple.lean
-elaborated: no errors
-goal met: pass  (no sorry; axioms: propext)

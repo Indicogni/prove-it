@@ -7,7 +7,7 @@ has type
 but is expected to have type
   Sorted (x :: z :: rest)
 in the application
-  Sorted.cons y x (z :: rest) ?m ih
+  Sorted.cons y x (z :: rest) ?m.1 ih
 chapters/09-recursion-and-specs/demos/InsertIfLeft.lean:40:50: error: Application type mismatch: The argument
   ih
 has type

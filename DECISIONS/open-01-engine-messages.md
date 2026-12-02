@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 Grader messages that confuse chapter 01 learners, and per-definition skill checks
 
-Status: open question (engine owner). Not blocking; the chapter works around each item in its READMEs and HINTS. `DECISIONS/open-04-engine-messages.md` covers other messages (statement-lock line, unused-hypothesis counts) and none of these. Recorded 2026-12-01 by the chapter 01 fixer (round 1). The chapter does not edit `tools/`.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking; the chapter works around each item in its READMEs and HINTS. `DECISIONS/open-04-engine-messages.md` covers other messages (statement-lock line, unused-hypothesis counts) and none of these. Recorded 2026-12-01 by the chapter 01 fixer (round 1). The chapter does not edit `tools/`.
 
 ## 1. Parser-internal kind names in policy lines
 
@@ -71,3 +71,21 @@ The chapter tried once more to grade the form of filling `α` in `01-04-ex1` wit
 - A GAP placed where the expected type has to flow through another term: `asIs (always 5)` with `asIs {γ : Type} (x : γ) : γ := x`, `let f := always 5; f`, and `(fun f => f) (always 5)`, each in a definition declared `String → Nat`, all elaborate on 4.36.0 (a scratch file run with `lake env lean`): Lean fills `α` from the declared type later in elaboration.
 
 So the request in §5 stands. The README of `01-04-ex1` now says in so many words that the check does not see which form you used in the first two definitions.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved (canonical for this message family).** A registered construct prints its registry key and its reading where the registry has one, for example "`cost ≤ remaining` (`≤`, read "at most (typed \le)") …"; an unregistered syntax kind prints its token, "(construct `≤`)", never `«term_≤_»` (`Grade.prettyKind`, `#guard`). The kind name stays in the worker's JSON.
+- **§2:** **Resolved.** When the declaration is a `def`, the constant line ends "write it from what the course has introduced", `names_used` says "in your part of its definition" and `forbid_local` says "asks you to write it yourself" (`tools/Grade/Policy.lean`).
+- **§3:** **Resolved (line number).** The learner-facing line no longer names "line N of the hidden checks" (the finding's raw-log JSON keeps the line). Naming the GAP of the evaluated definition is not done: the clean process does not see GAP ids; the line names the definition it evaluates, which is in one GAP.
+- **§4:** **Resolved.** The pass line has no axioms clause when the item grades no theorem (no `locked`, `kills` or witness names) or the file declares none: "goal met: pass  (no sorry; definitions unchanged; hidden checks pass; …)" (`ItemResult.noTheorem`).
+- **§5:** **Resolved.** `dev gen` accepts a by-name skill check (`constructs_deny_by_name`, `names_used`, `tactics_require`, `term_only`, `forbid_local`, `one_tactic`, `tactics_deny_by_name`) on any declaration the solution declares (`Prove.byNameProblems`); `CheckConfig.authoringProblems` no longer requires `locked` or `kills`. Chapter 01: restore the by-name checks of `01-04-ex1`.
+- **§6.1:** **Resolved.** New key `constructs_deny_reason = "…"`: printed once, after the last "not allowed in this exercise" line (selftest row 233). AUTHORING §7.8 should list the key (owner/integrator; the decoder accepts it now).
+- **§6.2:** **Resolved.** Denied constructs inside one another print one line, for the outermost span, listing every denied id inside it: "`<source>` (`plus`, `sub`) is not allowed in this exercise" (`Grade.skillProblems`).
+- **§6.3:** **Resolved by the rows.** "Not part of the course yet" is printed only for a syntax kind with no registry entry at all. With the integrator's operator rows (now in the schedule) a taught construct refused by `constructs_deny` reads "not allowed in this exercise", with §6.1's reason.
+
+## Chapter restore of §5 and §6.1 (2026-12-01, chapter 01 fixer, round 3)
+
+- **§5 applied.** `01-04-ex1/check.toml` carries the by-name checks of the restore row (`constructs_deny_by_name` for all four definitions, `names_used` for `fiveForText` and `fiveForBool`) and a `constructs_deny_reason`. `./prove check 01-04-ex1 --reference` → "goal met: pass"; `./prove dev gen --check` accepts the file. Walk (scratch copy): plain `always 5` in g1 → "`fiveForText` must use `String` in your part of its definition …"; plain `always 5` in g2 → the same for `Bool`; `@always String 5` in g1 → "`@always` (`explicit`) is not allowed in this exercise"; `always (α := Bool) 5` in g2 → `named-arg` refused; `@twice String exclaim` in g3 and `twice (α := Int) doubleInt` in g4 → refused. The README now says the form is graded.
+- **§6.1 used.** `01-03-ex2m` (with `constructs_deny = ["app"]` restored) and `01-04-ex1` print their own reason after the denied line.

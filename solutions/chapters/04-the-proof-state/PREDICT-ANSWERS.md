@@ -13,7 +13,7 @@ answer: y) `signedIn` and `verified` are names of statements; nothing more.
 answer: y) Yes, under a name Lean made up, which you cannot type.
 - x: `_` in a binder means "I will not refer to this by name", not "discard it". The proof stays in the context, and the proof state lists it.
 - y: Right. Lean keeps the proof and shows it under a name with a dagger. The dagger marks a name that no text you write can refer to.
-- z: `_` is not a name. In a binder it says "no name"; in a term it asks Lean to fill a hole (lesson 03-03). Lean gives the hypothesis a name of its own, marked with a dagger, and you cannot type that name either.
+- z: `_` is not a name. In a binder it says "no name"; in a term it asks Lean to fill a hole (03-03 Holes and what they cost). Lean gives the hypothesis a name of its own, marked with a dagger, and you cannot type that name either.
 
 ## 04-02 · The goal stack
 
@@ -49,7 +49,7 @@ answer: y) The context has a new hypothesis, `hFits : feeFits`; the goal is stil
 
 **04-04-b.** The goal is `releaseOk`. The context holds `capFits : feeCapped → feeFits`, `fitsSums : feeFits → sumsMatch`, `releaseRule : sumsMatch → feeFits → releaseOk`, `manualRule : approvedByHand → releaseOk` and `hCap : feeCapped`. A proof starts `suffices hHand : approvedByHand by exact manualRule hHand`. Right after that line and its block, which is true?
 answer: y) The goal is now `approvedByHand`, and nothing in the context proves it.
-- x: "It suffices to show X" is a choice of X. If X does not follow from what you have, the new goal cannot be proved, even though the old one could. That is the CHOICE of lesson 04-03, in a new form.
+- x: "It suffices to show X" is a choice of X. If X does not follow from what you have, the new goal cannot be proved, even though the old one could. That is the CHOICE of 04-03 Working backward: intro and apply, in a new form.
 - y: Right. The block proved `releaseOk` from an assumed `hHand`, so `releaseOk` is done; what is left is the debt, `approvedByHand`, and no hypothesis gives it.
 - z: The block after `by` has already proved `releaseOk` from `hHand`. Only the statement you said was enough is left.
 
@@ -59,7 +59,7 @@ answer: y) The goal is now `approvedByHand`, and nothing in the context proves i
 answer: y) The same term for both.
 - x: `#print` shows what the name stands for, and a theorem stands for a proof term. The script was a way to write that term; once the term exists, Lean keeps the term and not the script.
 - y: Right. The script built a term, and it is the same term you would write by hand.
-- z: Every theorem is a value of its statement's type (lesson 03-02), however you wrote it. Tactic mode and term mode are two ways of writing that value, not two logics, and here they write the same one.
+- z: Every theorem is a value of its statement's type (03-02 A proof is a value), however you wrote it. Tactic mode and term mode are two ways of writing that value, not two logics, and here they write the same one.
 
 **04-05-b.** `may_comment` is proved by `apply commentRule`, then a bullet `apply viewRule` with `exact hMember` under it, then a bullet `exact hVerified`. The rules are `viewRule : member → canView` and `commentRule : canView → verified → canComment`. Which term does `#print may_comment` show as its proof?
 answer: y) `commentRule (viewRule hMember) hVerified`: `hMember` sits inside the hole that `apply viewRule` made.
@@ -74,9 +74,11 @@ answer: y) Two lines up: `intro` gave the names in the wrong order.
 - x: The underline marks where Lean noticed a problem, not where it began. `exact` is the right move once a hypothesis has the goal's type; here the types disagree because of a name given earlier.
 - y: Right. `intro` hands out names from the left of the goal, so the first name, `hVerified`, went to the condition `canView`. Every later line trusted the names.
 - z: The statement is the comment rule itself, so the rule proves it. An error says that this attempt failed at that step. It says nothing yet about whether the statement holds.
+- w: Every message has four parts, and each is evidence: the header (file, line, column and the severity `error`), the first line (the kind, a type mismatch), the body (the type `hView` has, and the type the goal wanted), and the trailers. The body's two types point at the swap; rereading the code without them is slower.
 
 **04-06-b.** In `ProofEndsEarly`, the goal `verified` is never closed. Where does Lean report the problem?
 answer: y) At the `by` that opened the proof, at the end of the statement (the line `canComment := by`), above every tactic line.
-- x: The last line closed its own goal, `member`, without error. Lean reports a goal left open where the block that owed it began, as {{lesson 04-02}} showed for a `·` block.
+- x: The last line closed its own goal, `member`, without error. Lean reports a goal left open where the block that owed it began, as 04-02 The goal stack showed for a `·` block.
 - y: Right. An unfinished proof is reported at the `by` that opened it, at the end of the statement (the line `canComment := by`), above every tactic line. The missing step belongs below the last line.
 - z: `apply commentRule` did its job: it made two goals. Lean does not blame the step that made a goal; it reports a goal left open at the `by` or the `·` whose block had to close it.
+- w: A summary of a Lean message is a claim about the message, not the message. This one names a line Lean did not underline: Lean reports the open goal at the `by` that opened the proof. Read the message, then keep only the parts of a summary it supports.

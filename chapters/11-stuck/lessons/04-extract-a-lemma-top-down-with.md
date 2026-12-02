@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [Nat.mul_dvd_mul]
 requires: []
 lens: both
 lab: proof-theater
@@ -27,7 +27,7 @@ Three cards come back: two reasons a search for a lemma fails ({{lesson 11-03}})
 
 ## COMMIT
 
-Kind (d) of lesson 11-01 is a missing lemma: no counterexample turned up, so you work on the proof (a working hypothesis until the proof closes), and the stuck goal needs a step that no move you tried takes. Lesson 11-03 searched the library for that step. Often the library does not have it in the form you need, and you state the step yourself and prove it. This lesson does that from the top down: the plan first, the pieces after.
+Kind (d) of {{lesson 11-01}} is a missing lemma: no counterexample turned up, so you work on the proof (a working hypothesis until the proof closes), and the stuck goal needs a step that no move you tried takes. {{lesson 11-03}} searched the library for that step. Often the library does not have it in the form you need, and you state the step yourself and prove it. This lesson does that from the top down: the plan first, the pieces after.
 
 The running claim is about numbers. Multiply three consecutive natural numbers: 1 · 2 · 3 = 6, 2 · 3 · 4 = 24, 5 · 6 · 7 = 210. Each product is a multiple of 6. In Lean the claim is `6 ∣ n * (n + 1) * (n + 2)`, where `∣` is read "divides" and typed `\mid` (it is not the ASCII bar `|`). On paper the proof is a plan of three claims. The product is a multiple of 2. It is a multiple of 3. And a number that is a multiple of both is a multiple of 6. `demos/SixDvdPlan.lean` writes each claim as a lemma whose proof is `sorry`, then assembles the main theorem from them. Here is the whole file:
 
@@ -147,7 +147,7 @@ Not always. Lean accepts a lemma's statement where the slot needs one that is th
 
 ### Fill the holes one at a time
 
-Each lemma is now a small problem with its own idea. For `two_dvd_prod`: one of `n` and `n + 1` is even. `omega` proves that disjunction (divisibility by a fixed number is linear), but it treats a product of unknowns as one more unknown ({{lesson 10-02}}). So the proof splits into cases with `rcases`, and in each case carries the factor out to the whole product with two library facts from lesson 11-03:
+Each lemma is now a small problem with its own idea. For `two_dvd_prod`: one of `n` and `n + 1` is even. `omega` proves that disjunction (divisibility by a fixed number is linear), but it treats a product of unknowns as one more unknown ({{lesson 10-02}}). So the proof splits into cases with `rcases`, and in each case carries the factor out to the whole product with two library facts from {{lesson 11-03}}:
 
 ```lean
 /-- info: Nat.dvd_mul_right_of_dvd {a b : Nat} (h : a ∣ b) (c : Nat) : a ∣ b * c -/
@@ -167,7 +167,7 @@ In `three_dvd_prod` the split is three ways, one goal per remainder:
 
 :::state 11-stuck/examples/SixDvd@u2 after
 
-That is {{fact 11-stuck/examples/SixDvd#u2 goals_after}} goals. In the last case the multiple of three is `n + 2`, so one use of `Nat.dvd_mul_left_of_dvd` reaches the whole product; the other cases climb the tree twice. `six_dvd_of_two_three` is a single `omega`: divisibility of `m` by 2, 3 and 6 is linear.
+That is {{fact 11-stuck/examples/SixDvd#u2 goals_after}} goals. In the last case the multiple of three is `n + 2`, so one use of {{name Nat.dvd_mul_left_of_dvd}} reaches the whole product; the other cases climb the tree twice. `six_dvd_of_two_three` is a single `omega`: divisibility of `m` by 2, 3 and 6 is linear.
 
 ### From `have` to lemma
 
@@ -196,7 +196,7 @@ It checks, but its two halves share nothing: each is a separate idea about remai
 :::
 
 :::two-handed code name="a day of refunds"
-`refundAll` applies a list of refunds in order with `refundFixed`, the fixed refund of lesson 11-01. The cap comes first here, unlike `refundFixed balance amount cap`:
+`refundAll` applies a list of refunds in order with `refundFixed`, the fixed refund of {{lesson 11-01}}. The cap comes first here, unlike `refundFixed balance amount cap`:
 
 ```lean
 def refundAll (cap : Nat) : Nat → List Nat → Nat
@@ -220,7 +220,7 @@ Here is the refund step at the `have` line, before and after it. `ih` holds for 
 
 :::state 11-stuck/demos/RefundAllPlan@s3 both
 
-Inside a `have`, the proof may use everything in the context; a lemma sees only what its statement gives it. So give an extracted lemma exactly the hypotheses its proof uses. `refundFixed_le_cap` uses none: the refund caps any balance, so it does not need `h : balance ≤ cap`. Lesson 11-01's linter warning flagged `h` as unused; this proof, which never mentions `h`, is the evidence. A lemma with fewer hypotheses fits more places.
+Inside a `have`, the proof may use everything in the context; a lemma sees only what its statement gives it. So give an extracted lemma exactly the hypotheses its proof uses. `refundFixed_le_cap` uses none: the refund caps any balance, so it does not need `h : balance ≤ cap`. {{lesson 11-01}}'s linter warning flagged `h` as unused; this proof, which never mentions `h`, is the evidence. A lemma with fewer hypotheses fits more places.
 
 :::fold Write something before opening: the context of the step held `h : balance ≤ cap`. Stated with that hypothesis, would `refundFixed_le_cap` still fit the step?
 Yes, here, because `h` is in the context of the step and you could pass it. But that lemma promises less, and the next proof that needs it may have no `h` at hand. A hypothesis the proof does not use is a cost to every caller. State the lemma with what its proof needs, no more.

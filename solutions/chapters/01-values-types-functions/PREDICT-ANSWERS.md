@@ -16,6 +16,12 @@ answer: y) An error: `(4, 7)` is one value, a pair, and `average` wants a `Nat`.
 - y: Right. `(4, 7)` is an element of ℕ × ℕ, and `average` expects an element of ℕ. The reveal shows the message.
 - z: Lean does not take a pair apart on its own. `(4, 7)` is one argument, an element of ℕ × ℕ, and `average` wants an element of ℕ in that place, so the call fails before anything is computed.
 
+**01-00-c.** With no argument that could say what `α` is, what does `#check (twice)` show where `α` was?
+answer: y) An unknown: a placeholder for the `α` that Lean has not filled.
+- x: Braces mark an argument that Lean fills, not one with a default. A numeral on its own becomes a `Nat`, but there is no numeral here, and nothing else says what `α` is.
+- y: Right. Lean fills `α` by matching the types of the other arguments. With none given, it has nothing to match, and it shows a placeholder. The reveal shows the line.
+- z: `#check @twice` shows the signature with `α`. In `(twice)`, Lean fills the argument in braces at once, as it does at every use of `twice`; with nothing to match, what it fills in is a placeholder, not `α`.
+
 ## 01-01 · Expressions and `#eval`
 
 **01-01-a.** Lean evaluates `#eval 2 + 3 * 4`. What number does it print?
@@ -63,10 +69,10 @@ answer: y) A function: `average 4` still waits for the second number.
 
 **01-04-a.** `def always {α : Type} (n : Nat) : α → Nat := fun _ => n` is the constant function: `always n` takes one more argument of type `α`, ignores it (`_`), and returns `n`. Then `def five := always 5`. What happens?
 answer: y) An error: nothing in `always 5` says what `α` is.
-- x: A bare numeral does become a `Nat` (lesson 01-02), but that rule is about the numeral, and here the numeral is `n`, whose type is already `Nat`. `α` is the type of the ignored argument. Lean has no default for it, and nothing in `always 5` mentions it.
+- x: A bare numeral does become a `Nat` (01-02 Every value has a type), but that rule is about the numeral, and here the numeral is `n`, whose type is already `Nat`. `α` is the type of the ignored argument. Lean has no default for it, and nothing in `always 5` mentions it.
 - y: Right. Lean fills `α` by looking at the other arguments and at the type you declared. Here there are neither, so it has nothing to fill `α` from, and it stops.
-- z: `always 5` has not been given the argument it ignores, so it is a function still waiting for one ({{lesson 01-03}}), not a number. And to say what that function's type is, Lean needs `α`.
-- w: Lean accepts a function applied to only some of its arguments: {{lesson 01-03}} showed that `average 4` is a function. The trouble here is a different argument, the one in braces.
+- z: `always 5` has not been given the argument it ignores, so it is a function still waiting for one (01-03 Functions and arrows), not a number. And to say what that function's type is, Lean needs `α`.
+- w: Lean accepts a function applied to only some of its arguments: 01-03 Functions and arrows showed that `average 4` is a function. The trouble here is a different argument, the one in braces.
 
 **01-04-b.** With Lean's default settings, you write `def firstOf {α : Type} (x : α) (_ : a) : α := x`, typing `a` where you meant `α`. What does Lean do with this definition?
 answer: y) It accepts it: `a` quietly becomes a second type argument.

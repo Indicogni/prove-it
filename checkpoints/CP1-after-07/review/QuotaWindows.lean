@@ -13,7 +13,7 @@ namespace QuotaWindows
 later window. -/
 def quota (w : Nat) : Nat := 3 * w + 4
 
--- >>> GAP helpers (review): the teammate's helper lemma, as submitted. What stays here must be proved; your own lines cannot use `+`, `-`, `<` or `≤` yet. -- @shipped
+-- >>> GAP helpers (review): the teammate's helper lemma, as submitted. What stays here must be proved. -- @shipped
 /-- Each window's quota is the previous window's quota plus 3. -/
 theorem quota_step (w : Nat) : quota w = quota (w - 1) + 3 := by
   sorry

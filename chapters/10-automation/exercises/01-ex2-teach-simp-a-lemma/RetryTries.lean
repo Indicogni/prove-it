@@ -24,9 +24,9 @@ def tries : List Nat → Nat
 tagged `@[simp]`, so every later `simp` in this file may use it. -/
 @[simp] theorem totalWait_append (xs ys : List Nat) :
     totalWait (xs ++ ys) = totalWait xs + totalWait ys := by
-  induction xs
-  case nil => simp [totalWait]
-  case cons x xs ih =>
+  induction xs with
+  | nil => simp [totalWait]
+  | cons x xs ih =>
     simp [totalWait, ih]
     omega
 

@@ -41,7 +41,6 @@
     "I38",
     "I39",
     "I40",
-    "I41",
     "I41b",
     "I169",
     "I170"
@@ -69,7 +68,7 @@
       "tag": "must-evaluate",
       "lesson": "00-01",
       "belief": "The only way to know a formula's value at an input is to evaluate it there.",
-      "truth": "An argument about the formula's shape can settle inputs nobody evaluated: 41 ⋅ 41 + 41 + 41 = 41 ⋅ 43, so n = 41 fails without running anything."
+      "truth": "An argument about the formula's shape can settle inputs nobody evaluated: 41 · 41 + 41 + 41 = 41 · 43, so n = 41 fails without running anything."
     },
     {
       "tag": "extremes-break",
@@ -94,12 +93,6 @@
       "lesson": "00-02",
       "belief": "One split handles every branch of a function at once.",
       "truth": "A split handles one if; clamp's second if gets its own split later, inside the case where the first condition is false."
-    },
-    {
-      "tag": "split-count-off",
-      "lesson": "00-02",
-      "belief": "One split makes some other number of cases than one per outcome of its test: one case, for the branch that applies, or one case per branch of the whole function.",
-      "truth": "A split looks at one if and keeps one case per outcome of its test, each with its condition as an assumption; clamp's second if is split later, inside one of those cases."
     },
     {
       "tag": "boundary-breaks",
@@ -229,7 +222,12 @@
       "introduces": [],
       "constructs": [],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M2",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I40"
@@ -259,10 +257,6 @@
       "misconceptions": [],
       "figures": [
         {
-          "id": "I41",
-          "note": "reading"
-        },
-        {
           "id": "I41b"
         },
         {
@@ -281,7 +275,11 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
       "requires": [],
       "misconceptions": [
         {

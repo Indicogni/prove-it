@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Pass rule of `./prove check --capstone essentials` (tools/Prove/Sets.lean): the audit part, and
+# option (a) or option (b). The option not taken may stay in its starter state.
+required = ["audit"]
+one_of   = [["sort", "sums"]]

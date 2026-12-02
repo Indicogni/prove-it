@@ -84,12 +84,6 @@
       "truth": "The names are positional: every field of the constructor first, in order, then one hypothesis per field of the type itself, in the order of those fields (`demos/GameNames.lean`)."
     },
     {
-      "tag": "stronger-is-harder",
-      "lesson": "08-04",
-      "belief": "A more general statement is always harder to prove than the special case you need.",
-      "truth": "Under induction, a more general statement gives a stronger hypothesis; often only the general statement goes through, and the special case follows from it."
-    },
-    {
       "tag": "open-more-fixes-stuck",
       "lesson": "08-04",
       "belief": "A stuck induction step needs one more definition opened, and then `omega` closes it.",
@@ -152,6 +146,9 @@
       "figures": [
         {
           "id": "I20"
+        },
+        {
+          "id": "I149"
         }
       ],
       "milestone": 0
@@ -232,6 +229,9 @@
       "misconceptions": [
         {
           "id": "M40"
+        },
+        {
+          "id": "M96"
         }
       ],
       "figures": [
@@ -255,7 +255,9 @@
         "fun_induction",
         "fun_cases"
       ],
-      "constructs": [],
+      "constructs": [
+        "Nat.strongRecOn"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [

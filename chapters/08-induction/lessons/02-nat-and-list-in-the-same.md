@@ -15,7 +15,7 @@ lens: both
 lab: proof-theater
 lab_model: 08-induction/examples/LengthAppend
 figures: [I801]
-recall: [08-01-a, 02-02-a, 07-02-a]
+recall: [08-01-a, 02-02-a|02-00-a, 07-02-a]
 skills: [reading-goals, intent]
 milestone: 0
 ---
@@ -23,11 +23,11 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back before you start: one from {{lesson 08-01}} on what the induction hypothesis is, one from {{lesson 02-02}} on how a list is built from constructors, and one from {{lesson 07-02}} on what `rw` does to a goal. Rate each one honestly. This lesson uses all three at once.
+Three cards come back before you start: one from {{lesson 08-01}} on what the induction hypothesis is, one from {{lesson 02-02}} (or {{lesson 02-00}} on the fast lane) on how a list is built from constructors, and one from {{lesson 07-02}} on what `rw` does to a goal. Rate each one honestly. This lesson uses all three at once.
 
 ## COMMIT
 
-In {{lesson 08-01}} you proved `double n = 2 * n` for every number `n`, by induction on `n`. This lesson asks the same question of lists. Two functions from {{lesson 02-03}} come back: `append xs ys` joins two lists (the elements of `xs`, then those of `ys`), and `length` counts the elements of a list.
+In {{lesson 08-01}} you proved `double n = 2 * n` for every number `n`, by induction on `n`. This lesson asks the same question of lists. Two functions from {{lesson 02-03}} (or {{lesson 02-00}} on the fast lane) come back: `append xs ys` joins two lists (the elements of `xs`, then those of `ys`), and `length` counts the elements of a list.
 
 ```commit
 id: a
@@ -51,7 +51,7 @@ choice: x | No: a product of two expressions that contain k is, to omega, one un
 choice: y | Yes: the goal is arithmetic on natural numbers, and omega decides arithmetic on Nat. | misc=M46
 choice: z | Yes: once the hypothesis about sumTo k is in the context, omega can finish the step. | misc=ih-fixes-omega
 feedback: x | Right. To `omega`, the product is one more unknown number, an atom, and nothing tells it how that atom relates to `k`.
-feedback: y | `omega` does linear arithmetic on `Nat`: adding, comparing, and multiplying by a fixed number. A product of two expressions that both contain `k` is outside that part, as lesson 07-05 showed for `x * y`.
+feedback: y | `omega` does linear arithmetic on `Nat`: adding, comparing, and multiplying by a fixed number. A product of two expressions that both contain `k` is outside that part, as {{lesson 07-05}} showed for `x * y`.
 feedback: z | `omega` does use the hypothesis: it solves the equation in it for its product, an atom, and substitutes. But the goal's product is a different atom, `(k + 1)` times `(k + 2)`, and no fact `omega` holds mentions it.
 ```
 
@@ -93,7 +93,7 @@ If you picked "induction is about natural numbers", you took the numbers you met
 
 ### The shape of the type is the shape of the proof
 
-Recall {{lesson 02-02}}. A **constructor** is one way to build a value of a type, and the values it holds are its **fields**. `Nat` has two constructors: `zero`, with no fields, and `succ`, whose one field is the number before. `List α` also has two: `[]`, the empty list, with no fields, and `x :: rest` (`::` is read "cons"), whose fields are the first element `x` and the rest of the list `rest`. Here `α` is read "alpha" and typed `\a`; it stands for the type of the elements, any type at all.
+Recall {{lesson 02-02}} (or {{lesson 02-00}} on the fast lane). A **constructor** is one way to build a value of a type, and the values it holds are its **fields**. `Nat` has two constructors: `zero`, with no fields, and `succ`, whose one field is the number before. `List α` also has two: `[]`, the empty list, with no fields, and `x :: rest` (`::` is read "cons"), whose fields are the first element `x` and the rest of the list `rest`. Here `α` is read "alpha" and typed `\a`; it stands for the type of the elements, any type at all.
 
 Induction on a value of such a type follows one rule:
 
@@ -313,7 +313,7 @@ The way past is the one {{lesson 07-05}} used: rewrite with named facts, one `ca
 #check Nat.add_comm
 ```
 
-`Nat.mul_add` multiplies into a sum from the left, `Nat.add_mul` from the right; `Nat.mul_comm` and {{name Nat.add_comm}} swap the two sides of a product or a sum. The proof:
+{{name Nat.mul_add}} multiplies into a sum from the left, {{name Nat.add_mul}} from the right; {{name Nat.mul_comm}} and {{name Nat.add_comm}} swap the two sides of a product or a sum. The proof:
 
 ```lean
 theorem sumTo_formula (n : Nat) : 2 * sumTo n = n * (n + 1) := by
@@ -335,7 +335,7 @@ theorem sumTo_formula (n : Nat) : 2 * sumTo n = n * (n + 1) := by
           rw [Nat.mul_comm] -- @at g9 -- @safe
 ```
 
-Each link is its own goal: the line above it on the left, its own line on the right, proved by its `by` block. `Nat.mul_add` splits off `2 * sumTo k`, the left side of `ih`, so the next link can use `ih`. `demos/SumToFormulaLinks.lean` adds `trace_state`, which prints the current goal, at the start of the step and in the `Nat.add_mul` link:
+Each link is its own goal: the line above it on the left, its own line on the right, proved by its `by` block. {{name Nat.mul_add}} splits off `2 * sumTo k`, the left side of `ih`, so the next link can use `ih`. `demos/SumToFormulaLinks.lean` adds `trace_state`, which prints the current goal, at the start of the step and in the `Nat.add_mul` link:
 
 ```lean src=chapters/08-induction/demos/SumToFormulaLinks.lean
 /--
@@ -364,11 +364,13 @@ Claim: every natural number `n` is even or odd, that is, `n = 2k` or `n = 2k + 1
 :::
 
 :::from-code
-`length` and `append` are the functions of {{lesson 02-03}}, now for lists of any element type. Lean's own `++` is defined by the same two equations, and its library already proves facts like this one; chapter 10's `simp` uses them. The course writes its own versions here so that every goal shows the recursion plainly.
+`length` and `append` are the functions of {{lesson 02-03}} or {{lesson 02-00}}, now for lists of any element type. Lean's own `++` is defined by the same two equations, and its library already proves facts like this one; chapter 10's `simp` uses them. The course writes its own versions here so that every goal shows the recursion plainly.
 :::
 
 :::from-math
-This is structural induction on lists: induction on how the list is built, not on its length. Inducting on the length also works, but it adds a number to keep in step with the list. Mathlib has a tactic, `ring`, that does this kind of multiplying-out; you meet it in 31-03 and 34-02.
+This is structural induction on lists: induction on how the list is built, not on its length. Inducting on the length also works, but it adds a number to keep in step with the list.
+
+Mathlib has a tactic, `ring`, that multiplies out and rearranges sums and products in one move; you meet it in 31-03 and 34-02. The math package's `live/SumFormulasRing.lean` states the chapter's opening claim with Mathlib's sum notation, `2 * (∑ i ∈ Finset.range (n + 1), i) = n * (n + 1)`, and proves it by induction on `n`. In the step, one `rw` splits off the last term of the sum with a library lemma, multiplies the `2` into the sum and puts in the hypothesis; then `ring` closes what is left, the part `sumTo_formula` does with a `calc` chain of named facts. Optional and ungraded: {{live 08-induction/live/SumFormulasRing#gauss}}
 :::
 
 ## IN YOUR EDITOR
@@ -397,9 +399,9 @@ The Warm-up is a tree: the case split of "mirroring a tree keeps the sum of its 
 - Core `08-02-ex2` in the browser: {{live 08-induction/exercises/02-ex2-length-of-map/LengthMap}}
 - Core `08-02-ex2m` in the browser: {{live 08-induction/exercises/02-ex2m-remainders-mod-three/ModThree}}
 
-For the Stretch, keep {{lesson 07-05}}'s picture of what `omega` sees in mind: each product of unknowns is a sealed box.
+For the Stretch, keep {{lesson 07-05}}'s picture of what `omega` sees in mind: each product of unknowns is one atom, an unknown `omega` never looks inside.
 
-:::figure I47 caption="What you're looking at: omega treats each product of unknowns as a sealed box. It adds and compares boxes but never looks inside one; a rewrite can turn one box into another, so that both sides hold the same box." misread="`omega` knows multiplication"
+:::figure I47 caption="What you're looking at: omega treats each product of unknowns as one atom. It adds and compares atoms but never looks inside one; a rewrite can turn one atom into another, so that both sides hold the same atom." misread="`omega` knows multiplication"
 
 :::exercises
 

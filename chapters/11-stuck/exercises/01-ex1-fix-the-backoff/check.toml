@@ -3,8 +3,8 @@
 # nextDelay 3 5 = 6 breaks nextDelay_le. The learner keeps both statements and fixes the guard to
 # `2 * delay ≤ maxDelay`; nextDelay_doubles pins the doubling, so a constant wait fails, and
 # nextDelay_capped (fixer round 1) pins the ceiling when doubling would pass it, so a fix with
-# `else 0` fails too. `search = true` is the round-1 workaround of DECISIONS/open-11-construct-rows.md
-# (restore table there): ite_eq_left/ite_eq_right have no 11-01 row yet; remove it when they land.
+# `else 0` fails too. The proof's `ite_eq_left`/`ite_eq_right` are 11-01 rows, so the item needs no
+# `search` (the round-1 workaround was removed when the rows landed, DECISIONS/open-11-construct-rows.md).
 expect          = "sorry"
 goal            = "pass"
 learner_defs    = ["nextDelay"]
@@ -14,4 +14,3 @@ witness         = ["nextDelay_doubles_witness", "nextDelay_capped_witness"]
 witness_applies = { nextDelay_doubles_witness = "nextDelay_doubles", nextDelay_capped_witness = "nextDelay_capped" }
 hypotheses      = "all-used"
 vocabulary      = ["ite", "Nat.decLe", "Nat.decLt", "instDecidableNot"]
-search          = true

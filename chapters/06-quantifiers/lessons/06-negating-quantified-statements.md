@@ -14,7 +14,7 @@ requires: []
 lens: both
 lab: proof-theater
 lab_model: 06-quantifiers/examples/PushNegation
-figures: [I150]
+figures: [I149, I150]
 recall: [06-05-a, 05-06-a, 05-03-a]
 skills: [intent, reading-goals]
 milestone: 0
@@ -113,6 +113,10 @@ Start from what a negation is. `¬ P` is `P → False` ({{lesson 05-03}}). So th
 - To prove `¬ ∃ x, P x`, assume the box and open it with `rintro ⟨x, hx⟩` ({{lesson 06-03}}), then reach `False` from a fixed but unknown `x` with `hx : P x`.
 
 Both work on the statement as written. Moving the `¬` inward rewrites the statement into a form that says positively what to find or what to check.
+
+The first way is the counterexample card of the proof-patterns map from {{lesson 03-04}}, drawn dotted there because it waited for this chapter:
+
+:::figure I149 caption="What you're looking at: the proof-patterns map from 03-04, drawn as it stood then; the dotted counterexample card, labelled 06, is this lesson's move and is usable now. Induction still waits for chapter 08." misread="contradiction and contrapositive are the same move"
 
 ### Why each quantifier flips
 
@@ -222,7 +226,7 @@ theorem odd_multiple_of_three : ¬ ∀ n : Nat, n % 2 = 1 → n % 3 ≠ 0 := by
 
 ### When decide cannot settle it
 
-`decide` ({{lesson 01-05}}) settles a statement when Lean finds a procedure that computes its truth. Is 9 prime, in the course's sense? The course's definition, from `demos/PrimeNotDecided.lean` (the same as in `examples/EulerRefuted.lean`):
+`decide` ({{lesson 01-05}}, or {{lesson 01-00}} on the fast lane) settles a statement when Lean finds a procedure that computes its truth. Is 9 prime, in the course's sense? The course's definition, from `demos/PrimeNotDecided.lean` (the same as in `examples/EulerRefuted.lean`):
 
 ```lean
 /-- `n` is prime: `n` is at least 2 and its only divisors are 1 and `n`. -/

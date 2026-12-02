@@ -33,6 +33,16 @@
         "deprecated-name"
       ],
       "revealed_by": "elab-error"
+    },
+    {
+      "id": "10-ai2",
+      "folder": "ai/2-pinned-simp",
+      "kind": "repair",
+      "verdict": "correct",
+      "tags": [
+        "correct"
+      ],
+      "revealed_by": "axioms"
     }
   ],
   "figures_home": [
@@ -260,7 +270,12 @@
         "attr-grind"
       ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M45",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I66"
@@ -319,6 +334,10 @@
       "misconceptions": [
         {
           "id": "M47"
+        },
+        {
+          "id": "M46",
+          "note": "revisit"
         }
       ],
       "figures": [

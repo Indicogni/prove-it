@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Integrator requests from the chapter 04 lead
 
-Status: open question (integrator). Recorded 2026-11-30 by the chapter 04 lead. Evidence comes from a policy spike: candidate reference solutions for every chapter 04 lesson, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`, and from the chapter's demos (`./prove check chapters/04-the-proof-state`: 4 passed, 18 as expected, 0 not met).
+Status: §8 and the §1 follow-up resolved 2026-12-01 by the chapter 04 fixer ("Chapter 04 fixer", below); "Round 2 fixer" requests for 05 applied 2026-12-01 by the chapter 05 fixer ("Chapter 05 fixer", below); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator). Recorded 2026-11-30 by the chapter 04 lead. Evidence comes from a policy spike: candidate reference solutions for every chapter 04 lesson, graded with `./prove --root <scratch copy> check <ID> --reference` against the current registries and `site/paths.json`, and from the chapter's demos (`./prove check chapters/04-the-proof-state`: 4 passed, 18 as expected, 0 not met).
 
 ## 1. Register `Nat.dvd_add` at 04-03 (blocking for 04-03-ex2m and the gate twin)
 
@@ -70,3 +70,18 @@ Chapter 05's prose and recall lists name chapter 04 content; the chapter 04 brie
 
   and then a type mismatch at `exact hq` (`hq` has type `q`, expected `p`): `constructor` picked the left side, and the goal `p` it left may be unprovable. Chapter 04 adds no `∨` demo (outside its construct budget); 05-02 is where `∨` and the CHOICE `left`/`right` are taught, so the sentence and a pinned demo belong there.
 - **Card 04-02-a changed** (§9 above): "The first. Every move of 04-02 and 04-03 acts on the first goal only (`show`, lesson 04-04, is the one exception); to work on another, finish the first, or focus it with `·`." Chapter 05's RECALL descriptions of 04-02-a ("which goal a tactic acts on") still match.
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved.** `Nat.dvd_add` is in a new 04-03 row, 04-03's `constructs` and its front matter; the engine registered it. Chapter 04 may move the supplied `apply Nat.dvd_add` lines into the GAPs (then rerun 04-03-ex2m and the gate twin with `--reference`). 05-03 needs no row of its own: 04-03 comes first on every path.
+
+## Chapter 05 fixer (2026-12-01)
+
+- **Round 2, badge rule (05-01): resolved.** 05-01 LAB and `CONCEPTS.md` now define a kind of move with "the class of goals it is used on", and "Closing a goal counts as safe" is replaced by "`exact` and `assumption` on a goal that shares no `?` hole with another open goal are safe (04-03): they close that goal and leave the others as they were, or fail." 05-02's `or_swap` paragraph says no goal there has a `?` hole.
+- **Round 2, `constructor` on `∨` (05-02): resolved.** 05-02 "Safe moves and choices" states that `constructor` is SAFE on a conjunction and a CHOICE on a disjunction (it takes `Or.inl`, like `left`), and quotes the new demo `chapters/05-connectives/demos/ConstructorOnOr.lean`, which pins Lean's warning and the type mismatch under `#guard_msgs` (the text matches the scratch run above). The grid row for `∨` in 05-02 and `CONCEPTS.md`, and a "real mistakes" bullet in `CONCEPTS.md`, say the same.
+
+## Chapter 04 fixer (2026-12-01)
+
+- **§8: resolved.** `math/chapters/04-the-proof-state/live/RealAddPos.lean` (namespace `RealAddPos`, `import Mathlib`) holds `sum_pos (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : 0 < a + b` by `apply add_pos`, `· exact ha`, `· exact hb`. Elaborated in the math package on the pin (`cd math && lake env lean …`: no messages; `./prove check math/chapters/04-the-proof-state`: "goal met: pass", axioms `propext, Classical.choice, Quot.sound`); with the two `exact` lines swapped it fails with a type mismatch, so the goal order `0 < a`, `0 < b` that the fold states is checked. On the pin `#check @add_pos` prints a generalised form (`b < c → 0 < a → b < c + a`), so the file pins no `#check` and the fold quotes none. 04-03's `:::from-math` fold now names the rule and carries `{{live 04-the-proof-state/live/RealAddPos#sum_pos}}`. The fact lands in `generated/facts/04.json` (`04-the-proof-state/live/RealAddPos`, 230 facts) because the engine now merges a chapter's core and math folders into one shard; before that change, a `dev facts` run let the math folder overwrite the chapter shard with 1 fact and delete the chapter's outputs (seen once in this round, then restored).
+- **§1 follow-up: done.** The supplied `apply Nat.dvd_add` lines are gone. 04-03-ex2m: `dvd_sum_of` has one GAP g2 (the `apply` and both bullets), and neither GAP names its lemma, so the learner chooses between `Nat.dvd_trans` and `Nat.dvd_add` (README, hints 1–3, `check.toml` comment). 04-03-st: `dvd_double` has one GAP g2 starting with the teammate's `apply` (README step 3, hints 2–3). Prose mentions in 04-03 use `{{name Nat.dvd_add}}`. The gate twin's `check.toml` comment no longer says the constant is unregistered. `--reference` passes for both items, the chapter folder, `--gate 04` and `--gate 04 --twin`.
+

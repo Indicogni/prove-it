@@ -5,16 +5,18 @@
 # the error and proves the same line with only maxRecDepth raised. With both options the file
 # builds. At 5000 invoices even the raised proof fails, at the kernel ("deep recursion detected"),
 # so the item uses 3000 (brief: 5000). The repair is `invoiceNo_eq` (helpers) and `rw [invoiceNo_eq]`.
-# Fixer round 1: `banned = "default"` (§7.9: gates refuse, other items warn). Under "gate" the two
-# shipped `set_option` lines were a syntax-lint frame failure, so the starter could never be "as
-# expected" (DECISIONS/open-11-gate-requests.md §3). Under "default" the lint prints "warning
-# (refused in gates)" for both lines, and check 12 refuses tactic-level `set_option … in` as unknown
-# to the registry, so `expect = "policy set_option"` matches and a learner who keeps an option still
-# fails. Restore `banned = "gate"` when §3 lands; if tactic `set_option` is ever registered
-# (open-11-06-tactic-set-option.md), add a deny for it here first.
+# Fixer round 3: `banned = "gate"` restored (DECISIONS/open-11-gate-requests.md §3 landed: a syntax
+# lint on a line inside a `-- @shipped` region is a policy failure, not a frame failure), so the two
+# shipped `set_option` lines are refused and `expect = "policy set_option"` matches. The tactic form
+# `set_option pp.… in` is registered at 11-06 (open-11-06-tactic-set-option.md, entry
+# `set-option-pp`) and the `gate` lint lets `pp.*` through, so `tactics_deny` names the entry: no
+# option, printing ones included, may stay in the repaired proof (scratch probe: "not allowed in
+# this exercise"; without the deny it passed). `hypotheses` is back
+# to "all-used": check 13 now skips a theorem with no hypothesis (§2 landed).
 expect     = "policy set_option"
 goal       = "pass"
 locked     = ["invoiceNo_3000"]
 witness    = "none reason=invoiceNo_3000 has no hypotheses: it is one closed equation"
-hypotheses = { off = ["invoiceNo_3000"], reason = "invoiceNo_3000 has no hypotheses; the term walk of this check hits the recursion limit on the shipped 3000-step proof (DECISIONS/open-11-gate-requests.md §2)" }
-banned     = "default"
+hypotheses = "all-used"
+banned     = "gate"
+tactics_deny = ["set-option-pp"]

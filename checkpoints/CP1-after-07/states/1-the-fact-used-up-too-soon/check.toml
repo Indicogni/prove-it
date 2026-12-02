@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP1-after-07/states/1-the-fact-used-up-too-soon/ANSWERS.toml
+expect     = "sorry two_longer_waits"
+goal       = "pass"
+locked     = ["two_longer_waits"]
+witness    = "none reason=no hypotheses: the outgrowing schedule is a premise inside the statement, and the statement holds for every schedule"
+hypotheses = "all-used"
+banned     = "gate"

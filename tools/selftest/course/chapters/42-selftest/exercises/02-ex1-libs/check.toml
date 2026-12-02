@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Planted library-variants item (check 19, shaped like Gate 42).
+expect  = "sorry robust"
+goal    = "pass"
+locked  = ["robust"]
+witness = "none reason=the theorem has no hypotheses"
+libs    = ["Lib.v1", "Lib.v2"]
+search  = true

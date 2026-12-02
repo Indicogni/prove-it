@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [specialize]
-constructs: [∀, ∀ n ≥ N, ∀ x ∈ xs, intro, Nat.lt_add_one, Nat.zero_le, Nat.le_refl, Nat.le_trans]
+constructs: [∀, ∀ n ≥ N, ∀ x ∈ xs, intro, Nat.lt_add_one, Nat.zero_le, Nat.le_refl, Nat.le_trans, ∈]
 requires: []
 lens: both
 lab: proof-theater
@@ -72,7 +72,7 @@ Turn on predict mode. Before each step, say which user the step talks about and 
 
 The file is `examples/EveryUser.lean`. `User` is a type, so `alice : User` is one user. `owner : User → Prop` is a **predicate**: a function that takes a user and returns a statement about that user, so `owner alice` is the statement "alice owns the document". The rule `ownerRule : ∀ u, owner u → canEdit u` reads "for every user `u`, if `u` is an owner, then `u` may edit". The letter `u` is a name for whichever user the rule is applied to.
 
-Every step in the lab carries the badge SAFE, drawn as a circle. Lesson 05-01 defined the badges on kinds of move: a SAFE kind keeps a provable goal provable in every state where it applies; a CHOICE kind, drawn as a diamond, can lose a provable goal in some state. `have hRule := ownerRule alice` adds a fact and removes nothing, so it is SAFE. REASON shows the move that looks the same and is a CHOICE.
+Every step in the lab carries the badge SAFE, drawn as a circle. {{lesson 05-01}} defined the badges on kinds of move: a SAFE kind keeps a provable goal provable in every state where it applies; a CHOICE kind, drawn as a diamond, can lose a provable goal in some state. `have hRule := ownerRule alice` adds a fact and removes nothing, so it is SAFE. REASON shows the move that looks the same and is a CHOICE.
 
 :::reveal a
 `decide` fails. Lean prints this for the two theorems of `demos/DecideArbitrary.lean`:
@@ -132,7 +132,7 @@ The library is full of such functions. {{name Nat.lt_add_one}} says that every n
 #check Nat.lt_add_one 5
 ```
 
-The first card writes `n` as a parameter before the colon, the way you write a function's parameters. The second, with `@`, moves it after the colon as a `∀`. They are one statement: lesson 04-05 showed `#print` moving everything before a theorem's colon into a `∀` after it. The third card gives it the number 5, and the result is a proof of `5 < 5 + 1`. Applying a `∀` proof to a value is ordinary function application.
+The first card writes `n` as a parameter before the colon, the way you write a function's parameters. The second, with `@`, moves it after the colon as a `∀`. They are one statement: {{lesson 04-05}} showed `#print` moving everything before a theorem's colon into a `∀` after it. The third card gives it the number 5, and the result is a proof of `5 < 5 + 1`. Applying a `∀` proof to a value is ordinary function application.
 
 The fix for commit a is that application: after `intro n`, the line `exact Nat.lt_add_one n` closes the goal. Three more library facts about `≤` come up in this chapter:
 
@@ -207,7 +207,7 @@ The commonest slip with a `∀` hypothesis is to hand over the function itself:
 
 ### An arrow is a ∀ that ignores its argument
 
-If you picked "`exact` accepts an arrow, never a `∀`", you read `∀` and `→` as two kinds of statement. They are one kind. Lesson 03-02 said that a proof of `p → q` is a function from proofs of `p` to proofs of `q`, and `p → q` is `∀ (_ : p), q`: a `∀` whose body never mentions the proof it takes. Lean prints such a `∀` as an arrow. That is why `intro` works on both kinds of goal, and why `exact` accepts a proof of either. The deeper note "An arrow, printed as a ∀" at the end of REASON shows Lean saying so.
+If you picked "`exact` accepts an arrow, never a `∀`", you read `∀` and `→` as two kinds of statement. They are one kind. {{lesson 03-02}} said that a proof of `p → q` is a function from proofs of `p` to proofs of `q`, and `p → q` is `∀ (_ : p), q`: a `∀` whose body never mentions the proof it takes. Lean prints such a `∀` as an arrow. That is why `intro` works on both kinds of goal, and why `exact` accepts a proof of either. The deeper note "An arrow, printed as a ∀" at the end of REASON shows Lean saying so.
 
 :::figure I9b caption="What you're looking at: the program type beside each statement form and what its proof is. The ∀ row is new: a dependent function, any x to a proof of P x. The ∃ row waits for 06-03 and 06-04." misread="`∀` and `→` are unrelated"
 
@@ -246,11 +246,11 @@ theorem all_positive : ∀ x ∈ [1, 2, 3], x > 0 := by
   decide -- @at b3 -- @safe
 ```
 
-This does not contradict commit a. The `∀` still ranges over `Nat`, but its first hypothesis is membership in a fixed list, `x ∈ [1, 2, 3]`. `decide` has a procedure for that shape: it checks each member of the list in turn. A bound such as `∀ i, i < 3 → …` is another shape it recognises. After `intro n`, the goal `n < n + 1` has a free `n`, and no such shape. Lesson 06-06, in "When decide cannot settle it", shows which shapes `decide` recognises and which it does not.
+This does not contradict commit a. The `∀` still ranges over `Nat`, but its first hypothesis is membership in a fixed list, `x ∈ [1, 2, 3]`. `decide` has a procedure for that shape: it checks each member of the list in turn. A bound such as `∀ i, i < 3 → …` is another shape it recognises. After `intro n`, the goal `n < n + 1` has a free `n`, and no such shape. {{lesson 06-06}}, in "When decide cannot settle it", shows which shapes `decide` recognises and which it does not.
 
 ### A counterexample refutes a ∀
 
-Lesson 03-04 left one proof pattern for this chapter: a **counterexample** refutes a claim about every case with one case where it fails. In Lean, to prove `¬ ∀ n, P n`, you assume the `∀` and apply it to the failing value.
+{{lesson 03-04}} left one proof pattern for this chapter: a **counterexample** refutes a claim about every case with one case where it fails. In Lean, to prove `¬ ∀ n, P n`, you assume the `∀` and apply it to the failing value.
 
 Claim: no odd number is a multiple of 3. The claim writes "`n` is odd" as `n % 2 = 1`: the remainder after dividing by 2 is 1. It fails at 9 (`examples/OddCounterexample.lean`):
 
@@ -260,7 +260,7 @@ theorem odd_multiple_of_three : ¬ ∀ n : Nat, n % 2 = 1 → ¬ n % 3 = 0 := by
   exact h 9 (by decide) (by decide) -- @at c2 -- @safe
 ```
 
-`¬ X` is `X → False` (lesson 05-03), so `intro h` assumes the claim and leaves the goal `False`:
+`¬ X` is `X → False` ({{lesson 05-03}}), so `intro h` assumes the claim and leaves the goal `False`:
 
 :::state 06-quantifiers/examples/OddCounterexample@c1 after
 
@@ -304,16 +304,16 @@ theorem owners_can_view (User : Type) (owner canEdit canView : User → Prop)
 `ownerRule u hu` proves `canEdit u`, and `viewRule u` turns it into `canView u`. Both rules are used at the arbitrary `u` that `intro` named.
 :::
 
-:::two-handed math name="every multiple of six"
-Every multiple of 6 is a multiple of 3 (`examples/EveryMultiple.lean`):
+:::two-handed math name="every common divisor"
+Every common divisor of 12 and 18 divides 30 (`examples/EveryCommonDivisor.lean`):
 
 ```lean
-theorem six_three : ∀ n : Nat, 6 ∣ n → 3 ∣ n := by
-  intro n hn -- @at m1 -- @safe
-  exact Nat.dvd_trans (by decide) hn -- @at m2 -- @safe
+theorem common_twelve_eighteen : ∀ d : Nat, d ∣ 12 → d ∣ 18 → d ∣ 30 := by
+  intro d h12 h18 -- @at m1 -- @safe
+  exact Nat.dvd_add h12 h18 -- @at m2 -- @safe
 ```
 
-`decide` proves `3 ∣ 6`, which mentions no variable, and {{name Nat.dvd_trans}} (lesson 03-04) chains it with `hn : 6 ∣ n`. The numbers 3 and 6 are fixed; `n` is arbitrary.
+`intro` names the arbitrary `d` and its two hypotheses. {{name Nat.dvd_add}} ({{lesson 04-03}}) turns `h12 : d ∣ 12` and `h18 : d ∣ 18` into a proof of `d ∣ 12 + 18`, and `exact` accepts it for `d ∣ 30`, because Lean computes `12 + 18` while it compares ({{lesson 04-01}}). The numbers 12, 18 and 30 are fixed; `d` is arbitrary.
 :::
 
 ### The ∀ row of the grid
@@ -325,15 +325,15 @@ theorem six_three : ∀ n : Nat, 6 ∣ n → 3 ∣ n := by
 The full table of the chapter is at the top of `CONCEPTS.md`, and figure I601 in {{lesson 06-04}} draws it.
 
 :::paper
-Fill the two blanks, then open the fold. Let n be any natural number with 6 ∣ n. Since 3 ∣ 6 and 6 ∣ n, ______. As n was arbitrary, ______.
+Fill the two blanks, then open the fold. Let d be any natural number with d ∣ 12 and d ∣ 18. Write 12 = d · k and 18 = d · l; then ______. As d was arbitrary, ______.
 :::
 
 :::fold Write something before opening: what goes in the two blanks?
-First blank: "3 ∣ n, because divisibility is transitive". Second blank: "every natural number divisible by 6 is divisible by 3". The second sentence is the `intro` step read backwards: the proof never used a property of `n` beyond `6 ∣ n`, so it covers every `n`.
+First blank: "30 = 12 + 18 = d · (k + l), so d ∣ 30". Second blank: "every common divisor of 12 and 18 divides 30". The second sentence is the `intro` step read backwards: the proof never used a property of `d` beyond `d ∣ 12` and `d ∣ 18`, so it covers every `d`.
 :::
 
 :::not-proved
-`owners_can_view` holds for any type `User` and any three predicates, once the two rules are assumed. It does not say that the rules are right, that any user is an owner, or how a real service decides `canEdit`: the predicates are names, not code. Its axioms: {{fact 06-quantifiers/examples/EveryUser axioms}}. `six_three` is about `Nat` only. It rests on the library lemma {{name Nat.dvd_trans}} and on `decide`, and its axioms are {{fact 06-quantifiers/examples/EveryMultiple axioms}}; lesson 05-06 says where that one comes from.
+`owners_can_view` holds for any type `User` and any three predicates, once the two rules are assumed. It does not say that the rules are right, that any user is an owner, or how a real service decides `canEdit`: the predicates are names, not code. Its axioms: {{fact 06-quantifiers/examples/EveryUser axioms}}. `common_twelve_eighteen` is about `Nat` only. It rests on the library lemma {{name Nat.dvd_add}}, and its axioms are {{fact 06-quantifiers/examples/EveryCommonDivisor axioms}}; {{lesson 05-06}} says where that one comes from.
 :::
 
 :::from-code
@@ -342,6 +342,10 @@ A proof of `∀ x : T, P x` is like a generic function, with one difference: it 
 
 :::from-math
 Natural deduction has two rules for `∀`. ∀-introduction: if you prove P(x) for an x that occurs free in no open assumption on which the derivation depends, conclude ∀x P(x); that is `intro`. ∀-elimination: from ∀x P(x), conclude P(t) for any term t; that is applying the proof to `t`.
+:::
+
+:::from-math
+A subset of `α` is a predicate on `α`. In Mathlib a value of `Set α` is built from one predicate `P : α → Prop` and written `{n | P n}`; `x ∈ {n | P n}` unfolds to `P x`, by definition. So `x ∈ S` is a statement about a value `x : α`, not a typing judgement `x : S`. Inclusion is an ordinary `∀`: `S ⊆ T` means `∀ x, x ∈ S → x ∈ T`, so a proof of it starts with `intro x hx`, as in this lesson. Optional and ungraded, the Mathlib file proves `{n : ℕ | 4 ∣ n} ⊆ {n | 2 ∣ n}` that way, with `intro` and `dvd_trans`: {{live 06-quantifiers/live/SubsetIsForall#four_dvd_sub_two_dvd}}
 :::
 
 :::math src=https://doi.org/10.1007/BF01201353
@@ -387,7 +391,7 @@ The same reading explains braces. `#check @Nat.le_trans` shows the library lemma
 #check @Nat.le_trans
 ```
 
-`∀ {n m k : Nat}` is a `∀` like any other; the braces only say who supplies the values. They are implicit arguments (chapter 01): you do not write them, and Lean works them out from the proofs you pass. Lesson 05-02 read `∀ {a b : Prop}` in `#print Or` the same way.
+`∀ {n m k : Nat}` is a `∀` like any other; the braces only say who supplies the values. They are implicit arguments (chapter 01): you do not write them, and Lean works them out from the proofs you pass. {{lesson 05-02}} read `∀ {a b : Prop}` in `#print Or` the same way.
 :::
 
 :::deeper Ending a refutation with absurd
@@ -420,13 +424,13 @@ Before you fill any GAP, each exercise reports "starter state". For the example 
 
 ## PRACTICE
 
-The **Warm-up** gives you a worked proof that uses a `∀` at one number, then two faded ones: the same move at another number, and a `∀` to prove with `intro`. The **Core** comes in two variants of the same skill, proving a `∀` and using `∀` facts at the arbitrary value: the code variant works on the share policy over users, the math variant on multiples. Do either; both count. The **read the proof state** item is off the clock: it is the `specialize` from REASON, and you write the proof that keeps `h` general.
+The **Warm-up** gives you a worked proof that uses a `∀` at one number, then two faded ones: the same move at another number, and a `∀` to prove with `intro`. The **Core** comes in two variants of the same skill, proving a `∀` and using `∀` facts at the arbitrary value: the code variant works on the share policy over users and ends with the edit check of 05-04-ex2, `canEdit`, applied to every user on a list; the math variant bounds the divisors of a positive number. Do either; both count. The **read the proof state** item is off the clock: it is the `specialize` from REASON, and you write the proof that keeps `h` general.
 
 Open them in your browser, without installing anything:
 
 - Warm-up: {{live 06-quantifiers/exercises/01-ex1-give-it-a-value/ForallBasics}}
 - Core, code: {{live 06-quantifiers/exercises/01-ex2-every-user-can-edit/EveryUserRule}}
-- Core, math: {{live 06-quantifiers/exercises/01-ex2m-every-multiple/MultiplesChain}}
+- Core, math: {{live 06-quantifiers/exercises/01-ex2m-every-divisor/DivisorsBounded}}
 
 :::exercises
 

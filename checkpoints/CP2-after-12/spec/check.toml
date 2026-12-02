@@ -7,8 +7,9 @@
 # (M6, readings of 1000 and more dropped, and the large hidden logs were added in the fixer round).
 # The vocabulary has no `List.filter`, so the definition is written by recursion, and no
 # `List.length` or `List.count`, so the statement says what the result contains. Part C:
-# VERDICTS.toml against solutions/…/spec/VERDICTS.toml. Policy: the checkpoint sits after chapter 12
-# on the core paths; graded today on a scratch copy at lesson 12-06 (DECISIONS/open-CP2-requests.md).
+# VERDICTS.toml against solutions/…/spec/VERDICTS.toml. Policy: the CP2 policy, decided at the
+# checkpoint's step after chapter 12 on every path that includes it, not at the README's `lesson:`
+# (`./prove check --checkpoint 2`; DECISIONS/open-CP2-requests.md §1-2, resolved).
 expect             = "sorry"
 goal               = "pass"
 locked             = ["spec_ref", "alerts_quiet"]

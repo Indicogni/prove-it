@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: `sorry` left (GAP marker deleted)"
+item    = "31-03-ex1"
+file    = "TwoMulLe.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'the proof still contains `sorry`'
+owner   = "GRADE"
+needs   = "math"

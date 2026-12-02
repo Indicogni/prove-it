@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [by_cases]
-constructs: [Classical.em, Classical.byContradiction, mt]
+constructs: [Classical.em, Classical.byContradiction, mt, Classical.propDecidable, propext, Quot.sound, Classical.choice]
 requires: []
 lens: both
 lab: proof-theater
 lab_model: 05-connectives/examples/ClassicalMoves
-figures: [I10, I51, I166, I167]
+figures: [I10, I51, I149, I166, I167]
 recall: [05-05-a, 05-03-a, 03-04-a]
 skills: [reading-goals, intent, evidence]
 milestone: 0
@@ -40,7 +40,7 @@ choice: y | Yes, with `Classical.em`; the axiom list then shows a classical axio
 choice: z | Yes, by `decide`, because every proposition is true or false. | misc=M3
 feedback: x | Lean's core rules are constructive, but its library adds excluded middle as a theorem that rests on an axiom. Proof by contradiction is allowed. What you get in return is a record: the axiom shows up in the theorem's axiom list.
 feedback: y | Right. The proof is one line, and `#print axioms` shows what it cost.
-feedback: z | `decide` (lesson 01-05) needs a decision procedure for the proposition, a program that computes whether it holds (lesson 03-01). For a `p` Lean knows nothing about, there is no such program. "Every proposition is true or false" is the principle in question, not a computation.
+feedback: z | `decide` ({{lesson 01-05}}) needs a decision procedure for the proposition, a program that computes whether it holds ({{lesson 03-01}}). For a `p` Lean knows nothing about, there is no such program. "Every proposition is true or false" is the principle in question, not a computation.
 ```
 
 ```commit
@@ -117,7 +117,7 @@ info: 'AxiomFootprint.of_contrapositive_by_cases' depends on axioms: [propext, C
 #print axioms of_contrapositive_by_cases
 ```
 
-The list names Lean's three standard axioms. `propext` says that two propositions that imply each other are equal; it appears in the divisibility proof because the library's proofs about `∣` use it, and it does not make a proof classical. `Quot.sound` is about quotient types (chapter 41). `Classical.choice` is the only one of the three that marks a proof as classical (lesson 03-03).
+The list names Lean's three standard axioms. `propext` says that two propositions that imply each other are equal; it appears in the divisibility proof because the library's proofs about `∣` use it, and it does not make a proof classical. `Quot.sound` is about quotient types (chapter 41). `Classical.choice` is the only one of the three that marks a proof as classical ({{lesson 03-03}}).
 :::
 
 ## REASON
@@ -125,6 +125,8 @@ The list names Lean's three standard axioms. `propext` says that two proposition
 If you picked "No: Lean is constructive", you had half of the story. Lean also provides the axiom `Classical.choice`, and its library proves excluded middle with it: classical arguments are available, and they leave a mark. If you picked "every case split is classical", you merged two situations that this section separates.
 
 ### Four moves that look alike
+
+:::figure I149 caption="What you're looking at: the proof-patterns map from 03-04; the cards marked 05-02, 05-03 and 05-06 are this chapter's moves; 06-06 brings back the map for the counterexample card, 08-01 for induction." misread="contradiction and contrapositive are the same move"
 
 Here is each move with its card from `demos/PrintConnectives.lean`.
 
@@ -154,7 +156,7 @@ As a tactic step, `apply Classical.byContradiction` replaces the goal `p` with a
 
 :::state 05-connectives/examples/ClassicalMoves@s4 after
 
-`apply Classical.byContradiction` is its own kind of move ({{lesson 05-01}}), and it is SAFE: its new goal `¬p → False` is provable whenever `p` is (from `hp`: `intro hnp; exact hnp hp`), so nothing is lost. Then `intro hnp` assumes `¬p`, and the rest of the proof has to reach `False`. Proof by contradiction rests on excluded middle (the next section shows why), so it costs the same classical axiom.
+`apply Classical.byContradiction` is its own kind of move ({{lesson 04-03}}), and it is SAFE: its new goal `¬p → False` is provable whenever `p` is (from `hp`: `intro hnp; exact hnp hp`), so nothing is lost. Then `intro hnp` assumes `¬p`, and the rest of the proof has to reach `False`. Proof by contradiction rests on excluded middle (the next section shows why), so it costs the same classical axiom.
 
 **Modus tollens.** From `a → b` and `¬b`, conclude `¬a`:
 
@@ -333,9 +335,9 @@ The chapter's grid, complete. `by_cases`, proof by contradiction and contraposit
 ### On paper
 
 :::paper
-The undecided split. Assume the user can edit. Either the user is signed in or not. If so, we are done. If not, the policy file says the user cannot edit, which contradicts the assumption, so this case cannot occur. In both cases the user is signed in.
+The decided split. Assume that whenever 3 does not divide n, 6 does not divide n either, and assume that 6 divides n. We show that 3 divides n. Either 3 divides n or it does not, and computing `n % 3` tells which. If it does, we are done. If it does not, the first assumption says that 6 does not divide n, which contradicts the second, so this case cannot occur. So 3 divides n either way.
 
-The words "either the user is signed in or not" are excluded middle. That is the only step a constructive reader would refuse. For `3 ∣ n` the either/or is computed, not assumed, so a constructive reader accepts it.
+The words "either 3 divides n or it does not" are computed here, not assumed, so a constructive reader accepts the proof. In the undecided split of the share policy, "either the user is signed in or not" is excluded middle, since nothing computes it, and that is the only step a constructive reader would refuse.
 :::
 
 :::not-proved

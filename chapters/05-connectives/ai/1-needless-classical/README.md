@@ -5,6 +5,7 @@ verdict: correct
 tags: [correct]
 revealed_by: axioms
 provenance: curated
+lesson: 05-06
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 This file is task text, not a fixture.

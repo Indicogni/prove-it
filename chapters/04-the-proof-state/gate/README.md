@@ -90,6 +90,9 @@ terms against the locked statements, and that:
 - every hypothesis is used, except `hotfixRule`, `hHotfix` and `emergencyRule`, which belong to
   the routes that get stuck.
 
+Three unused-variable warnings for the tempting routes (`hotfixRule`, `hHotfix`,
+`emergencyRule`) are expected in a passing gate; lesson 12-02 explains when such a warning matters.
+
 ## What is graded, and what is on your honour
 
 The grader checks what a proof proves, not how you wrote it (`DECISIONS/open-04-gate-skill-checks.md`).

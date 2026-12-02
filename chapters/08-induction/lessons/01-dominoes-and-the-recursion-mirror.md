@@ -14,8 +14,8 @@ requires: []
 lens: both
 lab: proof-theater
 lab_model: 08-induction/examples/DoubleInduction
-figures: [I20]
-recall: [07-01-a, 07-05-b, 02-03-a]
+figures: [I20, I149]
+recall: [07-01-a, 07-05-b, 02-03-a|02-00-a]
 skills: [reading-goals, intent]
 milestone: 0
 ---
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: why `rfl` proves `n + 0 = n` and not `0 + n = n` ({{lesson 07-01}}), which lines of a `calc` chain Lean checks ({{lesson 07-05}}), and what Lean does with a `match` that leaves out a constructor ({{lesson 02-03}}). The `rfl` and `match` cards matter most: a function on `Nat` has a row for every constructor, and this lesson writes proofs with the same shape.
+Three cards come back: why `rfl` proves `n + 0 = n` and not `0 + n = n` ({{lesson 07-01}}), which lines of a `calc` chain Lean checks ({{lesson 07-05}}), and what Lean does with a `match` that leaves out a constructor ({{lesson 02-03}}, or {{lesson 02-00}} on the fast lane). The `rfl` and `match` cards matter most: a function on `Nat` has a row for every constructor, and this lesson writes proofs with the same shape.
 
 ## COMMIT
 
@@ -53,7 +53,7 @@ feedback: z | Nothing is checked number by number. The proof is two finite parts
 ```commit
 id: b
 kind: choice
-prompt: Lesson 07-01 showed that `rfl` cannot close `0 + n = n`, because `+` takes apart the number on its right. What can prove it?
+prompt: {{lesson 07-01}} showed that `rfl` cannot close `0 + n = n`, because `+` takes apart the number on its right. What can prove it?
 choice: x | `rfl` after one rewrite: open `+` once, and then both sides compute to `n`. | misc=M33
 choice: y | `decide`: it evaluates further than `rfl` does, past the variable `n`. | misc=decide-proves-variables
 choice: z | Induction on `n`: a case for `0`, and a step that uses the claim for `k`. | correct
@@ -92,7 +92,7 @@ Lean accepts the first and refuses the second:
 
 "It is unchanged in the recursive calls" is the whole objection. A call on the same input would never reach a case that stops. Two phrases in the message need a gloss:
 
-- "structural recursion": each recursive call is on a field of the input, as `double n` is on the `n` inside `n + 1` ({{lesson 02-03}}). Lean tried it, and `n` is no smaller than `n`.
+- "structural recursion": each recursive call is on a field of the input, as `double n` is on the `n` inside `n + 1` ({{lesson 02-03}}, or {{lesson 02-00}} on the fast lane). Lean tried it, and `n` is no smaller than `n`.
 - "well-founded recursion": each call makes some measure smaller; chapter 09 ({{lesson 09-03}}) treats it. Lean found no argument it could measure.
 :::
 
@@ -101,7 +101,7 @@ Induction does not assume what it proves. With `induction n`, the only use of th
 :::
 
 :::reveal b
-"Induction on `n`". `decide` ({{lesson 01-05}}) proves a claim about particular numbers, and refuses one with a variable. `demos/DecideNeedsClosed.lean` asks it about the chapter's `sumTo` formula twice, first for `n = 100`:
+"Induction on `n`". `decide` ({{lesson 01-05}}, or {{lesson 01-00}} on the fast lane) proves a claim about particular numbers, and refuses one with a variable. `demos/DecideNeedsClosed.lean` asks it about the chapter's `sumTo` formula twice, first for `n = 100`:
 
 ```lean
 theorem at_hundred : 2 * sumTo 100 = 100 * (100 + 1) := by
@@ -127,7 +127,7 @@ Lean is not inconsistent about `0 + n` and `n + 0`. `+` takes apart the number o
 
 If you picked "circular", you read the hypothesis as the claim itself. It is the claim for one number, `k`. The goal is the claim for the next number, `k + 1`, a different statement. If you picked "only the numbers Lean has checked", you read the proof as a test that runs. It never runs on any number. Lean checks two finite parts, once.
 
-Why do two parts cover every number? Every natural number is built by the two constructors of `Nat` ({{lesson 02-02}}): `0`, or `k + 1` for a smaller `k`. Take any number, say `3`. The base case proves the claim for `0`. The step turns that into a proof for `1`, then `2`, then `3`.
+Why do two parts cover every number? Every natural number is built by the two constructors of `Nat` ({{lesson 02-02}}, or {{lesson 02-00}} on the fast lane): `0`, or `k + 1` for a smaller `k`. Take any number, say `3`. The base case proves the claim for `0`. The step turns that into a proof for `1`, then `2`, then `3`.
 
 :::familiar math
 On paper, the principle of induction for a property P of natural numbers reads: if P(0), and for every k, P(k) implies P(k + 1), then P(n) for every n. Written as one formula, (P(0) ∧ ∀k, P(k) → P(k + 1)) → ∀n, P(n). Lean's two cases are its two premises:
@@ -145,6 +145,10 @@ On paper, the principle of induction for a property P of natural numbers reads: 
 You have seen this shape before, in a function. `double` has a row for `0` that answers at once, and a row for `n + 1` that calls `double` on the smaller number `n`. A proof by induction has a case under each row, and the hypothesis sits where the recursive call sits. The figure steps through this mirror, through the usual domino picture, and back to the function.
 
 :::figure I20 caption="What you're looking at: double's two rows, the proof's two cases under them, the domino picture, then both call chains side by side: double 3 calls double 2, and the proof for 3 uses the proof for 2." misread="induction is a physical process, not a function"
+
+Induction is the last dotted card on the proof-patterns map of {{lesson 03-04}}. From this lesson it is usable, and so is every other card on the map:
+
+:::figure I149 caption="What you're looking at: the proof-patterns map from 03-04, drawn as it stood then; the dotted induction card, labelled 08, is this lesson's move. With it, every card on the map is now usable." misread="contradiction and contrapositive are the same move"
 
 ### What `induction n with` gives you
 
@@ -256,7 +260,7 @@ theorem double_eq_rec : (n : Nat) → double n = 2 * n
     omega -- @at r4 -- @safe
 ```
 
-Read it beside `double`. It has a row for `0` and a row for `k + 1`, and the second row calls `double_eq_rec` on `k`. Its type `(n : Nat) → double n = 2 * n` is a function type: given a number, it returns a proof about that number. The call `double_eq_rec k` returns the proof for `k`, which is what `ih` held in `double_eq`. Lean accepts the call because `k` is smaller than `k + 1`: this is the structural recursion of {{lesson 02-03}}, the same check that makes `double` stop. `double_eq_again` called itself on its own input and was refused. So the induction hypothesis is a recursive call that Lean has checked.
+Read it beside `double`. It has a row for `0` and a row for `k + 1`, and the second row calls `double_eq_rec` on `k`. Its type `(n : Nat) → double n = 2 * n` is a function type: given a number, it returns a proof about that number. The call `double_eq_rec k` returns the proof for `k`, which is what `ih` held in `double_eq`. Lean accepts the call because `k` is smaller than `k + 1`: this is the structural recursion of {{lesson 02-03}} (or {{lesson 02-00}} on the fast lane), the same check that makes `double` stop. `double_eq_again` called itself on its own input and was refused. So the induction hypothesis is a recursive call that Lean has checked.
 
 Chapter 03 lined up program types with statements, in the table of figure I9 ({{lesson 03-02}}). A proof by induction adds nothing new to that table: it is a function in the "for all" row, written by recursion. The last frame of figure I20 shows the two call chains side by side.
 

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row      = "graded answers: an answer that differs only in case or brackets is told to check the form, not to reread the state (open-CP2-requests §14)"
+item     = "05-06-ex3"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+message  = '`split_step`: `\(S2\)` is not the answer; check the form the task asks for'
+owner    = "CLI"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "the audit alone does not pass the capstone: one option must pass"
+item     = "capstone-essentials-audit"
+command  = "check"
+cwd      = "."
+target   = "capstones/essentials"
+verdict  = "starter"
+exit     = 0
+message  = 'capstone-essentials: not passed yet: one of sort, sums must pass \(sort in its starter state; sums in its starter state\)'
+owner    = "CLI"

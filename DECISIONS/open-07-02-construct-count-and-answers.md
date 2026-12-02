@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07-02 The construct cap counts name parts, and two `ANSWERS.toml` quirks under `--reference`
 
-Status: open question. §1 (site owner) is **blocking** for 07-02's "lint: 0 errors" (§16.2). §2 (engine owner) is not blocking; the item ships the workaround. Recorded 2026-12-01 by the 07-02 lesson builder.
+Status: §2 workaround dropped 2026-12-01 by the chapter 07 fixer (note under the engine resolution, below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question. §1 (site owner) is **blocking** for 07-02's "lint: 0 errors" (§16.2). §2 (engine owner) is not blocking; the item ships the workaround. Recorded 2026-12-01 by the 07-02 lesson builder.
 
 ## 1. The six-construct cap counts `congrArg` and the naming-convention parts
 
@@ -28,3 +28,11 @@ The front matter copies `chapters/07-equality/chapter.json` exactly. `isLibraryC
 **Request.** With `--reference`, compare the protected file with itself as the accepted set (first accepted string as the answer) and allow `lesson` there, so items can accept spelling variants (`mul_one`) and name a remediation lesson.
 
 **Chapter applied (round-1 fixer, 2026-12-01), §1.** 07-02 no longer lists `▸` (moved to 07-03), `_left`, `_right` or `succ` (their naming row and cards moved to `CONCEPTS.md`, "More from the lesson"), so by the dot test the lesson now counts four constructs (`congrArg`, `#check`, `_comm`, `_assoc`), and `node site/build.mjs` reports no construct-cap error for 07-02. The request to count by the registry's `counts` field still stands for other chapters. The registry rows still place `▸`, `_left`, `_right`, `succ` and `Nat.succ_eq_add_one` at 07-02; `DECISIONS/open-07-integrator-requests.md` §3 asks to move or drop them.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§2:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221).
+
+**Chapter 07 fixer, 2026-12-01: §2 resolved.** The protected `ANSWERS.toml` of 07-02-st now gives `answer = ["Nat.mul_one", "mul_one"]` and `lesson = "07-02"`; `./prove check 07-02-st --reference` meets the goal.

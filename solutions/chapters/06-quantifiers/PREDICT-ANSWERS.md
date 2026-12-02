@@ -27,19 +27,19 @@ answer: y) Refuses `exact h`: the `x` in the goal is a new variable, unrelated t
 answer: y) Yes: the two sides are one statement spelled two ways; a bound name is a placeholder.
 - x: Read both sides aloud: "every natural number is less than its successor". The letter is not part of what is claimed. Lean agrees, and the reveal shows its verdict.
 - y: Right. `x` and `y` only mark the places that the `∀` fills, so both sides are the same statement, and `rfl` accepts it.
-- z: `rfl` does not ask whether the two sides are true. It checks that they are the same after unfolding definitions and computing, which lesson 03-01 called definitionally equal. The reveal shows two true statements that `rfl` refuses to equate.
+- z: `rfl` does not ask whether the two sides are true. It checks that they are the same after unfolding definitions and computing, which 03-01 Prop is not Bool called definitionally equal. The reveal shows two true statements that `rfl` refuses to equate.
 
 ## 06-03 · ∃ is a sealed box
 
 **06-03-a.** Lean checks `no_number_below_zero`. What does it report?
 answer: y) Unknown identifier `n`: no line of the proof has introduced that name yet.
-- x: The `n` inside `∃ n : Nat, n < 0` belongs to the statement; it is not a name in your context. `hn` appears nowhere at all. In {{lesson 05-01}}, `h : p ∧ q` did not give you `hp` and `hq` either, until `obtain ⟨hp, hq⟩ := h` named them.
+- x: The `n` inside `∃ n : Nat, n < 0` belongs to the statement; it is not a name in your context. `hn` appears nowhere at all. In 05-01 Implication and conjunction, `h : p ∧ q` did not give you `hp` and `hq` either, until `obtain ⟨hp, hq⟩ := h` named them.
 - y: Right. The context holds `h` and nothing else. `n` and `hn` are names that some line must introduce, and none did. The lesson shows that line.
 - z: Lean never gets as far as comparing types: neither `n` nor `hn` is a name in the context. Inside the statement, `n` stands for a number, the witness; the proof about it is a separate part. Both parts get names only when `h` is taken apart.
 
 **06-03-b.** Inside a proof, `obtain ⟨n, hn⟩ := h` takes `h : ∃ n : Nat, n > 0` apart and hands you a number `n`. Can a program, a definition whose result is a `Nat`, take `h` apart the same way and return that number?
 answer: y) No: Lean lets `obtain` take an `∃` apart only while proving a proposition.
-- x: A proof of `∃` does contain a number, as the lesson shows. Containing it is not the same as giving it out: `obtain` and `cases` open an `∃` only while the goal is a proposition. Figure I9 in {{lesson 03-02}} warned about this row: a sealed pair, not data you can take out.
+- x: A proof of `∃` does contain a number, as the lesson shows. Containing it is not the same as giving it out: `obtain` and `cases` open an `∃` only while the goal is a proposition. Figure I9 in 03-02 A proof is a value warned about this row: a sealed pair, not data you can take out.
 - y: Right. Inside a proof the goal is a proposition, and Lean opens the `∃`. With a `Nat` as the result, it refuses, with a message the reveal shows.
 - z: `Classical.choose` does not open the box. It picks *some* number with the property, by the axiom of choice, the same one for every proof of the statement. Lean cannot run it, and it adds `Classical.choice` to the axiom list. A deeper note in REASON shows all three; the question was about opening `h` the way `obtain` does.
 
@@ -53,7 +53,7 @@ answer: y) It takes 2, is left with `3 < 2` to prove, and reports that nothing p
 
 **06-04-b.** Can you prove `∃ n : Nat, 3 < n` without typing any number for `n`?
 answer: y) Yes: a `_` for the number can be filled when another part fixes it.
-- x: You may delay the choice. Lesson 03-03 showed that Lean fills a `_` by matching types (unification); a witness can be such a hole, filled later by the proof of the property.
+- x: You may delay the choice. 03-03 Holes and what they cost showed that Lean fills a `_` by matching types (unification); a witness can be such a hole, filled later by the proof of the property.
 - y: Right. The witness is still there in the finished proof; you did not type it, a lemma's statement fixed it.
 - z: The number cannot be skipped. A proof of an `∃` is a witness and a proof about it; a hole for the number is a goal of its own, of type `Nat`, and the proof is finished only when something fills it.
 
@@ -82,6 +82,6 @@ answer: y) `∃ n, ∀ m, ¬ m > n`
 
 **06-06-b.** Two directions link "not every `x` has `P`" and "some `x` lacks `P`". Which direction needs a classical axiom in Lean?
 answer: y) From `¬ ∀ x, P x` to `∃ x, ¬ P x`.
-- x: This is refuting a `∀` by a counterexample. Assume the `∀` (`intro`), open the box, use the `∀` at the number inside, and the box's proof refutes the result. Every step is from {{lesson 05-03}} to {{lesson 06-03}}; nothing classical is needed.
-- y: Right. To prove an `∃`, a proof must name an `x`. "Not every `x` has `P`" says that some `x` fails, but not which one, so the proof has to assume the answer exists, like excluded middle in {{lesson 05-06}}.
+- x: This is refuting a `∀` by a counterexample. Assume the `∀` (`intro`), open the box, use the `∀` at the number inside, and the box's proof refutes the result. Every step is from 05-03 False has no constructors; ¬P is P → False to 06-03 ∃ is a sealed box; nothing classical is needed.
+- y: Right. To prove an `∃`, a proof must name an `x`. "Not every `x` has `P`" says that some `x` fails, but not which one, so the proof has to assume the answer exists, like excluded middle in 05-06 Contradiction, contrapositive and classical reasoning.
 - z: They are different statements: one is a function into `False`, the other is a box holding a witness. Lean proves each from the other, and the reveal prints what each direction costs.

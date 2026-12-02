@@ -106,6 +106,14 @@ function initPrefs() {
   applyHints(st.inputHints);
   $$('details.fold.side[data-lens]').forEach((x) => x.addEventListener('toggle', () => { x.dataset.touched = '1'; }));
   prefs.hidden = false;
+  // On a phone, theme, lens and input hints sit behind one Settings disclosure; wider, they show.
+  const d = $('.prefs-d', prefs);
+  if (d) {
+    const wide = window.matchMedia('(min-width: 761px)');
+    const sync = () => { if (wide.matches) d.open = true; };
+    sync();
+    if (wide.addEventListener) wide.addEventListener('change', sync);
+  }
   $$('[data-theme-set]').forEach((b) => b.addEventListener('click', () => {
     const t = b.dataset.themeSet;
     update((s) => { s.theme = t; });
@@ -237,9 +245,11 @@ function initCommit(box) {
       picked = rec.answer;
       word = `You picked ${letter}, ${confWord(conf2)}. ${right ? 'Correct.' : 'Not this time.'}`;
     } else {
-      right = rec.band === 'exact' || rec.band === 'close';
+      // With `exact: true` only the exact answer is right; "close" is near but wrong.
+      right = rec.band === 'exact' || (rec.band === 'close' && !box.hasAttribute('data-exact'));
       picked = rec.band;
-      word = `You said ${rec.answer}, ${confWord(conf2)}. ${BAND_WORD[rec.band] || ''}`;
+      const bw = rec.band === 'close' && !right ? 'Close, but not exact.' : /^=/.test(rec.band) ? 'Not this time.' : BAND_WORD[rec.band] || '';
+      word = `You said ${rec.answer}, ${confWord(conf2)}. ${bw}`;
     }
     result.className = `result ${right ? 'right' : 'wrong'}`;
     result.replaceChildren(h('span', { class: 'g', 'aria-hidden': 'true', text: right ? '✓' : '✗' }), h('span', { text: word }));
@@ -247,7 +257,15 @@ function initCommit(box) {
     again.hidden = false;
     answers.hidden = false;
     $$('.feedback [data-for]', answers).forEach((d) => d.classList.toggle('picked', d.dataset.for === picked));
+    // A number commit shows the band the learner hit next to the exact explanation (open-site-fixer §16).
+    const hit = $('.band-hit', answers);
+    if (hit) {
+      hit.replaceChildren();
+      const d = $$('.other-bands [data-for]', answers).find((x) => x.dataset.for === picked);
+      if (d) hit.append(d.cloneNode(true));
+    }
     reveals.forEach((r) => { r.hidden = false; });
+    box.dispatchEvent(new CustomEvent('committed', { bubbles: true }));
     if (moveFocus) {
       const target = reveals[0] ? $('.reveal-h', reveals[0]) : result;
       if (!reveals[0]) result.setAttribute('tabindex', '-1');
@@ -269,7 +287,9 @@ function initCommit(box) {
       const v = $('.num-in', form).value.replace(/[,\s]/g, '');
       if (!/^-?\d+$/.test(v) || !c) { msg.textContent = 'Enter a whole number and pick how sure you are, then commit.'; return; }
       const ans = Number(box.dataset.answer);
-      const band = bandFor(Number(v), ans);
+      // A per-value band (=3) is matched before the percentage bands.
+      const exactly = Number(v) !== ans && $(`.feedback [data-for="=${Number(v)}"]`, answers) ? `=${Number(v)}` : null;
+      const band = exactly || bandFor(Number(v), ans);
       const has = $(`.feedback [data-for="${band}"]`, answers) ? band : 'other';
       rec = { answer: Number(v), band: has, correct: band === 'exact' };
     }
@@ -294,6 +314,35 @@ function initCommit(box) {
   });
   const st = load();
   if (st.commits[key]) show(st.commits[key], st.confidence[key] || '?', false);
+}
+
+/**
+ * A later commit opens once the one before it is answered, so its prompt cannot answer the earlier
+ * one (DECISIONS/open-00-requests §27). A misconception callout waits for a commit that tests it,
+ * as that commit's reveal does (§4.9). Without JavaScript everything shows.
+ */
+function initCommitOrder() {
+  const art = $('article.lesson');
+  if (!art) return;
+  const lesson = art.dataset.lesson;
+  const boxes = $$('.commit[data-commit]', art);
+  const answered = (b) => !!load().commits[`${lesson}:${b.dataset.commit}`];
+  boxes.forEach((box, k) => {
+    if (!k || answered(boxes[k - 1])) return;
+    const prev = boxes[k - 1];
+    const kids = [...box.children].filter((c) => !c.classList.contains('kicker') && !c.hidden);
+    kids.forEach((c) => { c.hidden = true; });
+    const note = h('p', { class: 'commit-wait muted', text: `Commit ${box.dataset.commit} opens once you have answered commit ${prev.dataset.commit}.` });
+    $('.kicker', box).after(note);
+    prev.addEventListener('committed', () => { note.hidden = true; kids.forEach((c) => { c.hidden = false; }); }, { once: true });
+  });
+  $$('.callout.misc[data-after]', art).forEach((c) => {
+    const ids = c.dataset.after.split(' ');
+    const testers = boxes.filter((b) => ids.includes(b.dataset.commit));
+    if (!testers.length || testers.some(answered)) return;
+    c.hidden = true;
+    testers.forEach((b) => b.addEventListener('committed', () => { c.hidden = false; }, { once: true }));
+  });
 }
 
 /* ---------------- hints, exercises, lesson done ---------------- */
@@ -407,26 +456,44 @@ function enhanceCard(art) {
   det.addEventListener('toggle', () => { if (det.open) row.hidden = false; });
 }
 
+/**
+ * RECALL: cards due for review come first; otherwise the author's front-matter cards stay, with
+ * each per-lane pair showing the card of the reader's lane. Only a lesson with no front-matter
+ * cards uses a fallback, and it counts back along the reader's own route (DECISIONS/open-01-site-recall,
+ * open-02-requests §11). A card from this lesson or a later one never shows.
+ */
 async function initRecall() {
   const box = $('.recall');
   if (!box) return;
   const lesson = $('article.lesson')?.dataset.lesson;
+  const st = load();
+  let course = null;
+  try { course = await getJson(`${BASE}assets/data/course.json`); } catch { /* the author's cards stay */ }
+  const path = course?.paths.find((p) => p.name === st.path) || null;
+  const fastLane = !!(path && path.fast && st.lens === 'math');
+  const laneOf = (cid) => course?.lessons.find((l) => l.id === cid.slice(0, 5))?.lane || 'none';
+  $$('.recall-alt', box).forEach((g) => {
+    const cs = $$('.card', g);
+    // The build names, per path and lens, the card that route took when it skipped the first one.
+    let pickMap = {};
+    try { pickMap = JSON.parse(g.dataset.pick || '{}'); } catch { pickMap = {}; }
+    const picked = st.path ? pickMap[`${st.path} ${st.lens}`] || pickMap[`${st.path} both`] : null;
+    const want = (picked && cs.find((c) => c.dataset.card === picked)) || cs.find((c) => (laneOf(c.dataset.card) === 'math-fast') === fastLane) || cs[0];
+    cs.forEach((c) => { c.hidden = c !== want; });
+  });
   try {
-    const [cards, course] = await Promise.all([getJson(`${BASE}assets/data/cards.json`), getJson(`${BASE}assets/data/course.json`)]);
-    const st = load();
-    const order = course.lessons.map((l) => l.id);
-    const here = order.indexOf(lesson);
-    const own = (c) => c.lesson !== lesson;
-    let pick = cards.filter((c) => own(c) && st.review[c.id] && st.review[c.id].due <= today()).sort((a, b) => st.review[a.id].due - st.review[b.id].due);
-    if (!pick.length && here > 0) {
-      // Fallback: cards from 1, 3 and 7+ lessons back.
-      const back = [1, 3, 7].map((d) => order[here - d]).filter(Boolean);
-      const far = order.slice(0, Math.max(0, here - 7));
-      pick = [...back.flatMap((id) => cards.filter((c) => c.lesson === id).slice(0, 1)), ...cards.filter((c) => far.includes(c.lesson))];
+    const cards = await getJson(`${BASE}assets/data/cards.json`);
+    const earlier = (c) => c.lesson < lesson;
+    let pick = cards.filter((c) => earlier(c) && st.review[c.id] && st.review[c.id].due <= today()).sort((a, b) => st.review[a.id].due - st.review[b.id].due);
+    if (!pick.length && !box.dataset.recall && box.dataset.fallback) {
+      let fb = {};
+      try { fb = JSON.parse(box.dataset.fallback); } catch { fb = {}; }
+      const ids = path ? fb[`${path.name} ${st.lens}`] || fb[`${path.name} both`] || [] : [];
+      pick = ids.map((id) => cards.find((c) => c.id === id)).filter(Boolean);
     }
     pick = pick.slice(0, 3);
     if (pick.length) box.replaceChildren(...pick.map(cardEl));
-  } catch { /* keep the author's fallback cards */ }
+  } catch { /* keep the author's cards */ }
   $$('.card', box).forEach(enhanceCard);
 }
 
@@ -604,6 +671,7 @@ function initMapFilter() {
     const on = (el) => !v || (el.dataset.paths || '').split(' ').includes(v);
     $$('li[data-paths]').forEach((li) => { li.hidden = !on(li); });
     $$('.chapters > li.ch').forEach((li) => { if (!li.hidden) li.hidden = !!v && !$$('li[data-paths]', li).some((x) => !x.hidden) && !on(li); });
+    $$('.coming-g').forEach((g) => { g.hidden = !!v && !$$('.chapters > li.ch', g).some((li) => !li.hidden); });
     $$('section.part').forEach((sec) => { sec.hidden = !!v && !$$('.chapters > li.ch', sec).some((li) => !li.hidden); });
   };
   set(load().path || '');
@@ -611,6 +679,31 @@ function initMapFilter() {
     update((s) => { s.path = sel.value || null; });
     set(sel.value);
     announce(sel.value ? `Showing the ${sel.selectedOptions[0].textContent} path` : 'Showing every lesson');
+  });
+}
+
+/**
+ * The generated course map (figure I38) shows one path at a time: each lesson dot carries the
+ * paths that include it as bits (data-p) over the figure's list. On the home page the map's own
+ * path control drives it; elsewhere the figure gets a control of its own.
+ */
+function initFigureMap() {
+  $$('figure[data-paths-list]').forEach((fig) => {
+    let names;
+    try { names = JSON.parse(fig.dataset.pathsList); } catch { return; }
+    const set = (name) => {
+      const k = names.findIndex(([n]) => n === name);
+      $$('circle[data-p]', fig).forEach((c) => c.classList.toggle('off', k >= 0 && !(Number(c.dataset.p) & (1 << k))));
+    };
+    let sel = $('select[data-filter="path"]');
+    if (!sel) {
+      const id = `${fig.id}-path`;
+      sel = h('select', { id, class: 'btn tt-sel' }, h('option', { value: '', text: 'Every lesson' }), names.map(([n, t]) => h('option', { value: n, text: t })));
+      fig.querySelector('figcaption').before(h('p', { class: 'fig-filter' }, h('label', { for: id, class: 'lbl', text: 'Show one path' }), sel));
+      sel.value = names.some(([n]) => n === load().path) ? load().path : '';
+    }
+    sel.addEventListener('change', () => set(sel.value));
+    set(sel.value);
   });
 }
 
@@ -707,10 +800,85 @@ function initSoFar() {
   let map;
   try { map = JSON.parse(d.dataset.byPath); } catch { return; }
   if (!path || !map[path]) return;
-  const p = $('p', d);
-  const note = $('.muted', d);
+  const p = $('.sf-tac', d);
+  const note = $('.sf-note', d);
+  if (!p) return;
   p.replaceChildren(...map[path].tactics.flatMap((t, k) => [k ? ' ' : '', h('code', { text: t })]));
   if (note) note.textContent = `On your path, ${map[path].title}.`;
+}
+
+/**
+ * Deep links (/x/<ID>, ./prove hint URLs) land on their target and stay there while labs mount
+ * above it: smooth scrolling is only for in-page clicks, never the first jump; a closed <details>
+ * that holds the target opens; and until the reader scrolls or clicks, every change in the page's
+ * height scrolls the target back into view (open-site-fixer §11).
+ */
+function initHashTarget() {
+  const root = document.documentElement;
+  const smooth = () => root.classList.add('smooth');
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ''; }
+  const t = id && document.getElementById(id);
+  if (!t) { if (document.readyState === 'complete') smooth(); else window.addEventListener('load', smooth, { once: true }); return; }
+  for (let d = t.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  let done = false;
+  let ro = null;
+  const fix = () => { if (!done) t.scrollIntoView({ block: 'start', behavior: 'auto' }); };
+  const quit = () => {
+    if (done) return;
+    done = true;
+    if (ro) ro.disconnect();
+    for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) window.removeEventListener(ev, quit, true);
+    smooth();
+  };
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown']) window.addEventListener(ev, quit, { capture: true, passive: true });
+  if ('ResizeObserver' in window) { ro = new ResizeObserver(fix); ro.observe(document.body); }
+  fix();
+  window.addEventListener('load', fix, { once: true });
+  setTimeout(quit, 10000);
+}
+window.addEventListener('hashchange', () => {
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const t = id && document.getElementById(id);
+  if (!t) return;
+  const d = t.closest('details');
+  if (d && !d.open) { for (let x = d; x; x = x.parentElement && x.parentElement.closest('details')) x.open = true; t.scrollIntoView({ block: 'start' }); }
+});
+
+/**
+ * Previous and Next follow the reader's path and lens when one is saved (open-site-fixer §1): the
+ * build gives each lesson its neighbours on every route, checkpoints and capstones included. On a
+ * lesson off the route, the course-order links stay and say when they leave the path too.
+ */
+function initPathNav() {
+  const nav = $('nav.pn[data-pn]');
+  if (!nav) return;
+  const st = load();
+  if (!st.path) return;
+  let map;
+  try { map = JSON.parse(nav.dataset.pn); } catch { return; }
+  const v = map[`${st.path} ${st.lens}`] || map[`${st.path} both`];
+  if (!v) return;
+  const off = () => h('span', { class: 'pn-off muted small', text: 'Not on your path' });
+  const link = (cls, word, it) => {
+    const kids = [h('span', { class: 'lbl', text: word })];
+    if (it[3] === 'lesson') kids.push(h('span', { class: 'lid', text: it[1] }), ` ${it[2]}`); else kids.push(it[2]);
+    return h('a', { class: cls, href: it[0] }, kids);
+  };
+  if (v.off) {
+    const [prevOn, nextOn] = v.off;
+    const p = $('a.prev', nav), n = $('a.next', nav);
+    if (p && !prevOn) p.append(off());
+    if (n && !nextOn) n.append(off());
+    nav.before(h('p', { class: 'pn-note muted small', text: 'This lesson is not on your path. Your path page lists the lessons it takes.' }));
+    return;
+  }
+  const prev = v.p ? link('prev', 'Previous', v.p) : h('span');
+  const next = v.n ? link('next', 'Next', v.n) : h('a', { class: 'next', href: BASE }, h('span', { class: 'lbl', text: 'Next' }), 'Back to the course map');
+  nav.replaceChildren(prev, next);
+  const more = nav.nextElementSibling;
+  if (more && more.classList.contains('pn-more')) more.hidden = true;
 }
 
 // Stepped figures (§3.6): frames stack without JS; with JS, Previous/Next show one at a time.
@@ -739,18 +907,22 @@ function initFrames() {
 /* ---------------- boot ---------------- */
 
 function boot() {
+  initHashTarget();
   initPrefs();
   initCopy();
   $$('.commit[data-commit]').forEach(initCommit);
+  initCommitOrder();
   initPractice();
   initRecall();
   initReviewApp();
   initMap();
   initProgress();
   initMapFilter();
+  initFigureMap();
   initWayIn();
   initUsePath();
   initSoFar();
+  initPathNav();
   initFrames();
   if ($('.lab[data-src]')) import('./labs/runtime.js').then((m) => m.init()).catch(() => {});
 }

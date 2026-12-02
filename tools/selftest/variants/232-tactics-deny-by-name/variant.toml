@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`tactics_deny_by_name`: a tactic refused in one theorem only (open-07-engine-requests §2)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`exact ⟨hq, hp⟩` is not allowed in this exercise'
+owner   = "CLI"

@@ -15,13 +15,13 @@ Each lesson also has a "check your explanation" section: a good answer and a wea
 ## 00-01 · Forty tests and a counterexample
 
 ### 00-01-ex1 hint 1
-`secondPoly n` is 2n² + 29. Find the smallest natural number n (0, 1, 2, …) where `isPrime (secondPoly n)` is `false`, and write that one number in the GAP. You write no proof. If the check fails, its message names the expression that did not evaluate to `true`; the sentence after that, about keeping theorem statements as given, is meant for items with theorems, and this item has none.
+`secondPoly n` is 2n² + 29. Find the smallest natural number n (0, 1, 2, …) where `isPrime (secondPoly n)` is `false`, and write that one number in the GAP. You write no proof. If the check fails, its message names the hidden check that is false for your answer.
 
 ### 00-01-ex1 hint 2
 Use the question from the lesson: which input makes every part of the sum share a factor, as 41 did for Euler's polynomial? Then check every smaller input too: an argument about one input says nothing about whether an earlier input already failed for another reason. The comment in the file shows the line from the chapter's hook that checks every input below a bound at once.
 
 ### 00-01-ex1 hint 3
-Try n = 29: 2 ⋅ 29 ⋅ 29 + 29 = 29 ⋅ (2 ⋅ 29 + 1). Then, in the browser version, evaluate the hook's line with 29 as the bound, to see whether any smaller input fails first.
+Try n = 29: 2 · 29 · 29 + 29 = 29 · (2 · 29 + 1). Then, in the browser version, evaluate the hook's line with 29 as the bound, to see whether any smaller input fails first.
 
 ### 00-01-ex1 hint 4
 The full solution is `solutions/chapters/00-the-claim-that-held/exercises/01-ex1-first-failure/FirstFailure.lean`, and `EXPLAIN.md` beside it says why the answer is right.
@@ -40,7 +40,7 @@ The full solution is `solutions/chapters/00-the-claim-that-held/exercises/01-ex1
 ## 00-02 · A failed proof names the input nobody tested
 
 ### 00-02-ex1 hint 1
-You need three integers from 0 up, for `lo`, `hi` and `x`, such that `clamp lo hi x` comes out above `hi`, and not the lesson's own 10, 5 and 3. The random tests never found such numbers. Lean's message from the failed proof says where they are. If the check fails, its message names the expression that did not evaluate to `true`; the sentence after that, about keeping theorem statements as given, is meant for items with theorems, and this item has none.
+You need three integers from 0 up, for `lo`, `hi` and `x`, such that `clamp lo hi x` comes out above `hi`, and not the lesson's own 10, 5 and 3. The random tests never found such numbers. Lean's message from the failed proof says where they are. If the check fails, its message names the hidden check that is false for your answer.
 
 ### 00-02-ex1 hint 2
 The message has two constraint lines. Put the inputs back in place of the letters, using the `where` block: the first line says lo is greater than x, and the second says lo is greater than hi. Your three numbers must meet both lines at once. Figure I40 in the lesson draws that region: the hatched half of the input plane, where no test drew an input.
@@ -65,7 +65,7 @@ The full solution is `solutions/chapters/00-the-claim-that-held/exercises/02-ex1
 ## 00-03 · Your first proof, step by step
 
 ### 00-03-ex1 hint 1
-Three of the four claims about `midpoint` hold for every input; one does not. Name that claim (a number from 1 to 4) and give one input, `lo` and `hi`, two integers from 0 up, where the claim's "if" part is true and its conclusion is false. If the check fails, its message names the expression that did not evaluate to `true`; the sentence after that, about keeping theorem statements as given, is meant for items with theorems, and this item has none.
+Three of the four claims about `midpoint` hold for every input; one does not. Name that claim (a number from 1 to 4) and give one input, `lo` and `hi`, two integers from 0 up, where the claim's "if" part is true and its conclusion is false. If the check fails, its message names the hidden check that is false for your answer.
 
 ### 00-03-ex1 hint 2
 The midpoint is rounded down, and rounding down moves it toward `lo`, never toward `hi`. An input counts only if it meets the claim's condition: for a claim that starts "if `lo` is below `hi`", `lo` must really be below `hi`, or the claim holds there with nothing to check. Lean's failed attempt lists the conditions such an input meets; read them with the `where` part, as in lesson 00-02. In it, c is (a + b) / 2 rounded down, so the last line, `0 ≤ a + b - 2*c ≤ 1`, says that 2c is a + b or one less. The other two lines say that c is at most `lo` and that `hi` is at least `lo + 1`. Put the three together: `hi` must be exactly `lo + 1`.
@@ -105,7 +105,7 @@ Lesson 00-04 has no exercise of its own. Its practice is the AI item `00-ai1`, w
 ## 00-05 · Your workbench and how this course works
 
 ### 00-05-ex1 hint 1
-The `#eval` line asks Lean to compute one number and show it. Read that number in the Infoview, write it in place of `sorry` in `infoviewAnswer` (a natural number), and delete the `-- GAP` marker on that line. Leave every other line as it is. Write a number, not the name `infoviewAnswer`; if the check reports a crash at the `#eval` line, look at your gap first. If the check fails, its message names the expression that did not evaluate to `true`; the sentence after that, about keeping theorem statements as given, is meant for items with theorems, and this item has none.
+The `#eval` line asks Lean to compute one number and show it. Read that number in the Infoview, write it in place of `sorry` in `infoviewAnswer` (a natural number), and delete the `-- GAP` marker on that line. Leave every other line as it is. Write a number, not the name `infoviewAnswer`; if the check reports a crash at the `#eval` line, look at your gap first. If the check fails, its message names the hidden check that is false for your answer.
 
 ### 00-05-ex1 hint 2
 The Infoview is the panel beside the file that shows what Lean says about the line under your cursor: proof states, messages, and the results of `#eval` lines. In VS Code it opens when you open a `.lean` file; if it is closed, open the command palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac) and run **Lean 4: InfoView: Toggle InfoView**. The workbench card in lesson 00-05, and in full in `CONCEPTS.md`, lists the other editor moves.
@@ -125,7 +125,7 @@ The full solution is `solutions/chapters/00-the-claim-that-held/exercises/05-ex1
 
 **A weak answer:** "It checks whether Euler's polynomial gives primes. It surprised me at 40. The test shows the formula mostly works."
 
-**Why it is weak:** it misreads what the line computes (a count of inputs, not a yes or no), names a surprising input without its reason (at n = 40 the value is 41 ⋅ 41), and "mostly works" says nothing a reader can check: a run tells you the answers for the inputs it tried, and nothing about the others.
+**Why it is weak:** it misreads what the line computes (a count of inputs, not a yes or no), names a surprising input without its reason (at n = 40 the value is 41 · 41), and "mostly works" says nothing a reader can check: a run tells you the answers for the inputs it tried, and nothing about the others.
 
 ## 00-ai1 · Forty tests, called a proof
 

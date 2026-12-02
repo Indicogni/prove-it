@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Core 07-05-ex2 (code variant). Link terms are course text (integrator request §1); addr_two's
+# Core 07-05-ex2 (code variant). Link terms are course text (stage I of the fade, AUTHORING §3.3); addr_two's
 # first link has a product of two unknowns, which omega refuses (demos/OmegaTerritory.lean), so it
 # needs the rewrite; tactics_require keeps that rewrite in the proof.
 expect          = "sorry addr_two one_sent one_sent_witness"

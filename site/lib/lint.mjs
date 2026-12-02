@@ -51,10 +51,37 @@ export const FIGURE_ID = /^I\d+b?$/;
 export const isLibraryConstant = (c) => /^[A-Z][\w'!?]*(\.[\w'!?]+)+$/.test(String(c));
 
 /**
+ * Does a `constructs` item count toward the cap of six (§3.7 rule 1)? The construct registry
+ * decides through its `counts` field (`Nat`, `true`, `\and` and `f(x, y)` do not count); an item
+ * the registry does not list yet counts unless it is a dotted library constant.
+ * `counts` maps a registry name to true when any entry of that name counts.
+ */
+export function constructCounts(item, counts) {
+  const k = String(item);
+  if (counts && counts.has(k)) return counts.get(k);
+  return !isLibraryConstant(k);
+}
+
+/** "missing …; not in the schedule …; same items, another order" for two lists that differ. */
+export function listDifference(have, want) {
+  const missing = want.filter((x) => !have.includes(x));
+  const extra = have.filter((x) => !want.includes(x));
+  const dup = have.filter((x, k) => have.indexOf(x) !== k);
+  const parts = [];
+  if (missing.length) parts.push(`missing ${missing.map((x) => `"${x}"`).join(', ')}`);
+  if (extra.length) parts.push(`not in the schedule ${extra.map((x) => `"${x}"`).join(', ')}`);
+  if (dup.length) parts.push(`repeated ${dup.map((x) => `"${x}"`).join(', ')}`);
+  if (!parts.length) parts.push('the same items in another order');
+  return parts.join('; ');
+}
+
+/**
  * @param fm     parsed front matter
  * @param entry  the lesson's row in chapter.json (the schedule data), or null
+ * @param opts   { counts: Map(name -> bool) from the construct registry,
+ *                 replaced: [the chapter.json rows of the lessons a fast-lane lesson replaces] }
  */
-export function lintLessonFrontMatter(fm, file, expectId, cfg, entry, report) {
+export function lintLessonFrontMatter(fm, file, expectId, cfg, entry, report, opts = {}) {
   keysCheck(fm, LESSON_KEYS, file, report);
   if (fm.id !== expectId) report.error(file, 1, `id "${fm.id}" does not match the file path (expected ${expectId})`);
   if (!Number.isInteger(fm.minutes) || fm.minutes < 1 || fm.minutes > 45) report.error(file, 1, 'minutes must be an integer from 1 to 45 (core minutes, §3.1)');
@@ -67,13 +94,20 @@ export function lintLessonFrontMatter(fm, file, expectId, cfg, entry, report) {
   if (String(fm.experimental) === 'true' && fm.track !== 'mastery') report.error(file, 1, 'experimental lessons are track: mastery (§4.2)');
   for (const k of ['introduces', 'constructs', 'requires', 'figures', 'recall', 'skills']) if (k in fm && !Array.isArray(fm[k])) report.error(file, 1, `${k} must be a list`);
   if (list(fm.introduces).length > 4) report.error(file, 1, `at most four new tactics per lesson (introduces has ${list(fm.introduces).length}, §3.7)`);
-  const counted = list(fm.constructs).filter((c) => !isLibraryConstant(c));
-  if (counted.length > 6) report.error(file, 1, `at most six new constructs per lesson, library constants aside (found ${counted.length}, §3.7)`);
+  const counted = [...new Set(list(fm.constructs).filter((c) => constructCounts(c, opts.counts)))];
+  if (fm.lane === 'math-fast') {
+    // §3.7 rule 1 (DECISIONS/0006 #3): a fast-lane lesson is exempt from the six, but may list only
+    // items that the lessons it replaces introduce.
+    const pool = new Set((opts.replaced || []).flatMap((r) => list(r.constructs)));
+    const extra = list(fm.constructs).filter((c) => !pool.has(c));
+    if (extra.length) report.error(file, 1, `a fast-lane lesson may list only constructs the lessons it replaces introduce (${(opts.replaced || []).map((r) => r.id).join(', ') || 'none found'}); not among them: ${extra.join(', ')} (§3.7)`);
+  } else if (counted.length > 6) report.error(file, 1, `at most six new constructs per lesson, aside from items the construct registry does not count (found ${counted.length}: ${counted.join(', ')}; §3.7)`);
   const labs = cfg.labs.map((l) => l.id);
   if (fm.lab !== 'none' && !labs.includes(fm.lab)) report.error(file, 1, `unknown lab "${fm.lab}"`);
   if (fm.lab && fm.lab !== 'none' && !fm.lab_model) report.error(file, 1, 'lab_model is required when lab is not none');
   if (!list(fm.skills).length) report.error(file, 1, 'skills must be a non-empty list');
-  for (const r of list(fm.recall)) if (!/^\d\d-\d\d-[a-z]$/.test(r)) report.error(file, 1, `recall id "${r}" is not a card id (NN-LL-x)`);
+  // A recall item is a card id, or per-lane substitutes joined by | (02-01-a|02-00-b).
+  for (const r of list(fm.recall)) if (!r.split('|').every((x) => /^\d\d-\d\d-[a-z]$/.test(x))) report.error(file, 1, `recall id "${r}" is not a card id (NN-LL-x), or card ids joined by | for per-lane substitutes`);
   for (const r of list(fm.requires)) if (!/^\d\d-\d\d$/.test(r)) report.error(file, 1, `requires entry "${r}" is not a lesson ID`);
   for (const f of list(fm.figures)) if (!FIGURE_ID.test(f)) report.error(file, 1, `figures entry "${f}" is not a figure ID (I<n>, or I<n>b for a variant)`);
   if (!Number.isInteger(fm.milestone) || fm.milestone < 0 || fm.milestone > 8) report.error(file, 1, 'milestone must be 0, or 1 to 8 on a milestone lesson');
@@ -86,7 +120,7 @@ export function lintLessonFrontMatter(fm, file, expectId, cfg, entry, report) {
   chk('lane', String(fm.lane), String(entry.lane ?? 'none'));
   if (Number(fm.milestone) !== Number(entry.milestone ?? 0)) report.error(file, 1, `milestone ${fm.milestone} differs from chapter.json (${entry.milestone ?? 0})`);
   for (const k of ['introduces', 'constructs']) {
-    if (!sameList(list(fm[k]), list(entry[k]))) report.error(file, 1, `${k} [${list(fm[k]).join(', ')}] differs from the schedule in chapter.json [${list(entry[k]).join(', ')}] (§4.3)`);
+    if (!sameList(list(fm[k]), list(entry[k]))) report.error(file, 1, `${k} differs from the schedule in chapter.json: ${listDifference(list(fm[k]), list(entry[k]))} (front matter [${list(fm[k]).join(', ')}]; §4.3)`);
   }
   const want = list((entry.figures || []).map((f) => f.id)).sort();
   if (!sameList(list(fm.figures).sort(), want)) report.warn(file, 1, `figures [${list(fm.figures).join(', ')}] differ from the register placements in chapter.json [${want.join(', ')}] (§4.10)`);
@@ -141,6 +175,14 @@ export function extractProse(src, line0 = 1) {
     if (text.includes('<!--')) { const b = text.slice(text.indexOf('<!--') + 4); if (/^\s*lint-allow:/.test(b)) allows.push({ line, text: b.trim() }); text = text.slice(0, text.indexOf('<!--')); inComment = true; }
     if (inFold && /^:::\s*$/.test(text)) { flush(); inFold = false; return; }
     const d = /^:::([a-z-]+)\s*(.*)$/.exec(text);
+    if (d && inFold && (d[1] === 'figure' || d[1] === 'instances')) {
+      // A figure inside a fold stays off the core clock with the fold (open-02-05 §2).
+      for (const attr of ['caption', 'misread']) {
+        const cap = new RegExp(`${attr}="([^"]*)"`).exec(d[2]);
+        if (cap) blocks.push({ line, text: cap[1], kind: 'fold' });
+      }
+      return;
+    }
     if (d) {
       flush();
       // Folds are off the core clock (§3.2): their bodies are prose (and linted), but kind "fold".
@@ -284,7 +326,151 @@ export function wordCount(s) {
   return stripInline(String(s)).split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 }
 
+/**
+ * Reading-time floor of a lesson's core (AUDIT-LOG/09, fixer round 4). A lower bound on the minutes
+ * a first pass takes, from fixed assumptions, so that a stated `minutes` below it is flagged before
+ * any pilot measures it: every on-clock word, code included, at FLOOR_WPM (faster than the 130-150
+ * words a minute of §3.2, so the floor stays a floor), plus FLOOR_COST.commit per commit block and
+ * FLOOR_COST.lab per `:::lab`, plus the stated minutes of the on-clock practice (the Warm-ups and
+ * one Core item per lens pair: a `…m` math variant counts instead of its code twin only when it is
+ * shorter), plus FLOOR_COST.explain when the lesson has EXPLAIN IT. On-clock text excludes CARDS,
+ * the bodies of folds (`:::fold`, `:::from-code`, `:::from-math`, `:::deeper`, `:::preview`) and
+ * the per-choice `feedback:` lines of a commit (a learner reads only one).
+ *
+ * @param beats [{ name, text }]   the lesson's beats (splitBeats)
+ * @param exercises [{ id, tier, minutes }]   the exercise READMEs whose `lesson` is this lesson
+ * @returns { floor, words, read, commits, labs, practice, explain }
+ */
+export const FLOOR_WPM = 200;
+export const FLOOR_COST = { commit: 1, lab: 3, explain: 5 };
+export function onClockWords(text) {
+  const out = [];
+  let inFold = false;
+  let fence = null;
+  for (const l of String(text).replace(/\r\n?/g, '\n').split('\n')) {
+    if (fence) {
+      if (l.startsWith(fence) && !l.slice(fence.length).trim()) fence = null;
+      else if (!inFold && !/^feedback:/.test(l)) out.push(l);
+      continue;
+    }
+    const f = /^(`{3,}|~{3,})/.exec(l);
+    if (f) { fence = f[1]; continue; }
+    const d = /^:::([a-z-]+)/.exec(l);
+    if (d && FOLDS.includes(d[1])) { inFold = true; continue; }
+    if (inFold) { if (/^:::\s*$/.test(l)) inFold = false; continue; }
+    // A directive line is read only for its quoted text (a caption, a prompt); its keys and paths are not.
+    out.push(d ? [...l.matchAll(/"([^"]*)"/g)].map((m) => m[1]).join(' ') : l);
+  }
+  return wordCount(out.join('\n'));
+}
+export function readingFloor(beats, exercises = []) {
+  const on = beats.filter((b) => b.name !== 'CARDS');
+  const words = on.reduce((n, b) => n + onClockWords(b.text), 0);
+  const body = on.map((b) => b.text).join('\n');
+  const commits = (body.match(/^```commit\b/gm) || []).length;
+  const labs = (body.match(/^:::lab\s/gm) || []).length;
+  const clock = exercises.filter((e) => ['warm-up', 'core'].includes(e.tier) && Number.isInteger(e.minutes));
+  const byId = new Map(clock.map((e) => [String(e.id), e]));
+  const practice = clock.reduce((n, e) => {
+    const id = String(e.id);
+    if (id.endsWith('m') && byId.has(id.slice(0, -1))) return n; // counted with its code twin
+    const twin = byId.get(`${id}m`);
+    return n + (twin ? Math.min(e.minutes, twin.minutes) : e.minutes);
+  }, 0);
+  const explain = beats.some((b) => b.name === 'EXPLAIN IT') ? FLOOR_COST.explain : 0;
+  const read = Math.ceil(words / FLOOR_WPM);
+  return { floor: read + commits * FLOOR_COST.commit + labs * FLOOR_COST.lab + practice + explain, words, read, commits, labs, practice, explain };
+}
+
 const POSITIONAL = /\b(the (example|proof|one) (above|below)|the (first|second|previous|next|other) example|the former|the latter)\b/gi;
+
+/**
+ * Route-aware back-references (§4.2; AUDIT-LOG/07 spine fix). A `{{lesson X}}` that points back
+ * to a lesson some route through this lesson never visits (the fast lane skips 02-03; Essentials
+ * skips 08-05 and 11-01; math-express skips 09, 11-01 and 12-04) reads as prior knowledge to a
+ * reader who never met it. It must carry a qualifier in its paragraph ("on the core paths",
+ * "on the fast lane", "if your path took it", …) or an alternative `{{lesson Y}}` in its sentence
+ * that the uncovered routes do visit ("{{lesson 02-03}} (or {{lesson 02-00}} on the fast lane)").
+ *
+ * @param routes [{ name, ids }] every lens route of every path; only those containing `id` count.
+ */
+export const ROUTE_QUALIFIER = /\b(core paths?|(math )?fast lane|Essentials path|on Essentials|math-express|express path|on (your|some|every|the longer|other) (route|path)s?|if (you (did|took|read|have taken)|your (path|route) (took|takes|included|includes))|(off|not on) (your|some|the (Essentials|express)) (route|path)s?)\b/i;
+
+export function lintRouteRefs(file, body, line0, id, routes, report) {
+  const mine = routes.filter((r) => r.ids.includes(id)).map((r) => ({ name: r.name, before: new Set(r.ids.slice(0, r.ids.indexOf(id))) }));
+  if (!mine.length) return;
+  const lines = String(body).replace(/\r\n?/g, '\n').split('\n');
+  const paras = [];
+  let cur = null;
+  let fence = null;
+  lines.forEach((raw, k) => {
+    if (fence) { if (new RegExp(`^\\${fence[0]}{${fence.length},}\\s*$`).test(raw)) fence = null; return; }
+    const f = /^(`{3,}|~{3,})/.exec(raw);
+    if (f) { if (cur) paras.push(cur); cur = null; fence = f[1]; return; }
+    if (!raw.trim() || /^:::/.test(raw)) { if (cur) paras.push(cur); cur = null; if (!/^:::/.test(raw)) return; }
+    if (!cur) cur = { line: line0 + k, text: '' };
+    cur.text += (cur.text ? '\n' : '') + raw;
+  });
+  if (cur) paras.push(cur);
+  // `{{lesson X}}`, or a plain "lesson X" / "Lesson X" in prose (code spans removed first).
+  const REF = /\{\{lesson (\d\d-\d\d)\}\}|\b[Ll]esson (\d\d-\d\d)\b/g;
+  // An alternative stands next to the reference it replaces, joined by "or" or "and":
+  // "{{lesson 02-03}} (or {{lesson 02-00}} on the fast lane)", "{{lesson 01-03}} and {{lesson 01-00}}".
+  const JOIN = /^[\s,()]*(\(?or|and)\b[\s,()]*$/;
+  for (const p of paras) {
+    if (!/lesson \d\d-\d\d/i.test(p.text)) continue;
+    // Code spans blanked to spaces of the same length, so offsets still match p.text.
+    const plain = p.text.replace(/`[^`\n]*`/g, (m) => ' '.repeat(m.length));
+    const qualified = ROUTE_QUALIFIER.test(plain);
+    // Sentence boundaries: after . ? ! ; or :, before a capital, a brace or a parenthesis.
+    const cuts = [0, ...[...plain.matchAll(/(?<=[.?!;:])\s+(?=[A-Z{(*])/g)].map((m) => m.index), Infinity];
+    const sentenceOf = (at) => cuts.findIndex((c, k) => at >= c && at < cuts[k + 1]);
+    const refs = [...plain.matchAll(REF)].map((m) => ({ x: m[1] || m[2], at: m.index, end: m.index + m[0].length, sen: sentenceOf(m.index) }));
+    for (const ref of refs) {
+      const x = ref.x;
+      if (x >= id) continue; // forward pointers are not back-references
+      const missing = mine.filter((r) => !r.before.has(x));
+      if (!missing.length || qualified) continue;
+      const alts = refs.filter((o) => o.sen === ref.sen && o.x !== x && JOIN.test(o.at > ref.at ? plain.slice(ref.end, o.at) : plain.slice(o.end, ref.at)));
+      const uncovered = missing.filter((r) => !alts.some((o) => r.before.has(o.x)));
+      if (!uncovered.length) continue;
+      const ln = p.line + (p.text.slice(0, ref.at).match(/\n/g) || []).length;
+      report.error(file, ln, `lesson ${x} is a back-reference to a lesson the route${uncovered.length > 1 ? 's' : ''} ${uncovered.map((r) => r.name).join(', ')} never visit${uncovered.length > 1 ? '' : 's'} before ${id}; add an alternative ("(or {{lesson …}} on the fast lane)") or a qualifier ("on the core paths, …") in its paragraph`);
+    }
+  }
+}
+
+/**
+ * A hand-typed "lesson NN-LL" in lesson prose or commit text (AUDIT-LOG/03, spine review): it is
+ * not a link, so the build's path checks never see it and a reader who skipped that lesson gets no
+ * title. Write {{lesson NN-LL}}. Code spans, fences other than `commit`, HTML comments and
+ * directive lines are not prose and stay as they are; `lint-allow: lesson-ref` covers a deliberate one.
+ */
+const PLAIN_LESSON = /\b[Ll]essons? \d\d-\d\d\b/g;
+export function lintPlainLessonRefs(file, body, line0, report, extra = []) {
+  const lines = String(body).replace(/\r\n?/g, '\n').split('\n');
+  const { allows } = extractProse(body, line0);
+  const allAllows = [...allows, ...extra];
+  let fence = null;
+  let inComment = false;
+  lines.forEach((raw, k) => {
+    const line = line0 + k;
+    if (fence) { if (new RegExp(`^\\${fence.tick[0]}{${fence.tick.length},}\\s*$`).test(raw)) { fence = null; return; } if (fence.lang !== 'commit') return; }
+    else {
+      const f = /^(`{3,}|~{3,})(\S*)/.exec(raw);
+      if (f) { fence = { tick: f[1], lang: f[2] }; return; }
+      if (/^:::/.test(raw)) return;
+    }
+    let text = raw;
+    if (inComment) { if (!text.includes('-->')) return; inComment = false; text = text.slice(text.indexOf('-->') + 3); }
+    text = text.replace(/<!--[\s\S]*?-->/g, ' ');
+    if (text.includes('<!--')) { text = text.slice(0, text.indexOf('<!--')); inComment = true; }
+    text = text.replace(/`+[^`]*`+/g, ' ').replace(/\{\{[^}]*\}\}/g, ' ');
+    for (const m of text.matchAll(PLAIN_LESSON)) {
+      if (!allowFor(allAllows, 'lesson-ref', line, report, file)) report.error(file, line, `hand-typed "${m[0]}"; write {{lesson ${m[0].slice(-5)}}} so it links and the build checks it`);
+    }
+  });
+}
 
 /* ------------------------------------------------------------------ */
 /* Lessons                                                             */
@@ -322,7 +508,9 @@ export function lintLesson(o, report) {
   // Commits
   const commits = all.commits;
   const inCommit = commits.filter((c) => c.beat === 'COMMIT');
-  if (inCommit.length < 1 || inCommit.length > 2) report.error(file, 1, `COMMIT needs one or two commit blocks (found ${inCommit.length})`);
+  // A fast-lane lesson's predictions double as its placement check: up to three (§3.1, DECISIONS/0006 #5).
+  const maxCommits = fm.lane === 'math-fast' ? 3 : 2;
+  if (inCommit.length < 1 || inCommit.length > maxCommits) report.error(file, 1, `COMMIT needs ${maxCommits === 3 ? 'one to three commit blocks in a fast-lane lesson' : 'one or two commit blocks'} (found ${inCommit.length})`);
   for (const c of commits) if (c.beat !== 'COMMIT') report.error(file, c.line, 'commit blocks belong in ## COMMIT');
   const ids = new Set();
   const revealDirs = all.directives.filter((d) => d.name === 'reveal');
@@ -348,22 +536,45 @@ export function lintLesson(o, report) {
         if (!c.feedback[x.key]) report.error(file, x.line, `wrong choice "${x.key}" needs a feedback line`);
       }
       for (const k of Object.keys(c.feedback)) if (!keys.has(k)) report.error(file, c.line, `feedback for unknown choice "${k}"`);
-      if (c.answer !== null || Object.keys(c.bands).length) report.error(file, c.line, 'a choice commit takes choices and feedback, not answer or band');
+      if (c.answer !== null || Object.keys(c.bands).length || (c.values || []).length || c.exact) report.error(file, c.line, 'a choice commit takes choices and feedback, not answer, band or exact');
     } else if (c.kind === 'number') {
       if (c.answer === null || !/^-?\d+$/.test(String(c.answer).trim())) report.error(file, c.line, `number commit answer must resolve to an integer (got "${c.answer}")`);
       if (c.answer !== null && !/\{\{\s*fact\s/.test(c.rawAnswer || '')) report.error(file, c.line, 'number commit answer must be {{fact …}}, never hand-typed (§3.2)');
       if (!c.bands.exact) report.error(file, c.line, 'number commit needs an exact band');
+      const ans = Number(c.answer);
+      // "close" (within 10 %) cannot fire when 10 % of the answer is below 1, and is never right
+      // when the commit declares `exact: true`; either way it may be left out (open-00-requests §19).
+      const closeOptional = c.exact || Math.abs(ans) * 0.1 < 1;
+      // A close band no whole number can reach never shows; say so (open-site-fixer §16).
+      if (c.bands.close && Math.abs(ans) * 0.1 < 1) report.warn(file, c.bands.close.line || c.line, `band "close" cannot fire: no whole number other than ${ans} is within 10 % of it; leave it out`);
       for (const b of BANDS) {
         const band = c.bands[b];
-        if (!band) { if (b !== 'exact') report.error(file, c.line, `number commit needs a "${b}" band with feedback`); continue; }
+        if (!band) { if (b !== 'exact' && !(b === 'close' && closeOptional)) report.error(file, c.line, `number commit needs a "${b}" band with feedback${b === 'close' ? ' (or exact: true)' : ''}`); continue; }
         if (b !== 'exact' && !band.text) report.error(file, band.line, `band "${b}" needs written feedback`);
-        if (['low', 'high', 'other'].includes(b)) {
+        // "other" may carry no tag when its feedback covers several beliefs.
+        if (['low', 'high'].includes(b) || (b === 'close' && c.exact)) {
           if (!band.misc) report.error(file, band.line, `band "${b}" must name a misconception tag (misc=…)`);
           else if (!o.misc.has(band.misc)) report.error(file, band.line, `unknown misconception tag "${band.misc}"`);
         } else if (band.misc && !o.misc.has(band.misc)) report.error(file, band.line, `unknown misconception tag "${band.misc}"`);
       }
+      for (const v of c.values || []) {
+        if (v.value === ans) report.error(file, v.line, `band "=${v.value}" is the answer; per-value bands are for wrong answers`);
+        if (!v.text) report.error(file, v.line, `band "=${v.value}" needs written feedback`);
+        if (!v.misc) report.error(file, v.line, `band "=${v.value}" must name a misconception tag (misc=…)`);
+        else if (!o.misc.has(v.misc)) report.error(file, v.line, `unknown misconception tag "${v.misc}"`);
+      }
       if (c.choices.length) report.error(file, c.line, 'a number commit takes answer and band lines, not choices');
     } else report.error(file, c.line, `commit kind must be choice or number (got "${c.kind}")`);
+  }
+  // A registry misconception a commit tests here is placed here, so the reference page and the
+  // coverage lint see it ({ lesson, note: "revisit" | "preview" }; open-site-fixer §7).
+  if (o.miscData) {
+    const tested = new Map();
+    for (const c of commits) for (const x of [...c.choices, ...Object.values(c.bands), ...(c.values || [])]) if (x && /^M\d+$/.test(x.misc || '') && !tested.has(x.misc)) tested.set(x.misc, x.line || c.line);
+    for (const [mid, line] of tested) {
+      const m = o.miscData.get(mid);
+      if (m && !(m.placements || []).some((p) => p && String(p.lesson) === id)) report.error(file, line, `misc=${mid} is tested here, but site/misconceptions/${mid}.json has no placement for ${id}; add { "lesson": "${id}", "note": "revisit" } (or "preview") there and in chapter.json`);
+    }
   }
   for (const r of reveals) if (r && !ids.has(r)) report.error(file, 1, `:::reveal ${r} has no matching commit`);
   // Cards: exactly NN-LL-a and NN-LL-b.
@@ -384,7 +595,7 @@ export function lintLesson(o, report) {
   if (proving && !has('not-proved')) report.error(file, 1, 'a lesson that ends in a green check needs a :::not-proved block (§3.2)');
   for (const d of dirs.filter((x) => x.name === 'not-proved')) {
     const body = d.body.replace(/```[\s\S]*?```/g, '').trim();
-    if (/^Nothing new beyond \{\{lesson \d\d-\d\d\}\}\.?$/.test(body)) continue;
+    if (/^Nothing new beyond \{\{lesson \d\d-\d\d\}\}( \(or \{\{lesson \d\d-\d\d\}\} on the fast lane\))?\.?$/.test(body)) continue;
     const w = wordCount(body.replace(/\{\{[^}]*\}\}/g, 'x'));
     if (w < 40 || w > 120) report.warn(file, d.line, `:::not-proved has ${w} words (target 40-120, or one line "Nothing new beyond {{lesson NN-LL}}")`);
   }
@@ -428,13 +639,20 @@ export function lintLesson(o, report) {
   // Misconception callouts come after the reveal of the commit that tested them (§4.9).
   for (const d of dirs.filter((x) => x.name === 'misconception')) {
     const mid = d.args.pos[0];
-    const testers = commits.filter((c) => c.choices.some((x) => x.misc === mid) || Object.values(c.bands).some((b) => b.misc === mid));
-    if (!testers.length) { report.warn(file, d.line, `:::misconception ${mid} is not tested by a commit in this lesson`); continue; }
+    const testers = commits.filter((c) => c.choices.some((x) => x.misc === mid) || Object.values(c.bands).some((b) => b.misc === mid) || (c.values || []).some((b) => b.misc === mid));
+    if (!testers.length) {
+      // A revisit (an earlier placement, or a placement noted "revisit") needs no commit here (open-10-02-deciders §5).
+      const pls = (o.miscData?.get(mid)?.placements || []).filter(Boolean);
+      const revisit = pls.some((p) => p.lesson === id && p.note === 'revisit') || pls.some((p) => String(p.lesson) < id && !(p.note || '').startsWith('preview'));
+      if (!revisit) report.warn(file, d.line, `:::misconception ${mid} is not tested by a commit in this lesson`);
+      continue;
+    }
     const rv = revealDirs.filter((r) => testers.some((c) => c.id === r.args.pos[0]));
     if (rv.length && !rv.some((r) => r.line < d.line)) report.error(file, d.line, `:::misconception ${mid} must come after the reveal of the commit that tested it (§4.9)`);
   }
   // Figures (§3.6): at least one per lesson; a concept figure where the lesson introduces something.
-  const figs = dirs.filter((d) => ['figure', 'state', 'steps', 'tree', 'lab'].includes(d.name));
+  for (const d of dirs.filter((x) => x.name === 'instances')) captionCheck(file, d.line, d.args.kv.caption, report);
+  const figs = dirs.filter((d) => ['figure', 'state', 'steps', 'tree', 'lab', 'instances'].includes(d.name));
   if (!figs.length) report.error(file, 1, 'every lesson needs at least one figure (:::figure, :::state, :::steps, :::tree or a lab) (§3.6)');
   if ((list(fm.introduces).length || list(fm.constructs).length) && !has('figure')) report.error(file, 1, 'a lesson whose introduces or constructs list is non-empty needs a concept figure (:::figure) (§3.6)');
   for (const d of dirs.filter((x) => x.name === 'figure')) {
@@ -461,6 +679,10 @@ export function lintLesson(o, report) {
   }
   // Lengths (§3.2): warnings only.
   if (core < 1400 || core > 2800) report.warn(file, 1, `core prose is ${core} words (target 1,400-2,800)`);
+  if (Number.isInteger(fm.minutes)) {
+    const t = readingFloor(o.beats, o.exercises || []);
+    if (fm.minutes < t.floor) report.warn(file, 1, `minutes: ${fm.minutes} is below the reading-time floor of ${t.floor} (${t.words} on-clock words at ${FLOOR_WPM} a minute = ${t.read}, ${t.commits} commit${t.commits === 1 ? '' : 's'} x ${FLOOR_COST.commit}, ${t.labs} lab${t.labs === 1 ? '' : 's'} x ${FLOOR_COST.lab}, practice ${t.practice}, EXPLAIN IT ${t.explain}); re-stamp the lesson, or move depth into folds or CONCEPTS.md (§3.4)`);
+  }
   const reason = o.beats.find((b) => b.name === 'REASON');
   if (reason) { const w = proseWords(reason.text); if (w < 600 || w > 1600) report.warn(file, reason.line, `REASON is ${w} words (target 600-1,200, up to 1,600)`); }
   const folds = dirs.filter((d) => ['fold', 'from-code', 'from-math', 'deeper', 'preview'].includes(d.name)).reduce((n, d) => n + wordCount(d.body), 0);
@@ -479,11 +701,17 @@ export function lintChapterLessons(ch, lessonDirs, report) {
   if (!lessonDirs.length) return;
   const all = lessonDirs.flat();
   const np = all.filter((d) => d.name === 'not-proved');
-  const full = np.filter((d) => !/^Nothing new beyond \{\{lesson \d\d-\d\d\}\}\.?$/.test(d.body.trim()));
+  const full = np.filter((d) => !/^Nothing new beyond \{\{lesson \d\d-\d\d\}\}( \(or \{\{lesson \d\d-\d\d\}\} on the fast lane\))?\.?$/.test(d.body.trim()));
   if (np.length && !full.length) report.error(file, 0, `chapter ${n} needs at least one full :::not-proved entry, not only "Nothing new beyond …" (§3.2)`);
   if (['22', '23', '24', '25', '26', '45'].includes(n) && !np.some((d) => d.args.kv.scope === 'system')) report.error(file, 0, `chapter ${n} needs a :::not-proved scope=system entry (§3.2)`);
   if (['05', '09', '12', '22', '24', '41', '45'].includes(n) && !all.some((d) => d.name === 'built-but')) report.error(file, 0, `chapter ${n} needs a :::built-but prediction card (§3.1)`);
+  // §2.7: every spine chapter from 03 to 12 has a :::from-math live-link item that touches ℝ or
+  // Mathlib, i.e. a {{live <chapter>/live/…}} link (a file of the math package) inside the fold.
+  if (Number(n) >= 3 && Number(n) <= 12 && !all.some((d) => d.name === 'from-math' && LIVE_MATHLIB.test(d.body))) report.error(file, 0, `chapter ${n} needs a :::from-math fold with a Mathlib live link, {{live ${ch.folder.split('/').pop()}/live/<File>[#decl]}} to a file in math/${ch.folder}/live/ (§2.7)`);
 }
+
+/** A {{live …}} key in a chapter's live/ folder: a Mathlib file of the math package (§2.7, §10.6). */
+export const LIVE_MATHLIB = /\{\{live\s+[^\s}]*\/live\/[^}]*\}\}/;
 
 /* ------------------------------------------------------------------ */
 /* Built output                                                        */
@@ -530,6 +758,99 @@ function walk(dir, out = []) {
     if (statSync(p).isDirectory()) walk(p, out); else out.push(p);
   }
   return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Claims that a ./prove command is missing                            */
+/* ------------------------------------------------------------------ */
+
+// The essentials capstone's documents said its grader was missing after it had shipped, so learners
+// settled for `./prove axioms` (essentials capstone round 1). A course document may say a `./prove`
+// command is not there only while the engine really lacks it.
+export const MISSING_COMMAND = /\b(not (available|implemented|built)( in [^.,;:"]{1,40})? yet|not implemented|is not built|until it lands|(when|once) the grader lands)\b/i;
+
+/**
+ * What the engine at `root` implements: `stubs`, the command words whose handler is still a stub
+ * (`notImplementedIO "Prove.cmdSandbox"` gives `sandbox`), and `sets`, whether `./prove check` grades
+ * checkpoints, drills and capstones (tools/Prove/Sets.lean present and not a stub). Null without tools/Prove.
+ */
+export function engineCommands(root) {
+  const dir = join(root, 'tools', 'Prove');
+  if (!existsSync(dir)) return null;
+  const stubs = new Set();
+  for (const f of walk(dir).filter((p) => p.endsWith('.lean'))) {
+    for (const m of readFileSync(f, 'utf8').matchAll(/notImplementedIO\s+"Prove\.cmd(\w+)"/g)) stubs.add(m[1].toLowerCase());
+  }
+  const setsFile = join(dir, 'Sets.lean');
+  const sets = existsSync(setsFile) && !/notImplementedIO/.test(readFileSync(setsFile, 'utf8'));
+  return { stubs, sets };
+}
+
+/** The set a course document belongs to: `CP2`, `capstone-essentials`, `D1`, or null for a chapter. */
+export function setOfDoc(relPath) {
+  const p = relPath.split(/[\\/]/);
+  if (p[0] === 'checkpoints' && p[1]) { const m = /^(CP\d+)/.exec(p[1]); return m ? m[1] : null; }
+  if (p[0] === 'capstones' && p[1] && p.length > 2) return `capstone-${p[1]}`;
+  if (p[0] === 'drills' && p[1] === 'mastery' && p[2] && p.length > 3) return p[2];
+  return null;
+}
+
+/**
+ * One document: a line outside code fences that says something is not available yet is an error
+ * when it names a `./prove` command the engine implements, or when it sits in the document of a set
+ * whose grader has shipped (`pending` lists the set IDs site.json still marks as pending). A line that
+ * names a stub command (`--sandbox`) is left alone. `<!-- lint-allow: command-claim reason=… -->` covers
+ * the paragraph after it.
+ */
+export function lintCommandClaims(file, src, report, { setId = null, pending = [], engine = null } = {}) {
+  if (!engine) return;
+  if (setId && pending.includes(setId)) return;
+  const { allows } = extractProse(src);
+  const names = (line) => [...engine.stubs].some((s) => new RegExp(`(--|\\bprove\\s+)${s}\\b`).test(line));
+  let fence = null;
+  String(src).replace(/\r\n?/g, '\n').split('\n').forEach((line, k) => {
+    if (fence) { if (new RegExp(`^\\${fence[0]}{${fence.length},}\\s*$`).test(line)) fence = null; return; }
+    const f = /^\s*(`{3,}|~{3,})/.exec(line);
+    if (f) { fence = f[1]; return; }
+    // a quoted message (a function that throws "not implemented") is not a claim about a command
+    const m = MISSING_COMMAND.exec(line.replace(/"[^"]*"|“[^”]*”/g, ' '));
+    if (!m || names(line)) return;
+    // while the engine does not grade sets yet, a line about a set flag may say so
+    if (!engine.sets && /--(checkpoint|drill|capstone)\b/.test(line)) return;
+    const cmd = /\.\/prove\s+[\w-]+/.exec(line);
+    const setGraded = setId && engine.sets;
+    if (!cmd && !setGraded) return;
+    if (allowFor(allows, 'command-claim', k + 1, report, file)) return;
+    const what = cmd && !setGraded ? `\`${cmd[0]}\`` : `the grader of ${setId}`;
+    report.error(file, k + 1, `says "${m[0]}", but the engine implements ${what}: describe the command as it works today (tools/ARCHITECTURE.md)`);
+  });
+}
+
+/**
+ * Every course document under chapters/, checkpoints/, capstones/ and drills/, and the root README,
+ * through lintCommandClaims; and every set in site.json `graders_pending` while the engine grades sets.
+ */
+export function lintCommandClaimsTree(root, pending, report) {
+  const engine = engineCommands(root);
+  if (!engine) return;
+  if (engine.sets) {
+    for (const id of pending) report.error('site/site.json', 0, `graders_pending lists ${id}, but \`./prove check\` grades checkpoints, drills and capstones (tools/Prove/Sets.lean): remove it`);
+  }
+  const skip = new Set(['impl', 'fixtures', 'mutants', 'node_modules', '.lake']);
+  const docs = [];
+  const visit = (dir) => {
+    if (!existsSync(dir)) return;
+    for (const e of readdirSync(dir)) {
+      const p = join(dir, e);
+      if (statSync(p).isDirectory()) { if (!skip.has(e)) visit(p); } else if (e.endsWith('.md')) docs.push(p);
+    }
+  };
+  for (const d of ['chapters', 'checkpoints', 'capstones', 'drills']) visit(join(root, d));
+  if (existsSync(join(root, 'README.md'))) docs.push(join(root, 'README.md'));
+  for (const p of docs) {
+    const r = relative(root, p).split('\\').join('/');
+    lintCommandClaims(r, readFileSync(p, 'utf8'), report, { setId: setOfDoc(r), pending, engine });
+  }
 }
 
 export function checkLinks(dist, redirects, report) {

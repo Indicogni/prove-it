@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Planted kills item in the math package (§5.1 kind 5 over ℝ, shaped like Gate 35).
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["EventuallyPos"]
+kills        = ["holds_ref", "kills_m1", "kills_family"]
+vocabulary   = ["Real"]
+witness      = ["family_sat"]

@@ -203,7 +203,7 @@ If you picked "yes, the number is stored inside `h`", you treated the box as a c
 `obtain` on a proof of `∃` works only when the goal is a proposition. With the goal `Nat`, Lean refuses with "can only eliminate into `Prop`"; with a proposition as the goal, the same line opens the same box.
 :::
 
-So opening the box, with `obtain` or `cases`, cannot produce data. When a program should carry a value together with evidence about it, Lean has types built for that, starting with subtypes (chapter 21 on the software branch, lesson 40-00 on the mathematics mastery path). Here, an `∃` is opened inside proofs only.
+So opening the box, with `obtain` or `cases`, cannot produce data. When a program should carry a value together with evidence about it, Lean has types built for that, starting with subtypes (chapter 21 on the software branch, {{lesson 40-00}} on the mathematics mastery path). Here, an `∃` is opened inside proofs only.
 
 :::deeper
 If `obtain` cannot, can anything turn a proof of `∃` into a number? One thing can, at a price. The library's `Classical.choose` takes a proof of `∃ x, p x` and returns *some* `x`, by the axiom of choice. `demos/ChooseWitness.lean` tries it:
@@ -306,7 +306,7 @@ An `∃` is like a value of an existential type, or an object behind an interfac
 :::
 
 :::from-math
-`obtain` is ∃-elimination in natural deduction: from ∃x P(x), and a derivation of C from P(a) for a fresh a that occurs neither in C, nor in ∃x P(x), nor in any other open assumption, conclude C. The freshness condition is "fixed but unknown": `obtain` adds a new name, and nothing but `hn` is known about it. On paper every conclusion C is a statement; Lean also builds data, so it states the condition that C must be a proposition, and to get an object out of an ∃, paper and Lean alike use the axiom of choice (`Classical.choose`, in a deeper note of REASON). Sources: G. Gentzen, "Untersuchungen über das logische Schließen I", Mathematische Zeitschrift 39, 1935 ([doi:10.1007/BF01201353](https://doi.org/10.1007/BF01201353)); D. Prawitz, *Natural Deduction*, 1965.
+`obtain` is ∃-elimination in natural deduction: from ∃x P(x), and a derivation of C from P(a) for a fresh a that occurs neither in C, nor in ∃x P(x), nor in any other open assumption, conclude C. The freshness condition is "fixed but unknown": `obtain` adds a new name, and nothing but `hn` is known about it. On paper, existential instantiation is a rule of logic and uses no choice: you name the witness and reason about it, which is what `obtain` does inside a proof. Lean adds one restriction: outside a proof, to compute a value, the witness cannot be extracted, because `∃` lives in `Prop`; `Classical.choose`, which rests on the axiom of choice, is the only way through, and it is noncomputable (a deeper note of REASON). Sources: Gerhard Gentzen, "Untersuchungen über das logische Schließen I", Mathematische Zeitschrift 39, 1935 ([doi:10.1007/BF01201353](https://doi.org/10.1007/BF01201353)); Dag Prawitz, *Natural Deduction*, 1965.
 :::
 
 ## IN YOUR EDITOR

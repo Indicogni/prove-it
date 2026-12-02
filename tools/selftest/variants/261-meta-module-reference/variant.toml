@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row      = '`meta = "module"`: the files of the learner compile as real modules (`Audit.Attr` with `initialize`) and the fixtures of the course import them with initializers enabled; the reference passes them'
+item     = "44-05-ex1"
+command  = "check"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+tolerate = ["policy"]
+message  = 'Command.lean'
+absent   = 'hidden-checks:|syntax-lints:|imports:|kernel-replay:'
+owner    = "CLI"

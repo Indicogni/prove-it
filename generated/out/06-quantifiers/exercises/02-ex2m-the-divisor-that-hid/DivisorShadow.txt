@@ -1,5 +1,5 @@
-06-02-ex2m  DivisorShadow.lean  (theorem inner_claim_false_at_one, theorem multiples_renamed)
+06-02-ex2m  DivisorShadow.lean  (theorem inner_claim_false_at_zero, theorem divisors_renamed)
 elaborated: no errors
 chapters/06-quantifiers/exercises/02-ex2m-the-divisor-that-hid/DivisorShadow.lean:13:8: warning: declaration uses `sorry`
 chapters/06-quantifiers/exercises/02-ex2m-the-divisor-that-hid/DivisorShadow.lean:20:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry inner_claim_false_at_one multiples_renamed multiples_renamed_witness); fill the GAP regions next
+starter state: as shipped, as expected (sorry divisors_renamed divisors_renamed_witness inner_claim_false_at_zero); fill the GAP regions next

@@ -118,7 +118,11 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
       "requires": [],
       "misconceptions": [
         {

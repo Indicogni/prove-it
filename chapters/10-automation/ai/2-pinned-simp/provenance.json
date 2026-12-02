@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 10-05 as a correct item. The assistant replaced a teammate's non-terminal `simp [elapsedMs]` with the `simp only` call that `simp?` prints for it, unchanged, then kept `omega`. Every listed name exists and is used, the proof builds, and its axioms are standard. The evidence is the `simp?` output, the build with no unused-argument warning and the axiom list."
+}

@@ -2,14 +2,14 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # DivisorHid
-A teammate's statement about divisibility. The parameter `a` comes with `h : 3 ∣ a`, and the
+A teammate's statement about divisors. The parameter `a` comes with `h : 0 < a`, and the
 statement after the colon binds a second `a` with `∀`. After `intro a`, which `a` is `h` about,
 and which one does the goal ask about?
 -/
 namespace DivisorHid
 
--- Meant: if 3 divides `a`, then 3 divides every multiple of `a`.
-theorem multiples_of_a (a : Nat) (h : 3 ∣ a) : ∀ a : Nat, 3 ∣ a := by
+-- Meant: if `a` is positive, then every divisor of `a` is positive.
+theorem divisors_of_a (a : Nat) (h : 0 < a) : ∀ a : Nat, a ∣ a → 0 < a := by
   intro a -- @at s1 -- @safe
   sorry
 

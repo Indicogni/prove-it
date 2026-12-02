@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [Nat.le_of_dvd]
 requires: []
 lens: both
 lab: proof-theater
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back from chapter 03: what a proof value is (lesson 03-02), what a green build with a `sorry` warning does and does not tell you (lesson 03-03), and how to read a line such as `h : P` aloud (lesson 03-01). This lesson leans on the last one most. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
+Three cards come back from chapter 03: what the type of a proof is ({{lesson 03-02}}), what a green build with a `sorry` warning does and does not tell you ({{lesson 03-03}}), and how to read a line such as `h : P` aloud ({{lesson 03-01}}). This lesson leans on the last one most. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
 
 ## COMMIT
 
@@ -35,18 +35,19 @@ It is correct, and it is hard to write in one go: you have to keep every rule's 
 
 Why model a sharing service this way? Engineers who must audit an authorization policy write its rules down as statements and ask which decisions follow from them. A proof then says that a decision follows from the rules as written, and from nothing else. Here each rule is an assumption; later chapters replace such assumptions with statements about real code, starting with equalities about functions in chapter 07 and specifications in chapter 09.
 
-The code examples use that service. Each **atom** is a proposition with no inner parts, a bare statement about one request: `signedIn` ("the user is signed in"), `verified` ("the user's email address is verified"), `member` ("the user is a member of the document's workspace"), `canView` ("the user may view the document"). Each rule of the service is a hypothesis that connects atoms, such as `viewRule : member → canView`, "members may view". The math examples use divisibility of natural numbers.
+The code examples use that service. Each **atom** is a proposition with no inner parts, a bare statement about one request ({{lesson 07-05}} uses the word in a different sense, for the terms `omega` reads): `signedIn` ("the user is signed in"), `verified` ("the user's email address is verified"), `member` ("the user is a member of the document's workspace"), `canView` ("the user may view the document"). Each rule of the service is a hypothesis that connects atoms, such as `viewRule : member → canView`, "members may view". The math examples are facts about the divisors of natural numbers.
 
 The symbols in this lesson, with the way to read them aloud and to type them:
 
 | Symbol | Read it as | Type it |
 |---|---|---|
 | `⊢` | "the goal is" (its name is the turnstile) | `\|-`; Lean writes it, and you rarely need to |
-| `:` | "has type"; for a hypothesis, "is a proof of" (lesson 03-01) | `:` |
+| `:` | "has type"; for a hypothesis, "is a proof of" ({{lesson 03-01}}) | `:` |
 | `→` | "implies" | `\to` |
 | `∣` | "divides"; a different character from the ASCII bar `\|` | `\mid` |
+| `≤` | "is at most" ({{lesson 01-02}}, or {{lesson 01-00}} on the fast lane) | `\le` |
 
-One more piece of syntax: `by` can start a tactic block wherever a proof is expected, even inside a `fun`; lesson 04-05 explains how.
+One more piece of syntax: `by` can start a tactic block wherever a proof is expected, even inside a `fun`; {{lesson 04-05}} explains how.
 
 Two predictions. You can answer both from chapter 03 or from everyday sense.
 
@@ -71,7 +72,7 @@ choice: y | Yes, under a name Lean made up, which you cannot type. | correct
 choice: z | Yes, under the name `_`, which you can write to use it. | misc=dagger-typeable
 feedback: x | `_` in a binder means "I will not refer to this by name", not "discard it". The proof stays in the context, and the proof state lists it.
 feedback: y | Right. Lean keeps the proof and shows it under a name with a dagger. The dagger marks a name that no text you write can refer to.
-feedback: z | `_` is not a name. In a binder it says "no name"; in a term it asks Lean to fill a hole (lesson 03-03). Lean gives the hypothesis a name of its own, marked with a dagger, and you cannot type that name either.
+feedback: z | `_` is not a name. In a binder it says "no name"; in a term it asks Lean to fill a hole ({{lesson 03-03}}). Lean gives the hypothesis a name of its own, marked with a dagger, and you cannot type that name either.
 ```
 
 ## LAB
@@ -80,7 +81,7 @@ feedback: z | `_` is not a name. In a binder it says "no name"; in a term it ask
 Before each step, read the goal and name the hypothesis that will close it; then step and compare. In `keep_verified`, find the hypothesis whose name you did not choose.
 :::
 
-Each step carries a badge. The circle, SAFE, marks a step that cannot make things worse, and every step in this file has it. {{lesson 04-03}} explains the badges and shows the other one.
+Each step carries a badge. Every step in this file has the circle badge, SAFE; {{lesson 04-03}} defines it and shows the other one.
 
 :::reveal a
 `signedIn verified : Prop` lists two names of type `Prop`: two statements. It says nothing about whether either one holds. The lines below it do that: `hSigned : signedIn` is read "hSigned is a proof of signedIn". And none of these lines is owed; only the line after the turnstile is. Here is the state of `verified_user` before its one step, generated from the file:
@@ -113,7 +114,7 @@ theorem verified_user (signedIn verified : Prop) (hSigned : signedIn) (hVerified
 Everything before the colon of the statement becomes the context, and the statement after the colon becomes the goal. (In the file, the line ends in a course label, a comment Lean ignores: `@at a1` names the line so this page can show the state there, and `@safe` gives the badge beside it.) Now read the state of `verified_user`, shown after commit a, one line at a time.
 
 - `signedIn verified : Prop`. Two **objects**: names for the things the statement is about. Their type is `Prop`, so each one is a statement. Lean puts names that share a type on one line.
-- `hSigned : signedIn` and `hVerified : verified`. Two **hypotheses**: names whose type is itself a statement. The colon still means "has type" (lesson 03-01); because the type of `hVerified` is a statement, "has type" reads as "is a proof of": hVerified is a proof that the user is verified. A hypothesis is a fact you may use.
+- `hSigned : signedIn` and `hVerified : verified`. Two **hypotheses**: names whose type is itself a statement. The colon still means "has type" ({{lesson 03-01}}); because the type of `hVerified` is a statement, "has type" reads as "is a proof of": hVerified is a proof that the user is verified. A hypothesis is a fact you may use.
 - The line after `⊢`, here {{goals 04-the-proof-state/examples/ShareCheck@a1}}. The goal: what is still to show. It is the only line on the card that is owed.
 
 :::figure I8 caption="What you're looking at: one goal card drawn with placeholder boxes, each part labelled: the case tag, an object, a hypothesis, a name Lean made, the line, and the goal below it." misread="the lines above `⊢` are more goals to prove"
@@ -122,13 +123,13 @@ Here is one real card with every part, from `demos/StateAnatomy.lean`. Its proof
 
 :::state 04-the-proof-state/demos/StateAnatomy@k1 before
 
-- `case left` is the **case tag**, the name of this goal. A goal has a tag when the step that made it gave it one. A theorem's first goal has none, which is why the states of `verified_user` and `dvd_link` show none; here `constructor` made the goal and called it `left`.
+- `case left` is the **case tag**, the name of this goal. A goal has a tag when the step that made it gave it one. A theorem's first goal has none, which is why the states of `verified_user` and `dvd_le` show none; here `constructor` made the goal and called it `left`.
 - `p q r : Prop` are objects, and `hp : p` and `hq : q` are hypotheses.
 - `x✝ : r` is a hypothesis under a name Lean made up; the next sections explain the dagger.
 - The line after the turnstile, `p`, is the goal.
 
 :::familiar math
-On paper you write the same thing as the header of a proof: "Let signedIn and verified be statements. Assume (1) signedIn and (2) verified. We must show verified." The objects are the "Let", the hypotheses are the "Assume", and the goal is the "We must show".
+On paper you write the same thing as the header of a proof: "Let m and n be natural numbers. Assume (1) n > 0 and (2) m divides n. We must show m ≤ n." The objects are the "Let", the hypotheses are the "Assume", and the goal is the "We must show". The state of `dvd_le` in REASON below is exactly this header.
 :::
 
 :::familiar code
@@ -137,7 +138,7 @@ The state is a debugger paused inside a function: the variables in scope, each w
 
 ### The goal is a type
 
-`exact e` (lesson 03-02) asks Lean one question: is the type of the term `e` the goal, as Lean computes it? A **term** is any expression you can write, such as `hVerified` or `viewRule hMember`. The goal of `verified_user` is the type `verified`. `hVerified` has that type; `hSigned` has the type `signedIn`. Choosing between them is a matter of reading types. Here is what Lean says to the wrong one (`demos/WrongHypothesis.lean`):
+`exact e` ({{lesson 03-02}}) asks Lean one question: is the type of the term `e` the goal, as Lean computes it? A **term** is any expression you can write, such as `hVerified` or `viewRule hMember`. The goal of `verified_user` is the type `verified`. `hVerified` has that type; `hSigned` has the type `signedIn`. Choosing between them is a matter of reading types. Here is what Lean says to the wrong one (`demos/WrongHypothesis.lean`):
 
 :::read-the-error 04-the-proof-state/demos/WrongHypothesis
 - Lean underlines the `exact hSigned` line, line {{fact 04-the-proof-state/demos/WrongHypothesis first_error_line}} of the demo. The message first names `hSigned`, the term it could not use.
@@ -156,7 +157,7 @@ theorem two_dvd_two (h : 2 ∣ 1 + 1) : 2 ∣ 2 := by
   exact h -- @at e2 -- @safe
 ```
 
-`Nat.dvd_refl 2` proves `2 ∣ 2`, and the goal is `2 ∣ 1 + 1`; Lean computes `1 + 1` and finds the same type. Lean computes, but it does not reason for you: `signedIn ∧ verified` and `verified ∧ signedIn` say the same thing to a person, and Lean still treats them as different types ({{lesson 04-04}} shows the message, from `demos/ShowChecksTheGoal.lean`). Two types that are the same after unfolding and computing are called **definitionally equal**; lesson 04-04 uses that name.
+`Nat.dvd_refl 2` proves `2 ∣ 2`, and the goal is `2 ∣ 1 + 1`; Lean computes `1 + 1` and finds the same type. Lean computes, but it does not reason for you: `signedIn ∧ verified` and `verified ∧ signedIn` say the same thing to a person, and Lean still treats them as different types ({{lesson 04-04}} shows the message, from `demos/ShowChecksTheGoal.lean`). Two types that are the same after unfolding and computing are called **definitionally equal**; {{lesson 04-04}} uses that name.
 
 :::lean src=chapters/04-the-proof-state/demos/ExactComputes.lean
 `exact e` closes the goal if the type of `e` is the goal up to unfolding definitions and computing, and fails otherwise. It never searches the context for a hypothesis that fits, and never turns the goal into something else.
@@ -168,7 +169,7 @@ In `may_view`, the context holds a rule:
 
 :::state 04-the-proof-state/examples/ShareCheck@a2 before
 
-`viewRule : member → canView` is a hypothesis like any other, but its type is an arrow. Lesson 03-02 gave the reading: a proof of `member → canView` is a function from proofs of `member` to proofs of `canView`. So `viewRule` is a function, and applying it to `hMember` gives a term of type `canView`, the goal:
+`viewRule : member → canView` is a hypothesis like any other, but its type is an arrow. {{lesson 03-02}} gave the reading: a proof of `member → canView` is a function from proofs of `member` to proofs of `canView`. So `viewRule` is a function, and applying it to `hMember` gives a term of type `canView`, the goal:
 
 ```lean
 theorem may_view (member canView : Prop) (viewRule : member → canView) (hMember : member) :
@@ -188,7 +189,7 @@ The first two lines and the last line come from the course's checker, not from L
 
 ### The same reading, two lenses
 
-The objects of a state are not always statements. The share check and the divisor link put the two kinds side by side.
+The objects of a state are not always statements. The share check and the divisor bound put the two kinds side by side.
 
 :::two-handed code name="the share check"
 In `verified_user`, every object has type `Prop`: the objects are statements about a request. The hypotheses are proofs of both statements, and the goal is one of them.
@@ -200,28 +201,28 @@ theorem verified_user (signedIn verified : Prop) (hSigned : signedIn) (hVerified
 ```
 :::
 
-:::two-handed math name="the divisor link"
-In `dvd_link`, the objects `a b c : Nat` are numbers, not statements. The hypotheses are facts about those numbers: `hab : a ∣ b` reads "hab is a proof that a divides b". The library fact {{name Nat.dvd_trans}} from lesson 03-04 joins two links of a chain.
+:::two-handed math name="the divisor bound"
+In `dvd_le`, the objects `m n : Nat` are numbers, not statements. The hypotheses are facts about those numbers: `h : m ∣ n` reads "h is a proof that m divides n", and `hn : 0 < n` says that n is positive. The goal says that m is at most n. The library fact {{name Nat.le_of_dvd}}, new in this lesson, says exactly that: a divisor of a positive number is at most that number.
 
 ```lean
-theorem dvd_link (a b c : Nat) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c := by
-  exact Nat.dvd_trans hab hbc -- @at d1 -- @safe
+theorem dvd_le (m n : Nat) (hn : 0 < n) (h : m ∣ n) : m ≤ n := by
+  exact Nat.le_of_dvd hn h -- @at d1 -- @safe
 ```
 :::
 
-The state of the divisor link, before its step:
+The state of the divisor bound, before its step:
 
-:::state 04-the-proof-state/examples/DivisorLink@d1 before
+:::state 04-the-proof-state/examples/DivisorBound@d1 before
 
-The object line `a b c : Nat` has the same shape as `signedIn verified : Prop`; only the type differs. The card for {{name Nat.dvd_trans}} (`demos/LibraryCards.lean`) says what it takes and what it gives:
+The object line `m n : Nat` has the same shape as `signedIn verified : Prop`; only the type differs. The card for {{name Nat.le_of_dvd}} (`demos/LibraryCards.lean`) says what it takes and what it gives:
 
 ```lean
-/-- info: Nat.dvd_trans {a b c : Nat} (h₁ : a ∣ b) (h₂ : b ∣ c) : a ∣ c -/
+/-- info: Nat.le_of_dvd {m n : Nat} (h : 0 < n) : m ∣ n → m ≤ n -/
 #guard_msgs in
-#check Nat.dvd_trans
+#check Nat.le_of_dvd
 ```
 
-The arguments in curly braces are **implicit**: Lean works out `a`, `b` and `c` from the proofs you pass, so you write `Nat.dvd_trans hab hbc`. A context can also hold no hypotheses at all. In `dvd_self` the only name is the object `a`, and the goal is {{goals 04-the-proof-state/examples/DivisorLink@d2}}, which {{name Nat.dvd_refl}} closes.
+The arguments in curly braces are **implicit**: Lean works out `m` and `n` from the proofs you pass, so you write `Nat.le_of_dvd hn h`. The card writes its second input after the colon, as an arrow, `m ∣ n → m ≤ n`; it is still an input, since a proof of an arrow is a function ({{lesson 03-02}}), so the fact takes two proofs in a row. A context can also hold no hypotheses at all. In `dvd_self` the only name is the object `a`, and the goal is {{goals 04-the-proof-state/examples/DivisorBound@d2}}, which {{name Nat.dvd_refl}} closes.
 
 :::fold Write something before opening: what does Lean mean by a ∣ b on Nat? Does 0 divide 0?
 `#print` shows the definition behind the symbol (`demos/DvdMeaning.lean`):
@@ -235,7 +236,7 @@ info: @[instance_reducible] def Nat.instDvd : Dvd Nat :=
 #print Nat.instDvd
 ```
 
-Read it as: `a ∣ b` means that `b = a * c` for some natural number `c`. So every number divides 0 (take `c = 0`), and 0 divides only 0, since `0 * c` is always 0. The same file pins the two library facts that say so, `Nat.dvd_zero` and `Nat.eq_zero_of_zero_dvd`. This chapter uses `∣` only through library facts such as {{name Nat.dvd_trans}}; chapter 06 opens the `∃` ("there exists") and works with the `c` inside.
+Read it as: `a ∣ b` means that `b = a * c` for some natural number `c`. So every number divides 0 (take `c = 0`), and 0 divides only 0, since `0 * c` is always 0. The same file pins the two library facts that say so, `Nat.dvd_zero` and `Nat.eq_zero_of_zero_dvd`. That is why {{name Nat.le_of_dvd}} asks for `0 < n`: 5 divides 0, and 5 is not at most 0. This chapter uses `∣` only through library facts such as {{name Nat.le_of_dvd}}; chapter 06 opens the `∃` ("there exists") and works with the `c` inside.
 :::
 
 ### Names you cannot type
@@ -255,7 +256,7 @@ No. Lean reads `x` as a name, finds no hypothesis called `x`, and then stops at 
 
 {{output 04-the-proof-state/demos/DaggerCannotBeTyped}}
 
-The fix is to give the hypothesis a name you can type: `fun hSigned => …`. Lesson 04-03 shows a step that makes a dagger name of its own (`a✝`), and a tactic that can still use a hypothesis with a dagger.
+The fix is to give the hypothesis a name you can type: `fun hSigned => …`. {{lesson 04-03}} shows a step that makes a dagger name of its own (`a✝`), and a tactic that can still use a hypothesis with a dagger.
 :::
 
 `keep_verified` never needed the proof of `signedIn`, so the `_` did no harm there. When you need a hypothesis, name it. When a step leaves more than one goal, the state shows one card per goal, each with its own tag; {{lesson 04-02}} is about that list.
@@ -263,11 +264,11 @@ The fix is to give the hypothesis a name you can type: `fun hSigned => …`. Les
 :::paper
 Let signedIn and verified be statements. Assume (1) signedIn and (2) verified. We show verified: it is assumption (2).
 
-Let a, b and c be natural numbers. Assume (1) a divides b and (2) b divides c. We show that a divides c: divisibility is transitive, so (1) and (2) give it.
+Let m and n be natural numbers. Assume (1) n > 0 and (2) m divides n. We show m ≤ n. By (2), n = m · k for some natural number k. If k were 0, then n would be 0, against (1); so k ≥ 1, and n = m · k ≥ m · 1 = m.
 :::
 
 :::not-proved
-`verified_user`, `may_view` and `keep_verified` hold for any propositions. They do not say that any user is signed in, verified or a member, and they say nothing about the code of a real share service: the atoms are bare propositions, and the rules are assumed, not checked against any system. Their axioms: {{fact 04-the-proof-state/examples/ShareCheck axioms}}. `dvd_link` and `dvd_self` are about `Nat` only, not `Int`. `dvd_link` rests on the core library lemma {{name Nat.dvd_trans}}, and the file's axioms are {{fact 04-the-proof-state/examples/DivisorLink axioms}}. That is `propext` (propositional extensionality: two statements that imply each other are equal), an axiom ordinary mathematics accepts without comment; it comes from the library's divisibility facts, and lesson 05-06 says more.
+`verified_user`, `may_view` and `keep_verified` hold for any propositions. They do not say that any user is signed in, verified or a member, and they say nothing about the code of a real share service: the atoms are bare propositions, and the rules are assumed, not checked against any system. Their axioms: {{fact 04-the-proof-state/examples/ShareCheck axioms}}. `dvd_le` and `dvd_self` are about `Nat` only, not `Int`. `dvd_le` rests on the core library lemma {{name Nat.le_of_dvd}}, and the file's axioms are {{fact 04-the-proof-state/examples/DivisorBound axioms}}. That is `propext` (propositional extensionality: two statements that imply each other are equal), an axiom ordinary mathematics accepts without comment; it comes from the library's divisibility facts, and {{lesson 05-06}} says more.
 :::
 
 :::from-code
@@ -302,9 +303,9 @@ The warning is Lean noticing that `verified_user` never uses `hSigned`. A warnin
 
 ## PRACTICE
 
-The **Warm-up** gives you a worked proof, then the same move with two gaps. The **Core** comes in two variants of one skill, reading the state and handing over a term whose type is the goal: the code variant feeds the share service's rules, the math variant matches divisibility goals with library facts. Do either; both count. The **read the proof state** item is off the clock: a teammate's proof tries to use a dagger name.
+The **Warm-up** gives you a worked proof, then the same move with two gaps. The **Core** comes in two variants of one skill, reading the state and handing over a term whose type is the goal: the code variant feeds the share service's rules, the math variant matches goals about divisors with library facts. Do either; both count. The **read the proof state** item is off the clock: a teammate's proof tries to use a dagger name.
 
-Each Core exercise ends with a supplied **witness**: a theorem that applies yours to concrete values and proves every hypothesis there. It is there so that the hypotheses are known to hold together, and the theorem is not true only because they never can. Lesson 05-05 tells the full story.
+Each Core exercise ends with a supplied witness ({{lesson 03-02}}): a theorem that applies yours to concrete values and proves every hypothesis there. It is there so that the hypotheses are known to hold together, and the theorem is not true only because they never can. {{lesson 05-05}} tells the full story.
 
 Open them in your browser, without installing anything:
 

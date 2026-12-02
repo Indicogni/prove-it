@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [obtain]
-constructs: [h.1, h.2, ∧, And.intro]
+constructs: [h.1, h.2, ∧, And.intro, Nat.instDvd]
 requires: []
 lens: both
 lab: proof-theater
 lab_model: 05-connectives/examples/AndSwap
-figures: [I168]
+figures: [I9, I168]
 recall: [04-03-a, 04-02-a, 03-02-a]
 skills: [reading-goals, intent]
 milestone: 0
@@ -29,7 +29,7 @@ Three cards come back from earlier lessons: what `apply` does to a goal, which g
 
 Two things wait at the end of this chapter. In {{lesson 05-05}} a theorem about the share policy builds with no error and no warning, and it says nothing at all, because its hypotheses can never hold together. In the chapter's review, a teammate's three-line proof leaves one goal open, because one `apply` asked for more than the teammate saw. Both traps are made of the connectives this chapter teaches, "implies", "and", "or" and "not". If you write specifications for code, these are the words they are made of.
 
-This chapter takes every connective in turn and asks three questions about it. How do you **state** it: write it and read it aloud? How do you **prove** it, when it is the goal? How do you **use** it, when someone hands you a proof of it as a hypothesis? This lesson answers all three for the two connectives you met in lesson 03-02: implication and conjunction.
+This chapter takes every connective in turn and asks three questions about it. How do you **state** it: write it and read it aloud? How do you **prove** it, when it is the goal? How do you **use** it, when someone hands you a proof of it as a hypothesis? This lesson answers all three for the two connectives you met in {{lesson 03-02}}: implication and conjunction.
 
 The code examples come from the share policy of a document-sharing service: the rules that decide who may view, edit or delete a document. Each fact about a request is a proposition, such as `signedIn` ("the user is signed in"), `editor` ("the user is an editor of this document") or `canEdit` ("the user may edit it"). Each rule of the policy is a hypothesis that connects them. The math examples use divisibility of natural numbers.
 
@@ -78,7 +78,7 @@ Commit a, as Lean ran it (`demos/ArrowIsNotHence.lean`): the goal before `exact 
 Turn on predict mode. Before each step, commit to the number of goals Lean will show after it, then step and compare. Watch what each step does to the context (the hypotheses above the line) and what it does to the goal (the target below it). After `obtain`, how is the half `q` used?
 :::
 
-Every step of `and_swap` carries the badge SAFE, drawn as a circle. The badges label kinds of move. A **kind of move** is a tactic together with the named lemma it uses, if any; a hypothesis given as an argument stands for any hypothesis. So `apply h` with a hypothesis `h` is one kind, and `apply` with one named lemma is another. A kind is **SAFE** if, in every state where it applies, the goals it leaves are provable whenever the goal it started from was. Closing a goal counts as safe. Otherwise the kind is a **CHOICE**, drawn as a diamond: in some state it loses a provable goal. A CHOICE badge stays on even when this particular choice was the right one; the course then calls it a CHOICE that is harmless here.
+Every step of `and_swap` carries SAFE, the circle; {{lesson 04-03}} defines it and the other badge, CHOICE, the diamond.
 
 :::from-math
 Proof theory calls a rule *invertible* when its premises follow from its conclusion, so applying it backwards never loses provability; SAFE moves are the invertible ones. Patrick Massot asks students to classify proof steps the same way, into "safe reversible steps that require no initiative and risky irreversible steps that require some creativity" (*Teaching Mathematics Using Lean and Controlled Natural Language*, ITP 2024, LIPIcs 309, §2, [doi:10.4230/LIPIcs.ITP.2024.27](https://doi.org/10.4230/LIPIcs.ITP.2024.27)).
@@ -118,7 +118,9 @@ The trap in Lean is visual. A hypothesis `h : A → B` sits in the context besid
 You know this from conditional theorems. "If n is even, then n squared is even" holds for every natural number n, odd ones included, and for an odd n it tells you nothing. Nobody reads it as "n is even".
 :::
 
-Lesson 03-02 gave the rule that makes this precise: a proof of `A → B` is a **function** from proofs of A to proofs of B. So `rule : signedIn ∧ editor → canEdit` is a function. Its input type is `signedIn ∧ editor` and its output type is `canEdit`. Writing `exact rule` offers the function itself where Lean wants its output. Calling the function on an argument gives the output: if `hBoth` proves `signedIn ∧ editor`, then `rule hBoth` proves `canEdit`.
+{{lesson 03-02}} gave the rule that makes this precise: a proof of `A → B` is a **function** from proofs of A to proofs of B. So `rule : signedIn ∧ editor → canEdit` is a function. Its input type is `signedIn ∧ editor` and its output type is `canEdit`. Writing `exact rule` offers the function itself where Lean wants its output. Calling the function on an argument gives the output: if `hBoth` proves `signedIn ∧ editor`, then `rule hBoth` proves `canEdit`.
+
+:::figure I9 caption="What you're looking at: the Curry–Howard table from 03-02; this chapter fills in the ∨, ¬ and ↔ rows." misread="`∃` in `Prop` is data you can extract"
 
 The honest version of the demo adds the two hypotheses the rule needs:
 
@@ -149,7 +151,7 @@ How can you be sure no tactic proves the demo's statement? Find a case where its
 
 :::figure I168 caption="What you're looking at: the chapter's map, with this lesson's two blocks filled: the moves that prove each connective in the goal, and the moves that use it in a hypothesis." misread="the use tactic is the same as the prove tactic"
 
-The grid is this chapter's map. This lesson fills the first two blocks; the dashed blocks name the lesson that fills each, and {{lesson 05-06}} shows the grid complete. To **prove** `p → q`, use `intro hp`: assume p under the name `hp`, then prove q. To **use** `h : p → q`, give it a proof of p, `h hp`, or work backwards with `apply h`. To prove `p ∧ q`, give both halves: `constructor`, `⟨hp, hq⟩` or {{name And.intro}}. To use `h : p ∧ q`, take the halves out: `h.1` and `h.2`, or {{tactic obtain}}. Nothing you type to prove a conjunction takes one apart.
+The grid is this chapter's map. This lesson fills the first two blocks; the dotted blocks name the lesson that fills each, and {{lesson 05-06}} shows the grid complete. To **prove** `p → q`, use `intro hp`: assume p under the name `hp`, then prove q. To **use** `h : p → q`, give it a proof of p, `h hp`, or work backwards with `apply h`. To prove `p ∧ q`, give both halves: `constructor`, `⟨hp, hq⟩` or {{name And.intro}}. To use `h : p ∧ q`, take the halves out: `h.1` and `h.2`, or {{tactic obtain}}. Nothing you type to prove a conjunction takes one apart.
 
 ### A conjunction is a pair
 
@@ -256,17 +258,17 @@ theorem edit_curried (signedIn editor canEdit : Prop)
 ```
 :::
 
-:::two-handed math name="the divisor chain"
-Divisibility is transitive, written with one conjunction of hypotheses and then with two arrows. Both use the core lemma {{name Nat.dvd_trans}}, the divisibility chain of lesson 04-04:
+:::two-handed math name="the mutual divisors"
+Two natural numbers that divide each other are equal, written with one conjunction of hypotheses and then with two arrows. Both use the core lemma {{name Nat.dvd_antisymm}} of {{lesson 04-03}}. This is how a number theorist proves that two numbers are equal without computing either: show that each divides the other.
 
 ```lean
-theorem dvd_chain (a b c : Nat) : a ∣ b ∧ b ∣ c → a ∣ c := by
+theorem eq_of_mutual (a b : Nat) : a ∣ b ∧ b ∣ a → a = b := by
   intro h -- @at d1 -- @safe
-  obtain ⟨hab, hbc⟩ := h -- @at d2 -- @safe
-  exact Nat.dvd_trans hab hbc -- @at d3 -- @safe
+  obtain ⟨hab, hba⟩ := h -- @at d2 -- @safe
+  exact Nat.dvd_antisymm hab hba -- @at d3 -- @safe
 
-theorem dvd_chain_curried (a b c : Nat) : a ∣ b → b ∣ c → a ∣ c :=
-  fun hab hbc => Nat.dvd_trans hab hbc
+theorem eq_of_mutual_curried (a b : Nat) : a ∣ b → b ∣ a → a = b :=
+  fun hab hba => Nat.dvd_antisymm hab hba
 ```
 
 What does `a ∣ b` mean in Lean? On `Nat`, `a ∣ b` means "there is a `c` with `b = a * c`" (`∃` is read "there exists"; chapter 06 teaches it). The usual conventions at 0 follow: every number divides 0, and 0 divides only 0. `demos/PrintConnectives.lean` checks `5 ∣ 0`, `¬ 0 ∣ 5` and `0 ∣ 0` with `decide`, and the fold below shows the library's definition.
@@ -291,22 +293,22 @@ Read `p → q → r` as "if p, then (if q, then r)". In the edit check, `intro h
 
 :::state 05-connectives/examples/EditCheck@e1 both
 
-`p ∧ q → r` and `p → q → r` say the same thing. The edit check proves one direction of that for the edit rule, and both Core variants (05-01-ex2, 05-01-ex2m) prove the other. The divisor chain proves transitivity in both shapes with the same lemma. The paired form says "give me both at once"; the arrow form says "give me one, then the other".
+`p ∧ q → r` and `p → q → r` say the same thing. The edit check proves one direction of that for the edit rule, and both Core variants (05-01-ex2, 05-01-ex2m) prove the other. The mutual divisors prove one fact in both shapes with the same lemma. The paired form says "give me both at once"; the arrow form says "give me one, then the other".
 
 :::lean src=chapters/05-connectives/examples/EditCheck.lean
 `→` associates to the right: `p → q → r` is `p → (q → r)`. That is why `intro` can take the conditions one at a time, as the state at the line `intro hSigned hEditor` shows. `∧` and `∨` also associate to the right, so `p ∧ q ∧ r` is `p ∧ (q ∧ r)`; that is why a three-way "or" splits twice ({{lesson 05-03}}).
 :::
 
 :::paper
-Let a, b and c be natural numbers. Assume that a divides b and that b divides c. By transitivity of divisibility, a divides c. The curried form is the same argument: assume a divides b; then assume b divides c; conclude as before.
+Let a and b be natural numbers that divide each other, say b = a · k and a = b · l. Then a = a · (k · l). If a = 0, then b = 0 · k = 0 = a. Otherwise k · l = 1, so k = 1 and b = a. The curried form is the same argument: assume a divides b; then assume b divides a; conclude as before.
 :::
 
 :::not-proved
-`edit_curried` shows that the paired rule gives the curried rule, for any three propositions. It does not say that any user is signed in or is an editor, and it says nothing about the code of a real access check: here the atoms (the letters standing for whole propositions, such as `signedIn`) are bare propositions, not facts about a request. Its axioms: {{fact 05-connectives/examples/EditCheck axioms}}. `dvd_chain` is about `Nat` only, not `Int`; it rests on the core library lemma {{name Nat.dvd_trans}}, and its axioms are {{fact 05-connectives/examples/DivisorChain axioms}}. That one comes with the library's divisibility, not from anything classical; {{lesson 05-06}} says why.
+`edit_curried` shows that the paired rule gives the curried rule, for any three propositions. It does not say that any user is signed in or is an editor, and it says nothing about the code of a real access check: here the atoms (the letters standing for whole propositions, such as `signedIn`) are bare propositions, not facts about a request. Its axioms: {{fact 05-connectives/examples/EditCheck axioms}}. `eq_of_mutual` is about `Nat` only: on `Int`, 2 and -2 divide each other and differ. It rests on the core library lemma {{name Nat.dvd_antisymm}}, and its axioms are {{fact 05-connectives/examples/MutualEqual axioms}}. That one comes with the library's divisibility, not from anything classical; {{lesson 05-06}} says why.
 :::
 
 :::from-code
-A curried function `f : A → B → C` and a function of a pair `g : A × B → C` carry the same information; the edit check is one direction of that conversion, for proofs. `obtain ⟨hp, hq⟩ := h` is destructuring, like `const [hp, hq] = h`, except that the values are proofs and nobody runs them. In a real system the atoms would be predicates on a request, such as `canEdit req`; chapter 06's `∀` makes that step.
+A curried function `f : A → B → C` and a function of a pair `g : A × B → C` carry the same information; the edit check is one direction of that conversion, for proofs. `obtain ⟨hp, hq⟩ := h` is destructuring, like `const [hp, hq] = h`, except that the values are proofs and nobody runs them. In a real system the check is a function: the code Core of {{lesson 05-04}} proves theorems about one, `canEdit : Role → Status → Bool`, and `06-01-ex2` extends one to every user in a list.
 :::
 
 ## IN YOUR EDITOR
@@ -331,13 +333,13 @@ The last line names the axioms the proofs depend on; here there are none. A file
 
 ## PRACTICE
 
-The **Warm-up** gives you a worked proof, then a faded one with one gap. The **Core** comes in two variants of the same skill, using a hypothesis that is a pair and building one: the code variant works on the share policy, the math variant on divisibility. Do either; both count. The **read the proof state** item is off the clock: it shows the CHOICE from REASON going wrong. Each Core exercise ends with a supplied witness, a theorem that applies yours to concrete values; {{lesson 05-05}} explains why it is there.
+The **Warm-up** gives you a worked proof, then a faded one with one gap. The **Core** comes in two variants of the same skill, using a hypothesis that is a pair and building one: the code variant works on the share policy, the math variant on divisors of natural numbers. Do either; both count. The **read the proof state** item is off the clock: it shows the CHOICE from REASON going wrong. Each Core exercise ends with a supplied witness, a theorem that applies yours to concrete values; {{lesson 05-05}} explains why it is there.
 
 Open them in your browser, without installing anything:
 
 - Warm-up: {{live 05-connectives/exercises/01-ex1-take-a-conjunction-apart/AndPick}}
 - Core, code: {{live 05-connectives/exercises/01-ex2-uncurry-the-edit-rule/EditRuleShapes}}
-- Core, math: {{live 05-connectives/exercises/01-ex2m-chain-of-divisors/DivisorChainCore}}
+- Core, math: {{live 05-connectives/exercises/01-ex2m-paired-divisor-facts/PairedDivisorCore}}
 
 :::exercises
 

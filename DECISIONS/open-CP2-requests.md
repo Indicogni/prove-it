@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP2 Engine, CI, site and integrator requests from the checkpoint 2 builder
 
-Status: open question (engine owner: §1, §2, §3, §4, §5, §6, §12, §13, §14, §15; CI owner: §7; site: §8; integrator: §9, §10, §11). **Blocking: §1** (no checkpoint item can be graded by the course's own command, so the definition of done for CP2 cannot be met on the main tree) and **§9** (construct rows; `--reference` on the real registry). Recorded 2026-12-01 by the CP2 builder. Every item below was built as designed and verified on a scratch copy of the course (`AUDIT-LOG/CP2.md`); nothing in `tools/`, `site/`, `scripts/` or global data was edited.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §3, §4, §5, §6, §12, §13, §14, §15; CI owner: §7; site: §8; integrator: §9, §10, §11). **§1 and §2 closed** 2026-12-01 by the CP2 spine fixer: the engine resolved both, and every CP2 task file now gives the real command and the CP2 policy ("CP2 spine fixer closure", below). Nothing here blocks: §9 is resolved too. Recorded 2026-12-01 by the CP2 builder. Every item below was built as designed and verified on a scratch copy of the course (`AUDIT-LOG/CP2.md`); nothing in `tools/`, `site/`, `scripts/` or global data was edited. Site requests resolved 2026-12-01 by the site owner (8; a note under each).
 
-## 1. Checkpoint item IDs and `./prove check --checkpoint 2 [--twin]` (engine owner, blocking)
+## 1. Checkpoint item IDs and `./prove check --checkpoint 2 [--twin]` (engine owner, closed)
 
 **Evidence.**
 
@@ -30,7 +30,7 @@ The READMEs of `spec/`, `spec/twin/` and the states tasks carry the suggested `i
 
 **Request.** Item IDs for checkpoint folders (the table above, or a scheme of the engine's choosing), `./prove check --checkpoint 2` running every graded item of `checkpoints/CP2-after-12/` except `spec/twin/`, `--twin` running `spec/twin/` instead of `spec/`, `./prove check <file>` accepting a file inside a checkpoint item folder as that item, and progress rows for each item. When the IDs land, the builder replaces the "once it lands" lines in the five READMEs.
 
-## 2. The policy of a checkpoint item (engine owner)
+## 2. The policy of a checkpoint item (engine owner, closed)
 
 **Evidence.** An item's policy follows its README's `lesson:` (`Prove.checkItem`). CP2 sits after chapter 12 on the core paths (`site/paths.json`: `software`, `math`, and the Mastery paths through them; not `essentials`, not `math-express`), so its learners have every tactic of 00–12 on those paths, including `split` (09-01), `fun_induction` (08-05), `grind` (10-03) and `simpa` (10-05). Lesson 12-06 is also on the Essentials path, where those are refused.
 
@@ -84,6 +84,8 @@ The audit fixtures under `spec/audit/pr1/` and `spec/twin/audit/pr1/` have no si
 
 **Request.** `/learn/prove-it/checkpoints/CP2/` from `checkpoints/CP2-after-12/README.md`, with the parts in order, the transfer probes and classify questions rendered as reveal-after-commit items, the generated time estimate (the README's front matter `minutes: 170` and its per-part figures are author estimates until then), and links to the five graded items. The README already says the page is built later.
 
+**Site owner, 2026-12-01: resolved.** As `open-CP1-integrator-requests.md` §1: `/learn/prove-it/checkpoints/CP2/`.
+
 ## 9. Construct rows (integrator, blocking for `--reference` on the real registry)
 
 On the main registry, the references wait on rows that other chapters already requested: `<` and `≤` and `+` (`DECISIONS/open-01-construct-rows.md`), `List.nil`, `List.cons`, `Nat.zero`, `Nat.succ` (`DECISIONS/open-08-integrator-requests.md` §1), and a core `∈` term row (`DECISIONS/open-12-requests.md` §8). Refusals, from a scratch copy without the simulated rows:
@@ -135,4 +137,36 @@ A `spec` made of point tests (`101 ∈ f [101] ∧ 200 ∈ f [300, 50, 200, 100]
 **Evidence.** On the review, with `businessHours t := 9 ≤ t ∧ t < 18` and the teammate's `omega` kept, `fee_small` has an error ("omega could not prove the goal"), and the witness finding says "`fee_small` (line 23) still contains `sorry`, and `fee_small_witness` uses it". The learner wrote no `sorry`; the error is the cause.
 
 **Request.** When the dependency failed to elaborate, say "has an error (see above)" instead of "still contains `sorry`".
+
+## Integrator resolution (2026-12-01)
+
+- **§7: resolved.** `scripts/ci/lib.mjs` `UNTRUSTED` adds `checkpoints/*/review/`, every `audit/` folder under `checkpoints/`, and every `audit/` folder under a chapter's `gate/` or `exercises/` (math paths too); root `AGENTS.md` names the same paths. The new `node scripts/ci/fixture-lint.mjs` (§13.6) reads them.
+- **§9: resolved.** The rows landed; `./prove check checkpoints/CP2-after-12 --reference` prints "CP2: passed (review, spec, st1, st2 …)".
+- **§10: resolved.** One shape for both checkpoints (BUILDER-NOTES): states tasks are graded items (CP2's form), and `covers` lists lessons. CP1 converts when it is next revised. **CP1 converted** 2026-12-01 by the CP1 spine fixer: `covers` lists the lessons its parts use, and its states tasks are the graded items `CP1-st1` and `CP1-st2` (`AUDIT-LOG/CP1.md`).
+- **Answer-leak lint (CP1 §8).** The maintainer notes of `review/check.toml` and both `states/*/check.toml` named the flaw and the fix; they moved to the protected mirror (`solutions/…/review/Hidden.lean`, `solutions/…/states/*/ANSWERS.toml`), and each shipped file points there.
+- **Gate attacks.** `node scripts/ci/gate-attacks.mjs` runs CP2's cheats and mutants; C11 and the twin's C9 pass, as their `WHAT.md` says ("KNOWN SURVIVOR", §12), and are reported as warnings.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved** with open-CP1-engine-requests §1: `./prove check --checkpoint 2 [--twin]` grades `review`, `spec` (or `spec/twin`), `st1` and `st2` and prints the set's verdict; IDs `CP2-spec`, `CP2-spec-twin`, `CP2-review`, `CP2-st1`, `CP2-st2`. On the real tree `--checkpoint 2 --reference` and `--checkpoint 2 --twin --reference` print "CP2: passed (review, spec, st1, st2; …)"; every hand mutant and cheat fails except C11 and twin C9, the documented survivors of §12. The five READMEs can replace their "once it lands" lines.
+- **§2:** **Resolved.** A checkpoint's policy is decided at its step on the paths (`CP2`, after chapter 12 on every path that includes it), not at a README's `lesson:`; on the real tree the parts print "tactics within the CP2 policy" (selftest row 210 for CP1).
+- **§3:** **Resolved (options a and c).** Check 17 compares a mutant's meaning up to the names of the matchers its `match` reuses (each pair of matchers must have the same type and value, `Grade.sameUpToMatchers`), and the `match` vocabulary keyword allows any `*.match_<n>`. On a scratch copy without `peak` and `alerts_quiet`, `./prove check CP2-spec --reference` prints "goal met: pass … every wrong version rejected". `peak.match_1` can leave the vocabulary.
+- **§4.1:** **Resolved.** A statement GAP may hold a definition by equations (`def alerts : List Nat → List Nat` then `| … => …`): the challenge keeps the header and gets `:= sorry -- GAP` (`Gap.placeholderBody`, `#guard`).
+- **§4.2:** **Resolved.** The `if` keyword allows a `Decidable` instance whatever its name (`Nat.decLt`, `Nat.decidable_dvd`): a constant whose result type is `Decidable …` (`Grade.checkVocabulary`).
+- **§4.3, §4.4:** **Resolved** with open-11-01-fix-the-code-items §2 (data results) and open-12-06-requests §1 (verdicts under `--reference`).
+- **§4.5:** **Declined for now.** An outcome is one observation; `sorry hours_examples` is what the starter does, and check 13's advice line in the same report names the unused `ha`. A compound outcome would grow the grammar for one item; the deviation from §7.11 is recorded here for the owner.
+- **§5:** **Deferred** with open-CP1-engine-requests §3 (about 25 lines).
+- **§12:** **(c) resolved:** a decidability failure reads "Lean has no way to decide it on a concrete input; an inner `∀ x : T` or `∃ x : T` ranges over every value of `T`, so bound it by a list (`∀ x ∈ ys, …`)", never the grader's names. **(a), (b) deferred, with an estimate:** a statement vocabulary key and deciding the learner's statement on the protected implementation over the hidden inputs ("false for a correct implementation on …"): about 30 lines (`Prove.MutationRun`, `Grade.Mutation`), before chapter 20.
+- **§13:** **Resolved.** A verdict's `target` is found from the item folder up (so `impl/agent-handoff/Clock.lean` beside a capstone part resolves too), the evidence command must name it from the course root, and the named path must exist (`Prove.findTarget`, `targetArg?`; selftest rows 222, 223). The optional `shows` field is not built (it would rerun the learner's command; about 20 lines).
+- **§14:** **Resolved.** "check the form the task asks for (brackets, case)" for an answer that differs only in brackets or case (row 225); spaces next to operators are ignored (row 224); a protected table may give a `hint` sentence; `lesson` keys work under `--reference` (row 220).
+- **§15:** **Resolved** with open-03-witness-message.
+
+## CP2 spine fixer closure (2026-12-01): §1 and §2
+
+A review found that every CP2 task file still said the grader was "not built yet", sent learners to copies in `my-proofs/` that check far less, and told them `split`, `grind`, `simpa` and `fun_induction` were refused at 12-06 on the Essentials list. On the real tree, `./prove check --checkpoint 2` grades all four parts ("CP2: not passed yet: review in its starter state; …"), `./prove check checkpoints/CP2-after-12/review` and `./prove check CP2-spec` grade one part, and an `alerts_quiet` proved with `split at h` and `grind` passes ("tactics within the CP2 policy"; walked on the learner file and restored).
+
+- **§1, closed.** `checkpoints/CP2-after-12/README.md` loses the "Status: not built" banner and gives the commands, what a pass of each part covers, and pass criterion 1 as `./prove check --checkpoint 2` printing "CP2: passed". `spec/README.md`, `spec/twin/README.md`, `review/REVIEW.md` and both `states/*/README.md` lose their "Checking your work today" copy workarounds and "once it lands" lines, and name the one-part command. `site/site.json` drops `CP2` from `graders_pending`, so the checkpoint page shows the command instead of "grader not available yet".
+- **§2, closed.** Every policy line now states the CP2 policy (the tactics of chapters 00 to 12 on the paths that include CP2); the `spec/check.toml` and `solutions/…/review/Hidden.lean` maintainer notes say the same. The README front matter keeps `lesson: 12-06`, which the engine no longer reads for a checkpoint's policy.
 

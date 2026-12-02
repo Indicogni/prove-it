@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP1 states task 2. One table per question, as in CP2's states tasks: every
+# answer is a number, so that a right reading cannot fail on its spelling; `lesson` is the lesson
+# a wrong answer sends the learner to. EXPLAIN.md explains each answer.
+#
+# Maintainer notes (moved out of the shipped check.toml, answer-leak lint): the attempt is
+# attempt/QuotaReaches.lean. `exists n / 4` commits to a witness that is too small when `n` leaves
+# remainder 2 or 3 on division by 4; `unfold quota` keeps the goal as false as it was, and `omega`
+# only reports it. At `n = 2` the window `2 / 4 = 0` allows `4 * 0 + 1 = 1` request; the goal holds
+# at 0 and 1 (StatesEvidence.lean). The proof in QuotaFix.lean picks the window `n`.
+
+# attempt/QuotaReaches.lean, line 18: `exists n / 4`.
+[unprovable_at]
+answer = "18"
+lesson = "06-04"
+
+[smallest_n]
+answer = "2"
+lesson = "01-05"
+
+[window_allows]
+answer = "1"
+lesson = "01-05"

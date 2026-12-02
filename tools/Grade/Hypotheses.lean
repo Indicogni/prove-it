@@ -10,7 +10,9 @@ theorem is advice (`Status.advice`); for `role = "reference"` it fails. Decided 
 after removing dead `have`/`let` bindings (so `have _ := h` does not count as a use): a
 hypothesis is a binder whose type is a proposition, and it is used when the body or a later
 binder's type mentions it. Theorems whose proof still has `sorry` get no advice, and theorems
-named in the `hypotheses` table's `off` list are skipped.
+named in the `hypotheses` table's `off` list are skipped. For `role = "ai-check"` a locked name the
+challenge lacks (`ai-check` without a contract locks the file's own theorems) is read from
+`Graded.lean`, and the advice names the vacuity it may point to (lesson 12-02).
 Owner: GRADE builder.
 -/
 
@@ -56,22 +58,42 @@ def checkHypotheses : Check := fun c => do
   unless c.req.hypothesesAllUsed do
     return #[Finding.mk' .hypothesesUsed .skipped "this item does not ask for every hypothesis to be used"]
   let reference := c.req.role == "reference"
+  let aiCheck := c.req.role == "ai-check"
+  -- the statement a locked name is read from: the challenge's, or for `ai-check` without a
+  -- contract the file's own (it is the only statement there is)
+  let resolve := fun name => c.resolveInChallenge name <|> (if aiCheck then c.resolveInGraded name else none)
+  let stmtEnv := fun n => if c.challenge.contains n then c.challenge else c.graded
   let mut fs := #[]
   for name in c.req.locked do
     -- `hypotheses = { off = [...] }`: these theorems keep a hypothesis unused on purpose
     if c.req.hypothesesOff.contains name || c.req.exempt.contains name then continue
-    let some n := c.resolveInChallenge name | continue
+    let some n := resolve name | continue
     if !c.graded.contains n || (axiomsOf c.graded n).contains ``sorryAx then continue
-    for h in ← unusedHypotheses c.graded n do
+    -- nothing to walk for a statement with no hypothesis; a term too deep to walk is a limit of
+    -- the check, said as such (open-11-gate-requests §2)
+    if (← hypothesisCount (stmtEnv n) n) == 0 then continue
+    let unused ← try unusedHypotheses c.graded n catch _ =>
+      fs := fs.push (Finding.mk' .hypothesesUsed .skipped s!"the proof term of `{name}` is too deep to inspect for unused hypotheses")
+      pure #[]
+    for h in unused do
       let msg := if reference then
           s!"the reference proof of `{name}` does not use hypothesis `{h}`; drop it from the statement or use it (AUTHORING §7.8)"
+        else if aiCheck then
+          s!"unused hypothesis `{h}` in `{name}`: the proof never needs it, so the other hypotheses may contradict each other and make the theorem vacuous; look for a witness that satisfies them all (lesson 12-02)"
         else s!"your proof of `{name}` did not use hypothesis `{h}`; that is fine if your proof is right, but check whether the statement needed it"
       fs := fs.push (Finding.mk' .hypothesesUsed (if reference then .fail else .advice) msg
         (decl := name) (line := lineOf c.gradedOut n))
   -- a statement with no hypothesis gives the check nothing to inspect (open-00-requests §5)
-  let counts ← (c.req.locked.filterMap c.resolveInChallenge).mapM (hypothesisCount c.challenge ·)
+  let counts ← (c.req.locked.filterMap resolve).mapM fun n => hypothesisCount (stmtEnv n) n
   if fs.isEmpty && counts.all (· == 0) then
     return #[Finding.mk' .hypothesesUsed .skipped "no locked statement has a hypothesis"]
+  -- a closed proof (`decide`'s, a lemma applied as a whole) binds no hypothesis, so nothing says
+  -- whether it is used (open-00-requests §5, round-1 extension)
+  let closed := c.req.locked.filter fun name => match resolve name >>= c.graded.find? with
+    | some (.thmInfo t) => t.value.getNumHeadLambdas < t.type.getForallBinderNames.length
+    | _ => false
+  if fs.isEmpty && !closed.isEmpty then
+    return #[Finding.mk' .hypothesesUsed .skipped s!"the proof of `{closed[0]!}` is a closed term, so there is no use of a hypothesis to read"]
   if fs.isEmpty then
     -- each theorem of the `off` list with the hypotheses it keeps unused, named (open-04-engine-messages §2)
     let mut kept : Array String := #[]

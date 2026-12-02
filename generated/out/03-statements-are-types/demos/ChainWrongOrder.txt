@@ -5,7 +5,7 @@ chapters/03-statements-are-types/demos/ChainWrongOrder.lean:12:20: error: Applic
 has type
   a ∣ b
 but is expected to have type
-  ?m ∣ c
+  ?m.1 ∣ c
 in the application
-  Nat.dvd_trans ?m hab
+  Nat.dvd_trans ?m.2 hab
 as expected: error app-type-mismatch

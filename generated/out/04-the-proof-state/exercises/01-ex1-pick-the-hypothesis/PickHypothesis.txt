@@ -1,17 +1,7 @@
 04-01-ex1  PickHypothesis.lean  (theorem member_user, theorem verified_user_again, theorem member_user_witness, theorem verified_user_again_witness)
 elaborated: no errors
 chapters/04-the-proof-state/exercises/01-ex1-pick-the-hypothesis/PickHypothesis.lean:15:26: warning: Variable name `hVerified` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hVerified
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
 chapters/04-the-proof-state/exercises/01-ex1-pick-the-hypothesis/PickHypothesis.lean:15:49: warning: Variable name `hMember` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hMember
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
 chapters/04-the-proof-state/exercises/01-ex1-pick-the-hypothesis/PickHypothesis.lean:19:8: warning: declaration uses `sorry`
 chapters/04-the-proof-state/exercises/01-ex1-pick-the-hypothesis/PickHypothesis.lean:26:8: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry member_user member_user_witness verified_user_again verified_user_again_witness); fill the GAP regions next

@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [Nat, Int, Bool, String, "#check", (e : T), /, -, <, ≤, ≥, true, false, -x]
+constructs: [Nat, Int, Bool, String, "#check", (e : T), /, "%", -, -x, <, ≤, ">", ≥, true, false, string literal]
 requires: []
 lens: both
 lab: none
@@ -103,7 +103,7 @@ Here is your table, filled in from Lean's output:
 :::
 
 :::misconception M9 src=chapters/01-values-types-functions/demos/NumeralTypes.lean
-A numeral such as `5` is not an untyped number that becomes whatever a line needs. Lean gives every numeral one type when it reads the line, `Nat` unless something says otherwise, and the arithmetic happens in that type. Lesson 02-05 shows the mechanism that lets one numeral stand for values of several types.
+A numeral such as `5` is not an untyped number that becomes whatever a line needs. Lean gives every numeral one type when it reads the line, `Nat` unless something says otherwise, and the arithmetic happens in that type. {{lesson 02-05}} shows the mechanism that lets one numeral stand for values of several types.
 :::
 
 ## REASON
@@ -148,7 +148,7 @@ Four types carry most of this chapter:
 :::figure I192 caption="What you're looking at: four types drawn as fenced regions, each holding a few of its values; a bare 5 lands in Nat, (5 : Int) lands in Int, and two ascriptions a type cannot hold are refused." misread="Lean converts a value to whatever type is needed"
 
 :::familiar math
-If you write proofs, think of a type as a set for now: `Nat` is ℕ, `Int` is ℤ, and `5 : Nat` is close to 5 ∈ ℕ. Two differences matter already. A value has one type, so the natural number 5 and the integer 5 are two different values. And `x ∈ S` is a proposition that may be false, while `x : α` is not a statement at all: Lean checks it when it reads the line. Lesson 32-01 shows what Lean uses for a set.
+If you write proofs, think of a type as a set for now: `Nat` is ℕ, `Int` is ℤ, and `5 : Nat` is close to 5 ∈ ℕ. Two differences matter already. A value has one type, so the natural number 5 and the integer 5 are two different values. And `x ∈ S` is a proposition that may be false, while `x : α` is not a statement at all: Lean checks it when it reads the line. {{lesson 32-01}} shows what Lean uses for a set.
 :::
 
 ### A numeral with no type written
@@ -196,7 +196,7 @@ Read it in plain words. "Failed to synthesize" means "could not find". Lean keep
 #eval 7 ≤ 5
 ```
 
-Lesson 01-05 says what kind of thing a comparison is before `#eval` answers it.
+{{lesson 01-05}} says what kind of thing a comparison is before `#eval` answers it.
 
 ### Subtraction stops at zero
 
@@ -250,7 +250,7 @@ On `Nat` the check answers `true`, so the gateway serves a request it should ref
 :::
 
 :::fold Write something before opening: on Nat, is there any request the quota check refuses?
-None. A natural number is never below 0, so `remaining - cost` is always at least 0, whatever the two numbers are, and the check always answers `true`. That is an argument, not an evaluation: Lean evaluated one request. A check that can never fail is dead code: code that runs and never changes what happens. Lesson 01-03's Core exercise rewrites it so that it can.
+None. A natural number is never below 0, so `remaining - cost` is always at least 0, whatever the two numbers are, and the check always answers `true`. That is an argument, not an evaluation: Lean evaluated one request. A check that can never fail is dead code: code that runs and never changes what happens. {{lesson 01-03}}'s Core exercise rewrites it so that it can.
 :::
 
 :::lean src=chapters/01-values-types-functions/demos/NatTruncates.lean

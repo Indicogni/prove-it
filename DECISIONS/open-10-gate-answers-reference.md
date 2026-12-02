@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 `--reference` grades a protected `ANSWERS.toml` as if it were the learner's
 
-Status: open question (engine owner). Not blocking: Gate 10 and its twin ship their protected
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); restore table applied 2026-12-01 by the chapter 10 fixer (round 3, below); no open request. Not blocking: Gate 10 and its twin ship their protected
 answers without the `lesson` field and with a single string, and `--reference` passes. Recorded
 2026-12-01 by the chapter 10 gate builder. The chapter does not edit `tools/`.
 
@@ -54,3 +54,15 @@ fields `answer` and `lesson` occur.
 ## Fixer round 1 (2026-12-01)
 
 Still open. `--reference` on the five read-the-state items and on Gate 10 Part C (and the twin's) still reports "starter state: no answer yet". The fixer walked them on a scratch copy instead, with the first accepted answer of each protected `ANSWERS.toml` as the learner's answer: each item, and Part C of the gate and the twin, printed "goal met: every answer matches the protected answers" (verdicts in `AUDIT-LOG/10.md`, fixer round 1). 10-04-st gained its `EXPLAIN.md`. Part C's protected answers still have no `lesson` field.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221).
+
+## Chapter fixer round 3 (2026-12-01): restore table applied
+
+- `solutions/chapters/10-automation/gate/ANSWERS.toml`: `answer = ["b", "B"]`, `lesson = "10-05"`, the comment line about this file dropped; the twin's: `answer = ["d", "D"]`, `lesson = "10-05"`, same.
+- Both READMEs, Part C: "Write the letter between the quotes".
+- Verdicts: `./prove check --gate 10 --reference` and `--twin --reference` print "goal met: every answer matches the protected answers (1 question)". On a scratch copy with the reference proof: `B` (gate) and `D` (twin) are accepted; `c` (gate) prints "`residue`: `c` is not the answer; look at the proof state again" with "revisit 10-05", and `a` (twin) the same.

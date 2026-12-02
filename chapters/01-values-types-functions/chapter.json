@@ -25,6 +25,7 @@
   "figures_home": [
     "I5",
     "I19",
+    "I41",
     "I45",
     "I133",
     "I147",
@@ -157,6 +158,12 @@
       "lesson": "01-06",
       "belief": "When two opened namespaces define the same name, the namespace opened first wins.",
       "truth": "Neither wins: Lean reports that the name is ambiguous and lists both candidates; write the full name."
+    },
+    {
+      "tag": "check-shows-the-signature",
+      "lesson": "01-00",
+      "belief": "`#check (twice)` prints the definition's signature, with its type variable `α` by name.",
+      "truth": "In parentheses `twice` is an expression, and Lean fills the argument in braces at once; with nothing to match it shows a placeholder such as `?m.1`. `#check @twice` shows the signature with `α`."
     }
   ],
   "lessons": [
@@ -174,14 +181,49 @@
         "decide (plain)"
       ],
       "constructs": [
+        "#eval",
+        "\\and",
+        "\\to",
+        "namespace … end",
         "+",
         "*",
+        "def",
+        "Nat",
+        "Int",
+        "Bool",
+        "String",
+        "#check",
+        "(e : T)",
+        "/",
+        "%",
+        "-",
+        "-x",
         "<",
         "≤",
+        ">",
         "≥",
         "true",
         "false",
-        "-x"
+        "string literal",
+        "fun x => …",
+        "→",
+        "f x y",
+        "if … then … else",
+        "(· + 1)",
+        "{α}",
+        "@f",
+        "(α := Nat)",
+        "set_option",
+        "autoImplicit",
+        "Type",
+        "#guard",
+        "example",
+        "theorem",
+        "by",
+        ":",
+        "=",
+        "==",
+        "rfl"
       ],
       "requires": [],
       "misconceptions": [
@@ -193,6 +235,9 @@
         },
         {
           "id": "M86"
+        },
+        {
+          "id": "M10"
         }
       ],
       "figures": [
@@ -228,7 +273,8 @@
         "\\to",
         "namespace … end",
         "+",
-        "*"
+        "*",
+        "def"
       ],
       "requires": [],
       "misconceptions": [],
@@ -264,13 +310,16 @@
         "#check",
         "(e : T)",
         "/",
+        "%",
         "-",
+        "-x",
         "<",
         "≤",
+        ">",
         "≥",
         "true",
         "false",
-        "-x"
+        "string literal"
       ],
       "requires": [],
       "misconceptions": [
@@ -313,7 +362,6 @@
         "fun x => …",
         "→",
         "f x y",
-        "f(x, y)",
         "if … then … else",
         "(· + 1)"
       ],
@@ -348,7 +396,8 @@
         "@f",
         "(α := Nat)",
         "set_option",
-        "autoImplicit"
+        "autoImplicit",
+        "Type"
       ],
       "requires": [],
       "misconceptions": [
@@ -387,7 +436,10 @@
         "example",
         "theorem",
         "by",
-        ":"
+        ":",
+        "=",
+        "==",
+        "rfl"
       ],
       "requires": [],
       "misconceptions": [
@@ -428,7 +480,12 @@
         "protected",
         "private",
         "section … end",
-        "variable"
+        "variable",
+        "Nat.add",
+        "Nat.succ",
+        "Nat.gcd",
+        "Nat.gcd_comm",
+        "Nat.add_comm"
       ],
       "requires": [],
       "misconceptions": [],

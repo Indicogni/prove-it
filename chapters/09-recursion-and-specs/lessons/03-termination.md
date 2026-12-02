@@ -1,7 +1,7 @@
 ---
 id: 09-03
 title: Termination
-minutes: 38
+minutes: 40
 track: essentials
 branch: spine
 lane: none
@@ -139,7 +139,7 @@ If you picked "the decrease is plain to see", you expected Lean to accept what y
 
 ### Two ways to be accepted
 
-The first way is the one from {{lesson 02-03}}: **structural recursion**, where every recursive call is on a piece of an argument, such as the tail of a list or `n` inside `n + 1`. Pieces of pieces run out, so the calls stop, and Lean accepts such a definition without asking anything.
+The first way is the one from {{lesson 02-03}} (or {{lesson 02-00}} on the fast lane): **structural recursion**, where every recursive call is on a piece of an argument, such as the tail of a list or `n` inside `n + 1`. Pieces of pieces run out, so the calls stop, and Lean accepts such a definition without asking anything.
 
 The second way is a **measure**: a value computed from the arguments that gets smaller at every recursive call, in an order where nothing gets smaller forever (a *well-founded* order), most often a natural number. This is **well-founded recursion**. Lean tries it when the first way fails, and the message of commit a shows both attempts. Read it from the top:
 
@@ -223,7 +223,7 @@ termination_by b
 decreasing_by exact rem_lt a b (by assumption)
 ```
 
-`(by assumption)` finds the inaccessible `h✝ : ¬b = 0` and passes it as `h`. The lemma itself rests on a library fact about remainders, `Nat.mod_lt`. Its `#check` card, from `demos/PrintSpecs.lean`:
+`(by assumption)` finds the inaccessible `h✝ : ¬b = 0` and passes it as `h`. The lemma itself rests on a library fact about remainders, {{name Nat.mod_lt}}. Its `#check` card, from `demos/PrintSpecs.lean`:
 
 ```lean src=chapters/09-recursion-and-specs/demos/PrintSpecs.lean
 /-- info: Nat.mod_lt (x : Nat) {y : Nat} (hy : 0 < y) : x % y < y -/
@@ -357,7 +357,7 @@ info: gcdSub.eq_1 : ∀ (a b : Nat),
 
 ### Past the `if`: `split`
 
-A statement about every input needs a way past the `if` in the body. The tactic `split` takes a goal that contains `if c then x else y` and makes two goals: case `isTrue`, with the hypothesis `c` and `x` in place of the `if`, and case `isFalse`, with `¬c` and `y`. (If you did {{lesson 09-01}}, this is the same `split`.) From `examples/EuclidSteps.lean`:
+A statement about every input needs a way past the `if` in the body. The tactic {{tactic split}} takes a goal that contains `if c then x else y` and makes two goals: case `isTrue`, with the hypothesis `c` and `x` in place of the `if`, and case `isFalse`, with `¬c` and `y`. (If you did {{lesson 09-01}}, this is the same `split`.) From `examples/EuclidSteps.lean`:
 
 ```lean
 theorem euclid_zero (a : Nat) : euclid a 0 = a := by

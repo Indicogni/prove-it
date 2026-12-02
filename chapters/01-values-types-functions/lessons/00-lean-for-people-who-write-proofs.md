@@ -1,7 +1,7 @@
 ---
 id: 01-00
 title: Lean for people who write proofs, part 1
-minutes: 40
+minutes: 43
 track: core
 branch: spine
 lane: math-fast
@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [rfl, decide (plain)]
-constructs: [+, "*", <, ≤, ≥, true, false, -x]
+constructs: ["#eval", \and, \to, namespace … end, +, "*", def, Nat, Int, Bool, String, "#check", (e : T), /, "%", -, -x, <, ≤, ">", ≥, true, false, string literal, fun x => …, →, f x y, if … then … else, (· + 1), "{α}", "@f", (α := Nat), set_option, autoImplicit, Type, "#guard", example, theorem, by, :, =, ==, rfl]
 requires: []
 lens: math
 lab: evaluation-stepper
@@ -23,25 +23,13 @@ milestone: 0
 
 ## RECALL
 
-This lesson is for readers who write proofs: mathematicians, and students who have taken an introduction to proofs, with little or no programming behind them. In one sitting it covers what lessons 01-01 to 01-05 teach slowly: how Lean computes, what its numbers are, how it writes functions, which arguments it fills in, and how a test becomes a theorem. 01-06 is on every path; chapter 02 has its own fast-lane lesson, 02-00.
+This lesson is for readers who write proofs, with little or no programming behind them. In one sitting it covers what {{lesson 01-01}} to {{lesson 01-05}} teach slowly; 01-06 is on every path.
 
-First, a placement check: three questions you can reason out from proof-writing alone. Answer each on paper.
-
-1. `double n` is defined as n + n. To compute `double (1 + 2)`, Lean may add 1 + 2 first, or replace `double` by its definition first. Can the two orders give different values?
-2. Let sumTo n be 0 + 1 + … + n. A computer checks sumTo n = n(n + 1)/2 for every n from 0 to 100, and every check passes. Has it proved the equation for every natural number n?
-3. In Lean, every function takes one argument. So a function f of two numbers x and y takes x and returns something. What does it return?
-
-:::fold Write something before opening: what are your three answers?
-1. No. Each step replaces a piece by an equal piece, so every order that ends at a value ends at the same value; for `double (1 + 2)` it is {{fact 01-values-types-functions/demos/RewriteOrder#doubleValue eval}}.
-2. No. It has checked 101 instances. The claim for every n needs a proof, by induction on n. Lean's `decide`, which proves a claim by computing it, refuses the claim for every n outright; REASON shows its message.
-3. A function that takes y and returns the value. Given only its first number, `average 4` is such a function; REASON shows its type.
-
-If you missed two or more, take lessons 01-01 to 01-05 instead. The two predictions of COMMIT are not part of this check. They test the two places where Lean parts from paper, subtraction on ℕ and the way a call is written, which this lesson exists to teach, so missing them is expected.
-:::
-
-Three cards come back from chapter 00: what forty evaluations say about the input 40 ({{lesson 00-01}}), how to read `⊢` ({{lesson 00-03}}), and what to look for before you say "Lean accepted it" ({{lesson 00-04}}). The first one matters most today: this lesson ends with tests again.
+Three cards come back from chapter 00: what forty evaluations say about the input 40 ({{lesson 00-01}}), how to read `⊢` ({{lesson 00-03}}), and what to check before you say "Lean accepted it" ({{lesson 00-04}}).
 
 ## COMMIT
+
+The three predictions below are a placement check: they test where Lean parts from paper. The reveal of the last one says what to do with your result.
 
 A **type** is the kind of value an expression has. Lean writes ℕ as `Nat` and ℤ as `Int`. `(5 : Nat)` is read "5, as a `Nat`"; the colon is read "has type". `#eval` asks Lean to compute an expression and print its value.
 
@@ -73,19 +61,32 @@ feedback: y | Right. `(4, 7)` is an element of ℕ × ℕ, and `average` expects
 feedback: z | Lean does not take a pair apart on its own. `(4, 7)` is one argument, an element of ℕ × ℕ, and `average` wants an element of ℕ in that place, so the call fails before anything is computed.
 ```
 
+`def twice {α : Type} (f : α → α) (x : α) : α := f (f x)` applies `f` two times, for any type `α` (read "alpha"). The curly braces mark an argument that Lean fills in itself. `#check` asks Lean for the type of an expression.
+
+```commit
+id: c
+kind: choice
+prompt: With no argument that could say what `α` is, what does `#check (twice)` show where `α` was?
+choice: x | `Nat`, the default type for numbers. | misc=M10
+choice: y | An unknown: a placeholder for the `α` that Lean has not filled. | correct
+choice: z | `α` itself, as the definition writes it. | misc=check-shows-the-signature
+feedback: x | Braces mark an argument that Lean fills, not one with a default. A numeral on its own becomes a `Nat`, but there is no numeral here, and nothing else says what `α` is.
+feedback: y | Right. Lean fills `α` by matching the types of the other arguments. With none given, it has nothing to match, and it shows a placeholder. The reveal shows the line.
+feedback: z | `#check @twice` shows the signature with `α`. In `(twice)`, Lean fills the argument in braces at once, as it does at every use of `twice`; with nothing to match, what it fills in is a placeholder, not `α`.
+```
+
 ## LAB
 
 Open the course's file for this lesson in your browser; you install nothing:
 
 {{live 01-values-types-functions/examples/FastLane}}
 
-The file defines the chapter's running examples, then asks Lean for values. Each `#eval` line prints its value beside the line, and the value follows every edit you make. Try these, in order:
+Each `#eval` line prints its value beside the line, and the value follows every edit you make. Try these, in order:
 
 1. Find `#eval (5 : Nat) - 7` and `#eval (7 : Nat) / 2`, the two expressions of commit a, and read their values. Change `Nat` to `Int` in the first one.
-2. Add commit b's line, `#eval average (4, 7)`, above the last line of the file, `end FastLane`, and read the message. Then change it to `#eval average 4 7`.
-3. Answer the fold below before you try its line.
-4. Change 40 in `#eval euler 40` to 39, then to 41. `euler n` is n² + n + 41, from chapter 00.
-5. Change 4 in `#eval sumTo 4` and in `#eval triangle 4`. `sumTo n` is 0 + 1 + … + n, added one number at a time, and `triangle n` is n(n + 1)/2. Keep a note of what you see: REASON ends with it.
+2. Add commit b's line, `#eval average (4, 7)`, above `end FastLane`, the last line, and read the message. Then change it to `#eval average 4 7`.
+3. Add commit c's line, `#check (twice)`, above `end FastLane`, then change it to `#check twice square`: the placeholder becomes `Nat`.
+4. Change 4 in `#eval sumTo 4` and in `#eval triangle 4`. `sumTo n` is 0 + 1 + … + n, added one number at a time, and `triangle n` is n(n + 1)/2.
 
 :::fold Write something before opening: the values, if you stay on this page
 Here are the values the course's Lean printed. `twice f x` applies `f` two times, so `twice square 3` is (3²)².
@@ -104,34 +105,22 @@ Here are the values the course's Lean printed. `twice f x` applies `f` two times
 | the gcd line, the greatest common divisor of 12 and 18 | {{fact 01-values-types-functions/examples/FastLane#gcd eval}} |
 :::
 
-:::fold Write something before opening: `def twice {α : Type} (f : α → α) (x : α) : α := f (f x)` applies `f` two times, for any type `α` (read "alpha"); the curly braces mark an argument Lean fills in itself. With no argument that could say what `α` is, what can `#check (twice)` say about `α`?
-A type with an unknown in it, from `demos/ImplicitTwice.lean`:
-
-```lean
-/-- info: twice : (?m.1 → ?m.1) → ?m.1 → ?m.1 -/
-#guard_msgs in
-#check (twice)
-```
-
-`?m.1` is Lean's placeholder for the `α` it has not filled. If you expected `α` to be `Nat`, you gave the braces a default; they have none (REASON, "Arguments Lean fills in"). Add `#check (twice)` to the file, then change it to `#check twice square`: the placeholder becomes `Nat`.
-:::
-
-**How Lean reached a value.** `sumTo` is defined by two lines: one for zero, and one for each number after it, which uses the line before. Chapter 02 teaches this way of writing a definition. Lean evaluates by **rewriting**: it replaces an expression by an equal one until a value is left. Step through `sumTo 3`, then try the same with a variable `n`:
+**How Lean reached a value.** `sumTo` is defined by two lines, one for zero and one for each number after it (chapter 02 teaches this form). Lean evaluates by **rewriting**: it replaces an expression by an equal one until a value is left. Step through `sumTo 3`, then `sumTo n` for a variable `n`:
 
 :::lab evaluation-stepper model=01-values-types-functions/demos/SumToFrames caption="What you're looking at: sumTo 3 rewritten one line of the definition at a time until a number is left, and sumTo n, where no line applies because n is unknown. Lean checked every pair of neighbouring frames."
 Press **Next** and read each "why" before the next frame. Then open the second trace.
 :::
 
 :::reveal a
-"0 and 3". `(5 : Nat) - 7` is {{fact 01-values-types-functions/demos/NatTruncates#natSub eval}}, and `(7 : Nat) / 2` is {{fact 01-values-types-functions/demos/FloorDivision#natDiv eval}}. The same subtraction on `Int` gives {{fact 01-values-types-functions/demos/NatTruncates#intSub eval}}. On `Nat`, subtraction stops at zero and division rounds down, and neither is an error: every Lean function returns a value at every input.
+"0 and 3": {{fact 01-values-types-functions/demos/NatTruncates#natSub eval}} and {{fact 01-values-types-functions/demos/FloorDivision#natDiv eval}}. On `Int` the subtraction gives {{fact 01-values-types-functions/demos/NatTruncates#intSub eval}}. Neither is an error: every Lean function returns a value at every input.
 :::
 
 :::misconception M51 src=chapters/01-values-types-functions/demos/NatTruncates.lean
-"Subtraction on ℕ" sounds like the subtraction of ℤ, used on natural numbers. It is a different function. Where the ℤ answer is negative, `Nat` answers zero, with no error and no warning. Every `Nat` expression with a minus sign is a place where your paper value and Lean's value can part.
+Subtraction on `Nat` is not the subtraction of ℤ used on natural numbers. Where the ℤ answer is negative, `Nat` answers zero, with no error and no warning.
 :::
 
 :::misconception M67 src=chapters/01-values-types-functions/demos/FloorDivision.lean
-`Nat` division is not the rational quotient, to be rounded later. It is the floor, exactly, and the remainder is gone before anything else sees the result: `average 4 7` is the floor of 11/2.
+`Nat` division is not the rational quotient, rounded later. It is the floor: `average 4 7` is the floor of 11/2.
 :::
 
 :::reveal b
@@ -152,11 +141,29 @@ in the application
 #eval average (4, 7)
 ```
 
-`×` is read "times" (typed `\x`): `A × B` is the type of pairs, the product A × B. `?m.4` and `?m.6` are unknowns Lean had not settled when it stopped. Write `average 4 7`; its value is {{fact 01-values-types-functions/demos/FunctionTypes#average47 eval}}.
+`×` is read "times": `A × B` is the type of pairs. `?m.4` and `?m.6` are unknowns Lean had not settled. Write `average 4 7`; its value is {{fact 01-values-types-functions/demos/FunctionTypes#average47 eval}}.
 :::
 
 :::misconception M86 src=chapters/01-values-types-functions/demos/TupleCall.lean
-f(x, y) on paper is `f x y` in Lean. A comma inside parentheses builds a pair, and a pair is one argument. REASON shows why Lean has no functions of two arguments at all.
+f(x, y) on paper is `f x y` in Lean. A comma inside parentheses builds a pair, and a pair is one argument.
+:::
+
+:::reveal c
+"An unknown". A type with a placeholder in it, from `demos/ImplicitTwice.lean`:
+
+```lean
+/-- info: twice : (?m.1 → ?m.1) → ?m.1 → ?m.1 -/
+#guard_msgs in
+#check (twice)
+```
+
+`?m.1` is Lean's placeholder for the `α` it has not filled. Given `square : Nat → Nat`, as in `twice square`, Lean matches the types and the placeholder becomes `Nat`.
+
+**Placement.** Count the predictions you missed. If you missed two or more, take {{lesson 01-01}} to {{lesson 01-05}} instead of this lesson: the same ideas, more slowly. If you missed one, stay, and read its section of REASON slowly: "ℕ in Lean is not the ℕ inside ℤ" for a, "Functions are terms" for b, "Arguments Lean fills in" for c. Your answers are recorded only in this browser.
+:::
+
+:::misconception M10 src=chapters/01-values-types-functions/demos/ImplicitNothingToGoOn.lean
+Braces do not make an argument optional, and Lean keeps no default type for it. With nothing to match, `#check` shows a placeholder and a definition is refused (REASON, "Arguments Lean fills in").
 :::
 
 ## REASON
@@ -165,9 +172,9 @@ f(x, y) on paper is `f x y` in Lean. A comma inside parentheses builds a pair, a
 
 ### Lean computes
 
-If you picked "-2 and 3.5", you computed in ℤ and in ℚ, as a page of mathematics would. Lean computed in `Nat`. First, three habits for reading Lean.
+If you picked "-2 and 3.5", you computed in ℤ and ℚ, as a page of mathematics would; Lean computed in `Nat`.
 
-**The loop.** A Lean file is a list of commands. `#eval e` computes the value of `e`, `#check e` prints its type, and the output sits beside the line. `namespace FastLane` … `end FastLane` makes `square` there `FastLane.square` elsewhere ({{lesson 01-06}}). Symbols are typed with a backslash:
+**The loop.** A Lean file is a list of commands, and each command's output sits beside its line. Symbols are typed with a backslash:
 
 | Symbol | Read | Keys |
 |---|---|---|
@@ -177,37 +184,19 @@ If you picked "-2 and 3.5", you computed in ℤ and in ℚ, as a page of mathema
 | `≤` | "at most" | `\le` |
 | `·` | "dot" | `\.` |
 
-**One expression, one type.** A numeral with nothing to fix its type is a `Nat`. In each fence, the comment above a line is what Lean printed, and `#guard_msgs` fails the course's build if that ever changes:
+**One expression, one type.** A numeral with nothing to fix its type is a `Nat`, and an ascription `(e : T)`, read "e, of type T", fixes the type by hand. `Nat` has no negation, so a negated numeral is an `Int`. In each fence, the comment above a line is what Lean printed, and `#guard_msgs` fails the course's build if that ever changes:
 
 ```lean
-/-- info: 5 : Nat -/
-#guard_msgs in
-#check 5
-
-/-- info: 5 : Int -/
-#guard_msgs in
-#check (5 : Int)
-
 /-- info: -5 : Int -/
 #guard_msgs in
 #check -5
 ```
 
-The last line is the surprise: `Nat` has no negation, so a negated numeral defaults to `Int`. A type ascription `(e : T)`, read "e, of type T", fixes the type by hand.
-
 :::familiar math
-A type behaves like a set, with three differences. Every term has exactly one type, so the natural number 5 and the integer 5 are different terms. `x : α` is not a proposition that could be false, as x ∈ S is; it is checked when Lean reads the line. And types are terms, with types of their own:
-
-```lean
-/-- info: Nat : Type -/
-#guard_msgs in
-#check Nat
-```
-
-`Type` has a type as well; the hierarchy is called the universes (lesson 41-01).
+A type behaves like a set, with three differences. Every term has one type, up to computation: if two types compute to the same thing, Lean treats them as the same type (definitional equality, chapter 07). So the natural number 5 and the integer 5 are different terms. `x : α` is not a proposition that could be false, as x ∈ S is; it is checked when Lean reads the line. And types are terms with types of their own: `Nat` has type `Type`.
 :::
 
-**Evaluation is rewriting.** Lean replaces a name by its definition and `1 + 2` by its value, one step at a time. `double (1 + 2)` can start by adding or by unfolding `double`. Each step replaces a piece by an equal piece, so every order that ends at a value ends at the same one, here {{fact 01-values-types-functions/examples/FastLane#double3 eval}}. That two different steps can always be continued until they meet is a further fact, confluence: the Church–Rosser theorem for the lambda calculus, which Lean's core descends from. The machine that runs `#eval` computes arguments first; rewriting is the specification it agrees with. Precedence is the school one: `2 + 3 * 4` is {{fact 01-values-types-functions/demos/EvalArithmetic#noParens eval}}.
+**Evaluation is rewriting.** Each step replaces a piece by an equal piece, so every order that ends at a value ends at the same one: `double (1 + 2)` is {{fact 01-values-types-functions/examples/FastLane#double3 eval}} whether Lean adds first or unfolds `double` first.
 
 :::figure I5 caption="What you're looking at: double (1 + 2), where double n is n + n, rewritten two ways, adding first or unfolding double first; each arrow replaces one piece by an equal piece, and both paths reach the same value." misread="the order Lean computes in decides the value"
 
@@ -224,17 +213,15 @@ Recursion theory calls this monus, a ∸ b. `Nat` division is the floor ⌊a/b�
 | 5 − 7 in ℤ | `(5 : Int) - 7` | {{fact 01-values-types-functions/demos/NatTruncates#intSub eval}} |
 | 5 ∸ 7 | `(5 : Nat) - 7` | {{fact 01-values-types-functions/demos/NatTruncates#natSub eval}} |
 | ⌊7/2⌋ | `7 / 2` | {{fact 01-values-types-functions/demos/FloorDivision#natDiv eval}} |
-| 7 mod 2 | `7 % 2` | {{fact 01-values-types-functions/demos/FloorDivision#natMod eval}} |
 | ⌊−7/2⌋ | `(-7 : Int) / 2` | {{fact 01-values-types-functions/demos/FloorDivision#intDivNeg eval}} |
-| 7 divided by −2 | `(7 : Int) / (-2)` | {{fact 01-values-types-functions/demos/FloorDivision#intDivNegDivisor eval}} |
 | 7/0, undefined | `7 / 0` | {{fact 01-values-types-functions/demos/FloorDivision#divZero eval}} |
 
 <!-- lint-allow: number reason=the misread is the figures.json register text for I19; 0 is a point on the number line, not a count -->
 :::figure I19 caption="What you're looking at: the same subtraction, 5 − 7, on the integer line and on the natural-number line. On the integers it lands on −2; the naturals have nothing below zero, so it stops at zero." misread="ℕ subtraction is an error at 0"
 
-With a positive divisor, division on `Int` also rounds down. In general Lean's `Int` division is Euclidean: the remainder is never negative, so `(7 : Int) / (-2)` is {{fact 01-values-types-functions/demos/FloorDivision#intDivNegDivisor eval}}, with remainder {{fact 01-values-types-functions/demos/FloorDivision#intModNegDivisor eval}}. Division by zero gives 0, a **junk value**: a total function must return something where the mathematics has none. So in Lean the law `x / x = 1` needs the hypothesis x ≠ 0.
+On `Int`, the remainder `%` is never negative. Division by zero gives 0, a **junk value**: a total function must return something where the mathematics has none. So in Lean the law `x / x = 1` needs the hypothesis x ≠ 0.
 
-**Where the subtraction happens.** On paper ↑(a ∸ b), the cast into ℤ of a natural difference, and ↑a − ↑b, the difference of the casts, differ whenever b > a. In Lean the type of the whole expression decides which one you get. `↑`, read "cast", marks a conversion Lean inserted from `Nat` to `Int`:
+**Where the subtraction happens.** On paper ↑(a ∸ b) and ↑a − ↑b, a cast after or before subtracting, differ whenever b > a; in Lean the type of the whole expression decides which you get. `↑`, read "cast", marks a conversion Lean inserted from `Nat` to `Int`:
 
 ```lean
 /-- info: ↑5 - 7 : Int -/
@@ -242,30 +229,17 @@ With a positive divisor, division on `Int` also rounds down. In general Lean's `
 #check ((5 : Nat) - 7 : Int)
 ```
 
-The outer `Int` cast the 5 before the subtraction, so the value is {{fact 01-values-types-functions/demos/CastArrow#castSub eval}}, not 0. Two refunds that look alike, from `demos/CastArrow.lean`:
-
-```lean
-/-- The refund written directly: the result is an `Int`. -/
-def refundDirect (paid fee : Nat) : Int := paid - fee
-
-/-- The difference of two natural numbers, as a natural number. -/
-def diff (paid fee : Nat) : Nat := paid - fee
-
-/-- The same refund, with the difference first given a name. -/
-def refundNamed (paid fee : Nat) : Int := diff paid fee
-```
-
-`refundDirect 30 50` is {{fact 01-values-types-functions/demos/CastArrow#refundDirect eval}}: ↑a − ↑b. `refundNamed 30 50` is {{fact 01-values-types-functions/demos/CastArrow#refundNamed eval}}: ↑(a ∸ b), because `diff` subtracted on `Nat` before anything was cast.
+The outer `Int` cast the 5 before the subtraction, so the value is {{fact 01-values-types-functions/demos/CastArrow#castSub eval}}, not 0. A difference computed by a helper that returns a `Nat` is truncated before any cast: in `demos/CastArrow.lean`, 30 − 50 is {{fact 01-values-types-functions/demos/CastArrow#refundDirect eval}} written directly and {{fact 01-values-types-functions/demos/CastArrow#refundNamed eval}} through such a helper.
 
 :::from-math
-Mathlib, the library of mathematics for Lean, writes ℕ for this same `Nat`, so truncated subtraction and floor division hold there too. People who formalize mathematics either cast to ℤ before they subtract, as `refundDirect` does, or carry a hypothesis b ≤ a beside every a − b.
+Mathlib, the library of mathematics for Lean, writes ℕ for this same `Nat`, so truncated subtraction and floor division hold there too. People who formalize mathematics either cast to ℤ before they subtract, or carry a hypothesis b ≤ a beside every a − b.
 :::
 
 ### Functions are terms
 
-`def square (n : Nat) : Nat := n * n` reads "`square` of `n`, a `Nat`, is a `Nat`, defined as n times n"; `:=` is read "is defined as". A function needs no name: `fun x => x * x`, read "fun x maps to x times x", is the map x ↦ x², and `(· + 1)`, read "dot plus one", is `fun x => x + 1`. `if c then a else b` chooses between two values, as a definition by cases does on paper.
+`def square (n : Nat) : Nat := n * n` reads "`square` of `n`, a `Nat`, is a `Nat`, defined as n times n". A function needs no name: `fun x => x * x`, read "fun x maps to x times x", is the map x ↦ x², and `(· + 1)`, read "dot plus one", is `fun x => x + 1`. `if c then a else b` is a definition by cases.
 
-f(x) is written `f x`, and f(x, y) is written `f x y`. Application binds tighter than any operator: `double 2 + 1` is (double 2) + 1 = {{fact 01-values-types-functions/demos/ApplicationBinds#noParens eval}}, and `double (2 + 1)` is {{fact 01-values-types-functions/demos/ApplicationBinds#parens eval}}.
+f(x) is written `f x`, and f(x, y) is written `f x y`. Application binds tighter than any operator: `double 2 + 1` is (double 2) + 1 = {{fact 01-values-types-functions/demos/ApplicationBinds#noParens eval}}.
 
 :::fold Write something before opening: what is the type of a function of two arguments, and what is `average 4`?
 Lean's answer, from `demos/FunctionTypes.lean`:
@@ -288,36 +262,22 @@ The arrow groups to the right: `Nat → Nat → Nat` is `Nat → (Nat → Nat)`.
 :::figure I133 caption="What you're looking at: average as a box with one input slot. Put 4 in, and out comes a new box, average 4, with one slot of its own; put 7 in, and out comes a number." misread="multi-argument functions are primitive"
 
 :::from-math
-Currying is the bijection Hom(A × B, C) ≅ Hom(A, Hom(B, C)) that sends f to a ↦ (b ↦ f(a, b)). Schönfinkel used it in 1924 to reduce many-place functions to one-place ones; Curry built on it, and it carries his name.
+Currying is the bijection Hom(A × B, C) ≅ Hom(A, Hom(B, C)) that sends f to a ↦ (b ↦ f(a, b)).
 :::
 
-Functions are values, and a function may take one: `twice f x := f (f x)` applies `f` two times, and `twice square 3` is (3²)² = {{fact 01-values-types-functions/demos/CurryTwice#squareTwice eval}}. Commit b's call fails because `(4, 7)` fills the first slot with a pair.
-
-:::fold Write something before opening: what does `average(4, 7)` do, with no space?
-It fails differently from commit b's call. In `demos/NoSpaceCall.lean` the line is `def middle : Nat := average(4, 7)`. Lean reads `average` alone, a function where a `Nat` was expected, then stops at the parenthesis:
-
-{{output 01-values-types-functions/demos/NoSpaceCall}}
-:::
+A function may take a function: `twice square 3` is (3²)² = {{fact 01-values-types-functions/demos/CurryTwice#squareTwice eval}}. Commit b's call fails because `(4, 7)` fills the first slot with a pair.
 
 ### Arguments Lean fills in
 
-In `twice {α : Type} (f : α → α) (x : α)`, the curly braces make the type variable `α` an **implicit argument**: you never write it, and Lean fills it by matching the types it sees, which is called **unification**. In `twice square 3`, `square : Nat → Nat` forces α = `Nat`, as the types of f and g fix the sets in g ∘ f that you never write. With nothing to match, the LAB's `#check (twice)` showed `?m.1`. By hand, `(α := Nat)` names the argument, and `@twice`, read "at twice", makes every implicit argument explicit:
+In `twice {α : Type} (f : α → α) (x : α)`, the braces make `α` an **implicit argument**: you never write it, and Lean fills it by matching types, which is called **unification**. In `twice square 3`, `square : Nat → Nat` forces α = `Nat`, as the types of f and g fix the sets in g ∘ f that you never write. By hand, `@twice Nat square 3` (read "at twice") gives every implicit argument, and `(α := Nat)` names one:
 
 ```lean
 /-- info: twice : (Nat → Nat) → Nat → Nat -/
 #guard_msgs in
 #check twice (α := Nat)
-
-/-- info: 20 -/
-#guard_msgs in
-#eval @twice Nat (· * 2) 5
 ```
 
-An implicit argument is not a default. `always` is the constant function: `always n` takes one more argument of type `α` (named `_`, since the body never uses it) and returns `n`. Nothing in `always 5` fixes `α`, so the definition fails:
-
-```lean
-def always {α : Type} (n : Nat) : α → Nat := fun _ => n
-```
+An implicit argument is not a default. `always n` takes one more argument, of any type `α`, ignores it and returns `n`. Nothing in `always 5` fixes `α`, so the definition fails:
 
 ```lean
 /--
@@ -332,39 +292,11 @@ error: Failed to infer type of definition `five`
 def five := always 5
 ```
 
-Plain Lean can also make arguments up. With its option `autoImplicit` on, a typo in a theorem statement becomes a new variable, and you prove a different theorem without a word from Lean. The course turns the option off in every file, so an unknown name in a signature is an error:
-
-```lean
-/--
-error: Unknown identifier `a`
-
-Note: It is not possible to treat `a` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
--/
-#guard_msgs in
-def firstOf {α : Type} (x : α) (_ : a) : α := x
-```
-
-The slip is `a` for `α`. With the option on, the same line is accepted, with one more implicit argument, placed first:
-
-:::preview the slip with autoImplicit on
-From `demos/AutoImplicitOn.lean`, the only course file that turns the option on:
-
-```lean
-set_option autoImplicit true in
-/-- Meant: the first of two values of the same type. The slip: `a` where `α` was meant. -/
-def firstOf {α : Type} (x : α) (_ : a) : α := x
-
-/-- info: @firstOf : {a : Sort u_1} → {α : Type} → α → a → α -/
-#guard_msgs in
-#check @firstOf
-```
-
-`a` became an implicit argument of its own, ahead of `α`, and `Sort u_1` says it may be any type at all, propositions included.
-:::
+With Lean's option `autoImplicit` on, a typo in a statement silently becomes a new variable. The course turns it off in every file (`set_option`), so an unknown name in a signature is an error ({{lesson 01-04}}).
 
 ### A test is a theorem about one input
 
-`#guard e` evaluates a yes-or-no expression and stops the build unless it is `true`. A test can also be a theorem: `example : double 3 = 6 := by decide` states the equation and proves it. Read its colon as "has type": the statement is a type, and the proof is a value of that type. `example` is a theorem with no name; `theorem double_three : … := …` names one. `by` starts a tactic proof, a list of steps that build the proof.
+`#guard e` stops the build unless the yes-or-no expression `e` evaluates to `true`. A test can also be a theorem: `example : double 3 = 6 := by decide`. Its colon is read "has type": the statement is a type, and the proof is a value of it. `example` is a theorem with no name, `theorem double_three : … := …` names one, and `by` starts a tactic proof.
 
 Lean has two equalities, and they have different types (`demos/EqualsTwoWays.lean`):
 
@@ -378,20 +310,18 @@ Lean has two equalities, and they have different types (`demos/EqualsTwoWays.lea
 #check double 3 == 6
 ```
 
-`=` builds a **proposition**, a `Prop`: a claim, which needs a proof. `==`, read "test-equals", computes a `Bool`. `#eval` and `#guard` run either one, deciding the claim when they can, and build no proof. Two tactics are new:
+`=` builds a **proposition**, a `Prop`: a claim, which needs a proof. `==`, read "test-equals", computes a `Bool`. `#eval` and `#guard` run either, and build no proof. Two tactics are new:
 
 - `rfl` proves an equation whose two sides compute to the same value. Its name is short for reflexivity, a = a.
-- `decide` proves a yes-or-no statement by evaluating it, and the kernel, Lean's small trusted checker ({{lesson 00-04}}), checks that computation again. Treat it as a black box with a territory.
+- `decide` proves a yes-or-no statement by evaluating it, and the kernel, Lean's small trusted checker ({{lesson 00-04}}), checks that computation again.
 
 ```lean
 example : double 3 = 6 := rfl
 
 example : double 3 = 6 := by rfl
-
-example : double 3 = 6 := by decide
 ```
 
-`rfl` works after `:=` or after `by`. A false test is not a warning. It is an error, and the file does not check:
+A false test is an error, not a warning:
 
 ```lean
 /--
@@ -403,7 +333,7 @@ is false
 example : double 3 = 7 := by decide
 ```
 
-`decide`'s territory has three borders. **No free variables, and an algorithm:** a free variable stops it, though a bounded one, as in `∀ n, n < 5 → n * n < 25`, is fine; and Lean must have an algorithm for the statement, which it calls `Decidable` (lesson 10-02). With a free `n`, it refuses at once:
+`decide`'s territory has three borders. **No free variables:** a bounded variable, as in `∀ n, n < 5 → n * n < 25`, is fine, and Lean must have an algorithm for the statement (`Decidable`, {{lesson 10-02}}). With a free `n`, it refuses at once:
 
 ```lean
 /--
@@ -416,86 +346,38 @@ Hint: Use the `+revert` option to automatically clean up and revert free variabl
 example (n : Nat) : sumTo n = triangle n := by decide
 ```
 
-The `+revert` hint is not the fix: no finite computation settles every `n`. **Small enough:** the computation must fit Lean's recursion limit. **Unfoldable:** some definitions, such as Euclid's subtraction algorithm in the fold below, are sealed: Lean will not unfold them while it elaborates. In the last two cases `#guard` still answers, by running the code, but builds no proof.
+The `+revert` hint is not the fix: no finite computation settles every `n`. **Small enough:** `sumTo 1000 = 500500` exceeds Lean's recursion limit. **Unfoldable:** Lean will not unfold some sealed definitions. In those two cases `#guard` still answers, by running the code, but builds no proof ({{lesson 01-05}}).
 
 :::figure I195 caption="What you're looking at: three ways to check a computation. #guard runs code and yields no proof; rfl and decide each build a proof the kernel checks; none of them settles sumTo n = triangle n for every n." misread="`decide` can prove any true statement about numbers"
-
-:::preview how far decide reaches
-From `demos/DecideLimits.lean`. `#guard` checks the sum, `decide` stops at Lean's recursion limit, and a bounded `∀` is within reach:
-
-```lean
-#guard sumTo 1000 == 500500
-
-/--
-error: maximum recursion depth has been reached
-use `set_option maxRecDepth <num>` to increase limit
-use `set_option diagnostics true` to get diagnostic information
--/
-#guard_msgs in
-example : sumTo 1000 = 500500 := by decide
-```
-
-```lean
--- A variable is fine when it is bounded: `decide` checks each `n` below 5 in turn.
-example : ∀ n, n < 5 → n * n < 25 := by decide
-```
-:::
-
-:::deeper Why decide stops at some definitions
-`gcdSub` in `demos/DecideLimits.lean` computes a greatest common divisor by repeated subtraction. It does not call itself on n − 1 or on a smaller piece of its input, so Lean justifies the recursion by a measure that decreases (well-founded recursion). Lean seals definitions by well-founded recursion (marks them irreducible), so `decide`'s own evaluation stops at `gcdSub` and never builds a proof:
-
-```lean
-#guard gcdSub 12 18 == 6
-
-/--
-error: Tactic `decide` failed to reduce
-  @decide (gcdSub 12 18 = 6) (instDecidableEqNat (gcdSub 12 18) 6)
-to `true` or `false`.
-
-After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at
-  (gcdSub 12 18).beq 6
--/
-#guard_msgs in
-example : gcdSub 12 18 = 6 := by decide
-```
-
-The kernel itself is not sealed off. `decide +kernel` skips the elaborator's evaluation and hands the computation to the kernel, which unfolds `gcdSub` and succeeds:
-
-```lean
--- The kernel itself can unfold `gcdSub`: with `+kernel`, `decide` skips its own evaluation and
--- hands the computation to the kernel, which succeeds.
-example : gcdSub 12 18 = 6 := by decide +kernel
-```
-:::
 
 :::paper
 Claim: sumTo 4 = 10. By the definition of `sumTo`, sumTo 4 = 4 + sumTo 3 = 4 + 3 + sumTo 2 = 4 + 3 + 2 + sumTo 1 = 4 + 3 + 2 + 1 + sumTo 0 = 4 + 3 + 2 + 1 + 0, which is 10. ∎
 
-That is the `decide` proof in prose: unfold the definition, then compute. The claim that sumTo n = n(n + 1)/2 for every n has a different paper proof, an induction on n, and chapter 08 writes it in Lean.
+That is the `decide` proof in prose: unfold the definition, then compute. That sumTo n = n(n + 1)/2 for every n needs an induction on n, which chapter 08 writes in Lean.
 :::
 
 ### What a test cannot say
 
-The chapter 00 hook checked forty inputs. This line checks the claim sumTo n = triangle n at 101 inputs at once; `List.range 101` is the list 0, 1, …, 100, and `.all` asks whether the test holds at each:
+This line checks sumTo n = triangle n at the inputs 0 to 100 (`List.range 101`):
 
 ```lean
 -- Every input from 0 to 100 at once (the line from chapter 00's hook).
 #guard (List.range 101).all (fun n => sumTo n == triangle n)
 ```
 
-It passes, and it settles those inputs and no others. The `decide` message above and the stuck `sumTo n` in the LAB say the same from the other side: no computation reaches every value of a variable.
+It passes, and settles those inputs and no others.
 
 :::from-math
 Gauss's argument: write S = 0 + 1 + … + n forwards and backwards and add the two rows term by term. Each of the n + 1 columns sums to n, so 2S = n(n + 1). That is a proof for every n at once; Lean's version is an induction.
 :::
 
 :::not-proved
-The two theorems in `FastLane`, `euler_forty` and `sumTo_four`, establish one input each, and nothing about any other n. They are about the definitions as written: had `triangle` a typo, `sumTo_four` would be a theorem about the typo. The kernel checked `decide`'s computation, so the trust is the kernel's, as in {{lesson 00-04}}. Axioms the file relies on: {{fact 01-values-types-functions/examples/FastLane axioms}}. The `#guard` line over 101 inputs produced no proof at all; it ran code.
+The two theorems in `FastLane`, `euler_forty` and `sumTo_four`, establish one input each. They are about the definitions as written: had `triangle` a typo, `sumTo_four` would be a theorem about the typo. The kernel checked `decide`'s computation, so the trust is the kernel's, as in {{lesson 00-04}}. Axioms the file relies on: {{fact 01-values-types-functions/examples/FastLane axioms}}. The `#guard` line over 101 inputs produced no proof at all; it ran code.
 :::
 
 ## IN YOUR EDITOR
 
-With your workbench set up ({{lesson 00-05}}), open `chapters/01-values-types-functions/examples/FastLane.lean`. Comments that start with `-- @` are labels for the course's tools; ignore them. Put the cursor on line {{fact 01-values-types-functions/examples/FastLane#euler40 line}}, the line `#eval euler 40`. The Infoview shows its value, {{fact 01-values-types-functions/examples/FastLane#euler40 eval}}. Change 40 and watch the value follow. Then check the whole file from the repository root:
+With your workbench set up ({{lesson 00-05}}), open `chapters/01-values-types-functions/examples/FastLane.lean`. Comments that start with `-- @` are labels for the course's tools; ignore them. Put the cursor on line {{fact 01-values-types-functions/examples/FastLane#euler40 line}}, the line `#eval euler 40`. The Infoview shows its value, {{fact 01-values-types-functions/examples/FastLane#euler40 eval}}. Then check the whole file from the repository root:
 
 ```sh
 ./prove check chapters/01-values-types-functions/examples/FastLane.lean
@@ -505,13 +387,13 @@ You should see:
 
 :::expected 01-values-types-functions/examples/FastLane
 
-"goal met: pass" covers both theorems. The exercises below are checked with `./prove check 01-00`; before you start, both are in the starter state, with a `sorry` in each GAP, a region of the file marked for your answer.
+"goal met: pass" covers both theorems. Check the exercises below with `./prove check 01-00`; each starts with a `sorry` in each GAP, the region of the file marked for your answer.
 
 ## PRACTICE
 
-**Warm-up** (`01-00-ex1`, five predictions): five expressions on `Nat` and `Int`. Predict each value on paper with the rules of REASON, then write it as a plain number. Write the number itself; the check refuses a copy of the expression, because the point is that you work out the value. In the browser: {{live 01-values-types-functions/exercises/00-ex1-predict-then-evaluate/FastPredictions}}
+**Warm-up** (`01-00-ex1`, five predictions): five expressions on `Nat` and `Int`. Predict each value on paper with the rules of REASON, then write it as a plain number; the check refuses a copy of the expression. In the browser: {{live 01-values-types-functions/exercises/00-ex1-predict-then-evaluate/FastPredictions}}
 
-**Core** (`01-00-ex2`, the pattern that breaks): put n points on a circle in general position, so that no three chords meet at one point inside, and draw every chord; with up to five points the regions double each time. You prove the five-point test with a tactic from this lesson, then find by evaluation the first n where doubling fails. In the browser: {{live 01-values-types-functions/exercises/00-ex2-the-pattern-that-breaks/CircleRegions}}
+**Core** (`01-00-ex2`, the pattern that breaks): draw every chord between n points on a circle, no three chords meeting inside; up to five points, the regions double each time. Prove the five-point test with a tactic from this lesson, then find by evaluation the first n where doubling fails. In the browser: {{live 01-values-types-functions/exercises/00-ex2-the-pattern-that-breaks/CircleRegions}}
 
 Only the GAP regions are yours to edit.
 

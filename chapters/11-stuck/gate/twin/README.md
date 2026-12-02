@@ -29,6 +29,7 @@ would overflow is held back. `loadsIn cap n` is the bin's level after `n` loads 
 empty bin, and `room` is the free room. `loadsIn_room` says that free room plus ice makes the
 capacity, however many loads are offered. It is locked, and `unfold room` followed by `omega` is
 stuck on it.
+Classify the stuck attempt as shipped (`unfold room` then `omega`, no induction), not your repair.
 
 **Part 3.** A rate limiter keeps tokens in a bucket. `chargeWithReserve remaining cost reserve`
 is the number of tokens left after a request that costs `cost` tokens: the request is approved
@@ -85,10 +86,11 @@ same checks as the gate:
   are refused in your regions.
 
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
-kernel replay are hard to fake. The tactic policy and the banned-construct check are
-honour-system level for a learner who owns the files. Local runs are not a sandbox: elaborating a
-Lean file runs code. The sandboxed verdict needs a Linux host with unprivileged user namespaces;
-otherwise it comes from CI.
+kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system
+level for a learner who owns the files. Local runs are not a sandbox: elaborating a Lean file runs
+code. The course plans a sandboxed rung, `lake comparator`, through `./prove check --sandbox` and a
+CI job; both are still being brought up, and until they land no sandboxed verdict is in force
+(lesson 12-05).
 
 The paper item for the twin is `PAPER.md` in this folder; its rubric is "11-gate-twin paper
 rubric" in `chapters/11-stuck/HINTS.md`.

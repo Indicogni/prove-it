@@ -63,10 +63,8 @@ Witnesses: the hidden theorems `even_add_six_witness`, `dvd_both_witness` and
 hypothesis holds (for example the links `2 ∣ 4`, `4 ∣ 8`, `8 ∣ 16` and `16 ∣ 32`). You do not write them.
 
 Tactic policy: what chapter 03 has taught, at lesson 03-04: the tactics `exact`, `trivial`, `rfl` and
-`decide`; the terms `fun h => …`, a proof applied to its arguments, the pair `⟨_, _⟩` and `by …`
-inside a term; and the library facts `Nat.dvd_refl` and `Nat.dvd_trans`. Where a goal
-needs `rfl` or `trivial`, write the tactic, `by rfl` or `by trivial`, in your GAP: not the term
-`rfl` or `trivial`, and not `exact rfl` or `exact trivial`, which use the same terms. Tactics from later
+`decide`; the terms `rfl`, `trivial`, `fun h => …`, a proof applied to its arguments, the pair
+`⟨_, _⟩` and `by …` inside a term; and the library facts `Nat.dvd_refl` and `Nat.dvd_trans`. Tactics from later
 chapters, such as `intro`, `apply`, `constructor` or `assumption`, are refused, and so is
 `native_decide`.
 
@@ -97,8 +95,9 @@ against the locked statement, and in detail:
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
 kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system
 level for a learner who owns the files, because you can edit anything on your machine. Local runs
-are not a sandbox: elaborating a Lean file runs code. The sandboxed verdict needs a Linux host
-with unprivileged user namespaces; otherwise it comes from CI.
+are not a sandbox: elaborating a Lean file runs code. The course plans a sandboxed rung,
+`lake comparator`, through `./prove check --sandbox` and a CI job; both are still being brought up,
+and until they land no sandboxed verdict is in force (lesson 12-05).
 
 The paper item for this gate is `PAPER.md`; its rubric is "03-gate paper rubric" in
 `chapters/03-statements-are-types/HINTS.md`. If the gate fails, read which check and which theorem

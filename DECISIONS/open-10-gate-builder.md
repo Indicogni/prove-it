@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 Gate 10, twin, review, AI item and mixed item: what waits on others
 
-Status: open question (integrator, lesson builders). §1 blocks the policy part of §16.2 for four
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator, lesson builders). §1 blocks the policy part of §16.2 for four
 references until the global rows land; the rest is not blocking. Recorded 2026-12-01 by the
 chapter 10 gate builder. Items: `10-gate`, `10-gate-twin`, `10-review`, `10-ai1`, `10-mx`.
 
@@ -109,3 +109,8 @@ A1 of the twin is now `mod_five_of_mod_ten`. A second run reports no leak.
 2. **Mutants M7 and M8** (gate and twin): M7 adds a hypothesis to a locked Part A statement (the
    statement lock must refuse it); M8 closes a Part A GAP with two tactics (`one_tactic` must refuse
    it). Verdicts on the rows-added scratch copy: `AUDIT-LOG/10.md`, fixer round 1.
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved.** `--gate 10 --reference` and `--gate 10 --twin --reference` pass on the real tree.
+- **§3.3: resolved.** `node scripts/ci/evidence-check.mjs` runs `./prove check` on every `solutions/**/residue/*.lean` and `solutions/**/*Evidence.lean` file and requires "goal met: pass"; `proofs.yml` and `check-all.sh` run it. `ResiduePin.lean` passes. That is where such evidence belongs (BUILDER-NOTES, "Schedule, checkpoint and CI conventions").

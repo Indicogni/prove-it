@@ -56,8 +56,23 @@ path through it. The Essentials path skips 07-03, 07-04, 08-03, 08-05 and 09-01,
 `rwa`, `funext`, `fun_induction`, `fun_cases` and `induction … using` are refused; `split` is
 allowed, because 09-03 introduces it on that path. `simp` comes in chapter 10. Allowed, for
 example: `induction … generalizing`, `next`, `rw` with a definition or with `List.mem_cons`,
-`rcases … with h | h`, `left`, `right`, `cases`, `have`, `split` and `omega`. No library lemma
-the course has not introduced.
+`rcases … with h | h`, `left`, `right`, `cases`, `have`, `split` and `omega`.
+
+**Library facts you may use.** Only these, each introduced by lesson 09-03 on every path:
+
+- `List.mem_cons` (09-02): `a ∈ b :: l ↔ a = b ∨ a ∈ l`, in `rw`, or as `List.mem_cons.mp` and
+  `List.mem_cons.mpr`.
+- Order facts from chapter 06: `Nat.le_refl`, `Nat.le_trans`, `Nat.lt_trans`, `Nat.zero_le`,
+  `Nat.lt_add_one`, `Nat.lt_irrefl`, `Nat.not_lt_zero`.
+- Arithmetic facts from 07-02, such as `Nat.add_comm`, `Nat.add_zero`, `Nat.mul_comm` and
+  `Nat.two_mul`, and `Nat.mod_lt` from 09-03. `omega` proves most arithmetic steps without them.
+- The terms `Or.inl`, `Or.inr`, `And.intro`, `False.elim`, `Eq.symm` and `Eq.trans`.
+
+Every other library name is refused, with a message that says it is not introduced yet. Two that
+look useful here are refused: `List.mem_cons_self`, which the course never introduces, and the gcd
+facts of 09-01, a lesson the Essentials path skips. To prove `x ∈ x :: xs`, the head is in the
+list, write `rw [List.mem_cons]`, then `left`, then `rfl`. To prove `z ∈ x :: xs` from
+`h : z ∈ xs`, write `rw [List.mem_cons]`, then `right`, then `exact h`.
 
 ## What the grader checks
 
@@ -78,8 +93,9 @@ against the locked statement, and in detail:
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
 kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system
 level for a learner who owns the files, because you can edit anything on your machine. Local runs
-are not a sandbox: elaborating a Lean file runs code. The sandboxed verdict needs a Linux host
-with unprivileged user namespaces; otherwise it comes from CI.
+are not a sandbox: elaborating a Lean file runs code. The course plans a sandboxed rung,
+`lake comparator`, through `./prove check --sandbox` and a CI job; both are still being brought up,
+and until they land no sandboxed verdict is in force (lesson 12-05).
 
 The paper item for this gate is `PAPER.md`; its rubric is "09-gate paper rubric" in
 `chapters/09-recursion-and-specs/HINTS.md`. If the gate fails, read which check and which theorem

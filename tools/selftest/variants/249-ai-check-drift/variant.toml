@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check --against`: a hypothesis strengthened is statement drift, named per theorem"
+item    = "05-01-ex1"
+command = "ai-check Drift.lean --against CONTRACT.lean"
+target  = "none"
+cwd     = "ai-check"
+exit    = 1
+check   = "statement-lock"
+message = 'statement was changed: expected `∀ \(n : Nat\), 0 < n → n < Double.double n`'
+owner   = "CLI"

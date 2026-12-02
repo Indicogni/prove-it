@@ -101,27 +101,6 @@
       "misread": "the tests were badly written"
     },
     {
-      "id": "I41",
-      "title": "Spoken-reading and Unicode input card (glyph, `\\abbrev`, spoken reading)",
-      "form": [
-        "S"
-      ],
-      "placements": [
-        {
-          "lesson": "00-03",
-          "note": "reading"
-        },
-        {
-          "lesson": "01-01",
-          "note": "input"
-        },
-        {
-          "lesson": "03-04"
-        }
-      ],
-      "misread": "you must type Unicode by hand"
-    },
-    {
       "id": "I41b",
       "title": "Spoken-reading card, reading only (glyph, spoken reading); the variant of I41 without the input column",
       "form": [

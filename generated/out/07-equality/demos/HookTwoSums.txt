@@ -3,7 +3,7 @@ elaborated: 1 error (line 12: Type mismatch)
 chapters/07-equality/demos/HookTwoSums.lean:12:33: error: Type mismatch
   rfl
 has type
-  ?m = ?m
+  ?m.1 = ?m.1
 but is expected to have type
   0 + n = n
 as expected: error type-mismatch

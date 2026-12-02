@@ -29,7 +29,7 @@
    "id": "zero-plus-three"},
   {"stuck":
    {"message":
-    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  0 + n = n",
+    "Type mismatch\n  rfl\nhas type\n  ?m.1 = ?m.1\nbut is expected to have type\n  0 + n = n",
     "claim": "0 + n = n"},
    "steps": [],
    "id": "zero-plus-n"},
@@ -43,7 +43,7 @@
    "id": "rule-add-zero"},
   {"stuck":
    {"message":
-    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  0 + e.eval = e.eval",
+    "Type mismatch\n  rfl\nhas type\n  ?m.1 = ?m.1\nbut is expected to have type\n  0 + e.eval = e.eval",
     "claim": "0 + e.eval = e.eval"},
    "steps":
    [{"to": "(Expr.num 0).eval + e.eval",
@@ -58,7 +58,7 @@
    "id": "nil-append"},
   {"stuck":
    {"message":
-    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  xs ++ [] = xs",
+    "Type mismatch\n  rfl\nhas type\n  ?m.1 = ?m.1\nbut is expected to have type\n  xs ++ [] = xs",
     "claim": "xs ++ [] = xs"},
    "steps": [],
    "id": "append-nil"}],

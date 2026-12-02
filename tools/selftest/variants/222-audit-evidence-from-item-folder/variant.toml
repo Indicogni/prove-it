@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row      = "an evidence command must name the pull request's files from the course root, where ./prove runs (open-CP2-requests §13)"
+item     = "05-06-ex2"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+message  = '`pr1`: `./prove axioms audit/pr1/Claim.lean` is not the evidence: .*from the course root'
+owner    = "CLI"

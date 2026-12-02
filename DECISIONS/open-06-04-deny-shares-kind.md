@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06-04 `tactics_deny` by id leaves a registry entry of the same kind, and the message points to a later lesson
 
-Status: open (engine). Not blocking: chapter 06 works around it. Recorded 2026-12-01 by the 06-04 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine). Not blocking: chapter 06 works around it. Recorded 2026-12-01 by the 06-04 lesson builder.
 
 ## Evidence
 
@@ -20,3 +20,9 @@ The item denies both ids: `tactics_deny = ["decide", "decide-kernel", "trivial"]
 ## Request
 
 When an item denies an entry by `id`, also treat every entry of the same kind as denied for the shapes the denied entry admits, or say "not allowed in this exercise" whenever any entry of that kind is denied. Any later item that writes `tactics_deny = ["decide"]` meets the same message.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved** with open-03-03-decide-deny-message (row 231).

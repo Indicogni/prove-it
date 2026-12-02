@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: an import added to reach the forbidden result fails (overlay, and the forbidden name is then present and used)"
+item    = "33-01-ex1"
+file    = "Euclid.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "forbidden-constants"
+message = 'Nat.exists_infinite_primes. is available through your file.s imports'
+tolerate = ["overlay"]
+owner   = "GRADE"
+needs   = "math"

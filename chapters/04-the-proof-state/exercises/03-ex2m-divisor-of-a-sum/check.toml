@@ -1,14 +1,12 @@
 # SPDX-License-Identifier: MIT
-# 04-03-ex2m: `intro hab` and `intro hbc` are supplied (a bare `apply Nat.dvd_trans` on the arrow
-# goal would close it whole, demos/ApplyOnArrowGoal.lean); reference g1 `apply Nat.dvd_trans hab`, `assumption`;
-# g2 `exact hab`, g3 `exact hac`. `Nat.dvd_add` is not registered yet
-# (DECISIONS/open-04-integrator-requests.md section 1), so `apply Nat.dvd_add` is supplied outside the
-# GAPs (check 12 polices GAP lines only); move it into a GAP once the row lands. `trivial` is
-# denied (it tries `assumption`).
-expect     = "sorry dvd_of_links dvd_of_links_witness dvd_sum_of dvd_sum_of_witness"
+# 04-03-ex2m: the two `intro` lines are supplied in each theorem (a bare `apply` on the arrow goal
+# would match the end of the arrow, demos/ApplyOnArrowGoal.lean). The learner chooses the library
+# fact in each GAP: `Nat.dvd_antisymm` and `Nat.dvd_add` are both registered at 04-03. `trivial`
+# is denied (it tries `assumption`).
+expect     = "sorry dvd_sum_of dvd_sum_of_witness eq_of_mutual eq_of_mutual_witness"
 goal       = "pass"
-locked     = ["dvd_of_links", "dvd_sum_of", "dvd_of_links_witness", "dvd_sum_of_witness"]
-witness    = ["dvd_of_links_witness", "dvd_sum_of_witness"]
-witness_applies = { dvd_of_links_witness = "dvd_of_links", dvd_sum_of_witness = "dvd_sum_of" }
+locked     = ["eq_of_mutual", "dvd_sum_of", "eq_of_mutual_witness", "dvd_sum_of_witness"]
+witness    = ["eq_of_mutual_witness", "dvd_sum_of_witness"]
+witness_applies = { eq_of_mutual_witness = "eq_of_mutual", dvd_sum_of_witness = "dvd_sum_of" }
 hypotheses = "all-used"
 tactics_deny = ["trivial"]

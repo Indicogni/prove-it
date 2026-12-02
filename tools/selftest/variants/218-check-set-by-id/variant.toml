@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "`./prove check CP1` grades the whole checkpoint, like `--checkpoint 1`"
+item     = "CP1-spec"
+command  = "check"
+target   = "CP1"
+verdict  = "starter"
+exit     = 0
+message  = 'CP1: not passed yet'
+owner    = "CLI"

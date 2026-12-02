@@ -15,7 +15,7 @@ lens: both
 lab: evaluation-stepper
 lab_model: 03-statements-are-types/demos/TwoWorldsSteps
 figures: [I42]
-recall: [01-05-b, 02-05-a, 00-03-a]
+recall: [01-05-b|00-01-a, 02-05-a, 00-03-a]
 skills: [reading-goals, evidence]
 milestone: 0
 ---
@@ -23,11 +23,11 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: what a `#guard` over the inputs 0 to 100 establishes (lesson 01-05), what `deriving Repr, BEq` gives a type (lesson 02-05), and how to read one line of a proof state, such as `h : p ∧ q` ({{lesson 00-03}}). The first is the reason this lesson exists: a test covers the inputs it ran and no others. The second gave you `==`, which this lesson sets beside `=`. Lesson 01-05 also asked you to read `:` as "has type", and promised that chapter 03 would explain why an equation is a type. This lesson keeps that promise. Recall is never required, and the site shows only the cards that are due for you.
+Three cards come back: what a `#guard` over the inputs 0 to 100 establishes ({{lesson 01-05}}), what `deriving Repr, BEq` gives a type ({{lesson 02-05}}), and how to read one line of a proof state, such as `h : p ∧ q` ({{lesson 00-03}}). The first is the reason this lesson exists: a test covers the inputs it ran and no others. The second gave you `==`, which this lesson sets beside `=`. {{lesson 01-05}} also asked you to read `:` as "has type", and promised that chapter 03 would explain why an equation is a type. This lesson keeps that promise. On the fast lane, {{lesson 01-00}} taught the first card's point. Recall is never required, and the site shows only the cards that are due for you.
 
 ## COMMIT
 
-In chapters 01 and 02 you computed: `#eval` ran an expression and printed a value. In lesson 01-05 you also proved small facts such as `double 3 = 6`. This lesson is about the difference between those two activities. Two predictions first. You can answer both from chapters 01 and 02, or from everyday sense.
+In chapters 01 and 02 you computed: `#eval` ran an expression and printed a value. In {{lesson 01-05}} (or {{lesson 01-00}} on the fast lane) you also proved small facts such as `double 3 = 6`. This lesson is about the difference between those two activities. Two predictions first. You can answer both from chapters 01 and 02, or from everyday sense.
 
 ```commit
 id: a
@@ -39,14 +39,14 @@ choice: z | `2 + 2 = 5 : Bool` | misc=M4
 choice: w | `2 + 2 = 5 : Prop` | correct
 feedback: x | `false` is a value, the answer a computation gives. `#check` computes nothing: it reports a type. The claim `2 + 2 = 5` is wrong, but a wrong claim is not the same thing as the value `false`. The LAB shows which command does compute.
 feedback: y | Lean writes down a false claim without complaint. What it refuses is a proof of one, because none exists. "Is this a well-formed claim?" and "is this claim true?" are two different questions.
-feedback: z | A comparison that computes a `Bool` is written `==`, the operator from the class `BEq` (lesson 02-05). `=` is a different symbol with a different job. The LAB puts the two side by side.
+feedback: z | A comparison that computes a `Bool` is written `==`, the operator from the class `BEq` ({{lesson 02-05}}). `=` is a different symbol with a different job. The LAB puts the two side by side.
 feedback: w | Right. `=` builds a statement. Lean gives it the type `Prop` whether it holds or not; REASON says what `Prop` is.
 ```
 
 ```commit
 id: b
 kind: choice
-prompt: Lesson 01-05 proved `theorem double_three : double 3 = 6 := by rfl`. A later line reads `theorem again : double 3 = 6 := double_three`, with no `by` and no `rfl`. What does Lean do with that line?
+prompt: {{lesson 01-05}} proved `theorem double_three : double 3 = 6 := by rfl`. A later line reads `theorem again : double 3 = 6 := double_three`, with no `by` and no `rfl`. What does Lean do with that line?
 choice: x | Refuses it: `double_three` holds the Bool `true`, and a Bool proves nothing. | misc=M3
 choice: y | Accepts it: `double_three` has type `double 3 = 6`, the type `again` asks for. | correct
 choice: z | Refuses it: `double_three` names the statement, and a statement cannot prove itself. | misc=name-is-statement
@@ -119,7 +119,7 @@ If you picked "`false`: the claim is wrong", you read a statement as a `Bool`. A
 :::
 
 :::misconception M4 src=chapters/03-statements-are-types/demos/PropOrBool.lean
-If you picked "`2 + 2 = 5 : Bool`", you read `=` as `==`. In Lean, `a = b` is a statement, of type `Prop`. `a == b` is a computation that returns a `Bool`, through the class `BEq` (lesson 02-05).
+If you picked "`2 + 2 = 5 : Bool`", you read `=` as `==`. In Lean, `a = b` is a statement, of type `Prop`. `a == b` is a computation that returns a `Bool`, through the class `BEq` ({{lesson 02-05}}).
 :::
 
 :::misconception M6 src=chapters/03-statements-are-types/demos/ColonHasType.lean
@@ -170,7 +170,7 @@ Each step is a line of `demos/TwoWorldsSteps.lean`, such as `example : IsEven 4 
 
 ### Why a claim is not a `Bool`
 
-Your recall card from lesson 01-05 made the point: a `#guard` over 0 to 100 covers those inputs and no others. A `Bool` is the answer of a program that ran on one input and finished. A claim can be about every input at once, and for some families of claims no single program answers every member correctly: no algorithm decides, for every polynomial equation with integer coefficients, whether it has a whole-number solution (Hilbert's tenth problem). And even where such a program could exist, Lean needs the program together with a proof that it is right, which someone has to write. So Lean keeps claims in a type of their own.
+Your recall card from {{lesson 01-05}} (or {{lesson 01-00}} on the fast lane) made the point: a `#guard` over 0 to 100 covers those inputs and no others. A `Bool` is the answer of a program that ran on one input and finished. A claim can be about every input at once, and for some families of claims no single program answers every member correctly: no algorithm decides, for every polynomial equation with integer coefficients, whether it has a whole-number solution (Hilbert's tenth problem). And even where such a program could exist, Lean needs the program together with a proof that it is right, which someone has to write. So Lean keeps claims in a type of their own.
 
 ### Two kinds of "true"
 
@@ -189,10 +189,10 @@ The LAB showed both kinds side by side: the Bool check computes `isEven 4` to th
 ### `=` states, `==` computes
 
 :::familiar code
-`==` is the comparison you know from programming; it comes from the class `BEq` (lesson 02-05). `2 + 2 == 5` runs and returns the `Bool` `false`.
+`==` is the comparison you know from programming; it comes from the class `BEq` ({{lesson 02-05}}). `2 + 2 == 5` runs and returns the `Bool` `false`.
 :::
 
-In lesson 01-05 you read `==` as "equals". From here on, read `=` as "equals" and `==` as "test-equals" (or "beq", after its class). `=` builds a statement: `2 + 2 = 5` is a claim, of type `Prop`. It does not run. So `isEven 4 = true` is not the computation `isEven 4`. It is a statement *about* that computation, and `rfl` proves it by running the computation and comparing (`examples/TwoWorlds.lean`):
+As in {{lesson 01-05}} (or {{lesson 01-00}} on the fast lane), read `=` as "equals" and `==` as "test-equals" (or "beq", after its class). `=` builds a statement: `2 + 2 = 5` is a claim, of type `Prop`. It does not run. So `isEven 4 = true` is not the computation `isEven 4`. It is a statement *about* that computation, and `rfl` proves it by running the computation and comparing (`examples/TwoWorlds.lean`):
 
 ```lean
 theorem four_even_bool : isEven 4 = true := by
@@ -236,7 +236,7 @@ The conversion is a convenience, not a merger. The statement is still an equatio
 
 ### The colon means "has type", always
 
-`:` is read "has type", and the reason lesson 01-05 gave you that reading is now visible. `double 3 : Nat` says that `double 3` has type `Nat`. `double 3 = 6 : Prop` says that the equation has type `Prop`: it is a statement. And `double_three : double 3 = 6` says that `double_three` has type `double 3 = 6`.
+`:` is read "has type", and the reason {{lesson 01-05}} (or {{lesson 01-00}} on the fast lane) gave you that reading is now visible. `double 3 : Nat` says that `double 3` has type `Nat`. `double 3 = 6 : Prop` says that the equation has type `Prop`: it is a statement. And `double_three : double 3 = 6` says that `double_three` has type `double 3 = 6`.
 
 That last line is the idea of the chapter. A statement is a type. A value whose type is a statement is a proof of it. So when you see `h : P` and `P` is a statement, read it aloud as "h is a proof of P". You met lines like `h : p ∧ q` in proof states in {{lesson 00-03}}; this is what they say. Here is a theorem that takes such an `h` and hands it back, from `demos/ColonHasType.lean`:
 
@@ -264,7 +264,7 @@ Two things are named `decide`. The **function** `decide` turns a statement into 
 #check Decidable
 ```
 
-Read the first line aloud. `(p : Prop) →` says: `decide` takes a statement, call it `p`, so that later parts of the type can mention it. The part in square brackets is an argument Lean finds by itself through **instance search**, its lookup of class instances, as for `[BEq α]` in lesson 02-05. Its type is `Decidable p`; `self` is the name Lean gives the instance, and you can ignore it. The result is a `Bool`. The second line says that `Decidable p` has type `Type`: an instance is data, a decision procedure for `p`. Lean ships instances for `=`, `<` and `≤` on `Nat`, so `decide (2 + 2 = 4)` is a `Bool` that computes to `true`.
+Read the first line aloud. `(p : Prop) →` says: `decide` takes a statement, call it `p`, so that later parts of the type can mention it. The part in square brackets is an argument Lean finds by itself through **instance search**, its lookup of class instances, as for `[BEq α]` in {{lesson 02-05}}. Its type is `Decidable p`; `self` is the name Lean gives the instance, and you can ignore it. The result is a `Bool`. The second line says that `Decidable p` has type `Type`: an instance is data, a decision procedure for `p`. Lean ships instances for `=`, `<` and `≤` on `Nat`, so `decide (2 + 2 = 4)` is a `Bool` that computes to `true`.
 
 :::figure I42 caption="What you're looking at: a Bool computes to one of two values; a Prop is a fenced region that holds when it has a proof; decide crosses to a Bool, and back to a proof, only through a Decidable instance." misread="`Prop` is a slow `Bool`"
 
@@ -276,7 +276,7 @@ No. `demos/NoDecisionForIsEven.lean` tries three ways to turn `IsEven 4` into a 
 All three ask for the same thing, an instance of `Decidable (IsEven 4)`, and nobody wrote one. (The `Hint:` lines name settings for digging deeper; ignore them for now.) Instance search looks for an instance whose type matches; it does not unfold `IsEven` to look for an answer. Being true is not enough. A statement turns into a `Bool` only when Lean finds a `Decidable` instance it can run.
 :::
 
-This is the promise of lesson 02-05: `deriving DecidableEq` writes the decision procedure for `=` on a structure. `demos/DecideNeedsDecidableEq.lean` defines chapter 02's `Session` twice and asks `decide` the same question about each. The two definitions differ in one line, `deriving DecidableEq`:
+This is the promise of {{lesson 02-05}}: `deriving DecidableEq` writes the decision procedure for `=` on a structure. `demos/DecideNeedsDecidableEq.lean` defines chapter 02's `Session` twice and asks `decide` the same question about each. The two definitions differ in one line, `deriving DecidableEq`:
 
 ```lean
 /-- A login session, as in chapter 02, with an equality test derived. -/
@@ -321,7 +321,7 @@ The same insertion explains a surprise in `demos/DecideBridge.lean`: `#eval (2 +
 
 ### Claims about fixed values: `rfl` or `decide`
 
-A **claim about fixed values** mentions no variables at all, only fixed values such as `2`, `10` or `isEven 4`. Two tactics from lesson 01-05 prove such claims, and they do different jobs.
+A **claim about fixed values** mentions no variables at all, only fixed values such as `2`, `10` or `isEven 4`. Two tactics from {{lesson 01-05}} (or {{lesson 01-00}} on the fast lane) prove such claims, and they do different jobs.
 
 `rfl` proves an equation whose two sides compute to the same value: it computes both and compares. That covers `isEven 4 = true`. On `2 ≤ 10` it reads the goal as a relation with two sides, 2 and 10, compares them, and stops (`demos/RflOrDecide.lean`; "definitionally equal" means the same after unfolding and computing):
 
@@ -379,7 +379,7 @@ constructor:
 #print Decidable
 ```
 
-An instance has two fields. `decide` is the answer, a `Bool`. `reflects_decide` is a proof that the answer reflects the statement: if the `Bool` is `true`, the statement holds, and if it is `false`, the statement fails. That second field is why Lean may trust the tactic `decide`. The answer is not taken on faith: it comes with a proof, and the kernel, Lean's small proof checker (lesson 00-04), checks that proof like any other.
+An instance has two fields. `decide` is the answer, a `Bool`. `reflects_decide` is a proof that the answer reflects the statement: if the `Bool` is `true`, the statement holds, and if it is `false`, the statement fails. That second field is why Lean may trust the tactic `decide`. The answer is not taken on faith: it comes with a proof, and the kernel, Lean's small proof checker ({{lesson 00-04}}), checks that proof like any other.
 
 This definition is a library detail, and its shape is version-scoped: it is not guaranteed to stay the same across Lean releases. The course reads it from the pinned toolchain, and the [Lean release notes](https://github.com/leanprover/lean4/releases) record the history.
 :::
@@ -399,7 +399,7 @@ A `Prop` is closer to a type than to a boolean. Think of `IsEven 4` as an interf
 :::
 
 :::from-math
-A proposition is not its truth value: here a statement holds when it has a proof term, the reading of Curry–Howard and of Brouwer, Heyting and Kolmogorov, a claim about provability, not about truth in the standard model. By Gödel's incompleteness theorem the two can differ for statements about all numbers, though for the claims about fixed values that `decide` settles in this chapter, they agree. Logicians call a formula with no free variables *closed*; the lesson's "claim about fixed values" is narrower, and neither notion is what `decide` needs: `demos/DecideBounded.lean` proves `∀ n : Nat, n < 3 → n * n < 9` by `decide`, since `n` ranges over three values. In the stepper, `IsEven 4 = IsEven 2` is an equality of propositions, which on its face says more than that each implies the other; the axiom `propext`, which lesson 03-03 meets, says that mutual implication gives equality. With `open Classical` (lesson 05-06) every statement gets a `Decidable` instance that `decide` cannot run (`demos/ClassicalDecidable.lean`), and Mathlib (chapter 30) gives ℝ only such a classical equality instance, so `decide` has nothing to run on reals, and Mathlib proves 2 + 2 = 4 there by reasoning about numerals. Behind that design is a theorem: no algorithm decides whether two reals, given as infinite decimal expansions, are equal.
+A proposition is not its truth value: here a statement holds when it has a proof term, the reading of Curry–Howard and of Brouwer, Heyting and Kolmogorov, a claim about provability, not about truth in the standard model. By Gödel's incompleteness theorem the two can differ for statements about all numbers, though for the claims about fixed values that `decide` settles in this chapter, they agree. Logicians call a formula with no free variables *closed*; the lesson's "claim about fixed values" is narrower, and neither notion is what `decide` needs: `demos/DecideBounded.lean` proves `∀ n : Nat, n < 3 → n * n < 9` by `decide`, since `n` ranges over three values. In the stepper, `IsEven 4 = IsEven 2` is an equality of propositions, which on its face says more than that each implies the other; the axiom `propext`, which {{lesson 03-03}} meets, says that mutual implication gives equality. With `open Classical` ({{lesson 05-06}}) every statement gets a `Decidable` instance that `decide` cannot run (`demos/ClassicalDecidable.lean`), and Mathlib (chapter 30) gives ℝ only such a classical equality instance, so `decide` gets stuck at `Classical.choice` on `(2 : ℝ) + 2 = 4`, and Mathlib proves that equation with `norm_num`, a tactic that reasons about numerals: {{live 03-statements-are-types/live/RealEqualityIsAProp#two_add_two}}. Behind that design is a theorem: no algorithm decides whether two reals, given as infinite decimal expansions, are equal.
 :::
 
 ## IN YOUR EDITOR

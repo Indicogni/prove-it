@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row      = "an evidence command that names a file that does not exist inside the target folder is not evidence (open-CP2-requests §13)"
+item     = "05-06-ex2"
+command  = "check"
+verdict  = "fail"
+exit     = 1
+message  = '`pr1`: .*is not the evidence'
+owner    = "CLI"

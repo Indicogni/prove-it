@@ -1,4 +1,4 @@
 01-03-ex2m  TriangleForm.lean
 elaborated: no errors
-chapters/01-values-types-functions/exercises/03-ex2m-gauss-closed-form/TriangleForm.lean:19:4: warning: declaration uses `sorry`
+chapters/01-values-types-functions/exercises/03-ex2m-gauss-closed-form/TriangleForm.lean:20:4: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry TriangleForm.triangle); fill the GAP regions next

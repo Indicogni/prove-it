@@ -37,10 +37,25 @@ def shapeOf (kinds : SourceKinds) (input : String) (stx : Syntax) : TacticShape 
   let textOf (p : Syntax) := (spanOf? p).map fun sp => oneLine (sp.text input)
   let isConfig (p : Syntax) := p.getKind == ``Lean.Parser.Tactic.configItem ||
     p.getKind == `Lean.Parser.Tactic.config
+  -- `cases h : e` binds an equation (40-02), and `induction e` on an expression that is not a
+  -- variable generalizes it first (40-03): both are read as config items of their own, so only
+  -- an entry that lists them admits them (open-06-cases-with-equation, capstone §8)
+  let targets := parts.filter (·.getKind == ``Lean.Parser.Tactic.elimTarget)
+  let eqn := if targets.any (fun t => t[0].getNumArgs > 0) then #["(h : e)"] else #[]
+  let expr := if stx.getKind == ``Lean.Parser.Tactic.induction &&
+    targets.any (fun t => !(t.getArgs.back?.any (·.isIdent))) then #["(e)"] else #[]
+  -- the tactic `set_option o v in t`: a `pp.*` option changes printing only (§7.9); any other
+  -- option is a form of its own, refused (open-11-06-tactic-set-option)
+  let opt : Array String := if stx.getKind == ``Lean.Parser.Tactic.set_option then
+      (if (stx.getArgs.find? (·.isIdent)).any (·.getId.toString.startsWith "pp.") then #["(pp)"] else #["(option)"]) else #[]
   { only := atoms.contains "only", usingClause := atoms.contains "using",
     «generalizing» := atoms.contains "generalizing", withClause := atoms.contains "with",
     location := (parts.find? (·.getKind == ``Lean.Parser.Tactic.location)).bind textOf,
-    config := (parts.filter isConfig).filterMap textOf, indexedMajor := none }
+    -- `grind => …` runs a script of its own steps: a form of its own, refused until an entry
+    -- lists it (open-10-04-try-workflow §1)
+    config := (parts.filter isConfig).filterMap textOf ++ eqn ++ expr ++ opt ++
+      (if (stx.getKind.toString.splitOn "grind").length > 1 && atoms.contains "=>" then #["(=> script)"] else #[]),
+    indexedMajor := none }
 
 /-- Is the type of this elaborated term an inductive family with indices? `none` if unreadable. -/
 def indexedFamily? (t : TermRec) : IO (Option Bool) := do

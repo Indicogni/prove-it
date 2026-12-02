@@ -108,3 +108,69 @@ One entry per part, newest last (AUTHORING §12.13). Reviewers are named by role
 28. Persona notes say where M18 decides (minor). Accepted: the student and self-learner lines are generic, and the M18 line names the misconception only.
 
 **Still open.** Engine §1 (blocking), §2 to §7; integrator §1, §2, §5 to §8; the walk through `--checkpoint 1` once it exists; reader passes as in the build entry. The scratch copy `.prove-out/scratch/cp1-fix/` holds `transform.py` (the rename and insertion applied to the references, starters and mutants), `map.sh` and `runmutants.sh`.
+
+### CP1 chapter fixer, round 2 · 2026-12-01 · not yet committed
+
+- Reviewer role: builder agent (checkpoint 1 fixer), applying `open-CP1-integrator-requests.md` §2 restore and dropping the workarounds the engine, integrator and site rounds made unnecessary. Nothing under `tools/` was edited; `site/site.json` lost one ID.
+- Result: **§2 restore, §6 notices and the two M6 mutants resolved** (resolution notes in `DECISIONS/open-CP1-integrator-requests.md`); one new engine request, `open-CP1-engine-requests.md` §8.
+- [x] Semantics: every claim about what the grader accepts was run on `.prove-out/scratch/cp1-fixer-r2/` before it was written: the two corrected helpers of `REVIEW-ANSWER.md`, a spec with `exists t + 1` and `have`s on `<` and `≤`, and the walk through `--checkpoint 1`. The retired `WrongDefinitions.lean` is replaced by `vacuity/extra/` files that `./prove dev vacuity` elaborates and reports "caught".
+- [x] Framing: `REVIEW.md` step 3 does not hint at the fix ("may use the same symbols as the rest of the file"); no learner text mentions a grader that does not exist.
+
+**Changes.**
+
+1. §2 table: `spec/README.md` tactic-policy paragraph and `spec/twin/README.md` summary (witnesses may be any expression); `REVIEW.md` step 3; `REVIEW-ANSWER.md` (a corrected helper is an accepted fix, two given); the helper GAP comment in `review/QuotaWindows.lean` and its solution ("What stays here must be proved.").
+2. §6: the "not gradable" notices and "How to check today" removed from `README.md`, `review/REVIEW.md`, `spec/README.md`, `spec/twin/README.md`; the command table lists the checkpoint commands as working. `site/site.json` `graders_pending` no longer lists `CP1`.
+3. Mutants `spec/M6` and `spec/twin/M6`: `Nat.lt_irrefl` (introduced at 06-03) replaced by `Nat.lt_asymm`.
+4. Vacuity: `solutions/…/spec/vacuity/WrongDefinitions.lean` removed; its readings are `spec/vacuity/extra/{SwappedOrder,SwappedArguments,OneRetryForAll,ConstantOnly,FinitePrefix,ListsObjectsByValue}.lean` and `spec/twin/vacuity/extra/{SwappedOrder,SwappedArguments,OneTermForAll,ConstantOnly,FinitePrefix,ListsObjectsByValue}.lean`. `Hidden.lean` maintainer notes (both) updated: they point at the guard and no longer say learner lines cannot write `+`, `*`, `<` or `≤`.
+
+**Verification (real tree unless noted).**
+
+| Command | Verdict |
+|---|---|
+| `./prove check --checkpoint 1` / `--twin` | "CP1: not passed yet: review in its starter state; spec in its starter state" |
+| `./prove check --checkpoint 1 --reference` / `--twin --reference` | "CP1: passed (review, spec; …)" |
+| `./prove check checkpoints/CP1-after-07` / `--reference` | "2 in starter state, 0 passed, 2 as expected, 0 not met" / "0 in starter state, 2 passed, 2 as expected, 0 not met" |
+| `node scripts/ci/gate-attacks.mjs --only CP1` | "16 attacks run, 16 refused" |
+| `./prove dev vacuity CP1-spec CP1-spec-twin` | always true, always false and every `extra` reading caught; "lists the reference objects: NOT CAUGHT" on both, because the variant names objects defined after `Bounded` (engine §8) |
+| scratch walk: review fixed, then spec with a `t + 1` witness | "CP1: not passed yet: spec in its starter state", then "CP1: passed"; `progress` records `CP1-review`, `CP1-spec`, `CP1` |
+
+**Still open.** Engine §3 (deferred, step lists for checkpoint files) and §8; integrator §1's generated time estimate for the review.
+
+### Note from the 12 fixer, round 4 · 2026-12-01 · not yet committed
+
+Files here changed by the chapter 12 round 4 fixes; details, commands and verdicts in `AUDIT-LOG/12.md` ("12 fixer, round 4") and `DECISIONS/open-12-split-simpa-paths.md`.
+- `README.md`: a "Who this is for" paragraph (core paths and math-express; optional on Essentials). `./prove check checkpoints/CP1-after-07`: 0 not met.
+
+### CP1 spine fixer: `covers` and graded states tasks · 2026-12-01 · not yet committed
+
+- Reviewer role: builder agent (CP1 spine fixer), applying one accepted finding (minor): CP1's `covers` listed chapters while CP2's lists lessons, so CP1 remediation could not point at a lesson; fix as BUILDER-NOTES "Checkpoints share one shape" (`DECISIONS/open-CP2-requests.md` §10).
+- Result: **accepted and fixed.** Nothing under `tools/` or `site/` was edited.
+- [x] Semantics: every answer was read off `./prove goals` on the attempts (task 1: `specialize h t` on line 18, `obtain` on line 19; task 2: `exists n / 4` on line 18) and every claim in the two `EXPLAIN.md` files is a theorem in `StatesEvidence.lean` (new: `task2_window_allows_one`, `quota (2 / 4) = 1`); "goal met: pass".
+- [x] Framing: answers are numbers or one short term (`s j`, with `s(j)` and `(s j)` accepted), as CP2's; no `hint` key, since the checkpoint has no hints; each question has a `lesson`, so a wrong answer prints "revisit NN-LL".
+- [x] Answers out of shipped files: the new `check.toml` files and the attempt sidecars point at the protected mirror and hold no answer (`answer-leak-lint`: 0 errors).
+- [x] Prose: `lintProse` and `lintHandTyped` over the CP1 README, both task READMEs and both `EXPLAIN.md` files: 0 errors (one hand-typed lesson number next to a count word removed from task 2's `EXPLAIN.md`).
+
+**Changes.**
+
+1. `README.md` front matter: `covers: [00-02, 01-05, 02-01, 03-01, 04-02, 04-03, 04-04, 05-01, …, 05-06, 06-01, 06-03, …, 06-06, 07-01, 07-02, 07-05]`, the lessons "What it covers" already named; `minutes: 130` (each states task 10, was 8). The parts table lists each states task as its own part graded by `./prove`; the commands, the starter sentence, the States pass criterion and the remediation sentence follow.
+2. `states/<k>-…/`: the attempts moved to `attempt/TwoLongerWaits.lean` and `attempt/QuotaReaches.lean` (content and line numbers unchanged; sidecars repointed). New per task: `check.toml` (`locked`, `goal = "pass"`, `banned = "gate"`, `hypotheses = "all-used"`, `witness = "none reason=…"`), a learner `ANSWERS.toml` with three questions (`unprovable_at`, `second_use`, `exists_after`; `unprovable_at`, `smallest_n`, `window_allows`), and a fix file with one GAP (`WaitsFix.lean`, `QuotaFix.lean`). The READMEs (`id: CP1-st1`, `CP1-st2`) ask for the answers and the proof, as CP2's do.
+3. `solutions/…/states/`: `ANSWERS.md` removed; per task a protected `ANSWERS.toml` (with the maintainer notes), an `EXPLAIN.md` (the old answer text, rewritten around the three answers) and the fix's solution. `StatesEvidence.lean` stays at `states/` and now names the `EXPLAIN.md` files.
+4. `BUILDER-NOTES.md` records the shared states-task layout; `DECISIONS/open-CP2-requests.md` §10 and `DECISIONS/open-CP1-integrator-requests.md` carry the closure.
+
+**Verification (real tree).**
+
+| Command | Verdict |
+|---|---|
+| `./prove check checkpoints/CP1-after-07` / `--reference` | "6 in starter state, 0 passed, 0 not met" / "0 in starter state, 6 passed, 0 not met" |
+| `./prove check --checkpoint 1` | "CP1: not passed yet: review in its starter state; spec in its starter state; st1 in its starter state; st2 in its starter state" |
+| `./prove check --checkpoint 1 --reference` / `--twin --reference` | "CP1: passed (review, spec, st1, st2; …)" |
+| `./prove check CP1-st1` / `CP1-st2` (starter) | "starter state: as shipped, as expected (sorry …)" and "starter state: no answer yet" |
+| learner walk, task 1: `have`-based proof, `unprovable_at = "20"`, `second_use = "(s j)"` (restored afterwards) | proof "goal met: pass … tactics within the CP1 policy"; answers "`unprovable_at`: `20` is not the answer; … revisit 06-01" |
+| learner walk, task 2: witness `n / 4 + 1` (restored afterwards) | "goal met: pass" |
+| `./prove check solutions/checkpoints/CP1-after-07/states/StatesEvidence.lean` | "goal met: pass" |
+| `./prove dev gen --check` | up to date |
+| `node scripts/ci/answer-leak-lint.mjs`, `evidence-check.mjs`, `fixture-lint.mjs`, `split-check.mjs`; `gate-attacks.mjs --only CP1` | 0 errors; "16 attacks run, 16 refused" |
+| `lake build`; `./prove dev selftest` | warning-free; "319 rows; 0 failing" (an earlier run failed on interference from parallel selftests in the same tree, then passed) |
+| `node site/build.mjs`; `npm test` | "lint: 0 errors"; the CP1 page has anchors `CP1-st1`, `CP1-st2` and `/x/CP1-st1` redirects to them; 57 pass, 0 fail |
+
+**Still open.** Engine `open-CP1-engine-requests.md` §3 (step lists for checkpoint files in `generated/states/`), so the `EXPLAIN.md` line numbers are read by hand from `./prove goals`, as in CP2.

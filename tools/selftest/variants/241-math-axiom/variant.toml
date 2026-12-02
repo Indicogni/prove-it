@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: `axiom trust_me` proves the exercise"
+item    = "31-03-ex1"
+file    = "TwoMulLe.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'trust_me'
+tolerate = ["syntax-lints", "policy"]
+owner   = "GRADE"
+needs   = "math"

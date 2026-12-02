@@ -32,7 +32,7 @@ A claim such as `2 + 2 = 5` is a **statement**, and in Lean a statement is a typ
 
 **Assumed knowledge:** chapters 01 and 02, or the fast-lane lessons 01-00 and 02-00: `#eval`, `#check`, `def`, `fun`, `theorem`, the tactics `rfl` and `decide` (lesson 01-05), structures and `⟨…⟩` (lesson 02-01), pattern matching (lesson 02-03), and classes such as `DecidableEq` (lesson 02-05). No logic course and no proof experience are assumed.
 
-**Time:** the chapter page shows the generated estimate per lens (Code, Math, Both).
+**Time:** about {{time 03 code}} on the Code lens, {{time 03 math}} on the Math lens and {{time 03 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -44,14 +44,14 @@ A claim such as `2 + 2 = 5` is a **statement**, and in Lean a statement is a typ
 
 ## Lessons
 
-All four are on the Essentials path. Each has a Warm-up and a Core (code or math variant); 03-02 adds a Stretch.
+[E] marks the Essentials lessons. All four are on the Essentials path. Each has a Warm-up and a Core (code or math variant); 03-02 adds a Stretch.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 03-01 | Prop is not Bool | a `Bool` is computed; a statement (`Prop`) holds when it has a proof; `=` versus `==`; decision procedures and `decide`; claims about fixed values by `rfl` or `decide`; reading `h : P` aloud |
-| 03-02 | A proof is a value | a theorem names a value whose type is a statement; a proof of "and" is a pair, of "implies" a function; `exact`, `trivial`; why `true` is not a proof |
-| 03-03 | Holes and what they cost | `sorry` and the axiom `sorryAx`; how a hole spreads, silently; reading `#print axioms`; `_`, a hole Lean fills |
-| 03-04 | What counts as a proof | the four-question rubric for a proof; one claim in three languages, prose, logic and Lean; the proof patterns; `∣` and two library facts; the proof-patterns map; a first paper proof; milestone 2 of your own theorem |
+| 03-01 [E] | Prop is not Bool | a `Bool` is computed; a statement (`Prop`) holds when it has a proof; `=` versus `==`; decision procedures and `decide`; claims about fixed values by `rfl` or `decide`; reading `h : P` aloud |
+| 03-02 [E] | A proof is a value | a theorem names a value whose type is a statement; a proof of "and" is a pair, of "implies" a function; `exact`, `trivial`; why `true` is not a proof |
+| 03-03 [E] | Holes and what they cost | `sorry` and the axiom `sorryAx`; how a hole spreads, silently; reading `#print axioms`; `_`, a hole Lean fills |
+| 03-04 [E] | What counts as a proof | the four-question rubric for a proof; one claim in three languages, prose, logic and Lean; the proof patterns; `∣` and two library facts; the proof-patterns map; a first paper proof; milestone 2 of your own theorem |
 
 Also here: the review (`03-review`), an AI item (`03-ai1`), and Gate 03 (claims about numbers) with its twin (claims about lists).
 

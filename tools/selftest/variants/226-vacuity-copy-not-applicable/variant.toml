@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev vacuity`: an implementation built from numerals and arithmetic only makes the inlined-copy probe not applicable, never caught by a policy failure (owner ruling 0006 #14)"
+item    = "05-04-ex1"
+file    = "Cap.lean"
+role    = "reference"
+command = "dev vacuity"
+exit    = 0
+message = 'inlines a copy of the implementation: not applicable \(the implementation uses only the logical core'
+owner   = "CLI"

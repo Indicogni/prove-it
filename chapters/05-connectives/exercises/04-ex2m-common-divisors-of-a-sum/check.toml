@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry common_divisors_shift"
+goal       = "pass"
+locked     = ["common_divisors_shift"]
+witness    = "none reason=the locked theorem has no hypotheses, only objects"
+hypotheses = "all-used"

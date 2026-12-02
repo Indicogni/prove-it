@@ -60,7 +60,7 @@ feedback: z | That is what `exact h` would do: `exact` checks types up to comput
 ## LAB
 
 :::lab tactic-predictor model=07-equality/demos/RewriteTargets caption="What you're looking at: the goal a + b + c = c + (b + a) and seven rewrites, each with a true equation. Lean ran every one on this goal at build time; pick one, predict, compare."
-The goal has four `+` signs. On the left, `a + b + c` is `(a + b) + c`: `+` groups to the left, so the brackets are there even when Lean does not print them. That is an outer sum with the inner sum `a + b` inside it. On the right, `c + (b + a)` has an outer sum and the inner sum `b + a`. {{name Nat.add_comm}} says `n + m = m + n`, {{name Nat.zero_add}} says `0 + n = n`, and `Nat.add_assoc` says `n + m + k = n + (m + k)`, which moves the brackets. Before you reveal a candidate, point at the `+` you expect it to change, and write the goal you expect after it. The candidate written `rw [← Nat.add_assoc]` uses the equation from right to left; the arrow `←` is read "from right to left" and typed `\l`.
+The goal has four `+` signs. On the left, `a + b + c` is `(a + b) + c`: `+` groups to the left, so the brackets are there even when Lean does not print them. That is an outer sum with the inner sum `a + b` inside it. On the right, `c + (b + a)` has an outer sum and the inner sum `b + a`. {{name Nat.add_comm}} says `n + m = m + n`, {{name Nat.zero_add}} says `0 + n = n`, and {{name Nat.add_assoc}} says `n + m + k = n + (m + k)`, which moves the brackets. Before you reveal a candidate, point at the `+` you expect it to change, and write the goal you expect after it. The candidate written `rw [← Nat.add_assoc]` uses the equation from right to left; the arrow `←` is read "from right to left" and typed `\l`.
 :::
 
 :::reveal a
@@ -185,7 +185,7 @@ The sum inside the left side. The left side as a whole is a product, so it does 
 
 :::state 07-equality/examples/ZeroAddRewrite@g1 both
 
-The arrow has one trap. With `←` the pattern is the rule's right side, and the right side of `Nat.one_mul`, `1 * n = n`, is a hole on its own. A pattern that is only a hole would match anything, so Lean refuses the rule before it searches. **Metavariable** is Lean's word for such a hole (`demos/RwInvalidArgument.lean`):
+The arrow has one trap. With `←` the pattern is the rule's right side, and the right side of {{name Nat.one_mul}}, `1 * n = n`, is a hole on its own. A pattern that is only a hole would match anything, so Lean refuses the rule before it searches. **Metavariable** is Lean's word for such a hole (`demos/RwInvalidArgument.lean`):
 
 ```lean src=chapters/07-equality/demos/RwInvalidArgument.lean
 /--
@@ -213,7 +213,7 @@ Here is the hypothesis `h : a = b` used as a rule. `closes` ends with nothing le
 So `rw` does close goals itself, as `zero_add_rw` did, but only some. Its `rfl` succeeds when the two sides are then the same term. It does not unfold the definitions of `+` and `*`, so `b + 0 = b` stays open. Lean's built-in support for numerals still handles literals and `+ 1` steps, so `2 * 3 = 6` and `n + 2 = n + 1 + 1` close (the fold below pins both).
 
 :::deeper
-`rw [h]` runs `rewrite [h]` and then `with_reducible rfl`. `with_reducible` lets `rfl` unfold only definitions marked `@[reducible]`, and `Nat.add` and `Nat.mul` are not among them. Numerals are different: Lean adds and multiplies them with built-in arithmetic, and it compares `n + 2` with `n + 1 + 1` by counting the `+ 1`s. `demos/RwCheapRfl.lean` (read only: `with_reducible` is not a course tactic) pins both sides of the line:
+`rw [h]` runs `rewrite [h]` and then `with_reducible rfl`. `with_reducible` lets `rfl` unfold only definitions marked `@[reducible]`, and {{name Nat.add}} and `Nat.mul` are not among them. Numerals are different: Lean adds and multiplies them with built-in arithmetic, and it compares `n + 2` with `n + 1 + 1` by counting the `+ 1`s. `demos/RwCheapRfl.lean` (read only: `with_reducible` is not a course tactic) pins both sides of the line:
 
 ```lean
 /--
@@ -257,14 +257,14 @@ theorem dvd_of_iff (a b c : Nat) (h : a ∣ c ↔ b ∣ c) (hb : b ∣ c) : a �
 
 ### Reading a lemma's name
 
-To use a rule you need its name. Core Lean's convention: **the name spells the left side**, the side `rw` looks for. `Nat.mul_add` reads "a product (`mul`) of something and a sum (`add`)": its left side is `n * (m + k)`.
+To use a rule you need its name. Core Lean's convention: **the name spells the left side**, the side `rw` looks for. {{name Nat.mul_add}} reads "a product (`mul`) of something and a sum (`add`)": its left side is `n * (m + k)`.
 
 | Part of the name | Meaning | Example |
 |---|---|---|
-| operations, in order | the left side, read from the outside in | `Nat.mul_add`: `n * (m + k) = …`; `Nat.add_mul`: `(n + m) * k = …` |
-| `zero`, `one`, `two` | a constant in that place | {{name Nat.zero_add}}: `0 + n = n`; {{name Nat.add_zero}}: `n + 0 = n`; `Nat.mul_zero`: `n * 0 = 0` |
+| operations, in order | the left side, read from the outside in | {{name Nat.mul_add}}: `n * (m + k) = …`; `Nat.add_mul`: `(n + m) * k = …` |
+| `zero`, `one`, `two` | a constant in that place | {{name Nat.zero_add}}: `0 + n = n`; {{name Nat.add_zero}}: `n + 0 = n`; {{name Nat.mul_zero}}: `n * 0 = 0` |
 | `_comm` | the two sides swap the operands | {{name Nat.add_comm}}: `n + m = m + n` |
-| `_assoc` | the brackets move | `Nat.add_assoc`: `n + m + k = n + (m + k)` |
+| `_assoc` | the brackets move | {{name Nat.add_assoc}}: `n + m + k = n + (m + k)` |
 
 Guess, then check. `#check` prints a constant's name and statement. These are the cards of the rules this lesson and its exercises use, pinned in the course's file of cards:
 
@@ -368,14 +368,14 @@ theorem chain (a b c : Nat) (hab : a = b) (hbc : b = c) : a = c :=
   Eq.trans hab hbc
 ```
 
-{{name congrArg}} applies a function to both sides: equal inputs give equal outputs. `(· + 1)` is short for `fun x => x + 1`; the dot `·`, typed `\.`, marks where the input goes ({{lesson 01-03}}):
+{{name congrArg}} applies a function to both sides: equal inputs give equal outputs. `(· + 1)` is short for `fun x => x + 1`; the dot `·`, typed `\.`, marks where the input goes ({{lesson 01-03}}, or {{lesson 01-00}} on the fast lane):
 
 ```lean
 theorem add_one_both (a b : Nat) (h : a = b) : a + 1 = b + 1 :=
   congrArg (· + 1) h
 ```
 
-`Eq.subst` is the law of substitution itself. Its `motive` is the statement with a hole where `a` sits, a function from `α` to statements; given `a = b` and a proof that `a` fits the statement, it proves that `b` fits it too. You rarely write it; lesson 07-03 meets the notation built on the same idea, `▸`.
+{{name Eq.subst}} is the law of substitution itself. Its `motive` is the statement with a hole where `a` sits, a function from `α` to statements; given `a = b` and a proof that `a` fits the statement, it proves that `b` fits it too. You rarely write it; {{lesson 07-03}} meets the notation built on the same idea, `▸`.
 :::
 
 ### A sum of multiples, twice
@@ -383,7 +383,7 @@ theorem add_one_both (a b : Nat) (h : a = b) : a + 1 = b + 1 :=
 Both examples rewrite a goal until its two sides are the same text. The math one comes first.
 
 :::two-handed math name="the sum of multiples"
-If `a` and `b` are both multiples of `d`, so is their sum: `a = dk` and `b = dm` give `a + b = dk + dm = d(k + m)`. The last step is the distributive law. Lean uses it forward, on the right side: `d * (k + m)` becomes `d * k + d * m`, and the two sides meet. In Lean each rule is a reason you would cite on paper: two hypotheses, then distributivity, which core Lean calls `Nat.mul_add`.
+If `a` and `b` are both multiples of `d`, so is their sum: `a = dk` and `b = dm` give `a + b = dk + dm = d(k + m)`. The last step is the distributive law. Lean uses it forward, on the right side: `d * (k + m)` becomes `d * k + d * m`, and the two sides meet. In Lean each rule is a reason you would cite on paper: two hypotheses, then distributivity, which core Lean calls {{name Nat.mul_add}}.
 
 ```lean
 theorem sum_of_multiples (a b d k m : Nat) (hk : a = d * k) (hm : b = d * m) :
@@ -422,7 +422,7 @@ After `rw [hm]` both sides are about `d`, `k` and `m`, and the right side still 
 
 :::state 07-equality/examples/SumOfMultiples@m2 after
 
-`Nat.mul_add` has the pattern `?n * (?m + ?k)`. Its only match is the right side, which becomes `d * k + d * m`; the two sides are then the same text, and the cheap `rfl` closes the goal:
+{{name Nat.mul_add}} has the pattern `?n * (?m + ?k)`. Its only match is the right side, which becomes `d * k + d * m`; the two sides are then the same text, and the cheap `rfl` closes the goal:
 
 :::state 07-equality/examples/SumOfMultiples@m3 both
 
@@ -439,7 +439,7 @@ Let a = dk and b = dm. Then a + b = dk + dm, by the two hypotheses, and dk + dm 
 :::
 
 :::from-math
-This is substitution of equals for equals, Leibniz's law: if a = b, then any property of a is a property of b. `Eq.subst` states that law as a constant. Lean's `=` is propositional equality, so every `rw` step carries a proof term that the kernel checks: `#print` in `demos/RwBuildsTerm.lean` shows one built from `Eq.mpr` and `congrArg`, with the goal abstracted at the rewritten place. Nothing is taken on trust from the pattern matching.
+This is substitution of equals for equals, Leibniz's law: if a = b, then any property of a is a property of b. {{name Eq.subst}} states that law as a constant. Lean's `=` is propositional equality, so every `rw` step carries a proof term that the kernel checks: `#print` in `demos/RwBuildsTerm.lean` shows one built from `Eq.mpr` and `congrArg`, with the goal abstracted at the rewritten place. Nothing is taken on trust from the pattern matching.
 :::
 
 ## IN YOUR EDITOR

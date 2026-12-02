@@ -48,7 +48,7 @@ is not definitionally equal to the right-hand side
 error: Type mismatch
   rfl
 has type
-  ?m = ?m
+  ?m.1 = ?m.1
 but is expected to have type
   0 + n = n
 ```
@@ -185,7 +185,7 @@ error: Unknown identifier `x`
 | Inside the territory | Outside: becomes an atom, or `omega` gives up |
 |---|---|
 | `+`, `-` (with `Nat`'s truncated subtraction), `=`, `<`, `≤` | a product of two unknowns, `x * y` |
-| "and", "or", "not", "implies" between such facts | `(i + 1) * size`, sealed whole as one atom |
+| "and", "or", "not", "implies" between such facts | `(i + 1) * size`, taken whole as one atom |
 | `3 * a`, `n / 2`, `n % 2`: `*`, `/`, `%` by a fixed number | the square `(a + b) * (a + b)`, one atom |
 
 **How to feed `omega`.** Rewrite first, so that every product is spread out and written in one order; then the goal is linear in a few atoms and `omega` finishes. `x * y` and `y * x` are two unrelated atoms, so `omega` alone refuses `x * y = y * x`; after `rw [Nat.mul_comm]` the two sides hold the same product (`demos/OmegaProductsFixed.lean`). In a `calc`, the early links do the rewriting and the last link is `omega`.

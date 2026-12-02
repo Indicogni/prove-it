@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: a kills item over ℝ passes on its reference (Mathlib numerals reach check 11 through `Zero.toOfNat0`, a core class)"
+item    = "31-05-ex1"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'vocabulary respected'
+owner   = "GRADE"
+needs   = "math"

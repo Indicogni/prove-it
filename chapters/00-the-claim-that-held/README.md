@@ -34,7 +34,7 @@ A test checks the inputs it tries; a proof covers every input its statement allo
 
 **Assumed knowledge:** school algebra. The course as a whole assumes some programming or some proof-based mathematics, but chapter 00 needs neither, and it explains every term it uses.
 
-**Time:** the chapter page shows the generated total for the five lessons.
+**Time:** about {{time 00 code}} on the Code lens, {{time 00 math}} on the Math lens and {{time 00 both}} on Both, generated from the lessons' estimates.
 
 **Setup:** lessons 00-01 to 00-04 run in your browser. Lesson 00-05 sets up your workbench: Codespaces, the dev container or a local install (`START.md`).
 
@@ -47,15 +47,15 @@ A test checks the inputs it tries; a proof covers every input its statement allo
 
 ## Lessons
 
-All five are on the Essentials path.
+[E] marks the Essentials lessons. All five are on the Essentials path.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 00-01 | Forty tests and a counterexample | what one evaluation settles; where Euler's polynomial fails, and why; tests sample, proofs cover |
-| 00-02 | A failed proof names the input nobody tested | Lean's message about `clamp` as a map of untested inputs; the assumption the tests made silently; failed is not always false |
-| 00-03 | Your first proof, step by step | goals, hypotheses and proof states; a three-step proof read aloud; six symbols |
-| 00-04 | Who checks the checker | statement versus proof; the small checker and its untrusted helpers; what a `sorry` warning means |
-| 00-05 | Your workbench and how this course works | setup, `./prove doctor` and the Infoview; the lesson loop, hints and calibration; versions, AI rules, privacy |
+| 00-01 [E] | Forty tests and a counterexample | what one evaluation settles; where Euler's polynomial fails, and why; tests sample, proofs cover |
+| 00-02 [E] | A failed proof names the input nobody tested | Lean's message about `clamp` as a map of untested inputs; the assumption the tests made silently; failed is not always false |
+| 00-03 [E] | Your first proof, step by step | goals, hypotheses and proof states; a three-step proof read aloud; six symbols |
+| 00-04 [E] | Who checks the checker | statement versus proof; the small checker and its untrusted helpers; what a `sorry` warning means |
+| 00-05 [E] | Your workbench and how this course works | setup, `./prove doctor` and the Infoview; the lesson loop, hints and calibration; versions, AI rules, privacy |
 
 Also here: the AI item `00-ai1`, an assistant's claim to judge. No gate, no review; predictions here never count toward calibration.
 

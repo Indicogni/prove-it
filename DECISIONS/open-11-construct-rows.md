@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11 Construct rows chapter 11 needs
 
-Status: open, **blocking for §16.2** (integrator: schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in the chapters' `chapter.json` files, in one change; engine owner: registry demo regions in `tools/registry/core/Constructs.lean`). The chapter cannot fix this itself: it must not edit `generated/schedule.constructs.json`. `./prove check chapters/11-stuck --reference` must report 0 not met; it reports "0 in starter state, 46 passed, 30 as expected, 15 not met" (fixer round 2, 2026-12-01). Chapter 11 is not done until the rows of the first section land. Recorded 2026-12-01 by the chapter 11 lead; updated by the fixer, rounds 1 and 2.
+Status: resolved; chapter applied 2026-12-01 (fixer round 3, "Chapter applied", below). Engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open, **blocking for §16.2** (integrator: schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in the chapters' `chapter.json` files, in one change; engine owner: registry demo regions in `tools/registry/core/Constructs.lean`). The chapter cannot fix this itself: it must not edit `generated/schedule.constructs.json`. `./prove check chapters/11-stuck --reference` must report 0 not met; it reports "0 in starter state, 46 passed, 30 as expected, 15 not met" (fixer round 2, 2026-12-01). Chapter 11 is not done until the rows of the first section land. Recorded 2026-12-01 by the chapter 11 lead; updated by the fixer, rounds 1 and 2.
 
 ## The request, complete (fixer round 2)
 
@@ -96,3 +96,29 @@ The chapter cannot write around the syntax rows: every item above states or prov
 | lessons 11-01 to 11-05 prose | constants as code spans, not `{{name …}}` | the rows land: write `{{name ite_eq_left}}` and the others |
 
 After the rows land, run `./prove check chapters/11-stuck --reference`; it must print "0 not met", and only then is chapter 11 done (§16.2). Append "Chapter applied" here.
+
+## Integrator resolution (2026-12-01)
+
+**Resolved.** Syntax rows: `+`, `*` at 01-01; `%`, `<`, `≤` at 01-02; term `rfl` at 01-05; `α × β` at 02-01 (the first lesson on every path before 11-01 that names the product type; it does not count toward the cap, like `Option`); `Nat.zero`, `Nat.succ`, `List.nil`, `List.cons` at 02-02, which comes before 08-01 on every path. Constants: 11-01 `ite_eq_left`, `ite_eq_right`, `Nat.dvd_mul_left`; 11-03 `Nat.dvd_mul_right_of_dvd`, `Nat.dvd_mul_left_of_dvd`, `Nat.mod_lt` (math-express skips 09-03; the row is on every path because 11-03 shows the card to every reader); 11-04 `Nat.mul_dvd_mul`. `List.length_append` (07-05), `Nat.dvd_add` (04-03), `Nat.dvd_mul_right` (10-01) and `Nat.add_mul`, `Nat.mul_add` (07-02, 07-05) are introduced earlier on every path through 11-0x, so 11-03 and 11-05 need no rows for them. The engine registered every constant.
+
+Verified on the real tree: `./prove check chapters/11-stuck --reference` reports 0 not met; `--gate 11` and its twin pass. The chapter may remove the `search = true` workarounds of its restore table and write `{{name …}}`.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Rows (registry):** **Resolved (engine half).** Registered with `#check` demo regions: `ite_eq_left`, `ite_eq_right`, `Nat.dvd_mul_left`, `Nat.dvd_mul_right`, `Nat.dvd_add`, `Nat.dvd_mul_right_of_dvd`, `Nat.dvd_mul_left_of_dvd`, `Nat.mod_lt`, `List.length_append`, `Nat.add_mul`, `Nat.mul_add`; `α × β`, `List.nil`, `List.cons`, `Nat.zero` and `Nat.succ` were registered and now have rows.
+
+## Chapter applied (2026-12-01, fixer round 3)
+
+Restore step done.
+
+1. `./prove check chapters/11-stuck --reference` → "0 in starter state, 61 passed, 30 as expected, 0 not met". Starters: "32 in starter state, 29 passed, 30 as expected, 0 not met". `--gate 11` and `--gate 11 --twin` with `--reference`: "goal met" on the Lean file and on `ANSWERS.toml`.
+2. `search = true` removed from the four items of the restore table (`11-01-ex1`, `11-01-ex2`, `11-02-ex2`, `11-review`), and also from the six other items whose comment named a missing row (`11-04-ex1`, `11-04-ex2`, `11-04-ex2m`, `11-05-ex2`, `11-05-ex2m`, `11-05-ex3`). Each `--reference` run reports "tactics within the 11-0N policy". Each `check.toml` comment now names the row it relies on.
+   - **Kept.** The gate and the twin keep `search = true`, which §3.7 rule 6 allows at 11-03. Their `ite_eq_left`/`ite_eq_right` are 11-01 rows, and math-express reaches 11-03 without 11-01. Without the line, the gate reference failed with 5 findings: "`ite_eq_left` is not available yet at lesson 11-03; it is introduced later". `11-03-st` keeps it for the same reason, with `Nat.dvd_mul_left`, also an 11-01 row. `11-03-ex1`, `11-03-ex2` and `11-03-ex2m` keep it by design: finding a lemma with no row (`List.length_reverse`, `Nat.mod_le`, `Nat.dvd_sub`, `Nat.dvd_add_right`) is the exercise.
+3. `{{name …}}` in the prose:
+   - 11-01: `ite_eq_left`, `ite_eq_right`, `Nat.dvd_trans`.
+   - 11-03: `Nat.mul_add`, `List.length_append` (twice), `Nat.dvd_add`, `Nat.dvd_mul_right_of_dvd`, `Nat.mod_lt` (twice), `Nat.dvd_trans`.
+   - 11-04: `Nat.dvd_mul_left_of_dvd`.
+   - Left as code spans: applications such as `ite_eq_left hc` and `Nat.dvd_mul_right a b`, which are terms rather than names; mentions of a constant before its row (the 11-01 table's `Nat.dvd_mul_right_of_dvd`, lesson 11-03); and `Nat.dvd_mul_left` in 11-03, which is not introduced on math-express.
+   - `node site/build.mjs`: no `{{name}}` warning; each renders as a reference link.

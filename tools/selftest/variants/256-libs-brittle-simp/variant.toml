@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "a non-terminal `simp` that breaks on the second library variant: fail (library variant)"
+item    = "42-02-ex1"
+file    = "Robust.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "library-variants"
+message = 'does not pass against the library variant `Lib.v2`'
+tolerate = ["builds"]
+owner   = "CLI"

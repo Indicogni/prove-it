@@ -37,3 +37,7 @@ Resolved: one format, the site's. `./prove dev labs` now reads the same file `si
 ## Chapter applied (2026-12-01, chapter 01 fixer)
 
 Three models are committed under `labs/models/evaluation-stepper/01-values-types-functions/demos/`: `RewriteOrder` (01-01: `double (1 + 2)` in two orders, Euler at 40), `AverageFrames` (01-03: `average 4 7`, `twice double 5`) and `SumToFrames` (01-00 and 01-05: `sumTo 3`, and `sumTo n` with a stuck claim whose `out` is the new demo `demos/SumToStuck.lean`, `expect = "error rfl-failed"`). `./prove dev labs` on the three keys: "double-inner 3 steps, double-outer 4 steps, euler-40 3 steps", "average-4-7 3 steps, twice-double-5 5 steps", "sumto-3 7 steps, sumto-n 0 steps, stuck". 01-00, 01-01 and 01-03 set `lab: evaluation-stepper` with their `lab_model`; 01-05 keeps its Proof Theater and embeds the `SumToFrames` stepper in REASON. The static frame lists and their "checked by Lean" previews are gone from 01-00, 01-01 and the LAB of 01-03 (the `(· + 3)` frames moved to 01-03 REASON, after `·` is taught).
+
+## Chapter applied (2026-12-01, chapter 02 fixer, round 3)
+
+`labs/models/evaluation-stepper/02-data-you-define/examples/ListLength.json` is committed (`./prove dev labs`: "length 5 steps, append 3 steps"); 02-03 and 02-00 set `lab: evaluation-stepper`, `lab_model: 02-data-you-define/examples/ListLength`, and embed it in LAB.

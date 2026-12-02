@@ -138,7 +138,7 @@ All three answers are functions, written with `fun`. Inside, apply the rules to 
 
 ### 03-02-ex3 hint 3
 
-`chain` is `fun hp => g (f hp)`. `fan_out` starts `fun hp => ⟨f hp,`. `even_ladder` starts `fun h => ⟨h,`. If you apply `even_add_two`, write `_` for its number, and let Lean work it out from the goal (lesson 03-03 explains `_`). In GAPs at this point of the course, do not write the sum `n + 2` out.
+`chain` is `fun hp => g (f hp)`. `fan_out` starts `fun hp => ⟨f hp,`. `even_ladder` starts `fun h => ⟨h,`. If you apply `even_add_two`, write `_` for its number, and let Lean work it out from the goal (lesson 03-03 explains `_`).
 
 ### 03-02-ex3 hint 4
 
@@ -190,7 +190,7 @@ An equation between computed values, about fixed values, is proved by running th
 
 ### 03-03-ex2 hint 3
 
-`ok_200` is the same one-line proof as `ok_204`, `by rfl`; in a GAP, write the tactic `by rfl`, not the term `rfl`. `table_and_404` starts `⟨table_ok,` and ends with the supplied fact about 404.
+`ok_200` is the same one-line proof as `ok_204`, `by rfl`. `table_and_404` starts `⟨table_ok,` and ends with the supplied fact about 404.
 
 ### 03-03-ex2 hint 4
 
@@ -325,7 +325,7 @@ The message names two sorts. A `Bool` such as `okCodesCheck` is data, of sort `T
 
 ### 03-review hint 3
 
-Replace the teammate's line with one tactic that runs the computation inside the proof: `rfl`, which computes both sides and compares them, or `decide`, which runs the statement's decision procedure. The region sits inside a `by` block, so write the tactic `rfl` on its own line; in a GAP, the course's rule is the tactic, not `exact rfl`.
+Replace the teammate's line with one tactic that runs the computation inside the proof: `rfl`, which computes both sides and compares them, or `decide`, which runs the statement's decision procedure. The region sits inside a `by` block, so write the tactic `rfl` on its own line.
 
 ### 03-review hint 4
 

@@ -1,22 +1,21 @@
 # SPDX-License-Identifier: MIT
 # Protected answers of 11-05-st, read from the stuck goal of chapters/11-stuck/demos/ShuttleStuck.lean
 # at anchor d4 (generated/states/11-stuck/demos/ShuttleStuck.json).
-# Single strings and no `lesson` key until `--reference` grades lists
-# (DECISIONS/open-07-04-answers-reference.md); the README asks for these exact forms. Restore then:
-#   bad_value = ["5", "departure k = 5"]
-#   reached   = ["no", "No", "NO"]
-#   kind      = ["c", "C", "(c)"]
-#   repair    = ["A", "a"]
-# and lesson = "11-05" on each table.
+# Lists and `lesson` keys restored in chapter fixer round 3 (DECISIONS/open-11-integrator-requests.md
+# §2); the first entry of each list is the form the README suggests.
 
 [bad_value]
-answer = "5"
+answer = ["5", "departure k = 5"]
+lesson = "11-05"
 
 [reached]
-answer = "no"
+answer = ["no", "No", "NO"]
+lesson = "11-05"
 
 [kind]
-answer = "c"
+answer = ["c", "C", "(c)"]
+lesson = "11-05"
 
 [repair]
-answer = "A"
+answer = ["A", "a"]
+lesson = "11-05"

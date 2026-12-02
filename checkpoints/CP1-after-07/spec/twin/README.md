@@ -8,10 +8,6 @@ lesson: 07-05
 
 # Checkpoint 1 twin, blank page: bounded sequences
 
-> **Not gradable yet.** As for the primary item, the grader cannot check this twin in place yet
-> (`./prove check --checkpoint 1 --twin` prints "not implemented yet"). "How to check today" in
-> `../../README.md` says what works.
-
 Take this twin at least a day after a failed attempt at `../README.md`, or as a second pass. It
 asks for the same skills over sequences of natural numbers.
 
@@ -64,18 +60,18 @@ Axioms, witness and tactic policy are those of the primary item (`../README.md`)
 constructive list for every statement (and the same trap: split an `∧` before `omega`); the
 hidden `first_three_witness` applies `bounded_first_three` to `seven`, and `exceeds_witness`
 applies `not_bounded_of_exceeds` to `a`; what the course has introduced by lesson 07-05 on every path;
-witnesses written as variables, numerals or functions of the file; `Bounds` and the logical
+witnesses that may be any expression, with the arithmetic left to `omega`; `Bounds` and the logical
 symbols inside `Bounded`, never the sequences of Part B.
 
 ## What the grader checks
 
-Once the checkpoint check lands, `./prove check --checkpoint 1 --twin` grades this file, and
-`./prove check checkpoints/CP1-after-07/spec/twin` grades it alone. The checks and how far to trust a local pass are those of the primary item: the
+`./prove check --checkpoint 1 --twin` grades this file with the rest of the checkpoint, and
+`./prove check checkpoints/CP1-after-07/spec/twin` grades it alone. The checks and how far to
+trust a local pass are those of the primary item: the
 statement lock, one proved slot per pair, no `sorry` outside the unchosen slots, the
 constructive axiom list, the vocabulary of `Bounded`, all nine Part B theorems, the tactic
 policy of lesson 07-05, the constructs a gate refuses, and hidden checks that use your theorems.
 The statement lock, the axiom list and the kernel replay are hard to fake; the tactic policy is
 honour-system level on your own machine.
 
-Done when: `./prove check --checkpoint 1 --twin` prints "goal met: pass". That command does not
-grade yet; see the notice at the top.
+Done when: `./prove check --checkpoint 1 --twin` prints "goal met: pass" for `spec`.

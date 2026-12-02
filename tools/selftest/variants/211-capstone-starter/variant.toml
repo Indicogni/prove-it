@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "`check --capstone essentials` as shipped: every part in its starter state; `templates/` is not graded (open-capstone-essentials-engine §1)"
+item     = "capstone-essentials-sort"
+command  = "check --capstone essentials"
+target   = "none"
+verdict  = "starter"
+exit     = 0
+message  = 'capstone-essentials: not passed yet: audit in its starter state; one of sort, sums must pass'
+absent   = 'Broken.lean|hints: '
+owner    = "CLI"

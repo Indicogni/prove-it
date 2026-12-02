@@ -1,0 +1,4 @@
+05-04-ex2m  CommonDivisorsShiftCore.lean  (theorem common_divisors_shift)
+elaborated: no errors
+chapters/05-connectives/exercises/04-ex2m-common-divisors-of-a-sum/CommonDivisorsShiftCore.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry common_divisors_shift); fill the GAP regions next

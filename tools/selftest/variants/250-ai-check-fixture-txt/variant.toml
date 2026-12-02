@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check` on a `.lean.txt` fixture: elaborated as a copy; `sorry` and a `native_decide` axiom named per theorem, the banned construct by line"
+item    = "05-01-ex1"
+command = "ai-check Native.lean.txt --against CONTRACT.lean"
+target  = "none"
+cwd     = "ai-check"
+exit    = 1
+check   = "axioms"
+message = 'the proof still contains `sorry` \(line 8, Double.double_add\)(.|\n)*native code evaluation(.|\n)*banned construct: `native_decide`|banned construct: `native_decide`(.|\n)*the proof still contains `sorry`'
+owner   = "CLI"

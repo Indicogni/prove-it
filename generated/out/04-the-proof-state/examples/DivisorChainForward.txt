@@ -1,3 +1,0 @@
-04-the-proof-state/examples/DivisorChainForward  DivisorChainForward.lean
-elaborated: no errors
-goal met: pass  (no sorry; axioms: propext)

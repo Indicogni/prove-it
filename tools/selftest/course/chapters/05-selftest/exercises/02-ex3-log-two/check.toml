@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry"
+goal    = "pass"
+locked  = ["log2_four"]
+witness = "none reason=planted item: a closed statement"

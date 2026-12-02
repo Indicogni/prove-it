@@ -8,6 +8,7 @@ import Prove.Workspace
 import Prove.Check
 import Prove.Dev.Registry
 import Grade.Mutation
+import Prove.Cmd.Deps
 /-!
 # Prove.Dev.Labs
 Lab data the engine generates (AUTHORING §7.13, §10.5). `./prove dev labs [--check] [<key>…]`
@@ -334,12 +335,20 @@ def plausibleData (c : Ctx) (key : String) : IO (Array String × Option Json) :=
                 ("flag", thms.any fun d => d.axioms.any (!standardAxioms.contains ·))]]
   for (pr, ln) in probes.zip probeAt do
     let inProbe := fun (r : Range) => r.line ≥ ln && r.line < ln + (Text.splitLines (jStr pr "code")).size
-    let ms := w.messages.filter fun m => m.part == .appended && inProbe m.range && m.severity != "information"
+    -- an `#eval`'s value, and the reply of `#print axioms`, `#check` and `#print` (information
+    -- messages that are no `#eval`'s: open-12-05-print-axioms-probe §1)
     let evs := w.evals.filter fun e => inProbe e.range
+    let ms := w.messages.filter fun m => m.part == .appended && inProbe m.range &&
+      (m.severity != "information" || !evs.any fun e => e.range.line ≤ m.range.line && m.range.line ≤ e.range.endLine)
     let says := "\n".intercalate ((ms.map (Text.trim ·.text)) ++ evs.map (Text.trim ·.text)).toList
     if says.isEmpty then ps := ps.push s!"{rel}: probe `{jStr pr "code"}` printed nothing"
+    -- a `#print axioms` reply that names an axiom outside the standard three flags
+    let extra := ms.any fun m => m.severity == "information" && (m.text.splitOn "depends on axioms").length > 1 &&
+      ((m.text.splitOn "sorryAx").length > 1 || (m.text.splitOn "_native").length > 1 ||
+        ((m.text.splitOn "[").getD 1 "" |>.splitOn "]" |>.headD "" |>.splitOn ", ").any fun a =>
+          !a.isEmpty && !standardAxioms.contains (Text.trim a))
     verdicts := verdicts.push (Json.mkObj [("tool", jStr pr "tool"), ("says", says),
-      ("flag", ms.any (·.severity == "error") || evs.any (Text.trim ·.text == "false"))])
+      ("flag", ms.any (·.severity == "error") || evs.any (Text.trim ·.text == "false") || extra)])
   IO.println s!"  {shown.size} lines; {", ".intercalate (verdicts.toList.map fun v => s!"{jStr v "tool"}{if (v.getObjValAs? Bool "flag").toOption.getD false then " flags" else " clear"}")}"
   return (ps, some (Json.mkObj [("v", 1), ("toolchain", Lean.githash),
     ("item", match fm.bind (·.str? "id") with | some i => toJson i | none => Json.null),
@@ -432,6 +441,26 @@ def arenaData (c : Ctx) (key : String) : IO (Array String × Option Json) := do
   return (ps, some (Json.mkObj [("v", 1), ("toolchain", Lean.githash), ("source", source), ("impl", impl),
     ("implText", block), ("inputs", inputs), ("statements", Json.arr stmtJson), ("mutants", Json.arr mutJson)]))
 
+/-! ## Blueprint Viewer -/
+
+/-- A Blueprint Viewer model (`stages`: repository paths of the same development at successive
+points, statements first) gives one graph per stage (`Prove.depsGraph`); problems: a missing file,
+a stage with an error. -/
+def blueprintData (c : Ctx) (key : String) : IO (Array String × Option Json) := do
+  let m ← readJson (labsModelsDir c "blueprint-viewer" / s!"{key}.json")
+  let stages := jStrs m "stages"
+  if stages.isEmpty then return (#[s!"{key}: the model lists no `stages`"], none)
+  let mut ps := #[]
+  let mut gs := #[]
+  for s in stages do
+    let p := c.layout.root / s
+    unless ← p.pathExists do ps := ps.push s!"{key}: stage {s} does not exist"; continue
+    let g ← depsOf c p
+    if (g.getObjValAs? Nat "errors").toOption.getD 0 > 0 then ps := ps.push s!"{key}: stage {s} has an error (./prove check {s})"
+    gs := gs.push g
+  return (ps, some (Json.mkObj [("v", 1), ("toolchain", Lean.githash), ("key", key),
+    ("title", jStr m "title"), ("stages", Json.arr gs)]))
+
 /-- `./prove dev labs [--check] [<key>…]`: write or check the generated lab data. -/
 def cmdDevLabs (c : Ctx) (args : List String) : IO UInt32 := do
   let check := args.contains "--check"
@@ -439,7 +468,7 @@ def cmdDevLabs (c : Ctx) (args : List String) : IO UInt32 := do
   let mut ok := true
   let mut n := 0
   for (lab, gen) in [("tactic-predictor", predictorData), ("evaluation-stepper", stepperData),
-      ("plausible-proof", plausibleData), ("mutation-arena", arenaData)] do
+      ("plausible-proof", plausibleData), ("mutation-arena", arenaData), ("blueprint-viewer", blueprintData)] do
     for key in ← modelKeys (labsModelsDir c lab) do
       unless only.isEmpty || only.contains key do continue
       n := n + 1
@@ -452,8 +481,10 @@ def cmdDevLabs (c : Ctx) (args : List String) : IO UInt32 := do
       if size > labBudget then
         IO.eprintln s!"problem: generated/labs/{lab}/{key}.json is {size / 1024} KB, over the {labBudget / 1024} KB budget (§7.13); split the model"
         ok := false; continue
-      ok := (← writeOrCheck c (labsDataFile c lab key) doc check) && ok
-  if n == 0 then IO.println "no lab models under labs/models/{tactic-predictor,evaluation-stepper,plausible-proof,mutation-arena}/"
+      -- the Blueprint Viewer's data is `generated/deps/<key>.json` (§7.13)
+      let out := if lab == "blueprint-viewer" then c.layout.generatedDir / "deps" / s!"{key}.json" else labsDataFile c lab key
+      ok := (← writeOrCheck c out doc check) && ok
+  if n == 0 then IO.println "no lab models under labs/models/{tactic-predictor,evaluation-stepper,plausible-proof,mutation-arena,blueprint-viewer}/"
   return if ok then exitPass else exitFail
 
 end Prove

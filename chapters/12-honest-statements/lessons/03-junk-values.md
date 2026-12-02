@@ -278,7 +278,7 @@ Many languages answer "no answer" with a sentinel: `-1` from a search, `null` fr
 :::
 
 :::from-math
-The mathematics library makes the same design choice for the real numbers. Buzzard's FAQ, linked in "The design", explains why, and lesson 31-04 works with it in the math package. The paper-reading rule carries over unchanged: at a zero divisor, compare what the statement says with what paper says.
+The mathematics library makes the same design choice for the real numbers: `x / 0` is `0`, so its law `x / x = 1` carries the hypothesis `x ≠ 0`, and the law without it is false at `x = 0`. The three facts, proved against Mathlib: {{live 12-honest-statements/live/RealQuotient}} Buzzard's FAQ, linked in "The design", explains why, and {{lesson 31-04}} works with it in the math package. The paper-reading rule carries over unchanged: at a zero divisor, compare what the statement says with what paper says.
 :::
 
 ## IN YOUR EDITOR

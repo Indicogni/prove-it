@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 Chapter 02: engine, site and integrator requests
 
-Status: engine items §1, §2 and §7 resolved 2026-12-01 by the engine owner (below); §2 chapter applied 2026-12-01. §8 to §11 added by the chapter 02 fixer, round 1 (2026-12-01); §12 added and §9 amended by the fixer, round 2 (2026-12-01). Otherwise open, not blocking (the blocking registry rows are in `open-02-registry.md`). Recorded 2026-11-30 by the chapter 02 lead. Each section names its owner, the evidence, what the chapter does now, and the request.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); engine items §1, §2 and §7 resolved 2026-12-01 by the engine owner (below); §2 chapter applied 2026-12-01. §8 to §11 added by the chapter 02 fixer, round 1 (2026-12-01); §12 added and §9 amended by the fixer, round 2 (2026-12-01). Otherwise open, not blocking (the blocking registry rows are in `open-02-registry.md`). Recorded 2026-11-30 by the chapter 02 lead. Each section names its owner, the evidence, what the chapter does now, and the request. Site requests resolved 2026-12-01 by the site owner (11; a note under each). §7 chapter applied 2026-12-01 by the chapter 02 fixer, round 3 (note under §7).
 
 ## 1. Message kinds for chapter 02's errors (engine)
 
@@ -63,6 +63,8 @@ On this pin `#eval` prints a structure value with no `deriving` clause (`demos/S
 
 **Request.** None beyond the chapter 01 request. When the format is agreed, the 02-03 builder commits `labs/models/evaluation-stepper/02-data-you-define/examples/ListLength.json`, and 02-03 and 02-00 switch to `:::lab evaluation-stepper`.
 
+**Chapter applied (2026-12-01, chapter 02 fixer, round 3).** Done: the model is committed and both lessons embed it; details in `open-02-integrator-requests.md` §5.
+
 ## Resolution of the engine items (engine owner, 2026-12-01)
 
 - **§1 Message kinds: resolved.** `generated/lean-kinds.json` has `missing-cases`, `redundant-alternative`, `invalid-field`, `no-printer` (the `Repr`/`ToString` message) and `guard-failed`, each with a probe region in `tools/registry/core/Kinds.lean`. Demos can drop their `#guard_msgs` pins and write `expect = "error <kind>"`.
@@ -101,6 +103,10 @@ Chapter applied, §2 (chapter 02 fixer, round 1, 2026-12-01): a failing hidden c
 
 **Request.** Let a lesson list a per-lane substitute for a recall id (for example `recall: [02-01-a|02-00-b, …]`), and let the site show the card of the reader's lane.
 
+**Site owner, 2026-12-01: resolved.** `recall: [02-01-a|02-00-b, …]`: the page shows the fast-lane card to a reader on the math fast lane (a path with the lane, Math lens) and the other card otherwise; without JavaScript, the first. The lint accepts card IDs joined by `|`.
+
+**Applied, 2026-12-01 (site fixer, spine review).** Substitutes are now in use in 01-06, 02-05, 02-06, 03-01, 03-02, 07-01, 08-01, 08-02, 08-03 and 09-01 (for example `02-01-a|02-00-b`, `02-03-b|02-00-a`, `01-05-b|00-01-a`). Where no fast-lane card teaches the same idea (`01-01-b`, `01-04-a`, `01-04-b`, `02-02-a`, `02-02-b`), the substitute is the nearest on-route card, since 01-00 and 02-00 hold exactly two cards each. The page now picks the card per path and lens (the build writes which card each route took), so math-express readers get the substitute too. A new build check fails a recall item when a route through the lesson takes none of its cards' lessons before it.
+
 ## 12. A named catch-all row passes a "no wildcard" item (engine)
 
 **Evidence.** `02-03-ex1` sets `constructs_deny = ["hole"]`, so `| Phase.active => true | _ => false` fails with "`_` (`hole`) is not allowed in this exercise". The same body with a name in place of `_`, `| Phase.active => true | other => false`, passes on a scratch copy patched per `open-02-registry.md` ("goal met: pass"): a bare name in a pattern is a variable that matches every phase, Lean accepts the definition with only the unused-variable warning, and the grader does not fail on warnings in learner definitions. The item's skill, listing every constructor, is then optional.
@@ -108,3 +114,17 @@ Chapter applied, §2 (chapter 02 fixer, round 1, 2026-12-01): a failing hidden c
 **What the chapter does now.** The README of `02-03-ex1` says that the item refuses `_`, that any name in that position is also a catch-all that defeats the purpose, and that Lean only warns about it. The `check.toml` comment says the same.
 
 **Request.** Either (a) a `constructs_deny` entry (for example `"catch-all"`) that refuses a `match` alternative whose whole pattern, or whose pattern for one discriminant, is a bare variable or `_`; or (b) a `check.toml` switch that fails an item on an unused-variable warning raised by a pattern in a learner definition.
+
+## Integrator resolution (2026-12-01)
+
+- **§4: resolved.** CURRICULUM's chapter 02 "Figures:" line ends "I21 and I44 also in 02-00".
+- **§5: resolved differently.** 02-00's commits no longer tag M57, M91 or M39; they tag M32 (placed in 07-01). M32 gets a placement `{ "lesson": "02-00", "note": "preview" }` in `M32.json` and in 02-00's `misconceptions`.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§8:** **Resolved** with open-01-engine-messages §2 ("write it from what the course has introduced" for a `def`).
+- **§9:** **Resolved.** `forbid_local` now applies to learner definitions: the cause was the decoder, which kept a quoted dotted key as the escaped name `«TournamentCount.BinTree.nodes»`. Keys of every by-name table are read unescaped (`tools/Common/CheckToml.lean`, build-time test). On a scratch copy, `02-03-ex2m` with `forbid_local = { "TournamentCount.BinTree.nodes" = ["TournamentCount.BinTree.leaves"] }` and `match t.leaves with …` prints "policy: `nodes` may not use `leaves` (directly or through a helper): this exercise asks you to write it yourself".
+- **§10:** **Resolved.** `./prove notes` takes exactly one argument; `--help` or any extra word is a usage error and writes nothing.
+- **§12:** **Deferred, with an estimate.** Refusing a bare-variable `match` pattern needs the worker to record, per alternative, whether a pattern identifier became a variable (about 25 lines, `Worker.Constructs` and a `catch-all` id). Planned before chapter 20; the README's honest wording stands.

@@ -3,6 +3,7 @@
 import Lean
 import Common
 import Grade.Ctx
+import Grade.Hypotheses
 /-!
 # Grade.Statement
 Check 7, the statement lock (AUTHORING §8.5): for each `locked` name, it exists, it was declared
@@ -98,8 +99,13 @@ def lockOne (c : GradeCtx) (check : CheckId) (n : String) : Array Finding := Id.
     fs := fs.push (Finding.mk' check .fail s!"`{n}` must be declared in your file" (decl := n) (line := line) (lesson := lesson))
   unless ci matches .thmInfo _ do
     let kind := match ci with | .axiomInfo _ => "an `axiom`" | .defnInfo _ => "a `def`" | .opaqueInfo _ => "an `opaque`" | _ => "not a theorem"
+    -- a theorem the kernel rejected is kept as an axiom by Lean: say so instead of blaming an
+    -- `axiom` nobody wrote (regression red team: a learner instance broke a course witness)
+    let rejected := (ci matches .axiomInfo _) &&
+      c.gradedOut.messages.any fun m => m.severity == "error" && line.all (· == m.range.line)
     fs := fs.push (Finding.mk' check .fail
-      s!"`{n}` is {kind}; it must be a `theorem` with a proof" (decl := n) (line := line) (lesson := lesson))
+      (if rejected then s!"`{n}` did not compile (Lean reported an error on it, see above), so Lean kept it as an `axiom`; fix that error first"
+       else s!"`{n}` is {kind}; it must be a `theorem` with a proof") (decl := n) (line := line) (lesson := lesson))
   unless ci.levelParams == locked.levelParams do
     fs := fs.push (Finding.mk' check .fail s!"`{n}` has different universe parameters from the given statement" (decl := n) (line := line) (lesson := lesson))
   if let some p := privateInStatement? c full then
@@ -183,8 +189,22 @@ def foldDefCaused (c : GradeCtx) (check : CheckId) (names : Array String) : Arra
     s!"{what} {if folded.size == 1 then "is" else "are"} stated about {defs}, so {if folded.size == 1 then "its statement" else "their statements"} changed with the type of {defs}, not by an edit of yours; {if folded.size == 1 then "it matches" else "they match"} again once {defs} has the type the starter gives (see the definition-bodies line)"
     (line := line)])
 
+/-- `./prove ai-check --against` (role `ai-check`): a statement that differs from the contract's
+only by reducible notation (`1440 > m` for `m < 1440`, `≥`, `≠`) means the same, and is advice
+(the strict lock and comparator still compare the written form), never drift. -/
+def notationOnly (c : GradeCtx) (n : String) : IO Bool := do
+  let some full := c.resolveInChallenge n | return false
+  let (some a, some b) := (c.challenge.find? full, c.graded.find? full) | return false
+  try runMeta c.graded (Meta.withReducible (Meta.isDefEq a.type b.type)) catch _ => return false
+
 def checkStatements : Check := fun c => do
   let (folded, one) := foldDefCaused c .statementLock c.req.locked
-  return one ++ (c.req.locked.filter (!folded.contains ·)).flatMap (lockOne c .statementLock)
+  let fs := one ++ (c.req.locked.filter (!folded.contains ·)).flatMap (lockOne c .statementLock)
+  if c.req.role != "ai-check" then return fs
+  fs.mapM fun f => do
+    if f.status == .fail && f.message.startsWith "statement was changed" && (← notationOnly c (f.decl.getD "")) then
+      let part := fun (a b : String) => (((f.message.splitOn a).getD 1 "").splitOn b).headD ""
+      return { f with status := .advice, message := s!"same statement as the contract up to notation: the contract has `{part "expected `" "`, found"}`, the file `{part "found `" "`"}`; it means the same, though the strict statement lock and comparator compare the written form" }
+    return f
 
 end Grade

@@ -12,7 +12,7 @@
    "id": "sumto-3"},
   {"stuck":
    {"message":
-    "Type mismatch\n  rfl\nhas type\n  ?m = ?m\nbut is expected to have type\n  sumTo n = n * (n + 1) / 2",
+    "Type mismatch\n  rfl\nhas type\n  ?m.1 = ?m.1\nbut is expected to have type\n  sumTo n = n * (n + 1) / 2",
     "claim": "sumTo n = n * (n + 1) / 2"},
    "steps": [],
    "id": "sumto-n"}],

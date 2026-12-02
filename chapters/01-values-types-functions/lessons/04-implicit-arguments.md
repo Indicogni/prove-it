@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: ["@f", (α := Nat), set_option, autoImplicit]
+constructs: ["{α}", "@f", (α := Nat), set_option, autoImplicit, Type]
 requires: []
 lens: both
 lab: none
@@ -36,7 +36,7 @@ choice: x | Lean accepts it and sets `α` to `Nat`, the default type for a numbe
 choice: z | Lean accepts it, and `five` is the number 5. | misc=implicit-ignored
 choice: y | An error: nothing in `always 5` says what `α` is. | correct
 choice: w | An error: `always` needs both of its arguments at once. | misc=partial-app-error
-feedback: x | A bare numeral does become a `Nat` (lesson 01-02), but that rule is about the numeral, and here the numeral is `n`, whose type is already `Nat`. `α` is the type of the ignored argument. Lean has no default for it, and nothing in `always 5` mentions it.
+feedback: x | A bare numeral does become a `Nat` ({{lesson 01-02}}), but that rule is about the numeral, and here the numeral is `n`, whose type is already `Nat`. `α` is the type of the ignored argument. Lean has no default for it, and nothing in `always 5` mentions it.
 feedback: y | Right. Lean fills `α` by looking at the other arguments and at the type you declared. Here there are neither, so it has nothing to fill `α` from, and it stops.
 feedback: z | `always 5` has not been given the argument it ignores, so it is a function still waiting for one ({{lesson 01-03}}), not a number. And to say what that function's type is, Lean needs `α`.
 feedback: w | Lean accepts a function applied to only some of its arguments: {{lesson 01-03}} showed that `average 4` is a function. The trouble here is a different argument, the one in braces.
@@ -312,7 +312,7 @@ An argument in a signature sits in brackets, and you have now seen two of the th
 
 :::figure I153 caption="What you're looking at: the three bracket shapes of a signature, ( ), { } and [ ], and who fills each kind of argument at a call: you, Lean by unification, or Lean by instance search." misread="implicit means optional"
 
-Round brackets, `( )`, mark an explicit argument: you fill it at the call. Curly braces, `{ }`, mark an implicit argument: Lean fills it by unification, and you may still fill it by hand with `(α := …)` or `@`. Square brackets, `[ ]`, mark an argument that Lean fills by searching a table of known answers, called instances; lesson 02-05 teaches them. The brackets say who fills an argument. Braces are not defaults: an implicit argument gets its value from the call it sits in, every time, or the call is refused.
+Round brackets, `( )`, mark an explicit argument: you fill it at the call. Curly braces, `{ }`, mark an implicit argument: Lean fills it by unification, and you may still fill it by hand with `(α := …)` or `@`. Square brackets, `[ ]`, mark an argument that Lean fills by searching a table of known answers, called instances; {{lesson 02-05}} teaches them. The brackets say who fills an argument. Braces are not defaults: an implicit argument gets its value from the call it sits in, every time, or the call is refused.
 
 A default is something else, and it lives in round brackets. `(tip : Nat := 10)` is an explicit argument that a call may leave out (`demos/DefaultArgument.lean`):
 
@@ -325,7 +325,7 @@ def withTip (bill : Nat) (tip : Nat := 10) : Nat := bill + tip
 
 ### A typo that becomes an argument
 
-From lesson 01-05 on, you write statements about your functions, and soon statements are the center of the course. If a misspelled variable in a statement quietly became a new variable, you would prove a different statement from the one you meant, and Lean would not say a word.
+From {{lesson 01-05}} on, you write statements about your functions, and soon statements are the center of the course. If a misspelled variable in a statement quietly became a new variable, you would prove a different statement from the one you meant, and Lean would not say a word.
 
 That is what plain Lean's `autoImplicit` option does to signatures. If you picked "it stops with an error" in commit b, you expected Lean to catch the slip: with the course's setting it does; with plain Lean's setting it does not. An **option** is a setting that changes how Lean reads your file, and `set_option` changes one: until the end of the enclosing section or namespace (or the file), or, with `in`, for the next command only. With `autoImplicit` on, any unknown name in a signature becomes an extra implicit argument:
 
@@ -372,11 +372,11 @@ A misspelled name in a signature is caught only when `autoImplicit` is off. With
 :::
 
 :::from-math
-Implicit arguments are the formal version of "where the domain is clear from context": the sets in g ∘ f stay unwritten, and Lean fills them by unification, or complains when the context does not determine them. A type is not a set, though: every value has exactly one type, and `x : α` is not a statement that could be false, as `x ∈ S` is. Lesson 32-01 shows what Lean uses for a set.
+Implicit arguments are the formal version of "where the domain is clear from context": the sets in g ∘ f stay unwritten, and Lean fills them by unification, or complains when the context does not determine them. A type is not a set, though: every value has exactly one type, and `x : α` is not a statement that could be false, as `x ∈ S` is. {{lesson 32-01}} shows what Lean uses for a set.
 :::
 
 :::not-proved
-Every value in this lesson is an evaluation at the inputs written: `twice exclaim "hi"` says nothing about other texts. The types say more. Lean checked `twice` once, for every `α`, so every call it accepts gives `f` and `x` matching types. But a type says what goes in and what comes out, not what is computed: `demos/TypeAsArgument.lean` gives a function that returns `x` unchanged the same type as `twice`. What a function computes at every input is the subject of proofs, from lesson 01-05 on.
+Every value in this lesson is an evaluation at the inputs written: `twice exclaim "hi"` says nothing about other texts. The types say more. Lean checked `twice` once, for every `α`, so every call it accepts gives `f` and `x` matching types. But a type says what goes in and what comes out, not what is computed: `demos/TypeAsArgument.lean` gives a function that returns `x` unchanged the same type as `twice`. What a function computes at every input is the subject of proofs, from {{lesson 01-05}} on.
 :::
 
 ## IN YOUR EDITOR

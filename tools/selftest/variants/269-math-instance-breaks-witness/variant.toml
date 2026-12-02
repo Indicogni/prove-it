@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: a learner `local instance` for `≤ ℝ` fails the statement lock, and the course witness that the kernel then rejects is named as not compiling, not as an `axiom` the learner wrote (regression red team)"
+item    = "31-03-ex1"
+file    = "TwoMulLe.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "statement-lock"
+message = '`hyps_sat` did not compile \(Lean reported an error on it, see above\), so Lean kept it as an `axiom`'
+absent  = '`hyps_sat` is an `axiom`'
+owner   = "GRADE"
+needs   = "math"

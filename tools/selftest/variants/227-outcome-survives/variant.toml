@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "outcome `survives spec`: a statement proved for the implementation that still accepts a wrong version meets it (a review whose flaw is a surviving mutant; open-12-gate-requests §3)"
+item    = "05-04-ex1"
+file    = "Cap.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'goal met: survives spec'
+owner   = "CLI"

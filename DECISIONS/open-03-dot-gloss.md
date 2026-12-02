@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 The gloss of `·` reads "focus on the next goal" inside `(· < 1000)`
 
-Status: open (site owner). Recorded 2026-12-01 by the chapter 03 fixer (round 2). Not blocking.
+Status: resolved 2026-12-01 by the site owner. Before: open (site owner). Recorded 2026-12-01 by the chapter 03 fixer (round 2). Not blocking.
 
 ## Evidence
 
@@ -14,3 +14,5 @@ Nothing; the chapter does not edit `site/lib`. The lesson text does not name the
 ## Request
 
 Make the gloss depend on context: a `·` directly after `(` (or inside parentheses, before a `)` on the same line) is "the argument of this small function"; a `·` at the start of a tactic line keeps "focus on the next goal".
+
+**Site owner, 2026-12-01: resolved.** In code, `·` inside parentheses reads "the argument of this small function" and at the start of a tactic line "focus on the next goal"; in prose it reads "times" between digits and nothing elsewhere.

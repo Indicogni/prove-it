@@ -39,16 +39,16 @@ Both GAPs use hypotheses rather than build something new. In `uncurry_rule` the 
 The full solution is `solutions/chapters/05-connectives/exercises/01-ex2-uncurry-the-edit-rule/EditRuleShapes.lean`.
 
 ### 05-01-ex2m hint 1
-`dvd_chain_paired`: you hold the step rule as two arrows, and `h`, which packs `a ∣ b` and `b ∣ c` into one pair; you must show `a ∣ c`. `dvd_chain_four`: you know `a ∣ b`, `b ∣ c` and `c ∣ d`, all packed into one hypothesis `h`, and must show `a ∣ d`.
+`sum_paired`: you hold the sum rule as two arrows, and `h`, which packs `a ∣ b` and `a ∣ c` into one pair; you must show `a ∣ b + c`. `bound_of_triple`: you know `d ∣ a`, `d ∣ b` and `0 < a + b`, all packed into one hypothesis `h`, and must show `d ≤ a + b`.
 
 ### 05-01-ex2m hint 2
-In the first GAP, `h` is a conjunction: take it apart with `obtain`, then call the arrow `step` on both halves, as in the code variant. In the second, `h` is a conjunction of three facts. Take it apart with `obtain` first (the "use" column of the grid, figure I168 in 05-01), then use transitivity twice.
+In the first GAP, `h` is a conjunction: take it apart with `obtain`, then call the arrow `add` on both halves, as in the code variant. In the second, `h` is a conjunction of three facts. Take it apart with `obtain` first (the "use" column of the grid, figure I168 in 05-01), then build `d ∣ a + b` and bound it.
 
 ### 05-01-ex2m hint 3
-The first GAP starts `obtain ⟨hab, hbc⟩ := h` and ends `exact step hab hbc`. In the second the lemma is `Nat.dvd_trans` (lesson 04-04), and it starts `obtain ⟨hab, hbc, hcd⟩ := h`.
+The first GAP starts `obtain ⟨hab, hac⟩ := h` and ends `exact add hab hac`. The second starts `obtain ⟨hda, hdb, hpos⟩ := h`; its last line is `Nat.le_of_dvd` applied to `hpos` and to `Nat.dvd_add` of the two divisibility facts.
 
 ### 05-01-ex2m hint 4
-The full solution is `solutions/chapters/05-connectives/exercises/01-ex2m-chain-of-divisors/DivisorChainCore.lean`.
+The full solution is `solutions/chapters/05-connectives/exercises/01-ex2m-paired-divisor-facts/PairedDivisorCore.lean`.
 
 ### 05-01-st hint 1
 The goal is `canEdit`. Two rules end in `canEdit`, so either could be the last step of a proof. Only one of them has a condition that the context can prove.
@@ -69,11 +69,11 @@ The full solution is `solutions/chapters/05-connectives/exercises/01-st-apply-th
 - *Which hypothesis or definition, if changed, breaks it:* "If `rule` in `uncurry_rule` needed a third condition, the pair would supply only two, and the proof would break. If the rule in `signed_in_of_edit` concluded only `editor`, nothing would give `signedIn`."
 - *What this proof does not establish:* "That any user is signed in or may edit, or anything about the code of a real access check: the atoms are bare propositions."
 
-**A good answer, for 05-01-ex2m (the divisor chain):**
+**A good answer, for 05-01-ex2m (paired divisor facts):**
 
-- *What I proved:* "A step rule for divisibility given as two arrows gives the same rule with one paired condition; and divisibility chains through four numbers."
-- *What breaks it:* "If one link in `h` were turned around, for example `c ∣ b` in place of `b ∣ c`, the chain would break, and the proof with it."
-- *What it does not establish:* "Anything about `Int`, or which numbers divide which. It rests on the library lemma `Nat.dvd_trans`."
+- *What I proved:* "The sum rule for divisors given as two arrows gives the same rule with one paired condition; and a common divisor of two numbers is at most their sum when the sum is positive."
+- *What breaks it:* "If `h` lost `0 < a + b`, the bound would be false: 5 divides 0 and 0, and 5 is not at most 0 + 0."
+- *What it does not establish:* "Anything about `Int`, or which numbers divide which. It rests on the library lemmas `Nat.dvd_add` and `Nat.le_of_dvd`."
 
 **A weak answer:** "I took the pair apart and used the rule, and Lean accepted it."
 
@@ -106,16 +106,16 @@ The goal `canView` has no "or" in it, so nothing needs choosing; each case is cl
 The full solution is `solutions/chapters/05-connectives/exercises/02-ex2-who-can-view/ViewRule.lean`.
 
 ### 05-02-ex2m hint 1
-In the first case `a` divides `b`; in the second, `a` divides `c`. In both you must show that `a` divides `d` or `a` divides `e`.
+In the first case `a` divides `b`; in the second, `b` divides `a`. In both you must show that `a ≤ b` or `b ≤ a`.
 
 ### 05-02-ex2m hint 2
-The goal is an "or", so each case starts with a choice: `left` or `right` (the `∨` row of the grid in `CONCEPTS.md`). In the first case, `a ∣ b` and `b ∣ d` chain to `d`, not to `e`. Then close the side you chose with transitivity of divisibility.
+The goal is an "or", so each case starts with a choice: `left` or `right` (the `∨` row of the grid in `CONCEPTS.md`). In the first case, `a ∣ b` and `0 < b` bound `a` by `b`, not the other way. Then close the side you chose with the library fact that ends in `≤`.
 
 ### 05-02-ex2m hint 3
-The first case starts with `left`, then uses `Nat.dvd_trans hab hbd`. The second case is the mirror image.
+The first case starts with `left`, then uses `Nat.le_of_dvd hb hab`. The second case is the mirror image.
 
 ### 05-02-ex2m hint 4
-The full solution is `solutions/chapters/05-connectives/exercises/02-ex2m-a-fork-of-divisors/DivisorForkCore.lean`.
+The full solution is `solutions/chapters/05-connectives/exercises/02-ex2m-which-way-it-divides/DivisorOrderCore.lean`.
 
 ### 05-02-st hint 1
 Whichever of the three sign facts holds for `x`, show the matching fact in the goal, whose three sides come in the opposite order. `x < 0` matches the side at the far right of the goal, `x = 0` the middle one, and `0 < x` the left one.
@@ -136,11 +136,11 @@ The full solution is `solutions/chapters/05-connectives/exercises/02-st-two-choi
 - *Which hypothesis or definition, if changed, breaks it:* "Without `editRule` the owner case breaks: being able to edit would no longer give viewing. Without `editorRule` the editor case breaks."
 - *What this proof does not establish:* "That the rules are the right policy, that a service enforces them, or anything about a real user: the atoms are bare propositions."
 
-**A good answer, for 05-02-ex2m (the divisor fork):**
+**A good answer, for 05-02-ex2m (which way it divides):**
 
-- *What I proved:* "If `a` divides `b` or `c`, and `b ∣ d` and `c ∣ e`, then `a` divides `d` or `e`. Each case reaches a different side of the goal."
-- *What breaks it:* "Dropping `hbd` breaks the first case and dropping `hce` the second."
-- *What it does not establish:* "Which side of the goal is true for given numbers, or that only one is. It rests on `Nat.dvd_trans`."
+- *What I proved:* "If one of two positive numbers divides the other, then one is at most the other, in the same direction. Each case reaches a different side of the goal."
+- *What breaks it:* "Dropping `hb` breaks the first case: 2 divides 0, and 2 is not at most 0. Dropping `ha` breaks the second."
+- *What it does not establish:* "Anything about two numbers neither of which divides the other, such as 2 and 3. It rests on `Nat.le_of_dvd`."
 
 **A weak answer:** "It proves view_rule by cases."
 
@@ -228,28 +228,28 @@ The first GAP is `exact hpq`. The second is one line that starts `exact h.mpr`.
 The full solution is `solutions/chapters/05-connectives/exercises/04-ex1-two-directions/IffBasics.lean`.
 
 ### 05-04-ex2 hint 1
-In `case mp` you know the user can edit, and you must show they are an editor or an owner, in that order. In `case mpr` you know they are an editor or an owner, in that order, and you must show they can edit.
+`suspended_cannot_edit` asks about every role at once, and `canEdit r Status.suspended` does not compute while `r` is unknown. In `can_edit_iff`, `case mp` knows the user can edit and must show the account is active and the role may edit while active; `case mpr` knows that and must show the user can edit.
 
 ### 05-04-ex2 hint 2
-Both GAPs use an "or" and then build one. Split the "or" you have into its two cases (05-02), and in each case pick the side of the goal that matches. In `case mp`, the "or" to split is the one `needRule` gives you when you call it on `hEdit`. In `case mpr`, first make the goal match what `grantRule` concludes, then split `hRole`.
+Split on what is unknown with `cases` (05-02): the role in the first theorem, the status in each GAP of the second. After a split every goal is about known constructors, so `canEdit` computes. When the same move fits every goal a split made, `<;>` runs it on all of them. A suspended case has an impossible hypothesis: an equation between two different constructors, which `nomatch` closes like a proof of `False`.
 
 ### 05-04-ex2 hint 3
-`case mp` starts `obtain hOwner | hEditor := needRule hEdit`; an owner lands on the right side of `editor ∨ owner`. `case mpr` starts `apply grantRule`.
+The first GAP is one line that starts `cases r <;>`. In `case mp` the active case is `exact ⟨rfl, h⟩`, and the suspended case first splits on `r`. In `case mpr` the active case is `exact h.2`, and the suspended case is one line that starts `exact nomatch`.
 
 ### 05-04-ex2 hint 4
 The full solution is `solutions/chapters/05-connectives/exercises/04-ex2-the-edit-policy/EditPolicyCore.lean`.
 
 ### 05-04-ex2m hint 1
-In the first bullet you know `c` divides `a`, and you must show `c` divides `b`. In the second you know `c` divides `b`, and you must show `c` divides `a`. The hypotheses say `a` divides `b` and `b` divides `a`.
+In the first bullet you know that `d` divides `a` and `b`, and you must show that it divides `a` and `a + b`. In the second you know that it divides `a` and `a + b`, and you must show that it divides `a` and `b`.
 
 ### 05-04-ex2m hint 2
-The supplied `constructor <;> intro h` has already split the iff into its two arrows and introduced the condition of each, so each bullet uses hypotheses only. Divisibility chains: if `x ∣ y` and `y ∣ z`, then `x ∣ z`. In each bullet, `h` is the first link, and one of `hab` and `hba` is the second.
+The supplied `constructor <;> intro h` has already split the iff into its two arrows and introduced the condition of each, so each bullet builds a pair from `h.1` and `h.2`. The first half of each pair is `h.1`. Left to right, the second half is a divisor of a sum. Right to left, `Nat.dvd_add_right h.1` is an iff between `d ∣ a + b` and `d ∣ b`; take the arrow you need out of it.
 
 ### 05-04-ex2m hint 3
-The lemma is `Nat.dvd_trans`. The first bullet is `exact Nat.dvd_trans h hab`; the second uses `hba` in the same place.
+The first bullet is `exact ⟨h.1, Nat.dvd_add h.1 h.2⟩`. The second starts `exact ⟨h.1, (Nat.dvd_add_right h.1).mp`.
 
 ### 05-04-ex2m hint 4
-The full solution is `solutions/chapters/05-connectives/exercises/04-ex2m-mutual-divisors/MutualDivisorsCore.lean`.
+The full solution is `solutions/chapters/05-connectives/exercises/04-ex2m-common-divisors-of-a-sum/CommonDivisorsShiftCore.lean`.
 
 ### 05-04-ex3 hint 1
 Left to right: you know `p`, and you know `q` or `r`; you must show "`p` and `q`" or "`p` and `r`". Right to left: you know one of those two pairs, and you must show `p` together with `q` or `r`. In share-policy words: a signed-in owner or editor is a signed-in owner or a signed-in editor, and back.
@@ -276,17 +276,17 @@ Read the error. The squiggle is under the argument, `hRole`. "has type" is what 
 The full solution is `solutions/chapters/05-connectives/exercises/04-st-the-wrong-direction/EditOfOwner.lean`. The model answer for `NOTES.md` is `EXPLAIN.md` in the same folder.
 
 ### 05-04 check your explanation
-**A good answer, for 05-04-ex2 (the edit policy):**
+**A good answer, for 05-04-ex2 (the edit policy, as code):**
 
-- *What I proved, and why the statement says what I meant:* "The policy's two rules, `grantRule` (owners and editors can edit) and `needRule` (only owners and editors can edit), give `canEdit ↔ editor ∨ owner`, so the order in which the roles are listed does not matter. `↔` asks for both directions, and each rule supplies one."
-- *Which hypothesis or definition, if changed, breaks it:* "Without `needRule` the `mp` direction breaks: nothing would say that a user who can edit has a role. Without `grantRule` the `mpr` direction breaks."
-- *What this proof does not establish:* "That a deployed service follows either rule: it takes them as hypotheses, and the atoms are bare propositions."
+- *What I proved, and why the statement says what I meant:* "Two facts about the function `canEdit`, for every role and status: a suspended account cannot edit, whatever the role; and `canEdit r s = true` exactly when the account is active and the role may edit while active. The `↔` gives both directions: whoever can edit has an active account, and for an active account the answer depends on the role alone."
+- *Which hypothesis or definition, if changed, breaks it:* "There are no hypotheses; the definition is what the proofs rest on. Changing the row `Role.owner, Status.suspended` to `true` breaks both theorems."
+- *What this proof does not establish:* "That a deployed service calls `canEdit` before every edit, or that roles and statuses are stored correctly. It is about the function, not about the system around it."
 
-**A good answer, for 05-04-ex2m (the mutual divisors):**
+**A good answer, for 05-04-ex2m (the common divisors of a sum):**
 
-- *What I proved:* "If `a ∣ b` and `b ∣ a`, then `c ∣ a` exactly when `c ∣ b`: numbers that divide each other have the same divisors. Each direction chains two divisibilities."
-- *What breaks it:* "`hab` serves one direction and `hba` the other, so dropping either breaks one direction."
-- *What it does not establish:* "That `a = b`, although that is also true for natural numbers. It rests on `Nat.dvd_trans`; `./prove axioms` shows what that lemma brings in."
+- *What I proved:* "`d` divides `a` and `b` exactly when it divides `a` and `a + b`: the two pairs have the same common divisors, which is the step Euclid's algorithm repeats."
+- *What breaks it:* "Dropping `d ∣ a` from both sides breaks the converse: 2 divides 1 + 1, and 2 does not divide 1."
+- *What it does not establish:* "Anything about `Int`, or how to compute a greatest common divisor. It rests on `Nat.dvd_add` and `Nat.dvd_add_right`; `./prove axioms` shows what they bring in."
 
 **A weak answer:** "I used constructor and then proved both cases, and Lean accepted it."
 
@@ -319,10 +319,10 @@ The full solution is `solutions/chapters/05-connectives/exercises/05-ex1-proofs-
 The full solution is `solutions/chapters/05-connectives/exercises/05-ex2-catch-the-clash/PolicyClash.lean`.
 
 ### 05-05-ex2m hint 1
-`dvd_three_clash`: two facts about a number `n`, and the goal is `False`. They combine into a fact about 2 and 3, and that fact is false. `two_dvd_of_dvd_witness`: the supplied `apply` line puts `n := 4` and `m := 12` into `two_dvd_of_dvd`, and each GAP below it is one hypothesis at those values.
+`dvd_three_clash`: two facts about a number `n`, and the goal is `False`. They combine into a fact about 2 and 3, and that fact is false. `divisor_le_witness`: the supplied `apply` line puts `n := 4` and `m := 12` into `divisor_le`, and each GAP below it is one hypothesis at those values.
 
 ### 05-05-ex2m hint 2
-Divisibility chains: from `2 ∣ n` and `n ∣ 3` you get `2 ∣ 3`, by `Nat.dvd_trans` (lesson 04-04). `decide` proves `¬ 2 ∣ 3`, a closed statement about numerals, and `absurd` turns the pair into any goal (05-03). For the witness, put the cursor in each GAP: the goal is a closed statement about numerals, such as `4 ∣ 12`, and `decide` evaluates it.
+Divisibility chains: from `2 ∣ n` and `n ∣ 3` you get `2 ∣ 3`, by `Nat.dvd_trans` (lesson 03-04). `decide` proves `¬ 2 ∣ 3`, a closed statement about numerals, and `absurd` turns the pair into any goal (05-03). For the witness, put the cursor in each GAP: the goal is a closed statement about numerals, such as `4 ∣ 12`, and `decide` evaluates it.
 
 ### 05-05-ex2m hint 3
 `dvd_three_clash` is one line that starts `exact absurd (Nat.dvd_trans h2 hn)`. Each witness GAP is one line, `decide`.
@@ -352,7 +352,7 @@ The full solution is `solutions/chapters/05-connectives/exercises/05-st-the-hidd
 **A good answer, for 05-05-ex2m (the hidden divisor clash):**
 
 - *What I proved:* "No even natural number divides 3: chaining `2 ∣ n` and `n ∣ 3` gives `2 ∣ 3`, which `decide` shows is false."
-- *What breaks it:* "The 3. If the multiple is not pinned at 3 but varies, as `m` in the corrected theorem, the chain gives `2 ∣ m`, which is true for many `m`, and the clash proof breaks; the witness applies the corrected theorem at `n := 4`, `m := 12`."
+- *What breaks it:* "The 3. If the multiple is not pinned at 3, the chain gives `2 ∣ m`, which is true for many `m`, and the clash proof breaks. The corrected theorem drops the parity demand and keeps what every divisor of a positive `m` satisfies, `n ≤ m`; its witness applies it at `n := 4`, `m := 12`."
 - *What it does not establish:* "Which corrected statement is the useful one. The witness checks one pair of values; it shows the corrected hypotheses are consistent, nothing more."
 
 **A weak answer:** "Lean accepted it, so the policy is consistent now."

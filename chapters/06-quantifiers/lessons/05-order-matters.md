@@ -78,7 +78,7 @@ Yes. `examples/QuantifierOrder.lean` proves it with `m = 0`:
 theorem zero_times_all : ∃ m : Nat, ∀ n : Nat, n * m = 0 := ⟨0, fun _ => by rfl⟩
 ```
 
-The pair gives the witness 0 and then a function: for any `n`, `n * 0` computes to `0`, because multiplication on `Nat` is defined by recursion on its second argument, here the known `0`, so `rfl` checks it (lesson 06-04, after `divides_multiple`, says why `a * 1` is different). The order `∃ … ∀ …` made the claim strong; it did not make it false.
+The pair gives the witness 0 and then a function: for any `n`, `n * 0` computes to `0`, because multiplication on `Nat` is defined by recursion on its second argument, here the known `0`, so `rfl` checks it ({{lesson 06-04}}, after `divides_multiple`, says why `a * 1` is different). The order `∃ … ∀ …` made the claim strong; it did not make it false.
 :::
 
 :::misconception M18 src=chapters/06-quantifiers/demos/WitnessTooEarly.lean
@@ -144,7 +144,7 @@ If you program: the `∀ n, ∃ m` order is a function you write, called once pe
 :::
 
 :::familiar math
-If you write proofs: this is "for each `n`, choose `m`" against "choose `m`; then for every `n`". In the first, the choice may be written `m(n)`. A rule `m(n)` of this kind is called a Skolem function, and `∀ n, ∃ m, P n m` holds exactly when one exists (proving the forward direction for every `P` uses the axiom of choice). Continuity and uniform continuity differ by the same switch (the note on continuity near the end of REASON).
+If you write proofs: this is "for each `n`, choose `m`" against "choose `m`; then for every `n`". In the first, the choice may be written `m(n)`. A rule `m(n)` of this kind is called a Skolem function, and `∀ n, ∃ m, P n m` holds exactly when one exists (proving the forward direction for every `P` uses the axiom of choice). Over `Nat` the paper proof needs no choice: let `m(n)` be the least witness. Lean can take the least witness too when `P` is decidable; for an arbitrary `P` it borrows decidability from `Classical`, which rests on choice. Continuity and uniform continuity differ by the same switch (the note on continuity near the end of REASON).
 :::
 
 ### Lean records the order
@@ -180,7 +180,7 @@ A hole created before a name was introduced cannot be filled with a term that me
 
 After the opening pair it is tempting to conclude that `∃ … ∀ …` is always the false order. Commit a's statement breaks that rule: `∃ m, ∀ n, n * m = 0` is true, with `m = 0`, as `zero_times_all` shows. One `m` can serve every `n` when the body does not need `m` to keep up with `n`.
 
-The opposite rule, that `∀ … ∃ …` is always true, fails too, and here a **restriction** decides. The domain stays what lesson 06-01 called it, the type a quantifier ranges over, here `Nat`; a bound or membership hypothesis restricts the range of values the statement talks about. Statement A holds on `Nat`. Restrict both of its quantifiers to the numbers below 5, with the same domain, and it becomes a different statement, and a false one: at `n = 4` no number below 5 is above it. `examples/QuantifierOrder.lean` refutes it, and since every quantifier is now bounded, `decide` can check every case:
+The opposite rule, that `∀ … ∃ …` is always true, fails too, and here a **restriction** decides. The domain stays what {{lesson 06-01}} called it, the type a quantifier ranges over, here `Nat`; a bound or membership hypothesis restricts the range of values the statement talks about. Statement A holds on `Nat`. Restrict both of its quantifiers to the numbers below 5, with the same domain, and it becomes a different statement, and a false one: at `n = 4` no number below 5 is above it. `examples/QuantifierOrder.lean` refutes it, and since every quantifier is now bounded, `decide` can check every case:
 
 ```lean
 theorem A_below_five_fails : ¬ ∀ n : Nat, n < 5 → ∃ m : Nat, m < 5 ∧ m > n := by
@@ -267,7 +267,7 @@ theorem one_is_biggest : ∃ m ∈ [3, 1, 4], ∀ x ∈ [3, 1, 4], x ≤ m := by
   decide -- @at s2 -- @safe
 ```
 
-Both quantifiers range over `Nat`, and a membership hypothesis restricts each to the fixed list (`∀ x ∈ xs, …` is `∀ x, x ∈ xs → …`, lesson 06-01), so each statement is closed and `decide` checks it member by member. Both are true here, and they still say different things. The first holds for every list, because `m` may be `x` itself; the Core exercise proves that. The second says the list has a **maximum**, one member at least as big as every member. For the empty list it is false, since no `m` is in `[]`, while the first is true there with nothing to check.
+Both quantifiers range over `Nat`, and a membership hypothesis restricts each to the fixed list (`∀ x ∈ xs, …` is `∀ x, x ∈ xs → …`, {{lesson 06-01}}), so each statement is closed and `decide` checks it member by member. Both are true here, and they still say different things. The first holds for every list, because `m` may be `x` itself; the Core exercise proves that. The second says the list has a **maximum**, one member at least as big as every member. For the empty list it is false, since no `m` is in `[]`, while the first is true there with nothing to check.
 
 The library computes the maximum as `List.max?`, which returns an `Option` (02-02): `some` of the largest member, or `none` for the empty list.
 
@@ -293,7 +293,7 @@ The library computes the maximum as `List.max?`, which returns an `Option` (02-0
 :::
 
 :::from-math
-Continuity and uniform continuity of a function `f` on ℝ differ only in quantifier order. Continuous: for every `x`, for every `ε > 0`, there is a `δ > 0` such that for every `y`, `|y − x| < δ` implies `|f y − f x| < ε`. Uniformly continuous: for every `ε > 0` there is a `δ > 0` such that for every `x` and `y`, the same. In the first, `δ` is chosen after `x` and may depend on it; in the second, one `δ` must serve every `x`. The square function is continuous on ℝ and not uniformly continuous: for every `δ > 0` and every `ε`, some `x`, `y` with `|y − x| < δ` have `|y² − x²| ≥ ε`; take `y = x + δ/2` and `x` large. Chapter 35 returns to this, with figure I14 again.
+Continuity and uniform continuity of `f` on ℝ differ only in quantifier order: continuous is `∀ x, ∀ ε > 0, ∃ δ > 0, ∀ y, |y − x| < δ → |f y − f x| < ε`, and uniformly continuous moves `∀ x` after `∃ δ`, so one `δ` must serve every `x`. The square function is continuous and not uniformly continuous, and the negation rule of {{lesson 06-06}} gives the second claim its shape: there is an `ε > 0` (take `ε = 1`) such that for every `δ > 0` there are `x`, `y` with `|y − x| < δ` and `|y² − x²| ≥ 1`. Take `x ≥ 1/δ` and `y = x + δ/2`; then `y² − x² = δx + δ²/4 ≥ 1`. Chapter 35 returns to this, with figure I14 again. Optional and ungraded, the Mathlib file proves that statement with `x = 1/δ`, and then `¬ UniformContinuous (fun x : ℝ => x ^ 2)` from it: {{live 06-quantifiers/live/SquareNotUniform}}
 :::
 
 :::paper
@@ -309,7 +309,7 @@ For B: suppose some natural number `m` is greater than every natural number. App
 :::
 
 :::from-code
-This chapter's AI item gives you an assistant's specification for request timeouts. Before you judge it, write down which of the two orders the specification states, and which one a per-request budget needs: a per-request budget and one global constant are different promises.
+This chapter's AI item, `06-ai1`, gives you an assistant's proof of the team's timeout contract. Before you judge it, write down which of the two orders the contract states and which one the assistant's theorem states: a per-request budget and one global constant are different promises.
 :::
 
 ## IN YOUR EDITOR
@@ -337,9 +337,9 @@ A passing file reports this:
 **Core**, in two lens variants; do either (8 minutes each).
 
 - `06-05-ex2` (code): a timeout per request when the cost function is unknown, and one timeout for a fixed nightly batch. Browser version: {{live 06-quantifiers/exercises/05-ex2-a-timeout-per-request/TimeoutPerRequest}}
-- `06-05-ex2m` (math): in every list, each member has a member at least as big; every number has a multiple at least as large as itself. Browser version: {{live 06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach}}
+- `06-05-ex2m` (math): in every list, each member has a member at least as big; every number has a multiple at least as large as itself; for every bound `k`, every number from some point on is at least `k`, while the swap, one point after which every number is at least every bound, is false and you refute it. Browser version: {{live 06-quantifiers/exercises/05-ex2m-as-big-as-each/AsBigAsEach}}
 
-**Off the clock.** `06-05-st` asks you to read the proof state of `demos/ConstantTimeout.lean`, find the step after which no tactic could finish, and prove a stricter version. `06-05-ex3` is the chapter's Stretch: state "every list is empty or has a maximum" yourself, compare with the locked statement, and prove it with `List.max?` and three library facts about it, whose cards and plain readings are in the Stretch's README.
+**Off the clock.** `06-05-st` asks you to read the proof state of `demos/ConstantTimeout.lean`, find the step after which no tactic could finish, and prove a stricter version. `06-05-ex3` is the chapter's Stretch: state "every list is empty or has a maximum" yourself, compare with the locked statement, and prove it with `List.max?` and three library facts about it, whose cards and plain readings are in the Stretch's README. The AI item `06-ai1` (in `ai/1-swapped-quantifiers/`) gives you an assistant's proof of the team's timeout contract and asks for a verdict with evidence.
 
 :::exercises
 

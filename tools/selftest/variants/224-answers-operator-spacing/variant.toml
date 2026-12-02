@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row      = "graded answers: spaces next to an operator do not count, and a trailing `--` comment is dropped (open-10-engine-requests §6.1)"
+item     = "05-06-ex3"
+command  = "check"
+verdict  = "pass"
+exit     = 0
+message  = 'goal met: every answer matches the protected answers'
+owner    = "CLI"

@@ -47,6 +47,28 @@ def appendedErrorsIn (c : GradeCtx) (n : Name) : Array WMessage :=
   (c.gradedOut.errors .appended).filter fun m =>
     (appendedDeclAt? c m.range.line).any (·.name == (privateToUserName n).toString)
 
+/-- Is `n` an auxiliary matcher (`Alerts.alerts.match_1`)? -/
+def isMatcherName (n : Name) : Bool := match n with
+  | .str _ s => s.startsWith "match_"
+  | _ => false
+
+/-- The same mutant in both files up to the names of the matchers its `match` reuses: Lean reuses
+an existing matcher of the same shape, the learner's in their file and a fresh one in the
+challenge, so the names differ while the matchers are the same (open-CP2-requests §3). Each pair
+of matchers, in order of use, must have the same type and value. -/
+def sameUpToMatchers (c : GradeCtx) (a b : ConstantInfo) : Bool :=
+  let canon := fun (e : Expr) => e.replace fun x => match x with
+    | .const n ls => if isMatcherName n then some (.const `_matcher ls) else none
+    | _ => none
+  let ms := fun (e : Expr) => e.getUsedConstants.filter isMatcherName
+  match a.value? (allowOpaque := true), b.value? (allowOpaque := true) with
+  | some va, some vb =>
+    a.type == b.type && canon va == canon vb && (ms va).size == (ms vb).size &&
+    ((ms va).zip (ms vb)).all fun (x, y) => match c.challenge.find? x, c.graded.find? y with
+      | some cx, some cy => cx.type == cy.type && ((cx.value? (allowOpaque := true)).map canon) == ((cy.value? (allowOpaque := true)).map canon)
+      | _, _ => false
+  | _, _ => false
+
 def checkMutation : Check := fun c => do
   let mut fs : Array Finding := c.req.mutationProblems.map (Finding.mk' .mutation .fail ·)
   let spec := c.req.mutationSpec.toName
@@ -77,7 +99,7 @@ def checkMutation : Check := fun c => do
     -- the mutant is the course's: a learner declaration that a name in its body now means fails it
     match c.challenge.find? mn, c.graded.find? mn with
     | some a, some b =>
-      if (infoDiff false a b).isSome then
+      if (infoDiff false a b).isSome && !sameUpToMatchers c a b then
         fs := fs.push (Finding.mk' .mutation .fail
           s!"the course's wrong versions of `{impl}` do not mean the same in your file: one of your declarations takes the name of something their code uses; rename it")
         continue
@@ -99,8 +121,12 @@ def checkMutation : Check := fun c => do
       else if m.hand then handSurvivors := handSurvivors.push m
       else sysSurvivors := sysSurvivors + 1
   if let some e := evalErr then
+    -- the grader's own names in Lean's text (`hm1`, `inputs`) mean nothing to a learner (CP2 §12c)
+    let why := if (e.splitOn "failed to synthesize").length > 1 && (e.splitOn "Decidable").length > 1 then
+        "Lean has no way to decide it on a concrete input; an inner `∀ x : T` or `∃ x : T` ranges over every value of `T`, so bound it by a list (`∀ x ∈ ys, …`)"
+      else e
     fs := fs.push (Finding.mk' .mutation .fail
-      s!"`{short}` could not be decided on the course's inputs, so it was not checked against wrong versions of `{impl}`: {e}. Keep it decidable: no `∃` or `∀` over an unbounded range inside it, and no definition by well-founded recursion"
+      s!"`{short}` could not be decided on the course's inputs, so it was not checked against wrong versions of `{impl}`: {why}. Keep it decidable: no `∃` or `∀` over an unbounded range inside it, and no definition by well-founded recursion"
       (decl := some short) (line := line))
   if let some e := shapeErr then
     fs := fs.push (Finding.mk' .mutation .fail

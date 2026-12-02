@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 02-00, commit b and "Definitions by cases": an enum prints with its namespace, and a match that
+# leaves out `Mod5.r4` is refused at the match, naming the missing constructor. The function is
+# named `double`, not `Mod5.double`: inside a definition named `Mod5.…` Lean prints the missing case
+# as a bare `r4`.
+expect = "sorry ResidueCases.double"
+# Lean adds the refused definition with `sorry` in its place; the error is pinned by #guard_msgs.

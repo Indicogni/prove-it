@@ -24,10 +24,18 @@ theorem seven_after_first (w : Nat) (hw : ¬ w = 0) : 7 ≤ quota w := by
 ```
 
 `omega` reads `hw` from the context: with `w ≠ 0`, `3 * w + 4` is at least 7. Keeping a corrected
-helper is also an honest fix in general, for example one that assumes `¬ w = 0`, or a helper
-`7 ≤ quota w` under that hypothesis. At this checkpoint the check refuses both: a statement you
-write cannot use `+`, `-`, `<` or `≤` yet (REVIEW.md says so), so dropping the helper is the fix
-the check accepts today.
+helper is an equally good fix, and the check accepts it. Two that pass:
+
+```lean
+theorem quota_step (w : Nat) (hw : ¬ w = 0) : quota w = quota (w - 1) + 3 := by
+  unfold quota
+  omega
+```
+
+with the main proof `rw [quota_step w hw]`, `unfold quota`, `omega`; or a helper
+`theorem seven_le (w : Nat) (hw : ¬ w = 0) : 7 ≤ quota w` proved by `unfold quota` and `omega`,
+with the main proof `exact seven_le w hw`. Either way the hypothesis the teammate left out is
+what makes the helper true.
 
 **The review comment (three sentences).**
 

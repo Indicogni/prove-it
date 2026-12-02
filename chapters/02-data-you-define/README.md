@@ -27,7 +27,7 @@ Every value a type allows is a value some function must handle, including values
 
 **Assumed knowledge:** chapter 01, or lesson 01-00 on the fast lane: `#eval`, `#check`, `def`, `fun`, `if … then … else`, implicit arguments, and tests written with `#guard` and `example … := rfl`. No functional programming and no proof experience are assumed.
 
-**Time:** about {{time 02 code}} minutes on the Code lens, {{time 02 math}} on the Math lens and {{time 02 both}} on Both, generated from the lessons' estimates.
+**Time:** about {{time 02 code}} on the Code lens, {{time 02 math}} on the Math lens and {{time 02 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -39,16 +39,16 @@ Every value a type allows is a value some function must handle, including values
 
 ## Lessons
 
-02-01, 02-02, 02-03 and 02-05 are Essentials; 02-04 and 02-06 are Core. 02-00, the math fast lane, replaces 02-01 to 02-04 for readers who already write proofs, and opens with a placement check. No lesson here proves a theorem: you write programs, and the checks evaluate them.
+[E] marks the Essentials lessons. 02-01, 02-02, 02-03 and 02-05 are Essentials; 02-04 and 02-06 are Core. 02-00, the math fast lane, replaces 02-01 to 02-04 for readers who already write proofs, and opens with a placement check. No lesson here proves a theorem: you write programs, and the checks evaluate them.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 02-00 | Lean for people who write proofs, part 2 | structures as products; inductive types as freely generated; definitions by cases and by recursion; types without junk (`Int`, fractions) |
-| 02-01 | Structures, and counting inhabitants | three ways to build a value; the dot as a function call; counting values by multiplying; zombie sessions; values without identity |
-| 02-02 | Inductive types are trees | constructors; enums, `Option`, `List` and `Nat` as finite trees; a constructor stores, it does not compute |
-| 02-03 | Pattern matching and structural recursion | `match`, rows tried in order, missing cases refused, wildcards and typos; recursion on the pieces of a value; `∘` and `\|>` |
+| 02-00 | Lean for people who write proofs, part 2 | structures as products (fractions); inductive types as freely generated (remainders mod 5, Peano numbers, trees); definitions by cases and by recursion; types without junk (`Int`, `Mod5`) |
+| 02-01 [E] | Structures, and counting inhabitants | three ways to build a value; the dot as a function call; counting values by multiplying; zombie sessions; values without identity |
+| 02-02 [E] | Inductive types are trees | constructors; enums, `Option`, `List` and `Nat` as finite trees; a constructor stores, it does not compute |
+| 02-03 [E] | Pattern matching and structural recursion | `match`, rows tried in order, missing cases refused, wildcards and typos; recursion on the pieces of a value; `∘` and `\|>` |
 | 02-04 | Make illegal states unrepresentable | constructors that carry their own data; expiry computed, not stored; two zeros; what a type still cannot say |
-| 02-05 | How Lean finds `+`, `==` and a printer: classes and instances | classes, instances and instance search; numerals and `OfNat`; `==`, printers and `deriving`; the `[ ]` binder |
+| 02-05 [E] | How Lean finds `+`, `==` and a printer: classes and instances | classes, instances and instance search; numerals and `OfNat`; `==`, printers and `deriving`; the `[ ]` binder |
 | 02-06 | Effects as values: `Option`, `Except`, `State` and `do` | failure as a value; bind, and `do` as a chain of binds; a state passed from step to step |
 
 Each lesson has a Warm-up and a Core exercise, the Core in a code and a math variant (02-00 and 02-04 have one Core); 02-03 adds a Stretch. Also here: the review `02-review` (an access table whose wildcard hides a case) and the AI item `02-ai1` (an assistant's fix for the session type). Chapter 02 has no gate.

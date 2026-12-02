@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01-02 Lesson 01-02 schedules nine constructs, with `Nat` twice
 
-Status: open. Blocking for 01-02's "lint: 0 errors" (§16.2). Owner: the integrator (the 01-02 row of `generated/schedule.constructs.json` and the matching list in `chapters/01-values-types-functions/chapter.json`, in one change), or the site (`isLibraryConstant` in `site/lib/lint.mjs`). Same family as `DECISIONS/open-01-03-front-matter-constructs.md` and `open-02-02-front-matter-constructs.md`. Recorded 2026-12-01 by the 01-02 lesson builder.
+Status: open. Blocking for 01-02's "lint: 0 errors" (§16.2). Owner: the integrator (the 01-02 row of `generated/schedule.constructs.json` and the matching list in `chapters/01-values-types-functions/chapter.json`, in one change), or the site (`isLibraryConstant` in `site/lib/lint.mjs`). Same family as `DECISIONS/open-01-03-front-matter-constructs.md` and `open-02-02-front-matter-constructs.md`. Recorded 2026-12-01 by the 01-02 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
 
 ## Evidence
 
@@ -25,6 +25,8 @@ The front matter copies the schedule exactly, duplicate included, as the chapter
 Preferred: drop the second `Nat` from the 01-02 row, and count the type constants `Nat`, `Int`, `Bool`, `String` as library constants in the cap (for example by checking each item against the construct registry's constant rows rather than by the dot). Either change alone does not clear the error: eight distinct items still exceed six.
 
 **Restore when resolved:** set the front matter `constructs` line to the new schedule row, rerun `node site/build.mjs`, `./prove dev gen --check` and `node scripts/ci/split-check.mjs`, and record the verdict lines in `AUDIT-LOG/01.md`.
+
+**Site owner, 2026-12-01: resolved.** Cause 2: the cap counts the items the construct registry marks `counts: true`, read from `generated/constructs.*.json` and, for tokens still waiting for their schedule row, `tools/registry/constructs.*.json`; each distinct item counts once; an unregistered item counts unless it is a dotted constant. The error lists the counted items. With the registry and schedule as they stand on 2026-12-01, `node site/build.mjs` reports no cap error in chapter 01.
 
 ## Integrator pass, 2026-12-01
 

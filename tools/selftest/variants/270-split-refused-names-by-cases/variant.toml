@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# The planted chapter copied to 12-selftest puts the item at lesson 12-01, which math-express
+# reaches without 09-01, 09-03 (split) while by_cases (05-06) and simp (10-01) are on every path.
+row     = "`split` at a lesson math-express reaches without 09 (12-01) is refused, and the refusal names the `by_cases` route (open-12-split-simpa-paths)"
+item    = "12-01-ex1"
+copy    = "chapters/05-selftest chapters/12-selftest solutions/chapters/05-selftest solutions/chapters/12-selftest"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'paths through lesson 12-01 do not include, so it cannot be used here; split the `if` yourself with `by_cases h : c`'
+owner   = "GRADE"

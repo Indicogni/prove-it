@@ -27,7 +27,7 @@ File: `capstones/essentials/sums/Sums.lean`
 
 ## The kills
 
-4. **`geoSkipFirst_killed`**, **`stepSumFromZero_killed`**, **`oddSumSlip_killed`**. Each says `¬ ∀ n, …`: the identity is false for the wrong sum. Prove it by assuming the identity for every `n` (`intro h`), choosing one `n` where it fails, and letting `simp` compute both sides there (`have h0 := h 0`, then `simp [the wrong sum, …] at h0`). Which `n` works? Compute a few values with `#eval` in a scratch file first. For `oddSumSlip`, look at what `2 * 0 - 1` is on `Nat`: the slip hides behind a junk value.
+4. **`geoSkipFirst_killed`**, **`stepSumFromZero_killed`**, **`oddSumSlip_killed`**. Each says `¬ ∀ n, …`: the identity is false for the wrong sum. Prove it by assuming the identity for every `n` (`intro h`), choosing one `n` where it fails, call it `n₀`, and letting `simp` compute both sides there: `have h1 := h n₀`, with your number in place of `n₀`, then `simp [the wrong sum, …] at h1`. Which `n₀` works? Compute both sides at a few values with `#eval` in a scratch file first, and take one where they differ. For `oddSumSlip`, `n = 0` will not do, since both sides are 0 there. The first step of `oddSumSlip`, at `n = 1`, uses `2 * 0 - 1`: what is that on `Nat`? The slip hides behind a junk value.
 
 ## The divisibility lemma
 
@@ -38,10 +38,10 @@ File: `capstones/essentials/sums/Sums.lean`
    Do not write `induction k / 2`. Induction on an expression that is not a variable quietly replaces the expression by a new variable, a move the Essentials path does not teach. The helper lemma says the same thing in the open.
 6. **`three_dvd_geo_witness`**: the line that applies `three_dvd_geo 5` is supplied; prove its hypothesis.
 7. **`three_dvd_geo_needs_odd`**: without the hypothesis, the statement is false. Find a `k` where 3 does not divide `geo k`.
-8. Run `./prove axioms capstones/essentials/sums/Sums.lean`. Every theorem should list only standard axioms, and none `sorryAx`.
+8. Run `./prove axioms capstones/essentials/sums/Sums.lean`. Every theorem should list only standard axioms, and none `sorryAx`. Then run `./prove check capstones/essentials/sums`, which grades this file alone with every check of the capstone's grader: the statement lock, the axioms, the witness, the hidden checks and the tactic policy.
 
 ## Then write it up
 
 Fill in `templates/STATEMENTS.md` for every theorem of this file, `templates/CONTRACT.lean` (the option (b) section), `templates/DECISIONS.md` and `templates/MEMO.md`, then do the audit part (`capstones/essentials/audit/README.md`).
 
-Done when: `./prove check --capstone essentials` prints "goal met: pass" for this file and for the audit part. That grader is not available yet (capstone README, "Checking your work"). Until it lands, `./prove axioms` on this file listing only standard axioms, and no `sorryAx`, is the check you can run: necessary, not sufficient.
+Done when: `./prove check capstones/essentials/sums` prints "goal met: pass" for `Sums.lean`, and then `./prove check --capstone essentials`, which grades this option and the audit part together, ends with "capstone-essentials: passed" (capstone README, "Checking your work").

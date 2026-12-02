@@ -3,9 +3,9 @@
 /-!
 # SortedOutput
 Core 09-06-ex2 (code). The program `sortlines` of lesson 09-06, with its theorem
-`sortNumbers_sorted` proved as the model. Two changed programs reuse its parts: `sortUpTo` keeps
-only the numbers up to a limit before sorting, and `addReading` puts one more number into the
-sorted output. Prove that each prints a sorted list, for every input. The shell `main` at the end
+`sortNumbers_sorted` proved as the model. Two changed programs reuse its parts: `addReading` puts
+one more number into the sorted output, and `addChecked` checks that number first, with `Except`
+and `do` as in lesson 02-06. What does each promise, for every input? The shell `main` at the end
 is supplied and unproved.
 -/
 namespace SortedOutput
@@ -34,22 +34,25 @@ def parseNumbers (lines : Array String) : List Nat :=
 def sortNumbers (lines : Array String) : List Nat :=
   insertionSort (parseNumbers lines)
 
-/-- The numbers up to `limit`, in input order. -/
-def parseUpTo (limit : Nat) (lines : Array String) : List Nat :=
-  (parseNumbers lines).filter (fun n => n ≤ limit)
-
-/-- A changed program: sort only the numbers up to `limit`. -/
-def sortUpTo (limit : Nat) (lines : Array String) : List Nat :=
-  insertionSort (parseUpTo limit lines)
-
-/-- Another changed program: one more reading `x`, put into the sorted output. -/
+/-- A changed program: one more reading `x`, put into the sorted output. -/
 def addReading (x : Nat) (lines : Array String) : List Nat :=
   insert x (sortNumbers lines)
 
+/-- Check a reading: one above `limit` is refused with a message. -/
+def checkReading (limit x : Nat) : Except String Nat :=
+  if x ≤ limit then Except.ok x else Except.error "reading above the limit"
+
+/-- A stricter program: check the new reading first. A refused reading stops the run with the
+message, and nothing is sorted or printed. -/
+def addChecked (limit x : Nat) (lines : Array String) : Except String (List Nat) := do
+  let y ← checkReading limit x
+  return addReading y lines
+
 #guard parseNumbers #["3", "x", "1"] == [3, 1]
 #guard sortNumbers #["30", "4", "x", "17"] == [4, 17, 30]
-#guard sortUpTo 20 #["30", "4", "x", "17"] == [4, 17]
 #guard addReading 10 #["30", "4", "x", "17"] == [4, 10, 17, 30]
+#guard (addChecked 50 10 #["30", "4", "x", "17"]).toOption == some [4, 10, 17, 30]
+#guard (addChecked 50 90 #["30", "4", "x", "17"]).toOption == none
 
 /-- Inserting into a sorted list gives a sorted list (lesson 09-05). -/
 theorem insert_sorted (x : Nat) (xs : List Nat) (h : Sorted xs) : Sorted (insert x xs) := by
@@ -87,17 +90,23 @@ theorem sortNumbers_sorted (lines : Array String) : Sorted (sortNumbers lines) :
   unfold sortNumbers
   exact insertionSort_sorted (parseNumbers lines)
 
-/-- What `sortUpTo` prints is sorted, for every limit and every input. -/
--- >>> GAP g1 (core): follow the model; only the list handed to the sort has changed.
-theorem sortUpTo_sorted (limit : Nat) (lines : Array String) : Sorted (sortUpTo limit lines) := by
+/-- What `addReading` prints is sorted, for every extra reading and every input. -/
+-- >>> GAP g1 (core): the last step is an `insert`; which theorem covers its input?
+theorem addReading_sorted (x : Nat) (lines : Array String) : Sorted (addReading x lines) := by
   sorry -- GAP
 -- <<< GAP g1
 
-/-- What `addReading` prints is sorted, for every extra reading and every input. -/
--- >>> GAP g2 (core): the last step is an `insert`; which theorem covers its input?
-theorem addReading_sorted (x : Nat) (lines : Array String) : Sorted (addReading x lines) := by
+/-- When `addChecked` succeeds, was the reading within the limit, and is the output sorted? -/
+-- >>> GAP g2 (core): unfold, take the `if` apart, then settle each case as the lesson's model does.
+theorem addChecked_ok (limit x : Nat) (lines : Array String) (out : List Nat)
+    (h : addChecked limit x lines = Except.ok out) : x ≤ limit ∧ Sorted out := by
   sorry -- GAP
 -- <<< GAP g2
+
+/-- Can the hypothesis of `addChecked_ok` hold? The reading 10, under the limit 100, with no other
+lines, is put through the theorem. -/
+theorem addChecked_ok_witness : 10 ≤ 100 ∧ Sorted [10] :=
+  addChecked_ok 100 10 #[] [10] rfl
 
 end SortedOutput
 

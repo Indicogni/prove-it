@@ -34,7 +34,7 @@ Until now, `decide` and `omega` were black boxes. This chapter opens them and ad
 
 **Assumed knowledge:** `rw` and the library lemmas (07-02), `omega` as a black box (07-05), `decide` on closed statements (01-05, 03-01), `Decidable` and `deriving DecidableEq` (02-05, 03-01), `induction` and `sumTo` (chapter 08), `Sorted` (09-02). No knowledge of how a tactic is implemented is assumed.
 
-**Time:** about {{time 10 code}} minutes on the Code lens, {{time 10 math}} on the Math lens and {{time 10 both}} on Both.
+**Time:** about {{time 10 code}} on the Code lens, {{time 10 math}} on the Math lens and {{time 10 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -46,17 +46,17 @@ Until now, `decide` and `omega` were black boxes. This chapter opens them and ad
 
 ## Lessons
 
-Essentials: 10-01, 10-02 and 10-05. Each lesson has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 10-05 adds a Stretch.
+[E] marks the Essentials lessons. Essentials: 10-01, 10-02 and 10-05. Each lesson has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 10-05 adds a Stretch.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 10-01 | `simp` is `rw` in a loop with a stopping rule | the simp set, normal forms, `simp only`, shrinking a `simp?` call |
-| 10-02 | Deciders: `decide`, `Decidable`, `omega` | three outcomes; an instance as a `Bool` with evidence; `omega`'s atoms |
+| 10-01 [E] | `simp` is `rw` in a loop with a stopping rule | the simp set, normal forms, `simp only`, shrinking a `simp?` call |
+| 10-02 [E] | Deciders: `decide`, `Decidable`, `omega` | three outcomes; an instance as a `Bool` with evidence; `omega`'s atoms |
 | 10-03 | `grind` | buckets, e-matching, arithmetic; a black box versus a real counterexample |
 | 10-04 | `try?` and the suggestion workflow | ask, read, shrink, explain; `try` and `first` |
-| 10-05 | When automation hides the idea | the residue; normalise, then decide; the fact behind every automated line |
+| 10-05 [E] | When automation hides the idea | the residue; normalise, then decide; the fact behind every automated line |
 
-Also here: review `10-review`, AI item `10-ai1`, mixed item `10-mx`, and Gate 10 (pick the tool whose territory fits) with its twin.
+Also here: review `10-review`, AI items `10-ai1` (a proof that broke) and `10-ai2` (a proof to accept, with evidence), mixed item `10-mx`, and Gate 10 (pick the tool whose territory fits) with its twin.
 
 ## Run it
 

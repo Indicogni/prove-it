@@ -1,7 +1,7 @@
 ---
 id: 07-05-ex2m
 tier: core
-minutes: 8
+minutes: 11
 lesson: 07-05
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
@@ -16,7 +16,14 @@ The `calc` chain's four links are written for you; each GAP is one link's reason
 3. `g3`: remove every `* 1` and every `1 *`. The library has one equation for each side.
 4. `g4`: what is left is linear in the atom `n * n`; close it with the arithmetic tactic of this lesson.
 
-Read the goal Lean shows at each GAP before you write: it is that link alone. The check asks for a rewrite in the proof. A code variant of the same skill is `07-05-ex2`; do either.
+Read the goal Lean shows at each GAP before you write: it is that link alone. The check asks for a rewrite in `next_square`.
+
+The second theorem, `add_le_add_int`, is about integers: from `a ≤ b` and `c ≤ d`, the sums satisfy `a + c ≤ b + d`. A `calc` chain may use `≤` as well as `=`: its two `≤` links give one `≤`, as on paper. This is the shape of most inequality proofs in Mathlib, which lesson 31-05 returns to.
+
+5. `g5`: the link `a + c ≤ b + c` raises only the first term. Which hypothesis does it need? Read the goal, then close it with the arithmetic tactic.
+6. `g6`: the link `b + c ≤ b + d` raises the second term, with the other hypothesis.
+
+A code variant of the same skill is `07-05-ex2`; do either.
 
 The file is `chapters/07-equality/exercises/05-ex2m-the-next-square/NextSquare.lean`. Edit only the GAP regions.
 

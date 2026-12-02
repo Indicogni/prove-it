@@ -26,7 +26,7 @@ In chapter 03 you wrote each proof in one piece. From here on most proofs are bu
 
 **Assumed knowledge:** chapter 03: a proof is a value of its statement (`h : p` is read "h is a proof of p"); the moves `exact`, `trivial`, `rfl` and `decide`; `sorry` and `#print axioms`; the symbol `∣` ("divides") and the two library facts from lesson 03-04. Chapter 01: `fun` and `#check`. No logic course and no proof experience are assumed.
 
-**Time:** the chapter page shows the estimate per lens.
+**Time:** about {{time 04 code}} on the Code lens, {{time 04 math}} on the Math lens and {{time 04 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -38,16 +38,16 @@ In chapter 03 you wrote each proof in one piece. From here on most proofs are bu
 
 ## Lessons
 
-All six are on the Essentials path, each with a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 04-05 adds a Stretch. Code variants use a document-sharing service; math variants use divisibility on `Nat`.
+[E] marks the Essentials lessons. All six are on the Essentials path, each with a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 04-05 adds a Stretch. Code variants use a document-sharing service; math variants use divisibility on `Nat`.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 04-01 | Anatomy of a proof state | objects, hypotheses, the turnstile `⊢` and the goal; `exact` needs the goal's type, as Lean computes it; rules are functions; dagger names |
-| 04-02 | The goal stack | `constructor` splits `∧` into ordered goals; a tactic acts on the first only; the focus dot `·` |
-| 04-03 | Working backward: intro and apply | `intro` assumes a condition; `apply` trades the goal for a rule's conditions; SAFE and CHOICE; `assumption` |
-| 04-04 | Working forward: have, show and suffices | `have` names a fact for reuse; `show` checks the goal you think you have; `suffices` states the last step first |
-| 04-05 | Tactics build terms | a script fills holes in a term, and `#print` shows it; mixing modes; who checks |
-| 04-06 | Reading errors | the four parts of a message; the underline marks where Lean noticed, and the cause is often earlier |
+| 04-01 [E] | Anatomy of a proof state | objects, hypotheses, the turnstile `⊢` and the goal; `exact` needs the goal's type, as Lean computes it; rules are functions; dagger names |
+| 04-02 [E] | The goal stack | `constructor` splits `∧` into ordered goals; a tactic acts on the first only; the focus dot `·` |
+| 04-03 [E] | Working backward: intro and apply | `intro` assumes a condition; `apply` trades the goal for a rule's conditions; SAFE and CHOICE; `assumption` |
+| 04-04 [E] | Working forward: have, show and suffices | `have` names a fact for reuse; `show` checks the goal you think you have; `suffices` states the last step first |
+| 04-05 [E] | Tactics build terms | a script fills holes in a term, and `#print` shows it; mixing modes; who checks |
+| 04-06 [E] | Reading errors | the four parts of a message; the underline marks where Lean noticed, and the cause is often earlier |
 
 Also here: the review (`04-review`), an AI item (`04-ai1`), and Gate 04 (a release pipeline) with its twin (divisibility), each with a paper proof.
 

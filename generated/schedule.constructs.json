@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "_comment": "Seed for generated/constructs.{core,math}.json (spec 3.7, 4.3). One row per introducing lesson: `items` are the code tokens of the schedule cell, `text` the full cell. Must agree with the `constructs` lists in every chapter.json; scripts/ci/split-check.mjs checks both directions.",
+  "_comment": "Seed for generated/constructs.{core,math}.json (spec 3.7, 4.3). One row per introducing lesson: `items` are the code tokens of the schedule cell, `text` the full cell. Must agree with the `constructs` lists in every chapter.json; scripts/ci/split-check.mjs checks both directions. `reading_only` (true, or the list of the row's items that are) marks a reading-only introduction: course text may show the item from that lesson, but learner regions and reference solutions may not write it (AUTHORING §3.7 rule 5; DECISIONS/0006 #4, #7).",
   "rows": [
     {
       "lesson": "00-03",
@@ -13,7 +13,69 @@
         "∃",
         "¬"
       ],
-      "text": "the spoken-reading card (I41): `⊢`, `∧`, `→`, `∀`, `∃`, `¬` read aloud (reading only)"
+      "text": "the spoken-reading card (I41b): `⊢`, `∧`, `→`, `∀`, `∃`, `¬` read aloud (reading only: learners write them from the lessons that teach them, DECISIONS/0006 #7)",
+      "reading_only": true
+    },
+    {
+      "lesson": "00-04",
+      "package": "core",
+      "items": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "text": "the standard axioms `propext`, `Quot.sound`, `Classical.choice` named in the `:::deeper` fold (reading only; 41-03 teaches them)",
+      "reading_only": true
+    },
+    {
+      "lesson": "01-00",
+      "package": "core",
+      "items": [
+        "#eval",
+        "\\and",
+        "\\to",
+        "namespace … end",
+        "+",
+        "*",
+        "def",
+        "Nat",
+        "Int",
+        "Bool",
+        "String",
+        "#check",
+        "(e : T)",
+        "/",
+        "%",
+        "-",
+        "-x",
+        "<",
+        "≤",
+        ">",
+        "≥",
+        "true",
+        "false",
+        "string literal",
+        "fun x => …",
+        "→",
+        "f x y",
+        "if … then … else",
+        "(· + 1)",
+        "{α}",
+        "@f",
+        "(α := Nat)",
+        "set_option",
+        "autoImplicit",
+        "Type",
+        "#guard",
+        "example",
+        "theorem",
+        "by",
+        ":",
+        "=",
+        "==",
+        "rfl"
+      ],
+      "text": "fast lane (math-express): the union of the 01-01 to 01-05 rows (§3.7 rule 1; DECISIONS/0006 #3)"
     },
     {
       "lesson": "01-01",
@@ -22,9 +84,15 @@
         "#eval",
         "\\and",
         "\\to",
-        "namespace … end"
+        "namespace … end",
+        "+",
+        "*",
+        "def"
       ],
-      "text": "`#eval`; the input card (`\\and`, `\\to`, …); the file header and `namespace … end` (first meeting; 01-06 explains)"
+      "text": "`#eval`; the input card (`\\and`, `\\to`, …); the file header and `namespace … end` (first meeting; 01-06 explains); `+` and `*` on numbers; supplied one-line `def`s read aloud (reading only: learners write `def` from 01-03, DECISIONS/0006 #4)",
+      "reading_only": [
+        "def"
+      ]
     },
     {
       "lesson": "01-02",
@@ -37,9 +105,18 @@
         "#check",
         "(e : T)",
         "/",
-        "-"
+        "%",
+        "-",
+        "-x",
+        "<",
+        "≤",
+        ">",
+        "≥",
+        "true",
+        "false",
+        "string literal"
       ],
-      "text": "`Nat`, `Int`, `Bool`, `String` literals; numerals default to `Nat`; `#check`; type ascription `(e : T)`; ℕ `/` floors and `-` truncates"
+      "text": "`Nat`, `Int`, `Bool`, `String` and their literals (`true`, `false`, negative literals `-x`, string literals); numerals default to `Nat`; `#check`; type ascription `(e : T)`; ℕ `/` floors, `%` is the remainder, `-` truncates; the comparisons `<`, `≤`, `>`, `≥` (one family: the registry counts `<` only)"
     },
     {
       "lesson": "01-03",
@@ -49,11 +126,10 @@
         "fun x => …",
         "→",
         "f x y",
-        "f(x, y)",
         "if … then … else",
         "(· + 1)"
       ],
-      "text": "`def`, `fun x => …`, `→` in types, application by juxtaposition (`f x y`, never `f(x, y)`), `if … then … else`, `(· + 1)` sugar"
+      "text": "`def`, `fun x => …`, `→` in types, application by juxtaposition (`f x y`; `f(x, y)` is misconception M86, not a construct), `if … then … else`, `(· + 1)` sugar"
     },
     {
       "lesson": "01-04",
@@ -63,9 +139,10 @@
         "@f",
         "(α := Nat)",
         "set_option",
-        "autoImplicit"
+        "autoImplicit",
+        "Type"
       ],
-      "text": "implicit binders `{α}`, `@f`, named arguments `(α := Nat)`, `set_option` (the `autoImplicit` demo)"
+      "text": "implicit binders `{α}`, `@f`, named arguments `(α := Nat)`, `set_option` (the `autoImplicit` demo); `Type`, the type of `Nat`, `String` and `Bool`"
     },
     {
       "lesson": "01-05",
@@ -75,9 +152,12 @@
         "example",
         "theorem",
         "by",
-        ":"
+        ":",
+        "=",
+        "==",
+        "rfl"
       ],
-      "text": "`#guard`, `example`, `theorem` and `by` (first meeting: \"read `:` here as *has type*; chapter 03 explains why an equation is a type\")"
+      "text": "`#guard`, `example`, `theorem` and `by` (first meeting: \"read `:` here as *has type*; chapter 03 explains why an equation is a type\"); `=` and `==` (first meeting with `#guard`; 03-01 explains the difference); the term `rfl`"
     },
     {
       "lesson": "01-06",
@@ -89,10 +169,60 @@
         "private",
         "section … end",
         "variable",
-        "export",
-        ":::deeper"
+        "Nat.add",
+        "Nat.succ",
+        "Nat.gcd",
+        "Nat.gcd_comm",
+        "Nat.add_comm"
       ],
-      "text": "`open` (core paths; Essentials meets it in 02-01), `open … in`, `protected`, `private` (and why graded files never use it, §7.5), `section … end`, `variable`; `export` only in a `:::deeper` fold"
+      "text": "`open` (core paths; Essentials meets it in 02-01), `open … in`, `protected`, `private` (and why graded files never use it, §7.5), `section … end`, `variable`; `export` appears only in a read-only `:::deeper` fold and is not scheduled; the names `Nat.add`, `Nat.succ`, `Nat.gcd`, `Nat.gcd_comm`, `Nat.add_comm` with `#check` cards (reading only)",
+      "reading_only": [
+        "Nat.add",
+        "Nat.succ",
+        "Nat.gcd",
+        "Nat.gcd_comm",
+        "Nat.add_comm"
+      ]
+    },
+    {
+      "lesson": "02-00",
+      "package": "core",
+      "items": [
+        "structure",
+        "{ x := … }",
+        "⟨…⟩",
+        "s.f",
+        ".1",
+        ".2",
+        "open",
+        "{ s with x := … }",
+        "α × β",
+        "&&",
+        "||",
+        "!",
+        "inductive",
+        "Option",
+        "List",
+        "[a, b]",
+        "::",
+        "++",
+        "none",
+        "some",
+        "List.nil",
+        "List.cons",
+        "Nat.zero",
+        "Nat.succ",
+        "match … with",
+        "|",
+        "_",
+        "∘",
+        "|>",
+        "List.length",
+        "List.map",
+        "Int.ofNat",
+        "Int.negSucc"
+      ],
+      "text": "fast lane (math-express): the union of the 02-01 to 02-04 rows (§3.7 rule 1; DECISIONS/0006 #3)"
     },
     {
       "lesson": "02-01",
@@ -104,9 +234,14 @@
         "s.f",
         ".1",
         ".2",
-        "open"
+        "open",
+        "{ s with x := … }",
+        "α × β",
+        "&&",
+        "||",
+        "!"
       ],
-      "text": "`structure`, structure instances `{ x := … }`, the anonymous constructor `⟨…⟩` for structures, projections (`s.f`, `.1`, `.2`), generalized field (dot) notation resolved through the namespace of the head type; `open` on the Essentials path (01-06 is not on it)"
+      "text": "`structure`, structure instances `{ x := … }` and the update `{ s with x := … }`, the anonymous constructor `⟨…⟩` for structures, projections (`s.f`, `.1`, `.2`: one construct), generalized field (dot) notation resolved through the namespace of the head type; `open` on the Essentials path (01-06 is not on it); the product type `α × β`; the Boolean operators `&&`, `||`, `!` (one family: the registry counts `&&` only)"
     },
     {
       "lesson": "02-02",
@@ -118,10 +253,14 @@
         "[a, b]",
         "::",
         "++",
-        "mutual",
-        ":::deeper"
+        "none",
+        "some",
+        "List.nil",
+        "List.cons",
+        "Nat.zero",
+        "Nat.succ"
       ],
-      "text": "`inductive`, `Option`, `List`, `[a, b]`, `::`, `++`; `mutual` only in a `:::deeper` fold"
+      "text": "`inductive`, `Option` (`none`, `some`), `List` (`List.nil`, `List.cons`), `[a, b]`, `::`, `++`; `Nat` as an inductive (`Nat.zero`, `Nat.succ`); `mutual` appears only in a read-only `:::deeper` fold and is not scheduled"
     },
     {
       "lesson": "02-03",
@@ -131,9 +270,20 @@
         "|",
         "_",
         "∘",
-        "|>"
+        "|>",
+        "List.length",
+        "List.map"
       ],
-      "text": "`match … with`, `|` alternatives, the `_` wildcard, `∘`, `|>`"
+      "text": "`match … with`, `|` alternatives, the `_` wildcard, `∘`, `|>`; `List.length`, `List.map`"
+    },
+    {
+      "lesson": "02-04",
+      "package": "core",
+      "items": [
+        "Int.ofNat",
+        "Int.negSucc"
+      ],
+      "text": "`Int.ofNat` and `Int.negSucc` with `#check` cards (the two-zeros example)"
     },
     {
       "lesson": "02-05",
@@ -141,12 +291,18 @@
       "items": [
         "class",
         "instance",
-        "deriving Repr, BEq, DecidableEq, Hashable",
+        "deriving",
         "[C α]",
         "#synth",
-        "OfNat"
+        "OfNat",
+        "Add",
+        "Mul",
+        "BEq",
+        "Repr",
+        "ToString",
+        "Hashable"
       ],
-      "text": "`class`, `instance`, `deriving Repr, BEq, DecidableEq, Hashable`, instance binders `[C α]`, `#synth`; numerals through `OfNat` explained"
+      "text": "`class`, `instance`, `deriving` (shown with `Repr` and `BEq`), instance binders `[C α]`, `#synth`; numerals through `OfNat` explained; the classes `Add`, `Mul`, `BEq`, `Repr`, `ToString`, `Hashable` with `#check` cards"
     },
     {
       "lesson": "02-06",
@@ -156,15 +312,22 @@
         "←",
         "return",
         "let",
-        "do",
         "Id.run",
-        "Option",
         "Except",
         "StateM",
         "StateT σ (Except ε)",
-        ">>="
+        ">>=",
+        "(a, b)",
+        "pure",
+        "Option.bind",
+        "Except.ok",
+        "Except.error",
+        "get",
+        "set",
+        "modify",
+        "throw"
       ],
-      "text": "`do`, `←`, `return`, `let` inside `do`, `Id.run`, `Option` and `Except` as monads, `StateM`, `StateT σ (Except ε)`, `>>=`"
+      "text": "`do`, `←`, `return`, `let` inside `do`, `Id.run`, `Option` (from 02-02; `Option.bind`) and `Except` as monads (`pure`, `Except.ok`, `Except.error`, `throw`), `StateM` (`get`, `set`, `modify`), `StateT σ (Except ε)`, `>>=`; tuples `(a, b)`"
     },
     {
       "lesson": "03-01",
@@ -187,9 +350,11 @@
         "∧",
         "⟨hp, hq⟩",
         "And",
-        "fun h => h"
+        "fun h => h",
+        "by",
+        "trivial"
       ],
-      "text": "`→` and `∧` (first-meeting definitions), `⟨hp, hq⟩` for `And`, `fun h => h` as a proof"
+      "text": "`→` and `∧` (first-meeting definitions), `⟨hp, hq⟩` for `And`, `fun h => h` as a proof, the proof value `trivial`; `by` nested inside a term"
     },
     {
       "lesson": "03-03",
@@ -215,14 +380,38 @@
       "text": "`∣` (`\\mid`, \"divides\") versus ASCII `|`; `Nat.dvd_refl` and `Nat.dvd_trans` with `#check` cards"
     },
     {
+      "lesson": "04-01",
+      "package": "core",
+      "items": [
+        "Nat.le_of_dvd"
+      ],
+      "text": "`Nat.le_of_dvd` with a `#check` card (a divisor of a positive number is at most that number)"
+    },
+    {
+      "lesson": "04-02",
+      "package": "core",
+      "items": [
+        "Nat.pos_of_dvd_of_pos"
+      ],
+      "text": "`Nat.pos_of_dvd_of_pos` with a `#check` card (a divisor of a positive number is positive)"
+    },
+    {
+      "lesson": "04-03",
+      "package": "core",
+      "items": [
+        "Nat.dvd_add",
+        "Nat.dvd_antisymm"
+      ],
+      "text": "`Nat.dvd_add` with a `#check` card (`apply Nat.dvd_add` leaves two goals); `Nat.dvd_antisymm` with a `#check` card (two numbers that divide each other are equal)"
+    },
+    {
       "lesson": "04-05",
       "package": "core",
       "items": [
         "#print",
-        "show … from",
-        "by"
+        "show … from"
       ],
-      "text": "`#print` on a proof, `show … from`, `by` nested inside a term"
+      "text": "`#print` on a proof, `show … from`"
     },
     {
       "lesson": "05-01",
@@ -231,9 +420,10 @@
         "h.1",
         "h.2",
         "∧",
-        "And.intro"
+        "And.intro",
+        "Nat.instDvd"
       ],
-      "text": "`h.1`/`h.2` on `∧`, `And.intro`"
+      "text": "`h.1`/`h.2` on `∧`, `And.intro`; the `Nat.instDvd` card (`#print`)"
     },
     {
       "lesson": "05-02",
@@ -253,9 +443,11 @@
         "False",
         "absurd",
         "nomatch",
-        "False.elim"
+        "False.elim",
+        "≠",
+        "Int.lt_trichotomy"
       ],
-      "text": "`¬`, `False`, `absurd`, `nomatch`, `False.elim`"
+      "text": "`¬`, `False`, `absurd`, `nomatch`, `False.elim`; `≠` (read \"is not equal to\", `\\ne`; the `Ne` card); `Int.lt_trichotomy` with a `#check` card"
     },
     {
       "lesson": "05-04",
@@ -264,9 +456,10 @@
         "↔",
         ".mp",
         ".mpr",
-        "Iff.intro"
+        "Iff.intro",
+        "Nat.dvd_add_right"
       ],
-      "text": "`↔`, `.mp`/`.mpr`, `Iff.intro`"
+      "text": "`↔`, `.mp`/`.mpr`, `Iff.intro`; `Nat.dvd_add_right` with a `#check` card (a library fact stated with `↔`)"
     },
     {
       "lesson": "05-06",
@@ -274,29 +467,46 @@
       "items": [
         "Classical.em",
         "Classical.byContradiction",
-        "mt"
+        "mt",
+        "Classical.propDecidable",
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
       ],
-      "text": "`Classical.em`, `Classical.byContradiction`, `mt` (the contrapositive; core [V])"
+      "text": "`Classical.em`, `Classical.byContradiction`, `mt` (the contrapositive; core [V]); the `Classical.propDecidable` card; the axioms `propext`, `Quot.sound`, `Classical.choice` named (reading only; 41-03 teaches them)",
+      "reading_only": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
     },
     {
       "lesson": "06-01",
       "package": "core",
       "items": [
         "∀",
-        "∀ n ≥ N,",
-        "∀ x ∈ xs,",
-        "intro"
+        "∀ n ≥ N",
+        "∀ x ∈ xs",
+        "intro",
+        "Nat.lt_add_one",
+        "Nat.zero_le",
+        "Nat.le_refl",
+        "Nat.le_trans",
+        "∈"
       ],
-      "text": "`∀`; binder sugar `∀ n ≥ N,` and `∀ x ∈ xs,` (each gives two hypotheses after `intro`, shown in a generated state)"
+      "text": "`∀`; binder sugar `∀ n ≥ N` and `∀ x ∈ xs` (each gives two hypotheses after `intro`, shown in a generated state); list membership `∈` (read \"is a member of\", `\\in`); `Nat.lt_add_one`, `Nat.zero_le`, `Nat.le_refl`, `Nat.le_trans` with `#check` cards"
     },
     {
       "lesson": "06-03",
       "package": "core",
       "items": [
         "∃",
-        "∃ x > 0,"
+        "∃ x > 0",
+        "Exists.intro",
+        "Nat.lt_irrefl",
+        "Nat.not_lt_zero"
       ],
-      "text": "`∃`; binder sugar `∃ x > 0,`"
+      "text": "`∃`; binder sugar `∃ x > 0`; `Exists.intro`, `Nat.lt_irrefl`, `Nat.not_lt_zero` with `#check` cards"
     },
     {
       "lesson": "06-04",
@@ -309,12 +519,23 @@
       "text": "`⟨w, h⟩` for `∃`; `?_` holes"
     },
     {
+      "lesson": "06-05",
+      "package": "core",
+      "items": [
+        "Nat.lt_trans",
+        "List.max?",
+        "Option.eq_none_or_eq_some",
+        "List.max?_eq_none_iff",
+        "List.max?_eq_some_iff"
+      ],
+      "text": "`Nat.lt_trans`, `List.max?`, `Option.eq_none_or_eq_some`, `List.max?_eq_none_iff`, `List.max?_eq_some_iff` with `#check` cards"
+    },
+    {
       "lesson": "06-06",
       "package": "core",
       "items": [
         "Classical.not_forall",
-        "not_exists",
-        "#check"
+        "not_exists"
       ],
       "text": "`Classical.not_forall`, `not_exists` (core [V]), and the other negation lemmas the lesson uses, each with a `#check` card"
     },
@@ -323,30 +544,72 @@
       "package": "core",
       "items": [
         "#reduce",
-        "#print"
+        "#print",
+        "Nat.add"
       ],
-      "text": "`#reduce`; `#print` on a definition"
+      "text": "`#reduce`; `#print` on a definition (`Nat.add`)"
     },
     {
       "lesson": "07-02",
       "package": "core",
       "items": [
-        "▸",
         "congrArg",
         "Eq.symm",
         "Eq.trans",
+        "Eq.subst",
         "Nat.add_zero",
         "Nat.zero_add",
         "Nat.add_comm",
-        "Nat.succ_eq_add_one",
         "#check",
         "_comm",
         "_assoc",
-        "_left",
-        "_right",
-        "succ"
+        "Nat.add_assoc",
+        "Nat.mul_comm",
+        "Nat.mul_assoc",
+        "Nat.mul_one",
+        "Nat.one_mul",
+        "Nat.mul_zero",
+        "Nat.zero_mul",
+        "Nat.mul_add",
+        "Nat.two_mul"
       ],
-      "text": "`▸`, `congrArg`, `Eq.symm`, `Eq.trans`; the first library lemmas (`Nat.add_zero`, `Nat.zero_add`, `Nat.add_comm`, `Nat.succ_eq_add_one`) with `#check` cards; the core naming convention (`_comm`, `_assoc`, `_left`/`_right`, `succ`)"
+      "text": "`congrArg`, `Eq.symm`, `Eq.trans`, `Eq.subst`; the first library lemmas (`Nat.add_zero`, `Nat.zero_add`, `Nat.add_comm`, `Nat.add_assoc`, `Nat.mul_comm`, `Nat.mul_assoc`, `Nat.mul_one`, `Nat.one_mul`, `Nat.mul_zero`, `Nat.zero_mul`, `Nat.mul_add`, `Nat.two_mul`) with `#check` cards; the core naming convention (`_comm`, `_assoc`)"
+    },
+    {
+      "lesson": "07-03",
+      "package": "core",
+      "items": [
+        "▸"
+      ],
+      "text": "`▸`"
+    },
+    {
+      "lesson": "07-04",
+      "package": "core",
+      "items": [
+        "List.map"
+      ],
+      "text": "`List.map` under a binder"
+    },
+    {
+      "lesson": "07-05",
+      "package": "core",
+      "items": [
+        "Nat.add_mul",
+        "List.length",
+        "List.append_nil",
+        "List.append_assoc",
+        "List.length_append"
+      ],
+      "text": "`Nat.add_mul`, `List.length`, `List.append_nil`, `List.append_assoc`, `List.length_append` with `#check` cards"
+    },
+    {
+      "lesson": "08-05",
+      "package": "core",
+      "items": [
+        "Nat.strongRecOn"
+      ],
+      "text": "`Nat.strongRecOn` with a `#check` card (`induction n using Nat.strongRecOn`)"
     },
     {
       "lesson": "08-06",
@@ -357,23 +620,38 @@
       "text": "indexed inductive families of propositions (`inductive Ev : Nat → Prop`)"
     },
     {
+      "lesson": "09-01",
+      "package": "core",
+      "items": [
+        "Nat.gcd",
+        "Nat.gcd_dvd_left",
+        "Nat.gcd_dvd_right",
+        "Nat.dvd_gcd",
+        "Nat.dvd_zero",
+        "Nat.dvd_mod_iff"
+      ],
+      "text": "`Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `Nat.dvd_mod_iff` with `#check` cards"
+    },
+    {
       "lesson": "09-02",
       "package": "core",
       "items": [
         "List.Perm",
         "~",
-        "open List"
+        "open List",
+        "List.mem_cons"
       ],
-      "text": "`List.Perm` and its notation `~` (scoped: needs `open List` [V])"
+      "text": "`List.Perm` and its notation `~` (scoped: needs `open List` [V]); `List.mem_cons`"
     },
     {
       "lesson": "09-03",
       "package": "core",
       "items": [
         "termination_by",
-        "decreasing_by"
+        "decreasing_by",
+        "Nat.mod_lt"
       ],
-      "text": "`termination_by`, `decreasing_by` (33-02 on math-express)",
+      "text": "`termination_by`, `decreasing_by` (33-02 on math-express); `Nat.mod_lt`",
       "also_introduced_in": [
         {
           "lesson": "33-02",
@@ -408,33 +686,99 @@
         "a[i]!",
         "lake new",
         "lake build",
-        "lake exe"
+        "lake exe",
+        "IO.getStdin",
+        "IO.FS.Stream.lines",
+        "String.toNat?",
+        "List.filterMap",
+        "Array.toList",
+        "List.toArray",
+        "Array.push",
+        "Array.size"
       ],
-      "text": "`def main : IO Unit`, `IO.println`, standard input, `Array`, `#[…]`, `a[i]?`, `a[i]!`; `lake new`, `lake build`, `lake exe`"
+      "text": "`def main : IO Unit`, `IO.println`, standard input (`IO.getStdin`, `IO.FS.Stream.lines`, `String.toNat?`, `List.filterMap`), `Array`, `#[…]`, `a[i]?`, `a[i]!`, `Array.toList`, `List.toArray`, `Array.push`, `Array.size`; `lake new`, `lake build`, `lake exe` (reading only: the registry does not count them)"
     },
     {
       "lesson": "10-01",
       "package": "core",
       "items": [
-        "@[simp]"
+        "attr-simp",
+        "List.length_cons",
+        "List.length_nil",
+        "List.length_singleton",
+        "Nat.gcd",
+        "Nat.gcd_zero_left",
+        "Nat.gcd_zero_right",
+        "Nat.gcd_mul_right_right",
+        "Nat.dvd_mul_right"
       ],
-      "text": "`@[simp]`"
+      "text": "`@[simp]` (registry key `attr-simp`); `List.length_cons`, `List.length_nil`, `List.length_singleton`, `Nat.gcd`, `Nat.gcd_zero_left`, `Nat.gcd_zero_right`, `Nat.gcd_mul_right_right`, `Nat.dvd_mul_right` with `#check` cards"
+    },
+    {
+      "lesson": "10-02",
+      "package": "core",
+      "items": [
+        "DecidableEq",
+        "DecidablePred",
+        "Nat.decEq"
+      ],
+      "text": "`DecidableEq`, `DecidablePred`, `Nat.decEq`"
     },
     {
       "lesson": "10-03",
       "package": "core",
       "items": [
-        "@[grind]"
+        "attr-grind"
       ],
-      "text": "`@[grind]`"
+      "text": "`@[grind]` (registry key `attr-grind`)"
+    },
+    {
+      "lesson": "10-05",
+      "package": "core",
+      "items": [
+        "List.Perm.refl",
+        "List.Perm.cons",
+        "List.Perm.trans",
+        "List.Perm.swap"
+      ],
+      "text": "`List.Perm.refl`, `List.Perm.cons`, `List.Perm.trans`, `List.Perm.swap`"
+    },
+    {
+      "lesson": "11-01",
+      "package": "core",
+      "items": [
+        "ite_eq_left",
+        "ite_eq_right",
+        "Nat.dvd_mul_left"
+      ],
+      "text": "`ite_eq_left` and `ite_eq_right` (an `if` equals its first branch when the condition holds, its second when it fails), `Nat.dvd_mul_left`, each with a `#check` card"
+    },
+    {
+      "lesson": "11-03",
+      "package": "core",
+      "items": [
+        "Nat.dvd_mul_right_of_dvd",
+        "Nat.dvd_mul_left_of_dvd",
+        "Nat.mod_lt"
+      ],
+      "text": "the library facts the search ladder finds, each with a `#check` card: `Nat.dvd_mul_right_of_dvd`, `Nat.dvd_mul_left_of_dvd`, `Nat.mod_lt` (math-express skips 09-03)"
+    },
+    {
+      "lesson": "11-04",
+      "package": "core",
+      "items": [
+        "Nat.mul_dvd_mul"
+      ],
+      "text": "`Nat.mul_dvd_mul` with a `#check` card"
     },
     {
       "lesson": "12-01",
       "package": "core",
       "items": [
-        "List.Pairwise"
+        "List.Pairwise",
+        "List.count"
       ],
-      "text": "`List.Pairwise`"
+      "text": "`List.Pairwise`, `List.count`"
     },
     {
       "lesson": "20-01",
@@ -497,6 +841,16 @@
         "Quotient.sound"
       ],
       "text": "`Setoid`, `Quotient`, `Quotient.mk`, `Quotient.lift`, `Quotient.sound` (bridge for software paths)"
+    },
+    {
+      "lesson": "41-03",
+      "package": "core",
+      "items": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "text": "the three axioms `propext`, `Quot.sound`, `Classical.choice` (00-04 and 05-06 mention them, reading only)"
     },
     {
       "lesson": "30-01",

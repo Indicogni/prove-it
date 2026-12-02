@@ -7,7 +7,7 @@
 // The course plays its side as well as it can (quant.js computes every line of play), so a wrong
 // prediction loses. Every shipped statement's truth is checked by Lean's `decide` in CI.
 
-import { parseBody, evalBody, value, bestMove, showStatement, toLean } from './quant.js';
+import { parseBody, evalBody, value, bestMove, showStatement, toLean, closingAdvice } from './quant.js';
 
 export function mount(fig, data, api) {
   const { h, glyphs, announce } = api;
@@ -41,6 +41,7 @@ export function mount(fig, data, api) {
     form.hidden = false;
     form.reset();
     board.hidden = true;
+    again.hidden = true;
     msg.textContent = '';
   }
 
@@ -77,12 +78,16 @@ export function mount(fig, data, api) {
     const truth = value(cur.st, cur.ast);
     const won = (side === 'exists') === holds;
     const vals = Object.entries(env).map(([k, v]) => `${k} = ${v}`).join(', ');
-    end.replaceChildren(
+    // replaceChildren turns a null into the text "null": keep only real nodes.
+    end.replaceChildren(...[
       h('p', { class: `result ${won ? 'right' : 'wrong'}` }, h('span', { class: 'g', 'aria-hidden': 'true', text: won ? '✓' : '✗' }),
         h('span', { text: ` With ${vals}, the body ${holds ? 'holds' : 'fails'}: ${holds ? '∃' : '∀'} wins this game.` })),
       h('p', {}, h('span', { class: 'lbl', text: 'The statement' }), ` is ${truth ? 'true' : 'false'}: ${truth ? '∃ has an answer to every pick ∀ can make' : '∀ has a pick that ∃ cannot answer'}.`),
+      cur.st.feedback ? h('p', { class: 'qg-fb' }, glyphs(cur.st.feedback.replace(/`([^`]+)`/g, '$1'))) : null,
       h('p', { class: 'muted small' }, 'CI checks this in Lean with ', h('code', {}, glyphs(toLean(cur.st, cur.ast).example)), '.'),
-      h('p', { class: 'muted small', text: won ? 'Try the other side: predict the opposite and see how the course plays.' : 'Your prediction backed the side that loses with best play. Predict again and play the other side.' }));
+      h('p', { class: 'muted small', text: closingAdvice(side, truth, won) }),
+    ].filter(Boolean));
+    again.hidden = false;
     announce(fig, `${won ? 'You won.' : 'You lost.'} The statement is ${truth ? 'true' : 'false'}.`);
   }
 
@@ -99,12 +104,13 @@ export function mount(fig, data, api) {
     next();
   });
 
-  const again = h('button', { type: 'button', class: 'again', text: 'Play again' });
+  // "Play again" appears once a game has ended (open-site-fixer §17).
+  const again = h('button', { type: 'button', class: 'again', text: 'Play again', hidden: true });
   again.addEventListener('click', () => { choose(); sel.focus(); });
   sel.addEventListener('change', choose);
   const rules = h('p', { class: 'muted small', text: '∀ picks, ∃ answers, in the order the statement names them. ∃ wins when the body holds for the values picked.' });
   const live = h('div', { class: 'lab-live qg-live' }, h('div', { class: 'lab-ctl' }, sel), shown, domain, rules, form, board, again);
   stat.replaceWith(live);
   choose();
-  announce(fig, `Quantifier Game loaded: ${items.length} statement${items.length === 1 ? '' : 's'}.`);
+  announce(fig, 'Choose a statement, say whether it is true, then play the side your answer backs.');
 }

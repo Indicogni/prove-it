@@ -59,47 +59,49 @@ fun member canView verified canComment viewRule commentRule hMember hVerified =>
 #guard_msgs in
 #print may_comment
 
-theorem dvd_chain (a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) : a ∣ d := by
-  have hac : a ∣ c := Nat.dvd_trans hab hbc
-  exact Nat.dvd_trans hac hcd
+theorem sum_bound (d a b : Nat) (hpos : 0 < a + b) (hda : d ∣ a) (hdb : d ∣ b) :
+    d ∣ a + b ∧ d ≤ a + b := by
+  have hsum : d ∣ a + b := Nat.dvd_add hda hdb
+  exact ⟨hsum, Nat.le_of_dvd hpos hsum⟩
 
-theorem dvd_chain_suffices (a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) :
-    a ∣ d := by
-  suffices hac : a ∣ c by
-    exact Nat.dvd_trans hac hcd
-  exact Nat.dvd_trans hab hbc
-
-/--
-info: theorem PrintProofs.dvd_chain : ∀ (a b c d : Nat), a ∣ b → b ∣ c → c ∣ d → a ∣ d :=
-fun a b c d hab hbc hcd =>
-  have hac := Nat.dvd_trans hab hbc;
-  Nat.dvd_trans hac hcd
--/
-#guard_msgs in
-#print dvd_chain
+theorem sum_bound_suffices (d a b : Nat) (hpos : 0 < a + b) (hda : d ∣ a) (hdb : d ∣ b) :
+    d ∣ a + b ∧ d ≤ a + b := by
+  suffices hsum : d ∣ a + b by
+    exact ⟨hsum, Nat.le_of_dvd hpos hsum⟩
+  exact Nat.dvd_add hda hdb
 
 /--
-info: theorem PrintProofs.dvd_chain_suffices : ∀ (a b c d : Nat), a ∣ b → b ∣ c → c ∣ d → a ∣ d :=
-fun a b c d hab hbc hcd =>
-  have hac := Nat.dvd_trans hab hbc;
-  Nat.dvd_trans hac hcd
+info: theorem PrintProofs.sum_bound : ∀ (d a b : Nat), 0 < a + b → d ∣ a → d ∣ b → d ∣ a + b ∧ d ≤ a + b :=
+fun d a b hpos hda hdb =>
+  have hsum := Nat.dvd_add hda hdb;
+  ⟨hsum, Nat.le_of_dvd hpos hsum⟩
 -/
 #guard_msgs in
-#print dvd_chain_suffices
-
-theorem dvd_chain_show (a b c d : Nat) (hab : a ∣ b) (hbc : b ∣ c) (hcd : c ∣ d) : a ∣ d := by
-  have hac : a ∣ c := Nat.dvd_trans hab hbc
-  show a ∣ d
-  exact Nat.dvd_trans hac hcd
+#print sum_bound
 
 /--
-info: theorem PrintProofs.dvd_chain_show : ∀ (a b c d : Nat), a ∣ b → b ∣ c → c ∣ d → a ∣ d :=
-fun a b c d hab hbc hcd =>
-  have hac := Nat.dvd_trans hab hbc;
-  id (Nat.dvd_trans hac hcd)
+info: theorem PrintProofs.sum_bound_suffices : ∀ (d a b : Nat), 0 < a + b → d ∣ a → d ∣ b → d ∣ a + b ∧ d ≤ a + b :=
+fun d a b hpos hda hdb =>
+  have hsum := Nat.dvd_add hda hdb;
+  ⟨hsum, Nat.le_of_dvd hpos hsum⟩
 -/
 #guard_msgs in
-#print dvd_chain_show
+#print sum_bound_suffices
+
+theorem sum_bound_show (d a b : Nat) (hpos : 0 < a + b) (hda : d ∣ a) (hdb : d ∣ b) :
+    d ∣ a + b ∧ d ≤ a + b := by
+  have hsum : d ∣ a + b := Nat.dvd_add hda hdb
+  show d ∣ a + b ∧ d ≤ a + b
+  exact ⟨hsum, Nat.le_of_dvd hpos hsum⟩
+
+/--
+info: theorem PrintProofs.sum_bound_show : ∀ (d a b : Nat), 0 < a + b → d ∣ a → d ∣ b → d ∣ a + b ∧ d ≤ a + b :=
+fun d a b hpos hda hdb =>
+  have hsum := Nat.dvd_add hda hdb;
+  id ⟨hsum, Nat.le_of_dvd hpos hsum⟩
+-/
+#guard_msgs in
+#print sum_bound_show
 
 theorem keep_first (p q : Prop) (hp : p) : q → p := by
   intro hq
@@ -139,8 +141,8 @@ fun p q hp hq =>
 #guard_msgs in
 #print axioms pair_tactic
 
-/-- info: 'PrintProofs.dvd_chain' depends on axioms: [propext] -/
+/-- info: 'PrintProofs.sum_bound' depends on axioms: [propext] -/
 #guard_msgs in
-#print axioms dvd_chain
+#print axioms sum_bound
 
 end PrintProofs

@@ -54,13 +54,13 @@ def run : List Event → Tracker
   | e :: es => step (run es) e
 ```
 
-A `Tracker` is a **record**: one value with three named fields ({{lesson 02-01}}). `{ s with completed := s.completed + 1, … }` is a copy of the record `s` with the listed fields changed and the others kept. In `run`, `e :: es` is the list whose newest event is `e` and whose older events are `es`, so `run (e :: es)` means: run `es`, then apply event `e`. The claim: no run completes more requests than it submits. Its proof by induction on the run is in the same file.
+A `Tracker` is a **record**: one value with three named fields ({{lesson 02-01}}, or {{lesson 02-00}} on the fast lane). `{ s with completed := s.completed + 1, … }` is a copy of the record `s` with the listed fields changed and the others kept. In `run`, `e :: es` is the list whose newest event is `e` and whose older events are `es`, so `run (e :: es)` means: run `es`, then apply event `e`. The claim: no run completes more requests than it submits. Its proof by induction on the run is in the same file.
 
 ```commit
 id: a
 kind: choice
 prompt: The proof that no run of the tracker completes more requests than it submits is stuck at the completion step. A teammate proposes proving the stronger claim "completed plus in-flight equals submitted" first. What happens?
-choice: x | Harder: the stronger claim has more to prove at every step. | misc=stronger-is-harder
+choice: x | Harder: the stronger claim has more to prove at every step. | misc=M96
 choice: y | It can go through: what you prove is also the hypothesis at each step. | correct
 choice: z | Nothing changes: the stuck step still knows only `completed ≤ submitted`. | misc=strengthen-keeps-hypothesis
 choice: w | Pointless: `omega` printed a possible counterexample there, so the claim is false. | misc=M40

@@ -904,4 +904,291 @@ namespace RList_Pairwise
 #check @List.Pairwise
 end RList_Pairwise
 
+-- @entry Option.bind
+#check @Option.bind
+
+-- @entry Int.ofNat
+#check @Int.ofNat
+
+-- @entry Int.negSucc
+#check @Int.negSucc
+
+-- @entry Add
+#check @Add
+
+-- @entry Mul
+#check @Mul
+
+-- @entry BEq
+#check @BEq
+
+-- @entry Repr
+#check @Repr
+
+-- @entry ToString
+#check @ToString
+
+-- @entry Hashable
+#check @Hashable
+
+-- @entry Nat.lt_add_one
+#check @Nat.lt_add_one
+
+-- @entry Nat.zero_le
+#check @Nat.zero_le
+
+-- @entry Nat.le_refl
+#check @Nat.le_refl
+
+-- @entry Nat.le_trans
+#check @Nat.le_trans
+
+-- @entry Nat.lt_irrefl
+#check @Nat.lt_irrefl
+
+-- @entry Nat.not_lt_zero
+#check @Nat.not_lt_zero
+
+-- @entry Exists.intro
+#check @Exists.intro
+
+-- @entry Nat.lt_trans
+#check @Nat.lt_trans
+
+-- @entry List.max?
+#check @List.max?
+
+-- @entry List.max?_eq_none_iff
+#check @List.max?_eq_none_iff
+
+-- @entry List.max?_eq_some_iff
+#check @List.max?_eq_some_iff
+
+-- @entry Option.eq_none_or_eq_some
+#check @Option.eq_none_or_eq_some
+
+-- @entry Nat.add
+#check @Nat.add
+
+-- @entry Nat.add_assoc
+#check @Nat.add_assoc
+
+-- @entry Nat.mul_comm
+#check @Nat.mul_comm
+
+-- @entry Nat.mul_assoc
+#check @Nat.mul_assoc
+
+-- @entry Nat.mul_one
+#check @Nat.mul_one
+
+-- @entry Nat.one_mul
+#check @Nat.one_mul
+
+-- @entry Nat.mul_zero
+#check @Nat.mul_zero
+
+-- @entry Nat.zero_mul
+#check @Nat.zero_mul
+
+-- @entry Nat.mul_add
+#check @Nat.mul_add
+
+-- @entry Nat.two_mul
+#check @Nat.two_mul
+
+-- @entry Eq.subst
+#check @Eq.subst
+
+-- @entry Nat.add_mul
+#check @Nat.add_mul
+
+-- @entry List.append_nil
+#check @List.append_nil
+
+-- @entry List.append_assoc
+#check @List.append_assoc
+
+-- @entry List.length_append
+#check @List.length_append
+
+-- @entry Nat.gcd
+#check @Nat.gcd
+
+-- @entry Nat.gcd_dvd_left
+#check @Nat.gcd_dvd_left
+
+-- @entry Nat.gcd_dvd_right
+#check @Nat.gcd_dvd_right
+
+-- @entry Nat.dvd_gcd
+#check @Nat.dvd_gcd
+
+-- @entry Nat.dvd_zero
+#check @Nat.dvd_zero
+
+-- @entry List.mem_cons
+#check @List.mem_cons
+
+-- @entry Nat.mod_lt
+#check @Nat.mod_lt
+
+-- @entry Nat.dvd_mod_iff
+#check @Nat.dvd_mod_iff
+
+-- @entry IO.getStdin
+#check @IO.getStdin
+
+-- @entry IO.FS.Stream.lines
+#check @IO.FS.Stream.lines
+
+-- @entry String.toNat?
+#check @String.toNat?
+
+-- @entry List.filterMap
+#check @List.filterMap
+
+-- @entry Array.toList
+#check @Array.toList
+
+-- @entry List.toArray
+#check @List.toArray
+
+-- @entry Array.push
+#check @Array.push
+
+-- @entry Array.size
+#check @Array.size
+
+-- @entry List.length_cons
+#check @List.length_cons
+
+-- @entry List.length_nil
+#check @List.length_nil
+
+-- @entry List.length_singleton
+#check @List.length_singleton
+
+-- @entry Nat.gcd_zero_left
+#check @Nat.gcd_zero_left
+
+-- @entry Nat.gcd_zero_right
+#check @Nat.gcd_zero_right
+
+-- @entry Nat.gcd_mul_right_right
+#check @Nat.gcd_mul_right_right
+
+-- @entry Nat.dvd_mul_right
+#check @Nat.dvd_mul_right
+
+-- @entry DecidableEq
+#check @DecidableEq
+
+-- @entry DecidablePred
+#check @DecidablePred
+
+-- @entry Nat.decEq
+#check @Nat.decEq
+
+-- @entry List.Perm.refl
+#check @List.Perm.refl
+
+-- @entry List.Perm.cons
+#check @List.Perm.cons
+
+-- @entry List.Perm.trans
+#check @List.Perm.trans
+
+-- @entry List.Perm.swap
+#check @List.Perm.swap
+
+-- @entry ite_eq_left
+#check @ite_eq_left
+
+-- @entry ite_eq_right
+#check @ite_eq_right
+
+-- @entry Nat.dvd_mul_left
+#check @Nat.dvd_mul_left
+
+-- @entry Nat.dvd_add
+#check @Nat.dvd_add
+
+-- @entry Nat.dvd_mul_right_of_dvd
+#check @Nat.dvd_mul_right_of_dvd
+
+-- @entry Nat.dvd_mul_left_of_dvd
+#check @Nat.dvd_mul_left_of_dvd
+
+-- @entry Nat.le_of_dvd
+#check @Nat.le_of_dvd
+
+-- @entry Nat.pos_of_dvd_of_pos
+#check @Nat.pos_of_dvd_of_pos
+
+-- @entry Nat.dvd_antisymm
+#check @Nat.dvd_antisymm
+
+-- @entry Nat.dvd_add_right
+#check @Nat.dvd_add_right
+
+-- @entry do-doMatch
+def demo_do_doMatch (n : Nat) : Id Nat := do
+    match n with
+    | 0 => pure 0
+    | k + 1 => pure k
+
+-- @entry do-doNested
+def demo_do_doNested (n : Nat) : Id Nat := do
+    let x ← pure 1
+    do
+      pure (x + 1)
+
+-- @entry do-doPatDecl
+def demo_do_doPatDecl (n : Nat) : Id Nat := do
+    let (a, b) ← pure (1, 2)
+    pure (a + b)
+
+-- @entry mem
+example : Prop := 2 ∈ [1, 2, 3]
+
+-- @entry trivial
+#check @trivial
+
+-- @entry True.intro
+#check @True.intro
+
+-- @entry Nat.instDvd
+#check @Nat.instDvd
+
+-- @entry Int.lt_trichotomy
+#check @Int.lt_trichotomy
+
+-- @entry Classical.propDecidable
+#check @Classical.propDecidable
+
+-- @entry Nat.strongRecOn
+#check @Nat.strongRecOn
+
+-- @entry Nat.mul_dvd_mul
+#check @Nat.mul_dvd_mul
+
+-- @entry List.count
+#check @List.count
+
+-- @entry propext
+#check @propext
+
+-- @entry Quot.sound
+#check @Quot.sound
+
+-- @entry Classical.choice
+#check @Classical.choice
+
+-- @entry type
+#check (Nat : Type)
+
+-- @entry ne
+example : Prop := 1 ≠ 2
+
 end Constructs

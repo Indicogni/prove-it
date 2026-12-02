@@ -1,5 +1,0 @@
-02-05-ex2m  Mod5Arith.lean
-elaborated: no errors
-chapters/02-data-you-define/exercises/05-ex2m-numerals-modulo-five/Mod5Arith.lean:18:0: warning: declaration uses `sorry`
-chapters/02-data-you-define/exercises/05-ex2m-numerals-modulo-five/Mod5Arith.lean:25:0: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry Mod5Arith.instOfNatMod5 Mod5Arith.instMulMod5); fill the GAP regions next

@@ -1,3 +1,4 @@
 11-stuck/demos/LoopLimits  LoopLimits.lean
 elaborated: no errors
 goal met: pass  (no sorry; axioms: none)
+  advice: banned construct in graded work: `set_option maxHeartbeats 0`; it removes the time limit that stops a looping proof (line 86)

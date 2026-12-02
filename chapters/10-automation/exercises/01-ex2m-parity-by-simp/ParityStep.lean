@@ -26,9 +26,9 @@ step, with the more complicated side on the left. -/
 
 /-- Every even number has parity 0. Proved by induction on `k`; tagged `@[simp]`. -/
 @[simp] theorem parity_two_mul (k : Nat) : parity (2 * k) = 0 := by
-  induction k
-  case zero => simp [parity]
-  case succ k ih => simp [ih]
+  induction k with
+  | zero => simp [parity]
+  | succ k ih => simp [ih]
 
 /-- Every odd number has parity 1. Tagged `@[simp]` like `parity_two_mul`. -/
 @[simp] theorem parity_two_mul_add_one (k : Nat) : parity (2 * k + 1) = 1 := by

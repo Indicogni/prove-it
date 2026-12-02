@@ -41,13 +41,13 @@ Four facts about permutations do the work in this part. Lesson 10-05 lists them 
 ## Part 3: why the specification needs both halves
 
 6. **`emptySort_sorted`** and **`keepSort_perm`.** Each wrong sort passes one half. These are one-line proofs once you see what each wrong sort computes.
-7. **`emptySort_killed`** and **`keepSort_killed`.** Each wrong sort fails the other half. A statement of the form `¬ ∀ xs, P xs` is proved by assuming `∀ xs, P xs` (`intro h`), choosing one input where `P` fails, and deriving `False` there.
-   - For `emptySort`, choose a list with one element; `simp [emptySort] at h1` knows that the empty list is not a permutation of a list with an element.
-   - For `keepSort`, choose a list that is out of order, such as `[2, 1]`. A proof of `Sorted [2, 1]` could only come from the rule `cons`, and that rule needs `2 ≤ 1`. `cases` on the proof asks which rule built it, and `omega` finishes.
-8. Run `./prove axioms capstones/essentials/sort/InsertionSort.lean`. Every theorem should list only standard axioms, and none `sorryAx`.
+7. **`emptySort_killed`** and **`keepSort_killed`.** Each wrong sort fails the other half. A statement of the form `¬ ∀ xs, P xs` is proved by assuming `∀ xs, P xs` (`intro h`), applying `h` to one input where `P` fails (`have h1 := h [your input]`), and deriving `False` from `h1`.
+   - For `emptySort`, choose a list with one element: `intro h`, then `have h1 := h [0]`, then `simp [emptySort] at h1`. `simp` knows that the empty list is not a permutation of a list with an element, so it turns `h1` into `False` and closes the goal.
+   - For `keepSort`, choose a list that is out of order: `intro h`, then `have h1 := h [2, 1]`. Now `h1` is a proof of `Sorted (keepSort [2, 1])`, which is `Sorted [2, 1]`. Such a proof could only come from the rule `cons`, and that rule needs `2 ≤ 1`. `cases h1` asks which rule built it. Only the `cons` case is left, with `2 ≤ 1` among its hypotheses, and `omega` finishes: it refutes that hypothesis.
+8. Run `./prove axioms capstones/essentials/sort/InsertionSort.lean`. Every theorem should list only standard axioms, and none `sorryAx`. Then run `./prove check capstones/essentials/sort`, which grades this file alone with every check of the capstone's grader: the statement lock, the axioms, the witness, the hidden checks and the tactic policy.
 
 ## Then write it up
 
 Fill in `templates/STATEMENTS.md` for every theorem of this file, `templates/CONTRACT.lean` (the option (a) section), `templates/DECISIONS.md` and `templates/MEMO.md`, then do the audit part (`capstones/essentials/audit/README.md`).
 
-Done when: `./prove check --capstone essentials` prints "goal met: pass" for this file and for the audit part. That grader is not available yet (capstone README, "Checking your work"). Until it lands, `./prove axioms` on this file listing only standard axioms, and no `sorryAx`, is the check you can run: necessary, not sufficient.
+Done when: `./prove check capstones/essentials/sort` prints "goal met: pass" for `InsertionSort.lean`, and then `./prove check --capstone essentials`, which grades this option and the audit part together, ends with "capstone-essentials: passed" (capstone README, "Checking your work").

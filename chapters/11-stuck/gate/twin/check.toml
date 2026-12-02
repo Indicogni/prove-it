@@ -15,8 +15,8 @@
 # new balance); with truncated subtraction it approves a request that costs more than the bucket
 # holds when the reserve is 0, so `charge_refused` is false at 5 7 0. The fix is the guard
 # `cost + reserve ≤ remaining`.
-# Policy: lesson 11-03, every path through it. `search = true` for ite_eq_left, ite_eq_right
-# (DECISIONS/open-11-construct-rows.md); `+`, `≤`, `<`, `×` wait on global rows (blocking).
+# Policy: lesson 11-03, every path through it. `search = true` for ite_eq_left, ite_eq_right:
+# 11-01 rows, and math-express reaches 11-03 without 11-01 (as the gate).
 expect             = "sorry chargeWithReserve mid_claim mid_claim_neg midSpec midSpec_ref loadsIn_room charge_approved charge_refused"
 goal               = "pass"
 locked             = ["mid_claim", "mid_claim_neg", "midSpec_ref", "loadsIn_room", "charge_approved", "charge_refused"]

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
-# 07-02-st. Write your answer between the quotes; ./prove check grades it with the proof.
+# Protected answers of 07-02-st. The first entry is the name as it appears in the teammate's
+# rewrite list; the short form names the same lemma inside `namespace Nat`.
 
-# Which rule in the teammate's rewrite list did Lean fail to use? Write its name as it appears there.
 [failing_rule]
-answer = "Nat.mul_one"
+answer = ["Nat.mul_one", "mul_one"]
+lesson = "07-02"

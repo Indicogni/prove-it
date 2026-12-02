@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 02-05, the fraction lines of commit a: without instances, #eval prints one fraction (derived on
+# the fly) but not a list of them, and `==` fails (no BEq, with a hint to derive it). FracDerived is
+# the same type with `deriving Repr, BEq`.
+expect = "pass"

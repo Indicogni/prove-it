@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "`tactics_deny = [decide]` refuses `decide +kernel` too, as not allowed in this exercise (open-03-03-decide-deny-message)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`decide \+kernel` is not allowed in this exercise'
+absent  = 'introduced in 23-05'
+owner   = "CLI"

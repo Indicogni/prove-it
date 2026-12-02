@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row      = "`--reference` on an audit item grades verdicts written from the protected file, each with its first evidence command on the target (open-12-06-requests §1)"
+item     = "05-06-ex2"
+command  = "check"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+message  = 'goal met: every verdict matches the protected verdicts, each with its evidence command \(2 entries\)'
+owner    = "CLI"

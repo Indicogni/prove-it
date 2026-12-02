@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: `dev vacuity` on a kills item over ℝ catches all three wrong definitions (the object list with the author's refutation)"
+item    = "31-05-ex1"
+command = "dev vacuity"
+exit    = 0
+message = 'always true: caught.*\n.*always false: caught.*\n.*lists the reference objects: caught'
+owner   = "CLI"
+needs   = "math"

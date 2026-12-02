@@ -1,7 +1,7 @@
 ---
 id: 09-06
 title: Run it: a verified function in a real program, in your own project
-minutes: 40
+minutes: 43
 track: core
 branch: spine
 lane: none
@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: [def main : IO Unit, IO.println, Array, lake new, lake build, lake exe, IO.getStdin, IO.FS.Stream.lines, String.toNat?, List.filterMap, Array.toList, List.toArray, Array.push, Array.size]
+constructs: [def main : IO Unit, IO.println, Array, "#[…]", "a[i]?", "a[i]!", lake new, lake build, lake exe, IO.getStdin, IO.FS.Stream.lines, String.toNat?, List.filterMap, Array.toList, List.toArray, Array.push, Array.size]
 requires: []
 lens: both
 lab: none
@@ -22,7 +22,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back before you start: one from {{lesson 02-06}} on what a `do` block does when a step fails, one from {{lesson 09-05}} on the induction that proved insertion sort returns a sorted list, and one from {{lesson 09-02}} on the two halves of a sort's specification. This lesson puts that proved sort inside a program you build and run, and asks what the proof still says once it is there.
+Three cards come back before you start: one from {{lesson 02-06}} on what a `do` block does when a step fails, which REASON uses inside a proof, one from {{lesson 09-05}} on the induction that proved insertion sort returns a sorted list, and one from {{lesson 09-02}} on the two halves of a sort's specification. This lesson puts that proved sort inside a program you build and run, and asks what the proof still says once it is there.
 
 ## COMMIT
 
@@ -37,7 +37,7 @@ choice: y | `none`. | correct
 choice: z | `0`, the default number. | misc=index-bare-default
 choice: w | `some 0`. | misc=index-some-default
 feedback: x | Stopping is what many languages do on a bad index. The `?` asks for the other behaviour: an answer that says "nothing there", which the program must then handle.
-feedback: y | Right. `a[i]?` returns an `Option` (lesson 02-06): `some` of the element when the index is in range, `none` when it is not.
+feedback: y | Right. `a[i]?` returns an `Option` ({{lesson 02-06}}): `some` of the element when the index is in range, `none` when it is not.
 feedback: z | `0` with no wrapper is what the other reader, `a[i]!`, gives, and it reports a problem first. With `?` the answer is an `Option`, so it cannot be a bare number.
 feedback: w | `some 0` would say "the element at index 5 is `0`", which is false: there is no element there. `none` cannot be mistaken for any element.
 ```
@@ -53,7 +53,7 @@ choice: y | The output of the pure function `insertionSort`, for every list. | c
 choice: z | The parsing of the input lines too, since it is in the same file. | misc=program-verified
 choice: w | The compiled machine code that runs. | misc=compiled-covered
 feedback: x | The output also depends on which lines were read as numbers and on how they were printed. The theorem mentions neither; it is about `insertionSort` and nothing else.
-feedback: y | Right. It says `Sorted (insertionSort xs)` for every list `xs`, whatever list the program hands it. Everything around that call is outside the statement. And it is only one half of a sort's spec, the half that `badSort` also meets (lesson 09-02).
+feedback: y | Right. It says `Sorted (insertionSort xs)` for every list `xs`, whatever list the program hands it. Everything around that call is outside the statement. And it is only one half of a sort's spec, the half that `badSort` also meets ({{lesson 09-02}}).
 feedback: z | Being in the same file proves nothing. A theorem covers what its statement says, and `Sorted (insertionSort xs)` does not mention how lines become numbers.
 feedback: w | The theorem is about the function as Lean's logic defines it. Turning that function into machine code is the compiler's job, and no theorem in the file is about the compiler.
 ```
@@ -184,7 +184,7 @@ def main : IO Unit := do
 
 `IO` stands for input and output. A value of type `IO Unit` is a description of actions that may read input and print output, and that return no useful value when they are done: `Unit` is the type with one value, `()`, which carries no information. Checking the definition runs nothing. The actions run when the program runs, and a compiled Lean program starts at the definition named `main`.
 
-The `do` block of {{lesson 02-06}} chains the actions. `let stdin ← IO.getStdin` runs an action and names its result, as `←` did with `Option`. `printAll` is recursion on a list ({{lesson 02-03}}) whose result is an action: for `n :: ns` it prints `n` and then the rest, and for `[]` it does nothing, `return ()`. The `#check` cards of the three library actions, from `demos/PrintSpecs.lean`:
+The `do` block of {{lesson 02-06}} chains the actions. `let stdin ← IO.getStdin` runs an action and names its result, as `←` did with `Option`. `printAll` is recursion on a list ({{lesson 02-03}}, or {{lesson 02-00}} on the fast lane) whose result is an action: for `n :: ns` it prints `n` and then the rest, and for `[]` it does nothing, `return ()`. The `#check` cards of the three library actions, from `demos/PrintSpecs.lean`:
 
 ```lean
 /-- info: IO.println.{u_1} {α : Type u_1} [ToString α] (s : α) : IO Unit -/
@@ -200,7 +200,7 @@ The `do` block of {{lesson 02-06}} chains the actions. `let stdin ← IO.getStdi
 #check IO.FS.Stream.lines
 ```
 
-`IO.println` prints any value that has a `ToString` instance ({{lesson 02-05}}), then a line break. `IO.getStdin` gives the program's **standard input** as a stream: the text a terminal, or a pipe such as `printf … |`, feeds it. `BaseIO` is a kind of `IO` that cannot fail. `IO.FS.Stream.lines` reads the stream to its end and returns its lines as an `Array String`, one element per line.
+{{name IO.println}} prints any value that has a `ToString` instance ({{lesson 02-05}}), then a line break. {{name IO.getStdin}} gives the program's **standard input** as a stream: the text a terminal, or a pipe such as `printf … |`, feeds it. `BaseIO` is a kind of `IO` that cannot fail. {{name IO.FS.Stream.lines}} reads the stream to its end and returns its lines as an `Array String`, one element per line.
 
 ### Arrays and lists
 
@@ -228,7 +228,7 @@ Why are the proofs in this chapter about lists, then? Because, in Lean's logic, 
 `#print Array` shows a structure with one field, `toList : List α`. A proof about an array can work on its `toList`, a list, whose two constructors induction follows (chapter 08). The fast block of memory exists only in compiled code; the [Lean reference manual](https://lean-lang.org/doc/reference/4.36.0/Basic-Types/Arrays/) calls the list the logical model and the block the run-time representation.
 :::
 
-So `sortlines` converts at the edge, with `Array.toList`, and every proof is about the list. The cards of `List.filterMap`, which the parser uses, of the two conversions, and of two operations the Warm-up uses:
+So `sortlines` converts at the edge, with {{name Array.toList}}, and every proof is about the list. The cards of {{name List.filterMap}}, which the parser uses, of the two conversions, and of two operations the Warm-up uses:
 
 ```lean
 /-- info: List.filterMap.{u, v} {α : Type u} {β : Type v} (f : α → Option β) : List α → List β -/
@@ -277,7 +277,7 @@ theorem sortNumbers_sorted (lines : Array String) : Sorted (sortNumbers lines) :
   exact insertionSort_sorted (parseNumbers lines) -- @at u2
 ```
 
-`List.filterMap f` applies `f` to each element and keeps `x` wherever the answer is `some x`; `String.toNat?` answers `some n` when the text reads as the number `n`. On `#["30", "4", "x", "17"]`, `parseNumbers` gives {{fact 09-recursion-and-specs/demos/SortLinesRuns#parse1 eval}} and `sortNumbers` gives {{fact 09-recursion-and-specs/demos/SortLinesRuns#run1 eval}}. After `unfold`, the goal asks for `Sorted` of `insertionSort` applied to the list `parseNumbers lines` (IN YOUR EDITOR shows that state), and `insertionSort_sorted` closes it for that list without ever looking at what `parseNumbers` does.
+`List.filterMap f` applies `f` to each element and keeps `x` wherever the answer is `some x`; {{name String.toNat?}} answers `some n` when the text reads as the number `n`. On `#["30", "4", "x", "17"]`, `parseNumbers` gives {{fact 09-recursion-and-specs/demos/SortLinesRuns#parse1 eval}} and `sortNumbers` gives {{fact 09-recursion-and-specs/demos/SortLinesRuns#run1 eval}}. After `unfold`, the goal asks for `Sorted` of `insertionSort` applied to the list `parseNumbers lines` (IN YOUR EDITOR shows that state), and `insertionSort_sorted` closes it for that list without ever looking at what `parseNumbers` does.
 :::
 
 :::two-handed math name="the gcd tool"
@@ -290,7 +290,7 @@ theorem gcdOfPair_isGcd (p : Nat × Nat) : IsGcd (gcdOfPair p) p.1 p.2 :=
   ⟨Nat.gcd_dvd_left p.1 p.2, Nat.gcd_dvd_right p.1 p.2, fun _ ha hb => Nat.dvd_gcd ha hb⟩
 ```
 
-`examples/GcdTool.lean` reads lines such as `12 18`, keeps those that hold two numbers (its `parsePair`), and prints `gcdOfPair` of each pair. `IsGcd` is the divisibility spec of {{lesson 09-01}}, and the proof is that lesson's three library facts, at `p.1` and `p.2`: `Nat.gcd_dvd_left` (the gcd divides the first number), `Nat.gcd_dvd_right` (it divides the second) and `Nat.dvd_gcd` (a number that divides both divides the gcd). On `#["12 18", "7 x", "0 0", "1071 462"]` the tool's pure part gives {{fact 09-recursion-and-specs/examples/GcdTool#run1 eval}}. Nothing in the proof mentions how a line becomes a pair, so nothing in the theorem does either.
+`examples/GcdTool.lean` reads lines such as `12 18`, keeps those that hold two numbers (its `parsePair`), and prints `gcdOfPair` of each pair. `IsGcd` is the divisibility spec of {{lesson 09-01}}, and the proof is that lesson's three library facts, at `p.1` and `p.2`: {{name Nat.gcd_dvd_left}} (the gcd divides the first number), {{name Nat.gcd_dvd_right}} (it divides the second) and {{name Nat.dvd_gcd}} (a number that divides both divides the gcd). On `#["12 18", "7 x", "0 0", "1071 462"]` the tool's pure part gives {{fact 09-recursion-and-specs/examples/GcdTool#run1 eval}}. Nothing in the proof mentions how a line becomes a pair, so nothing in the theorem does either.
 :::
 
 :::fold Write something before opening: which edit to the file would break sortNumbers_sorted, and which would not?
@@ -334,6 +334,46 @@ def sortNumbers (lines : Array String) : List Nat :=
 - The cause is the missing conversion at the edge, not the sort: `Array.filterMap` exists and returns another array.
 - The fix is to convert first: `lines.toList.filterMap String.toNat?`, as `parseNumbers` does.
 :::
+
+### A check you can prove something about
+
+`sortlines` drops a line it cannot read, without a word. The parser of {{lesson 02-06}} did the opposite: each step returned an `Except`, and a failed step stopped the chain with a message. Here is that shape once the text has become numbers, from `examples/CheckedRange.lean`:
+
+```lean
+/-- A port is a number below 65536; any other number is refused with a message. -/
+def checkPort (n : Nat) : Except String Nat :=
+  if n < 65536 then Except.ok n else Except.error "port out of range"
+
+/-- Check both ends, then refuse a range that runs backwards. -/
+def checkRange (lo hi : Nat) : Except String (Nat × Nat) := do
+  let a ← checkPort lo
+  let b ← checkPort hi
+  if hi < lo then throw "empty range" else return (a, b)
+```
+
+On the ranges 80 to 8080, 80 to 70000 and 8080 to 80 it returns {{fact 09-recursion-and-specs/examples/CheckedRange#good eval}}, {{fact 09-recursion-and-specs/examples/CheckedRange#tooBig eval}} and {{fact 09-recursion-and-specs/examples/CheckedRange#backwards eval}}. Those are three tests. A theorem can say what every success promises:
+
+```lean
+theorem checkRange_ok (lo hi a b : Nat) (h : checkRange lo hi = Except.ok (a, b)) :
+    a ≤ b ∧ b < 65536 := by
+  unfold checkRange checkPort at h -- @at c1
+  split at h -- @at c2
+  · split at h -- @at c3
+    · split at h -- @at c4
+      · cases h -- @at c5
+      · cases h -- @at c6
+        omega -- @at c7
+    · cases h -- @at c8
+  · cases h -- @at c9
+```
+
+The definitions sit in the hypothesis, not in the goal, so `unfold … at h` writes them out there. The block now holds three `if`s, and each `split at h` takes one apart, as `split at` did in {{lesson 09-04}}. After the first one there are two cases:
+
+:::state 09-recursion-and-specs/examples/CheckedRange@c2 after
+
+In the second case, `h` says that a `do` block whose first step is `Except.error "port out of range"` returns `Except.ok (a, b)`. You know from {{lesson 02-06}} what that block returns: the error, unchanged, because the later steps never run. `cases h` works that out as well. It computes the left side to the error, finds a constructor other than `Except.ok`, and closes the case, since no proof of `h` can exist there. Every case where a check fails ends this way. In the one case where all three checks pass, the left side computes to `Except.ok (lo, hi)`; `cases h` matches the two sides, puts `lo` for `a` and `hi` for `b`, and leaves {{goals 09-recursion-and-specs/examples/CheckedRange@c6}}. `omega` closes it from the facts the splits recorded.
+
+`checkRange_witness`, in the same file, puts one range through `checkRange_ok`, so its hypothesis can hold. A check that refused every range would make `checkRange_ok` true and empty, the vacuous truth of {{lesson 05-05}}. The Core exercise `09-06-ex2` asks the same of a stricter `sortlines` that checks a reading before it inserts it.
 
 ### Your own project
 
@@ -379,7 +419,7 @@ Each exercise reports "starter state" until you fill its GAPs. The example itsel
 
 ## PRACTICE
 
-The Warm-up reads four small arrays. The Core gives you `sortlines` or the gcd tool with its theorem proved, and asks you to change the proof for a changed program: in the code variant, a sort that keeps only small numbers and a program that adds one reading; in the math variant, the gcd of a pair read the other way round and the gcd of three numbers. The read-the-state item has you read the axiom lists of a theorem and of `main`. Your own project, from LAB, is not graded: `./prove doctor --project` is its check.
+The Warm-up reads four small arrays. The Core gives you `sortlines` or the gcd tool with its theorem proved, and asks you to change the proof for a changed program: in the code variant, a program that adds one reading and a stricter one that checks the reading first, with `Except` and `do`; in the math variant, the gcd of a pair read the other way round and the gcd of three numbers. The read-the-state item has you read the axiom lists of a theorem and of `main`. Your own project, from LAB, is not graded: `./prove doctor --project` is its check.
 
 - Warm-up `09-06-ex1` in the browser: {{live 09-recursion-and-specs/exercises/06-ex1-reading-an-array/ArrayReads}}
 - Core `09-06-ex2` in the browser: {{live 09-recursion-and-specs/exercises/06-ex2-the-sorted-output/SortedOutput}}

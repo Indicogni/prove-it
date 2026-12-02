@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check` without a contract: a hypothesis the proof never uses is named as advice that points at vacuity, and the run never reads \"no problems found\" (spine audit, chapter 12 pr3)"
+item    = "05-01-ex1"
+command = "ai-check Vacuous.lean"
+target  = "none"
+cwd     = "ai-check"
+exit    = 0
+message = 'unused hypothesis `hK` in `Vacuous.small`(.|\n)*lesson 12-02(.|\n)*ai-check: nothing failed, but 1 hypothesis is never used'
+absent  = 'no problems found'
+owner   = "CLI"

@@ -26,23 +26,23 @@ answer: x) It ruled out `x = 0`, the one input where the claim is false.
 
 **10-02-b.** Which of these does Lean accept as written?
 answer: z) `theorem t (n : Nat) : n % 2 = 0 ∨ n % 2 = 1 := by omega`
-- x: A program can branch only on a question it can answer. `if p` asks Lean for a way to compute whether `p` holds, and for a proposition `p` it knows nothing about there is none. A proposition is not a `Bool` ({{lesson 03-01}}).
+- x: A program can branch only on a question it can answer. `if p` asks Lean for a way to compute whether `p` holds, and for a proposition `p` it knows nothing about there is none. A proposition is not a `Bool` (03-01 Prop is not Bool).
 - y: The statement has no free variable: the `∀` binds `n`. But `decide` evaluates a statement the way `#eval` evaluates an expression, and checking every natural number is not a computation that ends. Lean finds no way to compute the answer, and `decide` refuses before it starts.
 - z: Right. `n % 2` is a remainder by a fixed number, which is inside `omega`'s territory, and `omega` works with variables.
-- w: A proposition is a statement, and a `Bool` is an answer a program computed ({{lesson 03-01}}). Lean refuses to use one as the other: `p` has type `Prop`, not `Bool`.
+- w: A proposition is a statement, and a `Bool` is an answer a program computed (03-01 Prop is not Bool). Lean refuses to use one as the other: `p` has type `Prop`, not `Bool`.
 
 ## 10-03 · `grind`
 
 **10-03-a.** From `h1 : a = b` and `h2 : f b = c`, where `f : Nat → Nat` is any function, prove `f a = c`. Of `omega`, `decide`, `simp_all` and `grind`, which close it?
 answer: z) `simp_all` and `grind`, and neither `omega` nor `decide`.
 - x: `omega` reads `+`, `≤`, numerals and the hypotheses that use them. A term it cannot read, such as `f a`, becomes an unknown number of its own, an atom. `f a` and `f b` are two atoms with no link between them, even when `a = b`.
-- y: `decide` needs a closed question: no free variables, so that it can compute the answer. Here `a`, `b`, `c` and `f` are free variables, and {{lesson 10-02}} showed `decide` refusing such a goal before it computes anything.
-- z: Right. `simp_all` ({{lesson 10-01}}) rewrites `a` into `b` everywhere and then uses `h2`. `grind` gets there another way, which REASON opens. `omega` sees two unrelated atoms, and `decide` refuses the free variables.
+- y: `decide` needs a closed question: no free variables, so that it can compute the answer. Here `a`, `b`, `c` and `f` are free variables, and 10-02 Deciders: `decide`, `Decidable`, `omega` showed `decide` refusing such a goal before it computes anything.
+- z: Right. `simp_all` (10-01 `simp` is `rw` in a loop with a stopping rule) rewrites `a` into `b` everywhere and then uses `h2`. `grind` gets there another way, which REASON opens. `omega` sees two unrelated atoms, and `decide` refuses the free variables.
 - w: Equal inputs give equal outputs for every function, whatever it computes: that is what `=` means. No fact about `f` is needed, and two of the four tactics use exactly that rule.
 
 **10-03-b.** What do these values show?
 answer: y) Values from a picture in which the clamp is an unknown function that may return anything.
-- x: Compute the real clamp at these inputs before you believe it. A failure says only that this tactic, with what it was given, found no proof. In {{lesson 10-02}}, `decide` failed on `¬ Prime 91` until you wrote `unfold Prime`: the claim was true all along.
+- x: Compute the real clamp at these inputs before you believe it. A failure says only that this tactic, with what it was given, found no proof. In 10-02 Deciders: `decide`, `Decidable`, `omega`, `decide` failed on `¬ Prime 91` until you wrote `unfold Prime`: the claim was true all along.
 - y: Right. A definition is a name until something unfolds it. The reveal computes the real clamp at these inputs.
 - z: A report says when `grind` hit a limit, in a block of its own, and this one has no such block. The values satisfy every linear fact `grind` had; the trouble is a fact it never had.
 - w: `grind` puts every hypothesis on its board, and these values respect it: `minMs` and `maxMs` are both 0. What `grind` lacked was the definition. `grind`, `simp` and `omega` treat your definitions as opaque unless told.
@@ -51,9 +51,9 @@ answer: y) Values from a picture in which the clamp is an unknown function that 
 
 **10-04-a.** For `clampBackoffMs rawMs minMs maxMs ≤ maxMs`, given `minMs ≤ maxMs`, `try?` prints four calls, in the order below, and each of them closed the goal. Which one do you keep, so that a reader can check what the proof depends on?
 answer: z) `grind only [clampBackoffMs]`
-- x: It was printed first, it works, and the checker accepts it, but the `=` in it is a modifier this course has not taught, so you could not say what it adds. The order of the list is not a ranking.
+- x: It was printed first, it works, and the course's check accepts it, but the `=` in it is a modifier this course has not taught, so you could not say what it adds. The order of the list is not a ranking.
 - y: It names the most, but `#5cb9` and `#99a5` are not lemmas. They are anchors, names `grind` invents to refer to a term during its own search. Nothing in your file carries them, so no reader can check what they refer to.
-- z: Right. It names the one definition the proof needs, and `only` says "use nothing else". Every word in it is one {{lesson 10-03}} taught.
+- z: Right. It names the one definition the proof needs, and `only` says "use nothing else". Every word in it is one 10-03 `grind` taught.
 - w: It spells out steps, but it is a script in `grind`'s own small language, which this course has not taught, and it refers to the same invented anchors. Showing steps you cannot read explains nothing.
 
 **10-04-b.** `first | omega | decide` tries `omega`, and if it fails, tries `decide`. On a goal where both fail, which error does Lean show you?
@@ -74,5 +74,5 @@ answer: y) The goal `xs.length + ys.length = ys.length + xs.length`.
 answer: y) `sumTo k`, `k * k` and `k`.
 - x: `at ih ⊢` rewrites `ih` too, so `k * (k + 1)` is multiplied out there as well. Without `at ih`, that product would stay in `ih` as one more atom, the failure REASON reads.
 - y: Right. Multiplied out, `ih` and the goal share the atoms `sumTo k`, `k * k` and `k`; `k * 1` and `1 * k` are multiplications by a numeral, which `omega` reads.
-- z: `omega` reads multiplication by a fixed number. `k * k` multiplies two unknowns, so it is an atom ({{lesson 10-02}}).
+- z: `omega` reads multiplication by a fixed number. `k * k` multiplies two unknowns, so it is an atom (10-02 Deciders: `decide`, `Decidable`, `omega`).
 - w: `omega` told you that the step is true. It did not tell you why. Knowing which atoms it matched is how you write the reason down.

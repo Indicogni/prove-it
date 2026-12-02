@@ -1,3 +1,0 @@
-05-connectives/examples/DivisorChain  DivisorChain.lean
-elaborated: no errors
-goal met: pass  (no sorry; axioms: propext)

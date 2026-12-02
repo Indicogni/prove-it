@@ -74,7 +74,7 @@ Under `where`, `omega` lists the two products it could not look into, each with 
 :::
 
 :::misconception M46 src=chapters/07-equality/demos/OmegaProducts.lean
-This is a preview: lesson 08-02 meets the same wall inside an induction step, and 10-02 opens the black box. For now, remember the shape of the fix: rewrite until every product is written the same way, then let `omega` finish.
+This is a preview: {{lesson 08-02}} meets the same wall inside an induction step, and 10-02 opens the black box. For now, remember the shape of the fix: rewrite until every product is written the same way, then let `omega` finish.
 :::
 
 :::reveal b
@@ -102,14 +102,14 @@ If you picked "the chain has reached the goal", you read `calc` as a claim about
 
 ### A calculation on paper, and in Lean
 
-On paper the square of a sum is one line, (a + b)² = a² + 2ab + b²; with Mathlib, the tactic `ring` (lesson 31-03) proves it in one step. Core Lean needs each law cited, one per step:
+On paper the square of a sum is one line, (a + b)² = a² + 2ab + b²; with Mathlib, the tactic `ring` ({{lesson 31-03}}) proves it in one step. Core Lean needs each law cited, one per step:
 
 | Term | Reason |
 |---|---|
 | (a + b)(a + b) | |
-| = a(a + b) + b(a + b) | expand the left sum (distributivity, `Nat.add_mul`) |
-| = (aa + ab) + (ba + bb) | expand each right sum (distributivity, `Nat.mul_add`, twice) |
-| = (aa + ab) + (ab + bb) | ba = ab (commutativity, `Nat.mul_comm`) |
+| = a(a + b) + b(a + b) | expand the left sum (distributivity, {{name Nat.add_mul}}) |
+| = (aa + ab) + (ba + bb) | expand each right sum (distributivity, {{name Nat.mul_add}}, twice) |
+| = (aa + ab) + (ab + bb) | ba = ab (commutativity, {{name Nat.mul_comm}}) |
 | = aa + 2ab + bb | collect the two copies of ab |
 
 The steps chain together because equality is **transitive**: from `x = y` and `y = z` you may conclude `x = z`. A `calc` block joins as many such equations as you like. Here is the same calculation in Lean, from the example file `examples/SquareOfSum.lean`:
@@ -144,7 +144,7 @@ theorem term_chain (a b c : Nat) (h : b + a = c) : a + b + 0 = c :=
     _ = c := h
 ```
 
-The reasons in `square_of_sum` are library equations of the kind {{lesson 07-02}} taught you to read by name. `Nat.mul_comm` swaps the two factors of a product, and `Nat.mul_add` (from 07-02) spreads a product over the sum on its right. Its partner spreads a product over the sum on its left, and this lesson introduces it; its card, pinned in `demos/PrintEquality.lean`:
+The reasons in `square_of_sum` are library equations of the kind {{lesson 07-02}} taught you to read by name. {{name Nat.mul_comm}} swaps the two factors of a product, and {{name Nat.mul_add}} (from 07-02) spreads a product over the sum on its right. Its partner spreads a product over the sum on its left, and this lesson introduces it; its card, pinned in `demos/PrintEquality.lean`:
 
 ```lean
 /-- info: Nat.add_mul (n m k : Nat) : (n + m) * k = n * k + m * k -/
@@ -152,7 +152,7 @@ The reasons in `square_of_sum` are library equations of the kind {{lesson 07-02}
 #check Nat.add_mul
 ```
 
-The name follows the left side: `mul_add` is "times a sum", `add_mul` is "a sum, times". The second link cites `Nat.mul_add` twice because one rewrite fills its pattern once. The first use matches `a * (a + b)` and spreads it; the second finds the next match, `b * (a + b)`. Between the two, the link's goal is (`demos/CalcLayout.lean` splits the list in two):
+The name follows the left side: `mul_add` is "times a sum", `add_mul` is "a sum, times". The second link cites {{name Nat.mul_add}} twice because one rewrite fills its pattern once. The first use matches `a * (a + b)` and spreads it; the second finds the next match, `b * (a + b)`. Between the two, the link's goal is (`demos/CalcLayout.lean` splits the list in two):
 
 :::state 07-equality/demos/CalcLayout@s1 after
 
@@ -168,7 +168,7 @@ Lean treats each link as a separate goal. Step through the lab to the second rea
 
 :::state 07-equality/examples/SquareOfSum@q2 before
 
-Lean prints `(a * a + a * b)` without its brackets, because `+` groups to the left anyway. The reason must prove exactly this equation. A wrong reason in the middle is an error at that link, however well the ends match. In `demos/CalcEveryLink.lean` the middle link cites `Nat.add_assoc`, whose pattern does not occur in that link:
+Lean prints `(a * a + a * b)` without its brackets, because `+` groups to the left anyway. The reason must prove exactly this equation. A wrong reason in the middle is an error at that link, however well the ends match. In `demos/CalcEveryLink.lean` the middle link cites {{name Nat.add_assoc}}, whose pattern does not occur in that link:
 
 ```lean
 /--
@@ -232,7 +232,7 @@ theorem three_lengths (xs ys zs : List Nat) :
 
 At the second link, the pattern `(?as ++ ?bs).length` first matches the length of the whole join, so the inner `(ys ++ zs).length` waits for the third link.
 
-In the card of `List.length_append` the lists sit in braces, `{as bs : List α}`: Lean fills them itself, from the match. To choose them, name them: `List.length_append (as := ys)`.
+In the card of {{name List.length_append}} the lists sit in braces, `{as bs : List α}`: Lean fills them itself, from the match. To choose them, name them: `List.length_append (as := ys)`.
 
 :::deeper
 Handed over in order, the way {{lesson 07-02}} gave `Nat.add_comm a b` its numbers, braced arguments are refused (`demos/JoinLengths.lean`):
@@ -256,14 +256,14 @@ example (xs ys : List Nat) : (xs ++ ys).length = xs.length + ys.length := by
   rw [List.length_append xs ys]
 ```
 
-"Function expected" says that `List.length_append`, with its braced lists filled in, is already a finished equation, not a function waiting for lists, so there is nothing to apply to `xs`.
+"Function expected" says that {{name List.length_append}}, with its braced lists filled in, is already a finished equation, not a function waiting for lists, so there is nothing to apply to `xs`.
 :::
 
 ### `omega`: a closer for linear arithmetic
 
-The last link of `square_of_sum` has no product left to multiply out: it only regroups and counts the two copies of `a * b`. A tactic that does such bookkeeping is {{tactic omega}}. In this course it is a **declared black box**: you learn what it proves and what it refuses now, and lesson 10-02 shows how it works inside.
+The last link of `square_of_sum` has no product left to multiply out: it only regroups and counts the two copies of `a * b`. A tactic that does such bookkeeping is {{tactic omega}}. In this course it is a **declared black box**: you learn what it proves and what it refuses now, and {{lesson 10-02}} shows how it works inside.
 
-`omega` proves goals in **linear arithmetic** over `Nat` and `Int`: unknowns are only added, subtracted (with `Nat`'s truncated subtraction of {{lesson 01-02}}, where `2 - 5` is `0`), compared, and multiplied, divided (`/`, flooring) or taken modulo (`%`, read "mod") by fixed numbers, never multiplied by each other. Facts of that kind may be joined by "and", "or", "not" and "implies", and `omega` uses every such hypothesis in the context. All of these close, in `demos/OmegaTerritory.lean`:
+`omega` proves goals in **linear arithmetic** over `Nat` and `Int`: unknowns are only added, subtracted (with `Nat`'s truncated subtraction of {{lesson 01-02}} or {{lesson 01-00}}, where `2 - 5` is `0`), compared, and multiplied, divided (`/`, flooring) or taken modulo (`%`, read "mod") by fixed numbers, never multiplied by each other. Facts of that kind may be joined by "and", "or", "not" and "implies", and `omega` uses every such hypothesis in the context. All of these close, in `demos/OmegaTerritory.lean`:
 
 ```lean
 example (a b : Nat) : 3 * (a + b) = 3 * a + 3 * b := by omega
@@ -286,7 +286,7 @@ example (x y : Nat) (h : x * y > 5) : x * y + 1 > 6 := by omega
 
 Both copies of `x * y` are the same atom, so this is "an unknown above 5, plus one, is above 6". But `x * y` and `y * x` are two different atoms, and that is the whole story of commit a.
 
-:::figure I47 caption="What you're looking at: omega sees each product of unknowns as a sealed box. It adds and compares boxes; it never opens one, so x * y and y * x are two boxes with nothing linking them." misread="`omega` knows multiplication"
+:::figure I47 caption="What you're looking at: omega treats each product of unknowns as one atom, an unknown it never looks inside. It adds and compares atoms, so x * y and y * x are two atoms with nothing linking them." misread="`omega` knows multiplication"
 
 :::read-the-error 07-equality/demos/OmegaProducts
 - Lean underlines `omega` itself, line {{fact 07-equality/demos/OmegaProducts first_error_line}} of the file. The goal statement above it is fine; the tactic failed.
@@ -297,10 +297,10 @@ Both copies of `x * y` are the same atom, so this is "an unknown above 5, plus o
 
 ### Rewrite first, then `omega`
 
-Now the two tools meet. Give `omega` the whole square of a sum, and it refuses (`demos/OmegaTerritory.lean` pins the message): its list of atoms has one entry for each product it cannot open, and the last is the whole square, `(a + b) * (a + b)`, sealed. The `calc` chain of `square_of_sum` does the part `omega` cannot: its first three links open the products with `rw`, and put `b * a` into the same order as `a * b`. What reaches the last link mentions three atoms, `a * a`, `a * b` and `b * b`, and is linear in them, so `omega` closes it. That is the working pattern of this lesson: **rewrite until the products are spread out and written the same way, then let `omega` finish the linear part.**
+Now the two tools meet. Give `omega` the whole square of a sum, and it refuses (`demos/OmegaTerritory.lean` pins the message): its list of atoms has one entry for each product, and the last is the whole square, `(a + b) * (a + b)`. The `calc` chain of `square_of_sum` does the part `omega` cannot: its first three links multiply out the products with `rw`, and put `b * a` into the same order as `a * b`. What reaches the last link mentions three atoms, `a * a`, `a * b` and `b * b`, and is linear in them, so `omega` closes it. That is the working pattern of this lesson: **rewrite until the products are spread out and written the same way, then let `omega` finish the linear part.**
 
 :::two-handed math name="the square of a sum"
-For natural numbers `a` and `b`, `(a + b)² = a² + 2ab + b²`. `examples/SquareOfSum.lean` proves it with the four-link chain shown in this lesson: `Nat.add_mul`, then `Nat.mul_add` twice, then `Nat.mul_comm b a` to put the product `b * a` into the order of `a * b`, and `omega` for the regrouping. Remove the `Nat.mul_comm` link and `omega` sees `a * b` and `b * a` as two atoms, and refuses: `demos/SquareWithoutSwap.lean` pins its message.
+For natural numbers `a` and `b`, `(a + b)² = a² + 2ab + b²`. `examples/SquareOfSum.lean` proves it with the four-link chain shown in this lesson: {{name Nat.add_mul}}, then {{name Nat.mul_add}} twice, then `Nat.mul_comm b a` to put the product `b * a` into the order of `a * b`, and `omega` for the regrouping. Remove the {{name Nat.mul_comm}} link and `omega` sees `a * b` and `b * a` as two atoms, and refuses: `demos/SquareWithoutSwap.lean` pins its message.
 :::
 
 :::two-handed code name="the record address"
@@ -332,11 +332,11 @@ For natural numbers a and b:
 :::
 
 :::not-proved
-`square_of_sum` is about `Nat`, the natural numbers with no upper limit. It says nothing about the fixed-width integers of a real machine, where a square can overflow; chapter 23 treats bit-vectors. `omega` implements most of the Omega test, a decision procedure for linear integer arithmetic; Lean's version leaves out the "dark and grey shadows" (its own documentation says it is "not yet a full decision procedure"), so it may fail on a true linear goal. A failure means "not found", never "false". And you do not trust it blindly: it builds an ordinary proof term, and the kernel checks that term like any other. Its axiom list is {{fact 07-equality/examples/SquareOfSum axioms}}.
+`square_of_sum` is about `Nat`, the natural numbers with no upper limit. It says nothing about the fixed-width integers of a real machine, where a square can overflow; chapter 23, on the software path, treats bit-vectors. `omega` implements most of the Omega test, a decision procedure for linear integer arithmetic; Lean's version leaves out the "dark and grey shadows" (its documentation says it is "not yet a full decision procedure"), so it may fail on a true linear goal. A failure means "not found", never "false". You need not trust it blindly: it builds an ordinary proof term, and the kernel checks that term like any other. Its axiom list is {{fact 07-equality/examples/SquareOfSum axioms}}.
 :::
 
 :::from-math
-`omega` stops at products for a reason. Over the integers and the natural numbers, an equation that multiplies unknowns can escape every algorithm: Matiyasevich's 1970 answer to Hilbert's tenth problem shows that no algorithm decides whether a polynomial equation has a solution in whole numbers, and Gödel, Church and Turing had shown before that full arithmetic is undecidable. Linear arithmetic over the integers, Presburger arithmetic, is decidable: Mojżesz Presburger showed it in 1929. That is not a ban on multiplication everywhere: deciding whether two polynomials are identical is a matter of normalising them, which Mathlib's `ring` does (lesson 31-03), and Tarski (1948) gave a decision procedure for the real numbers with multiplication. `omega` itself proves no "there exists" goal at all (name a witness with `exists` first; `demos/OmegaTerritory.lean` pins the refusal); it works on linear facts whose variables stand for arbitrary numbers, possibly under leading "for all"s and implications. Mathlib, the community mathematics library used in the course's math track, adds `linarith` for linear inequalities over ordered fields such as the reals.
+`omega` stops at products for a reason. Over the integers and the natural numbers, an equation that multiplies unknowns can escape every algorithm: Matiyasevich's 1970 answer to Hilbert's tenth problem shows that no algorithm decides whether a polynomial equation has a solution in whole numbers, and Gödel, Church and Turing had shown before that full arithmetic is undecidable. Linear arithmetic over the integers, Presburger arithmetic, is decidable: Mojżesz Presburger showed it in 1929. That is not a ban on multiplication everywhere: deciding whether two polynomials are identical is a matter of normalising them, which Mathlib's `ring` does ({{lesson 31-03}}), and Tarski (1948) gave a decision procedure for the real numbers with multiplication. `omega` itself proves no "there exists" goal at all (name a witness with `exists` first; `demos/OmegaTerritory.lean` pins the refusal); it works on linear facts whose variables stand for arbitrary numbers, possibly under leading "for all"s and implications. Mathlib, the community mathematics library used in the course's math track, adds `linarith` for linear inequalities over ordered fields such as the reals, and the course's math package uses both in `live/RingCalculations.lean`, optional and ungraded: `ring` closes the square of a sum over the reals and the next square over the natural numbers in one move each, and `linarith` shows that the mean of two reals is at least the smaller one ({{live 07-equality/live/RingCalculations#square_of_sum}}).
 :::
 
 :::from-code
@@ -349,7 +349,7 @@ Open `chapters/07-equality/examples/SquareOfSum.lean` and put the cursor at the 
 
 :::state 07-equality/examples/SquareOfSum@q2 both
 
-Now break the chain on purpose: in the second link, change `Nat.mul_add, Nat.mul_add` to `Nat.add_mul`, and read the error Lean puts on that link alone. Then change it back. Try `omega` as the reason of the first link too, and read which atoms it lists.
+Now break the chain on purpose: in the second link, change `Nat.mul_add, Nat.mul_add` to {{name Nat.add_mul}}, and read the error Lean puts on that link alone. Then change it back. Try `omega` as the reason of the first link too, and read which atoms it lists.
 
 Run this lesson's checks from the repository root:
 
@@ -369,13 +369,15 @@ In the Lean files the terms of each link are supplied, and you write the reasons
 
 **Core, code** (`07-05-ex2`): the address of the record two places on: one rewrite that spreads a product and one `omega` that finishes, then an `omega` with truncated subtraction. In the browser: {{live 07-equality/exercises/05-ex2-the-record-address/RecordAddressCore}}
 
-**Core, math** (`07-05-ex2m`): the square of `n + 1`, as a four-link chain: three links of rewrites that spread the products and drop the `* 1`s, then `omega`. In the browser: {{live 07-equality/exercises/05-ex2m-the-next-square/NextSquare}}
+**Core, math** (`07-05-ex2m`): the square of `n + 1`, as a four-link chain: three links of rewrites that spread the products and drop the `* 1`s, then `omega`; then a chain of two `≤` links over `Int`, the way two inequalities add. In the browser: {{live 07-equality/exercises/05-ex2m-the-next-square/NextSquare}}
 
 Do either Core variant; both count.
 
 **Read the proof state** (`07-05-st`, off the clock): a teammate's chain that Lean refuses. Name the failing link and the pattern its rule would have searched for in `ANSWERS.toml`, then repair the chain.
 
-**Stretch** (`07-05-ex3`): choose a middle line for a chain and predict a rewrite, in `ANSWERS.toml`; then multiply out a product of two sums, and use that theorem as the reason of a link.
+**Stretch** (`07-05-ex3`): choose a middle line for a chain and predict a rewrite, in `ANSWERS.toml`; then write two whole `calc` chains yourself: one that multiplies out a product of two sums, and one that uses that theorem as the reason of a link.
+
+Also off the clock: the AI item `07-ai2`, an assistant's `calc` repair that cites three library equations. Check each card and the axiom list before you accept it.
 
 :::exercises
 

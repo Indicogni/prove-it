@@ -6,4 +6,4 @@ Note: `Nat.lt_succ_iff` is protected. References to this constant must include i
 
 Hint: Replace the deprecated name:
   Nat.lt_succ_̲i̲f̲f̲
-goal met: pass  (no sorry; axioms: none)
+goal met: pass  (no sorry)

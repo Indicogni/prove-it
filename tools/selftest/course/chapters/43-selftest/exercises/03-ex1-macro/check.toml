@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Planted meta = "same-file" item (shaped like Gate 43): a learner macro the hidden suite uses.
+expect  = "sorry use_both"
+goal    = "pass"
+locked  = ["use_both"]
+witness = "none reason=the hidden suite applies the tactic to unseen goals"
+meta    = "same-file"
+banned  = "gate"
+hidden  = "Hidden.lean"

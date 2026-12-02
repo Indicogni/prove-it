@@ -28,7 +28,7 @@ Chapter 05 connected whole statements. This chapter lets a statement talk about 
 
 **Assumed knowledge:** chapters 03 to 05: a statement is a type and a proof is a value; reading a proof state; `intro`, `apply`, `exact`, `constructor`, `have`, `obtain`, `rcases`, `exfalso`; `¬P` is `P → False`; what `Classical.em` costs. Divisibility `a ∣ b` from 03-04. No logic course is assumed.
 
-**Time:** about {{time 06 code}} minutes on the Code lens, {{time 06 math}} on the Math lens and {{time 06 both}} on Both, generated from the lessons' estimates.
+**Time:** about {{time 06 code}} on the Code lens, {{time 06 math}} on the Math lens and {{time 06 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -40,16 +40,16 @@ Chapter 05 connected whole statements. This chapter lets a statement talk about 
 
 ## Lessons
 
-Five of the six are on the Essentials path; 06-02 is on every core path. Each has a Warm-up, a Core (code or math) and a read-the-proof-state item; 06-05 adds the Stretch.
+[E] marks the Essentials lessons. Five of the six are on the Essentials path; 06-02 is on every core path. Each has a Warm-up, a Core (code or math) and a read-the-proof-state item; 06-05 adds the Stretch.
 
 | ID | Lesson | What it covers |
 |---|---|---|
-| 06-01 | ∀ is a function [E] | `intro` names an arbitrary value; use a `∀` by applying it; `have` against `specialize` |
+| 06-01 [E] | ∀ is a function [E] | `intro` names an arbitrary value; use a `∀` by applying it; `have` against `specialize` |
 | 06-02 | Bound and free names | bound and free names, renaming, shadowing and `x✝` |
-| 06-03 | ∃ is a sealed box [E] | witness and proof; opening with `obtain` and `rintro`; why programs cannot open it; settles B |
-| 06-04 | Building witnesses [E] | `⟨w, h⟩`, `exists`, `refine` with a hole; witnesses that use names in scope; settles A |
-| 06-05 | Order matters [E] | why the order decides A and B, and when the order does not decide a claim; what a witness may depend on; `∃` with `∧`, `∀` with `→` |
-| 06-06 | Negating quantified statements [E] | moving `¬` through quantifiers; the classical direction; prove or refute |
+| 06-03 [E] | ∃ is a sealed box [E] | witness and proof; opening with `obtain` and `rintro`; why programs cannot open it; settles B |
+| 06-04 [E] | Building witnesses [E] | `⟨w, h⟩`, `exists`, `refine` with a hole; witnesses that use names in scope; settles A |
+| 06-05 [E] | Order matters [E] | why the order decides A and B, and when the order does not decide a claim; what a witness may depend on; `∃` with `∧`, `∀` with `→` |
+| 06-06 [E] | Negating quantified statements [E] | moving `¬` through quantifiers; the classical direction; prove or refute |
 
 Also here: the review (`06-review`), the AI item (`06-ai1`), and Gate 06 with its twin: prove or refute each statement.
 

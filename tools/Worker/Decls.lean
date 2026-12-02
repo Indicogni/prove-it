@@ -60,8 +60,10 @@ def collectDecls (env : Environment) (opts : Options) (learnerEnd : Nat)
       let r ← findDeclarationRanges? ci.name
       return (ty, r)
     let axs := axiomsOf env ci.name
+    -- the range starts at the declaration's name (the line of its `theorem` keyword), not at
+    -- its doc comment: findings name that line (open-04-engine-messages §1)
     let range := ranges?.map fun r =>
-      ({ line := r.range.pos.line, col := r.range.pos.column,
+      ({ line := r.selectionRange.pos.line, col := r.range.pos.column,
          endLine := r.range.endPos.line, endCol := r.range.endPos.column } : Common.Range)
     let line := (range.map (·.line)).getD 0
     out := out.push {

@@ -11,7 +11,7 @@ A retry schedule is a list of delays in milliseconds, and `totalWait` adds them 
 
 1. Read the worked proof of `totalWait_doubleDelays`. Put the cursor at the end of its `simp only` line and read what is left for `omega`.
 2. Prove `totalWait_padDelays`: padding every delay adds `pad * ds.length` to the total wait. Start from a copy of the worked proof and change what the new statement needs.
-3. If `omega` fails, read its report as lesson 10-05 does: list the atoms in its `where` lines, and find the two that should be the same number. Make the step's products match the induction hypothesis, then run `omega` again.
+3. If `omega` fails, read its report as lesson 10-05 does: list the atoms in its `where` lines, and find the two that should be the same number. The goal has `pad * (d :: ds).length` and `ih` has `pad * ds.length`: rewrite the length of a cons first (lesson 10-01), then multiply out, and run `omega` again. Multiplying out alone changes nothing, because `pad * (d :: ds).length` is not yet a product of a sum.
 
 File: `chapters/10-automation/exercises/05-ex2-the-padded-schedule/PaddedSchedule.lean`
 

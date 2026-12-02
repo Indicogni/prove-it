@@ -52,6 +52,8 @@ structure ItemResult where
   hideLog : Bool := false
   /-- A verdict line in place of the standard one (an audit verdicts file, `Prove.Audit`). -/
   note : Option String := none
+  /-- The file or item grades no theorem: its pass line has no axioms clause (open-01-engine-messages §4). -/
+  noTheorem : Bool := false
   deriving Repr, Inhabited
 
 /-- The course kind of a message; `parse-error` messages are recognised by their kind rule. -/
@@ -98,9 +100,10 @@ def summaryOfErrors (r : ItemResult) (detail : Bool := true) : String :=
     let ls := m.text.splitOn "\n"
     let n := s!"{es.size} error{if es.size == 1 then "" else "s"}"
     let which := if es[0]? == some m then "the first" else "the parse error"
-    -- a parse error is located to the column, as an editor's status bar counts it (from 1)
+    -- a parse error is located to the column, counted from 0 as in Lean's own message line below
+    -- (open-03-engine-requests §5: one column base in one report)
     let parse := es[0]? != some m || m.text.startsWith "unexpected " || m.text.startsWith "expected "
-    let at_ := if parse then s!"line {m.range.line}, column {m.range.col + 1}" else s!"line {m.range.line}"
+    let at_ := if parse then s!"line {m.range.line}, column {m.range.col}" else s!"line {m.range.line}"
     if ls.length ≤ 1 || !detail then
       s!"elaborated: {n} ({if es[0]? == some m then "" else "the parse error, "}{at_}: {ls.headD ""})"
     else
@@ -119,7 +122,7 @@ def frameFailure (f : Finding) : Bool :=
 def passDetails (r : ItemResult) : String :=
   let ran := fun (c : CheckId) => r.findings.any fun f => f.check == c && f.status == .pass
   let ax := if r.axioms.isEmpty then "none" else ", ".intercalate r.axioms.toList
-  let parts := #["no sorry", s!"axioms: {ax}"] ++
+  let parts := #["no sorry"] ++ (if r.noTheorem then #[] else #[s!"axioms: {ax}"]) ++
     (if ran .statementLock then #["statement matches"] else #[]) ++
     (if ran .definitionBodies then #["definitions unchanged"] else #[]) ++
     (match r.findings.find? fun f => f.check == .hypothesesUsed && f.status == .pass with
@@ -130,6 +133,7 @@ def passDetails (r : ItemResult) : String :=
     (if ran .vocabulary then #["vocabulary respected"] else #[]) ++
     (if ran .mutation then #["every wrong version rejected"] else #[]) ++
     (if ran .hiddenChecks then #["hidden checks pass"] else #[]) ++
+    (if ran .libraryVariants then #["passes against every library variant"] else #[]) ++
     (match r.findings.find? fun f => f.check == .policy && f.status == .pass with
       | some f => #[f.message]
       | none => #[])
@@ -158,8 +162,13 @@ def gotWords (o : Outcome) : String :=
 integration: the terminal used to show only the first error). Information messages (`#eval`
 output) are left out, except for the learner's own files (`ItemResult.showInfo`). -/
 def messageLines (r : ItemResult) : Array String :=
-  (r.errors.filter (r.showInfo || ·.severity != "information")).map fun m =>
-    s!"{r.file}:{m.range.line}:{m.range.col}: {m.severity}: {m.text}"
+  -- an item keeps only the information messages of the learner's own lines (`Prove.checkFile`):
+  -- `trace_state`, a search tactic's `Try this:` (open-10-engine §5.7, open-11-03-search-output)
+  (r.errors.filter fun m => r.showInfo || (ItemId.parse? r.id).isSome || m.severity != "information").map fun m =>
+    -- a linter warning on one line: its `Hint:` and `Note:` paragraphs stay in the raw log, so
+    -- they do not bury the verdict (open-04-engine-messages §3)
+    let text := if m.severity == "warning" && (linterName? m.text).isSome then (m.text.splitOn "\n").headD m.text else m.text
+    s!"{r.file}:{m.range.line}:{m.range.col}: {m.severity}: {text}"
 
 /-- Is this the result of a plain course file (a demo or an example), not of an item? -/
 def ItemResult.plain (r : ItemResult) : Bool := (ItemId.parse? r.id).isNone
@@ -177,7 +186,10 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
   if r.stopped.isNone && !toml then ls := ls ++ messageLines r
   let o := r.observed
   let fails := r.findings.filter (·.status == .fail)
-  let got := if (o.describe == .pass || o.describe matches .policy _ || o.describe matches .linter _) && !fails.isEmpty then
+  -- an `either` item that fails another check: name the checks, never an untouched slot
+  -- (open-06-gate-either-verdict-line, open-CP1-engine-requests §6)
+  let got := if (o.describe == .pass || o.describe matches .policy _ || o.describe matches .linter _ ||
+      o.describe matches .refuted _) && !fails.isEmpty then
     let k := max o.failedChecks.size fails.size
     s!"{k} failed check{if k == 1 then "" else "s"}" else gotWords o.describe
   -- a locked theorem the file does not declare (renamed, or in another namespace): say so plainly
@@ -220,7 +232,8 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
     else if f.status == .advice then ls := ls.push s!"  advice: {f.message}{findingWhere f}"
   if !r.met && r.observed.failedChecks.any (·.startsWith "engine incomplete") then
     ls := ls.push s!"  {(r.observed.failedChecks.filter (·.startsWith "engine incomplete")).toList.headD ""}"
-  if (ItemId.parse? r.id).isSome then ls := ls.push s!"hints: {shortUrl r.id}"
+  -- a checkpoint, drill or capstone part has no page of its own (open-CP1-engine-requests §1.3)
+  if (ItemId.parse? r.id).any (!·.isPart) then ls := ls.push s!"hints: {shortUrl r.id}"
   unless r.log.isEmpty || r.hideLog do ls := ls.push s!"raw log: {r.log}"
   return "\n".intercalate ls.toList
 

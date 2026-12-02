@@ -63,7 +63,7 @@ export function mount(fig, data, api) {
     e.preventDefault();
     if (!current) { msg.textContent = 'Choose or type a formula first.'; return; }
     const g = form.querySelector(`input[name="${name}"]:checked`);
-    if (!g) { msg.textContent = 'Pick an answer first, then look.'; return; }
+    if (!g) { msg.textContent = 'Pick an answer first: every row, some rows or no row. Then show the table.'; guess.querySelector('input')?.focus(); return; }
     msg.textContent = '';
     const t = table(current.parsed);
     const [say, key] = VERDICT[t.verdict];
@@ -86,5 +86,5 @@ export function mount(fig, data, api) {
   const live = h('div', { class: 'lab-live tt-live' }, h('div', { class: 'lab-ctl' }, sel, own), shownF, note, legend, form, out, again);
   stat.replaceWith(live);
   choose();
-  announce(fig, `Truth Table loaded: ${data.formulas.length} formulas, or type your own.`);
+  announce(fig, 'Choose a formula or type your own, predict in how many rows it is true, then show the table.');
 }

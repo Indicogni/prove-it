@@ -1,0 +1,3 @@
+07-ai2  MergedLog.lean  (theorem merged_length_after_flush, theorem kills_m1, theorem kills_m2)
+elaborated: no errors
+starter state: the AI item as shipped; judge it before you change anything

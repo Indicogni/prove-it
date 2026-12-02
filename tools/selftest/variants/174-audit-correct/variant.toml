@@ -5,5 +5,5 @@ file    = "VERDICTS.toml"
 command = "check"
 verdict = "pass"
 exit    = 0
-message = 'goal met: every verdict matches the protected verdicts, each with its evidence command \(2 pull requests\)'
+message = 'goal met: every verdict matches the protected verdicts, each with its evidence command \(2 entries\)'
 owner   = "CLI"

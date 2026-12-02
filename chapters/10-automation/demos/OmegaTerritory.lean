@@ -2,12 +2,13 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # OmegaTerritory
-Lesson 10-02. What `omega` decides: statements about `Nat` and `Int` built from variables,
-numerals, `+`, `-` (truncated on `Nat`), multiplication by a numeral, `/` and `%` by a
-numeral, divisibility by a numeral, comparisons, and `∧`, `∨`, `¬`, `→`, with hypotheses of
-the same kind. Anything else (a product of two variables, `f x`, `xs.length`) it treats as an
-unknown number, an *atom*. Every theorem below passes; one pinned refusal shows `decide` on the
-same kind of claim.
+Lesson 10-02. What `omega` usually proves: statements about `Nat` and `Int` built from
+variables, numerals, `+`, `-` (truncated on `Nat`), multiplication by a numeral, `/` and `%` by
+a numeral, divisibility by a numeral, comparisons, and `∧`, `∨`, `¬`, `→`, with hypotheses of
+the same kind. Not always: chapter 11's `demos/RemainderSplit.lean` pins a true claim of this
+kind that it does not prove in one step. Anything else (a product of two variables, `f x`,
+`xs.length`) it treats as an unknown number, an *atom*. Every theorem below passes; one pinned
+refusal shows `decide` on the same kind of claim.
 -/
 namespace OmegaTerritory
 

@@ -61,13 +61,15 @@ def cmdLive (c : Ctx) (args : List String) : IO UInt32 := do
   IO.println Live.caveat
   return if ok then exitPass else exitSetup
 
-/-- The browser versions of every Essentials Warm-up and Core exercise: `(ID, entry)`, and the
-problems (a starter too long for a link). -/
+/-- The browser versions of every Warm-up and Core exercise of a lesson on a path (Essentials and
+the core tracks, open-07-live-core-items) in the core package: `(ID, entry)`, and the problems (a
+starter too long for a link). -/
 def browserVersions (c : Ctx) (k : Course) : IO (Array (String × Json) × Array String) := do
-  let essentials := ((k.expand "essentials").toOption.bind (·[0]?)).getD #[]
+  let essentials := #["essentials", "software", "math"].foldl (fun acc n =>
+    acc ++ (((k.expand n).toOption.map (·.flatten)).getD #[])) #[]
   let mut out := #[]
   let mut ps := #[]
-  for pkg in [Package.core, .math] do
+  for pkg in [Package.core] do
     for n in ← listDir (c.layout.chaptersDir pkg) do
       for j in ← jobsUnder c (c.layout.chaptersDir pkg / n) do
         let .item f := j | continue

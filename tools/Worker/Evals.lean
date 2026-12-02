@@ -24,9 +24,15 @@ def collectEvals (cmds : Array CmdIndex) (messages : Array WMessage) (input : St
   let tags := tagsByLine input
   let mut out := #[]
   for idx in cmds do
-    let k := idx.stx.getKind
+    -- `open X in #eval …` and `set_option … in #eval …`: the command inside (open-01-06 §2)
+    let stx := Id.run do
+      let mut s := idx.stx
+      for _ in [0:4] do
+        if s.getKind == ``Lean.Parser.Command.in then s := s[2]
+      return s
+    let k := stx.getKind
     unless k == ``Lean.Parser.Command.eval || k == ``Lean.Parser.Command.evalBang do continue
-    let some sp := spanOf? idx.stx | continue
+    let some sp := spanOf? stx | continue
     let r := sp.range fileMap
     let texts := messages.filter (fun m => m.severity == "information" && startsIn r m.range)
     let anchor := (List.range (r.endLine + 1 - r.line)).findSome? fun i => (tags[r.line + i]?).bind (·.anchor)

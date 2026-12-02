@@ -4,13 +4,10 @@
 # Hand mutant M5, `(amount - 1) / 20`, differs from `fee` only at exact multiples of 20: the
 # off-by-one fix `a ≤ 20 * f a + 20` accepts it, `a < 20 * f a + 20` kills it at 20 (keep 20 in
 # Hidden.inputs).
-# The fix adds the content half. As shipped, the starter does NOT meet `expect = "pass"`: check 17
-# runs on the `-- @shipped` regions and names the surviving hand and systematic mutants, so
-# `./prove check 12-review` prints "starter state not as expected: expected pass" (plus the pending
-# `≤` construct row). The outcome grammar has no "a mutant survives" outcome yet; `pass` is kept
-# because it is what the brief asked for, and DECISIONS/open-12-gate-requests.md §3 (a `survives`
-# outcome) is blocking for this item's definition of done.
-expect             = "pass"
+# The fix adds the content half. As shipped, the starter proves `spec_ref`, and check 17 runs on the
+# `-- @shipped` regions and names the surviving hand and systematic mutants: that is the outcome
+# `survives spec` (DECISIONS/open-12-gate-requests.md §3).
+expect             = "survives spec"
 goal               = "pass"
 locked             = ["spec_ref"]
 learner_statements = ["spec"]

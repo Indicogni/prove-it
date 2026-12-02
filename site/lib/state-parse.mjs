@@ -142,6 +142,38 @@ export function stepDelta(step) {
   return { newHyps, targetChanged, closed: goalsClosed, opened, words };
 }
 
+const inside = (a, b) => a.range && b.range && a !== b &&
+  (a.range[0] > b.range[0] || (a.range[0] === b.range[0] && a.range[1] >= b.range[1])) &&
+  (a.range[2] < b.range[2] || (a.range[2] === b.range[2] && a.range[3] <= b.range[3]));
+
+/**
+ * The whole declaration around a focused state (DECISIONS/open-00-proof-theater-failed-decl,
+ * open-11-theater-after-error). Generated states hold the focused goals only: inside a `·` block
+ * the Infoview shows that case, not the theorem. For each position k (0 = before the first step,
+ * k = after step k) this counts the theorem's goals still open and the cases whose step failed.
+ * A step whose goal descends from a failed one never ran (`notRun`). A step nested in another
+ * (a rewrite's single rule) does not count twice.
+ * Returns [{ open, failed, notRun }] of length steps.length + 1.
+ */
+export function theoremTally(steps) {
+  const open = new Set((steps[0]?.before || []).map((g) => g.mvar));
+  const dead = new Set();
+  const failedSteps = [];
+  const out = [{ open: open.size, failed: 0, notRun: false }];
+  steps.forEach((s, k) => {
+    const on = s.before.map((g) => g.mvar);
+    const nested = steps.some((p) => p !== s && inside(s, p));
+    const notRun = on.length > 0 && on.every((m) => dead.has(m));
+    if (s.failed && !notRun && !failedSteps.some((p) => inside(s, p) || inside(p, s))) failedSteps.push(s);
+    if (!nested && !notRun && on.length && on.every((m) => open.has(m))) {
+      if (s.failed) for (const m of on.slice(0, 1)) { open.delete(m); dead.add(m); }
+      else { for (const m of s.closed) open.delete(m); for (const m of s.new) open.add(m); }
+    } else if (notRun) for (const g of s.after) dead.add(g.mvar);
+    out.push({ open: open.size, failed: failedSteps.filter((f) => steps.indexOf(f) <= k).length, notRun });
+  });
+  return out;
+}
+
 /** Find a step by its anchor in a parsed document. */
 export function stepAt(decls, anchor) {
   for (const d of decls) for (const s of d.steps) if (s.anchor === anchor) return s;

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = "a named folder that yields nothing to check exits 2 and says why (open-CP1-engine-requests §4)"
+item     = "05-01-ex1"
+command  = "check"
+copy     = "chapters/05-selftest/exercises/01-ex1-and-swap chapters/05-selftest/old-and-swap"
+cwd      = "."
+target   = "chapters/05-selftest/old-and-swap"
+exit     = 2
+message  = 'advice: .*not checked'
+owner    = "CLI"

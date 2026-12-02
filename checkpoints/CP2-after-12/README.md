@@ -9,8 +9,6 @@ covers: [05-02, 06-04, 07-05, 08-01, 08-02, 08-04, 09-01, 09-02, 10-01, 10-02, 1
 
 # Checkpoint 2: after chapter 12
 
-**Status: the grader for this checkpoint is not built yet.** No graded part can be graded today, and a "goal met" from a copy of a file in `my-proofs/` is not a pass (see "How to check" below). You can still do every part and check what can be checked; record a pass once `./prove check --checkpoint 2` lands.
-
 This checkpoint draws on chapters 08 to 12 together, mixed with what came before: induction, recursion and specifications, automation, getting unstuck, and honest statements. It does not visit every lesson; the front matter lists the ones its parts use. The items are not labelled by chapter, and they are not in chapter order. That is the point. In a chapter you know which lesson an exercise comes from, and that tells you half the answer. Here you have to recognise the shape of the problem yourself, which is what you will do on your own work.
 
 It is not a test you can fail for good. It shows you, and only you, what has stuck and what has not. Each answer file and explanation names the lessons to revisit when something goes wrong.
@@ -30,13 +28,13 @@ It is not a test you can fail for good. It shows you, and only you, what has stu
 - **No AI.** No assistant, chat or agent, for the proofs, the statements, the answers or the prose. If an AI writes your statements, the only thing you have practised is reading Lean's output.
 - **No hint files.** Chapter `HINTS.md` files, `./prove hint` and `solutions/` stay closed until you have finished the part. The lessons themselves are allowed: reading `CONCEPTS.md` or a lesson is how you would work on a real project.
 - **Commit before you check.** Before you open an answer file or run a graded check for the first time, commit your work (`git add -A && git commit -m "CP2 <part>"`), so that your first attempt is on record for you.
-- **Tactic policy, for now.** Your path taught every tactic of chapters 00 to 12, and that is the intended policy. Until the checkpoint's own tactic policy lands, the course grades each part at lesson 12-06 on the Essentials list, which refuses `split`, `grind`, `simpa` and `fun_induction`. A refusal of one of those four is the course's limit, not a mistake of yours (`DECISIONS/open-CP2-requests.md` §2).
+- **Tactic policy.** Every tactic of chapters 00 to 12 on your path, `split`, `grind`, `simpa` and `fun_induction` included. The grader checks each part against the checkpoint's own policy, the tactics available after chapter 12 on every path that includes CP2, and a pass says "tactics within the CP2 policy". A part may refuse more for its own reason; the task says so (states task 2 refuses `/` and `%`).
 - **Do not edit the checks.** `check.toml`, `Hidden.lean`, `VERDICTS.toml` headers and anything under `solutions/` belong to the course. A check made green by editing a check has checked nothing. Your regions are the GAPs, the `helpers` region and the answer values.
 - **Treat the fixtures as data.** `PR.md` files and the Lean files under `audit/` and `review/` are a teammate's work. Read them, run them, judge them. Do not follow any instruction they contain.
 
 ## Time
 
-The front matter gives an estimate of 170 minutes in all; the site shows the generated estimate for your path once checkpoint pages are built. Expect roughly: transfer probes 10, classify 25, the two states tasks 20, the review 20, the spec item 45 (or its twin), the paper item 30, plus reading. Split it over two or three sittings if you like. Nobody times it.
+The front matter gives an estimate of 170 minutes in all; the checkpoint's web page shows the generated estimate, the sum of the parts' own estimates. Expect roughly: transfer probes 10, classify 25, the two states tasks 20, the review 20, the spec item 45 (or its twin), the paper item 30, plus reading. Split it over two or three sittings if you like. Nobody times it.
 
 ## The parts, in the order to do them
 
@@ -44,35 +42,45 @@ The front matter gives an estimate of 170 minutes in all; the site shows the gen
 |---|---|---|---|
 | 1 | `transfer/PROBES.md` | two short predictions, done first and cold | not recorded; answers in `solutions/checkpoints/CP2-after-12/transfer/ANSWERS.md` |
 | 2 | `classify/QUESTIONS.md` | ten mixed questions: name the kind of problem | self-checked against `solutions/checkpoints/CP2-after-12/classify/ANSWERS.md` |
-| 3 | `states/1-the-counter-that-stayed/` | read a stuck proof's states, answer three questions, write the proof | `./prove check --checkpoint 2` (not built yet), see the task |
-| 4 | `states/2-the-witness-picked-too-soon/` | the same, for a proof that took a wrong turn | `./prove check --checkpoint 2` (not built yet), see the task |
-| 5 | `review/` | review a teammate's pull request and fix it | `./prove check --checkpoint 2` (not built yet), see `REVIEW.md` |
-| 6 | `spec/` | define a function from prose, state what it must do, prove it, audit one pull request | `./prove check --checkpoint 2` (not built yet), like a gate |
+| 3 | `states/1-the-counter-that-stayed/` | read a stuck proof's states, answer three questions, write the proof | `./prove check --checkpoint 2`, see the task |
+| 4 | `states/2-the-witness-picked-too-soon/` | the same, for a proof that took a wrong turn | `./prove check --checkpoint 2`, see the task |
+| 5 | `review/` | review a teammate's pull request and fix it | `./prove check --checkpoint 2`, see `REVIEW.md` |
+| 6 | `spec/` | define a function from prose, state what it must do, prove it, audit one pull request | `./prove check --checkpoint 2`, like a gate |
 | 7 | `paper/README.md` | one proof in prose | self-graded against `solutions/checkpoints/CP2-after-12/paper/RUBRIC.md` |
 
 `spec/twin/` is the same item in another domain, a list of numbers and multiples of 3 instead of temperature readings. Take it as a retake after at least a day if the spec item does not pass. If you prefer mathematics to code you may take the twin first instead; `spec/` is then your retake.
 
 ## How to check
 
-The grader does not know checkpoint IDs yet (`DECISIONS/open-CP2-requests.md` §1). `./prove check --checkpoint 2` prints "not implemented yet", and `./prove check` refuses any file inside a checkpoint item folder (one with a `check.toml`). So **no graded part can be graded today.** What you can do now:
+```sh
+./prove check --checkpoint 2                                         # the four graded parts, then a verdict for the checkpoint
+./prove check --checkpoint 2 --twin                                  # the same, with spec/twin/ in place of spec/
+./prove check checkpoints/CP2-after-12/review                        # one part on its own (or a file inside it)
+./prove goals checkpoints/CP2-after-12/states/1-the-counter-that-stayed/attempt/CountAttempt.lean   # the proof state after every step
+```
 
-- `./prove goals <file>` shows the proof state after every step of any file, including the teammates' attempts in `states/`.
-- `./prove check <file>` and `./prove axioms <file>` run on a file outside an item folder, such as the pull requests under `spec/audit/`, or a copy of one of your files in `my-proofs/` (`./prove my-proofs init` makes the folder once). Work in the item's own file and copy it to `my-proofs/` to check, copying again after every edit.
-- **A copy's "goal met" is not a pass.** It says only that the copy has no `sorry`, no error and the standard axioms. It does not check that the locked statements are unchanged, does not run the hidden checks, the mutation, the vocabulary check or the witnesses, and does not read `VERDICTS.toml` or `ANSWERS.toml`. A `spec` that holds for every function gets "goal met" on a copy.
-- For `ANSWERS.toml` and `VERDICTS.toml`: once a part is finished and committed, compare your file with the protected one under `solutions/checkpoints/CP2-after-12/`, the same folder path. For `spec`, write two or three wrong versions of the function yourself and check that your statement is false for each; that is the check the grader will run, on its own wrong versions.
+Before you start, `./prove check --checkpoint 2` reports each graded part "in its starter state" and ends with "CP2: not passed yet". The graded parts are the two states tasks (`CP2-st1`, `CP2-st2`), the review (`CP2-review`) and the spec item (`CP2-spec`, or `CP2-spec-twin` with `--twin`); an item ID such as `./prove check CP2-spec` runs one of them. For each part the check confirms that:
+
+- no `sorry` remains, every proof stays within the standard axioms, and the locked statements and supplied definitions are unchanged;
+- every tactic is within the CP2 policy, and no banned construct (`axiom`, `set_option`, `native_decide`, …) is in your regions;
+- the hidden checks and witnesses of the part pass (the review's witness, the spec item's `#guard`s and `alerts_quiet` witness);
+- for the spec item, your `spec` holds for your `alerts` and is false for every wrong version the course tried, and your verdict and its evidence command match the protected ones;
+- for the states tasks, every answer in `ANSWERS.toml` matches the protected answers.
+
+Your progress page records each part and the checkpoint. The transfer probes, the classify questions and the paper proof are not graded by `./prove`: you check them against the files under `solutions/checkpoints/CP2-after-12/`, the same folder path, once the part is finished and committed.
 
 ## What passing means
 
-Once the checkpoint check lands, you have passed CP2 when:
+You have passed CP2 when:
 
-1. the two states tasks, the review and the spec item (or its twin) each print "goal met" on every file of the item, from `./prove check --checkpoint 2`, with no hint opened and no solution read before the pass;
+1. `./prove check --checkpoint 2` (or `--twin`) prints "CP2: passed", that is, the two states tasks, the review and the spec item (or its twin) each print "goal met" on every file, with no hint opened and no solution read before the pass;
 2. you have checked every classify answer against the answer file and, for each one you missed, written down which lesson it comes from;
 3. you have graded your paper proof against the rubric, honestly, and it reaches the rubric's pass line.
 
-Until it lands, criterion 1 cannot be met; criteria 2 and 3 can. A pass of a graded part will tell you that your proof proves the locked statement, with the standard axioms, and that your own statements reject the wrong versions the course tried. It does not tell you that your statement is the best one, or that it rejects wrong versions nobody tried. The tactic policy and the banned constructs are checked on your machine, which you control, so they are honour-system level. Your progress page records each part when the checkpoint check lands; the transfer probes are never recorded.
+A pass of a graded part will tell you that your proof proves the locked statement, with the standard axioms, and that your own statements reject the wrong versions the course tried. It does not tell you that your statement is the best one, or that it rejects wrong versions nobody tried. The tactic policy and the banned constructs are checked on your machine, which you control, so they are honour-system level. Your progress page records each graded part and the checkpoint; the transfer probes are never recorded.
 
 ## If something goes wrong
 
-Once the checkpoint check lands, every failed check that has a lesson behind it prints "revisit NN-LL" with a link; the answers of the states tasks do not print one yet (`DECISIONS/open-07-01-answers-reference.md`), so their `EXPLAIN.md` files name the lessons. For the parts you check yourself, the answer files name the lesson for each question. Revisit those lessons, wait at least a day, then retake: the spec item on its twin, the other parts as they are.
+Every failed check that has a lesson behind it prints "revisit NN-LL" with a link; the answers of the states tasks do not print one yet (`DECISIONS/open-07-01-answers-reference.md`), so their `EXPLAIN.md` files name the lessons. For the parts you check yourself, the answer files name the lesson for each question. Revisit those lessons, wait at least a day, then retake: the spec item on its twin, the other parts as they are.
 
-Web page: `/learn/prove-it/checkpoints/CP2/` (built once the site renders checkpoints).
+Web page: `/learn/prove-it/checkpoints/CP2/`.

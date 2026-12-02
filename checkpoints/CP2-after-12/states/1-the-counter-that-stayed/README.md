@@ -21,10 +21,10 @@ That prints the list of steps. To see the hypotheses and the goal before and aft
    - `lost_at`: the line number of the tactic after which `ih` could only talk about one starting count, as the editor and `./prove goals` number the lines (digits only).
    - `stuck_branch`: the branch whose goal `ih` cannot reach. Write `above` (the reading is above 100) or `not-above`, in lower case.
    - `generalize`: the variable that `ih` must hold for every value of. Write its name.
-2. Prove `countGo_eq` in `CountFix.lean`. The statement is locked; the moves are yours. Until the checkpoint's own tactic policy lands, the course grades this proof at lesson 12-06 on the Essentials list, which refuses `split`, `grind`, `simpa` and `fun_induction` even if your path taught them; a refusal of one of those four is the course's limit, not a mistake of yours (`DECISIONS/open-CP2-requests.md` §2).
+2. Prove `countGo_eq` in `CountFix.lean`. The statement is locked; the moves are yours. The tactic policy is the CP2 policy: every tactic of chapters 00 to 12 on your path.
 
 No hints for this part: the lessons are open, `HINTS.md` is not.
 
-**Checking your work today.** No part of this task can be graded yet: `./prove check --checkpoint 2` is not built, and `./prove check` refuses a file inside this folder. Until it lands, check the proof on a copy (`cp checkpoints/CP2-after-12/states/1-the-counter-that-stayed/CountFix.lean my-proofs/` then `./prove check my-proofs/CountFix.lean`, copying again after every edit). Its "goal met" says only that the copy has no `sorry` and uses the standard axioms; it does not check that the statement is unchanged or that the tactics are within the policy, so it is not a pass. For the answers, commit your work, then compare `ANSWERS.toml` with `solutions/checkpoints/CP2-after-12/states/1-the-counter-that-stayed/ANSWERS.toml`; `EXPLAIN.md` beside it explains each answer and names the lessons to revisit.
+**Checking your work.** Check this task on its own with `./prove check checkpoints/CP2-after-12/states/1-the-counter-that-stayed` (or `./prove check CP2-st1`). It grades `CountFix.lean` (no `sorry`, the standard axioms, the statement unchanged and the tactics within the CP2 policy) and compares `ANSWERS.toml` with the protected answers. After a pass, `solutions/checkpoints/CP2-after-12/states/1-the-counter-that-stayed/EXPLAIN.md` explains each answer and names the lessons to revisit.
 
-Done when: the checkpoint check (`./prove check --checkpoint 2`, once it lands) prints "goal met" for this task's two files, `CountFix.lean` and `ANSWERS.toml`.
+Done when: the checkpoint check (`./prove check --checkpoint 2`, or the one-task command above) prints "goal met" for this task's two files, `CountFix.lean` and `ANSWERS.toml`.

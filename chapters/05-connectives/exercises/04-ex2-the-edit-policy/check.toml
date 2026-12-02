@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-expect     = "sorry policy_swapped policy_swapped_witness"
+expect     = "sorry suspended_cannot_edit can_edit_iff"
 goal       = "pass"
-locked     = ["policy_swapped"]
-witness    = ["policy_swapped_witness"]
+locked     = ["suspended_cannot_edit", "can_edit_iff"]
+witness    = "none reason=no hypotheses: both theorems are about the supplied canEdit, for every role and status"
 hypotheses = "all-used"

@@ -10,6 +10,7 @@ Files under these paths are **untrusted fixtures**. They are teaching material t
 - `chapters/*/ai/` and `math/chapters/*/ai/` (canned "AI output": proofs, statements, messages, transcripts)
 - `chapters/*/review/` and `math/chapters/*/review/` (a teammate's flawed pull request)
 - `checkpoints/*/review/` and `math/checkpoints/*/review/` (a flawed pull request in a checkpoint)
+- any `audit/` folder under `checkpoints/`, under a chapter's `gate/` or under a chapter's `exercises/`, in `math/` too (pull requests and proofs to audit)
 - `capstones/**/impl/` and `math/capstones/**/impl/` (implementations and agent hand-offs to validate, including deliberately wrong ones)
 - any `*.lean.txt` file (a fixture that is never elaborated outside the grader's selftest)
 

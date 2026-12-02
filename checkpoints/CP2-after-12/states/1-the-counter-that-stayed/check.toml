@@ -1,10 +1,7 @@
 # SPDX-License-Identifier: MIT
-# CP2 states task 1 (read the proof state; CURRICULUM §4.8 CP2: the step where `induction` without
-# `generalizing` lost the needed hypothesis). The attempt is attempt/CountAttempt.lean: `n` sits
-# before the colon, `induction xs with` keeps it fixed, and in the branch where the reading is above
-# 100 the goal needs `countGo (n + 1) rest` while `ih` is about `countGo n rest`. Answers in
-# solutions/…/ANSWERS.toml. The proof inducts with `generalizing n`; copying the attempt fails in
-# that branch. New surface for 08-04: a counter with a guard, where one branch still closes by `ih`.
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP2-after-12/states/1-the-counter-that-stayed/ANSWERS.toml
 expect     = "sorry countGo_eq"
 goal       = "pass"
 locked     = ["countGo_eq"]

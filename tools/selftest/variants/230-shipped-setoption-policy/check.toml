@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "policy set_option"
+banned     = "gate"
+goal       = "pass"
+locked     = ["both"]
+witness    = ["both_witness"]
+hypotheses = "all-used"

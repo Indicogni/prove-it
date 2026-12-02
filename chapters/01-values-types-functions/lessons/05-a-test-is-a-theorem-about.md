@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [rfl, decide (plain)]
-constructs: [#guard, example, theorem, by, :]
+constructs: ["#guard", example, theorem, by, :, =, ==, rfl]
 requires: []
 lens: both
 lab: proof-theater
@@ -43,7 +43,7 @@ feedback: z | `sorry` is a hole someone left on purpose, and Lean warns about it
 feedback: w | `#eval` prints a value. `decide` has to produce a proof of the claim; for a false claim there is none to produce, so it reports an error instead of a value.
 ```
 
-The second prediction is about many tests at once. `sumTo n` adds 0 + 1 + … + n one number at a time, and `triangle n` is the closed form n(n + 1)/2, written `n * (n + 1) / 2`. It is exact: n(n + 1) is always even, so the division loses nothing, as long as the product comes before the division. If you did the math Core exercise of {{lesson 01-03}}, you wrote this function there, as `mul n (next n) / 2`.
+The second prediction is about many tests at once. `sumTo n` adds 0 + 1 + … + n one number at a time, and `triangle n` is the closed form n(n + 1)/2, written `n * (n + 1) / 2`. It is exact: n(n + 1) is always even, so the division loses nothing, as long as the product comes before the division. If you did the math Core exercise of {{lesson 01-03}}, you wrote this function there.
 
 ```commit
 id: b
@@ -100,7 +100,7 @@ A **proposition** is a claim that is true or false, such as `double 3 = 7`. The 
 
 `==`, read "test-equals" (its library name is `beq`), computes a `Bool`, the value `true` or `false`. `=`, read "equals", builds a `Prop`, a proposition: a claim that may have a proof. A false proposition has no proof, which is why `decide` stops with an error instead of answering `false`. Chapter 03 explains `Prop`.
 
-The symbol alone does not decide what happens. Give `#eval` or `#guard` a claim, and they decide it: they work out whether it is true, as `decide` does, and still build no proof. Lesson 01-02's comparisons were claims of this kind; `#eval` printed their answers as `true` or `false`.
+The symbol alone does not decide what happens. Give `#eval` or `#guard` a claim, and they decide it: they work out whether it is true, as `decide` does, and still build no proof. {{lesson 01-02}}'s comparisons were claims of this kind; `#eval` printed their answers as `true` or `false`.
 
 ```lean
 -- Given a claim, `#eval` and `#guard` decide it, as `decide` would, and build no proof.
@@ -285,7 +285,7 @@ is not definitionally equal to the right-hand side
 example : 3 < sumTo 3 := by rfl
 ```
 
-`decide` closes it, as the third test in the LAB showed. But `decide` needs a claim with no free variables, as reveal b showed; a bounded one, as in "every n below 5", is fine, because it leaves finitely many cases. It also has limits on how much it will compute, which the fold below shows. Treat `decide` as a black box with a named territory: yes-or-no questions Lean has an algorithm to decide, with no free variables, about small data. Lean calls such a question `Decidable`, and lesson 10-02 opens the box. The three side by side:
+`decide` closes it, as the third test in the LAB showed. But `decide` needs a claim with no free variables, as reveal b showed; a bounded one, as in "every n below 5", is fine, because it leaves finitely many cases. It also has limits on how much it will compute, which the fold below shows. Treat `decide` as a black box with a named territory: yes-or-no questions Lean has an algorithm to decide, with no free variables, about small data. Lean calls such a question `Decidable`, and {{lesson 10-02}} opens the box. The three side by side:
 
 | | `#guard` | `rfl` | `decide` |
 |---|---|---|---|
@@ -407,7 +407,7 @@ The theorem has no hypotheses, so for the second prompt ask which definition it 
 This is milestone 1 of your own theorem, which comes back at seven more points of the course. Pick a function or a claim from your own work or coursework: a fee rule, a rounding helper, a formula from a course you took.
 
 1. From the repository root, run `./prove my-proofs init`. It copies a starter folder to `my-proofs/`, which git ignores. Among the files it copies are `MyProofs.lean`, a file with one example claim, and `MILESTONES.md`, with a heading for each milestone; the others describe the folder and come back at later milestones.
-2. Open `my-proofs/MyProofs.lean`. Keep its `namespace MyProofs` and `end MyProofs` lines, and replace the example between them (it uses notation from later chapters) with one `def` for your function or formula.
+2. Open `my-proofs/MyProofs.lean`. Keep its `namespace MyProofs` and `end MyProofs` lines, and replace the example between them with one `def` for your function or formula. The example shows the shape: a `def`, a `#guard` line and a test written as a theorem.
 3. Below the `def`, write three tests as theorems, each proved by `rfl` or `decide`. Pick inputs where the function might surprise you: 0, a boundary, a value where `Nat` subtraction stops at zero or division rounds down.
 4. Add one `#guard` line that sweeps a range of inputs, as reveal b did.
 5. Run `./prove check my-proofs/MyProofs.lean`.

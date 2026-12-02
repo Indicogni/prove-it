@@ -7,6 +7,7 @@ import Prove.Check
 import Prove.Syntax
 import Prove.Dev.Registry
 import Prove.Cmd.Goals
+import Prove.Cmd.MyProofs
 /-!
 # Prove.Dev.Facts
 Generated facts (AUTHORING §9). `dev facts` first writes `generated/lean-kinds.json` from the probe
@@ -36,7 +37,11 @@ def genLeanKinds (c : Ctx) (check : Bool) : IO Bool := do
     let (kind, pre) := match spec.splitOn " | " with
       | [k, p] => (Text.trim k, Text.trim p)
       | _ => (Text.trim spec, "")
-    let some m := w.messages.find? fun m => lo ≤ m.range.line && m.range.line < hi
+    -- the first message of the region with the prefix (a probe may warn before it errs: `simp`
+    -- names a looping lemma before it hits the recursion limit)
+    let inRegion := fun (m : WMessage) => lo ≤ m.range.line && m.range.line < hi
+    let some m := (w.messages.find? fun m => inRegion m && !pre.isEmpty && m.text.startsWith pre).orElse
+        fun _ => w.messages.find? inRegion
       | IO.eprintln s!"problem: {kind}: its probe produced no message"; ok := false; continue
     unless m.text.startsWith pre do
       IO.eprintln s!"problem: {kind}: the message starts {(m.text.splitOn "\n").headD ""}, not {pre}"; ok := false
@@ -59,6 +64,7 @@ def verdictWord (o : Observed) : String :=
   | .refuted _ => "refuted"
   | .policy _ => "policy"
   | .timeout => "timeout"
+  | .survives _ => "fail"
 
 /-- The fact entries of one file (§9.1): `<key>` with the verdict, counts and the axiom list
 (the union over the file's declarations), and `<key>#<anchor>` with `goals_after` and `cases` at
@@ -235,11 +241,17 @@ def chapterFacts (c : Ctx) (dir : FilePath) (writeAux : Bool) : IO (Array (Strin
         let key := (factKeyOf? r.file).getD r.file
         out := out ++ factsOf key r none false
         if writeAux then writeFileIn (c.layout.outFile key) (outText c r)
+      -- an exercise's solution must not prove a gate law either (open-05-gate-leak-lint, round 2)
+      if f.id.kind matches .exercise .. | .readState | .mixed then
+        for n in (← listDir f.solutionDir).filter (·.endsWith ".lean") do
+          plain := plain.push (f.solutionDir / n, (← checkPlainFile c (f.solutionDir / n)).2)
     | .file p =>
       let text ← IO.FS.readFile p
       let (r, w) ← checkPlainFile c p (states := true)
       plain := plain.push (p, w)
-      out := out ++ factsOf r.id r (some w) ((text.splitOn "-- @version-scoped").length > 1)
+      let side := p.withExtension "check.toml"
+      let vscoped ← if ← side.pathExists then pure ((← CheckConfig.load side).toOption.any (·.versionScoped)) else pure false
+      out := out ++ factsOf r.id r (some w) (vscoped || (text.splitOn "-- @version-scoped").length > 1)
       if writeAux then
         writeFileIn (c.layout.outFile r.id) (outText c r)
         unless w.steps.isEmpty do writeJson (c.layout.statesFile r.id) (statesDoc r.id w)
@@ -270,10 +282,31 @@ def cmdDevFacts (c : Ctx) (args : List String) : IO UInt32 := do
     let ds ← (← listDir (ec.layout.chaptersDir .core)).mapM fun n => pure (ec.layout.chaptersDir .core / n)
     shards := #[("engine", ec, ds, false)]
   else
+    -- a core chapter and its math-package extras (`math/chapters/05-connectives/live/…`, the
+    -- §2.7 live links) share one shard, so neither overwrites the other's facts file
     for p in [Package.core, .math] do
       for n in ← listDir (c.layout.chaptersDir p) do
-        if only.all (n.startsWith ·) then shards := shards.push (String.ofList (n.toList.take 2), c, #[c.layout.chaptersDir p / n], true)
+        if only.all (n.startsWith ·) then
+          let name := String.ofList (n.toList.take 2)
+          match shards.findIdx? (·.1 == name) with
+          | some i => shards := shards.modify i fun (s, cc, ds, a) => (s, cc, ds.push (c.layout.chaptersDir p / n), a)
+          | none => shards := shards.push (name, c, #[c.layout.chaptersDir p / n], true)
   let mut ok := true
+  -- outputs whose source file is gone (a renamed demo, a removed exercise): deleted, or reported
+  -- with `--check` (open-08-engine-requests §1)
+  for (_, cc, dirs, aux) in shards do
+    unless aux do continue
+    -- an output's source may sit in either package (the shard may hold both folders of a chapter)
+    for ch in (dirs.map (·.fileName.getD "")).toList.eraseDups do
+      for (base, ext) in [(cc.layout.generatedDir / "out" / ch, ".txt"), (cc.layout.generatedDir / "states" / ch, ".json")] do
+        for r in (← filesUnder base).filter (·.endsWith ext) do
+          let rel := s!"{ch}/{r}"
+          let srcs := ["chapters/", "math/chapters/"].map fun pre => cc.layout.root / (pre ++ (rel.dropSuffix ext).toString ++ ".lean")
+          let src := srcs.headD (cc.layout.root / rel)
+          unless ← srcs.anyM (·.pathExists) do
+            let f := base / r
+            if check then IO.println s!"STALE: {relOf cc f} (no {relOf cc src})"; ok := false
+            else IO.FS.removeFile f; IO.println s!"removed {relOf cc f} (no {relOf cc src})"
   for (name, cc, dirs, aux) in shards do
     let mut facts := #[]
     for d in dirs do

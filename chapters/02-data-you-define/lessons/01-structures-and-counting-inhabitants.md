@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [structure, ⟨…⟩, s.f, .1, .2, open]
+constructs: [structure, "{ x := … }", ⟨…⟩, s.f, .1, .2, open, "{ s with x := … }", α × β, "&&", "||", "!"]
 requires: []
 lens: both
 lab: none
@@ -278,7 +278,7 @@ That needs one more idea. A **namespace** is a prefix for names, so that names f
 
 :::figure I147 caption="What you're looking at: namespaces as nested regions with names inside them; a full name is the path to a name. Below, the order in which Lean searches for a short name, and how the search can end." misread="dot notation is a method call on an object"
 
-Figure I147, from {{lesson 01-06}}, draws namespaces as regions. In a full name such as `Session.revoked`, the dot joins the parts of one name, the region and the name inside it; it is not a call. The dot after a value, `current.revoked`, is the other use of the dot: Lean finds the full name from the value's type.
+Figure I147 draws namespaces as regions. In a full name such as `Session.revoked`, the dot joins the parts of one name, the region and the name inside it; it is not a call. The dot after a value, `current.revoked`, is the other use of the dot: Lean finds the full name from the value's type.
 
 The rule finds any function in the right namespace, wherever and whenever it was written. `Session.mayAct` is defined after the structure, by an ordinary `def`, and `current.mayAct` finds it because its name starts with `Session.`. Both names are made inside the file's namespace, so their full names are `Sessions.Session` and `Sessions.Session.mayAct`: the type and the function carry the same extra prefix, and the dot still finds the function. Nothing has to be declared inside the structure. The fold below shows the case where the prefixes do not match: a type, such as `Nat`, that was defined outside the file's namespace.
 

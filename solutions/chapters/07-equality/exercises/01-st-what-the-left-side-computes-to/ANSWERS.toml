@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MIT
 # Protected answers of 07-01-st. The answer is the `change` line accepted in
-# chapters/07-equality/demos/MulOneComputes.lean, in the form Lean prints (`e.eval`). A list of
-# accepted forms ("0 + Expr.eval e" too) and a `lesson` field wait on
-# DECISIONS/open-07-01-answers-reference.md.
+# chapters/07-equality/demos/LeftSideAnswer.lean (anchor c1). The first entry is the form Lean
+# prints; the others are the same term written with `Expr.eval` or brackets. Answers are compared
+# after trimming, collapsing spaces and dropping spaces next to operators and brackets.
 
 [computes_to]
-answer = "0 + e.eval"
+answer = ["0 + e.eval", "0 + Expr.eval e", "0 + (e.eval)", "0 + (Expr.eval e)"]
+lesson = "07-01"

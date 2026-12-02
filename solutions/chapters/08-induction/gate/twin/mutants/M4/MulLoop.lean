@@ -43,7 +43,7 @@ theorem timesAcc_eq (b n acc : Nat) : timesAcc b n acc = times b n + acc := by
     rw [timesAcc, times]
     omega
   | succ k ih =>
-    rw [timesAcc, ih, times, Nat.add_assoc, Nat.add_comm acc b]
+    rw [timesAcc, ih, times, ← Nat.add_assoc, Nat.add_right_comm]
   -- <<< GAP g1
 
 theorem timesAcc_zero (b n : Nat) : timesAcc b n 0 = times b n := by

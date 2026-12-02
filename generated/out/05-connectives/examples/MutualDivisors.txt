@@ -1,3 +1,0 @@
-05-connectives/examples/MutualDivisors  MutualDivisors.lean
-elaborated: no errors
-goal met: pass  (no sorry; axioms: propext)

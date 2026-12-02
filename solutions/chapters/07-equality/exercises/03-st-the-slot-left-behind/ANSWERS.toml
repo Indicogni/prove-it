@@ -1,10 +1,15 @@
 # SPDX-License-Identifier: MIT
-# Protected answers of 07-03-st. One string per question and no `lesson` until `--reference`
-# grades a protected list (DECISIONS/open-07-gate-answers-reference.md holds the spellings to
-# restore).
+# Protected answers of 07-03-st. The first entry of each list is the canonical answer. Answers are
+# compared after trimming, collapsing spaces, dropping spaces next to operators and brackets,
+# dropping a trailing `--` comment, and reading `<-` as `←`.
 
 [stale_line]
-answer = "rw [← h] at s"
+answer = [
+  "rw [← h] at s", "rw [←h] at s", "rw [<- h] at s", "rw [<-h] at s", "rw[← h] at s",
+  "rw[<- h] at s", "rw [ ← h ] at s", "rw [ <- h ] at s", "rw [← h] at s -- @at t1", "t1",
+]
+lesson = "07-03"
 
 [goal_slot]
-answer = "old"
+answer = ["old", "Old", "the old one", "the old slot", "s✝"]
+lesson = "07-03"

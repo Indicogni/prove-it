@@ -285,7 +285,7 @@
       "kind": "Lean.Parser.Tactic.«tacticExists_,,»",
       "predicate": {},
       "meaning": "gives a witness for an ∃ goal and tries to close the rest",
-      "territory": "∃ goals with an easy remainder",
+      "territory": "∃ goals whose remainder a tactic can close",
       "fails": "leaves the remainder when it cannot close it",
       "version_scoped": false
     },
@@ -329,7 +329,7 @@
       },
       "meaning": "rewrites the goal with an equation, left to right (or ← for right to left)",
       "territory": "goals containing one side of a known equation",
-      "fails": "\"did not find instance of the pattern\"",
+      "fails": "\"Did not find an occurrence of the pattern\"",
       "version_scoped": false
     },
     {
@@ -352,7 +352,7 @@
       },
       "meaning": "rewrites a hypothesis instead of the goal",
       "territory": "hypotheses containing one side of an equation",
-      "fails": "\"did not find instance of the pattern\"",
+      "fails": "\"Did not find an occurrence of the pattern\"",
       "version_scoped": false
     },
     {
@@ -360,9 +360,9 @@
       "id": "rwa",
       "kind": "Lean.Parser.Tactic.rwaAt",
       "predicate": {},
-      "meaning": "rewrites, then closes the goal with assumption",
+      "meaning": "rewrites; with `at h`, closes the goal with the rewritten `h` (up to computation), without `at`, with `assumption`",
       "territory": "a rewrite that leaves a hypothesis",
-      "fails": "fails when assumption fails afterwards",
+      "fails": "with `at h`: \"Type mismatch: The rewritten hypothesis …\" when the rewritten `h` is not the goal",
       "version_scoped": false
     },
     {
@@ -812,6 +812,61 @@
       "meaning": "runs a tactic a given number of times",
       "territory": "a known number of repetitions",
       "fails": "fails when an iteration fails",
+      "version_scoped": false
+    },
+    {
+      "key": "cases (h : e)",
+      "id": "cases-eq",
+      "kind": "Lean.Parser.Tactic.cases",
+      "predicate": {
+        "usingClause": false,
+        "config": [
+          "(h : e)"
+        ]
+      },
+      "meaning": "splits on the value of an expression and names the equation `h : e = …` in each case",
+      "territory": "a case split on a computed value whose equation the proof needs later",
+      "fails": "fails when the expression's type is not an inductive type",
+      "version_scoped": false
+    },
+    {
+      "key": "generalize",
+      "id": "induction-expr",
+      "kind": "Lean.Parser.Tactic.induction",
+      "predicate": {
+        "usingClause": false,
+        "indexedMajor": false,
+        "config": [
+          "(e)"
+        ]
+      },
+      "meaning": "induction on an expression that is not a variable: Lean first replaces it by a new variable, as `generalize` does",
+      "territory": "statements about a computed value such as `k / 2`",
+      "fails": "the induction hypothesis forgets how the new variable was computed",
+      "version_scoped": false
+    },
+    {
+      "key": "set_option (pp)",
+      "id": "set-option-pp",
+      "kind": "Lean.Parser.Tactic.set_option",
+      "predicate": {
+        "config": [
+          "(pp)"
+        ]
+      },
+      "meaning": "runs one tactic with a printing option changed, such as `pp.explicit`; the proof is the same",
+      "territory": "reading hidden arguments or coercions in the state at one step",
+      "fails": "only `pp.*` options are allowed in your own lines",
+      "version_scoped": false
+    },
+    {
+      "key": "macro-defined",
+      "id": "macro-defined",
+      "kind": "@file-syntax",
+      "predicate": {},
+      "meaning": "a tactic the file defines itself, with `macro`, `syntax` and `macro_rules`, or `elab`",
+      "territory": "whatever its expansion or elaborator does",
+      "fails": "what the tactics it expands to report",
       "version_scoped": false
     }
   ]

@@ -1,16 +1,13 @@
 # SPDX-License-Identifier: MIT
 # Maintainer notes (not learner text). Gate 07, stage I: the statements, the `show` lines that
 # unfold `Expr.eval`, the `calc` skeleton of eval_shift and every term with `+` or `*` are
-# supplied (learner lines may not contain `+` or `*` yet: DECISIONS/open-07-integrator-requests.md
-# §1). Learners write reasons only; eval_factor (A3) is one bare `rw` list, so order, direction and
+# supplied (stage I of the fade, AUTHORING §3.3). Learners write reasons only; eval_factor (A3) is one bare `rw` list, so order, direction and
 # arguments are the learner's choice (round-1 fix). Policy lesson 07-05 on every path, so
 # `rw … at`, `rwa`, `funext` and `▸` (07-03, not on the Essentials path) are refused.
-# Deviation from CURRICULUM.md (part A `tactics_deny = ["omega"]`): a per-theorem deny does not
-# exist (DECISIONS/open-07-engine-requests.md §2). Every part A goal is outside omega's territory
-# (products of two unknowns; M7 checks A1), and tactics_require forces a rewrite there. A learner
-# could still close a part A goal with rewrites plus omega; the README says so ("each rule needs at
-# least one rewrite; omega may finish after it", round-2 fixer). Per-theorem deny:
-# DECISIONS/open-07-engine-requests.md §2.
+# Part A denies `omega` per theorem (CURRICULUM.md, chapter 07; `tactics_deny_by_name`,
+# DECISIONS/open-07-engine-requests.md §2), and tactics_require forces a rewrite there; part B
+# allows it. Every part A goal is outside omega's territory anyway (products of two unknowns; M7
+# checks A1).
 # Trust: statement lock, axiom walk, definition check and kernel replay are hard to fake locally;
 # the tactic policy, the rw requirement and the banned-construct check (AUTHORING §7.9) are
 # honour-system level for a learner who owns the files; the sandboxed verdict needs bwrap or CI.
@@ -23,3 +20,4 @@ axioms     = "standard"
 hidden     = "Hidden.lean"
 banned     = "gate"
 tactics_require = { eval_mul_comm = ["rw"], eval_distrib = ["rw"], eval_factor = ["rw"] }
+tactics_deny_by_name = { eval_mul_comm = ["omega"], eval_distrib = ["omega"], eval_factor = ["omega"] }

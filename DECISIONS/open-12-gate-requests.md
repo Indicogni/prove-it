@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-gate Engine and integrator requests from the Gate 12, review and AI-item builder
 
-Status: open question (engine owner: §1, §2, §3; integrator: §4; record only: §5). **Blocking: §2 and §3.** §2 blocks `./prove check 12-gate --reference` and `./prove check 12-gate-twin --reference` (and so `check --all` for both); §3 blocks the review's starter verdict (`./prove check chapters/12-honest-statements` reports it as "not met"); §4 is `open-12-requests.md` §1 again. Recorded 2026-12-01 by the chapter 12 gate builder; round-1 fixer notes at the end.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §1, §2, §3; integrator: §4; record only: §5). **Blocking: §2 and §3.** §2 blocks `./prove check 12-gate --reference` and `./prove check 12-gate-twin --reference` (and so `check --all` for both); §3 blocks the review's starter verdict (`./prove check chapters/12-honest-statements` reports it as "not met"); §4 is `open-12-requests.md` §1 again. Recorded 2026-12-01 by the chapter 12 gate builder; round-1 fixer notes at the end.
 
 ## 1. The vacuity guard cannot catch an inlined copy of a pure-arithmetic implementation (engine owner)
 
@@ -79,3 +79,19 @@ The brief allowed `gate/FixLedger.lean` beside `gate/PageCount.lean`. A spike wi
 - §1: the twin now denies `div` and `mod`, as the main gate does, and states "a multiple of 7" as `7 ∣ f n` (vocabulary `Dvd.dvd`, no `HMod.hMod`); a bare `∃ c, f n = 7 * c` is not decidable, so the mutation probe could not evaluate it. `12-04-ex2` now sets `constructs_deny = ["div", "mod"]` (its full statement needs neither; a scratch spec `(f s).1 = s / 60 ∧ (f s).2 = s % 60` is refused with "`s / 60` (`div`) is not allowed in this exercise"). `12-04-ex1` and `12-ai2` accept closed forms on purpose: a formula such as `f n = (n + 5) / 10 * 10` is a different, checkable description of rounding, and 12-04 now says when a closed form is a legitimate full statement and when it is the reference in disguise. "inlines a copy: NOT CAUGHT" stays open for the gate, the twin, the review and `12-ai2` until §1(a) lands.
 - §3 is blocking for 12-review's definition of done; `review/check.toml` now says so, and no longer claims the starter meets `expect = "pass"`.
 - §5: pull request 1 of the main gate now declares `withdraw_refuses` and proves `overdraft_detected` (a successful withdrawal, then a refused one, exceed the balance); `FixLedger.books_balance` is gone. The fix needs a case split on a refusal that appears in no lesson, demo or exercise. Pull request 3 is now `audit/pr3/CacheShard.lean` (a time to live that must be a whole number of minutes between 90 and 110 seconds; the linter names `hEntries`), so the gate no longer reuses the 12-02 limiter numbers.
+
+## Integrator resolution (2026-12-01)
+
+- **§4: resolved** (`open-12-requests.md` §1). 12-gate, the twin, the review, ai2 and ai3 pass `--reference` on the real tree.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved** as open-12-04-vocabulary §1 (`vocabulary_deny`) and owner ruling 0006 #14: a copy built only from the logical core is reported "not applicable" by `dev vacuity`, never caught by a policy failure (selftest row 226).
+- **§2:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221).
+- **§3:** **Resolved (blocking).** New outcome `survives <Name>`: no error, no `sorry`, no policy failure, and every failed check is check 17 with at least one "`<Name>` still accepts" line (`Common.Outcome`, `#guard`s; selftest row 227). 12-review: `expect = "survives spec"`.
+
+## Chapter fixer resolution (2026-12-01, round 3)
+
+- **§3, chapter side: resolved.** `chapters/12-honest-statements/review/check.toml` now has `expect = "survives spec"`, and its comment no longer calls the item blocked. `./prove check 12-review`: "starter state: as shipped, as expected (survives spec)"; `--reference`: "goal met"; `./prove check chapters/12-honest-statements` ends "0 not met".

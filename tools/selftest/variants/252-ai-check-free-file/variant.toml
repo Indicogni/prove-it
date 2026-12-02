@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check` without a contract: kernel replay in the clean process and every theorem's axioms (open-00-kernel-bypass-free-file request 2)"
+item    = "05-01-ex1"
+command = "ai-check Good.lean"
+target  = "none"
+cwd     = "ai-check"
+exit    = 0
+message = 'axioms of Double.double_lt: propext, Quot.sound(.|\n)*passed: imports, kernel-replay(.|\n)*ai-check: no problems found'
+owner   = "CLI"

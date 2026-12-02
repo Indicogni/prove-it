@@ -11,6 +11,9 @@ node_modules/
 .dev.vars
 __pycache__/
 NOTES.md.bak*
+# Learner notes written by ./prove notes NN (AUTHORING §7.2, §7.7): the learner's own record, never course content
+chapters/*/NOTES.md
+math/chapters/*/NOTES.md
 *.olean
 *.ilean
 # Downloads made by scripts/get-tools.sh (archives are deleted after unpacking; gitleaks lives here)

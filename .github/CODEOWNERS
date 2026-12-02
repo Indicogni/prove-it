@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Indicogni LLC
+#
+# Protected paths (AUTHORING §13.7). These bind only when branch protection on the default branch
+# requires review from Code Owners (CONTRIBUTING.md, repository settings checklist). Later lines
+# win in CODEOWNERS, so the broad patterns come first.
+
+# Graders, answers and hidden checks
+**/check.toml                 @Indicogni/maintainers
+**/Hidden.lean                @Indicogni/maintainers
+/solutions/                   @Indicogni/maintainers
+/math/solutions/              @Indicogni/maintainers
+# Gate skeleton statements
+**/gate/**/*.lean             @Indicogni/maintainers
+
+# Engine, scripts, workflows, site, labs and the shims
+/tools/                       @Indicogni/maintainers
+/scripts/                     @Indicogni/maintainers
+/.github/                     @Indicogni/maintainers
+/site/                        @Indicogni/maintainers
+/labs/                        @Indicogni/maintainers
+/prove                        @Indicogni/maintainers
+/prove.ps1                    @Indicogni/maintainers
+/prove.cmd                    @Indicogni/maintainers
+/AGENTS.md                    @Indicogni/maintainers
+
+# Generated registries and message kinds
+/generated/lean-kinds.json    @Indicogni/maintainers
+/generated/tactics.*.json     @Indicogni/maintainers
+
+# Toolchain pins and build configuration
+/tools.lock                   @Indicogni/maintainers
+/lean-toolchain               @Indicogni/maintainers
+/lakefile.toml                @Indicogni/maintainers
+/math/lakefile.toml           @Indicogni/maintainers
+/lake-manifest.json           @Indicogni/maintainers
+/.devcontainer/               @Indicogni/maintainers

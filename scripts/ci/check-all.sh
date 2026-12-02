@@ -27,7 +27,7 @@ done
 export NO_COLOR=1
 failed=""
 log=$(mktemp)
-trap 'rm -f "$log"' EXIT
+trap 'rm -f "$log" "$log.times"' EXIT
 
 step() { # step <name> <command…>
   name=$1; shift
@@ -47,6 +47,8 @@ lake_build() {
 step "split-check (data files agree)" node scripts/ci/split-check.mjs
 step "DECISIONS.md index" node scripts/ci/decisions-index.mjs --check
 step "workflow lint" node scripts/ci/workflow-lint.mjs
+step "untrusted fixtures (banner, inert)" node scripts/ci/fixture-lint.mjs
+step "no answers in checkpoint check.toml comments" node scripts/ci/answer-leak-lint.mjs
 step "lake build (no warnings)" lake_build
 if [ "$quick" = 0 ]; then
   step "./prove check --all" ./prove check --all
@@ -60,8 +62,20 @@ if [ "$quick" = 0 ]; then
 fi
 step "Truth Table cross-check (verdicts by decide)" scripts/ci/truth-table-check.sh
 step "Quantifier Game cross-check (verdicts by decide)" scripts/ci/quantifier-game-check.sh
+step "Evaluation Stepper cross-check (frames by rfl)" node site/tools/evaluation-stepper-lean.mjs --run
+step "protected evidence files elaborate" node scripts/ci/evidence-check.mjs
+if [ "$quick" = 0 ]; then
+  step "every gate, checkpoint and capstone attack is refused" node scripts/ci/gate-attacks.mjs
+fi
 step "./prove dev selftest" ./prove dev selftest
-step "site build" node site/build.mjs
+site_build() {
+  node site/build.mjs --times "$log.times" || return 1
+  if ! cmp -s generated/times.json "$log.times"; then
+    echo "generated/times.json is stale: run node site/build.mjs --times generated/times.json" >&2
+    return 1
+  fi
+}
+step "site build (and generated/times.json is current)" site_build
 step "site tests" node --test site/test/*.test.mjs
 step "site fixture build" node site/build.mjs --root site/test-fixtures/course --out dist/fixture
 

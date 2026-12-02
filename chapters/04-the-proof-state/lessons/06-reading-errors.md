@@ -52,9 +52,11 @@ prompt: Lean underlines the line `exact hView` and says that `hView` proves the 
 choice: x | On that line: `exact` is the wrong tactic for this goal. | misc=M30
 choice: y | Two lines up: `intro` gave the names in the wrong order. | correct
 choice: z | In the statement: the rule cannot prove `canComment`, so the theorem is false. | misc=error-means-false
+choice: w | Anywhere: the text under the message's first line is boilerplate, so reread the code from the top. | misc=M31
 feedback: x | The underline marks where Lean noticed a problem, not where it began. `exact` is the right move once a hypothesis has the goal's type; here the types disagree because of a name given earlier.
 feedback: y | Right. `intro` hands out names from the left of the goal, so the first name, `hVerified`, went to the condition `canView`. Every later line trusted the names.
 feedback: z | The statement is the comment rule itself, so the rule proves it. An error says that this attempt failed at that step. It says nothing yet about whether the statement holds.
+feedback: w | Every message has four parts, and each is evidence: the header (file, line, column and the severity `error`), the first line (the kind, a type mismatch), the body (the type `hView` has, and the type the goal wanted), and the trailers. The body's two types point at the swap; rereading the code without them is slower.
 ```
 
 A second teammate's proof, `demos/ProofEndsEarly.lean`, applies the comment rule to the goal `canComment`, closes the first goal it leaves in a bullet, and stops there:
@@ -75,9 +77,11 @@ prompt: In `ProofEndsEarly`, the goal `verified` is never closed. Where does Lea
 choice: x | On the last line, `exact hMember`, the step after which the proof ran out with `verified` still open. | misc=M30
 choice: y | At the `by` that opened the proof, at the end of the statement (the line `canComment := by`), above every tactic line. | correct
 choice: z | On the line `apply commentRule`, the step that made the goal `verified`, which no later line closed. | misc=open-goal-at-maker
+choice: w | Where an assistant's one-line summary puts it: "the proof is incomplete after `exact hMember`". | misc=M76
 feedback: x | The last line closed its own goal, `member`, without error. Lean reports a goal left open where the block that owed it began, as {{lesson 04-02}} showed for a `·` block.
 feedback: y | Right. An unfinished proof is reported at the `by` that opened it, at the end of the statement (the line `canComment := by`), above every tactic line. The missing step belongs below the last line.
 feedback: z | `apply commentRule` did its job: it made two goals. Lean does not blame the step that made a goal; it reports a goal left open at the `by` or the `·` whose block had to close it.
+feedback: w | A summary of a Lean message is a claim about the message, not the message. This one names a line Lean did not underline: Lean reports the open goal at the `by` that opened the proof. Read the message, then keep only the parts of a summary it supports.
 ```
 
 ## LAB
@@ -264,7 +268,9 @@ A summary of a Lean message is a claim about it. Keep the sentences the message 
 :::
 
 :::paper
-Assume the four rules and that the user arrived through a share link. We show that the user may view the document. By the link rule, anyone who arrived through a share link may view it; this user did, so this user may view it. The member rule and the invitation rule are not used.
+Let a, b, c and d be natural numbers with a ∣ b, b ∣ c and c ∣ d. We show that a divides d. Write b = a · k, c = b · l and d = c · m. Then d = ((a · k) · l) · m = a · (k · l · m), so d is a multiple of a. Each link supplies one factor; drop the middle link b ∣ c, and nothing ties c to a. That is the teammate's missing hypothesis, and with a = b = 2 and c = d = 1 the remaining two hold while 2 does not divide 1.
+
+The share service has the same shape. Assume the four rules and that the user arrived through a share link. We show that the user may view the document. By the link rule, anyone who arrived through a share link may view it; this user did, so this user may view it. The member rule and the invitation rule are not used.
 :::
 
 :::not-proved

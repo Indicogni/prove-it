@@ -13,12 +13,15 @@
 // Classes: k keyword or command, t tactic, d declared name, s string, n number,
 // c comment (an anchor or label comment also gets "an"), w sorry, o other operator.
 
-/** Glyph, editor abbreviation, spoken reading. Also feeds the reference page's Unicode table. */
+/**
+ * Glyph, editor abbreviation, spoken reading, and (optional) where the reading changes. Also feeds
+ * the reference page's Unicode table and the spoken-reading card in each lesson's strip.
+ */
 export const UNICODE = [
   ['∀', '\\forall', 'for all'],
   ['∃', '\\exists', 'there exists'],
   ['→', '\\to', 'implies, or to'],
-  ['←', '\\l', 'from (rewrite right to left)'],
+  ['←', '\\l', 'from', 'inside the brackets of rw, rewrite or simp: from, rewriting right to left'],
   ['↔', '\\iff', 'if and only if'],
   ['∧', '\\and', 'and'],
   ['∨', '\\or', 'or'],
@@ -42,7 +45,7 @@ export const UNICODE = [
   ['∘', '\\comp', 'composed with'],
   ['↑', '\\u', 'cast'],
   ['▸', '\\t', 'rewrite with'],
-  ['·', '\\.', 'focus on the next goal'],
+  ['·', '\\.', 'focus on the next goal', 'inside parentheses, as in (· + 1): the argument of this small function; between digits in prose: times'],
   ['ℕ', '\\N', 'the natural numbers'],
   ['ℤ', '\\Z', 'the integers'],
   ['ℚ', '\\Q', 'the rationals'],
@@ -84,18 +87,71 @@ export function escapeHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/** Escape text and give every known glyph its spoken reading and input hint. */
-export function glyphs(text) {
+const REWRITE_BRACKET = /\b(rw|rewrite|rwa|erw|nth_rewrite|nth_rw|simp_rw|simp|simpa|simp_all|dsimp|rw_mod_cast)\b[^\n[\]]*$/;
+
+/**
+ * The spoken reading of a glyph at position i of s. Two glyphs read by context
+ * (DECISIONS/open-00-requests §11, open-03-dot-gloss, open-02-06-do-requests §4):
+ *   `·` in code: at the start of a tactic line, "focus on the next goal"; inside parentheses
+ *       (`(· + 1)`), "the argument of this small function". In prose: "times" between digits,
+ *       otherwise no reading (it is a separator, as in "Chapter 01 · Values").
+ *   `←`: "from"; inside the brackets of rw, rewrite or simp, "from, rewriting right to left".
+ * Returns null for a glyph that is read as nothing.
+ */
+export function readingAt(s, i, code = true) {
+  const g = s.startsWith('⁻¹', i) ? '⁻¹' : String.fromCodePoint(s.codePointAt(i));
+  const e = GLYPH.get(g);
+  if (!e) return null;
+  if (g === '·') {
+    const lineStart = s.lastIndexOf('\n', i - 1) + 1;
+    const before = s.slice(lineStart, i);
+    const prev = before.trimEnd().slice(-1), next = s.slice(i + 1).trimStart()[0] || '';
+    if (!code) return /\d/.test(prev) && /\d/.test(next) ? 'times' : null;
+    if (/^\s*$/.test(before) || /(<;>|=>|\bby|;)\s*$/.test(before)) return e.say;
+    const depth = [...before].reduce((n, c) => n + (c === '(' ? 1 : c === ')' ? -1 : 0), 0);
+    if (depth > 0) return 'the argument of this small function';
+    return /\d/.test(prev) && /\d/.test(next) ? 'times' : e.say;
+  }
+  if (g === '←') {
+    let depth = 0;
+    for (let k = i - 1; k >= 0; k--) {
+      const c = s[k];
+      if (c === ']') depth++;
+      else if (c === '[') {
+        if (depth) { depth--; continue; }
+        return REWRITE_BRACKET.test(s.slice(Math.max(0, k - 80), k)) ? 'from, rewriting right to left' : e.say;
+      }
+    }
+    return e.say;
+  }
+  return e.say;
+}
+
+const glyphHtml = (g, say) => (say === null ? escapeHtml(g)
+  : `<span class="u${g === '∣' ? ' u-mid' : ''}"><span aria-hidden="true">${escapeHtml(g)}</span><span class="vh"> ${escapeHtml(say)} </span><span class="ih" aria-hidden="true">${escapeHtml(GLYPH.get(g).ab)}</span></span>`);
+
+/**
+ * Escape text and give every known glyph its spoken reading and input hint. `mode` is 'prose'
+ * (the default: lesson text, titles, captions) or 'code' (Lean source, goals, code spans); the two
+ * read `·` and `←` differently (readingAt). `∣` also gets a class, so it never looks like `|`.
+ */
+export function glyphs(text, mode = 'prose') {
   let out = '';
   let last = 0;
   const s = String(text);
   for (const m of s.matchAll(GLYPH_RX)) {
     out += escapeHtml(s.slice(last, m.index));
-    const g = GLYPH.get(m[0]);
-    out += `<span class="u"><span aria-hidden="true">${escapeHtml(m[0])}</span><span class="vh"> ${escapeHtml(g.say)} </span><span class="ih" aria-hidden="true">${escapeHtml(g.ab)}</span></span>`;
+    out += glyphHtml(m[0], readingAt(s, m.index, mode === 'code'));
     last = m.index + m[0].length;
   }
   return out + escapeHtml(s.slice(last));
+}
+/** Lean source, goals and code spans. */
+export const codeGlyphs = (text) => glyphs(text, 'code');
+/** The glyph at position i of s, read in its context ('prose' or 'code'); plain text if not a glyph. */
+export function glyphAt(s, i, mode = 'prose') {
+  const g = s.startsWith('⁻¹', i) ? '⁻¹' : String.fromCodePoint(s.codePointAt(i));
+  return GLYPH.has(g) ? glyphHtml(g, readingAt(s, i, mode === 'code')) : escapeHtml(g);
 }
 
 /* ------------------------------------------------------------------ */
@@ -125,7 +181,7 @@ export function stripLabels(src) {
 /** The SAFE / CHOICE badge (word plus shape, never colour alone); same markup as the proof states. */
 export function labelBadge(label, anchor) {
   if (label !== 'safe' && label !== 'choice') return '';
-  const what = label === 'safe' ? 'SAFE: a reversible step; it cannot make the goal unprovable' : 'CHOICE: a creative step; a different choice can lead to a dead end';
+  const what = label === 'safe' ? 'SAFE: this kind of move never loses a provable goal' : 'CHOICE: this kind of move can lose a provable goal if chosen badly';
   return `<span class="badge ${label} ln-badge" title="${escapeHtml(what)}${anchor ? ` (course label at anchor ${escapeHtml(anchor)})` : ''}"><span class="shape" aria-hidden="true"></span>${label === 'safe' ? 'SAFE' : 'CHOICE'}</span>`;
 }
 
@@ -166,14 +222,14 @@ export function highlightLean(src) {
   let out = '';
   let i = 0;
   let expectDecl = false;
-  const span = (cls, text) => `<span class="${cls}">${glyphs(text)}</span>`;
+  const span = (cls, text, mode = 'code') => `<span class="${cls}">${glyphs(text, mode)}</span>`;
   while (i < s.length) {
     const c = s[i];
     // Comments
     if (s.startsWith('--', i)) {
       const e = s.indexOf('\n', i);
       const text = s.slice(i, e < 0 ? s.length : e);
-      out += span(/@(at|safe|choice|readonly)\b/.test(text) ? 'c an' : 'c', text);
+      out += span(/@(at|safe|choice|readonly)\b/.test(text) ? 'c an' : 'c', text, 'prose');
       i += text.length;
       continue;
     }
@@ -184,7 +240,7 @@ export function highlightLean(src) {
         if (s.startsWith('-/', j)) { depth--; j += 2; if (!depth) break; continue; }
         j++;
       }
-      out += span('c', s.slice(i, j));
+      out += span('c', s.slice(i, j), 'prose');
       i = j;
       continue;
     }
@@ -192,7 +248,7 @@ export function highlightLean(src) {
     if (c === '"') {
       let j = i + 1;
       while (j < s.length && s[j] !== '"' && s[j] !== '\n') j += s[j] === '\\' ? 2 : 1;
-      out += span('s', s.slice(i, j + 1));
+      out += span('s', s.slice(i, j + 1), 'prose');
       i = j + 1;
       continue;
     }
@@ -225,7 +281,7 @@ export function highlightLean(src) {
       while (word.endsWith('.') && word.length > 1) { word = word.slice(0, -1); j--; }
       if (expectDecl && !KEYWORDS.has(word)) { out += span('d', word); expectDecl = false; } else if (word === 'sorry') out += span('w', word);
       else if (KEYWORDS.has(word)) { out += span('k', word); if (DECL_KW.has(word)) expectDecl = true; } else if (TACTICS.has(word)) out += span('t', word);
-      else out += glyphs(word);
+      else out += glyphs(word, 'code');
       i = j;
       continue;
     }
@@ -233,8 +289,8 @@ export function highlightLean(src) {
     // Everything else, one code point at a time (glyphs keep their reading).
     const cp = String.fromCodePoint(s.codePointAt(i));
     const two = s.slice(i, i + cp.length + 1);
-    if (GLYPH.has(two)) { out += glyphs(two); i += two.length; continue; }
-    out += GLYPH.has(cp) ? glyphs(cp) : escapeHtml(cp);
+    if (GLYPH.has(two)) { out += glyphHtml(two, readingAt(s, i)); i += two.length; continue; }
+    out += GLYPH.has(cp) ? glyphHtml(cp, readingAt(s, i)) : escapeHtml(cp);
     i += cp.length;
   }
   return out;

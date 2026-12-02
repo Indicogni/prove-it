@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "a witness that uses a theorem with an error says the error, never `sorry` (open-03-witness-message)"
+item    = "05-review"
+file    = "Shipped.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'not checked: `both` \(line 11\) has an error \(see above\), and `both_witness` uses it'
+absent  = 'still contains `sorry`, and `both_witness`'
+owner   = "CLI"

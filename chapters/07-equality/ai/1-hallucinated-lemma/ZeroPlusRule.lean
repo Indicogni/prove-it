@@ -26,7 +26,7 @@ def Expr.eval (e : Expr) : Nat :=
 theorem eval_zero_add (e : Expr) : (Expr.add (Expr.num 0) e).eval = e.eval := by
   show 0 + e.eval = e.eval
   -- >>> GAP g1 (ai): the assistant's last line, as it was run. Repair it, then delete the GAP marker. -- @shipped
-  exact Nat.add_zero e.eval -- GAP
+  rw [Nat.add_zero] -- GAP
   -- <<< GAP g1
 
 end ZeroPlusRule

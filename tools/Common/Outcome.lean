@@ -12,7 +12,12 @@ and when an observation satisfies an outcome. Pure, tested with `#guard`. FROZEN
 ```
 outcome := pass | sorry [<Name> ...] | error <kind> [<regex>] | unsolved | parse-error [<regex>]
          | axioms <Name> ... | linter <name> | refuted <Name> | policy <regex> | timeout
+         | survives <Name>
 ```
+`survives <Name>`: the statement `<Name>` is proved for the implementation and check 17 names at
+least one wrong version it still accepts, and nothing else fails (a review whose flaw is a
+surviving mutant, §7.11; open-12-gate-requests §3). `error unclassified` matches an error with no
+course kind (open-10-engine-requests §2).
 -/
 
 namespace Common
@@ -32,6 +37,7 @@ inductive Outcome where
   | refuted (name : String)
   | policy (regex : String)
   | timeout
+  | survives (name : String)
   deriving Repr, BEq, Inhabited
 
 namespace Outcome
@@ -71,8 +77,9 @@ def parse (s : String) : Except String Outcome := do
   | "policy" :: _ :: _ => return .policy (← checkRegex (afterWords s 1))
   | ["policy"] => throw "`policy` needs a regex"
   | ["timeout"] => return .timeout
+  | ["survives", n] => return .survives n
   | [] => throw "empty outcome"
-  | w :: _ => throw s!"unknown outcome `{w}` (expected pass, sorry, error, unsolved, parse-error, axioms, linter, refuted, policy or timeout)"
+  | w :: _ => throw s!"unknown outcome `{w}` (expected pass, sorry, error, unsolved, parse-error, axioms, linter, refuted, policy, timeout or survives)"
 
 protected def toString : Outcome → String
   | .pass => "pass"
@@ -87,6 +94,7 @@ protected def toString : Outcome → String
   | .refuted n => s!"refuted {n}"
   | .policy r => s!"policy {r}"
   | .timeout => "timeout"
+  | .survives n => s!"survives {n}"
 
 instance : ToString Outcome := ⟨Outcome.toString⟩
 instance : ToJson Outcome := ⟨fun o => toJson o.toString⟩
@@ -152,7 +160,7 @@ def Outcome.satisfiedBy (out : Outcome) (o : Observed) : Bool :=
     (ns.isEmpty || namesMatch ns o.sorryDecls)
   | .error k r =>
     match o.firstError with
-    | some (k', text) => k == k' && (r.map (Regex.findStr · text)).getD true
+    | some (k', text) => (k == k' || (k == "unclassified" && k'.isEmpty)) && (r.map (Regex.findStr · text)).getD true
     | none => false
   | .unsolved => (o.firstError.map (·.1 == unsolvedGoalsKind)).getD false
   | .parseError r =>
@@ -166,6 +174,9 @@ def Outcome.satisfiedBy (out : Outcome) (o : Observed) : Bool :=
   | .refuted n => o.clean && o.refutedSlots.any (nameMatches n)
   | .policy r => o.policyFailures.any (Regex.findStr r)
   | .timeout => o.timedOut
+  | .survives n =>
+    { o with failedChecks := #[] }.clean && !o.failedChecks.isEmpty &&
+    o.failedChecks.all (·.startsWith "mutation: ") && o.failedChecks.any (fun f => (f.splitOn s!"`{n}` still accepts").length > 1)
 
 #guard Outcome.parse "pass" == .ok .pass
 #guard Outcome.parse "sorry" == .ok (.sorry #[])
@@ -180,7 +191,7 @@ def Outcome.satisfiedBy (out : Outcome) (o : Observed) : Bool :=
 #guard (Outcome.parse "policy a(b").toBool == false
 #guard (Outcome.parse "maybe").toBool == false
 #guard ["pass", "sorry a b", "error k x y", "unsolved", "parse-error", "axioms A B", "linter unusedVariables",
-        "refuted s1_neg", "policy x", "timeout"].all fun s =>
+        "refuted s1_neg", "policy x", "timeout", "survives spec"].all fun s =>
   (Outcome.parse s).map Outcome.toString == .ok s
 
 #guard Outcome.pass.satisfiedBy {}
@@ -196,5 +207,9 @@ def Outcome.satisfiedBy (out : Outcome) (o : Observed) : Bool :=
 #guard Outcome.timeout.satisfiedBy { timedOut := true }
 #guard Observed.describe { firstError := some ("unsolved-goals", "x") } == .unsolved
 #guard Observed.describe { sorryDecls := #["A.t"] } == .sorry #["A.t"]
+#guard (Outcome.survives "spec").satisfiedBy { failedChecks := #["mutation: `spec` still accepts a wrong version of `fee`: x"] }
+#guard !(Outcome.survives "spec").satisfiedBy { failedChecks := #["mutation: `spec` still accepts x", "witnesses: y"] }
+#guard !(Outcome.survives "spec").satisfiedBy {}
+#guard (Outcome.error "unclassified" none).satisfiedBy { firstError := some ("", "rfl failed") }
 
 end Common

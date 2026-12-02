@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-01 Lesson 10-01 (`simp` is `rw` in a loop): requests and workarounds
 
-Status: open question (integrator, engine owner). Not blocking except §1 (the front matter cannot match `chapter.json` until the parsers change; the build reports one error for it). Recorded 2026-12-01 by the 10-01 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); chapter requests §2 and §5 resolved 2026-12-01 by the chapter 10 fixer (round 3, below); no open request. Not blocking: §1 is resolved and the build reports no 10-01 error. Recorded 2026-12-01 by the 10-01 lesson builder.
 
 ## 1. `@[simp]` cannot be written in lesson front matter
 
@@ -50,3 +50,18 @@ Status: open question (integrator, engine owner). Not blocking except §1 (the f
 - **§1 applied with the bracket-free id.** Front matter and `chapter.json` list `attr-simp` (the registry id of `@[simp]`) first in 10-01's `constructs`. `node site/build.mjs` and `./prove dev gen --check` show no chapter 10 error. `node scripts/ci/split-check.mjs` still reports 10-01 as disagreeing with `generated/schedule.constructs.json`: the schedule row says `@[simp]` and does not list the eight 10-01 constants (`open-10-integrator-requests.md` §1, §8).
 - **§5 still open.** The 10-01 Core items keep `induction xs` with `case nil`/`case cons`. When `List.nil`, `List.cons`, `Nat.zero` and `Nat.succ` are registered (`open-10-integrator-requests.md` §2), switch 10-01-ex2 and 10-01-ex2m (starter, solution, HINTS hint 3) to `induction … with | nil => … | cons x xs ih => …`, rerun the learner walk, and drop this note.
 - **New demos** (all pinned with `#guard_msgs` unless a sidecar says otherwise): `SimpNumerals` (numerals and the final same-value check), `SimpUnusedTrace` (the trace that explains the unused `Nat.add_left_cancel_iff`), `SimpOnlyFront` and `SimpOnlyFrontNil` (sidecars `expect = "unsolved"`, the new 10-01-st goals); `SimpNoProgress` gained the commutativity example; `examples/GcdZero.lean` gained `#eval Nat.gcd 0 0` (anchor `z0`); `examples/RetryLog.lean` gained the two commits' goals for the lab.
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved.** The registry key `@[simp]` is respelled `attr-simp` in the registry and the schedule; 10-01's row equals its `chapter.json` and front matter.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§4:** **Resolved** with open-03-03-decide-deny-message: a form whose entry is denied reads "not allowed in this exercise".
+
+## Chapter fixer round 3 (2026-12-01): resolved
+
+- **§2: resolved.** The rows landed (integrator resolution of `open-10-integrator-requests.md` §1; `List.append_nil` at 07-02). In `lessons/01-simp-is-rw-in-a-loop.md` the restore table is applied: `{{name Nat.gcd}}` (two-handed math "gcd with zero"), `{{name List.length_singleton}}` ("never used"), `{{name List.length_nil}}` and `{{name List.append_nil}}` (read-the-error bullet 4), `{{name Nat.dvd_mul_right}}` ("`simp` is not a search"). `node site/build.mjs`: 0 errors; each renders as a reference link on the built page.
+- **§5: resolved, note dropped.** 10-01-ex2 and 10-01-ex2m (starter, solution) and HINTS hint 3 of both use `induction xs with | nil => … | cons x xs ih => …` and `induction k with | zero => … | succ k ih => …`. Walk on a scratch copy (`AUDIT-LOG/10.md`, fixer round 3): both references pass "tactics within the 10-01 policy"; the old `case` form still passes; the `totalWait` proof copied unchanged into `tries_append` fails with `omega`'s constraints; `tries_snoc` with bare `simp` leaves goals; the ex2m step without `ih` leaves goals; a GAP marker left is reported by name.

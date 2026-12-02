@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-essentials Engine requests from the essentials capstone builder
 
-Status: open question (engine owner). **Blocking: §1** (the definition of done for the capstone needs `./prove check --capstone essentials`, CURRICULUM §4.12, AUTHORING §7.10 "Capstones"). §2 to §8 are not blocking. §7 and §8 added 2026-12-01 by the essentials capstone fixer. Recorded 2026-12-01 by the essentials capstone builder. Simulation method and verdict lines: `AUDIT-LOG/essentials-capstone.md`.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). **Blocking: §1** (the definition of done for the capstone needs `./prove check --capstone essentials`, CURRICULUM §4.12, AUTHORING §7.10 "Capstones"). §2 to §8 are not blocking. §7 and §8 added 2026-12-01 by the essentials capstone fixer. Recorded 2026-12-01 by the essentials capstone builder. Simulation method and verdict lines: `AUDIT-LOG/essentials-capstone.md`.
 
 ## 1. `./prove check --capstone essentials` (blocking)
 
@@ -79,3 +79,15 @@ No capstone file quotes Lean output, a goal, a message or an axiom list: the REA
 ## Not requested: case-folding of answers
 
 A reviewer asked that `ANSWERS.toml` answers be compared without regard to letter case (`SAME`, `Native-decide-trust`). `Prove.Audit.normAnswer` keeps case on purpose ("`p` and `P` are different names in a goal", its `#guard`s), so the capstone does not ask to change it: `audit/README.md` and the learner's `ANSWERS.toml` say to write the answers in lower case.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved (blocking).** `./prove check --capstone essentials` (also `./prove check capstone-essentials` or the folder) grades every item folder of `capstones/essentials/` (`sort`, `sums`, `audit`) and nothing else (`templates/`, `impl/`, `worked/` are not graded), then prints the capstone's verdict by `capstones/essentials/capstone.toml` (`required = ["audit"]`, `one_of = [["sort", "sums"]]`; the engine owner added the file, as §1.2 suggests): the option not taken may stay in its starter state. Policy at the step `capstone-essentials` of the paths (only paths that include it). Part IDs `capstone-essentials-sort`, `-sums`, `-audit`; progress records each part and `capstone-essentials`; remediation from the hidden fragments' `-- @lesson` tags. Selftest rows 211 to 214. On the real tree, with the integrator's rows and this round's registry entries, `./prove check --capstone essentials --reference` prints "capstone-essentials: passed (audit, sort, sums; …)", and every hand mutant of `sort`, `sums` and `audit` fails for its `WHAT.md` reason (scratch copy, AUDIT-LOG/engine.md).
+- **§2:** **Resolved.** A file inside a capstone part folder is graded as that part.
+- **§3:** **Resolved** with open-12-06-requests §1.
+- **§4:** **Resolved.** "(1 entry)", "(N entries)" in the verdicts line; a protected answers table may give `hint = "…"`, printed instead of "look at the proof state again".
+- **§5:** **Deferred, with an estimate.** `./prove ai-check --against CONTRACT.lean` (statement drift per name, axioms, banned constructs, witnesses): about 300 lines; it lands before 26-05, the first lesson that needs it (§4.12).
+- **§7:** **Resolved.** `./prove hint capstone-essentials-sort 1` reads `capstones/essentials/HINTS.md`, records the level and prints no page line (selftest row 214). HINTS.md may restore the sentence about recorded levels.
+- **§8:** **Resolved.** `induction e` on an expression that is not a variable is read as its own form (shape item `(e)`), admitted only by the registry entry `induction-expr` (key `generalize`, 40-03): before it the line reads "this option is not available yet: `(e)` in `induction …`" (selftest row 229). The capstone can add sums mutant M7.

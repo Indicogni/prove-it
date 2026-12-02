@@ -130,7 +130,7 @@ test('build: broken lessons fail with precise errors', () => {
     assert.equal(r.status, 1, r.stdout);
     for (const want of [
       /unknown fact key "no\/such\/key"/, /commit "b" has no :::reveal b/, /:::reveal q has no matching commit/, /banned word "obviously"/,
-      /introduces \[rcases, left\] differs from the schedule in chapter\.json/, /caption must start with "What you're looking at:"/,
+      /introduces differs from the schedule in chapter\.json: missing \"right\"/, /caption must start with "What you're looking at:"/,
       /hand-typed proof state/, /:::did-not-show is retired; use :::not-proved/, /needs a :::paper block/, /no step with anchor "s9"/,
       /:::figure needs misread=/, /lean fragment is not part of any committed \.lean file/,
     ]) assert.match(r.stdout, want);

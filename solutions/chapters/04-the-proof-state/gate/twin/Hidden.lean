@@ -10,20 +10,20 @@ read-the-state witnesses pick numbers where the teammate's stuck goals are false
 neither 3 nor 5, and 2 does not divide 1. -/
 
 -- @lesson 04-02
-theorem refl_and_links_witness : 2 ∣ 2 ∧ 2 ∣ 8 ∧ 4 ∣ 8 :=
-  refl_and_links 2 4 8 (by decide) (by decide)
+theorem refl_and_bounds_witness : 2 ∣ 2 ∧ 2 ≤ 8 ∧ 4 ≤ 8 :=
+  refl_and_bounds 2 4 8 (by decide) (by decide) (by decide)
 
 -- @lesson 04-03
-theorem dvd_backward_witness : 2 ∣ 4 → 4 ∣ 8 → 2 ∣ 16 :=
-  dvd_backward 2 4 8 16 (by decide)
+theorem eq_backward_witness : 3 ∣ 3 → 3 ∣ 3 → 3 = 3 :=
+  eq_backward 3 3 3 (by decide)
 
 -- @lesson 04-04
-theorem dvd_forward_witness : 2 ∣ 16 ∧ 2 ∣ 24 :=
-  dvd_forward 2 4 8 16 24 (by decide) (by decide) (by decide) (by decide)
+theorem sum_forward_witness : 3 ∣ 6 + 9 + 12 ∧ 3 ≤ 6 + 9 + 12 :=
+  sum_forward 3 6 9 12 (by decide) (by decide) (by decide) (by decide)
 
 -- @lesson 04-05
-theorem dvd_term_witness : 2 ∣ 16 ∧ 4 ∣ 16 :=
-  dvd_term 2 4 8 16 (by decide) (by decide) (by decide)
+theorem mutual_term_witness : 0 < 5 ∧ 5 = 5 :=
+  mutual_term 5 5 (by decide) (by decide) (by decide)
 
 -- @lesson 04-03
 theorem dvd_sum_now_witness : 2 ∣ 3 + 5 :=

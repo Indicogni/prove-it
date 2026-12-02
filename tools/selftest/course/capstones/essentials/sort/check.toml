@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect  = "sorry sort_part"
+goal    = "pass"
+locked  = ["sort_part"]
+witness = ["sort_part_sat"]
+banned  = "gate"

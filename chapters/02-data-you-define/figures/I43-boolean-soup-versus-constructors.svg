@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 518" role="img">
   <title>Three flags allow eight values for four situations; a type with four constructors allows exactly four</title>
-  <desc>Two panels. Top panel, Session, a structure of three yes-or-no flags: eight cards in two columns, one card for every combination of loggedIn, expired and revoked, each card listing the three flags with true or false. Four cards carry a circle and the name of a situation: signed out (all three false), active (only loggedIn true), revoked (loggedIn and revoked true) and expired (loggedIn and expired true). The other four cards are dashed, hatched at the right edge and labelled no situation: revoked with nobody signed in, expired with nobody signed in, expired and revoked with nobody signed in, and all three true. Bottom panel, Phase, a type with one constructor per situation: four cards, Phase.signedOut, Phase.active, Phase.expired and Phase.revoked, each with a circle and its situation; none is dashed or hatched. A key at the bottom: a circle marks a situation; dashed and hatched means no situation.</desc>
+  <desc>Two panels. Top panel, Session, a structure of three yes-or-no flags: eight cards in two columns, one card for every combination of loggedIn, expired and revoked, each card listing the three flags with true or false. Four cards carry a dot and the name of a situation: signed out (all three false), active (only loggedIn true), revoked (loggedIn and revoked true) and expired (loggedIn and expired true). The other four cards are dashed, hatched at the right edge and labelled no situation: revoked with nobody signed in, expired with nobody signed in, expired and revoked with nobody signed in, and all three true. Bottom panel, Phase, a type with one constructor per situation: four cards, Phase.signedOut, Phase.active, Phase.expired and Phase.revoked, each with a dot and its situation; none is dashed or hatched. A key at the bottom: a dot marks a situation; dashed and hatched means no situation.</desc>
   <text class="fig-label" x="6" y="18">SESSION: A STRUCTURE OF FLAGS</text>
   <text class="fig-muted" x="6" y="32">every combination of the flags is a value</text>
   <g class="fig-card"><rect x="6" y="40" width="140" height="64" rx="4"/></g>
@@ -11,7 +11,7 @@
   <text class="fig-ink" x="74" y="67">false</text>
   <text class="fig-ink" x="14" y="80">revoked</text>
   <text class="fig-ink" x="74" y="80">false</text>
-  <circle class="fig-safe-shape" cx="19" cy="94" r="4.5"/>
+  <circle class="fig-dot" cx="19" cy="94" r="3"/>
   <text class="fig-goal" x="28" y="98">signed out</text>
   <g class="fig-card"><rect x="154" y="40" width="140" height="64" rx="4"/></g>
   <text class="fig-ink" x="162" y="54">loggedIn</text>
@@ -20,7 +20,7 @@
   <text class="fig-ink" x="222" y="67">false</text>
   <text class="fig-ink" x="162" y="80">revoked</text>
   <text class="fig-ink" x="222" y="80">false</text>
-  <circle class="fig-safe-shape" cx="167" cy="94" r="4.5"/>
+  <circle class="fig-dot" cx="167" cy="94" r="3"/>
   <text class="fig-goal" x="176" y="98">active</text>
   <g class="fig-card failed"><rect x="6" y="112" width="140" height="64" rx="4"/></g>
   <path class="fig-arrow" d="M116 168.5 L122 174.5 M116 162.5 L128 174.5 M116 156.5 L134 174.5 M116 150.5 L140 174.5 M116 144.5 L144.5 173.0 M116 138.5 L144.5 167.0 M116 132.5 L144.5 161.0 M116 126.5 L144.5 155.0 M116 120.5 L144.5 149.0 M116 114.5 L144.5 143.0 M121 113.5 L144.5 137.0 M127 113.5 L144.5 131.0 M133 113.5 L144.5 125.0 M139 113.5 L144.5 119.0"/>
@@ -38,7 +38,7 @@
   <text class="fig-ink" x="222" y="139">false</text>
   <text class="fig-ink" x="162" y="152">revoked</text>
   <text class="fig-goal" x="222" y="152">true</text>
-  <circle class="fig-safe-shape" cx="167" cy="166" r="4.5"/>
+  <circle class="fig-dot" cx="167" cy="166" r="3"/>
   <text class="fig-goal" x="176" y="170">revoked</text>
   <g class="fig-card failed"><rect x="6" y="184" width="140" height="64" rx="4"/></g>
   <path class="fig-arrow" d="M116 240.5 L122 246.5 M116 234.5 L128 246.5 M116 228.5 L134 246.5 M116 222.5 L140 246.5 M116 216.5 L144.5 245.0 M116 210.5 L144.5 239.0 M116 204.5 L144.5 233.0 M116 198.5 L144.5 227.0 M116 192.5 L144.5 221.0 M116 186.5 L144.5 215.0 M121 185.5 L144.5 209.0 M127 185.5 L144.5 203.0 M133 185.5 L144.5 197.0 M139 185.5 L144.5 191.0"/>
@@ -56,7 +56,7 @@
   <text class="fig-goal" x="222" y="211">true</text>
   <text class="fig-ink" x="162" y="224">revoked</text>
   <text class="fig-ink" x="222" y="224">false</text>
-  <circle class="fig-safe-shape" cx="167" cy="238" r="4.5"/>
+  <circle class="fig-dot" cx="167" cy="238" r="3"/>
   <text class="fig-goal" x="176" y="242">expired</text>
   <g class="fig-card failed"><rect x="6" y="256" width="140" height="64" rx="4"/></g>
   <path class="fig-arrow" d="M116 312.5 L122 318.5 M116 306.5 L128 318.5 M116 300.5 L134 318.5 M116 294.5 L140 318.5 M116 288.5 L144.5 317.0 M116 282.5 L144.5 311.0 M116 276.5 L144.5 305.0 M116 270.5 L144.5 299.0 M116 264.5 L144.5 293.0 M116 258.5 L144.5 287.0 M121 257.5 L144.5 281.0 M127 257.5 L144.5 275.0 M133 257.5 L144.5 269.0 M139 257.5 L144.5 263.0"/>
@@ -81,21 +81,21 @@
   <text class="fig-muted" x="6" y="368">every value is one of these</text>
   <g class="fig-card"><rect x="6" y="376" width="140" height="40" rx="4"/></g>
   <text class="fig-ink" x="14" y="391">Phase.signedOut</text>
-  <circle class="fig-safe-shape" cx="19" cy="406" r="4.5"/>
+  <circle class="fig-dot" cx="19" cy="406" r="3"/>
   <text class="fig-goal" x="28" y="410">signed out</text>
   <g class="fig-card"><rect x="154" y="376" width="140" height="40" rx="4"/></g>
   <text class="fig-ink" x="162" y="391">Phase.active</text>
-  <circle class="fig-safe-shape" cx="167" cy="406" r="4.5"/>
+  <circle class="fig-dot" cx="167" cy="406" r="3"/>
   <text class="fig-goal" x="176" y="410">active</text>
   <g class="fig-card"><rect x="6" y="424" width="140" height="40" rx="4"/></g>
   <text class="fig-ink" x="14" y="439">Phase.expired</text>
-  <circle class="fig-safe-shape" cx="19" cy="454" r="4.5"/>
+  <circle class="fig-dot" cx="19" cy="454" r="3"/>
   <text class="fig-goal" x="28" y="458">expired</text>
   <g class="fig-card"><rect x="154" y="424" width="140" height="40" rx="4"/></g>
   <text class="fig-ink" x="162" y="439">Phase.revoked</text>
-  <circle class="fig-safe-shape" cx="167" cy="454" r="4.5"/>
+  <circle class="fig-dot" cx="167" cy="454" r="3"/>
   <text class="fig-goal" x="176" y="458">revoked</text>
-  <circle class="fig-safe-shape" cx="13" cy="488" r="4.5"/>
-  <text class="fig-muted" x="22" y="492">circle: a situation</text>
+  <circle class="fig-dot" cx="13" cy="488" r="3"/>
+  <text class="fig-muted" x="22" y="492">dot: a situation</text>
   <text class="fig-muted" x="6" y="508">dashed and hatched: no situation</text>
 </svg>

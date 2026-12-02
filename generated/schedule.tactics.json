@@ -552,6 +552,9 @@
       "introduced_in": [
         {
           "lesson": "09-01"
+        },
+        {
+          "lesson": "09-03"
         }
       ]
     },
@@ -723,6 +726,18 @@
           "lesson": "11-06"
         }
       ]
+    },
+    {
+      "key": "set_option (pp)",
+      "name": "set_option",
+      "form": "pp",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "11-06"
+        }
+      ],
+      "note": "the tactic form `set_option pp.<option> <value> in <tactic>`: `pp.*` options only (they change printing, not meaning, §7.9); every other option stays out of learner code"
     },
     {
       "key": "ext",

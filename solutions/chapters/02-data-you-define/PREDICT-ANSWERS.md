@@ -9,10 +9,10 @@ answer: y) No, because the left side is a node `add` holding two smaller express
 - y: Right. Both sides are finished trees of constructors, and they are different trees. Nothing computes, so `rfl` has nothing to work with.
 - z: `rfl` knows nothing about what you meant by `add`. It computes both sides, and here neither side computes: each is already a tree of constructors, and the trees differ.
 
-**02-00-b.** The `match` in `label` lists three of the four constructors of `Phase`. What does Lean do with this definition?
+**02-00-b.** The `match` in `double` lists four of the five constructors of `Mod5`. What does Lean do with this definition?
 answer: z) It refuses the definition, and names the constructor that is missing.
 - x: That is how many programming languages behave, and Lean does not. Lean asks a function to give a value for every input of its type before it accepts the definition; with one case missing there is no function, so there is nothing to run.
-- y: A missing case is an error in Lean, not a warning. A definition that leaves an input without a value is not a function from `Phase` to `String`, and Lean does not accept it.
+- y: A missing case is an error in Lean, not a warning. A definition that leaves an input without a value is not a function from `Mod5` to `Mod5`, and Lean does not accept it.
 - z: Right. A function must give a value for every input, so Lean checks the cases against the constructors before it accepts the definition, and the error names the one that is missing.
 - w: Lean invents no default value. A missing case is reported where the definition is written, and the definition is refused.
 
@@ -82,12 +82,12 @@ answer: x) No: a revoked value holds no token, so there is none to hand out.
 
 ## 02-05 · How Lean finds `+`, `==` and a printer: classes and instances
 
-**02-05-a.** `#eval current` prints the three fields of `current`. Which of these two lines does Lean also accept: `#eval [current, revokedOne]`, which prints a list of both sessions, and `#eval current == revokedOne`, which asks whether the two are equal?
-answer: w) Neither, because the one printed session gave `Session` no printer, and nothing gave it `==`.
-- x: Lean can do neither out of the box. Printing a value needs a printer for its type, and `==` needs a comparison for its type. `Session` was given neither; the LAB shows what Lean says.
-- y: A list does print its elements with its elements' printer. But `Session` has no printer: Lean made one up for the single line `#eval current` and kept nothing. When the list asks for a printer for `Session`, there is none to find. Nothing is inherited from that one line.
+**02-05-a.** `#eval current` prints the fields of the session `current`, and `#eval half` the fields of the fraction `half`. Which other lines does Lean accept: a list of the two values of a type (`#eval [current, revokedOne]`, `#eval [half, alsoHalf]`), and `==` between them (`#eval current == revokedOne`, `#eval half == alsoHalf`)?
+answer: w) Neither, because one printed value gave its type no printer, and nothing gave the type `==`.
+- x: Lean can do neither out of the box. Printing a value needs a printer for its type, and `==` needs a comparison for its type. Neither `Session` nor `Frac` was given one; the LAB shows what Lean says.
+- y: A list does print its elements with its elements' printer. But neither type has a printer: Lean made one up for the single line `#eval current` or `#eval half`, and kept nothing. When the list asks for a printer for the element type, there is none to find. Nothing is inherited from that one line.
 - z: Comparing field by field is what a derived `==` would do, but nobody asked Lean to write one. `==` is not built into every type; a type gets it from an instance.
-- w: Right. Lean refuses both lines, with two different messages. One printed value did not give `Session` a printer, and no line gave it `==`.
+- w: Right. Lean refuses both kinds of line, with two different messages. One printed value did not give its type a printer, and no line gave the type `==`.
 
 **02-05-b.** What does `#eval (7 : Mod5)` print?
 answer: y) `{ val := 2 }`, because the instance says what the numeral 7 means at this type.

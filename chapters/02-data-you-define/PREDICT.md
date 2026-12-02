@@ -10,11 +10,11 @@ Write your answer and how sure you are before you open the lesson.
 - y) No, because the left side is a node `add` holding two smaller expressions, and no function has computed anything with it.
 - z) Yes, because `rfl` checks that the two sides stand for the same number, whatever they are made of.
 
-**02-00-b.** The `match` in `label` lists three of the four constructors of `Phase`. What does Lean do with this definition?
-- x) It accepts it, and `label Phase.revoked` fails when it is run.
+**02-00-b.** The `match` in `double` lists four of the five constructors of `Mod5`. What does Lean do with this definition?
+- x) It accepts it, and `double Mod5.r4` fails when it is run.
 - y) It accepts it, with a warning that a case is missing.
 - z) It refuses the definition, and names the constructor that is missing.
-- w) It accepts it, and `label Phase.revoked` returns the empty string as a default.
+- w) It accepts it, and `double Mod5.r4` returns `Mod5.r0`, the first constructor, as a default.
 
 ## 02-01 · Structures, and counting inhabitants
 
@@ -74,11 +74,11 @@ Write your answer and how sure you are before you open the lesson.
 
 ## 02-05 · How Lean finds `+`, `==` and a printer: classes and instances
 
-**02-05-a.** `#eval current` prints the three fields of `current`. Which of these two lines does Lean also accept: `#eval [current, revokedOne]`, which prints a list of both sessions, and `#eval current == revokedOne`, which asks whether the two are equal?
-- x) Both, because Lean can print any value and compare any two values of the same type.
-- y) Only the list, because a list prints each element the way Lean printed `current`.
-- z) Only the comparison, because `==` compares the three fields one by one.
-- w) Neither, because the one printed session gave `Session` no printer, and nothing gave it `==`.
+**02-05-a.** `#eval current` prints the fields of the session `current`, and `#eval half` the fields of the fraction `half`. Which other lines does Lean accept: a list of the two values of a type (`#eval [current, revokedOne]`, `#eval [half, alsoHalf]`), and `==` between them (`#eval current == revokedOne`, `#eval half == alsoHalf`)?
+- x) Both kinds, because Lean can print any value and compare any two values of the same type.
+- y) Only the lists, because a list prints each element the way Lean printed the single value.
+- z) Only the comparisons, because `==` compares the fields one by one.
+- w) Neither, because one printed value gave its type no printer, and nothing gave the type `==`.
 
 **02-05-b.** What does `#eval (7 : Mod5)` print?
 - x) `{ val := 7 }`, because the numeral 7 is the number seven, whatever type it is written at.

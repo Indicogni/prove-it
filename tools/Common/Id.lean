@@ -6,7 +6,9 @@ import Common.Text
 # Common.Id
 Course-wide identifiers (AUTHORING §7.1): chapters `NN`, lessons `NN-LL`, and graded items
 (`NN-LL-exK`, `NN-LL-exKm`, `NN-LL-st`, `NN-mx`, `NN-review`, `NN-aiK`, `NN-gate`,
-`NN-gate-twin`), with the folder each one lives in. Pure, tested with `#guard`. FROZEN.
+`NN-gate-twin`), with the folder each one lives in, and the parts of checkpoints, capstones and
+mastery drills (`CP1-spec`, `capstone-essentials-sort`, `D1-software-twin`; their folders are
+found by `Common.resolveItem`). Pure, tested with `#guard`. FROZEN.
 -/
 
 namespace Common
@@ -26,6 +28,10 @@ inductive ItemKind where
   | gate
   /-- `NN-gate-twin` -/
   | gateTwin
+  /-- A part of a set outside the chapters: `scope` is `CP1` (`CP3S`, …), `D1` or `capstone`;
+  `path` the rest of the ID (`spec`, `spec-twin`, `st1`; `essentials-sort` for a capstone, whose
+  name may hold `-`). The ID is `<scope>-<path>`; `chapter` is 0. -/
+  | part (scope path : String)
   deriving Repr, BEq, Inhabited
 
 structure ItemId where
@@ -40,6 +46,9 @@ inductive Target where
   | chapter (nn : Nat)
   | lesson (nn ll : Nat)
   | item (id : ItemId)
+  /-- A whole checkpoint or drill (`CP1`, `CP3S`, `D1`); a capstone is an item whose path names
+  only the capstone (`capstone-essentials`), told apart when it is resolved. -/
+  | set (scope : String)
   deriving Repr, BEq, Inhabited
 
 private def twoDigits? (s : String) : Option Nat :=
@@ -48,8 +57,23 @@ private def twoDigits? (s : String) : Option Nat :=
 private def posNat? (s : String) : Option Nat :=
   if !s.isEmpty && s.toList.all Char.isDigit && s.toList.head? != some '0' then s.toNat? else none
 
+/-- `CP1`, `CP3S`, `D2`: the scope of a checkpoint or a mastery drill. -/
+def setScope? (s : String) : Option String :=
+  let digits := fun (t : String) => !t.isEmpty && t.toList.all Char.isDigit
+  if let some n := Text.dropPrefix? s "CP" then
+    let last := n.toList.getLastD ' '
+    if digits n || (digits (String.ofList n.toList.dropLast) && (last == 'S' || last == 'M')) then some s else none
+  else if let some n := Text.dropPrefix? s "D" then (if digits n then some s else none) else none
+
 /-- Parse an ID. Lesson `00` is valid (`NN-00` lanes, §7.1). -/
 def Target.parse (s : String) : Option Target :=
+  let ok := fun (t : String) => !t.isEmpty && t.toList.all fun ch => ch.isLower || ch.isDigit || ch == '-'
+  if let some rest := Text.dropPrefix? s "capstone-" then
+    if ok rest then some (.item { chapter := 0, kind := .part "capstone" rest }) else none
+  else if let some sc := setScope? ((s.splitOn "-").headD "") then
+    let rest := (s.drop (sc.length + 1)).toString
+    if s == sc then some (.set sc) else if ok rest then some (.item { chapter := 0, kind := .part sc rest }) else none
+  else
   match s.splitOn "-" with
   | [nn] => .chapter <$> twoDigits? nn
   | [nn, "mx"] => (fun c => .item { chapter := c, kind := .mixed }) <$> twoDigits? nn
@@ -85,6 +109,7 @@ protected def toString (i : ItemId) : String :=
   | .ai k => s!"{nn}-ai{k}"
   | .gate => s!"{nn}-gate"
   | .gateTwin => s!"{nn}-gate-twin"
+  | .part sc p => s!"{sc}-{p}"
 
 instance : ToString ItemId := ⟨ItemId.toString⟩
 
@@ -109,9 +134,14 @@ def location (i : ItemId) : String × String × Bool :=
   | .ai k => ("ai", s!"{k}-", false)
   | .gate => ("", "gate", true)
   | .gateTwin => ("gate", "twin", true)
+  | .part _ _ => ("", "", true)
 
-/-- Gates, twins and items graded with `banned = "gate"` need a remediation lesson per check. -/
-def isGate (i : ItemId) : Bool := i.kind == .gate || i.kind == .gateTwin
+/-- Gates and twins, and every part of a checkpoint, drill or capstone, are graded with the gate
+rules (§7.9: `banned = "gate"`, `IO` refused) and a remediation lesson per check. -/
+def isGate (i : ItemId) : Bool := i.kind == .gate || i.kind == .gateTwin || i.kind matches .part _ _
+
+/-- A part of a checkpoint, drill or capstone. -/
+def isPart (i : ItemId) : Bool := i.kind matches .part _ _
 
 end ItemId
 
@@ -145,5 +175,11 @@ def chapterDirPrefix (nn : Nat) : String := pad2 nn ++ "-"
 #guard (ItemId.parse? "05-gate-twin").map (·.location) == some ("gate", "twin", true)
 #guard (ItemId.parse? "05-02-ex1").bind (·.lessonId?) == some "05-02"
 #guard chapterPackage 31 == .math && chapterPackage 41 == .core
+#guard (ItemId.parse? "CP1-spec-twin").map (·.kind) == some (.part "CP1" "spec-twin")
+#guard (ItemId.parse? "CP3S-st1").map toString == some "CP3S-st1"
+#guard (ItemId.parse? "capstone-stack-vm-spec").map toString == some "capstone-stack-vm-spec"
+#guard (ItemId.parse? "D2-math-twin").map (·.kind) == some (.part "D2" "math-twin")
+#guard Target.parse "CP2" == some (.set "CP2") && Target.parse "D1" == some (.set "D1")
+#guard Target.parse "CP" == none && Target.parse "CP1-Spec" == none && Target.parse "Dx-a" == none
 
 end Common

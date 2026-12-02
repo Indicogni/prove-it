@@ -43,12 +43,14 @@ theorem eval_distrib (a b c : Expr) :
   rw [Nat.mul_add]
   -- <<< GAP g2
 
-/-- Rule A3, `a * c + b * c ⇒ (b + a) * c`: factoring out a common right factor keeps the value. -/
-theorem eval_factor (a b c : Expr) :
-    (Expr.add (Expr.mul a c) (Expr.mul b c)).eval = (Expr.mul (Expr.add b a) c).eval := by
-  show a.eval * c.eval + b.eval * c.eval = (b.eval + a.eval) * c.eval
-  -- >>> GAP g3 (core): one rewrite list: factor out `c.eval`, then order the sum as on the right.
-  rw [← Nat.add_mul, Nat.add_comm a.eval b.eval]
+/-- Rule A3, `a * c + (b * c + d) ⇒ (a + b) * c + d`: in a sum, two neighbouring terms with a common
+right factor are merged by factoring it out, and that keeps the value. -/
+theorem eval_factor (a b c d : Expr) :
+    (Expr.add (Expr.mul a c) (Expr.add (Expr.mul b c) d)).eval =
+      (Expr.add (Expr.mul (Expr.add a b) c) d).eval := by
+  show a.eval * c.eval + (b.eval * c.eval + d.eval) = (a.eval + b.eval) * c.eval + d.eval
+  -- >>> GAP g3 (core): one rewrite list: bring the two products together, then factor out `c.eval`.
+  rw [← Nat.add_assoc, ← Nat.add_mul]
   -- <<< GAP g3
 
 /-! ## Part B: calculations where `omega` may finish -/

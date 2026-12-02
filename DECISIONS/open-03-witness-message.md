@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 Witness report says "still contains `sorry`" after an elaboration error
 
-Status: open (engine owner). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
 
 ## Evidence
 
@@ -27,3 +27,9 @@ When the theorem a witness uses did not elaborate (its `sorry` is the one Lean p
 ## Note, 2026-12-01 (chapter 03 fixer, round 2)
 
 Repro confirmed again on the current engine (scratch copy `.prove-out/scratch/fix03r2/repo`, `03-03-ex1` reference with GAP g2 replaced by `h`): the report still says "`even_sixteen_from` (line 40) still contains `sorry`". The same case is reported by reviewers for `03-02-ex1` and `03-04-ex2`. **Requested wording:** "not checked: `even_sixteen_from` has an error (see above)". No chapter edit; the chapter cannot change the message.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved (canonical).** When the theorem a witness (or a hidden check) uses has an error, the line reads "not checked: `fee_small` (line 23) has an error (see above), and `fee_small_witness` uses it" (`Grade.hasError`, `tools/Grade/Axioms.lean`; selftest row 234).

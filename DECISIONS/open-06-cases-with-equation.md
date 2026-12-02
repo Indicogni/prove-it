@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06 Check 12 does not see the `h :` of `cases h : e`
 
-Status: open question (engine). Not blocking: the chapter no longer uses the form. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine). Not blocking: the chapter no longer uses the form. Recorded 2026-12-01 by the chapter 06 fixer (round 1).
 
 ## Evidence
 
@@ -15,3 +15,9 @@ The Stretch splits with `rcases Option.eq_none_or_eq_some xs.max? with h | ⟨m,
 ## Request
 
 Have check 12 (`Grade.checkPolicy`) recognise the equation-binding forms `cases h : e`, `rcases h : e with …` and `match h : e with` as the 40-02 form, so an item at an earlier lesson that uses them is refused with the usual "not available yet" message.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved.** The worker reads `cases h : e` as its own form (the shape item `(h : e)`), and the registry entry `cases-eq` (key `cases (h : e)`, 40-02) is the only one that admits it; before 40-02 the line reads "this option is not available yet: `(h : e)` in `cases h : …`" (selftest row 228). `rcases h : e` and the term `match h : e` are not covered yet (about 10 lines).

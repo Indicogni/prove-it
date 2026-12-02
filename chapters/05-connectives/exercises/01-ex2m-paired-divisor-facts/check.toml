@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry bound_of_triple bound_of_triple_witness sum_paired sum_paired_witness"
+goal       = "pass"
+locked     = ["sum_paired", "bound_of_triple"]
+witness    = ["sum_paired_witness", "bound_of_triple_witness"]
+witness_applies = { sum_paired_witness = "sum_paired", bound_of_triple_witness = "bound_of_triple" }
+hypotheses = "all-used"

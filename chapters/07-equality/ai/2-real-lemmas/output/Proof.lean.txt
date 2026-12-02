@@ -1,0 +1,10 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- The teammate's statement with the assistant's repair, as delivered.
+
+theorem merged_length_after_flush (old new : List Nat) :
+    (old ++ [] ++ new).length = new.length + old.length := by
+  calc (old ++ [] ++ new).length
+      = (old ++ new).length := by rw [List.append_nil]
+    _ = old.length + new.length := by rw [List.length_append]
+    _ = new.length + old.length := by rw [Nat.add_comm]

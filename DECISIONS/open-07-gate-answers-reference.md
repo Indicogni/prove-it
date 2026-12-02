@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07 `--reference` on an item with an answers file
 
-Status: open question (engine owner). Recorded 2026-12-01 by the chapter 07 gate builder; workaround applied chapter-wide by the chapter 07 integrator the same day. Not blocking.
+Status: resolved 2026-12-01 by the chapter 07 fixer (restore table applied, "Chapter 07 fixer resolution", below). Before: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the chapter 07 gate builder; workaround applied chapter-wide by the chapter 07 integrator the same day. Not blocking.
 
 ## Evidence
 
@@ -40,3 +40,16 @@ In reference mode, grade the protected answers file as the protected side only: 
 **What the chapter does now.** The 07-03-st README asks for the tactic "without the trailing comment that starts with `--`", with the arrow written `←`; the 07-01-st README already asks for Lean's printed form (`e.eval`).
 
 **Request (engine owner).** In the answer comparison: strip a trailing `--` comment; map `<-` to `←`; and when an answer differs from an accepted one only in spelling that Lean would print differently (`Expr.eval e` against `e.eval`), say "the same term; write it as Lean prints it" instead of "is not the answer". The restore table above lists the spellings to accept once lists are graded.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved** with the canonical open-12-06-requests §1: under `--reference` (and `check --all`) the learner's `ANSWERS.toml`/`VERDICTS.toml` is written from the protected file (each first answer; each verdict with an evidence command of its first accepted subcommand on its target) and graded against it, so lists and `lesson` keys are no longer read as the learner's (selftest rows 220, 221). Checking a goal answer against a named generated state is not done (it is the author's comparison, `dev gen` lints answers only as text).
+- **Round 1:** **Resolved.** Answers are compared after dropping a trailing ` -- comment`, reading `<-` as `←` and `->` as `→`, and dropping spaces next to an operator or bracket (`Prove.normAnswer`, `#guard`s; selftest row 224). An answer that differs from an accepted one only in brackets or case reads "check the form the task asks for (brackets, case)" (row 225).
+
+## Chapter 07 fixer resolution (2026-12-01)
+
+**Resolved.** All five rows of the restore table are applied: each protected `ANSWERS.toml` under `solutions/chapters/07-equality/` (`gate/`, `gate/twin/`, `exercises/05-st-the-link-that-fails/`, `exercises/03-st-the-slot-left-behind/`, `exercises/05-ex3-multiply-out-two-sums/`) holds the listed answers and `lesson` keys, with the first entry the canonical one. The same workaround is dropped from 07-02-st (`["Nat.mul_one", "mul_one"]`, `lesson = "07-02"`) and 07-04-st (`["c", "C"]`, `lesson = "07-04"`). Both gate READMEs again say "A wrong answer names the question and a lesson to revisit, never the answer." The spelling instructions that only served the one-string comparison are gone: the gate READMEs no longer ask for "one space on each side of every operator", 07-03-st no longer asks to drop the trailing comment or to write `←` rather than `<-`, 04-st and 05-ex3 no longer ask for lower case, and the 05-ex3 learner file no longer asks for spaces.
+
+Verdicts: `./prove check --gate 07 --reference` and `--gate 07 --twin --reference` print "goal met: every answer matches the protected answers (1 question)" for the answers files. Learner walks on a scratch copy: `(Expr.eval b + Expr.eval c) * Expr.eval a = Expr.eval a * Expr.eval b + Expr.eval a * Expr.eval c` meets the gate goal; `a.eval * b.eval + a.eval * c.eval` gives "is not the answer; look at the proof state again" and "revisit 07-02"; for 07-03-st, `rw [<- h] at s -- @at t1` is accepted, and `new` gives "revisit 07-03".

@@ -1,0 +1,5 @@
+08-03-ex3  SoundPass.lean  (theorem eval_distribStep, theorem eval_simplify)
+elaborated: no errors
+chapters/08-induction/exercises/03-ex3-a-sound-optimiser-pass/SoundPass.lean:40:8: warning: declaration uses `sorry`
+chapters/08-induction/exercises/03-ex3-a-sound-optimiser-pass/SoundPass.lean:46:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry eval_distribStep eval_expand eval_simplify); fill the GAP regions next

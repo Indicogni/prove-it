@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: forbid by absence: the reference passes under a narrow import list where the forbidden names do not exist (§7.8)"
+item    = "33-01-ex1"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'checked by the kernel against the locked statement'
+owner   = "GRADE"
+needs   = "math"

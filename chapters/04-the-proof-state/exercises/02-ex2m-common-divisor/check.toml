@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
-# The first bullet holds `a ∣ a` (Nat.dvd_refl a); the second holds `a ∣ b ∧ a ∣ c`, which needs
-# its own constructor, supplied with two nested bullets (round 2): g2 hab, g3 Nat.dvd_trans hab hbc.
-# `trivial` is denied.
-expect     = "sorry common_divisor_three common_divisor_three_witness"
+# 04-02-ex2m: the first bullet holds `0 < d`, the second the pair `d ≤ a ∧ d ≤ b`, which needs its
+# own constructor, supplied with two nested bullets. Each GAP is one library fact applied to two
+# hypotheses (protected solution). `trivial` is denied.
+expect     = "sorry common_divisor_bounds common_divisor_bounds_witness"
 goal       = "pass"
-locked     = ["common_divisor_three"]
-witness    = ["common_divisor_three_witness"]
-witness_applies = { common_divisor_three_witness = "common_divisor_three" }
+locked     = ["common_divisor_bounds"]
+witness    = ["common_divisor_bounds_witness"]
+witness_applies = { common_divisor_bounds_witness = "common_divisor_bounds" }
 hypotheses = "all-used"
 tactics_deny = ["trivial"]

@@ -64,7 +64,7 @@ pre .ln-badge { margin-left: .9em; padding: 0 .4rem; font-size: .6rem; line-heig
 .step-ba { display: grid; gap: .75rem; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .step-ba { grid-template-columns: 1fr 1fr; } }
 .steps-link { margin: .5rem 0 0; }
-.goal-inline { white-space: nowrap; }
+.goal-inline { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Messages and engine output */
 .msgs { display: grid; gap: .5rem; margin: .6rem 0 0; }
@@ -79,9 +79,12 @@ pre .ln-badge { margin-left: .9em; padding: 0 .4rem; font-size: .6rem; line-heig
 
 /* Figures */
 .figure { margin: 0 0 1.75rem; min-width: 0; }
-.fig-art { border: 1px solid var(--rule); border-radius: 10px; padding: .75rem; background: var(--paper); overflow-x: auto; }
+.fig-art { border: 1px solid var(--rule); border-radius: 10px; padding: .75rem; background: var(--paper); overflow-x: auto; position: relative; }
 .fig-art svg { display: block; width: 100%; height: auto; max-height: 34rem; }
-.tree-wide svg { min-width: 26rem; }
+/* Goal trees draw at their own size (13 px text) and scroll sideways when wider than the page. */
+.tree-wide svg { width: auto; max-width: none; max-height: none; }
+.fig.goal-tree text { font-size: 13px; }
+.fig.goal-tree .fig-tag, .fig.goal-tree .fig-delta { font-size: 11px; }
 .tree-narrow { display: none; }
 .tree-narrow svg { max-width: 24rem; max-height: none; margin: 0 auto; }
 @media (max-width: 760px) { .tree-wide { display: none; } .tree-narrow { display: block; } }
@@ -104,6 +107,7 @@ svg.fig { font-family: var(--mono); }
 .fig-card.closed rect { stroke: var(--good); stroke-width: 1.5; }
 .fig-card.failed rect { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 4 2; }
 .fig .fig-goal { fill: var(--ink); font-weight: 600; }
+.fig .fig-mid { fill: var(--accent); font-weight: 700; }
 .fig .fig-muted, .fig-muted { fill: var(--muted); }
 .fig-arrow { fill: none; stroke: var(--muted); stroke-width: 1.4; }
 .fig-arrow.dead { stroke: var(--bad); stroke-dasharray: 5 3; }
@@ -120,4 +124,46 @@ svg.fig { font-family: var(--mono); }
 .fig-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .fig-line-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
 .fig-safe-shape { fill: none; stroke: var(--good); stroke-width: 1.6; }
+/* A neutral marker with no grammar meaning (a list bullet, "a situation"). */
+.fig-dot { fill: var(--ink); }
+/* §3.5: a dotted, muted outline is an open goal or a hole still owed ("not yet", "taught later");
+   a dashed accent fence stays a region: a type, a subtype or a guarded domain. */
+.fig-open, .fig-card.open rect { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 1.5 3; stroke-linecap: round; }
+.fig-card.open rect { fill: var(--iv); }
 .fig-choice-shape { fill: none; stroke: var(--hl-k); stroke-width: 1.6; }
+
+/* Lesson page details (DECISIONS/open-00-requests, open-02-site-tables, open-04-site-requests). */
+.commit-wait { margin: 0; font-style: italic; }
+.lesson-ref.planned .prep { margin-left: .3em; }
+td.cc code, th.cc code { white-space: pre; overflow-wrap: normal; }
+/* ∣ (divides) never looks like | : a heavier, tinted stroke with room on both sides. */
+.u-mid > [aria-hidden] { color: var(--accent); font-weight: 700; padding: 0 .12em; }
+/* Long hypotheses wrap on a phone, each continuation indented under its line. */
+@media (max-width: 760px) {
+  .iv-text { white-space: normal; }
+  .iv-l { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2ch; text-indent: -2ch; }
+}
+.iv-fail.notrun { color: var(--muted); border-style: dotted; }
+.step.notrun { opacity: .6; }
+.pt-whole { margin: .5rem 0 0; font-family: var(--mono); }
+.pt-gloss { margin: .6rem 0 0; padding-left: .8rem; border-left: 2px solid var(--accent); font: 1rem/1.5 var(--serif); }
+.pt-gloss .lbl { display: block; }
+/* The spoken-reading card in the strip. */
+.rc { position: relative; list-style: none; margin: .25rem 0; padding: 0; display: grid; gap: .1rem 1rem; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); max-height: 16rem; overflow-y: auto; white-space: normal; }
+.rc li { display: flex; align-items: baseline; gap: .4rem; }
+.rc-g { font: 1.1rem var(--mono); min-width: 1.4rem; text-align: center; color: var(--accent); }
+.rc-i { font-size: .8rem; margin-left: auto; }
+/* Generated course figures (I38, I39). */
+.fig-gen .fig-art svg { max-height: none; max-width: 40rem; margin: 0 auto; }
+.fig-map-dot { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.fig-map-dot.ess { fill: var(--accent); stroke: var(--accent); }
+.fig-map-dot.off { opacity: .15; }
+.fig-map a:hover text, .fig-map a:focus text { fill: var(--accent); text-decoration: underline; }
+.fig-filter { margin: .5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.workbench { border: 1px solid var(--rule); border-radius: 10px; padding: .75rem 1rem .25rem; margin: 0 0 1.5rem; }
+/* {{output}}: Lean's own lines carry a rule at the left edge; the checker's lines are muted. */
+.out.split .ol-lean { display: inline-block; min-width: 100%; border-left: 3px solid var(--accent); padding-left: .5rem; margin-left: -.75rem; }
+.out.split .ol-ck { color: var(--muted); }
+.out-key { margin: 0; padding: .3rem 1rem .5rem; display: flex; align-items: center; gap: .5rem; }
+.ol-ck-k { display: inline-block; width: 3px; height: 1rem; background: var(--accent); }
+.iv-lab { font: italic .78rem var(--sans); color: var(--accent); white-space: nowrap; margin-left: .75rem; }

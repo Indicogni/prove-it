@@ -39,16 +39,16 @@ Each rule is a hypothesis whose type is an arrow, so it is a function: what it t
 The full solution is `solutions/chapters/04-the-proof-state/exercises/01-ex2-feed-the-rule/FeedTheRule.lean`.
 
 ### 04-01-ex2m hint 1
-`dvd_self_of`: every number divides itself. `dvd_link_of`: if a divides b and b divides c, then a divides c. `dvd_link_three`: the same, along a chain of three links from a to d.
+`dvd_self_of`: every number divides itself. `dvd_link_of`: if a divides b and b divides c, then a divides c. `le_of_dvd_of_dvd`: m divides b, b divides c, and c is positive; so m is at most c.
 
 ### 04-01-ex2m hint 2
-Each goal is a divisibility statement, and each is closed by `exact` with a term of that type (the first row of "The chapter on one card" in `CONCEPTS.md`). The terms come from two library facts: `Nat.dvd_refl` takes a number, and `Nat.dvd_trans` takes two links that meet in the middle. Their `#check` cards are in `demos/LibraryCards.lean`.
+Each goal is closed by `exact` with a term of that type (the first row of "The chapter on one card" in `CONCEPTS.md`). Read the goal's shape first: `∣` or `≤`. `Nat.dvd_refl` takes a number, `Nat.dvd_trans` takes two links that meet in the middle, and `Nat.le_of_dvd` takes a proof that the larger number is positive and a proof that the smaller divides it. Their `#check` cards are in `demos/LibraryCards.lean`.
 
 ### 04-01-ex2m hint 3
-`dvd_self_of` is `exact Nat.dvd_refl a`; without the `a`, Lean sees a statement about every number where the goal is about one. `dvd_link_of` starts `exact Nat.dvd_trans hab`. In `dvd_link_three`, `Nat.dvd_trans hab hbc` is itself a proof of `a ∣ c`, so it can be the first argument of another `Nat.dvd_trans`.
+`dvd_self_of` is `exact Nat.dvd_refl a`; without the `a`, Lean sees a statement about every number where the goal is about one. `dvd_link_of` starts `exact Nat.dvd_trans hab`. `le_of_dvd_of_dvd` starts `exact Nat.le_of_dvd hc`, and its second argument is a proof of `m ∣ c` that you build with `Nat.dvd_trans`, in parentheses.
 
 ### 04-01-ex2m hint 4
-The full solution is `solutions/chapters/04-the-proof-state/exercises/01-ex2m-match-the-lemma/MatchTheLemma.lean`. Lesson 04-04 writes the same chain with a named middle step.
+The full solution is `solutions/chapters/04-the-proof-state/exercises/01-ex2m-match-the-lemma/MatchTheLemma.lean`.
 
 ### 04-01-st hint 1
 The teammate's proof receives a proof of `p` and must give back a proof of `p`. It receives it with `fun _ =>`, so the proof has no name the teammate chose.
@@ -71,9 +71,9 @@ The full solution is `solutions/chapters/04-the-proof-state/exercises/01-st-the-
 
 **A good answer, for 04-01-ex2m (divisibility):**
 
-- *What I proved:* "Every natural number divides itself, and divisibility chains along two and along three links."
-- *What breaks it:* "If one link were turned around, for example `c ∣ b` in place of `b ∣ c`, the links would not meet in the middle, and `Nat.dvd_trans` would not fit."
-- *What it does not establish:* "Anything about `Int`, or which numbers divide which. It rests on the library facts `Nat.dvd_refl` and `Nat.dvd_trans`, and the axioms that `./prove check` lists."
+- *What I proved:* "Every natural number divides itself; divisibility chains along two links; and a divisor of a divisor of a positive number is at most that number."
+- *What breaks it:* "Without `hc : 0 < c`, `le_of_dvd_of_dvd` would be false: every number divides 0, so with c = 0, b = 0 and m = 5 the other hypotheses hold and 5 ≤ 0 fails. If one link were turned around, for example `c ∣ b` in place of `b ∣ c`, the links would not meet in the middle."
+- *What it does not establish:* "Anything about `Int`, or which numbers divide which. It rests on the library facts `Nat.dvd_refl`, `Nat.dvd_trans` and `Nat.le_of_dvd`, and the axioms that `./prove check` lists."
 
 **A weak answer:** "I used `exact` with the right hypothesis and Lean accepted it."
 
@@ -106,13 +106,13 @@ GAP `g1` is one line that starts `exact viewRule`. GAP `g2` is `exact hVerified`
 The full solution is `solutions/chapters/04-the-proof-state/exercises/02-ex2-three-checks/ThreeChecks.lean`.
 
 ### 04-02-ex2m hint 1
-You must show that `a` divides `a`, divides `b` and divides `c`. You know that `a` divides `b`, and that `b` divides `c`.
+You must show three things about `d`: it is positive, it is at most `a`, and it is at most `b`. You know that `a` and `b` are positive, and that `d` divides each of them.
 
 ### 04-02-ex2m hint 2
-`∧` groups to the right, so the goal is `a ∣ a ∧ (a ∣ b ∧ a ∣ c)`, and the supplied `constructor` leaves two goals. The first, `a ∣ a`, is a library fact from lesson 03-04: every number divides itself. The second is a conjunction again, and the supplied `constructor` splits it into the goals of the two nested `·` blocks. One part is a hypothesis; the other chains two hypotheses with the second library fact from 03-04.
+`∧` groups to the right, so the goal is `0 < d ∧ (d ≤ a ∧ d ≤ b)`, and the supplied `constructor` leaves two goals. The first, `0 < d`, is the library fact of lesson 04-02: a divisor of a positive number is positive. The second is a conjunction again, and the supplied `constructor` splits it into the goals of the two nested `·` blocks. Both use the library fact of lesson 04-01, with different hypotheses.
 
 ### 04-02-ex2m hint 3
-GAP `g1` is `exact Nat.dvd_refl a`. GAP `g2` is `exact hab`; GAP `g3` uses `Nat.dvd_trans`.
+GAP `g1` is `exact Nat.pos_of_dvd_of_pos hda ha`. GAP `g2` starts `exact Nat.le_of_dvd ha`; GAP `g3` is the same move for `b`.
 
 ### 04-02-ex2m hint 4
 The full solution is `solutions/chapters/04-the-proof-state/exercises/02-ex2m-common-divisor/CommonDivisorCore.lean`.
@@ -138,9 +138,9 @@ The full solution is `solutions/chapters/04-the-proof-state/exercises/02-st-the-
 
 **A good answer, for 04-02-ex2m (the common divisor):**
 
-- *What I proved:* "If `a` divides `b` and `b` divides `c`, then `a` divides each of `a`, `b` and `c`: it is a common divisor of all three."
-- *What breaks it:* "If `hbc` said `c ∣ b` instead, the statement would be false: with a = 4, b = 4 and c = 2 both hypotheses hold, and 4 does not divide 2."
-- *What it does not establish:* "Anything about `Int`, or about the greatest common divisor. It rests on the library lemmas `Nat.dvd_refl` and `Nat.dvd_trans`."
+- *What I proved:* "A common divisor of two positive natural numbers is positive and at most each of them, so two positive numbers have finitely many common divisors."
+- *What breaks it:* "Without `hb : 0 < b`, the third part fails: with b = 0, every d divides b, and d = 5 is not at most 0 (take a = 5)."
+- *What it does not establish:* "Anything about `Int`, or which number is the greatest common divisor. It rests on the library lemmas `Nat.pos_of_dvd_of_pos` and `Nat.le_of_dvd`."
 
 **A weak answer:** "I used `constructor` and bullets, and each bullet closed its goal."
 
@@ -173,13 +173,13 @@ The GAP starts `intro hVerified` and then `apply commentRule`. The first bullet 
 The full solution is `solutions/chapters/04-the-proof-state/exercises/03-ex2-the-comment-chain/CommentChain.lean`.
 
 ### 04-03-ex2m hint 1
-`dvd_of_links`: if a divides b and b divides c, then a divides c. `dvd_sum_of`: if a divides both b and c, then a divides their sum. In both, the `intro` lines are already written; in the second, so is the `apply`, and two goals are left: `a ∣ b` and `a ∣ c`.
+`eq_of_mutual`: if a divides b and b divides a, then a and b are equal. `dvd_sum_of`: if a divides both b and c, then a divides their sum. In both, the `intro` lines are already written, and the goal at the GAP is the conclusion: `a = b` in the first, `a ∣ b + c` in the second.
 
 ### 04-03-ex2m hint 2
-In `dvd_of_links` the supplied `intro` lines have assumed both conditions, so the goal is `a ∣ c`, which `Nat.dvd_trans` ends in: work backward with `apply`. In `dvd_sum_of`, each goal left by `apply Nat.dvd_add` is the type of a hypothesis you assumed.
+Read what each library fact ends in. `Nat.dvd_antisymm` ends in an equation `m = n`, and its conditions are `m ∣ n` and `n ∣ m`. `Nat.dvd_add` ends in a divisor of a sum, and its conditions are `a ∣ b` and `a ∣ c`. In each theorem, every goal the right `apply` leaves is the type of a hypothesis you assumed.
 
 ### 04-03-ex2m hint 3
-In `dvd_of_links`, plain `apply Nat.dvd_trans` must guess the middle number and leaves a goal for it; `apply Nat.dvd_trans hab` gives the first link and leaves only `b ∣ c`. In `dvd_sum_of`, each bullet is one `exact` line.
+`eq_of_mutual` is `apply Nat.dvd_antisymm`, then two bullets, each one `exact` line (or `assumption`). `dvd_sum_of` is `apply Nat.dvd_add`, then two bullets, each one `exact` line.
 
 ### 04-03-ex2m hint 4
 The full solution is `solutions/chapters/04-the-proof-state/exercises/03-ex2m-divisor-of-a-sum/DivisorOfSumCore.lean`.
@@ -188,10 +188,10 @@ The full solution is `solutions/chapters/04-the-proof-state/exercises/03-ex2m-di
 `three_dvd_sum` says that 3 divides 1 + 2. That is true, because 1 + 2 is 3. `dvd_double` says that every natural number a divides a + a.
 
 ### 04-03-st hint 2
-In the demo, look at the goals right after `apply Nat.dvd_add` and ask whether 3 divides 1, and whether 3 divides 2. For your proof, note that `1 + 2` computes to `3`, and `exact` accepts a term whose type is the goal after computing (lesson 04-01): the library fact that every number divides itself fits. In `dvd_double`, the goals after `apply Nat.dvd_add` are both `a ∣ a`.
+In the demo, look at the goals right after `apply Nat.dvd_add` and ask whether 3 divides 1, and whether 3 divides 2. For your proof, note that `1 + 2` computes to `3`, and `exact` accepts a term whose type is the goal after computing (lesson 04-01): the library fact that every number divides itself fits. In `dvd_double`, the goals after `apply Nat.dvd_add` are both `a ∣ a`: unlike `3 ∣ 1` and `3 ∣ 2`, they are true.
 
 ### 04-03-st hint 3
-The goal became unprovable at `apply Nat.dvd_add`: it left `3 ∣ 1` and `3 ∣ 2`, and 3 divides neither. `three_dvd_sum` is one line, `exact Nat.dvd_refl 3` (`decide` also works). Each bullet of `dvd_double` is `exact Nat.dvd_refl a`.
+The goal became unprovable at `apply Nat.dvd_add`: it left `3 ∣ 1` and `3 ∣ 2`, and 3 divides neither. `three_dvd_sum` is one line, `exact Nat.dvd_refl 3` (`decide` also works). `dvd_double` is `apply Nat.dvd_add`, then two bullets, each `exact Nat.dvd_refl a`.
 
 ### 04-03-st hint 4
 The full solution is `solutions/chapters/04-the-proof-state/exercises/03-st-the-sum-that-splits-wrong/SumSplit.lean`. The model answer for `NOTES.md` is `EXPLAIN.md` in the same folder.
@@ -205,9 +205,9 @@ The full solution is `solutions/chapters/04-the-proof-state/exercises/03-st-the-
 
 **A good answer, for 04-03-ex2m (the divisor of a sum):**
 
-- *What I proved:* "Divisibility on `Nat` chains: from a ∣ b and b ∣ c follows a ∣ c. And a common divisor of b and c divides b + c."
-- *What breaks it:* "If the second condition of `dvd_sum_of` were `a ∣ b` again, the goal `a ∣ c` left by `apply Nat.dvd_add` would have no proof. If `dvd_of_links` had `c ∣ b` in place of `b ∣ c`, the chain would break."
-- *What it does not establish:* "Anything about `Int`, or which numbers divide which. It rests on the library lemmas `Nat.dvd_trans` and `Nat.dvd_add`."
+- *What I proved:* "Two natural numbers that divide each other are equal. And a common divisor of b and c divides b + c."
+- *What breaks it:* "If the second condition of `eq_of_mutual` were `a ∣ b` again, the goal `b ∣ a` left by `apply Nat.dvd_antisymm` would have no proof, and the claim would be false: 2 divides 4, and 2 is not 4. If the second condition of `dvd_sum_of` were `a ∣ b` again, the goal `a ∣ c` would have no proof."
+- *What it does not establish:* "Anything about `Int`, where 2 and -2 divide each other and differ. It rests on the library lemmas `Nat.dvd_antisymm` and `Nat.dvd_add`."
 
 **A weak answer:** "I used intro and apply until Lean said the goal was met."
 
@@ -240,13 +240,13 @@ g1 is `viewRule hMember`, and g2 starts `commentRule hView`. g4 starts `have hVi
 The full solution is `solutions/chapters/04-the-proof-state/exercises/04-ex2-share-forward/ShareForward.lean`.
 
 ### 04-04-ex2m hint 1
-`dvd_both`: from "a divides b", "b divides c" and "c divides d", show that a divides c and that a divides d. `dvd_far`: from four links, show that a divides e, by way of "a divides d".
+`dvd_and_le`: from "c is positive", "a divides b" and "b divides c", show that a divides c and that a is at most c. `cycle_eq`: from a cycle of three divisors, show that a equals b, by way of "b divides a".
 
 ### 04-04-ex2m hint 2
-g1 is a term: one `Nat.dvd_trans` join. The goal of g2 is a conjunction, so `constructor` splits it into two goals, `a ∣ c` first, each under its own bullet `·` (lesson 04-02). In `dvd_far`, the name `had` exists only inside the `suffices` block: after the block the goal is `a ∣ d` and `had` is gone, so g4 proves `a ∣ d` from the links themselves.
+g1 is a term: one `Nat.dvd_trans` join. The goal of g2 is a conjunction, so `constructor` splits it into two goals, `a ∣ c` first, each under its own bullet `·` (lesson 04-02); the second needs the library fact that ends in `≤`. In `cycle_eq`, the name `hba` exists only inside the `suffices` block: after the block the goal is `b ∣ a` and `hba` is gone, so g4 proves `b ∣ a` from the hypotheses themselves.
 
 ### 04-04-ex2m hint 3
-g1 is `Nat.dvd_trans hab hbc`. In g2 the first bullet is `· exact hac`. g3 is one `exact` line that joins `had` to `hde`; g4 starts with the checkpoint `show a ∣ d`, then `have hac : a ∣ c := Nat.dvd_trans hab hbc`.
+g1 is `Nat.dvd_trans hab hbc`. In g2 the first bullet is `· exact hac`, and the second starts `· exact Nat.le_of_dvd hc`. g3 is one `exact` line with `Nat.dvd_antisymm`; g4 starts with the checkpoint `show b ∣ a`, then one `Nat.dvd_trans` join of `hbc` and `hca`.
 
 ### 04-04-ex2m hint 4
 The full solution is `solutions/chapters/04-the-proof-state/exercises/04-ex2m-a-fact-used-twice/FactUsedTwice.lean`.
@@ -272,9 +272,9 @@ The full solution is `solutions/chapters/04-the-proof-state/exercises/04-st-the-
 
 **A good answer, for 04-04-ex2m (the fact used twice):**
 
-- *What I proved:* "From three links, a divides both c and d; and divisibility chains through five numbers. The fact `a ∣ c` is proved once and used in both halves."
-- *What breaks it:* "If `hbc` were turned around, to `c ∣ b`, there would be no `a ∣ c` to name, and both halves would fail."
-- *What it does not establish:* "Anything about `Int`, or which numbers divide which. It rests on the library lemma `Nat.dvd_trans`."
+- *What I proved:* "A divisor of a divisor of a positive number c divides c and is at most c, with the fact `a ∣ c` proved once and used in both halves. And three numbers that divide each other in a cycle have equal first two."
+- *What breaks it:* "Without `hc : 0 < c` the bound is false: every number divides 0. Without `hca`, `cycle_eq` is false: 1 divides 2, 2 divides 2, and 1 is not 2."
+- *What it does not establish:* "Anything about `Int`, or which numbers divide which. It rests on the library lemmas `Nat.dvd_trans`, `Nat.le_of_dvd` and `Nat.dvd_antisymm`."
 
 **A weak answer:** "I used `have` to make the proof shorter, and Lean accepted it."
 
@@ -307,16 +307,16 @@ The block starts `apply commentRule`. The term after `from` starts `commentRule 
 The full solution is `solutions/chapters/04-the-proof-state/exercises/05-ex2-mixed-modes/MixedModes.lean`.
 
 ### 04-05-ex2m hint 1
-`dvd_five`: four links in a row give a divides e. `dvd_self_and_chain`: a divides itself, and a divides c. `dvd_four`: the term needs b divides d first; the rest is supplied.
+`le_sum_three`: d divides a, b and c, so it divides their sum, and the sum is positive. `le_both_ways`: a divides b and b divides a, and both are positive. `cycle_ends`: the term needs a divides c first; the rest is supplied.
 
 ### 04-05-ex2m hint 2
-Each goal is a divisibility fact or a pair of them. A chain of links is `Nat.dvd_trans` applied to a proof of the first part of the chain and the next link; a pair is proved by its two halves inside angle brackets.
+Write each argument from the inside out. A bound comes from `Nat.le_of_dvd`, which takes a positivity fact and a divisibility fact; a divisor of a sum comes from `Nat.dvd_add`, which takes the two divisibility facts. A pair is proved by its two halves inside angle brackets.
 
 ### 04-05-ex2m hint 3
-`dvd_five` starts `Nat.dvd_trans (Nat.dvd_trans (`. The pair starts `⟨Nat.dvd_refl a, `. The `have` needs `Nat.dvd_trans` applied to the two links that lead from `b` to `d`.
+`le_sum_three` starts `Nat.le_of_dvd hpos (Nat.dvd_add (`. The pair starts `⟨Nat.le_of_dvd hb hab, `. The `have` needs `Nat.dvd_trans` applied to the two links that lead from `a` to `c`.
 
 ### 04-05-ex2m hint 4
-The full solution is `solutions/chapters/04-the-proof-state/exercises/05-ex2m-chain-as-a-term/ChainAsTerm.lean`.
+The full solution is `solutions/chapters/04-the-proof-state/exercises/05-ex2m-divisor-facts-as-terms/DivisorTerms.lean`.
 
 ### 04-05-st hint 1
 The statement says: a workspace member with a verified email address may view and may comment. The teammate's pair has a term half and a tactic half, and Lean reports one error. Find which half it is in.
@@ -349,11 +349,11 @@ The full solution is `solutions/chapters/04-the-proof-state/exercises/05-ex3-the
 - *Which hypothesis or definition, if changed, breaks it:* "If `inviteRule` concluded something other than `member`, nothing would connect an invited user to the view rule, and the term after `from` would not fit `canComment`."
 - *What this proof does not establish:* "Anything about real users or real access-check code: the atoms are bare propositions and the rules are assumed. That I wrote parts as tactics is not recorded anywhere; the kernel checked only the term."
 
-**A good answer, for 04-05-ex2m (the chain as a term):**
+**A good answer, for 04-05-ex2m (divisor facts as terms):**
 
-- *What I proved:* "Divisibility on `Nat` chains through five numbers; a number divides itself and, through one link, a later number; and a four-number chain can be joined from either end."
-- *What breaks it:* "Turning one link around, such as `c ∣ b` for `b ∣ c`, breaks the chain: `Nat.dvd_trans` would get a proof whose type does not fit."
-- *What it does not establish:* "Anything about `Int`. It rests on the library lemma `Nat.dvd_trans`, and on the axiom that `#print axioms Nat.dvd_trans` lists in `demos/LibraryCards.lean`."
+- *What I proved:* "A common divisor of three numbers is at most their sum when that sum is positive; two positive numbers that divide each other are each at most the other; and three numbers that divide each other in a cycle have equal ends."
+- *What breaks it:* "Dropping a positivity hypothesis breaks a bound, because every number divides 0. Dropping `hca` breaks `cycle_ends`: with a = 1, b = 2 and c = 2, the links `a ∣ b` and `b ∣ c` hold, and 1 is not 2."
+- *What it does not establish:* "Anything about `Int`. It rests on the library's divisibility facts, and on the axiom that `#print axioms Nat.le_of_dvd` lists in `demos/LibraryCards.lean`."
 
 **A weak answer:** "I wrote the term instead of the tactics and it compiled, so the proof is right."
 
@@ -471,20 +471,20 @@ First lines of each GAP: in `merge_and_sign`, `apply mergeRule` (the bullet whos
 The reference solution is `solutions/chapters/04-the-proof-state/gate/ReleasePipeline.lean`. Before you open it, run `./prove check --gate 04` and read which theorem and which check the report names. Opening this hint marks the gate "passed with help"; a pass of the twin without hints 3 and 4 counts for mastery.
 
 ### 04-gate-twin hint 1
-Six proofs about divisibility. `refl_and_links`: `a` divides itself, `a` divides `c`, and `b` divides `c`. `dvd_backward`: if divisibility by `a` carries from `c` to `d`, then a chain from `a` through `b` to `c` gives `a ∣ d`. `dvd_forward`: `a` divides both ends of a fork that starts at `c`. `dvd_term`: `a` and `b` both divide `d`, written as a term. `dvd_sum_now` and `dvd_end_now`: `a` divides a sum, and `a` divides `d`, from the links given; a teammate's attempt at each got stuck.
+Six proofs about the divisors of natural numbers. `refl_and_bounds`: `a` divides itself, and `a` and `b` are at most the positive number `c` they divide. `eq_backward`: if divisibility of `c` by `a` carries back to `c ∣ a`, then a chain from `a` through `b` to `c` gives `a = c`. `sum_forward`: a common divisor of three numbers divides their sum and is at most it. `mutual_term`: of two numbers that divide each other, with `b` positive, `a` is positive and `a = b`, written as a term. `dvd_sum_now` and `dvd_end_now`: `a` divides a sum, and `a` divides `d`, from the links given; a teammate's attempt at each got stuck.
 
 ### 04-gate-twin hint 2
 One shape and one move per theorem; each move has its row in "The chapter on one card" at the top of `CONCEPTS.md`.
 
-- `refl_and_links`: a conjunction of three parts, grouped to the right. The supplied `constructor` lines split it twice, and the first bullet closes `a ∣ a`. Read the goal stack to see which goal each of your two bullets holds (lesson 04-02).
-- `dvd_backward`: the supplied `intro hab hbc` names the links. The goal `a ∣ d` is the conclusion of `hcarry`, so `apply` it; the new goal is a chain that `Nat.dvd_trans` closes (lesson 04-03).
-- `dvd_forward`: the fact `hac : a ∣ c` is needed in both parts and is supplied, and so is the split; use `hac` in each half (lesson 04-04).
-- `dvd_term`: a pair `⟨_, _⟩` whose parts are `Nat.dvd_trans` applied to links, one of them nested inside another (lesson 04-05).
+- `refl_and_bounds`: a conjunction of three parts, grouped to the right. The supplied `constructor` lines split it twice, and the first bullet closes `a ∣ a`. Read the goal stack to see which goal each of your two bullets holds (lesson 04-02); both end in `≤`.
+- `eq_backward`: the supplied `intro hab hbc` names the links. The goal `a = c` is the conclusion of `Nat.dvd_antisymm`, so `apply` it; of the two goals it leaves, one is a chain and the other is the conclusion of `hcarry` (lesson 04-03).
+- `sum_forward`: the fact `hsum : d ∣ a + b + c` is needed in both parts and is supplied, and so is the split; use `hsum` in each half (lesson 04-04).
+- `mutual_term`: a pair `⟨_, _⟩` whose parts are two library facts applied to hypotheses (lesson 04-05).
 - `dvd_sum_now`: `c + d` is one number, and `hb` already reaches it from `b`. You do not need the sum rule: a chain of two links closes the goal.
 - `dvd_end_now`: two links end at `d`, `c ∣ d` and `e ∣ d`. Choose the one whose start the chain from `a` reaches.
 
 ### 04-gate-twin hint 3
-First lines of each GAP: in `refl_and_links`, `apply Nat.dvd_trans hab` for `a ∣ c`, and `exact hbc`. In `dvd_backward`, `apply hcarry`. In `dvd_forward`, `exact Nat.dvd_trans hac hcd`, then the same with `hce`. `dvd_term` is a pair whose second part is `Nat.dvd_trans hbc hcd`. `dvd_sum_now` is one line that starts `exact Nat.dvd_trans hab`. `dvd_end_now` starts with `suffices hac : a ∣ c by exact Nat.dvd_trans hac hcd`.
+First lines of each GAP: in `refl_and_bounds`, `apply Nat.le_of_dvd hc` for `a ≤ c`, and `exact Nat.le_of_dvd hc hbc`. In `eq_backward`, `apply Nat.dvd_antisymm`. In `sum_forward`, `exact hsum`, then `Nat.le_of_dvd` with `hpos`. `mutual_term` is a pair whose first part is `Nat.pos_of_dvd_of_pos hab hb`. `dvd_sum_now` is one line that starts `exact Nat.dvd_trans hab`. `dvd_end_now` starts with `suffices hac : a ∣ c by exact Nat.dvd_trans hac hcd`.
 
 ### 04-gate-twin hint 4
 The reference solution is `solutions/chapters/04-the-proof-state/gate/twin/DivisorFacts.lean`. Before you open it, run `./prove check --gate 04 --twin` and read which theorem and which check the report names.
@@ -517,10 +517,10 @@ In each case the step that went wrong is a CHOICE (`apply` or `suffices`) that L
 ### 04-gate-twin paper rubric
 **A complete answer contains these parts.** If one is missing, reread the lesson named in brackets, then rewrite that part.
 
-1. Blank (a): `a ∣ c`. Blank (b): "`a ∣ d`, by divisibility along the chain `a ∣ c`, `c ∣ d`". Blank (c): "from (a) and `c ∣ e`, `a ∣ e`". The fact used twice is `a ∣ c`; proving it once before the split means each branch needs one more link instead of two. [04-04]
-2. The backward proof of `a ∣ d`: "Through `c`, it suffices to show `a ∣ c`, since `c ∣ d` is assumed. Through `b`, it suffices to show `a ∣ b` and `b ∣ c`; both are assumed." The first sentence matches the `suffices hac : a ∣ c by …` line, whose `by` part uses `c ∣ d`; the second matches the line that proves `a ∣ c` from `hab` and `hbc`. [04-03, 04-04]
+1. Blank (a): `d ∣ a + b`. Blank (b): "`d ∣ a + b + c`, since a common divisor of `a + b` and `c` divides their sum". Blank (c): "since `d ∣ a + b + c` and `a + b + c > 0`, `d ≤ a + b + c`, because a divisor of a positive number is at most it". The fact used twice is `d ∣ a + b + c`; proving it once before the split means the second half needs one more step instead of three. [04-04]
+2. The backward proof of `d ≤ a + b + c`: "It suffices to show `d ∣ a + b + c`. For that, it suffices to show `d ∣ a + b` and `d ∣ c`; the second is assumed. For `d ∣ a + b`, it suffices to show `d ∣ a` and `d ∣ b`; both are assumed." The first sentence matches the `suffices hsum : d ∣ a + b + c by …` line, whose `by` part uses `a + b + c > 0`; the rest matches the line that proves `d ∣ a + b + c` from `hda`, `hdb` and `hdc`. [04-03, 04-04]
 3. The step through `e`: the sentence is correct, but `a ∣ e` does not follow from the hypotheses. Numbers: `a = b = c = d = 2`, `e = 1` (any choice that makes the four links true and `a ∣ e` false). The reader should check that X can itself be shown, not only that X would be enough. [04-04]
 
-**A weak answer:** "(a) a divides c. Backward: use dvd_trans twice. The step through e is wrong because e is not in the chain."
+**A weak answer:** "(a) d divides a + b. Backward: use the sum rule twice. The step through e is wrong because e is not in the chain."
 
-**Why it is weak:** "use dvd_trans twice" does not say what is left to show after each step; and "e is not in the chain" is a hunch until a choice of numbers shows the remaining claim can fail.
+**Why it is weak:** "use the sum rule twice" does not say what is left to show after each step; and "e is not in the chain" is a hunch until a choice of numbers shows the remaining claim can fail.

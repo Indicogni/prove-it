@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07 Engine requests from the chapter 07 lead
 
-Status: open question (engine owner). Recorded 2026-12-01 by the chapter 07 lead. Not blocking: every item has a workaround in the chapter files. The chapter does not edit `tools/`.
+Status: §6 and the chapter half of §2 resolved 2026-12-01 by the chapter 07 fixer ("Chapter 07 fixer resolution", below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the chapter 07 lead. Not blocking: every item has a workaround in the chapter files. The chapter does not edit `tools/`.
 
 ## 1. Message kinds for rewriting, `change` and `calc`
 
@@ -61,3 +61,19 @@ Status: open question (engine owner). Recorded 2026-12-01 by the chapter 07 lead
 **What the chapter does now.** The assistant writes `exact Nat.add_zero e.eval`; the first error is a type mismatch that prints both statements (`expect = "error type-mismatch"`), and the learner compares it with the two `#check` cards.
 
 **Request.** With `rewrite-no-occurrence` (§1), the chapter switches the assistant's line to `rw [Nat.add_zero]` and `expect` to `error rewrite-no-occurrence`.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved.** Kinds `rewrite-no-occurrence`, `rewrite-motive`, `rewrite-invalid-argument`, `change-failed`, `calc-invalid-step` and `intro-failed` are in `generated/lean-kinds.json`, each with a probe in `tools/registry/core/Kinds.lean`. Also `error unclassified <regex>` now matches an error with no course kind (open-10-engine-requests §2).
+- **§2:** **Resolved.** New key `tactics_deny_by_name = { thm = [...] }`: `tactics_deny` for the learner's part of one theorem (selftest row 232). AUTHORING §7.8 should list it (owner/integrator).
+- **§3:** **Deferred, with an estimate.** One step per `calc` link with its anchor and label, and no steps for `by` nodes or rewrite-rule terms inside it: about 40 lines in `Worker.States`. Planned before chapter 20 (the `calc` lab of 07-05 ships on `SquareOfSum` as it is).
+- **§4:** **Resolved.** A refused tactic names only the lessons of the forms that fit its shape: `rw [h] at hp` at 07-05 reads "is introduced in 07-03, which the essentials path through lesson 07-05 does not include …" (`Grade.tacticProblem`).
+- **§5:** **Resolved.** An unregistered library constant reads "`Nat.add_left_comm` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced" (rows 116, 117, 138 updated).
+
+## Chapter 07 fixer resolution (2026-12-01)
+
+- **§6: resolved.** `07-ai1` now ships the assistant's line `rw [Nat.add_zero]` (starter `ZeroPlusRule.lean` and `output/Proof.lean.txt`), and `check.toml` says `expect = "error rewrite-no-occurrence"`. `output/MESSAGE.md`, `provenance.json`, the README (step 1 reads "Did not find an occurrence of the pattern" and "in the target expression"), HINTS 2 and `ANSWER.md` follow the new first error; the repair (`rw [Nat.zero_add]`) is unchanged. `./prove check 07-ai1`: "starter state: the AI item as shipped"; `--reference`: "goal met: pass". `generated/out/07-equality/ai/1-hallucinated-lemma/ZeroPlusRule.txt` shows "Tactic `rewrite` failed: Did not find an occurrence of the pattern ?n + 0 in the target expression 0 + e.eval = e.eval".
+- **§2: applied (the recorded deviation is withdrawn).** Gate 07 and its twin now set `tactics_deny_by_name` with `omega` on the three part A theorems (`eval_mul_comm`, `eval_distrib`, `eval_factor`; `append_nil_mid`, `regroup`, `length_comm`), as CURRICULUM.md asks. Both READMEs say "Part A: rewrite only, no `omega`", and "What the grader checks" names it. Both `--reference` runs pass; on a scratch copy, `rw [Nat.add_mul]` then `omega` in `eval_factor` gives "policy: `omega` is not allowed in this exercise (line 49, OptimiserRules.eval_factor)". AUTHORING §7.8 does not list the key yet (owner or integrator, as the engine resolution says).
+- **§1:** the kinds exist. The optional unpinned copies (`RwSeesSyntaxError.lean`, `BinderFenceError.lean`) that would let 07-02 and 07-04 show the rewrite failure in a `:::read-the-error` are not added in this round; the pinned demos stay correct. §3 stays deferred with the engine owner.

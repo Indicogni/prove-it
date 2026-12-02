@@ -6,7 +6,7 @@ import Prove.Ctx
 # Prove.Spawn
 Running `prove-worker` as a child process (AUTHORING §8.1): one file per process, the parent
 enforces the wall-clock timeout and kills the child, `LEAN_BACKTRACE=0` always, and math items
-run under `lake env` inside `math/` so `LEAN_PATH` sees Mathlib. A crash, loop or memory blow-up
+run with the math package's `LEAN_PATH` (read once with `lake env` inside `math/`), so they see Mathlib. A crash, loop or memory blow-up
 of the child kills only that file's check.
 Owner: CLI builder.
 -/
@@ -110,13 +110,40 @@ def ensureWorker (c : Ctx) : IO Unit := do
 /-- The environment every worker runs with. -/
 def workerEnv : Array (String × Option String) := #[("LEAN_BACKTRACE", some "0")]
 
+/-- The math package's `LEAN_PATH`, read once per process. -/
+initialize mathPathRef : IO.Ref (Option String) ← IO.mkRef none
+
+/-- The math package that grades math items: the engine checkout's `math/`, also for a fixture
+course (`--root`), as `lean-kinds.json` comes from the engine checkout. -/
+def Ctx.mathRoot (c : Ctx) : FilePath := c.engineRoot / "math"
+
+/-- The search path of the math package (`lake env` inside `math/`, run once per process; AUTHORING
+§8.1). A setup problem when Mathlib's compiled files are missing. -/
+def mathLeanPath (c : Ctx) : IO String := do
+  if let some p ← mathPathRef.get then return p
+  let lib := c.mathRoot / ".lake" / "packages" / "mathlib" / ".lake" / "build" / "lib" / "lean"
+  unless ← (lib / "Mathlib.olean").pathExists do
+    throw <| IO.userError "setup problem: the math package is not set up; run `cd math && lake exe cache get` once (lesson 30-01; about 7 GB)"
+  let r ← IO.Process.output { cmd := "lake", args := #["env", "printenv", "LEAN_PATH"], cwd := c.mathRoot }
+  unless r.exitCode == 0 do throw <| IO.userError s!"setup problem: `lake env` failed in math/:\n{r.stderr}"
+  let p := Common.Text.trim r.stdout
+  mathPathRef.set (some p)
+  return p
+
+/-- The environment of a worker or grader for a file of package `pkg`: math files see Mathlib
+through `LEAN_PATH`; `extra` folders (compiled course modules, §8.3 steps 4 and 7) come after it. -/
+def pkgEnv (c : Ctx) (pkg : Package) (extra : Array FilePath := #[]) : IO (Array (String × Option String)) := do
+  let base ← match pkg with
+    | .core => pure #[]
+    | .math => pure #[← mathLeanPath c]
+  let sep := if System.Platform.isWindows then ";" else ":"
+  let parts := base ++ extra.map (·.toString)
+  return if parts.isEmpty then workerEnv else workerEnv.push ("LEAN_PATH", some (sep.intercalate parts.toList))
+
 /-- Run the worker with `args` for a file of package `pkg`. `Prove.dispatch` has already called
 `ensureWorker` once for the process, so parallel runs never start concurrent builds. -/
-def runWorker (c : Ctx) (pkg : Package) (args : Array String) (timeoutSec : Nat) : IO ProcResult := do
-  match pkg with
-  | .core => runWithTimeout c.workerExe.toString args none workerEnv timeoutSec
-  | .math =>
-    let mathRoot := c.layout.root / "math"
-    runWithTimeout "lake" (#["env", c.workerExe.toString] ++ args) (some mathRoot) workerEnv timeoutSec
+def runWorker (c : Ctx) (pkg : Package) (args : Array String) (timeoutSec : Nat) (extra : Array FilePath := #[]) :
+    IO ProcResult := do
+  runWithTimeout c.workerExe.toString args none (← pkgEnv c pkg extra) timeoutSec
 
 end Prove

@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [intro, apply, assumption]
-constructs: []
+constructs: [Nat.dvd_add, Nat.dvd_antisymm]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: which goal a tactic acts on when several are open ({{lesson 04-02}}), whether you can type a name that carries a dagger ({{lesson 04-01}}), and what a proof value is (lesson 03-02). The first matters most today: the main move of this lesson often leaves several goals at once. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
+Three cards come back: which goal a tactic acts on when several are open ({{lesson 04-02}}), whether you can type a name that carries a dagger ({{lesson 04-01}}), and what the type of a proof is ({{lesson 03-02}}). The first matters most today: the main move of this lesson often leaves several goals at once. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
 
 ## COMMIT
 
@@ -41,7 +41,7 @@ The code examples come from the share service of {{lesson 04-01}}, the document-
 | `canComment` | the user may comment on the document |
 | `canPublish` | the user may publish the document |
 
-Each rule is a hypothesis whose type is an implication. `viewRule : member → canView` says that a member may view. `commentRule : canView → verified → canComment` says that a user who may view and is verified may comment. The arrow `→` is read "implies" and typed `\to`. It groups to the right: `A → B → C` is `A → (B → C)`. Read it as "give A, then B, get C": a rule with two arrows takes its conditions one at a time (lesson 03-02). The math examples use `∣`, read "divides" and typed `\mid` (lesson 03-04).
+Each rule is a hypothesis whose type is an implication. `viewRule : member → canView` says that a member may view. `commentRule : canView → verified → canComment` says that a user who may view and is verified may comment. The arrow `→` is read "implies" and typed `\to`. It groups to the right: `A → B → C` is `A → (B → C)`. Read it as "give A, then B, get C": a rule with two arrows takes its conditions one at a time ({{lesson 03-02}}). The math examples use `∣`, read "divides" and typed `\mid` ({{lesson 03-04}}).
 
 Two predictions. You can answer both from earlier lessons, or from everyday sense.
 
@@ -107,7 +107,7 @@ A proof does not have to start from the hypotheses. You may start from the goal 
 
 ### `exact` closes, `apply` works backward
 
-If you picked "it closes the goal", you read the rule by its last word; `exact` reads the whole type. A rule is a function (lesson 03-02): `commentRule` takes a proof of `canView` and a proof of `verified`, and returns a proof of `canComment`. `exact commentRule` offers the function where Lean wants what it returns.
+If you picked "it closes the goal", you read the rule by its last word; `exact` reads the whole type. A rule is a function ({{lesson 03-02}}): `commentRule` takes a proof of `canView` and a proof of `verified`, and returns a proof of `canComment`. `exact commentRule` offers the function where Lean wants what it returns.
 
 `exact` closes the goal now: `may_comment_term` in `examples/CommentRule.lean` writes the whole term at once, inside out, as `exact commentRule (viewRule hMember) hVerified`.
 
@@ -210,7 +210,7 @@ theorem may_view_too_soon (member canView : Prop) (viewRule : member → canView
 In mathematics the rule is a lemma. Each example takes one step that leaves a goal per condition, then closes each with a hypothesis.
 
 :::two-handed math name="the divisor of a sum"
-If a divides b and a divides c, then a divides b + c. The library states it as `Nat.dvd_add`, new in this lesson. Its `#check` card (`demos/LibraryCards.lean`):
+If a divides b and a divides c, then a divides b + c. The library states it as {{name Nat.dvd_add}}, new in this lesson. Its `#check` card (`demos/LibraryCards.lean`):
 
 ```lean
 /-- info: Nat.dvd_add {a b c : Nat} (h₁ : a ∣ b) (h₂ : a ∣ c) : a ∣ b + c -/
@@ -242,13 +242,13 @@ theorem may_publish (canView verified signedIn canPublish : Prop)
 ```
 :::
 
-In the divisor of a sum, the arguments of `Nat.dvd_add` have names, so the goals are tagged with them:
+In the divisor of a sum, the arguments of {{name Nat.dvd_add}} have names, so the goals are tagged with them:
 
 :::state 04-the-proof-state/examples/DivisorOfSum@s1 both
 
 ### Applying a true lemma to a true goal
 
-`Nat.dvd_add` is a true lemma, and `2 ∣ 1 + 1` ("two divides one plus one") is a true statement: 1 + 1 is 2, and 2 divides 2. `demos/SumSplitDeadEnd.lean` applies the lemma to it anyway.
+{{name Nat.dvd_add}} is a true lemma, and `2 ∣ 1 + 1` ("two divides one plus one") is a true statement: 1 + 1 is 2, and 2 divides 2. `demos/SumSplitDeadEnd.lean` applies the lemma to it anyway.
 
 :::fold Write something before opening: the lemma is true and the goal is true. After apply Nat.dvd_add, are the goals it leaves provable?
 No. Lean lines up `b + c` with `1 + 1`, so `b` and `c` both stand for `1`, and the goals ask for `2 ∣ 1` ("two divides one"), twice. Two does not divide one. A true lemma promises its conclusion only when its conditions hold, and here they do not.
@@ -279,7 +279,7 @@ With atoms, the situation is a choice of true or false for each one. Suppose the
 |---|---|---|---|---|---|---|
 | false | true | true | true | true | true | false |
 
-Every hypothesis is true and the goal is false, so `member` cannot be proved there. A rule with a false condition, such as `viewRule` here, counts as true: it promises nothing when its condition fails (lesson 05-05 explains why).
+Every hypothesis is true and the goal is false, so `member` cannot be proved there. A rule with a false condition, such as `viewRule` here, counts as true: it promises nothing when its condition fails ({{lesson 05-05}} explains why).
 
 ### A goal that asks for a number
 
@@ -294,11 +294,13 @@ This is the shared-hole case of the badges: `assumption` on `a ∣ ?b` is a CHOI
 :::
 
 :::paper
-Let the user be a member of the workspace whose email address is verified. We show that they may comment. By the comment rule, it suffices to show that the user can view the document and is verified. The user can view it by the view rule, since they are a member. They are verified by assumption.
+Let a divide the natural numbers b and c, say b = a · k and c = a · l. We show that a divides b + c: indeed b + c = a · (k + l).
+
+In the share service: a verified member may comment. By the comment rule, it suffices to show that the user can view the document and is verified. They can view it by the view rule, as a member, and they are verified by assumption.
 :::
 
 :::not-proved
-`may_comment`, `comment_of_member` and `may_publish` show that the share rules give their conclusions for any propositions, not that any user is a member or verified, nor anything about a real sharing service. Their axioms: {{fact 04-the-proof-state/examples/CommentRule axioms}}. `dvd_sum` is about `Nat` only, not `Int`. It rests on the core library lemma `Nat.dvd_add`, and its axioms are {{fact 04-the-proof-state/examples/DivisorOfSum axioms}}; lesson 05-06 explains that axiom.
+`may_comment`, `comment_of_member` and `may_publish` show that the share rules give their conclusions for any propositions, not that any user is a member or verified, nor anything about a real sharing service. Their axioms: {{fact 04-the-proof-state/examples/CommentRule axioms}}. `dvd_sum` is about `Nat` only, not `Int`. It rests on the core library lemma {{name Nat.dvd_add}}, and its axioms are {{fact 04-the-proof-state/examples/DivisorOfSum axioms}}; {{lesson 05-06}} explains that axiom.
 :::
 
 :::from-code
@@ -307,6 +309,8 @@ Let the user be a member of the workspace whose email address is verified. We sh
 
 :::from-math
 This is backward reasoning, the analysis half of analysis and synthesis: to prove Q, find a result of the form "P implies Q" and reduce the problem to P. The same move works over the real numbers: the rule "0 < a and 0 < b give 0 < a + b" reduces proving 0 < a + b to proving 0 < a and 0 < b. As with any CHOICE, the conditions may be false where the conclusion is true: a + b can be positive when a is not.
+
+Mathlib (chapter 30) names that rule `add_pos`. The real-number proof has the shape of the divisor of a sum: `apply add_pos`, then one bullet per goal, `0 < a` first and `0 < b` second. Optional and ungraded: {{live 04-the-proof-state/live/RealAddPos#sum_pos}}
 :::
 
 ## IN YOUR EDITOR
@@ -329,7 +333,15 @@ Before you fill any GAP, each exercise reports "starter state": the file is as s
 
 ## PRACTICE
 
-The **Warm-up** gives you a worked proof by `intro` and `apply`, then one to write. The **Core** comes in two variants of one skill, proving an implication by assuming its conditions and working backward through rules: the code variant chains three rules of the share service, the math variant uses `Nat.dvd_trans` and `Nat.dvd_add`. Do either; both count. The **read the proof state** item is off the clock: a teammate's dead end on `3 ∣ 1 + 2`, and you name the step that lost the goal. Each Core exercise ends with a supplied witness, as in {{lesson 04-01}}.
+The **Warm-up** gives you a worked proof by `intro` and `apply`, then one to write. The **Core** comes in two variants of one skill, proving an implication by assuming its conditions and working backward through rules: the code variant chains three rules of the share service, the math variant uses {{name Nat.dvd_antisymm}} and {{name Nat.dvd_add}}. Do either; both count. The **read the proof state** item is off the clock: a teammate's dead end on `3 ∣ 1 + 2`, and you name the step that lost the goal. Each Core exercise ends with a supplied witness, as in {{lesson 04-01}}.
+
+The math Core uses one more library fact, new in this lesson: {{name Nat.dvd_antisymm}} says that two natural numbers that divide each other are equal. To prove an equation `a = b` of natural numbers, work backward with it: `apply Nat.dvd_antisymm` leaves `a ∣ b` and `b ∣ a`. Its card (`demos/LibraryCards.lean`):
+
+```lean
+/-- info: Nat.dvd_antisymm {m n : Nat} : m ∣ n → n ∣ m → m = n -/
+#guard_msgs in
+#check Nat.dvd_antisymm
+```
 
 Open them in your browser, without installing anything:
 

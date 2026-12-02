@@ -24,18 +24,18 @@ def tries : List Nat → Nat
 tagged `@[simp]`, so every later `simp` in this file may use it. -/
 @[simp] theorem totalWait_append (xs ys : List Nat) :
     totalWait (xs ++ ys) = totalWait xs + totalWait ys := by
-  induction xs
-  case nil => simp [totalWait]
-  case cons x xs ih =>
+  induction xs with
+  | nil => simp [totalWait]
+  | cons x xs ih =>
     simp [totalWait, ih]
     omega
 
 /-- Joining two schedules adds their numbers of tries. Tagged `@[simp]` like `totalWait_append`. -/
 @[simp] theorem tries_append (xs ys : List Nat) : tries (xs ++ ys) = tries xs + tries ys := by
   -- >>> GAP g1 (core): change the proof of totalWait_append to fit tries.
-  induction xs
-  case nil => simp [tries]
-  case cons x xs ih =>
+  induction xs with
+  | nil => simp [tries]
+  | cons x xs ih =>
     simp [tries, ih]
     omega
   -- <<< GAP g1

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 What still stands between chapter 02 and its definition of done
 
-Status: open. Items 1 and 2 are **blocking** (§16.2); items 3 to 6 are not. Updated by the chapter 02 fixer, round 1 (2026-12-01): §1 now points to the BLOCKING status of `open-02-registry.md`; §3 is rewritten with the corrected construct counts. Updated by the fixer, round 2 (2026-12-01): §1 brought up to date (4 of 22, two more rows); §3 adds `>>=` in 02-06 and `∘`, `|>` in 02-03. Recorded 2026-12-01 by the chapter 02 integrator. This file adds no new request: it collects the open ones, with one verification run that the owners can repeat, so that the chapter can close as soon as they land.
+Status: §6 applied 2026-12-01 by the chapter 05 fixer (I21 placed in 05-02 and 05-03, `open-05-integrator-requests.md` "Chapter 05 fixer resolution"); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Items 1 and 2 are **blocking** (§16.2); items 3 to 6 are not. Updated by the chapter 02 fixer, round 1 (2026-12-01): §1 now points to the BLOCKING status of `open-02-registry.md`; §3 is rewritten with the corrected construct counts. Updated by the fixer, round 2 (2026-12-01): §1 brought up to date (4 of 22, two more rows); §3 adds `>>=` in 02-06 and `∘`, `|>` in 02-03. Recorded 2026-12-01 by the chapter 02 integrator. This file adds no new request: it collects the open ones, with one verification run that the owners can repeat, so that the chapter can close as soon as they land. Site requests resolved 2026-12-01 by the site owner (2, 4; a note under each). §5 applied 2026-12-01 by the chapter 02 fixer, round 3 (note under §5): resolved.
 
 ## 1. Construct and constant rows (engine owner and schedule owner; blocking)
 
@@ -16,6 +16,8 @@ Round 2 (2026-12-01): still blocking. The exact rows still missing are in the St
 **Evidence.** `node site/build.mjs` and `./prove dev gen --check` report "`constructs` differs from chapter.json" for 02-01 (`{ x := … }`), 02-02 (`[a, b]`) and 02-05 (`deriving Repr, BEq, DecidableEq, Hashable`, `[C α]`). Neither front-matter parser accepts a flow-list item holding `,`, `[`, `]`, `{` or `}`, and `scripts/ci/split-check.mjs` ties `chapter.json` to `generated/schedule.constructs.json`, so the chapter cannot respell the token on its side alone.
 
 **Request.** As `open-02-01-front-matter-constructs.md`, `open-02-02-front-matter-constructs.md` and `open-02-05-front-matter-and-figures.md` §1: accept quoted items in both parsers, or respell the tokens in the schedule data. Each lesson file names its restore line.
+
+**Site owner, 2026-12-01: resolved.** Site half: as `open-02-01-front-matter-constructs.md`.
 
 ## 3. Construct counts of 02-01, 02-02 and 02-06 (schedule owner)
 
@@ -34,10 +36,23 @@ Round 2 (2026-12-01): still blocking. The exact rows still missing are in the St
 
 `open-02-05-front-matter-and-figures.md` §2: directives cannot nest, so 02-05 lists I18 in front matter and leaves the directive out of the universes fold. The SVG is drawn.
 
+**Site owner, 2026-12-01: resolved.** As `open-02-05-front-matter-and-figures.md` §2.
+
 ## 5. The Evaluation Stepper (engine and site)
 
 `open-02-requests.md` §7: 02-00 and 02-03 show the frames of `length [10, 20, 30]` as a numbered list beside `demos/LengthSteps.lean`, whose `rfl` lines check every frame. `lab: none` in both until `open-01-stepper-model-format.md` is resolved.
 
+**Chapter applied (2026-12-01, chapter 02 fixer, round 3): resolved.** The format is the site's (`open-01-stepper-model-format.md`, Resolution). Committed `labs/models/evaluation-stepper/02-data-you-define/examples/ListLength.json` (source `examples/ListLength.lean`, defs `length` and `append`, two traces: `length [10, 20, 30]` in 5 steps, `append [1, 2] [3]` in 3). `./prove dev labs 02-data-you-define/examples/ListLength` → "length 5 steps, append 3 steps", and `generated/labs/evaluation-stepper/02-data-you-define/examples/ListLength.json` is written. 02-03 and 02-00 now set `lab: evaluation-stepper` with `lab_model: 02-data-you-define/examples/ListLength` and embed `:::lab evaluation-stepper model=02-data-you-define/examples/ListLength` after the learner writes frames 2 to 5 (and, in 02-03, the `append` frames) from the model first frame. Workaround dropped: the numbered frame lists in folds and the five neighbouring-frame `rfl` lines (02-03 and 02-00) are gone, and `demos/LengthSteps.lean` keeps only what the Stepper cannot show, one real step and the two lines `rfl` accepts although neither is one step; each lesson asks about them in a "Write something before opening" fold after the Stepper. `CONCEPTS.md` 02-03 cites the Stepper for the `append` frames.
+
 ## 6. For the chapter 05 integrator (record)
 
 I21 exists (`chapters/02-data-you-define/figures/I21-inductive-types-as-trees.svg`, four panels: `List`, `Nat`, `Or`, `False`), so the 05-02 and 05-03 placements that the 05 build warns about ("figures … differ from the register placements in chapter.json") can be applied from `open-05-integrator-requests.md` §4.
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved** (canonical: `open-02-registry.md`). `./prove check chapters/02-data-you-define --reference` reports 0 not met on the real tree.
+- **§3: resolved.** 02-01: `.2` counts with `.1` (one syntax kind, `counts: false`); `open` stays for Essentials. 02-02: `:::deeper` and `mutual` dropped. 02-06: duplicate `do` and `Option` dropped; `Id.run` and `StateT σ (Except ε)` are constants and do not count; `>>=` stays counted (six in all with `(a, b)`). 02-03: `∘` and `|>` stay (02-03 counts four, within the cap; dropping them would leave them unintroduced).
+
+## Chapter 05 fixer (2026-12-01)
+
+- **§6: resolved.** I21 is placed in 05-02 (after `#print Or`) and 05-03 (after `#print False`) and listed in both lessons' front matter; I9, I7 and I149 are placed in the same change (`open-05-integrator-requests.md`, "Chapter 05 fixer resolution"). The build no longer warns about 05 figure placements.

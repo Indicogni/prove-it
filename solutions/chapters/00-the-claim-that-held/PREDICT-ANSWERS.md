@@ -12,7 +12,7 @@ answer: y) It is prime for each n from 0 to 39; about other inputs it says nothi
 
 **00-01-b.** At n = 41, is n² + n + 41 prime?
 answer: x) No: each part of the sum is a multiple of 41, so the value is 41 times a number bigger than 1.
-- x: Right. 41⋅41 + 41 + 41 = 41⋅(41 + 1 + 1) = 41⋅43, and the LAB shows Lean agrees.
+- x: Right. 41·41 + 41 + 41 = 41·(41 + 1 + 1) = 41·43, and the LAB shows Lean agrees.
 - y: A run of primes says nothing about the next value. Here every part of the sum is a multiple of 41, whatever came before, so the value is a multiple of 41 that is bigger than 41.
 - z: Here you can tell without evaluating anything. Pull 41 out of each part of the sum and the value is 41 times a number bigger than 1. An argument about the shape of the formula settles the input on its own.
 
@@ -44,7 +44,7 @@ answer: {{fact 00-the-claim-that-held/examples/FirstProof#s2 goals_after}}
 
 ## 00-04 · Who checks the checker
 
-**00-04-a.** In lesson 00-02, Lean accepted the claim about clamp once the assumption lo ≤ hi was added: the check passed. Which statement is now established?
+**00-04-a.** In 00-02 A failed proof names the input nobody tested, Lean accepted the claim about clamp once the assumption lo ≤ hi was added: the check passed. Which statement is now established?
 answer: y) For every input with lo at most hi, clamp's result is at most hi.
 - y: Right. The statement covers every input it allows, and only those. The LAB evaluates `clamp` on one input it does not allow.
 - x: That is what you wanted from `clamp`, and it is more than the theorem says. The statement starts with an assumption, lo at most hi, and it promises nothing about inputs where the assumption fails. Nothing stops a caller from passing such an input.
@@ -58,7 +58,7 @@ answer: x) No: the theorem has no proof, and the warning is the only sign.
 
 ## 00-05 · Your workbench and how this course works
 
-**00-05-a.** An old web page shows a proof of the swap from lesson 00-03, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
+**00-05-a.** An old web page shows a proof of the swap from 00-03 Your first proof, step by step, written for Lean 3, an earlier version of Lean. You paste it into a course file. What happens?
 answer: x) Lean rejects it, and the messages complain about words like begin, not about versions.
 - x: Right. A Lean proof is text written for one version of Lean, and keywords, commands and library names change between versions. The LAB shows what Lean prints for this exact snippet.
 - y: The mathematics does not change, but the text of a proof is instructions to one version of Lean. When a keyword or a library name changes, the same text no longer reads as a proof at all.

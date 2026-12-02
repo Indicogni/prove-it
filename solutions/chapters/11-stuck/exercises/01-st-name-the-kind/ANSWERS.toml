@@ -1,17 +1,20 @@
 # SPDX-License-Identifier: MIT
 # Protected answers of 11-01-st (demos/KindsToName.lean; the reasons are in
-# demos/KindsToName.check.toml). Single strings and no `lesson` key until `--reference` grades
-# lists (DECISIONS/open-07-01-answers-reference.md); then restore
-# answer = ["a", "(a)"] … and lesson = "11-01" on each table.
+# demos/KindsToName.check.toml). Lists and `lesson` keys restored in chapter fixer round 3, once
+# `--reference` wrote the learner file from the first answer (DECISIONS/open-11-integrator-requests.md §2).
 
 [p1]
-answer = "d"
+answer = ["d", "(d)"]
+lesson = "11-01"
 
 [p2]
-answer = "a"
+answer = ["a", "(a)"]
+lesson = "11-01"
 
 [p3]
-answer = "c"
+answer = ["c", "(c)"]
+lesson = "11-01"
 
 [p4]
-answer = "b"
+answer = ["b", "(b)"]
+lesson = "11-01"

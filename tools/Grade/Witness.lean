@@ -5,6 +5,7 @@ import Common
 import Grade.Ctx
 import Grade.Statement
 import Grade.Axioms
+import Grade.DefBody
 /-!
 # Grade.Witness
 Checks 14, 15 and 16 (AUTHORING §8.5). They read verdicts of things that already elaborated
@@ -224,6 +225,34 @@ def rflExpected? (msg : String) : Option String :=
   some "countActive [] = 2"
 #guard rflExpected? "unknown identifier `x`" == none
 
+/-- Each hidden declaration must state what the course's fragment states (regression red team): a
+learner `macro_rules` for `∧`, a notation, an instance, an `open` or a `variable` that is still in
+effect where the fragment is appended can make a hidden theorem read `True`, or a hidden list
+empty, while it still elaborates. The reference is the protected solution with the fragment
+appended, compiled before learner code ran (`GradeCtx.hiddenRef`): a hidden theorem's type, and a
+hidden definition's type and body up to proofs, must be the same constant for constant. -/
+def hiddenDrift (c : GradeCtx) : IO (Array Finding) := do
+  let some (ref, refIdx, refOut) := c.hiddenRef | return #[]
+  let mut fs := #[]
+  for ci in GradeCtx.moduleConstants ref refIdx do
+    let n := ci.name
+    unless n.components.contains `Hidden && (refOut.decls.any (·.name == n.toString)) do continue
+    let some g := c.graded.find? n | continue
+    unless c.partOf? n == some .appended do continue
+    let same ← match ci, g with
+      | .thmInfo a, .thmInfo b => pure (a.type == b.type)
+      | .defnInfo a, .defnInfo b => do
+        if a.type != b.type then pure false else
+        let (x, y) := (← eraseProofs ref a.value, ← eraseProofs c.graded b.value)
+        pure (x.isSome && x == y)
+      | a, b => pure (a.type == b.type)
+    unless same do
+      let what := if ci matches .defnInfo _ then "defines" else "states"
+      fs := fs.push (Finding.mk' .hiddenChecks .fail
+        s!"the hidden check `{n}` no longer {what} what the course wrote: after your file it reads `{GradeCtx.ppType c.gradedOut n}`, where the course has `{GradeCtx.ppType refOut n}`. Something in your file that stays in effect after it (a `macro_rules`, `notation`, `syntax`, instance, `attribute`, `open`, `variable` or `set_option`) changed how the course's checks are read; keep such code to new names of your own or end it with your section"
+        (decl := some n.toString) (lesson := c.lessonOf? n))
+  return fs
+
 def checkHidden : Check := fun c => do
   let mut fs := #[]
   -- an override the challenge records too is course text, not the learner's: Lean adds
@@ -287,7 +316,8 @@ def checkHidden : Check := fun c => do
                        else s!"{oneLine m.text 400}. {why}"
         | none => s!"{oneLine m.text 400}. {why}"
     fs := fs.push (Finding.mk' .hiddenChecks .fail
-      s!"a hidden check failed{about} at line {fl} of the hidden checks: {text}"
+      -- the fragment's line number means nothing to a learner, who cannot open it (open-01 §3)
+      s!"a hidden check failed{about}: {text}"
       (decl := d?.map (·.name)) (line := some m.range.line)
       (lesson := (d?.bind fun d => c.lessonOf? d.name.toName).orElse (fun _ =>
         -- a command that is not a declaration (`#guard_msgs`, `#guard`): the `-- @lesson` tag
@@ -296,6 +326,7 @@ def checkHidden : Check := fun c => do
         -- a declaration that could not be added (already declared) holds no range: use the
         -- `-- @lesson` of the hidden check the message names
         (c.req.lessons.find? fun (n, _) => (m.text.splitOn s!"`{n}`").length > 1).map (·.2)))
+  fs := fs ++ (← hiddenDrift c)
   for n in hiddenTheorems c do
     if c.req.witness.any (nameMatches · n.toString) || failed.contains n.toString then continue
     fs := fs ++ (axiomFindings c .hiddenChecks n s!"the hidden check `{n}` is not proved: ").filter (·.status == .fail)

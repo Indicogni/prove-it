@@ -108,11 +108,32 @@ Check reviewer suggestions before applying them: one suggested phrase in 05 held
 - `:::steps` warns unless a Proof Theater with the same model is on the page.
 - `{{name}}` and `{{tactic}}` resolve only for registered entries; write unregistered names as code spans. New constants are proposals in `chapter.json` for the integrator. Chapters 01–04 need `rfl`, `trivial`, `id`, `Nat.succ` and similar registered before their items can be graded.
 
+## Branch and Mastery engine features (engine owner, 2026-12-01)
+
+The engine side of every §16.1 row from 26-05 to `audit-tool` is built; the formats are in `tools/ARCHITECTURE.md` and the record is `DECISIONS/open-engine-branches.md`. Planted examples of each are under `tools/selftest/course/`.
+
+- **Math package.** Run `cd math && lake exe cache get` once (about 7 GB). Items under `math/` grade through Mathlib with no extra setting; at most two math items run at a time (`PROVE_MATH_JOBS`). Import the narrowest modules (`Mathlib.Basic.Real.Basic` gives `ℝ`; `Mathlib.Data.Real.Basic` is deprecated on the pin). Check 12 refuses `^` and every Mathlib lemma name without a schedule row unless the item sets `search = true` (requests §2, §3).
+- **Kills items over ℝ** work as in the spine; give the vacuity guard a family theorem or a `vacuity/ListsObjects.lean` refutation, since `decide` cannot refute over ℝ. **Forbid by absence:** `imports` lists exact modules (with `Init`); `./prove check <ID> --reference` fails the item if a forbidden name exists under them.
+- **`./prove ai-check <file> --against CONTRACT.lean`** (26-05, branch capstones): the agent's file may use another namespace; `>` written for `<` is advice, not drift. `.lean.txt` fixtures are elaborated as copies, never in place.
+- **Blueprint Viewer** (36-05, `blueprint`): a model `labs/models/blueprint-viewer/<key>.json` lists `stages` (files of the same development); `./prove dev labs` writes `generated/deps/<key>.json`. **Name Forge** (30): a model `labs/models/name-forge/<lesson>.json` lists `names` and `prefixes`; `./prove dev names` writes `generated/names/<lesson>.json`. The site labs themselves are requested (§4).
+- **`libs` (42):** put each variant at `solutions/<item>/libs/<M>.<vK>.lean`; the learner file writes `import <M>`.
+- **`meta` items (43, 44, `reflect`, `audit-tool`):** a gap of commands (`macro`, `elab`, `initialize`, …) ships the placeholder `-- GAP`. A learner's tactic is the registry entry `macro-defined` (43-03). In `module` items, module files sit in folders (`Audit/Attr.lean`) and the fixtures are `solutions/<item>/fixtures/*.lean`, each with `-- @lesson`. Check 12 refuses the metaprogramming commands until their schedule rows exist (request §1).
+
 ## Requests to the engine, site and integrator
 
 - One file per topic, `DECISIONS/open-NN-<slug>.md`, with a `Status:` line and three parts: **Evidence** (command, output, file), **What the chapter does now**, **Request**. The owner appends a resolution; you append "Chapter applied" when you use it.
 - Mark a request **blocking** only when it stops the definition of done (§16.2), and say so in the AUDIT-LOG.
 - Expect turnaround within the round: 05 filed 16 files and got every engine and site item resolved in about a day. Do not wait idle; ship the workaround, keep a restore table (`open-05-integration.md` §1), apply it when the fix lands.
+
+## Schedule, checkpoint and CI conventions (integrator, 2026-12-01)
+
+- **Construct rows.** A new token needs a schedule row (`generated/schedule.constructs.json`), the same list in `chapter.json` and in the lesson's front matter, and a registry entry (engine). The fast-lane lessons 01-00 and 02-00 list the union of the lessons they replace (DECISIONS/0006 #3); `./prove dev constructs` repeats every replaced lesson's introduction there by itself.
+- **What counts toward the six.** The registry's `counts` field. A family taught together counts once, on its first member: the comparisons on `<` (`≤`, `>`, `≥` do not count), the Boolean operators on `&&` (`||`, `!`), the projections on `.1` (`.2`). A literal counts with its type, which is a constant: `-x` and `string literal` do not count; nor does the product type `α × β`, a type former like `Option` and `List`.
+- **Front matter.** Quote an item that starts with `#`, `@`, `{`, `*`, `%`, `!`, `|`, `>`, `&`, `[` or a backtick, or holds `,`, brackets or braces: `"⟨hp, hq⟩"`, `"{α}"`, `"#check"`. Both readers accept quoted items.
+- **Checkpoints share one shape** (DECISIONS/open-CP2-requests.md §10): a states task is a graded item (`ANSWERS.toml` plus a locked proof, as CP2's `states/` and 08-04-st), not a self-checked answer file; README `covers` lists lessons (`[05-02, 06-04, …]`), because remediation links to lessons. Both checkpoints have this shape: a states task is `states/<k>-<slug>/` with the task README (`id: CPn-st<k>`), `attempt/<File>.lean` and its sidecar, a fix file with one GAP, `check.toml` and a learner `ANSWERS.toml`; the protected mirror holds `ANSWERS.toml` (a `lesson` per question, answers that are numbers or short terms), `EXPLAIN.md` and the fix's solution.
+- **Attacks and evidence run in CI.** Every folder with a `WHAT.md` under `solutions/…/gate[/twin]/{mutants,cheats}/`, `solutions/checkpoints/…/spec[/twin]/…` and `solutions/capstones/<name>/<part>/…` is copied over the starter and must be refused (`node scripts/ci/gate-attacks.mjs`; in a `mutation` item only `cheats/` are attacks). A recorded gap starts its `WHAT.md` with `KNOWN SURVIVOR` and names the open request. Answer-key evidence lives in `solutions/**/residue/*.lean` or `solutions/**/*Evidence.lean`, which `node scripts/ci/evidence-check.mjs` checks.
+- **Shipped `check.toml` comments hold no answers.** Maintainer notes that name the flaw, the fix, a tactic line or which slot of an `either` pair is true go in the protected mirror (`node scripts/ci/answer-leak-lint.mjs`; checkpoints fail on it, gates are reported with `--gates`).
+- **When a branch lands,** check `site/site.json` `paths_info` and `personas` against `CURRICULUM.md`.
 
 ## Time budget realities
 

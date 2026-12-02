@@ -1,5 +1,5 @@
-06-01-ex2  EveryUserRule.lean  (theorem owner_or_editor_can_edit, theorem all_can_edit)
+06-01-ex2  EveryUserRule.lean  (theorem owner_or_editor_can_edit, theorem suspended_team_cannot_edit)
 elaborated: no errors
 chapters/06-quantifiers/exercises/01-ex2-every-user-can-edit/EveryUserRule.lean:13:8: warning: declaration uses `sorry`
-chapters/06-quantifiers/exercises/01-ex2-every-user-can-edit/EveryUserRule.lean:28:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry all_can_edit all_can_edit_witness owner_or_editor_can_edit owner_or_editor_can_edit_witness); fill the GAP regions next
+chapters/06-quantifiers/exercises/01-ex2-every-user-can-edit/EveryUserRule.lean:63:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry owner_or_editor_can_edit owner_or_editor_can_edit_witness suspended_team_cannot_edit suspended_team_cannot_edit_witness); fill the GAP regions next

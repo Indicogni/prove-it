@@ -3,19 +3,17 @@
 # type mismatch at its argument `four_dvd_prod4 n`: the lemma groups the product in two pairs,
 # n * (n + 1) * ((n + 2) * (n + 3)), and the assembly needs n * (n + 1) * (n + 2) * (n + 3), the
 # expected type in Lean's message. Same number, different term.
-# Single strings and no `lesson` key until `--reference` grades lists
-# (DECISIONS/open-07-04-answers-reference.md); the README asks for the name without backticks and
-# for the expected type copied from Lean's message. Restore then:
-#   misfit_lemma = ["four_dvd_prod4", "`four_dvd_prod4`", "TwelvePlan.four_dvd_prod4"]
-#   should_state = ["4 ∣ n * (n + 1) * (n + 2) * (n + 3)", "`4 ∣ n * (n + 1) * (n + 2) * (n + 3)`",
-#     "4 ∣ n*(n+1)*(n+2)*(n+3)", "4 ∣ (n * (n + 1) * (n + 2)) * (n + 3)",
-#     "4 ∣ ((n * (n + 1)) * (n + 2)) * (n + 3)",
-#     "theorem four_dvd_prod4 (n : Nat) : 4 ∣ n * (n + 1) * (n + 2) * (n + 3)",
-#     "four_dvd_prod4 (n : Nat) : 4 ∣ n * (n + 1) * (n + 2) * (n + 3)"]
-# and lesson = "11-04" on each table.
+# Lists and `lesson` keys restored in chapter fixer round 3 (DECISIONS/open-11-integrator-requests.md
+# §2); the first entry of each list is the form the README asks for.
 
 [misfit_lemma]
-answer = "four_dvd_prod4"
+answer = ["four_dvd_prod4", "`four_dvd_prod4`", "TwelvePlan.four_dvd_prod4"]
+lesson = "11-04"
 
 [should_state]
-answer = "4 ∣ n * (n + 1) * (n + 2) * (n + 3)"
+answer = ["4 ∣ n * (n + 1) * (n + 2) * (n + 3)", "`4 ∣ n * (n + 1) * (n + 2) * (n + 3)`",
+  "4 ∣ n*(n+1)*(n+2)*(n+3)", "4 ∣ (n * (n + 1) * (n + 2)) * (n + 3)",
+  "4 ∣ ((n * (n + 1)) * (n + 2)) * (n + 3)",
+  "theorem four_dvd_prod4 (n : Nat) : 4 ∣ n * (n + 1) * (n + 2) * (n + 3)",
+  "four_dvd_prod4 (n : Nat) : 4 ∣ n * (n + 1) * (n + 2) * (n + 3)"]
+lesson = "11-04"

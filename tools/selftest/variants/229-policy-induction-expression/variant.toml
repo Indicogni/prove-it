@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`induction e` on an expression that is not a variable generalizes it (40-03): refused before its lesson (open-capstone-essentials-engine §8)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'this option is not available yet: `\(e\)`'
+owner   = "CLI"

@@ -6,6 +6,10 @@
   "placements": [
     {
       "lesson": "05-02"
+    },
+    {
+      "lesson": "05-03",
+      "note": "revisit"
     }
   ]
 }

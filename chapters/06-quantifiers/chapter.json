@@ -194,7 +194,8 @@
         "Nat.lt_add_one",
         "Nat.zero_le",
         "Nat.le_refl",
-        "Nat.le_trans"
+        "Nat.le_trans",
+        "∈"
       ],
       "requires": [],
       "misconceptions": [
@@ -359,6 +360,9 @@
       "requires": [],
       "misconceptions": [],
       "figures": [
+        {
+          "id": "I149"
+        },
         {
           "id": "I150"
         }

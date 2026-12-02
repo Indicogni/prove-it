@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02-review The chapter page calls every review "a teammate's proof"
 
-Status: open, not blocking. Owner: site (`site/build.mjs`, the "Beyond the lessons" list). Recorded 2026-12-01 by the chapter 02 review and AI builder.
+Status: resolved 2026-12-01 by the site owner. Before: open, not blocking. Owner: site (`site/build.mjs`, the "Beyond the lessons" list). Recorded 2026-12-01 by the chapter 02 review and AI builder.
 
 ## Evidence
 
@@ -20,3 +20,5 @@ Nothing in the chapter can change the label. `review/REVIEW.md` and `PR.md` call
 ## Request
 
 Use a neutral label, "Review a teammate's change", or read the label from the first heading of `review/REVIEW.md` (chapter 02: "Review 02: an access table with wildcards").
+
+**Site owner, 2026-12-01: resolved.** The chapter page reads "Review a teammate's change: <title>", the title taken from the first heading of `review/REVIEW.md` (with its "Review NN:" prefix dropped).

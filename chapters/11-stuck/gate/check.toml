@@ -21,8 +21,9 @@
 # Fixer round 1: `admit` renamed `admitCar` (`admit` is a built-in tactic, a synonym of `sorry`).
 # Cheating attempts live in solutions/…/gate/cheats/ (mutants/ holds the mutants of spaceLeft).
 # Policy: lesson 11-03, every path through it (Essentials and math-express): no split, grind,
-# try?, simpa, rw … at. `search = true`: `ite_eq_left`, `ite_eq_right` wait on
-# DECISIONS/open-11-construct-rows.md; `<`, `≤`, `+`, `×` wait on global rows (blocking, §1).
+# try?, simpa, rw … at. `search = true` (allowed at 11-03, §3.7 rule 6): `ite_eq_left` and
+# `ite_eq_right` are 11-01 rows, and math-express reaches 11-03 without 11-01; without `search`
+# the reference is refused on that path (checked 2026-12-01, chapter fixer round 3).
 expect             = "sorry admitCar admitMany admitCar_le admitCar_room space_claim space_claim_neg spaceSpec spaceSpec_ref admitMany_fill"
 goal               = "pass"
 locked             = ["admitCar_le", "admitCar_room", "space_claim", "space_claim_neg", "spaceSpec_ref", "admitMany_fill"]

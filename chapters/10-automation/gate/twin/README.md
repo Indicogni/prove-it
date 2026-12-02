@@ -44,7 +44,7 @@ What is left after that line?
 - c. `countBelow 10 shelf = countBelow 10 shelf + 1`
 - d. `False`
 
-Write the lower-case letter between the quotes of `answer` in `ANSWERS.toml`. Answer before you
+Write the letter between the quotes of `answer` in `ANSWERS.toml`. Answer before you
 run anything: predicting is the skill. Nothing stops you from running it, and the gate cannot tell.
 
 ## Required interface
@@ -102,7 +102,9 @@ How much to trust a local pass: the statement lock, the axiom list, the definiti
 kernel replay are hard to fake. The tactic policy, the one-tactic rule and the banned-construct
 check are honour-system level for a learner who owns the files, because you can edit anything on
 your machine; so is Part C. Local runs are not a sandbox: elaborating a Lean file runs code. The
-sandboxed verdict needs a Linux host with unprivileged user namespaces; otherwise it comes from CI.
+course plans a sandboxed rung, `lake comparator`, through `./prove check --sandbox` and a CI job;
+both are still being brought up, and until they land no sandboxed verdict is in force
+(lesson 12-05).
 
 The paper item is `twin/PAPER.md`; its rubric is "10-gate-twin paper rubric" in
 `chapters/10-automation/HINTS.md`. If the gate fails, read which check and which theorem the

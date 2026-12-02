@@ -27,7 +27,7 @@ Three cards: one from {{lesson 08-02}} on an `omega` step that failed until the 
 
 ## COMMIT
 
-Recall `simp` and its simp set from {{lesson 10-01}}. `List.length_append`, which says `(xs ++ ys).length = xs.length + ys.length`, is one of its default lemmas; `++` is read "append".
+Recall `simp` and its simp set from {{lesson 10-01}}. {{name List.length_append}}, which says `(xs ++ ys).length = xs.length + ys.length`, is one of its default lemmas; `++` is read "append".
 
 ```commit
 id: a
@@ -64,7 +64,7 @@ Start with `length_append_swap`: what does `simp` leave? Then, in `two_mul_sumTo
 :::
 
 :::reveal a
-`simp` leaves a goal, and REASON shows it exactly as Lean prints it, next to I65. `List.length_append` rewrote the left side. The default set has no commutativity lemma ({{lesson 10-01}}), so `simp` stopped with the sides in different orders. In `demos/SimpResidue.lean`, and in the first proof of the lab, the next line, `omega`, closes what is left: two unknown numbers, added in two orders.
+`simp` leaves a goal, and REASON shows it exactly as Lean prints it, next to I65. {{name List.length_append}} rewrote the left side. The default set has no commutativity lemma ({{lesson 10-01}}), so `simp` stopped with the sides in different orders. In `demos/SimpResidue.lean`, and in the first proof of the lab, the next line, `omega`, closes what is left: two unknown numbers, added in two orders.
 :::
 
 :::reveal b
@@ -194,7 +194,7 @@ theorem two_mul_sumTo (n : Nat) : 2 * sumTo n = n * (n + 1) := by
   | succ k ih => grind [sumTo]
 ```
 
-`grind` can do this where `omega` cannot because it also multiplies out polynomial expressions ({{lesson 10-03}}, `demos/GrindPolynomial.lean`). And one line closes everything, splitting the proof along the definition of `sumTo`:
+`grind` can do this where `omega` cannot because it also multiplies out polynomial expressions ({{lesson 10-03}} on the core paths, `demos/GrindPolynomial.lean`). And one line closes everything, splitting the proof along the definition of `sumTo`:
 
 ```lean
 theorem two_mul_sumTo' (n : Nat) : 2 * sumTo n = n * (n + 1) := by
@@ -296,11 +296,11 @@ Write `S = 0 + 1 + ⋯ + n`, and the same sum backwards, `S = n + (n - 1) + ⋯ 
 :::
 
 :::from-code
-A non-terminal `simp` is a dependency on library internals: the next library version can add a simp lemma, change the residue, and break the line after it, although your code did not change. The AI item `10-ai1` shows such a break. `simp only` with a named list, followed by a decider, is the proof version of pinning your dependency versions.
+A non-terminal `simp` is a dependency on library internals: the next library version can add a simp lemma, change the residue, and break the line after it, although your code did not change. The AI item `10-ai1` shows such a break. `simp only` with a named list, followed by a decider, is the proof version of pinning your dependency versions; in `10-ai2` an assistant pins one, and you collect the evidence that it did so correctly.
 :::
 
 :::from-math
-Mathlib has tactics for polynomial identities, such as `ring` (lessons 31-03 and 34-02); core Lean has no `ring`, so here you see the multiplying out. No such tactic prints Gauss's pairing argument. The idea is yours, and it is the part of the proof a reader can reuse.
+Mathlib has tactics for polynomial identities, such as `ring` ({{lesson 31-03}} and {{lesson 34-02}}); core Lean has no `ring`, so here you see the multiplying out. No such tactic prints Gauss's pairing argument. The idea is yours, and it is the part of the proof a reader can reuse.
 :::
 
 ## IN YOUR EDITOR

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Planted meta = "module" item (shaped like the audit-tool capstone): the learner's modules are
+# compiled as real modules and the course's fixtures import them with initializers enabled.
+expect  = "pass"
+goal    = "pass"
+meta    = "module"
+banned  = "gate"
+imports = ["Init", "Lean"]
+witness = "none reason=the fixtures run the command on declarations with known verdicts"

@@ -9,13 +9,13 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [exact, trivial]
-constructs: [→, ∧, ⟨hp, hq⟩, And, fun h => h]
+constructs: [→, ∧, "⟨hp, hq⟩", And, fun h => h, by, trivial]
 requires: []
 lens: both
 lab: proof-theater
 lab_model: 03-statements-are-types/examples/ProofValues
 figures: [I9, I301, I306]
-recall: [03-01-b, 01-03-b, 02-01-a]
+recall: [03-01-b, 01-03-b|01-00-b, 02-01-a|02-00-b]
 skills: [reading-goals, evidence]
 milestone: 0
 ---
@@ -23,15 +23,15 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: how to read `h : P` aloud (lesson 03-01), the type of `average 4` when `average : Nat → Nat → Nat` (lesson 01-03), and how many values a structure with three `Bool` fields has (lesson 02-01). This lesson joins all three: a proof is read with the colon, a proof of "implies" is a function like `average 4`, and a proof of "and" is a structure value that fills every field. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
+Three cards come back: how to read `h : P` aloud ({{lesson 03-01}}), the type of `average 4` when `average : Nat → Nat → Nat` ({{lesson 01-03}}), and how many values a structure with three `Bool` fields has ({{lesson 02-01}}). This lesson joins all three: a proof is read with the colon, a proof of "implies" is a function like `average 4`, and a proof of "and" is a structure value that fills every field. On the fast lane, {{lesson 01-00}} and {{lesson 02-00}} taught the second and third. Answer each card in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
 
 ## COMMIT
 
-Lesson 03-01 separated two kinds of thing. A `Bool` such as `isEven 4` is data: Lean computes it and prints `true` or `false`. A **statement** such as `IsEven 4` is a value of type `Prop`: it says something, and it may or may not have a proof. That lesson never built a proof. This one does.
+{{lesson 03-01}} separated two kinds of thing. A `Bool` such as `isEven 4` is data: Lean computes it and prints `true` or `false`. A **statement** such as `IsEven 4` is a value of type `Prop`: it says something, and it may or may not have a proof. That lesson never built a proof. This one does.
 
 The idea fits in one sentence: **a proof of a statement is a value whose type is that statement**, in the same way that `3` is a value whose type is `Nat`. You will build proofs of statements made with two connectives, "and" and "implies", and find that their proofs have shapes you know from programs: a pair and a function.
 
-The code examples come from an HTTP client: which status codes count as success, and the rules that decide when to send a request again. The math examples use parity, with `isEven` and `IsEven` from lesson 03-01.
+The code examples come from an HTTP client: which status codes count as success, and the rules that decide when to send a request again. The math examples use parity, with `isEven` and `IsEven` from {{lesson 03-01}}.
 
 The symbols in this lesson, with the way to read them aloud and to type them:
 
@@ -39,7 +39,7 @@ The symbols in this lesson, with the way to read them aloud and to type them:
 |---|---|---|
 | `∧` | "and" | `\and` |
 | `→` | "implies" (between statements); "to" (between types of data, as in `Nat → Bool`) | `\to` |
-| `⟨ ⟩` | "angle brackets": build a structure from its fields, in order (lesson 02-01) | `\<` and `\>` |
+| `⟨ ⟩` | "angle brackets": build a structure from its fields, in order ({{lesson 02-01}}, or {{lesson 02-00}} on the fast lane) | `\<` and `\>` |
 | `h : P` | "h has type P"; when `P` is a statement, "h is a proof of P" | `:` |
 
 Two predictions. You can answer both from chapters 01 and 02, or from everyday sense.
@@ -76,7 +76,7 @@ feedback: w | `true` is a `Bool`, one of two data values. It is not evidence for
 Before each step, read the goal after `⊢` (read "the goal is") and say what kind of value would fit it: a pair, a function, or a proof of `True`. Then step and compare. Each proof is one step, `exact` followed by a value, or `trivial`: `exact e` hands Lean the value `e` as the proof of the goal. When the value fits, Lean shows no goals left.
 :::
 
-Each step carries the SAFE badge of lesson 03-01. The first proof, `pair_of`, builds `⟨hp, hq⟩` for the goal `p ∧ q`. What happens with the two proofs in the other order? `demos/PairOrder.lean` tries it on the same goal; here is its goal tree, where the step fails:
+Each step carries the SAFE badge of {{lesson 03-01}}. The first proof, `pair_of`, builds `⟨hp, hq⟩` for the goal `p ∧ q`. What happens with the two proofs in the other order? `demos/PairOrder.lean` tries it on the same goal; here is its goal tree, where the step fails:
 
 :::tree 03-statements-are-types/demos/PairOrder
 :::
@@ -132,7 +132,7 @@ theorem pair_of (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
 
 ### A theorem names a value
 
-If you picked "Lean accepts it", you read `theorem` as another spelling of `def`. The two do share a shape: a name, a colon, a type, `:=`, and a value of that type. `def double (n : Nat) : Nat := n + n` names a function (lesson 01-03). A `theorem` names a value too. The difference that matters here is one check: **the type of a theorem must be a statement**, a value of type `Prop`. `Nat` is a type of data, so Lean refuses `theorem two : Nat := 2`.
+If you picked "Lean accepts it", you read `theorem` as another spelling of `def`. The two do share a shape: a name, a colon, a type, `:=`, and a value of that type. `def double (n : Nat) : Nat := n + n` names a function ({{lesson 01-03}} or {{lesson 01-00}}). A `theorem` names a value too. The difference that matters here is one check: **the type of a theorem must be a statement**, a value of type `Prop`. `Nat` is a type of data, so Lean refuses `theorem two : Nat := 2`.
 
 If you picked "it must be a script after `by`", look at this theorem from `demos/ProofTerms.lean`. It has no `by`:
 
@@ -149,7 +149,7 @@ A proof can be written as a **term**, the value itself, as here. It can also be 
 `#check` prints the type of whatever you give it, and a proof is a value like any other. Read the output as "`even_pair` has type `IsEven 4 ∧ IsEven 6`", or, since that type is a statement, "`even_pair` is a proof that 4 is even and 6 is even". The name stands for the proof. Its type is its statement.
 
 :::fold Write something before opening: what is the type of even_pair? And what is the type of that type?
-The type of `even_pair` is its statement, `IsEven 4 ∧ IsEven 6`. The type of that statement is `Prop`, the type of all statements: in lesson 03-01, `#check 2 + 2 = 5` printed `Prop`. So there are three levels: the proof, its statement, and `Prop`. Data has the same three levels: `3` has type `Nat`, and `Nat` itself has a type, `Type`. The type of a type is called a **sort**: `Type` for data, `Prop` for statements. A common slip is to say "the type of a proof is `Prop`". That skips a level, like saying the type of `3` is "a type" when it is `Nat`.
+The type of `even_pair` is its statement, `IsEven 4 ∧ IsEven 6`. The type of that statement is `Prop`, the type of all statements: in {{lesson 03-01}}, `#check 2 + 2 = 5` printed `Prop`. So there are three levels: the proof, its statement, and `Prop`. Data has the same three levels: `3` has type `Nat`, and `Nat` itself has a type, `Type`. The type of a type is called a **sort**: `Type` for data, `Prop` for statements. A common slip is to say "the type of a proof is `Prop`". That skips a level, like saying the type of `3` is "a type" when it is `Nat`.
 :::
 
 :::figure I306 caption="What you're looking at: three levels for data and for proofs alike. 3 has type Nat, whose type is Type; even_pair has type IsEven 4 ∧ IsEven 6, whose type is Prop." misread="the type of a proof is `Prop`"
@@ -164,13 +164,13 @@ The smallest statement is `True`, the statement that holds with nothing to show.
 #check trivial
 ```
 
-Lesson 03-01 left a question open. `decide` found no decision procedure for `IsEven 4`, so how do you prove that 4 is even? Read the definition of `IsEven`. Its third equation says that `IsEven (n + 2)` is `IsEven n`. So `IsEven 4` is `IsEven 2`, which is `IsEven 0`, which the first equation says is `True`. So `trivial`, the proof of `True`, is also a proof of `IsEven 4`. That is how `even_pair` was built: `⟨trivial, trivial⟩`, one `trivial` for each half.
+{{lesson 03-01}} left a question open. `decide` found no decision procedure for `IsEven 4`, so how do you prove that 4 is even? Read the definition of `IsEven`. Its third equation says that `IsEven (n + 2)` is `IsEven n`. So `IsEven 4` is `IsEven 2`, which is `IsEven 0`, which the first equation says is `True`. So `trivial`, the proof of `True`, is also a proof of `IsEven 4`. That is how `even_pair` was built: `⟨trivial, trivial⟩`, one `trivial` for each half.
 
 :::lean src=chapters/03-statements-are-types/demos/ProofTerms.lean
 When Lean checks a value against an expected type, it computes both types as far as the definitions allow, and accepts the value if they agree.
 :::
 
-`rfl` is a proof value too. Lesson 01-05 used it for equations whose two sides compute to the same value: it is the proof that a value equals itself. Take the status check `isSuccess` from lesson 03-01. For `isSuccess 204 = true`, Lean computes `isSuccess 204` to `true`, the equation becomes `true = true`, and `rfl` fits.
+`rfl` is a proof value too. {{lesson 01-05}} or {{lesson 01-00}} used it for equations whose two sides compute to the same value: it is the proof that a value equals itself. Take the status check `isSuccess` from {{lesson 03-01}}. For `isSuccess 204 = true`, Lean computes `isSuccess 204` to `true`, the equation becomes `true = true`, and `rfl` fits.
 
 There is also a **tactic** called `trivial`, written after `by`. It is a different thing from the value `trivial`. The tactic tries a few closing moves in turn, one of which proves `True`, and keeps the first that works ({{lesson 05-03}} lists them). Here it closes a pair whose halves are both hypotheses (`demos/TrivialPair.lean`):
 
@@ -210,7 +210,7 @@ After `by`, a value (a name, `fun …`, `⟨…⟩`) needs `exact` in front of i
 Read it as: `And` takes two statements, `a` and `b`, and returns a statement.
 
 :::familiar code
-A structure (lesson 02-01) is a record type: each value holds one value per field. `And` has two fields, and both hold proofs.
+A structure ({{lesson 02-01}} or {{lesson 02-00}}) is a record type: each value holds one value per field. `And` has two fields, and both hold proofs.
 :::
 
 A value of `p ∧ q` holds a proof of `p` in its first field and a proof of `q` in its second. So **a proof of `p ∧ q` is a pair**: a proof of `p` and a proof of `q`, in that order. You build it as you built structure values in chapter 02, with angle brackets that fill the fields in order: `⟨hp, hq⟩`, a call of the constructor. Order matters, as the tree in LAB showed. Both halves matter too: `hp` alone has type `p`, not `p ∧ q`, and `And` has no way to build a pair from one half.
@@ -232,7 +232,7 @@ constructor:
 #print And
 ```
 
-The fields are called `left` and `right`. The constructor, `And.intro`, takes a proof of `a` and a proof of `b` and returns a proof of `a ∧ b`. The braces around `{a b : Prop}` mark implicit arguments (lesson 01-04): Lean works out `a` and `b` from the two proofs. `⟨hp, hq⟩` is a short way to call this constructor. In GAPs, write the bracket form.
+The fields are called `left` and `right`. The constructor, `And.intro`, takes a proof of `a` and a proof of `b` and returns a proof of `a ∧ b`. The braces around `{a b : Prop}` mark implicit arguments ({{lesson 01-04}} or {{lesson 01-00}}): Lean works out `a` and `b` from the two proofs. `⟨hp, hq⟩` is a short way to call this constructor. In GAPs, write the bracket form.
 :::
 
 Here is a pair in each lens.
@@ -271,7 +271,7 @@ theorem even_pair_mixed : IsEven 4 ∧ IsEven 6 := ⟨even_four, by trivial⟩
 
 ### A proof of "implies" is a function
 
-`→` also builds one statement from two: `p → q` says "if p, then q". You met the same arrow in lesson 01-03, in the types of functions: `Nat → Bool` is the type of functions from numbers to `Bool` values. The match is exact. The rule of this section, which later chapters lean on:
+`→` also builds one statement from two: `p → q` says "if p, then q". You met the same arrow in {{lesson 01-03}} or {{lesson 01-00}}, in the types of functions: `Nat → Bool` is the type of functions from numbers to `Bool` values. The match is exact. The rule of this section, which later chapters lean on:
 
 **A proof of p → q is a function from proofs of p to proofs of q.**
 
@@ -337,7 +337,7 @@ The message names two sorts, the types of types from the fold on the type of `ev
 
 A pair and a function are two rows of a larger table. Each way of building a statement matches a shape of program, and a proof of the statement is a program of that shape. Logicians call this the Curry–Howard correspondence.
 
-:::figure I9 caption="What you're looking at: each program type beside the statement it matches and what a proof of that statement is. The two solid rows are this lesson's; the dashed rows wait for chapters 05 and 06." misread="`∃` in `Prop` is data you can extract"
+:::figure I9 caption="What you're looking at: each program type beside the statement it matches and what a proof of that statement is. The two shaded rows are this lesson's; the dotted rows wait for chapters 05 and 06." misread="`∃` in `Prop` is data you can extract"
 
 :::from-code
 Read a statement as a type that states a specification, and a proof as a value that meets it. `p ∧ q` is a struct (or tuple) type with two members, and `p → q` is a function type. One difference from the code you run: nobody runs a proof. Lean checks once that the value has its type, and after that only the fact that a value exists matters. The last row of the table is where the analogy bends: a proof of "there exists" holds a witness, but a program cannot take it out and use it as data (chapter 06).

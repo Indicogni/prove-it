@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [open, open … in, protected, private, section … end, variable]
+constructs: [open, open … in, protected, private, section … end, variable, Nat.add, Nat.succ, Nat.gcd, Nat.gcd_comm, Nat.add_comm]
 requires: []
 lens: both
 lab: none
 figures: [I147, I196]
-recall: [01-03-b, 01-04-a, 00-05-a]
+recall: [01-03-b|01-00-b, 01-04-a|01-00-a, 00-05-a]
 skills: [reading-goals]
 milestone: 0
 ---
@@ -22,11 +22,11 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: one from {{lesson 01-03}} about how a function takes its arguments, one from {{lesson 01-04}} about the arguments Lean fills in for you, and the workbench card from {{lesson 00-05}}. The first matters most today: in this lesson one definition gains an argument that its own line never lists.
+Three cards come back: one from {{lesson 01-03}} about how a function takes its arguments, one from {{lesson 01-04}} about the arguments Lean fills in for you, and the workbench card from {{lesson 00-05}}. On the fast lane, {{lesson 01-00}} taught the first two. The first matters most today: in this lesson one definition gains an argument that its own line never lists.
 
 ## COMMIT
 
-Every course file you have opened starts with a line such as `namespace FirstEvals` and ends with `end FirstEvals`. In {{lesson 01-01}} you read that a **namespace** is a named area for definitions, and that inside `namespace FirstEvals` the definition `double` is really `FirstEvals.double`. This lesson is about what that buys you, and what it costs: when Lean accepts a short name such as `double`, and when it insists on the long one.
+Every course file you have opened starts with a line such as `namespace FirstEvals` and ends with `end FirstEvals`. In {{lesson 01-01}} (or {{lesson 01-00}} on the fast lane) you read that a **namespace** is a named area for definitions, and that inside `namespace FirstEvals` the definition `double` is really `FirstEvals.double`. This lesson is about what that buys you, and what it costs: when Lean accepts a short name such as `double`, and when it insists on the long one.
 
 Two predictions. Both need only that one idea and your intuition about names.
 
@@ -99,7 +99,7 @@ protected def add (balance amount : Nat) : Nat := balance + amount
 end Wallet
 ```
 
-Each line below sits after these definitions, outside every namespace but the file's own. For each one, write down which definition it uses, or "error". `Nat.succ` is a library function that adds one to a natural number, and `Nat.add` is the library's addition.
+Each line below sits after these definitions, outside every namespace but the file's own. For each one, write down which definition it uses, or "error". {{name Nat.succ}} is a library function that adds one to a natural number, and {{name Nat.add}} is the library's addition.
 
 1. `#eval Shop.withTax 50`
 2. `#eval withTax 50`
@@ -280,7 +280,7 @@ A short name may keep part of its path. After `open Shop`, `Cart.size` is tried 
 
 ### Protected names
 
-In the LAB, `open Nat` made `succ` work but not `add`. Both live in the namespace `Nat`; with the name in parentheses, `#check` prints each one's type as an arrow, as in {{lesson 01-03}}:
+In the LAB, `open Nat` made `succ` work but not `add`. Both live in the namespace `Nat`; with the name in parentheses, `#check` prints each one's type as an arrow, as in {{lesson 01-03}} or {{lesson 01-00}}:
 
 ```lean
 /-- info: Nat.succ : Nat → Nat -/
@@ -363,7 +363,7 @@ Every call passes the rate first, then the price (`demos/RateFirst.lean`):
 #eval applyRate 50 20
 ```
 
-A call with one number is a function still waiting for the price, as in {{lesson 01-03}}, so it does not fit where a number is expected. Below, `example : Nat := …` asks Lean to check a value against the type `Nat` without naming it; in {{lesson 01-05}} the type after the colon was a claim, and here it is a plain type.
+A call with one number is a function still waiting for the price, as in {{lesson 01-03}} or {{lesson 01-00}}, so it does not fit where a number is expected. Below, `example : Nat := …` asks Lean to check a value against the type `Nat` without naming it; in {{lesson 01-05}} and {{lesson 01-00}} the type after the colon was a claim, and here it is a plain type.
 
 ```lean
 /--
@@ -381,7 +381,7 @@ example : Nat := applyRate 80
 ### Two examples, one shape
 
 :::two-handed math name="the Nat namespace"
-Theorems have names too, and the library files them by namespace. That addition on natural numbers is commutative is `Nat.add_comm`; that the greatest common divisor is symmetric is `Nat.gcd_comm`. One is protected and one is not (`demos/TheoremNames.lean`):
+Theorems have names too, and the library files them by namespace. That addition on natural numbers is commutative is {{name Nat.add_comm}}; that the greatest common divisor is symmetric is `Nat.gcd_comm`. One is protected and one is not (`demos/TheoremNames.lean`):
 
 ```lean
 /-- error: Unknown identifier `add_comm` -/
@@ -407,7 +407,7 @@ A namespace is like a module or package path, but for names only: it groups and 
 :::
 
 :::from-math
-A namespace is the qualifier you add when one word means different things, such as the gcd of two natural numbers and the gcd of two polynomials. Lean writes the qualifier as a prefix, `Nat.gcd`, and theorem names follow suit: `Nat.gcd_comm` reads "gcd is symmetric, for ℕ" (ℕ is written `Nat` in Lean). Opening `Nat` is like saying "in this section, gcd means the gcd of natural numbers", so you may drop the qualifier. It changes no numeral's type, and Lean still refuses a short name that two such conventions would both claim.
+A namespace is the qualifier you add when one word means different things, such as the gcd of two natural numbers and the gcd of two polynomials. Lean writes the qualifier as a prefix, {{name Nat.gcd}}, and theorem names follow suit: `Nat.gcd_comm` reads "gcd is symmetric, for ℕ" (ℕ is written `Nat` in Lean). Opening `Nat` is like saying "in this section, gcd means the gcd of natural numbers", so you may drop the qualifier. It changes no numeral's type, and Lean still refuses a short name that two such conventions would both claim.
 :::
 
 :::deeper
@@ -433,7 +433,7 @@ end Store
 :::
 
 :::not-proved
-Nothing new beyond {{lesson 01-05}}.
+Nothing new beyond {{lesson 01-05}} (or {{lesson 01-00}} on the fast lane).
 :::
 
 ## IN YOUR EDITOR

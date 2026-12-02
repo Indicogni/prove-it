@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-engine Engine and site features for chapters 06 to 12, and the spec changes they need
 
-Status: open question (owner: add the new `check.toml` keys to AUTHORING §7.8 and the new lab modes to §10.5; integrator: schedule rows). Not blocking: every feature below works today and has selftest rows. Recorded 2026-12-01 by the engine owner.
+Status: spec changes 1 to 6 resolved 2026-12-01 by the owner (DECISIONS/0006 #20 to #24); otherwise open question (integrator: schedule rows). Not blocking: every feature below works today and has selftest rows. Recorded 2026-12-01 by the engine owner.
 
 ## What landed (AUTHORING §16.1 feature table, rows "06" to "12")
 
@@ -29,6 +29,12 @@ Status: open question (owner: add the new `check.toml` keys to AUTHORING §7.8 a
 5. **Registry entries may precede their schedule rows** (`./prove dev constructs` lists them as waiting and leaves them out of the generated registry).
 6. **Engine size.** `tools/` (without `tools/selftest/` and `tools/registry/`) is over the §16.1 budget of 12,000 lines for the full engine: about 12,600 lines after this round (12,150 before it). Request: a review per §16.1 step 5.
 
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #20 to #24).** All accepted. (1) §7.8 lists the new keys and the 05 keys. (2) §5.1 kinds 2 and 8 and §7.2 name `ANSWERS.toml` and `VERDICTS.toml`. (3, 4) §7.13 names the Tier A models under `labs/models/` and the Tactic Predictor `mode`; §6 updates the `labs/models/` line. (5) §3.7 rule 4 allows a registry entry to wait for its schedule row. (6) Review held: continue; the full-engine ceiling is 15,000 lines (§16.1 step 5), with a line estimate for each remaining feature and the measured count in `AUDIT-LOG/engine.md` after each round.
+
 ## Not done in this round
 
 `ai-check --against` (before 26-05) and the later rows of the feature table; `open-04-engine-requests.md` §2 to §4; `open-04-policy-shifted-lines.md`; `open-00-kernel-bypass-free-file.md`; the site requests of `open-00-requests.md` (§1 to §4, §10 to §13, §19 to §22, §27, §30) and `open-04-site-requests.md`.
+
+## Engine owner, owner rulings 0006 (2026-12-01)
+
+**Owner ruling 0006 #24, engine applied (2026-12-01).** Measured after this round: see `AUDIT-LOG/engine.md` (entry "Checkpoints, capstones, drills and the spine's engine requests"), with the line estimates of every deferred feature, each also recorded in its `DECISIONS/` entry. `tools/ARCHITECTURE.md` §8 states the 15,000-line ceiling and the measuring command.

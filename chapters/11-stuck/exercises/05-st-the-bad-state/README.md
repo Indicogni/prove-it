@@ -15,12 +15,12 @@ An airport shuttle leaves for the first time at minute 2, then every 5 minutes: 
 
 Or put the cursor on the `omega` line in the editor and read the Infoview. `omega` reports "No usable constraints found" and suggests unfolding definitions. Unfolding is not the problem here: read the stuck goal yourself, as lesson 11-05 read the tracker's.
 
-Write four answers in `ANSWERS.toml`. The checker compares each answer with the protected one, ignoring extra spaces; case counts.
+Write four answers in `ANSWERS.toml`. The checker compares each answer with the protected one, ignoring extra spaces.
 
 1. `bad_value`: the hypothesis `ih` allows some values of `departure k` that break the stuck goal. There is exactly one. Write it as a number.
-2. `reached`: does any departure happen at that minute? Write `yes` or `no`, in lowercase.
+2. `reached`: does any departure happen at that minute? Write `yes` or `no`.
 3. `kind`: which kind of stuck is this, from lesson 11-01? Write one letter: `a` (a bug in the code), `b` (a false statement), `c` (what the proof carries, an induction hypothesis or invariant, is too weak) or `d` (a missing lemma).
-4. `repair`: which statement, proved first, makes the induction go through and gives the claim in one more step? Write the capital letter of your choice.
+4. `repair`: which statement, proved first, makes the induction go through and gives the claim in one more step? Write the letter of your choice.
 
 The choices for question 4:
 

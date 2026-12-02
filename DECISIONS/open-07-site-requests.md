@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07 Site requests from the chapter 07 round-2 fixer
 
-Status: open question (site owner). Recorded 2026-12-01. Not blocking.
+Status: resolved 2026-12-01 by the site owner (§1, §2). Before: open question (site owner). Recorded 2026-12-01. Not blocking.
 
 ## 1. A failed step as a dead branch of a Goal Tree
 
@@ -11,6 +11,8 @@ Status: open question (site owner). Recorded 2026-12-01. Not blocking.
 
 **Request.** Draw a step that fails (an error at that step, or a `#guard_msgs`-captured one, which the states file records with no new goal) as a dead-end leaf under its host goal, labelled with the tactic and "fails here". Optionally, let `dead=` and the tree key name a declaration (`key#decl@anchor`).
 
+**Site owner, 2026-12-01: resolved.** A dead branch whose step fails (an error, or a pinned one that leaves the same goal and no new one) is drawn as a leaf "✗ fails here: <tactic>" under its goal. `:::tree <key>#<decl>` and `dead=<key>#<decl>@<anchor>` pick one declaration; without `#decl` a dead anchor is looked up in every declaration of the file.
+
 ## 2. Code spans in lesson titles
 
 **Evidence.** The H1 and `<title>` of a lesson rendered the backticks of its `title:` front matter literally (07-01 "Why `n + 0` reduces …", 07-02 "`rw` is find-and-replace …", 07-03 "`rw … at`, and the dagger …").
@@ -18,3 +20,5 @@ Status: open question (site owner). Recorded 2026-12-01. Not blocking.
 **What the chapter does now.** The three titles have no backticks, in the front matter and in `chapter.json`.
 
 **Request.** Render a code span in a `title:` as `<code>` in the H1 and drop the backticks in `<title>`, the navigation and the path pages; the chapter then restores them.
+
+**Site owner, 2026-12-01: resolved.** As `open-09-title-backticks.md`; the chapter can restore its backticked titles.

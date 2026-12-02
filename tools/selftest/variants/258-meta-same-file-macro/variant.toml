@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row      = '`meta = "same-file"`: a learner macro used by the hidden suite passes (its tactic is the `macro-defined` registry entry; the metaprogramming constructs wait for their schedule rows)'
+item     = "43-03-ex1"
+command  = "check"
+role     = "reference"
+verdict  = "pass"
+exit     = 0
+tolerate = ["policy"]
+absent   = 'hidden-checks:|`both` is unknown|statement-lock:|syntax-lints:'
+owner    = "CLI"

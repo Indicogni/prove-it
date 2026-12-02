@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# checkpoints/CP1-after-07/states/1-the-fact-used-up-too-soon/attempt/TwoLongerWaits.lean, first.
+
+# The line number of the tactic after which no tactic could finish the proof: the number the
+# editor and `./prove goals` show for that line, digits only.
+[unprovable_at]
+answer = ""
+
+# A finished proof uses `h` twice: first at `t`, then at a second value. Write that second value
+# as a Lean term, in the names of the attempt.
+[second_use]
+answer = ""
+
+# The line number of the tactic in the attempt after which that second value first exists, digits
+# only.
+[exists_after]
+answer = ""

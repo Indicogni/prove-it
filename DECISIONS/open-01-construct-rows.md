@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 Construct rows chapter 01 needs: arithmetic, comparisons, literals, `=`, `==`, term `rfl`
 
-Status: engine half (registry entries and demos) resolved 2026-12-01 by the engine owner (below); otherwise open question (integrator: schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in `chapters/01-values-types-functions/chapter.json`, in one change; engine owner: registry demo regions in `tools/registry/core/Constructs.lean`). **Blocking** for two items, `01-03-ex2` and `01-03-ex2m`; every other chapter 01 item is designed to need none of these rows. Recorded 2026-11-30 by the chapter 01 lead.
+Status: resolved 2026-12-01 (integrator: rows; chapter 01 fixer round 3: round-2 swaps undone, "Round 2 restore applied", below). Before: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); engine half (registry entries and demos) resolved 2026-12-01 by the engine owner (below); otherwise open question (integrator: schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in `chapters/01-values-types-functions/chapter.json`, in one change; engine owner: registry demo regions in `tools/registry/core/Constructs.lean`). **Blocking** for two items, `01-03-ex2` and `01-03-ex2m`; every other chapter 01 item is designed to need none of these rows. Recorded 2026-11-30 by the chapter 01 lead.
 
 ## Evidence
 
@@ -99,3 +99,29 @@ $ ./prove check 01-03-ex2m --reference
 - `01-03-ex2m`: `mul a b := a * b` and `next n := n + 1` are supplied, `sumTo` moved below `triangle` (so `sumTo n` in the GAP is an unknown identifier), and `constructs_deny = ["app"]` dropped; the reference is `mul n (next n) / 2`. `./prove check 01-03-ex2m --reference` → "goal met: pass".
 
 The restore rows in `AUDIT-LOG/01.md` say how to undo both once the rows land. The rest of the round-1 request (`%`, `>`, `"…"`, `&&`, `||`, `!`, `!=`, `++` at 01-02; `=`, `==`, `rfl` at 01-05) is unchanged; the chapter proposed only the rows its items and lessons use today.
+
+## Integrator resolution (2026-12-01)
+
+**Integrator half resolved.** Scheduled (core): `+`, `*` at 01-01; `-x`, `%`, `<`, `≤`, `>`, `≥`, `true`, `false` and string literals at 01-02; `=`, `==` and the term `rfl` at 01-05; each also at 01-00 (the union row). Not scheduled: `&&`, `||`, `!` go to 02-01, where they are first glossed (02-00 on the fast lane); `!=` and string `++` have no lesson that teaches them and no reference that needs them, so `!=` stays "waiting for a schedule row" and `++` keeps its 02-02 row. The string-literal registry key is respelled `string literal` (a key `"…"` cannot be written in front matter by either reader).
+
+To keep 01-02 within six counted constructs (`open-01-construct-schedule-round2.md` item 6), the registry counts families once: `≤`, `>`, `≥` count with `<`, and `-x` and `string literal` count with their types (`counts: false`). 01-02 then counts `#check`, `(e : T)`, `/`, `%`, `-`, `<`.
+
+Verified on the real tree: `./prove check 01-03-ex2 --reference` and `01-03-ex2m --reference` pass, as does `./prove check chapters/01-values-types-functions --reference` (0 not met). The chapter may now restore the round-2 swaps in `AUDIT-LOG/01.md` (the supplied `atMost`, `mul`, `next`). Rows land in `generated/schedule.constructs.json`, the lesson's `constructs` in `chapter.json` and the lesson's front matter in one change; `./prove dev constructs` regenerated `generated/constructs.core.json`, and `node scripts/ci/split-check.mjs` reports "all data files agree". The engine owner added the registry entries for the new constants and kinds in the same round.
+
+## Round 2 restore applied (2026-12-01, chapter 01 fixer, round 3)
+
+**Resolved.** The temporary swaps of round 2 are undone, starter and solution together:
+
+- `01-03-ex2`: `atMost` is gone from `QuotaFix.lean`; the reference `canCharge` is `cost ≤ remaining`. README steps, hints 2 and 3, `EXPLAIN.md`, the `check.toml` comment and 01-03 PRACTICE say "a comparison such as `a ≤ b` can be the whole body" again.
+- `01-03-ex2m`: `mul` and `next` are gone; `sumTo` is back above `triangle`; the reference is `n * (n + 1) / 2`; `constructs_deny = ["app"]` is back, with the new `constructs_deny_reason` (`open-01-engine-messages.md` §6.1). README, hints 1 to 3, `EXPLAIN.md` and 01-03 PRACTICE name `*`, `+` and `/`; 01-05's COMMIT text no longer quotes the `mul` form.
+
+Verdicts on the real tree:
+
+```text
+$ ./prove check 01-03-ex2 --reference
+goal met: pass  (no sorry; definitions unchanged; hidden checks pass; constructs within the 01-03 policy)
+$ ./prove check 01-03-ex2m --reference
+goal met: pass  (no sorry; definitions unchanged; hidden checks pass; constructs within the 01-03 policy)
+```
+
+Learner walk on a scratch copy: `sumTo n` in 01-03-ex2m's GAP prints "policy: `sumTo n` (`app`) is not allowed in this exercise: write the closed form with *, + and /; calling sumTo copies the sum instead of the shortcut"; `n * ((n + 1) / 2)` fails three hidden checks; `remaining ≤ cost` and `cost < remaining` fail hidden checks in 01-03-ex2. The restore row in `AUDIT-LOG/01.md` is struck.

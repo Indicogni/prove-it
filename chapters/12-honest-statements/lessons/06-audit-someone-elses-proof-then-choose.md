@@ -98,7 +98,7 @@ If you trusted the description or an assistant, you took a claim for evidence. I
 - Lean underlines the proof on line {{fact 12-honest-statements/demos/HallucinatedLemma first_error_line}}, the line that names the lemma. The statement on the line above is fine.
 - "Unknown constant": no declaration with that name exists where the file is checked, which is core Lean on the course's pin plus the file itself. The message kind is `unknown-constant`.
 - The real cause: the name was invented. It follows the library's naming habits, and that is why it looks right. Core Lean has {{name List.Pairwise}} and no `List.Sorted` at all. The AI taxonomy calls this flaw `hallucinated-lemma`.
-- The fix, for the author: prove sortedness by induction, shaped like the length proof of {{lesson 12-05}}, or search for a real lemma with `exact?` (lesson 11-03). For you, the reviewer: reject, with `./prove check` on its file as the evidence.
+- The fix, for the author: prove sortedness by induction, shaped like the length proof of {{lesson 12-05}}, or search for a real lemma with `exact?` ({{lesson 11-03}}). For you, the reviewer: reject, with `./prove check` on its file as the evidence.
 :::
 
 :::lean src=chapters/12-honest-statements/demos/NoListSorted.lean
@@ -120,7 +120,7 @@ An **audit** is a review that ends in a decision you can defend. It asks six que
 | Question | Evidence | Lesson |
 |---|---|---|
 | 1. **Statement**: is it the statement that was agreed? | on a course item, the statement lock of `./prove check`; on a PR, the theorem line read side by side with the agreed statement | 12-05 |
-| 2. **Strength**: does it reject the wrong answers you try? | a kill by hand, or `./prove mutate` where it runs; with no implementation, part of question 1 | 12-01, 12-04 |
+| 2. **Strength**: does it reject the wrong answers you try? | a kill by hand, or `./prove mutate` where it runs; with no implementation, part of question 1 | 12-01; 12-04 on the core paths |
 | 3. **Hypotheses**: can they all hold at once? | a witness, by hand; `./prove check` shows the unused-variable warning that points at a clash | 12-02 |
 | 4. **Junk**: is every junk input guarded or harmless? | the paper-reading rule at each input where `/`, `%` or `-` stops | 12-03 |
 | 5. **Axioms**: does it rest only on the standard ones? | `./prove axioms`, or `#print axioms` | 12-05 |
@@ -128,11 +128,11 @@ An **audit** is a review that ends in a decision you can defend. It asks six que
 
 <!-- lint-allow: number reason=lesson IDs in the table, not counts -->
 
-Question 6: `native_decide` runs compiled code outside the kernel, and Lean records that trust as an extra axiom ({{lesson 12-05}}). `set_option maxHeartbeats 0` lifts Lean's limit on a declaration's work (lesson 11-06, core paths); no command reports it, so you read the file.
+Question 6: `native_decide` runs compiled code outside the kernel, and Lean records that trust as an extra axiom ({{lesson 12-05}}). `set_option maxHeartbeats 0` lifts Lean's limit on a declaration's work ({{lesson 11-06}}, core paths); no command reports it, so you read the file.
 
-**Question 1.** On a course item, the **statement lock** of `./prove check` compares each locked statement, symbol by symbol, with a protected copy ({{lesson 12-05}}). A PR has no lock: you read its theorem line beside the agreed statement in the ticket, looking for an extra hypothesis, a weaker conclusion, or one input where the ticket says every input.
+**Question 1.** On a course item, the **statement lock** of `./prove check` compares each locked statement, symbol by symbol, with a protected copy ({{lesson 00-05}}, {{lesson 12-05}}). A PR has no lock: you read its theorem line beside the agreed statement in the ticket, looking for an extra hypothesis, a weaker conclusion, or one input where the ticket says every input.
 
-**Question 2.** A **mutant** is a copy of a function with one small, realistic change; a **kill** is a proof that the statement is false for it, `¬ spec mutant` ({{lesson 12-01}}). A statement is judged by the wrong answers it rejects. Most PRs state a theorem, not a `spec f` that `./prove mutate` can take, so try a wrong answer by hand: on a scratch copy, replace the function's body with a constant (`0`, `[]`), the identity (`bal` for a withdrawal) or the **stonewall**, which refuses everything (`none`), and see whether the theorem still proves. If it does, the wrong answer survives. If it fails, check that the statement is false for the mutant at some input; then it is a kill. A theorem with no implementation, such as `three_dvd_sub` below, has nothing to mutate: question 2 joins question 1, with hypotheses no stronger than the agreed claim's and a conclusion no weaker.
+**Question 2.** As in {{lesson 12-01}}: a mutant is a copy of a function with one small, realistic change; a kill proves `¬ spec mutant`; a survivor is a mutant no input tried rejects. Most PRs state a theorem, not a `spec f` that `./prove mutate` can take, so try a wrong answer by hand: on a scratch copy, replace the function's body with a constant (`0`, `[]`), the identity (`bal` for a withdrawal) or the **stonewall**, which refuses everything (`none`), and see whether the theorem still proves. If it does, the wrong answer survives. If it fails, check that the statement is false for the mutant at some input; then it is a kill. A theorem with no implementation, such as `three_dvd_sub` below, has nothing to mutate: question 2 joins question 1, with hypotheses no stronger than the agreed claim's and a conclusion no weaker.
 
 :::fold Write something before opening: on a scratch copy, `withdraw` from {{lesson 12-03}} is replaced by the constant `0`. Does `withdraw_never_grows` still prove?
 Yes. `demos/NeverGrowsMutant.lean` builds:
@@ -150,7 +150,7 @@ A withdrawal that empties every account survives the statement, so question 2 is
 :::
 
 :::deeper
-**Reading a `./prove mutate` report**, for a PR that has a `spec f` and an `inputs` list ({{lesson 12-04}}). The command makes the systematic mutants, one-line edits of the implementation, and decides the statement for each on the file's `inputs`. For each mutant it shows the line before and after the edit, and whether the statement killed it. A **survivor** held on every input: either the statement is too weak, so find an input where that mutant's output is wrong and the clause that would reject it, or the mutant is **equivalent**, computing the same output as the reference on every input the statement is about, and no statement can reject it ({{lesson 12-04}}'s lab has one). A report with no survivor says nothing about hand mutants nobody wrote. On the Essentials path the kill by hand is the route for question 2: it needs only a scratch copy and the build.
+**Reading a `./prove mutate` report**, for a PR that has a `spec f` and an `inputs` list ({{lesson 12-04}}, on the core paths). The command makes the systematic mutants, one-line edits of the implementation, and decides the statement for each on the file's `inputs`. For each mutant it shows the line before and after the edit, and whether the statement killed it. A survivor held on every input in the list: either the statement is too weak, so find an input where that mutant's output is wrong and the clause that would reject it, or the mutant is **equivalent**, computing the same output as the reference on every input the statement is about, and no statement can reject it ({{lesson 12-04}}'s lab has one). A report with no survivor says nothing about hand mutants nobody wrote. On the Essentials and express paths the kill by hand is the route for question 2: it needs only a scratch copy and the build.
 :::
 
 Green CI answers only the build's question, and the PR can edit the statement it checks. The first four questions need someone who knows what was agreed.
@@ -236,16 +236,27 @@ A **blueprint** is a paper outline of a proof in which each lemma is linked to i
 
 | Chapter | Assumes | Where the course teaches it |
 |---|---|---|
-| 23 · Bits, overflow and `bv_decide` | binary numbers, bytes, what a SAT solver does | lesson 23-00, from zero |
+| 23 · Bits, overflow and `bv_decide` | binary numbers, bytes, what a SAT solver does | {{lesson 23-00}}, from zero |
 | 24 · Parsers, encoders and round trips | the TLV and LEB128 encodings | in its own trunk, 24-01 and 24-03 |
-| 26 · State machines and inductive invariants | nodes, messages, leases and fencing tokens | lesson 26-00, from zero |
-| 35 · Limits and continuity | ε–N limits, continuity, a supremum | lesson 35-00, from zero |
-| 36 · Algebraic structures and formalizing a result | groups, subgroups, homomorphisms, cosets | lesson 36-00, from zero |
+| 26 · State machines and inductive invariants | nodes, messages, leases and fencing tokens | {{lesson 26-00}}, from zero |
+| 35 · Limits and continuity | ε–N limits, continuity, a supremum | {{lesson 35-00}}, from zero |
+| 36 · Algebraic structures and formalizing a result | groups, subgroups, homomorphisms, cosets | {{lesson 36-00}}, from zero |
 
 A first-time lesson such as 23-00 is on your path when your lens lacks its background: the software ones on the Math lens, the math ones on the Code lens, all of them on Both. Each branch chapter's README repeats its own assumed knowledge.
 :::
 
-Set your path with `./prove path software` or `./prove path math`; `./prove next` then names your next lesson. On the Essentials path, checkpoint CP2 and the essentials capstone come next, and the capstone ends with an audit like this lesson's.
+:::from-code Tests, property tests, types or a proof?
+A proof is one tool among four, and each fits a different job.
+
+| Tool | Covers | Costs | Fits when |
+|---|---|---|---|
+| Example tests | the inputs someone wrote down | minutes to write; fast to run | always: they find failures early and show what was intended |
+| Property tests | the inputs a generator draws, checked against a property you state | a generator and a property; slower runs | you can state a property and want counterexamples cheaply |
+| Types | every value, for the facts the type can express | design time once; the compiler checks them on every build | a wrong state can be made impossible to write |
+| Proofs | every input the statement allows, and nothing it leaves out | a precise statement, then proof work that often takes longer than the code, and upkeep when the code changes | a small component decides a lot: a policy rule, an optimiser pass, a sort the rest relies on |
+:::
+
+`./prove next` names your next step. **Essentials:** the essentials capstone (`capstones/essentials`), ending in an audit like this one; CP2 is for core paths. **Mathematics express:** {{lesson 30-01}}; keep your path: `./prove path math` adds back 09, 10, 11 and 12-04. **Core paths:** checkpoint CP2, then your branch (`./prove path software` or `./prove path math`).
 
 ## IN YOUR EDITOR
 

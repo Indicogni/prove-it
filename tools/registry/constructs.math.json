@@ -1,0 +1,267 @@
+{
+  "v": 1,
+  "_comment": "Registry source for generated/constructs.math.json (AUTHORING 3.7 rule 4): one entry per item of the math package's construct rows in generated/schedule.constructs.json, with the syntax kind or library constant its demo in tools/registry/math/Constructs.lean shows on the pin (Mathlib v4.36.0). Entries without a kind or a constant (`import Mathlib.…`, `pp.numericTypes`) are reading entries.",
+  "entries": [
+    {
+      "key": "ℕ",
+      "id": "nat-notation",
+      "kind": "termℕ",
+      "constant": null,
+      "reading": "N",
+      "meaning": "notation for `Nat`, the natural numbers",
+      "counts": true
+    },
+    {
+      "key": "ℤ",
+      "id": "int-notation",
+      "kind": "termℤ",
+      "constant": null,
+      "reading": "Z",
+      "meaning": "notation for `Int`, the integers",
+      "counts": true
+    },
+    {
+      "key": "ℚ",
+      "id": "rat-notation",
+      "kind": "termℚ",
+      "constant": null,
+      "reading": "Q",
+      "meaning": "notation for `Rat`, the rational numbers",
+      "counts": true
+    },
+    {
+      "key": "ℝ",
+      "id": "real-notation",
+      "kind": "termℝ",
+      "constant": null,
+      "reading": "R",
+      "meaning": "notation for `Real`, the real numbers",
+      "counts": true
+    },
+    {
+      "key": "Nat",
+      "id": "Nat-math",
+      "kind": null,
+      "constant": "Nat",
+      "reading": null,
+      "meaning": "natural numbers 0, 1, 2, …",
+      "counts": false
+    },
+    {
+      "key": "#check",
+      "id": "check-math",
+      "kind": "Lean.Parser.Command.check",
+      "constant": null,
+      "reading": null,
+      "meaning": "prints the type of an expression",
+      "counts": true
+    },
+    {
+      "key": "Type*",
+      "id": "type-star",
+      "kind": "Lean.Elab.Term.«termType*»",
+      "constant": null,
+      "reading": "type star",
+      "meaning": "a type in some universe, with the universe named automatically",
+      "counts": true
+    },
+    {
+      "key": "Sort*",
+      "id": "sort-star",
+      "kind": "Lean.Elab.Term.«termSort*»",
+      "constant": null,
+      "reading": "sort star",
+      "meaning": "a sort in some universe, with the universe named automatically",
+      "counts": true
+    },
+    {
+      "key": "variable {G : Type*} [Group G]",
+      "id": "variable-math",
+      "kind": "Lean.Parser.Command.variable",
+      "constant": null,
+      "reading": null,
+      "meaning": "binders that later declarations in the section take: here a type and a group structure on it",
+      "counts": true
+    },
+    {
+      "key": "import Mathlib.…",
+      "id": "import-mathlib",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "imports a Mathlib module; the item's import allow-list decides which",
+      "counts": false
+    },
+    {
+      "key": "pp.numericTypes",
+      "id": "pp-numeric-types",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "an option that prints the type of every numeral",
+      "counts": false
+    },
+    {
+      "key": "#eval",
+      "id": "eval-math",
+      "kind": "Lean.Parser.Command.eval",
+      "constant": null,
+      "reading": null,
+      "meaning": "runs an expression and prints its value",
+      "counts": true
+    },
+    {
+      "key": "Set α",
+      "id": "Set",
+      "kind": null,
+      "constant": "Set",
+      "reading": null,
+      "meaning": "sets of elements of a type, as predicates",
+      "counts": false
+    },
+    {
+      "key": "{x | p x}",
+      "id": "set-builder",
+      "kind": "Mathlib.Meta.setBuilder",
+      "constant": null,
+      "reading": "the set of x such that p x",
+      "meaning": "set-builder notation",
+      "counts": true
+    },
+    {
+      "key": "∈",
+      "id": "mem-math",
+      "kind": "«term_∈_»",
+      "constant": null,
+      "reading": "is in",
+      "meaning": "membership: `a ∈ s` says `a` is an element of `s`",
+      "counts": true
+    },
+    {
+      "key": "⊆",
+      "id": "subset",
+      "kind": "Mathlib.Meta.SetNotationForOrder.subsetStx'",
+      "constant": null,
+      "reading": "is a subset of",
+      "meaning": "inclusion: every element of the left set is in the right one",
+      "counts": true
+    },
+    {
+      "key": "noncomputable",
+      "id": "noncomputable",
+      "kind": "Lean.Parser.Command.noncomputable",
+      "constant": null,
+      "reading": null,
+      "meaning": "marks a definition that has no code to run, such as one using choice",
+      "counts": true
+    },
+    {
+      "key": "Classical.choose",
+      "id": "Classical.choose",
+      "kind": null,
+      "constant": "Classical.choose",
+      "reading": null,
+      "meaning": "a witness chosen from a proof of existence, by the axiom of choice",
+      "counts": false
+    },
+    {
+      "key": "Setoid",
+      "id": "Setoid",
+      "kind": null,
+      "constant": "Setoid",
+      "reading": null,
+      "meaning": "a type with an equivalence relation",
+      "counts": false
+    },
+    {
+      "key": "Quotient",
+      "id": "Quotient",
+      "kind": null,
+      "constant": "Quotient",
+      "reading": null,
+      "meaning": "the type of equivalence classes of a setoid",
+      "counts": false
+    },
+    {
+      "key": "ZMod n",
+      "id": "ZMod",
+      "kind": null,
+      "constant": "ZMod",
+      "reading": null,
+      "meaning": "the integers modulo n",
+      "counts": false
+    },
+    {
+      "key": "Finset",
+      "id": "Finset",
+      "kind": null,
+      "constant": "Finset",
+      "reading": null,
+      "meaning": "finite sets",
+      "counts": false
+    },
+    {
+      "key": "Finset.card",
+      "id": "Finset.card",
+      "kind": null,
+      "constant": "Finset.card",
+      "reading": null,
+      "meaning": "the number of elements of a finite set",
+      "counts": false
+    },
+    {
+      "key": "∑ x ∈ s, f x",
+      "id": "big-sum",
+      "kind": "BigOperators.bigsum",
+      "constant": null,
+      "reading": "the sum over x in s of f x",
+      "meaning": "a finite sum",
+      "counts": true
+    },
+    {
+      "key": "∏ x ∈ s, f x",
+      "id": "big-prod",
+      "kind": "BigOperators.bigprod",
+      "constant": null,
+      "reading": "the product over x in s of f x",
+      "meaning": "a finite product",
+      "counts": true
+    },
+    {
+      "key": "Filter.Tendsto",
+      "id": "Filter.Tendsto",
+      "kind": null,
+      "constant": "Filter.Tendsto",
+      "reading": null,
+      "meaning": "a function tends to a limit along filters",
+      "counts": false
+    },
+    {
+      "key": "Filter.atTop",
+      "id": "Filter.atTop",
+      "kind": null,
+      "constant": "Filter.atTop",
+      "reading": null,
+      "meaning": "the filter of sets that contain all large enough elements",
+      "counts": false
+    },
+    {
+      "key": "nhds",
+      "id": "nhds",
+      "kind": null,
+      "constant": "nhds",
+      "reading": null,
+      "meaning": "the filter of neighbourhoods of a point",
+      "counts": false
+    },
+    {
+      "key": "∀ᶠ",
+      "id": "eventually",
+      "kind": "Filter.«term∀ᶠ_In_,_»",
+      "constant": null,
+      "reading": "eventually",
+      "meaning": "`∀ᶠ x in F, p x`: p holds for all x in some set of the filter F",
+      "counts": true
+    }
+  ]
+}

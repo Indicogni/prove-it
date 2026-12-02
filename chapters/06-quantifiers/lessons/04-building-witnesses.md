@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [exists, refine]
-constructs: [⟨w, h⟩, ∃, ?_]
+constructs: ["⟨w, h⟩", ∃, ?_]
 requires: []
 lens: both
 lab: proof-theater
@@ -27,7 +27,7 @@ Three cards come back: one from {{lesson 06-03}} on what an opened `∃` hands y
 
 ## COMMIT
 
-In {{lesson 06-03}} you used an `∃`: you opened the sealed box and worked with the value inside, fixed but unknown. This lesson goes the other way. When the goal is an `∃`, you have to pack a box: name a value, the **witness**, and prove that it has the property. Lesson 05-05 used the word for one case in which all of a theorem's hypotheses hold; that check is itself an `∃`, as REASON shows.
+In {{lesson 06-03}} you used an `∃`: you opened the sealed box and worked with the value inside, fixed but unknown. This lesson goes the other way. When the goal is an `∃`, you have to pack a box: name a value, the **witness**, and prove that it has the property. {{lesson 05-05}} used the word for one case in which all of a theorem's hypotheses hold; that check is itself an `∃`, as REASON shows.
 
 `∃` is read "there exists" and typed `\exists`. The new tactic `exists w` names the witness `w`.
 
@@ -50,7 +50,7 @@ prompt: Can you prove `∃ n : Nat, 3 < n` without typing any number for `n`?
 choice: x | No: a proof of an `∃` has to begin by typing its witness. | misc=M17
 choice: y | Yes: a `_` for the number can be filled when another part fixes it. | correct
 choice: z | Yes: the number can be left out, since only the property is checked. | misc=refine-skips-witness
-feedback: x | You may delay the choice. Lesson 03-03 showed that Lean fills a `_` by matching types (unification); a witness can be such a hole, filled later by the proof of the property.
+feedback: x | You may delay the choice. {{lesson 03-03}} showed that Lean fills a `_` by matching types (unification); a witness can be such a hole, filled later by the proof of the property.
 feedback: y | Right. The witness is still there in the finished proof; you did not type it, a lemma's statement fixed it.
 feedback: z | The number cannot be skipped. A proof of an `∃` is a witness and a proof about it; a hole for the number is a goal of its own, of type `Nat`, and the proof is finished only when something fills it.
 ```
@@ -61,14 +61,14 @@ feedback: z | The number cannot be skipped. A proof of an `∃` is a witness and
 Turn on predict mode. Before each step, say how many goals will follow and what each asks for. Pick a theorem from the list above the source. In `above_three_hole`, look at the goals after `refine ⟨?_, ?_⟩`: what is the type of the first one? After the next line, where did the number come from?
 :::
 
-The file is `examples/Witnesses.lean`. `above_three` and `above_three_hole` prove the same statement in two ways, and `above_three_pair` proves it a third way, as a single term with no tactic steps. The badges: SAFE (a circle) is a kind of move that keeps a provable goal provable in every state where it applies; CHOICE (a diamond) is a kind of move that can lose a provable goal in some state, as lesson 05-01 defined them. The witness 4 works, so `exists 4` is a CHOICE that is harmless here.
+The file is `examples/Witnesses.lean`. `above_three` and `above_three_hole` prove the same statement in two ways, and `above_three_pair` proves it a third way, as a single term with no tactic steps. The badges: SAFE (a circle) is a kind of move that keeps a provable goal provable in every state where it applies; CHOICE (a diamond) is a kind of move that can lose a provable goal in some state, as {{lesson 04-03}} defined them. The witness 4 works, so `exists 4` is a CHOICE that is harmless here.
 
 :::reveal a
 Lean reports an error. Here is what `./prove check` prints for `demos/WrongWitness.lean`:
 
 {{output 06-quantifiers/demos/WrongWitness}}
 
-The proof stops with `3 < 2` left to prove. Lean did not try 3 or 4: the witness 2 was your choice, and it stays. Note where the report points: line {{fact 06-quantifiers/demos/WrongWitness first_error_line}} of the file, the line of the `by`, and not the `exists` line. Lesson 04-06 explained why: a proof that ends with work left over is reported at the start of the block that owed it.
+The proof stops with `3 < 2` left to prove. Lean did not try 3 or 4: the witness 2 was your choice, and it stays. Note where the report points: line {{fact 06-quantifiers/demos/WrongWitness first_error_line}} of the file, the line of the `by`, and not the `exists` line. {{lesson 04-06}} explained why: a proof that ends with work left over is reported at the start of the block that owed it.
 :::
 
 :::reveal b
@@ -103,7 +103,7 @@ If you picked "Lean tries 3, 4 and so on", you expected Lean to search. Lean nev
 
 Read it argument by argument. `α` is the domain, the type the witness comes from (`Nat` in this lesson); `.{u}` and `Sort u` say only that it may be any type, `Prop` included. `p` is the property, a function from `α` to statements. Both sit in braces, so Lean works them out from the goal. Then the two arguments you supply: `w`, the witness, and `h : p w`, a proof that `w` has the property. The result is `Exists p`, which Lean writes `∃ x, p x`. So {{name Exists.intro}}, given the witness `4` and a proof `h` of `3 < 4`, proves `∃ n, 3 < n`.
 
-The angle brackets build the same thing with less to write: `⟨4, h⟩` means "use the only constructor, with these fields". Read `⟨w, h⟩` as "a witness and its proof"; type the brackets as `\<` and `\>`. Lesson 05-01 built `p ∧ q` the same way. The difference is that here the second field is *about* the first: change the witness and the statement the proof must prove changes with it. That is all `above_three_pair` is:
+The angle brackets build the same thing with less to write: `⟨4, h⟩` means "use the only constructor, with these fields". Read `⟨w, h⟩` as "a witness and its proof"; type the brackets as `\<` and `\>`. {{lesson 05-01}} built `p ∧ q` the same way. The difference is that here the second field is *about* the first: change the witness and the statement the proof must prove changes with it. That is all `above_three_pair` is:
 
 ```lean
 theorem above_three_pair : ∃ n : Nat, 3 < n := ⟨4, by decide⟩
@@ -143,18 +143,18 @@ The three moves make the same logical choice, the number 4. The badge asks somet
 
 :::figure I54 caption="What you're looking at: a proof of ∃ n, 3 < n, frame by frame. Dashed cards are holes, each a goal. The witness starts as a hole and is filled when a lemma closes the property." misread="`refine` avoids giving a witness"
 
-In `above_three_hole`, the next line proves the property with {{name Nat.lt_add_one}} applied to 3, which proves `3 < 3 + 1`. To accept it, Lean must match `3 < 3 + 1` against `3 < ?refine_1`, and that fixes the hole: it becomes `3 + 1`. This is unification, the matching of types piece by piece from lesson 03-03. No line of the proof types the witness, yet the finished proof holds one.
+In `above_three_hole`, the next line proves the property with {{name Nat.lt_add_one}} applied to 3, which proves `3 < 3 + 1`. To accept it, Lean must match `3 < 3 + 1` against `3 < ?refine_1`, and that fixes the hole: it becomes `3 + 1`. This is unification, the matching of types piece by piece from {{lesson 03-03}}. No line of the proof types the witness, yet the finished proof holds one.
 
 :::lean src=chapters/06-quantifiers/demos/HoleFilled.lean
 `#print` on the finished `above_three_hole` shows the term the tactics built: `Exists.intro (3 + 1) (Nat.lt_add_one 3)`. The witness is `3 + 1`, put there by unification.
 :::
 
 :::fold Write something before opening: why does above_three_hole name the case before the lemma, instead of writing the lemma on a line of its own?
-A tactic on its own line acts on the first goal, as in lesson 04-02, and here the first is the witness, of type `Nat`. A proof of `3 < 3 + 1` is not a number. `demos/HoleGoalFirst.lean` leaves out the `case`, and Lean says so:
+A tactic on its own line acts on the first goal, as in {{lesson 04-02}}, and here the first is the witness, of type `Nat`. A proof of `3 < 3 + 1` is not a number. `demos/HoleGoalFirst.lean` leaves out the `case`, and Lean says so:
 
 {{output 06-quantifiers/demos/HoleGoalFirst}}
 
-The `case` of lesson 05-04 picks a goal by its name, wherever it sits in the list; `refine` names the property `refine_2`.
+The `case` of {{lesson 05-04}} picks a goal by its name, wherever it sits in the list; `refine` names the property `refine_2`.
 :::
 
 :::fold Write something before opening: refine ⟨?_, ?_⟩ is SAFE and refine ⟨4, ?_⟩ is a CHOICE. Both use refine. What makes the difference?
@@ -206,7 +206,7 @@ Here is the proof of `above_three` as a tree of goals, with the wrong choice of 
 
 ### A witness for hypotheses is an ∃
 
-Lesson 05-05 checked that the three hypotheses of the edit rule (lesson 05-02) can hold together by applying the theorem to `True`, `False` and `True`. That check is a statement of its own, an `∃` over propositions, and the witness is the three values:
+{{lesson 05-05}} checked that the three hypotheses of the edit rule ({{lesson 05-02}}) can hold together by applying the theorem to `True`, `False` and `True`. That check is a statement of its own, an `∃` over propositions, and the witness is the three values:
 
 ```lean
 theorem edit_rule_can_apply : ∃ owner editor canEdit : Prop,
@@ -256,7 +256,7 @@ a : Nat
 example (a : Nat) : a = a * 1 := by rfl
 ```
 
-`rfl` does not compare spellings, and it does not ask whether an equation is true. It unfolds definitions and computes both sides, then compares what it reached: definitional equality ({{lesson 03-01}}). Multiplication on `Nat` is defined by recursion on its second argument: `n * 0` is `0`, and `n * (m + 1)` is `n * m + n`. Addition is defined the same way, by recursion on its second argument. So `a * 1` computes to `a * 0 + a`, and then to `0 + a`; the demo's `times_one_unfolds` proves `a * 1 = 0 + a` by `rfl`. There the computation stops. `0 + a` is an addition whose second argument is the unknown `a`, so its definition has no case to apply, and `rfl` cannot reach `a`. The same demo closes `n * 0 = 0` by `rfl`, because there the second argument is the known `0`. `Nat.dvd_refl` (lesson 03-04) proves `a ∣ a` directly, and equations such as `a = a * 1` are chapter 07's subject.
+`rfl` does not compare spellings, and it does not ask whether an equation is true. It unfolds definitions and computes both sides, then compares what it reached: definitional equality ({{lesson 03-01}}). Multiplication on `Nat` is defined by recursion on its second argument: `n * 0` is `0`, and `n * (m + 1)` is `n * m + n`. Addition is defined the same way, by recursion on its second argument. So `a * 1` computes to `a * 0 + a`, and then to `0 + a`; the demo's `times_one_unfolds` proves `a * 1 = 0 + a` by `rfl`. There the computation stops. `0 + a` is an addition whose second argument is the unknown `a`, so its definition has no case to apply, and `rfl` cannot reach `a`. The same demo closes `n * 0 = 0` by `rfl`, because there the second argument is the known `0`. `Nat.dvd_refl` ({{lesson 03-04}}) proves `a ∣ a` directly, and equations such as `a = a * 1` are chapter 07's subject.
 :::
 
 :::two-handed code name="an index where the log holds 404"
@@ -307,7 +307,7 @@ n = 11, and 11 · 11 = {{fact 06-quantifiers/examples/BigSquare#sq11 eval}}. The
 :::
 
 :::from-math
-Mathlib's `use` (lesson 30-01) plays the role of `exists`. Every proof of an `∃` in this lesson names its witness: that is the constructive reading of "there exists", where a proof is a witness with evidence. A classical proof need not name one. Naming the witness does not by itself keep `Classical.choice` out of the axiom list: the library's procedure that decides `∈` on a list relies on it, while deciding a comparison does not (`demos/MemberAxioms.lean`):
+Mathlib's `use` ({{lesson 30-01}}) plays the role of `exists`. Every proof of an `∃` in this lesson names its witness: that is the constructive reading of "there exists", where a proof is a witness with evidence. A classical proof need not name one. Naming the witness does not by itself keep `Classical.choice` out of the axiom list: the library's procedure that decides `∈` on a list relies on it, while deciding a comparison does not (`demos/MemberAxioms.lean`):
 
 ```lean
 /-- info: 'MemberAxioms.four_member' depends on axioms: [propext, Classical.choice, Quot.sound] -/

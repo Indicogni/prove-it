@@ -161,7 +161,8 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
       if clean then
         -- every answer is in and works, but a marker is left (§7.6); a `-- @shipped` region of an
         -- item whose starter is meant to pass (a correct AI item) is the item as shipped
-        for r in left do
+        -- a region holding only its marker (a `meta` item's `-- GAP` comment line) is unanswered
+        for r in left.filter fun r => (scan.body r).any fun l => !Text.isBlank l && !Gap.isPlaceholder l do
           unless shippedPass && r.shipped do
             fs := fs.push (Finding.mk' .markers .fail (Gap.markerLeftMessage r.id) (line := some r.openLine))
       else

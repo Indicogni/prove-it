@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "M96",
+  "belief": "A stronger or more general statement is always harder to prove than the special case you need.",
+  "truth": "Under induction the statement is also the hypothesis you get back: a stronger statement gives a stronger hypothesis, so a stuck step can go through, and the special case follows from it.",
+  "placements": [
+    {
+      "lesson": "08-04"
+    },
+    {
+      "lesson": "11-05",
+      "note": "revisit"
+    }
+  ]
+}

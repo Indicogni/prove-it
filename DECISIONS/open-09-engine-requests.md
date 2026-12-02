@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09 Engine requests from chapter 09: proof terms inside definition bodies, and six message kinds
 
-Status: open (engine owner). Not blocking: the chapter works around both, as described under each request. Recorded 2026-12-01 by the chapter 09 lead.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: the chapter works around both, as described under each request. Recorded 2026-12-01 by the chapter 09 lead.
 
 ## 1. A `decreasing_by` GAP fails the definition-body check (check 8)
 
@@ -59,3 +59,10 @@ Each message below is pinned under `#guard_msgs` in a chapter 09 demo, so the pr
 ## 3. Note: `#[…][i]!` out of range prints its panic as a message in the worker
 
 `#eval #[10, 20, 30][5]!` under plain `lake env lean` prints `0` and writes "Error: index out of bounds" to standard error. In the worker the panic text arrives as a message, so a `#guard_msgs` that pins only `info: 0` fails there. `demos/ArrayIndex.lean` therefore leaves that `#eval` unpinned with an anchor; its fact `09-recursion-and-specs/demos/ArrayIndex#bang5` has `eval` = "Error: index out of bounds\n0". No request: recorded so that nobody pins it.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved.** Check 8 compares a definition's value up to its proofs (proof irrelevance): each subterm that is a proof is replaced by one placeholder in both files (`Grade.eraseProofs`). A `decreasing_by` GAP proved by `omega` now passes (selftest row 237, a planted `log2`).
+- **§2:** **Resolved.** Kinds `termination-unproved`, `decide-stuck`, `unfold-failed`, `not-monotone`, `index-unproved` and `partial-uninhabited` are in `generated/lean-kinds.json`.

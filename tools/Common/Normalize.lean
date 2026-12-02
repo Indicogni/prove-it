@@ -47,18 +47,23 @@ def rewriteToken (ctx : Context) (tok : String) : String := Id.run do
       return "~/" ++ String.ofList ((rest.toList.dropWhile (· != '/')).drop 1)
   return tok
 
-/-- `?m.123` → `?m` (also `?u.`, `_uniq.`). -/
-private partial def stripMVarGo : List Char → List Char → List Char
+/-- `?m.123` → `?m.1`, `?m.2`, … numbered by first appearance in the text, so two different holes
+stay different (open-04-engine-messages §4; also `?u.`); `_uniq.123` → `_uniq`. -/
+private partial def stripMVarGo (seen : Array (Char × String)) : List Char → List Char → List Char
   | [], acc => acc.reverse
   | '?' :: c :: '.' :: d :: rest, acc =>
-    if (c == 'm' || c == 'u') && d.isDigit then stripMVarGo (rest.dropWhile Char.isDigit) (c :: '?' :: acc)
-    else stripMVarGo (c :: '.' :: d :: rest) ('?' :: acc)
+    if (c == 'm' || c == 'u') && d.isDigit then
+      let num := String.ofList (d :: rest.takeWhile Char.isDigit)
+      let seen := if seen.contains (c, num) then seen else seen.push (c, num)
+      let k := ((seen.filter (·.1 == c)).findIdx? (·.2 == num)).getD 0 + 1
+      stripMVarGo seen (rest.dropWhile Char.isDigit) ((toString k).toList.reverse ++ '.' :: c :: '?' :: acc)
+    else stripMVarGo seen (c :: '.' :: d :: rest) ('?' :: acc)
   | '_' :: 'u' :: 'n' :: 'i' :: 'q' :: '.' :: d :: rest, acc =>
-    if d.isDigit then stripMVarGo (rest.dropWhile Char.isDigit) ("_uniq".toList.reverse ++ acc)
-    else stripMVarGo ('.' :: d :: rest) ("_uniq".toList.reverse ++ acc)
-  | c :: rest, acc => stripMVarGo rest (c :: acc)
+    if d.isDigit then stripMVarGo seen (rest.dropWhile Char.isDigit) ("_uniq".toList.reverse ++ acc)
+    else stripMVarGo seen ('.' :: d :: rest) ("_uniq".toList.reverse ++ acc)
+  | c :: rest, acc => stripMVarGo seen rest (c :: acc)
 
-private def stripMVarNumbers (cs : List Char) : List Char := stripMVarGo cs []
+private def stripMVarNumbers (cs : List Char) : List Char := stripMVarGo #[] cs []
 
 /-- Replace the digits right after each occurrence of `marker` by `<n>`. -/
 private def numberAfter (marker : String) (s : String) : String :=
@@ -132,7 +137,8 @@ private def ctx : Context := { root := "/home/u/code/prove-it", ws := "/home/u/c
 #guard normalize ctx "/x/math/.lake/packages/mathlib/Mathlib/Order/Basic.lean:1:0" == "Mathlib/Order/Basic.lean:1:0"
 #guard normalize ctx "wrote /tmp/abc123/x.json" == "wrote <tmp>"
 #guard normalize ctx "in /home/other/file.txt" == "in ~/file.txt"
-#guard normalize ctx "?m.42 = ?u.7 + _uniq.991" == "?m = ?u + _uniq"
+#guard normalize ctx "?m.42 = ?u.7 + _uniq.991" == "?m.1 = ?u.1 + _uniq"
+#guard normalize ctx "?m.18 ∣ d in Nat.dvd_trans ?m.20 hab, ?m.18" == "?m.1 ∣ d in Nat.dvd_trans ?m.2 hab, ?m.1"
 #guard normalize ctx "maximum number of heartbeats (200000) has been reached" ==
   "maximum number of heartbeats (<n>) has been reached"
 #guard normalize ctx "PANIC at f\nbacktrace:\n  0x7f00 lean::foo\n  /usr/lib/x.so(+0x12)\nnext line" ==

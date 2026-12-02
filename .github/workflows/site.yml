@@ -40,7 +40,14 @@ jobs:
           package-manager-cache: false
 
       - name: Build (site lint fails the build)
-        run: node site/build.mjs
+        run: node site/build.mjs --times "$RUNNER_TEMP/times.json"
+
+      - name: generated/times.json is current (per-lens lesson minutes, DECISIONS/open-05-readme-times.md)
+        run: |
+          if ! cmp -s generated/times.json "$RUNNER_TEMP/times.json"; then
+            echo "generated/times.json is stale: run node site/build.mjs --times generated/times.json" >&2
+            exit 1
+          fi
 
       - name: Site unit and whole-build tests
         if: ${{ !cancelled() }}

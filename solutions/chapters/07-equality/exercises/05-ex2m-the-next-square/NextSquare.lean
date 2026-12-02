@@ -4,7 +4,8 @@
 # NextSquare
 Core 07-05-ex2m (math variant). The square of `n + 1` is the square of `n` plus `2 * n + 1`, over
 `Nat`: the reason consecutive squares differ by consecutive odd numbers. The `calc` chain's links
-are written for you; each link's reason is a GAP. Nothing here is about `Int` or real numbers.
+are written for you; each link's reason is a GAP. A second chain, over `Int`, joins two `≤` links:
+how inequalities add. Nothing here is about real numbers.
 -/
 namespace NextSquare
 
@@ -27,5 +28,22 @@ theorem next_square (n : Nat) : (n + 1) * (n + 1) = n * n + 2 * n + 1 := by
         -- >>> GAP g4 (core): this link is linear; close it with the arithmetic tactic.
         omega
         -- <<< GAP g4
+
+/-- Two inequalities between integers add up: a chain of two `≤` links gives one `≤`. -/
+theorem add_le_add_int (a b c d : Int) (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
+  calc a + c
+      ≤ b + c := by
+        -- >>> GAP g5 (core): raise the first term; this link needs one of the two hypotheses.
+        omega
+        -- <<< GAP g5
+    _ ≤ b + d := by
+        -- >>> GAP g6 (core): raise the second term with the other hypothesis.
+        omega
+        -- <<< GAP g6
+
+/-- Witness: `add_le_add_int` at `a := -2`, `b := 1`, `c := 0`, `d := 3`, where both hypotheses
+hold. -/
+theorem add_le_add_int_witness : (-2 : Int) + 0 ≤ 1 + 3 :=
+  add_le_add_int (-2) 1 0 3 (by decide) (by decide)
 
 end NextSquare

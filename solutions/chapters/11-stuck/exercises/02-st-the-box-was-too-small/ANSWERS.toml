@@ -1,21 +1,21 @@
 # SPDX-License-Identifier: MIT
 # Protected answers of 11-02-st, read from chapters/11-stuck/demos/BoxMissed.lean (its
-# #guard_msgs docstrings). Single strings and no `lesson` key until `--reference` grades lists
-# (DECISIONS/open-07-04-answers-reference.md); the README asks for these exact forms. Restore then:
-#   named_input           = ["none", "None", "NONE", "no input", "No input", "nothing", "Nothing"]
-#   first_failing_input   = ["5", "n = 5", "n=5"]
-#   largest_passing_bound = ["5", "B = 5", "B=5", "n < 5"]
-#   above_the_box         = ["C", "c"]
-# and lesson = "11-02" on each table.
+# #guard_msgs docstrings). Lists and `lesson` keys restored in chapter fixer round 3
+# (DECISIONS/open-11-integrator-requests.md §2); the first entry of each list is the form the
+# README suggests.
 
 [named_input]
-answer = "none"
+answer = ["none", "None", "NONE", "no input", "No input", "nothing", "Nothing"]
+lesson = "11-02"
 
 [first_failing_input]
-answer = "5"
+answer = ["5", "n = 5", "n=5"]
+lesson = "11-02"
 
 [largest_passing_bound]
-answer = "5"
+answer = ["5", "B = 5", "B=5", "n < 5"]
+lesson = "11-02"
 
 [above_the_box]
-answer = "C"
+answer = ["C", "c"]
+lesson = "11-02"

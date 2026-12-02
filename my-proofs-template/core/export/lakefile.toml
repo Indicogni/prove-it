@@ -12,7 +12,8 @@ relaxedAutoImplicit = false
 [[lean_lib]]
 name = "MyProofs"
 
-# An executable, for example the program of lesson 09-06 (its `def main : IO Unit` in Main.lean):
+# An executable, for example the program of lesson 09-06: copy its SortLines.lean into
+# my-proofs/, then uncomment these lines (each file X.lean becomes the module MyProofs.X).
 # [[lean_exe]]
 # name = "sortlines"
-# root = "MyProofs.Main"
+# root = "MyProofs.SortLines"

@@ -44,7 +44,7 @@ theorem insertLt_eq_on_sorted (x : Nat) (ys : List Nat) (h : Sorted ys) :
     by_cases hlt : x < y
     · simp [insertLt, orderedInsert, hlt, Nat.le_of_lt hlt]
     · by_cases heq : x = y
-      · subst heq
+      · rw [← heq] at hy ⊢
         simp [insertLt, orderedInsert, ih hys, orderedInsert_front x ys hy]
       · have hgt : ¬ x ≤ y := by omega
         simp [insertLt, orderedInsert, hlt, hgt, ih hys]

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
-expect     = "sorry inner_claim_false_at_one multiples_renamed multiples_renamed_witness"
+expect     = "sorry divisors_renamed divisors_renamed_witness inner_claim_false_at_zero"
 goal       = "pass"
-locked     = ["inner_claim_false_at_one", "multiples_renamed"]
-witness    = ["multiples_renamed_witness"]
+locked     = ["inner_claim_false_at_zero", "divisors_renamed"]
+witness    = ["divisors_renamed_witness"]
+witness_applies = { divisors_renamed_witness = "divisors_renamed" }
 hypotheses = "all-used"

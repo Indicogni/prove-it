@@ -8,11 +8,6 @@ lesson: 07-05
 
 # Checkpoint 1, blank page: timeouts and retries
 
-> **Not gradable yet.** The grader cannot check this item in place yet: `./prove check --checkpoint 1`
-> prints "not implemented yet", and `./prove check checkpoints/CP1-after-07/spec` prints "nothing
-> to check" without grading anything. Until the checkpoint check lands, "How to check today" in
-> `../README.md` says what works.
-
 ## Requirement
 
 A client retries a failed request. Before retry `k` it waits `s k` seconds, so a retry schedule
@@ -81,16 +76,15 @@ Tactic policy: what the course has introduced by lesson 07-05 on every path, for
 `intro`, `rintro`, `obtain`, `exists`, `refine`, `constructor`, `exact`, `apply`, `unfold`,
 `rw`, `rfl`, `decide`, `calc` and `omega`, and terms such as `exact absurd h h'` (05-03; there
 is no `absurd` tactic) and `▸` (07-02). Not `rw … at`, `rwa` or `funext` (07-03 and 07-04 are
-not on every path), not `simp`, and no library fact the course has not introduced. Until the course registers `+`, `*`, `<` and `≤` for your own lines, write a witness
-as a variable, a numeral or a function of the file applied to one, and leave the arithmetic to
-`omega` after `unfold`. Inside `Bounded` you may write `∀`, `∃`, `∧`, `∨`, `¬`, `→`, `=`, `∣`,
+not on every path), not `simp`, and no library fact the course has not introduced. A witness
+may be any expression, `t + 1` as well as `t`, and a `have` may state a comparison of its own;
+the arithmetic is still `omega`'s, after `unfold`. Inside `Bounded` you may write `∀`, `∃`, `∧`, `∨`, `¬`, `→`, `=`, `∣`,
 numerals and `Covers`; the grader refuses the schedules of Part B there.
 
 ## What the grader checks
 
-Once the checkpoint check lands (see the notice at the top), `./prove check --checkpoint 1` grades
-this file with the rest of the checkpoint, and `./prove check checkpoints/CP1-after-07/spec`
-grades it alone. A pass means the proofs were checked
+`./prove check --checkpoint 1` grades this file with the rest of the checkpoint, and
+`./prove check checkpoints/CP1-after-07/spec` grades it alone. A pass means the proofs were checked
 by the kernel against the locked statements, and in detail:
 
 - Every statement and every object is locked: only the GAP regions are yours.
@@ -106,15 +100,14 @@ by the kernel against the locked statements, and in detail:
   stronger claims, and apply your Part B theorems.
 
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
-kernel replay are hard to fake. The tactic policy and the banned-construct check are
-honour-system level for a learner who owns the files, because you can edit anything on your
-machine. Local runs are not a sandbox: elaborating a Lean file runs code. The sandboxed verdict
-needs a Linux host with unprivileged user namespaces; otherwise it comes from CI.
+kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system
+level for a learner who owns the files, because you can edit anything on your machine. Local runs
+are not a sandbox: elaborating a Lean file runs code. The course plans a sandboxed rung,
+`lake comparator`, through `./prove check --sandbox` and a CI job; both are still being brought up,
+and until they land no sandboxed verdict is in force (lesson 12-05).
 
 If the check fails, read which check and which theorem the report names; for most checks it
 also names a lesson to revisit. Retake on the twin (`./prove check --checkpoint 1 --twin`) after
 at least a day.
 
-Done when: `./prove check --checkpoint 1` prints "goal met: pass" for `spec`. That command does not
-grade yet; until it does, the most a local run can show is the partial check under "How to
-check today" in `../README.md`.
+Done when: `./prove check --checkpoint 1` prints "goal met: pass" for `spec`.

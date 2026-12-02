@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 Angle brackets render like parentheses in the code font
 
-Status: resolved (site owner, 2026-11-30). One request remains for the integrator: a NOTICE.md entry (below). Recorded 2026-11-29 by the chapter 05 fixer, round 1.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); resolved (site owner, 2026-11-30). One request remains for the integrator: a NOTICE.md entry (below). Recorded 2026-11-29 by the chapter 05 fixer, round 1.
 
 ## Evidence
 
@@ -23,3 +23,7 @@ The site self-hosts **Prove It Mono**, a subset of JuliaMono 0.63.2 renamed as t
 Verified: `site/test/lib.test.mjs` ("font: …") reads each WOFF2's `cmap` and checks that every glyph of the reading table, and `⟨ ⟩ ∀ ∃ → ↔ ∧ ∨ ¬ ⊢ ℕ ℝ ✓ ✗ ◆ ●`, is covered. In Chromium (Playwright) on this Linux machine the chapter 05 lessons render `⟨hSigned, hEditor⟩` with distinct angle brackets, and `document.fonts` reports both weights loaded.
 
 Request (integrator): add JuliaMono to `NOTICE.md` as a third-party component: "Prove It Mono, a subset of JuliaMono 0.63.2 by cormullion, SIL Open Font License 1.1, `site/assets/fonts/`". The hand-drawn figures may keep their 14 px brackets; they no longer need them.
+
+## Integrator resolution (2026-12-01)
+
+**Integrator part resolved.** NOTICE.md lists JuliaMono 0.63.2 (as Prove It Mono) under third-party software, with its SIL Open Font License 1.1, and the licences-by-path table names `site/assets/fonts/*.woff2`.

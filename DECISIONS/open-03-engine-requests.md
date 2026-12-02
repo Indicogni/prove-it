@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 Engine requests from the chapter 03 lead
 
-Status: §1 to §3 resolved 2026-12-01 by the engine owner (below); §4 and §5 open (fixer round 2), not blocking. Recorded 2026-11-30 by the chapter 03 lead. None blocks the chapter's definition of done; each has a workaround in place. Item 2 blocks one lab placement (the curriculum's "Spot the Plausible Proof, first use").
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §1 to §3 resolved 2026-12-01 by the engine owner (below); §4 and §5 open (fixer round 2), not blocking. Recorded 2026-11-30 by the chapter 03 lead. None blocks the chapter's definition of done; each has a workaround in place. Item 2 blocks one lab placement (the curriculum's "Spot the Plausible Proof, first use").
 
 ## 1. Four message kinds for `generated/lean-kinds.json`
 
@@ -69,3 +69,10 @@ The grading is right by the overlay rule; the learner's proof is correct.
 **What the chapter does now.** No chapter text names a column. 03-04 reveal b tells the learner to read the first line of the output that contains `error:`.
 
 **Request.** One column base in both lines (Lean's 0-based, or say "column 34 (1-based)").
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§4:** **Resolved (message).** When a learner appends ` by` to the statement line above a GAP, the overlay line says: "… The original line is `theorem even_twenty : IsEven 20 :=`: leave it as it is, and to write a tactic proof put `by` at the start of the GAP region below it." The overlay rule itself is unchanged (§7.6).
+- **§5:** **Resolved.** The "elaborated:" summary counts columns from 0, as Lean's own `file:line:col` line below it does ("line 10, column 33"). Generated outputs were regenerated.

@@ -35,6 +35,8 @@ false for each.
 
 **Part 3.** `admitMany_fill` says that free spaces plus parked cars make the capacity however
 many cars ask to enter. It is locked, and `unfold spaceLeft` followed by `omega` is stuck on it.
+Classify the stuck attempt as shipped (`unfold spaceLeft` then `omega`, no induction), not your
+repair.
 
 ## Required interface
 
@@ -87,10 +89,11 @@ proofs were checked by the kernel against the locked statements, and in detail:
   are refused in your regions.
 
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
-kernel replay are hard to fake. The tactic policy and the banned-construct check are
-honour-system level for a learner who owns the files, because you can edit anything on your
-machine. Local runs are not a sandbox: elaborating a Lean file runs code. The sandboxed verdict
-needs a Linux host with unprivileged user namespaces; otherwise it comes from CI.
+kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system
+level for a learner who owns the files, because you can edit anything on your machine. Local runs
+are not a sandbox: elaborating a Lean file runs code. The course plans a sandboxed rung,
+`lake comparator`, through `./prove check --sandbox` and a CI job; both are still being brought up,
+and until they land no sandboxed verdict is in force (lesson 12-05).
 
 The paper item for this gate is `PAPER.md`; its rubric is "11-gate paper rubric" in
 `chapters/11-stuck/HINTS.md`. If the gate fails, read which check and which theorem the report

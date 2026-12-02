@@ -1,5 +1,5 @@
-05-05-ex2m  DivisorClash.lean  (theorem dvd_three_clash, theorem two_dvd_of_dvd, theorem two_dvd_of_dvd_witness)
+05-05-ex2m  DivisorClash.lean  (theorem dvd_three_clash, theorem divisor_le, theorem divisor_le_witness)
 elaborated: no errors
 chapters/05-connectives/exercises/05-ex2m-a-hidden-divisor-clash/DivisorClash.lean:14:8: warning: declaration uses `sorry`
-chapters/05-connectives/exercises/05-ex2m-a-hidden-divisor-clash/DivisorClash.lean:26:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry dvd_three_clash two_dvd_of_dvd_witness); fill the GAP regions next
+chapters/05-connectives/exercises/05-ex2m-a-hidden-divisor-clash/DivisorClash.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry divisor_le_witness dvd_three_clash); fill the GAP regions next

@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: []
+constructs: [Int.ofNat, Int.negSucc]
 requires: []
 lens: both
 lab: none
@@ -293,7 +293,7 @@ Lean's own `Int` has no such junk. It is an inductive type with two constructors
 #eval Int.negSucc 4
 ```
 
-(`→` is read "to": `Nat → Int` takes a `Nat` and gives an `Int`.) `Int.ofNat n` is the integer n, and `Int.negSucc n` is −(n + 1): {{fact 02-data-you-define/demos/TwoZeros#negSuccFour eval}} for n = 4. On a number line:
+(`→` is read "to": `Nat → Int` takes a `Nat` and gives an `Int`.) The two constructors are {{name Int.ofNat}} and {{name Int.negSucc}}: `Int.ofNat n` is the integer n, and `Int.negSucc n` is −(n + 1): {{fact 02-data-you-define/demos/TwoZeros#negSuccFour eval}} for n = 4. On a number line:
 
 | Integer | −3 | −2 | −1 | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|---|---|---|
@@ -318,7 +318,7 @@ The redesign removes the zombies, not every bad value. Lean accepts a user with 
 #check SessionState.active "" 0 0
 ```
 
-A plain inductive type cannot say "the user is not empty" or "the expiry time lies in the future when the session is created". Rules like those need a type that carries a proof, which chapter 21 builds. And the hidden checks of today's exercises, like every `#guard`, cover the inputs they try and no others.
+A plain inductive type cannot say "the user is not empty" or "the expiry time lies in the future when the session is created". Rules like those need a type that carries a proof, which chapter 21 builds on the software path. And the hidden checks of today's exercises, like every `#guard`, cover the inputs they try and no others.
 
 :::not-proved
 Nothing new beyond {{lesson 02-03}}.

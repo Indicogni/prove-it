@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-05 Lesson 10-05: rows it waits on, deviations from the brief, restore table
 
-Status: open question (integrator). §1 blocks the policy part of the definition of done (§16.2) for the four Lean items of 10-05 until the rows land; nothing else is blocking. Recorded 2026-12-01 by the 10-05 lesson builder. The lesson does not edit `chapter.json`, `figures.json`, the lead's demos, `tools/` or `site/`.
+Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §4 resolved 2026-12-01 by the chapter 10 fixer (round 3, below); no open request. Not blocking: the rows of §1 landed and the four Lean items of 10-05 pass `--reference`. Recorded 2026-12-01 by the 10-05 lesson builder. The lesson does not edit `chapter.json`, `figures.json`, the lead's demos, `tools/` or `site/`.
 
 ## 1. Rows the reference solutions wait on
 
@@ -43,3 +43,11 @@ Status: open question (integrator). §1 blocks the policy part of the definition
 ## 5. Files the lesson added
 
 `examples/SumTo.lean` (LAB model, anchors `z1`, `s1`, `s2`), `examples/DoubledSchedule.lean` (anchors `d0`, `d1`, `d2`), `demos/SimpaBothSides.lean` (anchors `a1` to `a4`), `figures/I65-before-and-after-simp.svg` (I65 was already registered by the lead), five exercise folders `exercises/05-*` with their `solutions/` mirrors, the 10-05 sections of `HINTS.md` and `CONCEPTS.md`. No gate or twin statement is proved by them (`./prove dev facts --only 10 --check`: up to date, no leak).
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved.** The rows landed: `Nat.mul_add` (07-02), `Nat.add_mul` (07-05), `List.length_cons` (10-01), `List.Perm.refl`, `List.Perm.cons`, `List.Perm.trans`, `List.Perm.swap` (10-05), the constructors (02-02) and `≤` (01-02). 10-05-ex2, ex2m and ex3 pass `--reference`. 10-05-ex1 now fails on `simp only [totalWait]` ("not allowed in this exercise"): the engine's new rule that `tactics_deny = ["simp"]` denies every entry of the `simp` kind (`open-03-03-decide-deny-message.md`) reaches `simp only`; that is between the engine owner and chapter 10, not a schedule row.
+
+## Chapter fixer round 3 (2026-12-01): resolved
+
+- **§4: resolved.** The 07-05 row landed: the COMMIT intro and reveal a write `{{name List.length_append}}`. The `#check` fences stay. The `ex1` failure in the integrator resolution is gone on the current engine: `./prove check 10-05-ex1 --reference` prints "goal met: pass … tactics within the 10-05 policy" (as do 10-01-ex1 and 10-ai1).

@@ -19,7 +19,7 @@ export function mount(fig, data, api) {
   const boxes = data.mutants.map((m) => h('input', { type: 'checkbox', name, value: m.id }));
   const rows = data.mutants.map((m, k) => h('li', { class: 'ma-row' },
     h('label', { class: 'opt' }, boxes[k], h('span', { class: 'lid', text: m.id }), ' ',
-      m.kind === 'hand' ? h('span', { class: 'ma-what' }, glyphs(m.what)) : h('span', { class: 'ma-diff' }, `line ${m.line}: `, h('code', {}, glyphs(m.after.trim())))),
+      m.kind === 'hand' ? h('span', { class: 'ma-what' }, glyphs(m.what)) : h('span', { class: 'ma-diff' }, `line ${m.line}: `, h('code', {}, glyphs((m.change || m).before.trim())), ' → ', h('code', {}, glyphs((m.change || m).after.trim())))),
     h('span', { class: 'ma-mark' })));
   const msg = h('p', { class: 'form-msg', role: 'status', 'aria-live': 'polite' });
   const form = h('form', { class: 'commit-form ma-form', novalidate: true },
@@ -28,7 +28,13 @@ export function mount(fig, data, api) {
     h('button', { type: 'submit', class: 'btn primary', text: 'Show what Lean decided' }), msg);
   const result = h('p', { class: 'result', hidden: true });
   const again = h('button', { type: 'button', class: 'again', text: 'Try another statement', hidden: true });
+  // The tick list replaces the static list of mutants, right under the statements and the
+  // selector; the implementation folds away on a phone (open-12-requests §11).
   muts.after(form, result, again);
+  muts.hidden = true;
+  if (muts.previousElementSibling?.classList.contains('lbl')) muts.previousElementSibling.hidden = true;
+  const impl = stat.querySelector('details.ma-impl');
+  if (impl && api.narrow()) impl.open = false;
   reveal.hidden = true;
 
   function reset() {

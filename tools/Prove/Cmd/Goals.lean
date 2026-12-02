@@ -31,7 +31,11 @@ declaration, and each message index is replaced by the message (`severity`, `tex
 def stepperSteps (w : WorkerOutput) : Array Json := Id.run do
   let isContainer := fun (s : WStep) => (s.kind == "by" || s.kind == "cdot") &&
     w.steps.any fun t => t.decl == s.decl && t.range.inside s.range
-  let keep := w.steps.filter (!isContainer ·)
+  -- the inner `intro hView` of `intro hVerified hView` is part of its parent's step
+  -- (open-04-engine-requests §2, open-CP1-engine-requests §5)
+  let isInner := fun (s : WStep) => w.steps.any fun p => p.decl == s.decl && s.range.inside p.range &&
+    (p.kind == s.kind || ((s.kind == "ident" || s.kind == "hole") && p.kind != "by" && p.kind != "cdot"))
+  let keep := w.steps.filter fun s => !isContainer s && !isInner s
   let moved := fun (s : WStep) => Id.run do
     let mut ms := s.messages
     for p in w.steps.filter isContainer do
@@ -85,7 +89,10 @@ def cmdGoals (c : Ctx) (args : List String) : IO UInt32 := do
     IO.println (if s.failed then "  after: this step failed" else s!"  after:\n{goalsText s.after}")
   | none =>
     unless args.contains "--json" do
-      for s in w.steps do
+      -- the steps the stepper shows (no `by` block, no binder of a several-name `intro`), with
+      -- the goals after each (open-CP1-engine-requests §5)
+      for j in stepperSteps w do
+        let .ok (s : WStep) := fromJson? (j.setObjVal! "messages" (toJson ([] : List Nat))) | continue
         let tag := (s.anchor.map (s!"  @{·}")).getD "" ++ (s.label.map (s!"  [{·}]")).getD ""
         IO.println s!"{s.n}. line {s.range.line}: {s.tactic}{tag}  ->  {if s.failed then "failed" else s!"{s.after.size} goals"}"
   return exitPass
@@ -128,9 +135,5 @@ def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
     unless bad.isEmpty do code := exitFail
     IO.println s!"{if probe then "" else d.kind ++ " "}{d.name}: axioms: {shown} ({verdict})"
   return code
-
-/-- `./prove deps <file>`: declaration graph with sorry status (lands before chapter 36). -/
-def cmdDeps (_c : Ctx) (_args : List String) : IO UInt32 :=
-  notImplementedIO "Prove.cmdDeps (lands before chapter 36)"
 
 end Prove

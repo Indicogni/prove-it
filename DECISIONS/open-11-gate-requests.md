@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-gate Gate 11, twin, review, AI item and Mixed item: what waits on others
 
-Status: open question (integrator: §1; engine owner: §2, §3, §4; record only: §5, §6, §7, §8).
+Status: resolved; §1 and §3 chapter applied 2026-12-01 (fixer round 3, below). Engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator: §1; engine owner: §2, §3, §4; record only: §5, §6, §7, §8).
 §1 is **blocking** for §16.2: the gate, twin, review, AI and Mixed references fail check 12 until
 the rows land, so chapter 11 is not done. §3 is **blocking** for the item as designed (`banned =
 "gate"`); fixer round 1 works around it (§3, "Chapter applied"). §4 makes `./prove dev vacuity
@@ -198,3 +198,28 @@ remaining` from `remaining < cost + reserve`.
   --reference` reports "every wrong version rejected".
 - **Cheats.** CI does not read `cheats/`. Each cheat's walk is recorded in `AUDIT-LOG/11.md`
   (fixer round 1) with its command; CI request: `open-11-integrator-requests.md` §5.
+
+## Integrator resolution (2026-12-01)
+
+- **§1: resolved** (`open-11-construct-rows.md`).
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§2:** **Resolved.** Check 13 skips a theorem with no hypothesis, and a proof term too deep to walk is reported as "the proof term of `…` is too deep to inspect for unused hypotheses" (skipped), never as an engine error.
+- **§3:** **Resolved (blocking).** In a starter, a syntax-lint finding on a line inside a `-- @shipped` region is a policy failure, not a frame failure, so `expect = "policy set_option"` is met (selftest row 230). Chapter 11: restore `banned = "gate"` on `11-ai1`.
+- **§4:** **Resolved.** (a) as open-11-01-fix-the-code-items §2; (b) the guard's refutation file keeps the protected bodies of the other definition regions and puts only proofs back to `sorry`.
+
+## Chapter applied (2026-12-01, fixer round 3)
+
+- **§1.** The five references pass on the real tree:
+  - `11-gate` and `11-gate-twin` (`--gate 11 [--twin] --reference`): "goal met", "every wrong version rejected", "tactics within the 11-03 policy".
+  - `11-review`, `11-mx` and `11-ai1` (`./prove check <ID> --reference`): "goal met: pass".
+- **§3 restore.** `11-ai1`'s `check.toml` is back to `banned = "gate"`.
+  - Starter: `./prove check 11-ai1` → "starter state: the AI item as shipped; judge it before you change anything". The two shipped lines are now policy failures.
+  - Tactic-level `set_option` is now registered (entry `set-option-pp`, 11-06, `pp.*` only; `open-11-06-tactic-set-option.md`), so the item adds `tactics_deny = ["set-option-pp"]`. The gate lint lets `pp.*` options through.
+  - Scratch copy `.prove-out/scratch/11-fix3/course`, with the reference plus `set_option pp.explicit true in` before `rw [invoiceNo_eq]`. Without the deny: "goal met: pass". With `tactics_deny = ["set_option"]` it also passed, because a deny names an entry id or a syntax kind, not a display name. With `["set-option-pp"]`: "policy: `set_option pp.explicit true in` is not allowed in this exercise".
+  - A learner who keeps `set_option maxRecDepth 100000 in`: "syntax-lints: `set_option` is not allowed in this exercise".
+- **§2 restore.** `hypotheses` on `11-ai1` is back to `"all-used"`, since check 13 now skips a theorem with no hypothesis. Starter and reference verdicts are unchanged.
+- `ANSWER.md` and the README no longer describe the "refused in gates" warning: the item refuses both options itself.

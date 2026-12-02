@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "math package: the Mathlib exercise as shipped is in its starter state"
+item    = "31-03-ex1"
+command = "check"
+verdict = "starter"
+exit    = 0
+message = 'starter state: as shipped, as expected'
+owner   = "CLI"
+needs   = "math"

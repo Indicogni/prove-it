@@ -6,11 +6,11 @@ per file named like the file, and check it with `./prove check my-proofs/MyProof
 -/
 namespace MyProofs
 
-/-- An example to replace: doubling a number gives an even number. -/
+/-- An example to replace: doubling a number. -/
 def double (n : Nat) : Nat := n + n
 
 #guard double 21 == 42
 
-theorem double_even (n : Nat) : ∃ k, double n = 2 * k := ⟨n, by unfold double; omega⟩
+theorem double_21 : double 21 = 42 := by decide
 
 end MyProofs

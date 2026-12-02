@@ -163,7 +163,9 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Nat.le_of_dvd"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -186,7 +188,9 @@
         "constructor",
         "·"
       ],
-      "constructs": [],
+      "constructs": [
+        "Nat.pos_of_dvd_of_pos"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -217,7 +221,10 @@
         "apply",
         "assumption"
       ],
-      "constructs": [],
+      "constructs": [
+        "Nat.dvd_add",
+        "Nat.dvd_antisymm"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -279,8 +286,7 @@
       "introduces": [],
       "constructs": [
         "#print",
-        "show … from",
-        "by"
+        "show … from"
       ],
       "requires": [],
       "misconceptions": [

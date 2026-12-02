@@ -54,7 +54,12 @@ Witnesses: the hidden theorems `tenth_lt_witness`, `digits_mul_ten_witness` and
 **Tactic policy.** The same as the primary gate: the tactics and constructs the course has
 introduced by lesson 09-03, on every path through it. So `rw … at`, `rwa`, `funext`,
 `fun_induction`, `fun_cases`, `induction … using` and `simp` are refused, and `split` is allowed.
-No library lemma the course has not introduced.
+The library facts you may use are the primary gate's list: `List.mem_cons`, the order facts of
+chapter 06 (`Nat.le_refl`, `Nat.le_trans`, `Nat.lt_trans`, `Nat.zero_le`, `Nat.lt_add_one`,
+`Nat.lt_irrefl`, `Nat.not_lt_zero`), the arithmetic facts of 07-02, `Nat.mod_lt`, and the terms
+`Or.inl`, `Or.inr`, `And.intro`, `False.elim`, `Eq.symm` and `Eq.trans`. Every other library name
+is refused, `List.mem_cons_self` among them. To prove `x ∈ x :: xs`, write
+`rw [List.mem_cons]`, then `left`, then `rfl`.
 
 ## What the grader checks
 
@@ -74,9 +79,10 @@ kernel against the locked statement, and in detail:
 
 How much to trust a local pass: the statement lock, the axiom list, the definition check and the
 kernel replay are hard to fake. The tactic policy and the banned-construct check are honour-system
-level for a learner who owns the files. Local runs are not a sandbox: elaborating a Lean file
-runs code. The sandboxed verdict needs a Linux host with unprivileged user namespaces; otherwise
-it comes from CI.
+level for a learner who owns the files. Local runs are not a sandbox: elaborating a Lean file runs
+code. The course plans a sandboxed rung, `lake comparator`, through `./prove check --sandbox` and a
+CI job; both are still being brought up, and until they land no sandboxed verdict is in force
+(lesson 12-05).
 
 The paper item is `PAPER.md` in this folder; its rubric is "09-gate-twin paper rubric" in
 `chapters/09-recursion-and-specs/HINTS.md`.

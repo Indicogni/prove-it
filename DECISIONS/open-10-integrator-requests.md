@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 Integrator requests from the chapter 10 lead
 
-Status: open question (integrator). §1 blocks the chapter's graded items until the rows land (definition of done, §16.2: every reference solution passes its policy); the rest is not blocking. Recorded 2026-12-01 by the chapter 10 lead. Evidence: a policy spike on a scratch copy, one throwaway item per lesson graded with `./prove --root <scratch> check 10-0L-ex1 --reference` against the current registries and `site/paths.json`.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); chapter requests §4 and §9 (rerun) resolved 2026-12-01 by the chapter 10 fixer (round 3, below); no open chapter or integrator request; one engine request filed in `open-10-engine-requests.md` §7. §1 blocks the chapter's graded items until the rows land (definition of done, §16.2: every reference solution passes its policy); the rest is not blocking. Recorded 2026-12-01 by the chapter 10 lead. Evidence: a policy spike on a scratch copy, one throwaway item per lesson graded with `./prove --root <scratch> check 10-0L-ex1 --reference` against the current registries and `site/paths.json`. Site requests resolved 2026-12-01 by the site owner (7; a note under each).
 
 ## 1. Library constants chapter 10 introduces (rows for `generated/schedule.constructs.json`)
 
@@ -52,6 +52,8 @@ Status of §1 and §2: **still open, blocking the policy part of §16.2** for 10
 
 **Request.** Let `code.goal-inline` wrap (for example `white-space: normal; overflow-wrap: anywhere`), or render a long inline goal as a block.
 
+**Site owner, 2026-12-01: resolved.** As `open-09-06-front-matter-constructs.md` §2.
+
 ## 8. Fixer round 1 (2026-12-01, chapter 10 fixer)
 
 **§1, §2 and §6 are still open and still block the policy part of §16.2.** Today, on the real registry, `./prove check <ID> --reference` fails for 10-05-ex2, 10-05-ex2m, 10-05-ex3, 10-mx, 10-review, `--gate 10` and `--gate 10 --twin`; the failing names are `List.nil`, `List.cons`, `Nat.zero`, `Nat.succ`, `Nat.mul_add`, `Nat.add_mul`, `List.length_cons`, `List.Perm.cons`, `List.Perm.trans`, `List.Perm.swap`, `«term_≤_»` and `«term_<_»` (the verdict lines are in `AUDIT-LOG/10.md`, fixer round 1). With the rows added to a scratch copy's `generated/constructs.core.json`, and `«term_≤_»`/`«term_<_»` registered at **both 01-02 and 01-00**, every reference, every gate and twin mutant (M1–M8) and every hint-3 recipe walked behaves as intended. 10-05-ex2m changed (now `sumByFour_eq`, same rows). 10-04-ex1 no longer needs `List.length_append` (its g1 is now arithmetic with registered names), but lesson 10-04 still recommends `simp only [List.length_append]` then `omega` for its worked lengths goal, so 07-05's `List.length_append` row is still wanted.
@@ -86,3 +88,22 @@ Status of §1 and §2: **still open, blocking the policy part of §16.2** for 10
 **Form of the references.** Every blocked reference keeps the `induction … with | nil => … | cons d ds ih => …` (and `| zero`/`| succ k ih`) form that chapter 08 teaches; none is rewritten to dodge a row.
 
 **Not done until rerun.** Chapter 10 is not done until, after the rows land and `./prove dev constructs` has run, each of these prints "goal met: pass" on the repository: `./prove check 10-05-ex1 --reference`, `10-05-ex2`, `10-05-ex2m`, `10-05-ex3`, `10-mx`, `10-review`, `./prove check --gate 10 --reference` and `./prove check --gate 10 --twin --reference`; and both gate mutant sets (M1–M8 of the gate and of the twin, `solutions/chapters/10-automation/gate/mutants/` and `…/gate/twin/mutants/`) are rerun over a scratch copy of the real repository, each failing for the reason in its `WHAT.md`. The results go into `AUDIT-LOG/10.md`.
+
+## Integrator resolution (2026-12-01)
+
+- **§1 (schedule): resolved** as chapter 10 proposed: 10-01 `List.length_cons`, `List.length_nil`, `List.length_singleton`, `Nat.gcd`, `Nat.gcd_zero_left`, `Nat.gcd_zero_right`, `Nat.gcd_mul_right_right`, `Nat.dvd_mul_right`; 10-02 `DecidableEq`, `DecidablePred`, `Nat.decEq`; 10-05 `List.Perm.refl`, `List.Perm.cons`, `List.Perm.trans`, `List.Perm.swap`.
+- **§2, §6, §9: resolved.** Constructors at 02-02 (02-00), `≤`, `<` at 01-02, `+` at 01-01 (01-00); `Nat.mul_add` and `Nat.add_mul` at 07-02 and 07-05. Gate 10 Part B has its legal route: both gate references pass.
+- **§8: resolved.** Keys `attr-simp` and `attr-grind` (registry and schedule). There is no global figure register to mirror: each chapter's `figures/figures.json` is the register, and `split-check` reads I66 and I66b there.
+- Remaining chapter 10 failures (10-01-ex1, 10-05-ex1, 10-ai1: `simp only …` "not allowed in this exercise") come from the engine's deny-by-kind change, not from rows.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1 (registry):** **Resolved (engine half).** Registered with `#check` demo regions: `List.length_cons`, `List.length_nil`, `List.length_singleton`, `Nat.gcd`, `Nat.gcd_zero_left`, `Nat.gcd_zero_right`, `Nat.gcd_mul_right_right`, `Nat.dvd_mul_right`, `DecidableEq`, `DecidablePred`, `Nat.decEq`, `List.Perm.refl`, `List.Perm.cons`, `List.Perm.trans`, `List.Perm.swap`.
+
+## Chapter fixer round 3 (2026-12-01): §4 and §9 rerun resolved
+
+- **§4: resolved.** `math/chapters/10-automation/live/PrimeByNormNum.lean` is in the math package and elaborates (`lake env lean`, exit 0, no message); 10-02's `:::from-math` carries the live link (`open-10-02-deciders.md`, round 3).
+- **§9 rerun: done, chapter 10 is done.** On the repository, after the rows: `./prove check <ID> --reference` prints "goal met: pass" for 10-05-ex1, 10-05-ex2, 10-05-ex2m, 10-05-ex3, 10-mx and 10-review; `--gate 10 --reference` and `--gate 10 --twin --reference` print "goal met: pass … tactics within the 10-05 policy" and "goal met: every answer matches the protected answers (1 question)". Both mutant sets, M1–M8 of the gate and of the twin, rerun over a scratch copy of the real repository (`.prove-out/scratch/fix10r3/root`), each with the protected Part C letter: each prints "goal not met" for the reason in its `WHAT.md` and for nothing else (no row finding is left). `node scripts/ci/gate-attacks.mjs --only 10`: 16 attacks run, 16 refused. Verdict lines in `AUDIT-LOG/10.md`, fixer round 3.
+- **New, engine owner:** adding a math folder for chapter 10 exposed a collision in `./prove dev facts` between the core and math chapters of one number (`open-10-engine-requests.md` §7).

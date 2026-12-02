@@ -62,7 +62,7 @@ For each goal, predict which candidates close it before you look. Every goal has
 :::
 
 :::reveal a
-It ruled out `x = 0`. Natural-number subtraction stops at 0 ({{lesson 01-02}}): `0 - 1` is `0`. Evaluate the left side at 0 and at 1 (`demos/SubAtZero.lean`): `0 - 1 + 1` gives {{fact 10-automation/demos/SubAtZero#zero eval}}, and `1 - 1 + 1` gives {{fact 10-automation/demos/SubAtZero#one eval}}. At 0 the claim says the first of these equals 0, which is false. At 1 it holds, and for every larger `x` the subtraction does not stop early. So the claim fails at exactly one input, and `h : 0 < x` removes that input.
+It ruled out `x = 0`. Natural-number subtraction stops at 0 ({{lesson 01-02}} or {{lesson 01-00}}): `0 - 1` is `0`. Evaluate the left side at 0 and at 1 (`demos/SubAtZero.lean`): `0 - 1 + 1` gives {{fact 10-automation/demos/SubAtZero#zero eval}}, and `1 - 1 + 1` gives {{fact 10-automation/demos/SubAtZero#one eval}}. At 0 the claim says the first of these equals 0, which is false. At 1 it holds, and for every larger `x` the subtraction does not stop early. So the claim fails at exactly one input, and `h : 0 < x` removes that input.
 :::
 
 :::misconception M46 src=chapters/10-automation/demos/OmegaProduct.lean
@@ -109,7 +109,7 @@ If you picked "`omega` knew the claim holds and needed a hint", you treated `ome
 
 A **decision procedure**, or **decider**, for a class of questions is a procedure that, on every question of the class, stops with a correct yes or no. The class is its **territory**: the goals on which it is sure to stop with a correct yes or no.
 
-Lean's tools approximate that idea: `decide` is limited by instance search and by how much it may compute, and `omega`'s documentation says it is not yet a full decision procedure. On a goal you give it, a tool does one of three things. It proves the goal; it says the goal is false; or it stops for a reason that is not about truth, such as a variable it cannot handle, a definition it cannot see through, or a limit on computation. Inside its territory only the first two happen; the third means the goal was outside it, or the tool lacked something it needs.
+Lean's tools approximate that idea: `decide` is limited by instance search and by how much it may compute, and `omega`'s documentation calls it not yet a full decision procedure. On a goal you give it, a tool does one of three things. It proves the goal; it says the goal is false; or it stops for a reason that is not about truth, such as a variable it cannot handle, a definition it cannot see through, or a limit on computation. Inside its territory only the first two happen; the third means the goal was outside it, or the tool lacked something it needs.
 
 The third outcome matters most: a failure is not a "no" unless the tool says "no".
 
@@ -157,10 +157,10 @@ The tactic {{tactic decide}} does this in one step. It finds the instance, evalu
 
 That is a refutation, not an empty search.
 
-The library also names kinds of instance, such as `DecidableEq`, which `deriving DecidableEq` writes for your structure ({{lesson 02-05}}). The deeper block below has their cards.
+The library names kinds of instance, such as `DecidableEq`, which `deriving DecidableEq` writes for your structure ({{lesson 02-05}}). The deeper block below has their cards.
 
 :::deeper Library names used here
-`DecidableEq` says equality on a type can be decided. `DecidablePred` says a predicate can be decided at every input, and `Nat.decEq` is the instance for `n = m` on natural numbers. The cards are pinned in `demos/DeciderCards.lean`. Read `Sort (max 1 u)` as "a type"; universe levels come later in the course.
+{{name DecidableEq}} says equality on a type can be decided. {{name DecidablePred}} says a predicate can be decided at every input, and {{name Nat.decEq}} is the instance for `n = m` on natural numbers. The cards are pinned in `demos/DeciderCards.lean`. Read `Sort (max 1 u)` as "a type"; universe levels come later in the course.
 
 ```lean
 /-- info: DecidableEq.{u} (α : Sort u) : Sort (max 1 u) -/
@@ -179,15 +179,15 @@ The library also names kinds of instance, such as `DecidableEq`, which `deriving
 ```
 :::
 
-Closed is not enough: `decide` refuses the closed `∀ n : Nat, n + 0 = n` (reveal b), because no program checks every natural number, so Lean finds no instance. `decide` needs an instance whose `Bool` evaluates within Lean's limits. A `∀` over a bounded range has one: in {{lesson 03-01}}, `demos/DecideBounded.lean` proved a claim about every `n < 3` by `decide`.
+Closed is not enough: `decide` refuses the closed `∀ n : Nat, n + 0 = n` (reveal b), because no program checks every natural number, so Lean finds no instance. A `∀` over a bounded range has one: in {{lesson 03-01}}, `demos/DecideBounded.lean` proved a claim about every `n < 3` by `decide`.
 
 ### Where `decide` stops
 
-**A variable.** `decide` needs a closed goal, and `n % 2 = 0 ∨ n % 2 = 1` with a free variable `n` is not one (`demos/DecideFreeVars.lean`):
+**A variable.** `n % 2 = 0 ∨ n % 2 = 1` has a free variable `n`, so it is not closed (`demos/DecideFreeVars.lean`):
 
 {{output 10-automation/demos/DecideFreeVars}}
 
-Its Hint names `+revert`, an option this course does not use.
+Its Hint names `+revert`, which this course does not use.
 
 :::fold Write something before opening: what would +revert change, and would decide then succeed?
 It turns the free `n` into a `∀ n` in front of the goal, which makes the goal closed, and then the search fails as above: there is no instance for a claim about every natural number (`demos/DecideRevert.lean`). What makes a claim with a variable decidable is a bounded range, as with "every entry of this fixed list" in the retry list below.
@@ -319,7 +319,7 @@ error: failed to compile definition, consider marking it as 'noncomputable' beca
 
 ### `omega`, opened
 
-{{tactic omega}} is a procedure for linear arithmetic over `Nat` and `Int`, with variables. Its documentation (the [reference manual](https://lean-lang.org/doc/reference/4.36.0/Tactic-Proofs/Tactic-Reference/#omega)) lists what it reads: `=`, `<`, `≤` and `k ∣ x` with `k` a fixed number, their negations, `/` and `%` by fixed numbers, truncated subtraction, `min` and `max`.
+{{tactic omega}} is a procedure for linear arithmetic over `Nat` and `Int`, with variables. Its documentation (the [reference manual](https://lean-lang.org/doc/reference/4.36.0/Tactic-Proofs/Tactic-Reference/#omega)) lists what it reads: `=`, `<`, `≤` and `k ∣ x` with `k` a fixed number, their negations, `/` and `%` by fixed numbers, truncated subtraction, `min` and `max`. It usually proves a true claim built from these, not always: `chapters/11-stuck/demos/RemainderSplit.lean` pins one it does not prove in one step.
 
 :::lean src=chapters/10-automation/demos/OmegaTerritory.lean
 `omega` proves every claim in this file, including the one `decide` refused:
@@ -353,7 +353,7 @@ theorem square_le_square (x y : Nat) (h : x ≤ y) : x * x ≤ y * y := by
 - Lean underlines the `omega` line, line {{fact 10-automation/demos/OmegaProduct first_error_line}} of the file. `omega` moves `Nat` facts into `Int`: every letter stands for a cast `↑` (read "cast") of a natural number, and each line ending `≥ 0` says one is not negative.
 - "a possible counterexample may satisfy the constraints": some values of the letters might satisfy every constraint `omega` could read, with the opposite of the goal; it prints no values. The `where` lines name the letters: `a` and `b` are `y` and `x`; `c` and `d` are the products `x * x` and `y * y`, two atoms.
 - Read the constraints with the letters: `a - b ≥ 0` is the hypothesis `x ≤ y`, and `c - d ≥ 1` is the opposite of the goal. Nothing links `c` to `b`, or `d` to `a`, so `c` larger than `d` breaks nothing `omega` can see.
-- The real cause: the claim is outside the territory, not false. The fix is an idea `omega` cannot find, a fact about multiplying inequalities, named by hand; lesson 11-03 shows how to find such a lemma.
+- The real cause: the claim is outside the territory, not false. The fix is an idea `omega` cannot find, a fact about multiplying inequalities, named by hand; {{lesson 11-03}} shows how to find such a lemma.
 :::
 
 A failure has three readings: the claim is false, it is outside the territory, or the tool lacks what it needs. When the report does not say which, test inputs. Side by side, with this lesson's examples:
@@ -400,7 +400,7 @@ Claim: 221 is not prime. Suppose it were. Then no number `m` with `2 ≤ m < 221
 :::
 
 :::not-proved
-`not_prime_91` and `not_prime_221` are kernel-checked, with the axiom list {{fact 10-automation/examples/NotPrime axioms}}. A `decide` proof is the evidence inside the instance, which the kernel checks by evaluating the `Bool` again; `native_decide` (lesson 23-05) would trust compiled code instead. Nothing here covers another number, or shows that the course's `Prime` matches your textbook's; that is your reading of the definition. For the retry list, `decide` checked facts about this list; which statuses deserve a retry is the policy's choice.
+`not_prime_91` and `not_prime_221` are kernel-checked, with the axiom list {{fact 10-automation/examples/NotPrime axioms}}. A `decide` proof is the evidence inside the instance, which the kernel checks by evaluating the `Bool` again; `native_decide` ({{lesson 23-05}}) would trust compiled code instead. Nothing here covers another number, or shows that the course's `Prime` matches your textbook's; that is your reading of the definition. For the retry list, `decide` checked facts about this list; which statuses deserve a retry is the policy's choice.
 :::
 
 :::from-code
@@ -408,7 +408,7 @@ A `Decidable p` instance is like a function that returns a `bool` together with 
 :::
 
 :::from-math
-In the logician's sense a class of sentences is decidable when one algorithm settles every member. Presburger (1929) showed that the arithmetic of the integers with addition, and no multiplication between variables, is decidable. With multiplication it is not: that follows from the work of Gödel (1931) and Church (1936). `omega` follows Pugh's Omega test (1991). <!-- lint-allow: number reason=a publication year, not a count --> It works on goals whose variables are all universally quantified, and its documentation says it leaves out part of Pugh's algorithm (the "dark" and "grey shadows"), which is why it calls itself not yet a full decision procedure. Mathlib's `norm_num` (lesson 31-03) settles prime claims such as the ones `decide` stops on here.
+In the logician's sense a class of sentences is decidable when one algorithm settles every member. Presburger (1929) showed that the arithmetic of the integers with addition, and no multiplication between variables, is decidable. With multiplication it is not: that follows from the work of Gödel (1931) and Church (1936). `omega` follows Pugh's Omega test (1991). <!-- lint-allow: number reason=a publication year, not a count --> It works on goals whose variables are all universally quantified, and its documentation says it leaves out part of Pugh's algorithm (the "dark" and "grey shadows"), which is why it calls itself not yet a full decision procedure. Mathlib's `norm_num` ({{lesson 31-03}}) settles prime claims such as the ones `decide` stops on here: the math package's `live/PrimeByNormNum.lean` proves that 221 is not prime and that 173 is prime, each with one `norm_num`, for Mathlib's own `Nat.Prime`. Optional and ungraded: {{live 10-automation/live/PrimeByNormNum}}
 :::
 
 ## IN YOUR EDITOR
@@ -435,7 +435,7 @@ The example file on its own:
 
 **Core, code** (`10-02-ex2`, about 8 minutes): a closed fact about the retry list, then the same fact for a variable status. In your browser: {{live 10-automation/exercises/02-ex2-the-retry-list/RetryCodes}}
 
-**Core, math** (`10-02-ex2m`, about 8 minutes): 187 is not prime, where `decide` stops, and 101 is prime. In your browser: {{live 10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot}}
+**Core, math** (`10-02-ex2m`, about 12 minutes): 187 is not prime, where `decide` stops, and 101 is prime; then a `Nat` difference cast to `Int`, proved with `b ≤ a` and refuted without it. In your browser: {{live 10-automation/exercises/02-ex2m-is-187-prime/PrimeOrNot}}
 
 Off the clock: **read the proof state** (`10-02-st`), four answers about `omega`'s report on the two squares. It is the M46 revisit in practice: say which letters are atoms before you say why `omega` failed.
 

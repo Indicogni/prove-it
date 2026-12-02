@@ -1,6 +1,0 @@
-# SPDX-License-Identifier: MIT
-expect     = "sorry dvd_left_iff_of_mutual mutual_witness"
-goal       = "pass"
-locked     = ["dvd_left_iff_of_mutual"]
-witness    = ["mutual_witness"]
-hypotheses = "all-used"

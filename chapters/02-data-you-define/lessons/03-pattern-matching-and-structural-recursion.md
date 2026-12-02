@@ -9,10 +9,11 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [match … with, "|", _, ∘, "|>"]
+constructs: [match … with, "|", _, ∘, "|>", List.length, List.map]
 requires: []
 lens: both
-lab: none
+lab: evaluation-stepper
+lab_model: 02-data-you-define/examples/ListLength
 figures: [I44]
 recall: [02-02-a, 02-02-b, 01-03-b]
 skills: [abstraction, adversarial-inputs]
@@ -102,49 +103,27 @@ Now evaluate `length [10, 20, 30]` by hand, one frame at a time. At each frame, 
 
 1. `length [10, 20, 30]` becomes `length [20, 30] + 1`. Row `_ :: rest`, with `rest = [20, 30]`.
 
-Write frames 2 to 5 yourself, on paper or in a comment, each with the row it uses, until no call of `length` is left and the additions give a number. Then open the fold.
+Write frames 2 to 5 yourself, on paper or in a comment, each with the row it uses, until no call of `length` is left and the additions give a number.
 
-:::fold Write something before opening: frames 2 to 5 of length [10, 20, 30]
-2. `length [20, 30] + 1` becomes `(length [30] + 1) + 1`. The same row, on the tail.
-3. `(length [30] + 1) + 1` becomes `((length [] + 1) + 1) + 1`. The same row; this time `rest` is `[]`.
-4. `((length [] + 1) + 1) + 1` becomes `((0 + 1) + 1) + 1`. Row `[]`: no call is left.
-5. The additions give {{fact 02-data-you-define/demos/LengthSteps#lengthValue eval}}.
+Do the same for `append [1, 2] [3]`. The first frame, as a model:
 
-The course's demo `LengthSteps.lean` writes each frame and the next as an equation, and `rfl`, the test from {{lesson 01-05}}, accepts each line:
+1. `append [1, 2] [3]` becomes `1 :: append [2] [3]`. Row `x :: rest`: keep `x` in front, append the tail.
 
-```lean
-example : length [10, 20, 30] = length [20, 30] + 1 := rfl
-example : length [20, 30] + 1 = (length [30] + 1) + 1 := rfl
-example : (length [30] + 1) + 1 = ((length [] + 1) + 1) + 1 := rfl
-example : ((length [] + 1) + 1) + 1 = ((0 + 1) + 1) + 1 := rfl
-example : ((0 + 1) + 1) + 1 = 3 := rfl
-```
+Write the remaining frames yourself. Then step through both traces below and compare each frame with yours.
 
-Each line is a true equation because both sides compute to {{fact 02-data-you-define/demos/LengthSteps#lengthValue eval}}. `rfl` does not check that the right side is one rewriting step away from the left: the same demo has two more lines it accepts, one that skips three frames and one that is no step of `length` at all.
+:::lab evaluation-stepper model=02-data-you-define/examples/ListLength caption="What you're looking at: length [10, 20, 30] and append [1, 2] [3], one row of the definition per frame, until no call is left. Lean checked every pair of neighbouring frames by rfl."
+Press **Next** and read each "why" before the next frame. At which frame does the row `[]` take over, and what is left after it?
+:::
+
+:::fold Write something before opening: Lean accepted each pair of neighbouring frames by rfl. Does that check that each frame is one row of the definition away from the last?
+No. `rfl`, the test from {{lesson 01-05}}, checks that both sides compute to the same value. It does not check that the right side is one rewriting step away from the left. The course's demo `LengthSteps.lean` has two lines that `rfl` accepts although neither is one step: the first skips three frames, and the second is no step of `length` at all:
 
 ```lean
 example : length [10, 20, 30] = ((0 + 1) + 1) + 1 := rfl
 example : length [10, 20, 30] = length [7, 8, 9] := rfl
 ```
 
-So the frames are your reading of the rows, and the `rfl` lines confirm only that no frame changed the value.
-:::
-
-Do the same for `append [1, 2] [3]`. The first frame, as a model:
-
-1. `append [1, 2] [3]` becomes `1 :: append [2] [3]`. Row `x :: rest`: keep `x` in front, append the tail.
-
-Write the remaining frames yourself before you open the fold.
-
-:::fold Write something before opening: the remaining frames of append [1, 2] [3]
-2. `1 :: append [2] [3]` becomes `1 :: 2 :: append [] [3]`. The same row.
-3. `1 :: 2 :: append [] [3]` becomes `[1, 2, 3]`. Row `[]` gives `ys`, here `[3]`, and `1 :: 2 :: [3]` is written `[1, 2, 3]`.
-
-```lean
-example : append [1, 2] [3] = 1 :: append [2] [3] := rfl
-example : 1 :: append [2] [3] = 1 :: 2 :: append [] [3] := rfl
-example : 1 :: 2 :: append [] [3] = [1, 2, 3] := rfl
-```
+Both are true equations, because each side computes to {{fact 02-data-you-define/demos/LengthSteps#lengthValue eval}}. So the frames are your reading of the rows, and the `rfl` checks confirm only that no frame changed the value.
 :::
 
 In the playground, the line `#eval append [1, 2] [3]` prints {{fact 02-data-you-define/examples/ListLength#appendValue eval}}. Then try commit a for yourself: delete the row `| [] => 0` from `length` and read what Lean says before you put it back.
@@ -320,7 +299,7 @@ A `match` on an inductive type is a `switch` whose cases Lean checks against the
 Nothing in `length` counts. There is no loop variable and no "stop when i reaches n". The data stops the recursion: a list has finitely many conses, and every call removes one. This is **structural recursion**: each recursive call gets a piece that the input was built from. Lean checks this when you define the function, by looking for an argument that gets smaller at every call. If it finds one, the definition is accepted and is sure to stop on every input.
 
 :::fold Write something before opening: what does Lean say if the recursive call gets the whole list back, `badLength (x :: rest) + 1`?
-Lean refuses the definition, before any code runs. Its message, from the course's demo `NotSmaller.lean`, is below. "Failed to infer structural recursion" says that no argument is passed a piece of itself, and "failed to eliminate recursive application" names the call that is not on a piece: `x :: rest` is the input itself. Lean then tries a second method: it looks for a **measure**, a number computed from the arguments that gets smaller at every call. That fails too, and the last lines are a proof goal Lean could not close, `False` (chapter 04 teaches how to read one). The "possible solutions" in the message are tools of lesson 09-03, for a decrease that is real but not structural. A function that would loop forever is refused before it exists.
+Lean refuses the definition, before any code runs. Its message, from the course's demo `NotSmaller.lean`, is below. "Failed to infer structural recursion" says that no argument is passed a piece of itself, and "failed to eliminate recursive application" names the call that is not on a piece: `x :: rest` is the input itself. Lean then tries a second method: it looks for a **measure**, a number computed from the arguments that gets smaller at every call. That fails too, and the last lines are a proof goal Lean could not close, `False` (chapter 04 teaches how to read one). The "possible solutions" in the message are tools of {{lesson 09-03}}, for a decrease that is real but not structural. A function that would loop forever is refused before it exists.
 
 {{output 02-data-you-define/demos/NotSmaller}}
 :::

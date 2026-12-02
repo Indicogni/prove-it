@@ -169,7 +169,9 @@
         "∧",
         "⟨hp, hq⟩",
         "And",
-        "fun h => h"
+        "fun h => h",
+        "by",
+        "trivial"
       ],
       "requires": [],
       "misconceptions": [
@@ -251,6 +253,10 @@
         },
         {
           "id": "M88"
+        },
+        {
+          "id": "M2",
+          "note": "revisit"
         }
       ],
       "figures": [

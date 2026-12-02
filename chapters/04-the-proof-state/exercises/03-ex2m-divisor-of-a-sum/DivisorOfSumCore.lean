@@ -3,38 +3,32 @@
 /-!
 # DivisorOfSumCore
 Core 04-03-ex2m (math variant). Two facts about divisibility on `Nat`, each stated as an
-implication: a chain of two divisors, and a divisor of a sum. The library facts are
-`Nat.dvd_trans` (lesson 03-04) and `Nat.dvd_add` (lesson 04-03). Nothing here is about `Int`.
+implication: two numbers that divide each other are equal, and a common divisor divides a sum. The
+library facts are `Nat.dvd_antisymm` and `Nat.dvd_add` (both lesson 04-03). Nothing here is about
+`Int`.
 -/
 namespace DivisorOfSumCore
 
-/-- If a divides b and b divides c, then a divides c. The two `intro` lines are supplied. -/
-theorem dvd_of_links (a b c : Nat) : a ∣ b → b ∣ c → a ∣ c := by
+/-- If a divides b and b divides a, then a = b. The two `intro` lines are supplied. -/
+theorem eq_of_mutual (a b : Nat) : a ∣ b → b ∣ a → a = b := by
   intro hab
-  intro hbc
-  -- >>> GAP g1 (core): work backward from a ∣ c with Nat.dvd_trans, then close what is left.
+  intro hba
+  -- >>> GAP g1 (core): work backward from a = b with the library fact that ends in it.
   sorry -- GAP
   -- <<< GAP g1
 
-/-- If a divides b and a divides c, then a divides b + c. The two `intro` lines and the line
-`apply Nat.dvd_add` are supplied; each goal it leaves is yours. -/
+/-- If a divides b and a divides c, then a divides b + c. The two `intro` lines are supplied. -/
 theorem dvd_sum_of (a b c : Nat) : a ∣ b → a ∣ c → a ∣ b + c := by
   intro hab
   intro hac
-  apply Nat.dvd_add
-  · -- the goal tagged h₁
-    -- >>> GAP g2 (core): close this goal.
-    sorry -- GAP
-    -- <<< GAP g2
-  · -- the goal tagged h₂
-    -- >>> GAP g3 (core): close this goal.
-    sorry -- GAP
-    -- <<< GAP g3
+  -- >>> GAP g2 (core): work backward from a ∣ b + c, then close each goal in its own bullet.
+  sorry -- GAP
+  -- <<< GAP g2
 
-/-- Witness for `dvd_of_links`: the theorem itself at `a := 2`, `b := 4`, `c := 8`; `decide`
-proves each condition at those values. -/
-theorem dvd_of_links_witness : 2 ∣ 8 :=
-  dvd_of_links 2 4 8 (by decide) (by decide)
+/-- Witness for `eq_of_mutual`: the theorem itself at `a := 6`, `b := 6`; `decide` proves each
+condition at those values. Two numbers that divide each other are equal, so no other values fit. -/
+theorem eq_of_mutual_witness : 6 = 6 :=
+  eq_of_mutual 6 6 (by decide) (by decide)
 
 /-- Witness for `dvd_sum_of`: the theorem itself at `a := 3`, `b := 6`, `c := 9`; `decide`
 proves each condition at those values. -/

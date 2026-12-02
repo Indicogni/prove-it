@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-04-ex2 Require a helper lemma from the `helpers` region
 
-Status: open request to the engine owner, not blocking. Recorded 2026-12-01 by the chapter 11 fixer, round 2.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open request to the engine owner, not blocking. Recorded 2026-12-01 by the chapter 11 fixer, round 2.
 
 ## Evidence
 
@@ -25,3 +25,9 @@ One of:
 2. Or let a hidden fragment name a learner helper listed in `check.toml` (for example `helpers_checked = ["spend_le"]`), exempt from `shadowFindings`. The fragment could then also check that `spend_le` takes no hypothesis: `example (balance cost : Nat) : spend balance cost ≤ balance := by apply spend_le`.
 
 When either lands, add it to the item's `check.toml`, rerun `./prove check 11-04-ex2 --reference`, walk the inline-`have spend_le` variant (it must fail), and append "Chapter applied" here.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Request:** **Resolved (option 2).** New key `helpers_checked = ["spend_le"]`: the hidden fragment may name those learner helpers (no shadow finding), so it can test the extracted lemma. AUTHORING §7.8 should list the key.

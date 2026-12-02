@@ -9,11 +9,11 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: [List.Pairwise]
+constructs: [List.Pairwise, List.count]
 requires: []
 lens: both
 lab: mutation-arena
-lab_model: 12-honest-statements/SortLadder
+lab_model: 12-honest-statements/SortSieve
 figures: [I3, I1201, I1202]
 recall: [00-04-a, 05-05-a, 03-03-a]
 skills: [intent, evidence]
@@ -27,7 +27,7 @@ Three cards come back. From {{lesson 00-04}}: what you look for before you say "
 
 ## COMMIT
 
-If you did lesson 09-02, predict anyway; the link to its `Sorted` and `~` comes after the reveal. If you skipped 09-02, this lesson starts from zero.
+If you did {{lesson 09-02}}, predict anyway; the link to its `Sorted` and `~` comes after the reveal. If you skipped {{lesson 09-02}}, this lesson starts from zero.
 
 This lesson introduces no new tactic. It is about what a green check means. A teammate writes what "sorted" means, writes a sort, and proves that its output is always sorted. Here is the file, from the chapter's opening page:
 
@@ -58,7 +58,7 @@ feedback: z | "Every list it returns is in order" is a promise about outputs tha
 feedback: w | That is what a sort should do, and it is not what the statement says. `Sorted` takes one list, the output, and asks only whether it is in order. Nothing in the statement compares the output with the input.
 ```
 
-Three more wrong sorts, each on the input `[3, 1, 2, 1]`. `zeroSort` returns one zero per element: {{fact 12-honest-statements/demos/SortLadder#zeroOut eval}}. `dedupSort` sorts and drops repeated values: {{fact 12-honest-statements/demos/SortLadder#dedupOut eval}}. `padSort` does what `dedupSort` does, then repeats its last value until the output is as long as the input: {{fact 12-honest-statements/demos/SortLadder#padOut eval}}.
+Three more wrong sorts, each on the input `[3, 1, 2, 1]`. `zeroSort` returns one zero per element: {{fact 12-honest-statements/demos/SortSieve#zeroOut eval}}. `dedupSort` sorts and drops repeated values: {{fact 12-honest-statements/demos/SortSieve#dedupOut eval}}. `padSort` does what `dedupSort` does, then repeats its last value until the output is as long as the input: {{fact 12-honest-statements/demos/SortSieve#padOut eval}}.
 
 ```commit
 id: b
@@ -76,8 +76,8 @@ feedback: w | Membership asks whether a value appears at least once. `padSort`'s
 
 ## LAB
 
-:::lab mutation-arena model=12-honest-statements/SortLadder caption="What you're looking at: four statements about a sort and the wrong sorts they are tested on; pick a statement, predict which wrong sorts it rejects on the sample inputs, then see what Lean decided when the course was built."
-Each wrong sort is a **mutant**: a copy of a function with one small, realistic change. Here the function is an honest insertion sort, and each mutant replaces its body; the hand-written ones are this lesson's wrong sorts, and the engine adds systematic ones, each a one-line change. A statement **rejects** a mutant when Lean finds it false for that mutant on at least one sample input; the mutant **survives** when the statement holds on every sample. Pick a statement, tick each mutant you think it rejects, then see what Lean decided. Start with the first statement and work down; the last, `sortsTo`, is the statement the reasoning builds up to.
+:::lab mutation-arena model=12-honest-statements/SortSieve caption="What you're looking at: four statements about a sort and the wrong sorts they are tested on; pick a statement, predict which wrong sorts it rejects on the sample inputs, then see what Lean decided when the course was built."
+Each wrong sort is a **mutant**: a copy of a function with one small, realistic change. Here the function is an honest insertion sort, and each mutant replaces its body; the hand-written ones are this lesson's wrong sorts, and the engine adds systematic ones, each a one-line change. A statement **rejects** a mutant on a sample when Lean finds it false for that mutant at one of the sample inputs. A mutant that no input tried rejects is a **survivor**: the statement held on every sample, which does not show that it holds on every input. Pick a statement, tick each mutant you think it rejects, then see what Lean decided. Start with the first statement and work down; the last, `sortsTo`, is the statement the reasoning builds up to.
 :::
 
 :::reveal a
@@ -87,7 +87,7 @@ Only that what `mySort` returns is in order. On the running input, `mySort [3, 1
 :::expected 12-honest-statements/demos/EmptySortHook
 
 :::reveal b
-`padSort`. {{fact 12-honest-statements/demos/SortLadder#padOut eval}} is sorted, has four elements, and contains every value of the input, yet it holds 1 once where the input holds it twice. `zeroSort` fails the new clause, since 3 is not among its zeros. In the arena, the third statement, `sortedLengthMembers`, accepts `padSort`. To reject it, the statement must count: how often does each value occur in the output, compared with the input?
+`padSort`. {{fact 12-honest-statements/demos/SortSieve#padOut eval}} is sorted, has four elements, and contains every value of the input, yet it holds 1 once where the input holds it twice. `zeroSort` fails the new clause, since 3 is not among its zeros. In the arena, the third statement, `sortedLengthMembers`, accepts `padSort`. To reject it, the statement must count: how often does each value occur in the output, compared with the input?
 :::
 
 :::misconception M1 src=chapters/12-honest-statements/demos/EmptySortHook.lean
@@ -114,7 +114,7 @@ No. It is verified to satisfy `Sorted (mySort xs)`, and the empty list satisfies
 
 It takes a relation `R` between two elements and returns a statement about a list. {{name List.Pairwise}} `R l` is read "every element of `l` is related by `R` to every element after it". `(· ≤ ·)` is the cdot notation from 01-03, a piece of **sugar**: a shorter way to write the same term, here `fun a b => a ≤ b`. So `ys.Pairwise (· ≤ ·)` is read "every element of `ys` is at most every element after it". For `≤`, checking only neighbours would give the same answer, because `≤` chains along a list; `Pairwise` states the claim for every pair directly, so no argument about chaining is needed.
 
-If you did lesson 09-02, you met this problem there: a sort that returns `[]` satisfies "the output is sorted", and the fix is a statement that also ties the output to the input. This chapter states the same idea in a form Lean can evaluate on concrete lists. "Sorted" is written with {{name List.Pairwise}}, not with 09-02's three rules, and "the same values" is written with counts, "each value occurs as often in the output as in the input", not with the permutation `~`. Both forms are decidable, so `decide` can check them on a list and the course's tools can test them against wrong sorts. They say the same thing: the core theorem `List.perm_iff_count` (pinned in `demos/PermCount.lean`) says two lists are permutations of each other exactly when every value has the same count in both.
+If you did {{lesson 09-02}}, you met this problem there: a sort that returns `[]` satisfies "the output is sorted", and the fix is a statement that also ties the output to the input. This chapter states the same idea in a form Lean can evaluate on concrete lists. "Sorted" is written with {{name List.Pairwise}}, not with 09-02's three rules, and "the same values" is written with counts, "each value occurs as often in the output as in the input", not with the permutation `~`. Both forms are decidable, so `decide` can check them on a list and the course's tools can test them against wrong sorts. They say the same thing: the core theorem `List.perm_iff_count` (pinned in `demos/PermCount.lean`) says two lists are permutations of each other exactly when every value has the same count in both.
 
 :::familiar code
 If you write tests, the statement plays the role of the assertion. A test named `test_sort` that asserts only `is_sorted(result)` passes for a sort that returns an empty list. The test runner reports green; the assertion was weak.
@@ -140,11 +140,11 @@ A statement about every pair is true when there are no pairs. The empty list has
 | In Lean | `Sorted (mySort xs)` |
 | Rules out | a sort that returns `[2, 1]`; it does not rule out one that returns `[]` |
 
-The third row is the one people skip. To fill it, name a wrong answer and check whether the statement rejects it, as the lab does with mutants. When the statement rejects a mutant, there is an input where it is false for that mutant. A **kill** is that counterexample written as a proof: a proof of `¬ spec mutant`.
+The third row is the one people skip. To fill it, name a wrong answer and check whether the statement rejects it, as the lab does with mutants. When the statement rejects a mutant, there is an input where it is false for that mutant. A **kill** is that counterexample written as a proof: a proof of `¬ spec mutant`. So every rejection on a sample gives a kill (`./prove mutate` reports it as "killed"), while a survivor may still be killed at an input nobody tried; only a proof of `spec mutant` shows that it cannot be.
 
 How do you find wrong answers to try? Ask how a function could meet the letter of the statement and miss its point. For a sort, five habits cover most cases: return nothing; return a constant; drop something, such as a repeat; add a value that was not there; keep the right values in the wrong order.
 
-### A ladder of statements
+### A finer sieve, one clause at a time
 
 Each clause you add is one more condition a sort must meet. Here is the first kill, from `examples/SortStatements.lean`: "every output has the input's length" is false for `mySort`.
 
@@ -172,7 +172,7 @@ def SortsTo (xs ys : List Nat) : Prop :=
   Sorted ys ∧ ys.length = xs.length ∧ ∀ x ∈ xs, ys.count x = xs.count x
 ```
 
-Read it aloud: `ys` is sorted, `ys` is as long as `xs`, and for every `x` in `xs`, `ys` holds `x` as many times as `xs` does. `xs.count x` is "how many times `x` occurs in `xs`", and `∈` is read "is an element of" (typed `\in`). `[3, 1, 2, 1]` holds 1 twice; `padSort`'s output {{fact 12-honest-statements/demos/SortLadder#padOut eval}} holds it once, so the counts clause fails at `x = 1`. On the smaller input `[1, 1, 2]`, `padSort` returns {{fact 12-honest-statements/examples/SortStatements#padSmall eval}}, and the kill is:
+Read it aloud: `ys` is sorted, `ys` is as long as `xs`, and for every `x` in `xs`, `ys` holds `x` as many times as `xs` does. `xs.count x` is "how many times `x` occurs in `xs`", and `∈` is read "is an element of" (typed `\in`). `[3, 1, 2, 1]` holds 1 twice; `padSort`'s output {{fact 12-honest-statements/demos/SortSieve#padOut eval}} holds it once, so the counts clause fails at `x = 1`. On the smaller input `[1, 1, 2]`, `padSort` returns {{fact 12-honest-statements/examples/SortStatements#padSmall eval}}, and the kill is:
 
 ```lean
 theorem padSort_not_sortsTo : ¬ SortsTo [1, 1, 2] (padSort [1, 1, 2]) := by
@@ -265,7 +265,7 @@ A sort is pinned down by a characterization: the output is sorted and is a rearr
 :::
 
 :::deeper
-Why does `SortsTo` force a rearrangement, when its counts clause only speaks about values of `xs`? Add up, over the distinct values of `xs`, how often each occurs in `xs`: the total is the length of `xs`. By the counts clause, the same values occur equally often in `ys`, so they fill that many places of `ys`. The length clause says `ys` has exactly that many places, so no room is left for any other value, and every value has the same count in both lists. A shorter statement would do: `∀ x, ys.count x = xs.count x`, over every `x`, already forces the same length and the same values. The chapter writes the ladder form, sorted, then length, then counts over `xs`, so that each clause rejects one mutant the earlier clauses let through. The bridge at the top of this lesson gives the link to 09-02's `~`, `List.perm_iff_count`.
+Why does `SortsTo` force a rearrangement, when its counts clause only speaks about values of `xs`? Add up, over the distinct values of `xs`, how often each occurs in `xs`: the total is the length of `xs`. By the counts clause, the same values occur equally often in `ys`, so they fill that many places of `ys`. The length clause says `ys` has exactly that many places, so no room is left for any other value, and every value has the same count in both lists. A shorter statement would do: `∀ x, ys.count x = xs.count x`, over every `x`, already forces the same length and the same values. The chapter writes the sieve form, sorted, then length, then counts over `xs`, so that each clause rejects one mutant the earlier clauses let through. The bridge at the top of this lesson gives the link to 09-02's `~`, `List.perm_iff_count`.
 :::
 
 ## IN YOUR EDITOR
@@ -291,6 +291,8 @@ Before you fill any GAP, the warm-up reports its starter state:
 :::expected 12-honest-statements/exercises/01-ex1-the-zero-sort/ZeroSort
 
 ## PRACTICE
+
+From here, `split` and `simpa` are refused in the checks of 12-01, 12-02, 12-03, 12-05 and 12-06, as in 11-03: split an `if` with `by_cases h : c` and then `simp [f, h]` in each case.
 
 **Warm-up** (`12-01-ex1`, 5 minutes): prove that `zeroSort` passes "sorted and same length" for every list, then kill it with `SortsTo`. Browser version: {{live 12-honest-statements/exercises/01-ex1-the-zero-sort/ZeroSort}}
 

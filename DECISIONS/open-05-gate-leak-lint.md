@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 A lint against gate statements proved in lessons
 
-Status: resolved for examples and demos 2026-11-30 by the engine owner (below); theorems that live only in a lesson fence are not covered. Recorded 2026-11-29 by the chapter 05 fixer, round 1.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved for examples and demos 2026-11-30 by the engine owner (below); theorems that live only in a lesson fence are not covered. Recorded 2026-11-29 by the chapter 05 fixer, round 1.
 
 ## Evidence
 
@@ -22,3 +22,9 @@ A lint, run by the site build or `./prove dev gen --check`, that fails when a th
 ## Site owner note (2026-11-30)
 
 No site change. The engine's check above compares elaborated types, which the site build does not have; a text comparison in the site would miss the renamed and permuted statements the request is about. On the case the engine does not cover, a theorem written only in a lesson's `lean` fence: the site build refuses a `lean` fence that is not a verbatim part of a committed `.lean` file (§3.2), so a fence theorem always lives in some file. The engine check covers it when that file is an example or a demo; a fence copied from an exercise or a solution is not covered, and the engine check could extend to those files if the integrator wants it.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **Remaining:** **Resolved.** `./prove dev facts` also elaborates each exercise's protected solution (`solutions/…/exercises/…`) and compares its theorems with the gate and twin (`Prove.chapterFacts`), so a gate law proved in an exercise solution is reported. A lesson's `lean` fence is still covered only through the site's rule that a fence is a verbatim part of a committed file.

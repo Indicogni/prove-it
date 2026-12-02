@@ -82,6 +82,10 @@ structure CheckConfig where
   imports : Option (Array String) := none
   forbidConstants : Array String := #[]
   vocabulary : Array String := #[]
+  /-- `vocabulary` was given, possibly as `[]` (the logical core only, open-12-04-vocabulary §2). -/
+  vocabularySet : Bool := false
+  /-- `vocabulary_deny = ["Dvd.dvd"]`: logical-core names refused in this item (check 11). -/
+  vocabularyDeny : Array String := #[]
   tacticsDeny : Array String := #[]
   tacticsAllow : Array String := #[]
   /-- Skill checks (open-04-gate-skill-checks), all in check 12 on the learner's regions:
@@ -96,6 +100,12 @@ structure CheckConfig where
   termOnly : Array String := #[]
   forbidLocal : Array (String × Array String) := #[]
   namesUsed : Array (String × Array String) := #[]
+  /-- `constructs_deny_reason = "…"`: the exercise's reason, printed once after its denied lines
+  (open-01-engine-messages §6.1). -/
+  constructsDenyReason : Option String := none
+  /-- `tactics_deny_by_name = { thm = [...] }`: `tactics_deny` for the learner's part of one
+  theorem (open-07-engine-requests §2, open-10-engine-requests §6.4). -/
+  tacticsDenyByName : Array (String × Array String) := #[]
   /-- `one_tactic = ["goal3"]`: the learner's part of each theorem is a single tactic (gate 10:
   pick the tactic whose territory fits; the grader runs the choice). -/
   oneTactic : Array String := #[]
@@ -106,6 +116,15 @@ structure CheckConfig where
   timeout : Nat := defaultTimeout
   heartbeats : Nat := heartbeatCap
   lab : Option String := none
+  /-- `helpers_checked = ["spend_le"]`: learner helpers the hidden checks may name (the item asks
+  for a lemma of that name, open-11-04-ex2-helper). -/
+  helpersChecked : Array String := #[]
+  /-- `simp_args = "all-used"`: a `simp` argument the linter reports as unused fails check 12
+  (open-10-engine-requests §5.1). -/
+  simpArgsAllUsed : Bool := false
+  /-- `version_scoped = true` in a demo's sidecar: the behaviour it pins may change with the
+  toolchain (§9.1, §9.5; open-12-requests §7). -/
+  versionScoped : Bool := false
   deriving Repr, BEq, Inhabited
 
 /-- Every key §7.8 defines. Anything else is rejected. -/
@@ -115,7 +134,7 @@ def checkTomlKeys : Array String := #[
   "forbid_constants", "vocabulary", "tactics_deny", "tactics_allow", "banned", "mutation", "libs",
   "hidden", "timeout", "heartbeats", "lab",
   "constructs_deny", "constructs_deny_by_name", "tactics_require", "term_only", "forbid_local", "names_used",
-  "one_tactic"]
+  "one_tactic", "constructs_deny_reason", "tactics_deny_by_name", "vocabulary_deny", "version_scoped", "helpers_checked", "simp_args"]
 
 namespace CheckToml
 
@@ -229,30 +248,33 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
         | .string _ "constructive" => pure .constructive
         | .string _ s => throw s!"`{k}` must be standard or constructive, found `{s}`"
         | v => throw s!"`{k}` must be standard or constructive, found {typeName v}"
-      out := out.push (key.toString, a)
+      out := out.push (key.toString (escape := false), a)
     c := { c with axiomsByName := out }
   if let some v := get? "witness_applies" then
     let .table' _ wt := v | throw s!"`witness_applies` must be an inline table, found {typeName v}"
     let mut out := #[]
     for (key, x) in wt.items do
-      out := out.push (key.toString, ← str s!"witness_applies.{key}" x)
+      out := out.push (key.toString (escape := false), ← str s!"witness_applies.{key}" x)
     c := { c with witnessApplies := out }
   if let some v := get? "imports" then c := { c with imports := some (← strArray "imports" v) }
   if let some v := get? "forbid_constants" then
     c := { c with forbidConstants := ← strArray "forbid_constants" v }
-  if let some v := get? "vocabulary" then c := { c with vocabulary := ← strArray "vocabulary" v }
+  if let some v := get? "vocabulary" then c := { c with vocabulary := ← strArray "vocabulary" v, vocabularySet := true }
+  if let some v := get? "vocabulary_deny" then c := { c with vocabularyDeny := ← strArray "vocabulary_deny" v }
   if let some v := get? "tactics_deny" then c := { c with tacticsDeny := ← strArray "tactics_deny" v }
   if let some v := get? "tactics_allow" then c := { c with tacticsAllow := ← strArray "tactics_allow" v }
   -- `{ theorem = ["a", "b"] }` tables of the skill checks
   let byName := fun (k : String) => do
     let some v := get? k | pure #[]
     let .table' _ t := v | throw s!"`{k}` must be an inline table of string arrays, found {typeName v}"
-    t.items.mapM fun (key, x) => do pure (key.toString, ← strArray s!"{k}.{key}" x)
+    t.items.mapM fun (key, x) => do pure (key.toString (escape := false), ← strArray s!"{k}.{key}" x)
   if let some v := get? "constructs_deny" then c := { c with constructsDeny := ← strArray "constructs_deny" v }
   if let some v := get? "term_only" then c := { c with termOnly := ← strArray "term_only" v }
   if let some v := get? "one_tactic" then c := { c with oneTactic := ← strArray "one_tactic" v }
+  if let some v := get? "constructs_deny_reason" then c := { c with constructsDenyReason := some (← str "constructs_deny_reason" v) }
   c := { c with constructsDenyByName := ← byName "constructs_deny_by_name", tacticsRequire := ← byName "tactics_require",
-                forbidLocal := ← byName "forbid_local", namesUsed := ← byName "names_used" }
+                forbidLocal := ← byName "forbid_local", namesUsed := ← byName "names_used",
+                tacticsDenyByName := ← byName "tactics_deny_by_name" }
   if let some v := get? "banned" then
     let b ← match ← str "banned" v with
       | "default" => pure BannedMode.default
@@ -285,6 +307,13 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
       throw s!"`heartbeats` may be lowered, never raised above the course cap {heartbeatCap}"
     c := { c with heartbeats := n }
   if let some v := get? "lab" then c := { c with lab := some (← str "lab" v) }
+  if let some v := get? "helpers_checked" then c := { c with helpersChecked := ← strArray "helpers_checked" v }
+  if let some v := get? "simp_args" then
+    unless (← str "simp_args" v) == "all-used" do throw "`simp_args` must be \"all-used\""
+    c := { c with simpArgsAllUsed := true }
+  if let some v := get? "version_scoped" then
+    let .boolean _ b := v | throw s!"`version_scoped` must be true or false, found {typeName v}"
+    c := { c with versionScoped := b }
   return c
 
 end CheckToml
@@ -347,9 +376,11 @@ def authoringProblems (c : CheckConfig) : Array String := Id.run do
   let mut ps := #[]
   if c.goal == some .pass && c.witness == .unspecified then
     ps := ps.push "a `pass` goal needs `witness = [...]` or `witness = \"none reason=…\"`"
-  if !c.learnerDefs.isEmpty && c.kills.isEmpty then
-    ps := ps.push "an item with `learner_defs` needs `kills`"
-  if !(c.learnerDefs.isEmpty && c.learnerStatements.isEmpty) && c.vocabulary.isEmpty then
+  -- a definition written from prose is graded by kills (§5.1 kind 5), or by hidden checks and
+  -- mutation (kind 6 and kind 4, CP2's `spec`)
+  if !c.learnerDefs.isEmpty && c.kills.isEmpty && c.hidden.isNone && c.mutation.isNone then
+    ps := ps.push "an item with `learner_defs` needs `kills` (or hidden checks that test the definition)"
+  if !(c.learnerDefs.isEmpty && c.learnerStatements.isEmpty) && !c.vocabularySet then
     ps := ps.push "an item with `learner_defs` or `learner_statements` needs `vocabulary`"
   if (c.axioms matches .explicit _) && c.goal.isSome then
     ps := ps.push "an explicit `axioms` list is for demos with `expect` only"
@@ -359,11 +390,8 @@ def authoringProblems (c : CheckConfig) : Array String := Id.run do
   for (n, _) in c.axiomsByName do
     unless graded.contains n do
       ps := ps.push s!"`axioms_by_name.{n}` names no theorem in `locked` or `kills`"
-  for (k, ns) in [("constructs_deny_by_name", c.constructsDenyByName.map (·.1)), ("tactics_require", c.tacticsRequire.map (·.1)),
-      ("term_only", c.termOnly), ("forbid_local", c.forbidLocal.map (·.1)), ("names_used", c.namesUsed.map (·.1)),
-      ("one_tactic", c.oneTactic)] do
-    for n in ns do
-      unless graded.contains n do ps := ps.push s!"`{k}` names `{n}`, which is not in `locked` or `kills`"
+  -- the by-name skill checks may name any declaration of the challenge (open-01-engine-messages
+  -- §5); `dev gen` checks the names against the solution (`Prove.byNameProblems`)
   for n in c.hypothesesOff do
     unless c.locked.contains n do
       ps := ps.push s!"`hypotheses.off` names `{n}`, which is not in `locked`"
@@ -447,6 +475,10 @@ lab         = \"proof-theater\"
               "expect = \"pass\"\nwitness_applies = { w = 1 }"] do
     if let .ok _ ← CheckConfig.parse bad then
       throw (IO.userError s!"check.toml should have been rejected:\n{bad}")
+  -- a quoted dotted key names a declaration, unescaped (open-02-requests §9)
+  let some c ← (CheckConfig.parse "expect = \"pass\"\nforbid_local = { \"A.b.c\" = [\"A.d\"] }\n").map (·.toOption)
+    | throw (IO.userError "dotted forbid_local key rejected")
+  unless c.forbidLocal == #[("A.b.c", #["A.d"])] do throw (IO.userError s!"dotted key decoded as {repr c.forbidLocal}")
   let some c ← (CheckConfig.parse "expect = \"pass\"\nlocked = [\"a\"]\naxioms_by_name = { z = \"constructive\" }\n").map (·.toOption)
     | throw (IO.userError "axioms_by_name with an unknown name rejected by the decoder")
   unless c.authoringProblems.size == 1 do throw (IO.userError "axioms_by_name on an unknown theorem not reported")

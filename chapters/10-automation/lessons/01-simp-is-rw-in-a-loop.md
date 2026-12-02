@@ -82,7 +82,7 @@ example (a b : Nat) : double (a + b) = double a + double b := by
 :::
 
 :::misconception M44 src=chapters/10-automation/demos/SimpLoop.lean
-Commit a is that loop in a few lines of Lean: every lemma true, no proof built. REASON shows why it loops and how removing one tag fixes it. Lesson 42-01 returns to the other half, what a library upgrade does to a `simp` in the middle of a proof.
+Commit a is that loop in a few lines of Lean: every lemma true, no proof built. REASON shows why it loops and how removing one tag fixes it. {{lesson 42-01}} returns to the other half, what a library upgrade does to a `simp` in the middle of a proof.
 :::
 
 :::reveal b
@@ -141,11 +141,11 @@ example (log : List Nat) (e : Nat) : (log ++ [e]).length = log.length + 1 := by
   simp?
 ```
 
-`simp` took a different route from yours. It never used `List.length_singleton`. It read `[e]` as `e :: []` (the list with `e` in front of the empty list; `::` is read "cons") and took the length one piece at a time.
+`simp` took a different route from yours. It never used {{name List.length_singleton}}. It read `[e]` as `e :: []` (the list with `e` in front of the empty list; `::` is read "cons") and took the length one piece at a time.
 :::
 
 :::two-handed math name="gcd with zero"
-`Nat.gcd` is the greatest common divisor in core Lean; `a.gcd 0` is another way to write `Nat.gcd a 0`. "Greatest" is meant in the divisibility order: the gcd is the common divisor that every other common divisor divides. Every number divides 0, so the common divisors of `a` and 0 are the divisors of `a`, and the gcd is `a`, in either order. That holds for `a = 0` too: `#eval Nat.gcd 0 0` gives {{fact 10-automation/examples/GcdZero#z0 eval}} (`examples/GcdZero.lean`), although in the order of size 0 and 0 have no greatest common divisor. And `a` divides `a * b`, so the gcd of `a` and `a * b` is `a`.
+{{name Nat.gcd}} is the greatest common divisor in core Lean; `a.gcd 0` is another way to write `Nat.gcd a 0`. "Greatest" is meant in the divisibility order: the gcd is the common divisor that every other common divisor divides. Every number divides 0, so the common divisors of `a` and 0 are the divisors of `a`, and the gcd is `a`, in either order. That holds for `a = 0` too: `#eval Nat.gcd 0 0` gives {{fact 10-automation/examples/GcdZero#z0 eval}} (`examples/GcdZero.lean`), although in the order of size 0 and 0 have no greatest common divisor. And `a` divides `a * b`, so the gcd of `a` and `a * b` is `a`.
 
 ```lean
 theorem gcd_zero_both (a : Nat) : Nat.gcd a 0 = a ∧ Nat.gcd 0 a = a := by
@@ -218,7 +218,7 @@ And the gcd lemmas, with one more you meet later in this lesson:
 #check Nat.dvd_mul_right
 ```
 
-Read `.{u} {α : Type u}` as "for a list of any element type": the braces are implicit arguments ({{lesson 01-04}}), and `.{u}` is a universe level, which lesson 41-01 explains. `∣` is read "divides".
+Read `.{u} {α : Type u}` as "for a list of any element type": the braces are implicit arguments ({{lesson 01-04}}, or {{lesson 01-00}} on the fast lane), and `.{u}` is a universe level, which {{lesson 41-01}} explains. `∣` is read "divides".
 :::
 
 A suggestion is a starting point, not the answer. Paste the retry log suggestion back as a line of your proof, and Lean itself names a lemma the pasted call did not use (`demos/SimpShrink.lean`):
@@ -262,7 +262,7 @@ The price is that the list must be complete. Commit b's file is `demos/SimpOnlyM
 - Lean reports the error on line {{fact 10-automation/demos/SimpOnlyMissing first_error_line}}, at the `by` that opens the proof, not at the `simp only` line: the tactic ran without complaint, and the proof as a whole ended with a goal still open.
 - The message says the proof ran out of tactics with a goal still open, and prints that goal. It is the residue: both joins are gone, and `+ [].length` remains.
 - The cause: the list has a lemma for the length of a join and none for the length of `[]`. `simp only` does not add one for you.
-- The fix is a longer list. `List.length_nil` alone is not enough: the residue becomes `… + 0` (`demos/SimpOnlyAddZero.lean`). Add {{name Nat.add_zero}} too, or start with `List.append_nil`.
+- The fix is a longer list. {{name List.length_nil}} alone is not enough: the residue becomes `… + 0` (`demos/SimpOnlyAddZero.lean`). Add {{name Nat.add_zero}} too, or start with {{name List.append_nil}}.
 :::
 
 Both fixes, from `demos/SimpOnlyAddZero.lean`:
@@ -377,7 +377,7 @@ example (a b : Nat) : a ∣ a * b := by
 example (a b : Nat) : a ∣ a * b := Nat.dvd_mul_right a b
 ```
 
-No lemma in the default set matches this goal, so `simp` changed nothing and said so. It rewrites; it does not look for a proof. `Nat.dvd_mul_right`, from the fold of library lemmas, proves it by name.
+No lemma in the default set matches this goal, so `simp` changed nothing and said so. It rewrites; it does not look for a proof. {{name Nat.dvd_mul_right}}, from the fold of library lemmas, proves it by name.
 
 :::paper
 The retry log, on paper. Let `log` be a list and `e` an entry. The length of two lists joined is the sum of their lengths, so the length of `log` followed by `[e]` is the length of `log` plus the length of `[e]`. A list with one element has length 1. So the length is the length of `log` plus 1: each retry makes the log one entry longer.
@@ -392,7 +392,7 @@ The theorem is about the lengths of lists, nothing more: not about the client th
 :::
 
 :::from-math
-`simp` computes normal forms in a term-rewriting system: oriented equations applied until no rule applies. Whether that process terminates, and whether the normal form is independent of the order of rewrites (confluence), is the author's responsibility; Lean checks neither when you tag a lemma. `CONCEPTS.md` (10-01) gives the classic reference. Mathlib adds many simp lemmas and further tactics built on `simp`; lesson 31-03 meets them.
+`simp` computes normal forms in a term-rewriting system: oriented equations applied until no rule applies. Whether that process terminates, and whether the normal form is independent of the order of rewrites (confluence), is the author's responsibility; Lean checks neither when you tag a lemma. `CONCEPTS.md` (10-01) gives the classic reference. Mathlib adds many simp lemmas and further tactics built on `simp`; {{lesson 31-03}} meets them.
 :::
 
 ## IN YOUR EDITOR

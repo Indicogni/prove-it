@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-00 The authored path to the first proof state exceeds the 15-minute pilot target
 
-Status: open (owner; pilot measurement). Not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2.
+Status: resolved 2026-12-01 by the owner (DECISIONS/0006 #1); the measurement waits for the first human pilot. Not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2.
 
 ## Evidence
 
@@ -26,3 +26,5 @@ The first install-free win comes earlier than the first proof state: the 00-01 L
 ## Request
 
 Measure the time to the 00-01 LAB evaluation and to the 00-02 Proof Theater in the first pilot. If the second exceeds 15 minutes measured, the owner chooses between showing `FirstProof@s1` as a `:::state` in 00-01's "Tests sample, proofs cover" and moving 00-02's LAB earlier.
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #1).** Accepted. The first human pilot times both: the 00-01 LAB evaluation and the 00-02 Proof Theater, each against a median of 15 minutes (AUTHORING §2.6, row "ST, CU", amended). If the proof-state time is missed, chapter 00 shows `FirstProof@s1` as a `:::state` with a plain reading in 00-01's "Tests sample, proofs cover". Moving 00-02's LAB earlier is not chosen: §3.1 fixes the beat order.

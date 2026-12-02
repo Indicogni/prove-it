@@ -8,8 +8,9 @@
 -- be replayed from memory. Part B: reference objects seven and residue, mutants a, shiftOne and
 -- odds, families constant (holds) and shifted (fails), and the necessary theorems
 -- bounded_first_three (hidden witness at seven) and not_bounded_of_exceeds (hidden witness at a),
--- which together kill every reading of finitely many fixed indices. Axioms, policy and the
--- `+`/`*` row gap: as in ../Hidden.lean.
+-- which together kill every reading of finitely many fixed indices (`./prove dev vacuity
+-- CP1-spec-twin` runs the wrong readings in vacuity/extra/). Axioms and policy: as in
+-- ../Hidden.lean.
 namespace Sequences.Hidden
 open Sequences
 

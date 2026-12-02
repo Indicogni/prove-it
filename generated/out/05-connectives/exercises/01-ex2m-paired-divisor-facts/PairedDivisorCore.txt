@@ -1,0 +1,5 @@
+05-01-ex2m  PairedDivisorCore.lean  (theorem sum_paired, theorem bound_of_triple)
+elaborated: no errors
+chapters/05-connectives/exercises/01-ex2m-paired-divisor-facts/PairedDivisorCore.lean:13:8: warning: declaration uses `sorry`
+chapters/05-connectives/exercises/01-ex2m-paired-divisor-facts/PairedDivisorCore.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bound_of_triple bound_of_triple_witness sum_paired sum_paired_witness); fill the GAP regions next

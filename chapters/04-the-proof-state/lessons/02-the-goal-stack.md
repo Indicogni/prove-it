@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [constructor, ·]
-constructs: []
+constructs: [Nat.pos_of_dvd_of_pos]
 requires: []
 lens: both
 lab: goal-tree
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back before you start: one from {{lesson 04-01}} on reading a proof state, one from lesson 03-02 on what a proof of `p ∧ q` is, and one from lesson 03-04 on proof patterns and the symbol `∣`. Answer each in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
+Three cards come back before you start: one from {{lesson 04-01}} on reading a proof state, one from {{lesson 03-02}} on what a proof of `p ∧ q` is, and of `p → q`, and one from {{lesson 03-04}} on naming a proof pattern and how the symbol `∣` is read and typed. Answer each in your head before you turn it over. Recall is never required, and the site shows only the cards that are due for you.
 
 ## COMMIT
 
@@ -109,7 +109,7 @@ Here is the stack in the opening puzzle, right after `constructor`, as Lean prin
 
 :::state 04-the-proof-state/demos/FirstGoalOnly@f1 after
 
-Each goal is a full card: the context above, and the goal after the turnstile `⊢` (read "the goal is"). Both cards carry the same context; only the goal differs. The first line of each card is its **case tag**, the name the step that made the goal gave it ({{lesson 04-01}}). `constructor` takes its tags from the names of the two arguments of the pair builder: `left` for the part on the left of `∧`, `right` for the part on the right. Lesson 05-01 shows that builder.
+Each goal is a full card: the context above, and the goal after the turnstile `⊢` (read "the goal is"). Both cards carry the same context; only the goal differs. The first line of each card is its **case tag**, the name the step that made the goal gave it ({{lesson 04-01}}). `constructor` takes its tags from the names of the two arguments of the pair builder: `left` for the part on the left of `∧`, `right` for the part on the right. {{lesson 05-01}} shows that builder.
 
 So the line `exact hq` meets `case left`, the goal `p`. Lean reads the error from there:
 
@@ -131,7 +131,7 @@ A programmer knows this structure: a stack of pending tasks. The step that split
 :::
 
 :::fold Write something before opening: why does Lean not search for the goal a tactic fits?
-Because then a line would not say what it does. Two open goals can have the same type, and a move such as `constructor` fits every conjunction in the list; a tactic that picked its own goal would make the script depend on a search you cannot see. With a fixed rule, each line has one target, the error message can name it, and you can read a proof from the top down. Lesson 04-04 meets one move that does pick its goal, `show`, and it picks by the statement you write, so the line still says what it does. When you do want one tactic on every goal, you say so: lesson 05-04 teaches the moves for that.
+Because then a line would not say what it does. Two open goals can have the same type, and a move such as `constructor` fits every conjunction in the list; a tactic that picked its own goal would make the script depend on a search you cannot see. With a fixed rule, each line has one target, the error message can name it, and you can read a proof from the top down. {{lesson 04-04}} meets one move that does pick its goal, `show`, and it picks by the statement you write, so the line still says what it does. When you do want one tactic on every goal, you say so: {{lesson 05-04}} teaches the moves for that.
 :::
 
 ### The focus dot
@@ -174,21 +174,27 @@ It is not fine: the dot is not layout. Lean reports the goal `member`, tagged `r
 A `·` block must close the goal it focuses on. A goal it leaves open is reported at that dot, as `demos/BulletLeftOpen.lean` shows.
 :::
 
-### A common divisor and three checks
+### The bounds of a divisor and three checks
 
 `∧` groups to the right: `p ∧ q ∧ r` means `p ∧ (q ∧ r)`. So one `constructor` on a three-part conjunction splits off the first part and leaves the rest as one goal, still a conjunction. The skill is the same in both lenses: count the parts of the outer `∧`, and give each goal its block.
 
-:::two-handed math name="the common divisor"
-A common divisor of `b` and `c` is a number that divides both. So "`a` is a common divisor of `b` and `c`" is a conjunction, `a ∣ b ∧ a ∣ c`. Here `a` divides `b`, and `b` divides `c`:
+:::two-handed math name="the divisor bounds"
+A divisor `d` of a positive number `n` lies between 1 and `n`: it is positive, and it is at most `n`. That is a conjunction, `0 < d ∧ d ≤ n`, and it is why a positive number has only finitely many divisors:
 
 ```lean
-theorem common_divisor (a b c : Nat) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ b ∧ a ∣ c := by
+theorem divisor_between (d n : Nat) (hn : 0 < n) (hd : d ∣ n) : 0 < d ∧ d ≤ n := by
   constructor -- @at c1 -- @safe
-  · exact hab -- @at c2 -- @safe
-  · exact Nat.dvd_trans hab hbc -- @at c3 -- @safe
+  · exact Nat.pos_of_dvd_of_pos hd hn -- @at c2 -- @safe
+  · exact Nat.le_of_dvd hn hd -- @at c3 -- @safe
 ```
 
-The two goals are not equally hard. The first is a hypothesis. The second, `a ∣ c`, is in no hypothesis, and needs the library fact {{name Nat.dvd_trans}} from lesson 03-04: if `a` divides `b` and `b` divides `c`, then `a` divides `c`.
+Each goal needs its own library fact. The second is {{name Nat.le_of_dvd}} from {{lesson 04-01}}. The first is {{name Nat.pos_of_dvd_of_pos}}, new in this lesson: a divisor of a positive number is positive. Its card (`demos/LibraryCards.lean`) takes the two facts in the other order, the divisibility first:
+
+```lean
+/-- info: Nat.pos_of_dvd_of_pos {m n : Nat} (H1 : m ∣ n) (H2 : 0 < n) : 0 < m -/
+#guard_msgs in
+#check Nat.pos_of_dvd_of_pos
+```
 :::
 
 :::two-handed code name="the three checks"
@@ -207,30 +213,30 @@ theorem all_three (signedIn verified member : Prop) (hSigned : signedIn) (hVerif
 Each level of dots matches one `∧`.
 :::
 
-The common divisor right after its `constructor`: one goal the context already holds, one that needs a lemma. `constructor` does not care how hard the parts are; it only splits.
+The divisor bounds right after their `constructor`: two goals with the same context, each owed by its own lemma. `constructor` does not care what the parts need; it only splits.
 
-:::state 04-the-proof-state/examples/CommonDivisor@c1 after
+:::state 04-the-proof-state/examples/DivisorBetween@c1 after
 
 Inside the second block of the three checks, its own `constructor` leaves two goals, tagged with their path from the top:
 
 :::state 04-the-proof-state/examples/ShareBoth@t3 after
 
 :::familiar math
-On paper, a three-part "and" is a list of three claims. Lean's `∧` groups to the right, so a three-part "and" is a pair whose second part is itself a pair: `a ∣ a ∧ a ∣ b ∧ a ∣ c` is `a ∣ a ∧ (a ∣ b ∧ a ∣ c)`. Paper notation hides that nesting, and the goal stack shows it.
+On paper, a three-part "and" is a list of three claims. Lean's `∧` groups to the right, so a three-part "and" is a pair whose second part is itself a pair: `0 < d ∧ d ≤ a ∧ d ≤ b` is `0 < d ∧ (d ≤ a ∧ d ≤ b)`. Paper notation hides that nesting, and the goal stack shows it.
 :::
 
 ### Splitting is SAFE
 
-Every line of these proofs carries the circle badge, SAFE: a step that cannot make things worse ({{lesson 04-01}}; {{lesson 04-03}} says precisely what that means). `constructor` on a conjunction earns it because it loses nothing: in any state, a proof of `p ∧ q` needs a proof of `p` and a proof of `q`, so splitting the goal only writes down what you had to do anyway. If the conjunction was provable, both parts are.
+Every line of these proofs carries the circle badge, SAFE; {{lesson 04-03}} defines it. `constructor` on a conjunction earns it because it loses nothing: in any state, a proof of `p ∧ q` needs a proof of `p` and a proof of `q`, so splitting the goal only writes down what you had to do anyway. If the conjunction was provable, both parts are.
 
-`constructor` is not the only way to prove a pair. In lesson 03-02 you built one in a single step, `exact ⟨hp, hq⟩`. Both routes give the same proof; lesson 04-05 shows Lean printing it. `constructor` with dots is the better choice when the parts need several lines each.
+`constructor` is not the only way to prove a pair. In {{lesson 03-02}} you built one in a single step, `exact ⟨hp, hq⟩`. Both routes give the same proof; {{lesson 04-05}} shows Lean printing it. `constructor` with dots is the better choice when the parts need several lines each.
 
 :::paper
-Let a, b and c be natural numbers. Assume that a divides b and that b divides c. We show that a divides both b and c. First, a divides b: that is the first assumption. Second, a divides c: a divides b and b divides c, and divisibility is transitive. Both claims hold, so a is a common divisor of b and c.
+Let d and n be natural numbers with n > 0, and assume that d divides n, say n = d · k. We show that 0 < d and d ≤ n. First, d is not 0: otherwise n = 0 · k = 0, against n > 0. Second, k is not 0 for the same reason, so k ≥ 1 and n = d · k ≥ d. Both claims hold, so d lies between 1 and n.
 :::
 
 :::not-proved
-`share_ready` and `all_three` hold for any propositions: if each check holds, then all hold together. They do not say that any user is signed in, verified or a member, and they say nothing about the code of a real access check; the atoms are bare propositions. Their axioms: {{fact 04-the-proof-state/examples/ShareBoth axioms}}. `common_divisor` is about `Nat` only, not `Int`. It rests on the library lemma {{name Nat.dvd_trans}}, and its axioms are {{fact 04-the-proof-state/examples/CommonDivisor axioms}}.
+`share_ready` and `all_three` hold for any propositions: if each check holds, then all hold together. They do not say that any user is signed in, verified or a member, and they say nothing about the code of a real access check; the atoms are bare propositions. Their axioms: {{fact 04-the-proof-state/examples/ShareBoth axioms}}. `divisor_between` is about `Nat` only, not `Int`. It rests on the library lemmas {{name Nat.pos_of_dvd_of_pos}} and {{name Nat.le_of_dvd}}, and its axioms are {{fact 04-the-proof-state/examples/DivisorBetween axioms}}.
 :::
 
 :::from-code
@@ -261,7 +267,7 @@ Before you fill any GAP, each exercise reports "starter state", and the last lin
 
 ## PRACTICE
 
-The **Warm-up** gives you a worked proof with focus dots, then a check whose parts come in a different order from the hypotheses; the split and the dots are supplied, and you close each goal. The **Core** comes in two variants of the same skill, a conjunction of three parts with nested dots: the math variant works on divisibility, the code variant on the share service. In each, both splits and every dot are supplied, and you close one goal per GAP: the skill is reading which goal each block holds. Do either; both count. The **read the proof state** item is off the clock: a teammate's block left a goal open. Each item ends with a supplied witness, as in {{lesson 04-01}}: it shows that the hypotheses can hold together, so the theorem is not true only because they never can.
+The **Warm-up** gives you a worked proof with focus dots, then a check whose parts come in a different order from the hypotheses; the split and the dots are supplied, and you close each goal. The **Core** comes in two variants of the same skill, a conjunction of three parts with nested dots: the math variant bounds a common divisor of two numbers, the code variant works on the share service. In each, both splits and every dot are supplied, and you close one goal per GAP: the skill is reading which goal each block holds. Do either; both count. The **read the proof state** item is off the clock: a teammate's block left a goal open. Each item ends with a supplied witness, as in {{lesson 04-01}}: it shows that the hypotheses can hold together, so the theorem is not true only because they never can.
 
 Open them in your browser, without installing anything:
 

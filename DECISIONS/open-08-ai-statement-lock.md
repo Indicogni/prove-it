@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 An AI item revealed by the statement lock needs a GAP region around a theorem header
 
-Status: open question (owner: AUTHORING §7.6). Not blocking. Recorded 2026-12-01 by the chapter 08 lead.
+Status: resolved 2026-12-01 by the owner (DECISIONS/0006 #8). Not blocking. Recorded 2026-12-01 by the chapter 08 lead.
 
 ## Evidence
 
@@ -27,3 +27,11 @@ Rule whether a proof region may start at the declaration header in AI and review
 ## Fixer round 1
 
 The item now states a list-length contract, `theorem attempts_length (n : Nat) : length (attempts n) = 2 * n + 1`, and the assistant's theorem adds `(h : n < 100)` as before. Shape 2 is unchanged. On a scratch copy with the §1 rows, pasting the assistant's theorems prints `statement-lock: statement was changed: expected \`∀ (n : Nat), RetryCount.length (RetryCount.attempts n) = 2 * n + 1\`, found \`∀ (n : Nat), n < 100 → RetryCount.length (RetryCount.attempts n) = 2 * n + 1\` …`. The region still starts at the header, pending the ruling asked for above.
+
+## Owner ruling (2026-12-01)
+
+**Owner ruling (2026-12-01, `DECISIONS/0006-owner-rulings-spine.md` #8).** Accepted as a narrow exception to §7.6 (amended): in an AI item revealed by `statement-lock`, or a review whose flaw is a changed statement, a proof region may start at the header of one locked theorem, with the header the same in starter and solution and no other declaration in the region. Check 7 is the lock on that header. `08-ai1` keeps shape 2; notes that say "pending the ruling" can go.
+
+## Engine owner, owner rulings 0006 (2026-12-01)
+
+**Owner ruling 0006 #8 (optional lint), engine answer (2026-12-01).** Not built this round. A `dev gen` lint that allows a proof region to start at a theorem header only in an AI item revealed by `statement-lock` or a review would fail items that already open regions at headers (chapter 05's gate, the selftest course); they must move first. Estimate: about 10 lines in `Prove.lintItems`, with a `revealed_by` read from the item README.

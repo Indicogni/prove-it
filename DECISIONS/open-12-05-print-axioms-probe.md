@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-05 Two engine observations from building lesson 12-05
 
-Status: open question (engine owner). Not blocking: the lesson ships with the workarounds below. Recorded 2026-12-01 by the 12-05 lesson builder.
+Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking: the lesson ships with the workarounds below. Recorded 2026-12-01 by the 12-05 lesson builder.
 
 ## 1. A Spot the Plausible Proof probe cannot be `#print axioms`
 
@@ -24,3 +24,10 @@ problem: labs/models/plausible-proof/12-honest-statements/LadderClaim.json: prob
 **What the chapter does now.** 12-05 does not quote `{{fact 12-honest-statements/demos/SorryInHelper axioms}}` (it would read as "only propext"). Reveal a quotes the pinned `#print axioms` lines of the demo as a verbatim fence instead.
 
 **Request.** Either include `sorryAx` in the file-level `axioms` field when a declaration uses `sorry`, or document in `tools/ARCHITECTURE.md` that the field excludes it, so that builders do not quote it as a theorem's full axiom list.
+
+## Engine owner resolution (2026-12-01, round 2)
+
+Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
+
+- **§1:** **Resolved.** A Spot the Plausible Proof probe keeps the information replies of `#print axioms`, `#check` and `#print` as its output, and flags an axiom list with a name outside the standard three (`Prove.Dev.Labs`).
+- **§2:** **Resolved by documentation.** The file-level `axioms` fact is the union of the axioms other than `sorryAx`; a `sorry` shows in the fact's verdict (`sorry`) and `sorry` names. `tools/ARCHITECTURE.md` §5 says so.

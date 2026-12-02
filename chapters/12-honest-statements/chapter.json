@@ -246,7 +246,8 @@
       "experimental": false,
       "introduces": [],
       "constructs": [
-        "List.Pairwise"
+        "List.Pairwise",
+        "List.count"
       ],
       "requires": [],
       "misconceptions": [
@@ -363,6 +364,10 @@
         },
         {
           "id": "M8"
+        },
+        {
+          "id": "M1",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -393,6 +398,10 @@
       "misconceptions": [
         {
           "id": "M76"
+        },
+        {
+          "id": "M1",
+          "note": "revisit"
         }
       ],
       "figures": [

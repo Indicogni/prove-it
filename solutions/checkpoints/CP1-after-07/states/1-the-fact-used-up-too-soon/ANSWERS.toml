@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP1 states task 1. One table per question, as in CP2's states tasks: every
+# answer is a number or a short term, so that a right reading cannot fail on its spelling; `lesson`
+# is the lesson a wrong answer sends the learner to. EXPLAIN.md explains each answer.
+#
+# Maintainer notes (moved out of the shipped check.toml, answer-leak lint): the attempt is
+# attempt/TwoLongerWaits.lean. `specialize h t` replaces the general `h` by its instance at `t`, so
+# after it the context holds for the constant schedule 1 with `t = 0` and `j = 0` while the goal is
+# false (StatesEvidence.lean, `task1_context_holds`, `task1_goal_false`). A finished proof uses `h`
+# at `t` and at `s j`, which exists after the `obtain` on line 19. The proof in WaitsFix.lean is
+# the attempt with `specialize` replaced by `h t` inside `obtain` and a second `obtain` at `s j`.
+
+# attempt/TwoLongerWaits.lean, line 18: `specialize h t`.
+[unprovable_at]
+answer = "18"
+lesson = "06-01"
+
+# `h (s j)`: the deadline the second retry must beat is the wait of retry `j`.
+[second_use]
+answer = ["s j", "s(j)", "(s j)"]
+lesson = "06-05"
+
+# attempt/TwoLongerWaits.lean, line 19: `obtain ⟨j, hj⟩ := h`.
+[exists_after]
+answer = "19"
+lesson = "06-03"

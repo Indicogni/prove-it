@@ -325,7 +325,7 @@ Prove that a number divisible by 2 and by 3 is divisible by 6, and that every mu
 The rung is the axiom check: a proof through `dvd_six_of_two_three'` builds with no warning and fails, and so does every theorem that uses it, the witness included. `omega` understands `d ∣ e` when `d` is a numeral: it turns each divisibility into a fact about a remainder.
 
 ### 12-05-ex2m hint 3
-Each proof is `omega`. In `six_of_two_three`, `omega` uses `h2` and `h3` from the context without being told. For `twelve`, `omega` closes it directly.
+Each proof is `omega`. In `six_of_two_three`, `omega` uses `h2` and `h3` from the context without being told. For `twelve`, `omega` closes it directly. A second route also passes: `exact six_of_two_three (12 * k) (by omega) (by omega)` applies your proof of `six_of_two_three`, and each `by omega` proves one of its hypotheses.
 
 ### 12-05-ex2m hint 4
 The full solution is `solutions/chapters/12-honest-statements/exercises/05-ex2m-a-lemma-nobody-proved/SixDivides.lean`.

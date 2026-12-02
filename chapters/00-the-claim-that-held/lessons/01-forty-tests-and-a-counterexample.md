@@ -68,7 +68,7 @@ prompt: At n = 41, is n² + n + 41 prime?
 choice: x | No: each part of the sum is a multiple of 41, so the value is 41 times a number bigger than 1. | correct
 choice: y | Probably: after a long run of primes, the next value is very likely prime too. | misc=pattern-proves
 choice: z | You cannot tell without evaluating it: whether a number is prime depends on all its divisors. | misc=must-evaluate
-feedback: x | Right. 41⋅41 + 41 + 41 = 41⋅(41 + 1 + 1) = 41⋅43, and the LAB shows Lean agrees.
+feedback: x | Right. 41·41 + 41 + 41 = 41·(41 + 1 + 1) = 41·43, and the LAB shows Lean agrees.
 feedback: y | A run of primes says nothing about the next value. Here every part of the sum is a multiple of 41, whatever came before, so the value is a multiple of 41 that is bigger than 41.
 feedback: z | Here you can tell without evaluating anything. Pull 41 out of each part of the sum and the value is 41 times a number bigger than 1. An argument about the shape of the formula settles the input on its own.
 ```
@@ -89,7 +89,7 @@ If you stay on this page, here are the values Lean computed at the edge of the f
 | 40 | {{fact 00-the-claim-that-held/examples/Euler#at40 eval}} | {{fact 00-the-claim-that-held/examples/Euler#prime40 eval}} |
 | 41 | {{fact 00-the-claim-that-held/examples/Euler#at41 eval}} | {{fact 00-the-claim-that-held/examples/Euler#prime41 eval}} |
 
-For comparison, Lean also evaluated 41⋅41 = {{fact 00-the-claim-that-held/examples/Euler#square41 eval}} and 41⋅43 = {{fact 00-the-claim-that-held/examples/Euler#product4143 eval}}. All forty values from n = 0 to 39, in order: {{fact 00-the-claim-that-held/examples/Euler#values eval}}.
+For comparison, Lean also evaluated 41·41 = {{fact 00-the-claim-that-held/examples/Euler#square41 eval}} and 41·43 = {{fact 00-the-claim-that-held/examples/Euler#product4143 eval}}. All forty values from n = 0 to 39, in order: {{fact 00-the-claim-that-held/examples/Euler#values eval}}.
 
 :::preview the hook in Lean
 This is the fragment the chapter opens with, from `demos/EulerHook.lean`:
@@ -108,16 +108,16 @@ Read it aloud. `List.range 40` is the list of inputs 0 to 39. `.all` asks "is th
 :::
 
 :::reveal a
-"It is prime for each n from 0 to 39; about other inputs it says nothing yet" is the statement the evidence supports. The very next input breaks the claim: at n = 40, Lean's answer to "is it prime?" is {{fact 00-the-claim-that-held/examples/Euler#prime40 eval}}, and the value is 41⋅41 = {{fact 00-the-claim-that-held/examples/Euler#square41 eval}}. Nothing in the forty passing evaluations warned of it. Each of them settled its own input, and n = 40 was not among them.
+"It is prime for each n from 0 to 39; about other inputs it says nothing yet" is the statement the evidence supports. The very next input breaks the claim: at n = 40, Lean's answer to "is it prime?" is {{fact 00-the-claim-that-held/examples/Euler#prime40 eval}}, and the value is 41·41 = {{fact 00-the-claim-that-held/examples/Euler#square41 eval}}. Nothing in the forty passing evaluations warned of it. Each of them settled its own input, and n = 40 was not among them.
 :::
 
 :::reveal b
-Not prime. Pull 41 out of each part of the sum: 41⋅41 + 41 + 41 = 41⋅(41 + 1 + 1) = 41⋅43. Lean agrees: the value at n = 41 is {{fact 00-the-claim-that-held/examples/Euler#at41 eval}}, the same as 41⋅43, and its answer to "is it prime?" is {{fact 00-the-claim-that-held/examples/Euler#prime41 eval}}. You knew that before Lean said it, from the shape of the sum.
+Not prime. Pull 41 out of each part of the sum: 41·41 + 41 + 41 = 41·(41 + 1 + 1) = 41·43. Lean agrees: the value at n = 41 is {{fact 00-the-claim-that-held/examples/Euler#at41 eval}}, the same as 41·43, and its answer to "is it prime?" is {{fact 00-the-claim-that-held/examples/Euler#prime41 eval}}. You knew that before Lean said it, from the shape of the sum.
 :::
 
 ## REASON
 
-The course keeps a register of common misconceptions, and the M2 callout quotes it. Its line "What Lean does" says a proof covers "every input of the type". A **type** is the kind of value an input is, such as natural number; a statement can narrow it further, as REASON shows.
+The course keeps a register of common misconceptions, and the M2 callout quotes it.
 
 :::misconception M2 src=chapters/00-the-claim-that-held/examples/Euler.lean
 Forty passing evaluations felt like most of a proof, and they were not even close: they covered forty inputs out of infinitely many. A passing test settles the input it ran and no other. The rest of this course is about the step that does cover every input.
@@ -137,13 +137,13 @@ So the forty evaluations settle forty inputs. The claim talks about all natural 
 
 ### Why 40, and why 41 too
 
-You do not need a computer to see why n = 40 fails. The question to ask of a formula like this one is: is there an input that makes every term share a factor? Rewrite the polynomial: n² + n is n⋅(n + 1), so
+You do not need a computer to see why n = 40 fails. The question to ask of a formula like this one is: is there an input that makes every term share a factor? Rewrite the polynomial: n² + n is n·(n + 1), so
 
-n² + n + 41 = n⋅(n + 1) + 41.
+n² + n + 41 = n·(n + 1) + 41.
 
-At n = 40 the product is 40⋅41, and 40⋅41 + 41 = 41⋅(40 + 1) = 41⋅41. Every term is a multiple of 41, so the value is too, and it is not prime.
+At n = 40 the product is 40·41, and 40·41 + 41 = 41·(40 + 1) = 41·41. Every term is a multiple of 41, so the value is too, and it is not prime.
 
-At n = 41 the product is 41⋅42, and 41⋅42 + 41 = 41⋅43. The same idea works: as soon as 41 divides n or n + 1, it divides n⋅(n + 1), so it divides the value. And once n is at least 1, the value is bigger than 41, so 41 is a divisor other than 1 and the value itself.
+At n = 41 the product is 41·42, and 41·42 + 41 = 41·43. The same idea works: as soon as 41 divides n or n + 1, it divides n·(n + 1), so it divides the value. And once n is at least 1, the value is bigger than 41, so 41 is a divisor other than 1 and the value itself.
 
 :::fold Write something before opening: without evaluating anything, which other inputs below 100 must give a multiple of 41 that is not prime?
 81 and 82. The argument needs 41 to divide n or n + 1. Below 100 that means n = 40 or 81 (one less than a multiple of 41) and n = 41 or 82 (a multiple of 41). The input n = 0 is a multiple of 41 too, but its value is 41 itself, which is prime: there the other factor is 1.
@@ -152,15 +152,15 @@ Lean's values agree with the argument:
 
 | n | n + 1 | 41 divides | value at n | the same number as |
 |---|---|---|---|---|
-| 40 | 41 | n + 1 | {{fact 00-the-claim-that-held/examples/Euler#at40 eval}} | 41⋅41 = {{fact 00-the-claim-that-held/examples/Euler#square41 eval}} |
-| 41 | 42 | n | {{fact 00-the-claim-that-held/examples/Euler#at41 eval}} | 41⋅43 = {{fact 00-the-claim-that-held/examples/Euler#product4143 eval}} |
-| 81 | 82 | n + 1 | {{fact 00-the-claim-that-held/examples/Euler#at81 eval}} | 41⋅163 = {{fact 00-the-claim-that-held/examples/Euler#product41163 eval}} |
-| 82 | 83 | n | {{fact 00-the-claim-that-held/examples/Euler#at82 eval}} | 41⋅167 = {{fact 00-the-claim-that-held/examples/Euler#product41167 eval}} |
+| 40 | 41 | n + 1 | {{fact 00-the-claim-that-held/examples/Euler#at40 eval}} | 41·41 = {{fact 00-the-claim-that-held/examples/Euler#square41 eval}} |
+| 41 | 42 | n | {{fact 00-the-claim-that-held/examples/Euler#at41 eval}} | 41·43 = {{fact 00-the-claim-that-held/examples/Euler#product4143 eval}} |
+| 81 | 82 | n + 1 | {{fact 00-the-claim-that-held/examples/Euler#at81 eval}} | 41·163 = {{fact 00-the-claim-that-held/examples/Euler#product41163 eval}} |
+| 82 | 83 | n | {{fact 00-the-claim-that-held/examples/Euler#at82 eval}} | 41·167 = {{fact 00-the-claim-that-held/examples/Euler#product41167 eval}} |
 
-Lean's list of every input below 100 where the value is not prime is {{fact 00-the-claim-that-held/examples/Euler#fails100 eval}}. It contains 40, 41, 81 and 82. The other inputs in that list fail for other reasons, with other factors: at n = 44 the value is {{fact 00-the-claim-that-held/examples/Euler#at44 eval}}, the same number as 43⋅47 = {{fact 00-the-claim-that-held/examples/Euler#product4347 eval}}. Now that you have the answer, check 81 and 82 yourself in the playground link of the LAB.
+Lean's list of every input below 100 where the value is not prime is {{fact 00-the-claim-that-held/examples/Euler#fails100 eval}}. It contains 40, 41, 81 and 82. The other inputs in that list fail for other reasons, with other factors: at n = 44 the value is {{fact 00-the-claim-that-held/examples/Euler#at44 eval}}, the same number as 43·47 = {{fact 00-the-claim-that-held/examples/Euler#product4347 eval}}. Now that you have the answer, check 81 and 82 yourself in the playground link of the LAB.
 :::
 
-Notice what happened there. Nobody evaluated n = 81 before the argument said it fails. The argument is about the shape of the formula, n⋅(n + 1) + 41, not about any one value, so it settles inputs that nobody ran.
+Notice what happened there. Nobody evaluated n = 81 before the argument said it fails. The argument is about the shape of the formula, n·(n + 1) + 41, not about any one value, so it settles inputs that nobody ran.
 
 ### Tests sample, proofs cover
 
@@ -178,10 +178,14 @@ A proof does not try inputs one at a time. It covers every input its statement a
 
 Read the figure from the top. The row of boxes is every input there is, and it goes on past the edge. In the top panel, each dot is one evaluation that passed; the dashed box with a cross is the input where the claim fails; every other box is untouched, whatever the dots next to it say. The bottom panel shows a proof of a smaller statement: "for every natural number n below 40, n² + n + 41 is prime". Its fence holds the inputs 0 to 39, and the proof covers all of them at once, whether anyone tried them or not. The crossed input, 40, and every input after it sit outside the fence, and about them this statement says nothing.
 
+:::from-code
+Teams pay for proofs where a small component decides a lot, and tests and proofs work together there. Cedar, the AWS language for authorization policies, is one example: AWS writes executable Lean models of Cedar's components, proves properties about them, and checks the Rust implementation against them with differential random testing. The proofs cover every input of the model; the random tests check, on the inputs they draw, that the shipped code agrees with it. {{lesson 25-05}}, on the software path, builds the same loop at small scale, and the `policy-engine` capstone has you prove properties of a small authorization language.
+:::
+
 ### The same trap in code
 
 :::two-handed math name="the Euler example"
-The claim: n² + n + 41 is prime for every natural number n. Lean evaluated forty inputs, 0 to 39, and every value was prime. The claim still fails at n = 40, where the value is 41⋅41. An argument about the shape of the formula finds that failure, and the ones at 41, 81 and 82, without evaluating anything.
+The claim: n² + n + 41 is prime for every natural number n. Lean evaluated forty inputs, 0 to 39, and every value was prime. The claim still fails at n = 40, where the value is 41·41. An argument about the shape of the formula finds that failure, and the ones at 41, 81 and 82, without evaluating anything.
 :::
 
 :::two-handed code name="the clamp tests"
@@ -202,7 +206,7 @@ The argument about 41 generalizes: no polynomial with integer coefficients, othe
 
 ## IN YOUR EDITOR
 
-Once your workbench is set up (lesson 00-05), you can run the same file on your own machine. Open `chapters/00-the-claim-that-held/examples/Euler.lean` and put the cursor at the end of the line `#eval isPrime (euler 40)` (line {{fact 00-the-claim-that-held/examples/Euler#prime40 line}}). The Infoview, the panel beside the file in your editor ({{lesson 00-05}} sets it up), shows Lean's answer: {{fact 00-the-claim-that-held/examples/Euler#prime40 eval}}.
+Once your workbench is set up ({{lesson 00-05}}), you can run the same file on your own machine. Open `chapters/00-the-claim-that-held/examples/Euler.lean` and put the cursor at the end of the line `#eval isPrime (euler 40)` (line {{fact 00-the-claim-that-held/examples/Euler#prime40 line}}). The Infoview, the panel beside the file in your editor ({{lesson 00-05}} sets it up), shows Lean's answer: {{fact 00-the-claim-that-held/examples/Euler#prime40 eval}}.
 
 From the repository root (the course's top folder, the one that holds `START.md`; {{lesson 00-05}} explains), run:
 
@@ -235,11 +239,11 @@ Then open "Check your explanation" below; it is also "00-01 check your explanati
 ```card
 id: 00-01-a
 q: Lean evaluated n² + n + 41 at every n from 0 to 39 and got forty primes. What does that tell you about n = 40?
-a: Nothing. An evaluation covers only the inputs it is given; at n = 40 the value is 41 ⋅ 41.
+a: Nothing. An evaluation covers only the inputs it is given; at n = 40 the value is 41 · 41.
 ```
 
 ```card
 id: 00-01-b
 q: Without a calculator, why is 40² + 40 + 41 not prime?
-a: It is 40 ⋅ 41 + 41 = 41 ⋅ 41.
+a: It is 40 · 41 + 41 = 41 · 41.
 ```

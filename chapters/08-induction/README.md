@@ -28,7 +28,7 @@ With a proof that works the way `sumTo` works: it handles 0, and it handles `n +
 
 **Assumed knowledge:** chapter 02 (recursive functions on `Nat` and `List`); chapter 03 (statements are types; `isEven` versus `IsEven`); chapters 04 to 06 (proof states, connectives, witnesses); chapter 07 (`rw` with equations, why `0 + n` does not compute, `omega`).
 
-**Time:** about {{time 08 code}} minutes on the Code lens, {{time 08 math}} on the Math lens and {{time 08 both}} on Both, generated from the lessons' estimates.
+**Time:** about {{time 08 code}} on the Code lens, {{time 08 math}} on the Math lens and {{time 08 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 

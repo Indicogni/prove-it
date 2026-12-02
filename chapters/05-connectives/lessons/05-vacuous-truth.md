@@ -58,7 +58,7 @@ choice: z | Both: each one negates the two sides of the rule. | misc=contraposit
 choice: w | Neither: a rule says nothing once a side is false. | misc=M20
 feedback: x | Right. The lab shows A true in every row and B false in one: p false, q true.
 feedback: y | "The rule never fires" is right, and it is the reason B fails: when p is false the rule says nothing about q, so q may still be true. The row p false, q true breaks B.
-feedback: z | Negating both sides is not enough; A also swaps them. B keeps the order and breaks in the row p false, q true. Lesson 05-06 names the two: A uses the contrapositive, B is the inverse.
+feedback: z | Negating both sides is not enough; A also swaps them. B keeps the order and breaks in the row p false, q true. {{lesson 05-06}} names the two: A uses the contrapositive, B is the inverse.
 feedback: w | A false side does not switch a formula off. Every row gets a value, and in rows where p is false, `p → q` is true; that is this lesson's subject.
 ```
 
@@ -129,7 +129,7 @@ theorem false_implies (q : Prop) : False → q := by
   exact False.elim h
 ```
 
-The table checks two rows of values. The proof, `false_implies` from `demos/Vacuous.lean`, builds one term whose type is `False → q`, and the kernel checks it once, for every proposition `q`, including statements about every natural number that no table can evaluate. The tactic that checks rows is `decide` (lesson 01-05); decision procedures in general are lesson 03-01's subject, with more in chapter 10.
+The table checks two rows of values. The proof, `false_implies` from `demos/Vacuous.lean`, builds one term whose type is `False → q`, and the kernel checks it once, for every proposition `q`, including statements about every natural number that no table can evaluate. The tactic that checks rows is `decide` ({{lesson 01-05}}, or {{lesson 01-00}} on the fast lane); decision procedures in general are {{lesson 03-01}}'s subject, with more in chapter 10.
 
 ### Two theorems about nobody
 
@@ -250,7 +250,7 @@ A passing file reports this:
 **Core**, in two lens variants; do either (8 minutes each). Each asks you to prove a clash and then finish the witness for a corrected theorem: the check applies the theorem at the values, and you prove each hypothesis that remains.
 
 - `05-05-ex2` (code): four facts about a locked account in the share policy. Browser version: {{live 05-connectives/exercises/05-ex2-catch-the-clash/PolicyClash}}
-- `05-05-ex2m` (math): two facts about a divisor of 3; the corrected statement lets the multiple vary. Browser version: {{live 05-connectives/exercises/05-ex2m-a-hidden-divisor-clash/DivisorClash}}
+- `05-05-ex2m` (math): two facts about a divisor of 3; the corrected statement drops the parity demand, lets the multiple vary and bounds the divisor. Browser version: {{live 05-connectives/exercises/05-ex2m-a-hidden-divisor-clash/DivisorClash}}
 
 **Off the clock.** `05-05-st` asks you to read the proof state of `demos/HiddenClash.lean`, where `exfalso` is a CHOICE that is harmless here, and then prove the clash it hides. The AI item `05-ai2` (in `ai/2-vacuous/`) gives you an assistant's "proof" that a suspended session can never write, and asks for a verdict with evidence; its second step is a witness hunt in the shape of this lesson's.
 

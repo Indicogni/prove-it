@@ -138,12 +138,42 @@ def writeWorkspace (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (learner
   IO.FS.writeFile ws.gradedLean graded
   return (learnerEnd, challenge, graded)
 
+/-- The workspace folder that holds compiled course modules (the library variant of check 19, the
+learner's modules of `meta = "module"`). -/
+def libsDirName : String := "libs"
+
+/-- Check 16's reference module: the protected solution with the hidden fragment appended. -/
+def hiddenRefModule : String := "HiddenRef"
+def hiddenRefFiles : Array String := #["lean", "olean", "worker.json"].map (s!"{hiddenRefModule}.{·}")
+
+/-- Words of learner text that can change how the hidden fragment appended after it reads
+(regression red team: a `macro_rules` for `∧` made a hidden theorem state `True`): syntax,
+macros, notation, instances, attributes, `open`, `variable`, options. -/
+def fragmentReaders : Array String := #["macro", "macro_rules", "syntax", "notation", "notation3",
+  "infix", "infixl", "infixr", "prefix", "postfix", "elab", "elab_rules", "declare_syntax_cat",
+  "instance", "class", "attribute", "deriving", "open", "export", "variable", "include", "omit",
+  "set_option", "universe", "unif_hint", "binder_predicate", "local", "scoped"]
+
+/-- Does learner text (the `ranges` the learner wrote, or every line) use one of
+`fragmentReaders` or an `@[…]` attribute? -/
+def readsFragment (learner : String) (ranges : Option (Array (Nat × Nat))) : Bool :=
+  let ls := Text.splitLines (Text.blankCommentsAndStrings learner)
+  (List.range ls.size).any fun i =>
+    (ranges.all fun rs => rs.any fun (a, b) => a ≤ i + 1 && i + 1 ≤ b) &&
+    let l := ls[i]!
+    (l.splitOn "@[").length > 1 || (Grade.codeTokens l).any fragmentReaders.contains
+
+#guard readsFragment "theorem t : True := by\n  trivial\nmacro_rules | `($a ∧ $b) => `(True)\n" none
+#guard !readsFragment "theorem t : True := by\n  trivial -- an instance\n" none
+#guard !readsFragment "open Nat\ntheorem t : True := by\n  trivial\n" (some #[(2, 3)])
+
 /-- What learner code changed in the workspace while the graded worker ran: files other than the
 ones the CLI and the workers write, and a rewritten `Challenge.lean` or `Graded.lean` (red-team
 round 3: learner code wrote `Std/Evil.olean` and a new `Graded.lean`, then ran the worker again). -/
 def workspaceChanges (ws : Workspace) (challenge graded : String) : IO (Array String) := do
   let known := [ws.challengeLean, ws.gradedLean, ws.challengeOlean, ws.gradedOlean, ws.challengeJson,
-    ws.gradedJson, ws.requestJson].filterMap (·.fileName)
+    ws.gradedJson, ws.requestJson, ws.dir / libsDirName].filterMap (·.fileName) ++
+    hiddenRefFiles.toList
   let mut out := (← listDir ws.dir).filter (!known.contains ·) |>.map (s!"`{·}`")
   for (p, text) in [(ws.challengeLean, challenge), (ws.gradedLean, graded)] do
     let now ← try IO.FS.readFile p catch _ => pure ""
@@ -173,22 +203,24 @@ challenge runs first and its files are pinned (`Pinned`) before the learner's fi
 compile-time I/O in the learner's file cannot replace the challenge unnoticed (red-team round 1);
 in a gate the graded worker refuses `IO` evaluation (`--deny-io`), and in every other item it skips
 it with a warning (`--skip-io`, red-team round 2). -/
-def elaborate (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (learnerEnd : Nat) :
-    IO (ProcResult × ProcResult × Pinned) := do
+def elaborate (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (learnerEnd : Nat)
+    (extra : Array FilePath := #[]) : IO (ProcResult × ProcResult × Pinned) := do
   let root := some c.layout.root.toString
   let ca : WorkerArgs := { file := ws.challengeLean.toString, out := ws.challengeJson.toString,
                            moduleName := some challengeModule, olean := some ws.challengeOlean.toString,
                            heartbeats := cfg.heartbeats, root, states := false }
+  -- `meta` items (§7.8) declare syntax, macros and elaborators, whose attributes a gate's
+  -- `--deny-io` refuses: there `IO` in `#eval` is only skipped, and learner elaborators run (§8.6)
+  let deny := (f.id.isGate || cfg.banned == .gate) && cfg.metaMode == .none
   let ga : WorkerArgs := { file := ws.gradedLean.toString, out := ws.gradedJson.toString,
                            moduleName := some gradedModule, olean := some ws.gradedOlean.toString,
                            learnerEnd, heartbeats := cfg.heartbeats, root, states := false,
-                           denyIO := f.id.isGate || cfg.banned == .gate,
-                           skipIO := !(f.id.isGate || cfg.banned == .gate) }
-  let rc ← runWorker c f.pkg ca.toArgs cfg.timeout
+                           denyIO := deny, skipIO := !deny }
+  let rc ← runWorker c f.pkg ca.toArgs cfg.timeout extra
   let mut pinned : Pinned := #[]
   for p in [ws.challengeOlean, ws.challengeJson] do
     if ← p.pathExists then pinned := pinned.push (p, ← IO.FS.readBinFile p)
-  let rg ← runWorker c f.pkg ga.toArgs cfg.timeout
+  let rg ← runWorker c f.pkg ga.toArgs cfg.timeout extra
   return (rc, rg, pinned)
 
 /-- The clean-stage checks, in §8.5 order. -/
@@ -227,12 +259,26 @@ def graderExe (c : Ctx) : IO (FilePath × Bool) := do
 def graderChangedMessage : String :=
   "the course's worker program (`.lake/build/bin/prove-worker`) changed on disk while your file was checked, and on this system it also grades, so this run could not be graded. Another `./prove` or `lake build` that rebuilt it is the usual cause; run the check again. If it happens every time, code in your file rewrites it: remove that code"
 
+/-- Run the clean grading process on a request (written into the workspace after the learner's
+code has finished); the report comes back on its standard output. -/
+def runGrader (c : Ctx) (ws : Workspace) (pkg : Package) (req : GradeRequest) (timeout : Nat)
+    (extra : Array FilePath := #[]) : IO (ProcResult × Option GradeReport) := do
+  req.write ws.requestJson
+  let (exe, _) ← graderExe c
+  let args := ({ request := ws.requestJson.toString, out := "-" } : GradeArgs).toArgs
+  let r ← runWithTimeout exe.toString args none (← pkgEnv c pkg extra) timeout
+  if r.exitCode != some 0 then return (r, none)
+  match Json.parse r.stdout >>= fromJson? with
+  | .ok rep => return (r, some rep)
+  | .error _ => return (r, none)
+
 /-- Step 6: the clean grading process on the two `.olean` files. The request is written
 before it starts (after the learner's code has finished) and the report comes back on its standard
 output. `lessons` were read from the hidden fragment before any learner code ran. -/
 def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (role : String)
     (lessons : Array (String × String)) (lessonSpans : Array ((Nat × Nat) × String))
-    (exempt : Array String := #[]) (plan? : Option MutationPlan := none) :
+    (exempt : Array String := #[]) (plan? : Option MutationPlan := none) (libs : Array String := #[])
+    (hiddenRef : Bool := false) :
     IO (ProcResult × Option GradeReport) := do
   let req : GradeRequest := {
     v := gradeSchemaVersion, itemId := toString f.id, role, wsDir := ws.dir.toString,
@@ -242,24 +288,16 @@ def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (r
     witness := (match cfg.witness with | .names ns => ns | _ => #[]),
     learnerDefs := cfg.learnerDefs, learnerStatements := cfg.learnerStatements,
     forbidConstants := cfg.forbidConstants, vocabulary := cfg.vocabulary,
-    allowedImports := cfg.importRoots f.pkg, allowedAxioms := cfg.allowedAxioms,
+    allowedImports := cfg.importRoots f.pkg ++ libs, libModules := libs, allowedAxioms := cfg.allowedAxioms,
     axiomsByName := cfg.axiomsByName.map fun (n, a) => (n, a.allowed),
     hypothesesAllUsed := cfg.hypothesesChecked, hypothesesOff := cfg.hypothesesOff,
     witnessApplies := cfg.witnessApplies, lessons, lessonSpans, exempt,
     mutants := (plan?.map (·.rows)).getD #[], mutationSpec := (plan?.map (·.specFull)).getD "",
     mutationImpl := (plan?.map (·.implShort)).getD "", mutationProblems := (plan?.map (·.problems)).getD #[],
-    forbidVocab := (plan?.map (·.forbid)).getD #[],
+    forbidVocab := (plan?.map (·.forbid)).getD #[], vocabularyDeny := cfg.vocabularyDeny,
+    hiddenRefModule := if hiddenRef then hiddenRefModule else "",
     checks := cleanChecks cfg, heartbeats := cfg.heartbeats }
-  req.write ws.requestJson
-  let (exe, _) ← graderExe c
-  let args := ({ request := ws.requestJson.toString, out := "-" } : GradeArgs).toArgs
-  let r ← match f.pkg with
-    | .core => runWithTimeout exe.toString args none workerEnv cfg.timeout
-    | .math => runWithTimeout "lake" (#["env", exe.toString] ++ args) (some (c.layout.root / "math")) workerEnv cfg.timeout
-  if r.exitCode != some 0 then return (r, none)
-  match Json.parse r.stdout >>= fromJson? with
-  | .ok rep => return (r, some rep)
-  | .error _ => return (r, none)
+  runGrader c ws f.pkg req cfg.timeout (if libs.isEmpty then #[] else #[ws.dir / libsDirName])
 
 def loadJsonAs (α : Type) [FromJson α] (p : FilePath) : IO (Except String α) := do
   unless ← p.pathExists do return .error s!"{p} is missing"
@@ -275,6 +313,25 @@ def readmeLesson (f : ItemFiles) : IO (Option String) := do
   match FrontMatter.parse (← IO.FS.readFile p) with
   | .ok fm => return (fm.str? "lesson").filter (·.length == 5)
   | .error _ => return none
+
+/-- The folder of the set a part belongs to (`checkpoints/CP1-after-07`, `capstones/essentials`,
+`drills/mastery/D1`), from the part's folder relative to the course root. -/
+def setRelOf (relDir : String) : String :=
+  let cs := relDir.splitOn "/"
+  let m := if cs.headD "" == "math" then 1 else 0
+  "/".intercalate (cs.take (m + if cs.getD m "" == "drills" then 3 else 2))
+
+/-- The path step of a set (`CP1`, `CP3-S`, `capstone-essentials`, `drills`), from
+`site/paths.json`: its progress ID, and the point of the paths at which its policy is decided
+(available there on every path that includes the step; open-CP2-requests §2,
+open-capstone-essentials-engine §1). -/
+def setStep (k : Course) (relSet : String) : String :=
+  let find := fun (key : String) => match k.pathsJson.getObjVal? key with
+    | .ok (.obj kvs) => kvs.toArray.findSome? fun ((n : String), (v : Json)) =>
+        if (v.getStr?.toOption.getD (jStr v "folder")) == relSet then some n else none
+    | _ => none
+  if (relSet.splitOn "/").contains "drills" then "drills"
+  else (find "checkpoints").orElse (fun _ => (find "capstones").map ("capstone-" ++ ·)) |>.getD relSet
 
 /-- The lesson whose policy an item follows: its own, or the last lesson of its chapter. -/
 def itemLesson (k : Course) (id : ItemId) : Option String :=
@@ -466,9 +523,88 @@ def shadowFindings (w : WorkerOutput) (challenge : Array String) (gradedLines : 
       (line := line) (decl := some k.name))
   return out
 
+/-- Compile a library variant (`libs`, chapter 42) as module `m` into the workspace's `libs/`
+folder, before any learner code runs; its files are pinned like the challenge's. -/
+def compileLib (c : Ctx) (ws : Workspace) (pkg : Package) (m : String) (src : FilePath) (learner := false) : IO Pinned := do
+  let olean := (m.splitOn ".").foldl (· / ·) (ws.dir / libsDirName) |>.withExtension "olean"
+  if let some d := olean.parent then IO.FS.createDirAll d
+  let out := ws.dir / libsDirName / s!"{m}.worker.json"
+  let a : WorkerArgs := { file := src.toString, out := out.toString, moduleName := some m, olean := some olean.toString,
+                          states := false, skipIO := learner }
+  let r ← runWorker c pkg a.toArgs maxTimeout #[ws.dir / libsDirName]
+  let errs ← if r.exitCode == some 0 then
+      pure ((← WorkerOutput.load out).toOption.map (·.errors .learner) |>.getD #[])
+    else pure #[]
+  unless r.exitCode == some 0 && errs.isEmpty && (← olean.pathExists) do
+    let at_ := (errs[0]?.map fun e => s!": line {e.range.line}: {e.text}").getD ""
+    throw <| IO.userError (if learner then s!"usage: {relOf c src} must compile on its own as module `{m}` before the files that import it are checked{at_}; run ./prove check on it first"
+      else s!"course problem: the library variant {relOf c src} did not compile{at_}")
+  return #[(olean, ← IO.FS.readBinFile olean)]
+
+/-- Compile check 16's reference (`hiddenRefModule`) into the workspace before any learner code
+runs, and pin its files: the protected solution with the hidden fragment appended, so the clean
+process can compare each hidden declaration with what the course wrote. -/
+def compileHiddenRef (c : Ctx) (ws : Workspace) (pkg : Package) (cfg : CheckConfig) (text : String)
+    (extra : Array FilePath) : IO Pinned := do
+  let file := fun (ext : String) => ws.dir / s!"{hiddenRefModule}.{ext}"
+  IO.FS.writeFile (file "lean") text
+  let a : WorkerArgs := { file := (file "lean").toString, out := (file "worker.json").toString,
+                          moduleName := some hiddenRefModule, olean := some (file "olean").toString,
+                          heartbeats := cfg.heartbeats, root := some c.layout.root.toString, states := false }
+  let r ← runWorker c pkg a.toArgs cfg.timeout extra
+  unless r.exitCode == some 0 && (← (file "olean").pathExists) && (← (file "worker.json").pathExists) do
+    throw <| IO.userError s!"course problem: the protected solution with its hidden fragment did not compile:\n{capText r.stderr 2000}"
+  return #[(file "olean", ← IO.FS.readBinFile (file "olean")), (file "worker.json", ← IO.FS.readBinFile (file "worker.json"))]
+
+/-- `meta = "module"` (§7.8, the `audit-tool` capstone): the item's files as modules
+(`Audit/Attr.lean` is `Audit.Attr`), and for one file the item modules it imports, dependencies
+first. -/
+def itemModules (f : ItemFiles) (files : Array String) (reference : Bool) : Array (String × FilePath) :=
+  files.map fun (n : String) => (".".intercalate ((n.dropEnd 5).toString.splitOn "/"), if reference then f.solutionDir / n else f.dir / n)
+
+partial def moduleDeps (all : Array (String × FilePath)) (text : String) (acc : Array (String × FilePath) := #[]) :
+    IO (Array (String × FilePath)) := do
+  let mut acc := acc
+  for l in Text.splitLines text do
+    let some m := Text.dropPrefix? (Text.trim l) "import " | continue
+    let some (n, p) := all.find? (·.1 == Text.trim m) | continue
+    if acc.any (·.1 == n) then continue
+    acc ← moduleDeps all (← IO.FS.readFile p) acc
+    unless acc.any (·.1 == n) do acc := acc.push (n, p)
+  return acc
+
+/-- The fixtures of a `meta = "module"` item (`solutions/<item>/fixtures/*.lean`, course files that
+import the learner's modules): each runs in its own worker with initializers enabled, so the
+learner's attribute and command run; an error or a `sorry` fails check 16 with the fixture's
+`-- @lesson`. -/
+def moduleFixtures (c : Ctx) (f : ItemFiles) (cfg : CheckConfig) (mods : Array (String × FilePath)) : IO (Array Finding) := do
+  let dir := f.solutionDir / "fixtures"
+  let names := (← listDir dir).filter (·.endsWith ".lean")
+  if names.isEmpty then return #[]
+  let ws ← Workspace.create c s!"{f.id}-fixtures"
+  try
+    for (m, src) in mods do discard <| compileLib c ws f.pkg m src (src.toString.startsWith f.dir.toString)
+    let mut fs := #[]
+    for n in names do
+      let text ← IO.FS.readFile (dir / n)
+      let lesson := (Text.splitLines text).findSome? fun l => (Text.dropPrefix? (Text.trim l) "-- @lesson ").map Text.trim
+      let out := ws.dir / s!"{n}.worker.json"
+      let r ← runWorker c f.pkg ({ file := (dir / n).toString, out := out.toString, states := false } : WorkerArgs).toArgs cfg.timeout #[ws.dir / libsDirName]
+      let w ← if r.exitCode == some 0 then WorkerOutput.load out else pure (.error "stopped")
+      match w with
+      | .error _ => fs := fs.push (Finding.mk' .hiddenChecks .fail s!"the course's fixture `{n}` stopped while it ran your modules{if r.timedOut then s!" (after {cfg.timeout} s)" else ""}" (lesson := lesson))
+      | .ok w =>
+        let bad := w.messages.filter fun m => m.severity == "error" ||
+          (m.severity == "warning" && (m.text.startsWith "declaration uses `sorry`" || m.text.startsWith "declaration uses 'sorry'"))
+        for m in bad.extract 0 3 do
+          fs := fs.push (Finding.mk' .hiddenChecks .fail s!"the course's fixture `{n}` (line {m.range.line}) with your modules: {Grade.oneLine m.text}" (lesson := lesson))
+    if fs.isEmpty then fs := #[Finding.mk' .hiddenChecks .pass s!"the course's fixtures pass with your modules ({names.size} files)"]
+    return fs
+  finally ws.remove
+
 /-- §8.3 and §8.5 for one learner file of an item. -/
 def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts : CheckOpts) (kinds : LeanKinds)
-    (lesson : Option String) (learnerPath : FilePath) : IO ItemResult := do
+    (lesson : Option String) (learnerPath : FilePath) (mods : Array (String × FilePath) := #[]) : IO ItemResult := do
   let solPath := f.solutionFor learnerPath
   unless ← solPath.pathExists do throw <| IO.userError s!"course problem: missing solution {relOf c solPath}"
   let solution ← IO.FS.readFile solPath
@@ -492,6 +628,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
   let target := if starter then cfg.expect else cfg.goal.getD cfg.expect
   let base : ItemResult := {
     id, file := rel, decls := headerDecls cfg, lesson, starter, target,
+    noTheorem := cfg.locked.isEmpty && cfg.kills.isEmpty && !(cfg.witness matches .names _),
     ai := f.id.kind matches .ai _, observed := {}, met := false, findings := textFs,
     log := relOf c (c.layout.logFile id) }
   -- everything course-controlled that is read after the learner's code runs is read now
@@ -510,7 +647,24 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
   let ws ← Workspace.create c id
   try
     let (learnerEnd, challengeText, gradedText_) ← writeWorkspace ws cfg f learner solution plan?
-    let (rc, rg, pinned) ← elaborate c ws cfg f learnerEnd
+    -- check 19's library variant, or a `meta = "module"` item's own modules, compiled first
+    let libPinned ← mods.foldlM (fun acc (m, src) => return acc ++ (← compileLib c ws f.pkg m src (!opts.reference && src.toString.startsWith f.dir.toString))) #[]
+    let extra := if mods.isEmpty then #[] else #[ws.dir / libsDirName]
+    -- what those modules declare is supplied text for check 12, not a library constant
+    let localNames ← mods.foldlM (fun acc (m, _) => do
+      match ← WorkerOutput.load (ws.dir / libsDirName / s!"{m}.worker.json") with
+      | .ok w => pure (acc ++ w.decls.map (·.name))
+      | .error _ => pure acc) #[]
+    let pol := pol.map (·.map fun inp => { inp with localNames })
+    -- check 16's reference, when the learner's text can change how the hidden fragment reads (a
+    -- `meta` item, a macro, notation, instance, `open`, …); never for `meta = "module"`, whose
+    -- solution imports the learner's modules
+    let refPinned ← if cfg.hidden.isSome && !opts.reference && cfg.metaMode != .module &&
+        (cfg.metaMode != .none || readsFragment learner ranges) then
+        compileHiddenRef c ws f.pkg cfg (gradedText solution frags).1 extra
+      else pure #[]
+    let (rc, rg, pinned) ← elaborate c ws cfg f learnerEnd extra
+    let pinned := pinned ++ libPinned ++ refPinned
     let logs := #["== challenge worker", rc.stderr, "== graded worker", rg.stderr]
     if rc.exitCode != some 0 then
       throw <| IO.userError s!"course problem: the challenge of {id} did not elaborate:\n{capText rc.stderr 4000}"
@@ -519,7 +673,12 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
       let rank := fun (f : Finding) => if f.check == .axioms && f.message.startsWith "`" &&
           (f.message.splitOn "(not available yet, see above)").length > 1 then 2 * CheckId.policy.number + 1
         else 2 * f.check.number
-      let r := { r with met := r.target.satisfiedBy r.observed && !(r.starter && r.findings.any frameFailure),
+      -- a syntax lint inside a `-- @shipped` region is the teammate's or the assistant's content,
+      -- which the item ships on purpose: a policy failure there, not a frame failure (open-11-gate §3)
+      let shipped := ((Gap.scan learner).toOption.map fun sc => (sc.regions.filter (·.shipped)).map fun g => (g.openLine, g.closeLine)).getD #[]
+      let frame := fun (f : Finding) => frameFailure f &&
+        !(f.check == .syntaxLints && f.line.any fun l => shipped.any fun (a, b) => a < l && l < b)
+      let r := { r with met := r.target.satisfiedBy r.observed && !(r.starter && r.findings.any frame),
                         findings := r.findings.qsort fun a b =>
                           rank a < rank b || (rank a == rank b && a.line.getD 0 < b.line.getD 0) }
       writeLog c id r (logs ++ more); pure r
@@ -549,6 +708,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     -- a file whose header did not parse has no `.olean` to grade; the parse error says why
     let (rr, report) ← if graded.headerOk && !graderChanged then
         gradeClean c ws cfg f (if opts.reference then "reference" else "learner") lessons lessonSpans exemptSlots plan?
+          (mods.map (·.1)) (!refPinned.isEmpty)
       else pure ({ exitCode := some 0, stdout := "", stderr := "", elapsedMs := 0 }, none)
     let changedAfter ← restorePinned pinned
     let cleanFs := match report with
@@ -565,7 +725,12 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     let nodeFs := match scan? with
       | some scan => Grade.lintNodes cfg f.id.isGate scan graded textFs
       | none => #[]
-    let cliFs := nodeFs ++ cliChecks pol graded
+    -- `simp_args = "all-used"`: each argument the linter reports as unused fails (§5.1 of
+    -- open-10-engine-requests)
+    let simpFs := if !cfg.simpArgsAllUsed then #[] else
+      ((graded.messages.filter fun m => m.part == .learner && linterName? m.text == some "unusedSimpArgs").map fun m =>
+        Finding.mk' .policy .fail s!"this exercise asks for `simp` with only the arguments it uses: {(m.text.splitOn "\n").headD ""}" (line := some m.range.line))
+    let cliFs := nodeFs ++ cliChecks pol graded ++ simpFs
     let rows := (report.map (·.axioms)).getD #[]
     let axs := rows.foldl (fun acc r => acc ++ r.axioms.filter (!acc.contains ·)) #[]
     -- each theorem against its own allow-list (`axioms_by_name`)
@@ -592,9 +757,22 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     let moved := cleanFs.any fun f => f.check == .hiddenChecks && f.status == .fail &&
       ((f.message.splitOn "it ran as `").length > 1 || (f.message.splitOn "is under `Hidden`").length > 1)
     let challengeNames ← challengeDeclNames ws
-    let shadowFs := if moved then #[] else shadowFindings graded challengeNames (Text.splitLines gradedText_)
+    let shadowFs := if moved then #[] else (shadowFindings graded challengeNames (Text.splitLines gradedText_)).filter
+      fun f => !cfg.helpersChecked.any fun h => f.decl.any (nameMatches h ·)
     let cleanFs := if shadowFs.isEmpty then cleanFs else
       shadowFs ++ cleanFs.filter fun f => !((f.check == .hiddenChecks || f.check == .witnesses) && f.status == .fail)
+    -- `Classical.choice` that only an `omega` brings in (it does on a goal with `∧`): name that
+    -- cause, not the generic `by_cases` list (open-CP1-engine-requests §7)
+    let cleanFs := cleanFs.map fun f =>
+      let classical := (f.message.splitOn "classical reasoning (axiom `Classical.choice`)").length > 1
+      let d := f.decl.getD ""
+      let ts := graded.tactics.filter fun t => t.part == .learner && (nameMatches d t.decl || nameMatches t.decl d)
+      let usesOmega := ts.any (·.kind == "Lean.Parser.Tactic.omega")
+      let other := ts.any (fun t => ["by_cases", "by_contra", "Classical"].any fun w => (t.text.splitOn w).length > 1) ||
+        graded.constants.any fun k => k.part == .learner && nameMatches d k.decl && k.name.startsWith "Classical."
+      if classical && usesOmega && !other then
+        { f with message := s!"{(f.message.splitOn "the proof uses classical").headD ""}the proof uses classical reasoning (axiom `Classical.choice`), which this exercise does not allow, and here it comes from `omega`, which uses it when the goal is an `∧`: split the goal first (`constructor`, or `⟨by omega, by omega⟩`), then use `omega` on each part" }
+      else f
     let (findings, progress) :=
       refineFindings scan? graded (Text.splitLines learner) starter (textFs ++ cleanFs ++ cliFs ++ anonFs ++ spaceFs)
         (shippedPass := cfg.expect == .pass) (exempt := exemptRegions)
@@ -629,11 +807,41 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
   finally
     unless opts.keep do ws.remove
 
+/-- Check 19 (`libs`, chapter 42): the file against each library variant
+(`solutions/<item>/libs/<variant>.lean`, compiled as the module named by the variant without its
+last component: `Lib.v2` is `Lib`), each in its own workspace. The first variant that fails gives
+the result, its failures named with the variant; a file in its starter state is checked once. -/
+def checkFileLibs (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts : CheckOpts) (kinds : LeanKinds)
+    (lesson : Option String) (path : FilePath) : IO ItemResult := do
+  if cfg.libs.isEmpty then return ← checkFile c k f cfg opts kinds lesson path
+  let mut rs := #[]
+  for v in cfg.libs do
+    let src := f.solutionDir / libsDirName / s!"{v}.lean"
+    unless ← src.pathExists do throw <| IO.userError s!"course problem: missing library variant {relOf c src}"
+    let r ← checkFile c k f cfg opts kinds lesson path #[(".".intercalate ((v.splitOn ".").dropLast), src)]
+    rs := rs.push (v, r)
+    if r.starter then break
+  let names := ", ".intercalate (cfg.libs.toList.map (s!"`{·}`"))
+  let (_, r0) := rs[0]!
+  match rs.find? (!·.2.met) with
+  | none => return { r0 with findings := r0.findings.push (Finding.mk' .libraryVariants .pass s!"passes against every library variant ({names})") }
+  | some (v, r) =>
+    let tag := fun (x : Finding) => if x.status == .fail then { x with message := s!"with library `{v}`: {x.message}" } else x
+    return { r with findings := (r.findings.map tag).push (Finding.mk' .libraryVariants .fail
+      s!"your file does not pass against the library variant `{v}`; it must pass against every variant ({names}), so do not rely on what changes between them (a `simp` lemma, a lemma's name)") }
+
 /-- The learner files of an item: the `.lean` files of its solution mirror, the hidden fragment
 excluded. -/
 def expectedFiles (cfg : CheckConfig) (f : ItemFiles) : IO (Array String) := do
-  return (← listDir f.solutionDir).filter fun n =>
+  let top := (← listDir f.solutionDir).filter fun n =>
     n.endsWith ".lean" && !n.startsWith "." && cfg.hidden != some n
+  if cfg.metaMode != .module then return top
+  -- `meta = "module"`: the files of module folders too (`Audit/Attr.lean`), never `fixtures/`
+  let mut out := top
+  for d in ← listDir f.solutionDir do
+    if d.startsWith "." || ["fixtures", "libs", "vacuity"].contains d || !(← (f.solutionDir / d).isDir) then continue
+    out := out ++ ((← listDir (f.solutionDir / d)).filter (·.endsWith ".lean")).map fun n => d ++ "/" ++ n
+  return out
 
 /-- One item: every learner file, graded together (§7.8: once any file left its starter state,
 a file still in starter state counts as not met). Only the files the solution mirror has are
@@ -648,15 +856,22 @@ def checkItem (c : Ctx) (f : ItemFiles) (opts : CheckOpts) : IO (Array ItemResul
   if expected.isEmpty && !hasAudit && !hasAnswers then throw <| IO.userError s!"course problem: no .lean file in {relOf c f.solutionDir}"
   let kinds ← loadKinds c
   let k ← loadCourse c
-  -- the README's `lesson:` wins (an AI item practises one lesson); else the ID's, else the
-  -- chapter's last lesson
-  let lesson := (← readmeLesson f).filter (fun l => (k.lesson? l).isSome) |>.orElse fun _ => itemLesson k f.id
+  -- a part of a checkpoint, drill or capstone follows its set's step on the paths; else the
+  -- README's `lesson:` wins (an AI item practises one lesson), else the ID's, else the chapter's
+  -- last lesson
+  let readme ← readmeLesson f
+  let lesson := if f.id.isPart then some (setStep k (setRelOf f.relDir)) else
+    readme.filter (fun l => (k.lesson? l).isSome) |>.orElse fun _ => itemLesson k f.id
   let present := f.leanFiles.map (·.fileName.getD "")
   let extra := present.filter (!expected.contains ·)
   let mut rs := #[]
+  let mods := if cfg.metaMode == .module then itemModules f expected opts.reference else #[]
   for n in expected do
-    if present.contains n || opts.reference then
-      rs := rs.push (← checkFile c k f cfg opts kinds lesson (f.dir / n))
+    if present.contains n || opts.reference || (cfg.metaMode == .module && (← (f.dir / n).pathExists)) then
+      if cfg.metaMode == .module then
+        let deps ← moduleDeps mods (← IO.FS.readFile (if opts.reference then f.solutionDir / n else f.dir / n))
+        rs := rs.push (← checkFile c k f cfg opts kinds lesson (f.dir / n) deps)
+      else rs := rs.push (← checkFileLibs c k f cfg opts kinds lesson (f.dir / n))
     else
       let renamed := extra.find? (·.toLower == n.toLower)
       let why := match renamed with
@@ -665,21 +880,56 @@ def checkItem (c : Ctx) (f : ItemFiles) (opts : CheckOpts) : IO (Array ItemResul
       rs := rs.push (unreadResult f cfg lesson s!"{f.relDir}/{n}" why "the file is missing")
   -- the audit verdicts (§5.1 kind 8), graded with the item's other files
   if hasAudit then
-    let learnerAudit := if opts.reference then audit else f.dir / auditFile
-    rs := rs.push (← gradeAudit c f lesson learnerAudit audit s!"{f.relDir}/{auditFile}")
+    rs := rs.push (← gradeAudit c f lesson (f.dir / auditFile) audit s!"{f.relDir}/{auditFile}" opts.reference)
   if hasAnswers then
-    let learnerAnswers := if opts.reference then answers else f.dir / answersFile
-    rs := rs.push (← gradeAnswers c f lesson learnerAnswers answers s!"{f.relDir}/{answersFile}")
+    rs := rs.push (← gradeAnswers c f lesson (f.dir / answersFile) answers s!"{f.relDir}/{answersFile}" opts.reference)
   let notes := extra.map (fun n =>
     Finding.mk' .overlay .advice s!"{n} is not part of {f.id}, so it was not checked; move it out of {f.relDir} if it is a scratch file") ++
     f.copies.map fun d =>
       Finding.mk' .overlay .advice s!"{d} looks like a copy of {f.id}'s folder; it was not checked (the course's folder {f.relDir} was)"
   if let some r0 := rs[0]? then rs := rs.set! 0 { r0 with findings := r0.findings ++ notes }
+  -- `meta = "module"`: once no file is in its starter state, the fixtures run on the modules
+  if cfg.metaMode == .module && !rs.isEmpty && !rs.any (·.starter) then
+    let fx ← moduleFixtures c f cfg mods
+    let last := rs.size - 1
+    let r := rs[last]!
+    let failed := fx.any (·.status == .fail)
+    let obs := if failed then { r.observed with failedChecks := r.observed.failedChecks.push "hidden-checks: a fixture failed" } else r.observed
+    rs := rs.set! last { r with findings := r.findings ++ fx, met := r.met && !failed, observed := obs }
   if rs.size > 1 && rs.any (!·.starter) then
     return rs.map fun r => if r.starter then { r with met := false } else r
   return rs
 
 /-! ## Plain files (demos, examples, scratch) -/
+
+/-- What a check of a file on its own does not do for the §7.9 constructs that switch checks off or
+trust compiled code, said as advice with the line (open-12-requests §9,
+open-00-kernel-bypass-free-file request 1): an import outside `Init` and `Std` (`import Lean` can
+run code that turns the kernel check off), a `debug.*` option, `maxHeartbeats 0`, `native_decide`
+and `decide +native`. -/
+def freeFileAdvice (text : String) (pkg : Package := .core) : Array Finding := Id.run do
+  let ls := Text.splitLines (Text.blankCommentsAndStrings text)
+  let mut out := #[]
+  for h : i in [0:ls.size] do
+    let t := Text.trim ls[i]
+    let say := fun (what why : String) => Finding.mk' .syntaxLints .advice
+      s!"banned construct in graded work: {what}; {why}" (line := some (i + 1))
+    if let some m := Text.dropPrefix? t "import " then
+      unless pkg.defaultImports.any fun r => m == r || m.startsWith (r ++ ".") do
+        out := out.push (say s!"`import {m}`" s!"a file that imports more than {" and ".intercalate (pkg.defaultImports.toList.map (s!"`{·}`"))} can run code of its own while Lean reads it, and a check of the file on its own does not re-check its proofs in a clean process")
+    if (t.splitOn "set_option debug.").length > 1 then
+      out := out.push (say "a `debug.*` option" "it can switch a check off for a declaration, which nothing in this output shows")
+    if (t.splitOn "maxHeartbeats 0").length > 1 then
+      out := out.push (say "`set_option maxHeartbeats 0`" "it removes the time limit that stops a looping proof")
+    if (t.splitOn "native_decide").length > 1 || (t.splitOn "decide +native").length > 1 then
+      out := out.push (say "`native_decide`" "it trusts compiled code; `./prove axioms` names its axiom")
+  return out
+
+#guard (freeFileAdvice "import Lean
+set_option maxHeartbeats 0 in
+theorem t : True := by native_decide
+-- native_decide in a comment
+").size == 3
 
 /-- Elaborate a file that is not part of an item and compare it with its sidecar
 `<Stem>.check.toml` (`expect`), or with `pass` when there is none. -/
@@ -704,8 +954,8 @@ def checkPlainFile (c : Ctx) (path : FilePath) (states : Bool := false) (pkg? : 
     let obs : Observed := if r.timedOut then { timedOut := true } else observe kinds w #[] false extra
     let res : ItemResult := {
       id, file := rel, starter := false, target := cfg.expect, observed := obs,
-      met := cfg.expect.satisfiedBy obs, findings := #[], axioms := axs.filter (· != "sorryAx"),
-      errors := w.learnerMessages, log := "",
+      met := cfg.expect.satisfiedBy obs, findings := freeFileAdvice (← IO.FS.readFile path) pkg, axioms := axs.filter (· != "sorryAx"),
+      errors := w.learnerMessages, log := "", noTheorem := !w.learnerDecls.any (·.kind == "theorem"),
       showInfo := rel.startsWith "my-proofs/" || rel.startsWith "math/my-proofs/" }
     return (res, w)
   finally
@@ -713,10 +963,23 @@ def checkPlainFile (c : Ctx) (path : FilePath) (states : Bool := false) (pkg? : 
 
 /-! ## Targets -/
 
+/-- The rest of a part's ID from its folder below the set folder: `spec`, `spec-twin`, `st1`
+(`states/1-…`). -/
+def partPath? : List String → Option String
+  | ["states", d] => some s!"st{(d.splitOn "-").headD ""}"
+  | [d, "twin"] => some s!"{d}-twin"
+  | [d] => some d
+  | _ => none
+
 /-- The item ID of an item folder, from its path relative to the course root. -/
 def itemIdOfRel? (rel : String) : Option String := do
   let cs := (rel.splitOn "/").filter (· != "")
   let cs := if cs.headD "" == "math" then cs.drop 1 else cs
+  match cs with
+  | "checkpoints" :: set :: sub => return s!"{(set.splitOn "-").headD ""}-{← partPath? sub}"
+  | "capstones" :: name :: sub => return s!"capstone-{name}-{← partPath? sub}"
+  | "drills" :: "mastery" :: d :: sub => return s!"{d}-{← partPath? sub}"
+  | _ => pure ()
   guard (cs.headD "" == "chapters")
   let nn := String.ofList ((cs.getD 1 "").toList.take 2)
   let sub := (cs.drop 2)
@@ -738,6 +1001,11 @@ def itemIdOfRel? (rel : String) : Option String := do
 #guard itemIdOfRel? "math/chapters/31-n/exercises/02-ex1m-x" == some "31-02-ex1m"
 #guard itemIdOfRel? "chapters/05-connectives/gate/twin" == some "05-gate-twin"
 #guard itemIdOfRel? "chapters/05-connectives/ai/2-vacuous" == some "05-ai2"
+#guard itemIdOfRel? "checkpoints/CP1-after-07/spec/twin" == some "CP1-spec-twin"
+#guard itemIdOfRel? "checkpoints/CP2-after-12/states/1-the-counter" == some "CP2-st1"
+#guard itemIdOfRel? "capstones/essentials/audit" == some "capstone-essentials-audit"
+#guard itemIdOfRel? "capstones/essentials/audit/contract" == none
+#guard setRelOf "capstones/essentials/audit" == "capstones/essentials" && setRelOf "drills/mastery/D1/math/twin" == "drills/mastery/D1"
 
 inductive Job where
   | item (f : ItemFiles)
@@ -783,13 +1051,64 @@ partial def jobsUnder (c : Ctx) (dir : FilePath) : IO (Array Job) := do
     else if n.endsWith ".lean" then out := out.push (.file p)
   return out
 
+/-- The set folders of the course: every checkpoint, capstone and mastery drill folder. -/
+def setFolders (c : Ctx) : IO (Array FilePath) := do
+  let mut out := #[]
+  for p in [Package.core, .math] do
+    for sub in [["checkpoints"], ["capstones"], ["drills", "mastery"]] do
+      let base := sub.foldl (· / ·) (c.layout.pkgRoot p)
+      for n in ← listDir base do
+        if !n.startsWith "." && (← (base / n).isDir) then out := out.push (base / n)
+  return out
+
+/-- The jobs of a set folder: every part (item folder) and, for a checkpoint, its plain files (the
+teammates' attempts under `states/`, with sidecars); a capstone's or drill's other files
+(`templates/`, `impl/`) are not graded. `twin`: `some false` leaves out each `-twin` part, `some
+true` grades each twin in place of its primary, `none` keeps both. -/
+def setJobs (c : Ctx) (dir : FilePath) (twin : Option Bool) : IO (Array Job) := do
+  let checkpoint := ((relOf c dir).splitOn "/").contains "checkpoints"
+  let js ← jobsUnder c dir
+  let ids := js.filterMap fun | .item f => some (toString f.id) | _ => none
+  return js.filter fun
+    | .item f =>
+      let s := toString f.id
+      match twin with
+      | some true => !ids.contains (s ++ "-twin")
+      | some false => !s.endsWith "-twin"
+      | none => true
+    | .file _ => checkpoint
+    | .skipped _ => true
+
+/-- The parts of a set that its protected solution mirror holds: each folder with a graded file
+(a `.lean` file without a `<stem>.check.toml` sidecar, an answers or a verdicts file), `st<k>` for
+`states/<k>-…`. A part whose folder is gone from the learner's copy (deleted, renamed, its
+`check.toml` lost) is then missing from the set, never left out of its rule (regression red team:
+`CP1` passed with its `review/` folder deleted). -/
+def mirrorParts (c : Ctx) (dir : FilePath) : IO (Array String) := do
+  let some sol := solutionRelPath? (relOf c dir) | return #[]
+  let graded := fun (d : FilePath) => do
+    let fs ← listDir d
+    return fs.any (fun x => x == answersFile || x == auditFile) ||
+      fs.any fun x => x.endsWith ".lean" && !fs.contains ((x.dropEnd 5).toString ++ ".check.toml")
+  let base := c.layout.root / sol
+  let mut out := #[]
+  for n in ← listDir base do
+    if n.startsWith "." || !(← (base / n).isDir) then continue
+    if n == "states" then
+      for k in ← listDir (base / n) do
+        if (← (base / n / k).isDir) && (← graded (base / n / k)) then out := out.push s!"st{(k.splitOn "-").headD k}"
+    else if ← graded (base / n) then out := out.push n
+  return out
+
 /-- Every item of the course: its ID and its learner files' stems (for "did you mean"). -/
 def allItems (c : Ctx) : IO (Array (String × Array String)) := do
   let mut out := #[]
+  let mut js := #[]
   for p in [Package.core, .math] do
-    if ← (c.layout.chaptersDir p).isDir then
-      for j in ← jobsUnder c (c.layout.chaptersDir p) do
-        if let .item f := j then out := out.push (toString f.id, f.leanFiles.filterMap (·.fileStem))
+    if ← (c.layout.chaptersDir p).isDir then js := js ++ (← jobsUnder c (c.layout.chaptersDir p))
+  for d in ← setFolders c do js := js ++ (← jobsUnder c d)
+  for j in js do
+    if let .item f := j then out := out.push (toString f.id, f.leanFiles.filterMap (·.fileStem))
   return out
 
 /-- "No item `x`": the nearest item ID of the course, the item whose file is named `x`, or the
@@ -822,6 +1141,7 @@ def resolveJobs (c : Ctx) (target : String) : IO (Array Job) := do
       throw <| IO.userError msg
   match Target.parse target with
   | some (.item id) => item id
+  | some (.set sc) => throw <| IO.userError s!"usage: {sc} is a whole checkpoint or drill; run ./prove check {target} from the course root"
   | some (.chapter nn) =>
     let some (_, d) ← findChapterDir c.layout nn | throw <| IO.userError s!"usage: no chapter folder for {target}"
     return (← jobsUnder c d).filter fun | .file _ => false | _ => true
@@ -852,21 +1172,27 @@ def parMap {α β : Type} (jobs : Nat) (xs : Array α) (f : α → IO β) : IO (
     i := i + n
   return out
 
-/-- Run jobs, print each result, and return the combined exit code. The same item reached twice
-(a chapter check that walks a copy) is checked once. -/
-def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO UInt32 := do
+/-- Run jobs, print each result, and return the combined exit code and the results. The same item
+reached twice (a chapter check that walks a copy) is checked once. -/
+def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO (UInt32 × Array ItemResult) := do
   let jobs := jobs.foldl (fun (acc : Array Job) j => match j with
     | .item f => if acc.any (fun | .item g => g.id == f.id | _ => false) then acc else acc.push j
     | _ => acc.push j) #[]
   let skipped := jobs.filterMap fun | .skipped why => some why | _ => none
   let jobs := jobs.filter fun | .skipped _ => false | _ => true
   for why in skipped do IO.println s!"advice: {why}"
-  if jobs.isEmpty then IO.println "nothing to check"; return exitPass
-  let rs ← parMap 4 jobs fun
+  -- a named path that yields nothing to check is a usage problem (open-CP1-engine-requests §4)
+  if jobs.isEmpty then IO.println "nothing to check"; return (if skipped.isEmpty then exitPass else exitSetup, #[])
+  -- math items hold Mathlib in memory (about 2 GB resident with narrow imports, 7 GB with
+  -- `import Mathlib`, measured on the pin): fewer at a time (`PROVE_MATH_JOBS`, default 2)
+  let isMath := fun | Job.item f => f.pkg == .math | .file p => (relOf c p).startsWith "math/" | _ => false
+  let pool ← if jobs.any isMath then pure (((← IO.getEnv "PROVE_MATH_JOBS").bind (·.toNat?)).getD 2) else pure 4
+  let rs ← parMap pool jobs fun
     | .item f => checkItem c f opts
     | .file p => return #[(← checkPlainFile c p).1]
     | .skipped _ => return #[]
   let mut code := exitPass
+  let mut all : Array ItemResult := #[]
   let mut starters := 0
   let mut passed := 0
   let mut expected := 0
@@ -880,6 +1206,7 @@ def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO UInt32 := do
       IO.eprintln s!"{what}: {if known then m else s!"setup problem: {m}"}"
       code := exitSetup
     | .ok results =>
+      all := all ++ results
       for x in results do
         let rc ← render c x
         if code != exitSetup then code := max code rc
@@ -897,7 +1224,7 @@ def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO UInt32 := do
   if jobs.size > 1 then
     let exp := if expected == 0 then "" else s!", {expected} as expected"
     IO.println s!"{starters} in starter state, {passed} passed{exp}, {notMet} not met"
-  return code
+  return (code, all)
 
 /-- `./prove check <ID|file|dir> [--keep] [--reference]`, `--gate NN [--twin]`. `--reference`
 grades the protected solution as `check --all` does (role `reference`, compared with `goal`). -/
@@ -909,7 +1236,7 @@ def cmdCheck (c : Ctx) (args : List String) : IO UInt32 := do
     | true, [nn] => pure s!"{nn}-gate{if args.contains "--twin" then "-twin" else ""}"
     | false, [t] => pure t
     | _, _ => throw <| IO.userError "usage: ./prove check <ID|file|dir>"
-  runJobs c (← resolveJobs c target) { keep, reference }
+  return (← runJobs c (← resolveJobs c target) { keep, reference }).1
 
 /-- `./prove check --all`: every item as shipped (compared with `expect`) and every protected
 solution graded as a reference (compared with `goal`), in both packages. -/
@@ -917,10 +1244,11 @@ def cmdCheckAll (c : Ctx) (_args : List String) : IO UInt32 := do
   let mut jobs := #[]
   for p in [Package.core, .math] do
     if ← (c.layout.chaptersDir p).isDir then jobs := jobs ++ (← jobsUnder c (c.layout.chaptersDir p))
+  for d in ← setFolders c do jobs := jobs ++ (← setJobs c d none)
   let items := jobs.filter (· matches .item _)
-  let a ← runJobs c jobs {}
+  let (a, _) ← runJobs c jobs {}
   IO.println "\nreference solutions"
-  let b ← runJobs c items { reference := true }
+  let (b, _) ← runJobs c items { reference := true }
   return max a b
 
 end Prove

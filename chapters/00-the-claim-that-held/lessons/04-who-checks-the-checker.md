@@ -1,7 +1,7 @@
 ---
 id: 00-04
 title: Who checks the checker
-minutes: 25
+minutes: 24
 track: essentials
 branch: spine
 lane: none
@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: []
+constructs: [propext, Quot.sound, Classical.choice]
 requires: []
 lens: both
 lab: none
@@ -31,7 +31,7 @@ In {{lesson 00-02}} the proof that `clamp lo hi x` is never above `hi` failed. L
 ```commit
 id: a
 kind: choice
-prompt: In lesson 00-02, Lean accepted the claim about clamp once the assumption lo ≤ hi was added: the check passed. Which statement is now established?
+prompt: In {{lesson 00-02}}, Lean accepted the claim about clamp once the assumption lo ≤ hi was added: the check passed. Which statement is now established?
 choice: x | clamp never returns more than hi, whatever the caller passes. | misc=M1
 choice: y | For every input with lo at most hi, clamp's result is at most hi. | correct
 choice: z | The tactic that finished each case raised no objection, and that tactic is what decides whether a proof is right. | misc=M8
@@ -63,11 +63,11 @@ Two read-only files settle both predictions. Run them in the Lean playground, or
 - `demos/ProvedForSomeInputs.lean`: the guarded theorem of {{lesson 00-02}}, proved, then one evaluation of `clamp`. {{live 00-the-claim-that-held/demos/ProvedForSomeInputs}}
 - `demos/SorryBuilds.lean`: the file whose output you read before commit b. Open it to see what its theorem's proof is. {{live 00-the-claim-that-held/demos/SorryBuilds}}
 
-Here is the first file, checked with `./prove`, the course's checking command (lesson 00-05 sets it up on your machine):
+Here is the first file, checked with `./prove`, the course's checking command ({{lesson 00-05}} sets it up on your machine):
 
 :::expected 00-the-claim-that-held/demos/ProvedForSomeInputs
 
-Read it one line at a time. "elaborated: no errors" means Lean read the whole file and found nothing wrong. "goal met: pass" is the course's verdict: this file was meant to pass, and it did. The brackets say there is no `sorry`, then list the basic principles the proof relied on, by their Lean names; a fold at the end of REASON says what they are.
+Read it one line at a time. "elaborated: no errors" means Lean read the whole file and found nothing wrong. "goal met: pass" is the course's verdict: this file was meant to pass, and it did. The brackets say there is no `sorry`, then list the basic principles the proof relied on, by their Lean names.
 
 The same file evaluates `clamp 10 5 3`: lo is 10, hi is 5 and x is 3. Lean prints {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs#outside eval}}. That is above hi.
 
@@ -88,7 +88,7 @@ In the second file, the theorem's proof is the single word `sorry`. `sorry` clos
 The M1 callout quotes the course's register of misconceptions. Its line "What Lean does" uses the word *vacuous*: a statement whose assumptions can never all hold, so it says nothing about any input (chapter 05 returns to it).
 
 :::misconception M1 src=chapters/00-the-claim-that-held/demos/ProvedForSomeInputs.lean
-If you picked "clamp never returns more than hi, whatever the caller passes", you read "Lean accepted it" as "my code is correct". Lean checked a proof of the statement as written, and that statement has an assumption. A theorem can be proved and still say less than you wanted; lesson 12-01 returns to this.
+If you picked "clamp never returns more than hi, whatever the caller passes", you read "Lean accepted it" as "my code is correct". Lean checked a proof of the statement as written, and that statement has an assumption. A theorem can be proved and still say less than you wanted; {{lesson 12-01}} returns to this.
 :::
 
 In the M8 callout's line "What Lean does", the **kernel** is Lean's small checker, which this lesson describes, and a **term** is the finished proof it checks; the fold at the end of REASON says more.
@@ -102,7 +102,7 @@ If you picked "the tactic decides", you gave the tactic the last word. A tactic 
 Read the guarded theorem's statement aloud, the way you read the swap in {{lesson 00-03}}. It is the `theorem clamp_le_hi` line of `demos/ProvedForSomeInputs.lean`: *for all lo, hi and x, if lo is at most hi, then clamp lo hi x is at most hi.*
 
 :::preview
-The definition and the theorem, as the file has them. The lines after `:= by` are the proof; you write its tactics yourself later (`unfold` in 07-01, `omega` in 07-05, `split` in chapter 09).
+The definition and the theorem, as the file has them. The lines after `:= by` are the proof; you write its tactics yourself later (`unfold` in 07-01, `omega` in 07-05, `split` in 09-03).
 
 ```lean
 /-- Force `x` into the range from `lo` to `hi`. -/
@@ -122,7 +122,7 @@ theorem clamp_le_hi (lo hi x : Int) (h : lo ≤ hi) : clamp lo hi x ≤ hi := by
 `Int` is the integers. `(h : lo ≤ hi)` is the assumption: a hypothesis named `h`.
 :::
 
-Both facts hold: the theorem is proved, and `clamp 10 5 3` is {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs#outside eval}}, above hi. There is no contradiction, because the assumption draws a fence around the inputs the statement talks about, as in figure I1 of {{lesson 00-01}}. Inside the fence, lo is at most hi, and the theorem covers every one of those inputs: infinitely many, almost none of them ever evaluated. Outside the fence the theorem says nothing at all. It does not say `clamp` fails there, and it does not say `clamp` works there.
+The assumption draws a fence around the inputs the statement talks about, as in figure I1 of {{lesson 00-01}}. Inside the fence, lo is at most hi, and the theorem covers every one of those inputs: infinitely many, almost none of them ever evaluated. Outside it, the theorem says nothing: not that `clamp` fails there, and not that it works.
 
 So a theorem has two parts. The **statement** says what is claimed, and for which inputs. The **proof** is the steps that show it. Lean checks the proof against the statement. Nobody checks the statement against what you meant, except you.
 
@@ -142,7 +142,7 @@ Three things at least. First, that every caller passes lo at most hi, or else th
 `clamp_le_hi`, with the assumption lo at most hi, is proved. `clamp 10 5 3` is {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs#outside eval}}, above hi. The input has lo above hi, so it is outside the fence, and the theorem says nothing about it.
 :::
 
-Both examples have the same shape: a proved statement with an assumption, and an input outside it where the formula gives an answer nobody wanted. A mathematician calls the assumption a hypothesis; a programmer calls it a precondition. Either way, the proof covers the inputs inside the fence and no others.
+Both examples have the same shape: a proved statement with an assumption, and an input outside it where the formula gives an answer nobody wanted. A mathematician calls the assumption a hypothesis; a programmer calls it a precondition. Either way, the proof covers only the inputs inside the fence.
 
 ### Who does the checking
 
@@ -152,13 +152,9 @@ When Lean processes your file, large **helpers** do most of the work. One reads 
 
 Why two parts? The helpers are large and change with every release of Lean, so they have bugs, and the design does not trust them. If a helper builds a wrong proof, the small checker rejects it and you get an error. A helper's bug can make Lean fail to find a proof, or refuse a true theorem. It cannot make the small checker accept a wrong proof, and no ordinary tactic can either.
 
-A file can do more than a tactic. It can add a basic principle of its own, which the list of basic principles shows (the third condition in the next section). It can also run code of its own while Lean reads it (to reach Lean's internals, it needs the line `import Lean` at its top), and that code can switch the checker off for one declaration, which nothing in the output shows. `demos/KernelBypass.lean` does it, then uses the unchecked declaration to prove that 1 = 2. The course's check of that file on its own prints:
+A file can do more than a tactic. It can add a basic principle of its own, which the list of basic principles shows (the third condition in the next section). It can also run code of its own while Lean reads it, and such code can get past the small checker with no sign in the output. The graded check of a course exercise refuses that code, and checks every finished proof again in a separate, clean process. The fold at the end of this section shows such a file.
 
-:::expected 00-the-claim-that-held/demos/KernelBypass
-
-No error, no warning, no basic principle: a check of a file on its own does not re-check its proofs. The graded check of a course exercise does. It refuses `import Lean` there, and it replays every finished proof through the small checker in a separate process, where no code from the file runs. Lessons 41-05 and 45-04 show how to re-check a file you did not write.
-
-Beyond the file's own code, a wrong acceptance could come only from a bug in the small checker or a wrong standard basic principle. Those are trusted, not proved. Keeping them small makes the trust reasonable: people can read a small program, and independent programs can repeat its checks. Lesson 12-05 returns to this.
+Beyond the file's own code, a wrong acceptance could come only from a bug in the small checker or a wrong standard basic principle. Those are trusted, not proved. Keeping them small makes the trust reasonable: people can read a small program, and independent programs can repeat its checks. {{lesson 12-05}} returns to this.
 
 :::figure I2 caption="What you're looking at: the large programs that help build a proof, none of them trusted; the small checker every finished proof must pass; and two routes around it, an #eval answer and code a file runs itself." misread="the small checker cannot have bugs / nothing else is trusted"
 
@@ -167,12 +163,27 @@ The tactic lines of the swap in {{lesson 00-03}} check as they go, but those che
 :::
 
 :::fold Write something before opening: a tactic has a bug, and it builds a wrong proof of a false claim. What do you see in your editor?
-An error on that theorem. The finished proof goes to the small checker like every other proof, the checker finds a step that does not follow, and Lean reports the theorem as failed. The message may look strange, because it does not come from the tactic. But you are not told that the false claim is proved.
+An error on that theorem. The finished proof goes to the small checker like every other proof, the checker finds a step that does not follow, and Lean reports the theorem as failed. The message may look strange: it does not come from the tactic. You are never told that the false claim is proved.
 :::
 
-Not everything Lean prints passes through the small checker. An `#eval` answer, such as the forty evaluations of {{lesson 00-01}}, is a computation Lean ran, not a proof the small checker checked: compiled code, which the checker never reads, ran `isPrime` as the file defines it. Chapter 23 shows a step that has the small checker itself do a computation, which turns it into a proof.
+Not everything Lean prints passes through the small checker. An `#eval` answer, such as the forty evaluations of {{lesson 00-01}}, is a computation Lean ran, not a proof the small checker checked: compiled code, which the checker never reads, ran `isPrime` as the file defines it.
 
 AI assistants sit with the helpers, outside Lean. A proof an assistant writes goes through the same small checker as yours. A statement an assistant writes is checked by nobody except you. So "an AI wrote a proof, and Lean accepted it" tells you what "Lean accepted it" tells you, and no more.
+
+:::deeper For later: a file that switches the checker off
+To reach Lean's internals, a file needs the line `import Lean` at its top; with it, the file can run code while Lean reads it. Such code is a **metaprogram**. The one in `demos/KernelBypass.lean` sets the option `debug.skipKernelTC`, so the kernel skips a "proof" of `False` named `unchecked`. Then:
+
+```lean
+/-- A false statement: 1 = 2. -/
+theorem one_eq_two : (1 : Nat) = 2 := unchecked.elim
+
+/-- info: 'KernelBypass.one_eq_two' does not depend on any axioms -/
+#guard_msgs in
+#print axioms one_eq_two
+```
+
+Checked on its own, the file's verdict is "{{fact 00-the-claim-that-held/demos/KernelBypass verdict}}", with {{fact 00-the-claim-that-held/demos/KernelBypass warnings}} warnings and an empty list of basic principles: the three conditions below cannot catch it, so they are stated for files that run no code of their own. The graded check of a course exercise refuses `import Lean`, and replays every finished proof through the kernel in a separate process where no code from the file runs, and that replay fails. {{lesson 41-05}} and {{lesson 45-04}} show how to re-check a file you did not write. Chapter 23 takes the opposite route: it makes the small checker itself do a computation, so that the answer becomes a proof.
+:::
 
 ### What "Lean accepted it" means
 
@@ -180,7 +191,7 @@ Three conditions you can see:
 
 1. No errors.
 2. No warning that a proof is `sorry`: a build can finish while a theorem has no proof (`demos/SorryBuilds.lean`).
-3. The list of basic principles holds only the standard ones: `propext`, `Quot.sound` and `Classical.choice`. Any other name, such as one a file declared with `axiom`, or `sorryAx`, which means a `sorry`, is a principle someone added or a gap. The course's check prints the list in its pass line (`./prove axioms` prints it on its own); for the guarded `clamp` proof it is {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs axioms}}.
+3. The list of basic principles holds only the standard three, which `./prove axioms` lists, flagging any name outside them ({{lesson 05-06}} and {{lesson 12-05}} return to the three). Any other name is a principle someone added, or a `sorry`. The course's check prints the list in its pass line; for the guarded `clamp` proof it is {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs axioms}}.
 
 The third condition is there because a file can declare a new basic principle of its own with the word `axiom`, and Lean accepts it without proof. `demos/AxiomBuilds.lean` declares the unguarded claim about `clamp`, the one with counterexamples, as such a principle, and proves its theorem from it. The file builds with no error and no warning:
 
@@ -205,7 +216,7 @@ theorem clamp_le_hi (lo hi x : Int) : clamp lo hi x ≤ hi :=
 ```
 :::
 
-For a file that runs no code of its own and switches no check off (no `import Lean` line, no `set_option debug` line), when all three conditions hold, you know one thing: **the statement as written follows from the definitions as written**, by a proof the small checker accepted, using only the standard basic principles. For a course exercise, the graded check covers the file's own code too.
+For a file that runs no code of its own, when all three conditions hold, you know one thing: **the statement as written follows from the definitions as written**, by a proof the small checker accepted, using only the standard basic principles.
 
 You do not know:
 
@@ -216,7 +227,7 @@ You do not know:
 - that your tests pass (Lean did not run them, and a proof about the upper bound says nothing about a test of the lower bound).
 
 :::not-proved
-`clamp_le_hi` in `demos/ProvedForSomeInputs.lean` says nothing about inputs with lo above hi; `clamp 10 5 3` is one. It does not show that any caller passes lo at most hi. It covers one property, the upper bound, and says nothing about others, such as the result being at least lo. It is about the definition in the file, not about the compiled program that runs. And it rests on the small checker and the basic principles it trusts (Lean names them {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs axioms}}), which are trusted, not proved.
+`clamp_le_hi` in `demos/ProvedForSomeInputs.lean` says nothing about inputs with lo above hi, such as `clamp 10 5 3`, or about any property but the upper bound. It does not show that callers pass lo at most hi, and it is about the definition in the file, not the compiled program. It rests on the small checker and the basic principles {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs axioms}}, which are trusted, not proved.
 :::
 
 :::from-code
@@ -233,12 +244,12 @@ The whole course hangs on one sentence. Its short form:
 
 **Lean checks the proof. You own the statement.**
 
-In plain words: Lean's small checker confirms only that the proof proves the statement as written. Whether the statement says what you meant is your job. Lesson 45-05 returns to this with what Lean, its library and AI tools can and cannot do.
+In plain words: Lean's small checker confirms only that the proof proves the statement as written. Whether the statement says what you meant is your job. {{lesson 45-05}} returns to this with what Lean, its library and AI tools can and cannot do.
 
 :::deeper
 The technical names. The small checker is Lean's **kernel**. The helpers include the **elaborator**, which turns your text and tactics into the finished proof, a proof **term**. Barendregt and Wiedijk ("The challenge of computer mathematics", *Phil. Trans. R. Soc. A* 363, 2005, [doi:10.1098/rsta.2005.1650](https://doi.org/10.1098/rsta.2005.1650)) say a proof assistant whose proofs can be checked independently by a small program satisfies the **de Bruijn criterion**.
 
-The long form of the course's sentence uses these words: *A statement is a type, a proof is a value of that type, and Lean's small kernel checks only that the value fits the type. Whether the statement says what you meant is your job.* A **type** is a kind of thing, such as "integer" or "list of names"; a **value** of that type is one such thing. Lean treats each statement as a type whose values are its proofs; lesson 03-02 develops this.
+The long form of the course's sentence uses these words: *A statement is a type, a proof is a value of that type, and Lean's small kernel checks only that the value fits the type. Whether the statement says what you meant is your job.* A **type** is a kind of thing, such as "integer" or "list of names"; a **value** of that type is one such thing. Lean treats each statement as a type whose values are its proofs; {{lesson 03-02}} develops this.
 
 The term the tactic lines of {{lesson 00-03}} built, as `#print` shows it, and its axiom list:
 
@@ -257,25 +268,12 @@ fun p q h => And.casesOn h fun hp hq => ⟨hq, hp⟩
 
 The tactic lines are gone. The kernel sees only this term, and that is the answer to M8: tactics build, the kernel checks.
 
-**Axioms** are the basic principles the kernel trusts without proof. `propext` says that two propositions that imply each other are equal. `Quot.sound` says that quotients behave like the quotient sets of ordinary mathematics. `Classical.choice` is the axiom of choice, and, together with the other two, it gives the law of excluded middle (Diaconescu's theorem). All three hold in ordinary (ZFC) mathematics. The swap uses none; the guarded `clamp` proof relies on {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs axioms}}, which `split` and `omega` reach through library lemmas they use.
-
-Code a file runs while Lean reads it is a **metaprogram**. The one in `demos/KernelBypass.lean` sets `debug.skipKernelTC`, so the kernel skips a "proof" of `False` named `unchecked`. Then:
-
-```lean
-/-- A false statement: 1 = 2. -/
-theorem one_eq_two : (1 : Nat) = 2 := unchecked.elim
-
-/-- info: 'KernelBypass.one_eq_two' does not depend on any axioms -/
-#guard_msgs in
-#print axioms one_eq_two
-```
-
-The axiom list is empty: the three conditions cannot catch this, so they are stated for files that run no code of their own. The graded check replays every exercise in a clean process and catches it.
+**Axioms** are the basic principles the kernel trusts without proof. The standard three are `propext`, `Quot.sound` and `Classical.choice`; all three hold in ordinary (ZFC) mathematics, and {{lesson 05-06}} says what each one does. The swap uses none; the guarded `clamp` proof relies on {{fact 00-the-claim-that-held/demos/ProvedForSomeInputs axioms}}, which `split` and `omega` reach through library lemmas they use.
 :::
 
 ## IN YOUR EDITOR
 
-Once your workbench is set up (lesson 00-05), open `chapters/00-the-claim-that-held/demos/SorryBuilds.lean`. The name `clamp_le_hi` on the `theorem` line carries a yellow underline: that is the warning. Hover over it to read the message. Then run this from the repository root:
+Once your workbench is set up ({{lesson 00-05}}), open `chapters/00-the-claim-that-held/demos/SorryBuilds.lean`. The name `clamp_le_hi` on the `theorem` line carries a yellow underline: that is the warning. Hover over it to read the message. Then run this from the repository root:
 
 ```sh
 ./prove check chapters/00-the-claim-that-held/demos/SorryBuilds.lean
@@ -304,7 +302,7 @@ Then open "Check your explanation" below; it is also "00-04 check your explanati
 ```card
 id: 00-04-a
 q: What three things do you look for before you say "Lean accepted it", and what is still your job after that?
-a: No errors, no `sorry` warning, and only the standard basic principles in the axiom list: `propext`, `Quot.sound` and `Classical.choice`. Then, in a file that runs no code of its own, the proof proves the statement as written; whether the statement says what you meant is your job.
+a: No errors, no `sorry` warning, and only the standard three basic principles in the axiom list (`./prove axioms` flags any other). Then, in a file that runs no code of its own, the proof proves the statement as written; whether the statement says what you meant is your job.
 ```
 
 ```card

@@ -12,7 +12,7 @@
 //   node site/tools/evaluation-stepper-lean.mjs [--root <repo>] --run    elaborate each with `lean`
 //
 // Exit 1 when a model is malformed, a frame pair does not check, or a stuck claim checks.
-// Not yet called by a workflow: CI runs it beside the Truth Table cross-check once labs.yml exists.
+// The proofs workflow runs it beside the Truth Table cross-check (.github/workflows/proofs.yml).
 
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative } from 'node:path';

@@ -25,7 +25,7 @@ The chapter separates two questions that look like one. Do the two sides compute
 
 **Assumed knowledge:** chapters 03 to 06: a statement is a type and a proof is a value; reading a proof state; `intro`, `exact`, `exists` and `obtain`. `rfl` (chapter 01) and the phrase "definitionally equal" (04-01); Peano's `MyNat.add` from chapter 02, which recurses on its second argument.
 
-**Time:** about {{time 07 code}} minutes on the Code lens, {{time 07 math}} on the Math lens and {{time 07 both}} on Both, generated from the lessons' estimates.
+**Time:** about {{time 07 code}} on the Code lens, {{time 07 math}} on the Math lens and {{time 07 both}} on Both, generated from the lessons' estimates.
 
 ## Who finds this chapter hard, and why
 
@@ -36,17 +36,17 @@ The chapter separates two questions that look like one. Do the two sides compute
 
 ## Lessons
 
-Each lesson has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 07-05 adds a Stretch.
+[E] marks the Essentials lessons. Each lesson has a Warm-up, a Core (code or math variant) and a read-the-proof-state item; 07-05 adds a Stretch.
 
-| ID | Lesson | Essentials | What it covers |
-|---|---|---|---|
-| 07-01 | Why `n + 0` reduces and `0 + n` does not | yes | which argument `+` and `*` take apart; `#reduce`, `unfold`, `change` |
-| 07-02 | `rw` is find-and-replace with a proven equation | yes | rewriting with library equations and hypotheses, `←`, lemma names, `symm` |
-| 07-03 | `rw … at`, and the dagger it leaves | no | rewriting a hypothesis, `rwa`; why a rewritten value stays behind as `s✝`; `▸` |
-| 07-04 | The binder fence | no | why `rw` cannot reach under `fun x =>` or `∀ x,`; `funext`, `intro`; rewriting inside `List.map` |
-| 07-05 | Proofs by calculation, and a first arithmetic closer | yes | `calc` with one reason per link; `omega` for linear arithmetic, and where it stops |
+| ID | Lesson | What it covers |
+|---|---|---|
+| 07-01 [E] | Why `n + 0` reduces and `0 + n` does not | which argument `+` and `*` take apart; `#reduce`, `unfold`, `change` |
+| 07-02 [E] | `rw` is find-and-replace with a proven equation | rewriting with library equations and hypotheses, `←`, lemma names, `symm` |
+| 07-03 | `rw … at`, and the dagger it leaves | rewriting a hypothesis, `rwa`; why a rewritten value stays behind as `s✝`; `▸` |
+| 07-04 | The binder fence | why `rw` cannot reach under `fun x =>` or `∀ x,`; `funext`, `intro`; rewriting inside `List.map` |
+| 07-05 [E] | Proofs by calculation, and a first arithmetic closer | `calc` with one reason per link; `omega` for linear arithmetic, and where it stops |
 
-Also here: the review (`07-review`), an AI item (`07-ai1`), and Gate 07 with its twin (list identities), each with a paper proof. Checkpoint CP1 follows.
+Also here: the review (`07-review`), two AI items (`07-ai1`, a lemma that says something else, and `07-ai2`, a repair to accept with evidence), and Gate 07 with its twin (list identities), each with a paper proof. Checkpoint CP1 follows on the core paths and on Mathematics express; on the Essentials path it is optional.
 
 ## Run it
 

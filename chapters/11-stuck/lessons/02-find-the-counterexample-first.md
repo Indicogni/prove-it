@@ -27,7 +27,7 @@ Three cards come back: two from {{lesson 11-01}}, on the four kinds of stuck and
 
 ## COMMIT
 
-The ring buffer of {{lesson 11-01}} moves its cursor with `nextSlot cursor capacity`, defined as `(cursor + 1) % capacity`. `%` is read "mod": the remainder after division. Lesson 11-01 tried a ring with no slots at cursor 0. Try another cursor; {{lesson 01-02}} has what you need.
+The ring buffer of {{lesson 11-01}} moves its cursor with `nextSlot cursor capacity`, defined as `(cursor + 1) % capacity`. `%` is read "mod": the remainder after division. {{lesson 11-01}} tried a ring with no slots at cursor 0. Try another cursor; {{lesson 01-02}} (or {{lesson 01-00}} on the fast lane) has what you need.
 
 ```commit
 id: a
@@ -44,7 +44,7 @@ band: other | If you expected an error, Lean's `%` on `Nat` is total: it returns
 ```commit
 id: b
 kind: choice
-prompt: The refund of lesson 11-01 again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
+prompt: The refund of {{lesson 11-01}} again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
 choice: x | Which input fails: the message names it. | misc=decide-names-input
 choice: y | That some input in the box fails. | correct
 choice: z | That most inputs below 4 fail, or `decide` would pass. | misc=refute-needs-many
@@ -61,7 +61,7 @@ The theorem says: not every wallet that starts within its cap stays within it. B
 :::
 
 :::reveal a
-{{fact 11-stuck/demos/StuckInputs#slotSixEmpty eval}}. The rule ({{lesson 01-02}}): on `Nat`, the remainder of dividing by zero is the number itself, so `7 % 0` evaluates to {{fact 01-values-types-functions/examples/Types#modZero eval}}, while `7 / 0` evaluates to {{fact 01-values-types-functions/examples/Types#divZero eval}}. `#eval nextSlot 6 0` evaluates `(6 + 1) % 0`, which is `6 + 1`. So the claim "the next slot is always below the capacity" fails at every cursor when the capacity is 0: a ring with no slots has no valid slot. REASON turns one such input into a proof that the claim is false (`examples/SlotRefuted`).
+{{fact 11-stuck/demos/StuckInputs#slotSixEmpty eval}}. The rule ({{lesson 01-02}}, or {{lesson 01-00}} on the fast lane): on `Nat`, the remainder of dividing by zero is the number itself, so `7 % 0` evaluates to {{fact 01-values-types-functions/examples/Types#modZero eval}}, while `7 / 0` evaluates to {{fact 01-values-types-functions/examples/Types#divZero eval}}. `#eval nextSlot 6 0` evaluates `(6 + 1) % 0`, which is `6 + 1`. So the claim "the next slot is always below the capacity" fails at every cursor when the capacity is 0: a ring with no slots has no valid slot. REASON turns one such input into a proof that the claim is false (`examples/SlotRefuted`).
 :::
 
 :::reveal b
@@ -143,9 +143,9 @@ A search is only as good as the inputs it tries. Three places to start:
 
 {{output 11-stuck/demos/RefundStuck}}
 
-An **atom** ({{lesson 10-02}}) is a piece `omega` treats as an unknown number. When every atom is a plain variable, as here, the constraints are a recipe ({{lesson 11-01}} read them): `a` is the cap, `b` the balance, `c` the amount, and `a - b - c ≤ -1` says the new balance is above the cap. To find the smallest counterexample, start at cap 0. It does not work: then balance and amount are both 0, and their sum, 0, is not above the cap. Take the smallest cap that works, 1. Then balance and amount are each at most 1, and their sum is at least 2, so both are 1: `refund 1 1 1` is {{fact 11-stuck/demos/StuckInputs#refundSmall eval}}, above a cap of 1. (When an atom is a product, as in `↑(n * (n + 1))`, the recipe stops working: `omega` knows nothing about the atom, so values that satisfy its constraints may not come from any real `n`.)
+An atom of `omega` ({{lesson 07-05}}; {{lesson 10-02}} maps what `omega` can read) is a piece it treats as an unknown number. When every atom is a plain variable, as here, the constraints are a recipe ({{lesson 11-01}} read them): `a` is the cap, `b` the balance, `c` the amount, and `a - b - c ≤ -1` says the new balance is above the cap. To find the smallest counterexample, start at cap 0. It does not work: then balance and amount are both 0, and their sum, 0, is not above the cap. Take the smallest cap that works, 1. Then balance and amount are each at most 1, and their sum is at least 2, so both are 1: `refund 1 1 1` is {{fact 11-stuck/demos/StuckInputs#refundSmall eval}}, above a cap of 1. (When an atom is a product, as in `↑(n * (n + 1))`, the recipe stops working: `omega` knows nothing about the atom, so values that satisfy its constraints may not come from any real `n`.)
 
-**Try edge values first:** 0, 1, equal values, and the boundary of each hypothesis. Lesson 11-01 found the ring buffer's counterexample at cursor 0 and capacity 0, and commit a showed that every cursor fails at capacity 0: inputs few tests would try. The refutation:
+**Try edge values first:** 0, 1, equal values, and the boundary of each hypothesis. {{lesson 11-01}} found the ring buffer's counterexample at cursor 0 and capacity 0, and commit a showed that every cursor fails at capacity 0: inputs few tests would try. The refutation:
 
 ```lean
 /-- "The next slot is always a valid slot number" is false. -/

@@ -11,7 +11,7 @@ Write your answer and how sure you are before you open the lesson.
 - z) `2 + 2 = 5 : Bool`
 - w) `2 + 2 = 5 : Prop`
 
-**03-01-b.** Lesson 01-05 proved `theorem double_three : double 3 = 6 := by rfl`. A later line reads `theorem again : double 3 = 6 := double_three`, with no `by` and no `rfl`. What does Lean do with that line?
+**03-01-b.** 01-05 A test is a theorem about one input proved `theorem double_three : double 3 = 6 := by rfl`. A later line reads `theorem again : double 3 = 6 := double_three`, with no `by` and no `rfl`. What does Lean do with that line?
 - x) Refuses it: `double_three` holds the Bool `true`, and a Bool proves nothing.
 - y) Accepts it: `double_three` has type `double 3 = 6`, the type `again` asks for.
 - z) Refuses it: `double_three` names the statement, and a statement cannot prove itself.
@@ -35,7 +35,7 @@ Write your answer and how sure you are before you open the lesson.
 **03-03-a.** `demos/SorrySpreads.lean` proves `even_ten : IsEven 10` with `sorry`, then `even_twelve : IsEven 12 := even_add_two 10 even_ten`. How many "declaration uses `sorry`" warnings does the file print?
 (a number)
 
-**03-03-b.** In the same file, what does `#print axioms even_twelve` report? (Lesson 00-04 used this command: it lists the axioms a theorem rests on.)
+**03-03-b.** In the same file, what does `#print axioms even_twelve` report? (00-04 Who checks the checker used this command: it lists the axioms a theorem rests on.)
 - x) That it depends on no axioms: `even_twelve` has no `sorry` of its own.
 - y) That it depends on `sorryAx`.
 - z) An error: `even_twelve` is not proved.

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
-expect     = "sorry dvd_three_clash two_dvd_of_dvd_witness"
+expect     = "sorry divisor_le_witness dvd_three_clash"
 goal       = "pass"
-locked     = ["dvd_three_clash", "two_dvd_of_dvd", "two_dvd_of_dvd_witness"]
-witness    = ["two_dvd_of_dvd_witness"]
-witness_applies = { two_dvd_of_dvd_witness = "two_dvd_of_dvd" }
+locked     = ["dvd_three_clash", "divisor_le", "divisor_le_witness"]
+witness    = ["divisor_le_witness"]
+witness_applies = { divisor_le_witness = "divisor_le" }
 hypotheses = "all-used"

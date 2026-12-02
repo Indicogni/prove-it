@@ -9,10 +9,6 @@ zero, so checking `remaining - cost` after the subtraction cannot see the proble
 -/
 namespace QuotaFix
 
-/-- `atMost a b` answers the question "is `a` at most `b`?" as a `Bool`: `true` when `a ≤ b`
-(read "a is at most b"), `false` when `a` is larger. -/
-def atMost (a b : Nat) : Bool := a ≤ b
-
 /-- Whether a customer with `remaining` tokens may make a request that costs `cost` tokens: `true`
 when the cost is at most what remains, `false` when it is more. -/
 def canCharge (remaining cost : Nat) : Bool :=

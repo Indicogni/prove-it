@@ -85,8 +85,4 @@ def cmdMutate (c : Ctx) (args : List String) : IO UInt32 := do
     IO.println "a survivor is a wrong version your statement accepts, or a change that does not change the function on these inputs; read it and decide which"
   return exitPass
 
-/-- `./prove ai-check <file> [--against CONTRACT.lean]`: judge an AI fixture. -/
-def cmdAiCheck (_c : Ctx) (_args : List String) : IO UInt32 :=
-  notImplementedIO "Prove.cmdAiCheck"
-
 end Prove
