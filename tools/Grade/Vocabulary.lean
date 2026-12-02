@@ -126,8 +126,14 @@ def checkVocabulary : Check := fun c => do
             (if ci matches .thmInfo _ then #[] else ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[])
           todo := todo ++ more.map (·, if userDecl k == root then via else userDecl k)
         continue
+      -- a matcher or sparse `casesOn` of a supplied definition, reached through the learner's
+      -- own `match` (Lean reuses one of the same shape): plumbing, not a notion
+      -- (open-capstone-stack-vm-requests §1)
+      let auxMatcher := vocab.contains "match" && match k with
+        | .str _ s => s.startsWith "match_" || s.startsWith "_sparseCasesOn_"
+        | _ => false
       if c.inChallenge k then
-        unless vocabAllows vocab k do bad := bad.push (k, via, "a definition the exercise supplies that its vocabulary does not include")
+        unless vocabAllows vocab k || auxMatcher do bad := bad.push (k, via, "a definition the exercise supplies that its vocabulary does not include")
         continue
       let isThm := (c.graded.find? k) matches some (.thmInfo _)
       let core := logicalCore.contains k && !c.req.vocabularyDeny.any (nameMatches · k.toString)

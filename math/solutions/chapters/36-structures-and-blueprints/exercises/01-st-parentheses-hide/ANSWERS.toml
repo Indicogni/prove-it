@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-01-st (demos/ParenthesesHide.lean, theorem cancel_on_right).
+# Evidence: ../../StructuresWithAxiomsEvidence.lean. Spacing is normalised by the grader (`normAnswer`:
+# spaces next to `*` and brackets do not count); the extra forms accept redundant outer
+# parentheses, a space before `⁻¹`, a pasted pair of backticks and the whole equation.
+
+[pattern]
+answer = ["?a⁻¹ * ?a", "a⁻¹ * a", "(?a⁻¹ * ?a)", "(a⁻¹ * a)", "`?a⁻¹ * ?a`", "?a ⁻¹ * ?a", "a ⁻¹ * a"]
+lesson = "36-01"
+hint = "the message prints the pattern right after \"Did not find an occurrence of the pattern\"; copy that line."
+
+[grouping]
+answer = ["(b * a⁻¹) * a", "((b * a⁻¹) * a)", "(b * a⁻¹) * a = b", "((b * a⁻¹) * a) = b", "(b * a ⁻¹) * a", "((b * a ⁻¹) * a)"]
+lesson = "36-01"
+hint = "`*` groups to the left: write `b * a⁻¹ * a` with the parentheses Lean puts in."
+
+[first_law]
+answer = ["MyGroup.mul_assoc", "mul_assoc"]
+lesson = "36-01"
+hint = "which law moves the parentheses so that `a⁻¹` and `a` sit inside one product?"

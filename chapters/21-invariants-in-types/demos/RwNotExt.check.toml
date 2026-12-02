@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 21-02 read-the-error. `rw [h]` looks for `p.val` in the goal `p = q` and finds none: the goal
+# talks about the ports, not their numbers. `ext` turns the goal into `p.val = q.val`.
+expect = "error rewrite-no-occurrence"

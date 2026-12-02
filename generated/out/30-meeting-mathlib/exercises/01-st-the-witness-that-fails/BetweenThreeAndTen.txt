@@ -1,0 +1,4 @@
+30-01-st  BetweenThreeAndTen.lean  (theorem between_three_and_ten)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/01-st-the-witness-that-fails/BetweenThreeAndTen.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry between_three_and_ten); fill the GAP regions next

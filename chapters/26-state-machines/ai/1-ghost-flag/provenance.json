@@ -1,0 +1,1 @@
+{ "class": "curated", "date": "2026-12", "notes": "Written by the course for lesson 26-04, in the style of an agent's reply. The flaw is a spec tautology: the contract is stated over a flag that no rule of the new model sets, so the theorem holds whatever the replica applies, while the new batch path applies an older version without the check." }

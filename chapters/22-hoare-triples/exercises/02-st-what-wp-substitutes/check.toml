@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 22-02-st (read the proof state). The learner reads the state after `simp only [nextDelay, wp]`
+# in the starter and answers two questions in ANSWERS.toml; the protected answers are in the
+# solutions/ copy. Then the learner finishes the proof.
+expect     = "sorry nextDelay_capped"
+goal       = "pass"
+locked     = ["nextDelay_capped"]
+witness    = "none reason=a read-the-state item; the precondition is met by every wait of at most 15 seconds, and the README names one"
+hypotheses = "all-used"

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 34-03 read-the-error: the MapsTo goal is membership in the Set `↑(Finset.range 4)` (a coercion),
+# and its element is the unreduced `(fun x => a x % 4) i`; `Finset.mem_range` is about the Finset,
+# so the rewrite finds no occurrence. Fix: `rw [Finset.mem_coe, Finset.mem_range]` (or
+# `simp only [Finset.coe_range, Set.mem_Iio]`), then `Nat.mod_lt`.
+expect = "error rewrite-no-occurrence"

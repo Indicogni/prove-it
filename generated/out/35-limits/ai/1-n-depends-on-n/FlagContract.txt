@@ -1,0 +1,5 @@
+35-ai1  FlagContract.lean  (theorem alt_tendsTo_one, theorem alt_not_tendsTo_one)
+elaborated: no errors
+math/chapters/35-limits/ai/1-n-depends-on-n/FlagContract.lean:24:8: warning: declaration uses `sorry`
+math/chapters/35-limits/ai/1-n-depends-on-n/FlagContract.lean:29:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/30-meeting-mathlib/demos/WrongSideGuess.lean, and its error first.
+
+# 1. On which side of `x` and of `y` does Mathlib's `add_le_add_left h z` put `z`? Write left or right.
+[side]
+answer = ""
+
+# 2. The Mathlib lemma that closes `z + x ≤ z + y` when it is applied as `<name> h z`. Write its name.
+[closer]
+answer = ""
+
+# 3. The card of `le_max_iff`: on the right of its `↔`, are the two facts joined by "and" or by
+#    "or"? Write and or or.
+[max_connective]
+answer = ""
+
+# 4. The card of `lt_of_lt_of_le`: the relation in its first hypothesis, `hab`. Write <, ≤ or =.
+[first_hypothesis]
+answer = ""

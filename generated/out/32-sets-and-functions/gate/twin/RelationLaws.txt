@@ -1,0 +1,18 @@
+32-gate-twin  RelationLaws.lean  (theorem comp_oneToOne, theorem relImage_union, theorem relImage_inter_sub, theorem cantor_rel, theorem back_of_onto, theorem holds_ref, theorem holds_neg, theorem kills_m1, theorem kills_m2, theorem kills_m3, theorem holds_family, theorem kills_family, theorem equiv, theorem kills_family2, def FourApart)
+elaborated: no errors
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:35:4: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:45:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:52:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:60:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:67:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:74:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:83:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:89:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:95:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:101:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:107:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:113:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:119:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:125:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/twin/RelationLaws.lean:131:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

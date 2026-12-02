@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03 (local tag injection-any-function): `injection` refuses
+# an equation between applications of a defined function; the message is pinned with #guard_msgs,
+# so the file passes. The lesson paraphrases it (no lean-kinds entry for injection failures).
+# Owned by the 24-03 builder.
+expect = "pass"

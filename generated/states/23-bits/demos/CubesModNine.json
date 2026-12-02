@@ -1,0 +1,26 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "bv_decide",
+   "range": [19, 2, 19, 11],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "bvDecide",
+   "failed": false,
+   "decl": "CubesModNine.cube_mod_nine_word",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "x : UInt64\n⊢ x * x * x % 9 = 0 ∨ x * x * x % 9 = 1 ∨ x * x * x % 9 = 8",
+     "target": "x * x * x % 9 = 0 ∨ x * x * x % 9 = 1 ∨ x * x * x % 9 = 8",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "UInt64", "names": ["x"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/CubesModNine",
+ "decl": "CubesModNine.cube_mod_nine_word"}

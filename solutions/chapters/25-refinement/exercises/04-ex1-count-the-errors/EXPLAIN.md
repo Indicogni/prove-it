@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 25-04-ex1 · Model answer
+
+`countErrorsAcc_eq` says that the loop, started from any count `acc`, returns `acc` plus the number of server errors the spec counts. The induction has to leave `acc` free, because the loop calls itself with `acc + 1` or `acc`, and the hypothesis must apply at that new value. In the `cons` case both functions test `500 ≤ c`; after the hypothesis is used, each branch of the `if` is a linear equation that `omega` settles. `countErrors_eq_countErrorsTR` follows with `funext` and the lemma at `acc = 0`, since `0 + n = n`. The `@[csimp]` tag means compiled code compiled after the theorem runs the loop; the proof covers the two Lean functions, not the compiler, and nothing about whether 500 is the right threshold for your dashboard.

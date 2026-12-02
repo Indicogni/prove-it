@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 404" role="img">
+  <title>A loop invariant holds before the loop, after every pass and at the exit; the loop condition is only the test at the top of each pass</title>
+  <desc>A while loop drawn as a ring. A diamond on the left of the ring holds the word condition: the test made before each pass. From the top, an arrow labelled start, P gives the invariant, enters the diamond. If the condition holds, the ring carries on over the top to a box labelled body, and from the body back round the bottom to the diamond: the step, each pass keeps the invariant. If the condition fails, an arrow leaves the diamond to the left and down to a box labelled Q: the finish, the invariant and the failed condition give Q. The shaded band follows this exit edge too, labelled invariant ∧ ¬condition: on the way out, the invariant still holds and the condition has failed. A shaded band with a dashed outline runs all the way round the ring, under the diamond and the body: the invariant, which holds at every point of the loop, including at the test and at the exit. The diamond is drawn as an outline only, so the band shows through it: the invariant holds at the test too. Legend: the band is the invariant; the diamond is the condition.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">while condition do body</text>
+  <text class="fig-muted" x="150" y="32" text-anchor="middle">the invariant is a band around the whole loop</text>
+  <path class="fig-fill" fill-rule="evenodd" d="M106 196 A74 74 0 1 0 254 196 A74 74 0 1 0 106 196 Z M134 196 A46 46 0 1 0 226 196 A46 46 0 1 0 134 196 Z"/>
+  <circle class="fig-fence" cx="180" cy="196" r="74"/>
+  <circle class="fig-fence" cx="180" cy="196" r="46"/>
+  <text class="fig-ink" x="120" y="52" text-anchor="middle">P, before the loop</text>
+  <path class="fig-arrow" d="M120 58 L120 174" marker-end="url(#ah)"/>
+  <text class="fig-label" x="112" y="98" text-anchor="end">start:</text>
+  <text class="fig-muted" x="112" y="112" text-anchor="end">P gives the</text>
+  <text class="fig-muted" x="112" y="126" text-anchor="end">invariant</text>
+  <text class="fig-muted" x="212" y="110" text-anchor="middle">if condition holds</text>
+  <path class="fig-arrow" d="M128.0 166.0 A60 60 0 0 1 234.4 170.6" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M234.4 221.4 A60 60 0 0 1 128.0 226.0" marker-end="url(#ah)"/>
+  <polygon class="fig-line" points="74,196 120,175 166,196 120,217"/>
+  <text class="fig-ink" x="120" y="200" text-anchor="middle">condition</text>
+  <rect class="fig-fill" x="217" y="184" width="46" height="24" rx="4"/>
+  <rect class="fig-line" x="217" y="184" width="46" height="24" rx="4"/>
+  <text class="fig-ink" x="240" y="200" text-anchor="middle">body</text>
+  <text class="fig-label" x="180" y="214" text-anchor="middle">invariant:</text>
+  <text class="fig-muted" x="180" y="228" text-anchor="middle">the band</text>
+  <text class="fig-label" x="200" y="288" text-anchor="middle">step: each pass</text>
+  <text class="fig-muted" x="200" y="302" text-anchor="middle">keeps the invariant</text>
+  <path class="fig-fill" d="M74 188 L32 188 L32 318 L48 318 L48 204 L74 204 Z"/>
+  <path class="fig-fence" d="M74 188 L32 188 L32 318 L48 318 L48 204 L74 204"/>
+  <path class="fig-arrow" d="M74 196 L40 196 L40 320" marker-end="url(#ah)"/>
+  <text class="fig-label" x="56" y="258">invariant</text>
+  <text class="fig-label" x="56" y="272">∧ ¬condition</text>
+  <text class="fig-muted" x="56" y="182" text-anchor="middle">fails</text>
+  <rect class="fig-line" x="18" y="322" width="44" height="24" rx="4"/>
+  <text class="fig-goal" x="40" y="338" text-anchor="middle">Q</text>
+  <text class="fig-label" x="72" y="330">finish:</text>
+  <text class="fig-muted" x="122" y="330">invariant and</text>
+  <text class="fig-muted" x="72" y="344">failed condition give Q</text>
+  <line class="fig-line" x1="8" y1="358" x2="292" y2="358"/>
+  <rect class="fig-fill" x="8" y="366" width="20" height="12" rx="3"/>
+  <rect class="fig-fence" x="8" y="366" width="20" height="12" rx="3"/>
+  <text class="fig-muted" x="36" y="376">invariant: holds all round the ring</text>
+  <polygon class="fig-line" points="8,392 18,385 28,392 18,399"/>
+  <text class="fig-muted" x="36" y="396">condition: the test before each pass</text>
+</svg>

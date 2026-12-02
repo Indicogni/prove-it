@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 33-04 REASON and 33-ai2: a #guard over the first 1001 numbers passes and `decide` proves the
+# claim below 100, but `decide` below 1000 hits the recursion limit (pinned by #guard_msgs); error
+# recovery then leaves `below_1000` with `sorryAx`, which `expect` records.
+expect = "sorry DecideBounded.below_1000"

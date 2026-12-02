@@ -1,0 +1,4 @@
+22-04-ex1  BsearchBounds.lean  (theorem bsearchMid_sound, theorem bsearchMid_sound_witness)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/04-ex1-bounds-of-the-answer/BsearchBounds.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bsearchMid_sound bsearchMid_sound_witness); fill the GAP regions next

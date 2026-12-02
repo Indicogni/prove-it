@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 20-05-ex1 (warm-up): the fold lemma for `+` with a general starting total, then the chain.
+# search = true: constants wait for DECISIONS/open-20-requests.md §3. Three checks keep the
+# lesson's step 2 in the proof of fold_add. tactics_require asks for an induction, which a dummy
+# `induction acc` in front of a library route satisfies, so it is not enough alone. names_used asks
+# for List.foldl_cons, the equation an induction step on the list uses. constructs_deny refuses the
+# library lemmas that restate the fold as a sum or regroup it in one step (`exact?` and `apply?`
+# name List.foldl_eq_apply_foldr on the pin; review round 2 found a route through
+# List.sum_eq_foldl_nat and List.foldl_assoc). Other routes may exist; these are the ones found.
+expect          = "sorry fold_add sumArr_eq_sum"
+goal            = "pass"
+locked          = ["sumArr_fold", "fold_add", "sumArr_eq_sum"]
+witness         = "none reason=no statement has a hypothesis"
+hypotheses      = "all-used"
+search          = true
+tactics_require = { fold_add = ["induction"] }
+names_used      = { fold_add = ["List.foldl_cons"] }
+constructs_deny = ["List.foldl_eq_apply_foldr", "List.foldr_eq_apply_foldl", "List.foldl_eq_foldr_reverse", "List.sum_eq_foldl", "List.sum_eq_foldl_nat", "List.foldl_assoc", "List.foldl_hom", "List.foldr_eq_foldl", "List.sum_eq_foldr"]
+constructs_deny_reason = "this exercise asks for the induction itself; a library lemma that states the fold as a sum skips it"

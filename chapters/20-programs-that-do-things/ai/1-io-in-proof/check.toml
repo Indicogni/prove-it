@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# AI item 20-ai1. Policy lesson 20-05. Library constants wait for DECISIONS/open-20-requests.md §3, so search is on.
+expect     = "sorry servedBytesFast_eq report_uses_spec"
+goal       = "pass"
+locked     = ["servedBytes_correct", "servedBytesFast_eq", "report_uses_spec"]
+witness    = "none reason=no locked theorem has a hypothesis: each one is stated for every list or array"
+hypotheses = "all-used"
+search     = true # constants wait for DECISIONS/open-20-requests.md §3

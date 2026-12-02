@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-04-ex1 · Model answer
+
+In `case1` the search returned the middle index, so `cases hFound` replaces `idx` by `⟨mid, hMid⟩`, and the goal becomes three facts about that index. The first is the Boolean test `hEq` read as an equation, which `simpa using hEq` provides. The two bounds are arithmetic about `(lo + hi) / 2` under `hLo : lo < hi`; the goals state them about the index packed with its range proof, `⟨mid, hMid⟩`, which `omega` does not unpack, so `show lo ≤ mid` and `show mid < hi` restate them about the plain number `mid`, and `omega` then uses the value of `mid` to prove them. The theorem says that every answer is a cell holding the target and lies in the window searched; it says nothing about a `none` answer, so it cannot tell a search that misses keys from one that does not. On unbounded `Nat` the midpoint cannot overflow; in fixed-width integers `lo + hi` can.

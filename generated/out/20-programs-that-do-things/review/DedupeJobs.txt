@@ -1,0 +1,7 @@
+20-review  DedupeJobs.lean
+elaborated: 1 error (line 46: failed to synthesize instance of type class)
+chapters/20-programs-that-do-things/review/DedupeJobs.lean:46:11: error: failed to synthesize instance of type class
+  LawfulBEq Job
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+starter state: as shipped, as expected (error failed-to-synthesize); fill the GAP regions next

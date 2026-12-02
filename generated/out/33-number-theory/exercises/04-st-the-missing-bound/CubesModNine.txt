@@ -1,0 +1,4 @@
+33-04-st  CubesModNine.lean  (theorem cube_mod_nine)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/04-st-the-missing-bound/CubesModNine.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cube_mod_nine); fill the GAP regions next

@@ -1,0 +1,70 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 452" role="img">
+  <title>A value of Fin n is a natural number together with a proof that it is below n; its arithmetic wraps around n; it is not a machine word</title>
+  <desc>Top line: Fin n is a number below n, with its proof. Panel 1, a value of Fin 8: one card split in two by a line. The left half holds the number 5. The right half holds a smaller proof card that says 5 is below 8. Under the card: the cast arrow, read cast, is the number, i.val; the proof is checked when Lean checks the file. Panel 2, arithmetic in Fin 5 wraps: a clock face with five positions, 0 at the top and 1, 2, 3, 4 going clockwise, with a step arc from each position to the next, so that one step on from 4 is 0 again. Beside the clock: a numeral such as 7 at type Fin 5 is counted round the clock from 0, and subtracting one steps back from 0 to the last position. Below a separator line with the word different: a muted row of bit cells holding 0 0 0 0 0 1 0 1, labelled a machine word, chapter 23. The closing lines say a machine word is a fixed-width row of bits, while Fin n is an ordinary Nat plus a proof.</desc>
+  <defs>
+    <marker id="i75a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">Fin n: a number below n, with its proof</text>
+
+  <rect class="fig-fill" x="6" y="30" width="288" height="138" rx="10"/>
+  <text class="fig-label" x="16" y="48">A VALUE OF Fin 8</text>
+  <g class="fig-card"><rect x="16" y="58" width="268" height="70" rx="8"/></g>
+  <text class="fig-muted" x="60" y="82" text-anchor="middle">the number</text>
+  <text class="fig-goal" x="60" y="106" text-anchor="middle">5</text>
+  <line class="fig-line" x1="104" y1="64" x2="104" y2="122"/>
+  <g class="fig-card"><rect x="116" y="68" width="158" height="50" rx="5"/></g>
+  <text class="fig-muted" x="195" y="88" text-anchor="middle">the proof</text>
+  <text class="fig-ink" x="195" y="106" text-anchor="middle">5 &lt; 8</text>
+  <text class="fig-muted" x="150" y="146" text-anchor="middle">↑i, read "cast", is the number: i.val</text>
+  <text class="fig-muted" x="150" y="160" text-anchor="middle">the proof: checked by Lean, once</text>
+
+  <rect class="fig-fill" x="6" y="178" width="288" height="150" rx="10"/>
+  <text class="fig-label" x="16" y="196">ARITHMETIC IN Fin 5 WRAPS</text>
+  <circle class="fig-line" cx="80" cy="262" r="44"/>
+  <circle class="fig-dot" cx="80.0" cy="218.0" r="3"/>
+  <circle class="fig-dot" cx="121.8" cy="248.4" r="3"/>
+  <circle class="fig-dot" cx="105.9" cy="297.6" r="3"/>
+  <circle class="fig-dot" cx="54.1" cy="297.6" r="3"/>
+  <circle class="fig-dot" cx="38.2" cy="248.4" r="3"/>
+  <text class="fig-ink" x="80.0" y="210.0" text-anchor="middle">0</text>
+  <text class="fig-ink" x="133.3" y="248.7" text-anchor="middle">1</text>
+  <text class="fig-ink" x="112.9" y="311.3" text-anchor="middle">2</text>
+  <text class="fig-ink" x="47.1" y="311.3" text-anchor="middle">3</text>
+  <text class="fig-ink" x="26.7" y="248.7" text-anchor="middle">4</text>
+  <path class="fig-arrow" d="M87.7 231.0 A32 32 0 0 1 107.1 245.0" marker-end="url(#i75a)"/>
+  <path class="fig-arrow" d="M111.9 259.8 A32 32 0 0 1 104.5 282.6" marker-end="url(#i75a)"/>
+  <path class="fig-arrow" d="M92.0 291.7 A32 32 0 0 1 68.0 291.7" marker-end="url(#i75a)"/>
+  <path class="fig-arrow" d="M55.5 282.6 A32 32 0 0 1 48.1 259.8" marker-end="url(#i75a)"/>
+  <path class="fig-arrow" d="M52.9 245.0 A32 32 0 0 1 72.3 231.0" marker-end="url(#i75a)"/>
+  <text class="fig-ink" x="150" y="232">each step: one on;</text>
+  <text class="fig-ink" x="150" y="246">after 4, 0 again</text>
+  <text class="fig-muted" x="150" y="272">a numeral, say 7:</text>
+  <text class="fig-muted" x="150" y="286">count round from 0</text>
+  <text class="fig-muted" x="150" y="306">minus one from 0:</text>
+  <text class="fig-muted" x="150" y="320">one step back</text>
+
+  <line class="fig-line" x1="16" y1="344" x2="112" y2="344"/>
+  <text class="fig-goal" x="150" y="348" text-anchor="middle">different</text>
+  <line class="fig-line" x1="188" y1="344" x2="284" y2="344"/>
+
+  <text class="fig-muted" x="16" y="374">A MACHINE WORD: CHAPTER 23</text>
+  <rect class="fig-open" x="30" y="384" width="30" height="26" rx="3"/>
+  <rect class="fig-open" x="60" y="384" width="30" height="26" rx="3"/>
+  <rect class="fig-open" x="90" y="384" width="30" height="26" rx="3"/>
+  <rect class="fig-open" x="120" y="384" width="30" height="26" rx="3"/>
+  <rect class="fig-open" x="150" y="384" width="30" height="26" rx="3"/>
+  <rect class="fig-open" x="180" y="384" width="30" height="26" rx="3"/>
+  <rect class="fig-open" x="210" y="384" width="30" height="26" rx="3"/>
+  <rect class="fig-open" x="240" y="384" width="30" height="26" rx="3"/>
+  <text class="fig-muted" x="45" y="401" text-anchor="middle">0</text>
+  <text class="fig-muted" x="75" y="401" text-anchor="middle">0</text>
+  <text class="fig-muted" x="105" y="401" text-anchor="middle">0</text>
+  <text class="fig-muted" x="135" y="401" text-anchor="middle">0</text>
+  <text class="fig-muted" x="165" y="401" text-anchor="middle">0</text>
+  <text class="fig-muted" x="195" y="401" text-anchor="middle">1</text>
+  <text class="fig-muted" x="225" y="401" text-anchor="middle">0</text>
+  <text class="fig-muted" x="255" y="401" text-anchor="middle">1</text>
+  <text class="fig-muted" x="150" y="428" text-anchor="middle">a machine word: a fixed row of bits</text>
+  <text class="fig-muted" x="150" y="442" text-anchor="middle">Fin n: an ordinary Nat, plus a proof</text>
+</svg>

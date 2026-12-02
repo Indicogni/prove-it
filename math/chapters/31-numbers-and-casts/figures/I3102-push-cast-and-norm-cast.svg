@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 498" role="img">
+  <title>push_cast moves casts from the root of a term down to its variables; norm_cast moves them up and removes them from both sides; zify goes from ℕ to ℤ only, and exact_mod_cast crosses between ℕ and ℤ, ℚ or ℝ in both directions</title>
+  <desc>Two panels. Panel 1, two term trees side by side. The left tree is ↑(a + b): its root is a cast node, under it a plus node, under that the leaves a and b. The right tree is ↑a + ↑b: its root is a plus node with two children, each a cast node over one leaf, a and b. An arrow from the left tree to the right tree is labelled push_cast, casts down toward the leaves, and it only rewrites; an arrow back from the right tree to the left is labelled norm_cast, casts up toward the root. A third stage below shows what norm_cast does last: the equation ↑(a + b) = ↑c becomes a + b = c, with the casts removed from both sides, which the lemma Nat.cast_inj allows. Panel 2, crossing between types, in two rows. Row one: a box ℕ, an arrow labelled zify to a box ℤ only: a goal about ℕ restated in ℤ. Row two: a box ℕ, a double arrow labelled exact_mod_cast h to a box ℤ, ℚ or ℝ: a fact in one type proves its cast in the other, either way. The last lines say that for a subtraction or a division a fact such as lo ≤ hi is needed: push_cast and zify take it in square brackets, [h]; norm_cast and exact_mod_cast find it in the context.</desc>
+  <defs>
+    <marker id="i3102a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="6" y="6" width="288" height="272" rx="10"/>
+  <text class="fig-label" x="16" y="24">1 · WHERE THE CASTS SIT</text>
+  <circle class="fig-line-accent" cx="70" cy="56" r="12"/>
+  <text class="fig-goal" x="70" y="60" text-anchor="middle">↑</text>
+  <path class="fig-line" d="M70 68 L70 88"/>
+  <circle class="fig-line" cx="70" cy="100" r="12"/>
+  <text class="fig-goal" x="70" y="104" text-anchor="middle">+</text>
+  <path class="fig-line" d="M62 109 L44 132"/>
+  <path class="fig-line" d="M78 109 L96 132"/>
+  <text class="fig-ink" x="40" y="146" text-anchor="middle">a</text>
+  <text class="fig-ink" x="100" y="146" text-anchor="middle">b</text>
+  <text class="fig-goal" x="70" y="174" text-anchor="middle">↑(a + b)</text>
+  <text class="fig-muted" x="70" y="190" text-anchor="middle">cast at the root</text>
+  <circle class="fig-line" cx="230" cy="56" r="12"/>
+  <text class="fig-goal" x="230" y="60" text-anchor="middle">+</text>
+  <path class="fig-line" d="M222 65 L204 88"/>
+  <path class="fig-line" d="M238 65 L256 88"/>
+  <circle class="fig-line-accent" cx="200" cy="100" r="12"/>
+  <text class="fig-goal" x="200" y="104" text-anchor="middle">↑</text>
+  <circle class="fig-line-accent" cx="260" cy="100" r="12"/>
+  <text class="fig-goal" x="260" y="104" text-anchor="middle">↑</text>
+  <path class="fig-line" d="M200 112 L200 132"/>
+  <path class="fig-line" d="M260 112 L260 132"/>
+  <text class="fig-ink" x="200" y="146" text-anchor="middle">a</text>
+  <text class="fig-ink" x="260" y="146" text-anchor="middle">b</text>
+  <text class="fig-goal" x="230" y="174" text-anchor="middle">↑a + ↑b</text>
+  <text class="fig-muted" x="230" y="190" text-anchor="middle">casts at the leaves</text>
+  <text class="fig-label" x="150" y="66" text-anchor="middle">push_cast</text>
+  <path class="fig-arrow" d="M118 74 L178 74" marker-end="url(#i3102a)"/>
+  <path class="fig-arrow" d="M182 120 L122 120" marker-end="url(#i3102a)"/>
+  <text class="fig-label" x="150" y="136" text-anchor="middle">norm_cast</text>
+  <text class="fig-muted" x="150" y="204" text-anchor="middle">push_cast: down, and only rewrites</text>
+  <text class="fig-muted" x="150" y="218" text-anchor="middle">norm_cast: up, then off both sides</text>
+  <g class="fig-card"><rect x="20" y="226" width="260" height="28" rx="6"/></g>
+  <text class="fig-goal" x="150" y="245" text-anchor="middle">↑(a + b) = ↑c  ⇒  a + b = c</text>
+  <text class="fig-muted" x="150" y="270" text-anchor="middle">last step: casts removed (Nat.cast_inj)</text>
+  <rect class="fig-fill" x="6" y="288" width="288" height="190" rx="10"/>
+  <text class="fig-label" x="16" y="306">2 · CROSSING BETWEEN TYPES</text>
+  <g class="fig-card"><rect x="20" y="320" width="56" height="30" rx="6"/></g>
+  <text class="fig-goal" x="48" y="339" text-anchor="middle">ℕ</text>
+  <g class="fig-card"><rect x="210" y="320" width="76" height="30" rx="6"/></g>
+  <text class="fig-goal" x="248" y="339" text-anchor="middle">ℤ only</text>
+  <path class="fig-arrow" d="M80 335 L206 335" marker-end="url(#i3102a)"/>
+  <text class="fig-label" x="143" y="328" text-anchor="middle">zify</text>
+  <g class="fig-card"><rect x="20" y="372" width="56" height="30" rx="6"/></g>
+  <text class="fig-goal" x="48" y="391" text-anchor="middle">ℕ</text>
+  <g class="fig-card"><rect x="210" y="372" width="76" height="30" rx="6"/></g>
+  <text class="fig-goal" x="248" y="391" text-anchor="middle">ℤ, ℚ or ℝ</text>
+  <path class="fig-arrow" d="M84 387 L202 387" marker-start="url(#i3102a)" marker-end="url(#i3102a)"/>
+  <text class="fig-label" x="143" y="418" text-anchor="middle">exact_mod_cast h</text>
+  <text class="fig-muted" x="150" y="434" text-anchor="middle">a fact in one type proves its cast</text>
+  <text class="fig-ink" x="150" y="454" text-anchor="middle">for − and /, a fact such as lo ≤ hi:</text>
+  <text class="fig-ink" x="150" y="470" text-anchor="middle">push_cast, zify: in brackets [h]</text>
+  <text class="fig-ink" x="150" y="486" text-anchor="middle">norm_cast, exact_mod_cast: in context</text>
+</svg>

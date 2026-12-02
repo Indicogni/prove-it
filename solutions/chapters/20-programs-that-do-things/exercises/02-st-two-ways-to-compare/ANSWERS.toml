@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 20-02-st (exercises/02-st-two-ways-to-compare/TwoWaysToCompare.lean).
+# Checked on the pin: `#synth BEq ApiKey` prints instBEqApiKey, `#synth LawfulBEq ApiKey` fails,
+# `#synth BEq FixedKey` prints instBEqOfDecidableEq (demos/DerivingBoth.lean and
+# demos/DecidableEqLaws.lean pin the same three results for `UserId`).
+
+[apikey_beq]
+answer = ["instBEqApiKey", "TwoWaysToCompare.instBEqApiKey"]
+lesson = "20-02"
+
+[apikey_lawful]
+answer = ["no", "No"]
+lesson = "20-02"
+
+[fixedkey_beq]
+answer = ["instBEqOfDecidableEq"]
+lesson = "20-02"
+
+[one_clause]
+answer = ["DecidableEq", "deriving DecidableEq"]
+lesson = "20-02"

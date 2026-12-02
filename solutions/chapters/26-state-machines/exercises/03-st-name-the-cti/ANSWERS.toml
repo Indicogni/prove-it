@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 26-03-st, read from the stuck case of
+# chapters/26-state-machines/demos/LockNotInductive.lean (omega fails at anchor k5; the state is at
+# k4, generated/states/26-state-machines/demos/LockNotInductive.json). The first entry of each list
+# is the form the README asks for.
+
+[rule]
+answer = ["enter", "Step.enter", "Act.enter"]
+lesson = "26-03"
+
+[holders]
+answer = ["1"]
+lesson = "26-03"
+
+[fewest_grants]
+answer = ["1"]
+lesson = "26-03"
+
+[reachable]
+answer = ["no", "No", "NO"]
+lesson = "26-03"

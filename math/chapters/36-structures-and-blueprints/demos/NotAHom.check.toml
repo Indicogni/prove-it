@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 36-03 read-the-error: squaring respects multiplication only in a commutative group; the
+# symmetries of a square do not commute (demos/SquareMoves), so the `map_mul'` field is false and
+# `decide` reports it. A false field cannot be filled, as in demos/AndIsNotAGroup (36-01).
+expect = "error decide-failed"

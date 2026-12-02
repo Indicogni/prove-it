@@ -1,0 +1,4 @@
+25-review  CachedStore.lean  (theorem get_eq_view, theorem view_put, theorem put_cacheOk, theorem get_put, def CachedStore.put)
+elaborated: no errors
+chapters/25-refinement/review/CachedStore.lean:95:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry get_put get_put_witness put_cacheOk); fill the GAP regions next

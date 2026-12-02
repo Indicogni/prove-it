@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-05: `linear_combination e` subtracts the
+# combination `e` of hypotheses from the goal and asks `ring` to show that what is left is `0 =
+# 0`. With the wrong coefficients something is left, and the message prints it. Here `h1 + h2`
+# gives `2 * x = 6`, twice what the goal needs, and the residue is shown; `(h1 + h2) / 2` is the
+# right combination. The sidecar expects the failure.
+# linear_combination failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
+expect = "error unclassified ring failed"

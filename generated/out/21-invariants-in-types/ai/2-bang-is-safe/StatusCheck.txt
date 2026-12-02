@@ -1,0 +1,4 @@
+21-ai2  StatusCheck.lean  (theorem statusOf_short)
+elaborated: no errors
+chapters/21-invariants-in-types/ai/2-bang-is-safe/StatusCheck.lean:17:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

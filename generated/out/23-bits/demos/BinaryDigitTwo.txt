@@ -1,0 +1,4 @@
+23-bits/demos/BinaryDigitTwo  BinaryDigitTwo.lean
+elaborated: 1 error (line 10, column 10: unexpected token; expected command)
+chapters/23-bits/demos/BinaryDigitTwo.lean:10:10: error: unexpected token; expected command
+as expected: parse-error

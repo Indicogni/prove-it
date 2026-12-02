@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 20-05-st, read from the states of demos/OkFoldAttempt.lean (anchors a1 to
+# a5). The first entry of each list is the form the README asks for.
+# Plausible wrong answers and what they show: ih_name = "ih" (the name the teammate's
+# `case cons c cs ih =>` line gives it afterwards; right after `induction` Lean has named it
+# itself, with the mark of a name you cannot type); broken_case =
+# "nil" (the empty list closes by rfl); goal_start = "acc + 1" (the true branch only: induction
+# on the list has no hypothesis that picks a branch, so the `if` stays); ifs_after_rw = "1" or
+# "0" (`rw [ih]` rewrites the fold, not the tests).
+
+[ih_name]
+answer = ["tail_ih✝", "tail_ih"]
+lesson = "20-05"
+hint = "put the cursor after the induction line and read the hypotheses of the cons case: which one is the claim for the rest of the list?"
+
+[broken_case]
+answer = ["cons", "case cons"]
+lesson = "20-05"
+hint = "the state right after the induction line names each case after the word case; which one holds the line Lean underlines?"
+
+[goal_start]
+answer = ["if c < 400 then acc + 1 else acc", "(if c < 400 then acc + 1 else acc)"]
+lesson = "20-05"
+hint = "after the simp only line, read the second argument of List.foldl in the goal, exactly as printed"
+
+[ifs_after_rw]
+answer = ["2"]
+lesson = "20-05"
+hint = "after the rw [ih] line, count the occurrences of if in the goal"

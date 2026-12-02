@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-05-st (read the state): four proofs of one 4-bit claim, named p, q, r, s so that the axiom
+# lists, not the names, carry the answer. @readonly because check_p uses native_decide (the
+# schedule's readonly_only list). Two lists carry a per-proof axiom (one native_decide, one
+# bv_decide, which reaches the SAT solver here); the decide and decide +kernel lists are equal.
+# Version-scoped: suffixes `…ax_1` in the worker, `…ax_1_1` / `…ax_1_5` in the editor.
+expect = "axioms FourFootprints.check_p._native.native_decide.ax_1 FourFootprints.check_r._native.bv_decide.ax_1"
+version_scoped = true

@@ -1,0 +1,6 @@
+25-02-ex1  SlotsInRange.lean  (theorem wrapAdd_succ, theorem view_new, theorem view_push_empty)
+elaborated: no errors
+chapters/25-refinement/exercises/02-ex1-slots-in-range/SlotsInRange.lean:52:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/02-ex1-slots-in-range/SlotsInRange.lean:87:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/02-ex1-slots-in-range/SlotsInRange.lean:94:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry wrapAdd_succ view_new view_push_empty wrapAdd_succ_witness view_push_empty_witness); fill the GAP regions next

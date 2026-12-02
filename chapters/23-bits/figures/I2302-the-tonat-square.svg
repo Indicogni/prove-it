@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>Adding UInt64 words and then reading the sum with .toNat agrees with adding the natural numbers only after reducing modulo 2 ^ 64; without the reduction the two agree only when the sum stays below 2 ^ 64</title>
+  <desc>Two layers, words above and numbers below. Top left: a, b : UInt64. Top right: a + b, reached by an arrow labelled plus. From each top box an arrow labelled .toNat runs down. Bottom left: a.toNat, b.toNat. Bottom right: (a + b).toNat. From the bottom left box an arrow labelled plus on Nat runs down to a box in the lower middle, a.toNat + b.toNat. Two edges join that box to (a + b).toNat: an accent arrow labelled % 2 ^ 64, which always holds, and a dashed edge in the failure style labelled equal with no % and marked with a cross. A panel below works one instance: a is 2 ^ 64 minus 1 and b is 2; (a + b).toNat is 1, while a.toNat + b.toNat is 2 ^ 64 plus 1, and 2 ^ 64 plus 1 reduced modulo 2 ^ 64 is 1. The closing lines: the two routes agree only after % 2 ^ 64; the dashed equation holds only when the sum stays below 2 ^ 64.</desc>
+  <defs>
+    <marker id="i2302a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">Two routes from a, b to a number</text>
+
+  <rect class="fig-fill" x="6" y="28" width="288" height="226" rx="10"/>
+  <text class="fig-label" x="16" y="44">WORDS</text>
+  <g class="fig-card"><rect x="14" y="52" width="112" height="30" rx="6"/></g>
+  <text class="fig-goal" x="70" y="71" text-anchor="middle">a, b : UInt64</text>
+  <g class="fig-card"><rect x="174" y="52" width="112" height="30" rx="6"/></g>
+  <text class="fig-goal" x="230" y="71" text-anchor="middle">a + b</text>
+  <path class="fig-arrow" d="M128 67 L172 67" marker-end="url(#i2302a)"/>
+  <text class="fig-ink" x="150" y="62" text-anchor="middle">+</text>
+
+  <path class="fig-arrow" d="M70 84 L70 126" marker-end="url(#i2302a)"/>
+  <text class="fig-muted" x="76" y="109">.toNat</text>
+  <path class="fig-arrow" d="M230 84 L230 126" marker-end="url(#i2302a)"/>
+  <text class="fig-muted" x="236" y="109">.toNat</text>
+
+  <text class="fig-label" x="16" y="142">NUMBERS</text>
+  <g class="fig-card"><rect x="8" y="148" width="124" height="30" rx="6"/></g>
+  <text class="fig-goal" x="70" y="167" text-anchor="middle">a.toNat, b.toNat</text>
+  <g class="fig-card"><rect x="174" y="148" width="112" height="30" rx="6"/></g>
+  <text class="fig-goal" x="230" y="167" text-anchor="middle">(a + b).toNat</text>
+
+  <g class="fig-card"><rect x="40" y="214" width="124" height="30" rx="6"/></g>
+  <text class="fig-goal" x="102" y="233" text-anchor="middle">a.toNat + b.toNat</text>
+  <path class="fig-arrow" d="M70 180 L84 212" marker-end="url(#i2302a)"/>
+  <text class="fig-ink" x="64" y="202" text-anchor="end">+ on Nat</text>
+  <path class="fig-line-accent" d="M166 222 L212 182" marker-end="url(#i2302a)"/>
+  <text class="fig-accent" x="198" y="214">% 2 ^ 64</text>
+  <path class="fig-arrow dead" d="M166 240 L250 240 L250 182"/>
+  <text class="fig-failed" x="262" y="226" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="212" y="252" text-anchor="middle">= with no %</text>
+
+  <text class="fig-label" x="8" y="276">ONE INSTANCE: a = 2 ^ 64 − 1, b = 2</text>
+  <text class="fig-ink" x="16" y="294">(a + b).toNat = 1</text>
+  <text class="fig-ink" x="16" y="310">a.toNat + b.toNat = 2 ^ 64 + 1</text>
+  <text class="fig-accent" x="16" y="326">(2 ^ 64 + 1) % 2 ^ 64 = 1</text>
+
+  <text class="fig-goal" x="150" y="348" text-anchor="middle">the routes agree only after % 2 ^ 64</text>
+  <text class="fig-failed" x="150" y="364" text-anchor="middle">✗ dashed: holds only below 2 ^ 64</text>
+</svg>

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 36-02-st (read the state, answers only): read the pinned instance-search trace of `#synth Monoid
+# Rot` in demos/InstanceClimb.lean, graded against the protected ANSWERS.toml in the solutions
+# mirror. No .lean file of its own.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

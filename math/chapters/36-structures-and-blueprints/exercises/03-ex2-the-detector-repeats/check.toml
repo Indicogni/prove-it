@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 36-03-ex2 core (stage IV: statements first). The locked theorem is supplied; the learner states
+# and proves the helper the README names, in the helpers region, and the locked proof must cite it
+# and the library's injectivity test for homomorphisms. The locked theorem has no hypotheses.
+expect     = "sorry not_injective"
+goal       = "pass"
+locked     = ["not_injective"]
+witness    = "none reason=the statement has no hypotheses"
+hypotheses = "all-used"
+search     = true
+names_used = { not_injective = ["kernel_has_turn", "injective_iff_map_eq_one"] }
+# Fixer round 1: `names_used` alone passed an unused `have _h := kernel_has_turn` with a trivial
+# helper, and a main proof by `decide`. The hidden fragment reads the helper's statement back, so
+# it must be the claim the README asks for. Fixer round 2: a second helper proved by `decide`
+# (`¬ Function.Injective isFlip`) passed next to unused `have`s, so `decide` is refused in every
+# learner region.
+hidden          = "Hidden.lean"
+helpers_checked = ["kernel_has_turn"]
+tactics_deny = ["decide"]

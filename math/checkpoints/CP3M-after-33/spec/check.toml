@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint CP3-M, blank-page item, graded like a gate. Maintainer notes (what each theorem is
+# built to catch) are in the protected mirror, never here, because this file ships to learners:
+# math/solutions/checkpoints/CP3M-after-33/spec/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["step_cubic", "step_evens", "step_naturals", "step_pairs", "step_scaled", "not_step_cubic_one", "not_step_cubic_six", "not_step_evens_four", "not_step_zeros", "not_step_doubled", "step_unique", "step_of_first", "step_dvd_add"]
+learner_defs     = ["StepOf"]
+kills            = ["step_cubic", "step_evens", "step_naturals", "step_pairs", "step_scaled", "not_step_cubic_one", "not_step_cubic_six", "not_step_evens_four", "not_step_zeros", "not_step_doubled", "step_unique", "step_of_first", "step_dvd_add"]
+vocabulary       = ["Dvd.dvd", "LE.le", "LT.lt"]
+witness          = ["step_scaled_witness", "not_step_doubled_witness", "step_unique_witness", "step_of_first_witness", "step_dvd_add_witness"]
+witness_applies  = { step_scaled_witness = "step_scaled", not_step_doubled_witness = "not_step_doubled", step_unique_witness = "step_unique", step_of_first_witness = "step_of_first", step_dvd_add_witness = "step_dvd_add" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Tactic.IntervalCases"]
+hidden           = "Hidden.lean"
+banned           = "gate"

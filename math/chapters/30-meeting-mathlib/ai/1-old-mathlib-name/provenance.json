@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 30-03. Two flaws in one line: a lemma name that circulates in older material and is absent on the pin (div_le_div_of_le), and a name built to sound like Mathlib's convention, under the Real namespace, that has no declaration on the pin (Real.add_pow_two_ge_two_mul); no lesson, demo or example prints it. The elaboration error reveals both; the repair uses div_le_div_of_nonneg_right, whose hypotheses come in the other order, and two_mul_le_add_sq."
+}

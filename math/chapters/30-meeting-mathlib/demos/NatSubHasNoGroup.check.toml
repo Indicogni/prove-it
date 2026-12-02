@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lessons 30-04 (instances are hypotheses about the type) and 30-05 (two zeros that print alike).
+# The pinned messages name the missing instance and show the two `OfNat` instances for `0`.
+expect         = "pass"
+version_scoped = true

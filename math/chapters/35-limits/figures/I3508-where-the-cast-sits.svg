@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>Where the cast sits decides where the division happens: on the leaf n the division is real; at the root the division is in ℕ and has already rounded down</title>
+  <desc>Two expression trees side by side. Left tree, for 1 / (↑n + 1): the root is a division whose left child is 1 and whose right child is a sum; the sum has the children ↑, the cast, applied to the leaf n, and 1. The cast sits on the leaf, so everything above it is real arithmetic; a note says division in ℝ, at n = 1 the value is 1/2. Right tree, for ↑(1 / (n + 1)): the root is the cast; its one child is a division in ℕ with children 1 and the sum n + 1. A note says division in ℕ first, at n = 1 it gives 0, and the cast then turns 0 into the real 0; the cell is marked with a cross because the fraction is gone before the cast.</desc>
+  <text class="fig-tag" x="8" y="14">TWO TREES, TWO SEQUENCES</text>
+  <text class="fig-ink" x="75" y="40" text-anchor="middle">1 / (↑n + 1)</text>
+  <text class="fig-goal" x="75" y="66" text-anchor="middle">/</text>
+  <line class="fig-line" x1="75" y1="70" x2="40" y2="86"/>
+  <line class="fig-line" x1="75" y1="70" x2="110" y2="86"/>
+  <text class="fig-goal" x="40" y="98" text-anchor="middle">1</text>
+  <text class="fig-goal" x="110" y="98" text-anchor="middle">+</text>
+  <line class="fig-line" x1="110" y1="102" x2="85" y2="118"/>
+  <line class="fig-line" x1="110" y1="102" x2="135" y2="118"/>
+  <text class="fig-mid" x="85" y="130" text-anchor="middle">↑</text>
+  <text class="fig-goal" x="135" y="130" text-anchor="middle">1</text>
+  <line class="fig-line" x1="85" y1="134" x2="85" y2="148"/>
+  <text class="fig-goal" x="85" y="160" text-anchor="middle">n</text>
+  <text class="fig-label" x="75" y="190" text-anchor="middle">division in ℝ</text>
+  <text class="fig-ink" x="75" y="206" text-anchor="middle">n = 1: 1/2</text>
+  <text class="fig-ink" x="225" y="40" text-anchor="middle">↑(1 / (n + 1))</text>
+  <text class="fig-mid" x="225" y="66" text-anchor="middle">↑</text>
+  <line class="fig-line" x1="225" y1="70" x2="225" y2="86"/>
+  <text class="fig-goal" x="225" y="98" text-anchor="middle">/ in ℕ</text>
+  <line class="fig-line" x1="225" y1="102" x2="190" y2="118"/>
+  <line class="fig-line" x1="225" y1="102" x2="260" y2="118"/>
+  <text class="fig-goal" x="190" y="130" text-anchor="middle">1</text>
+  <text class="fig-goal" x="260" y="130" text-anchor="middle">+</text>
+  <line class="fig-line" x1="260" y1="134" x2="240" y2="148"/>
+  <line class="fig-line" x1="260" y1="134" x2="280" y2="148"/>
+  <text class="fig-goal" x="240" y="160" text-anchor="middle">n</text>
+  <text class="fig-goal" x="280" y="160" text-anchor="middle">1</text>
+  <text class="fig-label" x="225" y="190" text-anchor="middle">division in ℕ, then ↑</text>
+  <text class="fig-failed" x="225" y="206" text-anchor="middle">n = 1: 1 / 2 = 0 in ℕ</text>
+  <text class="fig-failed" x="225" y="222" text-anchor="middle">✗ the fraction is gone</text>
+  <line class="fig-open" x1="150" y1="30" x2="150" y2="228"/>
+</svg>

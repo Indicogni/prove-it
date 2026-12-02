@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 21-02. `tooBig` is refused under `#guard_msgs` (decide-failed) and kept with `sorry`: a value of
+# the subtype cannot be built without its proof.
+expect = "sorry tooBig"

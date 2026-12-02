@@ -1,0 +1,11 @@
+20-programs-that-do-things/demos/MissingArrow  MissingArrow.lean
+elaborated: 1 error (line 18: Application type mismatch: The argument)
+chapters/20-programs-that-do-things/demos/MissingArrow.lean:18:21: error: Application type mismatch: The argument
+  lines
+has type
+  IO (Array String)
+but is expected to have type
+  Array String
+in the application
+  report lines
+as expected: error app-type-mismatch

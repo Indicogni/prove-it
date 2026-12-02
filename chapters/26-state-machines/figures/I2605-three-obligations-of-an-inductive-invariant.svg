@@ -1,0 +1,60 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 388" role="img">
+  <title>An inductive invariant holds at the start and keeps every step from any state inside it inside; one that also lies inside the safe states proves safety, and it may hold states no run reaches</title>
+  <desc>A box of every state. Inside it a large region, the safe states; outside that region, at the right, a circle with a cross, an unsafe state. Inside the safe states, a dashed accent region, the invariant. Inside the invariant, a shaded region, the reachable states, holds the start, a filled dot labelled 1, and two more filled dots joined to it by arrows that go round and come back to the start. Also inside the invariant, but outside the shaded region, two hollow dots, states no run reaches, labelled never reached, with arrows between them that stay inside the invariant; they are labelled 2. The label 3 sits in the gap between the edge of the invariant and the edge of the safe states. Below the drawing: 1, the start is inside the invariant; 2, every step from any state inside stays inside, reached or not; 1 and 2 make it an inductive invariant; 3, every state inside the invariant is safe, which makes it prove safety. Legend: shaded with an outline, reachable; a hollow dot, a state no run reaches; a dashed accent box, the invariant; a circle with a cross, an unsafe state.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="8" y="14">an inductive invariant that proves safety</text>
+  <rect class="fig-line" x="4" y="22" width="292" height="236" rx="6"/>
+  <text class="fig-muted" x="12" y="37">every state</text>
+  <rect class="fig-line" x="12" y="44" width="236" height="206" rx="10"/>
+  <text class="fig-muted" x="20" y="59">safe</text>
+  <rect class="fig-fence" x="20" y="66" width="200" height="174" rx="10"/>
+  <text class="fig-label" x="28" y="81">invariant</text>
+  <rect class="fig-fill" x="28" y="90" width="112" height="96" rx="8"/>
+  <rect class="fig-line" x="28" y="90" width="112" height="96" rx="8"/>
+  <text class="fig-muted" x="36" y="179">reachable</text>
+  <path class="fig-arrow" d="M55 118 L90 112" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M100 116 L117 145" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M114 156 C96 162 66 150 52 128" marker-end="url(#ah)"/>
+  <circle class="fig-ink" cx="48" cy="120" r="6"/>
+  <circle class="fig-ink" cx="96" cy="110" r="5"/>
+  <circle class="fig-ink" cx="120" cy="152" r="5"/>
+  <text class="fig-label" x="35" y="124" text-anchor="middle">1</text>
+  <text class="fig-muted" x="52" y="105" text-anchor="middle">start</text>
+  <path class="fig-arrow" d="M174 116 L188 156" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M186 166 C166 176 154 150 168 120" marker-end="url(#ah)"/>
+  <circle class="fig-fill" cx="172" cy="110" r="5"/>
+  <circle class="fig-line" cx="172" cy="110" r="5"/>
+  <circle class="fig-fill" cx="192" cy="162" r="5"/>
+  <circle class="fig-line" cx="192" cy="162" r="5"/>
+  <text class="fig-label" x="204" y="136" text-anchor="middle">2</text>
+  <text class="fig-muted" x="182" y="192" text-anchor="middle">never</text>
+  <text class="fig-muted" x="182" y="205" text-anchor="middle">reached</text>
+  <text class="fig-label" x="234" y="150" text-anchor="middle">3</text>
+  <circle class="fig-fill" cx="272" cy="140" r="8"/>
+  <circle class="fig-line" cx="272" cy="140" r="8"/>
+  <text class="fig-failed" x="272" y="144" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="272" y="164" text-anchor="middle">unsafe</text>
+  <text class="fig-label" x="8" y="282">1</text>
+  <text class="fig-muted" x="22" y="282">the start is inside</text>
+  <text class="fig-label" x="8" y="298">2</text>
+  <text class="fig-muted" x="22" y="298">every step from inside stays inside</text>
+  <text class="fig-muted" x="22" y="314">1 and 2: an inductive invariant</text>
+  <text class="fig-label" x="8" y="330">3</text>
+  <text class="fig-muted" x="22" y="330">all inside is safe: proves safety</text>
+  <line class="fig-line" x1="8" y1="342" x2="292" y2="342"/>
+  <rect class="fig-fill" x="8" y="350" width="16" height="12" rx="3"/>
+  <rect class="fig-line" x="8" y="350" width="16" height="12" rx="3"/>
+  <text class="fig-muted" x="30" y="360">reachable</text>
+  <circle class="fig-fill" cx="164" cy="356" r="5"/>
+  <circle class="fig-line" cx="164" cy="356" r="5"/>
+  <text class="fig-muted" x="174" y="360">no run reaches it</text>
+  <rect class="fig-fence" x="8" y="368" width="16" height="12" rx="3"/>
+  <text class="fig-muted" x="30" y="378">invariant</text>
+  <circle class="fig-fill" cx="164" cy="374" r="7"/>
+  <circle class="fig-line" cx="164" cy="374" r="7"/>
+  <text class="fig-failed" x="164" y="378" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="176" y="378">unsafe state</text>
+</svg>

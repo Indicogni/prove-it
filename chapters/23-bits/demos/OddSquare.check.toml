@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 23-04 and 23-02 (math lens): bv_decide proves the 64-bit claim (wrapping mod 2^64 keeps the
+# remainder mod 8, because 8 divides 2^64), reaching the SAT solver, so the proof carries the
+# per-proof certificate axiom. The Nat claim is demos/OddSquareNat.lean (omega fails there).
+# Version-scoped (`…ax_1` in the worker, `…ax_1_5` in the editor).
+expect = "axioms OddSquare.odd_sq_word._native.bv_decide.ax_1"
+version_scoped = true

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Stack-VM capstone, part `vm` (CURRICULUM §4.12: "interface plus
+# statement lock for the main theorems"), graded by `./prove check --capstone stack-vm` with gate
+# rules at the capstone's step of the software path (policy point `capstone-stack-vm`, after CP3-S).
+# Every statement is locked: the compiler's generalized statement, its corollary, the optimizer's
+# soundness, the pipeline, and two kills that show why `compile_correct` names the whole stack.
+# No locked theorem has a hypothesis, so there is no witness; the hidden fragment applies the
+# theorems at concrete rules and runs the supplied functions. Attacks: solutions/…/vm/mutants.
+expect             = "sorry compile_exec compile_correct optimize_sound pipeline_correct swapped_killed leaky_killed"
+goal               = "pass"
+locked             = ["compile_exec", "compile_correct", "optimize_sound", "pipeline_correct", "swapped_killed", "leaky_killed"]
+witness            = "none reason=no locked theorem has a hypothesis; the hidden fragment applies each one at concrete rules"
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 25-03 core, a mutation item (AUTHORING §5.1 kind 4): the learner writes `spec` for a compaction of
+# the write log and proves it for `LogStore.compact`. Check 17 decides the statement on
+# Hidden.inputs, one (store, key) pair at a time, for five hand mutants and the killable systematic
+# mutants of `LogStore.compact`. The vocabulary leaves out `compactLog`, so a copy of the
+# implementation cannot pass as a statement. `spec_ref` is also listed in `kills`, so that check 11
+# counts `LogStore.compact` as an object and refuses it in `spec`; without it the vocabulary entry
+# `LogStore` lets the implementation through (DECISIONS/open-25-03-mutation-dotted-impl.md).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Prod", "Prod.fst", "Prod.snd", "String", "Option", "Nat", "List.length", "Entry", "LogStore", "replay"]
+mutation           = { spec = "spec", impl = "LogStore.compact", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses; spec_ref shows it holds for LogStore.compact"
+hypotheses         = "all-used"
+kills              = ["spec_ref"]

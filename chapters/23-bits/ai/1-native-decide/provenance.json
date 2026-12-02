@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 23-05. The proof is correct; the claim about it is not. native_decide adds a per-use axiom recording that compiled code returned true, so the footprint is not the standard axioms only. Revealed by ./prove axioms on the fixture. A kernel-checked decide proves the same statement, which makes the claim true for the copy."
+}

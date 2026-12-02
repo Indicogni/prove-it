@@ -1,0 +1,6 @@
+22-05-st  LatencyConditions.lean  (theorem inv_start, theorem inv_step, theorem inv_finish)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/05-st-the-conditions-vcgen-wrote/LatencyConditions.lean:14:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/05-st-the-conditions-vcgen-wrote/LatencyConditions.lean:21:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/05-st-the-conditions-vcgen-wrote/LatencyConditions.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inv_start inv_step inv_finish inv_step_witness inv_finish_witness); fill the GAP regions next

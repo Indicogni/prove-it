@@ -1,0 +1,4 @@
+32-mx  TriangleSet.lean  (theorem triangle_mem)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/mx-triangles-in-a-set/TriangleSet.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry triangle_mem); fill the GAP regions next

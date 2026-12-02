@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 20-01-ex1 (warm-up): the learner writes the one line of the loop body of peakLoad. The hidden
+# fragment runs peakLoad on five arrays with #guard. The reference uses `x := e` inside a `for`
+# loop: until DECISIONS/open-20-requests.md §2 lands, the real tree refuses it on construct
+# `doReassign` (and `for` on `doFor`); see AUDIT-LOG/20.md.
+expect  = "sorry PeakLoad.peakLoad"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=the item checks a function by evaluation"

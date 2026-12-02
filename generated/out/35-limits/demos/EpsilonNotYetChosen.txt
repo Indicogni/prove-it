@@ -1,0 +1,8 @@
+35-limits/demos/EpsilonNotYetChosen  EpsilonNotYetChosen.lean
+elaborated: 2 errors (line 20: Unknown identifier `ε`)
+math/chapters/35-limits/demos/EpsilonNotYetChosen.lean:20:39: error: Unknown identifier `ε`
+math/chapters/35-limits/demos/EpsilonNotYetChosen.lean:19:44: error: unsolved goals
+N : ℕ
+hN : 1 / sorry < ↑N
+⊢ TendsTo' recip 0
+as expected: error unknown-identifier

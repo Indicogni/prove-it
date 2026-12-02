@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 34-05-st · Model answer
+
+Before the split, the goal mentions the variable `k`, so `decide` stops with "Expected type must not contain free variables": it can evaluate only a closed statement. `fin_cases hk` uses the fact that `Finset.range 4` is an explicit finite set: it leaves four goals, named «0» to «3», in which `k` is replaced by 0, 1, 2 and 3 in that order, so the third goal is the one for 2. In each goal both sides are numbers built from `Nat.choose` and `Nat.factorial` on small arguments, so `decide` evaluates them; `all_goals decide` closes every goal, including the one the teammate left as `sorry`. The theorem covers row 3 only; the general fact for every `n` and `k ≤ n` is `Nat.choose_mul_factorial_mul_factorial`, which a split into finitely many cases could never prove.

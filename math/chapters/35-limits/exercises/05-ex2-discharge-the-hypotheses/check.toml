@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 35-05-ex2 core (stage IV: blank proofs from locked statements). Neither statement has a
+# hypothesis, so there is nothing for a witness to satisfy. rise_mono, rise_tendsTo_two and the
+# bridge are supplied course text. The sequence is not the lesson's climbing sequence, so rise_bdd
+# is not a copy of the printed recip_bdd (fixer round 2).
+expect     = "sorry rise_bdd rise_sup"
+goal       = "pass"
+locked     = ["rise_bdd", "rise_sup"]
+witness    = "none reason=neither statement has hypotheses"
+hypotheses = "all-used"
+search     = true # until DECISIONS/open-35-construct-rows.md lands
+# rise_sup must use monotone convergence; the order characterisation of the supremum and the
+# limit-comparison lemmas that skip it are refused (AUDIT-LOG/35, fixer rounds 1 and 2). names_used
+# takes no alternatives, so the README says that the card's lemma is required (`tendsto_atTop_isLUB`
+# would be an honest route). An unused `have _u := @tendsto_atTop_ciSup …` still satisfies
+# names_used: DECISIONS/open-35-names-used-applied.md.
+names_used = { rise_sup = ["tendsto_atTop_ciSup"] }
+constructs_deny = ["ciSup_eq_of_forall_le_of_forall_lt_exists_gt", "le_antisymm", "ge_antisymm", "le_antisymm_iff", "ciSup_le", "ciSup_le'", "ciSup_le_iff", "le_ciSup", "le_ciSup_of_le", "le_of_tendsto", "le_of_tendsto'", "ge_of_tendsto", "ge_of_tendsto'", "csSup_le", "le_csSup", "csSup_le_iff"]
+constructs_deny_reason = "find the supremum with monotone convergence and uniqueness of limits, not by the order characterisation"

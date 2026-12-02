@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). The chapter's `#check` cards (§3.7 rule 6). Each constant
+# here is proposed as a construct row in chapter.json at the lesson named above it
+# (DECISIONS/open-24-construct-rows.md). Long signatures use `whitespace := lax` because the
+# worker prints at 100 columns and the editor at 120.
+expect = "pass"

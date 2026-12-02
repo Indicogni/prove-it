@@ -1,0 +1,64 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "26-state-machines/demos/LeaderNotInductive",
+ "decl": "LeaderNotInductive.at_most_one_leader",
+ "anchors":
+ [{"prompt":
+   "The deliver case asks for s.leaders + 1 ≤ 1, knowing, as numbers, only s.leaders ≤ 1 and a grant in flight (hs says s is reachable, but gives no number yet). For each tactic: does it close the goal, leave a goal, or fail?",
+   "line": 57,
+   "decl": "LeaderNotInductive.at_most_one_leader",
+   "candidates":
+   [{"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 1\nwhere\n a := ↑s.inFlight",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "grind",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`grind` failed\ncase grind\nt s : LeaderNotInductive.Lease\nhs : LeaderNotInductive.Reachable s\nih : s.leaders ≤ 1\nhd : 0 < s.inFlight\nh : ¬s.leaders = 0\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] LeaderNotInductive.Reachable s\n    [prop] s.leaders ≤ 1\n    [prop] 1 ≤ s.inFlight\n    [prop] ¬s.leaders = 0\n  [eqc] True propositions\n    [prop] LeaderNotInductive.Reachable s\n    [prop] s.leaders ≤ 1\n    [prop] 1 ≤ s.inFlight\n  [eqc] False propositions\n    [prop] s.leaders = 0\n  [cutsat] Assignment satisfying linear constraints\n    [assign] s.inFlight := 1\n    [assign] s.leaders := 1",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp_all",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "case step.deliver\nt s : Lease\nhs : Reachable s\nih : s.leaders ≤ 1\nhd : 0 < s.inFlight\n⊢ s.leaders = 0",
+       "target": "s.leaders = 0",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Lease", "names": ["t", "s"]},
+        {"value": null, "type": "Reachable s", "names": ["hs"]},
+        {"value": null, "type": "s.leaders ≤ 1", "names": ["ih"]},
+        {"value": null, "type": "0 < s.inFlight", "names": ["hd"]}],
+       "case": "step.deliver"}]},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  s.leaders + 1 ≤ 1\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact ih",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  ih\nhas type\n  s.leaders ≤ 1\nbut is expected to have type\n  s.leaders + 1 ≤ 1",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text":
+     "case step.deliver\nt s : Lease\nhs : Reachable s\nih : s.leaders ≤ 1\nhd : 0 < s.inFlight\n⊢ s.leaders + 1 ≤ 1",
+     "target": "s.leaders + 1 ≤ 1",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["t", "s"]},
+      {"value": null, "type": "Reachable s", "names": ["hs"]},
+      {"value": null, "type": "s.leaders ≤ 1", "names": ["ih"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["hd"]}],
+     "case": "step.deliver"}],
+   "anchor": "i7"}]}

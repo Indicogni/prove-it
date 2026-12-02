@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03 (figure I98): every proof fails. `norm_num`
+# reads no hypothesis, so it leaves `0 < x` open beside `h : 0 < x`; it does not multiply out
+# the square of a sum (that is `ring`'s territory, and
+# `linarith`'s, `ToolsOverlap.lean`); neither `norm_num` nor `ring` proves `0 ≤ x ^ 2`, which
+# `positivity` proves (`ToolsOverlap.lean`); and AM–GM is outside all five territories: it needs a
+# square that none of them supplies (`nlinarith` with a hint in 31-04, a proof by hand in 31-05).
+# The sidecar expects the first failure, an unsolved goal; the output shows them all.
+# linarith, positivity and omega failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
+expect = "unsolved"

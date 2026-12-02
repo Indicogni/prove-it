@@ -1,0 +1,10 @@
+35-limits/demos/DeltaBeforeX  DeltaBeforeX.lean
+elaborated: 2 errors (line 20: Unknown identifier `x`)
+math/chapters/35-limits/demos/DeltaBeforeX.lean:20:26: error: Unknown identifier `x`
+math/chapters/35-limits/demos/DeltaBeforeX.lean:18:51: error: unsolved goals
+case h
+ε : ℝ
+hε : ε > 0
+⊢ min 1 (ε / (2 * |sorry| + 1)) > 0 ∧
+    ∀ (x y : ℝ), |y - x| < min 1 (ε / (2 * |sorry| + 1)) → |(fun x => x * x) y - (fun x => x * x) x| < ε
+as expected: error unknown-identifier

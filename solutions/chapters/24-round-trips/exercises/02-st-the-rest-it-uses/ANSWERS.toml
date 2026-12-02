@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 24-02-st (examples/StreamRoundTrip.lean, theorem decodeN_encodeAll).
+
+[frame_step]
+answer = ["n8", "rw [decodeFrame_encodeFrame p _ hp]"]
+lesson = "24-02"
+hint = "look for the step whose tactic names the frame lemma, decodeFrame_encodeFrame."
+
+[rest_at_frame_step]
+answer = ["encodeAll ps ++ rest", "(encodeAll ps ++ rest)", "rest := encodeAll ps ++ rest"]
+lesson = "24-02"
+hint = "compare the goal before and after that step: the pair that replaces the decodeFrame call holds the payload and the frame lemma's rest."
+
+[regroup_step]
+answer = ["n6", "simp only [List.length_cons, encodeAll, List.append_assoc]"]
+lesson = "24-02"
+hint = "find the first goal in the cons case where encodeFrame p ++ (…) appears, with the parentheses around everything after the frame."
+
+[ih_rest]
+answer = ["rest"]
+lesson = "24-02"
+hint = "read the type of ih' in the cons case: which bytes follow encodeAll ps there?"

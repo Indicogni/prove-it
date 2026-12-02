@@ -1,0 +1,4 @@
+26-01-st  OneRuleLeft.lean  (theorem release_returns_copy)
+elaborated: no errors
+chapters/26-state-machines/exercises/01-st-one-rule-left/OneRuleLeft.lean:62:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry release_returns_copy release_returns_copy_witness); fill the GAP regions next

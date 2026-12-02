@@ -1,0 +1,5 @@
+24-01-ex1  LooseJunk.lean  (theorem trailing_accepted, theorem short_accepted)
+elaborated: no errors
+chapters/24-round-trips/exercises/01-ex1-a-second-byte-string/LooseJunk.lean:22:8: warning: declaration uses `sorry`
+chapters/24-round-trips/exercises/01-ex1-a-second-byte-string/LooseJunk.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry trailing_accepted short_accepted); fill the GAP regions next

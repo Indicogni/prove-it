@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 35-01-ex1 · Model answer
+
+The worked threshold fails here. With ε = 1/2, the natural number 3 is above 1/ε = 2, yet the term with index 3 is 2/4 = 1/2, which is not below 1/2. Working backward, `2 / (n + 1) < ε` holds when `n + 1 > 2 / ε`, so the proof takes `N` above `2 / ε` from `exists_nat_gt (2 / ε)`, opens the box with `obtain`, and commits with `use N`. After `intro n hn` and the cast `hn' : (N : ℝ) ≤ n`, the rewrites leave `2 < ε * (↑n + 1)`, and `div_lt_iff₀ hε` turns the promise into `2 < ↑N * ε`. The last step needs `ε * ↑N ≤ ε * ↑n`, a product of two unknowns, which `nlinarith` finds by multiplying `hε` and `hn'`, as in the latency spike. With the threshold from `1 / ε`, `nlinarith` fails: the promise `1 < ↑N * ε` is too weak for the goal. The threshold depends on `ε` and on the numerator 2, never on the index `n`.

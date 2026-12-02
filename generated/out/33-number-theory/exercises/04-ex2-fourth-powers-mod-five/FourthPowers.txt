@@ -1,0 +1,5 @@
+33-04-ex2  FourthPowers.lean  (theorem pow_four_zmod_five, theorem pow_four_mod_five)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/04-ex2-fourth-powers-mod-five/FourthPowers.lean:18:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/exercises/04-ex2-fourth-powers-mod-five/FourthPowers.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry pow_four_zmod_five pow_four_mod_five); fill the GAP regions next

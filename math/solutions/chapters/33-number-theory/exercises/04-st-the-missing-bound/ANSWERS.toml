@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 33-04-st. The states are the ones `./prove goals` prints for
+# demos/MissingBoundAttempt.lean (anchors m1, m2, m3). After `set` (m2) the context holds `r`, its
+# definition `r := n % 9`, `hp` and `hr : r = n % 9`, and no inequality about `r`. On ℕ the lower
+# bound 0 is automatic, so `interval_cases r` stops at the missing upper bound (m3), which
+# `Nat.mod_lt` supplies: `n % 9 < 9`.
+
+# 1. The anchor of the line Lean rejects: m1, m2 or m3.
+[failing_anchor]
+answer = ["m3"]
+lesson = "33-04"
+hint = "read the message under the attempt: which tactic printed it?"
+
+# 2. Which bound on r does that tactic not find: lower or upper?
+[missing_bound]
+answer = ["upper", "an upper bound", "upper bound", "the upper bound", "r < 9", "r<9", "r ≤ 8", "r <= 8", "r≤8", "r<=8"]
+lesson = "33-04"
+hint = "r is a natural number. Which side of r does ℕ bound by itself?"
+
+# 3. The name of the library lemma that supplies the missing bound.
+[bound_lemma]
+answer = ["Nat.mod_lt", "mod_lt"]
+lesson = "33-04"
+hint = "r is a remainder on division by 9. The lesson's card says how large a remainder can be."

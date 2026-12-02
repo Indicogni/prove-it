@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 23-04-st (read the proof state). The learner reads the states of the supplied safeCanAfford
+# proof, answers three questions in ANSWERS.toml (protected answers in the solutions/ copy), then
+# uses the theorem once. The witness applies the learner's theorem to a real purchase.
+expect          = "sorry safeCanAfford_smaller_fee safeCanAfford_smaller_fee_witness"
+goal            = "pass"
+locked          = ["safeCanAfford_iff", "safeCanAfford_smaller_fee", "safeCanAfford_smaller_fee_witness"]
+witness         = ["safeCanAfford_smaller_fee_witness"]
+witness_applies = { safeCanAfford_smaller_fee_witness = "safeCanAfford_smaller_fee" }
+hypotheses      = "all-used"
+tactics_deny    = ["bv_decide"]
+names_used      = { safeCanAfford_smaller_fee = ["safeCanAfford_iff"] }

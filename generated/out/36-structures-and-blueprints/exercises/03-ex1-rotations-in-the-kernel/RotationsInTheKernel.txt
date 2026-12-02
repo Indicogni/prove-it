@@ -1,0 +1,5 @@
+36-03-ex1  RotationsInTheKernel.lean  (theorem rotation_in_ker, theorem double_add, theorem double_add_witness)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/03-ex1-rotations-in-the-kernel/RotationsInTheKernel.lean:26:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/03-ex1-rotations-in-the-kernel/RotationsInTheKernel.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry rotation_in_ker double_add double_add_witness); fill the GAP regions next

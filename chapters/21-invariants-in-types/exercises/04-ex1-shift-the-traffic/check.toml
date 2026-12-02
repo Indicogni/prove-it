@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 21-04 warm-up, a definition item graded by kills (§5.1): the learner writes `Split.shift` and
+# proves five closed evaluations, written with constructors only, so `Split.shift` is the one
+# learner definition the kills name (no supplied definition becomes a forbidden object).
+expect       = "sorry Split.shift shift_moves shift_refuses shift_all shift_refuses_low shift_large"
+goal         = "pass"
+learner_defs = ["Split.shift"]
+locked       = ["shift_moves", "shift_refuses", "shift_all", "shift_refuses_low", "shift_large"]
+kills        = ["shift_moves", "shift_refuses", "shift_all", "shift_refuses_low", "shift_large"]
+vocabulary   = ["if", "Split"]
+witness      = "none reason=closed statements with no hypotheses"
+hypotheses   = "all-used"

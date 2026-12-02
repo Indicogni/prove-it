@@ -1,0 +1,38 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp [countErrors]",
+   "range": [20, 2, 20, 20],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages":
+   [{"text":
+     "unsolved goals\ncodes : Array Nat\n⊢ (forIn codes 0 fun c __s => if 500 ≤ c then pure (ForInStep.yield (__s + 1)) else pure (ForInStep.yield __s)).run =\n    Array.foldl (fun n c => if 500 ≤ c then n + 1 else n) 0 codes",
+     "severity": "error",
+     "range": [19, 90, 20, 20]}],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "LoopNeedsShape.countErrors_eq_foldl",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "codes : Array Nat\n⊢ countErrors codes = List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "target":
+     "countErrors codes = List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Array Nat", "names": ["codes"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "codes : Array Nat\n⊢ (forIn codes 0 fun c __s => if 500 ≤ c then pure (ForInStep.yield (__s + 1)) else pure (ForInStep.yield __s)).run =\n    Array.foldl (fun n c => if 500 ≤ c then n + 1 else n) 0 codes",
+     "target":
+     "(forIn codes 0 fun c __s => if 500 ≤ c then pure (ForInStep.yield (__s + 1)) else pure (ForInStep.yield __s)).run =\n  Array.foldl (fun n c => if 500 ≤ c then n + 1 else n) 0 codes",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Array Nat", "names": ["codes"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/LoopNeedsShape",
+ "decl": "LoopNeedsShape.countErrors_eq_foldl"}

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 31-04-ex2 core (stage III: blank proof from a statement). The average latency: a guarded law,
+# its value with no requests, a refutation of the unguarded law, and an exact half.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["average_mul", "average_zero", "average_mul_needs_guard", "half_even"]
+witness         = ["average_mul_witness", "half_even_witness"]
+witness_applies = { average_mul_witness = "average_mul", half_even_witness = "half_even" }
+hypotheses      = "all-used"
+tactics_deny    = ["aesop", "exact?", "apply?", "hint"]
+tactics_require = { half_even = ["qify"] }

@@ -1,0 +1,6 @@
+23-05-ex2  PickDecider.lean  (theorem naive_ok_low_half, theorem last_index_last_slot, theorem sector_aligned)
+elaborated: no errors
+chapters/23-bits/exercises/05-ex2-pick-the-decider/PickDecider.lean:21:8: warning: declaration uses `sorry`
+chapters/23-bits/exercises/05-ex2-pick-the-decider/PickDecider.lean:28:8: warning: declaration uses `sorry`
+chapters/23-bits/exercises/05-ex2-pick-the-decider/PickDecider.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry naive_ok_low_half last_index_last_slot sector_aligned sector_aligned_witness); fill the GAP regions next

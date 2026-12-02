@@ -1,0 +1,17 @@
+31-gate  CastGate.lean  (theorem scaled_triple, theorem triangle_rat, theorem gap_sq, theorem two_mul_le_nat, theorem shipped_vacuous, theorem repaired, theorem holds_ref, theorem holds_ref2, theorem kills_m1, theorem kills_m2, theorem kills_m3, theorem holds_family, theorem kills_family, def Shortfall)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:31:4: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:41:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:48:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:54:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:61:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:76:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:82:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:88:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:94:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:100:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:106:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:112:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:118:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/gate/CastGate.lean:124:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

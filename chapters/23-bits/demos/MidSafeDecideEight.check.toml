@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-02 (the end of decide's reach) and 23-05 (decide +kernel closes the same claim, see
+# MidSafeKernelEight): decide's evaluation in the elaborator exceeds the heartbeat limit on the
+# 65,536 pairs. Takes about ten seconds; do not quote timings.
+expect = "error max-heartbeats"

@@ -1,0 +1,14 @@
+26-state-machines/demos/AcceptedIssued  AcceptedIssued.lean
+elaborated: 1 error (line 61: omega could not prove the goal:)
+chapters/26-state-machines/demos/AcceptedIssued.lean:61:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 1
+  a ≥ 0
+  a - b ≤ 0
+where
+ a := ↑s.fence
+ b := ↑j
+ c := ↑s.issued
+as expected: error omega-failed

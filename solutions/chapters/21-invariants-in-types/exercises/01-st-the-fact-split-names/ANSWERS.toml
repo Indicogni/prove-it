@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 21-01-st. The states are the ones `./prove goals` prints for the starter.
+# Single strings, no `lesson` field: `--reference` grades this file against itself (the 07-01-st
+# workaround).
+
+# 1. After `split` at anchor r2, the first goal (case isTrue) has one hypothesis more than before.
+# Write its name exactly as Lean prints it.
+[name_r2]
+answer = "h✝"
+
+# 2. In the second goal (case isFalse), write the type of that new hypothesis.
+[false_type_r2]
+answer = "¬2 < fields.size"
+
+# 3. In the isFalse goal, the new hypothesis cannot hold together with one of the others. Write the
+# name of that other hypothesis.
+[clash_r2]
+answer = "hs"

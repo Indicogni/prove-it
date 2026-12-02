@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-03-st. The state is generated/states/35-limits/demos/TailOnly.json at
+# anchor t3 (two goals, case pos and case neg) and the error in generated/out/35-limits/demos/
+# TailOnly.txt, which reports case neg (hn : ¬n ≥ N) as unsolved. The README's sequence is
+# a 0 = 100, a n = 0 for n ≥ 1, with L = 0: |L| + 1 = 1, and only |a 0| = 100 exceeds it; the
+# smallest bound for every term is the largest size, 100.
+# Plausible wrong answers and what they show: case_left = "pos" (the case the demo handled, read as
+# the one left; the bullet read as covering both cases), index_breaks_bound = "1" (the threshold N = 1
+# for ε = 1 read as the failing index; off-by-one-index), smallest_bound = "1" (|L| + 1 taken as a
+# bound for every term; bounded-tail-is-enough) or "101" (|L| + 1 added to the largest size).
+
+[case_left]
+answer = ["neg", "case neg"]
+lesson = "35-03"
+hint = "read the line after `unsolved goals` in the error; by_cases names its two cases pos and neg"
+
+[index_breaks_bound]
+answer = ["0"]
+lesson = "35-03"
+hint = "|L| + 1 is 1 here; which term has size above 1?"
+
+[smallest_bound]
+answer = ["100"]
+lesson = "35-03"
+hint = "a bound must be at least the size of every term, including the ones before the threshold"

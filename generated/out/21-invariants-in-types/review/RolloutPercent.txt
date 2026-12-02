@@ -1,0 +1,7 @@
+21-review  RolloutPercent.lean  (theorem ofPercent_canary, theorem kills_over, theorem kills_quarter, def Split.ofPercent)
+elaborated: no errors
+chapters/21-invariants-in-types/review/RolloutPercent.lean:26:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/review/RolloutPercent.lean:33:36: warning: Variable name `h` is not explicitly referenced.
+chapters/21-invariants-in-types/review/RolloutPercent.lean:39:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/review/RolloutPercent.lean:45:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Split.ofPercent ofPercent_canary kills_over kills_quarter ofPercent_canary_witness); fill the GAP regions next

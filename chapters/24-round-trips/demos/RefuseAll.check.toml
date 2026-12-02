@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-04 (added by the 24-04 builder): the second
+# one-half-only example of I2403 and of the local tag canonical-implies-roundtrip. A decoder that
+# refuses everything is canonical (the hypothesis is impossible, so `contradiction` closes it)
+# and fails the stream round trip at [7, 8]. TakeDecoder is the other half: round trip without
+# canonicity.
+expect = "pass"

@@ -1,0 +1,6 @@
+36-review  FlipSign.lean  (theorem detector_rotation, theorem detector_flip, def detector)
+elaborated: 1 error (line 34: Tactic `decide` proved that the proposition)
+math/chapters/36-structures-and-blueprints/review/FlipSign.lean:34:2: error: Tactic `decide` proved that the proposition
+  detector (sr 0) = -1
+is false
+starter state: as shipped, as expected (error decide-failed); fill the GAP regions next

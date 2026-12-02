@@ -1,0 +1,5 @@
+32-02-ex2  MinusUnion.lean  (theorem diff_union_eq, theorem suspended_editors_disjoint)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/02-ex2-minus-a-union/MinusUnion.lean:18:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/02-ex2-minus-a-union/MinusUnion.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry diff_union_eq suspended_editors_disjoint); fill the GAP regions next

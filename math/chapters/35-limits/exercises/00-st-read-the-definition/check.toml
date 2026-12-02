@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 35-00-st (read the state, answers only): read the printed definition in demos/ReadTheDefinition
+# and the stopped proof in demos/FixedThreshold (anchor s3), graded against the protected
+# ANSWERS.toml in the solutions mirror. No .lean file of its own: lesson 35-00 is a paper lesson.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

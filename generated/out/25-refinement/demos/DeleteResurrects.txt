@@ -1,0 +1,7 @@
+25-refinement/demos/DeleteResurrects  DeleteResurrects.lean
+elaborated: 1 error (line 87: Tactic `decide` proved that the proposition)
+chapters/25-refinement/demos/DeleteResurrects.lean:87:2: error: Tactic `decide` proved that the proposition
+  (((LogStore.empty.put "a" "1").put "a" "2").delete "a").view "a" =
+    ((LogStore.empty.put "a" "1").put "a" "2").view.delete "a" "a"
+is false
+as expected: error decide-failed

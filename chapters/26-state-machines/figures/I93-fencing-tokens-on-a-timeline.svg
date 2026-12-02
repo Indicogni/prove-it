@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" role="img">
+  <title>A storage that remembers the highest token it accepted refuses the late write of a node whose lease has ended; a storage without the check lets it overwrite the newer write</title>
+  <desc>Five horizontal timelines read left to right: the lock service on top, then node B, then the storage, then a dotted timeline for a storage without fencing, and node A at the bottom. At the start the lock service sends A a lease with token 1; the arrow runs down to A's timeline. Soon after, a dashed box on A's timeline marks a long pause. While A is paused, a tick on the lock service's timeline marks that A's lease ends, and then the lock service sends B a lease with token 2, an arrow that reaches B's timeline directly. B sends a write with token 2 down to the storage, which accepts it, marked with a check: accepted, fence = 2. A's pause box ends, and A sends its write with token 1 up to the storage, labelled write, token 1. The arrow stops at a short bar: refused, token 1 is below the fence 2. From the storage a dashed arrow in the failure style goes down to the dotted timeline, where a cross marks what a storage without fencing does: it accepts the write and B's write is lost. A note at the bottom: the fence is the highest token the storage has accepted so far.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+    <marker id="ahd" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="fig-failed" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-muted" x="292" y="14" text-anchor="end">time →</text>
+
+  <text class="fig-muted" x="4" y="52">lock service</text>
+  <text class="fig-muted" x="4" y="112">node B</text>
+  <text class="fig-muted" x="4" y="172">storage</text>
+  <text class="fig-muted" x="4" y="218">without</text>
+  <text class="fig-muted" x="4" y="231">fencing</text>
+  <text class="fig-muted" x="4" y="282">node A</text>
+  <line class="fig-line" x1="90" y1="48" x2="292" y2="48"/>
+  <line class="fig-line" x1="90" y1="108" x2="292" y2="108"/>
+  <line class="fig-line" x1="90" y1="168" x2="292" y2="168"/>
+  <line class="fig-open" x1="90" y1="222" x2="292" y2="222"/>
+  <line class="fig-line" x1="90" y1="278" x2="292" y2="278"/>
+
+  <path class="fig-arrow" d="M90 48 L98 272" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="100" y="262">lease, token 1</text>
+
+  <rect class="fig-fence" x="127.5" y="270" width="140" height="16" rx="3"/>
+  <text class="fig-muted" x="197" y="302" text-anchor="middle">A paused</text>
+
+  <path class="fig-line-accent" d="M200 42 V54"/>
+  <text class="fig-muted" x="200" y="34" text-anchor="middle">A's lease ends</text>
+
+  <path class="fig-arrow" d="M214 48 L220 102" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="210" y="98" text-anchor="end">lease, token 2</text>
+
+  <path class="fig-arrow" d="M228 108 L236 162" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="224" y="138" text-anchor="end">write, token 2</text>
+  <text x="232" y="160" text-anchor="end"><tspan class="fig-closed">✓</tspan> accepted; fence = 2</text>
+
+  <path class="fig-arrow" d="M276 278 L284 174" marker-end="url(#ah)"/>
+  <text class="fig-label" x="272" y="210" text-anchor="end">write, token 1</text>
+  <path class="fig-line" d="M276 171 H292"/>
+  <text x="272" y="192" text-anchor="end">refused: token 1 &lt; fence 2</text>
+
+  <path class="fig-arrow dead" d="M292 172 V216" marker-end="url(#ahd)"/>
+  <text class="fig-failed" x="270" y="240" text-anchor="end">✗ accepted: B's write is lost</text>
+
+  <line class="fig-line" x1="4" y1="320" x2="296" y2="320"/>
+  <text class="fig-muted" x="4" y="336">fence: highest token accepted so far</text>
+</svg>

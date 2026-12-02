@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 30-01-ex2 core (stage III: blank proof from a statement). Each theorem must show the lesson's
+# moves: `push Not` and `use` for the first, `by_contra` and `push Not` for the second (tactics_require
+# takes registry ids). search = true: chapter-30 policy (DECISIONS/open-30-requests.md section 1; the
+# argument of `push Not` resolves to the constant `Not`, which has no schedule row). The witness
+# applies `nonpos_of_le_all_pos` at x = 0. The search tactics may help while the learner works and
+# are refused in the finished file, which names its lemmas.
+expect          = "sorry no_smallest_positive nonpos_of_le_all_pos nonpos_of_le_all_pos_witness"
+goal            = "pass"
+locked          = ["no_smallest_positive", "nonpos_of_le_all_pos", "nonpos_of_le_all_pos_witness"]
+witness         = ["nonpos_of_le_all_pos_witness"]
+witness_applies = { nonpos_of_le_all_pos_witness = "nonpos_of_le_all_pos" }
+hypotheses      = "all-used"
+search          = true
+tactics_require = { no_smallest_positive = ["push-not", "use"], nonpos_of_le_all_pos = ["by_contra", "push-not"] }
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term"]

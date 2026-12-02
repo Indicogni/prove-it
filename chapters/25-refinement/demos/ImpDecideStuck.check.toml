@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Lesson 25-05: `decide` evaluates the model's replies (`model_replies_shrunk` passes) and the
+# implementation's replies to a sequence with no compaction (`imp_replies_no_compact` passes: the
+# `for` loop of `Imp.get` and the reply strings reduce). It gets stuck on the implementation's
+# replies to the shrunk sequence (`imp_replies_shrunk`): the stuck term is inside `Imp.compact`,
+# whose `Array.reverse` and `Array.any` `decide` cannot evaluate on this pin (a
+# scratch check: `decide` fails on `#[1,2].reverse = #[2,1]` and on `#[1,2].any (· = 1) = true`).
+# The `#guard` after it runs compiled code and passes. A fact about this code on this pin, not a
+# law about `decide`.
+expect = "error decide-stuck"

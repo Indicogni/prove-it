@@ -31,10 +31,9 @@
     },
     {
       "id": "I82",
-      "title": "A `bv_decide` counterexample, laid out",
+      "title": "A `bv_decide` counterexample, laid out: two words with their top bits set",
       "form": [
-        "S",
-        "G"
+        "S"
       ],
       "placements": [
         {
@@ -45,7 +44,7 @@
     },
     {
       "id": "I83",
-      "title": "Trust footprints of four deciders",
+      "title": "Trust footprints: `native_decide` and `bv_decide`",
       "form": [
         "S",
         "G"
@@ -56,6 +55,19 @@
         }
       ],
       "misread": "`native_decide` is `decide` but faster"
+    },
+    {
+      "id": "I83b",
+      "title": "Trust footprints: `decide` and `decide +kernel`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-05"
+        }
+      ],
+      "misread": "`decide +kernel` trusts more than `decide`"
     },
     {
       "id": "I135",
@@ -82,6 +94,87 @@
         }
       ],
       "misread": "fixed-width numbers are small integers"
+    },
+    {
+      "id": "I2301",
+      "title": "A certificate of \"no solution\": clauses resolved, step by step, to the empty clause",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-00"
+        },
+        {
+          "lesson": "23-03"
+        }
+      ],
+      "misread": "a certificate lists every assignment and shows that each one fails"
+    },
+    {
+      "id": "I2302",
+      "title": "The `.toNat` square: `+` on `UInt64` and `+` on `Nat` agree only up to `% 2 ^ 64`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-01"
+        }
+      ],
+      "misread": "`.toNat` of a sum is the sum of the `.toNat`s"
+    },
+    {
+      "id": "I2303",
+      "title": "Two routes to a 64-bit fact: bits with `bv_decide`, or numbers with `.toNat` and `omega`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-04"
+        }
+      ],
+      "misread": "both routes rest on the same trust"
+    },
+    {
+      "id": "I2304",
+      "title": "A word as a row of bits: a mask, and permission flags",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-03"
+        }
+      ],
+      "misread": "bitwise operations add or carry like arithmetic"
+    },
+    {
+      "id": "I2305",
+      "title": "One step of binary search: lo, mid and hi over sorted offsets",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-02"
+        }
+      ],
+      "misread": "binary search works whatever mid is"
+    },
+    {
+      "id": "I2306",
+      "title": "From the claim to data and back: the data means the claim, and Unsat covers your assignment",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "23-03"
+        }
+      ],
+      "misread": "the certificate checker reads your Lean claim directly"
     }
   ]
 }

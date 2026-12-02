@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>The model checker only proposes a trace; replay_reach and decide, both checked by the kernel, turn it into a theorem, so what you trust is the theorem's statement, not the checker's code</title>
+  <desc>Top: a card outside any fence, the search proposes, with the notes ordinary code, never proved, and it may have bugs. An arrow leads down to a line of text, a trace: grant, deliver, expire, grant, deliver, marked a claim, not yet a fact. A second arrow leads into a dashed accent box labelled checked by the kernel. Inside the box, a card, replay the trace, with the notes small, and proved once by replay_reach. From it, a dashed arrow leads right to a dashed card in the failure style: wrong trace, a cross and the words decide fails, and no theorem. A solid arrow leads down from the replay card to a card with a check mark: theorem: a run of withExpiry reaches two leaders, proved. Above its text, inside the card, the label what you trust: this statement. At the bottom of the box: a bug in replay or the search stops the proof; it cannot make the statement false. A legend below the box: a dashed box means checked by the kernel; a dashed card with a cross means refused.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g class="fig-card"><rect x="50" y="8" width="200" height="54" rx="8"/></g>
+  <text class="fig-goal" x="150" y="26" text-anchor="middle">the search proposes</text>
+  <text class="fig-muted" x="150" y="41" text-anchor="middle">ordinary code, never proved</text>
+  <text class="fig-muted" x="150" y="55" text-anchor="middle">it may have bugs</text>
+  <path class="fig-arrow" d="M150 62 V80" marker-end="url(#ah)"/>
+  <text class="fig-ink" x="150" y="96" text-anchor="middle">a trace: grant, deliver, expire,</text>
+  <text class="fig-ink" x="150" y="110" text-anchor="middle">grant, deliver</text>
+  <text class="fig-muted" x="150" y="124" text-anchor="middle">a claim, not yet a fact</text>
+  <rect class="fig-fence" x="8" y="136" width="284" height="200" rx="8"/>
+  <text class="fig-label" x="282" y="152" text-anchor="end">checked by the kernel</text>
+  <path class="fig-arrow" d="M150 128 L96 158" marker-end="url(#ah)"/>
+  <g class="fig-card"><rect x="16" y="160" width="150" height="54" rx="8"/></g>
+  <text class="fig-goal" x="91" y="178" text-anchor="middle">replay the trace</text>
+  <text class="fig-muted" x="91" y="193" text-anchor="middle">small; proved once</text>
+  <text class="fig-muted" x="91" y="207" text-anchor="middle">by replay_reach</text>
+  <path class="fig-arrow" d="M166 187 H176" stroke-dasharray="3 3" marker-end="url(#ah)"/>
+  <g class="fig-card failed"><rect x="178" y="160" width="108" height="54" rx="8"/></g>
+  <text class="fig-goal" x="232" y="178" text-anchor="middle">wrong trace</text>
+  <text class="fig-failed" x="232" y="193" text-anchor="middle">✗ decide fails</text>
+  <text class="fig-muted" x="232" y="207" text-anchor="middle">no theorem</text>
+  <path class="fig-arrow" d="M91 214 V232" marker-end="url(#ah)"/>
+  <g class="fig-card closed"><rect x="20" y="234" width="264" height="70" rx="8"/></g>
+  <text class="fig-label" x="152" y="250" text-anchor="middle">what you trust: this statement</text>
+  <text class="fig-goal" x="152" y="266" text-anchor="middle">theorem: a run of withExpiry</text>
+  <text class="fig-goal" x="152" y="280" text-anchor="middle">reaches two leaders</text>
+  <text class="fig-closed" x="152" y="296" text-anchor="middle">✓ proved</text>
+  <text class="fig-muted" x="150" y="318" text-anchor="middle">a bug in replay or the search stops</text>
+  <text class="fig-muted" x="150" y="330" text-anchor="middle">the proof; it cannot make this false</text>
+  <rect class="fig-fence" x="12" y="350" width="18" height="12" rx="3"/>
+  <text class="fig-muted" x="38" y="360">checked by the kernel</text>
+  <g class="fig-card failed"><rect x="196" y="350" width="18" height="12" rx="3"/></g>
+  <text class="fig-failed" x="222" y="360">✗</text>
+  <text class="fig-muted" x="234" y="360">refused</text>
+</svg>

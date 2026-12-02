@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 25-02 core (code), a mutation item (AUTHORING §5.1 kind 4): the learner writes `spec push` (the
+# push contract over (buffer, item) pairs) and proves it for `RingBuf.push`. Check 17 decides the
+# statement on Hidden.inputs, every buffer of which satisfies Inv, for the hand mutants and the
+# killable systematic mutants of `RingBuf.push`. `spec_ref` is also listed in `kills`, so that check 11
+# counts `RingBuf.push` as an object and refuses it in `spec`; without it the vocabulary entry
+# `RingBuf` lets the implementation through (DECISIONS/open-25-02-mutation-dotted-impl.md).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["RingBuf", "RingBuf.Inv", "RingBuf.view", "RingBuf.cap", "Model.push", "Prod", "List"]
+mutation           = { spec = "spec", impl = "RingBuf.push", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=spec_ref has no hypotheses; Hidden.inputs are buffers that satisfy Inv, so the statement's own hypothesis is satisfiable"
+hypotheses         = "all-used"
+kills              = ["spec_ref"]

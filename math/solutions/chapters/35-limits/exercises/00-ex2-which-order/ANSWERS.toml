@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-00-ex2. The first accepted form is the one the README asks for.
+# The two sentences are the chapter's TendsTo (tolerance first) and TendsTo' (threshold first);
+# lessons 35-01 and the AI item 35-ai2 prove the same verdicts in Lean.
+# Plausible wrong answers and what they show: recip_n_first = "yes" (order read as unimportant;
+# local tag one-threshold-for-all), constant_n_first = "no" (the threshold-first sentence read as
+# never true; it holds exactly for eventually constant sequences), alt_limit = "0" (the average
+# taken as the limit; closer-means-limit) or "1" (returning to 1 infinitely often taken as
+# staying), climb_lub = "7/8" or "the largest term" (sup-is-largest-term; there is none).
+
+[recip_epsilon_first]
+answer = ["yes", "Yes"]
+lesson = "35-00"
+hint = "the sceptic picks ε first, and you may answer with an N that depends on it; which N makes 1/(n + 1) < ε for every n from N on?"
+
+[recip_n_first]
+answer = ["no", "No"]
+lesson = "35-00"
+hint = "you commit to N before ε; the sceptic then picks ε = 1/(N + 1) and the index N itself"
+
+[constant_n_first]
+answer = ["yes", "Yes"]
+lesson = "35-00"
+hint = "every term is at distance 0 from 5; is 0 below every positive ε?"
+
+[alt_limit]
+answer = ["none", "None", "no limit"]
+lesson = "35-00"
+hint = "take ε = 1/2: could one band of half-width 1/2 hold both 1 and -1, which keep coming back after any index?"
+
+[climb_lub]
+answer = ["1", "1.0", "one"]
+lesson = "35-00"
+hint = "an upper bound is at least every term; below which numbers does some term poke out, and is any number below 1 safe?"

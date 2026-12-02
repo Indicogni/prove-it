@@ -7,6 +7,7 @@
   "folder": "chapters/24-round-trips",
   "package": "core",
   "block": "software",
+  "part": "",
   "tags": [
     "software",
     "core"
@@ -34,7 +35,152 @@
     "I84",
     "I85",
     "I86",
-    "I136"
+    "I136",
+    "I2401",
+    "I2402",
+    "I2403",
+    "I2404",
+    "I2405"
+  ],
+  "local_tags": [
+    {
+      "tag": "weak-roundtrip-rejects-junk-short",
+      "lesson": "24-01",
+      "belief": "A decoder that reads a length byte refuses a frame whose payload is shorter than the length byte says.",
+      "truth": "`List.take n xs` returns all of `xs` when it has fewer than `n` items, so a decoder built on it accepts a short frame; the weak round trip never feeds it one."
+    },
+    {
+      "tag": "lean-flags-junk-acceptance",
+      "lesson": "24-01",
+      "belief": "If a decoder accepted bytes no encoder writes, the round-trip proof would fail or Lean would warn.",
+      "truth": "The proof is about encoder outputs only. Lean checks the statement as written and says nothing about inputs the statement never mentions."
+    },
+    {
+      "tag": "cap-guards-the-encoder",
+      "lesson": "24-01",
+      "belief": "The length cap is needed because `encodeFrame` cannot write a payload of 256 bytes or more.",
+      "truth": "`encodeFrame` writes any payload; `UInt8.ofNat` keeps the length modulo 256 without a word. The cap is needed where the decoder reads the length byte back as the length."
+    },
+    {
+      "tag": "cap-only-documents",
+      "lesson": "24-01",
+      "belief": "The hypothesis `payload.length < 256` documents what callers should do; the round-trip proof goes through without it.",
+      "truth": "The proof uses it at exactly one step, the rewrite with `toNat_lenByte`: without it, the length byte read back is the length modulo 256, which differs for a payload of 256 bytes."
+    },
+    {
+      "tag": "weak-roundtrip-composes",
+      "lesson": "24-02",
+      "belief": "If `decode (encode p) = some p` holds, decoding two encodings written back to back gives both payloads back.",
+      "truth": "The weak form constrains the decoder on one encoding and nothing else; a whole-buffer decoder has no way to return the bytes after the frame, so it loses or refuses the second one."
+    },
+    {
+      "tag": "take-fails-when-short",
+      "lesson": "24-02",
+      "belief": "`List.take n xs` fails, or returns `none`, when `xs` has fewer than `n` items.",
+      "truth": "`List.take` is total and returns a shorter list; only a function like `takeExact`, whose result is an `Option`, can refuse."
+    },
+    {
+      "tag": "loose-reads-to-end",
+      "lesson": "24-02",
+      "belief": "A decoder that reads a length byte still runs on to the end of the buffer, so two frames come out merged.",
+      "truth": "`decodeLoose` takes exactly as many bytes as the length byte says and drops the rest: the second frame is lost, not merged. A whole-buffer decoder has no way to hand those bytes back."
+    },
+    {
+      "tag": "decoder-rejects-extra-frames",
+      "lesson": "24-02",
+      "belief": "A frame decoder refuses a buffer that holds more than one frame.",
+      "truth": "`decodeLoose` takes what the length byte asks for and ignores the rest; only `decodeExact` refuses extra bytes. A stream decoder hands them back as the rest."
+    },
+    {
+      "tag": "take-exact-refuses-extra",
+      "lesson": "24-02",
+      "belief": "`takeExact n xs` refuses a list that holds more than `n` items.",
+      "truth": "`takeExact` refuses only when fewer than `n` items remain. The items after the chunk are not an error: they are the rest, handed back for the next read."
+    },
+    {
+      "tag": "read-drops-the-rest",
+      "lesson": "24-02",
+      "belief": "A read that returns `n` items throws away the items after them.",
+      "truth": "`takeExact` returns the items after the chunk as the second part of its pair, so the next read can start there."
+    },
+    {
+      "tag": "byte-holds-any-length",
+      "lesson": "24-03",
+      "belief": "Writing a length into one byte keeps the length, whatever it is.",
+      "truth": "`UInt8.ofNat n` keeps the remainder of `n` divided by 256: a 256-byte payload gets the length byte 0, so every frame theorem needs `payload.length < 256`."
+    },
+    {
+      "tag": "ih-covers-the-tail",
+      "lesson": "24-03",
+      "belief": "After `induction n`, the induction hypothesis is about the shorter input and the shorter chunk.",
+      "truth": "The induction hypothesis is about the variables fixed before `induction`. Generalize the ones the step changes (the input and the chunk); the leftover `rest` is the same in every step."
+    },
+    {
+      "tag": "injection-any-function",
+      "lesson": "24-03",
+      "belief": "`injection` takes apart any equation `f a = f b` and gives `a = b`.",
+      "truth": "It works on constructor applications (`some`, `::`, pairs), which are injective by definition. A defined function can send two inputs to one output: `7 / 2 = 6 / 2`."
+    },
+    {
+      "tag": "overflow-is-an-error",
+      "lesson": "24-03",
+      "belief": "Writing 256 into one byte is an error that Lean or the running program reports.",
+      "truth": "`UInt8.ofNat` wraps without a word, keeping the remainder mod 256. Nothing fails until a reader trusts the wrapped length and reads the stream out of step."
+    },
+    {
+      "tag": "injection-peels-all",
+      "lesson": "24-03",
+      "belief": "One `injection` takes an equation apart down to its innermost parts.",
+      "truth": "Each `injection` takes off one constructor from both sides, outermost first: `some`, then the pair, then a list cell. Nested values need one `injection` per layer."
+    },
+    {
+      "tag": "constructor-is-a-function",
+      "lesson": "24-03",
+      "belief": "`some` is a function like any other, so `some a = some b` says nothing about `a` and `b`.",
+      "truth": "A constructor computes nothing: it stores its argument, so `some a = some b` holds only when `a = b`. Defined functions such as `half` can merge inputs; constructors cannot."
+    },
+    {
+      "tag": "injective-needs-canonical",
+      "lesson": "24-04",
+      "belief": "To prove that the encoder is injective, you first need canonicity of the decoder.",
+      "truth": "Injectivity follows from the round trip alone: apply the decoder to both sides. Canonicity is a separate statement about bytes no encoder produced."
+    },
+    {
+      "tag": "canonical-implies-roundtrip",
+      "lesson": "24-04",
+      "belief": "A canonical decoder decodes every encoding back.",
+      "truth": "The decoder that refuses everything is canonical. Canonicity and the round trip are two halves; a codec spec needs both."
+    },
+    {
+      "tag": "rest-invisible",
+      "lesson": "24-04",
+      "belief": "The stream round trip cannot see a decoder that drops the bytes after the frame, because encodings decode correctly.",
+      "truth": "The stream round trip holds for every rest, including a nonempty one; a decoder that returns `[]` as the rest fails it on the frame of `[7]` followed by the byte 9."
+    },
+    {
+      "tag": "off-by-one-only-on-junk",
+      "lesson": "24-04",
+      "belief": "An off-by-one in the length only shows on malformed frames.",
+      "truth": "Reading one payload byte too few breaks every encoding of a nonempty payload: the last byte lands in the rest, and the round trip fails."
+    },
+    {
+      "tag": "proof-covers-the-caller",
+      "lesson": "24-05",
+      "belief": "Once the decoder is proved, the service that decodes frames is covered.",
+      "truth": "A theorem covers the function it names. Check that the code that runs calls that function, on the inputs the theorem assumes."
+    },
+    {
+      "tag": "model-none-means-invalid",
+      "lesson": "24-05",
+      "belief": "When the model decoder returns `none`, the bytes are invalid.",
+      "truth": "In the frame format `none` only means that too few bytes have arrived. The model assumes the whole stream is present; a decoder on a socket must tell \"wait for more\" from \"reject\", and the model cannot say which."
+    },
+    {
+      "tag": "float-is-exact",
+      "lesson": "24-05",
+      "belief": "A theorem about exact fractions also covers a program that computes with `Float`.",
+      "truth": "`Float` rounds every result to a nearby binary fraction: `0.1 + 0.2 == 0.3` is false for `Float` and true for `Rat`. The theorem is about the exact numbers only."
+    }
   ],
   "lessons": [
     {
@@ -57,6 +203,9 @@
       "figures": [
         {
           "id": "I136"
+        },
+        {
+          "id": "I2404"
         }
       ],
       "milestone": 0
@@ -96,7 +245,14 @@
       "constructs": [],
       "requires": [],
       "misconceptions": [],
-      "figures": [],
+      "figures": [
+        {
+          "id": "I2401"
+        },
+        {
+          "id": "I2402"
+        }
+      ],
       "milestone": 0
     },
     {
@@ -119,6 +275,9 @@
       "figures": [
         {
           "id": "I85"
+        },
+        {
+          "id": "I2403"
         }
       ],
       "milestone": 0

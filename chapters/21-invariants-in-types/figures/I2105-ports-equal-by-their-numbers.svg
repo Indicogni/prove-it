@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>Two ports with the same number are the same port: ext compares the numbers, and two proofs of the same statement count as equal</title>
+  <desc>Top panel: two ports, p and q, each drawn as a pair of cards. Port p holds the number 80 and a proof card for 80 less than 65536, built by decide. Port q holds the number 80 and a proof card for the same statement, built by omega. Between the two numbers is an equals sign with the note same number. Between the two proof cards is an equals sign with the note that any two proofs of one statement are equal, the rule called proof irrelevance, so the way each proof was built makes no difference. Bottom panel: ext turns the goal p equals q into p.val equals q.val, a statement about the numbers only; the proofs never get in the way. That statement is 80 equals 80, so p equals q, marked with a tick and the word equal.</desc>
+  <rect class="fig-fill" x="4" y="6" width="292" height="160" rx="10"/>
+  <text class="fig-label" x="14" y="24">TWO PORTS BUILT FROM 80</text>
+  <text class="fig-goal" x="20" y="53" text-anchor="middle">p</text>
+  <g class="fig-card"><rect x="34" y="36" width="56" height="26" rx="4"/></g>
+  <text class="fig-goal" x="62" y="53" text-anchor="middle">80</text>
+  <g class="fig-card"><rect x="98" y="36" width="190" height="26" rx="4"/></g>
+  <text class="fig-ink" x="150" y="53" text-anchor="middle">80 &lt; 65536</text>
+  <text class="fig-muted" x="246" y="53" text-anchor="middle">(decide)</text>
+
+  <text class="fig-goal" x="62" y="76" text-anchor="middle">=</text>
+  <text class="fig-goal" x="193" y="76" text-anchor="middle">=</text>
+
+  <text class="fig-goal" x="20" y="101" text-anchor="middle">q</text>
+  <g class="fig-card"><rect x="34" y="84" width="56" height="26" rx="4"/></g>
+  <text class="fig-goal" x="62" y="101" text-anchor="middle">80</text>
+  <g class="fig-card"><rect x="98" y="84" width="190" height="26" rx="4"/></g>
+  <text class="fig-ink" x="150" y="101" text-anchor="middle">80 &lt; 65536</text>
+  <text class="fig-muted" x="246" y="101" text-anchor="middle">(omega)</text>
+
+  <text class="fig-muted" x="62" y="128" text-anchor="middle">same</text>
+  <text class="fig-muted" x="62" y="141" text-anchor="middle">number</text>
+  <text class="fig-muted" x="193" y="128" text-anchor="middle">two proofs of one statement</text>
+  <text class="fig-muted" x="193" y="141" text-anchor="middle">are equal, however built:</text>
+  <text class="fig-muted" x="193" y="154" text-anchor="middle">proof irrelevance</text>
+
+  <rect class="fig-fill" x="4" y="176" width="292" height="96" rx="10"/>
+  <text class="fig-label" x="14" y="194">ext</text>
+  <text class="fig-ink" x="14" y="214">turns the goal p = q into</text>
+  <text class="fig-ink" x="14" y="228">p.val = q.val, about numbers only;</text>
+  <text class="fig-ink" x="14" y="242">the proof cards never get in the way</text>
+  <text class="fig-closed" x="150" y="264" text-anchor="middle">✓ 80 = 80, so p = q: equal</text>
+
+  <text class="fig-goal" x="150" y="292" text-anchor="middle">a port is fixed by its number</text>
+</svg>

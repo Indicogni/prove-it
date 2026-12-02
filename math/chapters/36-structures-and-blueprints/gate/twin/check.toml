@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Gate 36 twin, stage IV: the mirror of the gate. Part A: the class `RightGroup` is supplied and the
+# two left-hand laws are locked; the learner states and proves every helper. Part B: the learner
+# writes `IsRingHom` from prose (kills, with families and a necessary sandwich) and states and
+# proves three properties in `helpers`, under names the README fixes; locked theorems must cite
+# them (`names_used`). Design record: the gate builder's section of DECISIONS/open-36-requests.md.
+# Policy lesson 36-05 (README `lesson:`). `search = true`: library lemmas about rings are allowed.
+# Fixer round 1: `helpers_checked` lets the hidden fragment restate the three helpers for every
+# ring, so a statement narrower than the README's (or a definition with an extra clause that
+# forces one) fails; mutant M7 is that case.
+expect           = "sorry"
+goal             = "pass"
+locked           = ["RightGroup.inv_mul_cancel", "RightGroup.one_mul", "holds_id", "holds_diag", "holds_family", "kills_double", "kills_square", "kills_zero", "kills_shear", "kills_family", "respects_add", "id_on_prod", "fst_of_diag", "cast_of_fst", "cast_of_neg", "diag_of_neg"]
+learner_defs     = ["IsRingHom"]
+kills            = ["holds_id", "holds_diag", "holds_family", "kills_double", "kills_square", "kills_zero", "kills_shear", "kills_family", "respects_add"]
+vocabulary       = ["Ring", "AddGroupWithOne", "AddMonoidWithOne"]
+witness          = ["inv_mul_cancel_witness", "one_mul_witness", "respects_add_witness", "kills_family_witness"]
+witness_applies  = { inv_mul_cancel_witness = "RightGroup.inv_mul_cancel", one_mul_witness = "RightGroup.one_mul", respects_add_witness = "respects_add", kills_family_witness = "kills_family" }
+names_used       = { id_on_prod = ["isRingHom_id"], fst_of_diag = ["isRingHom_comp"], cast_of_fst = ["isRingHom_comp"], cast_of_neg = ["map_neg_of_isRingHom"], diag_of_neg = ["map_neg_of_isRingHom"] }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Algebra.Group.Defs", "Mathlib.Algebra.Ring.Defs", "Mathlib.Algebra.Ring.Int.Defs", "Mathlib.Algebra.Ring.Prod"]
+forbid_constants = ["Group.ofLeftAxioms", "Group.ofRightAxioms"]
+hidden           = "Hidden.lean"
+helpers_checked  = ["isRingHom_id", "isRingHom_comp", "map_neg_of_isRingHom"]
+banned           = "gate"

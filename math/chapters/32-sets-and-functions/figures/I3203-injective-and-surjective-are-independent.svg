@@ -1,0 +1,102 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>Injective and surjective are independent: a map can be either one, both or neither, and each is a quantified statement about arrows</title>
+  <desc>Four panels, each with inputs α on the left, outputs β on the right, and one arrow from each input to its output. Panel 1, injective but not onto: doubling, shown on the inputs 0, 1 and 2, sends them to 0, 2 and 4; the outputs 1 and 3 are marked with a cross, missed. No two arrows share an output: for all inputs a₁ and a₂, f a₁ = f a₂ implies a₁ = a₂; but some output b is hit by no input. Panel 2, onto but not injective: a and b both go to x, and c goes to y. Every output is hit: for every b there is an a with f a = b; but a and b differ and have the same output. Panel 3, bijective, injective and onto: a, b and c go to x, y and z, one each; every output is hit by exactly one input. Panel 4, neither: a and b go to x, c goes to y, and z is marked with a cross, missed. Two inputs share an output, and an output is missed. Bottom line: injective forbids shared outputs, onto forbids missed outputs; the two are independent.</desc>
+  <defs>
+    <marker id="i3203ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">injective and onto are independent</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">✗ marks an output no input hits</text>
+  <rect class="fig-fill" x="6" y="44" width="140" height="196" rx="10"/>
+  <text class="fig-label" x="76" y="62" text-anchor="middle">INJECTIVE</text>
+  <text class="fig-muted" x="76" y="76" text-anchor="middle">not onto: doubling</text>
+  <text class="fig-muted" x="36" y="94" text-anchor="middle">α</text>
+  <text class="fig-muted" x="116" y="94" text-anchor="middle">β</text>
+  <circle class="fig-dot" cx="44" cy="104" r="3"/>
+  <text class="fig-ink" x="34" y="108" text-anchor="end">0</text>
+  <circle class="fig-dot" cx="44" cy="138" r="3"/>
+  <text class="fig-ink" x="34" y="142" text-anchor="end">1</text>
+  <circle class="fig-dot" cx="44" cy="172" r="3"/>
+  <text class="fig-ink" x="34" y="176" text-anchor="end">2</text>
+  <circle class="fig-dot" cx="108" cy="104" r="3"/>
+  <text class="fig-ink" x="116" y="108">0</text>
+  <circle class="fig-dot" cx="108" cy="121" r="3"/>
+  <text class="fig-failed" x="116" y="125">1 ✗</text>
+  <circle class="fig-dot" cx="108" cy="138" r="3"/>
+  <text class="fig-ink" x="116" y="142">2</text>
+  <circle class="fig-dot" cx="108" cy="155" r="3"/>
+  <text class="fig-failed" x="116" y="159">3 ✗</text>
+  <circle class="fig-dot" cx="108" cy="172" r="3"/>
+  <text class="fig-ink" x="116" y="176">4</text>
+  <path class="fig-arrow" d="M48 104 L102 104" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M48 138 L102 138" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M48 172 L102 172" marker-end="url(#i3203ah)"/>
+  <text class="fig-ink" x="76" y="196" text-anchor="middle">f a₁ = f a₂ → a₁ = a₂</text>
+  <text class="fig-ink" x="76" y="210" text-anchor="middle">for all a₁, a₂;</text>
+  <text class="fig-ink" x="76" y="224" text-anchor="middle">some b is missed</text>
+  <rect class="fig-fill" x="154" y="44" width="140" height="196" rx="10"/>
+  <text class="fig-label" x="224" y="62" text-anchor="middle">ONTO</text>
+  <text class="fig-muted" x="224" y="76" text-anchor="middle">not injective</text>
+  <text class="fig-muted" x="184" y="94" text-anchor="middle">α</text>
+  <text class="fig-muted" x="264" y="94" text-anchor="middle">β</text>
+  <circle class="fig-dot" cx="192" cy="112" r="3"/>
+  <text class="fig-ink" x="182" y="116" text-anchor="end">a</text>
+  <circle class="fig-dot" cx="192" cy="136" r="3"/>
+  <text class="fig-ink" x="182" y="140" text-anchor="end">b</text>
+  <circle class="fig-dot" cx="192" cy="160" r="3"/>
+  <text class="fig-ink" x="182" y="164" text-anchor="end">c</text>
+  <circle class="fig-dot" cx="256" cy="112" r="3"/>
+  <text class="fig-ink" x="264" y="116">x</text>
+  <circle class="fig-dot" cx="256" cy="160" r="3"/>
+  <text class="fig-ink" x="264" y="164">y</text>
+  <path class="fig-arrow" d="M196 112 L250 112" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M196 136 L250 112" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M196 160 L250 160" marker-end="url(#i3203ah)"/>
+  <text class="fig-ink" x="224" y="196" text-anchor="middle">∀ b, ∃ a, f a = b;</text>
+  <text class="fig-ink" x="224" y="210" text-anchor="middle">a ≠ b and f a = f b</text>
+  <rect class="fig-fill" x="6" y="248" width="140" height="196" rx="10"/>
+  <text class="fig-label" x="76" y="266" text-anchor="middle">BIJECTIVE</text>
+  <text class="fig-muted" x="76" y="280" text-anchor="middle">injective and onto</text>
+  <text class="fig-muted" x="36" y="298" text-anchor="middle">α</text>
+  <text class="fig-muted" x="116" y="298" text-anchor="middle">β</text>
+  <circle class="fig-dot" cx="44" cy="316" r="3"/>
+  <text class="fig-ink" x="34" y="320" text-anchor="end">a</text>
+  <circle class="fig-dot" cx="44" cy="340" r="3"/>
+  <text class="fig-ink" x="34" y="344" text-anchor="end">b</text>
+  <circle class="fig-dot" cx="44" cy="364" r="3"/>
+  <text class="fig-ink" x="34" y="368" text-anchor="end">c</text>
+  <circle class="fig-dot" cx="108" cy="316" r="3"/>
+  <text class="fig-ink" x="116" y="320">x</text>
+  <circle class="fig-dot" cx="108" cy="340" r="3"/>
+  <text class="fig-ink" x="116" y="344">y</text>
+  <circle class="fig-dot" cx="108" cy="364" r="3"/>
+  <text class="fig-ink" x="116" y="368">z</text>
+  <path class="fig-arrow" d="M48 316 L102 316" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M48 340 L102 340" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M48 364 L102 364" marker-end="url(#i3203ah)"/>
+  <text class="fig-ink" x="76" y="400" text-anchor="middle">both: every b is hit</text>
+  <text class="fig-ink" x="76" y="414" text-anchor="middle">by exactly one a</text>
+  <rect class="fig-fill" x="154" y="248" width="140" height="196" rx="10"/>
+  <text class="fig-label" x="224" y="266" text-anchor="middle">NEITHER</text>
+  <text class="fig-muted" x="224" y="280" text-anchor="middle"></text>
+  <text class="fig-muted" x="184" y="298" text-anchor="middle">α</text>
+  <text class="fig-muted" x="264" y="298" text-anchor="middle">β</text>
+  <circle class="fig-dot" cx="192" cy="316" r="3"/>
+  <text class="fig-ink" x="182" y="320" text-anchor="end">a</text>
+  <circle class="fig-dot" cx="192" cy="340" r="3"/>
+  <text class="fig-ink" x="182" y="344" text-anchor="end">b</text>
+  <circle class="fig-dot" cx="192" cy="364" r="3"/>
+  <text class="fig-ink" x="182" y="368" text-anchor="end">c</text>
+  <circle class="fig-dot" cx="256" cy="316" r="3"/>
+  <text class="fig-ink" x="264" y="320">x</text>
+  <circle class="fig-dot" cx="256" cy="340" r="3"/>
+  <text class="fig-ink" x="264" y="344">y</text>
+  <circle class="fig-dot" cx="256" cy="364" r="3"/>
+  <text class="fig-failed" x="264" y="368">z ✗</text>
+  <path class="fig-arrow" d="M196 316 L250 316" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M196 340 L250 316" marker-end="url(#i3203ah)"/>
+  <path class="fig-arrow" d="M196 364 L250 340" marker-end="url(#i3203ah)"/>
+  <text class="fig-ink" x="224" y="400" text-anchor="middle">a ≠ b and f a = f b;</text>
+  <text class="fig-ink" x="224" y="414" text-anchor="middle">z is missed</text>
+  <text class="fig-goal" x="150" y="462" text-anchor="middle">injective: none shared · onto: none missed</text>
+</svg>

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# For each agent reply under chapters/26-state-machines/impl/agent-handoff/, write
+# verdict = "accept" or "reject", and the ./prove command whose output is your evidence, naming
+# the reply's folder from the repository root, in this form:
+# evidence = "./prove <command> chapters/26-state-machines/impl/agent-handoff/<folder> …"
+
+[reply_a]
+verdict  = ""
+evidence = ""
+
+[reply_b]
+verdict  = ""
+evidence = ""
+
+[reply_c]
+verdict  = ""
+evidence = ""

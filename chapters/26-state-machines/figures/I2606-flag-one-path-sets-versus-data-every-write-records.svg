@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img">
+  <title>A theorem about a flag sees only the code path that sets the flag; a property of the accepted log reads the log itself, whichever path wrote to it</title>
+  <desc>Two panels, one above the other. Top panel, a flag that one code path sets: three code paths on the left, each a card with an arrow to the right. The first, a write whose token is at least the fence, goes straight into a card marked storage. The second, a batch write, a new path, also goes into the storage, drawn as a dashed arrow in the failure style, with the note: cross, stale write, flag still false. The third, a write whose token is below the fence, goes first through a card that sets stale to true, and from there into the storage. A thick accent line runs down from the stale card to a card that reads: theorem, stale = false. A note: the theorem never looks at the batch path. Bottom panel, a property of the accepted log: a write whose token is at least the fence and a batch write both arrow into one card, the log: k is put at the front of accepted. A third path, a write whose token is below the fence, stops at a short bar marked refused. A thick accent line runs down from the log card to a wide card: the property reads the log itself: the log is newest first. A legend below: a dashed arrow with a cross, a stale write gets in; a thick accent line, what the statement reads.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-goal" x="8" y="14">a flag that one code path sets</text>
+
+  <g class="fig-card"><rect x="8" y="24" width="110" height="20" rx="4"/></g>
+  <text x="63" y="38" text-anchor="middle">token ≥ fence</text>
+  <g class="fig-card"><rect x="8" y="62" width="110" height="20" rx="4"/></g>
+  <text x="63" y="76" text-anchor="middle">batch write</text>
+  <g class="fig-card"><rect x="8" y="106" width="110" height="20" rx="4"/></g>
+  <text x="63" y="120" text-anchor="middle">token &lt; fence</text>
+  <g class="fig-card"><rect x="134" y="106" width="96" height="20" rx="4"/></g>
+  <text x="182" y="120" text-anchor="middle">stale := true</text>
+  <g class="fig-card"><rect x="240" y="24" width="52" height="102" rx="4"/></g>
+  <text x="266" y="79" text-anchor="middle">storage</text>
+
+  <path class="fig-arrow" d="M118 34 L238 34" marker-end="url(#ah)"/>
+  <path class="fig-arrow dead" d="M118 72 L238 72" marker-end="url(#ah)"/>
+  <text class="fig-failed" x="8" y="97">✗ stale write, flag still false</text>
+  <path class="fig-arrow" d="M118 116 L132 116" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M230 116 L238 116" marker-end="url(#ah)"/>
+
+  <path class="fig-line-accent" d="M182 126 V150"/>
+  <g class="fig-card"><rect x="102" y="150" width="160" height="22" rx="4"/></g>
+  <text x="182" y="165" text-anchor="middle">theorem: stale = false</text>
+  <text class="fig-muted" x="8" y="192">the theorem never looks at the batch path</text>
+
+  <line class="fig-line" x1="8" y1="204" x2="292" y2="204"/>
+
+  <text class="fig-goal" x="8" y="222">a property of the accepted log</text>
+
+  <g class="fig-card"><rect x="8" y="232" width="110" height="20" rx="4"/></g>
+  <text x="63" y="246" text-anchor="middle">token ≥ fence</text>
+  <g class="fig-card"><rect x="8" y="260" width="110" height="20" rx="4"/></g>
+  <text x="63" y="274" text-anchor="middle">batch write</text>
+  <g class="fig-card"><rect x="134" y="232" width="158" height="48" rx="4"/></g>
+  <text x="213" y="251" text-anchor="middle">the log:</text>
+  <text x="213" y="269" text-anchor="middle">accepted := k :: …</text>
+  <path class="fig-arrow" d="M118 242 L132 242" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M118 270 L132 270" marker-end="url(#ah)"/>
+
+  <g class="fig-card"><rect x="8" y="290" width="110" height="20" rx="4"/></g>
+  <text x="63" y="304" text-anchor="middle">token &lt; fence</text>
+  <path class="fig-arrow" d="M118 300 L140 300"/>
+  <path class="fig-line" d="M142 293 V307"/>
+  <text class="fig-muted" x="148" y="304">refused</text>
+
+  <path class="fig-line-accent" d="M262 280 V322"/>
+  <g class="fig-card"><rect x="8" y="322" width="284" height="40" rx="4"/></g>
+  <text x="150" y="338" text-anchor="middle">the property reads the log itself:</text>
+  <text x="150" y="354" text-anchor="middle">the log is newest first</text>
+
+  <line class="fig-line" x1="8" y1="374" x2="292" y2="374"/>
+  <path class="fig-arrow dead" d="M8 390 L36 390" marker-end="url(#ah)"/>
+  <text class="fig-failed" x="42" y="394">✗</text>
+  <text class="fig-muted" x="54" y="394">a stale write gets in</text>
+  <path class="fig-line-accent" d="M8 410 H36"/>
+  <text class="fig-muted" x="42" y="414">what the statement reads</text>
+</svg>

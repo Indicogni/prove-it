@@ -7,7 +7,8 @@
       "id": "I110",
       "title": "The ε-band around a sequence",
       "form": [
-        "S"
+        "S",
+        "F"
       ],
       "placements": [
         {
@@ -23,7 +24,8 @@
       "id": "I111",
       "title": "\"Eventually\" as a filter",
       "form": [
-        "S"
+        "S",
+        "F"
       ],
       "placements": [
         {
@@ -36,7 +38,8 @@
       "id": "I141",
       "title": "The ε/2 split: two bands combining",
       "form": [
-        "S"
+        "S",
+        "F"
       ],
       "placements": [
         {
@@ -72,7 +75,134 @@
           "lesson": "35-05"
         }
       ],
-      "misread": "δ may depend on x for uniform continuity"
+      "misread": "the window must be the widest δ that works"
+    },
+    {
+      "id": "I3501",
+      "title": "Upper bounds and the least upper bound",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-00"
+        },
+        {
+          "lesson": "35-05"
+        }
+      ],
+      "misread": "the least upper bound is the largest term"
+    },
+    {
+      "id": "I3502",
+      "title": "A convergent sequence is bounded: the band bounds the tail, a maximum bounds the head",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-03"
+        }
+      ],
+      "misread": "bounding the terms from N on bounds the whole sequence"
+    },
+    {
+      "id": "I3503",
+      "title": "The squeeze: two sequences with one limit pinch a third",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-02"
+        }
+      ],
+      "misread": "the middle sequence is squeezed even when the outer limits differ"
+    },
+    {
+      "id": "I3504",
+      "title": "A theorem as a checklist: discharge each hypothesis, then use the conclusion",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-05"
+        }
+      ],
+      "misread": "a theorem's conclusion holds without its hypotheses"
+    },
+    {
+      "id": "I3505",
+      "title": "No band of half-width 1 holds both 1 and -1",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-00"
+        },
+        {
+          "lesson": "35-03"
+        }
+      ],
+      "misread": "a bounded sequence has a limit"
+    },
+    {
+      "id": "I3506",
+      "title": "The limit game for 1/(n + 1): ε before N wins, N before ε loses",
+      "form": [
+        "S",
+        "F"
+      ],
+      "placements": [
+        {
+          "lesson": "35-00"
+        }
+      ],
+      "misread": "winning one round proves the limit"
+    },
+    {
+      "id": "I3507",
+      "title": "One window cannot serve every point of x · x",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-05"
+        }
+      ],
+      "misread": "uniform continuity is about how big f is, not how fast it changes"
+    },
+    {
+      "id": "I3508",
+      "title": "Where the cast sits: two trees for 1/(n + 1)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-01"
+        }
+      ],
+      "misread": "the cast arrow can move freely through a term"
+    },
+    {
+      "id": "I3509",
+      "title": "The triangle inequality and its reverse on a number line",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "35-02"
+        },
+        {
+          "lesson": "35-03"
+        }
+      ],
+      "misread": "the triangle inequality is an equation"
     }
   ]
 }

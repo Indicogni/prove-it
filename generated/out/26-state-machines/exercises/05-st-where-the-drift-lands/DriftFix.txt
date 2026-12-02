@@ -1,0 +1,4 @@
+26-05-st  DriftFix.lean  (theorem handle_monotone, theorem two_writes)
+elaborated: no errors
+chapters/26-state-machines/exercises/05-st-where-the-drift-lands/DriftFix.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry handle_monotone two_writes handle_monotone_witness two_writes_witness); fill the GAP regions next

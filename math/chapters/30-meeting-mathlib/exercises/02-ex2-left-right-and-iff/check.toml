@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 30-02-ex2 core: Mathlib names for left and right, two iffs, and antisymmetry. `search = true`
+# because finding the names is the exercise (DECISIONS/open-30-requests.md §1). The search tactics,
+# `simp` in all its forms, `omega`, `decide` and `grind` are off, and each proof is one tactic.
+# `names_used` asks for both side lemmas in the first theorem, the skill it practises. The two iff
+# theorems carry no `names_used`: the check reads words, and `sub_nonpos.mpr` is one word to it
+# (DECISIONS/open-30-requests.md §8). Each witness applies its theorem to numbers whose
+# hypotheses hold.
+expect          = "sorry add_both_sides diff_nonpos both_below squeeze_eq add_both_sides_witness diff_nonpos_witness both_below_witness squeeze_eq_witness"
+goal            = "pass"
+locked          = ["add_both_sides", "diff_nonpos", "both_below", "squeeze_eq", "add_both_sides_witness", "diff_nonpos_witness", "both_below_witness", "squeeze_eq_witness"]
+witness         = ["add_both_sides_witness", "diff_nonpos_witness", "both_below_witness", "squeeze_eq_witness"]
+witness_applies = { add_both_sides_witness = "add_both_sides", diff_nonpos_witness = "diff_nonpos", both_below_witness = "both_below", squeeze_eq_witness = "squeeze_eq" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+one_tactic      = ["add_both_sides", "diff_nonpos", "both_below", "squeeze_eq"]
+names_used      = { add_both_sides = ["add_le_add_left", "add_le_add_right"] }

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Gate 32 twin, stage III: the gate's five laws restated for relations (defined by hand, without
+# Mathlib's relation library), and `FourApart` written by the learner and tested by kills.
+# Policy lesson 32-05 (README `lesson:`).
+expect          = "sorry"
+goal            = "pass"
+locked          = ["comp_oneToOne", "relImage_union", "relImage_inter_sub", "cantor_rel", "back_of_onto", "holds_ref", "holds_neg", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family", "equiv", "kills_family2"]
+learner_defs    = ["FourApart"]
+kills           = ["holds_ref", "holds_neg", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family", "equiv", "kills_family2"]
+vocabulary      = ["Int"]
+witness         = ["comp_witness", "back_witness", "fourApart_witness"]
+witness_applies = { comp_witness = "comp_oneToOne", back_witness = "back_of_onto", fourApart_witness = "holds_family" }
+hypotheses      = "all-used"
+axioms          = "standard"
+axioms_by_name  = { comp_oneToOne = "constructive", cantor_rel = "constructive", back_of_onto = "constructive" }
+tactics_deny    = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "rw?", "hint", "norm_num"]
+hidden          = "Hidden.lean"
+banned          = "gate"

@@ -1,0 +1,4 @@
+23-bits/demos/FindTheOverflowMoves  FindTheOverflowMoves.lean
+elaborated: no errors
+chapters/23-bits/demos/FindTheOverflowMoves.lean:15:8: warning: declaration uses `sorry`
+as expected: sorry FindTheOverflowMoves.midNaive_in_range

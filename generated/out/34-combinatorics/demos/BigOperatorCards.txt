@@ -1,0 +1,3 @@
+34-combinatorics/demos/BigOperatorCards  BigOperatorCards.lean
+elaborated: no errors
+goal met: pass  (no sorry; axioms: propext, Quot.sound, Classical.choice)

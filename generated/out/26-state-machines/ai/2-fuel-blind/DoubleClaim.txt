@@ -1,0 +1,5 @@
+26-ai2  DoubleClaim.lean  (theorem no_double_processing, theorem more_fuel, theorem double_claim_reachable)
+elaborated: no errors
+chapters/26-state-machines/ai/2-fuel-blind/DoubleClaim.lean:104:8: warning: declaration uses `sorry`
+chapters/26-state-machines/ai/2-fuel-blind/DoubleClaim.lean:110:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

@@ -1,0 +1,44 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>A set of natural numbers only marks some values of the type ℕ, and they keep that type; the subtype is a new type whose values are pairs of a number and a proof</title>
+  <desc>Three panels. Panel 1, the type ℕ: a fenced region holding the natural numbers 0, 1, 2, 3, 4, 5, 6 and so on; every natural number is a value of this one type. Panel 2, the set of n such that Even n, a value of type Set ℕ: the same fenced region with the same values; a ring marks the even ones, 0, 2, 4 and 6. The marked numbers are still values of type ℕ; the predicate only picks some of them out. Panel 3, the subtype, written with an up arrow before the set: a separate fenced region beside a small ℕ region. Its values are pairs, a number with a proof that it is even: 6 with its proof, 0 with its proof, and so on. An arrow labelled .1 leads from the pair for 6 back to the number 6 in ℕ. From 3, a dashed arrow ends in a cross and the words no proof: 3 is not even, so it cannot enter. Each value of the subtype is a number together with its proof, and .1 gives the number back.</desc>
+  <defs>
+    <marker id="i33bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="6" y="6" width="288" height="96" rx="10"/>
+  <text class="fig-label" x="16" y="24">1 · THE TYPE ℕ</text>
+  <rect class="fig-fence" x="14" y="34" width="272" height="44" rx="8"/>
+  <text class="fig-ink" x="30" y="64" text-anchor="middle">0</text><text class="fig-ink" x="64" y="64" text-anchor="middle">1</text><text class="fig-ink" x="98" y="64" text-anchor="middle">2</text><text class="fig-ink" x="132" y="64" text-anchor="middle">3</text><text class="fig-ink" x="166" y="64" text-anchor="middle">4</text><text class="fig-ink" x="200" y="64" text-anchor="middle">5</text><text class="fig-ink" x="234" y="64" text-anchor="middle">6</text>
+  <text class="fig-muted" x="266" y="64" text-anchor="middle">…</text>
+  <text class="fig-muted" x="150" y="94" text-anchor="middle">every natural number: one type</text>
+  <rect class="fig-fill" x="6" y="110" width="288" height="124" rx="10"/>
+  <text class="fig-label" x="16" y="128">2 · A VALUE OF Set ℕ: {n | Even n}</text>
+  <rect class="fig-fence" x="14" y="146" width="272" height="44" rx="8"/>
+  <circle class="fig-line-accent" cx="30" cy="172" r="11"/><circle class="fig-line-accent" cx="98" cy="172" r="11"/><circle class="fig-line-accent" cx="166" cy="172" r="11"/><circle class="fig-line-accent" cx="234" cy="172" r="11"/>
+  <text class="fig-ink" x="30" y="176" text-anchor="middle">0</text><text class="fig-ink" x="64" y="176" text-anchor="middle">1</text><text class="fig-ink" x="98" y="176" text-anchor="middle">2</text><text class="fig-ink" x="132" y="176" text-anchor="middle">3</text><text class="fig-ink" x="166" y="176" text-anchor="middle">4</text><text class="fig-ink" x="200" y="176" text-anchor="middle">5</text><text class="fig-ink" x="234" y="176" text-anchor="middle">6</text>
+  <text class="fig-muted" x="266" y="176" text-anchor="middle">…</text>
+  <text class="fig-muted" x="150" y="210" text-anchor="middle">the same values, still of type ℕ;</text>
+  <text class="fig-muted" x="150" y="224" text-anchor="middle">the predicate only marks some of them</text>
+  <rect class="fig-fill" x="6" y="242" width="288" height="222" rx="10"/>
+  <text class="fig-label" x="16" y="260">3 · THE SUBTYPE: A NEW TYPE OF PAIRS</text>
+  <text class="fig-goal" x="150" y="278" text-anchor="middle">↑{n | Even n}</text>
+  <rect class="fig-fence" x="14" y="290" width="60" height="112" rx="8"/>
+  <text class="fig-muted" x="44" y="306" text-anchor="middle">ℕ</text>
+  <text class="fig-ink" x="44" y="334" text-anchor="middle">6</text>
+  <text class="fig-ink" x="44" y="362" text-anchor="middle">0</text>
+  <text class="fig-ink" x="44" y="390" text-anchor="middle">3</text>
+  <rect class="fig-fence" x="160" y="290" width="126" height="112" rx="8"/>
+  <text class="fig-muted" x="223" y="306" text-anchor="middle">↑{n | Even n}</text>
+  <rect class="fig-fill" x="168" y="321" width="110" height="20" rx="5"/>
+  <text class="fig-ink" x="223" y="335" text-anchor="middle">⟨6, proof⟩</text>
+  <rect class="fig-fill" x="168" y="349" width="110" height="20" rx="5"/>
+  <text class="fig-ink" x="223" y="363" text-anchor="middle">⟨0, proof⟩</text>
+  <text class="fig-ink" x="223" y="390" text-anchor="middle">…</text>
+  <path class="fig-arrow" d="M166 331 L80 331" marker-end="url(#i33bah)"/>
+  <text class="fig-label" x="122" y="323" text-anchor="middle">.1</text>
+  <path class="fig-arrow dead" d="M80 386 L108 386"/>
+  <text class="fig-failed" x="112" y="390">✗ no proof</text>
+  <text class="fig-muted" x="150" y="422" text-anchor="middle">each value: a number with its proof;</text>
+  <text class="fig-muted" x="150" y="436" text-anchor="middle">.1 gives the number back in ℕ;</text>
+  <text class="fig-muted" x="150" y="450" text-anchor="middle">3 cannot enter: no proof exists</text>
+</svg>

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 21-01 (COMMIT b's setup and REASON "Four places the proof comes from"). The index check tries
+# `omega`, `simp +arith; done` and `trivial` (Init/Tactics.lean, `get_elem_tactic_extensible`, on
+# the pin). `lastPushed` is accepted with no hypothesis; `omega` alone fails on its bound (pinned,
+# kept with `sorry`), and `simp` closes it with the simp lemma `Array.size_push`, so the read is
+# proved by the simplifier step, not by arithmetic on hypotheses.
+expect = "sorry pushed_bound_omega"

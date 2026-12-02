@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 35-00-ex2 (core, answers only): the two quantifier orders of the limit sentence on three
+# sequences, and a least upper bound, graded against the protected ANSWERS.toml in the solutions
+# mirror. Lesson 35-00 is a paper lesson with no Lean to write (CURRICULUM §4.6, lane first-time).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

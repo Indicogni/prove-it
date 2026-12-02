@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 24-04-st (demos/CanonicalSkipStuck.lean). The goal left is
+# `len :: (p ++ r) = len :: (p ++ List.drop 1 r)`: it fails exactly when bytes follow the payload
+# (r is not empty), because the decoder hands back the rest without its first byte.
+
+[false_on]
+answer = ["[1, 7, 9]", "1, 7, 9", "[1,7,9]"]
+lesson = "24-04"
+hint = "For each byte string, `len` is the first byte, `p` the next `len` bytes, and `r` whatever follows. Compare `r` with `List.drop 1 r`."
+
+[bug_term]
+answer = ["List.drop 1 r", "r.drop 1", "(List.drop 1 r)", "drop 1 r"]
+lesson = "24-04"
+hint = "Compare the two sides of the goal: they agree up to the payload `p`. Which part of the right side differs from the left?"
+
+[bytes_lost]
+answer = ["1", "one"]
+lesson = "24-04"
+hint = "Read the decoder's `some` row: what does it return as the rest, compared with what `takeExact` left?"

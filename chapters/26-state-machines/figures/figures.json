@@ -76,6 +76,84 @@
         }
       ],
       "misread": "the agent may edit the statements"
+    },
+    {
+      "id": "I2601",
+      "title": "A timeout cannot tell a crashed node from a paused one or a lost message",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-00"
+        }
+      ],
+      "misread": "no reply before the timeout means the node crashed"
+    },
+    {
+      "id": "I2602",
+      "title": "A lease, a pause and two leaders on a timeline",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-00"
+        }
+      ],
+      "misread": "the node that holds the lease is the only node acting as leader"
+    },
+    {
+      "id": "I2603",
+      "title": "A proof of Reachable as a stack of rules from the start",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-01"
+        }
+      ],
+      "misread": "a proof of Reachable runs the system"
+    },
+    {
+      "id": "I2604",
+      "title": "The checker proposes a trace; replay and a theorem confirm it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-02"
+        }
+      ],
+      "misread": "the model checker's own code must be trusted"
+    },
+    {
+      "id": "I2605",
+      "title": "An inductive invariant: the start is inside and steps stay inside; inside safe, it proves safety",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-03"
+        }
+      ],
+      "misread": "an inductive invariant must be exactly the reachable states"
+    },
+    {
+      "id": "I2606",
+      "title": "A flag one code path sets, against a property of the accepted log",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "26-04"
+        }
+      ],
+      "misread": "a flag that stays false shows that no stale write happened"
     }
   ]
 }

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-05 M79 preview, shown only in a `:::preview` fold:
+# `decide` proves the model refuses [5, 7, 8] while compiled `#eval` runs `decodeBufferFast` and
+# accepts it. `@[implemented_by]` is banned in graded files (§7.9); this demo is @readonly.
+expect = "pass"

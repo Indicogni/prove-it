@@ -1,0 +1,4 @@
+30-04-st  SlotByName.lean  (theorem two_squares_by_name)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/04-st-read-the-instance-tree/SlotByName.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_squares_by_name); fill the GAP regions next

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 33-02-ex2 · Model answer
+
+`set d := Nat.gcd n (n + 1) with hd` names the gcd, and `Nat.gcd_dvd_left` and `Nat.gcd_dvd_right` give `h1 : d ∣ n` and `h2 : d ∣ n + 1`. `Nat.dvd_add_right h1` is the equivalence `d ∣ n + 1 ↔ d ∣ 1`: once `d` divides the first summand, it divides the sum exactly when it divides the second. Its `.mp` turns `h2` into `h3 : d ∣ 1`, and `Nat.dvd_one.mp h3` gives `d = 1`, which is the goal. This is "a common divisor divides the difference" in the form ℕ allows, a sum and no subtraction. A shorter library route through `Nat.coprime_self_add_right` (card in `demos/CombinationCards.lean`) is a fine answer if you can say what it states. The theorem is about ℕ only, and says nothing about `n` and `n + 2`, whose gcd is 2 when `n` is even.

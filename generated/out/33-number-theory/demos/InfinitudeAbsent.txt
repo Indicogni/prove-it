@@ -1,0 +1,4 @@
+33-number-theory/demos/InfinitudeAbsent  InfinitudeAbsent.lean
+elaborated: 1 error (line 16: Unknown constant `Nat.exists_infinite_primes`)
+math/chapters/33-number-theory/demos/InfinitudeAbsent.lean:16:7: error: Unknown constant `Nat.exists_infinite_primes`
+as expected: error unknown-constant

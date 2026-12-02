@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 21-05, M43 preview callout source. Matching on the projection `r.events` gives the branch a new
+# variable `rest` but no equation linking `r.events` to `_ :: rest`, so `r.fits` says nothing about
+# `rest`. Matching on `r` takes the list and its proof apart together. `dropOldest` is kept with
+# `sorry`.
+expect = "sorry Recent.dropOldest"

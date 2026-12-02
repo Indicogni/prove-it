@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-01 (I68 version smells) and 30-03. Which names exist on this pin, and the current
+# name of a renamed fact, are facts about this Mathlib pin only.
+expect         = "pass"
+version_scoped = true

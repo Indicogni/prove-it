@@ -1,0 +1,13 @@
+35-limits/demos/TailOnly  TailOnly.lean
+elaborated: 1 error (line 16: unsolved goals)
+math/chapters/35-limits/demos/TailOnly.lean:16:90: error: unsolved goals
+case neg
+a : ℕ → ℝ
+L : ℝ
+h : TendsTo a L
+N : ℕ
+hN : ∀ n ≥ N, |a n - L| < 1
+n : ℕ
+hn : ¬n ≥ N
+⊢ |a n| ≤ |L| + 1
+as expected: unsolved

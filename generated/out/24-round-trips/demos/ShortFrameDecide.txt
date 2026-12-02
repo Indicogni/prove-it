@@ -1,0 +1,6 @@
+24-round-trips/demos/ShortFrameDecide  ShortFrameDecide.lean
+elaborated: 1 error (line 16: Tactic `decide` proved that the proposition)
+chapters/24-round-trips/demos/ShortFrameDecide.lean:16:2: error: Tactic `decide` proved that the proposition
+  decodeLoose [5, 7, 8] = none
+is false
+as expected: error decide-failed

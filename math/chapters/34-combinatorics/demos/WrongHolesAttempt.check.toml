@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 34-03-st (read the proof state): the holes `Finset.range 5` make the size goal
+# `(Finset.range 5).card < (Finset.range 5).card` (after e1), which is false; the rewrite at e2 (one `Finset.card_range` rewrites both sides, which are the same term)
+# only shows it as a comparison of two numerals. The maps-to goal still closes. The `sorry` is the point.
+expect = "sorry two_share_mod_four"

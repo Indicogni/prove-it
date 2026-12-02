@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [34, 50, 34, 55],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "SplitErased.Split.withCanary",
+   "closed": ["g1"],
+   "before":
+   [{"text": "c : Nat\nh : c ≤ 10000\n⊢ 10000 - c + c = 10000",
+     "target": "10000 - c + c = 10000",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "c ≤ 10000", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "21-invariants-in-types/demos/SplitErased",
+ "decl": "SplitErased.Split.withCanary"}

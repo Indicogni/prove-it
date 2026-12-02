@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 32-04-ex1 warm-up (stage III: modify a worked proof). Each GAP adapts one worked proof to a new
+# statement. The skill is contrapose!, so tactics_require asks for it in both GAPs; search and
+# whole-goal automation are denied.
+expect          = "sorry nonneg_of_forall nonneg_of_forall_witness in_image_of_forall in_image_of_forall_witness"
+goal            = "pass"
+locked          = ["le_zero_of_forall", "not_in_range", "nonneg_of_forall", "in_image_of_forall"]
+witness         = ["le_zero_of_forall_witness", "not_in_range_witness", "nonneg_of_forall_witness", "in_image_of_forall_witness"]
+witness_applies = { le_zero_of_forall_witness = "le_zero_of_forall", not_in_range_witness = "not_in_range", nonneg_of_forall_witness = "nonneg_of_forall", in_image_of_forall_witness = "in_image_of_forall" }
+hypotheses      = "all-used"
+tactics_deny    = ["aesop", "exact?", "apply?", "hint", "by_contra"]
+tactics_require = { nonneg_of_forall = ["contrapose-bang"], in_image_of_forall = ["contrapose-bang"] }

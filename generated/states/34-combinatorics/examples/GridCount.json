@@ -1,0 +1,64 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rw [Finset.sum_comm]",
+   "range": [16, 2, 16, 22],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "GridCount.rows_eq_columns",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "s t : Finset ℕ\nr : ℕ → ℕ → Prop\ninst✝ : DecidableRel r\n⊢ (∑ i ∈ s, ∑ j ∈ t, if r i j then 1 else 0) = ∑ j ∈ t, ∑ i ∈ s, if r i j then 1 else 0",
+     "target":
+     "(∑ i ∈ s, ∑ j ∈ t, if r i j then 1 else 0) = ∑ j ∈ t, ∑ i ∈ s, if r i j then 1 else 0",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Finset ℕ", "names": ["s", "t"]},
+      {"value": null, "type": "ℕ → ℕ → Prop", "names": ["r"]},
+      {"value": null, "type": "DecidableRel r", "names": ["inst✝"]}],
+     "case": null}],
+   "anchor": "c1",
+   "after": []},
+  {"tactic": "Finset.sum_comm",
+   "range": [16, 6, 16, 21],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "GridCount.rows_eq_columns",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "s t : Finset ℕ\nr : ℕ → ℕ → Prop\ninst✝ : DecidableRel r\n⊢ (∑ i ∈ s, ∑ j ∈ t, if r i j then 1 else 0) = ∑ j ∈ t, ∑ i ∈ s, if r i j then 1 else 0",
+     "target":
+     "(∑ i ∈ s, ∑ j ∈ t, if r i j then 1 else 0) = ∑ j ∈ t, ∑ i ∈ s, if r i j then 1 else 0",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Finset ℕ", "names": ["s", "t"]},
+      {"value": null, "type": "ℕ → ℕ → Prop", "names": ["r"]},
+      {"value": null, "type": "DecidableRel r", "names": ["inst✝"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "s t : Finset ℕ\nr : ℕ → ℕ → Prop\ninst✝ : DecidableRel r\n⊢ (∑ y ∈ t, ∑ x ∈ s, if r x y then 1 else 0) = ∑ j ∈ t, ∑ i ∈ s, if r i j then 1 else 0",
+     "target":
+     "(∑ y ∈ t, ∑ x ∈ s, if r x y then 1 else 0) = ∑ j ∈ t, ∑ i ∈ s, if r i j then 1 else 0",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Finset ℕ", "names": ["s", "t"]},
+      {"value": null, "type": "ℕ → ℕ → Prop", "names": ["r"]},
+      {"value": null, "type": "DecidableRel r", "names": ["inst✝"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "34-combinatorics/examples/GridCount",
+ "decl": "GridCount.rows_eq_columns"}

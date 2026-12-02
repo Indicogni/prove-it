@@ -1,0 +1,4 @@
+20-04-ex2  ShardSummary.lean  (theorem summarize_append)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/04-ex2-merge-shard-summaries/ShardSummary.lean:54:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry summarize_append); fill the GAP regions next

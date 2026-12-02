@@ -1,0 +1,4 @@
+33-02-ex1  ThreeTerms.lean  (theorem gcd_dvd_combination, theorem gcd_dvd_three_terms)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/02-ex1-three-terms/ThreeTerms.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry gcd_dvd_three_terms); fill the GAP regions next

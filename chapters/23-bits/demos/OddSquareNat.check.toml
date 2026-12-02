@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-04 math lens: omega fails on the Nat claim because `n * n` is a product of variables, which
+# omega treats as an atom (10-02). The claim is true and needs its own proof (n = 2k + 1,
+# n * n = 4k(k + 1) + 1, k(k + 1) is even). Shown with :::read-the-error in 23-04.
+expect = "error omega-failed"

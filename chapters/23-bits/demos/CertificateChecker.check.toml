@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-03, figure I36: the LRAT checker is an ordinary Lean function returning Bool, and the library
+# proves that `true` from it means "no assignment makes the bit-level formula true". The SAT solver
+# that produced the certificate is outside this theorem: it is not trusted. What is trusted is the
+# compiled run of verifyBVExpr (BvDecideFootprint's native axiom). Version-scoped (internal
+# names); pinned.
+expect = "pass"
+version_scoped = true

@@ -1,0 +1,56 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 444" role="img">
+  <title>A value enters Split only with a proof, through either of two doors, and every value inside carries it</title>
+  <desc>Top: two doors into the type Split, side by side, each carrying a proof card. Left door, a literal in the file: stable 9000, canary 1000, with the proof card total := by decide, checked once when Lean checks the file. Right door, the smart constructor Split.ofCanary? c for a number c that arrives while the service runs: the test c ≤ 10000 runs on each call, and the proof card total := by omega was checked once, for every c. From the right door a dashed exit marked with a cross leads nowhere: none, no value. Solid arrows lead from both doors down into a dashed fenced region labelled values of Split. Inside the fence, a card with stable := 9500, canary := 500 and a proof field total. An arrow labelled shift leads to a second card, stable := 9400, canary := 600, whose proof field is a dotted box marked proof owed: every operation that builds a new value must prove total again. Under the cards: a function that receives a Split gets total with no check. Last line: a value enters Split only with a proof, and nothing inside checks the sum again.</desc>
+  <defs>
+    <marker id="i74ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="10" y="16">TWO DOORS IN, EACH WITH A PROOF</text>
+
+  <rect class="fig-line-accent" x="6" y="26" width="140" height="114" rx="6"/>
+  <text class="fig-goal" x="76" y="44" text-anchor="middle">a literal</text>
+  <line class="fig-line" x1="16" y1="52" x2="136" y2="52"/>
+  <text class="fig-ink" x="76" y="68" text-anchor="middle">stable 9000,</text>
+  <text class="fig-ink" x="76" y="81" text-anchor="middle">canary 1000</text>
+  <g class="fig-card"><rect x="16" y="90" width="120" height="22" rx="3"/></g>
+  <text class="fig-accent" x="76" y="105" text-anchor="middle">total := by decide</text>
+  <text class="fig-muted" x="76" y="130" text-anchor="middle">checked once</text>
+
+  <rect class="fig-line-accent" x="154" y="26" width="140" height="114" rx="6"/>
+  <text class="fig-goal" x="224" y="44" text-anchor="middle">Split.ofCanary? c</text>
+  <line class="fig-line" x1="164" y1="52" x2="284" y2="52"/>
+  <text class="fig-ink" x="224" y="68" text-anchor="middle">test c ≤ 10000</text>
+  <text class="fig-muted" x="224" y="81" text-anchor="middle">runs on each call</text>
+  <g class="fig-card"><rect x="164" y="90" width="120" height="22" rx="3"/></g>
+  <text class="fig-accent" x="224" y="105" text-anchor="middle">total := by omega</text>
+  <text class="fig-muted" x="224" y="130" text-anchor="middle">once, for every c</text>
+
+  <path class="fig-arrow" d="M76 140 L76 218" marker-end="url(#i74ah)"/>
+  <path class="fig-arrow" d="M212 140 L212 218" marker-end="url(#i74ah)"/>
+  <text class="fig-label" x="206" y="184" text-anchor="end">some</text>
+  <path class="fig-arrow dead" d="M268 140 L268 160" marker-end="url(#i74ah)"/>
+  <text class="fig-failed" x="294" y="176" text-anchor="end">✗ none:</text>
+  <text class="fig-failed" x="294" y="189" text-anchor="end">no value</text>
+
+  <rect class="fig-fence" x="6" y="222" width="288" height="168" rx="10"/>
+  <text class="fig-label" x="16" y="240">INSIDE: VALUES OF Split</text>
+  <g class="fig-card"><rect x="14" y="250" width="112" height="66" rx="4"/></g>
+  <text class="fig-ink" x="22" y="267">stable := 9500</text>
+  <text class="fig-ink" x="22" y="281">canary := 500</text>
+  <line class="fig-line" x1="20" y1="289" x2="120" y2="289"/>
+  <text class="fig-accent" x="22" y="306">total : a proof</text>
+  <path class="fig-arrow" d="M128 283 L170 283" marker-end="url(#i74ah)"/>
+  <text class="fig-label" x="149" y="274" text-anchor="middle">shift</text>
+  <g class="fig-card"><rect x="172" y="250" width="114" height="66" rx="4"/></g>
+  <text class="fig-ink" x="180" y="267">stable := 9400</text>
+  <text class="fig-ink" x="180" y="281">canary := 600</text>
+  <rect class="fig-open" x="178" y="292" width="102" height="18" rx="3"/>
+  <text class="fig-muted" x="229" y="305" text-anchor="middle">proof owed</text>
+  <text class="fig-muted" x="150" y="336" text-anchor="middle">every operation that builds a value</text>
+  <text class="fig-muted" x="150" y="349" text-anchor="middle">owes a new proof of total</text>
+  <text class="fig-ink" x="150" y="370" text-anchor="middle">a function that receives a Split</text>
+  <text class="fig-ink" x="150" y="383" text-anchor="middle">gets total with no check</text>
+
+  <text class="fig-goal" x="150" y="414" text-anchor="middle">a value enters Split only with a proof;</text>
+  <text class="fig-goal" x="150" y="428" text-anchor="middle">nothing inside checks the sum again</text>
+</svg>

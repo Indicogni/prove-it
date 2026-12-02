@@ -1,0 +1,5 @@
+22-02-ex2  ShippingTotal.lean  (theorem checkout_bound, theorem checkout_bound_witness)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/02-ex2-shipping-total/ShippingTotal.lean:94:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/02-ex2-shipping-total/ShippingTotal.lean:106:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry checkout_bound checkout_bound_witness); fill the GAP regions next

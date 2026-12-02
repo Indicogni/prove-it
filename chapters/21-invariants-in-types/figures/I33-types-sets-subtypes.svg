@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 474" role="img">
+  <title>A subtype is a new type whose values are pairs of a value and a proof; a set only marks some values of a type, and they keep that type</title>
+  <desc>Three panels. Panel 1, the type Nat: a fenced region holding the natural numbers 0, 1, 443, 8080, 65535, 65536, 70000 and so on; every natural number is a value of this one type. Panel 2, a set of Nat: the same fenced region with the same values; an outline marks the ones with n below 65536 (0, 1, 443, 8080, 65535). The marked numbers are still values of type Nat; the predicate only picks some of them out. Panel 3, the subtype written with braces and two slashes, n of type Nat such that n is below 65536, named Port: a separate fenced region, beside a small Nat region. Its values are pairs, a number with a proof: 8080 with its proof, 443 with its proof. An arrow labelled Port.parse? leads from the number 8080 in Nat into the pair for 8080 in the new region: the door, which checks the bound. An arrow labelled .val leads from the pair for 443 back to the number 443 in Nat. From 70000, a dashed arrow ends in a cross and the word none: no proof exists, so it cannot enter. Each value of the subtype is a number together with its proof, and .val gives the number back.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="6" y="6" width="288" height="108" rx="10"/>
+  <text class="fig-label" x="16" y="24">1 · THE TYPE Nat</text>
+  <rect class="fig-fence" x="14" y="34" width="272" height="54" rx="8"/>
+  <text class="fig-ink" x="40" y="55" text-anchor="middle">0</text>
+  <text class="fig-ink" x="80" y="55" text-anchor="middle">1</text>
+  <text class="fig-ink" x="124" y="55" text-anchor="middle">443</text>
+  <text class="fig-ink" x="178" y="55" text-anchor="middle">8080</text>
+  <text class="fig-ink" x="244" y="55" text-anchor="middle">65535</text>
+  <text class="fig-ink" x="60" y="77" text-anchor="middle">65536</text>
+  <text class="fig-ink" x="124" y="77" text-anchor="middle">70000</text>
+  <text class="fig-ink" x="178" y="77" text-anchor="middle">…</text>
+  <text class="fig-muted" x="150" y="104" text-anchor="middle">every natural number: one type</text>
+  <rect class="fig-fill" x="6" y="122" width="288" height="120" rx="10"/>
+  <text class="fig-label" x="16" y="140">2 · A SET OF Nat: THE n WITH n &lt; 65536</text>
+  <rect class="fig-fence" x="14" y="150" width="272" height="54" rx="8"/>
+  <rect class="fig-line-accent" x="22" y="158" width="256" height="20" rx="6"/>
+  <text class="fig-ink" x="40" y="172" text-anchor="middle">0</text>
+  <text class="fig-ink" x="80" y="172" text-anchor="middle">1</text>
+  <text class="fig-ink" x="124" y="172" text-anchor="middle">443</text>
+  <text class="fig-ink" x="178" y="172" text-anchor="middle">8080</text>
+  <text class="fig-ink" x="244" y="172" text-anchor="middle">65535</text>
+  <text class="fig-ink" x="60" y="195" text-anchor="middle">65536</text>
+  <text class="fig-ink" x="124" y="195" text-anchor="middle">70000</text>
+  <text class="fig-ink" x="178" y="195" text-anchor="middle">…</text>
+  <text class="fig-muted" x="150" y="220" text-anchor="middle">the same values, still of type Nat;</text>
+  <text class="fig-muted" x="150" y="234" text-anchor="middle">the predicate only marks some of them</text>
+  <rect class="fig-fill" x="6" y="250" width="288" height="218" rx="10"/>
+  <text class="fig-label" x="16" y="268">3 · A SUBTYPE: A NEW TYPE OF PAIRS</text>
+  <text class="fig-goal" x="150" y="284" text-anchor="middle">{n : Nat // n &lt; 65536}</text>
+  <rect class="fig-fence" x="14" y="296" width="60" height="112" rx="8"/>
+  <text class="fig-muted" x="44" y="312" text-anchor="middle">Nat</text>
+  <text class="fig-ink" x="44" y="340" text-anchor="middle">8080</text>
+  <text class="fig-ink" x="44" y="368" text-anchor="middle">443</text>
+  <text class="fig-ink" x="44" y="396" text-anchor="middle">70000</text>
+  <rect class="fig-fence" x="160" y="296" width="126" height="112" rx="8"/>
+  <text class="fig-muted" x="223" y="312" text-anchor="middle">Port</text>
+  <rect class="fig-fill" x="168" y="327" width="110" height="20" rx="5"/>
+  <text class="fig-ink" x="223" y="341" text-anchor="middle">⟨8080, proof⟩</text>
+  <rect class="fig-fill" x="168" y="355" width="110" height="20" rx="5"/>
+  <text class="fig-ink" x="223" y="369" text-anchor="middle">⟨443, proof⟩</text>
+  <text class="fig-ink" x="223" y="396" text-anchor="middle">…</text>
+  <path class="fig-arrow" d="M76 336 L164 337" marker-end="url(#ah)"/>
+  <text class="fig-label" x="118" y="328" text-anchor="middle">Port.parse?</text>
+  <path class="fig-arrow" d="M166 366 L80 364" marker-end="url(#ah)"/>
+  <text class="fig-label" x="122" y="357" text-anchor="middle">.val</text>
+  <path class="fig-arrow dead" d="M80 392 L108 392"/>
+  <text class="fig-failed" x="112" y="396">✗ none</text>
+  <text class="fig-muted" x="150" y="428" text-anchor="middle">each value: a number with its proof;</text>
+  <text class="fig-muted" x="150" y="442" text-anchor="middle">.val gives the number back in Nat;</text>
+  <text class="fig-muted" x="150" y="456" text-anchor="middle">70000 cannot enter: no proof exists</text>
+</svg>

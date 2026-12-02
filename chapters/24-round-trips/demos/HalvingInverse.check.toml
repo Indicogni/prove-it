@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-01 two-handed math half ("the halving inverse"): a left
+# inverse says nothing about points off the image. Revisits 12-01's `half` (HalfInjective).
+expect = "pass"

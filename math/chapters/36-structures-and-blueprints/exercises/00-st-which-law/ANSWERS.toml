@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes: identity, inverse, associativity or hypothesis.
+# README.md, next to this file, has the chain of equalities in full.
+
+# 1. From 1 * a to (g⁻¹ * g) * a.
+[second_equals]
+answer = ""
+
+# 2. From (g⁻¹ * g) * a to g⁻¹ * (g * a).
+[third_equals]
+answer = ""
+
+# 3. From g⁻¹ * (g * a) to g⁻¹ * (g * b).
+[fourth_equals]
+answer = ""
+
+# 4. From 1 * b to b.
+[seventh_equals]
+answer = ""

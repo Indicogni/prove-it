@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Review 22: the region g1 starts at the teammate's theorem header and carries `-- @shipped`
+# (AUTHORING §7.6, a review whose flaw is in a statement). The statement is pinned by the hidden
+# fragment, as in 20-review (DECISIONS/open-20-review-statement-lock.md).
+expect     = "error decide-failed"
+goal       = "pass"
+witness    = ["spend_witness"]
+hypotheses = "all-used"
+hidden     = "Hidden.lean"

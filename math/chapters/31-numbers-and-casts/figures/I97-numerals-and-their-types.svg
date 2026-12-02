@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" role="img">
+  <title>A numeral has no type of its own: an annotation decides it, else a neighbour of known type, else the default ℕ; a decimal point with nothing else deciding gives Float, not ℝ</title>
+  <desc>At the top, four dashed boxes stand side by side, one per number system: ℕ, natural; ℤ, integer; ℚ, rational; ℝ, real. Each box holds the same numeral, 2. A line under them says: four different objects, all written 2. Below, three cards give the rules Lean applies, in order, to choose which one a 2 in your text is. Card 1: an annotation says the type; (2 : ℝ) gives ℝ. Card 2: else, a neighbour of known type decides; in x + 2, with x a real number, the 2 is real too. Card 3: else, the default; a 2 on its own is a natural number, ℕ. Small arrows labelled no lead from each card to the next. At the bottom, a separate dashed box labelled Float: a numeral with a decimal point and nothing else deciding, no annotation and no neighbour of known type, such as 3.5 on its own, gives Float; next to a real number, as in x + 3.5, it is real, the machine's floating-point type, not ℝ.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">ONE NUMERAL, FOUR NUMBER SYSTEMS</text>
+
+  <!-- Four types, the same numeral in each -->
+  <rect class="fig-fence" x="10" y="24" width="68" height="58" rx="6"/>
+  <rect class="fig-fence" x="81" y="24" width="68" height="58" rx="6"/>
+  <rect class="fig-fence" x="152" y="24" width="68" height="58" rx="6"/>
+  <rect class="fig-fence" x="223" y="24" width="68" height="58" rx="6"/>
+  <text class="fig-label" x="44" y="40" text-anchor="middle">ℕ</text>
+  <text class="fig-label" x="115" y="40" text-anchor="middle">ℤ</text>
+  <text class="fig-label" x="186" y="40" text-anchor="middle">ℚ</text>
+  <text class="fig-label" x="257" y="40" text-anchor="middle">ℝ</text>
+  <text class="fig-goal" x="44" y="58" text-anchor="middle">2</text>
+  <text class="fig-goal" x="115" y="58" text-anchor="middle">2</text>
+  <text class="fig-goal" x="186" y="58" text-anchor="middle">2</text>
+  <text class="fig-goal" x="257" y="58" text-anchor="middle">2</text>
+  <text class="fig-muted" x="44" y="75" text-anchor="middle">natural</text>
+  <text class="fig-muted" x="115" y="75" text-anchor="middle">integer</text>
+  <text class="fig-muted" x="186" y="75" text-anchor="middle">rational</text>
+  <text class="fig-muted" x="257" y="75" text-anchor="middle">real</text>
+  <text class="fig-ink" x="150" y="100" text-anchor="middle">four different objects, all written 2</text>
+
+  <text class="fig-tag" x="12" y="124">WHICH ONE? LEAN ASKS IN THIS ORDER</text>
+
+  <!-- Rule 1 -->
+  <g class="fig-card"><rect x="12" y="132" width="276" height="44" rx="6"/></g>
+  <text class="fig-goal" x="22" y="150">1  an annotation says the type</text>
+  <text class="fig-ink" x="34" y="167">(2 : ℝ)</text>
+  <text class="fig-label" x="278" y="167" text-anchor="end">gives ℝ</text>
+  <path class="fig-arrow" d="M24 178 V194" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="32" y="190">no annotation</text>
+
+  <!-- Rule 2 -->
+  <g class="fig-card"><rect x="12" y="198" width="276" height="44" rx="6"/></g>
+  <text class="fig-goal" x="22" y="216">2  a neighbour of known type</text>
+  <text class="fig-ink" x="34" y="233">x + 2, with x real</text>
+  <text class="fig-label" x="278" y="233" text-anchor="end">gives ℝ</text>
+  <path class="fig-arrow" d="M24 244 V260" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="32" y="256">no neighbour decides</text>
+
+  <!-- Rule 3 -->
+  <g class="fig-card"><rect x="12" y="264" width="276" height="44" rx="6"/></g>
+  <text class="fig-goal" x="22" y="282">3  the default</text>
+  <text class="fig-ink" x="34" y="299">2 on its own</text>
+  <text class="fig-label" x="278" y="299" text-anchor="end">gives ℕ</text>
+
+  <!-- The decimal point -->
+  <rect class="fig-fence" x="12" y="322" width="276" height="54" rx="6"/>
+  <text class="fig-goal" x="22" y="340">a decimal point, nothing else deciding</text>
+  <text class="fig-ink" x="34" y="356">3.5 alone</text>
+  <text class="fig-label" x="278" y="356" text-anchor="end">gives Float</text>
+  <text class="fig-muted" x="278" y="370" text-anchor="end">the machine's type, not ℝ</text>
+</svg>

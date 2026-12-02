@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 34-01-st. The states are the ones `./prove goals` prints for
+# demos/WrongSubsetAttempt.lean (anchors w1 to w4). Answers are compared after trimming, collapsing
+# spaces and dropping spaces next to operators and brackets.
+
+[dead_line]
+answer = ["apply Finset.card_le_card", "apply Finset.card_le_card -- @at w2"]
+lesson = "34-01"
+hint = "read the goal after each line; at which line does the goal stop being a true statement?"
+
+[missing]
+answer = ["0"]
+lesson = "34-01"
+hint = "list the elements of `Finset.range 4`: where does it start?"
+
+[statement_true]
+answer = ["yes"]
+lesson = "34-01"
+hint = "compute both sizes; the statement compares numbers, not sets"

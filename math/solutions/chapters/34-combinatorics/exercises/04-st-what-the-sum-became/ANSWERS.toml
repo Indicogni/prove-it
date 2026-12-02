@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 34-04-st. One string per answer; the README names the form asked for (the
+# left side as Lean prints it; full lemma names).
+
+[hs_left]
+answer = "Finset.univ.card • 4"
+
+[univ_card]
+answer = "Finset.card_univ"
+
+[smul_to_mul]
+answer = "smul_eq_mul"

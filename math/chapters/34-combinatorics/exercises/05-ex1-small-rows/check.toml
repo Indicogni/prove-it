@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 34-05-ex1 warm-up (stage IV: blank proof of a locked statement). The item practises `fin_cases`:
+# it must occur in the proof, and `interval_cases` is denied. The check reads occurrence only: a
+# `fin_cases` line that does not contribute to the proof would still satisfy it.
+expect          = "sorry row_three_symm row_three_symm_witness"
+goal            = "pass"
+locked          = ["row_three_symm", "row_three_symm_witness"]
+witness         = ["row_three_symm_witness"]
+witness_applies = { row_three_symm_witness = "row_three_symm" }
+hypotheses      = "all-used"
+search          = true
+tactics_require = { row_three_symm = ["fin_cases"] }
+tactics_deny    = ["interval_cases"]

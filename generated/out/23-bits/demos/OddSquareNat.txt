@@ -1,0 +1,10 @@
+23-bits/demos/OddSquareNat  OddSquareNat.lean
+elaborated: 1 error (line 12: omega could not prove the goal:)
+chapters/23-bits/demos/OddSquareNat.lean:12:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+where
+ a := ↑n / 2
+ b := ↑(n * n) / 8
+as expected: error omega-failed

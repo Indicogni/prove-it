@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the output of
+# math/chapters/31-numbers-and-casts/demos/RealsDoNotCompute.lean first.
+
+# 1. The term that the decide message says reduction got stuck at, copied from the message.
+[stuck_at]
+answer = ""
+
+# 2. The last instance the decide message says it unfolded: the one for equality of real numbers.
+[instance]
+answer = ""
+
+# 3. What Lean says about simp, copied from its message.
+[simp_says]
+answer = ""
+
+# 4. Why all three moves fail: one letter, A, B or C (README.md lists them).
+[why]
+answer = ""

@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 30-05-st. Sources: the two pinned errors of demos/NatSubHasNoGroup.lean
+# ("failed to synthesize instance of type class AddGroup ℕ"; the type mismatch whose "has type"
+# line holds `Zero.toOfNat0` and whose expected line holds `instOfNatNat 0`), the pp.all fence of
+# demos/HiddenDifferences.lean for ℕ (`instSubNat`), and its rewrite failure (pattern
+# `0 ≤ ?m - ?m`).
+
+# 1. The type class instance Lean failed to find for `sub_nonneg` on ℕ.
+[missing_instance]
+answer = ["AddGroup ℕ", "AddGroup Nat", "AddGroup"]
+lesson = "30-05"
+hint = "the first error names it on the line after \"failed to synthesize instance of type class\""
+
+# 2. Which error to fix first, and why the other goes with it.
+[fix_first]
+answer = ["b", "B"]
+lesson = "30-05"
+hint = "Lean records an error and keeps going; read which instance the lemma's 0 on the has-type line is built from"
+
+# 3. Under pp.all, the instance HSub.hSub uses for subtraction on ℕ.
+[nat_sub_instance]
+answer = ["instSubNat"]
+lesson = "30-05"
+hint = "in the ℕ fence, look inside @instHSub.{0} Nat …"
+
+# 4. The pattern `rw [sub_nonneg]` looked for.
+[rw_pattern]
+answer = ["b"]
+lesson = "30-05"
+hint = "the message prints the pattern on the line after \"Did not find an occurrence of the pattern\""

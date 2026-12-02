@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-01 (deeper fold). Batteries' `by_contra` uses `Decidable.byContradiction` when Lean
+# finds a `Decidable` instance for the goal and `Classical.byContradiction` otherwise (docstring of
+# `by_contra` in Batteries/Tactic/Init.lean on the pin), so only the abstract proposition pulls in
+# Classical.choice. Which instance is found is a fact about this pin.
+expect         = "pass"
+version_scoped = true

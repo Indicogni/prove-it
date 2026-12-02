@@ -1,0 +1,10 @@
+21-04-ex2  PoolNeverEmpty.lean  (theorem append_two_pools, theorem append_one_pool, theorem toList_append, theorem length_append, theorem toList_length_pos, theorem length_lt_append, def NonEmptyList.append)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/04-ex2-a-pool-never-empty/PoolNeverEmpty.lean:30:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/04-ex2-a-pool-never-empty/PoolNeverEmpty.lean:38:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/04-ex2-a-pool-never-empty/PoolNeverEmpty.lean:46:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/04-ex2-a-pool-never-empty/PoolNeverEmpty.lean:54:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/04-ex2-a-pool-never-empty/PoolNeverEmpty.lean:61:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/04-ex2-a-pool-never-empty/PoolNeverEmpty.lean:68:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/04-ex2-a-pool-never-empty/PoolNeverEmpty.lean:74:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry NonEmptyList.append append_two_pools append_one_pool toList_append length_append toList_length_pos length_lt_append); fill the GAP regions next

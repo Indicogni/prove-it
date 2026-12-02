@@ -1,0 +1,10 @@
+21-invariants-in-types/demos/StatusOf  StatusOf.lean
+elaborated: 1 error (line 11: failed to prove index is valid, possible solutions:)
+chapters/21-invariants-in-types/demos/StatusOf.lean:11:49: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+fields : Array String
+⊢ 2 < fields.size
+as expected: error index-unproved

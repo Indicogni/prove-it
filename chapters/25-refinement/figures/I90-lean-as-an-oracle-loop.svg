@@ -1,0 +1,74 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 494" role="img">
+  <title>Differential testing feeds the same requests to the implementation and the spec, shrinks any disagreement to a regression test, and covers only what it runs: every sequence of up to three requests was checked, longer ones were only sampled</title>
+  <desc>Top part, the loop. A seed goes into a generator, which writes request lines. The same lines feed two boxes stacked in a column: on top, the implementation under test, marked not proved; below it, the Lean spec, with the words "the write log is proved to refine it", as lessons 25-01 and 25-03 prove; the spec itself is not proved, it is the definition. Each box sends its replies right, into a box that compares the replies line by line. Two exits leave the compare box. When the replies agree, an arrow runs back along the bottom and up the left side to the seed card, labelled "agree: next seed". When they differ, an arrow marked with a cross and the word differ leads down to a shrinker that drops one request at a time, and from there to a locally minimal failing sequence, kept as a test. Bottom part, a panel: a fenced region labelled all request sequences. On the left, a shaded box: length 3 or less, every sequence checked, with a tick and the words no difference. On the right, the sequences of length 4 or more: a scatter of small dots, the sampled sequences of the 8-request run, and among them a dashed circle with a cross, the bug. Across the bottom: up to 3, checked; from 4, sampled.</desc>
+  <defs>
+    <marker id="ah90" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="14">THE LOOP</text>
+  <g class="fig-card"><rect x="8" y="24" width="80" height="30" rx="6"/></g>
+  <text class="fig-goal" x="48" y="43" text-anchor="middle">seed</text>
+  <path class="fig-arrow" d="M88 39 H108" marker-end="url(#ah90)"/>
+  <g class="fig-card"><rect x="110" y="24" width="84" height="30" rx="6"/></g>
+  <text class="fig-goal" x="152" y="43" text-anchor="middle">generator</text>
+  <path class="fig-arrow" d="M194 39 H212" marker-end="url(#ah90)"/>
+  <g class="fig-card"><rect x="214" y="22" width="78" height="34" rx="6"/></g>
+  <text class="fig-goal" x="253" y="36" text-anchor="middle">request</text>
+  <text class="fig-goal" x="253" y="50" text-anchor="middle">lines</text>
+  <path class="fig-line" d="M253 56 V60 H22 V159"/>
+  <path class="fig-arrow" d="M22 101 H30" marker-end="url(#ah90)"/>
+  <path class="fig-arrow" d="M22 159 H30" marker-end="url(#ah90)"/>
+  <text class="fig-muted" x="122" y="73" text-anchor="middle">the same lines to both</text>
+  <g class="fig-card"><rect x="32" y="80" width="154" height="44" rx="8"/></g>
+  <text class="fig-goal" x="109" y="98" text-anchor="middle">implementation</text>
+  <text class="fig-muted" x="109" y="114" text-anchor="middle">under test, not proved</text>
+  <g class="fig-card"><rect x="32" y="136" width="154" height="48" rx="8"/></g>
+  <text class="fig-goal" x="109" y="152" text-anchor="middle">Lean spec</text>
+  <text class="fig-muted" x="109" y="166" text-anchor="middle">the write log is</text>
+  <text class="fig-muted" x="109" y="179" text-anchor="middle">proved to refine it</text>
+  <path class="fig-arrow" d="M186 101 H206" marker-end="url(#ah90)"/>
+  <path class="fig-arrow" d="M186 159 H206" marker-end="url(#ah90)"/>
+  <g class="fig-card"><rect x="208" y="80" width="84" height="104" rx="8"/></g>
+  <text class="fig-goal" x="250" y="110" text-anchor="middle">compare</text>
+  <text class="fig-muted" x="250" y="128" text-anchor="middle">replies,</text>
+  <text class="fig-muted" x="250" y="142" text-anchor="middle">line by</text>
+  <text class="fig-muted" x="250" y="156" text-anchor="middle">line</text>
+  <path class="fig-arrow" d="M226 184 V198 H12 V58" marker-end="url(#ah90)"/>
+  <text class="fig-ink" x="24" y="213">agree: next seed</text>
+  <path class="fig-arrow" d="M272 184 V222" marker-end="url(#ah90)"/>
+  <text class="fig-failed" x="266" y="213" text-anchor="end">✗ differ</text>
+  <g class="fig-card"><rect x="150" y="224" width="142" height="36" rx="8"/></g>
+  <text class="fig-goal" x="221" y="239" text-anchor="middle">shrinker</text>
+  <text class="fig-muted" x="221" y="253" text-anchor="middle">drops one request</text>
+  <path class="fig-arrow" d="M221 260 V272" marker-end="url(#ah90)"/>
+  <rect class="fig-line-accent" x="150" y="274" width="142" height="48" rx="8"/>
+  <text class="fig-goal" x="221" y="290" text-anchor="middle">a locally minimal</text>
+  <text class="fig-goal" x="221" y="303" text-anchor="middle">failing sequence,</text>
+  <text class="fig-goal" x="221" y="316" text-anchor="middle">kept as a test</text>
+  <text class="fig-muted" x="12" y="246">the same seed gives</text>
+  <text class="fig-muted" x="12" y="260">the same requests,</text>
+  <text class="fig-muted" x="12" y="274">so every failure</text>
+  <text class="fig-muted" x="12" y="288">can be replayed</text>
+  <rect class="fig-fence" x="6" y="336" width="288" height="134" rx="10"/>
+  <text class="fig-label" x="14" y="352">ALL REQUEST SEQUENCES</text>
+  <rect class="fig-fill" x="14" y="362" width="128" height="80" rx="12"/>
+  <text class="fig-goal" x="78" y="380" text-anchor="middle">length ≤ 3</text>
+  <text class="fig-ink" x="78" y="396" text-anchor="middle">every sequence</text>
+  <text class="fig-ink" x="78" y="410" text-anchor="middle">checked:</text>
+  <text class="fig-closed" x="78" y="428" text-anchor="middle">✓ no difference</text>
+  <text class="fig-goal" x="220" y="376" text-anchor="middle">length ≥ 4</text>
+  <circle class="fig-dot" cx="164" cy="392" r="2.5"/>
+  <circle class="fig-dot" cx="182" cy="406" r="2.5"/>
+  <circle class="fig-dot" cx="198" cy="390" r="2.5"/>
+  <circle class="fig-dot" cx="172" cy="424" r="2.5"/>
+  <circle class="fig-dot" cx="206" cy="430" r="2.5"/>
+  <circle class="fig-dot" cx="276" cy="394" r="2.5"/>
+  <circle class="fig-dot" cx="282" cy="420" r="2.5"/>
+  <circle class="fig-dot" cx="214" cy="412" r="2.5"/>
+  <circle class="fig-arrow dead" cx="248" cy="408" r="8"/>
+  <text class="fig-failed" x="248" y="412" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="248" y="432" text-anchor="middle">the bug</text>
+  <text class="fig-ink" x="220" y="452" text-anchor="middle">• sampled: the</text>
+  <text class="fig-ink" x="220" y="465" text-anchor="middle">8-request run</text>
+  <text class="fig-goal" x="150" y="488" text-anchor="middle">up to 3: checked · from 4: sampled</text>
+</svg>

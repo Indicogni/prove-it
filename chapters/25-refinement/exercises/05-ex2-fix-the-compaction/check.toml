@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# `FixCompaction.reply.match_1` is in the vocabulary because Lean reuses the matcher of the supplied
+# `reply` for a learner's `match` on an `Option String`, and check 11 would refuse the learner's own
+# `match` by that generated name (DECISIONS/open-25-ai1-match-aux.md).
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["Imp.compact"]
+hidden       = "Hidden.lean"
+witness      = "none reason=the checks are evaluations of the learner's definition, not theorems with hypotheses"
+hypotheses   = "all-used"
+search       = true
+vocabulary   = ["Imp", "Array", "List", "Option", "Prod", "String", "Bool", "Nat", "Id", "ForIn", "ForInStep", "Monad", "Bind", "Pure", "Applicative", "Functor", "Membership", "HAppend", "Append", "BEq", "Decidable", "inferInstance", "FixCompaction.reply.match_1", "if", "match", "constructors"]

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 20-05-st (read the proof state): a teammate's attempt at a fold lemma, stepped in Proof Theater
+# and with `./prove goals`. The learner reads the states and writes the answers in the item's
+# ANSWERS.toml; the protected answers are in the solutions mirror.
+expect = "error omega-failed"

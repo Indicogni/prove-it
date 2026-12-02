@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/SimpThroughIf  SimpThroughIf.lean
+elaborated: no errors
+as expected: sorry inUse_le_three

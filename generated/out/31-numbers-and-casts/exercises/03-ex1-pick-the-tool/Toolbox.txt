@@ -1,0 +1,7 @@
+31-03-ex1  Toolbox.lean  (theorem square_of_sum, theorem square_of_diff, theorem mean_le_upper, theorem sum_sq_add_one_pos, theorem tenths, theorem mean_le_upper_witness)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/03-ex1-pick-the-tool/Toolbox.lean:30:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/03-ex1-pick-the-tool/Toolbox.lean:36:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/03-ex1-pick-the-tool/Toolbox.lean:42:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/03-ex1-pick-the-tool/Toolbox.lean:48:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry square_of_diff mean_le_upper sum_sq_add_one_pos tenths mean_le_upper_witness); fill the GAP regions next

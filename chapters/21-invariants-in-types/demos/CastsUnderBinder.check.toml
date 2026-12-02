@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-03. `omega` works on linear facts in the context and does not open `∀ x ∈ lengths, …`; it
+# introduces the goal's binder and finds no usable fact about `x`. `exact_mod_cast` normalises
+# the casts on both sides and matches them. `lengths_below_omega` is kept with `sorry`.
+expect = "sorry lengths_below_omega"

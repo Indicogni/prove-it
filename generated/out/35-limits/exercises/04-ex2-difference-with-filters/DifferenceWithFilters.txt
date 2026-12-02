@@ -1,0 +1,4 @@
+35-04-ex2  DifferenceWithFilters.lean  (theorem tendsto_sub', theorem tendsto_sub'_witness)
+elaborated: no errors
+math/chapters/35-limits/exercises/04-ex2-difference-with-filters/DifferenceWithFilters.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry tendsto_sub' tendsto_sub'_witness); fill the GAP regions next

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-02 (CONCEPTS, the 21-02-st item). In the `isFalse` case the context holds `¬p.val < 65536`,
+# but the proof of `p.val < 65536` is the field `p.property` inside the value, not a hypothesis, so
+# `contradiction` finds no clash. Owned by the 21-02 builder.
+expect = "error contradiction-failed"

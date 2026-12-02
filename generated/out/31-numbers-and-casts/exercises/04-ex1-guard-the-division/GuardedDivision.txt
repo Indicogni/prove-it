@@ -1,0 +1,7 @@
+31-04-ex1  GuardedDivision.lean  (theorem div_self_guarded, theorem mul_self_le_of_le, theorem nonneg_int_is_nat, theorem div_mul_guarded, theorem sum_of_reciprocals, theorem mul_le_mul_self, theorem nonneg_int_succ)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/04-ex1-guard-the-division/GuardedDivision.lean:38:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/04-ex1-guard-the-division/GuardedDivision.lean:44:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/04-ex1-guard-the-division/GuardedDivision.lean:51:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/04-ex1-guard-the-division/GuardedDivision.lean:57:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

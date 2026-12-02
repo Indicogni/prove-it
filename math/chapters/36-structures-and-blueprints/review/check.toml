@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Review 36: one flaw in the teammate's pull request. The teammate's file elaborates; the ticket's
+# acceptance check below it, course text outside the regions, does not. The detector is a
+# definition the learner rewrites (`learner_defs`), and the two theorems about it are its kills.
+# Policy lesson 36-05 (the chapter's last).
+expect       = "error decide-failed"
+goal         = "pass"
+locked       = ["detector_rotation", "detector_flip"]
+learner_defs = ["detector"]
+kills        = ["detector_rotation", "detector_flip"]
+vocabulary   = ["MonoidHom", "OneHom", "DihedralGroup", "ZMod", "Units", "CommRing", "NonUnitalCommRing", "NonUnitalNonAssocCommRing", "NonUnitalNonAssocRing", "match", "if"]
+witness      = "none reason=neither locked theorem has hypotheses: each is a statement about named moves of the triangle"
+hypotheses   = "all-used"
+search       = true

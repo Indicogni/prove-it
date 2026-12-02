@@ -26,7 +26,7 @@ The outer node is the sum. Its right part is the whole product, a subtree. That 
 
 The hidden checks evaluate `eval` on the three sample trees, on a lone number, on a deeper tree that only the checks build and on a product with zero inside it, and `size` on the lone number, the first and third samples and the deeper tree. They compare each result with the number that ordinary arithmetic, or counting the nodes on paper, gives.
 
-The same `Expr` type comes back in the `stack-vm` capstone, where a compiler to a stack machine is proved to compute what `eval` computes.
+An extended expression type, with fields, comparisons and `Int`, comes back in the `stack-vm` capstone, where a compiler to a stack machine is proved to compute what its `eval` computes.
 
 File: `chapters/02-data-you-define/exercises/03-ex3-evaluate-an-expression/EvalExpr.lean`
 

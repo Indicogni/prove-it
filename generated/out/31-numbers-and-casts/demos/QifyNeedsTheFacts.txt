@@ -1,0 +1,8 @@
+31-numbers-and-casts/demos/QifyNeedsTheFacts  QifyNeedsTheFacts.lean
+elaborated: 1 error (line 31: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/QifyNeedsTheFacts.lean:31:39: error: unsolved goals
+lo hi : ℕ
+hle : lo ≤ hi
+h : 2 ∣ hi - lo
+⊢ ↑lo + ↑((hi - lo) / 2) = (↑lo + ↑hi) / 2
+as expected: unsolved

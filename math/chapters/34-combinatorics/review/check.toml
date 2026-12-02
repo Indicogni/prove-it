@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Review 34: one flaw in the teammate's proof. The starter elaborates; the grader refuses it. What
+# `decide` does on rows 30 and 64 of Pascal's triangle is pinned in demos/RowSumDecide.lean.
+expect     = "policy native_decide"
+goal       = "pass"
+locked     = ["groups_cover_every_word"]
+witness    = "none reason=groups_cover_every_word has no hypotheses: it is a closed statement about row 64"
+hypotheses = "all-used"
+search     = true

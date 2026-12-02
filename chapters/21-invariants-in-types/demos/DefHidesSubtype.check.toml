@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 21-02. `def` makes a new name that instance search and `ext` do not unfold; `abbrev` is unfolded,
+# so `Subtype.ext` (an `@[ext]` theorem in core) applies. The same holds for `omega`'s built-in
+# support for subtypes (21-04, 21-05): it adds the bound for `PortA` (`below_a`), not for `PortD`
+# (`below_d`). `eq_of_val_d` and `below_d` are kept with `sorry`.
+expect = "sorry eq_of_val_d below_d"

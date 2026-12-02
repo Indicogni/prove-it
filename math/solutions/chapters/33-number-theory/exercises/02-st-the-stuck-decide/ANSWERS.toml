@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 33-02-st, about demos/EuclidStuckAttempt.lean. The first error is the
+# `decide` line (anchor d1; fact 33-number-theory/demos/EuclidStuckAttempt first_error_line): reduction
+# stops at `(euclid 30 12).beq 6`, because `euclid` is defined by well-founded recursion and does
+# not unfold by reduction. The `rfl` try (anchor r1) fails for the same reason. Keep the line
+# number below equal to that fact when the demo changes.
+
+# 1. The line number of the first error Lean reports in the teammate's file.
+[first_error_line]
+answer = ["22"]
+lesson = "33-02"
+hint = "run ./prove check on the attempt: the summary line names the line of the first error"
+
+# 2. The expression the first message says reduction got stuck at, copied from the message.
+[stuck_at]
+answer = ["(euclid 30 12).beq 6", "Nat.beq (euclid 30 12) 6", "(euclid 30 12).beq 6 "]
+lesson = "33-02"
+hint = "read the last line of the decide message, after 'reduction got stuck at'"
+
+# 3. Does the second try, with rfl, prove the equation? Write yes or no, in lower case.
+[rfl_works]
+answer = ["no"]
+lesson = "33-02"
+hint = "Lean reports a second error, on the rfl line: read what it says about the two sides"

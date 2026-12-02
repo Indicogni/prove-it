@@ -1,0 +1,7 @@
+20-programs-that-do-things/demos/LoopNeedsShape  LoopNeedsShape.lean
+elaborated: 1 error (line 19: unsolved goals)
+chapters/20-programs-that-do-things/demos/LoopNeedsShape.lean:19:90: error: unsolved goals
+codes : Array Nat
+⊢ (forIn codes 0 fun c __s => if 500 ≤ c then pure (ForInStep.yield (__s + 1)) else pure (ForInStep.yield __s)).run =
+    Array.foldl (fun n c => if 500 ≤ c then n + 1 else n) 0 codes
+as expected: unsolved

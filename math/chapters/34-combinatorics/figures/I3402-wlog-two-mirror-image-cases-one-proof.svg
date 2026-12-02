@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>wlog proves the main case once and closes the mirror-image case with the main case, x and y swapped; neither case is dropped</title>
+  <desc>Top row, three cards for the order of two different elements x and y: x &lt; y, x = y and y &lt; x. The middle card, x = y, is dashed and crossed out; a short arrow below it leads to the words "excluded by hne", the hypothesis x ≠ y. An arrow goes down from x &lt; y to a solid card, the main case, with the hypothesis hxy : x &lt; y, the words "proved once" and a check mark with "closed". An arrow goes down from y &lt; x to a second solid card, the reduction goal, with the hypotheses hxy : ¬x &lt; y and H, the main case stated for every x and y, and a check mark with "closed by H y x". A curved arrow labelled "swap x and y" goes from the reduction goal into the main case. Under it, the step that makes the swap legal: from ¬x &lt; y and x ≠ y, it follows that y &lt; x, which is what H y x asks for. A note at the bottom says wlog proves the main case once and then closes the mirror case with it.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">two mirror-image cases</text>
+  <g class="fig-card"><rect x="8" y="26" width="88" height="40" rx="8"/></g>
+  <text class="fig-goal" x="52" y="50" text-anchor="middle">x &lt; y</text>
+  <g class="fig-card failed"><rect x="106" y="26" width="88" height="40" rx="8"/></g>
+  <text class="fig-ink" x="150" y="43" text-anchor="middle">x = y</text>
+  <text class="fig-failed" x="150" y="58" text-anchor="middle">✗ ruled out</text>
+  <g class="fig-card"><rect x="204" y="26" width="88" height="40" rx="8"/></g>
+  <text class="fig-goal" x="248" y="50" text-anchor="middle">y &lt; x</text>
+  <path class="fig-arrow dead" d="M150 68 L150 82" marker-end="url(#ah)"/>
+  <text class="fig-failed" x="150" y="98" text-anchor="middle">excluded by hne</text>
+  <path class="fig-arrow" d="M52 68 L52 110" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M248 68 L248 110" marker-end="url(#ah)"/>
+  <g class="fig-card closed"><rect x="8" y="114" width="136" height="96" rx="8"/></g>
+  <text class="fig-muted" x="76" y="132" text-anchor="middle">main case</text>
+  <text class="fig-ink" x="76" y="154" text-anchor="middle">hxy : x &lt; y</text>
+  <text class="fig-goal" x="76" y="176" text-anchor="middle">proved once</text>
+  <text class="fig-closed" x="76" y="198" text-anchor="middle">✓ closed</text>
+  <g class="fig-card closed"><rect x="156" y="114" width="136" height="96" rx="8"/></g>
+  <text class="fig-muted" x="224" y="132" text-anchor="middle">reduction goal</text>
+  <text class="fig-ink" x="224" y="150" text-anchor="middle">hxy : ¬x &lt; y</text>
+  <text class="fig-ink" x="224" y="166" text-anchor="middle">H: the main case</text>
+  <text class="fig-ink" x="224" y="181" text-anchor="middle">for every x, y</text>
+  <text class="fig-closed" x="224" y="200" text-anchor="middle">✓ closed by H y x</text>
+  <path class="fig-arrow" d="M200 214 Q150 250 100 216" marker-end="url(#ah)"/>
+  <text class="fig-label" x="150" y="262" text-anchor="middle">swap x and y</text>
+  <text class="fig-ink" x="150" y="280" text-anchor="middle">¬x &lt; y and x ≠ y give y &lt; x</text>
+  <text class="fig-muted" x="8" y="304">wlog: prove the main case once,</text>
+  <text class="fig-muted" x="8" y="318">then close the mirror case with it</text>
+</svg>

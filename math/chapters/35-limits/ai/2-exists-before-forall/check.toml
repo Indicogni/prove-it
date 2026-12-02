@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# AI item 35-ai2 (contract, flawed: spec-mismatch; revealed by the kills). The assistant's definition
+# ships in region s1 (`-- @shipped`) and, unchanged, as `assistantConv` outside the regions, so the
+# evidence theorem speaks about it after the learner replaces `Conv`. Policy lesson 35-01.
+# `search = true` until DECISIONS/open-35-construct-rows.md lands. `kills_recip_quarter` (fixer round 1)
+# refutes a slack definition such as `abs (a n - L) + abs (a n - L) < ε + 1`, which proves the
+# other three kills (vacuity/extra/Slack.lean).
+expect       = "sorry"
+goal         = "pass"
+locked       = ["holds_recip", "holds_const", "kills_alt", "kills_recip_quarter", "assistant_misses_recip"]
+learner_defs = ["Conv"]
+kills        = ["holds_recip", "holds_const", "kills_alt", "kills_recip_quarter"]
+vocabulary   = ["abs", "Real.lattice"]
+witness      = "none reason=no locked theorem has hypotheses; the kills name concrete sequences and a family, and holds_recip and holds_const show the definition holds somewhere"
+hypotheses   = "all-used"
+search       = true

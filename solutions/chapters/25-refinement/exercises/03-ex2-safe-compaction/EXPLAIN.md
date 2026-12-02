@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 25-03-ex2 · Model answer
+
+`spec compact` says that for every store and key, the compacted store reads the key as the store did, and the compacted log is no longer than the log. The first clause is the square for a stuttering step, taken one key at a time so the check can decide it; it rejects keeping the oldest entry, dropping tombstones before deduplicating, clearing the log, and keeping shadowed writes while dropping tombstones. The second clause rejects the compaction that writes the newest entry twice: every read is right, and the log can grow. The proof applies `replay_compactLog` at `seen = []` for the first clause and the helper `compactLog_length` for the second. The statement accepts a "compaction" that returns the store unchanged, and it says nothing about compaction running while clients write.

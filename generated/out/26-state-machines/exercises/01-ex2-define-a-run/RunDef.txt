@@ -1,0 +1,10 @@
+26-01-ex2  RunDef.lean  (theorem holds_two, theorem kills_stay, theorem holds_cycle, theorem kills_wrong_event, theorem kills_bad_second, theorem kills_wrong_end, def Run)
+elaborated: no errors
+chapters/26-state-machines/exercises/01-ex2-define-a-run/RunDef.lean:52:4: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/01-ex2-define-a-run/RunDef.lean:57:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/01-ex2-define-a-run/RunDef.lean:64:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/01-ex2-define-a-run/RunDef.lean:70:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/01-ex2-define-a-run/RunDef.lean:76:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/01-ex2-define-a-run/RunDef.lean:82:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/01-ex2-define-a-run/RunDef.lean:89:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

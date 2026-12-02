@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 32-05-st: the teammate's attempt. One field of `withinOne_equiv` cannot be finished; the proof
+# stops at `sorry`. Which field, and why, is the item's question (answers in the protected mirror).
+expect = "sorry withinOne_equiv"

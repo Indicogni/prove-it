@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The writes and the storage's rule are in README.md,
+# next to this file. For w1 to w6 write accept or refuse, in lower case.
+
+[w1]
+answer = ""
+
+[w2]
+answer = ""
+
+[w3]
+answer = ""
+
+[w4]
+answer = ""
+
+[w5]
+answer = ""
+
+[w6]
+answer = ""
+
+# The fence after all six writes: a number.
+[fence_after]
+answer = ""

@@ -1,0 +1,4 @@
+34-01-st  RangeFourLe.lean  (theorem range_four_le)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/01-st-the-wrong-subset/RangeFourLe.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry range_four_le); fill the GAP regions next

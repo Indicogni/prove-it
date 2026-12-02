@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 226" role="img">
+  <title>Frame 4: if each sequence is asked for the whole tolerance ε, the two errors add up to less than 2ε only, which is too wide for a goal of ε</title>
+  <desc>Stepped figure, frame 4 of 4, the failure case. Dots for the terms of the sum a + b after the threshold. A shaded band of half-width ε surrounds A + B, its edges dashed in the accent style: that band is the goal. A wider band of half-width 2ε is drawn with dashed lines in the failure style, labelled + 2ε and − 2ε. Several dots lie between the two bands, outside the goal, each with a cross beside it. Under the plot, with a cross: ε + ε = 2ε: too wide; the outer dashed lines are all the two promises give; the goal is the shaded band of half-width ε.</desc>
+  <rect class="fig-fill" x="72" y="68" width="220" height="44"/>
+  <path class="fig-fence" d="M72 68 H292 M72 112 H292"/>
+  <path class="fig-arrow dead" d="M72 46 H292 M72 134 H292"/>
+  <path class="fig-line" d="M72 90 H292"/>
+  <text class="fig-failed" x="68" y="50" text-anchor="end">+ 2ε</text>
+  <text class="fig-ink" x="68" y="72" text-anchor="end">+ ε</text>
+  <text class="fig-goal" x="68" y="94" text-anchor="end">A + B</text>
+  <text class="fig-ink" x="68" y="116" text-anchor="end">− ε</text>
+  <text class="fig-failed" x="68" y="138" text-anchor="end">− 2ε</text>
+  <circle class="fig-dot" cx="80" cy="80" r="2.8"/>
+  <circle class="fig-dot" cx="98" cy="124" r="2.8"/>
+  <text class="fig-failed" x="107" y="128" text-anchor="middle">✗</text>
+  <circle class="fig-dot" cx="116" cy="60" r="2.8"/>
+  <text class="fig-failed" x="125" y="64" text-anchor="middle">✗</text>
+  <circle class="fig-dot" cx="134" cy="104" r="2.8"/>
+  <circle class="fig-dot" cx="152" cy="54" r="2.8"/>
+  <text class="fig-failed" x="161" y="58" text-anchor="middle">✗</text>
+  <circle class="fig-dot" cx="170" cy="116" r="2.8"/>
+  <text class="fig-failed" x="179" y="120" text-anchor="middle">✗</text>
+  <circle class="fig-dot" cx="188" cy="72" r="2.8"/>
+  <circle class="fig-dot" cx="206" cy="126" r="2.8"/>
+  <text class="fig-failed" x="215" y="130" text-anchor="middle">✗</text>
+  <circle class="fig-dot" cx="224" cy="57" r="2.8"/>
+  <text class="fig-failed" x="233" y="61" text-anchor="middle">✗</text>
+  <circle class="fig-dot" cx="242" cy="102" r="2.8"/>
+  <circle class="fig-dot" cx="260" cy="62" r="2.8"/>
+  <text class="fig-failed" x="269" y="66" text-anchor="middle">✗</text>
+  <circle class="fig-dot" cx="278" cy="96" r="2.8"/>
+  <path class="fig-arrow" d="M72 162 H288"/>
+  <path class="fig-arrowhead" d="M292 162 l-6 -3 v6 z"/>
+  <text class="fig-muted" x="292" y="176" text-anchor="end">index n</text>
+  <text class="fig-tag" x="8" y="14">ASK EACH FOR ε: OVER BUDGET</text>
+  <text class="fig-failed" x="150" y="186" text-anchor="middle">✗ ε + ε = 2ε: too wide</text>
+  <text class="fig-ink" x="150" y="202" text-anchor="middle">the outer dashed lines: all the promises give</text>
+  <text class="fig-ink" x="150" y="217" text-anchor="middle">the shaded band: the goal, half-width ε</text>
+</svg>

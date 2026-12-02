@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md, next to this file, says which files to read.
+
+# 1. In TendsTo, which of ε, N and n is chosen first?
+[chosen_first]
+answer = ""
+
+# 2. N may depend on one of ε and n. Which one?
+[n_depends_on]
+answer = ""
+
+# 3. At the end of the `intro n hn` line, with n = 100: the largest ε > 0 for which the goal is
+#    false, as a fraction.
+[largest_failing_eps]
+answer = ""

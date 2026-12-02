@@ -1,0 +1,60 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "statements":
+ [{"text":
+   "def weakRoundTrip\n    (f : Decoder) : Prop :=\n  ∀ c : Sample,\n    c.1.length < 256 →\n      f (encodeFrame c.1)\n        = some (c.1, [])",
+   "name": "weakRoundTrip",
+   "label": "weak round trip: a frame alone comes back"},
+  {"text":
+   "def streamRoundTrip\n    (f : Decoder) : Prop :=\n  ∀ c : Sample,\n    c.1.length < 256 →\n      f (encodeFrame c.1 ++ c.2)\n        = some (c.1, c.2)",
+   "name": "streamRoundTrip",
+   "label": "stream round trip: a frame and its rest come back"},
+  {"text":
+   "def canonical\n    (f : Decoder) : Prop :=\n  ∀ c : Sample,\n    ∀ r ∈ f (c.1 ++ c.2),\n      c.1 ++ c.2 =\n        encodeFrame r.1 ++ r.2",
+   "name": "canonical",
+   "label": "canonical: what it accepts is a frame and its rest"},
+  {"text":
+   "def both\n    (f : Decoder) : Prop :=\n  ∀ c : Sample,\n    (c.1.length < 256 →\n      f (encodeFrame c.1 ++ c.2)\n        = some (c.1, c.2)) ∧\n    ∀ r ∈ f (c.1 ++ c.2),\n      c.1 ++ c.2 =\n        encodeFrame r.1 ++ r.2",
+   "name": "both",
+   "label": "both: stream round trip and canonical"}],
+ "source": "labs/models/mutation-arena/24-round-trips/FrameArena.lean",
+ "mutants":
+ [{"text":
+   "def decodeFrame : List UInt8 → Option (List UInt8 × List UInt8)\n  | [] => none\n  | len :: bytes => none",
+   "line": 29,
+   "kind": "systematic",
+   "killedBy": ["weakRoundTrip", "streamRoundTrip", "both"],
+   "id": "S1",
+   "before": "| len :: bytes => takeExact len.toNat bytes",
+   "after": "| len :: bytes => none"},
+  {"what":
+   "Takes the payload with List.take and the rest with List.drop: no Option to unwrap, and a short frame still decodes.",
+   "text":
+   "def decodeFrame : List UInt8 → Option (List UInt8 × List UInt8)\n  | [] => none\n  | len :: bytes => some (bytes.take len.toNat, bytes.drop len.toNat)",
+   "kind": "hand",
+   "killedBy": ["canonical", "both"],
+   "id": "H1"},
+  {"what":
+   "Returns the payload and an empty rest: one frame per buffer, so whatever follows it is dropped.",
+   "text":
+   "def decodeFrame : List UInt8 → Option (List UInt8 × List UInt8)\n  | [] => none\n  | len :: bytes =>\n    match takeExact len.toNat bytes with\n    | some (chunk, _) => some (chunk, [])\n    | none => none",
+   "kind": "hand",
+   "killedBy": ["streamRoundTrip", "canonical", "both"],
+   "id": "H2"},
+  {"what":
+   "Counts the length byte as part of the length, so it takes one payload byte too few.",
+   "text":
+   "def decodeFrame : List UInt8 → Option (List UInt8 × List UInt8)\n  | [] => none\n  | len :: bytes => takeExact (len.toNat - 1) bytes",
+   "kind": "hand",
+   "killedBy": ["weakRoundTrip", "streamRoundTrip", "canonical", "both"],
+   "id": "H3"},
+  {"what": "Ignores the length byte and reads to the end of the buffer.",
+   "text":
+   "def decodeFrame : List UInt8 → Option (List UInt8 × List UInt8)\n  | [] => none\n  | _ :: bytes => some (bytes, [])",
+   "kind": "hand",
+   "killedBy": ["streamRoundTrip", "canonical", "both"],
+   "id": "H4"}],
+ "inputs": "inputs",
+ "implText":
+ "def decodeFrame : List UInt8 → Option (List UInt8 × List UInt8)\n  | [] => none\n  | len :: bytes => takeExact len.toNat bytes",
+ "impl": "decodeFrame"}

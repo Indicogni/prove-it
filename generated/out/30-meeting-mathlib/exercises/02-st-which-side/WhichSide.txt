@@ -1,0 +1,4 @@
+30-02-st  WhichSide.lean  (theorem add_on_the_left, theorem add_on_the_left_witness)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/02-st-which-side/WhichSide.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry add_on_the_left add_on_the_left_witness); fill the GAP regions next

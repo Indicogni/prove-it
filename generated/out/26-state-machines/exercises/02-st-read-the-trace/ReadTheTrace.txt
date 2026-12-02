@@ -1,0 +1,4 @@
+26-02-st  ReadTheTrace.lean  (theorem teammate_run_ends)
+elaborated: no errors
+chapters/26-state-machines/exercises/02-st-read-the-trace/ReadTheTrace.lean:63:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry teammate_run_ends); fill the GAP regions next

@@ -1,0 +1,5 @@
+26-02-ex1  CertifyTrace.lean  (theorem regrant_two_leaders)
+elaborated: no errors
+chapters/26-state-machines/exercises/02-ex1-certify-the-trace/CertifyTrace.lean:90:0: warning: this `#eval` was not run while your file was checked: it runs `getObjTagNat`, which can do `IO` (it could read or write files), so the course's checker does not run it; your editor still does. It does not affect the verdict
+chapters/26-state-machines/exercises/02-ex1-certify-the-trace/CertifyTrace.lean:128:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry regrant_two_leaders); fill the GAP regions next

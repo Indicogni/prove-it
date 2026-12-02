@@ -1,0 +1,3 @@
+23-bits/demos/PowDepth  PowDepth.lean
+elaborated: no errors
+as expected: sorry PowDepth.pow_sixty_three

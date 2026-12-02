@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-03 :::read-the-error. The `neg` case, an index before N, is never handled: Lean reports
+# it as an unsolved goal. |L| + 1 bounds only the tail; the bound must also cover the first N terms
+# (the maximum of finitely many sizes).
+expect = "unsolved"

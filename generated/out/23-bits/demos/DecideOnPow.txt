@@ -1,0 +1,6 @@
+23-bits/demos/DecideOnPow  DecideOnPow.lean
+elaborated: 1 error (line 14: maximum recursion depth has been reached)
+chapters/23-bits/demos/DecideOnPow.lean:14:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+as expected: error max-recursion

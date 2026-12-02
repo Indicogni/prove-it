@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 30-01, as a correct item. The proof uses a deprecated alias (div_nat_le_self_of_nonnneg, with a misspelling Mathlib kept for compatibility); it builds with a deprecation warning that names the current lemma, uses no sorry and only standard axioms, and proves the requested statement. The learner gathers that evidence and writes the current name."
+}

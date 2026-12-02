@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 23-02-st. The first form of each answer is the one --reference writes.
+
+[spurious]
+answer = ["attempt_b", "ThreeAttempts.attempt_b"]
+lesson = "23-02"
+hint = "read the first line of each message: one of them says what kind of counterexample it found"
+
+[unknown]
+answer = ["midSafe lo hi", "`midSafe lo hi`"]
+lesson = "23-02"
+hint = "look under the line that says what bv_decide abstracted"

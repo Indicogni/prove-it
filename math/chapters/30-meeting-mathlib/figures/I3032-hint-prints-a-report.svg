@@ -1,0 +1,39 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 404" role="img">
+  <title>hint prints a report and changes nothing in your file: you replace hint by the line marked as closing the goal, and when no line is marked, hint has left a sorry, not a proof</title>
+  <desc>A flow from top to bottom. A card labelled your file, while you work, holds the proof by hint. An arrow labelled hint tries its list until one tactic closes the goal leads to a card labelled the report, printed in the Infoview and not written into the file. The report has two kinds of line: one marked line, with a check, a tactic that closed the goal; and other lines, each a tactic that ran without an error and did not close the goal, followed by the goal it left, often unchanged. An arrow labelled you copy the marked line leads to a card drawn as closed, labelled your file, finished: the proof by the marked line, which names its lemma, with hint gone. To the right of the report, a dashed card answers the question no marked line: the goal is closed with sorry, the file builds with a warning, and that is not a proof.</desc>
+  <defs>
+    <marker id="i3032ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="6" y="13">your file, while you work</text>
+  <g class="fig-card"><rect x="4" y="20" width="184" height="40" rx="8"/></g>
+  <text class="fig-goal" x="16" y="45">:= by hint</text>
+  <path class="fig-arrow" d="M40 60 V94" marker-end="url(#i3032ah)"/>
+  <text class="fig-muted" x="52" y="74">hint tries its list until</text>
+  <text class="fig-muted" x="52" y="88">one tactic closes the goal</text>
+  <text class="fig-label" x="6" y="111">the report (printed)</text>
+  <g class="fig-card"><rect x="4" y="118" width="184" height="138" rx="8"/></g>
+  <text class="fig-closed" x="14" y="140">✓ marked line:</text>
+  <text class="fig-ink" x="14" y="156">a tactic that closed</text>
+  <text class="fig-ink" x="14" y="171">the goal</text>
+  <path class="fig-arrow" d="M14 184 H178"/>
+  <text class="fig-goal" x="14" y="202">other lines:</text>
+  <text class="fig-ink" x="14" y="218">a tactic that did not</text>
+  <text class="fig-ink" x="14" y="233">close it; the goal it</text>
+  <text class="fig-ink" x="14" y="248">left, often unchanged</text>
+  <path class="fig-arrow" d="M40 256 V314" marker-end="url(#i3032ah)"/>
+  <text class="fig-muted" x="52" y="280">you copy the</text>
+  <text class="fig-muted" x="52" y="294">marked line</text>
+  <text class="fig-label" x="6" y="331">your file, finished</text>
+  <g class="fig-card closed"><rect x="4" y="338" width="184" height="58" rx="8"/></g>
+  <text class="fig-goal" x="16" y="360">:= by &lt;marked line&gt;</text>
+  <text class="fig-muted" x="16" y="380">names its lemma; no hint</text>
+  <g class="fig-card failed"><rect x="198" y="118" width="98" height="138" rx="8"/></g>
+  <text class="fig-failed" x="247" y="140" text-anchor="middle">✗ no marked</text>
+  <text class="fig-failed" x="247" y="155" text-anchor="middle">line?</text>
+  <text class="fig-ink" x="247" y="178" text-anchor="middle">the goal is</text>
+  <text class="fig-ink" x="247" y="193" text-anchor="middle">closed with</text>
+  <text class="fig-ink" x="247" y="208" text-anchor="middle">sorry: a</text>
+  <text class="fig-ink" x="247" y="223" text-anchor="middle">warning, not</text>
+  <text class="fig-ink" x="247" y="238" text-anchor="middle">a proof</text>
+</svg>

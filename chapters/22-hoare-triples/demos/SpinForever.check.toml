@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 22-03 built-but: partial correctness. `spin` never finishes, so `{True} spin {False}` holds;
+# `spin_never` proves exec returns none for every budget.
+expect = "pass"

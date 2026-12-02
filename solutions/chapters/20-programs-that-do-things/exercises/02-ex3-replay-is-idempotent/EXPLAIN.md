@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 20-02-ex3 · model answer
+
+`applyEntry_marks`: after `unfold applyEntry` and `split`, the first branch returns `s` and its goal is the `if`'s own condition, closed by `assumption`; the second branch splits again, and in both cases `simp` sees `e.txId :: s.applied` and needs `(e.txId == e.txId) = true`, which `DecidableEq` makes available through `LawfulBEq`. `applyEntry_of_seen`: `rw [ite_eq_left h]` picks the `then` branch. `applyEntry_idem` applies `applyEntry_of_seen` to the state after one application, with `applyEntry_marks` as its hypothesis. `applyEntry_conserves` splits the same way; in the branch that moves money, `omega` uses `e.amount ≤ s.vault`, because `Nat` subtraction stops at zero. The theorems are about one entry applied to one state: they say nothing about the log on disk, a crash in the middle of `applyEntry`, entries applied in a different order, or two servers sharing a ledger.

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions.
+
+[stuck_cast]
+answer = ""
+
+[missing_fact]
+answer = ""
+
+[true_without_fact]
+answer = ""
+
+[why]
+answer = ""

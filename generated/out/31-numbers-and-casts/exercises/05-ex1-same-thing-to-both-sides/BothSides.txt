@@ -1,0 +1,7 @@
+31-05-ex1  BothSides.lean  (theorem add_both, theorem x_eq_three, theorem mul_both, theorem square_both, theorem y_eq_two, theorem sq_sub_sq_of_sub_eq_one, theorem mul_both_witness, theorem square_both_witness, theorem y_eq_two_witness, theorem sq_sub_sq_of_sub_eq_one_witness)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/05-ex1-same-thing-to-both-sides/BothSides.lean:35:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/05-ex1-same-thing-to-both-sides/BothSides.lean:41:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/05-ex1-same-thing-to-both-sides/BothSides.lean:47:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/05-ex1-same-thing-to-both-sides/BothSides.lean:53:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry mul_both square_both y_eq_two sq_sub_sq_of_sub_eq_one mul_both_witness square_both_witness y_eq_two_witness sq_sub_sq_of_sub_eq_one_witness); fill the GAP regions next

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 34-02 read-the-state item (34-02-st): `rw [ih]` before `Finset.sum_range_succ`. The goal's sum
+# runs over `Finset.range (k + 1 + 1)`, `ih`'s over `Finset.range (k + 1)`, so the pattern is not in
+# the goal. Fix: `rw [Finset.sum_range_succ, ih]`, then `ring`.
+expect = "error rewrite-no-occurrence"

@@ -1,0 +1,8 @@
+36-structures-and-blueprints/demos/GroupNoProgress  GroupNoProgress.lean
+elaborated: 1 error (line 21: `group` made no progress)
+math/chapters/36-structures-and-blueprints/demos/GroupNoProgress.lean:21:2: error: `group` made no progress
+G : Type
+inst✝ : MyGroup G
+a b : G
+⊢ a * b * b⁻¹ = a
+as expected: error unclassified `group` made no progress

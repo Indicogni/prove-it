@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-04 `#check` cards (AUTHORING §3.7 rule 6) for the two simp facts of the safeCanAfford proof:
+# a true `&&` is two true sides; a true `decide p` is `p`. Pinned.
+expect = "pass"

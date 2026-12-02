@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 26-00-ex1 (warm-up, answers only): questions about a message timeline, graded against the
+# protected ANSWERS.toml in the solutions mirror. Lesson 26-00 has no Lean (CURRICULUM §4.5,
+# DECISIONS/open-26-requests.md §4).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

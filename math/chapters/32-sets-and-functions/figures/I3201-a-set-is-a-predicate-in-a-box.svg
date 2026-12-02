@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 404" role="img">
+  <title>A set is a predicate in a one-field box: the predicate sends each number to a statement, Set.ofPred puts the predicate in, membership takes it out, and no list of elements is stored</title>
+  <desc>Three panels, top to bottom. Panel 1, the type of natural numbers and the predicate Even: a fenced row holds the numbers 0 to 3 and more; a short arrow leads down from each number n to the statement Even n beneath it: Even 0, Even 1, Even 2, and so on. The label says n maps to Even n, a statement for each number, not a yes or a no; some of these statements have proofs and some do not. An arrow labelled Set.ofPred leads from the predicate, the whole row of statements, not from the numbers, down to panel 2. Panel 2, a value of type Set of natural numbers: a box labelled with the set-builder notation n such that Even n, holding one field, the predicate Even. Beside it a note says no list inside: the box keeps the predicate, not the numbers. An arrow labelled membership at 6 leads down to panel 3. Panel 3, membership takes the predicate out: 6 is in the set of n such that Even n is the statement Even 6, a statement about the number 6 that you prove.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">a set wraps a predicate</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">Set.ofPred puts it in; ∈ takes it out</text>
+  <rect class="fig-fill" x="6" y="44" width="288" height="120" rx="10"/>
+  <text class="fig-label" x="16" y="62">1 · THE TYPE ℕ, AND n ↦ Even n</text>
+  <rect class="fig-fence" x="14" y="70" width="272" height="26" rx="8"/>
+  <text class="fig-ink" x="44" y="90" text-anchor="middle">0</text><text class="fig-ink" x="104" y="90" text-anchor="middle">1</text><text class="fig-ink" x="164" y="90" text-anchor="middle">2</text><text class="fig-ink" x="224" y="90" text-anchor="middle">3</text>
+  <text class="fig-muted" x="272" y="90" text-anchor="middle">…</text>
+  <path class="fig-arrow" d="M44 95 L44 109" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M104 95 L104 109" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M164 95 L164 109" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M224 95 L224 109" marker-end="url(#ah)"/>
+  <g class="fig-card"><rect x="14" y="112" width="272" height="24" rx="8"/></g>
+  <text class="fig-ink" x="44" y="128" text-anchor="middle">Even 0</text><text class="fig-ink" x="104" y="128" text-anchor="middle">Even 1</text><text class="fig-ink" x="164" y="128" text-anchor="middle">Even 2</text><text class="fig-ink" x="224" y="128" text-anchor="middle">Even 3</text>
+  <text class="fig-muted" x="272" y="128" text-anchor="middle">…</text>
+  <text class="fig-muted" x="150" y="154" text-anchor="middle">a statement per number, not yes or no</text>
+  <path class="fig-arrow" d="M150 166 L150 194" marker-end="url(#ah)"/>
+  <text class="fig-label" x="158" y="184">Set.ofPred</text>
+  <rect class="fig-fill" x="6" y="198" width="288" height="92" rx="10"/>
+  <text class="fig-label" x="16" y="216">2 · A VALUE OF TYPE Set ℕ</text>
+  <g class="fig-card"><rect x="14" y="224" width="186" height="56" rx="8"/></g>
+  <text class="fig-goal" x="107" y="246" text-anchor="middle">{n | Even n}</text>
+  <text class="fig-muted" x="107" y="268" text-anchor="middle">one field: Even</text>
+  <text class="fig-muted" x="246" y="248" text-anchor="middle">no list</text>
+  <text class="fig-muted" x="246" y="264" text-anchor="middle">inside</text>
+  <path class="fig-arrow" d="M150 292 L150 318" marker-end="url(#ah)"/>
+  <text class="fig-label" x="158" y="309">∈ at 6</text>
+  <rect class="fig-fill" x="6" y="322" width="288" height="76" rx="10"/>
+  <text class="fig-label" x="16" y="340">3 · ∈ TAKES THE PREDICATE OUT</text>
+  <text class="fig-goal" x="150" y="362" text-anchor="middle">6 ∈ {n | Even n}  is  Even 6</text>
+  <text class="fig-muted" x="150" y="382" text-anchor="middle">a statement about 6, which you prove</text>
+</svg>

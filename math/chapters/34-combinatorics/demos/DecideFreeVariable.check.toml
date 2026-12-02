@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 34-05 read-the-error: `decide` evaluates a closed proposition; `n` is a free variable, so there is
+# nothing to evaluate. The general fact is `Nat.choose_one_right` (or induction).
+expect = "error decide-free-variables"

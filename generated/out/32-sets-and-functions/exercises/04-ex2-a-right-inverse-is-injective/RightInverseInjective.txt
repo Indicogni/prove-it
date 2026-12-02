@@ -1,0 +1,4 @@
+32-04-ex2  RightInverseInjective.lean  (theorem right_inverse_injective)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/04-ex2-a-right-inverse-is-injective/RightInverseInjective.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry right_inverse_injective right_inverse_injective_witness); fill the GAP regions next

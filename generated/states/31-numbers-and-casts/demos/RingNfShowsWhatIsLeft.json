@@ -1,0 +1,35 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "ring_nf",
+   "range": [23, 2, 23, 9],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages":
+   [{"text":
+     "unsolved goals\na b : ℝ\n⊢ a * b ^ 2 * 3 + a ^ 2 * b * 3 + a ^ 3 + b ^ 3 = a ^ 3 + b ^ 3",
+     "severity": "error",
+     "range": [22, 65, 23, 9]}],
+   "label": null,
+   "kind": "ringNF",
+   "failed": false,
+   "decl": "RingNfShowsWhatIsLeft.freshman_cube",
+   "closed": ["g1"],
+   "before":
+   [{"text": "a b : ℝ\n⊢ (a + b) ^ 3 = a ^ 3 + b ^ 3",
+     "target": "(a + b) ^ 3 = a ^ 3 + b ^ 3",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "a b : ℝ\n⊢ a * b ^ 2 * 3 + a ^ 2 * b * 3 + a ^ 3 + b ^ 3 = a ^ 3 + b ^ 3",
+     "target": "a * b ^ 2 * 3 + a ^ 2 * b * 3 + a ^ 3 + b ^ 3 = a ^ 3 + b ^ 3",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "31-numbers-and-casts/demos/RingNfShowsWhatIsLeft",
+ "decl": "RingNfShowsWhatIsLeft.freshman_cube"}

@@ -1,0 +1,6 @@
+20-05-ex2m  Triangle.lean  (theorem triangle_eq_foldl, theorem two_mul_foldl, theorem two_mul_triangle)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/05-ex2m-triangular-numbers/Triangle.lean:20:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/05-ex2m-triangular-numbers/Triangle.lean:27:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/05-ex2m-triangular-numbers/Triangle.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry triangle_eq_foldl two_mul_foldl two_mul_triangle); fill the GAP regions next

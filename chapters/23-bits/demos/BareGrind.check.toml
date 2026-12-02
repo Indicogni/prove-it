@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-04: `grind` with no hints proves safeCanAfford_iff after `unfold` (its UInt64 support knows the
+# .toNat facts), with the standard axioms. The lesson says so, and says what the one-line proof
+# hides: where the guard is used. The graded items keep the four moves by `names_used`.
+expect = "pass"

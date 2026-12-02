@@ -1,0 +1,58 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold midNaive",
+   "range": [23, 2, 23, 17],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "MidNaiveBvDecide.midNaive_in_range",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ midNaive lo hi ∧ midNaive lo hi ≤ hi",
+     "target": "lo ≤ midNaive lo hi ∧ midNaive lo hi ≤ hi",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2 ∧ (lo + hi) / 2 ≤ hi",
+     "target": "lo ≤ (lo + hi) / 2 ∧ (lo + hi) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "bv_decide",
+   "range": [24, 2, 24, 11],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "bvDecide",
+   "failed": false,
+   "decl": "MidNaiveBvDecide.midNaive_in_range",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2 ∧ (lo + hi) / 2 ≤ hi",
+     "target": "lo ≤ (lo + hi) / 2 ∧ (lo + hi) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/MidNaiveBvDecide",
+ "decl": "MidNaiveBvDecide.midNaive_in_range"}

@@ -1,0 +1,4 @@
+34-05-ex2  HockeyStick.lean  (theorem hockey_stick)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/05-ex2-hockey-stick/HockeyStick.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry hockey_stick); fill the GAP regions next

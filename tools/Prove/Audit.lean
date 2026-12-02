@@ -21,8 +21,13 @@ evidence = ""          # for example "./prove axioms chapters/…/audit/pr1/Sort
 Protected file: the same tables with `verdict`, `evidence` (the accepted subcommands, such as
 `["axioms"]`), optional `target` (a file or folder the evidence command must name, found from the
 item folder up: `audit/pr1` in the item, `impl/agent-handoff/Clock.lean` beside a capstone part;
-the command names it from the course root, and the path must exist, open-CP2-requests §13) and
-optional `lesson` (remediation). A file with every verdict empty is in its starter state; once one
+the command names it from the course root, and the path must exist, open-CP2-requests §13),
+optional `shows` and `reference_against`, and optional `lesson` (remediation). `shows` (a list of
+strings) makes the evidence a command the grader runs again: an `ai-check` evidence command is
+rerun on its target and its own `--against` contract (nothing else of the command is run), and
+one line of its output must hold every string of `shows`, so that evidence whose output does not
+decide the verdict (no `--against`, or a contract with no statement that reaches the flaw) is
+refused (stack-VM capstone review). `reference_against` is the contract a reference run uses. A file with every verdict empty is in its starter state; once one
 is filled, every table must be. A wrong verdict or evidence names the fixture and its lesson, never
 the right answer.
 
@@ -47,6 +52,10 @@ structure AuditAnswer where
   evidence : Array String
   target : Option String
   lesson : Option String
+  /-- Strings one line of the rerun evidence command's output must hold (empty: not rerun). -/
+  shows : Array String := #[]
+  /-- The `--against` contract of a reference run, relative to the course root. -/
+  referenceAgainst : Option String := none
   deriving Repr, Inhabited
 
 private def strOf? : Value → Option String
@@ -130,6 +139,31 @@ def evidenceFits (cmd : String) (a : AuditAnswer) : Bool :=
     a.evidence.any (fun e => e == sub || e == s!"{sub} {args.headD ""}") && (a.target.isNone || (targetArg? cmd a).isSome)
   | _ => false
 
+/-- The value of `--against` in a learner's evidence command, as written. -/
+def againstArg? (cmd : String) : Option String := do
+  let ws ← proveWords cmd
+  let rec go : List String → Option String
+    | "--against" :: x :: _ => some x
+    | _ :: r => go r
+    | [] => none
+  go ws
+
+#guard againstArg? "./prove ai-check a/R.lean --against my/C.lean" == some "my/C.lean"
+#guard againstArg? "./prove ai-check a/R.lean" == none
+
+/-- Run an `ai-check` evidence command again, as the learner would from the course root: the
+target and the `--against` contract only (no other flag of the command is passed on), and decide
+whether one line of its output holds every string of `a.shows`. Anything else is not rerun. -/
+def evidenceShows (c : Ctx) (a : AuditAnswer) (cmd : String) : IO Bool := do
+  let some ("ai-check" :: _) := proveWords cmd | return false
+  let some t := targetArg? cmd a | return false
+  let against := (againstArg? cmd).toList.flatMap fun x => ["--against", x]
+  -- the `prove` binary beside this one (`IO.appPath` reads "(deleted)" once `lake exe` rebuilt it)
+  let app := c.binDir / (if System.Platform.isWindows then "prove.exe" else "prove")
+  let args := #["--root", c.layout.root.toString, "--no-color", "ai-check", t] ++ against.toArray
+  let out ← IO.Process.output { cmd := app.toString, args, cwd := some c.layout.root }
+  return (Text.splitLines out.stdout).any fun l => a.shows.all fun s => (l.splitOn s).length > 1
+
 private def pr1 : AuditAnswer :=
   { id := "pr1", verdict := "reject", evidence := #["axioms"], target := some "chapters/12/gate/audit/pr1", lesson := none }
 #guard evidenceFits "./prove axioms chapters/12/gate/audit/pr1/Sort.lean" pr1
@@ -172,10 +206,13 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
         | none => throw <| IO.userError s!"course problem: {solRel}: the target `{x}` of `{id}` is no file or folder at or above {f.relDir}"
     return ({ id, verdict := ((t.find? `verdict).bind strOf?).getD "",
               evidence := ((t.find? `evidence).bind strsOf?).getD #[],
-              target, lesson := (t.find? `lesson).bind strOf? } : AuditAnswer)
+              target, lesson := (t.find? `lesson).bind strOf?,
+              shows := ((t.find? `shows).bind strsOf?).getD #[],
+              referenceAgainst := (t.find? `reference_against).bind strOf? } : AuditAnswer)
   let text ← if reference then
       pure ("\n".intercalate (answers.toList.map fun a =>
-        s!"[{a.id}]\nverdict = {tomlStr a.verdict}\nevidence = {tomlStr s!"./prove {a.evidence[0]?.getD "check"} {a.target.getD f.relDir}"}\n"))
+        let against := (a.referenceAgainst.map (s!" --against {·}")).getD ""
+        s!"[{a.id}]\nverdict = {tomlStr a.verdict}\nevidence = {tomlStr s!"./prove {a.evidence[0]?.getD "check"} {a.target.getD f.relDir}{against}"}\n"))
     else do
       unless ← learnerPath.pathExists do
         return fail #[Finding.mk' .overlay .fail s!"{auditFile} is missing from {f.relDir}; restore it from the course (for example `git checkout -- {f.relDir}/{auditFile}`)"]
@@ -217,6 +254,9 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
       let why := if (proveWords ev).isNone then "it is not a `./prove` command"
         else "its output does not show what decides this verdict, or it does not name this pull request's files (name them from the course root, as `./prove` runs there)"
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: `{Text.trim ev}` is not the evidence: {why}" (lesson := a.lesson))
+    else if !a.shows.isEmpty && !(← evidenceShows c a ev) then
+      fs := fs.push (Finding.mk' .hiddenChecks .fail
+        s!"`{a.id}`: `{Text.trim ev}` is not the evidence: the grader ran it again, and its output does not show what decides this verdict; run it yourself, read the whole output, and check what it is run against" (lesson := a.lesson))
   if fs.isEmpty then
     return { base with met := true, decls := ids,
                        note := some s!"goal met: every verdict matches the protected verdicts, each with its evidence command ({ids.size} {if ids.size == 1 then "entry" else "entries"})" }

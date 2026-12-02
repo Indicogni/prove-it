@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-02 LAB (Proof Theater), REASON and IN YOUR EDITOR: the
+# stream round trip of one frame (f1 shows the input as len :: (payload ++ rest), f3 rewrites the
+# length byte, f4 applies takeExact_append), and decodeN_encodeAll by induction on ps, where n8
+# applies the frame lemma at rest := encodeAll ps ++ rest. 24-02-st asks for that instantiation.
+# takeExact_append is supplied here; 24-03 proves it step by step. Owned by the 24-02 builder.
+# toNat_lenByte and takeExact_append are term proofs (no tactic steps), so the Proof Theater opens
+# on decodeFrame_encodeFrame, the lesson's theorem (review round 1).
+expect = "pass"

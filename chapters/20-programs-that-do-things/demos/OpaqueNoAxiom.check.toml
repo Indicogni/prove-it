@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 20-04: `opaque noValue : Empty` is refused under `#guard_msgs` (message pinned: an opaque constant
+# needs an inhabited type), so the declaration is kept with `sorry`.
+expect = "sorry noValue"

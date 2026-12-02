@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-01. On this pin `use 4` leaves `3 < 4` for the learner (AUTHORING §12.12), while core's
+# `exists 4` closes the same goal; whether `use` discharges a side goal is version-scoped (§9.1).
+expect         = "pass"
+version_scoped = true

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-04-ex1 · Model answer
+
+`ping_ne_data` says that a ping (the empty frame) followed by any bytes `r`, and a data message whose payload is nonempty and fits, followed by any bytes `s`, never form the same stream. The proof assumes they do and applies `decodeMsg` to both sides (`congrArg`). The two supplied round trips turn the left side into `some (Msg.ping, r)` and the right side into `some (Msg.data p, s)`; the data round trip needs both hypotheses, because the decoder calls an empty payload a ping, and a length byte that wrapped would be read as a different length. `injection` takes off `some`, then the pair, and leaves `Msg.ping = Msg.data p`; a third `injection` closes the goal, because two different constructors are never equal. The proof never compares bytes: the decoder and the two round trips do the separating. It says nothing about byte strings no encoder wrote; that is canonicity.

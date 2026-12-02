@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 20-03-st, pinned with #guard_msgs in residue/AnswersEvidence.lean:
+# Q1 by `#synth BEq ClientId` on a copy of demos/HashMapDerivedBEq.lean, Q2 by `#synth LawfulBEq
+# ClientId` on the copy with `deriving BEq, ReflBEq, LawfulBEq, Hashable`, Q3 by the goal after
+# `simp only [bump]` in bump_twice (trace_state). The first accepted form is the one the README
+# asks for.
+
+# 1. In demos/HashMapDerivedBEq.lean, which instance does `#synth BEq ClientId` name?
+[derived_beq]
+answer = ["instBEqClientId", "HashMapDerivedBEq.instBEqClientId"]
+lesson = "20-03"
+hint = "add the line #synth BEq ClientId above the end of the namespace and read the Infoview at it; then delete the line"
+
+# 2. In the copy with `deriving BEq, ReflBEq, LawfulBEq, Hashable`, which instance does
+# `#synth LawfulBEq ClientId` name?
+[lawful_instance]
+answer = ["instLawfulBEqClientId"]
+lesson = "20-02"
+hint = "the instance comes from the new deriving clause, not from DecidableEq; ask #synth LawfulBEq ClientId in your copy and copy the name it prints"
+
+# 3. In TwoBumps.lean, after `simp only [bump]`, how many times does `insert` appear on the left
+# side of the goal's `=`?
+[inserts_after_unfold]
+answer = ["3"]
+lesson = "20-03"
+hint = "unfolding the outer bump copies the inner map, m.insert c …, into both arguments of the outer insert; count every insert left of the ="

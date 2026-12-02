@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-mx · Model answer
+
+Both locked theorems are about `maxFrom xs.head xs.tail`, so the work is two lemmas about `maxFrom acc l` for every list and every `acc`: the result is at least `acc` and at least every item of `l`, and the result is `acc` or an item of `l`. The accumulator changes at each step, so the induction on `l` must generalize `acc` (lesson 08-04); a fixed `acc` gives an induction hypothesis about the wrong starting value. In each step `split` takes the `if` apart in the goal, and `List.mem_cons` turns membership in `y :: ys` into "equal to `y`, or in `ys`". The locked theorems then follow with `acc := xs.head` and `l := xs.tail`. No `Option` appears, unlike `List.max?`: the type rules out the empty pool, so `maxOf` never needs a value for it. The proof says nothing about how the weights are used in a round.

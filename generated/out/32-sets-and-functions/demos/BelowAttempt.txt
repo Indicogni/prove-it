@@ -1,0 +1,5 @@
+32-sets-and-functions/demos/BelowAttempt  BelowAttempt.lean
+elaborated: no errors
+math/chapters/32-sets-and-functions/demos/BelowAttempt.lean:13:11: warning: Variable name `n` is not explicitly referenced.
+math/chapters/32-sets-and-functions/demos/BelowAttempt.lean:16:8: warning: declaration uses `sorry`
+as expected: sorry three_below_five

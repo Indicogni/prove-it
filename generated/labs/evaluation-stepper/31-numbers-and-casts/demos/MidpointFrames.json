@@ -1,0 +1,24 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to": "3 + (8 - 3) / 2", "from": "mid 3 8", "by": "rfl"},
+    {"to": "3 + 5 / 2", "from": "3 + (8 - 3) / 2", "by": "rfl"},
+    {"to": "3 + 2", "from": "3 + 5 / 2", "by": "rfl"},
+    {"to": "5", "from": "3 + 2", "by": "rfl"}],
+   "id": "mid-3-8"},
+  {"stuck": null,
+   "steps":
+   [{"to": "8 + (3 - 8) / 2", "from": "mid 8 3", "by": "rfl"},
+    {"to": "8 + 0 / 2", "from": "8 + (3 - 8) / 2", "by": "rfl"},
+    {"to": "8 + 0", "from": "8 + 0 / 2", "by": "rfl"},
+    {"to": "8", "from": "8 + 0", "by": "rfl"}],
+   "id": "mid-8-3"},
+  {"stuck": null,
+   "steps":
+   [{"to": "2 * (-4) + 1", "from": "2 * (-7 / 2) + -7 % 2", "by": "rfl"},
+    {"to": "-8 + 1", "from": "2 * (-4) + 1", "by": "rfl"},
+    {"to": "-7", "from": "-8 + 1", "by": "rfl"}],
+   "id": "int-div-7-2"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "math/chapters/31-numbers-and-casts/demos/MidpointFrames.lean"}

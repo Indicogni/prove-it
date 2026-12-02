@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners: math/solutions/checkpoints/CP3M-after-33/review/Hidden.lean
+expect          = "sorry overdrawn_examples"
+goal            = "pass"
+locked          = ["shortfall_bounds", "overdrawn_examples"]
+learner_defs    = ["Overdrawn"]
+vocabulary      = ["LE.le", "LT.lt", "Int", "Nat.cast"]
+kills           = ["overdrawn_examples"]
+hidden          = "Hidden.lean"
+witness         = ["shortfall_bounds_witness"]
+witness_applies = { shortfall_bounds_witness = "shortfall_bounds" }
+hypotheses      = "all-used"
+axioms          = "standard"
+banned          = "gate"

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 20-05 read-the-error: simp's loop-to-fold lemma (`Array.forIn_pure_yield_eq_foldl`) matches a
+# body of the form `pure (ForInStep.yield (f x acc))`. Here the `if` sits outside two `pure`s, so
+# the lemma does not match and the unsolved goal still shows `forIn`. Two ways on:
+# `simp [countErrors, ← apply_ite]` (demos/LoopShapeFixed.lean), or induction on `codes.toList`
+# with `List.forIn_cons` (lesson 20-05).
+expect = "unsolved"

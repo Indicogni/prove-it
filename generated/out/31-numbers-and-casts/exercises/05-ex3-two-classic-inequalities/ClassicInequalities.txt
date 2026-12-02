@@ -1,0 +1,5 @@
+31-05-ex3  ClassicInequalities.lean  (theorem cauchy_two, theorem hm_le_am, theorem hm_le_am_witness)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/05-ex3-two-classic-inequalities/ClassicInequalities.lean:25:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/05-ex3-two-classic-inequalities/ClassicInequalities.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cauchy_two hm_le_am hm_le_am_witness); fill the GAP regions next

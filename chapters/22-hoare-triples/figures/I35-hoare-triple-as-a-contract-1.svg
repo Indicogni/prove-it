@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>Frame 1: a triple promises that every finished run from a state in P ends in a state in Q, and promises nothing for states outside P</title>
+  <desc>Stepped figure, frame 1 of 4. Two panels side by side: start states on the left, end states on the right, with the program c between them. In the left panel a dashed fenced region is labelled P, the precondition; three dots sit inside it and one dot sits outside it. In the right panel a dashed fenced region is labelled Q, the postcondition. An arrow runs from each dot inside P to a dot inside Q: these are finished runs of c. The dot outside P has a muted arrow to a dot outside Q, labelled no promise. Text under the panels: every finished run from P ends in Q; states outside P: no promise.</desc>
+  <defs>
+    <marker id="i35ah1" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="16">1 · THE CONTRACT</text>
+  <text class="fig-muted" x="68" y="36" text-anchor="middle">before</text>
+  <text class="fig-muted" x="232" y="36" text-anchor="middle">after</text>
+  <text class="fig-goal" x="150" y="36" text-anchor="middle">c</text>
+  <g class="fig-card"><rect x="8" y="44" width="120" height="128" rx="8"/></g>
+  <g class="fig-card"><rect x="172" y="44" width="120" height="128" rx="8"/></g>
+  <rect class="fig-fence" x="20" y="56" width="96" height="76" rx="10"/>
+  <text class="fig-label" x="28" y="72">P</text>
+  <rect class="fig-fence" x="184" y="56" width="96" height="76" rx="10"/>
+  <text class="fig-label" x="192" y="72">Q</text>
+  <circle class="fig-dot" cx="60" cy="80" r="4"/>
+  <circle class="fig-dot" cx="88" cy="98" r="4"/>
+  <circle class="fig-dot" cx="56" cy="114" r="4"/>
+  <circle class="fig-dot" cx="38" cy="154" r="4"/>
+  <circle class="fig-dot" cx="224" cy="84" r="4"/>
+  <circle class="fig-dot" cx="252" cy="102" r="4"/>
+  <circle class="fig-dot" cx="216" cy="116" r="4"/>
+  <circle class="fig-dot" cx="262" cy="154" r="4"/>
+  <path class="fig-arrow" d="M66 80 C130 64 170 68 217 83" marker-end="url(#i35ah1)"/>
+  <path class="fig-arrow" d="M94 98 C140 94 200 100 245 102" marker-end="url(#i35ah1)"/>
+  <path class="fig-arrow" d="M62 114 C120 124 170 122 209 117" marker-end="url(#i35ah1)"/>
+  <path class="fig-arrow" d="M44 154 C110 164 190 164 255 155" marker-end="url(#i35ah1)"/>
+  <text class="fig-muted" x="150" y="182" text-anchor="middle">no promise</text>
+  <text class="fig-ink" x="150" y="210" text-anchor="middle">every finished run from P ends in Q</text>
+  <text class="fig-muted" x="150" y="226" text-anchor="middle">states outside P: no promise at all</text>
+</svg>

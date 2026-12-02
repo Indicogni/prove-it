@@ -1,0 +1,3 @@
+22-hoare-triples/demos/MvcgenLegacy  MvcgenLegacy.lean
+elaborated: no errors
+as expected: sorry MvcgenLegacy.totalLatency_spec_vcgen

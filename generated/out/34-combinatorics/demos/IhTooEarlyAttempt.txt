@@ -1,0 +1,12 @@
+34-combinatorics/demos/IhTooEarlyAttempt  IhTooEarlyAttempt.lean
+elaborated: 1 error (line 18: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+math/chapters/34-combinatorics/demos/IhTooEarlyAttempt.lean:18:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ Finset.range (k + 1), (2 * i + 2)
+in the target expression
+  ∑ i ∈ Finset.range (k + 1 + 1), (2 * i + 2) = (k + 1 + 1) * (k + 1 + 2)
+
+case succ
+k : ℕ
+ih : ∑ i ∈ Finset.range (k + 1), (2 * i + 2) = (k + 1) * (k + 2)
+⊢ ∑ i ∈ Finset.range (k + 1 + 1), (2 * i + 2) = (k + 1 + 1) * (k + 1 + 2)
+as expected: error rewrite-no-occurrence

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 22-05 (experimental) legacy box: mvcgen proves the Std.Do triple with a deprecation warning
+# (pinned); vcgen on a Std.Do goal cannot determine the program type (pinned), so that
+# theorem is left with `sorry` by error recovery: hence the expect line.
+expect = "sorry MvcgenLegacy.totalLatency_spec_vcgen"
+version_scoped = true

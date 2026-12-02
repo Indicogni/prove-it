@@ -1,0 +1,20 @@
+21-gate  JobQueue.lean  (theorem size_le, theorem push_full, theorem push_size, theorem push_room, theorem pop_size, theorem pop_empty, theorem kills_fifo, theorem kills_full, theorem holds_ref, theorem kills_m1, theorem kills_m2, theorem full_of_length, theorem not_full_of_lt, theorem push_of_full, def BoundedQueue.push, def BoundedQueue.pop, def Full)
+elaborated: no errors
+chapters/21-invariants-in-types/gate/JobQueue.lean:29:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:37:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:43:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:51:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:57:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:64:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:71:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:78:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:85:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:92:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:100:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:106:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:112:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:118:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:124:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:130:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/JobQueue.lean:137:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry BoundedQueue.push BoundedQueue.pop Full size_le push_full push_size push_room pop_size pop_empty kills_fifo kills_full holds_ref kills_m1 kills_m2 full_of_length not_full_of_lt push_of_full); fill the GAP regions next

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 25-05-ex1 · Model answer
+
+`model_shrunk` is a statement about fixed values: the empty model, four named requests and four reply strings. `decide` evaluates both sides and finds them equal, so it proves the model's side of the counterexample. `model_put_get` and `model_forgets` hold for every key and value, so there is nothing to evaluate: `decide` refuses a statement with free variables. Unfolding `Model.replies`, `Model.handle`, `Model.empty` and `reply` and simplifying turns each `if k = k` into its true branch, which leaves the same list on both sides. Together the three say that the model answers the shrunk sequence `missing` for every key and value, so the disagreement found by the oracle is the implementation's; they say nothing about `Imp`.

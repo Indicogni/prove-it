@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/ModCastFin  ModCastFin.lean
+elaborated: no errors
+as expected: sorry same_slot_cast

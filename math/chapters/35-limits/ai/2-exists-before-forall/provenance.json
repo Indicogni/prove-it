@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 35. The assistant's definition puts ∃ N before ∀ ε (the chapter hook's second definition), so only sequences that are eventually constant satisfy it. It agrees with the spec on constant sequences, the only case its own check tries. Revealed by the kills: the reciprocal sequence and 0 fail it, while the constant family and the alternating flag do not tell it apart."
+}

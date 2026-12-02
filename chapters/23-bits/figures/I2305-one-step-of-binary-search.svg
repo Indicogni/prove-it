@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 262" role="img">
+  <title>Binary search probes the middle of the window lo to hi and keeps the half where the target can be, so the window halves at every step, as long as mid lies inside the window</title>
+  <desc>Eight bars of increasing height stand for the sorted offsets in a log index, positions 0 to 7 from left to right. Under them, three markers: lo under position 0, hi under position 7, and mid, in accent, under position 3. A dotted horizontal line marks the target offset, taller than the bar at mid. Text: the offset at mid is below the target, so the target is to the right. Below, the next window: positions 4 to 7, drawn with an accent bracket labelled next window; positions 0 to 3 are drawn with a dotted bracket labelled ruled out. A closing note in the failure style: a mid below lo probes an entry already ruled out, and the window need not shrink.</desc>
+  <defs><marker id="i2305ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="fig-label" x="8" y="16">ONE STEP OF BINARY SEARCH</text>
+  <text class="fig-muted" x="8" y="32">sorted offsets in a log index</text>
+  <rect class="fig-line" x="22" y="100" width="30" height="10"/>
+  <rect class="fig-line" x="54" y="94" width="30" height="16"/>
+  <rect class="fig-line" x="86" y="88" width="30" height="22"/>
+  <rect class="fig-line" x="118" y="80" width="30" height="30"/>
+  <rect class="fig-line" x="150" y="72" width="30" height="38"/>
+  <rect class="fig-line" x="182" y="64" width="30" height="46"/>
+  <rect class="fig-line" x="214" y="54" width="30" height="56"/>
+  <rect class="fig-line" x="246" y="44" width="30" height="66"/>
+  <path class="fig-open" d="M18 58 H282"/>
+  <text class="fig-ink" x="22" y="52">target</text>
+  <path class="fig-line" d="M18 110 H282"/>
+  <text class="fig-goal" x="37.0" y="128" text-anchor="middle">lo</text>
+  <text class="fig-mid" x="133.0" y="128" text-anchor="middle">mid</text>
+  <text class="fig-goal" x="261.0" y="128" text-anchor="middle">hi</text>
+  <text class="fig-ink" x="150" y="150" text-anchor="middle">the offset at mid is below the target,</text>
+  <text class="fig-ink" x="150" y="164" text-anchor="middle">so the target is to the right of mid</text>
+  <path class="fig-open" d="M22 182 H148"/>
+  <text class="fig-muted" x="85.0" y="198" text-anchor="middle">ruled out</text>
+  <path class="fig-line-accent" d="M150 182 H276 M150 177 V187 M276 177 V187"/>
+  <text class="fig-accent" x="213.0" y="198" text-anchor="middle">next window</text>
+  <text class="fig-failed" x="150" y="228" text-anchor="middle">✗ a mid below lo probes an entry</text>
+  <text class="fig-failed" x="150" y="242" text-anchor="middle">already ruled out, and the window</text>
+  <text class="fig-failed" x="150" y="256" text-anchor="middle">need not shrink</text>
+</svg>

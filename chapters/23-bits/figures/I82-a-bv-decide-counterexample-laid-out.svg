@@ -1,0 +1,73 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>When lo and hi both have their top bit set, lo + hi loses its carry, so half of the wrapped sum has top bit 0 and lands below lo</title>
+  <desc>A schematic, with no particular values: two 64-bit words lo and hi whose top bits are both 1, worked bit by bit. Each word is drawn as a row of bit boxes, the top bit on the left and bit 0 on the right; the top bit holds 1, the boxes after it hold question marks, and an ellipsis stands for the bits in between. Rows one and two: lo and hi, top bit 1. A rule, then their column sum: since both top bits are 1, a carry of 1 comes out of the top column; it is drawn to the left of the row in a dashed box with a cross and the words dropped, carry. The bits that remain are question marks: the wrapped sum, lo + hi minus 2 to the 64. An arrow down, labelled divide by 2, every bit moves one place right. The result, the computed midpoint, has top bit 0, drawn dashed with a cross. Below it lo is repeated, top bit 1. Comparing top bits, 0 against 1, the computed midpoint is below lo, marked with a cross and the words below lo. A note: the pair in the lesson's message is one such pair.</desc>
+  <defs>
+    <marker id="i82ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">ANY lo, hi WITH TOP BITS 1</text>
+  <text class="fig-muted" x="109" y="34" text-anchor="middle">top bit</text>
+  <text class="fig-muted" x="229" y="34" text-anchor="middle">bit 0</text>
+  <text class="fig-goal" x="8" y="55">lo</text>
+  <g class="fig-card"><rect x="96" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="109" y="55" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="126" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="139" y="55" text-anchor="middle">?</text>
+  <text class="fig-muted" x="169" y="55" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="186" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="199" y="55" text-anchor="middle">?</text>
+  <g class="fig-card"><rect x="216" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="229" y="55" text-anchor="middle">?</text>
+  <text class="fig-goal" x="8" y="83">+ hi</text>
+  <g class="fig-card"><rect x="96" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="109" y="83" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="126" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="139" y="83" text-anchor="middle">?</text>
+  <text class="fig-muted" x="169" y="83" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="186" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="199" y="83" text-anchor="middle">?</text>
+  <g class="fig-card"><rect x="216" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="229" y="83" text-anchor="middle">?</text>
+  <path class="fig-line" d="M30 98 H292"/>
+  <text class="fig-goal" x="8" y="121">sum</text>
+  <g class="fig-card failed"><rect x="62" y="106" width="26" height="22" rx="3"/></g>
+  <text class="fig-failed" x="75" y="121" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="96" y="106" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="109" y="121" text-anchor="middle">?</text>
+  <g class="fig-card"><rect x="126" y="106" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="139" y="121" text-anchor="middle">?</text>
+  <text class="fig-muted" x="169" y="121" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="186" y="106" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="199" y="121" text-anchor="middle">?</text>
+  <g class="fig-card"><rect x="216" y="106" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="229" y="121" text-anchor="middle">?</text>
+  <text class="fig-failed" x="75" y="144" text-anchor="middle">✗ dropped</text>
+  <text class="fig-muted" x="75" y="157" text-anchor="middle">carry</text>
+  <text class="fig-muted" x="250" y="121">wrapped</text>
+  <path class="fig-arrow" d="M169 134 V168" marker-end="url(#i82ah)"/>
+  <text class="fig-ink" x="180" y="150">÷ 2: every bit</text>
+  <text class="fig-ink" x="180" y="163">moves right</text>
+  <text class="fig-goal" x="8" y="187">mid</text>
+  <g class="fig-card failed"><rect x="96" y="172" width="26" height="22" rx="3"/></g>
+  <text class="fig-failed" x="109" y="187" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="126" y="172" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="139" y="187" text-anchor="middle">?</text>
+  <text class="fig-muted" x="169" y="187" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="186" y="172" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="199" y="187" text-anchor="middle">?</text>
+  <g class="fig-card"><rect x="216" y="172" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="229" y="187" text-anchor="middle">?</text>
+  <text class="fig-goal" x="8" y="215">lo</text>
+  <g class="fig-card"><rect x="96" y="200" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="109" y="215" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="126" y="200" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="139" y="215" text-anchor="middle">?</text>
+  <text class="fig-muted" x="169" y="215" text-anchor="middle">…</text>
+  <g class="fig-card"><rect x="186" y="200" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="199" y="215" text-anchor="middle">?</text>
+  <g class="fig-card"><rect x="216" y="200" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="229" y="215" text-anchor="middle">?</text>
+  <text class="fig-failed" x="109" y="244" text-anchor="middle">✗ 0 &lt; 1</text>
+  <text class="fig-failed" x="150" y="264" text-anchor="middle">top bits differ: mid is below lo</text>
+  <text class="fig-muted" x="150" y="290" text-anchor="middle">the pair in the message is one such pair</text>
+</svg>

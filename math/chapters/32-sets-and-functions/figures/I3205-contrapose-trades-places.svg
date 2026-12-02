@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 508" role="img">
+  <title>contrapose! h makes the negated goal the new hypothesis and the negated hypothesis the new goal, then pushes each not inward</title>
+  <desc>Top line: contrapose! h, the hypothesis and the goal trade places, each picking up a not on the way. Panel one, the shape. Before: on the left a card for the hypothesis h, which says P; on the right a card for the goal, which says Q. Two arrows cross between the rows, labelled contrapose! h: the goal Q goes to the left and becomes the hypothesis not Q, still named h; the hypothesis P goes to the right and becomes the goal not P. Then an arrow labelled push Not leads down from each card to a last pair of cards: the hypothesis not Q and the goal not P, each with its nots pushed inward. Panel two, the epsilon squeeze in words. Before: the hypothesis says x is at most epsilon for every positive epsilon; the goal says x is at most 0. The same crossing arrows, labelled contrapose! h, lead to the hypothesis 0 is less than x and the goal some positive epsilon is below x. Bottom note: each side is negated and the two trade places; the move is classical (lesson 05-06).</desc>
+  <defs>
+    <marker id="i3205ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">contrapose! h: the two trade places</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">each picks up a not on the way</text>
+  <rect class="fig-fill" x="6" y="44" width="288" height="230" rx="10"/>
+  <text class="fig-label" x="16" y="62">THE SHAPE</text>
+  <g class="fig-card"><rect x="14" y="70" width="126" height="40" rx="6"/></g>
+  <text class="fig-muted" x="77" y="86" text-anchor="middle">hypothesis h</text>
+  <text class="fig-goal" x="77" y="102" text-anchor="middle">P</text>
+  <g class="fig-card"><rect x="160" y="70" width="126" height="40" rx="6"/></g>
+  <text class="fig-muted" x="223" y="86" text-anchor="middle">goal</text>
+  <text class="fig-goal" x="223" y="102" text-anchor="middle">Q</text>
+  <path class="fig-arrow" d="M90 110 L210 146" marker-end="url(#i3205ah)"/>
+  <path class="fig-arrow" d="M210 110 L90 146" marker-end="url(#i3205ah)"/>
+  <text class="fig-label" x="16" y="132">contrapose! h</text>
+  <g class="fig-card"><rect x="14" y="150" width="126" height="40" rx="6"/></g>
+  <text class="fig-muted" x="77" y="166" text-anchor="middle">hypothesis h</text>
+  <text class="fig-goal" x="77" y="182" text-anchor="middle">not Q</text>
+  <g class="fig-card"><rect x="160" y="150" width="126" height="40" rx="6"/></g>
+  <text class="fig-muted" x="223" y="166" text-anchor="middle">goal</text>
+  <text class="fig-goal" x="223" y="182" text-anchor="middle">not P</text>
+  <path class="fig-arrow" d="M77 190 L77 212" marker-end="url(#i3205ah)"/>
+  <path class="fig-arrow" d="M223 190 L223 212" marker-end="url(#i3205ah)"/>
+  <text class="fig-label" x="150" y="206" text-anchor="middle">push Not</text>
+  <g class="fig-card"><rect x="14" y="216" width="126" height="50" rx="6"/></g>
+  <text class="fig-muted" x="77" y="231" text-anchor="middle">hypothesis h</text>
+  <text class="fig-goal" x="77" y="245" text-anchor="middle">not Q,</text>
+  <text class="fig-ink" x="77" y="259" text-anchor="middle">each not pushed in</text>
+  <g class="fig-card"><rect x="160" y="216" width="126" height="50" rx="6"/></g>
+  <text class="fig-muted" x="223" y="231" text-anchor="middle">goal</text>
+  <text class="fig-goal" x="223" y="245" text-anchor="middle">not P,</text>
+  <text class="fig-ink" x="223" y="259" text-anchor="middle">each not pushed in</text>
+  <rect class="fig-fill" x="6" y="284" width="288" height="176" rx="10"/>
+  <text class="fig-label" x="16" y="302">THE ε SQUEEZE, IN WORDS</text>
+  <g class="fig-card"><rect x="14" y="310" width="126" height="52" rx="6"/></g>
+  <text class="fig-muted" x="77" y="325" text-anchor="middle">hypothesis h</text>
+  <text class="fig-goal" x="77" y="339" text-anchor="middle">x ≤ ε for every</text>
+  <text class="fig-goal" x="77" y="353" text-anchor="middle">positive ε</text>
+  <g class="fig-card"><rect x="160" y="310" width="126" height="52" rx="6"/></g>
+  <text class="fig-muted" x="223" y="325" text-anchor="middle">goal</text>
+  <text class="fig-goal" x="223" y="339" text-anchor="middle">x ≤ 0</text>
+  <path class="fig-arrow" d="M90 362 L210 398" marker-end="url(#i3205ah)"/>
+  <path class="fig-arrow" d="M210 362 L90 398" marker-end="url(#i3205ah)"/>
+  <text class="fig-label" x="16" y="384">contrapose! h</text>
+  <g class="fig-card"><rect x="14" y="402" width="126" height="50" rx="6"/></g>
+  <text class="fig-muted" x="77" y="417" text-anchor="middle">hypothesis h</text>
+  <text class="fig-goal" x="77" y="431" text-anchor="middle">0 &lt; x</text>
+  <g class="fig-card"><rect x="160" y="402" width="126" height="50" rx="6"/></g>
+  <text class="fig-muted" x="223" y="417" text-anchor="middle">goal</text>
+  <text class="fig-goal" x="223" y="431" text-anchor="middle">some positive ε</text>
+  <text class="fig-goal" x="223" y="445" text-anchor="middle">is below x</text>
+  <text class="fig-goal" x="150" y="482" text-anchor="middle">each side is negated, and they swap</text>
+  <text class="fig-muted" x="150" y="498" text-anchor="middle">a classical move (lesson 05-06)</text>
+</svg>

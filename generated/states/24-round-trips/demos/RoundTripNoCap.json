@@ -1,0 +1,118 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic":
+   "have hlen : (UInt8.ofNat payload.length).toNat = payload.length := by\n    simp only [UInt8.toNat_ofNat']\n    omega",
+   "range": [32, 2, 34, 9],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "RoundTripNoCap.decodeFrame_encodeFrame",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\n⊢ decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "target":
+     "decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "payload rest : List UInt8\nhlen : (UInt8.ofNat payload.length).toNat = payload.length\n⊢ decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "target":
+     "decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null,
+       "type": "(UInt8.ofNat payload.length).toNat = payload.length",
+       "names": ["hlen"]}],
+     "case": null}]},
+  {"tactic": "simp only [UInt8.toNat_ofNat']",
+   "range": [33, 4, 33, 34],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "RoundTripNoCap.decodeFrame_encodeFrame",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\n⊢ (UInt8.ofNat payload.length).toNat = payload.length",
+     "target": "(UInt8.ofNat payload.length).toNat = payload.length",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "payload rest : List UInt8\n⊢ payload.length % 2 ^ 8 = payload.length",
+     "target": "payload.length % 2 ^ 8 = payload.length",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [34, 4, 34, 9],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 1\n  a ≥ 0\n  0 ≤ a - 256*b ≤ 255\nwhere\n a := ↑payload.length\n b := ↑payload.length / 256",
+     "severity": "error",
+     "range": [34, 4, 34, 9]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "RoundTripNoCap.decodeFrame_encodeFrame",
+   "closed": [],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\n⊢ payload.length % 2 ^ 8 = payload.length",
+     "target": "payload.length % 2 ^ 8 = payload.length",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "sorry",
+   "range": [35, 2, 35, 7],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "RoundTripNoCap.decodeFrame_encodeFrame",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\nhlen : (UInt8.ofNat payload.length).toNat = payload.length\n⊢ decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "target":
+     "decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null,
+       "type": "(UInt8.ofNat payload.length).toNat = payload.length",
+       "names": ["hlen"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "24-round-trips/demos/RoundTripNoCap",
+ "decl": "RoundTripNoCap.decodeFrame_encodeFrame"}

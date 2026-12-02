@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-05 REASON (the accumulator pattern of 08-04 on the
+# encoder side, so that the lesson does not work the Core's decoder proof in front of the learner)
+# and 24-05-st, whose answers are under solutions/. Owned by the 24-05 builder.
+expect = "pass"

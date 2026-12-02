@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 26-03 read-the-state (08-04-st pattern): answers about demos/LockNotInductive.lean, graded
+# against the protected ANSWERS.toml, and one locked proof. The learner names the state; the
+# statement fixes only that it satisfies the claim and that `enter` takes it out.
+# Part 2 (kills, §5.1): the learner writes `PausedIdle`, the half of the runner's invariant that
+# depends on the mode, and proves the invariant inductive. The supplied bound alone is not
+# inductive. The families `holds_active` and `kills_paused` pin the half from both sides.
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["PausedIdle"]
+locked          = ["cti_steps_out", "runner_inv_start", "runner_inv_step", "holds_active", "kills_paused", "runner_inv_step_witness"]
+kills           = ["runner_inv_start", "runner_inv_step", "holds_active", "kills_paused"]
+witness         = ["runner_inv_step_witness"]
+witness_applies = { runner_inv_step_witness = "runner_inv_step" }
+hypotheses      = "all-used"
+vocabulary      = ["Nat", "NameTheCti.Runner", "NameTheCti.Runner.mode", "NameTheCti.Runner.tokens", "NameTheCti.Runner.running", "NameTheCti.Mode", "NameTheCti.Mode.active", "NameTheCti.Mode.paused"]

@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact h",
+   "range": [12, 2, 12, 9],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "ExactH.toNat_le_by_exact",
+   "closed": ["g1"],
+   "before":
+   [{"text": "a b : UInt64\nh : a ≤ b\n⊢ a.toNat ≤ b.toNat",
+     "target": "a.toNat ≤ b.toNat",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["a", "b"]},
+      {"value": null, "type": "a ≤ b", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/ExactH",
+ "decl": "ExactH.toNat_le_by_exact"}

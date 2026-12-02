@@ -1,4 +1,517 @@
-{"x/12-review": "/learn/prove-it/12-honest-statements/#12-review",
+{"x/36-review": "/learn/prove-it/36-structures-and-blueprints/#36-review",
+ "x/36-mx": "/learn/prove-it/36-structures-and-blueprints/#36-mx",
+ "x/36-gate-twin": "/learn/prove-it/36-structures-and-blueprints/#36-gate-twin",
+ "x/36-gate": "/learn/prove-it/36-structures-and-blueprints/#36-gate",
+ "x/36-ai2": "/learn/prove-it/36-structures-and-blueprints/#36-ai2",
+ "x/36-ai1": "/learn/prove-it/36-structures-and-blueprints/#36-ai1",
+ "x/36-05-st":
+ "/learn/prove-it/36-structures-and-blueprints/05-formalizing-a-paper-result/#36-05-st",
+ "x/36-05-ex2":
+ "/learn/prove-it/36-structures-and-blueprints/05-formalizing-a-paper-result/#36-05-ex2",
+ "x/36-05-ex1":
+ "/learn/prove-it/36-structures-and-blueprints/05-formalizing-a-paper-result/#36-05-ex1",
+ "x/36-04-st":
+ "/learn/prove-it/36-structures-and-blueprints/04-subgroups-and-lagrange-as-a-tool/#36-04-st",
+ "x/36-04-ex2":
+ "/learn/prove-it/36-structures-and-blueprints/04-subgroups-and-lagrange-as-a-tool/#36-04-ex2",
+ "x/36-04-ex1":
+ "/learn/prove-it/36-structures-and-blueprints/04-subgroups-and-lagrange-as-a-tool/#36-04-ex1",
+ "x/36-03-st":
+ "/learn/prove-it/36-structures-and-blueprints/03-maps-that-respect-structure/#36-03-st",
+ "x/36-03-ex2":
+ "/learn/prove-it/36-structures-and-blueprints/03-maps-that-respect-structure/#36-03-ex2",
+ "x/36-03-ex1":
+ "/learn/prove-it/36-structures-and-blueprints/03-maps-that-respect-structure/#36-03-ex1",
+ "x/36-02-st":
+ "/learn/prove-it/36-structures-and-blueprints/02-instances-and-mathlibs-hierarchy/#36-02-st",
+ "x/36-02-ex2":
+ "/learn/prove-it/36-structures-and-blueprints/02-instances-and-mathlibs-hierarchy/#36-02-ex2",
+ "x/36-02-ex1":
+ "/learn/prove-it/36-structures-and-blueprints/02-instances-and-mathlibs-hierarchy/#36-02-ex1",
+ "x/36-01-st":
+ "/learn/prove-it/36-structures-and-blueprints/01-structures-with-axioms/#36-01-st",
+ "x/36-01-ex3":
+ "/learn/prove-it/36-structures-and-blueprints/01-structures-with-axioms/#36-01-ex3",
+ "x/36-01-ex2":
+ "/learn/prove-it/36-structures-and-blueprints/01-structures-with-axioms/#36-01-ex2",
+ "x/36-01-ex1":
+ "/learn/prove-it/36-structures-and-blueprints/01-structures-with-axioms/#36-01-ex1",
+ "x/36-00-st":
+ "/learn/prove-it/36-structures-and-blueprints/00-groups-on-paper-from-zero/#36-00-st",
+ "x/36-00-ex2":
+ "/learn/prove-it/36-structures-and-blueprints/00-groups-on-paper-from-zero/#36-00-ex2",
+ "x/36-00-ex1":
+ "/learn/prove-it/36-structures-and-blueprints/00-groups-on-paper-from-zero/#36-00-ex1",
+ "x/35-review": "/learn/prove-it/35-limits/#35-review",
+ "x/35-gate-twin": "/learn/prove-it/35-limits/#35-gate-twin",
+ "x/35-gate": "/learn/prove-it/35-limits/#35-gate",
+ "x/35-ai2": "/learn/prove-it/35-limits/#35-ai2",
+ "x/35-ai1": "/learn/prove-it/35-limits/#35-ai1",
+ "x/35-05-st":
+ "/learn/prove-it/35-limits/05-continuity-and-big-theorems-as-tools/#35-05-st",
+ "x/35-05-ex2":
+ "/learn/prove-it/35-limits/05-continuity-and-big-theorems-as-tools/#35-05-ex2",
+ "x/35-05-ex1":
+ "/learn/prove-it/35-limits/05-continuity-and-big-theorems-as-tools/#35-05-ex1",
+ "x/35-04-st": "/learn/prove-it/35-limits/04-mathlibs-limits/#35-04-st",
+ "x/35-04-ex2": "/learn/prove-it/35-limits/04-mathlibs-limits/#35-04-ex2",
+ "x/35-04-ex1": "/learn/prove-it/35-limits/04-mathlibs-limits/#35-04-ex1",
+ "x/35-03-st":
+ "/learn/prove-it/35-limits/03-uniqueness-and-boundedness/#35-03-st",
+ "x/35-03-ex3":
+ "/learn/prove-it/35-limits/03-uniqueness-and-boundedness/#35-03-ex3",
+ "x/35-03-ex2":
+ "/learn/prove-it/35-limits/03-uniqueness-and-boundedness/#35-03-ex2",
+ "x/35-03-ex1":
+ "/learn/prove-it/35-limits/03-uniqueness-and-boundedness/#35-03-ex1",
+ "x/35-02-st": "/learn/prove-it/35-limits/02-limit-laws-by-hand/#35-02-st",
+ "x/35-02-ex2": "/learn/prove-it/35-limits/02-limit-laws-by-hand/#35-02-ex2",
+ "x/35-02-ex1": "/learn/prove-it/35-limits/02-limit-laws-by-hand/#35-02-ex1",
+ "x/35-01-st":
+ "/learn/prove-it/35-limits/01-your-own-definition-of-a-limit/#35-01-st",
+ "x/35-01-ex2":
+ "/learn/prove-it/35-limits/01-your-own-definition-of-a-limit/#35-01-ex2",
+ "x/35-01-ex1":
+ "/learn/prove-it/35-limits/01-your-own-definition-of-a-limit/#35-01-ex1",
+ "x/35-00-st":
+ "/learn/prove-it/35-limits/00-limits-on-paper-from-zero/#35-00-st",
+ "x/35-00-ex2":
+ "/learn/prove-it/35-limits/00-limits-on-paper-from-zero/#35-00-ex2",
+ "x/35-00-ex1":
+ "/learn/prove-it/35-limits/00-limits-on-paper-from-zero/#35-00-ex1",
+ "x/34-review": "/learn/prove-it/34-combinatorics/#34-review",
+ "x/34-mx": "/learn/prove-it/34-combinatorics/#34-mx",
+ "x/34-gate-twin": "/learn/prove-it/34-combinatorics/#34-gate-twin",
+ "x/34-gate": "/learn/prove-it/34-combinatorics/#34-gate",
+ "x/34-ai2": "/learn/prove-it/34-combinatorics/#34-ai2",
+ "x/34-ai1": "/learn/prove-it/34-combinatorics/#34-ai1",
+ "x/34-05-st":
+ "/learn/prove-it/34-combinatorics/05-binomial-coefficients/#34-05-st",
+ "x/34-05-ex2":
+ "/learn/prove-it/34-combinatorics/05-binomial-coefficients/#34-05-ex2",
+ "x/34-05-ex1":
+ "/learn/prove-it/34-combinatorics/05-binomial-coefficients/#34-05-ex1",
+ "x/34-04-st": "/learn/prove-it/34-combinatorics/04-double-counting/#34-04-st",
+ "x/34-04-ex2":
+ "/learn/prove-it/34-combinatorics/04-double-counting/#34-04-ex2",
+ "x/34-04-ex1":
+ "/learn/prove-it/34-combinatorics/04-double-counting/#34-04-ex1",
+ "x/34-03-st": "/learn/prove-it/34-combinatorics/03-pigeonhole/#34-03-st",
+ "x/34-03-ex2": "/learn/prove-it/34-combinatorics/03-pigeonhole/#34-03-ex2",
+ "x/34-03-ex1": "/learn/prove-it/34-combinatorics/03-pigeonhole/#34-03-ex1",
+ "x/34-02-st": "/learn/prove-it/34-combinatorics/02-big-operators/#34-02-st",
+ "x/34-02-ex3": "/learn/prove-it/34-combinatorics/02-big-operators/#34-02-ex3",
+ "x/34-02-ex2": "/learn/prove-it/34-combinatorics/02-big-operators/#34-02-ex2",
+ "x/34-02-ex1": "/learn/prove-it/34-combinatorics/02-big-operators/#34-02-ex1",
+ "x/34-01-st":
+ "/learn/prove-it/34-combinatorics/01-finite-sets-and-their-sizes/#34-01-st",
+ "x/34-01-ex2":
+ "/learn/prove-it/34-combinatorics/01-finite-sets-and-their-sizes/#34-01-ex2",
+ "x/34-01-ex1":
+ "/learn/prove-it/34-combinatorics/01-finite-sets-and-their-sizes/#34-01-ex1",
+ "x/33-review": "/learn/prove-it/33-number-theory/#33-review",
+ "x/33-mx": "/learn/prove-it/33-number-theory/#33-mx",
+ "x/33-gate-twin": "/learn/prove-it/33-number-theory/#33-gate-twin",
+ "x/33-gate": "/learn/prove-it/33-number-theory/#33-gate",
+ "x/33-ai2": "/learn/prove-it/33-number-theory/#33-ai2",
+ "x/33-ai1": "/learn/prove-it/33-number-theory/#33-ai1",
+ "x/33-05-st":
+ "/learn/prove-it/33-number-theory/05-fermats-little-theorem-and-a-toy/#33-05-st",
+ "x/33-05-ex3":
+ "/learn/prove-it/33-number-theory/05-fermats-little-theorem-and-a-toy/#33-05-ex3",
+ "x/33-05-ex2":
+ "/learn/prove-it/33-number-theory/05-fermats-little-theorem-and-a-toy/#33-05-ex2",
+ "x/33-05-ex1":
+ "/learn/prove-it/33-number-theory/05-fermats-little-theorem-and-a-toy/#33-05-ex1",
+ "x/33-04-st":
+ "/learn/prove-it/33-number-theory/04-modular-arithmetic/#33-04-st",
+ "x/33-04-ex2":
+ "/learn/prove-it/33-number-theory/04-modular-arithmetic/#33-04-ex2",
+ "x/33-04-ex1":
+ "/learn/prove-it/33-number-theory/04-modular-arithmetic/#33-04-ex1",
+ "x/33-03-st":
+ "/learn/prove-it/33-number-theory/03-euclids-theorem-in-your-own-words/#33-03-st",
+ "x/33-03-ex2":
+ "/learn/prove-it/33-number-theory/03-euclids-theorem-in-your-own-words/#33-03-ex2",
+ "x/33-03-ex1":
+ "/learn/prove-it/33-number-theory/03-euclids-theorem-in-your-own-words/#33-03-ex1",
+ "x/33-02-st": "/learn/prove-it/33-number-theory/02-gcd-and-bezout/#33-02-st",
+ "x/33-02-ex2": "/learn/prove-it/33-number-theory/02-gcd-and-bezout/#33-02-ex2",
+ "x/33-02-ex1": "/learn/prove-it/33-number-theory/02-gcd-and-bezout/#33-02-ex1",
+ "x/33-01-st":
+ "/learn/prove-it/33-number-theory/01-divisibility-is-an-existential/#33-01-st",
+ "x/33-01-ex2":
+ "/learn/prove-it/33-number-theory/01-divisibility-is-an-existential/#33-01-ex2",
+ "x/33-01-ex1":
+ "/learn/prove-it/33-number-theory/01-divisibility-is-an-existential/#33-01-ex1",
+ "x/32-review": "/learn/prove-it/32-sets-and-functions/#32-review",
+ "x/32-mx": "/learn/prove-it/32-sets-and-functions/#32-mx",
+ "x/32-gate-twin": "/learn/prove-it/32-sets-and-functions/#32-gate-twin",
+ "x/32-gate": "/learn/prove-it/32-sets-and-functions/#32-gate",
+ "x/32-ai2": "/learn/prove-it/32-sets-and-functions/#32-ai2",
+ "x/32-ai1": "/learn/prove-it/32-sets-and-functions/#32-ai1",
+ "x/32-05-st":
+ "/learn/prove-it/32-sets-and-functions/05-finset-versus-set-relations-and-quotients/#32-05-st",
+ "x/32-05-ex2":
+ "/learn/prove-it/32-sets-and-functions/05-finset-versus-set-relations-and-quotients/#32-05-ex2",
+ "x/32-05-ex1":
+ "/learn/prove-it/32-sets-and-functions/05-finset-versus-set-relations-and-quotients/#32-05-ex1",
+ "x/32-04-st":
+ "/learn/prove-it/32-sets-and-functions/04-choice-and-noncomputable/#32-04-st",
+ "x/32-04-ex2":
+ "/learn/prove-it/32-sets-and-functions/04-choice-and-noncomputable/#32-04-ex2",
+ "x/32-04-ex1":
+ "/learn/prove-it/32-sets-and-functions/04-choice-and-noncomputable/#32-04-ex1",
+ "x/32-03-st": "/learn/prove-it/32-sets-and-functions/03-functions/#32-03-st",
+ "x/32-03-ex3": "/learn/prove-it/32-sets-and-functions/03-functions/#32-03-ex3",
+ "x/32-03-ex2": "/learn/prove-it/32-sets-and-functions/03-functions/#32-03-ex2",
+ "x/32-03-ex1": "/learn/prove-it/32-sets-and-functions/03-functions/#32-03-ex1",
+ "x/32-02-st":
+ "/learn/prove-it/32-sets-and-functions/02-set-algebra-by-element-chasing/#32-02-st",
+ "x/32-02-ex2":
+ "/learn/prove-it/32-sets-and-functions/02-set-algebra-by-element-chasing/#32-02-ex2",
+ "x/32-02-ex1":
+ "/learn/prove-it/32-sets-and-functions/02-set-algebra-by-element-chasing/#32-02-ex1",
+ "x/32-01-st":
+ "/learn/prove-it/32-sets-and-functions/01-a-set-is-a-predicate/#32-01-st",
+ "x/32-01-ex2":
+ "/learn/prove-it/32-sets-and-functions/01-a-set-is-a-predicate/#32-01-ex2",
+ "x/32-01-ex1":
+ "/learn/prove-it/32-sets-and-functions/01-a-set-is-a-predicate/#32-01-ex1",
+ "x/31-review": "/learn/prove-it/31-numbers-and-casts/#31-review",
+ "x/31-mx": "/learn/prove-it/31-numbers-and-casts/#31-mx",
+ "x/31-gate-twin": "/learn/prove-it/31-numbers-and-casts/#31-gate-twin",
+ "x/31-gate": "/learn/prove-it/31-numbers-and-casts/#31-gate",
+ "x/31-ai1": "/learn/prove-it/31-numbers-and-casts/#31-ai1",
+ "x/31-05-st":
+ "/learn/prove-it/31-numbers-and-casts/05-inequalities-and-targeted-algebra/#31-05-st",
+ "x/31-05-ex3":
+ "/learn/prove-it/31-numbers-and-casts/05-inequalities-and-targeted-algebra/#31-05-ex3",
+ "x/31-05-ex2":
+ "/learn/prove-it/31-numbers-and-casts/05-inequalities-and-targeted-algebra/#31-05-ex2",
+ "x/31-05-ex1":
+ "/learn/prove-it/31-numbers-and-casts/05-inequalities-and-targeted-algebra/#31-05-ex1",
+ "x/31-04-st":
+ "/learn/prove-it/31-numbers-and-casts/04-junk-values-in-fields/#31-04-st",
+ "x/31-04-ex2":
+ "/learn/prove-it/31-numbers-and-casts/04-junk-values-in-fields/#31-04-ex2",
+ "x/31-04-ex1":
+ "/learn/prove-it/31-numbers-and-casts/04-junk-values-in-fields/#31-04-ex1",
+ "x/31-03-st":
+ "/learn/prove-it/31-numbers-and-casts/03-the-algebra-toolbox-part-1/#31-03-st",
+ "x/31-03-ex2":
+ "/learn/prove-it/31-numbers-and-casts/03-the-algebra-toolbox-part-1/#31-03-ex2",
+ "x/31-03-ex1":
+ "/learn/prove-it/31-numbers-and-casts/03-the-algebra-toolbox-part-1/#31-03-ex1",
+ "x/31-02-st":
+ "/learn/prove-it/31-numbers-and-casts/02-casts-are-functions/#31-02-st",
+ "x/31-02-ex2":
+ "/learn/prove-it/31-numbers-and-casts/02-casts-are-functions/#31-02-ex2",
+ "x/31-02-ex1":
+ "/learn/prove-it/31-numbers-and-casts/02-casts-are-functions/#31-02-ex1",
+ "x/31-01-st":
+ "/learn/prove-it/31-numbers-and-casts/01-four-number-systems-one-notation/#31-01-st",
+ "x/31-01-ex2":
+ "/learn/prove-it/31-numbers-and-casts/01-four-number-systems-one-notation/#31-01-ex2",
+ "x/31-01-ex1":
+ "/learn/prove-it/31-numbers-and-casts/01-four-number-systems-one-notation/#31-01-ex1",
+ "x/30-review": "/learn/prove-it/30-meeting-mathlib/#30-review",
+ "x/30-mx": "/learn/prove-it/30-meeting-mathlib/#30-mx",
+ "x/30-gate-twin": "/learn/prove-it/30-meeting-mathlib/#30-gate-twin",
+ "x/30-gate": "/learn/prove-it/30-meeting-mathlib/#30-gate",
+ "x/30-ai2": "/learn/prove-it/30-meeting-mathlib/#30-ai2",
+ "x/30-ai1": "/learn/prove-it/30-meeting-mathlib/#30-ai1",
+ "x/30-05-st":
+ "/learn/prove-it/30-meeting-mathlib/05-hidden-differences/#30-05-st",
+ "x/30-05-ex3":
+ "/learn/prove-it/30-meeting-mathlib/05-hidden-differences/#30-05-ex3",
+ "x/30-05-ex2":
+ "/learn/prove-it/30-meeting-mathlib/05-hidden-differences/#30-05-ex2",
+ "x/30-05-ex1":
+ "/learn/prove-it/30-meeting-mathlib/05-hidden-differences/#30-05-ex1",
+ "x/30-04-st":
+ "/learn/prove-it/30-meeting-mathlib/04-lean-knows-r-is-a-field/#30-04-st",
+ "x/30-04-ex2":
+ "/learn/prove-it/30-meeting-mathlib/04-lean-knows-r-is-a-field/#30-04-ex2",
+ "x/30-04-ex1":
+ "/learn/prove-it/30-meeting-mathlib/04-lean-knows-r-is-a-field/#30-04-ex1",
+ "x/30-03-st":
+ "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/#30-03-st",
+ "x/30-03-ex2":
+ "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/#30-03-ex2",
+ "x/30-03-ex1":
+ "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/#30-03-ex1",
+ "x/30-02-st":
+ "/learn/prove-it/30-meeting-mathlib/02-names-you-can-guess/#30-02-st",
+ "x/30-02-ex2":
+ "/learn/prove-it/30-meeting-mathlib/02-names-you-can-guess/#30-02-ex2",
+ "x/30-02-ex1":
+ "/learn/prove-it/30-meeting-mathlib/02-names-you-can-guess/#30-02-ex1",
+ "x/30-01-st":
+ "/learn/prove-it/30-meeting-mathlib/01-setting-up-the-math-package/#30-01-st",
+ "x/30-01-ex2":
+ "/learn/prove-it/30-meeting-mathlib/01-setting-up-the-math-package/#30-01-ex2",
+ "x/30-01-ex1":
+ "/learn/prove-it/30-meeting-mathlib/01-setting-up-the-math-package/#30-01-ex1",
+ "x/26-review": "/learn/prove-it/26-state-machines/#26-review",
+ "x/26-mx": "/learn/prove-it/26-state-machines/#26-mx",
+ "x/26-gate-twin": "/learn/prove-it/26-state-machines/#26-gate-twin",
+ "x/26-gate": "/learn/prove-it/26-state-machines/#26-gate",
+ "x/26-ai3": "/learn/prove-it/26-state-machines/#26-ai3",
+ "x/26-ai2": "/learn/prove-it/26-state-machines/#26-ai2",
+ "x/26-ai1": "/learn/prove-it/26-state-machines/#26-ai1",
+ "x/26-05-st":
+ "/learn/prove-it/26-state-machines/05-spec-first-with-an-agent/#26-05-st",
+ "x/26-05-ex2":
+ "/learn/prove-it/26-state-machines/05-spec-first-with-an-agent/#26-05-ex2",
+ "x/26-05-ex1":
+ "/learn/prove-it/26-state-machines/05-spec-first-with-an-agent/#26-05-ex1",
+ "x/26-04-st":
+ "/learn/prove-it/26-state-machines/04-safety-on-real-data/#26-04-st",
+ "x/26-04-ex2":
+ "/learn/prove-it/26-state-machines/04-safety-on-real-data/#26-04-ex2",
+ "x/26-04-ex1":
+ "/learn/prove-it/26-state-machines/04-safety-on-real-data/#26-04-ex1",
+ "x/26-03-st":
+ "/learn/prove-it/26-state-machines/03-inductive-invariants-and-counterexamples-to-induction/#26-03-st",
+ "x/26-03-ex2":
+ "/learn/prove-it/26-state-machines/03-inductive-invariants-and-counterexamples-to-induction/#26-03-ex2",
+ "x/26-03-ex1":
+ "/learn/prove-it/26-state-machines/03-inductive-invariants-and-counterexamples-to-induction/#26-03-ex1",
+ "x/26-02-st":
+ "/learn/prove-it/26-state-machines/02-your-own-model-checker/#26-02-st",
+ "x/26-02-ex3":
+ "/learn/prove-it/26-state-machines/02-your-own-model-checker/#26-02-ex3",
+ "x/26-02-ex2":
+ "/learn/prove-it/26-state-machines/02-your-own-model-checker/#26-02-ex2",
+ "x/26-02-ex1":
+ "/learn/prove-it/26-state-machines/02-your-own-model-checker/#26-02-ex1",
+ "x/26-01-st":
+ "/learn/prove-it/26-state-machines/01-transition-systems/#26-01-st",
+ "x/26-01-ex2":
+ "/learn/prove-it/26-state-machines/01-transition-systems/#26-01-ex2",
+ "x/26-01-ex1":
+ "/learn/prove-it/26-state-machines/01-transition-systems/#26-01-ex1",
+ "x/26-00-ex2":
+ "/learn/prove-it/26-state-machines/00-distributed-systems-words-from-zero/#26-00-ex2",
+ "x/26-00-ex1":
+ "/learn/prove-it/26-state-machines/00-distributed-systems-words-from-zero/#26-00-ex1",
+ "x/25-review": "/learn/prove-it/25-refinement/#25-review",
+ "x/25-mx": "/learn/prove-it/25-refinement/#25-mx",
+ "x/25-gate-twin": "/learn/prove-it/25-refinement/#25-gate-twin",
+ "x/25-gate": "/learn/prove-it/25-refinement/#25-gate",
+ "x/25-ai2": "/learn/prove-it/25-refinement/#25-ai2",
+ "x/25-ai1": "/learn/prove-it/25-refinement/#25-ai1",
+ "x/25-05-st": "/learn/prove-it/25-refinement/05-lean-as-an-oracle/#25-05-st",
+ "x/25-05-ex2": "/learn/prove-it/25-refinement/05-lean-as-an-oracle/#25-05-ex2",
+ "x/25-05-ex1": "/learn/prove-it/25-refinement/05-lean-as-an-oracle/#25-05-ex1",
+ "x/25-04-st": "/learn/prove-it/25-refinement/04-fast-code-slow-spec/#25-04-st",
+ "x/25-04-ex2":
+ "/learn/prove-it/25-refinement/04-fast-code-slow-spec/#25-04-ex2",
+ "x/25-04-ex1":
+ "/learn/prove-it/25-refinement/04-fast-code-slow-spec/#25-04-ex1",
+ "x/25-03-st": "/learn/prove-it/25-refinement/03-stuttering-steps/#25-03-st",
+ "x/25-03-ex3": "/learn/prove-it/25-refinement/03-stuttering-steps/#25-03-ex3",
+ "x/25-03-ex2": "/learn/prove-it/25-refinement/03-stuttering-steps/#25-03-ex2",
+ "x/25-03-ex1": "/learn/prove-it/25-refinement/03-stuttering-steps/#25-03-ex1",
+ "x/25-02-st":
+ "/learn/prove-it/25-refinement/02-ring-buffer-refines-list/#25-02-st",
+ "x/25-02-ex2":
+ "/learn/prove-it/25-refinement/02-ring-buffer-refines-list/#25-02-ex2",
+ "x/25-02-ex1":
+ "/learn/prove-it/25-refinement/02-ring-buffer-refines-list/#25-02-ex1",
+ "x/25-01-st":
+ "/learn/prove-it/25-refinement/01-abstraction-functions-and-the-commuting-square/#25-01-st",
+ "x/25-01-ex2":
+ "/learn/prove-it/25-refinement/01-abstraction-functions-and-the-commuting-square/#25-01-ex2",
+ "x/25-01-ex1":
+ "/learn/prove-it/25-refinement/01-abstraction-functions-and-the-commuting-square/#25-01-ex1",
+ "x/24-review": "/learn/prove-it/24-round-trips/#24-review",
+ "x/24-mx": "/learn/prove-it/24-round-trips/#24-mx",
+ "x/24-gate-twin": "/learn/prove-it/24-round-trips/#24-gate-twin",
+ "x/24-gate": "/learn/prove-it/24-round-trips/#24-gate",
+ "x/24-ai1": "/learn/prove-it/24-round-trips/#24-ai1",
+ "x/24-05-st":
+ "/learn/prove-it/24-round-trips/05-what-the-proof-does-not-model/#24-05-st",
+ "x/24-05-ex2":
+ "/learn/prove-it/24-round-trips/05-what-the-proof-does-not-model/#24-05-ex2",
+ "x/24-05-ex1":
+ "/learn/prove-it/24-round-trips/05-what-the-proof-does-not-model/#24-05-ex1",
+ "x/24-04-st":
+ "/learn/prove-it/24-round-trips/04-injectivity-and-canonicity/#24-04-st",
+ "x/24-04-ex3":
+ "/learn/prove-it/24-round-trips/04-injectivity-and-canonicity/#24-04-ex3",
+ "x/24-04-ex2":
+ "/learn/prove-it/24-round-trips/04-injectivity-and-canonicity/#24-04-ex2",
+ "x/24-04-ex1":
+ "/learn/prove-it/24-round-trips/04-injectivity-and-canonicity/#24-04-ex1",
+ "x/24-03-st":
+ "/learn/prove-it/24-round-trips/03-proving-codec-lemmas/#24-03-st",
+ "x/24-03-ex2":
+ "/learn/prove-it/24-round-trips/03-proving-codec-lemmas/#24-03-ex2",
+ "x/24-03-ex1":
+ "/learn/prove-it/24-round-trips/03-proving-codec-lemmas/#24-03-ex1",
+ "x/24-02-st": "/learn/prove-it/24-round-trips/02-the-stream-form/#24-02-st",
+ "x/24-02-ex2": "/learn/prove-it/24-round-trips/02-the-stream-form/#24-02-ex2",
+ "x/24-02-ex1": "/learn/prove-it/24-round-trips/02-the-stream-form/#24-02-ex1",
+ "x/24-01-st":
+ "/learn/prove-it/24-round-trips/01-round-trip-the-weak-form/#24-01-st",
+ "x/24-01-ex2":
+ "/learn/prove-it/24-round-trips/01-round-trip-the-weak-form/#24-01-ex2",
+ "x/24-01-ex1":
+ "/learn/prove-it/24-round-trips/01-round-trip-the-weak-form/#24-01-ex1",
+ "x/23-review": "/learn/prove-it/23-bits/#23-review",
+ "x/23-mx": "/learn/prove-it/23-bits/#23-mx",
+ "x/23-gate-twin": "/learn/prove-it/23-bits/#23-gate-twin",
+ "x/23-gate": "/learn/prove-it/23-bits/#23-gate",
+ "x/23-ai1": "/learn/prove-it/23-bits/#23-ai1",
+ "x/23-05-st": "/learn/prove-it/23-bits/05-what-each-decider-trusts/#23-05-st",
+ "x/23-05-ex3":
+ "/learn/prove-it/23-bits/05-what-each-decider-trusts/#23-05-ex3",
+ "x/23-05-ex2":
+ "/learn/prove-it/23-bits/05-what-each-decider-trusts/#23-05-ex2",
+ "x/23-05-ex1":
+ "/learn/prove-it/23-bits/05-what-each-decider-trusts/#23-05-ex1",
+ "x/23-04-st":
+ "/learn/prove-it/23-bits/04-safe-midpoint-safe-compare/#23-04-st",
+ "x/23-04-ex2m":
+ "/learn/prove-it/23-bits/04-safe-midpoint-safe-compare/#23-04-ex2m",
+ "x/23-04-ex2":
+ "/learn/prove-it/23-bits/04-safe-midpoint-safe-compare/#23-04-ex2",
+ "x/23-04-ex1":
+ "/learn/prove-it/23-bits/04-safe-midpoint-safe-compare/#23-04-ex1",
+ "x/23-03-st": "/learn/prove-it/23-bits/03-how-bv-decide-is-trusted/#23-03-st",
+ "x/23-03-ex2":
+ "/learn/prove-it/23-bits/03-how-bv-decide-is-trusted/#23-03-ex2",
+ "x/23-03-ex1":
+ "/learn/prove-it/23-bits/03-how-bv-decide-is-trusted/#23-03-ex1",
+ "x/23-02-st": "/learn/prove-it/23-bits/02-find-the-overflow/#23-02-st",
+ "x/23-02-ex2m": "/learn/prove-it/23-bits/02-find-the-overflow/#23-02-ex2m",
+ "x/23-02-ex2": "/learn/prove-it/23-bits/02-find-the-overflow/#23-02-ex2",
+ "x/23-02-ex1": "/learn/prove-it/23-bits/02-find-the-overflow/#23-02-ex1",
+ "x/23-01-st": "/learn/prove-it/23-bits/01-fixed-width/#23-01-st",
+ "x/23-01-ex2m": "/learn/prove-it/23-bits/01-fixed-width/#23-01-ex2m",
+ "x/23-01-ex2": "/learn/prove-it/23-bits/01-fixed-width/#23-01-ex2",
+ "x/23-01-ex1": "/learn/prove-it/23-bits/01-fixed-width/#23-01-ex1",
+ "x/23-00-ex2":
+ "/learn/prove-it/23-bits/00-bits-bytes-and-sat-from-zero/#23-00-ex2",
+ "x/23-00-ex1":
+ "/learn/prove-it/23-bits/00-bits-bytes-and-sat-from-zero/#23-00-ex1",
+ "x/22-review": "/learn/prove-it/22-hoare-triples/#22-review",
+ "x/22-mx": "/learn/prove-it/22-hoare-triples/#22-mx",
+ "x/22-gate-twin": "/learn/prove-it/22-hoare-triples/#22-gate-twin",
+ "x/22-gate": "/learn/prove-it/22-hoare-triples/#22-gate",
+ "x/22-ai1": "/learn/prove-it/22-hoare-triples/#22-ai1",
+ "x/22-05-st":
+ "/learn/prove-it/22-hoare-triples/05-leans-shipped-tools/#22-05-st",
+ "x/22-05-ex3":
+ "/learn/prove-it/22-hoare-triples/05-leans-shipped-tools/#22-05-ex3",
+ "x/22-04-st":
+ "/learn/prove-it/22-hoare-triples/04-sound-and-complete/#22-04-st",
+ "x/22-04-ex2":
+ "/learn/prove-it/22-hoare-triples/04-sound-and-complete/#22-04-ex2",
+ "x/22-04-ex1":
+ "/learn/prove-it/22-hoare-triples/04-sound-and-complete/#22-04-ex1",
+ "x/22-03-st": "/learn/prove-it/22-hoare-triples/03-loop-invariants/#22-03-st",
+ "x/22-03-ex2m":
+ "/learn/prove-it/22-hoare-triples/03-loop-invariants/#22-03-ex2m",
+ "x/22-03-ex2":
+ "/learn/prove-it/22-hoare-triples/03-loop-invariants/#22-03-ex2",
+ "x/22-03-ex1":
+ "/learn/prove-it/22-hoare-triples/03-loop-invariants/#22-03-ex1",
+ "x/22-02-st":
+ "/learn/prove-it/22-hoare-triples/02-hoare-triples-and-weakest-preconditions/#22-02-st",
+ "x/22-02-ex2m":
+ "/learn/prove-it/22-hoare-triples/02-hoare-triples-and-weakest-preconditions/#22-02-ex2m",
+ "x/22-02-ex2":
+ "/learn/prove-it/22-hoare-triples/02-hoare-triples-and-weakest-preconditions/#22-02-ex2",
+ "x/22-02-ex1":
+ "/learn/prove-it/22-hoare-triples/02-hoare-triples-and-weakest-preconditions/#22-02-ex1",
+ "x/22-01-st":
+ "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-its-meaning/#22-01-st",
+ "x/22-01-ex2m":
+ "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-its-meaning/#22-01-ex2m",
+ "x/22-01-ex2":
+ "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-its-meaning/#22-01-ex2",
+ "x/22-01-ex1":
+ "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-its-meaning/#22-01-ex1",
+ "x/21-review": "/learn/prove-it/21-invariants-in-types/#21-review",
+ "x/21-mx": "/learn/prove-it/21-invariants-in-types/#21-mx",
+ "x/21-gate-twin": "/learn/prove-it/21-invariants-in-types/#21-gate-twin",
+ "x/21-gate": "/learn/prove-it/21-invariants-in-types/#21-gate",
+ "x/21-ai2": "/learn/prove-it/21-invariants-in-types/#21-ai2",
+ "x/21-ai1": "/learn/prove-it/21-invariants-in-types/#21-ai1",
+ "x/21-05-st":
+ "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-st",
+ "x/21-05-ex3":
+ "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-ex3",
+ "x/21-05-ex2":
+ "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-ex2",
+ "x/21-05-ex1":
+ "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-ex1",
+ "x/21-04-st":
+ "/learn/prove-it/21-invariants-in-types/04-structures-that-carry-invariants/#21-04-st",
+ "x/21-04-ex2":
+ "/learn/prove-it/21-invariants-in-types/04-structures-that-carry-invariants/#21-04-ex2",
+ "x/21-04-ex1":
+ "/learn/prove-it/21-invariants-in-types/04-structures-that-carry-invariants/#21-04-ex1",
+ "x/21-03-st":
+ "/learn/prove-it/21-invariants-in-types/03-fin-and-indices/#21-03-st",
+ "x/21-03-ex2":
+ "/learn/prove-it/21-invariants-in-types/03-fin-and-indices/#21-03-ex2",
+ "x/21-03-ex1":
+ "/learn/prove-it/21-invariants-in-types/03-fin-and-indices/#21-03-ex1",
+ "x/21-02-st": "/learn/prove-it/21-invariants-in-types/02-subtypes/#21-02-st",
+ "x/21-02-ex2": "/learn/prove-it/21-invariants-in-types/02-subtypes/#21-02-ex2",
+ "x/21-02-ex1": "/learn/prove-it/21-invariants-in-types/02-subtypes/#21-02-ex1",
+ "x/21-01-st":
+ "/learn/prove-it/21-invariants-in-types/01-bounds-are-propositions/#21-01-st",
+ "x/21-01-ex2":
+ "/learn/prove-it/21-invariants-in-types/01-bounds-are-propositions/#21-01-ex2",
+ "x/21-01-ex1":
+ "/learn/prove-it/21-invariants-in-types/01-bounds-are-propositions/#21-01-ex1",
+ "x/20-review": "/learn/prove-it/20-programs-that-do-things/#20-review",
+ "x/20-mx": "/learn/prove-it/20-programs-that-do-things/#20-mx",
+ "x/20-gate-twin": "/learn/prove-it/20-programs-that-do-things/#20-gate-twin",
+ "x/20-gate": "/learn/prove-it/20-programs-that-do-things/#20-gate",
+ "x/20-ai1": "/learn/prove-it/20-programs-that-do-things/#20-ai1",
+ "x/20-05-st":
+ "/learn/prove-it/20-programs-that-do-things/05-proving-loops-by-equivalence/#20-05-st",
+ "x/20-05-ex2m":
+ "/learn/prove-it/20-programs-that-do-things/05-proving-loops-by-equivalence/#20-05-ex2m",
+ "x/20-05-ex2":
+ "/learn/prove-it/20-programs-that-do-things/05-proving-loops-by-equivalence/#20-05-ex2",
+ "x/20-05-ex1":
+ "/learn/prove-it/20-programs-that-do-things/05-proving-loops-by-equivalence/#20-05-ex1",
+ "x/20-04-st":
+ "/learn/prove-it/20-programs-that-do-things/04-io-and-executables/#20-04-st",
+ "x/20-04-ex2":
+ "/learn/prove-it/20-programs-that-do-things/04-io-and-executables/#20-04-ex2",
+ "x/20-04-ex1":
+ "/learn/prove-it/20-programs-that-do-things/04-io-and-executables/#20-04-ex1",
+ "x/20-03-st":
+ "/learn/prove-it/20-programs-that-do-things/03-arrays-hash-maps-and-the-cost/#20-03-st",
+ "x/20-03-ex2":
+ "/learn/prove-it/20-programs-that-do-things/03-arrays-hash-maps-and-the-cost/#20-03-ex2",
+ "x/20-03-ex1":
+ "/learn/prove-it/20-programs-that-do-things/03-arrays-hash-maps-and-the-cost/#20-03-ex1",
+ "x/20-02-st":
+ "/learn/prove-it/20-programs-that-do-things/02-beq-versus-eq-in-proofs/#20-02-st",
+ "x/20-02-ex3":
+ "/learn/prove-it/20-programs-that-do-things/02-beq-versus-eq-in-proofs/#20-02-ex3",
+ "x/20-02-ex2m":
+ "/learn/prove-it/20-programs-that-do-things/02-beq-versus-eq-in-proofs/#20-02-ex2m",
+ "x/20-02-ex2":
+ "/learn/prove-it/20-programs-that-do-things/02-beq-versus-eq-in-proofs/#20-02-ex2",
+ "x/20-02-ex1":
+ "/learn/prove-it/20-programs-that-do-things/02-beq-versus-eq-in-proofs/#20-02-ex1",
+ "x/20-01-st":
+ "/learn/prove-it/20-programs-that-do-things/01-mut-and-for-are-notation/#20-01-st",
+ "x/20-01-ex2":
+ "/learn/prove-it/20-programs-that-do-things/01-mut-and-for-are-notation/#20-01-ex2",
+ "x/20-01-ex1":
+ "/learn/prove-it/20-programs-that-do-things/01-mut-and-for-are-notation/#20-01-ex1",
+ "x/12-review": "/learn/prove-it/12-honest-statements/#12-review",
  "x/12-mx": "/learn/prove-it/12-honest-statements/#12-mx",
  "x/12-gate-twin": "/learn/prove-it/12-honest-statements/#12-gate-twin",
  "x/12-gate": "/learn/prove-it/12-honest-statements/#12-gate",
@@ -657,12 +1170,11 @@
  "31-01":
  "/learn/prove-it/31-numbers-and-casts/01-four-number-systems-one-notation/",
  "30-05": "/learn/prove-it/30-meeting-mathlib/05-hidden-differences/",
- "30-04": "/learn/prove-it/30-meeting-mathlib/04-how-lean-knows-real-is-a/",
+ "30-04": "/learn/prove-it/30-meeting-mathlib/04-lean-knows-r-is-a-field/",
  "30-03":
  "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/",
  "30-02": "/learn/prove-it/30-meeting-mathlib/02-names-you-can-guess/",
- "30-01":
- "/learn/prove-it/30-meeting-mathlib/01-setting-up-the-math-package-and/",
+ "30-01": "/learn/prove-it/30-meeting-mathlib/01-setting-up-the-math-package/",
  "26-05": "/learn/prove-it/26-state-machines/05-spec-first-with-an-agent/",
  "26-04": "/learn/prove-it/26-state-machines/04-safety-on-real-data/",
  "26-03":
@@ -693,7 +1205,8 @@
  "22-03": "/learn/prove-it/22-hoare-triples/03-loop-invariants/",
  "22-02":
  "/learn/prove-it/22-hoare-triples/02-hoare-triples-and-weakest-preconditions/",
- "22-01": "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-what-its/",
+ "22-01":
+ "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-its-meaning/",
  "21-05":
  "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/",
  "21-04":

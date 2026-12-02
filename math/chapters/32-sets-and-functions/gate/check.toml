@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Gate 32, stage III: the file supplies the five laws and the kills statements; the learner writes
+# `UpToSign` and every proof. Policy lesson 32-05 (README `lesson:`).
+expect          = "sorry"
+goal            = "pass"
+locked          = ["comp_injective", "image_union", "image_inter_preimage", "cantor_bool", "rightInverse_of_leftInverse", "holds_ref", "kills_m1", "holds_same", "kills_m2", "kills_m3", "holds_family", "kills_family", "equiv", "sound"]
+learner_defs    = ["UpToSign"]
+kills           = ["holds_ref", "kills_m1", "holds_same", "kills_m2", "kills_m3", "holds_family", "kills_family", "equiv", "sound"]
+vocabulary      = ["Int"]
+witness         = ["comp_witness", "leftInverse_witness", "upToSign_witness"]
+witness_applies = { comp_witness = "comp_injective", leftInverse_witness = "rightInverse_of_leftInverse", upToSign_witness = "holds_family" }
+hypotheses      = "all-used"
+axioms          = "standard"
+axioms_by_name  = { comp_injective = "constructive", cantor_bool = "constructive", rightInverse_of_leftInverse = "constructive" }
+tactics_deny    = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "rw?", "hint", "norm_num"]
+hidden          = "Hidden.lean"
+banned          = "gate"

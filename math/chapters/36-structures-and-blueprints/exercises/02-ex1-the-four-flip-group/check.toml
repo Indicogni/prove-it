@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 36-02-ex1 warm-up (stage IV: blank proofs of supplied, locked statements). Four law theorems on
+# Klein.mul and Klein.inv, the supplied Mathlib `Group` instance built from them, then two
+# statements about the instance, and one ring identity (fixer round 1: the lesson introduces
+# noncomm_ring, and no item practised it). klein_identity and square_diff are graded on the
+# tactics the lesson introduces.
+# No statement has a hypothesis beyond its variables. The instance is in `expect` because its laws
+# are the starter's sorry theorems.
+expect     = "sorry klein_mul_assoc klein_one_mul klein_mul_one klein_inv_mul_cancel instGroupKlein klein_sq klein_identity square_diff"
+goal       = "pass"
+locked     = ["klein_mul_assoc", "klein_one_mul", "klein_mul_one", "klein_inv_mul_cancel", "klein_sq", "klein_identity", "square_diff"]
+witness    = "none reason=no statement has a hypothesis beyond its variables"
+hypotheses = "all-used"
+tactics_require = { klein_identity = ["group"], square_diff = ["noncomm_ring"] }

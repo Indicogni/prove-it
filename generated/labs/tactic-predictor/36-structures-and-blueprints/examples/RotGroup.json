@@ -1,0 +1,57 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "36-structures-and-blueprints/examples/RotGroup",
+ "decl": "RotGroup.rot_conj",
+ "anchors":
+ [{"prompt":
+   "The goal says that a * b * a⁻¹ is b, for any two rotations. What does each move do to it?",
+   "line": 84,
+   "decl": "RotGroup.rot_conj",
+   "candidates":
+   [{"tactic": "group",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b : Rot\n⊢ a * b * a ^ (-1) = b",
+       "target": "a * b * a ^ (-1) = b",
+       "mvar": "g2",
+       "hyps": [{"value": null, "type": "Rot", "names": ["a", "b"]}],
+       "case": null}]},
+    {"tactic": "cases a <;> cases b <;> rfl",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  a * b * a⁻¹ = b\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []},
+    {"tactic": "exact mul_inv_cancel_right a b",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  mul_inv_cancel_right a b\nhas type\n  a * b * b⁻¹ = a\nbut is expected to have type\n  a * b * a⁻¹ = b",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "rw [mul_inv_eq_iff_eq_mul]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b : Rot\n⊢ a * b = b * a",
+       "target": "a * b = b * a",
+       "mvar": "g3",
+       "hyps": [{"value": null, "type": "Rot", "names": ["a", "b"]}],
+       "case": null}]}],
+   "before":
+   [{"text": "a b : Rot\n⊢ a * b * a⁻¹ = b",
+     "target": "a * b * a⁻¹ = b",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Rot", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "c1"}]}

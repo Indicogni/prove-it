@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-03 and 23-03-st: three proofs, three footprints. `flag4_kept` (decide at width 4) has no
+# Classical.choice; `setFlag_zero` is closed by bv_decide's preprocessing (x ||| 0 rewrites to x),
+# so it shows only the standard three; `setFlag_keeps` reaches the SAT solver and carries the
+# per-proof certificate axiom. Version-scoped: the axiom's suffix differs between the course worker
+# (`…ax_1`) and the editor (`…ax_1_5`), and preprocessing may change across releases.
+expect = "axioms ThreeFlagProofs.setFlag_keeps._native.bv_decide.ax_1"
+version_scoped = true

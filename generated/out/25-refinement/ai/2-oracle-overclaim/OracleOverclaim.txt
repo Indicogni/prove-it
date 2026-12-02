@@ -1,0 +1,4 @@
+25-ai2  OracleOverclaim.lean  (def seq)
+elaborated: no errors
+chapters/25-refinement/ai/2-oracle-overclaim/OracleOverclaim.lean:94:4: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

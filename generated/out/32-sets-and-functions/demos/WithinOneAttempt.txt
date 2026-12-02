@@ -1,0 +1,4 @@
+32-sets-and-functions/demos/WithinOneAttempt  WithinOneAttempt.lean
+elaborated: no errors
+math/chapters/32-sets-and-functions/demos/WithinOneAttempt.lean:17:8: warning: declaration uses `sorry`
+as expected: sorry withinOne_equiv

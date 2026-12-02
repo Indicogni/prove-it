@@ -1,0 +1,8 @@
+31-numbers-and-casts/demos/LinarithIsLinear  LinarithIsLinear.lean
+elaborated: 1 error (line 26: linarith failed to find a contradiction)
+math/chapters/31-numbers-and-casts/demos/LinarithIsLinear.lean:26:2: error: linarith failed to find a contradiction
+x : ℝ
+a✝ : x ^ 2 < 0
+⊢ False
+failed
+as expected: error unclassified linarith failed

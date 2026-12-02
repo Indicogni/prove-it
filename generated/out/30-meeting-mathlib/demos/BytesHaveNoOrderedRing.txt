@@ -1,0 +1,7 @@
+30-meeting-mathlib/demos/BytesHaveNoOrderedRing  BytesHaveNoOrderedRing.lean
+elaborated: 1 error (line 13: failed to synthesize instance of type class)
+math/chapters/30-meeting-mathlib/demos/BytesHaveNoOrderedRing.lean:13:2: error: failed to synthesize instance of type class
+  CommSemiring UInt8
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

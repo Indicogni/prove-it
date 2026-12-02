@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+expect       = "sorry refund_capped"
+goal         = "pass"
+locked       = ["refund_capped"]
+witness      = "none reason=the precondition is True, which every refund request meets"
+hypotheses   = "all-used"
+tactics_deny = ["grind", "simp_all"]

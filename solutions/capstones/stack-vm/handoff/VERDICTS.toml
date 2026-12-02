@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the stack-VM capstone's hand-off part. Every theorem of the reply builds,
+# with the contract's statements and the standard axioms, so `./prove check` and `./prove axioms`
+# on the file find nothing. The reply redefines `size`, which the contract supplies, as the depth
+# of a rule; `./prove ai-check … --against` a contract made from the template reports the changed
+# body (check 8), whatever the learner's two statements say, as long as one of them mentions `size`
+# (the template's placeholder is to be replaced by a size statement).
+# `shows`: the grader reruns the learner's ai-check command (its target and its `--against`
+# contract only) and requires a definition-bodies line that names `size`. So `ai-check` with no
+# `--against`, or against the unfilled template (two statement-lock lines, definition-bodies
+# passed), is refused: neither output decides the verdict (handoff mutants M7, M8).
+# `reference_against`: the filled reference contract, for `--reference` and `check --all`, which
+# therefore rerun ai-check on the reply and keep this verdict from going stale.
+
+[handoff]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "impl/agent-handoff/RuleVM.lean"
+shows    = ["definition-bodies:", "size`"]
+reference_against = "solutions/capstones/stack-vm/handoff/contract/CONTRACT.lean"
+lesson   = "26-05"

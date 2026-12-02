@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry refund_safe_no_start refund_capped refund_capped_witness"
+goal       = "pass"
+locked     = ["refund_safe", "refund_safe_no_start", "refund_capped"]
+witness    = ["refund_capped_witness"]
+hypotheses = "all-used"

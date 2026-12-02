@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 20-02 warm-up: the two directions between `contains` and `∈` for a key type that derives
+# `DecidableEq`. search = true: constants wait for DECISIONS/open-20-requests.md §3. Each witness
+# applies its theorem to a real list.
+expect          = "sorry allowed_mem mem_allowed allowed_mem_witness mem_allowed_witness"
+goal            = "pass"
+locked          = ["allowed_mem", "mem_allowed"]
+witness         = ["allowed_mem_witness", "mem_allowed_witness"]
+witness_applies = { allowed_mem_witness = "allowed_mem", mem_allowed_witness = "mem_allowed" }
+hypotheses      = "all-used"
+search          = true

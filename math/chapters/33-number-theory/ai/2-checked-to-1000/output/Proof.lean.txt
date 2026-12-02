@@ -1,0 +1,7 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- The fifth power of a number ends in the same digit as the number.
+#guard (List.range 1001).all (fun n => n ^ 5 % 10 == n % 10)
+
+theorem pow_five_mod_ten : ∀ n < 100, n ^ 5 % 10 = n % 10 := by
+  decide

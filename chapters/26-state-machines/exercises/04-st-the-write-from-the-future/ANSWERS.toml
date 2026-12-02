@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the attempt,
+# chapters/26-state-machines/demos/AcceptedIssued.lean, and its error first.
+
+# The rule of `Step` whose case `omega` cannot close: write its name, `lease` or `accept`.
+[failing_rule]
+answer = ""
+
+# Which letter of omega's constraints stands for the token of the accepted write? Write one letter.
+[token_letter]
+answer = ""
+
+# In omega's possible counterexample, is that token above, below or equal to `s.issued`?
+# Write one word: above, below or equal.
+[token_vs_issued]
+answer = ""
+
+# Can a run of the fenced storage reach `cti` from the start? Write yes or no, in lower case.
+[cti_reachable]
+answer = ""

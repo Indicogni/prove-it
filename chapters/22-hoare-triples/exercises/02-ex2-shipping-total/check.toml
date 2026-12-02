@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# The witness's `apply checkout_bound.holds …` line is supplied outside the GAPs, so the overlay
+# rule ties it to the theorem. `witness_applies` cannot name it: the proof's head constant is the
+# projection `Triple.holds`, not a locked theorem (DECISIONS/open-22-02-requests.md §2).
+expect       = "sorry checkout_bound checkout_bound_witness"
+goal         = "pass"
+locked       = ["checkout_bound", "checkout_bound_witness"]
+witness      = ["checkout_bound_witness"]
+hypotheses   = "all-used"
+tactics_deny = ["grind"]

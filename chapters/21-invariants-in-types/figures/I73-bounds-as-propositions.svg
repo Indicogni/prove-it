@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 442" role="img">
+  <title>A read with no check at run time needs a proof that the index is in range</title>
+  <desc>Top: an array xs drawn as a row of cells numbered 0, 1, 2 up to size minus 1, then a dotted place labelled size where no cell exists; the valid indices are the i with i less than xs.size. Middle panel, plain xs[i]: the read is a gate with two inputs. One input is the index i. The other is a proof card h : i &lt; xs.size, which can come from a hypothesis of the function, from Lean's own index check on what is in scope (arithmetic on the hypotheses, or a standard simplifier lemma), from an if that names its proof, or from a lemma written in place. Inside the gate is the goal the read asks for, i &lt; xs.size. Out of the gate comes the field, with no check at run time. Bottom panel, the other two readers: xs[i]? needs no proof and returns some field or none. xs[i]! needs no proof either; its index is checked while the program runs: in range it returns the field, out of range a dashed failure path marked with a cross leads to a panic, then the default value. Last line: the exclamation-mark read is accepted without a proof because its check moved to run time, so Lean's acceptance says nothing about the index.</desc>
+  <defs>
+    <marker id="i73ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="10" y="16">THE ARRAY xs</text>
+  <g class="fig-card"><rect x="10" y="26" width="42" height="24" rx="3"/></g>
+  <text class="fig-ink" x="31" y="42" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="56" y="26" width="42" height="24" rx="3"/></g>
+  <text class="fig-ink" x="77" y="42" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="102" y="26" width="42" height="24" rx="3"/></g>
+  <text class="fig-ink" x="123" y="42" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="148" y="26" width="64" height="24" rx="3"/></g>
+  <text class="fig-ink" x="180" y="42" text-anchor="middle">… size−1</text>
+  <rect class="fig-open" x="218" y="26" width="72" height="24" rx="3"/>
+  <text class="fig-muted" x="254" y="42" text-anchor="middle">size</text>
+  <text class="fig-muted" x="111" y="66" text-anchor="middle">valid: every i &lt; xs.size</text>
+  <text class="fig-muted" x="254" y="66" text-anchor="middle">no cell</text>
+
+  <rect class="fig-fill" x="4" y="78" width="292" height="164" rx="10"/>
+  <text class="fig-label" x="14" y="96">xs[i]: A PROOF GOES IN</text>
+  <g class="fig-card"><rect x="14" y="108" width="96" height="26" rx="4"/></g>
+  <text class="fig-goal" x="62" y="125" text-anchor="middle">index i</text>
+  <g class="fig-card"><rect x="14" y="146" width="122" height="26" rx="4"/></g>
+  <text class="fig-goal" x="75" y="163" text-anchor="middle">h : i &lt; xs.size</text>
+  <text class="fig-muted" x="14" y="188">h comes from: a hypothesis,</text>
+  <text class="fig-muted" x="14" y="201">Lean's index check on what</text>
+  <text class="fig-muted" x="14" y="214">is in scope, an if h :,</text>
+  <text class="fig-muted" x="14" y="227">or a lemma in place</text>
+  <path class="fig-arrow" d="M110 121 L160 133" marker-end="url(#i73ah)"/>
+  <path class="fig-arrow" d="M136 159 L160 149" marker-end="url(#i73ah)"/>
+  <rect class="fig-line-accent" x="162" y="108" width="126" height="64" rx="6"/>
+  <text class="fig-goal" x="225" y="126" text-anchor="middle">the read xs[i]</text>
+  <line class="fig-line" x1="172" y1="136" x2="278" y2="136"/>
+  <text class="fig-ink" x="225" y="152" text-anchor="middle">goal:</text>
+  <text class="fig-ink" x="225" y="165" text-anchor="middle">i &lt; xs.size</text>
+  <path class="fig-arrow" d="M225 172 L225 198" marker-end="url(#i73ah)"/>
+  <text class="fig-closed" x="225" y="214" text-anchor="middle">the field</text>
+  <text class="fig-ink" x="225" y="230" text-anchor="middle">no check at run time</text>
+
+  <rect class="fig-fill" x="4" y="252" width="292" height="152" rx="10"/>
+  <text class="fig-label" x="14" y="270">THE OTHER READERS: NO PROOF</text>
+  <text class="fig-goal" x="14" y="296">xs[i]?</text>
+  <path class="fig-arrow" d="M62 292 L118 292" marker-end="url(#i73ah)"/>
+  <g class="fig-card"><rect x="120" y="279" width="168" height="26" rx="4"/></g>
+  <text class="fig-ink" x="204" y="296" text-anchor="middle">some field, or none</text>
+  <text class="fig-goal" x="14" y="342">xs[i]!</text>
+  <path class="fig-arrow" d="M62 338 L84 338" marker-end="url(#i73ah)"/>
+  <g class="fig-card"><rect x="86" y="325" width="140" height="26" rx="4"/></g>
+  <text class="fig-ink" x="156" y="342" text-anchor="middle">checked at run time</text>
+  <path class="fig-arrow" d="M120 351 L96 368" marker-end="url(#i73ah)"/>
+  <text class="fig-ink" x="20" y="382">in range:</text>
+  <text class="fig-ink" x="20" y="394">the field</text>
+  <path class="fig-arrow dead" d="M196 351 L216 368" marker-end="url(#i73ah)"/>
+  <text class="fig-failed" x="146" y="382">✗ out of range: panic,</text>
+  <text class="fig-failed" x="146" y="394">then the default value</text>
+
+  <text class="fig-goal" x="150" y="422" text-anchor="middle">xs[i]! is accepted with no proof because</text>
+  <text class="fig-goal" x="150" y="436" text-anchor="middle">its check moved to run time</text>
+</svg>

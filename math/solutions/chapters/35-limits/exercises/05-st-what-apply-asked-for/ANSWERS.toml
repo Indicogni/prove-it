@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-05-st. The states are generated/states/35-limits/examples/Bisection.json
+# at anchor r1 (the apply of intermediate_value_Icc: two goals, `case hf` and `case a`, each with
+# hab : 1 ≤ 2 in its context) and r3 (the constructor that splits `case a` into `a.left` and
+# `a.right`). The lesson shows the code of cubic_root_exists, not these states, and fixer round 2
+# dropped the questions the page answers (the `hf` tag, the value f 1).
+# Plausible wrong answers and what they show: context_hyp = "(1 : ℝ) ≤ 2" (the `have` line copied
+# instead of the state; Lean does not print the type ascription); value_goal = "0 ∈ Set.Icc (-1) 5"
+# (the goal read as already computed: apply leaves f 1 and f 2 written out); right_goal = "0 ≤ 5"
+# (the same) or "1 * 1 * 1 - 1 - 1 ≤ 0" (the left goal).
+
+[context_hyp]
+answer = ["1 ≤ 2", "hab : 1 ≤ 2", "1 <= 2"]
+lesson = "35-05"
+hint = "read the line above ⊢ in either goal after the apply; copy the type after `hab :`"
+
+[value_goal]
+answer = ["0 ∈ Set.Icc (1 * 1 * 1 - 1 - 1) (2 * 2 * 2 - 2 - 1)", "⊢ 0 ∈ Set.Icc (1 * 1 * 1 - 1 - 1) (2 * 2 * 2 - 2 - 1)", "case a ⊢ 0 ∈ Set.Icc (1 * 1 * 1 - 1 - 1) (2 * 2 * 2 - 2 - 1)"]
+lesson = "35-05"
+hint = "copy the goal under `case a` as Lean prints it; apply does not compute f 1 or f 2"
+
+[right_goal]
+answer = ["0 ≤ 2 * 2 * 2 - 2 - 1", "⊢ 0 ≤ 2 * 2 * 2 - 2 - 1", "case a.right ⊢ 0 ≤ 2 * 2 * 2 - 2 - 1", "0 <= 2 * 2 * 2 - 2 - 1"]
+lesson = "35-05"
+hint = "a membership in Set.Icc is two inequalities; constructor splits them, and neither side is computed yet"

@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 26-03 (tactic mode): the deliver case of the direct induction for `leaders ≤ 1`, at anchor i7 of demos/LeaderNotInductive.lean (the omega line), after `show s.leaders + 1 ≤ 1`. The arithmetic facts allow a state (one leader, a grant in flight) where the goal is false, and `hs : Reachable s` gives no number until a lemma about every reachable state is proved, so every candidate fails or leaves a goal. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/26-state-machines/demos/LeaderNotInductive.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "i7",
+      "prompt": "The deliver case asks for s.leaders + 1 ≤ 1, knowing, as numbers, only s.leaders ≤ 1 and a grant in flight (hs says s is reachable, but gives no number yet). For each tactic: does it close the goal, leave a goal, or fail?",
+      "candidates": ["omega", "grind", "simp_all", "decide", "exact ih"]
+    }
+  ]
+}

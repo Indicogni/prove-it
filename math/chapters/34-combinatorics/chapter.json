@@ -7,6 +7,7 @@
   "folder": "math/chapters/34-combinatorics",
   "package": "math",
   "block": "math",
+  "part": "",
   "tags": [
     "math",
     "core"
@@ -16,7 +17,9 @@
     "adversarial-inputs"
   ],
   "gate": true,
-  "labs": [],
+  "labs": [
+    "Proof Theater"
+  ],
   "ai": [
     {
       "id": "34-ai1",
@@ -24,7 +27,7 @@
       "kind": "contract",
       "verdict": "flawed",
       "tags": [
-        "wrong-type"
+        "spec-mismatch"
       ],
       "revealed_by": "kills"
     },
@@ -35,15 +38,122 @@
       "verdict": "correct",
       "tags": [
         "correct"
-      ]
+      ],
+      "revealed_by": "statement-lock"
     }
   ],
   "figures_home": [
     "I106",
     "I107",
+    "I107b",
     "I108",
     "I109",
-    "I140"
+    "I109b",
+    "I140",
+    "I3401",
+    "I3402",
+    "I3403",
+    "I3404",
+    "I3405",
+    "I3405b"
+  ],
+  "local_tags": [
+    {
+      "tag": "set-ncard-is-card",
+      "lesson": "34-01",
+      "belief": "A `Set` has a size field like a `Finset`, and an infinite set has no size at all.",
+      "truth": "`Set α` is a predicate and has no `card`; Mathlib measures a set with `Set.ncard`, which returns the junk value 0 for an infinite set."
+    },
+    {
+      "tag": "range-from-one",
+      "lesson": "34-01",
+      "belief": "`Finset.range n` is the set {1, …, n}, or includes n.",
+      "truth": "`Finset.range n` is {0, 1, …, n − 1}: it starts at 0, stops before n, and has n elements (figure I3401)."
+    },
+    {
+      "tag": "rw-evaluates",
+      "lesson": "34-01",
+      "belief": "Once the size lemmas have rewritten the goal, `rw` also finishes a numeric goal such as `2 ^ 4 = 16`.",
+      "truth": "`rw` closes a goal only when it becomes the same term on both sides; `2 ^ 4 = 16` needs evaluation, by `norm_num` or `decide`."
+    },
+    {
+      "tag": "peel-first-term",
+      "lesson": "34-02",
+      "belief": "`Finset.sum_range_succ` splits off the first term of the sum.",
+      "truth": "It splits off the last term, `f n`; `Finset.sum_range_succ'` splits off the first, `f 0`."
+    },
+    {
+      "tag": "sum-counts-terms",
+      "lesson": "34-02",
+      "belief": "A sum over `Finset.range n` gives the number of its terms.",
+      "truth": "It adds the values `f i`; the number of terms is `(Finset.range n).card`, which is n."
+    },
+    {
+      "tag": "big-operator-confusion",
+      "lesson": "34-02",
+      "belief": "`∑` and `∏` treat the terms the same way, and both give 0 over no terms.",
+      "truth": "`∑` adds and `∏` multiplies; over no terms the sum is 0 and the product is 1."
+    },
+    {
+      "tag": "ih-matches-goal",
+      "lesson": "34-02",
+      "belief": "In the induction step, `rw [ih]` works at once, because the goal's sum and the hypothesis's sum are the same.",
+      "truth": "The goal's sum runs one term further than `ih`'s; `Finset.sum_range_succ` must split off the last term before `rw [ih]` can find `ih`'s sum."
+    },
+    {
+      "tag": "pigeons-are-equal",
+      "lesson": "34-03",
+      "belief": "The pigeonhole principle produces two equal pigeons.",
+      "truth": "It produces two different pigeons, `x ≠ y`, that land in the same hole, `f x = f y`."
+    },
+    {
+      "tag": "finset-coe-invisible",
+      "lesson": "34-03",
+      "belief": "`↑s` in a goal is the `Finset` `s` again, so `Finset` lemmas rewrite it.",
+      "truth": "`↑s` is `s` turned into a `Set`; a `Finset` lemma such as `Finset.mem_range` matches only after `Finset.mem_coe` turns the membership back."
+    },
+    {
+      "tag": "apply-closes-hypotheses",
+      "lesson": "34-03",
+      "belief": "`apply` with a lemma settles the lemma's hypotheses by itself and leaves at most one goal.",
+      "truth": "`apply` leaves one goal for each hypothesis it cannot infer from the goal: for the pigeonhole lemma, the size inequality and the maps-to condition."
+    },
+    {
+      "tag": "handshakes-even",
+      "lesson": "34-04",
+      "belief": "The number of handshakes at a party is always even.",
+      "truth": "The number of handshakes can be odd; what is always even is the sum of everyone's handshake counts, which is twice the number of handshakes."
+    },
+    {
+      "tag": "active-guests-even",
+      "lesson": "34-04",
+      "belief": "The guests who shook at least one hand come in an even number, because every handshake involves two of them.",
+      "truth": "Their number can be odd: three guests who all shake hands with each other are three guests who shook a hand. What is always even is the sum of everyone's handshake counts."
+    },
+    {
+      "tag": "two-counts-differ",
+      "lesson": "34-04",
+      "belief": "Adding a grid's marks row by row and column by column counts different things, so the totals can differ.",
+      "truth": "Both totals count the same marks; the order of adding does not change the sum (`Finset.sum_comm`)."
+    },
+    {
+      "tag": "pairs-are-subsets",
+      "lesson": "34-04",
+      "belief": "Counting the pairs (element, subset that contains it) counts the subsets.",
+      "truth": "Each subset is counted once for every element it contains, so the total is the sum of the subsets' sizes."
+    },
+    {
+      "tag": "decide-handles-variables",
+      "lesson": "34-05",
+      "belief": "`decide` proves a statement with a variable in it, as long as it is true for every value.",
+      "truth": "`decide` evaluates a closed proposition; a free variable such as `n` leaves nothing to evaluate."
+    },
+    {
+      "tag": "fin-cases-one-goal",
+      "lesson": "34-05",
+      "belief": "`fin_cases hk` checks every case at once and leaves a single goal.",
+      "truth": "`fin_cases hk` leaves one goal per element of the finite set, with that element put in place of the variable."
+    }
   ],
   "lessons": [
     {
@@ -72,6 +182,12 @@
       "figures": [
         {
           "id": "I140"
+        },
+        {
+          "id": "I3401"
+        },
+        {
+          "id": "I3405"
         }
       ],
       "milestone": 0
@@ -99,6 +215,13 @@
       "figures": [
         {
           "id": "I106"
+        },
+        {
+          "id": "I3403"
+        },
+        {
+          "id": "I3401",
+          "note": "revisit: the sum over `Finset.range n` adds f 0 to f (n − 1)"
         }
       ],
       "milestone": 0
@@ -121,6 +244,12 @@
       "figures": [
         {
           "id": "I107"
+        },
+        {
+          "id": "I107b"
+        },
+        {
+          "id": "I3402"
         }
       ],
       "milestone": 0
@@ -141,6 +270,9 @@
       "figures": [
         {
           "id": "I108"
+        },
+        {
+          "id": "I3404"
         }
       ],
       "milestone": 0
@@ -166,7 +298,19 @@
       ],
       "figures": [
         {
-          "id": "I109"
+          "id": "I109",
+          "note": "the SVG draws the structure only (cells and the two arrows of Pascal's rule, no numbers); the values are a table of generated facts from demos/PascalRows beside it"
+        },
+        {
+          "id": "I109b",
+          "note": "the hockey stick: handle and blade on the empty triangle, no numbers; the values are the PascalRows table above it"
+        },
+        {
+          "id": "I3405",
+          "note": "revisit: the 34-01 choice tree, beside the I3405b grouping"
+        },
+        {
+          "id": "I3405b"
         }
       ],
       "milestone": 0

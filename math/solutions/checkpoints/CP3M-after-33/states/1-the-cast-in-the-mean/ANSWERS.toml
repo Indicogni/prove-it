@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP3-M states task 1. Every answer is a number, a name or one letter, so that
+# a right reading cannot fail on its spelling; the lessons to revisit are in EXPLAIN.md.
+#
+# Maintainer notes (moved out of the shipped check.toml, answer-leak lint): CURRICULUM §4.8 CP3-M,
+# "where a cast appeared and why linarith failed". In attempt/MeanAttempt.lean, `unfold mean`
+# (line 20) turns `1 ≤ mean total count` into `1 ≤ ↑total / ↑count`; the teammate carries `hc`
+# across (`hc'`, line 21) but not `h`, and `linarith` (line 23) works over ℝ, where `↑count` and
+# `↑total` are atoms unrelated to the ℕ fact `h : count ≤ total`. Read with `./prove goals` on the
+# attempt (lines 20 to 23); the failure is the attempt's generated output. The fix carries `h` with
+# `exact_mod_cast` (31-02). New surface for 31-02 and 31-03: a mean of natural numbers, with a cast
+# that appears only when a definition is unfolded.
+
+# attempt/MeanAttempt.lean, line 20: `unfold mean`.
+[cast_at]
+answer = "20"
+lesson = "31-02"
+
+[unread]
+answer = ["h", "`h`"]
+lesson = "31-03"
+
+[why]
+answer = ["A", "a"]
+lesson = "31-03"

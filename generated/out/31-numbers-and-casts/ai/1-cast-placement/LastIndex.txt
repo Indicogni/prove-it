@@ -1,0 +1,6 @@
+31-ai1  LastIndex.lean  (theorem lastIndexAI_succ, theorem ai_agrees_pos, theorem kill_at_zero, theorem not_equivalent)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/ai/1-cast-placement/LastIndex.lean:40:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/ai/1-cast-placement/LastIndex.lean:45:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/ai/1-cast-placement/LastIndex.lean:50:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

@@ -1,0 +1,7 @@
+20-02-ex2m  DayMod7.lean  (theorem day_trans, theorem day_refl, theorem day_symm, theorem day_not_lawful, theorem day_contains_not_mem)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/02-ex2m-days-of-the-week/DayMod7.lean:31:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex2m-days-of-the-week/DayMod7.lean:37:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex2m-days-of-the-week/DayMod7.lean:43:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex2m-days-of-the-week/DayMod7.lean:50:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry day_refl day_symm day_not_lawful day_contains_not_mem day_symm_witness); fill the GAP regions next

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/33-number-theory/demos/EuclidStuckAttempt.lean, first.
+
+# 1. The line number of the first error Lean reports in the teammate's file.
+[first_error_line]
+answer = ""
+
+# 2. The expression the first message says reduction got stuck at, copied from the message.
+[stuck_at]
+answer = ""
+
+# 3. Does the second try, with rfl, prove the equation? Write yes or no, in lower case.
+[rfl_works]
+answer = ""

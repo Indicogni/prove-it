@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-05 read-the-error: a theorem names its function. The
+# model's canonicity theorem asks for a hypothesis about `decodeFrame`; `h` is about `decodeFast`,
+# so the application fails. The statement `decodeFast_canonical` is also false: `decodeFast`
+# accepts [5, 7, 8] (demos/ModelGap#handleShort), which is not `encodeFrame [7, 8] ++ []`.
+# Owned by the 24-05 builder.
+expect = "error app-type-mismatch"

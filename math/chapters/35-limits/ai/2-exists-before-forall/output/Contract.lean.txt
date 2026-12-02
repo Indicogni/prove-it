@@ -1,0 +1,14 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Convergence for the metrics library.
+
+/-- `Conv a L`: the series `a` settles at `L`. There is a point after which the series stays
+within any tolerance of `L`. -/
+def Conv (a : ℕ → ℝ) (L : ℝ) : Prop := ∃ N, ∀ ε > 0, ∀ n ≥ N, |a n - L| < ε
+
+/-- Check: a constant series settles at its value. -/
+theorem conv_const (c : ℝ) : Conv (fun _ => c) c := by
+  use 0
+  intro ε hε n hn
+  rw [sub_self, abs_zero]
+  exact hε

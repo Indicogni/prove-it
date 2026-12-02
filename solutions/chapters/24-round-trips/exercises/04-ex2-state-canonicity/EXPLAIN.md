@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-04-ex2 · Model answer
+
+`Canonical dec` says: for every byte string `bytes` and every answer `r` that `dec bytes` gives, `bytes = encodeFrame16 r.1 ++ r.2`. Every accepted byte string is a frame of the returned payload followed by the returned rest. Leaving out `++ r.2` makes the statement false for `decodeFrame16` itself on a frame with bytes after it; leaving out the comparison with the encoder (for example, "the decoder gives one answer") rejects no wrong version at all. The statement rejects the decoders that accept a short frame, mask a header bit, read a one-byte header or read to the end, each on a byte string in the check's list. It does not reject a decoder that refuses everything, so it is half of a codec specification; the round trip is the other half. It is proved for `decodeFrame16` only, not for any decoder outside Lean.

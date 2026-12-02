@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 21-01 (REASON "A check is not a proof" and "Proving things about a dependent `if`"; HINTS "21-01
+# check your explanation"). Each declaration loses the proof its read needs: a weakened check, a
+# statement without its hypothesis, and an `if` without the name its proof term uses. All three
+# messages are pinned; the declarations are kept with `sorry`.
+expect = "sorry statusEdited statusOr_full_noHyp pickNoName"

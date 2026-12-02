@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Gate 35 twin, stage IV: limits of functions at infinity. The file supplies three named functions,
+# the type of `ConvergesAtTop` and the locked statements; the learner writes the definition from
+# prose and every proof. Policy lesson 35-05 (README `lesson:`). The product law is done by hand:
+# it may not cite the bridge or the library's limit lemmas. `search = true` until
+# DECISIONS/open-35-construct-rows.md lands.
+expect                  = "sorry"
+goal                    = "pass"
+locked                  = ["holds_decay", "holds_const", "kills_ramp", "kills_wave", "kills_wrong_limit", "necessary", "bridge", "product_law"]
+learner_defs            = ["ConvergesAtTop"]
+kills                   = ["holds_decay", "holds_const", "kills_ramp", "kills_wave", "kills_wrong_limit", "necessary"]
+vocabulary              = ["abs", "Real.lattice"]
+witness                 = ["product_law_witness", "necessary_witness"]
+witness_applies         = { product_law_witness = "product_law", necessary_witness = "necessary" }
+hypotheses              = "all-used"
+axioms                  = "standard"
+search                  = true
+forbid_local            = { product_law = ["bridge"] }
+constructs_deny_by_name = { product_law = ["Filter.Tendsto.mul", "Metric.tendsto_atTop", "Metric.tendsto_nhds"] }
+hidden                  = "Hidden.lean"
+banned                  = "gate"
+# Stopgap (fixer rounds 1 and 2, DECISIONS/open-35-gate-helper-transitivity.md): `constructs_deny_by_name`
+# reads only the learner's part of `product_law`, so a helper that copies the bridge and calls a library
+# law passed (mutant M7, `Filter.Tendsto.mul`; mutant M8, a finite sum or product over `Bool`). The named
+# library routes are refused file-wide; the reference needs none of them. The list refuses only the
+# names on it; the request asks for a check on the elaborated proof term (blocking the certificate claim).
+constructs_deny         = ["Filter.Tendsto.add", "Filter.Tendsto.mul", "Filter.Tendsto.sub", "Filter.Tendsto.const_mul", "Filter.Tendsto.mul_const", "Filter.Tendsto.add_const", "Filter.Tendsto.const_add", "tendsto_add", "tendsto_mul", "continuous_add", "continuous_mul", "Continuous.tendsto", "Continuous.add", "Continuous.mul", "Filter.Tendsto.prodMk_nhds", "Filter.Tendsto.comp", "Filter.Tendsto.neg", "Filter.Tendsto.add_add", "tendsto_finsetSum", "tendsto_finsetProd", "tendsto_multiset_sum", "tendsto_multiset_prod", "tendsto_list_sum", "tendsto_list_prod", "Fintype.sum_bool", "Fintype.prod_bool"]
+constructs_deny_reason  = "prove the law from your definition by hand; the library's limit algebra skips the budget"

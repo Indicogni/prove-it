@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 33-05-ex2 core (stage III: blank proof from a locked statement). Fermat's exponent is supplied
+# with its proof (fixer round 2: the Core no longer repeats the lesson's worked theorem). The claim
+# states the exponent condition as a divisibility, `p - 1 ∣ e * d - 1`, with `0 < e * d`, so the
+# learner first turns it into the equation Fermat's exponent needs. The witness applies
+# rsa_mod_prime to the toy key modulo 59 (e = 5, d = 5893) with the instance supplied, so `hed`,
+# `hpos` and the instance can all hold.
+expect          = "sorry rsa_mod_prime rsa_mod_prime_witness"
+goal            = "pass"
+locked          = ["pow_mul_sub_one_add_one", "rsa_mod_prime", "rsa_mod_prime_witness"]
+witness         = ["rsa_mod_prime_witness"]
+witness_applies = { rsa_mod_prime_witness = "rsa_mod_prime" }
+hypotheses      = "all-used"
+search          = true

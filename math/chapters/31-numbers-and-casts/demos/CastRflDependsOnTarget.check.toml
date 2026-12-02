@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-02, for a `:::deeper` fold: the cast into `ℤ` is
+# `Int.ofNat` by definition (`cast_is_ofNat`, by `rfl`). A cast is a function
+# with a definition, and whether `rfl` can see through it depends on the target type. Into `ℤ`,
+# `rfl` proves that the cast of a sum is the sum of the casts, and `exact h` accepts a hypothesis
+# about `↑(a + b)` for a goal about `↑a + ↑b` (exact compares up to unfolding definitions, and into
+# `ℤ` both sides unfold to one term: integer addition of two wrapped naturals is defined as the
+# wrapped sum). Into `ℚ` (normalised fractions) and `ℝ` (Cauchy sequences of them) the two sides
+# do not reduce to one term, so `rfl` fails on both (and `exact h` fails too,
+# `demos/SumCastMismatch.lean` for `ℝ`; checked by hand for `ℚ`), and the lemma `Nat.cast_add` (or
+# `push_cast`) is needed. The sidecar expects the first `rfl` failure, the `ℚ` one.
+expect = "error rfl-failed"

@@ -7,6 +7,7 @@
   "folder": "math/chapters/32-sets-and-functions",
   "package": "math",
   "block": "math",
+  "part": "",
   "tags": [
     "math",
     "core"
@@ -47,7 +48,153 @@
     "I101",
     "I102",
     "I103",
-    "I137"
+    "I137",
+    "I3201",
+    "I3202",
+    "I33b",
+    "I3203",
+    "I3204",
+    "I3205"
+  ],
+  "local_tags": [
+    {
+      "tag": "set-is-a-list",
+      "lesson": "32-01",
+      "belief": "A set in Lean stores its elements, like a list that Lean can walk through, print or count.",
+      "truth": "A `Set α` stores a predicate in a one-field structure (`#print Set`); membership is a question you answer with a proof. Nothing lists the elements (`demos/SetCannotCount.lean`); `Finset` (chapter 34) is the stored kind."
+    },
+    {
+      "tag": "set-is-a-statement",
+      "lesson": "32-01",
+      "belief": "`{n | Even n}` is a proposition that is true or false.",
+      "truth": "It is a value of type `Set ℕ` (`demos/SetIsABox.lean`); `6 ∈ {n | Even n}` is a proposition about one number."
+    },
+    {
+      "tag": "name-clash-refused",
+      "lesson": "32-01",
+      "belief": "Lean refuses a set-builder variable that has the same name as a variable outside the braces.",
+      "truth": "The name inside the braces is bound and hides the outer one; Lean accepts the definition and warns only that the outer variable is never used (`demos/CapturedName.lean`)."
+    },
+    {
+      "tag": "tauto-sees-through",
+      "lesson": "32-02",
+      "belief": "Automation reads definitions as a person does: after `ext x`, `tauto` sees `x ∈ s ∩ t` as `x ∈ s ∧ x ∈ t`.",
+      "truth": "`tauto` works on the connectives it can see. The membership lemmas (`Set.mem_inter_iff`, `Set.mem_union`, …) must first rewrite each `∈` of a set operation into a connective (`demos/TautoNeedsUnfolding.lean`)."
+    },
+    {
+      "tag": "venn-is-proof",
+      "lesson": "32-02",
+      "belief": "A Venn diagram of a set law is a proof of the law.",
+      "truth": "A full Venn diagram is a truth table drawn in the plane: a good way to guess a law, not a Lean proof, and it breaks down for four or more sets and for images. The proof takes an arbitrary element, assumes it is in one side, takes that membership apart and builds the other side: `ext x` and element chasing (figure I100)."
+    },
+    {
+      "tag": "preimage-is-inverse",
+      "lesson": "32-03",
+      "belief": "The preimage `f ⁻¹' t` needs an inverse function and holds one point for each point of `t`.",
+      "truth": "`f ⁻¹' t` is `{x | f x ∈ t}`, the inputs that `f` sends into `t`. It exists for every `f`, and it may hold many points or none (figure I101)."
+    },
+    {
+      "tag": "preimage-is-image",
+      "lesson": "32-03",
+      "belief": "`f ⁻¹' t` applies `f` to the elements of `t`.",
+      "truth": "Applying `f` to the elements of a set of inputs is the image `f '' s`. The preimage goes the other way, from a set of outputs back to the inputs that land in it."
+    },
+    {
+      "tag": "negation-needs-classical",
+      "lesson": "32-03",
+      "belief": "A proof that ends in a contradiction uses classical logic, so Cantor's theorem needs `Classical.choice`.",
+      "truth": "Proving `¬P` by assuming `P` and deriving `False` is constructive (lesson 05-03). Cantor's theorem proves a negation this way and uses no axiom (`demos/CantorHook.lean`)."
+    },
+    {
+      "tag": "sets-countable",
+      "lesson": "32-03",
+      "belief": "Some function from ℕ lists every set of natural numbers.",
+      "truth": "For every `f : ℕ → Set ℕ`, the set `{n | n ∉ f n}` differs from each `f n` at `n`, so `f` misses it (Cantor's theorem, figure I102)."
+    },
+    {
+      "tag": "uses-ext-axioms",
+      "lesson": "32-03",
+      "belief": "Every proof about sets depends on `propext` and `Quot.sound`, the axioms behind `Set.ext`.",
+      "truth": "Only a proof that shows two sets equal by extensionality reaches them. Cantor's proof only rewrites with an equation it is given, and uses no axiom (`demos/CantorHook.lean`)."
+    },
+    {
+      "tag": "choice-forbidden-in-defs",
+      "lesson": "32-04",
+      "belief": "`Classical.choose` may appear only inside proofs; a definition that uses it is an error.",
+      "truth": "A definition may use it, marked `noncomputable`: Lean can reason about its value but has no code to run (`demos/NeedsNoncomputable.lean`, `demos/ChoiceAxioms.lean`)."
+    },
+    {
+      "tag": "choose-tactic-free",
+      "lesson": "32-04",
+      "belief": "The `choose` tactic only renames what a hypothesis already gives, so it adds no axiom.",
+      "truth": "From `∀ b, ∃ a, P a b` it builds a function `g` with `∀ b, P (g b) b`. That is the axiom of choice, and `Classical.choice` appears in `#print axioms` (`demos/ChoiceAxioms.lean`)."
+    },
+    {
+      "tag": "all-three-axioms",
+      "lesson": "32-04",
+      "belief": "A classical proof always depends on all three standard axioms together.",
+      "truth": "Each axiom enters through its own door: `propext` and `Quot.sound` through `Set.ext`, `Classical.choice` through choice, `Quot.sound` alone through quotients. `#print axioms` lists only what a proof reaches."
+    },
+    {
+      "tag": "quotient-sound-gives-equality",
+      "lesson": "32-05",
+      "belief": "`Quotient.sound` turns the goal `⟦a⟧ = ⟦b⟧` into `a = b`.",
+      "truth": "It asks for `a ≈ b`, that `a` and `b` are related. Classes of different elements can be equal: the class of 2 is the class of 7 modulo 5 (`demos/QuotientParts.lean`)."
+    },
+    {
+      "tag": "quotient-is-subset",
+      "lesson": "32-05",
+      "belief": "A quotient picks one representative from each class, so it is a subset of the original type.",
+      "truth": "`Quotient s` is a new type whose values are whole classes. No representative is chosen; a function on it must give the same answer for every member of a class (`Quotient.lift`, figure I103)."
+    },
+    {
+      "tag": "sets-never-compute",
+      "lesson": "32-05",
+      "belief": "A set is a predicate, so no question about it can be answered by running code.",
+      "truth": "Membership can be evaluated when the predicate is decidable: `#eval (2 : ℕ) ∈ ({1, 2, 3} : Set ℕ)` prints `true`. Listing and counting cannot (`demos/SetCannotCount.lean`)."
+    },
+    {
+      "tag": "notation-unfolds-itself",
+      "lesson": "32-05",
+      "belief": "Lean shows and checks a goal in its unfolded form, so `2 ≈ 7` already is `2 % 5 = 7 % 5` for every tactic.",
+      "truth": "The goal is `2 ≈ 7`. `decide` looks for an algorithm for that form and finds none; `show 2 % 5 = 7 % 5` changes the form first (`demos/QuotientDecide.lean`, `demos/QuotientParts.lean`)."
+    },
+    {
+      "tag": "ext-unfolds-membership",
+      "lesson": "32-01",
+      "belief": "`ext x` also takes each predicate out of its set, so the goal after it is about the predicates, not about membership.",
+      "truth": "`ext x` leaves `x ∈ A ↔ x ∈ B`; a rewrite with `Set.mem_ofPred_eq` (or `change`) shows the predicates (`examples/EvensTwoWays.lean`, anchors `s1` and `s2`)."
+    },
+    {
+      "tag": "ext-keeps-forall",
+      "lesson": "32-01",
+      "belief": "`ext x` restates an equation of sets as a `∀` over all elements.",
+      "truth": "`ext x` introduces one arbitrary `x`, as `intro` does; the goal is about that `x` alone (`examples/EvensTwoWays.lean`, anchor `s1`)."
+    },
+    {
+      "tag": "theorem-needs-noncomputable",
+      "lesson": "32-04",
+      "belief": "A theorem that uses `Classical.choose_spec`, or mentions a `noncomputable` definition, must be marked `noncomputable` too.",
+      "truth": "Lean compiles definitions of data, never proofs. A theorem needs no marking; only a definition whose value Lean would have to compile does (`demos/ChoiceAxioms.lean`, `pick_spec`)."
+    },
+    {
+      "tag": "lift-needs-no-proof",
+      "lesson": "32-05",
+      "belief": "Any function on the elements gives a function on the classes.",
+      "truth": "`Quotient.lift f h` needs `h`, a proof that related elements give equal answers; a function that differs on one class has no such proof (figure I3204)."
+    },
+    {
+      "tag": "tauto-avoids-classical",
+      "lesson": "32-02",
+      "belief": "`tauto` takes no classical step, so it fails on any law whose proof needs one.",
+      "truth": "`tauto` reasons classically: its proofs can rest on `Classical.choice` (`demos/TautoNeedsUnfolding.lean` prints its axioms). It fails on a membership because it sees no connective in it."
+    },
+    {
+      "tag": "set-holds-the-statements",
+      "lesson": "32-01",
+      "belief": "`{n : ℕ | Even n}` collects the statements `Even 0`, `Even 1`, …, so it is a set of propositions, of type `Set Prop`.",
+      "truth": "The braces bind `n : ℕ` and keep the condition; the elements are the numbers that pass it, not the statements, so the type is `Set ℕ` (`#check {n : ℕ | Even n}` in `demos/SetIsABox.lean`)."
+    }
   ],
   "lessons": [
     {
@@ -66,20 +213,31 @@
         "Set α",
         "{x | p x}",
         "∈",
-        "⊆"
+        "⊆",
+        "∉",
+        "Set.ext",
+        "Set.mem_ofPred_eq",
+        "Even",
+        "Odd",
+        "Nat.even_iff",
+        "Nat.odd_iff",
+        "Iff.symm"
       ],
       "requires": [],
       "misconceptions": [
         {
-          "id": "M19"
+          "id": "M54"
         },
         {
-          "id": "M54"
+          "id": "M19"
         }
       ],
       "figures": [
         {
-          "id": "I33"
+          "id": "I33b"
+        },
+        {
+          "id": "I3201"
         }
       ],
       "milestone": 0
@@ -97,7 +255,20 @@
         "aesop",
         "tauto"
       ],
-      "constructs": [],
+      "constructs": [
+        "∩",
+        "∪",
+        "\\",
+        "ᶜ",
+        "∅",
+        "Set.univ",
+        "Set.mem_inter_iff",
+        "Set.mem_union",
+        "Set.mem_compl_iff",
+        "Set.mem_sdiff",
+        "Set.mem_univ",
+        "Set.notMem_empty"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -121,7 +292,25 @@
         "convert (convert_to)",
         "congr!"
       ],
-      "constructs": [],
+      "constructs": [
+        "''",
+        "⁻¹'",
+        "Set.image",
+        "Set.preimage",
+        "Set.range",
+        "Function.Injective",
+        "Function.Surjective",
+        "Function.Bijective",
+        "Function.LeftInverse",
+        "Function.RightInverse",
+        "Set.mem_image",
+        "Set.mem_preimage",
+        "Set.mem_image_of_mem",
+        "Set.mem_range",
+        "Set.inter_comm",
+        "Function.comp_apply",
+        "mul_eq_zero"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -130,6 +319,12 @@
         },
         {
           "id": "I102"
+        },
+        {
+          "id": "I3202"
+        },
+        {
+          "id": "I3203"
         }
       ],
       "milestone": 0
@@ -149,7 +344,8 @@
       ],
       "constructs": [
         "noncomputable",
-        "Classical.choose"
+        "Classical.choose",
+        "Classical.choose_spec"
       ],
       "requires": [],
       "misconceptions": [
@@ -160,6 +356,9 @@
       "figures": [
         {
           "id": "I137"
+        },
+        {
+          "id": "I3205"
         }
       ],
       "milestone": 0
@@ -176,7 +375,18 @@
       "introduces": [],
       "constructs": [
         "Setoid",
-        "Quotient"
+        "Quotient",
+        "Quotient.mk",
+        "Quotient.sound",
+        "Quotient.exact",
+        "Quotient.lift",
+        "Quotient.ind",
+        "Equivalence",
+        "Equivalence.refl",
+        "Equivalence.symm",
+        "Equivalence.trans",
+        "≈",
+        "⟦a⟧"
       ],
       "requires": [],
       "misconceptions": [
@@ -187,6 +397,9 @@
       "figures": [
         {
           "id": "I103"
+        },
+        {
+          "id": "I3204"
         }
       ],
       "milestone": 0

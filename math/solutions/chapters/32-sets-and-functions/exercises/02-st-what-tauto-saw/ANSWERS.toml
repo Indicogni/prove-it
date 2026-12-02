@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 32-02-st. The attempt is demos/TautoAfterExt.lean: `ext u` turns the
+# equation of sets into an "iff" about one user, and `tauto` then fails on memberships in `\` and
+# `∪` (generated/out/32-sets-and-functions/demos/TautoAfterExt.txt). The membership lemma for `\`
+# on this pin is `Set.mem_sdiff` (`Set.mem_diff` is deprecated: demos/OldSetNames.lean).
+
+[after_line]
+answer = ["ext u", "ext"]
+lesson = "32-02"
+
+[sdiff_lemma]
+answer = ["Set.mem_sdiff", "mem_sdiff"]
+lesson = "32-02"

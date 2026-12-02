@@ -1,0 +1,6 @@
+30-meeting-mathlib/demos/WrongWitness  WrongWitness.lean
+elaborated: 1 error (line 14: Tactic `decide` proved that the proposition)
+math/chapters/30-meeting-mathlib/demos/WrongWitness.lean:14:2: error: Tactic `decide` proved that the proposition
+  3 < 3 ∧ 3 < 10
+is false
+as expected: error decide-failed

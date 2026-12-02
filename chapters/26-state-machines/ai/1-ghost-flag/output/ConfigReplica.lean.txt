@@ -1,0 +1,51 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Config replica: model and proof of the rollback contract.
+namespace ConfigReplica
+
+/-- One replica of the config service: the newest version published, the version the replica
+runs, the versions it applied (newest first), and a flag. -/
+structure Replica where
+  published : Nat
+  current : Nat
+  history : List Nat
+  rolledBack : Bool
+  deriving Repr, DecidableEq
+
+/-- Nothing published, version 0 running, nothing applied, the flag down. -/
+def start : Replica := { published := 0, current := 0, history := [], rolledBack := false }
+
+/-- `publish`: a new version becomes available. `apply v`: the replica applies version `v` by
+itself. `batch v`: a resync batch tells the replica to apply version `v`. -/
+inductive Act where
+  | publish
+  | apply (v : Nat)
+  | batch (v : Nat)
+  deriving Repr, DecidableEq
+
+/-- The assistant's replica. The old single-apply path raised `rolledBack` when it applied an
+older version; the new one refuses older versions. The batch path is new. -/
+inductive Step : Replica → Act → Replica → Prop where
+  | publish (s : Replica) :
+      Step s Act.publish { s with published := s.published + 1 }
+  | apply (s : Replica) (v : Nat) (hv : v ≤ s.published) (hc : s.current ≤ v) :
+      Step s (Act.apply v) { s with current := v, history := v :: s.history }
+  | batch (s : Replica) (v : Nat) (hv : v ≤ s.published) :
+      Step s (Act.batch v) { s with current := v, history := v :: s.history }
+
+/-- The states some run of the assistant's replica reaches. -/
+inductive Reachable : Replica → Prop where
+  | start : Reachable start
+  | step (s t : Replica) (a : Act) (hs : Reachable s) (ha : Step s a t) : Reachable t
+
+/-- The contract's "never roll back", as the assistant stated and proved it. -/
+theorem never_rolls_back (t : Replica) (h : Reachable t) : t.rolledBack = false := by
+  induction h with
+  | start => rfl
+  | step s u a hs ha ih =>
+    cases ha with
+    | publish => exact ih
+    | apply v hv hc => exact ih
+    | batch v hv => exact ih
+
+end ConfigReplica

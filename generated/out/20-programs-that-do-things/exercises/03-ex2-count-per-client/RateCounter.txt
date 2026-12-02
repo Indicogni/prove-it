@@ -1,0 +1,6 @@
+20-03-ex2  RateCounter.lean  (theorem bump_count, theorem bump_other, theorem bump_other_witness)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/03-ex2-count-per-client/RateCounter.lean:22:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/03-ex2-count-per-client/RateCounter.lean:29:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/03-ex2-count-per-client/RateCounter.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bump_count bump_other bump_other_witness); fill the GAP regions next

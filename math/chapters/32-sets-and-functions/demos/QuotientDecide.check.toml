@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Read-the-error for 32-05: after `Quotient.sound` the goal is `2 ≈ 7`, which `decide` cannot see
+# through; `show 2 % 5 = 7 % 5` first makes it a decidable equation (QuotientParts.two_eq_seven).
+expect = "error failed-to-synthesize"

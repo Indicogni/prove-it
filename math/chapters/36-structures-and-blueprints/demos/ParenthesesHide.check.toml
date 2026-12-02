@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 36-01 (read-the-state item 36-01-st and a candidate read-the-error): `b * a⁻¹ * a` is
+# `(b * a⁻¹) * a`, so the pattern `?x⁻¹ * ?x` of the inverse law is not a subterm and the rewrite
+# fails. Reassociating first (`rw [MyGroup.mul_assoc]`) makes `a⁻¹ * a` appear. The 36-01 Warm-up
+# proves a different identity, so this file gives no exercise away.
+expect = "error rewrite-no-occurrence"

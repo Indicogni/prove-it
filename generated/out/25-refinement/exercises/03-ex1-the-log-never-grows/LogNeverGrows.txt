@@ -1,0 +1,5 @@
+25-03-ex1  LogNeverGrows.lean  (theorem compactLog_length, theorem view_compact)
+elaborated: no errors
+chapters/25-refinement/exercises/03-ex1-the-log-never-grows/LogNeverGrows.lean:64:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/03-ex1-the-log-never-grows/LogNeverGrows.lean:71:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry compactLog_length view_compact); fill the GAP regions next

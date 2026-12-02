@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-01 REASON and reveals: both whole-buffer decoders satisfy
+# the weak round trip; only `decodeExact` refuses trailing bytes and short frames. The eval anchors
+# answer COMMIT 24-01 a (the hook's question) and give the counts for a number commit.
+# `decodeLoose_accepts_other` is the kill of M63 for this decoder.
+expect = "pass"

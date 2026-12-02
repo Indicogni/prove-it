@@ -1,0 +1,5 @@
+36-01-ex3  TheRightInverse.lean  (theorem mul_inv_cancel, theorem mul_inv_rev)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/01-ex3-the-right-inverse/TheRightInverse.lean:27:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/01-ex3-the-right-inverse/TheRightInverse.lean:33:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry mul_inv_cancel mul_inv_rev); fill the GAP regions next

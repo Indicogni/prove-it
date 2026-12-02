@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 30-01: the first move on the goal of UseLeavesAGoal.exists_above_three, anchor u1 (before-state: the goal ∃ n, 3 < n). ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/30-meeting-mathlib/demos/UseLeavesAGoal.json.",
+  "anchors": [
+    {
+      "anchor": "u1",
+      "prompt": "The goal says some natural number is greater than 3. For each first move: does it close the goal, leave a goal (which one?), or fail?",
+      "candidates": ["use 4", "exists 4", "use 3", "exact ⟨4, by decide⟩", "by_contra h", "push Not"]
+    }
+  ]
+}

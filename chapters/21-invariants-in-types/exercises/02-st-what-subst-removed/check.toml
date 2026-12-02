@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 21-02-st: read the states of the supplied proof of `parse_of_val` (after `subst h` and after
+# `split`), answer in ANSWERS.toml, then close the remaining case of that proof.
+expect          = "sorry parse_of_val parse_of_val_witness"
+goal            = "pass"
+locked          = ["parse_of_val"]
+witness         = ["parse_of_val_witness"]
+witness_applies = { parse_of_val_witness = "parse_of_val" }
+hypotheses      = "all-used"
+tactics_deny    = ["omega", "grind", "contradiction", "simp_all", "assumption", "trivial"]

@@ -1,0 +1,4 @@
+36-02-ex2  CommutingRotations.lean  (theorem rot_inv_mul_distrib)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/02-ex2-commuting-rotations/CommutingRotations.lean:75:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry rot_inv_mul_distrib); fill the GAP regions next

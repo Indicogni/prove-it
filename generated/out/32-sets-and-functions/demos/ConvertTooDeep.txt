@@ -1,0 +1,9 @@
+32-sets-and-functions/demos/ConvertTooDeep  ConvertTooDeep.lean
+elaborated: 1 error (line 16: Type mismatch)
+math/chapters/32-sets-and-functions/demos/ConvertTooDeep.lean:16:2: error: Type mismatch
+  Nat.mul_comm x 2
+has type
+  x * 2 = 2 * x
+but is expected to have type
+  x = 2
+as expected: error type-mismatch

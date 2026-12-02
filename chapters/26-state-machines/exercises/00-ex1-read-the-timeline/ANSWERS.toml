@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The timeline is in README.md, next to this file.
+
+# At which moment do two nodes first both believe they lead? The moment's label, such as M2.
+[two_believers]
+answer = ""
+
+# After M9, whose write does the configuration hold? A or B.
+[config_at_end]
+answer = ""
+
+# Did any node crash in this timeline? yes or no, in lower case.
+[any_crash]
+answer = ""

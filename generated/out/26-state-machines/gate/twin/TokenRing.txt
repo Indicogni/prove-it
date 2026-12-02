@@ -1,0 +1,10 @@
+26-gate-twin  TokenRing.lean  (theorem ringInv_start, theorem ringInv_one_appending, theorem ringInv_step, theorem ringInv_safe, theorem mutual_exclusion, theorem mutant_breaks, def RingInv)
+elaborated: no errors
+chapters/26-state-machines/gate/twin/TokenRing.lean:202:4: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/twin/TokenRing.lean:209:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/twin/TokenRing.lean:214:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/twin/TokenRing.lean:219:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/twin/TokenRing.lean:224:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/twin/TokenRing.lean:229:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/twin/TokenRing.lean:234:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry RingInv ringInv_start ringInv_one_appending ringInv_step ringInv_safe mutual_exclusion mutant_breaks); fill the GAP regions next

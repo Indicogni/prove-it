@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img">
+  <title>A timeout looks the same whether the other node crashed, paused, or never got the message</title>
+  <desc>Three panels, one above the other, each with two horizontal timelines read left to right: the lock service on top and node A below. In every panel the lock service sends A the message "are you there?" and waits; a dashed bracket on its timeline ends at a tick marked "timeout: no reply". Top panel, crashed: A's timeline stops early at a cross, before the message arrives, and a note says A stops for good. Middle panel, paused: A's timeline carries a dashed box marked paused, and the message arrives inside it; A's reply leaves after the box ends and reaches the lock service after the timeout, marked late reply. Bottom panel, message lost: the message stops halfway down at a cross marked lost, and A's timeline runs on unbroken, marked A keeps running. A closing note: seen from the lock service, the three look the same, no reply by the timeout.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-goal" x="4" y="12">crashed</text>
+  <text class="fig-muted" x="4" y="36">lock service</text>
+  <text class="fig-muted" x="4" y="76">node A</text>
+  <line class="fig-line" x1="90" y1="32" x2="292" y2="32"/>
+  <path class="fig-line-accent" d="M100 27 H210" stroke-dasharray="3 3"/>
+  <path class="fig-line-accent" d="M210 22 V38"/>
+  <text class="fig-label" x="292" y="18" text-anchor="end">timeout: no reply</text>
+  <path class="fig-arrow" d="M100 32 L124 68" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="130" y="48">are you there?</text>
+  <line class="fig-line" x1="90" y1="72" x2="110" y2="72"/>
+  <text class="fig-failed" x="114" y="76" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="100" y="92">crashed: it stops for good</text>
+
+  <text class="fig-goal" x="4" y="112">paused</text>
+  <text class="fig-muted" x="4" y="136">lock service</text>
+  <text class="fig-muted" x="4" y="176">node A</text>
+  <line class="fig-line" x1="90" y1="132" x2="292" y2="132"/>
+  <path class="fig-line-accent" d="M100 127 H210" stroke-dasharray="3 3"/>
+  <path class="fig-line-accent" d="M210 122 V138"/>
+  <text class="fig-label" x="292" y="118" text-anchor="end">timeout: no reply</text>
+  <path class="fig-arrow" d="M100 132 L124 168" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="130" y="148">are you there?</text>
+  <line class="fig-line" x1="90" y1="172" x2="292" y2="172"/>
+  <rect class="fig-fence" x="112" y="164" width="118" height="16" rx="3"/>
+  <path class="fig-arrow" d="M238 168 L254 138" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="171" y="194" text-anchor="middle">paused</text>
+  <text class="fig-muted" x="292" y="194" text-anchor="end">late reply</text>
+
+  <text class="fig-goal" x="4" y="212">message lost</text>
+  <text class="fig-muted" x="4" y="236">lock service</text>
+  <text class="fig-muted" x="4" y="276">node A</text>
+  <line class="fig-line" x1="90" y1="232" x2="292" y2="232"/>
+  <path class="fig-line-accent" d="M100 227 H210" stroke-dasharray="3 3"/>
+  <path class="fig-line-accent" d="M210 222 V238"/>
+  <text class="fig-label" x="292" y="218" text-anchor="end">timeout: no reply</text>
+  <path class="fig-arrow" d="M100 232 L110 247"/>
+  <text class="fig-failed" x="113" y="255" text-anchor="middle">✗</text>
+  <text class="fig-muted" x="130" y="248">are you there?</text>
+  <text class="fig-muted" x="124" y="264">lost</text>
+  <line class="fig-line" x1="90" y1="272" x2="292" y2="272"/>
+  <text class="fig-muted" x="292" y="292" text-anchor="end">A keeps running</text>
+
+  <line class="fig-line" x1="4" y1="304" x2="296" y2="304"/>
+  <text class="fig-goal" x="4" y="320">Seen from the lock service, all three</text>
+  <text class="fig-goal" x="4" y="333">look the same: no reply by the timeout.</text>
+</svg>

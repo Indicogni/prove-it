@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>A Mathlib project pins two versions that must fit together: the Lean in lean-toolchain and the Mathlib tag in the lakefile, with the manifest recording Mathlib's exact commit</title>
+  <desc>A folder tree of a Mathlib project called myproject, with one row per file and a note beside each. lean-toolchain: elan reads it, and it must name the Lean version that this Mathlib needs. lakefile.toml: Lake reads it; its require block names mathlib at a tag. lake-manifest.json: Lake writes it, with Mathlib's exact commit. The folder MyProject holds your files, which start with import Mathlib. The folder .lake/packages/mathlib: lake exe cache get fills it with Mathlib's compiled files, so nothing is built from source. A panel at the bottom joins lean-toolchain and the Mathlib tag with a two-headed arrow labelled must match, and names the check: prove doctor --project.</desc>
+  <defs>
+    <marker id="i158bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="8" y="22">myproject/</text>
+  <path class="fig-line" d="M14 30 V238"/>
+  <path class="fig-line" d="M14 56 H22 M14 98 H22 M14 140 H22 M14 182 H22 M14 230 H22"/>
+  <text class="fig-goal" x="26" y="60">lean-toolchain</text>
+  <path class="fig-arrow" d="M124 56 H150" marker-end="url(#i158bah)"/>
+  <text class="fig-label" x="156" y="54">elan reads it:</text>
+  <text class="fig-muted" x="156" y="68">Mathlib's Lean</text>
+  <text class="fig-goal" x="26" y="102">lakefile.toml</text>
+  <path class="fig-arrow" d="M120 98 H150" marker-end="url(#i158bah)"/>
+  <text class="fig-label" x="156" y="96">Lake reads it:</text>
+  <text class="fig-muted" x="156" y="110">mathlib at a tag</text>
+  <text class="fig-goal" x="26" y="144">lake-manifest.json</text>
+  <text class="fig-label" x="156" y="138">Lake writes it:</text>
+  <text class="fig-muted" x="156" y="152">the exact commit</text>
+  <text class="fig-goal" x="26" y="186">MyProject/</text>
+  <text class="fig-muted" x="36" y="202">import Mathlib</text>
+  <text class="fig-label" x="156" y="180">your files:</text>
+  <text class="fig-muted" x="156" y="194">they import Mathlib</text>
+  <text class="fig-goal" x="26" y="234">.lake/packages/</text>
+  <text class="fig-muted" x="36" y="250">mathlib</text>
+  <text class="fig-label" x="156" y="228">cache get fills it:</text>
+  <text class="fig-muted" x="156" y="242">compiled Mathlib</text>
+  <text class="fig-label" x="150" y="286" text-anchor="middle">two versions, one pair</text>
+  <g class="fig-card"><rect x="8" y="296" width="120" height="44" rx="8"/></g>
+  <text class="fig-goal" x="68" y="315" text-anchor="middle">lean-toolchain</text>
+  <text class="fig-muted" x="68" y="331" text-anchor="middle">a Lean version</text>
+  <g class="fig-card"><rect x="172" y="296" width="120" height="44" rx="8"/></g>
+  <text class="fig-goal" x="232" y="315" text-anchor="middle">lakefile.toml</text>
+  <text class="fig-muted" x="232" y="331" text-anchor="middle">a Mathlib tag</text>
+  <path class="fig-arrow" d="M132 318 H168" marker-end="url(#i158bah)"/>
+  <path class="fig-arrow" d="M168 318 H132" marker-end="url(#i158bah)"/>
+  <text class="fig-muted" x="150" y="310" text-anchor="middle">must</text>
+  <text class="fig-muted" x="150" y="332" text-anchor="middle">match</text>
+  <text class="fig-ink" x="150" y="362" text-anchor="middle">check both: ./prove doctor --project</text>
+</svg>

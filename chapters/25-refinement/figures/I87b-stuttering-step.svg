@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" role="img">
+  <title>A stuttering step is a square whose model side does not move: compacting, then viewing, gives the same model state as viewing alone</title>
+  <desc>A revisit of the square for put. Top part, shaded because lesson 25-01 taught it: the implementation row with a log s and s.put k v joined by an arrow labelled put; view arrows down to s.view and s.view.put k v, joined by an arrow labelled Model.put; muted text inside says the square holds for every s, k and v. Bottom part, outlined in the accent colour because it is new in 25-03: the stuttering step. A top arrow labelled compact joins two solid cards, a log s and s.compact. Two view arrows point down from both cards and meet at one card, s.view. Just above that card, where a model arrow would be, the words "no model step": the model edge has length zero. Under it: the theorem to prove is s.compact.view = s.view, and a wrong compaction breaks it. A footer reads: shaded, taught in 25-01; outlined, new here.</desc>
+  <defs>
+    <marker id="i87bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="2" y="4" width="296" height="186" rx="8"/>
+  <text class="fig-label" x="8" y="20">IMPLEMENTATION: a write log</text>
+  <g class="fig-card"><rect x="8" y="28" width="96" height="32" rx="7"/></g>
+  <text class="fig-goal" x="56" y="48" text-anchor="middle">s</text>
+  <g class="fig-card"><rect x="176" y="28" width="116" height="32" rx="7"/></g>
+  <text class="fig-goal" x="234" y="48" text-anchor="middle">s.put k v</text>
+  <text class="fig-ink" x="140" y="38" text-anchor="middle">put</text>
+  <path class="fig-arrow" d="M106 44 H173" marker-end="url(#i87bah)"/>
+  <path class="fig-arrow" d="M56 62 V125" marker-end="url(#i87bah)"/>
+  <text class="fig-ink" x="63" y="98">view</text>
+  <path class="fig-arrow" d="M234 62 V125" marker-end="url(#i87bah)"/>
+  <text class="fig-ink" x="241" y="98">view</text>
+  <text class="fig-muted" x="140" y="88" text-anchor="middle">holds for</text>
+  <text class="fig-muted" x="140" y="102" text-anchor="middle">every s, k, v</text>
+  <g class="fig-card"><rect x="8" y="128" width="96" height="32" rx="7"/></g>
+  <text class="fig-goal" x="56" y="148" text-anchor="middle">s.view</text>
+  <g class="fig-card"><rect x="176" y="128" width="116" height="32" rx="7"/></g>
+  <text class="fig-goal" x="234" y="148" text-anchor="middle">s.view.put k v</text>
+  <text class="fig-ink" x="140" y="138" text-anchor="middle">Model.put</text>
+  <path class="fig-arrow" d="M106 144 H173" marker-end="url(#i87bah)"/>
+  <text class="fig-label" x="8" y="180">MODEL: keys to optional values</text>
+  <rect class="fig-line-accent" x="2" y="200" width="296" height="160" rx="8"/>
+  <text class="fig-label" x="8" y="216">NEW: A STUTTERING STEP</text>
+  <g class="fig-card"><rect x="8" y="224" width="104" height="32" rx="7"/></g>
+  <text class="fig-goal" x="60" y="244" text-anchor="middle">s</text>
+  <g class="fig-card"><rect x="188" y="224" width="104" height="32" rx="7"/></g>
+  <text class="fig-goal" x="240" y="244" text-anchor="middle">s.compact</text>
+  <text class="fig-ink" x="150" y="234" text-anchor="middle">compact</text>
+  <path class="fig-arrow" d="M114 240 H185" marker-end="url(#i87bah)"/>
+  <path class="fig-arrow" d="M60 258 L104 300" marker-end="url(#i87bah)"/>
+  <path class="fig-arrow" d="M240 258 L196 300" marker-end="url(#i87bah)"/>
+  <text class="fig-ink" x="58" y="288" text-anchor="end">view</text>
+  <text class="fig-ink" x="242" y="288">view</text>
+  <g class="fig-card"><rect x="106" y="302" width="88" height="30" rx="7"/></g>
+  <text class="fig-goal" x="150" y="321" text-anchor="middle">s.view</text>
+  <text class="fig-tag fig-ink" x="150" y="292" text-anchor="middle">no model step</text>
+  <text class="fig-muted" x="150" y="350" text-anchor="middle">prove s.compact.view = s.view</text>
+  <text class="fig-muted" x="150" y="376" text-anchor="middle">shaded: taught in 25-01 · outlined: new here</text>
+</svg>

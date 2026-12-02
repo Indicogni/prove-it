@@ -1,0 +1,4 @@
+36-04-ex1  NoSubgroupOfThree.lean  (theorem no_subgroup_of_three)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/04-ex1-no-subgroup-of-three/NoSubgroupOfThree.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry no_subgroup_of_three); fill the GAP regions next

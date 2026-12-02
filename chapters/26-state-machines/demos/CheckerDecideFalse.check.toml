@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-02 (:::read-the-error): with six looks the checker answers `outOfFuel`, so `decide`
+# evaluates both sides and proves the equation false. The fix is more fuel (the violation appears
+# at fuel 9 on this pin), or a statement about the answer the checker really gives.
+expect = "error decide-failed"

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Policy-engine capstone, part 3 (handoff/README.md, step 8).
+# tag: the one tag of the course's AI taxonomy that names the flaw the reply exposed, in lower
+#      case and spelled as in the README's table, for example "statement-weakened".
+# statement: the reply's `slice_relevant` beside the first draft's: "same", "weaker" or "stronger".
+# dropped: the constructor of `ActionScope` whose policies never reach the agent's slice, written
+#      as in the file, for example "ActionScope.oneOf".
+
+[tag]
+answer = ""
+
+[statement]
+answer = ""
+
+[dropped]
+answer = ""

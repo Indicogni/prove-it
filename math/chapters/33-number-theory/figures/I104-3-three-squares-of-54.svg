@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 313" role="img">
+  <title>Frame 3: three 54-squares fit in the strip, and a 54 by 36 piece is left: the pair (54, 36)</title>
+  <desc>Frame 3 of 6. In the 198 by 54 strip, three squares of side 54 are cut and shaded, one above the other. The piece left at the bottom of the strip, 54 wide and 36 tall, is outlined in the accent colour: the pair (54, 36). Below: 198 = 3 × 54 + 36.</desc>
+  <text class="fig-tag" x="12" y="15">STEP 2: SQUARES OF SIDE 54</text>
+  <text class="fig-muted" x="156" y="36" text-anchor="middle">252</text>
+  <text class="fig-muted" x="26" y="145" text-anchor="end">198</text>
+  <rect class="fig-fill" x="30" y="42" width="198" height="198"/>
+  <rect class="fig-line" x="30" y="42" width="198" height="198"/>
+  <text x="129" y="145" text-anchor="middle">198</text>
+  <rect class="fig-fill" x="228" y="42" width="54" height="54"/>
+  <rect class="fig-line" x="228" y="42" width="54" height="54"/>
+  <text x="255" y="73" text-anchor="middle">54</text>
+  <rect class="fig-fill" x="228" y="96" width="54" height="54"/>
+  <rect class="fig-line" x="228" y="96" width="54" height="54"/>
+  <text x="255" y="127" text-anchor="middle">54</text>
+  <rect class="fig-fill" x="228" y="150" width="54" height="54"/>
+  <rect class="fig-line" x="228" y="150" width="54" height="54"/>
+  <text x="255" y="181" text-anchor="middle">54</text>
+  <rect class="fig-line-accent" x="228" y="204" width="54" height="36"/>
+  <text class="fig-goal" x="150" y="258" text-anchor="middle">pair (a, b) = (54, 36)</text>
+  <text x="150" y="273" text-anchor="middle">198 = 3 × 54 + 36</text>
+  <text class="fig-muted" x="150" y="288" text-anchor="middle">three 54-squares; a 54 × 36 piece is left</text>
+</svg>

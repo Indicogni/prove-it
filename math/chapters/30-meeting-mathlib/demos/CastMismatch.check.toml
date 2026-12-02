@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-05 read-the-error (maintainer note). The statement casts the product `2 * m * n`
+# (one arrow, outside); the lemma multiplies the casts (an arrow on each factor). `simp` turns the
+# goal into the lemma's shape (examples by the 30-05 builder). Keep the docstring free of this.
+expect = "error type-mismatch"

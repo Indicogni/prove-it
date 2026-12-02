@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# math/checkpoints/CP3M-after-33/states/1-the-cast-in-the-mean/attempt/MeanAttempt.lean, first.
+
+# The line number of the tactic after which the goal first shows the cast arrow `↑`: the number
+# the editor and `./prove goals` show for that line, digits only (for example "23").
+[cast_at]
+answer = ""
+
+# The hypothesis that `linarith` needed and could not use: write its name.
+[unread]
+answer = ""
+
+# Why `linarith` failed: write one letter, A, B or C, from the README's list.
+[why]
+answer = ""

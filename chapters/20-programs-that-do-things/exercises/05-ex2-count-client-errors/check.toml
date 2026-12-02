@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 20-05-ex2 (core, code), stage III: only the final statement is supplied; the learner states and
+# proves the lemmas of the three steps in the helpers region. The final statement starts the
+# fold at 0 and its right side has no accumulator, so no induction on it alone goes through: the
+# learner must state the fold lemma for every starting total (checked on a scratch copy: an
+# induction from 0 stops in the client-error case). search = true: constants wait for
+# DECISIONS/open-20-requests.md §3. No statement has a hypothesis.
+expect     = "sorry clientErrorBytes_eq"
+goal       = "pass"
+locked     = ["clientErrorBytes_eq"]
+witness    = "none reason=no statement has a hypothesis"
+hypotheses = "all-used"
+search     = true

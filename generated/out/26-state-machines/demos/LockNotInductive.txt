@@ -1,0 +1,8 @@
+26-state-machines/demos/LockNotInductive  LockNotInductive.lean
+elaborated: 1 error (line 67: omega could not prove the goal:)
+chapters/26-state-machines/demos/LockNotInductive.lean:67:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+where
+ a := ↑s.grants
+as expected: error omega-failed

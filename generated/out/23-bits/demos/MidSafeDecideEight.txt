@@ -1,0 +1,8 @@
+23-bits/demos/MidSafeDecideEight  MidSafeDecideEight.lean
+elaborated: 1 error (line 14: (deterministic) timeout at `whnf`, maximum number of heartbeats (<n>) has been reached)
+chapters/23-bits/demos/MidSafeDecideEight.lean:14:76: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (<n>) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error max-heartbeats

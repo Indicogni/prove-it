@@ -54,6 +54,84 @@
         }
       ],
       "misread": "`deriving BEq` gives lemmas about `==`"
+    },
+    {
+      "id": "I2041",
+      "title": "An `IO` action versus its result: `:=` names the action, `←` runs it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-04"
+        }
+      ],
+      "misread": "`let x := action` runs the action"
+    },
+    {
+      "id": "I2021",
+      "title": "Clock positions versus counts: a coarse `==`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-02"
+        }
+      ],
+      "misread": "a coarse == makes 13 and 1 equal"
+    },
+    {
+      "id": "I2031",
+      "title": "A hash map lookup searches one bucket: why `EquivBEq` and `LawfulHashable`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-03"
+        }
+      ],
+      "misread": "a hash map lookup compares the key with every stored key"
+    },
+    {
+      "id": "I2032",
+      "title": "Memory as slots: an array is a block, holders refer to it",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-03"
+        }
+      ],
+      "misread": "each holder has its own copy of the array"
+    },
+    {
+      "id": "I2042",
+      "title": "`IO.println` down to the opaque `IO.getStdout`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-04"
+        }
+      ],
+      "misread": "a proof about main covers what it prints"
+    },
+    {
+      "id": "I2051",
+      "title": "`← apply_ite` moves the `if` inside one `pure`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "20-05"
+        }
+      ],
+      "misread": "apply_ite changes what the loop computes"
     }
   ]
 }

@@ -1,0 +1,74 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 416" role="img">
+  <title>gcongr compares the shapes of the two sides, not their values: parts in the same place that are equal drop out, parts that differ become goals, and each step adds a side condition</title>
+  <desc>Two panels. In each, the left side of an inequality is drawn as a small tree on top, and the right side as a tree upside down below it, so that parts in the same position face each other across a gap, joined by short lines. Top panel, same shape: a × c at most b × c. Both roots are a product. The second factors, c and c, are the same and are dropped. The first factors, a and b, differ, and a solid card below reads: goal a ≤ b, from the parts that differ. A dotted card beside it reads: goal 0 ≤ c, side condition: the factor that stayed must not be negative. Bottom panel, parts in different places: c × a at most b × c. The roots are again products, but now c faces b and a faces c. Both lines are dashed and marked with a cross, and they lead to two dashed cards, goal c ≤ b and goal a ≤ c, under the words: wrong parts, h : a ≤ b gives neither. A dotted card says that side conditions for the factors are asked for as well.</desc>
+  <text class="fig-tag" x="12" y="14">SAME SHAPE: a × c ≤ b × c</text>
+
+  <!-- left side, on top -->
+  <text class="fig-muted" x="12" y="40">left</text>
+  <circle class="fig-line" cx="150" cy="36" r="11"/>
+  <text class="fig-ink" x="150" y="40" text-anchor="middle">×</text>
+  <path class="fig-line" d="M143 44 L114 60"/>
+  <path class="fig-line" d="M157 44 L186 60"/>
+  <circle class="fig-line" cx="108" cy="68" r="11"/>
+  <circle class="fig-line" cx="192" cy="68" r="11"/>
+  <text class="fig-ink" x="108" y="72" text-anchor="middle">a</text>
+  <text class="fig-ink" x="192" y="72" text-anchor="middle">c</text>
+  <!-- facing lines -->
+  <path class="fig-line-accent" d="M108 79 V97"/>
+  <path class="fig-arrow" d="M192 79 V97"/>
+  <text class="fig-label" x="100" y="92" text-anchor="end">differ</text>
+  <text class="fig-muted" x="200" y="92">same: dropped</text>
+  <!-- right side, upside down below -->
+  <circle class="fig-line" cx="108" cy="108" r="11"/>
+  <circle class="fig-line" cx="192" cy="108" r="11"/>
+  <text class="fig-ink" x="108" y="112" text-anchor="middle">b</text>
+  <text class="fig-ink" x="192" y="112" text-anchor="middle">c</text>
+  <path class="fig-line" d="M114 116 L143 132"/>
+  <path class="fig-line" d="M186 116 L157 132"/>
+  <circle class="fig-line" cx="150" cy="140" r="11"/>
+  <text class="fig-ink" x="150" y="144" text-anchor="middle">×</text>
+  <text class="fig-muted" x="12" y="144">right</text>
+
+  <!-- what it asks for -->
+  <g class="fig-card"><rect x="12" y="160" width="130" height="36" rx="6"/></g>
+  <text class="fig-goal" x="22" y="176">goal: a ≤ b</text>
+  <text class="fig-muted" x="22" y="190">parts that differ</text>
+  <g class="fig-card open"><rect x="152" y="160" width="136" height="36" rx="6"/></g>
+  <text class="fig-goal" x="162" y="176">goal: 0 ≤ c</text>
+  <text class="fig-muted" x="162" y="190">side condition</text>
+
+  <text class="fig-tag" x="12" y="222">PARTS IN DIFFERENT PLACES: c × a ≤ b × c</text>
+
+  <text class="fig-muted" x="12" y="248">left</text>
+  <circle class="fig-line" cx="150" cy="244" r="11"/>
+  <text class="fig-ink" x="150" y="248" text-anchor="middle">×</text>
+  <path class="fig-line" d="M143 252 L114 268"/>
+  <path class="fig-line" d="M157 252 L186 268"/>
+  <circle class="fig-line" cx="108" cy="276" r="11"/>
+  <circle class="fig-line" cx="192" cy="276" r="11"/>
+  <text class="fig-ink" x="108" y="280" text-anchor="middle">c</text>
+  <text class="fig-ink" x="192" y="280" text-anchor="middle">a</text>
+  <path class="fig-arrow dead" d="M108 287 V305"/>
+  <path class="fig-arrow dead" d="M192 287 V305"/>
+  <text class="fig-failed" x="100" y="300" text-anchor="end">✗ c vs b</text>
+  <text class="fig-failed" x="200" y="300">✗ a vs c</text>
+  <circle class="fig-line" cx="108" cy="316" r="11"/>
+  <circle class="fig-line" cx="192" cy="316" r="11"/>
+  <text class="fig-ink" x="108" y="320" text-anchor="middle">b</text>
+  <text class="fig-ink" x="192" y="320" text-anchor="middle">c</text>
+  <path class="fig-line" d="M114 324 L143 340"/>
+  <path class="fig-line" d="M186 324 L157 340"/>
+  <circle class="fig-line" cx="150" cy="348" r="11"/>
+  <text class="fig-ink" x="150" y="352" text-anchor="middle">×</text>
+  <text class="fig-muted" x="12" y="352">right</text>
+
+  <text class="fig-failed" x="12" y="372">✗ wrong parts: h : a ≤ b gives neither</text>
+  <g class="fig-card failed"><rect x="12" y="380" width="88" height="30" rx="6"/></g>
+  <text class="fig-goal" x="22" y="399">goal: c ≤ b</text>
+  <g class="fig-card failed"><rect x="106" y="380" width="88" height="30" rx="6"/></g>
+  <text class="fig-goal" x="116" y="399">goal: a ≤ c</text>
+  <g class="fig-card open"><rect x="200" y="380" width="88" height="30" rx="6"/></g>
+  <text class="fig-muted" x="244" y="393" text-anchor="middle">plus side</text>
+  <text class="fig-muted" x="244" y="405" text-anchor="middle">conditions</text>
+</svg>

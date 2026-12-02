@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-05 fold on transparency: the elaborator's evaluation in `decide` stops at an @[irreducible]
+# definition ("failed to reduce … reduction got stuck"); `decide +kernel` closes the same claim,
+# because the kernel ignores the attribute. The message is pinned; error recovery leaves `sorryAx`.
+expect = "sorry IrreducibleLimit.maxPacket_eq"

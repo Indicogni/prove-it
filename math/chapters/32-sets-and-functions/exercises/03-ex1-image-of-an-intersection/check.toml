@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 32-03-ex1 warm-up (stage III: modify). Two worked proofs are supplied outside the GAPs: an image
+# chase and a preimage equation by `ext`. The learner adapts the first to an intersection and uses
+# both (a preimage membership is a membership of the value) for an inclusion into a preimage. Whole-goal
+# automation and search are denied so the element is chased by hand. Neither theorem has a
+# hypothesis.
+expect       = "sorry image_inter_sub sub_preimage_image"
+goal         = "pass"
+locked       = ["image_inter_sub", "sub_preimage_image"]
+witness      = "none reason=no hypotheses: each statement holds for every map and all sets"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]

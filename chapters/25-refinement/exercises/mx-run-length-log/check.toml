@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Mixed item 25-mx, unlabelled. Draws on 24 (an encoding and its decoder), 08-01 and 08-04
+# (structural induction, generalizing the changing argument), 10 (`grind` with a definition) and
+# 25-01 (a commuting square per operation, glued over a sequence). Policy: lesson 25-05.
+expect          = "sorry expand_push push_inv expand_pushAll push_inv_witness"
+goal            = "pass"
+locked          = ["expand_push", "push_inv", "expand_pushAll"]
+witness         = ["push_inv_witness"]
+witness_applies = { push_inv_witness = "push_inv" }
+hypotheses      = "all-used"

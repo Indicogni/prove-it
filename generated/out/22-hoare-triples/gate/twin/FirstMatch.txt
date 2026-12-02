@@ -1,0 +1,16 @@
+22-gate-twin  FirstMatch.lean  (theorem holds_ref, theorem holds_absent, theorem holds_family, theorem kills_later, theorem kills_sound_only, theorem kills_wrong_cell, theorem kills_past_end, theorem kills_family, theorem before_of, theorem found_of, theorem bound_of, theorem findIdx_correct, def IsFirstMatch)
+elaborated: no errors
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:183:4: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:193:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:198:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:203:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:208:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:213:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:218:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:223:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:228:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:233:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:238:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:243:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/twin/FirstMatch.lean:250:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry IsFirstMatch holds_ref holds_absent holds_family kills_later kills_sound_only kills_wrong_cell kills_past_end kills_family before_of found_of bound_of findIdx_correct); fill the GAP regions next

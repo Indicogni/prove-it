@@ -1,0 +1,103 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "20-programs-that-do-things/examples/BucketSizes",
+ "decl": "BucketSizes._example",
+ "anchors":
+ [{"prompt":
+   "Counting a response must not lose a bucket. The goal still says bumpBucket. For each move: does it close the goal, leave a goal, or fail?",
+   "line": 29,
+   "decl": "BucketSizes._example",
+   "candidates":
+   [{"tactic": "exact?",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp [bumpBucket]",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  (BucketSizes.bumpBucket hist i).size\nis not definitionally equal to the right-hand side\n  hist.size\n\nhist : Array Nat\ni : Nat\n⊢ (BucketSizes.bumpBucket hist i).size = hist.size",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  (BucketSizes.bumpBucket hist i).size = hist.size\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\nwhere\n a := ↑hist.size\n b := ↑(BucketSizes.bumpBucket hist i).size",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "unfold bumpBucket",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "hist : Array Nat\ni : Nat\n⊢ (hist.modify i fun x => x + 1).size = hist.size",
+       "target": "(hist.modify i fun x => x + 1).size = hist.size",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Array Nat", "names": ["hist"]},
+        {"value": null, "type": "Nat", "names": ["i"]}],
+       "case": null}]}],
+   "before":
+   [{"text":
+     "hist : Array Nat\ni : Nat\n⊢ (bumpBucket hist i).size = hist.size",
+     "target": "(bumpBucket hist i).size = hist.size",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Array Nat", "names": ["hist"]},
+      {"value": null, "type": "Nat", "names": ["i"]}],
+     "case": null}],
+   "anchor": "p1"},
+  {"prompt":
+   "The same goal after unfold bumpBucket: the left side now shows Array.modify. Which moves close it now?",
+   "line": 30,
+   "decl": "BucketSizes._example",
+   "candidates":
+   [{"tactic": "exact?",
+     "result": "closed",
+     "messages":
+     [{"text": "Try this:\n  [apply] exact Array.size_modify",
+       "severity": "information"}],
+     "after": []},
+    {"tactic": "rfl",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rfl` failed: The left-hand side\n  (hist.modify i fun x => x + 1).size\nis not definitionally equal to the right-hand side\n  hist.size\n\nhist : Array Nat\ni : Nat\n⊢ (hist.modify i fun x => x + 1).size = hist.size",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\nwhere\n a := ↑hist.size\n b := ↑(hist.modify i fun x => x + 1).size",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact Array.size_modify",
+     "result": "closed",
+     "messages": [],
+     "after": []}],
+   "before":
+   [{"text":
+     "hist : Array Nat\ni : Nat\n⊢ (hist.modify i fun x => x + 1).size = hist.size",
+     "target": "(hist.modify i fun x => x + 1).size = hist.size",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Array Nat", "names": ["hist"]},
+      {"value": null, "type": "Nat", "names": ["i"]}],
+     "case": null}],
+   "anchor": "p2"}]}

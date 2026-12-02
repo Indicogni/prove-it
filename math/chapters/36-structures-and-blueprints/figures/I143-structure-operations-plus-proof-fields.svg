@@ -1,0 +1,71 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 488" role="img">
+  <title>A class lists operations and laws as slots; the type of a law slot is a statement, an instance must fill every slot, and the value of a law slot is a proof</title>
+  <desc>Left, a dashed region labelled class MyGroup G: a band of three operation slots, for the multiplication, the one and the inverse, then a band of four law slots under the header: type: a statement. Each law slot shows its name and the statement that is its type: mul_assoc : a * b * c = a * (b * c); one_mul : 1 * a = a; mul_one : a * 1 = a; inv_mul_cancel : a⁻¹ * a = 1. Every slot is dotted: nothing is filled in yet. Right, a solid box labelled instance MyGroup Rot with the same seven slots, all filled: the operations by Rot.mul, Rot.r0 and Rot.inv, and, under the header value: a proof, each law slot, by name, holds a proof that splits into cases and checks each with rfl. Under it: accepted. Below both, a dashed failure box labelled instance MyGroup Bool: its three operation slots are filled with xor, false and id, and its four law slots are still dotted and empty. Under it, a cross and the words: does not elaborate, fields missing.</desc>
+  <rect class="fig-fence" x="4" y="4" width="144" height="300" rx="10"/>
+  <text class="fig-label" x="76" y="22" text-anchor="middle">class MyGroup G</text>
+  <text class="fig-muted" x="76" y="36" text-anchor="middle">the slots</text>
+  <text class="fig-muted" x="76" y="56" text-anchor="middle">operations: data</text>
+  <g class="fig-card open"><rect x="12" y="62" width="128" height="20" rx="5"/></g>
+  <text class="fig-ink" x="20" y="76">*  : G → G → G</text>
+  <g class="fig-card open"><rect x="12" y="86" width="128" height="20" rx="5"/></g>
+  <text class="fig-ink" x="20" y="100">1  : G</text>
+  <g class="fig-card open"><rect x="12" y="110" width="128" height="20" rx="5"/></g>
+  <text class="fig-ink" x="20" y="124">⁻¹ : G → G</text>
+  <text class="fig-muted" x="76" y="150" text-anchor="middle">type: a statement</text>
+  <g class="fig-card open"><rect x="12" y="156" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="20" y="169">mul_assoc :</text>
+  <text class="fig-ink" x="20" y="183">a*b*c = a*(b*c)</text>
+  <g class="fig-card open"><rect x="12" y="192" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="20" y="205">one_mul :</text>
+  <text class="fig-ink" x="20" y="219">1 * a = a</text>
+  <g class="fig-card open"><rect x="12" y="228" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="20" y="241">mul_one :</text>
+  <text class="fig-ink" x="20" y="255">a * 1 = a</text>
+  <g class="fig-card open"><rect x="12" y="264" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="20" y="277">inv_mul_cancel :</text>
+  <text class="fig-ink" x="20" y="291">a⁻¹ * a = 1</text>
+  <rect class="fig-line" x="152" y="4" width="144" height="300" rx="10"/>
+  <text class="fig-label" x="224" y="22" text-anchor="middle">MyGroup Rot</text>
+  <text class="fig-muted" x="224" y="36" text-anchor="middle">an instance</text>
+  <text class="fig-muted" x="224" y="56" text-anchor="middle">operations: data</text>
+  <g class="fig-card"><rect x="160" y="62" width="128" height="20" rx="5"/></g>
+  <text class="fig-goal" x="168" y="76">Rot.mul</text>
+  <g class="fig-card"><rect x="160" y="86" width="128" height="20" rx="5"/></g>
+  <text class="fig-goal" x="168" y="100">Rot.r0</text>
+  <g class="fig-card"><rect x="160" y="110" width="128" height="20" rx="5"/></g>
+  <text class="fig-goal" x="168" y="124">Rot.inv</text>
+  <text class="fig-muted" x="224" y="150" text-anchor="middle">value: a proof</text>
+  <g class="fig-card"><rect x="160" y="156" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="168" y="169">mul_assoc</text>
+  <text class="fig-goal" x="168" y="183">by cases … rfl</text>
+  <g class="fig-card"><rect x="160" y="192" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="168" y="205">one_mul</text>
+  <text class="fig-goal" x="168" y="219">by cases … rfl</text>
+  <g class="fig-card"><rect x="160" y="228" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="168" y="241">mul_one</text>
+  <text class="fig-goal" x="168" y="255">by cases … rfl</text>
+  <g class="fig-card"><rect x="160" y="264" width="128" height="32" rx="5"/></g>
+  <text class="fig-ink" x="168" y="277">inv_mul_cancel</text>
+  <text class="fig-goal" x="168" y="291">by cases … rfl</text>
+  <text class="fig-muted" x="76" y="322" text-anchor="middle">dotted: still to fill</text>
+  <text class="fig-closed" x="224" y="322" text-anchor="middle">✓ accepted</text>
+  <g class="fig-card failed"><rect x="4" y="336" width="292" height="144" rx="10"/></g>
+  <text class="fig-label" x="150" y="354" text-anchor="middle">instance : MyGroup Bool</text>
+  <text class="fig-muted" x="150" y="368" text-anchor="middle">operations given, laws left out</text>
+  <g class="fig-card"><rect x="12" y="378" width="88" height="20" rx="5"/></g>
+  <text class="fig-goal" x="56" y="392" text-anchor="middle">* := xor</text>
+  <g class="fig-card"><rect x="106" y="378" width="88" height="20" rx="5"/></g>
+  <text class="fig-goal" x="150" y="392" text-anchor="middle">1 := false</text>
+  <g class="fig-card"><rect x="200" y="378" width="88" height="20" rx="5"/></g>
+  <text class="fig-goal" x="244" y="392" text-anchor="middle">⁻¹ := id</text>
+  <g class="fig-card open"><rect x="12" y="404" width="134" height="20" rx="5"/></g>
+  <text class="fig-ink" x="20" y="418">mul_assoc</text>
+  <g class="fig-card open"><rect x="154" y="404" width="134" height="20" rx="5"/></g>
+  <text class="fig-ink" x="162" y="418">one_mul</text>
+  <g class="fig-card open"><rect x="12" y="428" width="134" height="20" rx="5"/></g>
+  <text class="fig-ink" x="20" y="442">mul_one</text>
+  <g class="fig-card open"><rect x="154" y="428" width="134" height="20" rx="5"/></g>
+  <text class="fig-ink" x="162" y="442">inv_mul_cancel</text>
+  <text class="fig-failed" x="150" y="468" text-anchor="middle">✗ does not elaborate: fields missing</text>
+</svg>

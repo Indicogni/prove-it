@@ -1,0 +1,4 @@
+21-invariants-in-types/demos/SorryField  SorryField.lean
+elaborated: no errors
+chapters/21-invariants-in-types/demos/SorryField.lean:19:4: warning: declaration uses `sorry`
+as expected: sorry Split.ofPercent claim not_claim

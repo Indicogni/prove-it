@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 23-04-ex2 (core, code lens). Three regions: a concrete index that the shipped check `inBounds`
+# accepts past the end of the buffer; a helper lemma the learner states (`sub_toNat_of_lt`, the
+# strict form of UInt64.toNat_sub_of_le); and a blank proof that the repaired check means the
+# strict bound on natural numbers. `names_used` asks safeIndex_iff to use the learner's helper
+# (DECISIONS/open-23-names-used-dot-notation.md records what names_used cannot see). safeIndex_iff
+# has no hypotheses, so there is nothing to make vacuous. The hidden fragment pins the statement of
+# the learner's helper; solutions/…/mutants/M1 (a dummy helper) must fail.
+# grind is refused: an unused `have` naming the lemma would satisfy names_used (open-23-names-used-dot-notation §2).
+expect     = "sorry inBounds_admits_overread safeIndex_iff"
+goal       = "pass"
+locked     = ["inBounds_admits_overread", "safeIndex_iff"]
+witness    = "none reason=safeIndex_iff is an iff with no hypotheses; inBounds_admits_overread is itself a concrete instance"
+hypotheses = "all-used"
+names_used = { safeIndex_iff = ["sub_toNat_of_lt"] }
+hidden     = "Hidden.lean"
+helpers_checked = ["sub_toNat_of_lt"]
+tactics_deny = ["grind"]

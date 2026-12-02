@@ -1,0 +1,4 @@
+36-01-st  CancelOnTheRight.lean  (theorem cancel_on_right)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/01-st-parentheses-hide/CancelOnTheRight.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cancel_on_right); fill the GAP regions next

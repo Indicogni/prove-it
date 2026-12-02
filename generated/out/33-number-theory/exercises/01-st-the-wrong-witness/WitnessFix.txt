@@ -1,0 +1,4 @@
+33-01-st  WitnessFix.lean  (theorem dvd_add_self_of_dvd, theorem dvd_add_self_of_dvd_witness)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/01-st-the-wrong-witness/WitnessFix.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry dvd_add_self_of_dvd dvd_add_self_of_dvd_witness); fill the GAP regions next

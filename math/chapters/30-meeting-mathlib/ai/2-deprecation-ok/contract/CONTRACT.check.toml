@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# AI item 30-ai2: the contract handed to the assistant. The proof is `sorry` on purpose; the reply
+# is output/Proof.lean.txt.
+expect = "sorry third_le"

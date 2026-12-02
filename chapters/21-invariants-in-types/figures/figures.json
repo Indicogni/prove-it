@@ -37,7 +37,7 @@
     },
     {
       "id": "I74",
-      "title": "A smart constructor as a gate into a fenced region",
+      "title": "A value enters `Split` only with a proof",
       "form": [
         "S"
       ],
@@ -82,6 +82,74 @@
         }
       ],
       "misread": "one style is always better"
+    },
+    {
+      "id": "I2101",
+      "title": "Check once, run many times: where proofs and checks live",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-01"
+        },
+        {
+          "lesson": "21-04"
+        }
+      ],
+      "misread": "proofs are checked again each time the program runs"
+    },
+    {
+      "id": "I2102",
+      "title": "A plain `if` and a dependent `if`: values versus functions of a proof",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-01"
+        }
+      ],
+      "misread": "the two forms differ only in the letter h"
+    },
+    {
+      "id": "I2103",
+      "title": "Casts as arrows between number types, and the tactics that move them",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-03"
+        }
+      ],
+      "misread": "a cast changes the number"
+    },
+    {
+      "id": "I2104",
+      "title": "The hidden `cap`: why `rw` refuses and `subst` succeeds",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-05"
+        }
+      ],
+      "misread": "rw fails because the hypothesis h is wrong"
+    },
+    {
+      "id": "I2105",
+      "title": "Two ports with the same number are the same port",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "21-02"
+        }
+      ],
+      "misread": "two ports with the same number can differ in their proofs"
     }
   ]
 }

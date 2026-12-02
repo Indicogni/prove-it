@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 26-00-ex1. The first accepted form is the one the README asks for.
+# Plausible wrong answers and what they show: two_believers = "M8" (a paused node was taken to
+# stop believing; its memory is kept), config_at_end = "B" (the lease was taken to stop A's
+# write; this storage checks no tokens), any_crash = "yes" (the missing reply at M4 was read as
+# a crash; A was paused).
+
+[two_believers]
+answer = ["M6", "m6"]
+lesson = "26-00"
+hint = "A's belief is in its memory, and a pause keeps memory; find the moment a second node starts to believe while A's belief is still there"
+
+[config_at_end]
+answer = ["A", "a"]
+lesson = "26-00"
+hint = "this storage checks no tokens, so it stores every write that reaches it; look at which write reaches it last"
+
+[any_crash]
+answer = ["no", "No"]
+lesson = "26-00"
+hint = "a missing reply has more than one cause; read what the table says A was doing at M4"

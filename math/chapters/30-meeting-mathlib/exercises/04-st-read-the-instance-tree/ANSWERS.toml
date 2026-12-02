@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the pinned trace
+# and the `#synth` line in math/chapters/30-meeting-mathlib/demos/RationalInstances.lean first.
+
+# 1. In the search for `Semifield ℚ`, the first instance Lean applies. Write its name.
+[first_instance]
+answer = ""
+
+# 2. The smaller goal that instance opens. Write it as Lean prints it.
+[subgoal]
+answer = ""
+
+# 3. The declaration that answers that smaller goal. Write its name.
+[answered_by]
+answer = ""
+
+# 4. The instance `#synth LinearOrder ℚ` reports. Write its name.
+[linear_order]
+answer = ""

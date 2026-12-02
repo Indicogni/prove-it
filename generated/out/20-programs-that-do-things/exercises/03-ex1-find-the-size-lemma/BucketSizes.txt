@@ -1,0 +1,5 @@
+20-03-ex1  BucketSizes.lean  (theorem bumpBucket_size, theorem addBucket_size)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/03-ex1-find-the-size-lemma/BucketSizes.lean:20:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/03-ex1-find-the-size-lemma/BucketSizes.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bumpBucket_size addBucket_size); fill the GAP regions next

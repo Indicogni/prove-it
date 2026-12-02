@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-03 / 23-05 territory: bv_decide refuses a goal stated through `.toNat` (a natural number, not a
+# bit vector). The fact itself is UInt64.toNat_lt (ToNatCards). Kind missing
+# (open-23-engine-requests §2); pinned; error recovery leaves sorryAx.
+expect = "sorry OutOfFragment.toNat_bound"
+version_scoped = true

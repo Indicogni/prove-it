@@ -1,0 +1,6 @@
+24-gate  TlvCodec.lean  (theorem decode_encode, theorem canonical_decode, statement Canonical)
+elaborated: no errors
+chapters/24-round-trips/gate/TlvCodec.lean:70:8: warning: declaration uses `sorry`
+chapters/24-round-trips/gate/TlvCodec.lean:79:4: warning: declaration uses `sorry`
+chapters/24-round-trips/gate/TlvCodec.lean:83:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

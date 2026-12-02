@@ -1,0 +1,18 @@
+32-gate  SetsAndFunctions.lean  (theorem comp_injective, theorem image_union, theorem image_inter_preimage, theorem cantor_bool, theorem rightInverse_of_leftInverse, theorem holds_ref, theorem kills_m1, theorem holds_same, theorem kills_m2, theorem kills_m3, theorem holds_family, theorem kills_family, theorem equiv, theorem sound, def UpToSign)
+elaborated: no errors
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:19:4: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:29:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:36:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:44:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:51:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:57:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:66:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:72:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:78:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:84:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:90:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:96:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:102:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:108:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/gate/SetsAndFunctions.lean:114:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

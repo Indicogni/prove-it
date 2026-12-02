@@ -1,0 +1,4 @@
+34-05-st  CountTheCases.lean  (theorem choose_mul_factorials_three, theorem choose_mul_factorials_three_witness)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/05-st-count-the-cases/CountTheCases.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry choose_mul_factorials_three choose_mul_factorials_three_witness); fill the GAP regions next

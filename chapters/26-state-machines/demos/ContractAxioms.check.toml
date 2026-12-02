@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-05 (IN YOUR EDITOR): an unproved contract theorem depends on `sorryAx`, the axiom behind
+# `sorry`. The handler and the theorem are `sorry` on purpose; the `#print axioms` line is pinned.
+expect = "sorry handle handle_monotone"

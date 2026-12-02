@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-01's read-the-state item 35-01-st. The attempt ends with a `sorry` after the last
+# rewrite; the item's questions are in exercises/01-st-the-wrong-tolerance/README.md and the
+# answers in the protected mirror.
+expect = "sorry recip_tendsTo_zero"

@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 284" role="img">
+  <title>One square per operation, glued along the list by induction, gives agreement for every sequence of operations; the step uses the claim for the rest of the list from the next log, so the induction generalizes the log</title>
+  <desc>A ladder of squares. Top row, the implementation: four cards s0, s1, s2, s3, the log after zero, one, two and three operations, joined by arrows; under each arrow, at the top of the cell, the operation, op1, op2 or op3. Bottom row, the model: four cards m0, m1, m2, m3, joined by arrows that run Model.apply with the same operations. A view arrow points down from every top card to the card below it. The first cell, between s0 and s1, reads "one square" with view_apply under it. Everything from s1 to the right, both rows, is shaded: the rest of the ladder, the same claim started at s1. A tag in the shaded part reads: ih, at s1 = s0.apply op1, which needs generalizing s. Under m0 at the left: m0 = s0.view, which is Model.empty by view_empty when s0 is the empty log. Under both rows a brace spans the whole ladder, labelled: induction on the list glues the squares, view_run, for every list of operations.</desc>
+  <defs>
+    <marker id="lada" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="94" y="18" width="204" height="178" rx="8"/>
+  <text class="fig-label" x="4" y="12">IMPLEMENTATION: the log after each step</text>
+  <g class="fig-card"><rect x="5" y="24" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="28" y="43" text-anchor="middle">s₀</text>
+  <g class="fig-card"><rect x="103" y="24" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="126" y="43" text-anchor="middle">s₁</text>
+  <g class="fig-card"><rect x="177" y="24" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="200" y="43" text-anchor="middle">s₂</text>
+  <g class="fig-card"><rect x="250" y="24" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="273" y="43" text-anchor="middle">s₃</text>
+  <path class="fig-arrow" d="M52 39 H100" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M150 39 H174" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M224 39 H247" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M28 56 V123" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M126 56 V123" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M200 56 V123" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M273 56 V123" marker-end="url(#lada)"/>
+  <text class="fig-tag fig-ink" x="76" y="70" text-anchor="middle">op₁</text>
+  <text class="fig-tag fig-ink" x="163" y="70" text-anchor="middle">op₂</text>
+  <text class="fig-tag fig-ink" x="236" y="70" text-anchor="middle">op₃</text>
+  <text class="fig-ink" x="61" y="88" text-anchor="middle">one</text>
+  <text class="fig-ink" x="61" y="100" text-anchor="middle">square</text>
+  <text class="fig-tag fig-muted" x="61" y="114" text-anchor="middle">view_apply</text>
+  <g class="fig-card"><rect x="5" y="126" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="28" y="145" text-anchor="middle">m₀</text>
+  <g class="fig-card"><rect x="103" y="126" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="126" y="145" text-anchor="middle">m₁</text>
+  <g class="fig-card"><rect x="177" y="126" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="200" y="145" text-anchor="middle">m₂</text>
+  <g class="fig-card"><rect x="250" y="126" width="46" height="30" rx="6"/></g>
+  <text class="fig-goal" x="273" y="145" text-anchor="middle">m₃</text>
+  <path class="fig-arrow" d="M52 141 H100" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M150 141 H174" marker-end="url(#lada)"/>
+  <path class="fig-arrow" d="M224 141 H247" marker-end="url(#lada)"/>
+  <text class="fig-tag fig-ink" x="196" y="174" text-anchor="middle">ih, at s₁ = s₀.apply op₁</text>
+  <text class="fig-tag fig-muted" x="196" y="188" text-anchor="middle">(needs generalizing s)</text>
+  <text class="fig-tag fig-ink" x="4" y="174">m₀ = s₀.view</text>
+  <text class="fig-tag fig-muted" x="4" y="188">= Model.empty</text>
+  <text class="fig-tag fig-muted" x="4" y="202">by view_empty</text>
+  <text class="fig-label" x="4" y="222">MODEL: arrows run Model.apply opᵢ</text>
+  <path class="fig-line" d="M28 232 Q28 240 38 240 H140 Q150 240 150 248 Q150 240 160 240 H263 Q273 240 273 232"/>
+  <text class="fig-ink" x="150" y="264" text-anchor="middle">induction on the list glues the squares:</text>
+  <text class="fig-goal" x="150" y="280" text-anchor="middle">view_run, for every list of operations</text>
+</svg>

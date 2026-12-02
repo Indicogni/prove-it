@@ -1,0 +1,31 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact h",
+   "range": [24, 2, 24, 9],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Type mismatch\n  h\nhas type\n  ↑(a + b) = 5\nbut is expected to have type\n  ↑a + ↑b = 5",
+     "severity": "error",
+     "range": [24, 2, 24, 9]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "SumCastMismatch.total_as_real",
+   "closed": [],
+   "before":
+   [{"text": "a b : ℕ\nh : ↑(a + b) = 5\n⊢ ↑a + ↑b = 5",
+     "target": "↑a + ↑b = 5",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "ℕ", "names": ["a", "b"]},
+      {"value": null, "type": "↑(a + b) = 5", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "31-numbers-and-casts/demos/SumCastMismatch",
+ "decl": "SumCastMismatch.total_as_real"}

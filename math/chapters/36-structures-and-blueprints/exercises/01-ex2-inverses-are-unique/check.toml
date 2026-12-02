@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 36-01-ex2 core (stage IV: statements first). The README fixes the helper's name and describes
+# it in prose; the learner writes its statement and proof in the helpers region and uses it.
+expect     = "sorry inv_inv"
+goal       = "pass"
+locked     = ["inv_inv"]
+names_used = { inv_inv = ["inv_unique"] }
+witness    = "none reason=the theorem has no hypotheses beyond the MyGroup instance, which examples/RotMyGroup.lean shows exists"
+hypotheses = "all-used"
+# Fixer round 1: `names_used` alone passed an unused `have _h := inv_unique` with a trivial helper.
+# The hidden fragment applies the helper to elements the file does not name: from `a * b = 1` it
+# must give `b = a⁻¹` (either orientation of the equation, `a` and `b` implicit or explicit).
+hidden          = "Hidden.lean"
+helpers_checked = ["inv_unique"]

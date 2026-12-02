@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 23-04-st. Write each answer between the quotes; ./prove check grades them with the proof.
+# README.md has the questions in full. Read the states of GuardSteps.lean first (cursor at the end
+# of each anchored line, or `./prove goals` with its line number).
+
+# 1. First case (`h : cost ≤ bal`): after which anchored step does no hypothesis compare two
+# UInt64 words any more? Write the anchor, for example "a1".
+[no_word_comparison]
+answer = ""
+
+# 2. Which anchored step hands the guard `h` to a library lemma, so that the difference
+# `bal - cost` can be read as a natural-number difference? Write the anchor.
+[guard_used]
+answer = ""
+
+# 3. Second case (`h : ¬cost ≤ bal`): after anchor a8, one term in the goal is still `.toNat` of a
+# word operation, and omega treats it as an unknown number. Write it as the Infoview prints it.
+[unknown_term]
+answer = ""

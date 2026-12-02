@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-04: the cards of the instance lesson. The candidates of the `Semifield ℝ` trace in
+# demos/RealInstances, the fields of three of the lemma's Prop classes (and the lemma that states
+# the fourth, AddLeftMono), the CommSemiring instances of ℚ, ℤ and ℕ, and two `decide` refutations:
+# wrapping addition on bytes breaks "adding keeps ≤", and the two-squares inequality is false on
+# Fin 5. `two_squares_real` applies the lemma over ℝ so the file's axiom fact lists what the lemma
+# rests on. Instance names and class fields are facts about this Mathlib pin.
+expect         = "pass"
+version_scoped = true

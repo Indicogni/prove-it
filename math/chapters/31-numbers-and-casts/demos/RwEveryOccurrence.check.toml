@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-05: `rw [h]` rewrites every occurrence of the
+# left side of `h`; `nth_rw 2 [h]` rewrites only the second, counted from the left. With `h : a =
+# 2` and the goal `a + a = 2 * a`, `rw` turns every `a` into `2` and leaves an equation between
+# numerals that it cannot close by `rfl` on `ℝ`; `nth_rw 2` changes one `a` and keeps the others.
+# Neither finishes this goal: the output shows the goal each one leaves. The sidecar expects the
+# first unsolved goal.
+expect = "unsolved"

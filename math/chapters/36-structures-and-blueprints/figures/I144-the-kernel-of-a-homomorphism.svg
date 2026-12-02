@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 318" role="img">
+  <title>The kernel of a homomorphism is everything it sends to the identity: a subgroup of the source, here the rotations of the square, and not the identity of the target</title>
+  <desc>Two regions, the source above and the target below, with an arrow from each element of the source to its value. The source is the symmetries of the square: the rotations r0, r1, r2, r3 on the left and the flips s0, s1, s2, s3 on the right. The target is the units of the integers, the two numbers 1 and minus 1. The map is the flip detector: the arrows from the four rotations all meet at 1, and the arrows from the four flips all meet at minus 1. A dashed fence in the source surrounds the four rotations and is labelled: kernel, everything sent to 1. A note under the target points at 1 and says: 1 is the identity of the target, not the kernel; the kernel lives in the source. The last line says the kernel is a subgroup of the source.</desc>
+  <defs>
+    <marker id="i144ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">isFlip: each move goes to 1 or −1</text>
+  <rect class="fig-fill" x="6" y="28" width="288" height="88" rx="10"/>
+  <text class="fig-label" x="14" y="44">SOURCE: the moves of the square</text>
+  <text class="fig-accent" x="16" y="60">kernel: everything sent to 1</text>
+  <text class="fig-muted" x="288" y="60" text-anchor="end">the flips</text>
+  <rect class="fig-fence" x="12" y="66" width="140" height="42" rx="8"/>
+  <text class="fig-ink" x="30" y="82" text-anchor="middle">r0</text>
+  <circle class="fig-dot" cx="30" cy="96" r="3"/>
+  <text class="fig-ink" x="62" y="82" text-anchor="middle">r1</text>
+  <circle class="fig-dot" cx="62" cy="96" r="3"/>
+  <text class="fig-ink" x="94" y="82" text-anchor="middle">r2</text>
+  <circle class="fig-dot" cx="94" cy="96" r="3"/>
+  <text class="fig-ink" x="126" y="82" text-anchor="middle">r3</text>
+  <circle class="fig-dot" cx="126" cy="96" r="3"/>
+  <text class="fig-ink" x="174" y="82" text-anchor="middle">s0</text>
+  <circle class="fig-dot" cx="174" cy="96" r="3"/>
+  <text class="fig-ink" x="206" y="82" text-anchor="middle">s1</text>
+  <circle class="fig-dot" cx="206" cy="96" r="3"/>
+  <text class="fig-ink" x="238" y="82" text-anchor="middle">s2</text>
+  <circle class="fig-dot" cx="238" cy="96" r="3"/>
+  <text class="fig-ink" x="270" y="82" text-anchor="middle">s3</text>
+  <circle class="fig-dot" cx="270" cy="96" r="3"/>
+  <rect class="fig-fill" x="6" y="170" width="288" height="66" rx="10"/>
+  <path class="fig-arrow" d="M30 101 L78 178" marker-end="url(#i144ah)"/>
+  <path class="fig-arrow" d="M62 101 L78 178" marker-end="url(#i144ah)"/>
+  <path class="fig-arrow" d="M94 101 L78 178" marker-end="url(#i144ah)"/>
+  <path class="fig-arrow" d="M126 101 L78 178" marker-end="url(#i144ah)"/>
+  <path class="fig-arrow" d="M174 101 L222 178" marker-end="url(#i144ah)"/>
+  <path class="fig-arrow" d="M206 101 L222 178" marker-end="url(#i144ah)"/>
+  <path class="fig-arrow" d="M238 101 L222 178" marker-end="url(#i144ah)"/>
+  <path class="fig-arrow" d="M270 101 L222 178" marker-end="url(#i144ah)"/>
+  <circle class="fig-dot" cx="78" cy="186" r="3"/>
+  <circle class="fig-dot" cx="222" cy="186" r="3"/>
+  <text class="fig-goal" x="78" y="204" text-anchor="middle">1</text>
+  <text class="fig-goal" x="222" y="204" text-anchor="middle">−1</text>
+  <text class="fig-label" x="150" y="228" text-anchor="middle">TARGET: ℤˣ, the numbers 1 and −1</text>
+  <text class="fig-ink" x="12" y="258">1 is the identity of the target,</text>
+  <text class="fig-ink" x="12" y="272">not the kernel: the kernel lives</text>
+  <text class="fig-ink" x="12" y="286">in the source.</text>
+  <text class="fig-muted" x="150" y="308" text-anchor="middle">the kernel is a subgroup of the source</text>
+</svg>

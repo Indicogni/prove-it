@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 34-05-st: read the goals of FourCasesDraft, answer three questions in ANSWERS.toml, then prove the
+# locked statement. The answers are graded against the protected copy under solutions/. The proof
+# must use `fin_cases`, the move the item is about.
+expect          = "sorry choose_mul_factorials_three choose_mul_factorials_three_witness"
+goal            = "pass"
+locked          = ["choose_mul_factorials_three", "choose_mul_factorials_three_witness"]
+witness         = ["choose_mul_factorials_three_witness"]
+witness_applies = { choose_mul_factorials_three_witness = "choose_mul_factorials_three" }
+hypotheses      = "all-used"
+search          = true
+tactics_require = { choose_mul_factorials_three = ["fin_cases"] }

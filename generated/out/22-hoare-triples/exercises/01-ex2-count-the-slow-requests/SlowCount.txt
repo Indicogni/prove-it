@@ -1,0 +1,8 @@
+22-01-ex2  SlowCount.lean  (theorem run_batch, theorem run_strict, theorem run_empty, theorem run_short, def countSlow)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/01-ex2-count-the-slow-requests/SlowCount.lean:73:4: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2-count-the-slow-requests/SlowCount.lean:80:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2-count-the-slow-requests/SlowCount.lean:87:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2-count-the-slow-requests/SlowCount.lean:94:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2-count-the-slow-requests/SlowCount.lean:101:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry countSlow run_batch run_strict run_empty run_short); fill the GAP regions next

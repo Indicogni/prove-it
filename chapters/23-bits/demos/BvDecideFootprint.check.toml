@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 23-03 (M62) and 23-05 (I83): a bv_decide proof that needs the SAT solver depends on the three
+# standard axioms plus one per-proof axiom `<decl>._native.bv_decide.ax_…`, which records that the
+# compiled LRAT checker `verifyBVExpr` returned true. Version-scoped (AUTHORING §9.1): the suffix
+# differs between the course worker (`…ax_1`) and the editor or plain `lean` (`…ax_1_5`) on this
+# pin, so the name is not pinned by #guard_msgs; prose quotes it only through
+# {{fact 23-bits/demos/BvDecideFootprint axioms}}. Corrects AUTHORING §12.8's "bv_decide trust" row
+# (DECISIONS/open-23-engine-requests.md §4).
+expect = "axioms BvDecideFootprint.midSafe_in_range._native.bv_decide.ax_1"
+version_scoped = true

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-03, commit b (wrong choice "inFlight + leaders ≤ 1", tag forgot-a-place): the claim
+# ignores the server, so the grant case fails. omega's counterexample has a copy at the server and
+# one copy on the network or at a leader: two copies, a state no run reaches.
+expect = "error omega-failed"

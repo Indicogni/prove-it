@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03 adversarial input: the 256-byte payload gets the
+# length byte 0, so decodeFrame returns an empty payload and leaves all 256 bytes as the rest
+# (the pair of lengths at `decode256`). This is why every frame theorem carries `< 256`.
+expect = "pass"

@@ -1,0 +1,10 @@
+21-invariants-in-types/demos/FirstSlotZero  FirstSlotZero.lean
+elaborated: 1 error (line 11: failed to synthesize instance of type class)
+chapters/21-invariants-in-types/demos/FirstSlotZero.lean:11:39: error: failed to synthesize instance of type class
+  OfNat (Fin cap) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin cap
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

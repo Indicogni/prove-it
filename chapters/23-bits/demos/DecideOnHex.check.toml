@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-05: plain decide closes the hook claim once the price is a hex literal; with `2 ^ 64 - 1` it
+# hits max recursion (DecideOnPow). So the cause of DecideOnPow's failure is evaluating the power
+# at UInt64 in the elaborator, not the size of the value. Pinned.
+expect = "pass"

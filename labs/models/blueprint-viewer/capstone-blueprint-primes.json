@@ -1,0 +1,9 @@
+{
+  "_comment": "Blueprint capstone, option (a): the course's own blueprint of 'infinitely many primes leave remainder 3 after division by 4', at three stages. Statements first (every node sorry, the main theorem and the bridge written and blocked on the nodes), then the four leaves with the main theorem and the bridge blocked on node 3, then every node proved. The stage files sit in the protected mirror, because they show the node statements the learner writes; the capstone page is to show this lab after the learner's own blueprint, at hint 4 level, once the site's Blueprint Viewer lands (DECISIONS/open-capstone-blueprint-requests.md §2); until then the learner text points to the stage files.",
+  "title": "Infinitely many primes that leave remainder 3 after division by 4",
+  "stages": [
+    "math/solutions/capstones/blueprint/primes/stages/Plan.lean",
+    "math/solutions/capstones/blueprint/primes/stages/Leaves.lean",
+    "math/solutions/capstones/blueprint/primes/stages/Done.lean"
+  ]
+}

@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 424" role="img">
+  <title>The degrees of a finite simple graph add up to twice its number of edges, because every edge has exactly two ends</title>
+  <desc>Top: a small graph with four vertices a, b, c and d, and four edges: a to b, a to c, b to c, and b to d. Below it, the same graph as an incidence grid: one row per vertex, one column per edge, the edges written ab, ac, bc and bd. A dot sits where a vertex is an end of an edge. Every column holds exactly two dots, its two ends, and a brace under the columns says every column has two ends. To the right of each row, that row's dots are slid out into a bar labelled degree: the number of edges at that vertex, which is its number of neighbours. Adding the row bars gives the sum of the degrees; adding the columns gives two dots per edge. Both add up the same dots. No numbers are printed.</desc>
+  <text class="fig-label" x="8" y="16">A GRAPH AND ITS ENDS</text>
+  <path class="fig-line" d="M72.9 56.7 L147.1 49.3"/>
+  <path class="fig-line" d="M68.8 67.5 L101.2 102.5"/>
+  <path class="fig-line" d="M152.0 58.2 L118.0 101.8"/>
+  <path class="fig-line" d="M172.0 53.1 L238.0 80.9"/>
+  <rect class="fig-line" x="48" y="46" width="24" height="24" rx="12"/>
+  <text class="fig-goal" x="60" y="62" text-anchor="middle">a</text>
+  <rect class="fig-line" x="148" y="36" width="24" height="24" rx="12"/>
+  <text class="fig-goal" x="160" y="52" text-anchor="middle">b</text>
+  <rect class="fig-line" x="98" y="100" width="24" height="24" rx="12"/>
+  <text class="fig-goal" x="110" y="116" text-anchor="middle">c</text>
+  <rect class="fig-line" x="238" y="74" width="24" height="24" rx="12"/>
+  <text class="fig-goal" x="250" y="90" text-anchor="middle">d</text>
+  <text class="fig-muted" x="8" y="144">a dot: the vertex is an end of the edge</text>
+  <text class="fig-goal" x="67" y="162" text-anchor="middle">ab</text>
+  <text class="fig-goal" x="101" y="162" text-anchor="middle">ac</text>
+  <text class="fig-goal" x="135" y="162" text-anchor="middle">bc</text>
+  <text class="fig-goal" x="169" y="162" text-anchor="middle">bd</text>
+  <text class="fig-goal" x="38" y="189" text-anchor="middle">a</text>
+  <text class="fig-goal" x="38" y="223" text-anchor="middle">b</text>
+  <text class="fig-goal" x="38" y="257" text-anchor="middle">c</text>
+  <text class="fig-goal" x="38" y="291" text-anchor="middle">d</text>
+  <g class="fig-card"><rect x="50" y="168" width="136" height="136" rx="4"/></g>
+  <path class="fig-arrow" d="M84 168 V304"/>
+  <path class="fig-arrow" d="M118 168 V304"/>
+  <path class="fig-arrow" d="M152 168 V304"/>
+  <path class="fig-arrow" d="M50 202 H186"/>
+  <path class="fig-arrow" d="M50 236 H186"/>
+  <path class="fig-arrow" d="M50 270 H186"/>
+  <circle class="fig-dot" cx="67" cy="185" r="5"/>
+  <circle class="fig-dot" cx="67" cy="219" r="5"/>
+  <circle class="fig-dot" cx="101" cy="185" r="5"/>
+  <circle class="fig-dot" cx="101" cy="253" r="5"/>
+  <circle class="fig-dot" cx="135" cy="219" r="5"/>
+  <circle class="fig-dot" cx="135" cy="253" r="5"/>
+  <circle class="fig-dot" cx="169" cy="219" r="5"/>
+  <circle class="fig-dot" cx="169" cy="287" r="5"/>
+  <text class="fig-accent" x="202" y="162">degree</text>
+  <rect class="fig-line" x="202" y="176" width="36" height="18" rx="9"/>
+  <circle class="fig-dot" cx="212" cy="185" r="5"/>
+  <circle class="fig-dot" cx="227" cy="185" r="5"/>
+  <rect class="fig-line" x="202" y="210" width="51" height="18" rx="9"/>
+  <circle class="fig-dot" cx="212" cy="219" r="5"/>
+  <circle class="fig-dot" cx="227" cy="219" r="5"/>
+  <circle class="fig-dot" cx="242" cy="219" r="5"/>
+  <rect class="fig-line" x="202" y="244" width="36" height="18" rx="9"/>
+  <circle class="fig-dot" cx="212" cy="253" r="5"/>
+  <circle class="fig-dot" cx="227" cy="253" r="5"/>
+  <rect class="fig-line" x="202" y="278" width="21" height="18" rx="9"/>
+  <circle class="fig-dot" cx="212" cy="287" r="5"/>
+  <path class="fig-line" d="M54 312 V320 H182 V312"/>
+  <path class="fig-line" d="M118 320 V328"/>
+  <text class="fig-accent" x="118" y="344" text-anchor="middle">every column: two ends</text>
+  <text class="fig-goal" x="150" y="374" text-anchor="middle">add by rows: the sum of the degrees</text>
+  <text class="fig-goal" x="150" y="392" text-anchor="middle">add by columns: two for every edge</text>
+  <text class="fig-muted" x="150" y="412" text-anchor="middle">the same dots, added in two orders</text>
+</svg>

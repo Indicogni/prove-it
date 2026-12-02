@@ -1,0 +1,6 @@
+36-structures-and-blueprints/demos/NotAGroupTable  NotAGroupTable.lean
+elaborated: 1 error (line 17: Tactic `decide` proved that the proposition)
+math/chapters/36-structures-and-blueprints/demos/NotAGroupTable.lean:17:2: error: Tactic `decide` proved that the proposition
+  ∀ (a : ZMod 4), ∃ b, b * a = 1
+is false
+as expected: error decide-failed

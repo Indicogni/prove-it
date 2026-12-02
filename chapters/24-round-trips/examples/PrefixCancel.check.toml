@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03 two-handed math half ("the prefix cancellation"):
+# induction on xs generalizing xs' (the other prefix shrinks with it); the two mixed cases end by
+# lengths (omega); p4 is `injection` on the cons equation, which gives the heads and the tails.
+# exact? finds the library's List.append_inj for the same statement in demos/PrefixSearch.lean
+# (a separate file, so the search cannot find prefix_cancel instead). Owned by the 24-03 builder.
+expect = "pass"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 33-review: checks the teammate's claim that `decide` hits the recursion limit. It does on
+# `Nat.Prime 509` (pinned by #guard_msgs, so that declaration keeps `sorryAx`), and it does not on
+# `Nat.Prime 59` or `Nat.Coprime 5 29464`. `norm_num` proves `Nat.Prime 509`.
+expect = "sorry ReviewDecidePrime.prime_509_by_decide"

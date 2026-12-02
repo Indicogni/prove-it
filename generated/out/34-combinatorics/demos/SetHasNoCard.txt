@@ -1,0 +1,6 @@
+34-combinatorics/demos/SetHasNoCard  SetHasNoCard.lean
+elaborated: 1 error (line 11: Invalid field `card`: The environment does not contain `Set.card`, so it is not possible to project the field `card` from an expression)
+math/chapters/34-combinatorics/demos/SetHasNoCard.lean:11:27: error: Invalid field `card`: The environment does not contain `Set.card`, so it is not possible to project the field `card` from an expression
+  {1, 2, 3}
+of type `Set ℕ`
+as expected: error invalid-field

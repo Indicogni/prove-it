@@ -1,0 +1,56 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "linarith",
+   "range": [24, 2, 24, 10],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "linarith failed to find a contradiction\nlo hi : ℕ\nh : lo ≤ hi\na✝ : (lo + hi) / 2 < lo\n⊢ False\nfailed",
+     "severity": "error",
+     "range": [24, 2, 24, 10]}],
+   "label": null,
+   "kind": "linarith",
+   "failed": true,
+   "decl": "MidpointWrongTool.lo_le_mid_nat",
+   "closed": [],
+   "before":
+   [{"text": "lo hi : ℕ\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2",
+     "target": "lo ≤ (lo + hi) / 2",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "ℕ", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "omega",
+   "range": [27, 2, 27, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+     "severity": "error",
+     "range": [27, 2, 27, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "MidpointWrongTool.lo_le_mid_real",
+   "closed": [],
+   "before":
+   [{"text": "lo hi : ℝ\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2",
+     "target": "lo ≤ (lo + hi) / 2",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "31-numbers-and-casts/demos/MidpointWrongTool",
+ "decl": "MidpointWrongTool.lo_le_mid_nat"}

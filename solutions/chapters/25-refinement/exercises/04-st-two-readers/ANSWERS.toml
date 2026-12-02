@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 25-04-st (demos/ShortPackets.lean).
+
+[theorem_says]
+answer = ["5"]
+lesson = "25-04"
+
+[eval_prints]
+answer = ["0"]
+lesson = "25-04"
+
+[empty_prints]
+answer = ["0"]
+lesson = "25-04"
+
+[empty_agrees]
+answer = ["yes", "Yes", "true"]
+lesson = "25-04"
+
+[axioms]
+answer = ["none", "None", "no axioms"]
+lesson = "25-04"

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): `#eval` compiles the expression to a program and runs it.
+# A real number is represented by a Cauchy sequence of rationals; `+` and `*` run on the sequences
+# (`RealsAsSequences.lean` prints the first terms), but the inverse must check whether the number
+# is 0, Mathlib makes that check with classical logic, and so `Real.instDivInvMonoid` is marked
+# `noncomputable`: the compiler refuses `1 / 3`. The same expression over `ℚ` evaluates
+# (`OneExpressionFourTypes.lean`). The sidecar expects the first error.
+# The first error is the compiler refusing a noncomputable definition. Its message kind is not
+# in generated/lean-kinds.json yet (DECISIONS/open-31-engine-requests.md §1), so it is matched
+# as unclassified with a regex on its text.
+expect = "error unclassified failed to compile definition"

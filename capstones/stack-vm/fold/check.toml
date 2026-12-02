@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Stack-VM capstone, part `fold` (CURRICULUM §4.12: "mutation on
+# the learner's own optimizer statements"), stage IV (AUTHORING §5.1 kinds 4 and 6): the learner
+# writes the check `isFolded` and the statement `spec`, then proves `spec_ref`. `spec` is decided on
+# Hidden.inputs against the hand mutants under solutions/…/fold/mutants and the killable systematic
+# mutants of `optimize`; `isFolded` is pinned by the hidden #guards. The vocabulary has no
+# `optimize`, so a statement cannot compare with it. The answer-bearing notes are in the protected
+# mirror. Policy: the capstone's step of the software path.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_defs       = ["isFolded"]
+learner_statements = ["spec"]
+vocabulary         = ["Expr", "Env", "Op", "Cmp", "eval", "size", "isFolded", "Int", "Nat", "Bool", "String", "Prod", "Prod.fst", "Prod.snd", "BEq.beq", "and", "or", "not", "match", "constructors", "if", "Nat.hasNotBit"]
+mutation           = { spec = "spec", impl = "optimize", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=spec_ref has no hypothesis; the hidden #guards pin isFolded and the mutation probes read spec on the hidden inputs"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

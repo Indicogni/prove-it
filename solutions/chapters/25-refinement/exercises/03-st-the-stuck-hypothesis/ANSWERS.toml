@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 25-03-st (demos/StampStuck.lean, anchor `stuck`). The README names the exact
+# form asked for: a term as the Infoview prints it, a variable name, one word.
+
+[ih_about]
+answer = ["stamp next rest", "(stamp next rest)"]
+lesson = "25-03"
+
+[variable]
+answer = ["next", "`next`"]
+lesson = "25-03"
+
+[needed_value]
+answer = ["next + 1", "next+1"]
+lesson = "25-03"
+
+[option]
+answer = ["generalizing", "generalizing next"]
+lesson = "25-03"

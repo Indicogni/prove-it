@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners: math/solutions/checkpoints/CP3M-after-33/states/1-the-cast-in-the-mean/ANSWERS.toml
+expect          = "sorry one_le_mean"
+goal            = "pass"
+locked          = ["one_le_mean"]
+witness         = ["one_le_mean_witness"]
+witness_applies = { one_le_mean_witness = "one_le_mean" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+hidden          = "Hidden.lean"
+banned          = "gate"

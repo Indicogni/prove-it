@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 33-01-st. The states are the ones `./prove goals` prints for
+# demos/WrongWitnessAttempt.lean (anchors a1, a2, a3). After `use c` (a2) the goal is
+# `b + a = a * c`; with `hc : b = a * c` it says `a * c + a = a * c`, which holds only when a = 0,
+# so no tactic can finish it for every `a`. The witness `c + 1` works: `b + a = a * c + a = a * (c + 1)`.
+
+# 1. The anchor of the step after which no tactic could finish the proof: a1, a2 or a3.
+[dead_step]
+answer = ["a2"]
+lesson = "33-01"
+hint = "compare the goal before and after the `use` line: which goal can still be proved for every a?"
+
+# 2. The witness that works, in terms of the `c` that `obtain` named. Write it in Lean notation.
+[right_witness]
+answer = ["c + 1", "1 + c", "(c + 1)", "(1 + c)", "c+1", "1+c", "c.succ", "Nat.succ c", "succ c", "(Nat.succ c)"]
+lesson = "33-01"
+hint = "write b + a with hc: it is a * c + a. Which number times a is that?"

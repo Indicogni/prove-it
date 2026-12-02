@@ -1,0 +1,2 @@
+36-00-ex2  ANSWERS.toml  (a_mod5, b_mod5_with_zero, c_two_rotations, d_four_moves, e_subtraction, f_even_products)
+starter state: no answer yet; write one for a_mod5, b_mod5_with_zero, c_two_rotations, d_four_moves, e_subtraction, f_even_products

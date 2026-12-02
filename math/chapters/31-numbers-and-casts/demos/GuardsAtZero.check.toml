@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-04. At a zero divisor `add_div` still holds,
+# because both sides are `0` (`(a + b) / 0` and `a / 0 + b / 0`), so it needs no guard. `div_self`
+# would say `0 / 0 = 1`, which is `0 = 1`, and `div_mul_cancel₀` at `a := 1` would say
+# `1 / 0 * 0 = 1`, which is `0 = 1`: both are false at the zero divisor, which is why each carries
+# a `≠ 0` hypothesis.
+expect = "pass"

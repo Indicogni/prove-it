@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Gate 34 twin, stage IV: four parts parallel to the gate's; the learner writes `SharesRemainder`
+# and every proof. Policy lesson 34-05 (README `lesson:`). The same narrow import allow-list and
+# forbidden names as the gate.
+expect           = "sorry"
+goal             = "pass"
+locked           = ["sum_sq", "row_sum_double", "holds_ref", "holds_zero", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family", "all_odd_even_card"]
+learner_defs     = ["SharesRemainder"]
+kills            = ["holds_ref", "holds_zero", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family"]
+vocabulary       = ["Membership.mem"]
+witness          = ["remainder_witness", "all_odd_witness"]
+witness_applies  = { remainder_witness = "holds_family", all_odd_witness = "all_odd_even_card" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Choose.Basic", "Mathlib.Algebra.BigOperators.Group.Finset.Basic", "Mathlib.Data.Finset.Card", "Mathlib.Combinatorics.SimpleGraph.Finite", "Mathlib.Algebra.Group.Nat.Even", "Mathlib.Tactic.Ring", "Mathlib.Tactic.Linarith", "Mathlib.Tactic.NormNum"]
+forbid_constants = ["SimpleGraph.even_card_odd_degree_vertices", "SimpleGraph.sum_degrees_eq_twice_card_edges", "Finset.odd_sum_iff_odd_card_odd", "Nat.sum_range_choose", "Finset.sum_range_id_mul_two", "Finset.even_sum", "Finset.even_sum_iff_even_card_odd"]
+hidden           = "Hidden.lean"
+banned           = "gate"

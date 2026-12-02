@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 33-01 :::read-the-error. `omega` closes `6 ∣ n → 3 ∣ n` (numeral divisors) and fails on
+# `a ∣ n → a ∣ 2 * n` (variable divisor); its message names the atom `↑(2 * n) % ↑a`.
+expect = "error omega-failed"

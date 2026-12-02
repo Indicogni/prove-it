@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Policy-engine capstone, part 3, the AI hand-off step
+# (CURRICULUM §4.12): the learner writes `SliceOk` (AUTHORING §5.1 kind 4), decided on
+# Hidden.inputs against the hand mutants under solutions/…/handoff/mutants (one of them is the
+# agent's slice) and the killable systematic mutants of `slice`; the vocabulary has no list
+# constructor, so a statement cannot rebuild `slice`. The agent's `slice` and `ActionScope.names`
+# are copied unchanged from impl/agent-handoff/PolicySlice.lean as `agentSlice` and
+# `ActionScope.names`; two locked theorems are about it. VERDICTS.toml (verdict and evidence) and
+# ANSWERS.toml (three answers) are graded against the protected copies (§5.1 kinds 2 and 8); an
+# `ai-check` evidence command is rerun against the learner's `--against` contract (`shows`).
+# Attacks: solutions/…/handoff/cheats.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["sliceOk_ref", "agentSlice_sound", "agentSlice_flips"]
+learner_statements = ["SliceOk"]
+vocabulary         = ["authorize", "Policy", "ActionScope.admits", "Request", "Decision", "Prod", "Bool", "Membership.mem"]
+mutation           = { spec = "SliceOk", impl = "slice", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorems have no hypotheses; agentSlice_flips is itself an existence proof"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

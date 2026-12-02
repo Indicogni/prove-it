@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry sumFirst_length batchTotal_correct"
+goal       = "pass"
+locked     = ["sumFirst_length", "batchTotal_correct"]
+witness    = "none reason=sumFirst_length has no hypotheses, and the triple's precondition is True"
+hypotheses = "all-used"

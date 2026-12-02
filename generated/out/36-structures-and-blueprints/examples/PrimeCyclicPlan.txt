@@ -1,0 +1,9 @@
+36-structures-and-blueprints/examples/PrimeCyclicPlan  PrimeCyclicPlan.lean
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/examples/PrimeCyclicPlan.lean:17:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/examples/PrimeCyclicPlan.lean:22:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/examples/PrimeCyclicPlan.lean:27:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/examples/PrimeCyclicPlan.lean:32:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/examples/PrimeCyclicPlan.lean:37:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/examples/PrimeCyclicPlan.lean:42:8: warning: declaration uses `sorry`
+as expected: sorry exists_ne_one card_zpowers_dvd card_zpowers_ne_one card_zpowers_eq zpowers_eq_top isCyclic_of_card_prime

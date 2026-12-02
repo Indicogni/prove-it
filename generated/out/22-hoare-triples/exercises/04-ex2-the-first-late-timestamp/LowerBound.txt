@@ -1,0 +1,5 @@
+22-04-ex2  LowerBound.lean  (theorem lowerBound_bounds, theorem lowerBound_below, theorem lowerBound_below_witness)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/04-ex2-the-first-late-timestamp/LowerBound.lean:38:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/04-ex2-the-first-late-timestamp/LowerBound.lean:47:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry lowerBound_bounds lowerBound_below lowerBound_below_witness); fill the GAP regions next

@@ -1,0 +1,28 @@
+22-hoare-triples/demos/RunWithoutFuel  RunWithoutFuel.lean
+elaborated: 1 error (line 19: fail to show termination for)
+chapters/22-hoare-triples/demos/RunWithoutFuel.lean:19:4: error: fail to show termination for
+  RunWithoutFuel.run
+with errors
+failed to infer structural recursion:
+Not considering parameter σ of RunWithoutFuel.run:
+  it is unchanged in the recursive calls
+Not considering parameter #3 of RunWithoutFuel.run:
+  its type is not an inductive
+Cannot use parameter #2:
+  failed to eliminate recursive application
+    run (Cmd.loop t c) (run c s)
+
+
+failed to prove termination, possible solutions:
+  - Use `have`-expressions to prove the remaining goals
+  - Use `termination_by` to specify a different well-founded relation
+  - Use `decreasing_by` to specify your own tactic for discharging this kind of goal
+σ : Type
+t : σ → Bool
+c : Cmd σ
+s : σ
+x✝ :
+  (y : (_ : Cmd σ) ×' σ) → (invImage (fun x => PSigma.casesOn x fun a a_1 => a) sizeOfWFRel).1 y ⟨Cmd.loop t c, s⟩ → σ
+h✝ : t s = true
+⊢ False
+as expected: error termination-failed

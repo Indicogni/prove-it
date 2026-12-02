@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# AI item 36-ai1: the blueprint handed to the assistant. Every proof is `sorry` on purpose; the
+# reply is output/Blueprint.lean.txt.
+expect = "sorry card_zpowers_dvd pow_card_zpowers pow_card_eq_one_of_finite"

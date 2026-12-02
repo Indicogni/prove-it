@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 25-01-st · Model answer
+
+`induction ops generalizing s` leaves one goal per constructor of `List`: `nil`, the empty sequence, and `cons`, a first operation followed by the rest. In the `nil` goal the right side is `s.view.run []`, the model run of no operations, which is `s.view` itself, and so is the left side; `rfl` sees it. In the `cons` goal, `ih` begins `∀ (s : LogStore)`: because the induction generalized `s`, the claim for the rest of the sequence holds for every starting store. After `simp only`, the left side runs the rest from `s.apply op`; `rw [ih]` uses `ih` at that store, and the left side becomes `(s.apply op).view.run ops`, a model run from `(s.apply op).view`. Then `rw [view_apply]`, the square for one operation, turns `(s.apply op).view` into `s.view.apply op`, and the two sides match: one square, glued to the rest by the induction hypothesis.

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 33-05-st. The states are the ones `./prove goals` prints for
+# demos/MissingZeroAttempt.lean (anchors z1, z2). Before z1 the goal is Fermat's exponent, true for
+# every m. The rewrite at z1 uses the library lemma with its hypothesis left as `?_`, so it leaves
+# two goals: `1 ^ k * m = m` and `m ≠ 0`. The second is false at m = 0, so after z1 no tactic can
+# finish the proof for every m; z2 only closes the first goal.
+
+# 1. The anchor of the step after which no tactic could finish the proof: z1 or z2.
+[dead_step]
+answer = ["z1"]
+lesson = "33-05"
+hint = "list the goals after each anchor. Which step first leaves a goal that is false for some m?"
+
+# 2. The value of m that makes the goal left at the `sorry` false. Write the number.
+[breaking_value]
+answer = ["0", "(0)", "m = 0", "0 : ZMod p", "(0 : ZMod p)"]
+lesson = "33-05"
+hint = "the goal says m is not some value. Which value?"

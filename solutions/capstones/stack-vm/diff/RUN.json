@@ -1,0 +1,6 @@
+{
+  "_comment": "SPDX-License-Identifier: MIT. The program of part diff, run by scripts/ci/evidence-check.mjs: the reference main on 200 cases.",
+  "file": "solutions/capstones/stack-vm/diff/DiffTest.lean",
+  "stdin": "200\n",
+  "first_line": "run: 200 of 200 cases agree with eval"
+}

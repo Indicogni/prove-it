@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md, next to this file, says which file to read.
+
+# 1. After `intro h ε hε` at anchor b3 of examples/Bridge.lean, which case tag does the goal carry?
+[case_tag]
+answer = ""
+
+# 2. What is the type of h there?
+[h_type]
+answer = ""
+
+# 3. What is the type of hε there?
+[heps_type]
+answer = ""

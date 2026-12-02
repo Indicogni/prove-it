@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the proof states of
+# chapters/22-hoare-triples/demos/VcgenLoop.lean first (./prove goals, or the editor).
+
+# How many goals are open right after the `vcgen invariants` step of `totalLatency_spec`,
+# before `all_goals grind`? Write the number in digits.
+[goals_after_vcgen]
+answer = ""
+
+# Which obligation of loop_rule has no goal of its own at that point?
+# Write one word, in lower case: start, step or finish.
+[obligation_without_goal]
+answer = ""
+
+# How many goals are open right after the `vcgen invariants` step of `totalLatency_weak`,
+# whose invariant is `fun _ _ _ => True`? Write the number in digits.
+[goals_after_weak_vcgen]
+answer = ""

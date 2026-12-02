@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03 fold "does `rest` need generalizing?" (review round 2):
+# the lab's proof with `rest` generalized too compiles, and the only change in the step is the
+# extra argument `rest` to `ih` (anchor g4). Not the lab file, so the Proof Theater is unchanged.
+expect = "pass"

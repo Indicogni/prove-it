@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# math/checkpoints/CP3M-after-33/states/2-the-factor-that-had-to-be-even/attempt/EvenAttempt.lean, first.
+
+# The line number of the tactic after which the goal was no longer true for every n: the number
+# the editor and `./prove goals` show for that line, digits only (for example "16").
+[unprovable_at]
+answer = ""
+
+# The smallest n for which the goal left by that line is false: digits only.
+[smallest_n]
+answer = ""
+
+# Was that line's move SAFE or a CHOICE, in the sense of lesson 05-02? Write safe or choice, in
+# lower case.
+[move]
+answer = ""

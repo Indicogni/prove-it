@@ -1,0 +1,219 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rw [encodeFrame]",
+   "range": [29, 2, 29, 18],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "WeakRoundTrip.decodeExact_encodeFrame",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ decodeExact (encodeFrame payload) = some payload",
+     "target": "decodeExact (encodeFrame payload) = some payload",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "w1",
+   "after":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "target":
+     "decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "encodeFrame",
+   "range": [29, 6, 29, 17],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "WeakRoundTrip.decodeExact_encodeFrame",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ decodeExact (encodeFrame payload) = some payload",
+     "target": "decodeExact (encodeFrame payload) = some payload",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "target":
+     "decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "rw [decodeExact]",
+   "range": [30, 2, 30, 18],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "WeakRoundTrip.decodeExact_encodeFrame",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "target":
+     "decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "w2",
+   "after":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ (if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "target":
+     "(if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "decodeExact",
+   "range": [30, 6, 30, 17],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "WeakRoundTrip.decodeExact_encodeFrame",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "target":
+     "decodeExact (UInt8.ofNat payload.length :: payload) = some payload",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ (if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "target":
+     "(if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "rw [toNat_lenByte payload.length h]",
+   "range": [31, 2, 31, 37],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "WeakRoundTrip.decodeExact_encodeFrame",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ (if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "target":
+     "(if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "w3",
+   "after":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ (if payload.length = payload.length then some payload else none) = some payload",
+     "target":
+     "(if payload.length = payload.length then some payload else none) = some payload",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "toNat_lenByte payload.length h",
+   "range": [31, 6, 31, 36],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "WeakRoundTrip.decodeExact_encodeFrame",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ (if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "target":
+     "(if payload.length = (UInt8.ofNat payload.length).toNat then some payload else none) = some payload",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ (if payload.length = payload.length then some payload else none) = some payload",
+     "target":
+     "(if payload.length = payload.length then some payload else none) = some payload",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "exact ite_eq_left rfl",
+   "range": [32, 2, 32, 23],
+   "part": "learner",
+   "new": [],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "WeakRoundTrip.decodeExact_encodeFrame",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "payload : List UInt8\nh : payload.length < 256\n⊢ (if payload.length = payload.length then some payload else none) = some payload",
+     "target":
+     "(if payload.length = payload.length then some payload else none) = some payload",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "w4",
+   "after": []}],
+ "mathlib": null,
+ "file": "24-round-trips/examples/WeakRoundTrip",
+ "decl": "WeakRoundTrip.decodeExact_encodeFrame"}

@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 36. The contract is a three-node blueprint for 'in a finite group, g ^ Nat.card G = 1' (Lagrange for the subgroup g generates, then the power of that subgroup's size). The assistant fills the second node by adding the hypothesis Subgroup.zpowers g = ⊤, which holds only for generators, and passes the same hypothesis to the main theorem. Revealed by the statement lock: ai-check against the contract reports drift on both theorems."
+}

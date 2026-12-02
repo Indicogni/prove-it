@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+expect          = "sorry IsMaxOf holds_ref holds_dup holds_family kills_unattained kills_first kills_last kills_empty kills_family kills_late upper_of attained_of peak_correct"
+goal            = "pass"
+learner_defs    = ["IsMaxOf"]
+locked          = ["holds_ref", "holds_dup", "holds_family", "kills_unattained", "kills_first", "kills_last", "kills_empty", "kills_family", "kills_late", "upper_of", "attained_of", "peak_correct"]
+kills           = ["holds_ref", "holds_dup", "holds_family", "kills_unattained", "kills_first", "kills_last", "kills_empty", "kills_family", "kills_late"]
+vocabulary      = ["Peak.readAt", "List.length"]
+witness         = ["peak_run_witness"]
+hypotheses      = "all-used"
+axioms          = "standard"
+hidden          = "Hidden.lean"
+banned          = "gate"

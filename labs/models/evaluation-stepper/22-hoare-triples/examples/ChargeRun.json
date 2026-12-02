@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "_comment": "Lesson 22-01 LAB: exec runs charge on a payment of 50000 cents, one statement per frame, with a budget of 10 and with a budget of 3 (commit a). The intermediate states are pinned by the anchored #evals of chapters/22-hoare-triples/examples/ChargeRun.lean (fee1, cap1, total1, run10, fuel3). Every pair of neighbouring frames is checked by rfl (./prove dev labs). How to read that check: each frame is an expression, and Lean checked that it computes to the same value as the next frame; that the frames follow exec's rows in this order is the course's reading of exec, which rfl does not check.",
+  "source": "chapters/22-hoare-triples/examples/ChargeRun.lean",
+  "defs": [
+    "exec",
+    "charge",
+    "feeStep",
+    "capStep",
+    "totalStep"
+  ],
+  "open": "ChargeRun",
+  "traces": [
+    {
+      "id": "budget-10",
+      "title": "exec 10 charge big, a budget of 10",
+      "type": "Option Payment",
+      "frames": [
+        {
+          "expr": "exec 10 charge big"
+        },
+        {
+          "expr": "exec 10 (Cmd.seq feeStep (Cmd.seq capStep totalStep)) big",
+          "why": "charge is a seq of feeStep and the rest; the rest is a seq of capStep and totalStep (charge_is_three_steps). big is the state { amount := 50000, fee := 0, total := 0 }"
+        },
+        {
+          "expr": "match exec 9 feeStep big with | some s₁ => exec 9 (Cmd.seq capStep totalStep) s₁ | none => none",
+          "why": "the seq row of exec: the seq takes one unit, runs its first part with the 9 left, and hands the state it gets to the second part, which also gets 9"
+        },
+        {
+          "expr": "exec 9 (Cmd.seq capStep totalStep) { amount := 50000, fee := 1500, total := 0 }",
+          "why": "feeStep is an assign: fee becomes 50000 * 3 / 100, which is 1500; the run gives some state, so the match takes its first row"
+        },
+        {
+          "expr": "match exec 8 capStep { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 8 totalStep s₁ | none => none",
+          "why": "the seq row again: one unit for the seq, 8 left for each part"
+        },
+        {
+          "expr": "exec 8 totalStep { amount := 50000, fee := 500, total := 0 }",
+          "why": "capStep is an ite: 1500 > 500 holds, so it runs its first branch, the assign fee := 500, with 7 units left"
+        },
+        {
+          "expr": "some { amount := 50000, fee := 500, total := 50500 }",
+          "why": "totalStep is an assign: total becomes 50000 + 500. The run finished, so the answer is some final state"
+        }
+      ]
+    },
+    {
+      "id": "budget-3",
+      "title": "exec 3 charge big, a budget of 3",
+      "type": "Option Payment",
+      "frames": [
+        {
+          "expr": "exec 3 charge big"
+        },
+        {
+          "expr": "match exec 2 feeStep big with | some s₁ => exec 2 (Cmd.seq capStep totalStep) s₁ | none => none",
+          "why": "unfold charge, then the seq row: the seq keeps one unit and hands 2 to each part"
+        },
+        {
+          "expr": "exec 2 (Cmd.seq capStep totalStep) { amount := 50000, fee := 1500, total := 0 }",
+          "why": "an assign needs only one unit, so feeStep runs: fee becomes 1500"
+        },
+        {
+          "expr": "match exec 1 capStep { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 1 totalStep s₁ | none => none",
+          "why": "the inner seq keeps one unit and hands 1 to each part"
+        },
+        {
+          "expr": "match exec 0 (Cmd.assign fun s => { s with fee := 500 }) { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 1 totalStep s₁ | none => none",
+          "why": "capStep is an ite: 1500 > 500 holds, so it runs its first branch, the assign fee := 500, with what is left after its own unit: 0"
+        },
+        {
+          "expr": "none",
+          "why": "exec with 0 units is none, whatever the statement: the budget ran out three levels down. The match hands none on, and totalStep never runs, though it had a unit of its own"
+        }
+      ]
+    }
+  ]
+}

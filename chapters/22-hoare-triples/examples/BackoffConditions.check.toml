@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 22-05 (experimental) REASON and IN YOUR EDITOR: a `for` loop over `List.range n` in `Id`, its
+# Std.WP triple, and a vcgen proof. Anchor b2 is the vcgen step: it leaves one condition for each
+# obligation of loop_rule here (start, exit, step), because the invariant at the end of the loop
+# mentions `(List.range n).length` and the postcondition says `n`. Prose never names the case
+# tags the state shows. #run3 pins one run for the paper proof.
+expect = "pass"
+version_scoped = true

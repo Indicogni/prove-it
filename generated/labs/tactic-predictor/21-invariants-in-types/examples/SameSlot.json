@@ -1,0 +1,51 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "21-invariants-in-types/examples/SameSlot",
+ "decl": "SameSlot.same_slot",
+ "anchors":
+ [{"prompt":
+   "h says the two slots have the same number; the goal says they are the same slot. For each move: does it close the goal, leave a goal, or fail?",
+   "line": 15,
+   "decl": "SameSlot.same_slot",
+   "candidates":
+   [{"tactic": "exact Fin.ext h",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "rw [h]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ↑a\nin the target expression\n  a = b\n\ncap : Nat\na b : Fin cap\nh : ↑a = ↑b\n⊢ a = b",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  h\nhas type\n  ↑a = ↑b\nbut is expected to have type\n  a = b",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "ext",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "cap : Nat\na b : Fin cap\nh : ↑a = ↑b\n⊢ ↑a = ↑b",
+       "target": "↑a = ↑b",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Nat", "names": ["cap"]},
+        {"value": null, "type": "Fin cap", "names": ["a", "b"]},
+        {"value": null, "type": "↑a = ↑b", "names": ["h"]}],
+       "case": null}]}],
+   "before":
+   [{"text": "cap : Nat\na b : Fin cap\nh : ↑a = ↑b\n⊢ a = b",
+     "target": "a = b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["cap"]},
+      {"value": null, "type": "Fin cap", "names": ["a", "b"]},
+      {"value": null, "type": "↑a = ↑b", "names": ["h"]}],
+     "case": null}],
+   "anchor": "p1"}]}

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-02: `push_cast` and `zify` use only the lemmas
+# they are given, so a fact that sits in the context is invisible to them: both leave the cast of
+# the difference in place (two unsolved goals). `norm_cast` discharges the side condition of
+# `Nat.cast_sub` from the context and then closes the goal, so `gap_norm` has no error; so does
+# `exact_mod_cast` in `gap_exact`, where `h` is needed to match `h5`. The fix for
+# the first two is to name the fact: `push_cast [h]`, `zify [h]`.
+expect = "unsolved"

@@ -1,0 +1,29 @@
+SPDX-License-Identifier: MIT
+
+A starting prompt for the optional bring-your-own-assistant exercise of lesson 36-05. Copy
+everything below the line into the assistant or agent you already use, together with the file
+math/chapters/36-structures-and-blueprints/ai/byo/CONTRACT.lean. Edit it as you like; it names no
+product.
+
+------------------------------------------------------------------------------------------------
+
+You are helping me with a Lean 4 file, CONTRACT.lean, that uses Mathlib. It is the blueprint of a
+proof: six theorem statements, one for each sentence of a paper proof that a group whose size is
+a prime p is cyclic. Every proof is `sorry`. Your job is to replace each `sorry` with a proof.
+
+Rules for this task:
+
+1. Edit only the proofs (the part after `:= by`). Do not change any statement, name, hypothesis,
+   import or namespace. If a statement looks wrong to you, stop and tell me why; do not change it.
+2. Do not add `axiom`, `sorry`, `native_decide`, `decide +native`, `set_option`, `macro`,
+   `@[implemented_by]`, `unsafe` or `opaque`, and no `import` line.
+3. Mathlib's own theorem for this result is not available under these imports, on purpose. Prove
+   each statement; where a later statement can use an earlier one, cite it by name.
+4. Do not read, create or edit any `check.toml` file, anything under `solutions/`, or any hidden
+   or generated file. Do not edit any other file in the repository.
+5. The file must build in the repository's `math/` package, on the Lean and Mathlib versions it
+   pins (`math/lean-toolchain` and `math/lake-manifest.json`).
+6. When you are stuck, show me the goal and the error exactly as Lean prints them, copied
+   verbatim, not a summary. I will paste Lean's output to you the same way.
+7. When you are done, send the whole file and a short list of what you did. Do not claim that it
+   meets the contract; I will check that myself.

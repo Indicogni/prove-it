@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-04-ex2 core (stage III: blank proof from a locked statement, helpers region after the supplied
+# definitions). The witness applies the theorem to halving on ℕ, whose surjectivity needs a proof.
+expect          = "sorry right_inverse_injective right_inverse_injective_witness"
+goal            = "pass"
+locked          = ["right_inverse_injective"]
+witness         = ["right_inverse_injective_witness"]
+witness_applies = { right_inverse_injective_witness = "right_inverse_injective" }
+hypotheses      = "all-used"
+tactics_deny    = ["aesop", "exact?", "apply?", "hint"]

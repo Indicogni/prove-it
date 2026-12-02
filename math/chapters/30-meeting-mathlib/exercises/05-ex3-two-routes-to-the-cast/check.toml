@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# 30-05-ex3 stretch: one statement proved by two routes. `cast_route` is a term (no `by`), so it
+# cannot rewrite casts; `cast_route_real` must run `simp only` and may not cite `cast_route`.
+# `search = true` (DECISIONS/open-30-requests.md §1). The search tactics, bare `simp`,
+# `simp_all`, `omega`, `decide` and `grind` are off. Neither theorem has hypotheses. Route two
+# may not cross back to ℕ by name: the cast's order lemmas and order maps on the pin
+# (`Nat.cast_le`, `Nat.cast_lt`, `Nat.mono_cast`, `Nat.strictMono_cast`, `Nat.castOrderEmbedding`,
+# `Nat.cast_inj`, `Nat.cast_id`; `Nat.cast_le_cast` and `Nat.cast_mono` do not exist on the pin)
+# are refused there, and it must cite the two-squares lemma and move the cast of a product by
+# name. The deny list is a list: a crossing through a name not on it is not caught.
+expect          = "sorry cast_route cast_route_real"
+goal            = "pass"
+locked          = ["cast_route", "cast_route_real"]
+witness         = "none reason=neither theorem has a hypothesis"
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp?", "simp_all", "omega", "decide", "grind"]
+term_only       = ["cast_route"]
+tactics_require = { cast_route_real = ["simp-only"] }
+forbid_local    = { cast_route_real = ["cast_route"] }
+constructs_deny_by_name = { cast_route_real = ["Nat.cast_le", "Nat.cast_lt", "Nat.mono_cast", "Nat.strictMono_cast", "Nat.castOrderEmbedding", "Nat.cast_inj", "Nat.cast_id"] }
+names_used      = { cast_route_real = ["Nat.cast_mul", "two_mul_le_add_sq"] }

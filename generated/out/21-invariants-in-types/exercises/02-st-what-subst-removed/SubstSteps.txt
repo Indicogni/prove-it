@@ -1,0 +1,4 @@
+21-02-st  SubstSteps.lean  (theorem parse_of_val)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/02-st-what-subst-removed/SubstSteps.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry parse_of_val parse_of_val_witness); fill the GAP regions next

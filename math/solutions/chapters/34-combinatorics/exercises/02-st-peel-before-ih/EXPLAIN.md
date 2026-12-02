@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 34-02-st · Model answer
+
+The teammate's `rw [ih]` failed because `rw` replaces only a term that occurs in the goal, and the goal's sum runs over `Finset.range (k + 1 + 1)` while `ih` is about the sum over `Finset.range (k + 1)`. The text `k + 1` sits inside `k + 1 + 1`, but the sum over the shorter range is not a part of the goal's term until something splits it off. `Finset.sum_range_succ` does that: it writes the sum over `Finset.range (k + 1 + 1)` as the sum over `Finset.range (k + 1)` plus the last term, `2 * (k + 1) + 2`. Then `rw [ih]` finds the pattern and replaces it by `(k + 1) * (k + 2)`, and `ring` checks the remaining polynomial identity. The refusal said nothing about whether the claim is true; it said the hypothesis did not fit the goal yet. The theorem is about natural numbers and the even numbers from 2; it says nothing about the odd numbers.

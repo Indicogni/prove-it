@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Gate 36, stage IV. Part A: the class `LeftGroup` is supplied and the two right-hand laws are
+# locked; the learner states and proves every helper. Part B: the learner writes `IsMonoidHom` from
+# prose (kills, with families and a necessary sandwich) and states and proves three properties in
+# `helpers`, under names the README fixes; locked theorems in other monoids must cite them
+# (`names_used`). Design record: the gate builder's section of DECISIONS/open-36-requests.md. The
+# import allow-list is narrow so that Mathlib's construction of a group from one-sided laws is
+# absent. Policy lesson 36-05 (README `lesson:`). `search = true`: library lemmas about
+# `ℕ` are allowed. Fixer round 1: `helpers_checked` lets the hidden fragment restate the three
+# helpers for every monoid, so a statement narrower than the README's (or a definition with an
+# extra clause that forces one) fails; mutant M7 is that case.
+expect           = "sorry"
+goal             = "pass"
+locked           = ["LeftGroup.mul_inv_cancel", "LeftGroup.mul_one", "holds_id", "holds_square", "holds_family", "kills_zero", "kills_two", "kills_succ", "kills_family", "respects_mul", "id_on_int", "cube_then_square", "natAbs_then_square", "square_of_pow", "natAbs_of_pow"]
+learner_defs     = ["IsMonoidHom"]
+kills            = ["holds_id", "holds_square", "holds_family", "kills_zero", "kills_two", "kills_succ", "kills_family", "respects_mul"]
+vocabulary       = ["Monoid", "MulOneClass"]
+witness          = ["mul_inv_cancel_witness", "mul_one_witness", "respects_mul_witness", "kills_family_witness"]
+witness_applies  = { mul_inv_cancel_witness = "LeftGroup.mul_inv_cancel", mul_one_witness = "LeftGroup.mul_one", respects_mul_witness = "respects_mul", kills_family_witness = "kills_family" }
+names_used       = { id_on_int = ["isMonoidHom_id"], cube_then_square = ["isMonoidHom_comp"], natAbs_then_square = ["isMonoidHom_comp"], square_of_pow = ["map_pow_of_isMonoidHom"], natAbs_of_pow = ["map_pow_of_isMonoidHom"] }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Algebra.Group.Defs", "Mathlib.Algebra.Group.Nat.Defs", "Mathlib.Algebra.Group.Int.Defs"]
+forbid_constants = ["Group.ofLeftAxioms", "Group.ofRightAxioms", "MonoidHom", "MonoidHom.map_pow"]
+hidden           = "Hidden.lean"
+helpers_checked  = ["isMonoidHom_id", "isMonoidHom_comp", "map_pow_of_isMonoidHom"]
+banned           = "gate"

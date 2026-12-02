@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 25-03-ex1 · Model answer
+
+`compactLog_length` goes by induction on the log with `seen` generalized, because the branch that keeps an entry recurses with `e.key :: seen`, and the induction hypothesis must be usable there; without `generalizing seen`, the hypothesis bounds the wrong list, and `omega` fails on the length of the compacted rest at `e.key :: seen`, which it knows nothing about. In each branch, `unfold compactLog` and `split` expose the recursive call, the hypothesis at the right `seen` bounds it, and `omega` adds the one entry kept or skipped. `view_compact` compares the two functions at every key with `funext k`, then applies the supplied `replay_compactLog` with nothing kept yet, where `k ∉ []` holds for every `k`. Neither theorem says compaction makes the log shorter in any particular case, or anything about time.

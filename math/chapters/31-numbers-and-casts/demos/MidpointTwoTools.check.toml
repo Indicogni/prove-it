@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03: one claim, "the midpoint is at least the
+# lower end", stated over `ℕ` and over `ℝ`. Over `ℕ`, `/` rounds down and `omega` knows that rule;
+# over `ℝ`, `/` is exact and `linarith` works with it. Each tool closes its own version.
+# `MidpointWrongTool.lean` swaps them.
+expect = "pass"

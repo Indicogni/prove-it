@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The README says what each question asks.
+
+[first_split]
+answer = ""
+
+[log_after]
+answer = ""
+
+[model_reply]
+answer = ""
+
+[imp_reply]
+answer = ""
+
+[log_end]
+answer = ""

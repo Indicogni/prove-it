@@ -1,0 +1,90 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>A real number is an infinite object: rationals closing in on it, with no last term to print, so a finite prefix can neither show that two reals are equal nor tell whether a real is 0</title>
+  <desc>Three panels. Panel one, one real number: a number line with a marked point labelled the real number. Solid dots, rational numbers, approach the point from the left, each closer than the one before; the solid dots are the terms a printout shows. After them a dotted stretch continues toward the point, labelled the rest: no last term. The point is labelled the real number, say √2. Panel two, two sequences and one real number: a chart with the term number running to the right and a dashed horizontal line for the limit. One row of solid dots comes down toward the line from above, another comes up toward it from below; both continue as open circles. Labels: different terms, the same real number; equality is about the limit, and a finite prefix cannot settle it. Panel three, is the limit 0: a chart with a baseline at 0. Two sequences share the same first terms, solid dots lying on the baseline. Then one continues on the baseline as dotted circles, labelled limit 0, and the other continues as dotted circles that lift off the baseline and level out above it, labelled limit not 0. Labels: a finite prefix cannot tell these apart, so it cannot tell whether the limit is 0, and 1 / x has to know.</desc>
+
+  <!-- Panel 1: one real number -->
+  <text class="fig-tag" x="12" y="14">ONE REAL NUMBER: RATIONALS CLOSING IN</text>
+  <text class="fig-label" x="288" y="38" text-anchor="end">the real number, say √2</text>
+  <path class="fig-line" d="M16 70 H284"/>
+  <path class="fig-line-accent" d="M262 50 V88"/>
+  <circle class="fig-dot" cx="30.0" cy="70" r="2.6"/>
+  <circle class="fig-dot" cx="88.0" cy="70" r="2.6"/>
+  <circle class="fig-dot" cx="131.5" cy="70" r="2.6"/>
+  <circle class="fig-dot" cx="164.1" cy="70" r="2.6"/>
+  <circle class="fig-dot" cx="188.6" cy="70" r="2.4"/>
+  <circle class="fig-dot" cx="206.9" cy="70" r="2.2"/>
+  <circle class="fig-dot" cx="220.7" cy="70" r="2.0"/>
+  <circle class="fig-dot" cx="231.0" cy="70" r="1.9"/>
+  <circle class="fig-dot" cx="238.8" cy="70" r="1.8"/>
+  <circle class="fig-dot" cx="244.6" cy="70" r="1.7"/>
+  <path class="fig-open" d="M248 70 H260"/>
+  <path class="fig-line" d="M30 84 V90 H245 V84"/>
+  <path class="fig-open" d="M247 84 V90 H261 V84"/>
+  <text class="fig-muted" x="137" y="104" text-anchor="middle">the terms a printout shows</text>
+  <text class="fig-muted" x="288" y="122" text-anchor="end">the rest, dotted: no last term</text>
+
+  <path class="fig-line" d="M12 138 H288"/>
+
+  <!-- Panel 2: two sequences, one real number -->
+  <text class="fig-tag" x="12" y="156">TWO SEQUENCES, ONE REAL NUMBER</text>
+  <path class="fig-fence" d="M24 222 H284"/>
+  <text class="fig-label" x="284" y="216" text-anchor="end">limit</text>
+  <circle class="fig-dot" cx="30" cy="180.0" r="2.4"/>
+  <circle class="fig-dot" cx="50" cy="192.6" r="2.4"/>
+  <circle class="fig-dot" cx="70" cy="201.4" r="2.4"/>
+  <circle class="fig-dot" cx="90" cy="207.6" r="2.4"/>
+  <circle class="fig-dot" cx="110" cy="211.9" r="2.4"/>
+  <circle class="fig-dot" cx="130" cy="214.9" r="2.4"/>
+  <circle class="fig-dot" cx="150" cy="217.1" r="2.4"/>
+  <circle class="fig-dot" cx="170" cy="218.5" r="2.4"/>
+  <circle class="fig-dot" cx="190" cy="219.5" r="2.4"/>
+  <circle class="fig-dot" cx="210" cy="220.3" r="2.4"/>
+  <circle class="fig-open" cx="230" cy="220.8" r="3.2"/>
+  <circle class="fig-open" cx="250" cy="221.1" r="3.2"/>
+  <circle class="fig-dot" cx="30" cy="252.0" r="2.4"/>
+  <circle class="fig-dot" cx="50" cy="243.0" r="2.4"/>
+  <circle class="fig-dot" cx="70" cy="236.7" r="2.4"/>
+  <circle class="fig-dot" cx="90" cy="232.3" r="2.4"/>
+  <circle class="fig-dot" cx="110" cy="229.2" r="2.4"/>
+  <circle class="fig-dot" cx="130" cy="227.0" r="2.4"/>
+  <circle class="fig-dot" cx="150" cy="225.5" r="2.4"/>
+  <circle class="fig-dot" cx="170" cy="224.5" r="2.4"/>
+  <circle class="fig-dot" cx="190" cy="223.7" r="2.4"/>
+  <circle class="fig-dot" cx="210" cy="223.2" r="2.4"/>
+  <circle class="fig-open" cx="230" cy="222.8" r="3.2"/>
+  <circle class="fig-open" cx="250" cy="222.6" r="3.2"/>
+  <text class="fig-goal" x="150" y="276" text-anchor="middle">different terms, the same real number</text>
+  <text class="fig-muted" x="150" y="291" text-anchor="middle">equality is about the limit, and a</text>
+  <text class="fig-muted" x="150" y="305" text-anchor="middle">finite prefix cannot settle it</text>
+
+  <path class="fig-line" d="M12 318 H288"/>
+
+  <!-- Panel 3: is the limit 0? -->
+  <text class="fig-tag" x="12" y="336">IS THE LIMIT 0?</text>
+  <path class="fig-line" d="M24 392 H284"/>
+  <text class="fig-ink" x="16" y="396" text-anchor="middle">0</text>
+  <circle class="fig-dot" cx="30" cy="392" r="2.6"/>
+  <circle class="fig-dot" cx="50" cy="392" r="2.6"/>
+  <circle class="fig-dot" cx="70" cy="392" r="2.6"/>
+  <circle class="fig-dot" cx="90" cy="392" r="2.6"/>
+  <circle class="fig-dot" cx="110" cy="392" r="2.6"/>
+  <circle class="fig-dot" cx="130" cy="392" r="2.6"/>
+  <circle class="fig-open" cx="150" cy="392" r="3.2"/>
+  <circle class="fig-open" cx="170" cy="392" r="3.2"/>
+  <circle class="fig-open" cx="190" cy="392" r="3.2"/>
+  <circle class="fig-open" cx="210" cy="392" r="3.2"/>
+  <circle class="fig-open" cx="230" cy="392" r="3.2"/>
+  <circle class="fig-open" cx="150" cy="384" r="3.2"/>
+  <circle class="fig-open" cx="170" cy="374" r="3.2"/>
+  <circle class="fig-open" cx="190" cy="368" r="3.2"/>
+  <circle class="fig-open" cx="210" cy="366" r="3.2"/>
+  <circle class="fig-open" cx="230" cy="365" r="3.2"/>
+  <text class="fig-label" x="284" y="354" text-anchor="end">limit not 0</text>
+  <text class="fig-label" x="284" y="388" text-anchor="end">limit 0</text>
+  <path class="fig-line" d="M30 402 V408 H130 V402"/>
+  <text class="fig-muted" x="80" y="420" text-anchor="middle">the same first terms</text>
+  <text class="fig-goal" x="150" y="436" text-anchor="middle">a finite prefix cannot tell these apart,</text>
+  <text class="fig-muted" x="150" y="450" text-anchor="middle">so it cannot tell whether the limit is 0,</text>
+  <text class="fig-muted" x="150" y="464" text-anchor="middle">and 1 / x has to know</text>
+</svg>

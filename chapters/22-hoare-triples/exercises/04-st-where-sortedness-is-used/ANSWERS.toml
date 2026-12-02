@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 22-04-st. Write each answer between the quotes; ./prove check grades them with the proof.
+# README.md has the questions in full.
+
+# 1. `case2`, before the line with anchor c8: the type of `hjm`. Write it as the Infoview prints
+# it after `hjm :`.
+[case2_branch]
+answer = ""
+
+# 2. `case4`, before the line with anchor c7: the goal `omega` closes. Write it as the Infoview
+# prints it after the turnstile.
+[case4_goal]
+answer = ""
+
+# 3. `case4`: the name of the hypothesis that cannot hold together with `hlo` and `hhi`.
+[case4_contradiction]
+answer = ""

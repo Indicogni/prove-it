@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 21-03 read-the-error. The numeral `0` at type `Fin cap` needs an `OfNat (Fin cap) 0` instance;
+# core's `Fin.instOfNat` gives one only where `NeZero n` is found (never for an arbitrary `cap`,
+# since `Fin 0` is empty). The fixes, pinned in `FinZero.lean`: change the type (`Fin (cap + 1)`),
+# take `[NeZero cap]`, or take a proof `0 < cap` and build `⟨0, h⟩`.
+expect = "error failed-to-synthesize"

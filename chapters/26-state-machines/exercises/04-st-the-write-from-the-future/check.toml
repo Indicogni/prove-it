@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 26-04-st (read the proof state). The attempt is demos/AcceptedIssued.lean: one case fails
+# at its `omega` line. The proof turns omega's description into the concrete state `cti` and checks
+# the three facts that make it a counterexample to induction. Answers in solutions/…/ANSWERS.toml.
+expect     = "sorry cti_breaks_step"
+goal       = "pass"
+locked     = ["cti_breaks_step"]
+witness    = "none reason=no hypotheses: the theorem is about two concrete states"
+hypotheses = "all-used"

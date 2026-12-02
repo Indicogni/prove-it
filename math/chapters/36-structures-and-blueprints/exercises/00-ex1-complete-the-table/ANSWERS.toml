@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes, as a move's name such as r2 or s1. README.md, next to
+# this file, has the questions in full.
+
+# 1. The move r2 * s1.
+[r2_times_s1]
+answer = ""
+
+# 2. The move s0 * s2.
+[s0_times_s2]
+answer = ""
+
+# 3. The move s2 * s1 (first s1, then s2).
+[s2_times_s1]
+answer = ""
+
+# 4. The move s3 * r1 (first r1, then s3).
+[s3_times_r1]
+answer = ""

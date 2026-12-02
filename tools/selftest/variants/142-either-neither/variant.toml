@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
-row     = "`either`: neither slot of either pair answered (the other gap done): still the starter state"
+row     = "`either`: neither slot of either pair answered (the other gap done): still the starter state, said as partly done, never as shipped (open-CP3S-requests §2)"
 item    = "05-03-ex1"
 file    = "EitherSlots.lean"
 command = "check"
 verdict = "starter"
 exit    = 0
-message = 'starter state: as shipped'
+message = 'starter state: partly done; g5 done; g1, g2, g3, g4 still have their GAP markers'
 owner   = "CLI"

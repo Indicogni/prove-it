@@ -1,0 +1,97 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 592" role="img">
+  <title>Modulo the prime 7, the powers of 3 come back to 1 at the sixth power and the powers of 2 already at the third, a divisor of 6, as Fermat's little theorem allows; modulo 4, which is not prime, the powers of 2 fall to 0 and never come back to 1</title>
+  <desc>Three panels. Panel one, a clock of 7, a prime, with 0 at the top and the residues numbered clockwise. Outside the rim, five arrows run around the clock in visiting order, each a little further out than the one before, and each ends at a bold label naming the power: the powers of 3 start at 3 (labelled 3 to the power 1), then go to 2 (3 to the power 2), 6 (3 to the power 3), 4 (3 to the power 4), 5 (3 to the power 5) and 1 (3 to the power 6), which is highlighted. A table beside the clock lists the six powers. The powers of 3 visit every position except 0, and the sixth power, 7 minus 1, is 1. Panel two, a smaller clock of 7 for the powers of 2: start at 2 (2 to the power 1), an arrow to 4 (2 to the power 2), and an arrow to 1 (2 to the power 3). They come back to 1 already at the third power; 3 divides 6, and a power can return to 1 at any divisor of p minus 1. Panel three, a clock of 4, not a prime. 2 to the power 1 is 2; an arrow goes from 2 to 0 for the power 2, and a loop at 0 shows that the power 3 and every later power stay at 0. A table lists 2, 0, 0 and marks the third power, 4 minus 1, with a cross: it is 0, not 1. 2 shares the factor 2 with 4. A note at the bottom: Fermat's little theorem, a to the power p minus 1 equals 1 for every nonzero a, needs the modulus p to be prime.</desc>
+  <defs>
+    <marker id="i105bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">powers on a clock: prime versus not</text>
+  <rect class="fig-fill" x="6" y="28" width="288" height="226" rx="10"/>
+  <text class="fig-label" x="14" y="46">CLOCK OF 7 (PRIME): POWERS OF 3</text>
+  <circle class="fig-line" cx="100" cy="150" r="34"/>
+  <circle class="fig-muted" cx="100.0" cy="116.0" r="2.5"/>
+  <text class="fig-muted" x="100.0" y="131.0" text-anchor="middle">0</text>
+  <circle class="fig-accent" cx="126.6" cy="128.8" r="5"/>
+  <text class="fig-mid" x="118.0" y="139.7" text-anchor="middle">1</text>
+  <circle class="fig-dot" cx="133.1" cy="157.6" r="3"/>
+  <text class="fig-ink" x="122.4" y="159.1" text-anchor="middle">2</text>
+  <circle class="fig-dot" cx="114.8" cy="180.6" r="3"/>
+  <text class="fig-ink" x="110.0" y="174.7" text-anchor="middle">3</text>
+  <circle class="fig-dot" cx="85.2" cy="180.6" r="3"/>
+  <text class="fig-ink" x="90.0" y="174.7" text-anchor="middle">4</text>
+  <circle class="fig-dot" cx="66.9" cy="157.6" r="3"/>
+  <text class="fig-ink" x="77.6" y="159.1" text-anchor="middle">5</text>
+  <circle class="fig-dot" cx="73.4" cy="128.8" r="3"/>
+  <text class="fig-ink" x="82.0" y="139.7" text-anchor="middle">6</text>
+  <text class="fig-label" x="119.1" y="193.6" text-anchor="middle">3¹</text>
+  <path class="fig-arrow" d="M124.3 187.9 A45 45 0 0 0 142.3 165.3" marker-end="url(#i105bah)"/>
+  <text class="fig-label" x="153.6" y="166.2" text-anchor="middle">3²</text>
+  <path class="fig-arrow" d="M152.7 155.4 A53 53 0 0 0 62.9 112.2" marker-end="url(#i105bah)"/>
+  <text class="fig-label" x="50.7" y="114.7" text-anchor="middle">3³</text>
+  <path class="fig-arrow" d="M48.0 118.1 A61 61 0 0 0 67.0 201.3" marker-end="url(#i105bah)"/>
+  <text class="fig-label" x="69.2" y="218.0" text-anchor="middle">3⁴</text>
+  <path class="fig-arrow" d="M62.7 208.1 A69 69 0 0 1 35.1 173.4" marker-end="url(#i105bah)"/>
+  <text class="fig-label" x="23.0" y="171.6" text-anchor="middle">3⁵</text>
+  <path class="fig-arrow" d="M23.4 157.9 A77 77 0 0 1 153.9 95.0" marker-end="url(#i105bah)"/>
+  <text class="fig-label" x="168.0" y="99.8" text-anchor="middle">3⁶</text>
+  <text class="fig-muted" x="196" y="84">power = value</text>
+  <text class="fig-ink" x="196" y="104">3^1 = 3</text>
+  <text class="fig-ink" x="196" y="120">3^2 = 2</text>
+  <text class="fig-ink" x="196" y="136">3^3 = 6</text>
+  <text class="fig-ink" x="196" y="152">3^4 = 4</text>
+  <text class="fig-ink" x="196" y="168">3^5 = 5</text>
+  <text class="fig-mid" x="196" y="184">3^6 = 1</text>
+  <text class="fig-closed" x="196" y="214">back to 1</text>
+  <text class="fig-muted" x="150" y="246" text-anchor="middle">every nonzero position, then 1 at 7 − 1</text>
+  <rect class="fig-fill" x="6" y="262" width="288" height="136" rx="10"/>
+  <text class="fig-label" x="14" y="280">SAME CLOCK OF 7: POWERS OF 2</text>
+  <circle class="fig-line" cx="80" cy="328" r="26"/>
+  <circle class="fig-muted" cx="80.0" cy="302.0" r="2.5"/>
+  <text class="fig-muted" x="80.0" y="317.0" text-anchor="middle">0</text>
+  <circle class="fig-accent" cx="100.3" cy="311.8" r="5"/>
+  <text class="fig-mid" x="91.7" y="322.6" text-anchor="middle">1</text>
+  <circle class="fig-dot" cx="105.3" cy="333.8" r="3"/>
+  <text class="fig-ink" x="94.6" y="335.3" text-anchor="middle">2</text>
+  <circle class="fig-dot" cx="91.3" cy="351.4" r="3"/>
+  <text class="fig-ink" x="86.5" y="345.5" text-anchor="middle">3</text>
+  <circle class="fig-dot" cx="68.7" cy="351.4" r="3"/>
+  <text class="fig-ink" x="73.5" y="345.5" text-anchor="middle">4</text>
+  <circle class="fig-dot" cx="54.7" cy="333.8" r="3"/>
+  <text class="fig-ink" x="65.4" y="335.3" text-anchor="middle">5</text>
+  <circle class="fig-dot" cx="59.7" cy="311.8" r="3"/>
+  <text class="fig-ink" x="68.3" y="322.6" text-anchor="middle">6</text>
+  <text class="fig-label" x="114.1" y="339.8" text-anchor="middle">2¹</text>
+  <path class="fig-arrow" d="M113.9 340.2 A36 36 0 0 1 68.4 362.1" marker-end="url(#i105bah)"/>
+  <text class="fig-label" x="60.0" y="373.4" text-anchor="middle">2²</text>
+  <path class="fig-arrow" d="M65.6 370.6 A45 45 0 0 0 118.3 304.4" marker-end="url(#i105bah)"/>
+  <text class="fig-label" x="123.0" y="297.7" text-anchor="middle">2³</text>
+  <text class="fig-ink" x="170" y="312">2^1 = 2</text>
+  <text class="fig-ink" x="170" y="328">2^2 = 4</text>
+  <text class="fig-mid" x="170" y="344">2^3 = 1</text>
+  <text class="fig-muted" x="150" y="390" text-anchor="middle">back to 1 at power 3, a divisor of 7 − 1</text>
+  <rect class="fig-fill" x="6" y="404" width="288" height="146" rx="10"/>
+  <text class="fig-label" x="14" y="422">CLOCK OF 4 (NOT PRIME): POWERS OF 2</text>
+  <circle class="fig-line" cx="72" cy="476" r="32"/>
+  <path class="fig-arrow" d="M72 503L72 450" marker-end="url(#i105bah)"/>
+  <path class="fig-arrow" d="M68.8 440.2C56.2 428.7 87.8 428.7 76.5 438.6" marker-end="url(#i105bah)"/>
+  <circle class="fig-accent" cx="72" cy="444" r="5"/>
+  <circle class="fig-dot" cx="104" cy="476" r="3.5"/>
+  <circle class="fig-dot" cx="72" cy="508" r="3.5"/>
+  <circle class="fig-dot" cx="40" cy="476" r="3.5"/>
+  <text class="fig-mid" x="56" y="446" text-anchor="middle">0</text>
+  <text class="fig-ink" x="116" y="480" text-anchor="middle">1</text>
+  <text class="fig-ink" x="72" y="524" text-anchor="middle">2</text>
+  <text class="fig-ink" x="28" y="480" text-anchor="middle">3</text>
+  <text class="fig-muted" x="150" y="446">power</text>
+  <text class="fig-muted" x="214" y="446">value</text>
+  <text class="fig-ink" x="150" y="464">2^1</text>
+  <text class="fig-ink" x="214" y="464">2</text>
+  <text class="fig-ink" x="150" y="480">2^2</text>
+  <text class="fig-ink" x="214" y="480">0</text>
+  <text class="fig-ink" x="150" y="496">2^3</text>
+  <text class="fig-ink" x="214" y="496">0</text>
+  <text class="fig-failed" x="150" y="518">✗ 2^3 is 0, not 1</text>
+  <text class="fig-muted" x="150" y="542" text-anchor="middle">2 shares the factor 2 with 4</text>
+  <text class="fig-muted" x="150" y="570" text-anchor="middle">Fermat: a^(p − 1) = 1 for a ≠ 0,</text>
+  <text class="fig-muted" x="150" y="584" text-anchor="middle">when the modulus p is prime</text>
+</svg>

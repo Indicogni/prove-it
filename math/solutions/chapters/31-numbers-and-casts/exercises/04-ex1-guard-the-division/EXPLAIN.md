@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 31-04-ex1 · Model answer
+
+`div_mul_guarded` is `field_simp` alone: it reads `hb : b ≠ 0` from the context, cancels `b` against `b`, and closes the goal. In `sum_of_reciprocals` it needs both guards, `ha` and `hb`, to clear `a`, `b` and `a * b`; what is left is a polynomial identity, and `ring` closes it. `mul_le_mul_self` is `nlinarith`. One certificate it can find: multiply `0 ≤ a` by `0 ≤ b - a` to get `0 ≤ a * b - a * a`, add the square `0 ≤ (b - a) * (b - a)`, and the sum is `0 ≤ b * b - a * b`. `linarith` alone cannot form those products. `nonneg_int_succ` lifts `n` to a natural number with `lift n to ℕ using hn`, which uses up the guard; then `n + 1` is the witness, and `push_cast` turns `↑(n + 1)` into `↑n + 1`. Without its guard each statement is false somewhere: at `b = 0`, `a / 0 * 0 = a` says `0 = a`; at `n = -5`, `n + 1` is negative.

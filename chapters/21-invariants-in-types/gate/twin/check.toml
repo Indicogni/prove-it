@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Gate 21 twin, stage III: the file supplies the discount type, four named discounts, the types
+# of the learner's definitions and the statements; the learner writes `ofNat?`, `clamp`,
+# `complement` and the definition `NeedsApproval`.
+expect          = "sorry Percent.ofNat? Percent.clamp Percent.complement NeedsApproval clamp_val_le ofNat?_none ofNat?_val ofNat?_some clamp_of_le complement_complement kills_clamp kills_complement kills_ofNat holds_ref holds_ref2 kills_m1 kills_m2 approval_of_gt no_approval_of_le complement_of_approval"
+goal            = "pass"
+locked          = ["clamp_val_le", "ofNat?_none", "ofNat?_val", "ofNat?_some", "clamp_of_le", "complement_complement", "kills_clamp", "kills_complement", "kills_ofNat", "holds_ref", "holds_ref2", "kills_m1", "kills_m2", "approval_of_gt", "no_approval_of_le", "complement_of_approval"]
+learner_defs    = ["Percent.ofNat?", "Percent.clamp", "Percent.complement", "NeedsApproval"]
+kills           = ["kills_clamp", "kills_complement", "kills_ofNat", "holds_ref", "holds_ref2", "kills_m1", "kills_m2"]
+vocabulary      = ["if", "constructors", "Percent", "Option", "Nat"]
+witness         = ["ofNat?_none_witness", "ofNat?_val_witness", "ofNat?_some_witness", "clamp_of_le_witness", "approval_of_gt_witness", "no_approval_of_le_witness", "complement_of_approval_witness"]
+witness_applies = { "ofNat?_none_witness" = "ofNat?_none", "ofNat?_val_witness" = "ofNat?_val", "ofNat?_some_witness" = "ofNat?_some", clamp_of_le_witness = "clamp_of_le", approval_of_gt_witness = "approval_of_gt", no_approval_of_le_witness = "no_approval_of_le", complement_of_approval_witness = "complement_of_approval" }
+hidden          = "Hidden.lean"
+hypotheses      = "all-used"
+axioms          = "standard"
+banned          = "gate"

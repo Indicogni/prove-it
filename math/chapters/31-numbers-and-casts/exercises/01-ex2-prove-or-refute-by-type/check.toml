@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 31-01-ex2 core (stage III: blank proof from a statement). Three prove-or-refute pairs about every
+# natural number: two about the binary-search midpoint, one about halving and doubling back. No
+# claim is closed, so evaluation alone settles none of them. Exactly one slot of each pair is true,
+# and the learner leaves the other as shipped. Which slot is true is in the protected mirror.
+expect     = "sorry"
+goal       = "pass"
+locked     = ["mid_le_hi", "mid_le_hi_neg", "mid_lt_hi", "mid_lt_hi_neg", "half_back", "half_back_neg"]
+either     = [["mid_le_hi", "mid_le_hi_neg"], ["mid_lt_hi", "mid_lt_hi_neg"], ["half_back", "half_back_neg"]]
+witness    = "none reason=each claim is a ∀ statement with no hypotheses of its own to satisfy together"
+hypotheses = "all-used"

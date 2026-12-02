@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 30-01-st read the state (11-03-st format: the reading goes into NOTES.md, the proof is graded).
+# The teammate's attempt is demos/WrongWitness.lean (anchors w1, w2). The proof must use `use`,
+# so the learner writes the witness move the teammate got wrong. The theorem has no hypothesis.
+expect          = "sorry between_three_and_ten"
+goal            = "pass"
+locked          = ["between_three_and_ten"]
+witness         = "none reason=the theorem has no hypothesis"
+hypotheses      = "all-used"
+search          = true
+tactics_require = { between_three_and_ten = ["use"] }
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term"]

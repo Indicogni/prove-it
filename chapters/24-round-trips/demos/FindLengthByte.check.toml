@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-04 (added by the 24-04 builder): `exact?` finds
+# UInt8.ofNat_toNat for the last step of decodeFrame_canonical (examples/FrameCanonical@c8); the
+# suggestion is pinned under #guard_msgs. Library search results can change between versions.
+expect = "pass"
+version_scoped = true

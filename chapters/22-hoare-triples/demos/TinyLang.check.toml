@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# The chapter's canonical language (blocks L, H, W) and two pinned runs each of `charge` and
+# `search` (enough fuel, too little). Lesson and exercise files copy the blocks verbatim; a change
+# here is a change to every copy (BUILDER brief, shared notes). 22-01 quotes the runs.
+expect = "pass"

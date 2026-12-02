@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 31-05-ex2 core (stage III: blank proof from a statement). Two squares inequalities and the latency
+# budget. `mean_sq` and `three_squares` have no hypotheses, so only `budget_scale` has a witness.
+# `search = true`: a proof may name a library fact about squares (§3.7 rule 6).
+expect          = "sorry mean_sq three_squares budget_scale budget_scale_witness"
+goal            = "pass"
+locked          = ["mean_sq", "three_squares", "budget_scale", "budget_scale_witness"]
+witness         = ["budget_scale_witness"]
+witness_applies = { budget_scale_witness = "budget_scale" }
+hypotheses      = "all-used"
+search          = true

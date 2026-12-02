@@ -1,0 +1,11 @@
+34-combinatorics/demos/FourRegularAttempt  FourRegularAttempt.lean
+elaborated: 1 error (line 18: omega could not prove the goal:)
+math/chapters/34-combinatorics/demos/FourRegularAttempt.lean:18:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - 2*b ≤ -1
+where
+ a := ↑G.edgeFinset.card
+ b := ↑(Fintype.card V)
+as expected: error omega-failed

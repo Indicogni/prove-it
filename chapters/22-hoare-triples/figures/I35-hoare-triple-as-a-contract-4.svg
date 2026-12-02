@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" role="img">
+  <title>Frame 4: the weakest precondition is the largest set of safe start states; a precondition works exactly when it lies inside it</title>
+  <desc>Stepped figure, frame 4 of 4. One panel of start states, the states before the program c. A large dashed fenced region is labelled wp c Q: every start state from which each finished run of c ends in Q. Inside it sits a smaller dashed region labelled P, with a check mark: a precondition inside wp c Q, so the triple P, c, Q holds. A third region, P prime, drawn as a dashed failure card with a cross, lies partly inside wp c Q and partly outside it; one dot sits in the part outside. Text under the panel: P inside wp c Q, the triple holds; P prime sticks out, it has a start state with a finished run that misses Q, so the triple fails; weakest means largest, wp c Q contains every precondition that works.</desc>
+  <text class="fig-tag" x="12" y="16">4 · THE WEAKEST PRECONDITION</text>
+  <text class="fig-muted" x="150" y="36" text-anchor="middle">start states, before c</text>
+  <g class="fig-card"><rect x="8" y="44" width="284" height="124" rx="8"/></g>
+  <g class="fig-card failed"><rect x="150" y="98" width="128" height="48" rx="8"/></g>
+  <rect class="fig-fence" x="20" y="56" width="180" height="100" rx="12"/>
+  <text class="fig-label" x="30" y="72">wp c Q</text>
+  <rect class="fig-fence" x="36" y="84" width="84" height="56" rx="10"/>
+  <text class="fig-label" x="48" y="102">P ✓</text>
+  <circle class="fig-dot" cx="64" cy="122" r="4"/>
+  <circle class="fig-dot" cx="96" cy="116" r="4"/>
+  <circle class="fig-dot" cx="172" cy="124" r="4"/>
+  <circle class="fig-dot" cx="246" cy="124" r="4"/>
+  <text class="fig-failed" x="270" y="114" text-anchor="end">P′ ✗</text>
+  <text class="fig-ink" x="150" y="188" text-anchor="middle">P inside wp c Q: the triple holds</text>
+  <text class="fig-muted" x="150" y="204" text-anchor="middle">P′ sticks out: a start state outside wp c Q</text>
+  <text class="fig-muted" x="150" y="218" text-anchor="middle">has a finished run that misses Q</text>
+  <text class="fig-ink" x="150" y="234" text-anchor="middle">weakest = largest: it holds every safe start</text>
+</svg>

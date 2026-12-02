@@ -1,0 +1,51 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "21-invariants-in-types/examples/PortEq",
+ "decl": "PortEq.port_eq",
+ "anchors":
+ [{"prompt":
+   "h says the two ports have the same number; the goal says they are the same port. For each move: does it close the goal, leave a goal, or fail?",
+   "line": 17,
+   "decl": "PortEq.port_eq",
+   "candidates":
+   [{"tactic": "rw [h]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  p.val\nin the target expression\n  p = q\n\np q : PortEq.Port\nh : p.val = q.val\n⊢ p = q",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  h\nhas type\n  p.val = q.val\nbut is expected to have type\n  p = q",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "subst h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  p.val = q.val\n\np q : PortEq.Port\nh : p.val = q.val\n⊢ p = q",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "ext",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "p q : Port\nh : p.val = q.val\n⊢ p.val = q.val",
+       "target": "p.val = q.val",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Port", "names": ["p", "q"]},
+        {"value": null, "type": "p.val = q.val", "names": ["h"]}],
+       "case": null}]}],
+   "before":
+   [{"text": "p q : Port\nh : p.val = q.val\n⊢ p = q",
+     "target": "p = q",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Port", "names": ["p", "q"]},
+      {"value": null, "type": "p.val = q.val", "names": ["h"]}],
+     "case": null}],
+   "anchor": "e1"}]}

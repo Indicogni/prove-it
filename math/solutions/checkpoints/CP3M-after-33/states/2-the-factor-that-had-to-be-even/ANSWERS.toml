@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP3-M states task 2. Every answer is a number or one lower-case word, so
+# that a right reading cannot fail on its spelling; EXPLAIN.md explains each one.
+#
+# Maintainer notes (moved out of the shipped check.toml, answer-leak lint): a states task of the
+# CP2 kind (the failing step is not the step that went wrong), on a 33-01 surface. In
+# attempt/EvenAttempt.lean, `apply Dvd.dvd.mul_right` (line 14) replaces `2 ∣ n * (n + 1)`, true for
+# every n, by `2 ∣ n`, false at n = 1: a CHOICE (05-02) that picked the factor before knowing which
+# one is even. `rw [Nat.dvd_iff_mod_eq_zero]` (line 15) is SAFE and keeps the goal false at 1. Read
+# with `./prove goals` on the attempt (lines 14 and 15). `search = false`: the library's own
+# lemmas for the claim (`Nat.two_dvd_mul_add_one`, `Nat.even_mul_succ_self`) exist under every
+# Mathlib import that brings `ring` (an absence spike with `Mathlib.Tactic.IntervalCases` failed),
+# so they are refused by the policy as unregistered constants, not by absence; the reference names
+# no library constant. It splits on the remainder of n and hands back a witness with its equation
+# for each case (33-01).
+
+# attempt/EvenAttempt.lean, line 14: `apply Dvd.dvd.mul_right`.
+[unprovable_at]
+answer = "14"
+lesson = "05-02"
+
+[smallest_n]
+answer = "1"
+lesson = "33-01"
+
+[move]
+answer = ["choice", "CHOICE", "Choice"]
+lesson = "05-02"

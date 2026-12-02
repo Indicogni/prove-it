@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-05, the uniform-continuity callout. `x` is bound after `δ`, so it does not exist when
+# the window is chosen: "Unknown identifier `x`". The statement is false (the square function is not
+# uniformly continuous on ℝ; 35-05 refutes it).
+expect = "error unknown-identifier"

@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact Fin.ext h",
+   "range": [15, 2, 15, 17],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "SameSlot.same_slot",
+   "closed": ["g1"],
+   "before":
+   [{"text": "cap : Nat\na b : Fin cap\nh : ↑a = ↑b\n⊢ a = b",
+     "target": "a = b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["cap"]},
+      {"value": null, "type": "Fin cap", "names": ["a", "b"]},
+      {"value": null, "type": "↑a = ↑b", "names": ["h"]}],
+     "case": null}],
+   "anchor": "p1",
+   "after": []}],
+ "mathlib": null,
+ "file": "21-invariants-in-types/examples/SameSlot",
+ "decl": "SameSlot.same_slot"}

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 24-02 core, a mutation item (AUTHORING §5.1 kind 4): the learner writes `StreamRoundTrip`, the
+# stream round trip as a statement about any stream decoder, over one pair input (payload, rest),
+# and proves it for `decodeFrame16`. Check 17 decides it on Hidden.inputs for four hand mutants
+# and the killable systematic mutants of `decodeFrame16`. A hidden theorem derives the full statement
+# at a symbolic payload below 65536 bytes and a symbolic rest, so a statement whose cap only covers
+# the sampled pairs fails (review round 1). `search = true` only so that the
+# statement may name the byte type (`List UInt8 × List UInt8`) before `UInt8` has a schedule row
+# (DECISIONS/open-24-construct-rows.md); with `List _ × List _` a statement that ignores `c.2`
+# cannot infer the second `_`, so the weak form would fail to elaborate instead of being judged.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["streamRoundTrip_decodeFrame16"]
+learner_statements = ["StreamRoundTrip"]
+vocabulary         = ["Frame16Stream.encodeFrame16", "List.length", "Prod.fst", "Prod.snd", "Prod.mk", "Option.some", "HAppend.hAppend", "List.nil", "Nat"]
+mutation           = { spec = "StreamRoundTrip", impl = "decodeFrame16", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorem has no hypotheses; streamRoundTrip_decodeFrame16 shows the statement holds for decodeFrame16"
+hypotheses         = "all-used"
+search             = true

@@ -1,0 +1,5 @@
+25-03-ex3  DropTombstones.lean  (theorem view_compactFull, theorem dropThenDedup_resurrects)
+elaborated: no errors
+chapters/25-refinement/exercises/03-ex3-dropping-tombstones/DropTombstones.lean:80:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/03-ex3-dropping-tombstones/DropTombstones.lean:86:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry view_compactFull dropThenDedup_resurrects); fill the GAP regions next

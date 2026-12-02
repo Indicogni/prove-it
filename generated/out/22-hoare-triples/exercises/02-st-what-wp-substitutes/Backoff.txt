@@ -1,0 +1,4 @@
+22-02-st  Backoff.lean  (theorem nextDelay_capped)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/02-st-what-wp-substitutes/Backoff.lean:137:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry nextDelay_capped); fill the GAP regions next

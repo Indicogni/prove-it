@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 20-05-st (read the proof state): four answers about the states of demos/OkFoldAttempt.lean (an induction on the list),
+# graded against the protected ANSWERS.toml in the solutions mirror, and one locked theorem.
+# search = true: constants wait for DECISIONS/open-20-requests.md §3. tactics_deny refuses grind,
+# which closes the statement after `induction` without the case split on the test that this item
+# teaches (review round 2). The engine has no "one of" form of tactics_require, so a split by
+# `fun_induction`, `split` or `by_cases` is left to the learner.
+expect     = "sorry foldl_ok"
+goal       = "pass"
+locked     = ["foldl_ok"]
+witness    = "none reason=no hypotheses: the statement holds for every list and starting count"
+hypotheses = "all-used"
+search     = true
+tactics_deny = ["grind"]

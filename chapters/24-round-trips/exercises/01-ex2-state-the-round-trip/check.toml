@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 24-01 core, a mutation item (AUTHORING §5.1 kind 4): the learner writes `RoundTrip`, the weak
+# round trip as a statement about any whole-buffer decoder, and proves it for `decodeExact`.
+# Check 17 decides it on Hidden.inputs (payloads) for four hand mutants and the killable
+# systematic mutants of `decodeExact`. A hidden theorem derives the full statement from `RoundTrip`
+# at a symbolic payload below 256 bytes, so a statement whose cap only covers the sampled payloads
+# fails (review round 1). `List.length` and `Nat` stay in the vocabulary: the cap needs them.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["roundTrip_decodeExact"]
+learner_statements = ["RoundTrip"]
+vocabulary         = ["FrameRoundTrip.encodeFrame", "List.length", "Option", "Nat"]
+mutation           = { spec = "RoundTrip", impl = "decodeExact", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorem has no hypotheses; roundTrip_decodeExact shows the statement holds for decodeExact"
+hypotheses         = "all-used"

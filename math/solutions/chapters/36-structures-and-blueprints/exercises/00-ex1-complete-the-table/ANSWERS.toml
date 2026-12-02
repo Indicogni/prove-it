@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-00-ex1. The first accepted form is the one the README asks for. Paper
+# r k is Mathlib's `r k` in `DihedralGroup 4`, paper s k is `sr k`; every answer is checked by
+# `decide` in ../../GroupsOnPaperEvidence.lean. Product rules (indices mod 4): r i * r j = r (i + j),
+# r i * s j = s (j - i), s i * r j = s (i + j), s i * s j = r (j - i).
+# Each key is one `?` cell of the lesson's table (rows r2, s0, s2, s3), and none of the four
+# products is printed in the lesson or in figure I163 (fixer round 1: the table used to print
+# s0 * s2 and I163 printed r1 * r3).
+# Plausible wrong answers and what they show: s3_times_r1 = "s2" (the product read left to right,
+# "first s3, then r1", which is r1 * s3; local tag order-never-matters); s2_times_s1 = "r1" (the
+# indices of the flip rule swapped: r (i - j) for r (j - i), which is s1 * s2; local tag
+# order-never-matters); r2_times_s1 = "s1" (the rotation dropped).
+
+[r2_times_s1]
+answer = ["s3", "S3", "s 3", "sr 3"]
+lesson = "36-00"
+hint = "do s1 first, then turn by two quarter turns; or use the rule r i * s j = s (j - i), counting mod 4"
+
+[s0_times_s2]
+answer = ["r2", "R2", "r 2"]
+lesson = "36-00"
+hint = "two flips in a row never leave the square flipped; follow corner 1 through both flips, s2 first"
+
+[s2_times_s1]
+answer = ["r3", "R3", "r 3"]
+lesson = "36-00"
+hint = "two flips make a rotation, and the order of the flips decides which one: s1 comes first; or use the rule s i * s j = r (j - i), counting mod 4"
+
+[s3_times_r1]
+answer = ["s0", "S0", "s 0", "sr 0"]
+lesson = "36-00"
+hint = "a * b means first b, then a: here r1 comes first; or use the rule s i * r j = s (i + j), counting mod 4"

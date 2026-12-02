@@ -1,0 +1,4 @@
+20-05-ex2  CountClientErrors.lean  (theorem clientErrorBytes_eq)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/05-ex2-count-client-errors/CountClientErrors.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry clientErrorBytes_eq); fill the GAP regions next

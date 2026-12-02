@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 23-01-st. One string per answer (see 08-04-st); the README names the exact
+# form asked for (a symbol; a piece of the hypothesis as printed; a hypothesis name).
+
+[word_operation_left]
+answer = "+"
+lesson = "23-01"
+hint = "look at what the first `.toNat` in `h` is applied to: a word, or a sum of words?"
+
+[piece_added]
+answer = ["% 2 ^ 64", "% (2 ^ 64)"]
+lesson = "23-01"
+hint = "compare `h` before and after the second rewrite: what follows the closing bracket of the sum?"
+
+[hypothesis_used]
+answer = "hnowrap"
+lesson = "23-01"
+hint = "the `%` disappears only when the sum is below the modulus; which hypothesis says so?"

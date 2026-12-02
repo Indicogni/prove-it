@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 21-mx (mixed, unlabelled): two locked facts about `maxOf` over a non-empty list. The learner
+# states the facts about `maxFrom` that they need, for every starting value, in the helpers region.
+expect     = "sorry le_maxOf maxOf_mem"
+goal       = "pass"
+locked     = ["le_maxOf", "maxOf_mem"]
+witness    = "none reason=no hypotheses beyond a value of the type"
+hypotheses = "all-used"

@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 266" role="img">
+  <title>A run with a compaction in it is still a ladder of squares; the compaction cell is a square whose model side does not move</title>
+  <desc>A revisit of the ladder of squares. Top row: s0, s1, s2, s3, joined by arrows; the step names, op1, compact and op2, are written at the top of the cells under them. Bottom row: s0.view, s1.view, s2.view, s3.view. The first and third cells are shaded, taught in 25-01: one square each, view_apply. The middle cell is outlined in the accent colour, new in 25-03: the top arrow is compact, and between s1.view and s2.view an equals sign stands where a model arrow would be, with the words "no model step: view_compact", because the two views are equal. A brace under the bottom row is labelled: induction on the list, view_exec, for every run with compactions anywhere. A footer reads: shaded, taught in 25-01; outlined, new here.</desc>
+  <defs>
+    <marker id="ladb" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="34" y="76" width="72" height="42" rx="6"/>
+  <rect class="fig-line-accent" x="114" y="76" width="72" height="42" rx="6"/>
+  <rect class="fig-fill" x="194" y="76" width="72" height="42" rx="6"/>
+  <text class="fig-label" x="4" y="14">IMPLEMENTATION: the log after each step</text>
+  <g class="fig-card"><rect x="4" y="22" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="30" y="41" text-anchor="middle">s₀</text>
+  <g class="fig-card"><rect x="84" y="22" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="110" y="41" text-anchor="middle">s₁</text>
+  <g class="fig-card"><rect x="164" y="22" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="190" y="41" text-anchor="middle">s₂</text>
+  <g class="fig-card"><rect x="244" y="22" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="270" y="41" text-anchor="middle">s₃</text>
+  <path class="fig-arrow" d="M57 37 H82" marker-end="url(#ladb)"/>
+  <path class="fig-arrow" d="M137 37 H162" marker-end="url(#ladb)"/>
+  <path class="fig-arrow" d="M217 37 H242" marker-end="url(#ladb)"/>
+  <path class="fig-arrow" d="M30 54 V125" marker-end="url(#ladb)"/>
+  <path class="fig-arrow" d="M110 54 V125" marker-end="url(#ladb)"/>
+  <path class="fig-arrow" d="M190 54 V125" marker-end="url(#ladb)"/>
+  <path class="fig-arrow" d="M270 54 V125" marker-end="url(#ladb)"/>
+  <text class="fig-tag fig-ink" x="70" y="68" text-anchor="middle">op₁</text>
+  <text class="fig-ink" x="70" y="86" text-anchor="middle">one</text>
+  <text class="fig-ink" x="70" y="98" text-anchor="middle">square</text>
+  <text class="fig-tag fig-muted" x="70" y="110" text-anchor="middle">view_apply</text>
+  <text class="fig-tag fig-ink" x="150" y="68" text-anchor="middle">compact</text>
+  <text class="fig-ink" x="150" y="92" text-anchor="middle">stutter</text>
+  <text class="fig-tag fig-ink" x="230" y="68" text-anchor="middle">op₂</text>
+  <text class="fig-ink" x="230" y="86" text-anchor="middle">one</text>
+  <text class="fig-ink" x="230" y="98" text-anchor="middle">square</text>
+  <text class="fig-tag fig-muted" x="230" y="110" text-anchor="middle">view_apply</text>
+  <g class="fig-card"><rect x="4" y="128" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="30" y="147" text-anchor="middle">s₀.view</text>
+  <g class="fig-card"><rect x="84" y="128" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="110" y="147" text-anchor="middle">s₁.view</text>
+  <g class="fig-card"><rect x="164" y="128" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="190" y="147" text-anchor="middle">s₂.view</text>
+  <g class="fig-card"><rect x="244" y="128" width="52" height="30" rx="6"/></g>
+  <text class="fig-goal" x="270" y="147" text-anchor="middle">s₃.view</text>
+  <path class="fig-arrow" d="M57 143 H82" marker-end="url(#ladb)"/>
+  <text class="fig-goal" x="150" y="147" text-anchor="middle">=</text>
+  <text class="fig-tag fig-ink" x="150" y="172" text-anchor="middle">no model step: view_compact</text>
+  <path class="fig-arrow" d="M217 143 H242" marker-end="url(#ladb)"/>
+  <text class="fig-label" x="4" y="186">MODEL</text>
+  <path class="fig-line" d="M30 196 Q30 204 40 204 H140 Q150 204 150 212 Q150 204 160 204 H260 Q270 204 270 196"/>
+  <text class="fig-ink" x="150" y="228" text-anchor="middle">induction on the run glues them:</text>
+  <text class="fig-goal" x="150" y="244" text-anchor="middle">view_exec, compactions anywhere</text>
+  <text class="fig-muted" x="150" y="262" text-anchor="middle">shaded: taught in 25-01 · outlined: new here</text>
+</svg>

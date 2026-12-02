@@ -1,0 +1,4 @@
+36-03-ex2  DetectorRepeats.lean  (theorem not_injective)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/03-ex2-the-detector-repeats/DetectorRepeats.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_injective); fill the GAP regions next

@@ -1,0 +1,88 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "rw [UInt64.toNat_add]",
+   "range": [21, 2, 21, 23],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "ToNatBridge.toNat_add_of_lt",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "a b : UInt64\nh : a.toNat + b.toNat < 2 ^ 64\n⊢ (a + b).toNat = a.toNat + b.toNat",
+     "target": "(a + b).toNat = a.toNat + b.toNat",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["a", "b"]},
+      {"value": null, "type": "a.toNat + b.toNat < 2 ^ 64", "names": ["h"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "a b : UInt64\nh : a.toNat + b.toNat < 2 ^ 64\n⊢ (a.toNat + b.toNat) % 2 ^ 64 = a.toNat + b.toNat",
+     "target": "(a.toNat + b.toNat) % 2 ^ 64 = a.toNat + b.toNat",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["a", "b"]},
+      {"value": null, "type": "a.toNat + b.toNat < 2 ^ 64", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "UInt64.toNat_add",
+   "range": [21, 6, 21, 22],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "ToNatBridge.toNat_add_of_lt",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "a b : UInt64\nh : a.toNat + b.toNat < 2 ^ 64\n⊢ (a + b).toNat = a.toNat + b.toNat",
+     "target": "(a + b).toNat = a.toNat + b.toNat",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["a", "b"]},
+      {"value": null, "type": "a.toNat + b.toNat < 2 ^ 64", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "a b : UInt64\nh : a.toNat + b.toNat < 2 ^ 64\n⊢ (a.toNat + b.toNat) % 2 ^ 64 = a.toNat + b.toNat",
+     "target": "(a.toNat + b.toNat) % 2 ^ 64 = a.toNat + b.toNat",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["a", "b"]},
+      {"value": null, "type": "a.toNat + b.toNat < 2 ^ 64", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [22, 2, 22, 7],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "ToNatBridge.toNat_add_of_lt",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "a b : UInt64\nh : a.toNat + b.toNat < 2 ^ 64\n⊢ (a.toNat + b.toNat) % 2 ^ 64 = a.toNat + b.toNat",
+     "target": "(a.toNat + b.toNat) % 2 ^ 64 = a.toNat + b.toNat",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["a", "b"]},
+      {"value": null, "type": "a.toNat + b.toNat < 2 ^ 64", "names": ["h"]}],
+     "case": null}],
+   "anchor": "s2",
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/examples/ToNatBridge",
+ "decl": "ToNatBridge.toNat_add_of_lt"}

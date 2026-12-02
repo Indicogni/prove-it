@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-03. The library instance `Fin.instOfNat` needs `[NeZero n]`; for an arbitrary `cap` Lean finds none
+# (and `Fin 0` has no values), while `Fin (cap + 1)` and `[NeZero cap]` supply it. `firstSlot` is kept
+# with `sorry`.
+expect = "sorry firstSlot"

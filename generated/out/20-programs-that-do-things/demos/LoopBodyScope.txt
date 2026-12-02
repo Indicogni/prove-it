@@ -1,0 +1,4 @@
+20-programs-that-do-things/demos/LoopBodyScope  LoopBodyScope.lean
+elaborated: 1 error (line 17: Unknown identifier `t`)
+chapters/20-programs-that-do-things/demos/LoopBodyScope.lean:17:9: error: Unknown identifier `t`
+as expected: error unknown-identifier

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-04 (REASON, after noStaleWrite_reachable): the fence is itself written by code. A path
+# that appends a token below the fence to the log and leaves the fence alone keeps
+# `NoStaleWrite` (every logged token at most the fence) inductive, and `stale_reached` is a
+# reachable state whose log holds token 1 accepted after token 2. `NewestFirst`, the property of
+# the log alone, rejects that state (`stale_breaks_newestFirst`).
+expect = "pass"

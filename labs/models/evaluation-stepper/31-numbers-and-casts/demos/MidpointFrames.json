@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "_comment": "Lesson 31-01 LAB: the midpoint of a binary search with lo below hi and with the two swapped, unfolded until a number is left, and Lean's integer quotient and remainder of -7 by 2 put back together. Every pair of neighbouring frames is checked by rfl (./prove dev labs).",
+  "source": "math/chapters/31-numbers-and-casts/demos/MidpointFrames.lean",
+  "defs": ["mid"],
+  "open": "MidpointFrames",
+  "traces": [
+    { "id": "mid-3-8", "title": "mid 3 8", "type": "ℕ",
+      "frames": [
+        { "expr": "mid 3 8" },
+        { "expr": "3 + (8 - 3) / 2", "why": "unfold mid: lo becomes 3 and hi becomes 8" },
+        { "expr": "3 + 5 / 2", "why": "compute the gap: 8 - 3 is 5, as on paper" },
+        { "expr": "3 + 2", "why": "compute the half: division of natural numbers rounds down, so 5 / 2 is 2" },
+        { "expr": "5", "why": "compute the sum: the probe lands between 3 and 8" } ] },
+    { "id": "mid-8-3", "title": "mid 8 3", "type": "ℕ",
+      "frames": [
+        { "expr": "mid 8 3" },
+        { "expr": "8 + (3 - 8) / 2", "why": "unfold mid: lo becomes 8 and hi becomes 3" },
+        { "expr": "8 + 0 / 2", "why": "compute the gap: 8 is more than 3, so the subtraction stops at 0; paper would say -5" },
+        { "expr": "8 + 0", "why": "compute the half: 0 / 2 is 0" },
+        { "expr": "8", "why": "compute the sum: the probe lands on lo, outside the range from 3 to 8" } ] },
+    { "id": "int-div-7-2", "title": "2 * (-7 / 2) + -7 % 2 over ℤ", "type": "ℤ",
+      "frames": [
+        { "expr": "2 * (-7 / 2) + -7 % 2" },
+        { "expr": "2 * (-4) + 1", "why": "compute the quotient and the remainder: Lean rounds the quotient down to -4, so that the remainder, 1, is not negative" },
+        { "expr": "-8 + 1", "why": "compute the product: 2 times -4 is -8" },
+        { "expr": "-7", "why": "compute the sum: quotient and remainder rebuild -7, as they do for every division by a nonzero integer" } ] }
+  ]
+}

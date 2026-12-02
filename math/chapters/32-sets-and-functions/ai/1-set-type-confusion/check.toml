@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# AI item 32-ai1 (contract, flawed, `spec-mismatch`, revealed by kills). The assistant's definition
+# is copied outside the GAP regions under another name. The learner writes `EvenComplete` from the
+# prose and proves the kills; the vocabulary admits subtypes on purpose, so the kills, not the
+# vocabulary, judge a definition.
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["EvenComplete"]
+locked       = ["holds_univ", "kills_empty", "holds_evens", "kills_odds", "holds_family", "kills_family", "assistant_empty", "assistant_not_all"]
+kills        = ["holds_univ", "kills_empty", "holds_evens", "kills_odds", "holds_family", "kills_family"]
+vocabulary   = ["Even", "Membership.mem", "Set", "Set.Elem", "Subtype"]
+witness      = "none reason=no locked theorem has hypotheses; the kills name concrete sets, and holds_univ and holds_family show the definition holds somewhere"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "rw?", "hint"]

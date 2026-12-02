@@ -1,0 +1,2 @@
+30-02-st  ANSWERS.toml  (side, closer, max_connective, first_hypothesis)
+starter state: no answer yet; write one for side, closer, max_connective, first_hypothesis

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). AI item 25-ai2, flawed (tag `tests-not-proof`), revealed by
+# a person. Kind 6: `seq` is a learner definition checked by the hidden #guards (compiled
+# evaluation), because `decide` cannot evaluate the implementation's compaction (lesson 25-05). Evidence for the answer:
+# solutions/…/ai/2-oracle-overclaim/residue/GeneratorEvidence.lean.
+expect       = "sorry seq"
+goal         = "pass"
+learner_defs = ["seq"]
+vocabulary   = ["Req", "constructors"]
+hidden       = "Hidden.lean"
+witness      = "none reason=no theorem with hypotheses: the item is graded by the hidden evaluations of seq"
+hypotheses   = "all-used"

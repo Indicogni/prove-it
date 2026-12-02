@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# AI item 26-ai3: the contract handed to the agent. The handler and every proof are `sorry` on purpose;
+# the reply is output/Limiter.lean.txt.
+expect = "sorry next next_sound next_complete next_serves"

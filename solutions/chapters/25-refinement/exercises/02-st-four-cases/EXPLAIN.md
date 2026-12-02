@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 25-02-st · Model answer
+
+`split at h` splits the first `if` in `h`, giving two goals, and `<;> split at h` splits the second `if` in each, so four goals are open after the step at `i2`, one per pair of branches. In `isTrue.isTrue` both sides of `h` are plain sums, `i + a = i + b`, and `omega` gets `a = b` from `h` alone; `isFalse.isFalse` is the same with `cap` taken off both sides. The mixed cases are the interesting ones. In `isTrue.isFalse`, `h` says `i + a = i + b - cap`, which forces `b = a + cap`, so `b` would be at least `cap`; `hb : b < cap` rules that out, so the case cannot happen and `omega` closes it by finding the hypotheses contradictory. Without `hb` it can happen (cap 1, i 0, a 0, b 1), which is why `wrapAdd_inj` needs the offsets below the capacity.

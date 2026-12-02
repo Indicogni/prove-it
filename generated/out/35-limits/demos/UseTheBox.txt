@@ -1,0 +1,15 @@
+35-limits/demos/UseTheBox  UseTheBox.lean
+elaborated: 2 errors (line 21: Type mismatch)
+math/chapters/35-limits/demos/UseTheBox.lean:21:2: error: Type mismatch
+  exists_nat_gt (1 / ε)
+has type
+  ∃ n, 1 / ε < ↑n
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type`
+math/chapters/35-limits/demos/UseTheBox.lean:19:48: error: unsolved goals
+case h
+ε : ℝ
+hε : ε > 0
+⊢ ∀ n ≥ sorry, |recip n - 0| < ε
+as expected: error type-mismatch

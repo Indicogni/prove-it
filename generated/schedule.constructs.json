@@ -815,12 +815,76 @@
         "Fin n",
         "↑",
         "Coe",
-        "CoeFun",
-        "CoeSort",
         "Fin.ext",
         "Fin.val_inj"
       ],
-      "text": "`Fin n`, the coercion arrow `↑`, a note on `Coe`, `CoeFun`, `CoeSort`; `Fin.ext`, `Fin.val_inj`"
+      "text": "`Fin n`, the coercion arrow `↑`, `Coe` (with a note on `CoeFun`, `CoeSort`); `Fin.ext`, `Fin.val_inj`"
+    },
+    {
+      "lesson": "23-00",
+      "package": "core",
+      "items": [
+        "0b…",
+        "0x…",
+        "^",
+        "Nat.toDigits"
+      ],
+      "text": "binary and hexadecimal numerals `0b…`, `0x…` (reading only); `^` (to the power); `Nat.toDigits`",
+      "reading_only": [
+        "0b…",
+        "0x…"
+      ]
+    },
+    {
+      "lesson": "23-01",
+      "package": "core",
+      "items": [
+        "0x…",
+        "^",
+        "UInt8",
+        "UInt64",
+        "BitVec",
+        "x#w",
+        "UInt8.toNat",
+        "UInt64.toNat",
+        "BitVec.toNat",
+        "UInt8.size",
+        "UInt64.size",
+        "UInt64.toNat_add",
+        "UInt64.toNat_sub_of_le",
+        "UInt64.le_iff_toNat_le",
+        "UInt64.lt_iff_toNat_lt",
+        "UInt64.toNat_lt",
+        "UInt64.toNat_div",
+        "UInt8.toNat_add"
+      ],
+      "text": "`0x…` (reading only) and `^` again for Code-lens readers, who skip 23-00; `UInt8`, `UInt64`, `BitVec`, `x#w`; `.toNat`, `.size`; the `.toNat` lemmas `UInt64.toNat_add`, `UInt64.toNat_sub_of_le`, `UInt64.le_iff_toNat_le`, `UInt64.lt_iff_toNat_lt`, `UInt64.toNat_lt`, `UInt64.toNat_div`, `UInt8.toNat_add`",
+      "reading_only": [
+        "0x…"
+      ]
+    },
+    {
+      "lesson": "23-03",
+      "package": "core",
+      "items": [
+        "&&&",
+        "|||",
+        "^^^",
+        "^^",
+        "!=",
+        "Bool.toNat"
+      ],
+      "text": "the bitwise operators `&&&`, `|||`, `^^^`; `^^` (xor on `Bool`); `!=`; `Bool.toNat`"
+    },
+    {
+      "lesson": "23-04",
+      "package": "core",
+      "items": [
+        ">>>",
+        "Bool.and_eq_true",
+        "decide_eq_true_eq"
+      ],
+      "text": "`>>>` (shift right); `Bool.and_eq_true`, `decide_eq_true_eq`"
     },
     {
       "lesson": "40-00",
@@ -860,15 +924,20 @@
         "ℤ",
         "ℚ",
         "ℝ",
-        "ℕ",
         "Nat",
-        "#check",
-        "Type*",
-        "Sort*",
-        "variable {G : Type*} [Group G]",
         "import Mathlib.…"
       ],
-      "text": "`ℕ`, `ℤ`, `ℚ`, `ℝ` as notation (`ℕ` is notation for `Nat`, shown by a generated `#check`); `Type*`, `Sort*`; reading `variable {G : Type*} [Group G]`; `import Mathlib.…`"
+      "text": "`ℕ`, `ℤ`, `ℚ`, `ℝ` as notation (`ℕ` is notation for `Nat`, shown by a generated `#check`); `import Mathlib.…`"
+    },
+    {
+      "lesson": "30-04",
+      "package": "math",
+      "items": [
+        "Type*",
+        "Sort*",
+        "variable {G : Type*} [Group G]"
+      ],
+      "text": "`Type*`, `Sort*` (the second in a fold); reading `variable {G : Type*} [Group G]`, beside the square-bracket arguments it declares"
     },
     {
       "lesson": "31-01",

@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 32. The flaw is a binder over the subtype of S (x : S) where the spec quantifies over every even number: the definition says that every element of S is even, the converse inclusion. It agrees with the spec on the even numbers, the only set the fixture checks. Revealed by the kills: the empty set, the set of all numbers and the family of sets missing one odd number."
+}

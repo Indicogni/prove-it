@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03 read-the-error: without `payload.length < 256`,
+# omega reports a counterexample with the length at 256 or more. The trailing `sorry` keeps the
+# rest of the proof out of the picture; the first error is omega's.
+expect = "error omega-failed"

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 23-02-ex1 (warm-up): pin bv_decide's counterexample to the midpoint claim as an existential
+# theorem with a concrete pair, checked by decide (standard axioms; passes today, unlike a graded
+# bv_decide proof: open-23-engine-requests §1).
+expect     = "sorry midNaive_breaks"
+goal       = "pass"
+locked     = ["midNaive_breaks"]
+witness    = "none reason=the theorem is itself an existential, proved by a concrete pair"
+hypotheses = "all-used"

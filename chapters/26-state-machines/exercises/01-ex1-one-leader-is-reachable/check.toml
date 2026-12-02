@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 26-01-ex1 (warm-up, blank proof): build the derivation of `Reachable` for the one-leader state,
+# two rule uses on top of `Reachable.start`. `decide` fails here (no `Decidable` instance: the
+# lesson's read-the-error), and so does a first step that applies a rule `start` cannot take.
+expect     = "sorry leader_reachable"
+goal       = "pass"
+locked     = ["leader_reachable"]
+witness    = "none reason=the theorem has no hypotheses"
+hypotheses = "all-used"

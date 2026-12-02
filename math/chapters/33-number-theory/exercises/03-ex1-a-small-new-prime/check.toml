@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 33-03-ex1 warm-up (stage III: modify). The worked prime that divides nothing given is supplied
+# outside the GAP; the learner adds the size bound. The import list leaves out the library's
+# infinitude module, and the five names below must stay absent under it. The search tactics are
+# denied so the learner adapts the model rather than searching for a whole proof.
+expect           = "sorry exists_prime_not_dvd_le exists_prime_not_dvd_le_witness"
+goal             = "pass"
+locked           = ["exists_prime_not_dvd", "exists_prime_not_dvd_le", "exists_prime_not_dvd_le_witness"]
+witness          = ["exists_prime_not_dvd_le_witness"]
+witness_applies  = { exists_prime_not_dvd_le_witness = "exists_prime_not_dvd_le" }
+hypotheses       = "all-used"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic"]
+forbid_constants = ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOfPred_prime", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOfPred_prime", "Nat.infinite_setOf_prime"]
+tactics_deny     = ["exact?", "apply?", "hint", "aesop"]

@@ -1,0 +1,9 @@
+26-03-st  NameTheCti.lean  (theorem cti_steps_out, theorem runner_inv_start, theorem runner_inv_step, theorem holds_active, theorem kills_paused, theorem runner_inv_step_witness, def PausedIdle)
+elaborated: no errors
+chapters/26-state-machines/exercises/03-st-name-the-cti/NameTheCti.lean:58:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-st-name-the-cti/NameTheCti.lean:100:4: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-st-name-the-cti/NameTheCti.lean:109:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-st-name-the-cti/NameTheCti.lean:115:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-st-name-the-cti/NameTheCti.lean:121:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-st-name-the-cti/NameTheCti.lean:127:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

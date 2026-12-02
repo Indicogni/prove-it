@@ -1,0 +1,11 @@
+34-combinatorics/demos/HandshakeNeedsFintype  HandshakeNeedsFintype.lean
+elaborated: 2 errors (line 13: failed to synthesize instance of type class)
+math/chapters/34-combinatorics/demos/HandshakeNeedsFintype.lean:13:15: error: failed to synthesize instance of type class
+  Fintype ↑(G.neighborSet v)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+math/chapters/34-combinatorics/demos/HandshakeNeedsFintype.lean:13:12: error: failed to synthesize instance of type class
+  Fintype V
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

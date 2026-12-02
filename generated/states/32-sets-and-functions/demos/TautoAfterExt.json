@@ -1,0 +1,73 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "ext u",
+   "range": [15, 2, 15, 7],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "ext",
+   "failed": false,
+   "decl": "TautoAfterExt.active_editors",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "User : Type u_1\nowners editors suspended : Set User\n⊢ (owners ∪ editors) \\ suspended = owners \\ suspended ∪ editors \\ suspended",
+     "target":
+     "(owners ∪ editors) \\ suspended = owners \\ suspended ∪ editors \\ suspended",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type u_1", "names": ["User"]},
+      {"value": null,
+       "type": "Set User",
+       "names": ["owners", "editors", "suspended"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "User : Type u_1\nowners editors suspended : Set User\nu : User\n⊢ u ∈ (owners ∪ editors) \\ suspended ↔ u ∈ owners \\ suspended ∪ editors \\ suspended",
+     "target":
+     "u ∈ (owners ∪ editors) \\ suspended ↔ u ∈ owners \\ suspended ∪ editors \\ suspended",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Type u_1", "names": ["User"]},
+      {"value": null,
+       "type": "Set User",
+       "names": ["owners", "editors", "suspended"]},
+      {"value": null, "type": "User", "names": ["u"]}],
+     "case": null}]},
+  {"tactic": "tauto",
+   "range": [16, 2, 16, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages":
+   [{"text":
+     "Tactic `tauto` failed\n\nUser : Type u_1\nowners editors suspended : Set User\nu : User\n⊢ u ∈ (owners ∪ editors) \\ suspended ↔ u ∈ owners \\ suspended ∪ editors \\ suspended",
+     "severity": "error",
+     "range": [16, 2, 16, 7]}],
+   "label": null,
+   "kind": "tauto",
+   "failed": true,
+   "decl": "TautoAfterExt.active_editors",
+   "closed": [],
+   "before":
+   [{"text":
+     "User : Type u_1\nowners editors suspended : Set User\nu : User\n⊢ u ∈ (owners ∪ editors) \\ suspended ↔ u ∈ owners \\ suspended ∪ editors \\ suspended",
+     "target":
+     "u ∈ (owners ∪ editors) \\ suspended ↔ u ∈ owners \\ suspended ∪ editors \\ suspended",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Type u_1", "names": ["User"]},
+      {"value": null,
+       "type": "Set User",
+       "names": ["owners", "editors", "suspended"]},
+      {"value": null, "type": "User", "names": ["u"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "32-sets-and-functions/demos/TautoAfterExt",
+ "decl": "TautoAfterExt.active_editors"}

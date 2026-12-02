@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-02-ex2 · model answer
+
+`port_eq` cannot be proved by `rw [h]`: the goal `p = q` mentions the ports, not `p.val`. `ext` turns it into `p.val = q.val`, which is `h`; it works because two proofs of the same statement are equal, so a port is fixed by its number. `parse_roundtrip` unfolds the parser; the check `p.val < 65536` is exactly `p.property`, so `simp [p.property]` takes the `isTrue` branch, and the pair rebuilt from `p`'s parts is `p`. For `parse_injective`, the helper `parse_val` (if parsing `n` gave `p`, then `p.val = n`) is proved by `split at hp`, `simp at hp` and `subst hp`; applied to `hm` and `hn`, it gives `p.val = m` and `p.val = n`, and `omega` concludes `m = n`. `omega` alone fails, because without the helper nothing links `m` and `n` to `p`.

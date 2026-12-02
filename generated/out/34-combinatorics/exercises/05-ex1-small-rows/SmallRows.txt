@@ -1,0 +1,4 @@
+34-05-ex1  SmallRows.lean  (theorem row_three_symm, theorem row_three_symm_witness)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/05-ex1-small-rows/SmallRows.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry row_three_symm row_three_symm_witness); fill the GAP regions next

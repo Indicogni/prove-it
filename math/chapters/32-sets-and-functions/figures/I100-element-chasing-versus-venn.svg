@@ -1,0 +1,67 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 546" role="img">
+  <title>A Venn diagram is a truth table drawn in the plane, good for guessing a law; the chase proves it by assuming one side for an arbitrary element and building the other</title>
+  <desc>Top line: the distributive law, s ∩ (t ∪ u) = (s ∩ t) ∪ (s ∩ u). Panel one, the picture: three overlapping circles labelled s, t and u. The part of s that overlaps t or u is hatched: that region is s ∩ (t ∪ u), and it is also (s ∩ t) ∪ (s ∩ u). The note beside it says that a full Venn diagram is a truth table drawn in the plane, one region for each row; it is a good way to guess a law, it is not a Lean proof, and it breaks down for four or more sets and for images, which have no region of their own. Panel two, the chase, in two columns, one per direction of the equation. Left column, left to right: assume x is in s ∩ (t ∪ u); take it apart into x in s, and x in t or x in u; that gives two cases. In the case x in t, the facts are x in s and x in t, and you build the left side of the union, s ∩ t. In the case x in u, the facts are x in s and x in u, and you build the right side, s ∩ u. Right column, right to left: assume x is in (s ∩ t) ∪ (s ∩ u); split the or first, then take each side apart. In the case s ∩ t, the facts are x in s and x in t, and you build x in s together with t ∪ u from t. In the case s ∩ u, the facts are x in s and x in u, and you build x in s together with t ∪ u from u. Bottom line: each direction assumes one side and builds the other; no step asks whether x is in s.</desc>
+  <defs>
+    <marker id="i100ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+    <clipPath id="i100s"><circle cx="68" cy="112" r="30"/></clipPath>
+    <clipPath id="i100tu"><circle cx="106" cy="112" r="30"/><circle cx="87" cy="142" r="30"/></clipPath>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">the law: s ∩ (t ∪ u) = (s ∩ t) ∪ (s ∩ u)</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">equal sets: the same elements</text>
+  <rect class="fig-fill" x="6" y="46" width="288" height="184" rx="10"/>
+  <text class="fig-label" x="16" y="64">THE PICTURE</text>
+  <g clip-path="url(#i100s)"><g clip-path="url(#i100tu)"><path class="fig-line-accent" d="M-40 70 L40 180"/><path class="fig-line-accent" d="M-33 70 L47 180"/><path class="fig-line-accent" d="M-26 70 L54 180"/><path class="fig-line-accent" d="M-19 70 L61 180"/><path class="fig-line-accent" d="M-12 70 L68 180"/><path class="fig-line-accent" d="M-5 70 L75 180"/><path class="fig-line-accent" d="M2 70 L82 180"/><path class="fig-line-accent" d="M9 70 L89 180"/><path class="fig-line-accent" d="M16 70 L96 180"/><path class="fig-line-accent" d="M23 70 L103 180"/><path class="fig-line-accent" d="M30 70 L110 180"/><path class="fig-line-accent" d="M37 70 L117 180"/><path class="fig-line-accent" d="M44 70 L124 180"/><path class="fig-line-accent" d="M51 70 L131 180"/><path class="fig-line-accent" d="M58 70 L138 180"/><path class="fig-line-accent" d="M65 70 L145 180"/><path class="fig-line-accent" d="M72 70 L152 180"/><path class="fig-line-accent" d="M79 70 L159 180"/><path class="fig-line-accent" d="M86 70 L166 180"/><path class="fig-line-accent" d="M93 70 L173 180"/><path class="fig-line-accent" d="M100 70 L180 180"/><path class="fig-line-accent" d="M107 70 L187 180"/><path class="fig-line-accent" d="M114 70 L194 180"/><path class="fig-line-accent" d="M121 70 L201 180"/><path class="fig-line-accent" d="M128 70 L208 180"/><path class="fig-line-accent" d="M135 70 L215 180"/><path class="fig-line-accent" d="M142 70 L222 180"/><path class="fig-line-accent" d="M149 70 L229 180"/><path class="fig-line-accent" d="M156 70 L236 180"/></g></g>
+  <circle class="fig-line" cx="68" cy="112" r="30"/>
+  <circle class="fig-line" cx="106" cy="112" r="30"/>
+  <circle class="fig-line" cx="87" cy="142" r="30"/>
+  <text class="fig-goal" x="50" y="100" text-anchor="middle">s</text>
+  <text class="fig-goal" x="124" y="100" text-anchor="middle">t</text>
+  <text class="fig-goal" x="87" y="166" text-anchor="middle">u</text>
+  <text class="fig-muted" x="87" y="194" text-anchor="middle">hatched: s ∩ (t ∪ u),</text>
+  <text class="fig-muted" x="87" y="208" text-anchor="middle">also (s ∩ t) ∪ (s ∩ u)</text>
+  <text class="fig-goal" x="222" y="84" text-anchor="middle">a truth table</text>
+  <text class="fig-goal" x="222" y="98" text-anchor="middle">in the plane</text>
+  <text class="fig-muted" x="222" y="116" text-anchor="middle">one region per row:</text>
+  <text class="fig-muted" x="222" y="130" text-anchor="middle">good for guessing</text>
+  <text class="fig-muted" x="222" y="144" text-anchor="middle">a law, not a Lean</text>
+  <text class="fig-muted" x="222" y="158" text-anchor="middle">proof; it breaks</text>
+  <text class="fig-muted" x="222" y="172" text-anchor="middle">down for four or</text>
+  <text class="fig-muted" x="222" y="186" text-anchor="middle">more sets, and for</text>
+  <text class="fig-muted" x="222" y="200" text-anchor="middle">images</text>
+  <rect class="fig-fill" x="6" y="240" width="288" height="300" rx="10"/>
+  <text class="fig-label" x="16" y="258">THE CHASE: ONE x, BOTH WAYS</text>
+  <text class="fig-goal" x="78" y="280" text-anchor="middle">left to right</text>
+  <text class="fig-goal" x="222" y="280" text-anchor="middle">right to left</text>
+  <g class="fig-card"><rect x="10" y="288" width="136" height="36" rx="6"/></g>
+  <text class="fig-ink" x="78" y="302" text-anchor="middle">assume x is in</text>
+  <text class="fig-goal" x="78" y="317" text-anchor="middle">s ∩ (t ∪ u)</text>
+  <g class="fig-card"><rect x="154" y="288" width="136" height="36" rx="6"/></g>
+  <text class="fig-ink" x="222" y="302" text-anchor="middle">assume x is in</text>
+  <text class="fig-goal" x="222" y="317" text-anchor="middle">(s ∩ t) ∪ (s ∩ u)</text>
+  <path class="fig-arrow" d="M78 324 L78 342" marker-end="url(#i100ah)"/>
+  <path class="fig-arrow" d="M222 324 L222 342" marker-end="url(#i100ah)"/>
+  <text class="fig-muted" x="78" y="356" text-anchor="middle">take it apart:</text>
+  <text class="fig-muted" x="78" y="369" text-anchor="middle">s, and t or u</text>
+  <text class="fig-muted" x="222" y="356" text-anchor="middle">split the or first,</text>
+  <text class="fig-muted" x="222" y="369" text-anchor="middle">then each side</text>
+  <g class="fig-card"><rect x="10" y="378" width="136" height="48" rx="6"/></g>
+  <text class="fig-goal" x="78" y="392" text-anchor="middle">case x ∈ t</text>
+  <text class="fig-ink" x="78" y="406" text-anchor="middle">have x ∈ s, x ∈ t</text>
+  <text class="fig-ink" x="78" y="420" text-anchor="middle">build s ∩ t (left)</text>
+  <g class="fig-card"><rect x="10" y="432" width="136" height="48" rx="6"/></g>
+  <text class="fig-goal" x="78" y="446" text-anchor="middle">case x ∈ u</text>
+  <text class="fig-ink" x="78" y="460" text-anchor="middle">have x ∈ s, x ∈ u</text>
+  <text class="fig-ink" x="78" y="474" text-anchor="middle">build s ∩ u (right)</text>
+  <g class="fig-card"><rect x="154" y="378" width="136" height="48" rx="6"/></g>
+  <text class="fig-goal" x="222" y="392" text-anchor="middle">case s ∩ t</text>
+  <text class="fig-ink" x="222" y="406" text-anchor="middle">have x ∈ s, x ∈ t</text>
+  <text class="fig-ink" x="222" y="420" text-anchor="middle">build s, t ∪ u</text>
+  <g class="fig-card"><rect x="154" y="432" width="136" height="48" rx="6"/></g>
+  <text class="fig-goal" x="222" y="446" text-anchor="middle">case s ∩ u</text>
+  <text class="fig-ink" x="222" y="460" text-anchor="middle">have x ∈ s, x ∈ u</text>
+  <text class="fig-ink" x="222" y="474" text-anchor="middle">build s, t ∪ u</text>
+  <text class="fig-goal" x="150" y="500" text-anchor="middle">each direction assumes one side</text>
+  <text class="fig-goal" x="150" y="514" text-anchor="middle">and builds the other; no step</text>
+  <text class="fig-goal" x="150" y="528" text-anchor="middle">asks whether x is in s</text>
+</svg>

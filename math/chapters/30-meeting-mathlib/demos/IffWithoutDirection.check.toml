@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-02 (CONCEPTS mistake; HINTS of 30-02-ex2). An iff is not a function: applying
+# `max_le_iff` to `h` fails with "Function expected"; the fix takes a direction out, `max_le_iff.mp h`.
+expect = "error function-expected"

@@ -1,0 +1,9 @@
+31-numbers-and-casts/demos/PushCastDoesNotClose  PushCastDoesNotClose.lean
+elaborated: 2 errors (line 22: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/PushCastDoesNotClose.lean:22:64: error: unsolved goals
+a b : ℕ
+⊢ ↑a + ↑b = ↑a + ↑b
+math/chapters/31-numbers-and-casts/demos/PushCastDoesNotClose.lean:25:35: error: unsolved goals
+x : ℝ
+⊢ x = x
+as expected: unsolved

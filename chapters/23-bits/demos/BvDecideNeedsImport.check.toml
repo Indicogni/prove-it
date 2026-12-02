@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 23-02: `bv_decide` lives in `Std.Tactic.BVDecide`, and a file that uses it must import it (the
+# first line of the file, before `namespace`). The message names the import. Kind missing
+# (open-23-engine-requests §2 lists the bv_decide kinds; this one is pinned the same way); error
+# recovery leaves sorryAx. With the import, `bv_decide` proves midSafe_in_range
+# (demos/BvDecideFootprint.lean; its native axiom: 23-03). The claim uses no operator beyond 23-01.
+expect = "sorry BvDecideNeedsImport.midSafe_in_range"

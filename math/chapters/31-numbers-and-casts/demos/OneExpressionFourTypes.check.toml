@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-01: the same expression evaluated at different
+# types. Division of natural numbers and of integers rounds; division of rationals does not.
+# Subtraction of natural numbers stops at 0. On integers, `/` rounds so that the remainder is
+# never negative and below the size of the divisor (Euclidean division), which differs from the rule
+# many programming languages use for negative numbers. Real numbers do not appear here: `#eval`
+# cannot compute with them (`RealNoEval.lean`). Then four lines compare `Float` with `ℚ`. The last
+# two (anchors d1, d2) give -3 and 1 for a negative divisor: 7 = -2 * (-3) + 1, so Lean's `Int`
+# division is not floor division there (floor would give -4).
+expect = "pass"

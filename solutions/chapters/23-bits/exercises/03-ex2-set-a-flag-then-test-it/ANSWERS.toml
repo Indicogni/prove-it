@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 23-03-ex2 (footprint questions, round-2 fixer). The first entry of each list
+# is the canonical answer. `compiled_code`: the byte proofs are `decide` (standard axioms only);
+# examples/WideFlags.lean's `hasFlag_setFlag` reaches the SAT solver and carries the per-proof
+# axiom `…_native.bv_decide…`. `whose_run`: that axiom records a compiled run of the certificate
+# checker `verifyBVExpr` (lesson 23-03, demos/CertificateChecker.lean), never the solver's.
+
+[compiled_code]
+answer = ["hasFlag_setFlag", "WideFlags.hasFlag_setFlag", "`hasFlag_setFlag`", "`WideFlags.hasFlag_setFlag`"]
+lesson = "23-03"
+
+[whose_run]
+answer = ["verifyBVExpr", "Reflect.verifyBVExpr", "Std.Tactic.BVDecide.Reflect.verifyBVExpr", "`verifyBVExpr`", "`Reflect.verifyBVExpr`", "`Std.Tactic.BVDecide.Reflect.verifyBVExpr`"]
+lesson = "23-03"

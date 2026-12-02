@@ -1,0 +1,968 @@
+{"toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+ "facts":
+ {"chapters/25-refinement/exercises/05-st-read-the-shrunk-run/ANSWERS.toml":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "chapters/25-refinement/exercises/04-st-two-readers/ANSWERS.toml":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "chapters/25-refinement/exercises/03-st-the-stuck-hypothesis/ANSWERS.toml":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "chapters/25-refinement/exercises/02-st-four-cases/ANSWERS.toml":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "chapters/25-refinement/exercises/01-st-the-glued-squares/ANSWERS.toml":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/review/CachedStore":
+  {"warnings": 1,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry get_put get_put_witness put_cacheOk",
+   "sorries": 3,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["Quot.sound", "propext"]},
+  "25-refinement/gate/twin/SortedSet":
+  {"warnings": 6,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry",
+   "sorries": 7,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/gate/QuoteCache":
+  {"warnings": 5,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry",
+   "sorries": 6,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/exercises/mx-run-length-log/RunLengthLog":
+  {"warnings": 3,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry expand_push push_inv expand_pushAll push_inv_witness",
+   "sorries": 4,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/exercises/05-ex2-fix-the-compaction/FixCompaction":
+  {"warnings": 1,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry",
+   "sorries": 5,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/exercises/05-ex1-pin-the-counterexample/PinCounterexample":
+  {"warnings": 3,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry",
+   "sorries": 3,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext"]},
+  "25-refinement/exercises/04-ex2-audit-three-swaps/SwapAudit":
+  {"warnings": 6,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry eq1 ne1 eq2 ne2 eq3 ne3",
+   "sorries": 6,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext"]},
+  "25-refinement/exercises/04-ex1-count-the-errors/CountErrors":
+  {"warnings": 2,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry countErrorsAcc_eq countErrors_eq_countErrorsTR",
+   "sorries": 2,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/exercises/03-ex3-dropping-tombstones/DropTombstones":
+  {"warnings": 2,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry view_compactFull dropThenDedup_resurrects",
+   "sorries": 2,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/exercises/03-ex2-safe-compaction/SafeCompaction":
+  {"warnings": 2,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry",
+   "sorries": 2,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/exercises/03-ex1-the-log-never-grows/LogNeverGrows":
+  {"warnings": 2,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry compactLog_length view_compact",
+   "sorries": 2,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/exercises/02-ex2-the-push-contract/PushContract":
+  {"warnings": 2,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry",
+   "sorries": 2,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/exercises/02-ex1-slots-in-range/SlotsInRange":
+  {"warnings": 3,
+   "version_scoped": false,
+   "verdict": "policy",
+   "target":
+   "sorry wrapAdd_succ view_new view_push_empty wrapAdd_succ_witness view_push_empty_witness",
+   "sorries": 5,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext"]},
+  "25-refinement/exercises/01-ex2-the-byte-meter/ByteMeter":
+  {"warnings": 2,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry",
+   "sorries": 2,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/exercises/01-ex1-the-tombstone-square/TombstoneSquare":
+  {"warnings": 4,
+   "version_scoped": false,
+   "verdict": "policy",
+   "target": "sorry view_delete get_eq_view view_modify view_put_delete",
+   "sorries": 4,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/examples/WrapAddProofs#z4":
+  {"line": 39, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#z3":
+  {"line": 38, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#z2":
+  {"line": 37, "goals_after": 2, "cases": 2},
+  "25-refinement/examples/WrapAddProofs#z1":
+  {"line": 36, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/WrapAddProofs#l4":
+  {"line": 21, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#l3":
+  {"line": 20, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#l2":
+  {"line": 19, "goals_after": 2, "cases": 2},
+  "25-refinement/examples/WrapAddProofs#l1":
+  {"line": 18, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/WrapAddProofs#i6":
+  {"line": 32, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#i5":
+  {"line": 31, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#i4":
+  {"line": 30, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#i3":
+  {"line": 29, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/WrapAddProofs#i2":
+  {"line": 28, "goals_after": 4, "cases": 4},
+  "25-refinement/examples/WrapAddProofs#i1":
+  {"line": 27, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/WrapAddProofs":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.192,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/examples/RingBuffer#vp6":
+  {"line": 141, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/RingBuffer#vp5":
+  {"line": 140, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/RingBuffer#vp4":
+  {"line": 139, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/RingBuffer#vp3":
+  {"line": 138, "goals_after": 2, "cases": 2},
+  "25-refinement/examples/RingBuffer#vp2":
+  {"line": 137, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/RingBuffer#vp1":
+  {"line": 136, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/RingBuffer#pushSlot": {"line": 77, "eval": "2"},
+  "25-refinement/examples/RingBuffer":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.714,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/examples/OddSum#u2":
+  {"line": 30, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/OddSum#u1":
+  {"line": 29, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/OddSum#small": {"line": 32, "eval": "25"},
+  "25-refinement/examples/OddSum#s4":
+  {"line": 25, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/OddSum#s3":
+  {"line": 24, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/OddSum#s2":
+  {"line": 22, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/OddSum#s1":
+  {"line": 21, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/OddSum#big":
+  {"line": 33, "eval": "10000000000000000"},
+  "25-refinement/examples/OddSum":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.129,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/examples/LogStoreSquare#tombRead":
+  {"line": 101, "eval": "none"},
+  "25-refinement/examples/LogStoreSquare#tomb3":
+  {"line": 100, "eval": "[(a, none), (a, 2), (a, 1)]"},
+  "25-refinement/examples/LogStoreSquare#tomb2":
+  {"line": 99, "eval": "[(a, 2), (a, 1)]"},
+  "25-refinement/examples/LogStoreSquare#tomb1":
+  {"line": 98, "eval": "[(a, 1)]"},
+  "25-refinement/examples/LogStoreSquare#r4":
+  {"line": 151, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#r3":
+  {"line": 150, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/LogStoreSquare#r2":
+  {"line": 149, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/LogStoreSquare#r1":
+  {"line": 145, "goals_after": 2, "cases": 2},
+  "25-refinement/examples/LogStoreSquare#r0":
+  {"line": 147, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#p1":
+  {"line": 60, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#logTwo":
+  {"line": 83,
+   "eval":
+   "{ log := [{ key := \"a\", val := some \"2\" }, { key := \"a\", val := some \"1\" }] }"},
+  "25-refinement/examples/LogStoreSquare#logOne":
+  {"line": 84, "eval": "{ log := [{ key := \"a\", val := some \"2\" }] }"},
+  "25-refinement/examples/LogStoreSquare#gr1":
+  {"line": 157, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#g1":
+  {"line": 68, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#e0":
+  {"line": 56, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#d1":
+  {"line": 64, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#a3":
+  {"line": 140, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#a2":
+  {"line": 139, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare#a1":
+  {"line": 138, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/LogStoreSquare":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.244,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext"]},
+  "25-refinement/examples/KvModel#spaced":
+  {"line": 69, "eval": "[\"error\", \"missing\"]"},
+  "25-refinement/examples/KvModel#shrunk":
+  {"line": 67, "eval": "[\"ok\", \"ok\", \"ok\", \"missing\"]"},
+  "25-refinement/examples/KvModel#mixed":
+  {"line": 68, "eval": "[\"ok\", \"error\", \"found 1\"]"},
+  "25-refinement/examples/KvModel":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.197,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/examples/Compaction#v2":
+  {"line": 83, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#v1":
+  {"line": 82, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#runReads":
+  {"line": 178, "eval": "(some \"3\", none)"},
+  "25-refinement/examples/Compaction#runOps":
+  {"line": 177,
+   "eval":
+   "[.put \"a\" \"1\", .put \"b\" \"2\", .put \"a\" \"3\", .delete \"b\"]"},
+  "25-refinement/examples/Compaction#runLog":
+  {"line": 176,
+   "eval":
+   "[{ key := \"b\", val := none }, { key := \"a\", val := some \"3\" }]"},
+  "25-refinement/examples/Compaction#kept":
+  {"line": 78, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#k3":
+  {"line": 76, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#k2":
+  {"line": 75, "goals_after": 2, "cases": 2},
+  "25-refinement/examples/Compaction#k1":
+  {"line": 74, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#e7":
+  {"line": 169, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#e6":
+  {"line": 168, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#e5":
+  {"line": 166, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#e4":
+  {"line": 165, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#e3":
+  {"line": 163, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#e2":
+  {"line": 161, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#e1":
+  {"line": 160, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#d4":
+  {"line": 72, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#d3":
+  {"line": 71, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#d2":
+  {"line": 70, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#d1":
+  {"line": 69, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#c4":
+  {"line": 67, "goals_after": 2, "cases": 2},
+  "25-refinement/examples/Compaction#c3":
+  {"line": 66, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/Compaction#c2":
+  {"line": 64, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction#c1":
+  {"line": 63, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/Compaction":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.299,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/examples/ChecksumCsimp#u2":
+  {"line": 51, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/ChecksumCsimp#u1":
+  {"line": 50, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/ChecksumCsimp#t4":
+  {"line": 45, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/ChecksumCsimp#t3":
+  {"line": 44, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/ChecksumCsimp#t2":
+  {"line": 43, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/ChecksumCsimp#t1":
+  {"line": 41, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/ChecksumCsimp#small": {"line": 53, "eval": "6"},
+  "25-refinement/examples/ChecksumCsimp#s6":
+  {"line": 36, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/ChecksumCsimp#s5":
+  {"line": 35, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/ChecksumCsimp#s4":
+  {"line": 34, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/ChecksumCsimp#s3":
+  {"line": 32, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/ChecksumCsimp#s2":
+  {"line": 31, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/ChecksumCsimp#s1":
+  {"line": 29, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/ChecksumCsimp#running":
+  {"line": 63, "eval": "[0, 1, 3, 6]"},
+  "25-refinement/examples/ChecksumCsimp#nested":
+  {"line": 61, "eval": "\"(1 + (2 + (3 + 0) % 256) % 256) % 256\""},
+  "25-refinement/examples/ChecksumCsimp":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.226,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/examples/CancelledWalk#w1":
+  {"line": 27, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/CancelledWalk#ends": {"line": 33, "eval": "(2, 2)"},
+  "25-refinement/examples/CancelledWalk#cancelled":
+  {"line": 32, "eval": "[true, true]"},
+  "25-refinement/examples/CancelledWalk":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.198,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/examples/BinaryCounter#v12": {"line": 27, "eval": "12"},
+  "25-refinement/examples/BinaryCounter#v11": {"line": 25, "eval": "11"},
+  "25-refinement/examples/BinaryCounter#inc11":
+  {"line": 26, "eval": "[false, false, true, true]"},
+  "25-refinement/examples/BinaryCounter#c5":
+  {"line": 47, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/BinaryCounter#c4":
+  {"line": 46, "goals_after": 1, "cases": 1},
+  "25-refinement/examples/BinaryCounter#c3":
+  {"line": 44, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/BinaryCounter#c2":
+  {"line": 42, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/BinaryCounter#c1":
+  {"line": 39, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/BinaryCounter#c0":
+  {"line": 40, "goals_after": 0, "cases": 0},
+  "25-refinement/examples/BinaryCounter":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.164,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/demos/WrapAddMod#wraps": {"line": 28, "eval": "(1, 1)"},
+  "25-refinement/demos/WrapAddMod#outside": {"line": 29, "eval": "(11, 3)"},
+  "25-refinement/demos/WrapAddMod#modOutside": {"line": 31, "eval": "3"},
+  "25-refinement/demos/WrapAddMod#inside": {"line": 27, "eval": "(2, 2)"},
+  "25-refinement/demos/WrapAddMod#fastOutside": {"line": 30, "eval": "11"},
+  "25-refinement/demos/WrapAddMod":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.156,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/demos/ViewRunStuck#stuck":
+  {"line": 90, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/ViewRunStuck#a3":
+  {"line": 81, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/ViewRunStuck#a2":
+  {"line": 80, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/ViewRunStuck#a1":
+  {"line": 79, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/ViewRunStuck":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error rewrite-no-occurrence",
+   "sorries": 1,
+   "seconds": 0.2,
+   "met": true,
+   "first_error_line": 90,
+   "first_error_kind": "rewrite-no-occurrence",
+   "errors": 1,
+   "axioms": ["propext"]},
+  "25-refinement/demos/StampStuck#stuck":
+  {"line": 31, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/StampStuck":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error omega-failed",
+   "sorries": 1,
+   "seconds": 0.128,
+   "met": true,
+   "first_error_line": 31,
+   "first_error_kind": "omega-failed",
+   "errors": 1,
+   "axioms": ["propext"]},
+  "25-refinement/demos/ShortPackets#oneByte": {"line": 42, "eval": "0"},
+  "25-refinement/demos/ShortPackets#empty": {"line": 43, "eval": "0"},
+  "25-refinement/demos/ShortPackets":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.108,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/demos/RingTrials#trials": {"line": 97, "eval": "10000"},
+  "25-refinement/demos/RingTrials":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 1.218,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/demos/RegressionGuard":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error guard-failed",
+   "sorries": 0,
+   "seconds": 0.158,
+   "met": true,
+   "first_error_line": 91,
+   "first_error_kind": "guard-failed",
+   "errors": 1,
+   "axioms": ["propext"]},
+  "25-refinement/demos/ParseReq#upper": {"line": 58, "eval": "none"},
+  "25-refinement/demos/ParseReq#twoSpaces":
+  {"line": 56, "eval": "some (.get \"a\")"},
+  "25-refinement/demos/ParseReq#spaced": {"line": 59, "eval": "none"},
+  "25-refinement/demos/ParseReq#short": {"line": 57, "eval": "none"},
+  "25-refinement/demos/ParseReq#put":
+  {"line": 55, "eval": "some (.put \"a\" \"1\")"},
+  "25-refinement/demos/ParseReq":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.164,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/demos/OracleRun#upTo3":
+  {"line": 184, "eval": "[(1, 0), (11, 0), (121, 0), (1331, 0)]"},
+  "25-refinement/demos/OracleRun#specReply4": {"line": 239, "eval": "missing"},
+  "25-refinement/demos/OracleRun#specReply3": {"line": 238, "eval": "ok"},
+  "25-refinement/demos/OracleRun#specReply2": {"line": 237, "eval": "ok"},
+  "25-refinement/demos/OracleRun#specReply1": {"line": 236, "eval": "ok"},
+  "25-refinement/demos/OracleRun#shrunkLen": {"line": 157, "eval": "4"},
+  "25-refinement/demos/OracleRun#shrunk":
+  {"line": 156, "eval": "[\"put b 2\", \"del b\", \"compact\", \"get b\"]"},
+  "25-refinement/demos/OracleRun#short": {"line": 152, "eval": "0"},
+  "25-refinement/demos/OracleRun#req4": {"line": 227, "eval": "get b"},
+  "25-refinement/demos/OracleRun#req3": {"line": 226, "eval": "compact"},
+  "25-refinement/demos/OracleRun#req2": {"line": 225, "eval": "del b"},
+  "25-refinement/demos/OracleRun#req1": {"line": 224, "eval": "put b 2"},
+  "25-refinement/demos/OracleRun#replies":
+  {"line": 158,
+   "eval":
+   "([\"ok\", \"ok\", \"ok\", \"missing\"], [\"ok\", \"ok\", \"ok\", \"found 2\"])"},
+  "25-refinement/demos/OracleRun#model4": {"line": 231, "eval": "none"},
+  "25-refinement/demos/OracleRun#model3": {"line": 230, "eval": "none"},
+  "25-refinement/demos/OracleRun#model2": {"line": 229, "eval": "none"},
+  "25-refinement/demos/OracleRun#model1": {"line": 228, "eval": "2"},
+  "25-refinement/demos/OracleRun#long": {"line": 153, "eval": "37"},
+  "25-refinement/demos/OracleRun#len4": {"line": 185, "eval": "(14641, 6)"},
+  "25-refinement/demos/OracleRun#impReply4": {"line": 243, "eval": "found 2"},
+  "25-refinement/demos/OracleRun#impReply3": {"line": 242, "eval": "ok"},
+  "25-refinement/demos/OracleRun#impReply2": {"line": 241, "eval": "ok"},
+  "25-refinement/demos/OracleRun#impReply1": {"line": 240, "eval": "ok"},
+  "25-refinement/demos/OracleRun#imp4": {"line": 235, "eval": "[(b, 2)]"},
+  "25-refinement/demos/OracleRun#imp3": {"line": 234, "eval": "[(b, 2)]"},
+  "25-refinement/demos/OracleRun#imp2":
+  {"line": 233, "eval": "[(b, 2), (b, none)]"},
+  "25-refinement/demos/OracleRun#imp1": {"line": 232, "eval": "[(b, 2)]"},
+  "25-refinement/demos/OracleRun#found":
+  {"line": 155,
+   "eval":
+   "[\"put b 2\", \"compact\", \"del b\", \"compact\", \"compact\", \"put a 1\", \"del a\", \"get b\"]"},
+  "25-refinement/demos/OracleRun#firstSeed": {"line": 244, "eval": "4"},
+  "25-refinement/demos/OracleRun#first": {"line": 154, "eval": "some 4"},
+  "25-refinement/demos/OracleRun#alphabetSize": {"line": 186, "eval": "11"},
+  "25-refinement/demos/OracleRun":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.494,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/demos/NativeFalse":
+  {"warnings": 0,
+   "version_scoped": true,
+   "verdict": "axioms",
+   "target": "axioms NativeFalse.compiled_says._native.native_decide.ax_1",
+   "sorries": 0,
+   "seconds": 0.12,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms":
+   ["NativeFalse.compiled_says._native.native_decide.ax_1",
+    "propext",
+    "Quot.sound"]},
+  "25-refinement/demos/ModSlotLemma":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.111,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/demos/ModOpaque#w4":
+  {"line": 25, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/ModOpaque#w3":
+  {"line": 24, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/ModOpaque#w2":
+  {"line": 23, "goals_after": 2, "cases": 2},
+  "25-refinement/demos/ModOpaque#w1":
+  {"line": 22, "goals_after": 1, "cases": 1},
+  "25-refinement/demos/ModOpaque":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error omega-failed",
+   "sorries": 1,
+   "seconds": 0.126,
+   "met": true,
+   "first_error_line": 17,
+   "first_error_kind": "omega-failed",
+   "errors": 1,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/demos/ImplementedByType":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.113,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext"]},
+  "25-refinement/demos/ImplementedByGap#compiled": {"line": 35, "eval": "3"},
+  "25-refinement/demos/ImplementedByGap":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.117,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/demos/ImpDecideStuck":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error decide-stuck",
+   "sorries": 1,
+   "seconds": 0.206,
+   "met": true,
+   "first_error_line": 103,
+   "first_error_kind": "decide-stuck",
+   "errors": 1,
+   "axioms": ["propext"]},
+  "25-refinement/demos/FastDiffers":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error decide-failed",
+   "sorries": 0,
+   "seconds": 0.128,
+   "met": true,
+   "first_error_line": 21,
+   "first_error_kind": "decide-failed",
+   "errors": 1,
+   "axioms": []},
+  "25-refinement/demos/DeleteResurrects#twoPuts":
+  {"line": 65, "eval": "some \"1\""},
+  "25-refinement/demos/DeleteResurrects#drop3":
+  {"line": 81, "eval": "[(a, 1)]"},
+  "25-refinement/demos/DeleteResurrects#drop2":
+  {"line": 80, "eval": "[(a, 2), (a, 1)]"},
+  "25-refinement/demos/DeleteResurrects#drop1":
+  {"line": 79, "eval": "[(a, 1)]"},
+  "25-refinement/demos/DeleteResurrects":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error decide-failed",
+   "sorries": 0,
+   "seconds": 0.176,
+   "met": true,
+   "first_error_line": 87,
+   "first_error_kind": "decide-failed",
+   "errors": 1,
+   "axioms": ["propext"]},
+  "25-refinement/demos/CsimpChecksum":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.219,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Quot.sound"]},
+  "25-refinement/demos/CompactStuck#stuck":
+  {"line": 75, "goals_after": 0, "cases": 0},
+  "25-refinement/demos/CompactStuck":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "error",
+   "target": "error type-mismatch",
+   "sorries": 1,
+   "seconds": 0.181,
+   "met": true,
+   "first_error_line": 75,
+   "first_error_kind": "type-mismatch",
+   "errors": 1,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/demos/CompactEffects#readsBefore":
+  {"line": 93, "eval": "(some \"3\", none)"},
+  "25-refinement/demos/CompactEffects#readsAfter":
+  {"line": 94, "eval": "(some \"3\", none)"},
+  "25-refinement/demos/CompactEffects#oldestLog":
+  {"line": 146, "eval": "[(\"b\", some \"2\"), (\"a\", some \"1\")]"},
+  "25-refinement/demos/CompactEffects#oldestB":
+  {"line": 96, "eval": "(none, some \"2\")"},
+  "25-refinement/demos/CompactEffects#oldest":
+  {"line": 95, "eval": "(some \"3\", some \"1\")"},
+  "25-refinement/demos/CompactEffects#oldFate4":
+  {"line": 145, "eval": "skipped"},
+  "25-refinement/demos/CompactEffects#oldFate3":
+  {"line": 144, "eval": "skipped"},
+  "25-refinement/demos/CompactEffects#oldFate2": {"line": 143, "eval": "kept"},
+  "25-refinement/demos/CompactEffects#oldFate1": {"line": 142, "eval": "kept"},
+  "25-refinement/demos/CompactEffects#oldEntry4":
+  {"line": 141, "eval": "(\"b\", none)"},
+  "25-refinement/demos/CompactEffects#oldEntry3":
+  {"line": 140, "eval": "(\"a\", some \"3\")"},
+  "25-refinement/demos/CompactEffects#oldEntry2":
+  {"line": 139, "eval": "(\"b\", some \"2\")"},
+  "25-refinement/demos/CompactEffects#oldEntry1":
+  {"line": 138, "eval": "(\"a\", some \"1\")"},
+  "25-refinement/demos/CompactEffects#lengths": {"line": 89, "eval": "(4, 2)"},
+  "25-refinement/demos/CompactEffects#fate4": {"line": 131, "eval": "skipped"},
+  "25-refinement/demos/CompactEffects#fate3": {"line": 130, "eval": "skipped"},
+  "25-refinement/demos/CompactEffects#fate2": {"line": 129, "eval": "kept"},
+  "25-refinement/demos/CompactEffects#fate1": {"line": 128, "eval": "kept"},
+  "25-refinement/demos/CompactEffects#entry4":
+  {"line": 123, "eval": "(\"a\", some \"1\")"},
+  "25-refinement/demos/CompactEffects#entry3":
+  {"line": 122, "eval": "(\"b\", some \"2\")"},
+  "25-refinement/demos/CompactEffects#entry2":
+  {"line": 121, "eval": "(\"a\", some \"3\")"},
+  "25-refinement/demos/CompactEffects#entry1":
+  {"line": 120, "eval": "(\"b\", none)"},
+  "25-refinement/demos/CompactEffects#compacted":
+  {"line": 92,
+   "eval":
+   "{ log := [{ key := \"b\", val := none }, { key := \"a\", val := some \"3\" }] }"},
+  "25-refinement/demos/CompactEffects#before4":
+  {"line": 127, "eval": "[\"a\", \"b\"]"},
+  "25-refinement/demos/CompactEffects#before3":
+  {"line": 126, "eval": "[\"a\", \"b\"]"},
+  "25-refinement/demos/CompactEffects#before2":
+  {"line": 125, "eval": "[\"b\"]"},
+  "25-refinement/demos/CompactEffects#before1": {"line": 124, "eval": "[]"},
+  "25-refinement/demos/CompactEffects#before": {"line": 90, "eval": "4"},
+  "25-refinement/demos/CompactEffects#after4":
+  {"line": 135, "eval": "[\"a\", \"b\"]"},
+  "25-refinement/demos/CompactEffects#after3":
+  {"line": 134, "eval": "[\"a\", \"b\"]"},
+  "25-refinement/demos/CompactEffects#after2":
+  {"line": 133, "eval": "[\"a\", \"b\"]"},
+  "25-refinement/demos/CompactEffects#after1": {"line": 132, "eval": "[\"b\"]"},
+  "25-refinement/demos/CompactEffects#after": {"line": 91, "eval": "2"},
+  "25-refinement/demos/CompactEffects":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.408,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+  "25-refinement/demos/CheckCards":
+  {"warnings": 0,
+   "version_scoped": false,
+   "verdict": "pass",
+   "target": "pass",
+   "sorries": 0,
+   "seconds": 0.15,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/ai/2-oracle-overclaim/OracleOverclaim":
+  {"warnings": 1,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target": "sorry seq",
+   "sorries": 1,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": []},
+  "25-refinement/ai/1-implemented-by-swap/ChecksumSwap":
+  {"warnings": 3,
+   "version_scoped": false,
+   "verdict": "sorry",
+   "target":
+   "sorry checksumFixed checksum_eq_checksumFixed checksum_eq_fixed pairs_differs",
+   "sorries": 4,
+   "seconds": 0,
+   "met": true,
+   "first_error_line": null,
+   "first_error_kind": null,
+   "errors": 0,
+   "axioms": ["propext"]}},
+ "build_date": "2026-12-02",
+ "_comment":
+ "Generated by ./prove dev facts; never edited by hand (AUTHORING 9.1)."}

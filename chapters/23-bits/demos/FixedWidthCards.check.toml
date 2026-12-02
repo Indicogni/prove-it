@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-01 `#check` cards (AUTHORING §3.7 rule 6) for the constants 23-01 lists that ToNatCards and
+# WhatUInt64Is do not cover: the three `toNat` readers, the two sizes, the `<` bridge and the
+# 8-bit addition fact (the UInt8 clock of figure I81 in lemma form). All outputs pinned.
+expect = "pass"

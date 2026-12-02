@@ -1,0 +1,56 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>A Mathlib name spells the conclusion in the order it is written, and each _of_ adds a hypothesis in order; a guess is checked with #check before it is used</title>
+  <desc>Three panels, top to bottom. Panel one, headed "a name reads the conclusion": the name mul_pos is cut into two cards, mul and pos. An arrow runs down from each card to the part of the statement it spells: mul to a * b, read "a product"; pos to 0 &lt; _, read "is positive". Together they spell 0 &lt; a * b. Panel two, headed "_of_ adds the hypotheses, in order": the name lt_of_le_of_lt is cut into three cards, lt, of_le and of_lt. Arrows run down to a &lt; c, marked conclusion; a ≤ b, marked given first; b &lt; c, marked given second. Panel three, headed "guess, then check": three cards in a row joined by arrows, guess a name, #check it, use it. A dashed failure path in the failure colour leaves the #check card, runs back to the guess card, and is labelled with a cross: the card says otherwise, so read it and guess again.</desc>
+  <defs>
+    <marker id="i27ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-label" x="6" y="16">a name reads the conclusion</text>
+  <g class="fig-card"><rect x="30" y="26" width="100" height="28" rx="6"/></g>
+  <text class="fig-goal" x="80" y="44" text-anchor="middle">mul</text>
+  <g class="fig-card"><rect x="170" y="26" width="100" height="28" rx="6"/></g>
+  <text class="fig-goal" x="220" y="44" text-anchor="middle">pos</text>
+  <path class="fig-arrow" d="M80 54 V72" marker-end="url(#i27ah)"/>
+  <path class="fig-arrow" d="M220 54 V72" marker-end="url(#i27ah)"/>
+  <text class="fig-ink" x="80" y="90" text-anchor="middle">a * b</text>
+  <text class="fig-ink" x="220" y="90" text-anchor="middle">0 &lt; _</text>
+  <text class="fig-muted" x="80" y="106" text-anchor="middle">a product</text>
+  <text class="fig-muted" x="220" y="106" text-anchor="middle">is positive</text>
+
+  <path class="fig-line" d="M4 124 H296"/>
+
+  <text class="fig-label" x="6" y="144">_of_ adds the hypotheses, in order</text>
+  <g class="fig-card"><rect x="4" y="154" width="72" height="28" rx="6"/></g>
+  <text class="fig-goal" x="40" y="172" text-anchor="middle">lt</text>
+  <g class="fig-card"><rect x="100" y="154" width="72" height="28" rx="6"/></g>
+  <text class="fig-goal" x="136" y="172" text-anchor="middle">of_le</text>
+  <g class="fig-card"><rect x="196" y="154" width="72" height="28" rx="6"/></g>
+  <text class="fig-goal" x="232" y="172" text-anchor="middle">of_lt</text>
+  <path class="fig-arrow" d="M40 182 V200" marker-end="url(#i27ah)"/>
+  <path class="fig-arrow" d="M136 182 V200" marker-end="url(#i27ah)"/>
+  <path class="fig-arrow" d="M232 182 V200" marker-end="url(#i27ah)"/>
+  <text class="fig-ink" x="40" y="218" text-anchor="middle">a &lt; c</text>
+  <text class="fig-ink" x="136" y="218" text-anchor="middle">a ≤ b</text>
+  <text class="fig-ink" x="232" y="218" text-anchor="middle">b &lt; c</text>
+  <text class="fig-muted" x="40" y="234" text-anchor="middle">conclusion</text>
+  <text class="fig-muted" x="136" y="234" text-anchor="middle">given first</text>
+  <text class="fig-muted" x="232" y="234" text-anchor="middle">given second</text>
+
+  <path class="fig-line" d="M4 252 H296"/>
+
+  <text class="fig-label" x="6" y="272">guess, then check</text>
+  <g class="fig-card"><rect x="2" y="284" width="92" height="34" rx="6"/></g>
+  <text class="fig-goal" x="48" y="305" text-anchor="middle">guess a name</text>
+  <g class="fig-card"><rect x="108" y="284" width="84" height="34" rx="6"/></g>
+  <text class="fig-goal" x="150" y="305" text-anchor="middle">#check it</text>
+  <g class="fig-card closed"><rect x="212" y="284" width="84" height="34" rx="6"/></g>
+  <text class="fig-goal" x="254" y="305" text-anchor="middle">use it</text>
+  <path class="fig-arrow" d="M94 301 H106" marker-end="url(#i27ah)"/>
+  <path class="fig-arrow" d="M192 301 H210" marker-end="url(#i27ah)"/>
+  <path class="fig-arrow dead" d="M150 318 V340 H48 V320" marker-end="url(#i27ah)"/>
+  <text class="fig-failed" x="98" y="360" text-anchor="middle">✗ the card says otherwise:</text>
+  <text class="fig-muted" x="98" y="378" text-anchor="middle">read it, guess again</text>
+  <text class="fig-muted" x="254" y="336" text-anchor="middle">the card</text>
+  <text class="fig-muted" x="254" y="352" text-anchor="middle">matches</text>
+</svg>

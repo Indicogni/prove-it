@@ -1,0 +1,4 @@
+36-01-ex2  InversesAreUnique.lean  (theorem inv_inv)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/01-ex2-inverses-are-unique/InversesAreUnique.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inv_inv); fill the GAP regions next

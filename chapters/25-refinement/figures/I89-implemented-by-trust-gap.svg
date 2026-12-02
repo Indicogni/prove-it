@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" role="img">
+  <title>Proofs read the spec; implemented_by makes the program run another function with only its type checked, while a csimp theorem proves the replacement equal, and the compiler and runtime stay trusted either way</title>
+  <desc>Two columns. The left column is headed proofs read; the right column is headed the program runs. On the left, one card: checksum, the spec, with a check mark and the words proved: checksum_123, a theorem attached to it. On the right, two cards: checksumFast at the top, with the note no theorem about it, and checksumTR lower down, level with checksum. Two bridges lead from checksum to the right, one for each way of attaching fast code. The upper bridge goes to checksumFast. It is dashed, in the failure style, with a cross and the words implemented_by: types checked, nothing else. The lower bridge goes straight across to checksumTR. It is solid and rests on a pillar, a box below it labelled csimp theorem: at checksum equals at checksumTR, kernel-checked. A shaded strip across the bottom reads: still trusted, either way: the compiler, the runtime, and extern code.</desc>
+  <defs>
+    <marker id="ah89" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="64" y="18" text-anchor="middle">PROOFS READ</text>
+  <text class="fig-label" x="236" y="18" text-anchor="middle">THE PROGRAM RUNS</text>
+  <g class="fig-card"><rect x="180" y="34" width="112" height="56" rx="8"/></g>
+  <text class="fig-goal" x="236" y="54" text-anchor="middle">checksumFast</text>
+  <text class="fig-muted" x="236" y="70" text-anchor="middle">no theorem</text>
+  <text class="fig-muted" x="236" y="83" text-anchor="middle">about it</text>
+  <text class="fig-failed" x="10" y="48">✗ implemented_by:</text>
+  <text class="fig-failed" x="10" y="64">types checked,</text>
+  <text class="fig-failed" x="10" y="80">nothing else</text>
+  <path class="fig-arrow dead" d="M122 146 L176 84" marker-end="url(#ah89)"/>
+  <g class="fig-card closed"><rect x="8" y="134" width="114" height="80" rx="8"/></g>
+  <text class="fig-goal" x="65" y="154" text-anchor="middle">checksum</text>
+  <text class="fig-muted" x="65" y="169" text-anchor="middle">the spec</text>
+  <text class="fig-closed" x="65" y="188" text-anchor="middle">✓ proved:</text>
+  <text class="fig-closed" x="65" y="203" text-anchor="middle">checksum_123</text>
+  <g class="fig-card"><rect x="180" y="146" width="112" height="56" rx="8"/></g>
+  <text class="fig-goal" x="236" y="168" text-anchor="middle">checksumTR</text>
+  <text class="fig-muted" x="236" y="186" text-anchor="middle">the loop</text>
+  <path class="fig-line-accent" d="M122 174 H150"/>
+  <path class="fig-arrow" d="M150 174 H176" marker-end="url(#ah89)"/>
+  <path class="fig-line-accent" d="M150 174 V232"/>
+  <rect class="fig-line-accent" x="30" y="236" width="240" height="58" rx="8"/>
+  <text class="fig-label" x="150" y="254" text-anchor="middle">@[csimp] theorem</text>
+  <text class="fig-goal" x="150" y="270" text-anchor="middle">@checksum = @checksumTR</text>
+  <text class="fig-closed" x="150" y="286" text-anchor="middle">✓ kernel-checked</text>
+  <rect class="fig-fill" x="6" y="306" width="288" height="42" rx="10"/>
+  <text class="fig-label" x="150" y="323" text-anchor="middle">STILL TRUSTED, EITHER WAY</text>
+  <text class="fig-ink" x="150" y="340" text-anchor="middle">compiler · runtime · @[extern] code</text>
+</svg>

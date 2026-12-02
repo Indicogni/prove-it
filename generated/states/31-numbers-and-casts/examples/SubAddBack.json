@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [20, 2, 20, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "SubAddBack.sub_add_back",
+   "closed": ["g1"],
+   "before":
+   [{"text": "a b : ℕ\nh : b ≤ a\n⊢ a - b + b = a",
+     "target": "a - b + b = a",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "ℕ", "names": ["a", "b"]},
+      {"value": null, "type": "b ≤ a", "names": ["h"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after": []}],
+ "mathlib": null,
+ "file": "31-numbers-and-casts/examples/SubAddBack",
+ "decl": "SubAddBack.sub_add_back"}

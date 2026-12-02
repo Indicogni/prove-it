@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" role="img">
+  <title>For i below cap and n at most cap, the sum i + n is below 2 · cap, so one subtraction of cap is enough to bring it back to a slot</title>
+  <desc>A number line from 0 to 2 times cap, with ticks at 0, cap and 2 cap. Above it the precondition: i is below cap and n is at most cap, so i + n is below 2 cap. A sum below cap is already a slot and is kept as it is. A sum from cap up to 2 cap is folded back once by subtracting cap, shown by a curved arrow labelled minus cap, once. Past 2 cap the line is dashed and marked with a cross and the words outside the precondition: there one subtraction is not enough, which is the input of commit b, wrapAdd 8 6 13.</desc>
+  <defs>
+    <marker id="i88bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="12" y="18">WHY ONE SUBTRACTION IS ENOUGH</text>
+  <text class="fig-muted" x="12" y="34">i &lt; cap and n ≤ cap, so i + n &lt; 2·cap</text>
+  <path class="fig-arrow" d="M160 95 C 140 70, 90 70, 70 93" marker-end="url(#i88bah)"/>
+  <text class="fig-ink" x="115" y="62" text-anchor="middle">− cap, once</text>
+  <path class="fig-line" d="M20 100 H200"/>
+  <path class="fig-open" d="M200 100 H288"/>
+  <path class="fig-line" d="M20 94 V106 M110 94 V106 M200 94 V106"/>
+  <text class="fig-muted" x="20" y="120" text-anchor="middle">0</text>
+  <text class="fig-muted" x="110" y="120" text-anchor="middle">cap</text>
+  <text class="fig-muted" x="200" y="120" text-anchor="middle">2·cap</text>
+  <text class="fig-ink" x="65" y="138" text-anchor="middle">kept</text>
+  <text class="fig-ink" x="155" y="138" text-anchor="middle">folded once</text>
+  <text class="fig-failed" x="250" y="74" text-anchor="middle">✗ outside the</text>
+  <text class="fig-failed" x="250" y="87" text-anchor="middle">precondition</text>
+</svg>

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 20-03-ex1 · model answer
+
+I proved that counting a response, `bumpBucket hist i`, keeps the number of buckets, and that `addBucket` adds exactly one. Neither proof is mine: `Array.size_modify` says that modifying any element of any array keeps its size, and `Array.size_push` says a push adds one. The search failed at first because the goal said `bumpBucket`, a name of this file that no library lemma mentions; after `unfold bumpBucket` the goal showed `Array.modify`, and `exact?` found the fact. Changing `bumpBucket` to push a new bucket instead of modifying one would break the first theorem. The proofs say nothing about which bucket was bumped, about an index past the end (which leaves the array as it was, so the size fact still holds), or about whether the compiled program updates the array in place.

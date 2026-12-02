@@ -1,0 +1,10 @@
+35-03-ex2  BoundTheHead.lean  (theorem prefix_bounded, theorem holds_const, theorem holds_alt, theorem kills_counting, theorem kills_below, theorem bounded_of_tendsTo, theorem bounds_every_term, def Bounded)
+elaborated: no errors
+math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean:52:4: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean:62:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean:68:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean:74:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean:80:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean:88:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean:95:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

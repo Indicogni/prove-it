@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 34-01-st (read the proof state): a teammate's attempt that stops at `sorry`. The `sorry` is the
+# point; the answers are in the protected mirror of the item.
+expect = "sorry range_four_le"

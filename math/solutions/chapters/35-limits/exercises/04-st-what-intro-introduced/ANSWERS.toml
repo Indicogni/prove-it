@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-04-st. The state is generated/states/35-limits/examples/Bridge.json at
+# anchor b3: `case mp`, with h : TendsTo a L, ε : ℝ and hε : ε > 0. `constructor` on an `↔` names
+# its two goals mp (the forward direction, "modus ponens") and mpr. The lesson shows Bridge@b1 and
+# Bridge@b7, not b3 (fixer round 2 dropped the questions the page answers: the type of ε and the
+# rewrite step).
+# Plausible wrong answers and what they show: case_tag = "mpr" (the two directions swapped) or
+# "h" (the tag `use` leaves, carried over from other proofs); h_type = "Tendsto a atTop (nhds L)"
+# (the two sides of the ↔ swapped; M56); heps_type = "Set ℝ" (the TendstoUnfolds state carried
+# over without the rewrite).
+
+[case_tag]
+answer = ["mp", "case mp"]
+lesson = "35-04"
+hint = "read the first line of the state after the intro at b3; constructor names the two directions of an ↔"
+
+[h_type]
+answer = ["TendsTo a L", "h : TendsTo a L"]
+lesson = "35-04"
+hint = "the first direction assumes the left side of the ↔; copy the type after `h :`"
+
+[heps_type]
+answer = ["ε > 0", "eps > 0", "epsilon > 0", "0 < ε", "0 < eps", "0 < epsilon", "hε : ε > 0", "hε : 0 < ε", "ε>0", "0<ε"]
+lesson = "35-04"
+hint = "copy the type after `hε :` in the state after the intro at b3"

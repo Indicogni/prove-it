@@ -897,7 +897,7 @@ def checkItem (c : Ctx) (f : ItemFiles) (opts : CheckOpts) : IO (Array ItemResul
     let obs := if failed then { r.observed with failedChecks := r.observed.failedChecks.push "hidden-checks: a fixture failed" } else r.observed
     rs := rs.set! last { r with findings := r.findings ++ fx, met := r.met && !failed, observed := obs }
   if rs.size > 1 && rs.any (!·.starter) then
-    return rs.map fun r => if r.starter then { r with met := false } else r
+    return rs.map fun r => if r.starter then { r with met := false, waiting := r.met } else r
   return rs
 
 /-! ## Plain files (demos, examples, scratch) -/
@@ -1239,12 +1239,22 @@ def cmdCheck (c : Ctx) (args : List String) : IO UInt32 := do
   return (← runJobs c (← resolveJobs c target) { keep, reference }).1
 
 /-- `./prove check --all`: every item as shipped (compared with `expect`) and every protected
-solution graded as a reference (compared with `goal`), in both packages. -/
+solution graded as a reference (compared with `goal`), in both packages. A capstone's other Lean
+files (`templates/`, the canned replies under `impl/`), which a set run leaves out so that a
+learner's `--capstone` run never elaborates a reply unread, are checked here on their own when
+they have a sidecar, against its `expect` (AUTHORING §12 rule 1; policy-engine capstone review).
+A reply with no sidecar is one whose plain `./prove check` output is the learner's evidence (the
+essentials reply's "axioms outside this exercise's allow-list"), so a sidecar would change it. -/
 def cmdCheckAll (c : Ctx) (_args : List String) : IO UInt32 := do
   let mut jobs := #[]
   for p in [Package.core, .math] do
     if ← (c.layout.chaptersDir p).isDir then jobs := jobs ++ (← jobsUnder c (c.layout.chaptersDir p))
-  for d in ← setFolders c do jobs := jobs ++ (← setJobs c d none)
+  for d in ← setFolders c do
+    jobs := jobs ++ (← setJobs c d none)
+    if ((relOf c d).splitOn "/").contains "capstones" then
+      for j in ← jobsUnder c d do
+        if let .file p := j then
+          if ← (p.withExtension "check.toml").pathExists then jobs := jobs.push j
   let items := jobs.filter (· matches .item _)
   let (a, _) ← runJobs c jobs {}
   IO.println "\nreference solutions"

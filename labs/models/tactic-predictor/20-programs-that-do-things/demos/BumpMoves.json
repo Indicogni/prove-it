@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 20-03: the same moves on the bump_count goal at anchor k1 (key type deriving BEq, Hashable) and k2 (deriving DecidableEq, Hashable). It settles commit b's counter as a theorem. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/20-programs-that-do-things/demos/BumpMoves.json.",
+  "anchors": [
+    {
+      "anchor": "k1",
+      "prompt": "The client id says deriving BEq, Hashable. Show that a bump adds one to this client's count. Which moves close the goal?",
+      "candidates": [
+        "simp [bump]",
+        "exact Std.HashMap.getD_insert_self",
+        "simp only [bump]",
+        "rw [bump, Std.HashMap.getD_insert_self]",
+        "simp [bump, Std.HashMap.getD_insert]"
+      ]
+    },
+    {
+      "anchor": "k2",
+      "prompt": "The same goal, but the client id says deriving DecidableEq, Hashable. Which moves close it now?",
+      "candidates": [
+        "simp [bump]",
+        "exact Std.HashMap.getD_insert_self",
+        "simp only [bump]",
+        "rw [bump, Std.HashMap.getD_insert_self]",
+        "simp [bump, Std.HashMap.getD_insert]"
+      ]
+    }
+  ]
+}

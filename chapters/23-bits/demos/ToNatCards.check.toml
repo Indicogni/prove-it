@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-01 `#check` cards (AUTHORING §3.7 rule 6) for the toNat bridge lemmas used in 23-01 and 23-04
+# and by the gate's reference: addition carries `% 2 ^ 64`; subtraction needs `b ≤ a`; `≤` moves
+# to Nat with no condition; every value is below 2 ^ 64; division needs nothing. Pinned.
+expect = "pass"

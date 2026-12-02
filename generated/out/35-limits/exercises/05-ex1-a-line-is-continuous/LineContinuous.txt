@@ -1,0 +1,4 @@
+35-05-ex1  LineContinuous.lean  (theorem line_contAt)
+elaborated: no errors
+math/chapters/35-limits/exercises/05-ex1-a-line-is-continuous/LineContinuous.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry line_contAt); fill the GAP regions next

@@ -7,6 +7,7 @@
   "folder": "chapters/25-refinement",
   "package": "core",
   "block": "software",
+  "part": "",
   "tags": [
     "software",
     "core"
@@ -41,9 +42,112 @@
   ],
   "figures_home": [
     "I87",
+    "I87b",
     "I88",
+    "I88b",
     "I89",
-    "I90"
+    "I90",
+    "I2501",
+    "I2501b",
+    "I86b"
+  ],
+  "local_tags": [
+    {
+      "tag": "refine-equal-states",
+      "lesson": "25-01",
+      "belief": "Refinement means the implementation's state equals the model's state.",
+      "truth": "The two states have different types; the abstraction function maps the implementation's state to a model state, and only that image is compared."
+    },
+    {
+      "tag": "view-is-one-to-one",
+      "lesson": "25-01",
+      "belief": "Each model state comes from exactly one implementation state, so the abstraction function can be run backwards.",
+      "truth": "The abstraction function is many-to-one: many logs (or buffers) stand for the same model state, and nothing needs to go back."
+    },
+    {
+      "tag": "square-per-op-is-enough-alone",
+      "lesson": "25-01",
+      "belief": "A square for each operation says nothing about long sequences; those need their own tests.",
+      "truth": "Induction on the operation list glues one square per operation into a theorem about every sequence."
+    },
+    {
+      "tag": "square-needs-induction",
+      "lesson": "25-01",
+      "belief": "Every square about a list-backed structure needs induction on the list.",
+      "truth": "When the operation touches only the front of the log and the abstraction function reads the front first, both sides unfold to the same term and `rfl` closes the square; induction is for statements about whole sequences, such as `view_run`."
+    },
+    {
+      "tag": "rfl-stops-at-if",
+      "lesson": "25-01",
+      "belief": "`rfl` cannot close a goal whose sides contain an `if`; the cases must be split first.",
+      "truth": "`rfl` compares the two sides after unfolding definitions; when both unfold to the same `if` with the same branches, it closes the goal without any split."
+    },
+    {
+      "tag": "ring-needs-own-spec",
+      "lesson": "25-02",
+      "belief": "A ring buffer needs its own specification of slots, head and wrap-around.",
+      "truth": "Its specification is the list queue; slots and wrap-around appear only in the abstraction function and the invariant."
+    },
+    {
+      "tag": "square-holds-on-junk",
+      "lesson": "25-02",
+      "belief": "The square must hold for every value of the structure, including ones no operation can produce.",
+      "truth": "It is proved for states that satisfy the representation invariant; the operations keep the invariant, and the empty buffer starts in it."
+    },
+    {
+      "tag": "omega-knows-mod",
+      "lesson": "25-02",
+      "belief": "`omega` reasons about `%` with any divisor.",
+      "truth": "`omega` handles `%` by a numeral; `(i + n) % cap` with a variable `cap` is an unknown number to it."
+    },
+    {
+      "tag": "false-not-unproved",
+      "lesson": "25-02",
+      "belief": "When an automatic tactic fails, the statement is false.",
+      "truth": "A failure means the tactic found no proof in its territory; the counterexample `omega` prints is over its atoms and may not be a real one."
+    },
+    {
+      "tag": "fast-equals-spec-everywhere",
+      "lesson": "25-02",
+      "belief": "A fast replacement agrees with the slow definition on every input.",
+      "truth": "It agrees where its precondition holds (`wrapAdd` needs `i < cap` and `n ≤ cap`); outside it the two can differ, which is why the invariant keeps every call inside."
+    },
+    {
+      "tag": "stutter-needs-no-proof",
+      "lesson": "25-03",
+      "belief": "A step that leaves the model unchanged does nothing, so there is nothing to prove.",
+      "truth": "It changes the implementation; that the abstraction function maps it to the same model state is a theorem, and a wrong compaction breaks it."
+    },
+    {
+      "tag": "tombstone-is-garbage",
+      "lesson": "25-03",
+      "belief": "Compaction can throw away delete markers (tombstones) at any time, because a deleted key has no value.",
+      "truth": "A tombstone hides every older write to its key; it may go only once no older entry for that key remains in the log."
+    },
+    {
+      "tag": "implemented-by-checked",
+      "lesson": "25-04",
+      "belief": "Lean checks that an `implemented_by` function computes the same results as the definition it replaces.",
+      "truth": "Lean checks only that the two have the same type; nothing relates their results."
+    },
+    {
+      "tag": "axioms-show-swap",
+      "lesson": "25-04",
+      "belief": "`#print axioms` reveals an `implemented_by` swap.",
+      "truth": "The swap adds no axiom; a theorem about the spec has the same axiom list with or without it."
+    },
+    {
+      "tag": "oracle-checks-the-model",
+      "lesson": "25-05",
+      "belief": "When the implementation agrees with the model on every test, the implementation does what users need.",
+      "truth": "It agrees with the model on the inputs tried; whether the model says what users need is a separate question, the model gap."
+    },
+    {
+      "tag": "bug-in-one-step",
+      "lesson": "25-05",
+      "belief": "A failing request sequence shrinks to the single request that is wrong.",
+      "truth": "A bug in a step that changes state shows only after the steps that build that state; the shortest failing sequence here needs several requests."
+    }
   ],
   "lessons": [
     {
@@ -66,6 +170,9 @@
       "figures": [
         {
           "id": "I87"
+        },
+        {
+          "id": "I2501"
         }
       ],
       "milestone": 0
@@ -86,6 +193,9 @@
       "figures": [
         {
           "id": "I88"
+        },
+        {
+          "id": "I88b"
         }
       ],
       "milestone": 0
@@ -105,7 +215,10 @@
       "misconceptions": [],
       "figures": [
         {
-          "id": "I87"
+          "id": "I87b"
+        },
+        {
+          "id": "I2501b"
         }
       ],
       "milestone": 0
@@ -153,7 +266,7 @@
       ],
       "figures": [
         {
-          "id": "I86"
+          "id": "I86b"
         },
         {
           "id": "I90"

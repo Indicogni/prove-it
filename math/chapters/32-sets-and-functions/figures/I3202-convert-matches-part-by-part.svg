@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>convert lines up the goal and the fact part by part and leaves each mismatch for you; using 1 stops at the arguments of the membership, while going deeper can leave pairings that are false</title>
+  <desc>Depth 0, the whole statements side by side: the goal x * 2 ∈ f '' s and the fact 2 * x ∈ f '' s. Both have the same head, membership, so convert compares their arguments. Depth 1, the arguments of membership: f '' s against f '' s is identical, so nothing is left there; x * 2 against 2 * x differ, and that pairing, x * 2 with 2 * x, is left for you; it is true for every x. A horizontal line labelled using 1 stops here runs under that row. Depth 2, without using: x * 2 and 2 * x have the same head, times, so convert pairs their arguments in order: x with 2, which is false when x is 3, and 2 with x, also false when x is 3. Each pairing left for you is drawn as a dotted card. Bottom notes: convert matches the head, then each argument; using n stops the matching at depth n.</desc>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">convert lines up two terms part by part</text>
+  <text class="fig-label" x="16" y="42">DEPTH 0</text>
+  <g class="fig-card"><rect x="12" y="50" width="118" height="26" rx="6"/></g>
+  <text class="fig-goal" x="71" y="67" text-anchor="middle">x * 2 ∈ f '' s</text>
+  <g class="fig-card"><rect x="170" y="50" width="118" height="26" rx="6"/></g>
+  <text class="fig-goal" x="229" y="67" text-anchor="middle">2 * x ∈ f '' s</text>
+  <text class="fig-muted" x="150" y="67" text-anchor="middle">vs</text>
+  <text class="fig-muted" x="71" y="90" text-anchor="middle">goal</text>
+  <text class="fig-muted" x="229" y="90" text-anchor="middle">fact</text>
+  <text class="fig-muted" x="150" y="104" text-anchor="middle">same head ∈: compare its arguments;</text>
+  <text class="fig-muted" x="150" y="118" text-anchor="middle">f '' s with f '' s: identical</text>
+
+  <text class="fig-label" x="16" y="134">DEPTH 1</text>
+  <g class="fig-card"><rect x="12" y="142" width="56" height="26" rx="6"/></g>
+  <text class="fig-goal" x="40" y="159" text-anchor="middle">x * 2</text>
+  <g class="fig-card"><rect x="232" y="142" width="56" height="26" rx="6"/></g>
+  <text class="fig-goal" x="260" y="159" text-anchor="middle">2 * x</text>
+  <rect class="fig-open" x="80" y="138" width="140" height="44" rx="6"/>
+  <text class="fig-goal" x="150" y="154" text-anchor="middle">x * 2 with 2 * x</text>
+  <text class="fig-muted" x="150" y="170" text-anchor="middle">left for you: true</text>
+  <path class="fig-arrow" d="M68 155 L80 155"/>
+  <path class="fig-arrow" d="M220 155 L232 155"/>
+
+  <path class="fig-line-accent" d="M8 200 L292 200"/>
+  <text class="fig-label" x="150" y="194" text-anchor="middle">using 1 stops here</text>
+
+  <text class="fig-muted" x="150" y="214" text-anchor="middle">without using: same head *, go on</text>
+  <text class="fig-label" x="30" y="230">DEPTH 2</text>
+  <path class="fig-line" d="M22 168 L22 307"/>
+  <path class="fig-line" d="M22 253 L32 253"/>
+  <path class="fig-line" d="M22 307 L32 307"/>
+  <g class="fig-card"><rect x="32" y="242" width="28" height="22" rx="5"/></g>
+  <text class="fig-goal" x="46" y="257" text-anchor="middle">x</text>
+  <g class="fig-card"><rect x="32" y="296" width="28" height="22" rx="5"/></g>
+  <text class="fig-goal" x="46" y="311" text-anchor="middle">2</text>
+  <path class="fig-line" d="M278 168 L278 307"/>
+  <path class="fig-line" d="M278 253 L268 253"/>
+  <path class="fig-line" d="M278 307 L268 307"/>
+  <g class="fig-card"><rect x="240" y="242" width="28" height="22" rx="5"/></g>
+  <text class="fig-goal" x="254" y="257" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="240" y="296" width="28" height="22" rx="5"/></g>
+  <text class="fig-goal" x="254" y="311" text-anchor="middle">x</text>
+  <rect class="fig-open" x="80" y="232" width="140" height="44" rx="6"/>
+  <text class="fig-goal" x="150" y="248" text-anchor="middle">x with 2</text>
+  <text class="fig-muted" x="150" y="264" text-anchor="middle">false when x is 3</text>
+  <path class="fig-arrow" d="M60 253 L80 253"/>
+  <path class="fig-arrow" d="M220 253 L240 253"/>
+  <rect class="fig-open" x="80" y="286" width="140" height="44" rx="6"/>
+  <text class="fig-goal" x="150" y="302" text-anchor="middle">2 with x</text>
+  <text class="fig-muted" x="150" y="318" text-anchor="middle">false when x is 3</text>
+  <path class="fig-arrow" d="M60 307 L80 307"/>
+  <path class="fig-arrow" d="M220 307 L240 307"/>
+
+  <text class="fig-muted" x="150" y="352" text-anchor="middle">dotted: a pairing left for you to prove</text>
+  <text class="fig-goal" x="150" y="372" text-anchor="middle">convert matches the head, then each</text>
+  <text class="fig-goal" x="150" y="388" text-anchor="middle">argument; using n stops at depth n</text>
+</svg>

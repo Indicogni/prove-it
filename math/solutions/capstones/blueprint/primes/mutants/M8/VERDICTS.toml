@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+[handoff]
+verdict  = "accept"
+evidence = "./prove ai-check math/capstones/blueprint/impl/agent-handoff/PrimesThreeModFour.lean --against my-proofs/capstone/CONTRACT.lean"

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Used by the 31-01 LAB (Evaluation Stepper, model
+# labs/models/evaluation-stepper/31-numbers-and-casts/demos/MidpointFrames.json) and by commit b
+# (the `#eval` at anchor e2). `mid 3 8` comes to 5, between the two arguments; `mid 8 3` comes to 8,
+# because `3 - 8` stops at 0 in ℕ, so the probe lands on `lo` and outside the range. The third
+# trace rebuilds -7 from Lean's integer quotient and remainder (-4 and 1). Every neighbouring pair
+# of frames is checked by rfl (./prove dev labs). Owned by the 31-01 builder.
+expect = "pass"

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Mathlib represents a real number by a Cauchy sequence of
+# rationals (a quotient of such sequences). `#eval` prints the first terms of a representative;
+# the `sorry` in the printout marks that this is a display, not a Lean term you could paste back.
+# Addition and multiplication run on the sequences. Division does not: the inverse must check
+# whether the number is 0, Mathlib makes that check with classical logic, and the compiler refuses
+# it (`RealNoEval.lean`). A finite prefix never decides equality of two reals (I3101).
+expect = "pass"

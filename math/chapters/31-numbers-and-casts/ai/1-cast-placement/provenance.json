@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 31-02. The flaw is a moved cast: the restatement subtracts in ℕ, where 0 - 1 stops at 0, and casts afterwards, so it gives 0 for the empty list where the contract gives -1. The message claims the cast commutes with subtraction; the offered theorem covers lengths of the form m + 1 only. The kill at length 0 reveals it."
+}

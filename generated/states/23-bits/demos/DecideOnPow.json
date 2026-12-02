@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [14, 2, 14, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+     "severity": "error",
+     "range": [14, 2, 14, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "DecideOnPow.hook_passes",
+   "closed": [],
+   "before":
+   [{"text": "⊢ canAfford 100 (2 ^ 64 - 1) 2 = true",
+     "target": "canAfford 100 (2 ^ 64 - 1) 2 = true",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/DecideOnPow",
+ "decl": "DecideOnPow.hook_passes"}

@@ -1,0 +1,15 @@
+23-review  MidpointSpec.lean  (theorem spec_ref, statement spec)
+elaborated: no errors
+starter state not as expected: expected survives spec, got 11 failed checks
+  policy: `2 ^ 64` is not part of the course yet, so it cannot be used here (construct `^`) (line 22, MidpointSpec.spec)
+  policy: `UInt64.toNat` is a real library name, but it is not introduced in the course yet, so it cannot be used here; write it from what the course has introduced (line 22, MidpointSpec.spec)
+  policy: `UInt64` is a real library name, but it is not introduced in the course yet, so it cannot be used here; write it from what the course has introduced (line 22, MidpointSpec.spec)
+  policy: `UInt64.toNat_sub_of_le` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced (line 30, MidpointSpec.spec_ref)
+  policy: `UInt64` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced (line 31, MidpointSpec.spec_ref)
+  policy: `UInt64.toNat` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced (line 31, MidpointSpec.spec_ref)
+  policy: `UInt64.le_iff_toNat_le` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced (line 32, MidpointSpec.spec_ref)
+  policy: `UInt64.le_iff_toNat_le` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced (line 33, MidpointSpec.spec_ref)
+  policy: `UInt64.toNat_div` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced (line 34, MidpointSpec.spec_ref)
+  policy: `UInt64.toNat_add` is a real library name, but it is not introduced in the course yet, so it cannot be used here; prove the step from what the course has introduced (line 34, MidpointSpec.spec_ref)
+  mutation: `spec` still accepts a wrong version of `midSafe`: Uses the textbook midpoint `(lo + hi) / 2`: shorter, and our offsets are nowhere near `2 ^ 64`. (line 21, spec)
+    revisit 23-02: https://indicogni.com/learn/prove-it/23-02

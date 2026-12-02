@@ -1,0 +1,6 @@
+26-02-ex2  RulesAndCode.lean  (theorem next_sound, theorem next_complete, theorem next_complete_witness, theorem next_sound_witness, def next)
+elaborated: no errors
+chapters/26-state-machines/exercises/02-ex2-rules-and-code-agree/RulesAndCode.lean:43:4: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/02-ex2-rules-and-code-agree/RulesAndCode.lean:49:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/02-ex2-rules-and-code-agree/RulesAndCode.lean:55:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

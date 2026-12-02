@@ -1,0 +1,15 @@
+33-number-theory/demos/EuclidStuckAttempt  EuclidStuckAttempt.lean
+elaborated: 2 errors (line 22: Tactic `decide` failed to reduce)
+math/chapters/33-number-theory/demos/EuclidStuckAttempt.lean:22:2: error: Tactic `decide` failed to reduce
+  @decide (euclid 30 12 = 6) (instDecidableEqNat (euclid 30 12) 6)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at
+  (euclid 30 12).beq 6
+math/chapters/33-number-theory/demos/EuclidStuckAttempt.lean:26:2: error: Tactic `rfl` failed: The left-hand side
+  euclid 30 12
+is not definitionally equal to the right-hand side
+  6
+
+⊢ euclid 30 12 = 6
+as expected: error decide-stuck

@@ -1,0 +1,30 @@
+31-numbers-and-casts/demos/TerritoryBorders  TerritoryBorders.lean
+elaborated: 9 errors (line 25: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:25:89: error: unsolved goals
+a b : ℝ
+⊢ (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:28:58: error: unsolved goals
+x : ℝ
+h : 0 < x
+⊢ 0 < x
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:31:53: error: unsolved goals
+x : ℝ
+⊢ 0 ≤ x ^ 2
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:34:49: error: unsolved goals
+x : ℝ
+⊢ 0 ≤ x ^ 2
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:37:63: error: unsolved goals
+a b : ℝ
+⊢ a * b * 2 ≤ a ^ 2 + b ^ 2
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:41:2: error: linarith failed to find a contradiction
+a b : ℝ
+a✝ : a ^ 2 + b ^ 2 < 2 * a * b
+⊢ False
+failed
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:43:67: error: unsolved goals
+a b : ℝ
+⊢ 2 * a * b ≤ a ^ 2 + b ^ 2
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:47:2: error: not a positivity goal
+math/chapters/31-numbers-and-casts/demos/TerritoryBorders.lean:50:2: error: omega could not prove the goal:
+No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
+as expected: unsolved

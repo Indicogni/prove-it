@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Maintainer evidence for 25-ai2 ANSWER.md.
+expect = "pass"

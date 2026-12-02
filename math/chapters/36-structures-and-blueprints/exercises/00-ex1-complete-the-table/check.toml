@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 36-00-ex1 (warm-up, answers only): four products of the square's moves, graded against the
+# protected ANSWERS.toml in the solutions mirror. Lesson 36-00 is a paper lesson with no Lean to
+# write (CURRICULUM §4.6, lane first-time).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

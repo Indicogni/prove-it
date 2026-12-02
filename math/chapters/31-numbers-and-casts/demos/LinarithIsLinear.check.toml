@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03: `linarith` adds up the hypotheses, each
+# scaled by a constant, to reach a contradiction with the negated goal. It treats a product or a
+# power of variables as one opaque unknown, so `0 ≤ x ^ 2` is out of its reach although it is
+# true. The sidecar expects the failure; the message shows the negated goal `linarith` started
+# from.
+expect = "error unclassified linarith failed"

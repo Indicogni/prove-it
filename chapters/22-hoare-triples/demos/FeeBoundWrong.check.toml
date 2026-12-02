@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 22-02 read-the-error: the bound written as 400 instead of 500. The first omega failure is the
+# capped branch (fee above 500); the second is a fee between 401 and 500.
+expect = "error omega-failed"

@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 31-03, territory mode: at each anchor the learner picks the candidates whose territory fits the goal. ./prove dev labs runs every candidate where the file's own step starts and writes generated/labs/tactic-predictor/31-numbers-and-casts/examples/Territories.json. Territory mode needs exactly one closing candidate per anchor (DECISIONS/open-10-engine-requests.md §5.6), so the plain ring identity (a + b) ^ 2 = ... (closed by ring and linarith) and the bare (0.1 + 0.2 : ℝ) = 0.3 (closed by norm_num, ring and linarith) are not anchors; t2 (a power with a variable exponent) is ring's alone and t5 (two decimal facts joined by ∧) is norm_num's alone. t6 (the mean of three, a second linarith goal) is there so that the five tools and the anchors do not pair off one to one. Prompts are neutral: they name no territory.",
+  "mode": "territory",
+  "anchors": [
+    {
+      "anchor": "t1",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "ring",
+        "linarith",
+        "norm_num",
+        "positivity",
+        "omega"
+      ]
+    },
+    {
+      "anchor": "t2",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "ring",
+        "linarith",
+        "norm_num",
+        "positivity",
+        "omega"
+      ]
+    },
+    {
+      "anchor": "t3",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "ring",
+        "linarith",
+        "norm_num",
+        "positivity",
+        "omega"
+      ]
+    },
+    {
+      "anchor": "t4",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "ring",
+        "linarith",
+        "norm_num",
+        "positivity",
+        "omega"
+      ]
+    },
+    {
+      "anchor": "t5",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "ring",
+        "linarith",
+        "norm_num",
+        "positivity",
+        "omega"
+      ]
+    },
+    {
+      "anchor": "t6",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "ring",
+        "linarith",
+        "norm_num",
+        "positivity",
+        "omega"
+      ]
+    }
+  ]
+}

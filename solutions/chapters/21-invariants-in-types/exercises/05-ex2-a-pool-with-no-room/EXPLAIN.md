@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-05-ex2 · model answer
+
+`acquire_none_of_zero` says that a pool configured with no connections never hands one out. The capacity is part of the type of `p`, so `rw [h]` would have to change that type and refuses; `subst h` replaces `cap` by `0` everywhere at once, and after `unfold Pool.acquire` the check `p.inUse < 0` is false, which `simp` knows. Beside the type, `acquire_zero` needs no such step: `0` is an argument like any other. `dropOldest_room` needs the window's list and its proof taken apart together, because the proof `hfits` must talk about the same `oldest :: rest` that `dropOldest'` drops from; the empty case contradicts `h`, and in the other case `simp at hfits` turns the length into `rest.length + 1`, so `omega` finishes. None of this says how many connections the service should have, or which messages deserve a place in the window.

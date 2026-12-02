@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [15, 2, 15, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "MidFourDecide.midSafe4_in_range",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ ∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midSafe4 lo hi ∧ midSafe4 lo hi ≤ hi",
+     "target":
+     "∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midSafe4 lo hi ∧ midSafe4 lo hi ≤ hi",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/MidFourDecide",
+ "decl": "MidFourDecide.midSafe4_in_range"}

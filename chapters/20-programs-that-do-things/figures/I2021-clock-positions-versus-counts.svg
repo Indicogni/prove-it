@@ -1,0 +1,34 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 246" role="img">
+  <title>The counts 1 and 13 land on the same clock position, so they are == by position, yet they are not equal</title>
+  <desc>A clock face with twelve marks; 12, 3, 6 and 9 are labelled. One dot sits at the mark for one o'clock, and a label beside it reads: count 1 and count 13, one position. Below the clock, two rows: 13 == 1 is a test that computes true, because == compares positions, the counts modulo 12; 13 = 1 is a statement, not a test, and it is not provable, because the counts 13 and 1 differ.</desc>
+  <circle class="fig-line" cx="150" cy="92" r="62"/>
+  <line class="fig-line" x1="150.0" y1="30.0" x2="150.0" y2="37.0"/>
+  <line class="fig-line" x1="181.0" y1="38.3" x2="177.5" y2="44.4"/>
+  <line class="fig-line" x1="203.7" y1="61.0" x2="197.6" y2="64.5"/>
+  <line class="fig-line" x1="212.0" y1="92.0" x2="205.0" y2="92.0"/>
+  <line class="fig-line" x1="203.7" y1="123.0" x2="197.6" y2="119.5"/>
+  <line class="fig-line" x1="181.0" y1="145.7" x2="177.5" y2="139.6"/>
+  <line class="fig-line" x1="150.0" y1="154.0" x2="150.0" y2="147.0"/>
+  <line class="fig-line" x1="119.0" y1="145.7" x2="122.5" y2="139.6"/>
+  <line class="fig-line" x1="96.3" y1="123.0" x2="102.4" y2="119.5"/>
+  <line class="fig-line" x1="88.0" y1="92.0" x2="95.0" y2="92.0"/>
+  <line class="fig-line" x1="96.3" y1="61.0" x2="102.4" y2="64.5"/>
+  <line class="fig-line" x1="119.0" y1="38.3" x2="122.5" y2="44.4"/>
+  <text class="fig-muted" x="150.0" y="52.0" text-anchor="middle">12</text>
+  <text class="fig-muted" x="194.0" y="96.0" text-anchor="middle">3</text>
+  <text class="fig-muted" x="150.0" y="140.0" text-anchor="middle">6</text>
+  <text class="fig-muted" x="106.0" y="96.0" text-anchor="middle">9</text>
+  <circle class="fig-dot" cx="181.0" cy="38.3" r="5"/>
+  <line class="fig-line" x1="186.0" y1="35.3" x2="210" y2="22"/>
+  <text class="fig-ink" x="214" y="18">count 1</text>
+  <text class="fig-ink" x="214" y="31">count 13</text>
+  <text class="fig-muted" x="214" y="44">one position</text>
+  <line class="fig-line" x1="4" y1="170" x2="296" y2="170"/>
+  <text class="fig-goal" x="8" y="192">13 == 1</text>
+  <text class="fig-closed" x="80" y="192">true</text>
+  <text class="fig-muted" x="136" y="192">same position (mod 12)</text>
+  <text class="fig-goal" x="8" y="218">13 = 1</text>
+  <text class="fig-failed" x="80" y="218">✗ not provable</text>
+  <text class="fig-muted" x="80" y="234">a statement; counts 13 ≠ 1</text>
+</svg>

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-mx · Model answer
+
+`decodeFrame_encodeShort` is the stream round trip of 24-02 with the cap moved into the payload's type. Taking `p` apart gives the byte string and the proof that it fits. The frame of `p.val` followed by `rest` is the length byte in front of `p.val ++ rest`, so `decodeFrame` reads `(UInt8.ofNat p.val.length).toNat` bytes. `p.property` is exactly the hypothesis `toNat_lenByte` needs to turn that back into `p.val.length`, and `takeExact_append` finishes. The witness applies the theorem at 255 zero bytes and proves they fit, so the type is not empty at its edge. The cap is now checked once, where a value of the subtype is built, instead of at every call of the encoder; the proof does not establish anything about the code that builds those values from raw input, or about payloads that do not fit.

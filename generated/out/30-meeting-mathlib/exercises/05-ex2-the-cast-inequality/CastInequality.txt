@@ -1,0 +1,5 @@
+30-05-ex2  CastInequality.lean  (theorem two_mul_le_cast_sum, theorem cast_of_difference, theorem cast_of_difference_witness)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/05-ex2-the-cast-inequality/CastInequality.lean:15:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/05-ex2-the-cast-inequality/CastInequality.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_mul_le_cast_sum cast_of_difference cast_of_difference_witness); fill the GAP regions next

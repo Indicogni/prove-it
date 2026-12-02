@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the state after `simp only [nextDelay, wp]` in
+# Backoff.lean first (cursor at the end of that line, or `./prove goals` with its line number).
+
+# `wp` works backward through the two assignments. Which one did it process first? Write the field
+# that assignment sets: attempt or delay.
+[substituted_first]
+answer = ""
+
+# How many goals are open right after `split` on that state? Write a number in digits.
+[goals_after_split]
+answer = ""

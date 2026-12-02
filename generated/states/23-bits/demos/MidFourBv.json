@@ -1,0 +1,55 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold midSafe4",
+   "range": [16, 2, 16, 17],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "MidFourBv.midSafe4_in_range",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ ∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midSafe4 lo hi ∧ midSafe4 lo hi ≤ hi",
+     "target":
+     "∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midSafe4 lo hi ∧ midSafe4 lo hi ≤ hi",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "⊢ ∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "target":
+     "∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}]},
+  {"tactic": "bv_decide",
+   "range": [17, 2, 17, 11],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "bvDecide",
+   "failed": false,
+   "decl": "MidFourBv.midSafe4_in_range",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "⊢ ∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "target":
+     "∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/MidFourBv",
+ "decl": "MidFourBv.midSafe4_in_range"}

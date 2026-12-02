@@ -1,0 +1,11 @@
+22-hoare-triples/demos/UploadNoBound  UploadNoBound.lean
+elaborated: 1 error (line 173: omega could not prove the goal:)
+chapters/22-hoare-triples/demos/UploadNoBound.lean:173:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑s.offset
+ b := ↑s.size
+as expected: error omega-failed

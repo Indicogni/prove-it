@@ -1,0 +1,4 @@
+20-04-st  ShellReading.lean  (theorem main_wiring)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/04-st-what-main-is-made-of/ShellReading.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry main_wiring); fill the GAP regions next

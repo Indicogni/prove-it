@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>In ZMod 4 the numerals 7, 3 and −1 name one element, while % on ℕ is a function that sends the number 7 to the different number 3; a cast lemma links the two</title>
+  <desc>Two panels, one for each meaning of "mod 4". Top panel, ZMod 4, a type with four elements: a clock with four positions, 0 at the top, 1 on the right, 2 at the bottom and 3 on the left, and an arrow marked plus 1 that turns clockwise. Beside the clock, a list of the numerals that land on each element: 0, 4 and 8 on 0; 1, 5 and 9 on 1; 2, 6 and 10 on 2; 3, 7 and minus 1 on 3. Position 3 and its row are highlighted. Under the clock: 7 equals 3 in ZMod 4, one element. Between the panels, a dashed link labelled "the cast lemma links them": cast a equals cast b exactly when a % 4 equals b % 4. Bottom panel, % on ℕ, a function from a number to a number: a number line from 0 to 8 with 3 and 7 highlighted and an arrow labelled 7 % 4 from 7 back to 3. Under it: 7 and 3 stay two different numbers.</desc>
+  <defs>
+    <marker id="i105ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">two meanings of "mod 4"</text>
+  <rect class="fig-fill" x="6" y="28" width="288" height="168" rx="10"/>
+  <text class="fig-label" x="14" y="46">ZMOD 4</text>
+  <text class="fig-muted" x="14" y="60">a type with four elements that wrap</text>
+  <circle class="fig-line" cx="76" cy="124" r="40"/>
+  <circle class="fig-dot" cx="76" cy="84" r="4"/>
+  <circle class="fig-dot" cx="116" cy="124" r="4"/>
+  <circle class="fig-dot" cx="76" cy="164" r="4"/>
+  <circle class="fig-accent" cx="36" cy="124" r="6"/>
+  <text class="fig-ink" x="76" y="102" text-anchor="middle">0</text>
+  <text class="fig-ink" x="102" y="128" text-anchor="middle">1</text>
+  <text class="fig-ink" x="76" y="154" text-anchor="middle">2</text>
+  <text class="fig-mid" x="52" y="128" text-anchor="middle">3</text>
+  <path class="fig-arrow" d="M93.1 77 A50 50 0 0 1 123 106.9" marker-end="url(#i105ah)"/>
+  <text class="fig-muted" x="124" y="86">+1</text>
+  <text class="fig-muted" x="160" y="84">element: its names</text>
+  <text class="fig-ink" x="160" y="104">0: 0, 4, 8, …</text>
+  <text class="fig-ink" x="160" y="120">1: 1, 5, 9, …</text>
+  <text class="fig-ink" x="160" y="136">2: 2, 6, 10, …</text>
+  <text class="fig-mid" x="160" y="152">3: 3, 7, −1, …</text>
+  <text class="fig-goal" x="150" y="188" text-anchor="middle">7 = 3 in ZMod 4: one element</text>
+  <path class="fig-fence" d="M150 196 L150 206"/>
+  <text class="fig-label" x="150" y="219" text-anchor="middle">the cast lemma links them</text>
+  <text class="fig-muted" x="150" y="234" text-anchor="middle">↑a = ↑b in ZMod 4 ↔ a % 4 = b % 4</text>
+  <path class="fig-fence" d="M150 240 L150 252"/>
+  <rect class="fig-fill" x="6" y="252" width="288" height="112" rx="10"/>
+  <text class="fig-label" x="14" y="270">% ON ℕ</text>
+  <text class="fig-muted" x="14" y="284">a function: a number in, a number out</text>
+  <path class="fig-arrow" d="M244 320 Q184 292 124 320" marker-end="url(#i105ah)"/>
+  <text class="fig-label" x="184" y="300" text-anchor="middle">7 % 4</text>
+  <path class="fig-line" d="M18 328 L286 328"/>
+  <path class="fig-line" d="M24 324 L24 332 M56 324 L56 332 M88 324 L88 332 M120 324 L120 332 M152 324 L152 332 M184 324 L184 332 M216 324 L216 332 M248 324 L248 332 M280 324 L280 332"/>
+  <circle class="fig-accent" cx="120" cy="328" r="4"/>
+  <circle class="fig-accent" cx="248" cy="328" r="4"/>
+  <text class="fig-ink" x="24" y="345" text-anchor="middle">0</text>
+  <text class="fig-ink" x="56" y="345" text-anchor="middle">1</text>
+  <text class="fig-ink" x="88" y="345" text-anchor="middle">2</text>
+  <text class="fig-mid" x="120" y="345" text-anchor="middle">3</text>
+  <text class="fig-ink" x="152" y="345" text-anchor="middle">4</text>
+  <text class="fig-ink" x="184" y="345" text-anchor="middle">5</text>
+  <text class="fig-ink" x="216" y="345" text-anchor="middle">6</text>
+  <text class="fig-mid" x="248" y="345" text-anchor="middle">7</text>
+  <text class="fig-ink" x="280" y="345" text-anchor="middle">8</text>
+  <text class="fig-muted" x="150" y="360" text-anchor="middle">7 and 3 stay two different numbers</text>
+</svg>

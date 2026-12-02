@@ -1,0 +1,5 @@
+32-03-ex1  ImageInter.lean  (theorem image_inter_sub, theorem sub_preimage_image)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/03-ex1-image-of-an-intersection/ImageInter.lean:21:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/03-ex1-image-of-an-intersection/ImageInter.lean:35:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry image_inter_sub sub_preimage_image); fill the GAP regions next

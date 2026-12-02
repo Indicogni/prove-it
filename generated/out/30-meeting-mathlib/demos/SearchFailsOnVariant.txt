@@ -1,0 +1,4 @@
+30-meeting-mathlib/demos/SearchFailsOnVariant  SearchFailsOnVariant.lean
+elaborated: 1 error (line 12: `exact?` could not close the goal. Try `apply?` to see partial suggestions.)
+math/chapters/30-meeting-mathlib/demos/SearchFailsOnVariant.lean:12:2: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.
+as expected: error exact-search-failed

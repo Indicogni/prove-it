@@ -1,0 +1,5 @@
+33-05-ex3  ToyKeyCorrect.lean  (theorem rsa_mod_prime, theorem rsa_mod_prime_witness, theorem toy_rsa_correct)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/05-ex3-the-toy-key-works/ToyKeyCorrect.lean:19:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/exercises/05-ex3-the-toy-key-works/ToyKeyCorrect.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry rsa_mod_prime rsa_mod_prime_witness toy_rsa_correct); fill the GAP regions next

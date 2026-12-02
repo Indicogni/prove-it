@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 30-03 (tactic mode): the reordered inequality `a * b * 2 ≤ a ^ 2 + b ^ 2` at anchor r1 of math/chapters/30-meeting-mathlib/demos/SearchLadder.lean (before-state: the goal as stated; the proof there is an example, so the search cannot find the file's own statement). ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/30-meeting-mathlib/demos/SearchLadder.json. Left out on purpose: apply? (its report on this goal is very long) and hint (with no closing tactic it closes the goal with sorry, which the lab records as closed; demos/HintFindsNothing.lean pins it; DECISIONS/open-30-requests.md §10). Prompts name no answer.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "r1",
+      "prompt": "The reordered inequality, with the product written a * b * 2. Mathlib's lemma two_mul_le_add_sq states 2 * a * b ≤ a ^ 2 + b ^ 2. For each first move: does it close the goal, leave a goal (which one?), or fail?",
+      "candidates": [
+        "exact?",
+        "exact two_mul_le_add_sq a b",
+        "rw [← mul_assoc]",
+        "rw [mul_comm]",
+        "rw [mul_comm, ← mul_assoc]"
+      ]
+    }
+  ]
+}

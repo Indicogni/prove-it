@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 35-04-ex2 core: the difference law for Mathlib's Tendsto, by filters. The library's own
+# difference, sum and negation laws are refused, and filter_upwards must run in the proof.
+expect     = "sorry tendsto_sub' tendsto_sub'_witness"
+goal       = "pass"
+locked     = ["tendsto_sub'", "tendsto_sub'_witness"]
+witness    = ["tendsto_sub'_witness"]
+witness_applies = { "tendsto_sub'_witness" = "tendsto_sub'" }
+hypotheses = "all-used"
+search     = true # until DECISIONS/open-35-construct-rows.md lands
+tactics_require = { "tendsto_sub'" = ["filter_upwards"] }
+# The library's own laws and the continuity route around filter_upwards are refused item-wide,
+# helpers included (AUDIT-LOG/35, fixer round 1).
+constructs_deny = ["Filter.Tendsto.sub", "Filter.Tendsto.add", "Filter.Tendsto.neg", "Filter.Tendsto.sub_const", "Filter.Tendsto.const_sub", "Filter.Tendsto.comp", "Filter.Tendsto.prodMk_nhds", "Continuous.tendsto", "ContinuousSub.continuous_sub", "tendsto_sub_nhds_zero_iff"]
+constructs_deny_reason = "prove the difference law with filter_upwards; the library's own laws and continuity route skip it"

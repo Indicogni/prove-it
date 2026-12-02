@@ -1,0 +1,12 @@
+35-gate  OwnLimit.lean  (theorem holds_three, theorem holds_const, theorem kills_alt, theorem kills_counting, theorem kills_wrong_limit, theorem necessary, theorem sum_law, theorem bridge, def ConvergesTo)
+elaborated: no errors
+math/chapters/35-limits/gate/OwnLimit.lean:34:4: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:44:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:50:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:56:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:62:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:68:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:75:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:84:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/OwnLimit.lean:92:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

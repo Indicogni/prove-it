@@ -1,0 +1,15 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Edge service routing without the panic path: the backend index is a `Fin`, so every read is
+-- proved in range.
+
+/-- The backend at position `i`. The index is a `Fin backends.size`, so the read needs no check. -/
+def backendAt (backends : Array String) (i : Fin backends.size) : String :=
+  backends[i]
+
+/-- Round robin: request `n` goes to backend `n % backends.size`; with no backends there is no
+answer. The index carries its proof, `Nat.mod_lt n h`. -/
+def route (backends : Array String) (n : Nat) : Option String :=
+  if h : 0 < backends.size then
+    some (backendAt backends ⟨n % backends.size, Nat.mod_lt n h⟩)
+  else none

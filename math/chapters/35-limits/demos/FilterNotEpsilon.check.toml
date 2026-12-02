@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-04 :::read-the-error. `h` is not a function of a tolerance: its first explicit argument
+# is a proof that a set is a neighbourhood of L. Fix: `rw [Metric.tendsto_atTop] at h` first (or
+# use the bridge theorem), which states h with ε and N.
+expect = "error app-type-mismatch"

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 36-05-ex1 warm-up (stage IV: blank proofs from locked statements). A two-node blueprint: the
+# second statement must cite the first by name. The witnesses apply each locked theorem to the
+# remainders modulo 2 written multiplicatively, a group in which every element squares to 1.
+expect          = "sorry inv_self comm_of_sq inv_self_witness comm_of_sq_witness"
+goal            = "pass"
+locked          = ["inv_self", "comm_of_sq", "inv_self_witness", "comm_of_sq_witness"]
+witness         = ["inv_self_witness", "comm_of_sq_witness"]
+witness_applies = { inv_self_witness = "inv_self", comm_of_sq_witness = "comm_of_sq" }
+names_used      = { comm_of_sq = ["inv_self"] }
+hypotheses      = "all-used"
+search          = true
+imports         = ["Init", "Mathlib.Algebra.Group.Defs", "Mathlib.Data.ZMod.Defs"]

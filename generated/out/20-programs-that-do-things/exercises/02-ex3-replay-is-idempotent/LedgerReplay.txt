@@ -1,0 +1,7 @@
+20-02-ex3  LedgerReplay.lean  (theorem applyEntry_marks, theorem applyEntry_of_seen, theorem applyEntry_idem, theorem applyEntry_conserves)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/02-ex3-replay-is-idempotent/LedgerReplay.lean:44:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex3-replay-is-idempotent/LedgerReplay.lean:51:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex3-replay-is-idempotent/LedgerReplay.lean:58:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex3-replay-is-idempotent/LedgerReplay.lean:65:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry applyEntry_marks applyEntry_of_seen applyEntry_idem applyEntry_conserves applyEntry_of_seen_witness); fill the GAP regions next

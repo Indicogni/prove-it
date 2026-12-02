@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-05 PRACTICE trace of the Core's shipped reader (review
+# round 1): the three calls of `takeAcc 2 [] [7, 8, 9]` and the final reverse. `takeAcc` is the
+# Core's definition verbatim; no theorem about it here (the Core's helper is the learner's).
+expect = "pass"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 26-02 stretch (the chapter's one Stretch): soundness of the breadth-first checker. The learner
+# proves the four locked theorems; the witness applies the corollary to the expiry run, so it
+# needs bfs_sound and the two helpers underneath.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["replay_snoc", "successors_ok", "bfs_sound", "check_sound", "check_sound_witness"]
+witness         = ["check_sound_witness"]
+witness_applies = { check_sound_witness = "check_sound" }
+hypotheses      = "all-used"

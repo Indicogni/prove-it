@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 24-01 warm-up: two closed existence statements about decodeLoose. The learner picks each byte
+# string and lets `decide` check the parts. Both statements are false for the exact decoder.
+expect     = "sorry trailing_accepted short_accepted"
+goal       = "pass"
+locked     = ["trailing_accepted", "short_accepted"]
+witness    = "none reason=closed statements about concrete bytes: each theorem is itself an example"
+hypotheses = "all-used"

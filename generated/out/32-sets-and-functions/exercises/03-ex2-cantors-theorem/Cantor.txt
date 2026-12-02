@@ -1,0 +1,4 @@
+32-03-ex2  Cantor.lean  (theorem cantor)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/03-ex2-cantors-theorem/Cantor.lean:18:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cantor); fill the GAP regions next

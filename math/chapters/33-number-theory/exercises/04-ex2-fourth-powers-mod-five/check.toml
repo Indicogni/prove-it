@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 33-04-ex2 core (stage III: blank proofs from locked statements; helpers allowed). The ZMod 5
+# statement is supplied for the residue route; both routes are in the protected mirror's EXPLAIN.md. The search tactics and `aesop` are
+# denied. No hypotheses beyond a natural number.
+expect       = "sorry pow_four_zmod_five pow_four_mod_five"
+goal         = "pass"
+locked       = ["pow_four_zmod_five", "pow_four_mod_five"]
+witness      = "none reason=no hypotheses beyond a natural number"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["exact?", "apply?", "hint", "aesop"]

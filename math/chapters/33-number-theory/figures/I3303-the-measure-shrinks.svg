@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 346" role="img">
+  <title>Each call of Euclid's algorithm replaces b by a % b, which is smaller than b when b is not 0, so the measure b goes down at every call until it reaches 0; decreasing_by is the proof of that one step</title>
+  <desc>A column of five boxes, one per call of Euclid's algorithm on 252 and 198, each showing the pair (a, b): (252, 198), (198, 54), (54, 36), (36, 18) and (18, 0). A downward arrow between neighbouring boxes is labelled new b = a % b. Beside each box, its measure b: 198, 54, 36, 18 and 0. The last box, (18, 0), is outlined and marked stop: b is 0 and the algorithm returns 18. Below, a separate row compares the measures: 198 &gt; 54 &gt; 36 &gt; 18 &gt; 0. A footer says that decreasing_by proves a % b &lt; b, given b ≠ 0, the step Lean could not find by itself.</desc>
+  <defs>
+    <marker id="i3303ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">EUCLID ON 252 AND 198, CALL BY CALL</text>
+  <text class="fig-muted" x="110" y="28" text-anchor="middle">pair (a, b)</text>
+  <text class="fig-muted" x="236" y="28" text-anchor="middle">measure b</text>
+  <text class="fig-muted" x="54" y="52" text-anchor="end">call 1</text>
+  <g class="fig-card"><rect x="60" y="34" width="100" height="28" rx="4"/></g>
+  <text class="fig-ink" x="110" y="52" text-anchor="middle">(252, 198)</text>
+  <text class="fig-ink" x="236" y="52" text-anchor="middle">b = 198</text>
+  <path class="fig-arrow" d="M110 64 L110 80" marker-end="url(#i3303ah)"/>
+  <text class="fig-muted" x="118" y="76">new b = a % b</text>
+  <text class="fig-muted" x="54" y="100" text-anchor="end">call 2</text>
+  <g class="fig-card"><rect x="60" y="82" width="100" height="28" rx="4"/></g>
+  <text class="fig-ink" x="110" y="100" text-anchor="middle">(198, 54)</text>
+  <text class="fig-ink" x="236" y="100" text-anchor="middle">b = 54</text>
+  <path class="fig-arrow" d="M110 112 L110 128" marker-end="url(#i3303ah)"/>
+  <text class="fig-muted" x="118" y="124">new b = a % b</text>
+  <text class="fig-muted" x="54" y="148" text-anchor="end">call 3</text>
+  <g class="fig-card"><rect x="60" y="130" width="100" height="28" rx="4"/></g>
+  <text class="fig-ink" x="110" y="148" text-anchor="middle">(54, 36)</text>
+  <text class="fig-ink" x="236" y="148" text-anchor="middle">b = 36</text>
+  <path class="fig-arrow" d="M110 160 L110 176" marker-end="url(#i3303ah)"/>
+  <text class="fig-muted" x="118" y="172">new b = a % b</text>
+  <text class="fig-muted" x="54" y="196" text-anchor="end">call 4</text>
+  <g class="fig-card"><rect x="60" y="178" width="100" height="28" rx="4"/></g>
+  <text class="fig-ink" x="110" y="196" text-anchor="middle">(36, 18)</text>
+  <text class="fig-ink" x="236" y="196" text-anchor="middle">b = 18</text>
+  <path class="fig-arrow" d="M110 208 L110 224" marker-end="url(#i3303ah)"/>
+  <text class="fig-muted" x="118" y="220">new b = a % b</text>
+  <text class="fig-muted" x="54" y="244" text-anchor="end">call 5</text>
+  <rect class="fig-line-accent" x="60" y="226" width="100" height="28" rx="4"/>
+  <text class="fig-accent" x="110" y="244" text-anchor="middle">(18, 0)</text>
+  <text class="fig-accent" x="236" y="244" text-anchor="middle">b = 0: stop</text>
+  <text class="fig-muted" x="150" y="280" text-anchor="middle">the measures, compared:</text>
+  <text class="fig-goal" x="150" y="298" text-anchor="middle">198 &gt; 54 &gt; 36 &gt; 18 &gt; 0</text>
+  <text class="fig-ink" x="150" y="320" text-anchor="middle">decreasing_by proves a % b &lt; b, given b ≠ 0:</text>
+  <text class="fig-muted" x="150" y="337" text-anchor="middle">the step Lean could not find by itself</text>
+</svg>

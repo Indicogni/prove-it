@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/DropTheProof  DropTheProof.lean
+elaborated: no errors
+as expected: sorry statusEdited statusOr_full_noHyp pickNoName

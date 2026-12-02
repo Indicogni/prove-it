@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 488" role="img">
+  <title>A bv_decide proof never trusts the SAT solver: a checker proved sound in Lean checks the solver's certificate, and the one compiled run of that checker is listed as an axiom</title>
+  <desc>A pipeline read from top to bottom, seven boxes joined by arrows. First, the claim negated: is there a pair lo, hi with lo at most hi and the midpoint out of range? An arrow labelled bit-blast leads to the bit formula: one variable per input bit, plus one per gate, with plus, at most and halving written as circuits. This box is tagged: not trusted, the checker redoes it. An arrow labelled ask leads to the SAT solver, drawn with a dotted outline and the word untrusted: it searches, and its answer is only a claim. An arrow labelled says unsatisfiable leads to its certificate: clauses ending in the empty one. An arrow labelled check leads to the checker, a Lean function, drawn with an accent outline and the word proved: it redoes the bit-blasting and replays each step of the certificate. An arrow labelled run as compiled code leads to its answer, true, drawn hatched, with a heavy outline, and marked with the word axiom: trusted without proof, for this proof only, and the axiom list shows it. An arrow labelled soundness theorem, checked by the kernel, leads to the last box, marked closed with a check mark: the claim, for every pair with lo at most hi. A legend at the bottom: accent outline, proved in Lean; dotted outline, not trusted; hatched with the word axiom, trusted without a proof.</desc>
+  <defs>
+    <pattern id="i36hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="fig-line" d="M0 0 V5" stroke-opacity="0.35"/></pattern>
+    <marker id="i36ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="15" text-anchor="middle">How a bv_decide proof is built</text>
+
+  <g class="fig-card"><rect x="14" y="24" width="272" height="42" rx="8"/></g>
+  <text class="fig-tag" x="24" y="39">THE CLAIM, NEGATED</text>
+  <text class="fig-ink" x="24" y="57">some lo ≤ hi with mid out of range?</text>
+
+  <path class="fig-arrow" d="M150 66 V82" marker-end="url(#i36ah)"/>
+  <text class="fig-label" x="160" y="79">bit-blast</text>
+
+  <g class="fig-card"><rect x="14" y="84" width="272" height="70" rx="8"/></g>
+  <text class="fig-tag" x="24" y="99">THE BIT FORMULA</text>
+  <text class="fig-ink" x="24" y="116">one variable per input bit, plus one</text>
+  <text class="fig-ink" x="24" y="130">per gate; +, ≤ and halving as circuits</text>
+  <text class="fig-muted" x="24" y="146">not trusted: the checker redoes it</text>
+
+  <path class="fig-arrow" d="M150 154 V170" marker-end="url(#i36ah)"/>
+  <text class="fig-label" x="160" y="167">ask</text>
+
+  <rect class="fig-open" x="14" y="172" width="272" height="44" rx="8"/>
+  <text class="fig-tag" x="24" y="187">SAT SOLVER</text>
+  <text class="fig-failed" x="276" y="187" text-anchor="end">UNTRUSTED</text>
+  <text class="fig-ink" x="24" y="206">searches; its answer is only a claim</text>
+
+  <path class="fig-arrow" d="M150 216 V232" marker-end="url(#i36ah)"/>
+  <text class="fig-label" x="160" y="229">says unsatisfiable</text>
+
+  <g class="fig-card"><rect x="14" y="234" width="272" height="42" rx="8"/></g>
+  <text class="fig-tag" x="24" y="249">ITS CERTIFICATE</text>
+  <text class="fig-ink" x="24" y="267">clauses ending in the empty one</text>
+
+  <path class="fig-arrow" d="M150 276 V292" marker-end="url(#i36ah)"/>
+  <text class="fig-label" x="160" y="289">check</text>
+
+  <rect class="fig-line-accent" x="14" y="294" width="272" height="56" rx="8"/>
+  <text class="fig-tag" x="24" y="309">THE CHECKER</text>
+  <text class="fig-accent" x="276" y="309" text-anchor="end">PROVED</text>
+  <text class="fig-ink" x="24" y="326">a Lean function: redoes the bit-blast,</text>
+  <text class="fig-ink" x="24" y="341">then replays every certificate step</text>
+
+  <path class="fig-arrow" d="M150 350 V366" marker-end="url(#i36ah)"/>
+  <text class="fig-label" x="160" y="363">run as compiled code</text>
+
+  <rect class="fig-fill" x="14" y="368" width="272" height="42" rx="8"/>
+  <rect x="14" y="368" width="272" height="42" rx="8" fill="url(#i36hatch)"/>
+  <rect x="14" y="368" width="272" height="42" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+  <text class="fig-tag" x="24" y="383">ITS ANSWER: true</text>
+  <text class="fig-goal" x="276" y="383" text-anchor="end">AXIOM</text>
+  <text class="fig-ink" x="24" y="401">trusted without proof; this proof only</text>
+
+  <path class="fig-arrow" d="M150 410 V426" marker-end="url(#i36ah)"/>
+  <text class="fig-label" x="160" y="423">soundness (kernel)</text>
+
+  <g class="fig-card closed"><rect x="14" y="428" width="272" height="28" rx="8"/></g>
+  <text class="fig-closed" x="24" y="446">✓ proved: the claim, for every lo ≤ hi</text>
+
+  <text class="fig-muted" x="150" y="472" text-anchor="middle">accent outline: proved · dotted: not trusted</text>
+  <text class="fig-muted" x="150" y="485" text-anchor="middle">hatched, AXIOM: trusted without a proof</text>
+</svg>

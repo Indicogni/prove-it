@@ -1,0 +1,4 @@
+35-limits/demos/AboveEpsilon  AboveEpsilon.lean
+elaborated: no errors
+math/chapters/35-limits/demos/AboveEpsilon.lean:22:8: warning: declaration uses `sorry`
+as expected: sorry recip_tendsTo_zero

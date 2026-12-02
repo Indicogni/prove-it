@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `split` at anchor r2, the first goal (case isTrue) has one hypothesis more than before.
+# Write its name exactly as Lean prints it.
+[name_r2]
+answer = ""
+
+# 2. In the second goal (case isFalse), write the type of that new hypothesis.
+[false_type_r2]
+answer = ""
+
+# 3. In the isFalse goal, the new hypothesis cannot hold together with one of the others. Write the
+# name of that other hypothesis.
+[clash_r2]
+answer = ""

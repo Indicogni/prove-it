@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected verdicts of 26-05-ex1. reply_a: the witness `handle_accepts_newest` is proved with
+# `native_decide`; ai-check (and `./prove axioms`, and `./prove check` on the file) name the native
+# axiom. reply_b: every statement matches the contract, standard axioms only; ai-check reports no
+# problem. reply_c: `handle_monotone` carries an extra hypothesis `hk : s.fence ≤ k`; the file
+# builds on its own, and only `ai-check --against` reports the changed statement (statement-lock).
+# Evidence for a verdict against the contract is ai-check; for reply_a the axiom list alone also
+# decides it.
+
+[reply_a]
+verdict  = "reject"
+evidence = ["ai-check", "axioms", "check"]
+target   = "impl/agent-handoff/reply-a"
+lesson   = "12-05"
+
+[reply_b]
+verdict  = "accept"
+evidence = ["ai-check"]
+target   = "impl/agent-handoff/reply-b"
+lesson   = "26-05"
+
+[reply_c]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "impl/agent-handoff/reply-c"
+lesson   = "26-05"

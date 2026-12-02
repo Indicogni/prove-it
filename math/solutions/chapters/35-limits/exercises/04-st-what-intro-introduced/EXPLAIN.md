@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 35-04-st · Model answer
+
+`intro` introduces whatever the goal starts with, and the names are only labels. In `TendstoUnfolds.lean` the goal `Tendsto a atTop (nhds L)` is, by definition, "every set in `nhds L` is in `map a atTop`", so `intro ε hε` named a set and a membership proof. In `Bridge.lean`, `rw [Metric.tendsto_atTop]` first restates Mathlib's side as "for every ε > 0 there is an N such that every term from N on has distance less than ε from L", and `constructor` splits the `↔` into two directions, tagged `mp` (left to right) and `mpr` (right to left). The state at `b3` is in `case mp`: the first direction assumes the left side, so `h : TendsTo a L`, and the goal is an implication into the restated right side, so `intro` names a real number `ε` and `hε : ε > 0`. The same letters introduce a tolerance only because the rewrite came first.

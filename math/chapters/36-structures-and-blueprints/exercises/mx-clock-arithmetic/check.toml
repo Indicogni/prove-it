@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 36-mx (mixed, unlabelled). One locked statement about casts into ZMod 12, and one use of it.
+# Mathlib states the main statement in one line on this pin, in the same module as the facts the
+# route needs, so absence is not available: the one-line forms are refused by name inside
+# `same_hour` instead (honour-system level, like every policy check). Design record: the gate
+# builder's section of DECISIONS/open-36-requests.md.
+expect                  = "sorry same_hour minus_one_is_twenty_three"
+goal                    = "pass"
+locked                  = ["same_hour", "minus_one_is_twenty_three"]
+witness                 = "none reason=neither theorem has hypotheses; minus_one_is_twenty_three applies same_hour at two integers"
+hypotheses              = "all-used"
+search                  = true
+names_used              = { minus_one_is_twenty_three = ["same_hour"] }
+constructs_deny_by_name = { same_hour = ["ZMod.intCast_eq_intCast_iff_dvd_sub", "ZMod.intCast_eq_intCast_iff", "ZMod.intCast_eq_intCast_iff'", "CharP.intCast_eq_intCast"] }
+constructs_deny_reason  = "this item asks for the route through the clock's kernel, the integers that land on 0; Mathlib's one-line form of the whole statement skips it"

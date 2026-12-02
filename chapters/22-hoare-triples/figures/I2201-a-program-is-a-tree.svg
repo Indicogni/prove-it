@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>A program here is a tree of statements that Lean can take apart, with Lean functions of the state at the leaves that the tree cannot look inside</title>
+  <desc>Two views of the payment program charge. At the top, a card holds its pseudocode in four lines: fee := amount * 3 / 100; if fee > 500 then fee := 500; else skip; total := amount + fee. Below, the same program as a value of type Cmd Payment, drawn as a tree. The root is a seq node. Its first child, labelled first, is an assign node. Its second child, labelled then, is another seq node, whose first child is an ite node and whose second child is an assign node. The ite node has three children: its test, an assign node for when the test is true, and a skip node for when it is false. The statement nodes are solid cards. Every leaf that is not a statement, the three update functions and the test, is a dashed box that reads fun s => …, with a short note under it saying what it computes: sets fee, caps fee, sets total, fee > 500. A legend at the bottom says: a solid card is a statement, data that proofs take apart one case at a time; a dashed box is a Lean function of the state, which Lean computes but the tree cannot look inside. A closing note says that defining charge builds this tree and that exec walks it only when it is called.</desc>
+  <text class="fig-tag" x="12" y="15">THE PAYMENT, AS PSEUDOCODE</text>
+  <g class="fig-card"><rect x="10" y="24" width="280" height="82" rx="8"/></g>
+  <text x="24" y="44">fee := amount * 3 / 100</text>
+  <text x="24" y="60">if fee &gt; 500 then fee := 500</text>
+  <text x="24" y="76">else skip</text>
+  <text x="24" y="92">total := amount + fee</text>
+  <text class="fig-tag" x="12" y="130">THE SAME PROGRAM AS A VALUE OF Cmd Payment</text>
+  <path class="fig-arrow" d="M136 163 L74 195"/>
+  <path class="fig-arrow" d="M164 163 L216 195"/>
+  <path class="fig-arrow" d="M62 217 L62 228"/>
+  <path class="fig-arrow" d="M212 217 L158 259"/>
+  <path class="fig-arrow" d="M232 217 L254 259"/>
+  <path class="fig-arrow" d="M258 281 L258 292"/>
+  <path class="fig-arrow" d="M138 281 L74 316"/>
+  <path class="fig-arrow" d="M150 281 L150 319"/>
+  <path class="fig-arrow" d="M162 281 L205 319"/>
+  <path class="fig-arrow" d="M150 341 L150 352"/>
+  <text class="fig-tag" x="92" y="176" text-anchor="middle">first</text>
+  <text class="fig-tag" x="206" y="176" text-anchor="middle">then</text>
+  <text class="fig-tag" x="168" y="236" text-anchor="middle">first</text>
+  <text class="fig-tag" x="262" y="236" text-anchor="middle">then</text>
+  <text class="fig-tag" x="96" y="292" text-anchor="middle">test</text>
+  <text class="fig-tag" x="138" y="306" text-anchor="end">true</text>
+  <text class="fig-tag" x="192" y="296" text-anchor="middle">false</text>
+  <g class="fig-card"><rect x="122" y="141" width="56" height="22" rx="6"/></g>
+  <text class="fig-goal" x="150" y="156" text-anchor="middle">seq</text>
+  <g class="fig-card"><rect x="34" y="195" width="56" height="22" rx="6"/></g>
+  <text class="fig-goal" x="62" y="210" text-anchor="middle">assign</text>
+  <rect class="fig-fence" x="22" y="228" width="80" height="20" rx="4"/>
+  <text class="fig-muted" x="62" y="242" text-anchor="middle">fun s =&gt; …</text>
+  <text class="fig-muted" x="62" y="262" text-anchor="middle">sets fee</text>
+  <g class="fig-card"><rect x="194" y="195" width="56" height="22" rx="6"/></g>
+  <text class="fig-goal" x="222" y="210" text-anchor="middle">seq</text>
+  <g class="fig-card"><rect x="122" y="259" width="56" height="22" rx="6"/></g>
+  <text class="fig-goal" x="150" y="274" text-anchor="middle">ite</text>
+  <g class="fig-card"><rect x="230" y="259" width="56" height="22" rx="6"/></g>
+  <text class="fig-goal" x="258" y="274" text-anchor="middle">assign</text>
+  <rect class="fig-fence" x="218" y="292" width="76" height="20" rx="4"/>
+  <text class="fig-muted" x="256" y="306" text-anchor="middle">fun s =&gt; …</text>
+  <text class="fig-muted" x="260" y="328" text-anchor="middle">sets total</text>
+  <rect class="fig-fence" x="20" y="316" width="76" height="20" rx="4"/>
+  <text class="fig-muted" x="58" y="330" text-anchor="middle">fun s =&gt; …</text>
+  <text class="fig-muted" x="58" y="350" text-anchor="middle">fee &gt; 500</text>
+  <g class="fig-card"><rect x="122" y="319" width="56" height="22" rx="6"/></g>
+  <text class="fig-goal" x="150" y="334" text-anchor="middle">assign</text>
+  <rect class="fig-fence" x="112" y="352" width="76" height="20" rx="4"/>
+  <text class="fig-muted" x="150" y="366" text-anchor="middle">fun s =&gt; …</text>
+  <text class="fig-muted" x="150" y="386" text-anchor="middle">caps fee</text>
+  <g class="fig-card"><rect x="184" y="319" width="42" height="22" rx="6"/></g>
+  <text class="fig-goal" x="205" y="334" text-anchor="middle">skip</text>
+  <path class="fig-line" d="M12 396 H288"/>
+  <g class="fig-card"><rect x="12" y="403" width="22" height="12" rx="3"/></g>
+  <text class="fig-muted" x="42" y="413">statement: data a proof takes apart</text>
+  <rect class="fig-fence" x="12" y="421" width="22" height="12" rx="3"/>
+  <text class="fig-muted" x="42" y="431">Lean function: run, never looked inside</text>
+  <text class="fig-muted" x="150" y="451" text-anchor="middle">defining charge builds this tree;</text>
+  <text class="fig-muted" x="150" y="465" text-anchor="middle">exec walks it only when you call it</text>
+</svg>

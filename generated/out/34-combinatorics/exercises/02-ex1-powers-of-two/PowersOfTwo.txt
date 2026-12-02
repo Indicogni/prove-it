@@ -1,0 +1,4 @@
+34-02-ex1  PowersOfTwo.lean  (theorem sum_pow_two_add_one)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/02-ex1-powers-of-two/PowersOfTwo.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sum_pow_two_add_one); fill the GAP regions next

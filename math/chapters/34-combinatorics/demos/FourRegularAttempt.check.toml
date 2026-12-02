@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The teammate's attempt read by 34-04-st: `omega` fails on its last line. The item's answers are in
+# the protected solutions mirror.
+expect = "error omega-failed"

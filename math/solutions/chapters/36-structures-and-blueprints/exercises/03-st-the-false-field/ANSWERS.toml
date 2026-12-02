@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-03-st. Source: generated/out/36-structures-and-blueprints/demos/NotAHom.txt
+# (the error sits on the `map_mul'` line; decide reports the proposition false). Evidence for all
+# three answers: math/solutions/chapters/36-structures-and-blueprints/FalseFieldEvidence.lean.
+# Plausible wrong answers and what they show: failed_field = "map_one'" (a homomorphism is only
+# about the identity, hom-any-map); decide_verdict = "undecidable" or "unknown" (reading decide's
+# failure as "could not tell", not "checked every pair and found a counterexample");
+# rot_squaring = "no" (squaring never respects products; it does whenever the group commutes).
+
+[failed_field]
+answer = ["map_mul'", "`map_mul'`", "map_mul' := by decide", "map_mul", "`map_mul`"]
+lesson = "36-03"
+hint = "find the line the message names, and read the name before `:=` on it"
+
+[decide_verdict]
+answer = ["false", "False", "is false", "it is false", "the proposition is false", "False."]
+lesson = "36-03"
+hint = "read the last line of the message"
+
+[rot_squaring]
+answer = ["yes", "Yes", "YES", "yes.", "Yes."]
+lesson = "36-03"
+hint = "expand (a * b) * (a * b); which two middle factors have to swap, and may they on Rot?"

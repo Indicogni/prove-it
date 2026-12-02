@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-02, REASON (the assembled examples). The laws produce the limit `120 + 880 * 0`, which
+# is equal to `120` but not written `120`; `exact` compares the two types and refuses. The worked
+# example examples/Assembled.lean uses `convert … using 1` and closes `120 = 120 + 880 * 0` with
+# `ring`. The error is pinned by #guard_msgs, so the file passes.
+expect = "pass"

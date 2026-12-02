@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes.
+
+[if_appears]
+answer = ""
+
+[cap_step]
+answer = ""
+
+[cap_hypothesis]
+answer = ""

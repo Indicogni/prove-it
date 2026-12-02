@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 25-01 warm-up: blank proofs of four supplied squares about the write log with the honest delete.
+# tactics_require keeps the move each of the last two proofs practises.
+expect          = "sorry view_delete get_eq_view view_modify view_put_delete"
+goal            = "pass"
+locked          = ["view_delete", "get_eq_view", "view_modify", "view_put_delete"]
+witness         = "none reason=no hypotheses: each statement is about every store, key, value and function"
+hypotheses      = "all-used"
+tactics_require = { view_modify = ["split"], view_put_delete = ["rw"] }

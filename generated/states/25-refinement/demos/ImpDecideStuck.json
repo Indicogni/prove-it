@@ -1,0 +1,73 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [93, 2, 93, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "ImpDecideStuck.model_replies_shrunk",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ Model.empty.replies shrunk = [\"ok\", \"ok\", \"ok\", \"missing\"]",
+     "target":
+     "Model.empty.replies shrunk = [\"ok\", \"ok\", \"ok\", \"missing\"]",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "decide",
+   "range": [99, 2, 99, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "ImpDecideStuck.imp_replies_no_compact",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "⊢ { log := #[] }.replies [Req.put \"b\" \"2\", Req.del \"b\", Req.get \"b\"] = [\"ok\", \"ok\", \"missing\"]",
+     "target":
+     "{ log := #[] }.replies [Req.put \"b\" \"2\", Req.del \"b\", Req.get \"b\"] = [\"ok\", \"ok\", \"missing\"]",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "decide",
+   "range": [103, 2, 103, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` failed to reduce\n  @decide ({ log := #[] }.replies shrunk = [\"ok\", \"ok\", \"ok\", \"found 2\"])\n    (instDecidableEqList ({ log := #[] }.replies shrunk) [\"ok\", \"ok\", \"ok\", \"found 2\"])\nto `true` or `false`.\n\nAfter unfolding the instances `decEq`, `instDecidableEqBitVec`, `instDecidableEqBool`, `instDecidableEqFin`, `instDecidableEqList`, `instDecidableEqNat`, `instDecidableEqString`, `instDecidableEqUInt8`, `instDecidableOr`, `BitVec.decEq`, `Bool.decEq`, `isTrue`, `List.hasDecEq`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `String.decEq`, and `UInt8.decEq`, reduction got stuck at\n  match\n    (match { log := { log := { log := #[] }.log.push (\"b\", some \"2\") }.log.push (\"b\", none) }.compact.get \"b\" with\n          | some v => toString \"found \" ++ toString v\n          | none => \"missing\").1.1.toList with\n  | [] =>\n    match\n      ((((((#[].push (UInt8.ofNat 'f'.val.toNat)).push (UInt8.ofNat 'o'.val.toNat)).push\n                          (UInt8.ofNat 'u'.val.toNat)).push\n                      (UInt8.ofNat 'n'.val.toNat)).push\n                  (UInt8.ofNat 'd'.val.toNat)).push\n              (UInt8.ofNat ' '.val.toNat)).toList.concat\n        (UInt8.ofNat '2'.val.toNat) with\n    | [] => isTrue ⋯\n    | head :: tail => isFalse ⋯\n  | a :: as =>\n    match\n      ((((((#[].push (UInt8.ofNat 'f'.val.toNat)).push (UInt8.ofNat 'o'.val.toNat)).push\n                          (UInt8.ofNat 'u'.val.toNat)).push\n                      (UInt8.ofNat 'n'.val.toNat)).push\n                  (UInt8.ofNat 'd'.val.toNat)).push\n              (UInt8.ofNat ' '.val.toNat)).toList.concat\n        (UInt8.ofNat '2'.val.toNat) with\n    | [] => isFalse ⋯\n    | b :: bs =>\n      match decEq a b with\n      | { decide := true, reflects_decide := hab } =>\n        match as.hasDecEq bs with\n        | { decide := true, reflects_decide := habs } => isTrue ⋯\n        | { decide := false, reflects_decide := nabs } => isFalse ⋯\n      | { decide := false, reflects_decide := nab } => isFalse ⋯",
+     "severity": "error",
+     "range": [103, 2, 103, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "ImpDecideStuck.imp_replies_shrunk",
+   "closed": [],
+   "before":
+   [{"text":
+     "⊢ { log := #[] }.replies shrunk = [\"ok\", \"ok\", \"ok\", \"found 2\"]",
+     "target":
+     "{ log := #[] }.replies shrunk = [\"ok\", \"ok\", \"ok\", \"found 2\"]",
+     "mvar": "g3",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "25-refinement/demos/ImpDecideStuck",
+ "decl": "ImpDecideStuck.model_replies_shrunk"}

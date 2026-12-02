@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 23-02 read-the-error: without `unfold midSafe`, bv_decide treats `midSafe lo hi` as an unknown
+# value and finds an assignment where that unknown is 0: "potentially spurious". Unfolding first
+# proves the claim (BvDecideFootprint). Pinned by #guard_msgs (kind missing, open-23-engine-requests
+# §2); error recovery leaves sorryAx.
+expect = "sorry ForgotToUnfold.midSafe_in_range"
+version_scoped = true

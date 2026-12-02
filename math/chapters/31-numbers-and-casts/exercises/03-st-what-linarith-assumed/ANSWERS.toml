@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions in full. Read Lean's report on
+# math/chapters/31-numbers-and-casts/demos/MidpointWrongTool.lean first.
+
+# 1. The hypothesis in linarith's report that the theorem did not state.
+[negated_goal]
+answer = ""
+
+# 2. The first sentence of omega's explanation, up to its first full stop.
+[omega_reason]
+answer = ""
+
+# 3. Why linarith failed on the natural-number midpoint: one letter.
+[why_linarith]
+answer = ""
+
+# 4. Why omega failed on the real-number midpoint: one letter.
+[why_omega]
+answer = ""

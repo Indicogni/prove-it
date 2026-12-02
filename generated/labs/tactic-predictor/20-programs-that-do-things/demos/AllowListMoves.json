@@ -1,0 +1,121 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "20-programs-that-do-things/demos/AllowListMoves",
+ "decl": "AllowListMoves.derived_mem",
+ "anchors":
+ [{"prompt":
+   "The key type says deriving BEq. The check said yes; show the user is on the list. Which moves close the goal?",
+   "line": 29,
+   "decl": "AllowListMoves.derived_mem",
+   "candidates":
+   [{"tactic": "exact h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  h\nhas type\n  AllowListMoves.isAllowed allow u = true\nbut is expected to have type\n  u ∈ allow",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact List.mem_of_elem_eq_true h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "failed to synthesize instance of type class\n  LawfulBEq AllowListMoves.DerivedId\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "rw [isAllowed, List.contains_iff_mem] at h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "failed to synthesize instance of type class\n  LawfulBEq DerivedId\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simpa [isAllowed] using h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch: After simplification, term\n  h\n has type\n  allow.contains u = true\nbut is expected to have type\n  u ∈ allow",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp [isAllowed, List.contains_iff_exists_mem_beq] at h",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "allow : List DerivedId\nu : DerivedId\nh : ∃ a', a' ∈ allow ∧ (u == a') = true\n⊢ u ∈ allow",
+       "target": "u ∈ allow",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "List DerivedId", "names": ["allow"]},
+        {"value": null, "type": "DerivedId", "names": ["u"]},
+        {"value": null,
+         "type": "∃ a', a' ∈ allow ∧ (u == a') = true",
+         "names": ["h"]}],
+       "case": null}]}],
+   "before":
+   [{"text":
+     "allow : List DerivedId\nu : DerivedId\nh : isAllowed allow u = true\n⊢ u ∈ allow",
+     "target": "u ∈ allow",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "List DerivedId", "names": ["allow"]},
+      {"value": null, "type": "DerivedId", "names": ["u"]},
+      {"value": null, "type": "isAllowed allow u = true", "names": ["h"]}],
+     "case": null}],
+   "anchor": "m1"},
+  {"prompt":
+   "The same goal, but the key type says deriving DecidableEq. Which moves close it now?",
+   "line": 35,
+   "decl": "AllowListMoves.decided_mem",
+   "candidates":
+   [{"tactic": "exact h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  h\nhas type\n  AllowListMoves.isAllowed allow u = true\nbut is expected to have type\n  u ∈ allow",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact List.mem_of_elem_eq_true h",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "rw [isAllowed, List.contains_iff_mem] at h",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "allow : List DecidedId\nu : DecidedId\nh : u ∈ allow\n⊢ u ∈ allow",
+       "target": "u ∈ allow",
+       "mvar": "g4",
+       "hyps":
+       [{"value": null, "type": "List DecidedId", "names": ["allow"]},
+        {"value": null, "type": "DecidedId", "names": ["u"]},
+        {"value": null, "type": "u ∈ allow", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "simpa [isAllowed] using h",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "simp [isAllowed, List.contains_iff_exists_mem_beq] at h",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "allow : List DecidedId\nu : DecidedId\nh : u ∈ allow\n⊢ u ∈ allow",
+       "target": "u ∈ allow",
+       "mvar": "g5",
+       "hyps":
+       [{"value": null, "type": "List DecidedId", "names": ["allow"]},
+        {"value": null, "type": "DecidedId", "names": ["u"]},
+        {"value": null, "type": "u ∈ allow", "names": ["h"]}],
+       "case": null}]}],
+   "before":
+   [{"text":
+     "allow : List DecidedId\nu : DecidedId\nh : isAllowed allow u = true\n⊢ u ∈ allow",
+     "target": "u ∈ allow",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List DecidedId", "names": ["allow"]},
+      {"value": null, "type": "DecidedId", "names": ["u"]},
+      {"value": null, "type": "isAllowed allow u = true", "names": ["h"]}],
+     "case": null}],
+   "anchor": "m2"}]}

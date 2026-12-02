@@ -1,0 +1,4 @@
+34-03-ex1  BirthMonths.lean  (theorem two_share_month, theorem two_share_month_witness)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/03-ex1-thirteen-people/BirthMonths.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_share_month two_share_month_witness); fill the GAP regions next

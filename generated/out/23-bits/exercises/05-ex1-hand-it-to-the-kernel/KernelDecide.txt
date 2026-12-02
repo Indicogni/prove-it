@@ -1,0 +1,4 @@
+23-05-ex1  KernelDecide.lean  (theorem big_price_passes)
+elaborated: no errors
+chapters/23-bits/exercises/05-ex1-hand-it-to-the-kernel/KernelDecide.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry big_price_passes); fill the GAP regions next

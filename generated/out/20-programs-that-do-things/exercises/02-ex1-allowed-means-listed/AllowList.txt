@@ -1,0 +1,5 @@
+20-02-ex1  AllowList.lean  (theorem allowed_mem, theorem mem_allowed)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/02-ex1-allowed-means-listed/AllowList.lean:22:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex1-allowed-means-listed/AllowList.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry allowed_mem mem_allowed allowed_mem_witness mem_allowed_witness); fill the GAP regions next

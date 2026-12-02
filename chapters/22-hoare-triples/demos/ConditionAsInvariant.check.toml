@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 22-03 read-the-error and M61: the loop condition `tries < limit` as invariant. The step
+# obligation fails on the last pass; omega has eliminated `limit` (= tries + 1), so its
+# counterexample names only `tries`. Anchor c1 is the state before omega.
+expect = "error omega-failed"

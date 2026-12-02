@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 33-03-st, the teammate's attempt (anchors c1, c2, c3), read with `./prove goals`. The questions
+# and their answers live with the read-state item; the protected mirror explains each answer.
+expect = "sorry prime_not_dvd_of_ne_zero"

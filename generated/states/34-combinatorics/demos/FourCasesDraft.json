@@ -1,0 +1,173 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [23, 2, 23, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "FourCasesDraft._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "k : ℕ\nhk : k ∈ Finset.range 4\n⊢ Nat.choose 3 k * k.factorial * (3 - k).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 k * k.factorial * (3 - k).factorial = Nat.factorial 3",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "ℕ", "names": ["k"]},
+      {"value": null, "type": "k ∈ Finset.range 4", "names": ["hk"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "k : ℕ\nhk : k ∈ Finset.range 4\n⊢ Nat.choose 3 k * k.factorial * (3 - k).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 k * k.factorial * (3 - k).factorial = Nat.factorial 3",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "ℕ", "names": ["k"]},
+      {"value": null, "type": "k ∈ Finset.range 4", "names": ["hk"]}],
+     "case": null}]},
+  {"tactic": "fin_cases hk",
+   "range": [27, 2, 27, 14],
+   "part": "learner",
+   "new": ["g3", "g4", "g5", "g6"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "finCases",
+   "failed": false,
+   "decl": "FourCasesDraft.choose_mul_factorials_three",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "k : ℕ\nhk : k ∈ Finset.range 4\n⊢ Nat.choose 3 k * k.factorial * (3 - k).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 k * k.factorial * (3 - k).factorial = Nat.factorial 3",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "ℕ", "names": ["k"]},
+      {"value": null, "type": "k ∈ Finset.range 4", "names": ["hk"]}],
+     "case": null}],
+   "anchor": "f1",
+   "after":
+   [{"text":
+     "case «0»\n⊢ Nat.choose 3 0 * Nat.factorial 0 * (3 - 0).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 0 * Nat.factorial 0 * (3 - 0).factorial = Nat.factorial 3",
+     "mvar": "g3",
+     "hyps": [],
+     "case": "«0»"},
+    {"text":
+     "case «1»\n⊢ Nat.choose 3 1 * Nat.factorial 1 * (3 - 1).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 1 * Nat.factorial 1 * (3 - 1).factorial = Nat.factorial 3",
+     "mvar": "g4",
+     "hyps": [],
+     "case": "«1»"},
+    {"text":
+     "case «2»\n⊢ Nat.choose 3 2 * Nat.factorial 2 * (3 - 2).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 2 * Nat.factorial 2 * (3 - 2).factorial = Nat.factorial 3",
+     "mvar": "g5",
+     "hyps": [],
+     "case": "«2»"},
+    {"text":
+     "case «3»\n⊢ Nat.choose 3 3 * Nat.factorial 3 * (3 - 3).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 3 * Nat.factorial 3 * (3 - 3).factorial = Nat.factorial 3",
+     "mvar": "g6",
+     "hyps": [],
+     "case": "«3»"}]},
+  {"tactic": "decide",
+   "range": [28, 4, 28, 10],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "FourCasesDraft.choose_mul_factorials_three",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case «0»\n⊢ Nat.choose 3 0 * Nat.factorial 0 * (3 - 0).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 0 * Nat.factorial 0 * (3 - 0).factorial = Nat.factorial 3",
+     "mvar": "g3",
+     "hyps": [],
+     "case": "«0»"}],
+   "anchor": "f2",
+   "after": []},
+  {"tactic": "decide",
+   "range": [29, 4, 29, 10],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "FourCasesDraft.choose_mul_factorials_three",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case «1»\n⊢ Nat.choose 3 1 * Nat.factorial 1 * (3 - 1).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 1 * Nat.factorial 1 * (3 - 1).factorial = Nat.factorial 3",
+     "mvar": "g4",
+     "hyps": [],
+     "case": "«1»"}],
+   "anchor": "f3",
+   "after": []},
+  {"tactic": "sorry",
+   "range": [30, 4, 30, 9],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "FourCasesDraft.choose_mul_factorials_three",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "case «2»\n⊢ Nat.choose 3 2 * Nat.factorial 2 * (3 - 2).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 2 * Nat.factorial 2 * (3 - 2).factorial = Nat.factorial 3",
+     "mvar": "g5",
+     "hyps": [],
+     "case": "«2»"}],
+   "anchor": "f4",
+   "after": []},
+  {"tactic": "decide",
+   "range": [31, 4, 31, 10],
+   "part": "learner",
+   "new": [],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "FourCasesDraft.choose_mul_factorials_three",
+   "closed": ["g6"],
+   "before":
+   [{"text":
+     "case «3»\n⊢ Nat.choose 3 3 * Nat.factorial 3 * (3 - 3).factorial = Nat.factorial 3",
+     "target":
+     "Nat.choose 3 3 * Nat.factorial 3 * (3 - 3).factorial = Nat.factorial 3",
+     "mvar": "g6",
+     "hyps": [],
+     "case": "«3»"}],
+   "anchor": "f5",
+   "after": []}],
+ "mathlib": null,
+ "file": "34-combinatorics/demos/FourCasesDraft",
+ "decl": "FourCasesDraft._example"}

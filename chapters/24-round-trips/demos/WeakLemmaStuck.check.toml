@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-02 read-the-error: the lemma mentions
+# `decodeFrame (encodeFrame payload)`, the goal `decodeFrame (encodeFrame p ++ encodeFrame q)`;
+# the rewrite finds no occurrence. The fix is the stream form, with `rest` in the statement.
+expect = "error rewrite-no-occurrence"

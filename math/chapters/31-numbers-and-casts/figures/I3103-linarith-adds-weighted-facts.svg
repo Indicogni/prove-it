@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 446" role="img">
+  <title>linarith proves a goal by assuming its negation and finding weights, one nonnegative number per fact, that make the facts add up to 0 &lt; 0; it never tries values of the variables, and when no such weights exist it fails, even on a true claim</title>
+  <desc>Two panels. The first panel proves the mean claim, lo is at most (lo + hi) / 2, given h: lo is at most hi. It shows two rows of facts written as "something compared with 0". Row one is the fact h, lo minus hi is at most 0, with the weight 1. Row two is the negated goal, (lo + hi) / 2 minus lo is less than 0, with the weight 2; a muted line under it says that twice this row is hi minus lo less than 0. A rule below them adds the weighted rows: lo minus hi plus hi minus lo is less than 0, which is the row 0 less than 0, marked impossible. Text below says that the negated goal therefore cannot hold, so the goal is proved, and that no value of lo or hi was tried; the weights shown are one choice that works. The second panel, marked by a red dashed border, is the claim 0 at most x squared. To linarith, x squared is one unknown, called u. The negated goal is u less than 0, with a question mark for its weight. No other fact mentions u, so no weighted sum cancels it, and linarith reports that it found no contradiction. A last line says the claim is still true, and positivity proves it from the shape of x squared.</desc>
+  <text class="fig-label" x="150" y="14" text-anchor="middle">Weights that add up to 0 &lt; 0</text>
+  <text class="fig-muted" x="150" y="30" text-anchor="middle">the mean: lo ≤ (lo+hi)/2, given lo ≤ hi</text>
+  <g class="fig-card"><rect x="8" y="40" width="284" height="30" rx="6"/></g>
+  <text class="fig-muted" x="16" y="59">fact h</text>
+  <text class="fig-ink" x="104" y="59">lo − hi ≤ 0</text>
+  <text class="fig-mid" x="284" y="59" text-anchor="end">× 1</text>
+  <g class="fig-card"><rect x="8" y="78" width="284" height="30" rx="6"/></g>
+  <text class="fig-muted" x="16" y="97">negated goal</text>
+  <text class="fig-ink" x="104" y="97">(lo+hi)/2 − lo &lt; 0</text>
+  <text class="fig-mid" x="284" y="97" text-anchor="end">× 2</text>
+  <text class="fig-muted" x="104" y="122">× 2 gives hi − lo &lt; 0</text>
+  <path class="fig-line" d="M8 136 H292"/>
+  <text class="fig-muted" x="16" y="154">add them</text>
+  <text class="fig-ink" x="104" y="154">lo − hi + hi − lo &lt; 0</text>
+  <g class="fig-card"><rect x="8" y="164" width="284" height="30" rx="6"/></g>
+  <text class="fig-muted" x="16" y="183">which is</text>
+  <text class="fig-mid" x="104" y="183">0 &lt; 0</text>
+  <text class="fig-muted" x="284" y="183" text-anchor="end">impossible</text>
+  <text class="fig-ink" x="16" y="214">So the negated goal cannot hold,</text>
+  <text class="fig-ink" x="16" y="228">and the goal is proved.</text>
+  <text class="fig-muted" x="16" y="244">No value of lo or hi was tried. These</text>
+  <text class="fig-muted" x="16" y="258">weights are one choice that works.</text>
+  <rect class="fig-arrow dead" x="8" y="274" width="284" height="164" rx="10"/>
+  <text class="fig-label" x="16" y="294">When no weights exist</text>
+  <text class="fig-muted" x="16" y="310">0 ≤ x²: to linarith, x² is one</text>
+  <text class="fig-muted" x="16" y="324">unknown; call it u</text>
+  <g class="fig-card"><rect x="16" y="334" width="268" height="30" rx="6"/></g>
+  <text class="fig-muted" x="24" y="353">negated goal</text>
+  <text class="fig-ink" x="112" y="353">u &lt; 0</text>
+  <text class="fig-mid" x="276" y="353" text-anchor="end">× ?</text>
+  <text class="fig-ink" x="16" y="384">No other fact mentions u: no sum</text>
+  <text class="fig-ink" x="16" y="398">reaches 0 &lt; 0.</text>
+  <text class="fig-failed" x="124" y="398">✗ linarith fails</text>
+  <text class="fig-muted" x="16" y="416">The claim is still true: positivity</text>
+  <text class="fig-muted" x="16" y="430">proves it from the shape of x².</text>
+</svg>

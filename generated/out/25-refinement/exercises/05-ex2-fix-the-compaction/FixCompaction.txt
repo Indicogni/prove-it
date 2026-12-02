@@ -1,0 +1,4 @@
+25-05-ex2  FixCompaction.lean  (def Imp.compact)
+elaborated: no errors
+chapters/25-refinement/exercises/05-ex2-fix-the-compaction/FixCompaction.lean:73:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

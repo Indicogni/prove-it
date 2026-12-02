@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 22-05 (experimental) `:::deeper`: the same contract on a plain `Nat → Nat → Nat` definition
+# fails to elaborate (three errors at the same position; the first the worker reports is the
+# instance failure `WP Nat Nat Prop ?m`). Quote through {{output}} (mvar numbers normalised).
+expect = "error failed-to-synthesize"
+version_scoped = true

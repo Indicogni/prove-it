@@ -1,0 +1,5 @@
+22-mx  BatchTotal.lean  (theorem sumFirst_length, theorem batchTotal_correct)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/mx-batch-total/BatchTotal.lean:185:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/mx-batch-total/BatchTotal.lean:190:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sumFirst_length batchTotal_correct); fill the GAP regions next

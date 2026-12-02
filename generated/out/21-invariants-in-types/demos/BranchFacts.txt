@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/BranchFacts  BranchFacts.lean
+elaborated: no errors
+as expected: sorry namedHoles plainHoles

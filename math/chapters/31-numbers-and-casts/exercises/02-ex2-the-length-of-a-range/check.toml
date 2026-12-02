@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 31-02-ex2 core (stage III: blank proofs). Three statements about the range length and the
+# average of two indices, each with a subtraction or a division in `ℕ` under a cast into `ℝ`. The
+# refutation has no hypothesis; each of the other two has a witness that applies it.
+expect          = "sorry range_len_real range_len_needs_le mid_le_hi_real range_len_real_witness mid_le_hi_real_witness"
+goal            = "pass"
+locked          = ["range_len_real", "range_len_needs_le", "mid_le_hi_real", "range_len_real_witness", "mid_le_hi_real_witness"]
+witness         = ["range_len_real_witness", "mid_le_hi_real_witness"]
+witness_applies = { range_len_real_witness = "range_len_real", mid_le_hi_real_witness = "mid_le_hi_real" }
+hypotheses      = "all-used"
+# `simp [h]` and `simp_all` close `range_len_real` from `h` without the step the item practises (an
+# ℕ fact carried into ℝ), so the simp family is denied there.
+tactics_deny_by_name = { range_len_real = ["simp", "simp_all", "simpa"] }

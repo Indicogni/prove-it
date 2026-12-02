@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 21-01 core: three locked facts about the supplied round-robin `pick`. Finding the `Nat` remainder
+# lemma the last one needs (with `exact?`, lesson 11-03) is part of the item, so `search = true`.
+# The witness applies `pick_second_round` to a real pool.
+expect          = "sorry pick_empty pick_some pick_second_round pick_second_round_witness"
+goal            = "pass"
+locked          = ["pick_empty", "pick_some", "pick_second_round"]
+witness         = ["pick_second_round_witness"]
+witness_applies = { pick_second_round_witness = "pick_second_round" }
+hypotheses      = "all-used"
+search          = true

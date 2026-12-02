@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 20-04-st (read the shell). Graded with ANSWERS.toml against the protected copy in the solutions
+# mirror. The proof GAP is the wiring theorem of this file's `main`.
+expect     = "sorry main_wiring"
+goal       = "pass"
+locked     = ["main_wiring"]
+witness    = "none reason=no hypotheses: main_wiring is an equation between two closed programs"
+hypotheses = "all-used"

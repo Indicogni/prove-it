@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the state after each `rw` line of WriteFits.lean
+# first (cursor at the end of the line, or `./prove goals` with its line number).
+
+# After the first rewrite, `h` compares two natural numbers. One operation inside it is still an
+# operation on UInt64 words. Write its symbol.
+[word_operation_left]
+answer = ""
+
+# The second rewrite adds a piece to `h` after the sum. Write that piece as the Infoview prints
+# it, starting with its operator.
+[piece_added]
+answer = ""
+
+# Which hypothesis lets omega remove that piece? Write its name.
+[hypothesis_used]
+answer = ""

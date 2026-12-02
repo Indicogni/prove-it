@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-05 (M37, M56 preview). Printing options and Mathlib's definitions change between
+# versions; the metavariable numbers in the rewrite message are the pin's.
+expect         = "pass"
+version_scoped = true

@@ -1,0 +1,8 @@
+22-hoare-triples/demos/ConditionAsInvariant  ConditionAsInvariant.lean
+elaborated: 1 error (line 167: omega could not prove the goal:)
+chapters/22-hoare-triples/demos/ConditionAsInvariant.lean:167:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+where
+ a := ↑s.tries
+as expected: error omega-failed

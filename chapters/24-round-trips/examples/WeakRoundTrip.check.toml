@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-01 LAB (Proof Theater) and IN YOUR EDITOR, and the steps
+# 24-01-st reads. w1 and w2 unfold the encoder and the decoder; w3 is the only step that uses the
+# cap `h` (the length byte read back as `payload.length`); w4 takes the first branch of the `if`.
+# Owned by the 24-01 builder.
+# toNat_lenByte is a term proof (no tactic steps), so the Proof Theater opens on
+# decodeExact_encodeFrame, the lesson's theorem (review round 1).
+expect = "pass"

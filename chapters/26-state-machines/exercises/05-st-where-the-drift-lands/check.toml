@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 26-05-st (read the proof state, kind 2): two answers about demos/EditedStatement.lean, graded
+# against solutions/…/ANSWERS.toml, and the contract's `handle_monotone`, locked, proved over the
+# agent's handler. The caller `two_writes` is supplied and locked; it builds only against the
+# contract's statement. Each witness applies its theorem at a concrete store.
+expect          = "sorry handle_monotone two_writes handle_monotone_witness two_writes_witness"
+goal            = "pass"
+locked          = ["handle_monotone", "two_writes"]
+witness         = ["handle_monotone_witness", "two_writes_witness"]
+witness_applies = { handle_monotone_witness = "handle_monotone", two_writes_witness = "two_writes" }
+hypotheses      = "all-used"

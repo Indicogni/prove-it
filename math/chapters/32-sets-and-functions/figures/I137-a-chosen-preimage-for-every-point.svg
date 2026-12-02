@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 362" role="img">
+  <title>Choice turns "every b has some a" into one function g: it marks one point in every fibre at once, and no rule says which</title>
+  <desc>A surjective function f from α to β. Top: a panel for the type α. Inside it, above each of four points b1 to b4 of β, the fibre of that point, every a with f a = b, outlined by a dashed fence. The fibres have different sizes, three points, one point, two points and four points, and none is empty, because f is surjective. Solid arrows labelled f lead down from each fibre to its point of β, drawn as a row of points on a line. In every fibre one point is drawn as a square and called chosen; the other points are small dots. Dashed arrows labelled g lead back up from each point b of β to the chosen point of its fibre: together they are the function g, which sends each b to the chosen point above it, so f (g b) = b for every b. Two notes: the fibre of b is f ⁻¹' {b}, every a with f a = b, and no rule says which point is chosen. The last line says that g exists and that no recipe computes it.</desc>
+  <defs>
+    <marker id="i137ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">f is surjective: no fibre is empty</text>
+  <text class="fig-muted" x="150" y="32" text-anchor="middle">choice marks one point in each fibre</text>
+  <rect class="fig-fill" x="6" y="42" width="288" height="136" rx="10"/>
+  <text class="fig-label" x="16" y="60">α</text>
+  <rect class="fig-fence" x="23" y="70" width="44" height="74" rx="8"/>
+  <rect class="fig-fence" x="93" y="70" width="44" height="30" rx="8"/>
+  <rect class="fig-fence" x="163" y="70" width="44" height="52" rx="8"/>
+  <rect class="fig-fence" x="233" y="70" width="44" height="96" rx="8"/>
+  <circle class="fig-dot" cx="45" cy="84" r="3.5"/>
+  <circle class="fig-dot" cx="45" cy="128" r="3.5"/>
+  <rect class="fig-accent" x="40" y="101" width="10" height="10"/>
+  <rect class="fig-accent" x="110" y="79" width="10" height="10"/>
+  <circle class="fig-dot" cx="185" cy="84" r="3.5"/>
+  <rect class="fig-accent" x="180" y="101" width="10" height="10"/>
+  <circle class="fig-dot" cx="255" cy="84" r="3.5"/>
+  <circle class="fig-dot" cx="255" cy="106" r="3.5"/>
+  <circle class="fig-dot" cx="255" cy="150" r="3.5"/>
+  <rect class="fig-accent" x="250" y="123" width="10" height="10"/>
+  <path class="fig-arrow" d="M35 146 L35 206" marker-end="url(#i137ah)"/>
+  <path class="fig-fence" d="M53 208 L53 115" marker-end="url(#i137ah)"/>
+  <path class="fig-arrow" d="M105 102 L105 206" marker-end="url(#i137ah)"/>
+  <path class="fig-fence" d="M123 208 L123 93" marker-end="url(#i137ah)"/>
+  <path class="fig-arrow" d="M175 124 L175 206" marker-end="url(#i137ah)"/>
+  <path class="fig-fence" d="M193 208 L193 115" marker-end="url(#i137ah)"/>
+  <path class="fig-arrow" d="M245 168 L245 206" marker-end="url(#i137ah)"/>
+  <path class="fig-fence" d="M263 208 L263 137" marker-end="url(#i137ah)"/>
+  <text class="fig-muted" x="22" y="196" text-anchor="middle">f</text>
+  <text class="fig-label" x="282" y="196" text-anchor="middle">g</text>
+  <path class="fig-line" d="M22 216 L292 216"/>
+  <text class="fig-label" x="10" y="220">β</text>
+  <circle class="fig-dot" cx="45" cy="216" r="4"/>
+  <text class="fig-ink" x="45" y="236" text-anchor="middle">b₁</text>
+  <circle class="fig-dot" cx="115" cy="216" r="4"/>
+  <text class="fig-ink" x="115" y="236" text-anchor="middle">b₂</text>
+  <circle class="fig-dot" cx="185" cy="216" r="4"/>
+  <text class="fig-ink" x="185" y="236" text-anchor="middle">b₃</text>
+  <circle class="fig-dot" cx="255" cy="216" r="4"/>
+  <text class="fig-ink" x="255" y="236" text-anchor="middle">b₄</text>
+  <text class="fig-muted" x="150" y="258" text-anchor="middle">fibre of b: f ⁻¹' {b}, every a with f a = b</text>
+  <text class="fig-muted" x="150" y="274" text-anchor="middle">no rule says which point is chosen</text>
+  <rect class="fig-accent" x="14" y="287" width="10" height="10"/>
+  <text class="fig-ink" x="30" y="296">chosen point</text>
+  <circle class="fig-dot" cx="128" cy="292" r="3.5"/>
+  <text class="fig-ink" x="136" y="296">other point</text>
+  <path class="fig-arrow" d="M14 312 L40 312" marker-end="url(#i137ah)"/>
+  <text class="fig-ink" x="46" y="316">f</text>
+  <path class="fig-fence" d="M128 312 L154 312" marker-end="url(#i137ah)"/>
+  <text class="fig-ink" x="160" y="316">g (dashed)</text>
+  <text class="fig-goal" x="150" y="338" text-anchor="middle">g b is the chosen point: f (g b) = b</text>
+  <text class="fig-muted" x="150" y="356" text-anchor="middle">g exists; no recipe computes it</text>
+</svg>

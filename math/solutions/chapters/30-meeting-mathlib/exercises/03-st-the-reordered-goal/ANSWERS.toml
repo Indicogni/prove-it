@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 30-03-st. Sources: the state of demos/SwapNamed.lean at n1
+# (generated/states/30-meeting-mathlib/demos/SwapNamed.json) and the pinned failure of `exact?`
+# after `rw [mul_comm a b]` in the same file. The lesson displays neither.
+
+# 1. The goal after `rw [mul_comm a b]`.
+[after_named_swap]
+answer = ["b * a * 2 ≤ a ^ 2 + b ^ 2", "b * a * 2 <= a ^ 2 + b ^ 2"]
+lesson = "30-03"
+hint = "with both arguments named, mul_comm rewrites a * b and nothing else; read the state at n1"
+
+# 2. What `rw [mul_comm a b]` changed.
+[what_changed]
+answer = ["b", "B"]
+lesson = "30-03"
+hint = "naming a and b picks the product a * b; the outer product with 2 is not touched"
+
+# 3. Why `exact?` failed after the rewrite.
+[why_it_failed]
+answer = ["c", "C"]
+lesson = "30-03"
+hint = "a failed search reports how the goal was written, not what Mathlib lacks; compare where the 2 sits with the lemma's card"

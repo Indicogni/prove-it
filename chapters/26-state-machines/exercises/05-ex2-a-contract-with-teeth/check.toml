@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 26-05 core, a kills item (§5.1 kind 5): the learner writes `HandlerOk`, the statement a contract
+# would hold an agent's write handler to, and proves the locked theorems about it. It must hold for
+# the fenced handler, written two ways, and fail for a handler without the fence check, for every
+# handler that refuses every write, for a handler that refuses a repeat of the newest token, for one
+# that forgets to record the write, and, as families over every state, for every handler that
+# refuses an allowed delivery or accepts a delivery the rules refuse. The families stop a statement
+# that only looks at some states (for example only states with two leases issued).
+expect       = "sorry"
+goal         = "pass"
+learner_defs = ["HandlerOk"]
+locked       = ["holds_ref", "kills_unfenced", "kills_refuse_all", "kills_strict", "kills_forget_log", "holds_nested", "kills_incomplete", "kills_unsound"]
+kills        = ["holds_ref", "kills_unfenced", "kills_refuse_all", "kills_strict", "kills_forget_log", "holds_nested", "kills_incomplete", "kills_unsound"]
+vocabulary   = ["HandlerSpec.Store", "HandlerSpec.Step", "HandlerSpec.Act.deliver", "Option", "Option.some", "Option.none"]
+witness      = "none reason=holds_ref and holds_nested show the statement holds for two handlers; the hypotheses of kills_refuse_all, kills_incomplete and kills_unsound hold for unfencedHandle, strictHandle and refuseAll at afterTwo"
+hypotheses   = "all-used"

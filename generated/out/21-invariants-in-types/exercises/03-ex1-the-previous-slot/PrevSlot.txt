@@ -1,0 +1,9 @@
+21-03-ex1  PrevSlot.lean  (theorem kills_middle, theorem kills_wrap, theorem kills_single, theorem kills_first, theorem kills_last, def prevSlot)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/03-ex1-the-previous-slot/PrevSlot.lean:17:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/03-ex1-the-previous-slot/PrevSlot.lean:22:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/03-ex1-the-previous-slot/PrevSlot.lean:28:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/03-ex1-the-previous-slot/PrevSlot.lean:34:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/03-ex1-the-previous-slot/PrevSlot.lean:40:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/03-ex1-the-previous-slot/PrevSlot.lean:46:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry prevSlot kills_middle kills_wrap kills_single kills_first kills_last); fill the GAP regions next

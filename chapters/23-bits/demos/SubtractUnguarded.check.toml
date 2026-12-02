@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-04 COMMIT b, choice "fee ≤ bal - cost": without the guard cost ≤ bal, the difference wraps to
+# a number near 2^64 and almost every fee passes. The refutation is a concrete triple checked by
+# decide on small literals (standard axioms; here none at all). Pinned.
+expect = "pass"

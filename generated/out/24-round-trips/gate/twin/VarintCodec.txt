@@ -1,0 +1,6 @@
+24-gate-twin  VarintCodec.lean  (theorem decodeVarint_encodeVarint, theorem canonical_decodeVarint, statement Canonical)
+elaborated: no errors
+chapters/24-round-trips/gate/twin/VarintCodec.lean:63:8: warning: declaration uses `sorry`
+chapters/24-round-trips/gate/twin/VarintCodec.lean:72:4: warning: declaration uses `sorry`
+chapters/24-round-trips/gate/twin/VarintCodec.lean:76:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

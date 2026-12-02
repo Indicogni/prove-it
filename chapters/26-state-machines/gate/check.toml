@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+expect          = "sorry Inv inv_start inv_all_committed inv_step inv_agreement agreement mutant_disagrees"
+goal            = "pass"
+locked          = ["inv_start", "inv_all_committed", "inv_step", "inv_agreement", "agreement", "mutant_disagrees"]
+learner_defs    = ["Inv"]
+kills           = ["inv_start", "inv_all_committed", "inv_step", "inv_agreement"]
+vocabulary      = ["Nat", "Txn", "Decision", "Txn.working", "Txn.prepared", "Txn.committed", "Txn.aborted", "Txn.decision", "Decision.undecided", "Decision.commit", "Decision.abort", "Agreement"]
+witness         = ["inv_step_witness", "inv_agreement_witness", "agreement_witness"]
+witness_applies = { inv_step_witness = "inv_step", inv_agreement_witness = "inv_agreement", agreement_witness = "agreement" }
+hypotheses      = "all-used"
+axioms          = "standard"
+hidden          = "Hidden.lean"
+banned          = "gate"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# The assistant's `statusOf` sits outside the GAP regions (the overlay rule locks its text). The
+# learner turns the evidence of `#eval` into a theorem about what it answers on a short line. The
+# fix itself is lesson 21-01's `statusOr`, so the item does not ask for it again.
+expect          = "sorry statusOf_short"
+goal            = "pass"
+locked          = ["statusOf_short"]
+witness         = "none reason=a closed statement with no hypotheses"
+hypotheses      = "all-used"
+axioms          = "standard"

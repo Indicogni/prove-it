@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 32-03: the first move on the goal of DoubleImage.double_mem, anchor c1. The library fact Set.mem_image_of_mem fits the goal up to the order of a product. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/32-sets-and-functions/examples/DoubleImage.json.",
+  "anchors": [
+    {
+      "anchor": "c1",
+      "prompt": "The goal says x * 2 is in the image of s under doubling. The library gives 2 * x in that image. What does each move leave?",
+      "candidates": [
+        "exact Set.mem_image_of_mem (fun n => 2 * n) hx",
+        "convert Set.mem_image_of_mem (fun n => 2 * n) hx",
+        "convert Set.mem_image_of_mem (fun n => 2 * n) hx using 1",
+        "exact ⟨x, hx, Nat.mul_comm 2 x⟩"
+      ]
+    }
+  ]
+}

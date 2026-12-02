@@ -1,0 +1,9 @@
+25-04-ex2  SwapAudit.lean  (theorem eq1, theorem ne1, theorem eq2, theorem ne2, theorem eq3, theorem ne3)
+elaborated: no errors
+chapters/25-refinement/exercises/04-ex2-audit-three-swaps/SwapAudit.lean:53:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/04-ex2-audit-three-swaps/SwapAudit.lean:59:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/04-ex2-audit-three-swaps/SwapAudit.lean:65:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/04-ex2-audit-three-swaps/SwapAudit.lean:71:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/04-ex2-audit-three-swaps/SwapAudit.lean:77:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/04-ex2-audit-three-swaps/SwapAudit.lean:83:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry eq1 ne1 eq2 ne2 eq3 ne3); fill the GAP regions next

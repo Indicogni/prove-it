@@ -1,0 +1,62 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold canAfford at h",
+   "range": [24, 2, 24, 23],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "CanAffordCounterexample.canAfford_cost_le",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "bal cost fee : UInt64\nh : canAfford bal cost fee = true\n⊢ cost ≤ bal",
+     "target": "cost ≤ bal",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "canAfford bal cost fee = true", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "bal cost fee : UInt64\nh : decide (cost + fee ≤ bal) = true\n⊢ cost ≤ bal",
+     "target": "cost ≤ bal",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null,
+       "type": "decide (cost + fee ≤ bal) = true",
+       "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "bv_decide",
+   "range": [25, 2, 25, 11],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "bvDecide",
+   "failed": false,
+   "decl": "CanAffordCounterexample.canAfford_cost_le",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "bal cost fee : UInt64\nh : decide (cost + fee ≤ bal) = true\n⊢ cost ≤ bal",
+     "target": "cost ≤ bal",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null,
+       "type": "decide (cost + fee ≤ bal) = true",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/CanAffordCounterexample",
+ "decl": "CanAffordCounterexample.canAfford_cost_le"}

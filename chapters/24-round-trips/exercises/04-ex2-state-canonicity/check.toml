@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 24-04 core, a mutation item (AUTHORING §5.1 kind 4): the learner writes `Canonical`, canonicity
+# of a stream decoder as a statement over one byte-string input, and proves it for
+# `decodeFrame16`. Check 17 decides it on Hidden.inputs for four hand mutants and the killable
+# systematic mutants of `decodeFrame16`. `search = true`: the item is where the learner looks up
+# how the supplied lemmas compose, and the statement may name the byte type before `UInt8` has a
+# schedule row (DECISIONS/open-24-construct-rows.md).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["canonical_decodeFrame16"]
+learner_statements = ["Canonical"]
+vocabulary         = ["Frame16Canonical.encodeFrame16", "HAppend.hAppend", "Prod.fst", "Prod.snd", "Membership.mem"]
+mutation           = { spec = "Canonical", impl = "decodeFrame16", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorem has no hypotheses; canonical_decodeFrame16 shows the statement holds for decodeFrame16"
+hypotheses         = "all-used"
+search             = true

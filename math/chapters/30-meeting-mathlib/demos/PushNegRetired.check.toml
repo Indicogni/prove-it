@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-01 (M83). `push_neg` is deprecated on this pin in favour of `push Not` (§12.6); this
+# read-only demo is the only course file that writes it. Keep the docstring free of the answer:
+# 30-01 commit b asks it.
+expect         = "pass"
+version_scoped = true

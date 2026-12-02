@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# 36-04-ex2 core (stage IV: the main statement is locked; the learner states and proves the helper
+# the README names, in the helpers region, and uses it). Lagrange's corollary in the units modulo
+# 10. The statement has no hypotheses, so there is nothing for a witness to satisfy. names_used
+# keeps the route of the lesson: the helper and the library's corollary of Lagrange.
+expect     = "sorry units_mod_ten"
+goal       = "pass"
+locked     = ["units_mod_ten"]
+witness    = "none reason=the statement has no hypotheses; a ranges over every unit modulo 10"
+hypotheses = "all-used"
+search     = true
+names_used = { units_mod_ten = ["totient_ten", "pow_card_eq_one"] }
+# Fixer round 1: `names_used` alone passed an unused `have _h := totient_ten` with a trivial
+# helper, and a main proof by `decide`. The hidden fragment reads the helper's statement back;
+# Fixer round 2: a second helper `∀ a, a ^ 4 = 1` by `decide` passed next to unused `have`s, so
+# `decide` is refused in every learner region.
+hidden          = "Hidden.lean"
+helpers_checked = ["totient_ten"]
+tactics_deny = ["decide"]
+# A learner walk passed with `exact ZMod.pow_totient a`, Euler's theorem in the library, next to
+# unused `have`s naming the two required constants; it is refused by name.
+constructs_deny_by_name = { units_mod_ten = ["ZMod.pow_totient", "Nat.ModEq.pow_totient"] }
+constructs_deny_reason = "this exercise asks for the route through Lagrange's corollary, `pow_card_eq_one`, not a computation over the units and not Euler's theorem `ZMod.pow_totient`, which is the result itself"

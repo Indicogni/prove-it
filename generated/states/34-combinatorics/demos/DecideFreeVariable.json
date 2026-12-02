@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [13, 2, 13, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Expected type must not contain free variables\n  n.choose 1 = n\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+     "severity": "error",
+     "range": [13, 2, 13, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "DecideFreeVariable.choose_one",
+   "closed": [],
+   "before":
+   [{"text": "n : ℕ\n⊢ n.choose 1 = n",
+     "target": "n.choose 1 = n",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "ℕ", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "34-combinatorics/demos/DecideFreeVariable",
+ "decl": "DecideFreeVariable.choose_one"}

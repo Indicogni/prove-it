@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/33-number-theory/demos/WrongConstructionAttempt.lean, first.
+
+# 1. The anchor of the step after which no tactic could finish the proof: c1, c2 or c3.
+[dead_step]
+answer = ""
+
+# 2. After that step, the first goal says that `m.minFac` is prime. For which `m` is it false?
+#    Write the number.
+[prime_fails_at]
+answer = ""
+
+# 3. After that step, the second goal says that `m.minFac` does not divide `m`. Is it false for one
+#    `m`, for some `m`, or for every `m`? Write one, some or every.
+[second_fails_at]
+answer = ""
+
+# 4. The number whose smallest factor the proof should take instead, written with `m`, in Lean
+#    notation.
+[use_instead]
+answer = ""

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-03-ex2m · model answer
+
+The invariant is `i ≤ n ∧ 2 * t = i * (i + 1)`: after `i` passes the total is the `i`-th triangular number, and the counter has not run past `n`. After the first assignment, `simp only [wp]` leaves the invariant at `i = 0` and `t = 0`, with its arithmetic half already computed, and `simp` closes it. The step after `simp only [wp]` asks for `s.i + 1 ≤ s.n` and `2 * (s.t + (s.i + 1)) = (s.i + 1) * (s.i + 1 + 1)`: the identity `2 * (i + 1) + i * (i + 1) = (i + 1) * (i + 2)`. It multiplies two variables, which `omega` treats as unknowns, so `grind` closes it. At the finish `i ≤ n` and `¬(i < n)` give `i = n`, and `grind` rewrites the invariant into the claim. Without `i ≤ n` the finish fails: the exit gives only `i ≥ n`. The triple is about runs that finish; it does not say the loop stops.

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 23-04-ex1 (warm-up). A faded `.toNat` proof that the safe midpoint stays in range; two GAPs: the
+# value of the word 2 as a number, and the closing rewrites. The witness applies the theorem to
+# the pair near the top of the range that breaks the naive midpoint. bv_decide is denied: the
+# skill is the number route, which the gate requires.
+# grind is refused: an unused `have` naming the lemma would satisfy names_used (open-23-names-used-dot-notation §2).
+expect          = "sorry midSafe_in_range midSafe_in_range_witness"
+goal            = "pass"
+locked          = ["midSafe_in_range", "midSafe_in_range_witness"]
+witness         = ["midSafe_in_range_witness"]
+witness_applies = { midSafe_in_range_witness = "midSafe_in_range" }
+hypotheses      = "all-used"
+tactics_deny    = ["bv_decide", "grind"]
+names_used      = { midSafe_in_range = ["UInt64.toNat_add", "UInt64.toNat_div"] }

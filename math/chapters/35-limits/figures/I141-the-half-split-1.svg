@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 224" role="img">
+  <title>Frame 1: asked for the tolerance ε/2, the sequence a answers with a threshold N₁; from N₁ on, every term of a lies within ε/2 of A</title>
+  <desc>Stepped figure, frame 1 of 4. Dots for the terms of a sequence a, one per index, from left to right. A shaded band of half-width ε/2 surrounds the horizontal line at A, between A − ε/2 and A + ε/2, its edges dotted: a promise, not the goal. A dotted vertical line marks the threshold N₁. Before N₁ the dots are muted and some lie outside the band; from N₁ on every dot lies inside the band. Under the plot: from N₁ on, every term of a is within ε/2 of A.</desc>
+  <rect class="fig-fill" x="72" y="65" width="220" height="50"/>
+  <path class="fig-open" d="M72 65 H292 M72 115 H292"/>
+  <path class="fig-line" d="M72 90 H292"/>
+  <text class="fig-ink" x="68" y="69" text-anchor="end">A + ε/2</text>
+  <text class="fig-goal" x="68" y="94" text-anchor="end">A</text>
+  <text class="fig-ink" x="68" y="119" text-anchor="end">A − ε/2</text>
+  <path class="fig-open" d="M161 20 V162"/>
+  <text class="fig-label" x="161" y="176" text-anchor="middle">N₁</text>
+  <circle class="fig-muted" cx="80" cy="70" r="2.8"/>
+  <circle class="fig-muted" cx="98" cy="112" r="2.8"/>
+  <circle class="fig-muted" cx="116" cy="58" r="2.8"/>
+  <circle class="fig-muted" cx="134" cy="60" r="2.8"/>
+  <circle class="fig-muted" cx="152" cy="120" r="2.8"/>
+  <circle class="fig-dot" cx="170" cy="70" r="2.8"/>
+  <circle class="fig-dot" cx="188" cy="106" r="2.8"/>
+  <circle class="fig-dot" cx="206" cy="78" r="2.8"/>
+  <circle class="fig-dot" cx="224" cy="99" r="2.8"/>
+  <circle class="fig-dot" cx="242" cy="84" r="2.8"/>
+  <circle class="fig-dot" cx="260" cy="94" r="2.8"/>
+  <circle class="fig-dot" cx="278" cy="87" r="2.8"/>
+  <path class="fig-arrow" d="M72 162 H288"/>
+  <path class="fig-arrowhead" d="M292 162 l-6 -3 v6 z"/>
+  <text class="fig-muted" x="292" y="176" text-anchor="end">index n</text>
+  <text class="fig-tag" x="8" y="14">ASK a FOR ε/2</text>
+  <text class="fig-ink" x="150" y="200" text-anchor="middle">from N₁ on, every term of a</text>
+  <text class="fig-ink" x="150" y="215" text-anchor="middle">is within ε/2 of A</text>
+</svg>

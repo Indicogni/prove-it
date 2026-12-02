@@ -1,0 +1,89 @@
+{
+  "v": 1,
+  "_comment": "Lesson 20-01: sumArr #[3, 4] and firstOver 100 #[3, 250, 7], one unfolding or one pass of the loop per frame. The first frames follow #print (demos/SumArrHook.lean, demos/LoopExits.lean) with the have lines dropped; both traces stay at the level of forIn and its steps (forIn going on with the rest of the array after a yield, stopping at a done), and the search shows the body's value before forIn reads it. Every pair of neighbouring frames is checked by rfl (./prove dev labs). rfl accepts any two frames of the same value, so the frames are the course's reading of the passes, not something rfl checks (chapter 02's ListLength model says the same).",
+  "source": "chapters/20-programs-that-do-things/examples/LoopSteps.lean",
+  "defs": [
+    "sumArr",
+    "firstOver",
+    "overBody"
+  ],
+  "open": "LoopSteps",
+  "traces": [
+    {
+      "id": "sum",
+      "title": "sumArr #[3, 4], one pass at a time",
+      "type": "Nat",
+      "frames": [
+        {
+          "expr": "sumArr #[3, 4]"
+        },
+        {
+          "expr": "Id.run (forIn #[3, 4] 0 (fun x s => pure (ForInStep.yield (s + x))))",
+          "why": "#print sumArr: the loop is a call of forIn with the array, the starting state 0, and the body as a function of the element x and the state s"
+        },
+        {
+          "expr": "Id.run (forIn #[4] (0 + 3) (fun x s => pure (ForInStep.yield (s + x))))",
+          "why": "pass 1: x is 3; the body yields the new state 0 + 3, and forIn goes on with the rest of the array from it"
+        },
+        {
+          "expr": "Id.run (forIn #[] ((0 + 3) + 4) (fun x s => pure (ForInStep.yield (s + x))))",
+          "why": "pass 2: x is 4; the body yields the new state (0 + 3) + 4"
+        },
+        {
+          "expr": "(0 + 3) + 4",
+          "why": "no element is left, so forIn hands back the last state"
+        },
+        {
+          "expr": "7",
+          "why": "arithmetic"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "firstOver 100 #[3, 250, 7], one pass at a time",
+      "type": "Option Nat",
+      "frames": [
+        {
+          "expr": "firstOver 100 #[3, 250, 7]"
+        },
+        {
+          "expr": "match (Id.run (forIn #[3, 250, 7] (none, ()) (overBody 100))).1 with | some r => r | none => none",
+          "why": "#print firstOver: forIn starts from the state (none, ()), where none means no return yet; overBody 100 is the loop body; a match reads the state after the loop"
+        },
+        {
+          "expr": "match (Id.run (do let step ← overBody 100 3 (none, ()); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[250, 7] b (overBody 100))).1 with | some r => r | none => none",
+          "why": "pass 1 begins: forIn runs the body on 3 and the state (none, ()), then looks at what the body handed back"
+        },
+        {
+          "expr": "match (Id.run (do let step ← pure (ForInStep.yield (none, ())); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[250, 7] b (overBody 100))).1 with | some r => r | none => none",
+          "why": "3 > 100 is false, so the body hands back ForInStep.yield (none, ()): no return yet, and the state is unchanged"
+        },
+        {
+          "expr": "match (Id.run (forIn #[250, 7] (none, ()) (overBody 100))).1 with | some r => r | none => none",
+          "why": "yield: forIn goes on with the rest of the array, from the state the body handed back"
+        },
+        {
+          "expr": "match (Id.run (do let step ← overBody 100 250 (none, ()); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[7] b (overBody 100))).1 with | some r => r | none => none",
+          "why": "pass 2 begins: forIn runs the body on 250 and the state, then looks at what the body handed back"
+        },
+        {
+          "expr": "match (Id.run (do let step ← pure (ForInStep.done (some (some 250), ())); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[7] b (overBody 100))).1 with | some r => r | none => none",
+          "why": "250 > 100, so the body hands back ForInStep.done with the answer in the state: some (some 250) means a return happened, with some 250"
+        },
+        {
+          "expr": "match (some (some 250), ()).1 with | some r => r | none => none",
+          "why": "done: forIn stops and hands back that state; the branch that would visit 7 is never taken"
+        },
+        {
+          "expr": "match some (some 250) with | some r => r | none => none",
+          "why": ".1 takes the first part of the pair"
+        },
+        {
+          "expr": "some 250",
+          "why": "the row some r gives r: the value the return carried"
+        }
+      ]
+    }
+  ]
+}

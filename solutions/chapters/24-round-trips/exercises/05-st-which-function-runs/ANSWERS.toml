@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 24-05-st (examples/BufferedEncoder.lean, theorem encodeAcc_eq). `send`
+# runs `encodeAcc`; after `induction ps generalizing acc`, ih is about every buffer; e3 opens
+# encodeAcc and the goal's buffer becomes `acc ++ encodeFrame p`; e4 rewrites with ih there.
+
+[sends_with]
+answer = ["encodeAcc", "BufferedEncoder.encodeAcc", "`encodeAcc`"]
+lesson = "24-05"
+hint = "read the body of send: the function it calls is the one that runs, whatever the theorems are about."
+
+[ih_left]
+answer = ["encodeAcc ps acc", "`encodeAcc ps acc`"]
+lesson = "24-05"
+hint = "put the cursor in the cons case and read the line that starts with ih; the equation's left side comes right after the comma."
+
+[goal_buffer]
+answer = ["acc ++ encodeFrame p", "(acc ++ encodeFrame p)", "`acc ++ encodeFrame p`"]
+lesson = "24-05"
+hint = "compare the goal before and after rw [encodeAcc]: the second argument of encodeAcc ps is the buffer."
+
+[ih_step]
+answer = ["e4", "rw [ih]", "e4: rw [ih]"]
+lesson = "24-05"
+hint = "look for the step whose tactic names ih, and check that the goal's encodeAcc call disappears after it."

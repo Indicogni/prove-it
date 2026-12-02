@@ -1,0 +1,47 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+
+/-- One sensor record: its kind (0 to 15) and its reading (0 to 65535). -/
+structure Record where
+  kind : Nat
+  reading : Nat
+  deriving DecidableEq, Repr
+
+/-- The kind byte, then the reading as two bytes, high byte first. -/
+def encodeRecord (r : Record) : List UInt8 :=
+  [UInt8.ofNat r.kind, UInt8.ofNat (r.reading / 256), UInt8.ofNat (r.reading % 256)]
+
+/-- Read one record from the front of a stream. The kind is the low four bits of the first byte,
+so flag bits in the high nibble are tolerated. -/
+def decodeRecord : List UInt8 → Option (Record × List UInt8)
+  | k :: hi :: lo :: rest => some (⟨k.toNat % 16, hi.toNat * 256 + lo.toNat⟩, rest)
+  | _ => none
+
+/-- The round trip: every record that fits comes back, with whatever follows it. -/
+def RoundTrip (dec : List UInt8 → Option (Record × List UInt8)) : Prop :=
+  ∀ c : Record × List UInt8, c.1.kind < 16 → c.1.reading < 65536 →
+    dec (encodeRecord c.1 ++ c.2) = some c
+
+theorem roundTrip_decodeRecord : RoundTrip decodeRecord := by
+  intro c
+  rcases c with ⟨⟨kind, reading⟩, rest⟩
+  show kind < 16 → reading < 65536 → _
+  intro hk hr
+  have e1 : (UInt8.ofNat kind).toNat = kind := by
+    simp only [UInt8.toNat_ofNat']
+    omega
+  have e2 : (UInt8.ofNat (reading / 256)).toNat = reading / 256 := by
+    simp only [UInt8.toNat_ofNat']
+    omega
+  have e3 : (UInt8.ofNat (reading % 256)).toNat = reading % 256 := by
+    simp only [UInt8.toNat_ofNat']
+    omega
+  have e4 : kind % 16 = kind := by omega
+  have e5 : reading / 256 * 256 + reading % 256 = reading := by omega
+  show decodeRecord (UInt8.ofNat kind :: UInt8.ofNat (reading / 256) ::
+    UInt8.ofNat (reading % 256) :: rest) = _
+  simp only [decodeRecord, e1, e2, e3, e4, e5]
+
+/-- Sample records for `./prove mutate`: the smallest, a typical one, and the largest. -/
+def inputs : List (Record × List UInt8) :=
+  [(⟨0, 0⟩, []), (⟨3, 517⟩, [9]), (⟨15, 65535⟩, [1, 2])]

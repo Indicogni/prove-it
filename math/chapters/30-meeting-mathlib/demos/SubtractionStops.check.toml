@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-05, code lens (the unsigned subtraction): ℕ subtraction stops at zero, ℤ goes below,
+# UInt8 wraps around past 0. The `#eval` at `s1` gives the three answers as a fact.
+expect = "pass"

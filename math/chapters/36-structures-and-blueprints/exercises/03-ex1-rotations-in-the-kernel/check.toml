@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 36-03-ex1 warm-up (stage IV: blank proofs of locked statements). Two short proofs: membership in
+# the kernel of the supplied flip detector, read through the library card of the lesson, and an
+# identity of sums in an additive commutative group, by the tactic the lesson introduces.
+expect          = "sorry rotation_in_ker double_add double_add_witness"
+goal            = "pass"
+locked          = ["rotation_in_ker", "double_add", "double_add_witness"]
+witness         = ["double_add_witness"]
+witness_applies = { double_add_witness = "double_add" }
+hypotheses      = "all-used"
+search          = true
+names_used      = { rotation_in_ker = ["MonoidHom.mem_ker"] }
+tactics_require = { double_add = ["abel"] }

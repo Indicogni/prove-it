@@ -1,0 +1,5 @@
+30-01-ex2  PushedNegations.lean  (theorem no_smallest_positive, theorem nonpos_of_le_all_pos, theorem nonpos_of_le_all_pos_witness)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/01-ex2-negations-pushed-inward/PushedNegations.lean:14:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/01-ex2-negations-pushed-inward/PushedNegations.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry no_smallest_positive nonpos_of_le_all_pos nonpos_of_le_all_pos_witness); fill the GAP regions next

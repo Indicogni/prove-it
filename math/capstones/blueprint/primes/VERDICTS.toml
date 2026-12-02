@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Blueprint capstone, option (a), the hand-off. Write verdict = "accept" or "reject", and evidence =
+# the ./prove command whose output shows it, naming the agent's Lean file,
+# math/capstones/blueprint/impl/agent-handoff/PrimesThreeModFour.lean.
+
+[handoff]
+verdict  = ""
+evidence = ""

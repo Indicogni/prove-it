@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03: `positivity` proves goals of the form `0 <
+# e`, `0 ≤ e` or `e ≠ 0` by reading the shape of `e`: squares are nonnegative, sums and products
+# of positive things are positive, and so on. For a bare variable `x` it accepts a hypothesis
+# `c < x`, `c ≤ x` or `x ≠ 0` where `c` is a numeral it can check is at least 0 (so `2 < x` gives
+# `0 < x`: `pos_of_two_lt`). For a difference `a - b` it needs `b < a` or `b ≤ a` as written
+# (`1 < x` for `x - 1`) and does not combine facts. `pos_of_three_le` (`3 ≤ x`) and `sq_pos_of_ne`
+# (`x ≠ 0` for `0 < x ^ 2`) pass too. `x - 1` with no fact about `x` fails, and so does
+# strict positivity of `x ^ 2`, which is false at `x = 0`. The last goal, `0 < x - 1` from
+# `h : 2 < x`, is true and fails too: positivity does not derive `1 < x` from `2 < x` (`linarith`
+# proves it). The sidecar expects the first failure.
+# positivity failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
+expect = "error unclassified failed to prove positivity"

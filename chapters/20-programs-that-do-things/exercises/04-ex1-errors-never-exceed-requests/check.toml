@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 20-04 warm-up (modify): a second fact about the pure core of logstat, for every log, in the
+# shape of the worked theorem above it. Every constant the reference uses is registered by 20-04,
+# so the item needs no `search`. Maintainer notes are in the solutions mirror (EXPLAIN.md).
+expect     = "sorry errors_le_requests"
+goal       = "pass"
+locked     = ["requests_eq_length", "errors_le_requests"]
+witness    = "none reason=no hypotheses: the statement holds for every log"
+hypotheses = "all-used"

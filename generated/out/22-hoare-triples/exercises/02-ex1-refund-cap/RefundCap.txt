@@ -1,0 +1,4 @@
+22-02-ex1  RefundCap.lean  (theorem refund_capped)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/02-ex1-refund-cap/RefundCap.lean:140:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry refund_capped); fill the GAP regions next

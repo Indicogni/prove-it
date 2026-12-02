@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03: `ring` proves an equation that holds in
+# every commutative ring, by multiplying out both sides. It reads no hypothesis, and on `ℕ` it
+# does not know the rounding rule of `-`. The first two theorems pass; `sub_add_nat` fails even
+# with the guard `h : b ≤ a` in the context (the claim is then true; `omega` proves it in
+# `examples/SubAddBack.lean`), because ring reads no hypothesis and treats `a - b` as an unknown;
+# `ignores_h` fails because the equation needs `h`.
+# The sidecar expects the first unsolved goal; the output shows both failures, each with the
+# suggestion `ring` prints.
+expect = "unsolved"

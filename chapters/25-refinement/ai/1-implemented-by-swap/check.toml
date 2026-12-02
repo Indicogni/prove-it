@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). AI item 25-ai1, flawed (tag `implemented-by-swap`),
+# revealed by a person: no tool flags the fixture. The assistant's definitions and theorems sit
+# outside the regions. The learner proves `pairs_differs` and writes `checksumFixed`, which may not
+# call the supplied functions (vocabulary), and proves it equal to the spec; the hidden #guards
+# evaluate it. The `@[csimp]` attribute is left off `checksum_eq_fixed`: with it the clean grading
+# process crashed (DECISIONS/open-25-gate.md §4).
+expect       = "sorry checksumFixed checksum_eq_checksumFixed checksum_eq_fixed pairs_differs"
+goal         = "pass"
+locked       = ["pairs_differs", "checksum_eq_checksumFixed"]
+learner_defs = ["checksumFixed"]
+# `List.foldl` is in the vocabulary, and search = true lets the policy accept it, because lesson
+# 25-04 teaches the fold version of the checksum; 04-ex2 and 05-ex2 do the same. search = true is a
+# stopgap until the 25-04 construct rows land (DECISIONS/open-25-construct-rows.md).
+vocabulary   = ["Nat", "List.foldl", "match", "constructors", "if"]
+search       = true
+hidden       = "Hidden.lean"
+witness      = "none reason=neither locked theorem has a hypothesis"
+hypotheses   = "all-used"

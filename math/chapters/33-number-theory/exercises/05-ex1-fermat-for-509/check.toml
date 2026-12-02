@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 33-05-ex1 warm-up (stage III: modify). The worked proof for 59 is supplied outside the GAPs; the
+# learner adapts it to 509 in the library's two forms of Fermat's little theorem. The witness
+# applies pow_508_eq_one at 2, so its hypothesis `a ≠ 0` can hold. pow_509_eq_self has no
+# hypothesis besides its variable.
+expect          = "sorry pow_508_eq_one pow_509_eq_self pow_508_eq_one_witness"
+goal            = "pass"
+locked          = ["pow_508_eq_one", "pow_509_eq_self", "pow_508_eq_one_witness"]
+witness         = ["pow_508_eq_one_witness"]
+witness_applies = { pow_508_eq_one_witness = "pow_508_eq_one" }
+hypotheses      = "all-used"
+search          = true

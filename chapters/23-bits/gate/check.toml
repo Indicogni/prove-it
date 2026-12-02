@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Gate 23, stage III: the file supplies the shipped check and the types; the learner writes the
+# repaired check `safeTransfer` and every proof. The answer-bearing notes are in the protected
+# mirror (solutions/chapters/23-bits/gate/Hidden.lean). Policy: lesson 23-05, software path.
+# `names_used` keeps the .toNat route in the proof: a one-line automatic proof of the iff would
+# skip the skill the gate grades. The automatic tactic of lesson 10-03 is denied as well: a local
+# fact that names the lemma but is never used satisfies names_used (open-23-names-used-dot-notation
+# §2), so names_used alone does not stop it.
+expect       = "sorry safeTransfer canTransfer_wraps safeTransfer_iff"
+goal         = "pass"
+locked       = ["canTransfer_wraps", "safeTransfer_iff"]
+learner_defs = ["safeTransfer"]
+vocabulary   = ["if", "and", "or", "not"]
+witness      = ["approved_witness"]
+hypotheses   = "all-used"
+axioms       = "standard"
+hidden       = "Hidden.lean"
+banned       = "gate"
+names_used   = { safeTransfer_iff = ["UInt64.toNat_sub_of_le"] }
+tactics_deny = ["grind"]

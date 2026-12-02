@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [25, 2, 25, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "GuardOneOperand.guardCost_admits",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ guardCost 100 1 18446744073709551615 = true ∧ UInt64.toNat 100 < UInt64.toNat 1 + UInt64.toNat 18446744073709551615",
+     "target":
+     "guardCost 100 1 18446744073709551615 = true ∧ UInt64.toNat 100 < UInt64.toNat 1 + UInt64.toNat 18446744073709551615",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/GuardOneOperand",
+ "decl": "GuardOneOperand.guardCost_admits"}

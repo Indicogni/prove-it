@@ -1,0 +1,208 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold pick",
+   "range": [23, 2, 23, 13],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "IndexRewrite.next_round_rw",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "backends : Array String\nn : Nat\n⊢ pick backends (n + backends.size) = pick backends n",
+     "target": "pick backends (n + backends.size) = pick backends n",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "backends : Array String\nn : Nat\n⊢ (if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n    if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "target":
+     "(if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n  if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}]},
+  {"tactic": "split",
+   "range": [24, 2, 24, 7],
+   "part": "learner",
+   "new": ["g3", "g4"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "split",
+   "failed": false,
+   "decl": "IndexRewrite.next_round_rw",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "backends : Array String\nn : Nat\n⊢ (if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n    if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "target":
+     "(if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n  if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case isTrue\nbackends : Array String\nn : Nat\nh✝ : 0 < backends.size\n⊢ some backends[(n + backends.size) % backends.size] = some backends[n % backends.size]",
+     "target":
+     "some backends[(n + backends.size) % backends.size] = some backends[n % backends.size]",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "0 < backends.size", "names": ["h✝"]}],
+     "case": "isTrue"},
+    {"text":
+     "case isFalse\nbackends : Array String\nn : Nat\nh✝ : ¬0 < backends.size\n⊢ none = none",
+     "target": "none = none",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "¬0 < backends.size", "names": ["h✝"]}],
+     "case": "isFalse"}]},
+  {"tactic": "rw [Nat.add_mod_right]",
+   "range": [25, 4, 25, 26],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": true,
+   "decl": "IndexRewrite.next_round_rw",
+   "closed": [],
+   "before":
+   [{"text":
+     "case isTrue\nbackends : Array String\nn : Nat\nh✝ : 0 < backends.size\n⊢ some backends[(n + backends.size) % backends.size] = some backends[n % backends.size]",
+     "target":
+     "some backends[(n + backends.size) % backends.size] = some backends[n % backends.size]",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "0 < backends.size", "names": ["h✝"]}],
+     "case": "isTrue"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "Nat.add_mod_right",
+   "range": [25, 8, 25, 25],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages":
+   [{"text":
+     "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => some backends[_a] = some backends[n % backends.size]\nError: Application type mismatch: The argument\n  pick._proof_1 backends (n + backends.size) h✝\nhas type\n  (n + backends.size) % backends.size < backends.size\nbut is expected to have type\n  _a < backends.size\nin the application\n  backends[_a]\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\ncase isTrue\nbackends : Array String\nn : Nat\nh✝ : 0 < backends.size\n⊢ some backends[(n + backends.size) % backends.size] = some backends[n % backends.size]",
+     "severity": "error",
+     "range": [25, 8, 25, 25]}],
+   "label": null,
+   "kind": "rwRule",
+   "failed": true,
+   "decl": "IndexRewrite.next_round_rw",
+   "closed": [],
+   "before":
+   [{"text":
+     "case isTrue\nbackends : Array String\nn : Nat\nh✝ : 0 < backends.size\n⊢ some backends[(n + backends.size) % backends.size] = some backends[n % backends.size]",
+     "target":
+     "some backends[(n + backends.size) % backends.size] = some backends[n % backends.size]",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "0 < backends.size", "names": ["h✝"]}],
+     "case": "isTrue"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "rfl",
+   "range": [26, 4, 26, 7],
+   "part": "learner",
+   "new": [],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": false,
+   "decl": "IndexRewrite.next_round_rw",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case isFalse\nbackends : Array String\nn : Nat\nh✝ : ¬0 < backends.size\n⊢ none = none",
+     "target": "none = none",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "¬0 < backends.size", "names": ["h✝"]}],
+     "case": "isFalse"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "unfold pick",
+   "range": [30, 2, 30, 13],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "IndexRewrite.next_round",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "backends : Array String\nn : Nat\n⊢ pick backends (n + backends.size) = pick backends n",
+     "target": "pick backends (n + backends.size) = pick backends n",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "backends : Array String\nn : Nat\n⊢ (if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n    if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "target":
+     "(if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n  if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}]},
+  {"tactic": "simp",
+   "range": [31, 2, 31, 6],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "IndexRewrite.next_round",
+   "closed": ["g6"],
+   "before":
+   [{"text":
+     "backends : Array String\nn : Nat\n⊢ (if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n    if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "target":
+     "(if h : 0 < backends.size then some backends[(n + backends.size) % backends.size] else none) =\n  if h : 0 < backends.size then some backends[n % backends.size] else none",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Array String", "names": ["backends"]},
+      {"value": null, "type": "Nat", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "21-invariants-in-types/demos/IndexRewrite",
+ "decl": "IndexRewrite.next_round_rw"}

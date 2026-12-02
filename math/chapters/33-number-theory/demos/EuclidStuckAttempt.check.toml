@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 33-02-st, the teammate's attempt (read-the-state item exercises/02-st-the-stuck-decide). The
+# questions in its ANSWERS.toml are about this file; the answers are in the protected mirror.
+expect = "error decide-stuck"

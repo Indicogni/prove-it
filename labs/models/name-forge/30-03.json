@@ -1,0 +1,7 @@
+{
+  "_comment": "Name Forge model for lesson 30-03 (the site lab is not built yet: DECISIONS/open-30-requests.md §3). Exact names are the lesson's running example and the warm-up's lemmas; each prefix is a family a learner guesses into. ./prove dev names 30-03 writes generated/names/30-03.json.",
+  "names": ["two_mul_le_add_sq", "four_mul_le_sq_add", "add_sq", "add_pow_two", "sq_nonneg", "mul_self_nonneg", "abs_nonneg"],
+  "prefixes": ["two_mul_", "abs_sub_", "mul_self_"],
+  "imports": ["Mathlib"],
+  "package": "math"
+}

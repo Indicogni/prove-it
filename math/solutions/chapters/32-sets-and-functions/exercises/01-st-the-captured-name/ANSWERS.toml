@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 32-01-st. The states are the ones `./prove goals` prints for
+# demos/BelowAttempt.lean (anchors b1 and b2). Answers are compared after trimming, collapsing
+# spaces and dropping spaces next to operators and brackets.
+
+# 1. Which numbers are in the teammate's `below 5`? Write none, or list them separated by commas.
+[members_below]
+answer = ["none", "None", "no numbers", "nothing", "∅", "empty"]
+lesson = "32-01"
+hint = "read the goal after the line that ends `-- @at b1`: which variable does each `n` inside the braces refer to?"
+
+# 2. After the `rw` line (anchor b2), write the goal after the turnstile, exactly as Lean prints it.
+[goal_b2]
+answer = ["3 < 3", "(3 < 3)"]
+lesson = "32-01"
+hint = "copy the line after the turnstile from the state after `-- @at b2`"

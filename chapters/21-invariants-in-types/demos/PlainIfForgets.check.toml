@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 21-01 read-the-error. A plain `if` decides the condition but does not put a proof of it in
+# scope, so the index goal `2 < fields.size` has no hypothesis to use. The fix is `if h :`.
+expect = "error index-unproved"

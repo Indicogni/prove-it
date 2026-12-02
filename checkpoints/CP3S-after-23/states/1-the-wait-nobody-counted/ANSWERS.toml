@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# checkpoints/CP3S-after-23/states/1-the-wait-nobody-counted/attempt/RetryAttempt.lean, first.
+
+# The line number of the tactic after which one of the open goals was already false: the number
+# the editor and `./prove goals` show for that line, digits only (for example "131").
+[false_after]
+answer = ""
+
+# The fact about the state that every real run keeps and the teammate's invariant leaves out: one
+# comparison between two fields of s, written about s (for example `s.tries ≤ s.limit`).
+[missing]
+answer = ""
+
+# Which of the four reasons a proof is stuck is it? Write a, b, c or d: (a) a bug in the code,
+# (b) a false statement, (c) what the proof carries is too weak, (d) a missing lemma.
+[reason]
+answer = ""

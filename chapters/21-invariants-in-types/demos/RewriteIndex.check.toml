@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 21-05 read-the-error. The goal `pool.inUse ≤ cap` mentions `cap` twice: in `≤ cap`, and hidden in
+# the implicit argument of `Pool.inUse` (the type of `pool`). Abstracting both gives a function that
+# does not typecheck, so `rw` refuses ("motive is not type correct"). `subst h` replaces `cap`
+# everywhere at once, the type of `pool` included.
+expect = "error rewrite-motive"

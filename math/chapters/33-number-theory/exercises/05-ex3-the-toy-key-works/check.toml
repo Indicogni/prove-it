@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 33-05-ex3 stretch (the chapter's one Stretch). The toy key's decryption inverts its encryption
+# modulo 30031, for every natural number m. RSA modulo a prime is supplied as a locked statement
+# with a proof GAP (written once, used twice); its witness applies it to the toy key modulo 59.
+expect          = "sorry rsa_mod_prime rsa_mod_prime_witness toy_rsa_correct"
+goal            = "pass"
+locked          = ["rsa_mod_prime", "rsa_mod_prime_witness", "toy_rsa_correct"]
+witness         = ["rsa_mod_prime_witness"]
+witness_applies = { rsa_mod_prime_witness = "rsa_mod_prime" }
+hypotheses      = "all-used"
+search          = true

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 20-01-st (read the state): three answers about the `#print` of firstClientError, graded
+# against the protected ANSWERS.toml in the solutions mirror, and one GAP (lastClientError),
+# graded by the hidden fragment. Until DECISIONS/open-20-requests.md §2 lands, the real tree
+# refuses `for` and `x := e` in the learner region; see AUDIT-LOG/20.md.
+expect  = "sorry ClientErrors.lastClientError"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=the item checks a function by evaluation"

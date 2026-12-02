@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-03-st · Model answer
+
+`induction n generalizing xs chunk` puts `xs` and `chunk` back under a `∀` before it inducts, so in the step case `ih` reads "for every `xs` and every `chunk`, if `takeExact n xs` answers `some (chunk, rest)`, then …". `rest` is not among them: it was not generalized, and it does not need to be, since the step hands the same `rest` on unchanged. In `takeExact_cons_some`, after `split at h` and `rename_i`, `h` is `some (x :: c, r) = some (chunk, rest)`; `injection h with hpair` at `k4` takes off `some` and leaves `hpair`, the equation between the two pairs, and `injection hpair with h1 h2` at `k5` takes the pair apart into `h1 : x :: c = chunk` and `h2 : r = rest`. After that, `subst` replaces `chunk` and `rest`, and the step of `takeExact_sound` applies `ih` to the tail `tl`, the shorter chunk `c` and `heq`.

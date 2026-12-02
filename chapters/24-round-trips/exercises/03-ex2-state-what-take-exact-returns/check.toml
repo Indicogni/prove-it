@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 24-03 core, a mutation item (AUTHORING §5.1 kind 4): the learner writes `Sound`, what every answer
+# of a take function must be, over one pair input (count, bytes), and proves it for `takePayload`,
+# the service's reader (a size guard, then `takeExact`). `takeExact_sound` is supplied (review
+# round 1: the lab proves it; the item now asks for a different take function). Check 17 decides
+# `Sound` on Hidden.inputs for five hand mutants and the killable systematic mutants of
+# `takePayload`; a hidden theorem derives the full statement at a symbolic count and byte string,
+# so a statement capped to cover only the samples fails (review round 1). The implementation is a
+# monomorphic wrapper (DECISIONS/open-24-03-requests.md §1–§2). `fun_induction`, `grind` and
+# `simp_all` are refused (review round 1).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["sound_takePayload"]
+learner_statements = ["Sound"]
+vocabulary         = ["List.length", "Prod.fst", "Prod.snd", "HAppend.hAppend", "Membership.mem", "Option", "List", "Nat"]
+mutation           = { spec = "Sound", impl = "takePayload", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorem has no hypotheses; sound_takePayload shows the statement holds for takePayload"
+hypotheses         = "all-used"
+tactics_deny       = ["fun_induction", "grind", "simp_all"]

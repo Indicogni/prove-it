@@ -1,0 +1,4 @@
+36-01-ex1  CancelOnTheLeft.lean  (theorem inv_mul_cancel_left)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/01-ex1-cancel-on-the-left/CancelOnTheLeft.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inv_mul_cancel_left); fill the GAP regions next

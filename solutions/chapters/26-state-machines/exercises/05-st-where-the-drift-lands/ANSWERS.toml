@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 26-05-st. The agent's `handle_monotone` takes five explicit arguments,
+# `s t k hk h`; the contract's took four. The second error is the second use of it in `two_writes`,
+# `handle_monotone t u k h2`, where `h2` fills the agent's `hk`, whose type there is `t.fence ≤ k`
+# (generated/out/26-state-machines/demos/EditedStatement.txt).
+
+[explicit_args]
+answer = "5"
+lesson = "26-05"
+hint   = "count the binders in round brackets of the agent's handle_monotone, before the colon"
+
+[second_expected]
+answer = "t.fence ≤ k"
+lesson = "26-05"
+hint   = "the second error is about the second use of handle_monotone in two_writes"

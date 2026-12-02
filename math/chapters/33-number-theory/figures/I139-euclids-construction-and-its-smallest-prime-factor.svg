@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 334" role="img">
+  <title>Multiply a list of primes and add one: the smallest factor above one of the result is a prime missing from the list, though the result itself need not be prime</title>
+  <desc>Panel a: the list 3, 5. Three boxes joined by arrows: multiply gives 15, add one gives 16, the smallest factor above one of 16 is 2, outlined in the accent colour. Under them: 16 is 2 times 8, so 16 is not prime; 2 is prime, is not in the list, and is smaller than both listed primes. Panel b: the first six primes, 2, 3, 5, 7, 11, 13. Multiply gives 30030, add one gives 30031, the smallest factor above one is 59, outlined in the accent colour. Under them: 30031 is 59 times 509, so 30031 is not prime; 59 is prime and is not in the list. Panel c: a number line with tick marks at the multiples of a listed prime p, spaced p apart. The product sits on a tick. The product plus one is a dot one step to its right, between two ticks; the next tick is the product plus p. Since p is at least 2, p cannot divide both the product and the product plus one: it would divide their difference, 1.</desc>
+  <defs>
+    <marker id="i139ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">(a) THE LIST [3, 5]</text>
+  <g class="fig-card">
+    <rect x="4" y="26" width="74" height="38" rx="4"/>
+    <rect x="98" y="26" width="70" height="38" rx="4"/>
+  </g>
+  <rect class="fig-line-accent" x="188" y="26" width="108" height="38" rx="4"/>
+  <text class="fig-muted" x="41" y="41" text-anchor="middle">multiply</text>
+  <text class="fig-goal" x="41" y="57" text-anchor="middle">15</text>
+  <text class="fig-muted" x="133" y="41" text-anchor="middle">add one</text>
+  <text class="fig-goal" x="133" y="57" text-anchor="middle">16</text>
+  <text class="fig-muted" x="242" y="41" text-anchor="middle">smallest factor</text>
+  <text class="fig-accent" x="242" y="57" text-anchor="middle">2</text>
+  <path class="fig-arrow" d="M80 45 L95 45" marker-end="url(#i139ah)"/>
+  <path class="fig-arrow" d="M170 45 L185 45" marker-end="url(#i139ah)"/>
+  <text class="fig-muted" x="8" y="82">16 = 2 · 8, so 16 is not prime</text>
+  <text class="fig-ink" x="8" y="98">2: prime, not listed, smaller than both</text>
+  <path class="fig-line" d="M4 110 L296 110"/>
+  <text class="fig-label" x="8" y="130">(b) THE LIST [2, 3, 5, 7, 11, 13]</text>
+  <g class="fig-card">
+    <rect x="4" y="140" width="74" height="38" rx="4"/>
+    <rect x="98" y="140" width="70" height="38" rx="4"/>
+  </g>
+  <rect class="fig-line-accent" x="188" y="140" width="108" height="38" rx="4"/>
+  <text class="fig-muted" x="41" y="155" text-anchor="middle">multiply</text>
+  <text class="fig-goal" x="41" y="171" text-anchor="middle">30030</text>
+  <text class="fig-muted" x="133" y="155" text-anchor="middle">add one</text>
+  <text class="fig-goal" x="133" y="171" text-anchor="middle">30031</text>
+  <text class="fig-muted" x="242" y="155" text-anchor="middle">smallest factor</text>
+  <text class="fig-accent" x="242" y="171" text-anchor="middle">59</text>
+  <path class="fig-arrow" d="M80 159 L95 159" marker-end="url(#i139ah)"/>
+  <path class="fig-arrow" d="M170 159 L185 159" marker-end="url(#i139ah)"/>
+  <text class="fig-muted" x="8" y="196">30031 = 59 · 509, so 30031 is not prime</text>
+  <text class="fig-ink" x="8" y="212">59 is prime and not in the list</text>
+  <path class="fig-line" d="M4 224 L296 224"/>
+  <text class="fig-label" x="8" y="244">(c) WHY NO LISTED PRIME p DIVIDES IT</text>
+  <text class="fig-accent" x="142" y="262" text-anchor="middle">product + 1</text>
+  <path class="fig-line" d="M8 276 L296 276"/>
+  <path class="fig-line" d="M50 270 L50 282 M130 270 L130 282 M210 270 L210 282 M290 270 L290 282"/>
+  <circle class="fig-accent" cx="142" cy="276" r="3.5"/>
+  <text class="fig-ink" x="130" y="296" text-anchor="middle">product</text>
+  <text class="fig-ink" x="210" y="296" text-anchor="middle">product + p</text>
+  <text class="fig-muted" x="8" y="314">ticks: multiples of p, spaced p ≥ 2 apart</text>
+  <text class="fig-muted" x="8" y="328">if p divided both, it would divide 1</text>
+</svg>

@@ -7,6 +7,7 @@
   "folder": "math/chapters/31-numbers-and-casts",
   "package": "math",
   "block": "math",
+  "part": "",
   "tags": [
     "math",
     "core"
@@ -33,7 +34,154 @@
     "I29",
     "I97",
     "I98",
-    "I99"
+    "I99",
+    "I3101",
+    "I3102",
+    "I3103",
+    "I3104",
+    "I3105",
+    "I3106",
+    "I3107"
+  ],
+  "local_tags": [
+    {
+      "tag": "decimal-means-real",
+      "lesson": "31-01",
+      "belief": "A numeral with a decimal point, such as `3.5`, is a real number.",
+      "truth": "With no annotation a decimal numeral defaults to `Float`, the machine's floating-point type: `(3 + 4) / 2 = 3.5` is a statement about `Float` (`demos/NumeralsHaveTypes.lean`)."
+    },
+    {
+      "tag": "reals-evaluate",
+      "lesson": "31-01",
+      "belief": "`#eval` computes with real numbers the way it computes with `Float`, digit by digit.",
+      "truth": "A real number is a Cauchy sequence of rationals: `#eval` prints the first terms of one for `2`, `1 + 2` or `2 * 3` (`demos/RealsAsSequences.lean`) and refuses `1 / 3`, because the inverse is not computable (`demos/RealNoEval.lean`); `decide` and `rfl` fail on real numerals (`demos/RealsDoNotCompute.lean`)."
+    },
+    {
+      "tag": "int-div-toward-zero",
+      "lesson": "31-01",
+      "belief": "On integers `/` rounds toward zero, so `-7 / 2 = -3`, as in C or Java.",
+      "truth": "Lean's `Int` division keeps the remainder nonnegative: `-7 / 2 = -4` and `-7 % 2 = 1` (`demos/OneExpressionFourTypes.lean`)."
+    },
+    {
+      "tag": "proof-crosses-types",
+      "lesson": "31-01",
+      "belief": "A proof about natural numbers also proves the same-looking statement about integers; Lean converts it on its own.",
+      "truth": "A proof proves exactly its own statement. `(0 : ℕ) < 1` and `(0 : ℤ) < 1` are different propositions, and moving a fact from one type to another takes a cast lemma or `exact_mod_cast` (31-02) (`demos/NatProofIsNotIntProof.lean`)."
+    },
+    {
+      "tag": "cast-passes-everything",
+      "lesson": "31-02",
+      "belief": "A cast passes through every operation: `↑(a - b) = ↑a - ↑b` for all natural numbers `a` and `b`.",
+      "truth": "Through `+` and `*` always; through `-` only when `b ≤ a` (`Nat.cast_sub`); through `/` only when the divisor divides and is nonzero (`Nat.cast_div`) (`demos/CastLemmas.lean`, `demos/CastSubNeedsLe.lean`)."
+    },
+    {
+      "tag": "push-cast-closes",
+      "lesson": "31-02",
+      "belief": "`push_cast` finishes the goal once both sides look the same.",
+      "truth": "`push_cast` only rewrites with cast lemmas; it leaves even `x = x` open, so follow it with `rfl`, `exact` or another closing move (`demos/PushCastDoesNotClose.lean`)."
+    },
+    {
+      "tag": "zify-drops-every-sub",
+      "lesson": "31-02",
+      "belief": "`zify` turns every truncated subtraction into an integer subtraction.",
+      "truth": "Only a subtraction `a - b` for which it is given `b ≤ a`; the others stay as the cast of a difference (`demos/ZifyNeedsTheFact.lean`)."
+    },
+    {
+      "tag": "ring-uses-hypotheses",
+      "lesson": "31-03",
+      "belief": "`ring` uses the equations in the context.",
+      "truth": "`ring` proves equations true in every commutative ring and reads no hypothesis (`demos/RingTerritory.lean`); `linear_combination` (31-05) is how equations from the context enter."
+    },
+    {
+      "tag": "ring-knows-nat-sub",
+      "lesson": "31-03",
+      "belief": "`ring` handles subtraction of natural numbers like any other operation.",
+      "truth": "Truncated subtraction is not a ring operation; `ring` fails on `a - b + b = a` over `ℕ`, which is false when `a < b` (`demos/RingTerritory.lean`)."
+    },
+    {
+      "tag": "linarith-any-inequality",
+      "lesson": "31-03",
+      "belief": "`linarith` proves any true inequality between real numbers.",
+      "truth": "It adds hypotheses scaled by constants; a product or power of variables is an opaque unknown to it, so `0 ≤ x ^ 2` fails (`demos/LinarithIsLinear.lean`)."
+    },
+    {
+      "tag": "positivity-any-claim",
+      "lesson": "31-03",
+      "belief": "`positivity` proves any true claim of the form `0 < e`.",
+      "truth": "It works from the shape of `e`; a variable or a difference needs a hypothesis that bounds it, and it refuses `0 < x ^ 2`, which fails at `x = 0` (`demos/PositivityReadsShape.lean`)."
+    },
+    {
+      "tag": "omega-casts-reals",
+      "lesson": "31-03",
+      "belief": "`omega` handles real numbers by treating them like integers.",
+      "truth": "`omega` reads only facts about `ℕ` and `ℤ`; on a goal about `ℝ` it finds no usable constraints and fails (`demos/MidpointWrongTool.lean`)."
+    },
+    {
+      "tag": "junk-proves-falsehoods",
+      "lesson": "31-04",
+      "belief": "Because `x / 0 = 0`, Lean can prove false statements about division.",
+      "truth": "A guarded statement (`x ≠ 0`) means what it means on paper; the junk value only decides unguarded statements at the junk point, often making them false (`demos/RemovableSingularity.lean`)."
+    },
+    {
+      "tag": "field-simp-clears-all",
+      "lesson": "31-04",
+      "belief": "`field_simp` clears every denominator.",
+      "truth": "Only the denominators it can show are nonzero from the context; without `hx : x ≠ 0`, `x / x = 1` stays (`demos/FieldSimpNeedsGuard.lean`)."
+    },
+    {
+      "tag": "nlinarith-finds-squares",
+      "lesson": "31-04",
+      "belief": "`nlinarith` finds the square it needs by itself.",
+      "truth": "It multiplies the facts it has; the useful square, such as `(a - b) ^ 2 ≥ 0`, often has to be given as a hint (`demos/NlinarithNeedsAHint.lean`)."
+    },
+    {
+      "tag": "junk-is-infinity",
+      "lesson": "31-04",
+      "belief": "In Lean, `1 / 0` is infinity or not-a-number, as in floating point.",
+      "truth": "`ℚ` and `ℝ` contain no infinity: `1 / 0` is `0` (`demos/JunkValues.lean`). Infinity and not-a-number belong to `Float`, a different type."
+    },
+    {
+      "tag": "junk-both-sides-equal",
+      "lesson": "31-04",
+      "belief": "At the junk point both sides of an unguarded equation take the junk value, so the equation still holds there.",
+      "truth": "Only the side that divides by zero takes the junk value: at `x = 1`, `(x ^ 2 - 1) / (x - 1)` is `0` while `x + 1` is `2` (`demos/RemovableSingularity.lean`)."
+    },
+    {
+      "tag": "gcongr-any-shape",
+      "lesson": "31-05",
+      "belief": "`gcongr` proves an inequality whenever the corresponding parts are related.",
+      "truth": "It pairs the two sides position by position and needs side conditions such as `0 ≤ c`; sides of different shapes give goals that cannot be proved (`demos/GcongrSideGoal.lean`, `demos/GcongrWrongShape.lean`)."
+    },
+    {
+      "tag": "linear-combination-scales",
+      "lesson": "31-05",
+      "belief": "`linear_combination` finds the right multiple of the hypotheses by itself.",
+      "truth": "The coefficients are yours; with the wrong ones `ring` is left with a residue, which the message prints (`demos/LinearCombinationResidue.lean`)."
+    },
+    {
+      "tag": "mult-preserves-le",
+      "lesson": "31-05",
+      "belief": "Multiplying both sides of `a ≤ b` by the same number keeps the inequality.",
+      "truth": "Only a number that is not negative: with `c = -1`, `1 ≤ 2` becomes `-1 ≤ -2`, which is false. `gcongr` asks for `0 ≤ c` (`demos/GcongrSideGoal.lean`)."
+    },
+    {
+      "tag": "gcongr-ignores-context",
+      "lesson": "31-05",
+      "belief": "`gcongr` only splits a goal into parts; it does not use the hypotheses, so `a ≤ b` stays as a goal even when `h : a ≤ b` is in the context.",
+      "truth": "`gcongr` closes each comparison of parts with a hypothesis that states it, and tries side conditions with `positivity`; only what it cannot prove stays (`demos/GcongrSideGoal.lean`)."
+    },
+    {
+      "tag": "side-goal-is-error",
+      "lesson": "31-05",
+      "belief": "When `gcongr` cannot prove a side condition such as `0 ≤ c`, it fails with an error.",
+      "truth": "It leaves the side condition as a new goal, with a case name such as `ha`, for you to prove (`demos/GcongrSideGoal.lean`)."
+    },
+    {
+      "tag": "lc-checks-before-ring",
+      "lesson": "31-05",
+      "belief": "`linear_combination` refuses a wrong combination before it does any algebra.",
+      "truth": "It always hands the goal minus the combination to `ring`; a wrong combination shows up as the residue `ring` cannot close (`demos/LinearCombinationResidue.lean`)."
+    }
   ],
   "lessons": [
     {
@@ -66,6 +214,9 @@
         },
         {
           "id": "I97"
+        },
+        {
+          "id": "I3101"
         }
       ],
       "milestone": 0
@@ -98,6 +249,9 @@
       "figures": [
         {
           "id": "I29"
+        },
+        {
+          "id": "I3102"
         }
       ],
       "milestone": 0
@@ -130,6 +284,9 @@
         },
         {
           "id": "I98"
+        },
+        {
+          "id": "I3103"
         }
       ],
       "milestone": 0
@@ -159,6 +316,12 @@
       "figures": [
         {
           "id": "I19b"
+        },
+        {
+          "id": "I3104"
+        },
+        {
+          "id": "I3106"
         }
       ],
       "milestone": 6,
@@ -185,6 +348,12 @@
       "figures": [
         {
           "id": "I99"
+        },
+        {
+          "id": "I3105"
+        },
+        {
+          "id": "I3107"
         }
       ],
       "milestone": 0

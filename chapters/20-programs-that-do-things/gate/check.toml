@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Gate 20, statements supplied (CURRICULUM.md: "statements supplied"). Graded at lesson 20-05.
+# Library constants wait for DECISIONS/open-20-requests.md §3, so search is on.
+expect     = "sorry collect_fold collect_append_single parse_render parse_ok_valid parse_render_bad_port collect_port"
+goal       = "pass"
+locked     = ["collect_fold", "collect_append_single", "parse_render", "parse_ok_valid", "parse_render_bad_port", "collect_port"]
+witness    = ["parse_render_witness", "parse_ok_valid_witness", "parse_render_bad_port_witness"]
+witness_applies = { parse_render_witness = "parse_render", parse_ok_valid_witness = "parse_ok_valid", parse_render_bad_port_witness = "parse_render_bad_port" }
+hypotheses = "all-used"
+axioms     = "standard"
+hidden     = "Hidden.lean"
+banned     = "gate"
+search     = true # constants wait for DECISIONS/open-20-requests.md §3
+tactics_deny = ["grind"]

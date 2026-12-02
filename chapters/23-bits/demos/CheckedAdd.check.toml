@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-04 two-handed code "a checked sum": the Rust `checked_add` repair modelled with Option, proved
+# equal to the specification about numbers by the .toNat route (split on whether the true sum
+# fits; UInt64.toNat_add, UInt64.lt_iff_toNat_lt; omega), then equal to safeCanAfford on every
+# input. Standard axioms, pinned.
+expect = "pass"

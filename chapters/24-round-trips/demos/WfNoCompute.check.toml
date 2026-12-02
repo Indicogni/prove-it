@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-04 fold on `fuel` (review round 1): a LEB128 encoder by
+# well-founded recursion (the termination proof is found automatically). The elaborator's `decide`
+# and `rfl` do not unfold it (both pinned); `decide +kernel` (23-05) does; `#eval` runs the compiled
+# program. Version-scoped: well-founded definitions' reducibility can change across Lean versions.
+expect = "pass"
+version_scoped = true

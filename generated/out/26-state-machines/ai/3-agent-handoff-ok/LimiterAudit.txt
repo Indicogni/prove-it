@@ -1,0 +1,4 @@
+26-ai3  LimiterAudit.lean  (theorem next_sound_mine, theorem kills_overfill, theorem kills_serve_empty)
+elaborated: no errors
+chapters/26-state-machines/ai/3-agent-handoff-ok/LimiterAudit.lean:89:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

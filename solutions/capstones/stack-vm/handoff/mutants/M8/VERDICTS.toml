@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+[handoff]
+verdict  = "reject"
+evidence = "./prove ai-check capstones/stack-vm/impl/agent-handoff/RuleVM.lean --against capstones/stack-vm/templates/CONTRACT.lean"

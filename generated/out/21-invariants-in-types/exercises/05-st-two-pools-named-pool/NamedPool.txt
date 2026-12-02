@@ -1,0 +1,4 @@
+21-05-st  NamedPool.lean  (theorem inUse_le_three)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/05-st-two-pools-named-pool/NamedPool.lean:20:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inUse_le_three inUse_le_three_witness); fill the GAP regions next

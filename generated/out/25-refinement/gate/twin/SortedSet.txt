@@ -1,0 +1,9 @@
+25-gate-twin  SortedSet.lean  (theorem empty_inv, theorem spec_ref, theorem contains_eq_view, def SortedSet.view, def increasing, statement spec)
+elaborated: no errors
+chapters/25-refinement/gate/twin/SortedSet.lean:49:4: warning: declaration uses `sorry`
+chapters/25-refinement/gate/twin/SortedSet.lean:54:4: warning: declaration uses `sorry`
+chapters/25-refinement/gate/twin/SortedSet.lean:62:4: warning: declaration uses `sorry`
+chapters/25-refinement/gate/twin/SortedSet.lean:72:8: warning: declaration uses `sorry`
+chapters/25-refinement/gate/twin/SortedSet.lean:78:8: warning: declaration uses `sorry`
+chapters/25-refinement/gate/twin/SortedSet.lean:85:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

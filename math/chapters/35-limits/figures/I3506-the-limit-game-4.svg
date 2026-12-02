@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 184" role="img">
+  <title>Round 2, with the order swapped: you commit to N = 100 before any ε, the sceptic answers ε = 1/101 and the index 100, and you lose</title>
+  <desc>Stepped figure, frame 4 of 4. Round 2 plays the swapped order. You commit to N = 100 first. The sceptic, who moves after you, names ε = 1/101 and the index n = 100. A zoomed number line from 0 shows the band from 0 to 1/101 and the term with index 100, which is 1/101 itself, sitting exactly on the band edge, marked with a cross: 1/101 is not below 1/101, you lose.</desc>
+  <text class="fig-tag" x="8" y="14">ROUND 2 · N FIRST</text>
+  <text class="fig-goal" x="10" y="40">1. you: N = 100, before any ε</text>
+  <text class="fig-ink" x="10" y="55">2. sceptic: ε = 1/101</text>
+  <text class="fig-ink" x="10" y="70">3. sceptic: n = 100</text>
+  <line class="fig-line" x1="30" y1="120" x2="292" y2="120"/>
+  <line class="fig-line" x1="30" y1="114" x2="30" y2="126"/>
+  <text class="fig-ink" x="30" y="140" text-anchor="middle">0</text>
+  <rect class="fig-fill" x="30" y="106" width="128.7" height="28"/>
+  <line class="fig-fence" x1="158.7" y1="100" x2="158.7" y2="140"/>
+  <text class="fig-label" x="158.7" y="96" text-anchor="middle">ε = 1/101</text>
+  <circle class="fig-failed" cx="158.7" cy="120" r="4"/>
+  <text class="fig-failed" x="170.7" y="124">✗</text>
+  <text class="fig-muted" x="292" y="140" text-anchor="end">value, zoomed →</text>
+  <text class="fig-failed" x="150" y="158" text-anchor="middle">the term 1/101 sits on the edge:</text>
+  <text class="fig-failed" x="150" y="172" text-anchor="middle">1/101 is not below 1/101, you lose</text>
+</svg>

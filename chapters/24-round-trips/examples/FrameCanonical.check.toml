@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-04 REASON and IN YOUR EDITOR: canonicity of decodeFrame.
+# c4 applies takeExact_sound (24-03) to the hypothesis; c5 to c8 rebuild the frame. After c7 the
+# goal is `len :: bytes = UInt8.ofNat len.toNat :: bytes`, the counterpart of the stuck goal in
+# demos/CanonicalTakeStuck (`UInt8.ofNat (min len.toNat bytes.length)`); c8 closes it with
+# UInt8.ofNat_toNat. Owned by the 24-04 builder.
+expect = "pass"

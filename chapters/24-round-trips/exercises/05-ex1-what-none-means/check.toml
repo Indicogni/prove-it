@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 24-05 warm-up: a blank proof of a locked statement (stage IV). The model's `none` means only
+# "fewer than n bytes". Review round 1: the direction "too few means none" is supplied, the learner
+# proves "none means too few", and the file assembles the iff from both, so the warm-up fits its
+# six minutes. `fun_induction`, `grind` and `simp_all` are refused (review round 1).
+expect       = "sorry short_of_takeExact_none takeExact_none"
+goal         = "pass"
+locked       = ["short_of_takeExact_none", "takeExact_none"]
+witness      = "none reason=short_of_takeExact_none holds whenever takeExact answers none, which it does on [] with n = 1; takeExact_none has no hypotheses"
+hypotheses   = "all-used"
+tactics_deny = ["fun_induction", "grind", "simp_all"]

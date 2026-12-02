@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 31-01-ex1 warm-up (stage III: modify). The worked proof `half_nat` is supplied outside the GAPs;
+# the learner proves four more closed statements about `/`, `%` and `-` in ℕ and ℤ, with operands
+# the lesson did not evaluate. The statements are locked, so the skill is predicting each right side
+# before proving it. No statement has a hypothesis, so there is nothing to witness.
+expect     = "sorry"
+goal       = "pass"
+locked     = ["quot_neg", "rem_neg", "quot_neg_divisor", "gap_nat"]
+witness    = "none reason=closed statements without hypotheses"
+hypotheses = "all-used"

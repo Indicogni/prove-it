@@ -1,0 +1,344 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "fun_induction errorsIn cs",
+   "range": [18, 2, 18, 27],
+   "part": "learner",
+   "new": ["g2", "g3", "g4"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "funInduction",
+   "failed": false,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "cs : List Nat\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "List Nat", "names": ["cs"]}],
+     "case": null}],
+   "anchor": "z1",
+   "after":
+   [{"text":
+     "case case1\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 [] = 0",
+     "target": "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 [] = 0",
+     "mvar": "g2",
+     "hyps": [],
+     "case": "case1"},
+    {"text":
+     "case case2\nc✝ : Nat\ncs✝ : List Nat\nh✝ : c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case2"},
+    {"text":
+     "case case3\nc✝ : Nat\ncs✝ : List Nat\nh✝ : ¬c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "¬c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case3"}]},
+  {"tactic": "case case1 =>\n    rfl",
+   "range": [19, 2, 20, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "case",
+   "failed": false,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case case1\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 [] = 0",
+     "target": "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 [] = 0",
+     "mvar": "g2",
+     "hyps": [],
+     "case": "case1"},
+    {"text":
+     "case case2\nc✝ : Nat\ncs✝ : List Nat\nh✝ : c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case2"},
+    {"text":
+     "case case3\nc✝ : Nat\ncs✝ : List Nat\nh✝ : ¬c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "¬c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case3"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case case2\nc✝ : Nat\ncs✝ : List Nat\nh✝ : c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case2"},
+    {"text":
+     "case case3\nc✝ : Nat\ncs✝ : List Nat\nh✝ : ¬c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "¬c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case3"}]},
+  {"tactic": "rfl",
+   "range": [20, 4, 20, 7],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": false,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": ["g2"],
+   "before":
+   [{"text": "⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 [] = 0",
+     "target": "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 [] = 0",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}],
+   "anchor": "z2",
+   "after": []},
+  {"tactic":
+   "case case2 c cs h ih =>\n    simp only [List.foldl_cons, ite_eq_left h]\n    omega",
+   "range": [21, 2, 23, 9],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "case",
+   "failed": false,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case case2\nc✝ : Nat\ncs✝ : List Nat\nh✝ : c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝ + 1",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case2"},
+    {"text":
+     "case case3\nc✝ : Nat\ncs✝ : List Nat\nh✝ : ¬c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "¬c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case3"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case case3\nc✝ : Nat\ncs✝ : List Nat\nh✝ : ¬c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "¬c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case3"}]},
+  {"tactic": "simp only [List.foldl_cons, ite_eq_left h]",
+   "range": [22, 4, 22, 46],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "c : Nat\ncs : List Nat\nh : c ≥ 500\nih : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c :: cs) = errorsIn cs + 1",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c :: cs) = errorsIn cs + 1",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null, "type": "c ≥ 500", "names": ["h"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs",
+       "names": ["ih"]}],
+     "case": null}],
+   "anchor": "z3",
+   "after":
+   [{"text":
+     "c : Nat\ncs : List Nat\nh : c ≥ 500\nih : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) (0 + 1) cs = errorsIn cs + 1",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) (0 + 1) cs = errorsIn cs + 1",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null, "type": "c ≥ 500", "names": ["h"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs",
+       "names": ["ih"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [23, 4, 23, 9],
+   "part": "learner",
+   "new": [],
+   "n": 6,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  b ≥ 0\n  b - d ≥ 0\n  a ≥ 500\nwhere\n a := ↑c\n b := ↑(errorsIn cs)\n d := ↑(List.foldl (fun n c => if c ≥ 500 then n + 1 else n) (0 + 1) cs)",
+     "severity": "error",
+     "range": [23, 4, 23, 9]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": [],
+   "before":
+   [{"text":
+     "c : Nat\ncs : List Nat\nh : c ≥ 500\nih : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) (0 + 1) cs = errorsIn cs + 1",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) (0 + 1) cs = errorsIn cs + 1",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null, "type": "c ≥ 500", "names": ["h"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs",
+       "names": ["ih"]}],
+     "case": null}],
+   "anchor": "z4",
+   "after": []},
+  {"tactic":
+   "case case3 c cs h ih =>\n    simp only [List.foldl_cons, ite_eq_right h, ih]",
+   "range": [24, 2, 25, 51],
+   "part": "learner",
+   "new": [],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "case",
+   "failed": false,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case case3\nc✝ : Nat\ncs✝ : List Nat\nh✝ : ¬c✝ ≥ 500\nih1✝ : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c✝ :: cs✝) = errorsIn cs✝",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c✝"]},
+      {"value": null, "type": "List Nat", "names": ["cs✝"]},
+      {"value": null, "type": "¬c✝ ≥ 500", "names": ["h✝"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs✝ = errorsIn cs✝",
+       "names": ["ih1✝"]}],
+     "case": "case3"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "simp only [List.foldl_cons, ite_eq_right h, ih]",
+   "range": [25, 4, 25, 51],
+   "part": "learner",
+   "new": [],
+   "n": 8,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "FoldAtZero.foldl_errors_zero",
+   "closed": ["g7"],
+   "before":
+   [{"text":
+     "c : Nat\ncs : List Nat\nh : ¬c ≥ 500\nih : List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs\n⊢ List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c :: cs) = errorsIn cs",
+     "target":
+     "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 (c :: cs) = errorsIn cs",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null, "type": "¬c ≥ 500", "names": ["h"]},
+      {"value": null,
+       "type":
+       "List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 cs = errorsIn cs",
+       "names": ["ih"]}],
+     "case": null}],
+   "anchor": "z5",
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/FoldAtZero",
+ "decl": "FoldAtZero.foldl_errors_zero"}

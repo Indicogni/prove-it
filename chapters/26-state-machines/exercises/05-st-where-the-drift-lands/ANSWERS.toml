@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the agent's file and its caller,
+# chapters/26-state-machines/demos/EditedStatement.lean, and run
+# ./prove check chapters/26-state-machines/demos/EditedStatement.lean first.
+
+# How many explicit arguments (in round brackets) does the agent's `handle_monotone` take? Write a
+# number.
+[explicit_args]
+answer = ""
+
+# The second error of the output: the type Lean expected for its argument. Copy it as Lean prints
+# it after "but is expected to have type", spaces included.
+[second_expected]
+answer = ""

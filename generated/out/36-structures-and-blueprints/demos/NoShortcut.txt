@@ -1,0 +1,4 @@
+36-structures-and-blueprints/demos/NoShortcut  NoShortcut.lean
+elaborated: 1 error (line 18: Unknown identifier `isCyclic_of_prime_card`)
+math/chapters/36-structures-and-blueprints/demos/NoShortcut.lean:18:2: error: Unknown identifier `isCyclic_of_prime_card`
+as expected: error unknown-identifier

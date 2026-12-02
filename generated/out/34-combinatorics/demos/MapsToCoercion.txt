@@ -1,0 +1,13 @@
+34-combinatorics/demos/MapsToCoercion  MapsToCoercion.lean
+elaborated: 1 error (line 19: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+math/chapters/34-combinatorics/demos/MapsToCoercion.lean:19:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.1 ∈ Finset.range ?m.2
+in the target expression
+  (fun x => a x % 4) i ∈ ↑(Finset.range 4)
+
+case hf
+a : ℕ → ℕ
+i : ℕ
+hi : i ∈ ↑(Finset.range 5)
+⊢ (fun x => a x % 4) i ∈ ↑(Finset.range 4)
+as expected: error rewrite-no-occurrence

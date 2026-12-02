@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 22-03-st. The README asks for one word from a list (question 1), the type of
+# a hypothesis as Lean prints it (question 2) and a short fact about the state (question 3);
+# normAnswer ignores spaces next to operators.
+
+[failing_obligation]
+answer = "finish"
+lesson = "22-03"
+hint = "find the line Lean underlines, then read the case tag at the top of the goal on that line"
+
+[failed_condition]
+answer = ["¬s.offset < s.size", "¬ s.offset < s.size", "¬(s.offset < s.size)"]
+lesson = "22-03"
+hint = "put the cursor at the end of the line marked u1 and copy what follows `ht :`"
+
+[missing_fact]
+answer = ["s.offset ≤ s.size", "s.size ≥ s.offset", "s.offset <= s.size", "s.acks ≤ s.size", "s.size ≥ s.acks"]
+lesson = "22-03"
+hint = "omega's report gives a state that meets the invariant and the failed condition: which fact about offset and size does it break, that no real run breaks?"

@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact?",
+   "range": [16, 2, 16, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "exact?",
+   "failed": false,
+   "decl": "SizeSearch._example",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "hist : Array Nat\ni : Nat\n⊢ (hist.modify i fun x => x + 1).size = hist.size",
+     "target": "(hist.modify i fun x => x + 1).size = hist.size",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Array Nat", "names": ["hist"]},
+      {"value": null, "type": "Nat", "names": ["i"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/SizeSearch",
+ "decl": "SizeSearch._example"}

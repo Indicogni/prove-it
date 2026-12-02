@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 35-01-ex1 warm-up (stage IV: blank proof from a locked statement). The statement has no
+# hypotheses, so there is nothing for a witness to satisfy. Item-wide `constructs_deny` (the threshold is the
+# exercise) names `Filter.Tendsto` and the metric, squeeze and limit-algebra routes that skip
+# choosing `N` (AUDIT-LOG/35, fixer rounds 1 and 2).
+expect          = "sorry twoOver_tendsTo_zero"
+goal            = "pass"
+locked          = ["twoOver_tendsTo_zero"]
+witness         = "none reason=the statement has no hypotheses"
+hypotheses      = "all-used"
+search          = true # until DECISIONS/open-35-construct-rows.md lands
+# The deny list refuses the named library routes only (fixer round 2): the grader reads the names a
+# learner writes, so an unlisted lemma whose statement mentions `Filter.Tendsto` still passes. Request
+# for a check on the statements of the constants used: DECISIONS/open-35-type-based-deny.md.
+constructs_deny = ["Filter.Tendsto", "Filter.Eventually", "Metric.tendsto_atTop", "Metric.tendsto_nhds", "tendsto_one_div_add_atTop_nhds_zero_nat", "tendsto_const_div_atTop_nhds_zero_nat", "tendsto_of_tendsto_of_tendsto_of_le_of_le", "squeeze_zero", "Filter.Tendsto.add", "Filter.Tendsto.mul", "Filter.Tendsto.mul_const", "Filter.Tendsto.const_mul", "Filter.Tendsto.comp", "Filter.Tendsto.eventually", "Filter.Tendsto.eventually_lt_const", "Filter.Tendsto.eventually_const_lt", "Filter.eventually_atTop", "Filter.tendsto_atTop'", "Filter.tendsto_add_atTop_nat", "Metric.tendsto_atTop'", "tendsto_order", "tendsto_nhds_unique", "tendsto_one_div_atTop_nhds_zero_nat", "tendsto_inv_atTop_nhds_zero_nat"]
+constructs_deny_reason = "this exercise asks for the threshold by hand; Mathlib's limit library skips the choice of N"

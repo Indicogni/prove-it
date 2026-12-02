@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 25-01 REASON, the math half of the two-handed pair ("the binary counter"): val (inc bs) =
+# val bs + 1 by induction on the bits with cases on the first bit. Owned by the 25-01 builder.
+expect = "pass"

@@ -1,0 +1,174 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "mode": "territory",
+ "file": "23-bits/examples/DeciderTerritory",
+ "decl": "DeciderTerritory.midSafe4_in_range",
+ "anchors":
+ [{"prompt": "Which candidates close it?",
+   "line": 25,
+   "decl": "DeciderTerritory.midSafe4_in_range",
+   "candidates":
+   [{"tactic": "decide", "result": "closed", "messages": [], "after": []},
+    {"tactic": "decide +kernel",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "bv_decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "The prover found a potentially spurious counterexample:\n- It abstracted the following unsupported expressions as opaque variables:\n  - DeciderTerritory.midSafe4 lo✝ hi✝\nConsider the following assignment:\nhi✝ = 15#4\nlo✝ = 8#4\nDeciderTerritory.midSafe4 lo✝ hi✝ = 0#4",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text":
+     "⊢ ∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midSafe4 lo hi ∧ midSafe4 lo hi ≤ hi",
+     "target":
+     "∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midSafe4 lo hi ∧ midSafe4 lo hi ≤ hi",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": "t1"},
+  {"prompt": "Which candidates close it?",
+   "line": 31,
+   "decl": "DeciderTerritory.midSafe_in_range",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide +kernel",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "grind", "result": "closed", "messages": [], "after": []},
+    {"tactic": "bv_decide", "result": "closed", "messages": [], "after": []}],
+   "before":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "target": "lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t2"},
+  {"prompt": "Which candidates close it?",
+   "line": 35,
+   "decl": "DeciderTerritory.hook_approves",
+   "candidates":
+   [{"tactic": "decide +kernel",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "bv_decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "The prover found a potentially spurious counterexample:\n- It abstracted the following unsupported expressions as opaque variables:\n  - DeciderTerritory.canAfford 100 18446744073709551615 2\nConsider the following assignment:\nDeciderTerritory.canAfford 100 18446744073709551615 2 = false",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "⊢ canAfford 100 (2 ^ 64 - 1) 2 = true",
+     "target": "canAfford 100 (2 ^ 64 - 1) 2 = true",
+     "mvar": "g3",
+     "hyps": [],
+     "case": null}],
+   "anchor": "t3"},
+  {"prompt": "Which candidates close it?",
+   "line": 39,
+   "decl": "DeciderTerritory.mod_three_of_mod_six",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  n % 3 = 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide +kernel",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  n % 3 = 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []},
+    {"tactic": "bv_decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "None of the hypotheses are in the supported BitVec fragment after applying preprocessing.\nThere are three potential reasons for this:\n1. If you are using custom BitVec constructs simplify them to built-in ones.\n2. If your problem is using only built-in ones it might currently be out of reach.\n   Consider expressing it in terms of different operations that are better supported.\n3. The original goal was reduced to False and is thus invalid.",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "n : Nat\nh : n % 6 = 5\n⊢ n % 3 = 2",
+     "target": "n % 3 = 2",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n"]},
+      {"value": null, "type": "n % 6 = 5", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t4"},
+  {"prompt": "Which candidates close it?",
+   "line": 43,
+   "decl": "DeciderTerritory.odd_square_mod_eight",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  x * x % 8 = 1\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide +kernel",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  x * x % 8 = 1\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "bv_decide", "result": "closed", "messages": [], "after": []}],
+   "before":
+   [{"text": "x : UInt64\nh : x % 2 = 1\n⊢ x * x % 8 = 1",
+     "target": "x * x % 8 = 1",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["x"]},
+      {"value": null, "type": "x % 2 = 1", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t5"}]}

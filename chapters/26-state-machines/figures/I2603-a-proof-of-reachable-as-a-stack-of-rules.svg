@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img">
+  <title>A proof that a state is reachable is a stack of rule uses from start; Lean checks each use against its rule and runs no search</title>
+  <desc>Top panel: a derivation of Reachable for the state (0, 0, 0), where the grant was lost, drawn as three horizontal bars stacked from top to bottom, one bar per rule use. A state is written as a tuple of three numbers, (server, in flight, leaders): copies of the lease at the server, in flight and at leaders; a key under the heading says so. The top bar is the rule start; it needs nothing above it and concludes Reachable (1, 0, 0) below it. The middle bar is the rule step with the event grant; above it are Reachable (1, 0, 0) and a grant step whose guard is 0 &lt; 1, and below it is Reachable (0, 1, 0). The bottom bar is the rule step with the event drop; above it are Reachable (0, 1, 0) and a drop step whose guard is 0 &lt; 1, and below it is Reachable (0, 0, 0). An arrow on the left points upward, labelled proof works up: a tactic proof starts from the goal at the bottom and works up to start. Bottom panel, two cards side by side. Left, solid: derivation, this proof: you name every step; Lean checks each bar against its rule; no search is run. Right, dotted, a later topic: search: a program tries events from start until it finds one; a later lesson writes it.</desc>
+  <defs>
+    <marker id="i2603ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">a derivation of Reachable (0, 0, 0)</text>
+  <text class="fig-muted" x="8" y="28">a state is (server, in flight, leaders)</text>
+  <text class="fig-muted" x="118" y="40" text-anchor="middle">needs nothing</text>
+  <line class="fig-line" x1="44" y1="48" x2="192" y2="48"/>
+  <text class="fig-accent" x="200" y="52">start</text>
+  <text class="fig-goal" x="118" y="64" text-anchor="middle">Reachable (1, 0, 0)</text>
+  <text class="fig-muted" x="118" y="80" text-anchor="middle">and grant, guard 0 &lt; 1</text>
+  <line class="fig-line" x1="44" y1="88" x2="192" y2="88"/>
+  <text class="fig-accent" x="200" y="92">step</text>
+  <text class="fig-goal" x="118" y="104" text-anchor="middle">Reachable (0, 1, 0)</text>
+  <text class="fig-muted" x="118" y="120" text-anchor="middle">and drop, guard 0 &lt; 1</text>
+  <line class="fig-line" x1="44" y1="128" x2="192" y2="128"/>
+  <text class="fig-accent" x="200" y="132">step</text>
+  <text class="fig-goal" x="118" y="144" text-anchor="middle">Reachable (0, 0, 0)</text>
+  <path class="fig-arrow" d="M20 144 V40" marker-end="url(#i2603ah)"/>
+  <text class="fig-muted" x="4" y="162">proof</text>
+  <text class="fig-muted" x="4" y="175">works up</text>
+  <text class="fig-ink" x="150" y="190" text-anchor="middle">each bar is one rule: what it needs</text>
+  <text class="fig-ink" x="150" y="204" text-anchor="middle">above, what it concludes below</text>
+  <line class="fig-line" x1="8" y1="218" x2="292" y2="218"/>
+  <g class="fig-card"><rect x="6" y="232" width="140" height="96" rx="8"/></g>
+  <text class="fig-goal" x="76" y="250" text-anchor="middle">derivation</text>
+  <text class="fig-ink" x="76" y="268" text-anchor="middle">you name each step</text>
+  <text class="fig-ink" x="76" y="284" text-anchor="middle">Lean checks each bar</text>
+  <text class="fig-ink" x="76" y="300" text-anchor="middle">against its rule</text>
+  <text class="fig-accent" x="76" y="318" text-anchor="middle">no search is run</text>
+  <g class="fig-card open"><rect x="154" y="232" width="140" height="96" rx="8"/></g>
+  <text class="fig-goal" x="224" y="250" text-anchor="middle">search</text>
+  <text class="fig-muted" x="224" y="268" text-anchor="middle">a program tries</text>
+  <text class="fig-muted" x="224" y="284" text-anchor="middle">events from start</text>
+  <text class="fig-muted" x="224" y="300" text-anchor="middle">until it finds one</text>
+  <text class="fig-muted" x="224" y="318" text-anchor="middle">a later lesson</text>
+</svg>

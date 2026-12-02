@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-01 read-the-error: `decide` evaluates the claim and finds
+# it false, because `List.take` silently returns the two bytes that are there.
+expect = "error decide-failed"

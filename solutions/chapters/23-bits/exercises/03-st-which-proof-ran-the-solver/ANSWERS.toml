@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 23-03-st (examples/ThreeFlagProofs.lean, read with `./prove axioms`).
+# setFlag_keeps reaches the SAT solver: its list ends with the per-proof certificate axiom.
+# setFlag_zero is closed by bv_decide's preprocessing (x ||| 0 is x): the standard three only.
+# flag4_kept is decide on 4-bit words: no Classical.choice, the shortest list.
+
+[native_axiom]
+answer = ["setFlag_keeps", "ThreeFlagProofs.setFlag_keeps", "`setFlag_keeps`"]
+lesson = "23-03"
+
+[no_sat]
+answer = ["setFlag_zero", "ThreeFlagProofs.setFlag_zero", "`setFlag_zero`"]
+lesson = "23-03"
+
+[shortest]
+answer = ["flag4_kept", "ThreeFlagProofs.flag4_kept", "`flag4_kept`"]
+lesson = "23-03"

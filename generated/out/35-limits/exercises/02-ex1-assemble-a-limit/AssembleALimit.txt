@@ -1,0 +1,4 @@
+35-02-ex1  AssembleALimit.lean  (theorem four_plus_tendsTo)
+elaborated: no errors
+math/chapters/35-limits/exercises/02-ex1-assemble-a-limit/AssembleALimit.lean:72:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry four_plus_tendsTo); fill the GAP regions next

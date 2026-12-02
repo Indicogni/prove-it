@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# 35-03-ex3 stretch (stage IV: blank proof from a locked statement, helpers region after the
+# supplied definition). The witness applies the locked theorem to a constant sequence, so its
+# hypothesis h can hold.
+expect     = "sorry cauchy_of_tendsTo cauchy_of_tendsTo_witness"
+goal       = "pass"
+locked     = ["cauchy_of_tendsTo"]
+witness    = ["cauchy_of_tendsTo_witness"]
+witness_applies = { cauchy_of_tendsTo_witness = "cauchy_of_tendsTo" }
+hypotheses = "all-used"
+search     = true # until DECISIONS/open-35-construct-rows.md lands
+# Item-wide `constructs_deny`, helpers included, names the limit and Cauchy routes (AUDIT-LOG/35,
+# fixer rounds 1 and 2): `Filter.Tendsto.cauchySeq` with `Metric.cauchySeq_iff` proves the statement without
+# the ε/2 split.
+# The deny list refuses the named library routes only (fixer round 2): the grader reads the names a
+# learner writes, so an unlisted lemma whose statement mentions `Filter.Tendsto` still passes. Request
+# for a check on the statements of the constants used: DECISIONS/open-35-type-based-deny.md.
+constructs_deny = ["Filter.Tendsto", "Filter.Eventually", "CauchySeq", "Metric.tendsto_atTop", "Metric.tendsto_nhds", "Metric.cauchySeq_iff", "Metric.cauchySeq_iff'", "Filter.Tendsto.cauchySeq", "cauchySeq_iff", "Filter.Tendsto.add", "Filter.Tendsto.mul", "Filter.Tendsto.mul_const", "Filter.Tendsto.const_mul", "Filter.Tendsto.comp", "Filter.Tendsto.eventually", "Filter.Tendsto.eventually_lt_const", "Filter.Tendsto.eventually_const_lt", "Filter.eventually_atTop", "Filter.tendsto_atTop'", "Filter.tendsto_add_atTop_nat", "Metric.tendsto_atTop'", "tendsto_order", "tendsto_nhds_unique", "tendsto_one_div_atTop_nhds_zero_nat", "tendsto_one_div_add_atTop_nhds_zero_nat", "tendsto_inv_atTop_nhds_zero_nat", "tendsto_const_div_atTop_nhds_zero_nat"]
+constructs_deny_reason = "this exercise asks for the ε/2 split by hand; Mathlib's Cauchy library skips it"

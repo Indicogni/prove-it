@@ -1,0 +1,77 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.Order.MonotoneConvergence
+/-!
+# AssembleALimit
+Warm-up for lesson 35-02. The sequence `6, 5, 14/3, …` is `4` plus twice the reciprocal sequence.
+Prove that it tends to `4` from the laws below, with no new ε. The laws hand back a limit in their
+own shape: which number do they produce, and what turns it into `4`?
+-/
+namespace AssembleALimit
+
+/-- `TendsTo a L`, read "a tends to L": for every tolerance `ε > 0` there is a threshold `N` such
+that every term from index `N` on is within `ε` of `L`. -/
+def TendsTo (a : ℕ → ℝ) (L : ℝ) : Prop := ∀ ε > 0, ∃ N, ∀ n ≥ N, |a n - L| < ε
+
+/-- The reciprocal sequence `1, 1/2, 1/3, …`: the term with index `n` is `1 / (n + 1)`. -/
+noncomputable def recip (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
+
+/-- The reciprocal sequence tends to `0` (lesson 35-01). -/
+theorem recip_tendsTo_zero : TendsTo recip 0 := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)
+  use N
+  intro n hn
+  have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
+  rw [recip, sub_zero, abs_of_pos (by positivity)]
+  rw [one_div_lt (by positivity) hε]
+  linarith
+
+/-- The constant law: the sequence `c, c, c, …` tends to `c` (lesson 35-02). -/
+theorem tendsTo_const (c : ℝ) : TendsTo (fun _ => c) c := by
+  intro ε hε
+  use 0
+  intro n hn
+  rw [sub_self, abs_zero]
+  exact hε
+
+/-- The sum law: if `a` tends to `A` and `b` tends to `B`, then `a n + b n` tends to `A + B`
+(lesson 35-02). -/
+theorem tendsTo_add {a b : ℕ → ℝ} {A B : ℝ} (ha : TendsTo a A) (hb : TendsTo b B) :
+    TendsTo (fun n => a n + b n) (A + B) := by
+  intro ε hε
+  obtain ⟨N₁, hN₁⟩ := ha (ε / 2) (half_pos hε)
+  obtain ⟨N₂, hN₂⟩ := hb (ε / 2) (half_pos hε)
+  use max N₁ N₂
+  intro n hn
+  obtain ⟨hn₁, hn₂⟩ := max_le_iff.mp hn
+  have h₁ := hN₁ n hn₁
+  have h₂ := hN₂ n hn₂
+  have e : a n + b n - (A + B) = (a n - A) + (b n - B) := by ring
+  rw [e]
+  linarith [abs_add_le (a n - A) (b n - B)]
+
+/-- The scalar law: if `a` tends to `A`, then `c * a n` tends to `c * A` (lesson 35-02). -/
+theorem tendsTo_const_mul {a : ℕ → ℝ} {A : ℝ} (c : ℝ) (ha : TendsTo a A) :
+    TendsTo (fun n => c * a n) (c * A) := by
+  intro ε hε
+  have hc : 0 < abs c + 1 := by positivity
+  obtain ⟨N, hN⟩ := ha (ε / (abs c + 1)) (div_pos hε hc)
+  use N
+  intro n hn
+  have h := hN n hn
+  have e : c * a n - c * A = c * (a n - A) := by ring
+  rw [e, abs_mul]
+  calc abs c * abs (a n - A) ≤ abs c * (ε / (abs c + 1)) := by gcongr
+    _ < (abs c + 1) * (ε / (abs c + 1)) := by gcongr; linarith
+    _ = ε := by field_simp
+
+/-- `4` plus twice the reciprocal sequence tends to `4`. -/
+theorem four_plus_tendsTo : TendsTo (fun n => 4 + 2 * recip n) 4 := by
+  -- >>> GAP g1 (warm-up): build the limit from the laws above, then close the gap in the limit.
+  sorry -- GAP
+  -- <<< GAP g1
+
+end AssembleALimit

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 20-02-ex2m · model answer
+
+`d == d` is by definition the test `d.n % 7 == d.n % 7`; after `show`, `simp` closes it. For symmetry, `have` restates `h` as `(a.n % 7 == b.n % 7) = true`, `show` restates the goal the same way, `simp` turns both tests into equations of remainders, and `omega` flips the equation. `day_not_lawful`: a lawful instance would turn `(⟨8⟩ == ⟨1⟩) = true`, true since 8 and 1 leave remainder 1, into `⟨8⟩ = ⟨1⟩`, and `cases` refutes that. So `==` here is an equivalence relation (with the supplied `day_trans`) that is not equality. And `contains` uses that `==`: `[⟨1⟩].contains ⟨8⟩` is `true` by `decide`, while `⟨8⟩ ∉ [⟨1⟩]`, which `simp` shows by reducing membership to `⟨8⟩ = ⟨1⟩`, that is, to `8 = 1`. That is the gap between `contains` and `∈` the lesson is about. The theorems are about remainders of day counts; they say nothing about calendars, time zones or which weekday day 0 was.

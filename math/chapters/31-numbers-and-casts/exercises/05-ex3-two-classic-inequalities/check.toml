@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 31-05-ex3 stretch (off the clock). Cauchy–Schwarz for two pairs, and the harmonic mean against the
+# arithmetic mean. `cauchy_two` has no hypotheses; `hm_le_am` is witnessed at 1 and 2.
+# `search = true`: a proof may name library facts about squares and fractions (§3.7 rule 6).
+expect          = "sorry cauchy_two hm_le_am hm_le_am_witness"
+goal            = "pass"
+locked          = ["cauchy_two", "hm_le_am", "hm_le_am_witness"]
+witness         = ["hm_le_am_witness"]
+witness_applies = { hm_le_am_witness = "hm_le_am" }
+hypotheses      = "all-used"
+search          = true

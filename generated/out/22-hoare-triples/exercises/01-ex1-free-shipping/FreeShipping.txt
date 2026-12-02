@@ -1,0 +1,6 @@
+22-01-ex1  FreeShipping.lean  (theorem run_big, theorem run_small, def checkout)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/01-ex1-free-shipping/FreeShipping.lean:68:4: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex1-free-shipping/FreeShipping.lean:75:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex1-free-shipping/FreeShipping.lean:82:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry checkout run_big run_small); fill the GAP regions next

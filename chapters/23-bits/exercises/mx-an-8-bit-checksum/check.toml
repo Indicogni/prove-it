@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 23-mx, the chapter's Mixed item (AUTHORING §7.10): an 8-bit additive checksum, drawing on
+# chapters 02 and 08 and on lesson 23-01. Policy: lesson 23-05. bv_decide is denied: its proofs
+# carry a native axiom that graded items refuse (DECISIONS/open-23-engine-requests.md §1).
+# `names_used` keeps the byte bridge lemma in the induction step; checksum_misses_swap applies
+# the order-blindness theorem to two different payloads, so the reorder fault is what is graded.
+# grind is refused in checksum_toNat only (an unused `have` would satisfy names_used there);
+# checksum_order_blind may use it.
+expect          = "sorry checksum_toNat checksum_order_blind checksum_misses_swap"
+goal            = "pass"
+locked          = ["checksum_toNat", "checksum_order_blind", "checksum_misses_swap"]
+witness         = ["checksum_misses_swap"]
+hypotheses      = "all-used"
+tactics_deny    = ["bv_decide"]
+names_used      = { checksum_toNat = ["UInt8.toNat_add"] }
+tactics_deny_by_name = { checksum_toNat = ["grind"] }

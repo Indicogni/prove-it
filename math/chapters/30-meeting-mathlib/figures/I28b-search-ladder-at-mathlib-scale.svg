@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 440" role="img">
+  <title>At Mathlib scale the ladder gains hint and search by words, and a failed exact? first sends you sideways: restate the goal's shape with rw and search again, before you climb</title>
+  <desc>A ladder with six rungs, drawn as cards between two rails, cheapest at the bottom, with an arrow on the left from cheap at the bottom to more effort at the top. From the bottom up: 1, hover and go to definition; 2, guess the name from the conclusion and check it with #check; 3, exact? and hint, which look for one lemma or one tactic that closes the goal (the card says lemma or tactic); 4, apply? and rw?, which offer partial steps; 5, Loogle, which searches by a pattern, and search by words, which takes a question in plain English (the card says pattern or words); 6, ask a person, with a minimal working example. Beside rung 3, a dashed card says: fails? Goal and lemma may differ in shape. An arrow leads from it to a solid card, restate the shape with rw, and from that card a curved arrow returns to rung 3, labelled search again. A second, thinner arrow from the dashed card points up the ladder, labelled only then, climb.</desc>
+  <defs>
+    <marker id="i28bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-muted" x="4" y="18">more effort</text>
+  <path class="fig-arrow" d="M14 412 V32" marker-end="url(#i28bah)"/>
+  <text class="fig-muted" x="4" y="430">cheap</text>
+  <path class="fig-line" d="M34 30 V420"/>
+  <path class="fig-line" d="M170 30 V420"/>
+
+  <g class="fig-card"><rect x="40" y="38" width="124" height="46" rx="8"/></g>
+  <text class="fig-goal" x="102" y="56" text-anchor="middle">6 ask a person</text>
+  <text class="fig-muted" x="102" y="73" text-anchor="middle">with an MWE</text>
+
+  <g class="fig-card"><rect x="40" y="100" width="124" height="46" rx="8"/></g>
+  <text class="fig-goal" x="102" y="118" text-anchor="middle">5 Loogle; search</text>
+  <text class="fig-muted" x="102" y="135" text-anchor="middle">pattern or words</text>
+
+  <g class="fig-card"><rect x="40" y="162" width="124" height="46" rx="8"/></g>
+  <text class="fig-goal" x="102" y="180" text-anchor="middle">4 apply? and rw?</text>
+  <text class="fig-muted" x="102" y="197" text-anchor="middle">partial steps</text>
+
+  <g class="fig-card"><rect x="40" y="224" width="124" height="46" rx="8"/></g>
+  <text class="fig-goal" x="102" y="242" text-anchor="middle">3 exact?, hint</text>
+  <text class="fig-muted" x="102" y="259" text-anchor="middle">lemma or tactic</text>
+
+  <g class="fig-card"><rect x="40" y="286" width="124" height="46" rx="8"/></g>
+  <text class="fig-goal" x="102" y="304" text-anchor="middle">2 guess the name,</text>
+  <text class="fig-muted" x="102" y="321" text-anchor="middle">#check it</text>
+
+  <g class="fig-card"><rect x="40" y="348" width="124" height="46" rx="8"/></g>
+  <text class="fig-goal" x="102" y="366" text-anchor="middle">1 hover, go to</text>
+  <text class="fig-muted" x="102" y="383" text-anchor="middle">definition</text>
+  <text class="fig-label" x="102" y="412" text-anchor="middle">start here</text>
+
+  <path class="fig-arrow dead" d="M164 247 H182"/>
+  <g class="fig-card failed"><rect x="182" y="200" width="114" height="72" rx="8"/></g>
+  <text class="fig-failed" x="239" y="218" text-anchor="middle">✗ fails?</text>
+  <text class="fig-ink" x="239" y="236" text-anchor="middle">goal and lemma</text>
+  <text class="fig-ink" x="239" y="251" text-anchor="middle">may differ</text>
+  <text class="fig-ink" x="239" y="266" text-anchor="middle">in shape</text>
+
+  <path class="fig-arrow" d="M239 272 V296" marker-end="url(#i28bah)"/>
+  <g class="fig-card closed"><rect x="182" y="298" width="114" height="46" rx="8"/></g>
+  <text class="fig-goal" x="239" y="316" text-anchor="middle">restate the</text>
+  <text class="fig-goal" x="239" y="332" text-anchor="middle">shape with rw</text>
+  <path class="fig-arrow" d="M182 321 C174 321 176 262 166 262" marker-end="url(#i28bah)"/>
+  <text class="fig-label" x="239" y="362" text-anchor="middle">then search again</text>
+
+  <path class="fig-arrow" d="M239 200 V160" marker-end="url(#i28bah)"/>
+  <text class="fig-muted" x="239" y="150" text-anchor="middle">only then, climb</text>
+</svg>

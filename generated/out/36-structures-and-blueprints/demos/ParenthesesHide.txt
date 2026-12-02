@@ -1,0 +1,12 @@
+36-structures-and-blueprints/demos/ParenthesesHide  ParenthesesHide.lean
+elaborated: 1 error (line 20: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+math/chapters/36-structures-and-blueprints/demos/ParenthesesHide.lean:20:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a⁻¹ * ?a
+in the target expression
+  b * a⁻¹ * a = b
+
+G : Type
+inst✝ : MyGroup G
+a b : G
+⊢ b * a⁻¹ * a = b
+as expected: error rewrite-no-occurrence

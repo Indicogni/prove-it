@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 31-04-st · Model answer
+
+`field_simp` left `x / x = 1` exactly as it was: with no hypothesis `x ≠ 0` in the context it cannot cancel `x`, and it is right not to, because at `x = 0` the left side is `0 / 0`, which is `0` in Lean, and the goal would say `0 = 1`. The guard `hx : x ≠ 0` is what was missing. In the second report, `nlinarith` assumed the opposite of the goal, `a✝ : a ^ 2 + b ^ 2 < 2 * a * b`, and looked for a contradiction among that fact, the hypotheses and the products it formed from them; it found none, so it printed "failed". The useful square is `(a - b) ^ 2`: expanded it is `a ^ 2 - 2 * a * b + b ^ 2`, and `0 ≤` that square is the goal rearranged, so hint A makes the proof go through (`two_mul_le_hinted` in the same demo). B gives `+ 2 * a * b`, the wrong sign, and C needs two positive factors that the statement does not give.

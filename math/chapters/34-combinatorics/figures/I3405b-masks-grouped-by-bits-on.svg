@@ -1,0 +1,79 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>Sorting the four-bit masks by how many bits are on sorts the subsets of {0, 1, 2, 3} by size, and each group is one entry of row 4 of Pascal's triangle</title>
+  <desc>Five columns of masks, each mask a row of four cells for bits 3, 2, 1 and 0, with a filled cell for a bit that is on. Column one, none on: the empty mask. Column two, one on: the four masks with a single filled cell. Column three, two on: the six masks with two filled cells, from bits 1 and 0 to bits 3 and 2. Column four, three on: the four masks with one empty cell. Column five, all on: the full mask. Below, the rule: the column for k bits on lists the subsets with k elements, and the number of masks in it is the entry 4 choose k; the values are in the lesson's table, not in the figure.</desc>
+  <text class="fig-label" x="8" y="16">THE MASKS, GROUPED BY BITS ON</text>
+  <text class="fig-muted" x="30" y="38" text-anchor="middle">none on</text>
+  <g class="fig-card"><rect x="9" y="50" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="20" y="50" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="31" y="50" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="42" y="50" width="10" height="12" rx="2"/></g>
+  <text class="fig-muted" x="90" y="38" text-anchor="middle">one on</text>
+  <g class="fig-card"><rect x="69" y="50" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="80" y="50" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="91" y="50" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="102" y="50" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="69" y="68" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="80" y="68" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="91" y="68" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="102" y="68" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="69" y="86" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="80" y="86" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="91" y="86" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="102" y="86" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="69" y="104" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="80" y="104" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="91" y="104" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="102" y="104" width="10" height="12" rx="2"/></g>
+  <text class="fig-muted" x="150" y="38" text-anchor="middle">two on</text>
+  <g class="fig-card"><rect x="129" y="50" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="140" y="50" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="151" y="50" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="162" y="50" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="129" y="68" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="140" y="68" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="151" y="68" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="162" y="68" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="129" y="86" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="140" y="86" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="151" y="86" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="162" y="86" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="129" y="104" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="140" y="104" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="151" y="104" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="162" y="104" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="129" y="122" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="140" y="122" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="151" y="122" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="162" y="122" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="129" y="140" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="140" y="140" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="151" y="140" width="10" height="12" rx="2"/></g>
+  <g class="fig-card"><rect x="162" y="140" width="10" height="12" rx="2"/></g>
+  <text class="fig-muted" x="210" y="38" text-anchor="middle">three on</text>
+  <g class="fig-card"><rect x="189" y="50" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="200" y="50" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="211" y="50" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="222" y="50" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="189" y="68" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="200" y="68" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="211" y="68" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="222" y="68" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="189" y="86" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="200" y="86" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="211" y="86" width="10" height="12" rx="2"/></g>
+  <rect class="fig-accent" x="222" y="86" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="189" y="104" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="200" y="104" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="211" y="104" width="10" height="12" rx="2"/>
+  <g class="fig-card"><rect x="222" y="104" width="10" height="12" rx="2"/></g>
+  <text class="fig-muted" x="270" y="38" text-anchor="middle">all on</text>
+  <rect class="fig-accent" x="249" y="50" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="260" y="50" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="271" y="50" width="10" height="12" rx="2"/>
+  <rect class="fig-accent" x="282" y="50" width="10" height="12" rx="2"/>
+  <text class="fig-muted" x="150" y="174" text-anchor="middle">cells, left to right: bits 3, 2, 1, 0;</text>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">a filled cell is a bit that is on</text>
+  <text class="fig-goal" x="150" y="210" text-anchor="middle">the column for k bits on holds the</text>
+  <text class="fig-goal" x="150" y="226" text-anchor="middle">k-subsets: (4 : ℕ).choose k masks</text>
+</svg>

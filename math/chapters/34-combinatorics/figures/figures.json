@@ -27,7 +27,21 @@
           "lesson": "34-03"
         }
       ],
-      "misread": "pigeonhole needs counting by hand"
+      "misread": "the lemma names which two pigeons share a hole"
+    },
+    {
+      "id": "I107b",
+      "title": "An injective map cannot shrink a set",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-03",
+          "note": "the other face of pigeonhole, beside I107: an injective map into t needs t at least as big as s"
+        }
+      ],
+      "misread": "an injective map must use every hole"
     },
     {
       "id": "I108",
@@ -51,10 +65,25 @@
       ],
       "placements": [
         {
-          "lesson": "34-05"
+          "lesson": "34-05",
+          "note": "the SVG draws the structure only (cells and the two arrows of Pascal's rule, no numbers); the values are a table of generated facts from demos/PascalRows beside it"
         }
       ],
       "misread": "the triangle is the proof"
+    },
+    {
+      "id": "I109b",
+      "title": "The hockey stick on Pascal's triangle",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-05",
+          "note": "the hockey stick: handle and blade on the empty triangle, no numbers; the values are the PascalRows table above it"
+        }
+      ],
+      "misread": "the hockey stick adds a row of the triangle"
     },
     {
       "id": "I140",
@@ -68,6 +97,92 @@
         }
       ],
       "misread": "a `Finset` is a `Set` with a size field"
+    },
+    {
+      "id": "I3401",
+      "title": "`Finset.range n` stops before n",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-01"
+        },
+        {
+          "lesson": "34-02",
+          "note": "revisit: the sum over `Finset.range n` adds f 0 to f (n − 1)"
+        }
+      ],
+      "misread": "`Finset.range n` runs from 1 to n"
+    },
+    {
+      "id": "I3402",
+      "title": "`wlog`: two mirror-image cases, one proof",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-03"
+        }
+      ],
+      "misread": "`wlog` drops the other case without a proof"
+    },
+    {
+      "id": "I3403",
+      "title": "Peeling off the last term",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-02"
+        }
+      ],
+      "misread": "the induction hypothesis already contains the new term"
+    },
+    {
+      "id": "I3404",
+      "title": "The handshake lemma as a vertex–edge grid",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-04"
+        }
+      ],
+      "misread": "the degree sum counts each edge once"
+    },
+    {
+      "id": "I3405",
+      "title": "Subsets of a four-element set as four yes/no choices",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-01"
+        },
+        {
+          "lesson": "34-05",
+          "note": "revisit: the 34-01 choice tree, beside the I3405b grouping"
+        }
+      ],
+      "misread": "a subset is an ordered list of its elements"
+    },
+    {
+      "id": "I3405b",
+      "title": "The four-bit masks grouped by bits on",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "34-05"
+        }
+      ],
+      "misread": "a k-subset is counted once for each order of its elements"
     }
   ]
 }

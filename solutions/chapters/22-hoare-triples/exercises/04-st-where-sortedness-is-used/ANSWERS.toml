@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 22-04-st. The states are the ones `./prove goals` prints for
+# chapters/22-hoare-triples/exercises/04-st-where-sortedness-is-used/SortedUse.lean before anchors
+# c8 and c7. The lesson prints neither state: c8 is the second branch of case2's `by_cases`, and c7
+# is the `omega` of case4. One string per answer (DECISIONS/open-07-01-answers-reference.md), with
+# the spellings a reader may type for the negation; the README names the exact form asked for.
+
+[case2_branch]
+answer = ["¬j ≤ mid", "¬ j ≤ mid", "¬(j ≤ mid)"]
+
+[case4_goal]
+answer = "none ≠ none"
+
+[case4_contradiction]
+answer = "hLo"

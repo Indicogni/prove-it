@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 22-04 warm-up: the found case of a soundness proof whose conclusion carries the window bounds.
+# The witness runs the search on the lesson's timestamps (unfolded call by call: the search is
+# defined by well-founded recursion, so `decide` cannot run it).
+expect          = "sorry bsearchMid_sound bsearchMid_sound_witness"
+goal            = "pass"
+locked          = ["bsearchMid_sound", "bsearchMid_sound_witness"]
+witness         = ["bsearchMid_sound_witness"]
+witness_applies = { bsearchMid_sound_witness = "bsearchMid_sound" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind"]

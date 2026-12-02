@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 21-03-st: read the states of the supplied proof of `nextSlot_wraps`, answer in ANSWERS.toml, then
+# close the remaining case. The witness applies the theorem to the last slot of a real buffer.
+expect          = "sorry nextSlot_wraps nextSlot_wraps_witness"
+goal            = "pass"
+locked          = ["nextSlot_wraps"]
+witness         = ["nextSlot_wraps_witness"]
+witness_applies = { nextSlot_wraps_witness = "nextSlot_wraps" }
+hypotheses      = "all-used"

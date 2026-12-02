@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Review 33 (policy lesson 33-05): one flaw in the teammate's three proofs. The starter elaborates;
+# the grader refuses it. demos/ReviewDecidePrime.lean pins what `decide` does on each fact.
+expect     = "policy native_decide"
+goal       = "pass"
+locked     = ["prime_59", "prime_509", "coprime_5"]
+witness    = "none reason=the three theorems have no hypotheses: each is a closed statement about fixed numbers"
+hypotheses = "all-used"
+search     = true
+banned     = "gate"

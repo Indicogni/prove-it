@@ -1,0 +1,4 @@
+23-00-ex2  FromBytesLE.lean
+elaborated: no errors
+chapters/23-bits/exercises/00-ex2-decode-little-endian/FromBytesLE.lean:12:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry FromBytesLE.fromBytesLE); fill the GAP regions next

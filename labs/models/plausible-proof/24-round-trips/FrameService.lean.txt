@@ -1,0 +1,65 @@
+-- UNTRUSTED FIXTURE. A teammate's pull request for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+
+/-- A frame: the payload's length as one byte, then the payload. -/
+def encodeFrame (payload : List UInt8) : List UInt8 :=
+  UInt8.ofNat payload.length :: payload
+
+/-- Read exactly `n` items from the front of `xs`: the items and what follows them, or `none`
+when fewer than `n` remain. -/
+def takeExact {α : Type} : Nat → List α → Option (List α × List α)
+  | 0, xs => some ([], xs)
+  | _ + 1, [] => none
+  | n + 1, x :: xs =>
+    match takeExact n xs with
+    | some (chunk, rest) => some (x :: chunk, rest)
+    | none => none
+
+/-- The model: read one frame from the front of a stream. -/
+def decodeFrame : List UInt8 → Option (List UInt8 × List UInt8)
+  | [] => none
+  | len :: bytes => takeExact len.toNat bytes
+
+/-- A faster decoder for the service: no recursion of our own, two library calls. -/
+def decodeFast : List UInt8 → Option (List UInt8 × List UInt8)
+  | [] => none
+  | len :: bytes => some (bytes.take len.toNat, bytes.drop len.toNat)
+
+/-- The service: read one frame and answer with the payload's length. Frames are checked by
+the canonical decoder, so a short frame is refused. -/
+def handle (bytes : List UInt8) : Option Nat :=
+  (decodeFast bytes).map (fun r => r.1.length)
+
+theorem takeExact_sound {α : Type} (n : Nat) (xs chunk rest : List α)
+    (h : takeExact n xs = some (chunk, rest)) : chunk.length = n ∧ chunk ++ rest = xs := by
+  induction n generalizing xs chunk with
+  | zero =>
+    simp only [takeExact] at h
+    injection h with h
+    injection h with h1 h2
+    subst h1 h2
+    exact ⟨rfl, rfl⟩
+  | succ n ih =>
+    cases xs with
+    | nil => contradiction
+    | cons x xs =>
+      simp only [takeExact] at h
+      split at h
+      · rename_i c r heq
+        injection h with h
+        injection h with h1 h2
+        subst h1 h2
+        obtain ⟨hl, ha⟩ := ih xs c heq
+        rw [← ha]
+        exact ⟨by rw [List.length_cons, hl], rfl⟩
+      · contradiction
+
+/-- Canonicity: whatever the decoder accepts is a frame followed by the rest. -/
+theorem decodeFrame_canonical (bytes payload rest : List UInt8)
+    (h : decodeFrame bytes = some (payload, rest)) : bytes = encodeFrame payload ++ rest := by
+  cases bytes with
+  | nil => contradiction
+  | cons len bytes =>
+    simp only [decodeFrame] at h
+    obtain ⟨hl, ha⟩ := takeExact_sound len.toNat bytes payload rest h
+    rw [encodeFrame, List.cons_append, ha, hl, UInt8.ofNat_toNat]

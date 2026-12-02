@@ -1,0 +1,12 @@
+32-ai1  EvenSets.lean  (theorem holds_univ, theorem kills_empty, theorem holds_evens, theorem kills_odds, theorem holds_family, theorem kills_family, theorem assistant_empty, theorem assistant_not_all, def EvenComplete)
+elaborated: no errors
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:34:4: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:41:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:47:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:53:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:59:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:65:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:71:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:79:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/ai/1-set-type-confusion/EvenSets.lean:85:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

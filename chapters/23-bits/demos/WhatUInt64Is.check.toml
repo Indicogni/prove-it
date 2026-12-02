@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-01: UInt64 is a structure around BitVec 64, which is a structure around Fin (2 ^ 64), the
+# bounded Nat of 21-03 (M59: neither is "a machine word"; the run-time representation is the
+# compiler's business). BitVec literals `5#8` print in hex with their width. Outputs pinned.
+expect = "pass"

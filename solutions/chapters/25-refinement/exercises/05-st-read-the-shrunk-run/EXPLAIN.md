@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 25-05-st · Model answer
+
+After requests 1 and 2 both programs hold `b = 2`; the first `compact` has nothing to remove. After request 3 the model maps `b` to nothing, and `Imp`'s log, oldest first, is `(b, some "2")` then the tombstone `(b, none)`; a read takes the last write to `b`, so both answer `missing`. Request 4, the second `compact`, is where they part: the model does not change, while `Imp` drops the tombstone first and is left with a log of 1 entry, `(b, some "2")`. Request 5 changes nothing; requests 6 and 7 append `(a, some "1")` and `(a, none)`, so the log holds 3 entries, and neither touches `b`. Request 8, `get b`, gets `missing` from the model and `found 2` from `Imp`. Requests 2, 5, 6 and 7 play no part in the difference, which is why the shrinker could remove them.

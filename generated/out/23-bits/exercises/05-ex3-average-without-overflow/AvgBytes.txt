@@ -1,0 +1,4 @@
+23-05-ex3  AvgBytes.lean  (theorem midSafe8_needs_order)
+elaborated: no errors
+chapters/23-bits/exercises/05-ex3-average-without-overflow/AvgBytes.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry midSafe8_needs_order); fill the GAP regions next

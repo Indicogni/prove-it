@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 21-05 Stretch (the chapter's one Stretch): the inside and beside versions of the pool agree, a
+# preview of refinement (chapter 25), and the beside bound follows for counts that come from a
+# pool. `Option.map` appears only in the supplied statement; it has no construct row, and the
+# learner's proof does not need to write it. The witness applies the third theorem to a real pool.
+expect          = "sorry acquire_agrees release_agrees acquire_fits_of_pool acquire_fits_of_pool_witness"
+goal            = "pass"
+locked          = ["acquire_agrees", "release_agrees", "acquire_fits_of_pool"]
+witness         = ["acquire_fits_of_pool_witness"]
+witness_applies = { acquire_fits_of_pool_witness = "acquire_fits_of_pool" }
+hypotheses      = "all-used"

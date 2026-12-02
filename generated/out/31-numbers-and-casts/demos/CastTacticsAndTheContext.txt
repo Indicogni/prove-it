@@ -1,0 +1,11 @@
+31-numbers-and-casts/demos/CastTacticsAndTheContext  CastTacticsAndTheContext.lean
+elaborated: 2 errors (line 23: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/CastTacticsAndTheContext.lean:23:84: error: unsolved goals
+lo hi : ℕ
+h : lo ≤ hi
+⊢ ↑(hi - lo) = ↑hi - ↑lo
+math/chapters/31-numbers-and-casts/demos/CastTacticsAndTheContext.lean:26:66: error: unsolved goals
+lo hi : ℕ
+h : lo ≤ hi
+⊢ ↑(hi - lo) + ↑lo = ↑hi
+as expected: unsolved

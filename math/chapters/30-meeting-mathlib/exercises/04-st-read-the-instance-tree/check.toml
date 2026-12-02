@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 30-04-st read the state. The questions in ANSWERS.toml are about the pinned `Semifield ℚ` trace
+# and the `#synth LinearOrder ℚ` line of demos/RationalInstances.lean, which the lesson does not
+# print; answers are in the protected mirror. The proof is one `exact` line that names the declaration `#synth` reports
+# for one slot; names_used checks the name is written, so a bare `_` there does not pass.
+# search = true: chapter-30 policy (DECISIONS/open-30-requests.md section 1).
+expect       = "sorry two_squares_by_name"
+goal         = "pass"
+locked       = ["two_squares_by_name"]
+witness      = "none reason=no hypotheses: the statement holds for all rational p and q"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+one_tactic   = ["two_squares_by_name"]
+names_used   = { two_squares_by_name = ["two_mul_le_add_sq", "Rat.linearOrder"] }

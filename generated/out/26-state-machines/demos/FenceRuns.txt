@@ -1,0 +1,3 @@
+26-state-machines/demos/FenceRuns  FenceRuns.lean
+elaborated: no errors
+as expected: sorry fenced_out_of_fuel

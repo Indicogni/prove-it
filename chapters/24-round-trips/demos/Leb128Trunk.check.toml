@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). The definitions the twin (24-gate-twin) uses, verbatim, with
+# evals and closed `decide`/`rfl` examples only. No round-trip or canonicity theorem about them may
+# appear in any lesson, example or demo (gate leak rule). Review round 2 moved LEB128 out of the
+# 24-04 trunk into the twin README's primer, which quotes the examples; 24-04 keeps one sentence
+# with `decPadded`, `laxPadded`, `laxZero` and `decTruncated`.
+expect = "pass"

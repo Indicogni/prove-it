@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the answer-bearing notes are in the protected mirror
+# (solutions/chapters/23-bits/review/REVIEW-ANSWER.md). Review 23 (AUTHORING §7.11), a mutation
+# review in the shape of 12-review: the statement is graded by check 17 on Hidden.inputs against the
+# hand mutants and the killable systematic mutants of `midSafe`. The statement quantifies over one
+# pair, because the probe applies it to one input (DECISIONS/open-25-01-mutation-requests.md §2).
+expect             = "survives spec"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Prod", "Nat", "UInt64.toNat"]
+mutation           = { spec = "spec", impl = "midSafe", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses of its own; spec_ref shows it holds for midSafe"
+hypotheses         = "all-used"
+constructs_deny    = ["div"]

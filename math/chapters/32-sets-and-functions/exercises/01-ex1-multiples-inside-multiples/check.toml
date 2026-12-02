@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 32-01-ex1 warm-up (stage III: modify). The worked `four_sub_two` is supplied outside the GAPs;
+# the learner adapts it to `six_sub_two` and proves one membership by its witness. `decide`
+# proves the membership by evaluation and `simp`/`simp_all`/`aesop` skip the reading of the
+# membership, so they are denied. Neither theorem has a hypothesis.
+expect       = "sorry six_sub_two fourteen_mem"
+goal         = "pass"
+locked       = ["six_sub_two", "fourteen_mem"]
+witness      = "none reason=no hypotheses: both statements are closed"
+hypotheses   = "all-used"
+tactics_deny = ["decide", "simp", "simp_all", "aesop", "norm_num", "exact?", "apply?", "hint", "trivial"]

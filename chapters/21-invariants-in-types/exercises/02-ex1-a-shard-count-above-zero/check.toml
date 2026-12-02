@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 21-02 warm-up, a definition item graded by kills (§5.1): the learner writes `shardOf` over the
+# supplied `PosNat`, proves the locked bound and four closed evaluations. The witness applies the
+# bound to a real count.
+expect          = "sorry shardOf shardOf_lt kills_17 kills_4 kills_0 kills_100 shardOf_lt_witness"
+goal            = "pass"
+learner_defs    = ["shardOf"]
+locked          = ["shardOf_lt", "kills_17", "kills_4", "kills_0", "kills_100"]
+kills           = ["kills_17", "kills_4", "kills_0", "kills_100"]
+vocabulary      = ["PosNat", "Subtype", "Subtype.val", "HMod.hMod"]
+witness         = ["shardOf_lt_witness"]
+witness_applies = { shardOf_lt_witness = "shardOf_lt" }
+hypotheses      = "all-used"

@@ -1,0 +1,4 @@
+36-structures-and-blueprints/demos/MissingAxioms  MissingAxioms.lean
+elaborated: 1 error (line 19: Fields missing: `mul_assoc`, `one_mul`, `mul_one`, `inv_mul_cancel`)
+math/chapters/36-structures-and-blueprints/demos/MissingAxioms.lean:19:24: error: Fields missing: `mul_assoc`, `one_mul`, `mul_one`, `inv_mul_cancel`
+as expected: error unclassified Fields missing

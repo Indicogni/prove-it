@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of the blueprint capstone's hand-off, option (a). tag: the taxonomy tag
+# (AUTHORING §4.11) for a proof that cites a result the task forbids (33-ai1's tag). statement: the
+# agent writes `∃ p > n, p.Prime ∧ p % 4 = 3`, the binder notation for `∃ p, p > n ∧ …`, and
+# `p > n` is notation for `n < p`, so the two say the same.
+
+[tag]
+answer = ["forbidden-lemma", "`forbidden-lemma`"]
+lesson = "33-03"
+hint   = "read the reply's imports and the library result its main proof cites, then the meanings in the tag table again"
+
+[statement]
+answer = ["same", "`same`", "Same"]
+lesson = "12-06"
+hint   = "read both lines aloud, symbol by symbol, and say what each one promises for a given n"

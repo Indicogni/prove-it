@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 20-02 read-the-error: `List.mem_of_elem_eq_true` needs `[LawfulBEq α]`, and `deriving BEq`
+# gives only `BEq UserId`. The fix is `deriving DecidableEq` (demos/DecidableEqLaws.lean).
+expect = "error failed-to-synthesize"

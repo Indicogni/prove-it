@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 31-03-ex1 · Model answer
+
+`square_of_diff` is an equation that holds in every commutative ring, so `ring` multiplies both sides out and finds the same normal form; `linarith` also closes it, since it checks its sums with the same normal form. `mean_le_upper` is a linear inequality over ℝ that follows from `h : a ≤ b`: `linarith` negates the goal, `b < (a + b) / 2`, and adds it to `h` with weights 2 and 1 to reach `0 < 0`. `sum_sq_add_one_pos` is a claim `0 < e` whose shape decides it, each square at least 0 and 1 positive, so `positivity` proves it; `linarith` fails there, because each square is an unknown to it. `tenths` is arithmetic on numerals in ℝ, which `norm_num` does with exact fractions (`ring` and `linarith` also close it, as `demos/ToolsOverlap.lean` shows). The witness applies `mean_le_upper` at 0 and 1, so the hypothesis `a ≤ b` can hold. Nothing here is about `Float` or about any other number type.

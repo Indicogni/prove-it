@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-02-ex1 · Model answer
+
+`decodeU16_encodeU16` says that the two-byte header of any `n` below 65536, followed by any bytes `rest`, reads back as `n` with `rest` handed back unchanged: the stream round trip of the header. The `show` line exposes the input as two bytes followed by `rest`, the shape `decodeU16` matches on; `toNat_lenByte` then reads `n / 256` and `n % 256` back out of their bytes, which needs each below 256, and `omega` gets that from `n < 65536` and puts `n / 256 * 256 + n % 256` back together as `n`. Drop the hypothesis and the high byte wraps: `UInt8.ofNat` keeps only the remainder mod 256, so a number of 65536 or more does not come back. The proof says nothing about an input shorter than two bytes, where `decodeU16` returns `none`, or about two bytes that no `encodeU16` wrote (every pair of bytes is some number below 65536, so here there are none).

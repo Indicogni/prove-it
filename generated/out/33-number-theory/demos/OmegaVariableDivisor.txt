@@ -1,0 +1,8 @@
+33-number-theory/demos/OmegaVariableDivisor  OmegaVariableDivisor.lean
+elaborated: 1 error (line 16: omega could not prove the goal:)
+math/chapters/33-number-theory/demos/OmegaVariableDivisor.lean:16:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+where
+ b := ↑(2 * n) % ↑a
+as expected: error omega-failed

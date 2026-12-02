@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+[tag]
+answer = "soundness-only"
+
+[statement]
+answer = "weaker"
+
+[dropped]
+answer = "ActionScope.any"

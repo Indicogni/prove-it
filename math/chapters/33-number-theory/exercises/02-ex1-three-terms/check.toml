@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 33-02-ex1 warm-up (stage III: modify a worked proof). The worked combination is supplied outside
+# the GAP; the learner adapts it to a third term. The skill is naming the gcd with `set`, so the GAP
+# must use it. The search tactics are denied: the item is about adapting a proof, not finding one.
+# The statement has no hypotheses, so there is no witness.
+expect          = "sorry gcd_dvd_three_terms"
+goal            = "pass"
+locked          = ["gcd_dvd_combination", "gcd_dvd_three_terms"]
+witness         = "none reason=no hypotheses: the statement holds for all natural numbers a, b, x, y, z"
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "hint", "aesop"]
+tactics_require = { gcd_dvd_three_terms = ["set"] }

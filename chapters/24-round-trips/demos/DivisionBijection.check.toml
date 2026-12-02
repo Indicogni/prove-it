@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-04 two-handed math half ("the division bijection"):
+# `rebuild_split` is canonicity for a total decoder (encode after decode is the identity);
+# `split_unique` is the same fact read as uniqueness, with `r < 10` as the side condition.
+expect = "pass"

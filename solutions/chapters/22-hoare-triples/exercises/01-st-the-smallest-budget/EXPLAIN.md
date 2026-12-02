@@ -1,0 +1,6 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-01-st · model answer
+
+**The answers.** For 17000 cents, the first statement sets the fee to 17000 * 3 / 100, which is 510; the cap tests 510 > 500, which holds, so the fee becomes 500 (the total is 17500). The search for 23 starts by setting `i` to 0 and `found` to `false`, so the leftover values of `find23` do not matter; it stops with `i` at 4, because 23 is in cell 4 of `[4, 8, 15, 16, 23, 42]` when cells are counted from 0. The last line prints the runs with budgets 6, 7, 8 and 9: two `none`s, then final states, so 8 is the smallest budget that finishes. It is not the number of passes. Each statement keeps one unit and hands the rest to each of its parts: the `seq` at the top keeps one, every pass of the loop keeps one more, and the body of a pass, an `ite` with an assignment inside, needs two of its own. The fifth pass, the one that raises the flag, sits under one unit for the `seq` and five for the passes, and needs two for its body: eight in all.
+
+**The proof.** `exec 3 charge …` is a closed term: no variable is left in it. `decide` asks Lean to evaluate the claim to `true` or `false`; it runs `exec` with the budget 3, gets `none`, and the equation holds.

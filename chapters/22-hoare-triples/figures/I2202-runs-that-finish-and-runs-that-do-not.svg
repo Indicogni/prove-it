@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 366" role="img">
+  <title>A triple checks only the runs that finish; a run that never finishes is not checked, so a proved triple does not say the program stops</title>
+  <desc>On the left, a dashed region labelled meets P holds four start states. On the right, a dashed region labelled meets Q. From three of the start states, a solid arrow runs to an end state inside the region meets Q, each end labelled in Q. From the fourth start state, a dotted line goes right, loops twice and trails off in dots without reaching any end state; it is labelled never finishes, the triple says nothing about it. Below, the triple in words: every run that starts in P and finishes ends in Q. Legend: a solid arrow is a run that finishes; a dotted line is a run that never finishes.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">a triple checks the runs that finish</text>
+  <rect class="fig-fence" x="8" y="28" width="64" height="232" rx="8"/>
+  <text class="fig-label" x="40" y="46" text-anchor="middle">meets P</text>
+  <rect class="fig-fence" x="210" y="28" width="82" height="170" rx="8"/>
+  <text class="fig-label" x="251" y="46" text-anchor="middle">meets Q</text>
+  <circle class="fig-ink" cx="40" cy="78" r="5"/>
+  <circle class="fig-ink" cx="40" cy="122" r="5"/>
+  <circle class="fig-ink" cx="40" cy="166" r="5"/>
+  <circle class="fig-ink" cx="40" cy="226" r="5"/>
+  <path class="fig-arrow" d="M46 78 C100 58 160 98 226 78" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M46 122 C100 142 160 102 226 122" marker-end="url(#ah)"/>
+  <path class="fig-arrow" d="M46 166 C100 148 160 186 226 166" marker-end="url(#ah)"/>
+  <circle class="fig-ink" cx="232" cy="78" r="5"/>
+  <circle class="fig-ink" cx="232" cy="122" r="5"/>
+  <circle class="fig-ink" cx="232" cy="166" r="5"/>
+  <text class="fig-muted" x="244" y="82">in Q</text>
+  <text class="fig-muted" x="244" y="126">in Q</text>
+  <text class="fig-muted" x="244" y="170">in Q</text>
+  <path class="fig-open" d="M46 226 L104 226 a16 16 0 1 1 0.1 0 L138 226 a16 16 0 1 1 0.1 0 L168 226"/>
+  <text class="fig-muted" x="186" y="230" text-anchor="middle">· · ·</text>
+  <text class="fig-label" x="150" y="264" text-anchor="middle">never finishes:</text>
+  <text class="fig-muted" x="150" y="278" text-anchor="middle">the triple says nothing about it</text>
+  <line class="fig-line" x1="8" y1="290" x2="292" y2="290"/>
+  <text class="fig-ink" x="150" y="306" text-anchor="middle">every run that starts in P and</text>
+  <text class="fig-ink" x="150" y="320" text-anchor="middle">finishes ends in Q</text>
+  <path class="fig-arrow" d="M8 340 L36 340" marker-end="url(#ah)"/>
+  <text class="fig-muted" x="44" y="344">a run that finishes</text>
+  <path class="fig-open" d="M8 356 L36 356"/>
+  <text class="fig-muted" x="44" y="360">a run that never finishes</text>
+</svg>

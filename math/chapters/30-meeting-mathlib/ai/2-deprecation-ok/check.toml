@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# AI item 30-ai2 (correct; a version smell, not an error). The assistant's proof stays in
+# output/Proof.lean.txt, where `./prove ai-check` gathers the evidence; the learner writes the same
+# proof under the name this pin recommends. Policy lesson 30-01 (README `lesson:`). Library names
+# are the point, so `search` is on; `names_used` asks for the current name.
+expect          = "sorry third_le third_le_witness"
+goal            = "pass"
+locked          = ["third_le"]
+witness         = ["third_le_witness"]
+witness_applies = { third_le_witness = "third_le" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+names_used      = { third_le = ["div_nat_le_self_of_nonneg"] }
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint"]

@@ -1,0 +1,7 @@
+33-number-theory/demos/SquaresDecideNat  SquaresDecideNat.lean
+elaborated: 1 error (line 16: failed to synthesize)
+math/chapters/33-number-theory/demos/SquaresDecideNat.lean:16:2: error: failed to synthesize
+  Decidable (∀ (n : ℕ), n ^ 2 % 4 = 0 ∨ n ^ 2 % 4 = 1)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

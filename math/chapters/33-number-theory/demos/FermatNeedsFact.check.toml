@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 33-05 :::read-the-error: the library lemma needs a `Fact (Nat.Prime 59)` instance, and none is
+# in scope; `FermatCards.pow_58_eq_one` supplies it with `have : Fact (Nat.Prime 59) := ⟨by norm_num⟩`.
+expect = "error failed-to-synthesize"

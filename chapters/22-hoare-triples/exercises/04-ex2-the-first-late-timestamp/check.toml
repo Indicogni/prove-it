@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 22-04 core: two promises about the index a lower-bound binary search returns. The witness puts
+# the answer strictly inside the window (index 2 of five), so `hr` needs a real run; the run is
+# unfolded call by call, because the search is defined by well-founded recursion.
+expect          = "sorry lowerBound_bounds lowerBound_below lowerBound_below_witness"
+goal            = "pass"
+locked          = ["lowerBound_bounds", "lowerBound_below", "lowerBound_below_witness"]
+witness         = ["lowerBound_below_witness"]
+witness_applies = { lowerBound_below_witness = "lowerBound_below" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind"]

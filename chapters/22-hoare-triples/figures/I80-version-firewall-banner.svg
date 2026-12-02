@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 262" role="img">
+  <title>Nothing in the stable course depends on the experimental tools; the experimental lesson may build on the stable one</title>
+  <desc>Two panels separated by a wall labelled firewall. The left panel, a solid card headed STABLE, lists lessons 22-01 to 22-04, Gate 22 and its twin, the checkpoints and the capstones, and says they are on every software path. The right panel, a dashed fenced region headed EXPERIMENTAL, lists vcgen, Std.WP triples and contracts written with ensures, and says it is on no path. Below the panels, a solid arrow points from the experimental side to the stable side, labelled: 22-05 may build on the left. Under it, a dashed arrow from the stable side to the experimental side is crossed out with a cross mark and the word never, with the note: nothing on the left depends on the right. No version number is drawn; the lesson's banner text names the Lean version from generated facts.</desc>
+  <defs>
+    <marker id="i80ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="68" y="16" text-anchor="middle">STABLE</text>
+  <text class="fig-label" x="232" y="16" text-anchor="middle">EXPERIMENTAL</text>
+  <g class="fig-card"><rect x="8" y="26" width="120" height="124" rx="8"/></g>
+  <text class="fig-goal" x="68" y="50" text-anchor="middle">22-01 to 22-04</text>
+  <text class="fig-goal" x="68" y="72" text-anchor="middle">Gate 22, twin</text>
+  <text class="fig-goal" x="68" y="94" text-anchor="middle">checkpoints</text>
+  <text class="fig-goal" x="68" y="116" text-anchor="middle">capstones</text>
+  <text class="fig-muted" x="68" y="140" text-anchor="middle">on every path</text>
+  <rect class="fig-fill" x="138" y="26" width="24" height="124"/>
+  <path class="fig-line" d="M138 26 V150 M162 26 V150 M138 57 H162 M138 88 H162 M138 119 H162 M150 26 V57 M150 88 V119"/>
+  <text class="fig-muted" x="150" y="166" text-anchor="middle">firewall</text>
+  <rect class="fig-fence" x="172" y="26" width="120" height="124" rx="8"/>
+  <text class="fig-goal" x="232" y="50" text-anchor="middle">vcgen</text>
+  <text class="fig-goal" x="232" y="72" text-anchor="middle">Std.WP triples</text>
+  <text class="fig-goal" x="232" y="94" text-anchor="middle">contracts</text>
+  <text class="fig-goal" x="232" y="116" text-anchor="middle">(ensures)</text>
+  <text class="fig-muted" x="232" y="140" text-anchor="middle">on no path</text>
+  <text class="fig-ink" x="150" y="186" text-anchor="middle">22-05 may build on the left</text>
+  <path class="fig-arrow" d="M232 196 H72" marker-end="url(#i80ah)"/>
+  <path class="fig-arrow dead" d="M72 222 H118 M182 222 H228"/>
+  <text class="fig-failed" x="150" y="226" text-anchor="middle">✗ never</text>
+  <text class="fig-ink" x="150" y="250" text-anchor="middle">nothing on the left depends on the right</text>
+</svg>

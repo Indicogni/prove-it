@@ -1,0 +1,3 @@
+23-bits/demos/OutOfFragment  OutOfFragment.lean
+elaborated: no errors
+as expected: sorry OutOfFragment.toNat_bound

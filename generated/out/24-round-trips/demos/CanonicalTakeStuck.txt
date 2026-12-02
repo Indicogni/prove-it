@@ -1,0 +1,8 @@
+24-round-trips/demos/CanonicalTakeStuck  CanonicalTakeStuck.lean
+elaborated: 1 error (line 24: unsolved goals)
+chapters/24-round-trips/demos/CanonicalTakeStuck.lean:24:19: error: unsolved goals
+case cons
+len : UInt8
+bytes : List UInt8
+⊢ len :: bytes = UInt8.ofNat (min len.toNat bytes.length) :: bytes
+as expected: unsolved

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03: every proof passes. Territories overlap:
+# `linarith` checks its certificate with `ring`'s normal form, so it also closes a polynomial
+# identity, whose products of variables it treats as unknowns that cancel; `ring` and `linarith`
+# both compute with numerals, so the tenths are in three territories. A linear bound on `ℕ` with no rounding is in the
+# territory of both `omega` and `linarith`. This is why the lab's
+# anchors (examples/Territories.lean) avoid these goals: the lab's territory mode needs one closer
+# per goal. The last theorem is what `linarith` could not prove in `LinarithIsLinear.lean`:
+# `positivity` proves it from the shape of `x ^ 2`.
+expect = "pass"

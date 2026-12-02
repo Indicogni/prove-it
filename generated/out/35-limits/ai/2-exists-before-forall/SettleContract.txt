@@ -1,0 +1,8 @@
+35-ai2  SettleContract.lean  (theorem holds_recip, theorem holds_const, theorem kills_alt, theorem kills_recip_quarter, theorem assistant_misses_recip, def Conv)
+elaborated: no errors
+math/chapters/35-limits/ai/2-exists-before-forall/SettleContract.lean:43:8: warning: declaration uses `sorry`
+math/chapters/35-limits/ai/2-exists-before-forall/SettleContract.lean:49:8: warning: declaration uses `sorry`
+math/chapters/35-limits/ai/2-exists-before-forall/SettleContract.lean:55:8: warning: declaration uses `sorry`
+math/chapters/35-limits/ai/2-exists-before-forall/SettleContract.lean:61:8: warning: declaration uses `sorry`
+math/chapters/35-limits/ai/2-exists-before-forall/SettleContract.lean:69:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

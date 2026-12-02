@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 33-04. The flaw is overclaimed evidence in three layers: the #guard tests the numbers 0 to 1000, the theorem proved by decide covers n < 100 (decide stops at the recursion limit below 1000, demos/DecideBounded.lean), and the message claims every n. Revealed by the statement lock when the learner pastes the assistant's theorem over the GAP region, which starts at the claim's header. The repair reduces to the ten remainders mod 10 with Nat.pow_mod and interval_cases."
+}

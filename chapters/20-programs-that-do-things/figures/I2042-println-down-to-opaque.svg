@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>A proof can unfold IO.println only down to the opaque IO.getStdout; the terminal lies outside the logic</title>
+  <desc>A box labelled inside Lean's logic holds a chain of four cards joined by arrows labelled unfolds to. IO.println s unfolds to IO.print of s with a line break. IO.print unfolds to: out ← IO.getStdout, then out.putStr. The last card, shaded, reads opaque IO.getStdout: a type, and no definition to unfold. Below the box, outside it, a card reads your terminal. A dotted arrow from the opaque card to the terminal is labelled the runtime, trusted: no proof follows it.</desc>
+  <defs><marker id="i2042ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+
+  <rect class="fig-line" x="4" y="6" width="292" height="238" rx="8"/>
+  <text class="fig-label" x="14" y="24">INSIDE LEAN'S LOGIC</text>
+
+  <g class="fig-card"><rect x="40" y="34" width="220" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="51" text-anchor="middle">IO.println s</text>
+  <path class="fig-arrow" d="M150 60 V82" marker-end="url(#i2042ah)"/>
+  <text class="fig-muted" x="158" y="75">unfolds to</text>
+
+  <g class="fig-card"><rect x="40" y="86" width="220" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="103" text-anchor="middle">IO.print (s + line break)</text>
+  <path class="fig-arrow" d="M150 112 V134" marker-end="url(#i2042ah)"/>
+  <text class="fig-muted" x="158" y="127">unfolds to</text>
+
+  <g class="fig-card"><rect x="16" y="138" width="268" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="155" text-anchor="middle">out ← IO.getStdout; out.putStr …</text>
+  <path class="fig-arrow" d="M150 164 V186" marker-end="url(#i2042ah)"/>
+  <text class="fig-muted" x="158" y="179">and below?</text>
+
+  <rect class="fig-fill" x="40" y="190" width="220" height="44" rx="6"/>
+  <text class="fig-goal" x="150" y="207" text-anchor="middle">opaque IO.getStdout</text>
+  <text class="fig-muted" x="150" y="224" text-anchor="middle">a type, no definition to unfold</text>
+
+  <path class="fig-open" d="M150 234 V284" marker-end="url(#i2042ah)"/>
+  <text class="fig-ink" x="158" y="262">the runtime, trusted:</text>
+  <text class="fig-ink" x="158" y="276">no proof follows it</text>
+
+  <g class="fig-card"><rect x="100" y="288" width="100" height="30" rx="6"/></g>
+  <text class="fig-goal" x="150" y="308" text-anchor="middle">your terminal</text>
+</svg>

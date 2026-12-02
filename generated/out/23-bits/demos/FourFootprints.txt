@@ -1,0 +1,4 @@
+23-bits/demos/FourFootprints  FourFootprints.lean
+elaborated: no errors
+as expected: axioms FourFootprints.check_p._native.native_decide.ax_1 FourFootprints.check_r._native.bv_decide.ax_1
+  advice: banned construct in graded work: `native_decide`; it trusts compiled code; `./prove axioms` names its axiom (line 21)

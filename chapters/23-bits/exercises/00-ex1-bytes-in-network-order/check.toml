@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-00-ex1: the learner writes one function body, never a proof. The hidden fragment evaluates it.
+expect  = "sorry BytesBE.bytesBE"
+goal    = "pass"
+hidden  = "Hidden.lean"
+witness = "none reason=no theorem: the item checks a function by evaluation"

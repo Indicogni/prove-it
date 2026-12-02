@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 23-03 and 23-03-ex2: the grant-then-check property for 64-bit permission words. bv_decide reaches
+# the SAT solver here (spike on the pin, 2026-12-02), so the proof carries one per-proof axiom
+# besides the standard three. Version-scoped: the suffix is `…ax_1` in the worker and `…ax_1_5` in
+# the editor; prose quotes the list only through {{fact 23-bits/examples/WideFlags axioms}}.
+expect = "axioms WideFlags.hasFlag_setFlag._native.bv_decide.ax_1"
+version_scoped = true

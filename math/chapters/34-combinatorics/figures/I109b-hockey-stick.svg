@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>The hockey stick: the entries of column k from row k down to row n add up to the entry one row lower and one column to the right</title>
+  <desc>Pascal's triangle drawn as six rows of empty cells, no values printed. In one column of the triangle, column k, four cells from row k down to row n are outlined and marked "add": they run down the left-leaning diagonal of the column, the handle of the stick. One row below the last of them and one column to the right, a single cell in row n + 1 is outlined and marked "sum", the blade; an arrow leads from the end of the handle to it. Rows k, n and n + 1 are labelled on the left. Below, the reading: the handle is column k from row k to row n, the blade is the cell at row n + 1 and column k + 1, the handle adds up to the blade, which is Mathlib's Nat.sum_Icc_choose, and the values are in the lesson's table of rows, not in the figure.</desc>
+  <defs>
+    <marker id="i109bah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">the hockey stick</text>
+  <g class="fig-card"><rect x="159" y="40" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="140" y="74" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="178" y="74" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="121" y="108" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="159" y="108" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="197" y="108" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="102" y="142" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="140" y="142" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="178" y="142" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="216" y="142" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="83" y="176" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="121" y="176" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="159" y="176" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="197" y="176" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="235" y="176" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="64" y="210" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="102" y="210" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="140" y="210" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="178" y="210" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="216" y="210" width="32" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="254" y="210" width="32" height="20" rx="5"/></g>
+  <rect class="fig-line-accent" x="178" y="74" width="32" height="20" rx="5"/>
+  <text class="fig-ink" x="194" y="88" text-anchor="middle">add</text>
+  <rect class="fig-line-accent" x="159" y="108" width="32" height="20" rx="5"/>
+  <text class="fig-ink" x="175" y="122" text-anchor="middle">add</text>
+  <rect class="fig-line-accent" x="140" y="142" width="32" height="20" rx="5"/>
+  <text class="fig-ink" x="156" y="156" text-anchor="middle">add</text>
+  <rect class="fig-line-accent" x="121" y="176" width="32" height="20" rx="5"/>
+  <text class="fig-ink" x="137" y="190" text-anchor="middle">add</text>
+  <rect class="fig-line-accent" x="140" y="210" width="32" height="20" rx="5"/>
+  <text class="fig-goal" x="156" y="224" text-anchor="middle">sum</text>
+  <path class="fig-arrow" d="M143 197 L150 207" marker-end="url(#i109bah)"/>
+  <text class="fig-label" x="134" y="88" text-anchor="end">row k</text>
+  <text class="fig-label" x="77" y="190" text-anchor="end">row n</text>
+  <text class="fig-label" x="58" y="224" text-anchor="end">row n+1</text>
+  <text class="fig-muted" x="216" y="88">column k</text>
+  <path class="fig-line" d="M8 252 H292"/>
+  <text class="fig-ink" x="150" y="272" text-anchor="middle">handle: column k, from row k to row n</text>
+  <text class="fig-ink" x="150" y="288" text-anchor="middle">blade: row n + 1, column k + 1</text>
+  <text class="fig-accent" x="150" y="306" text-anchor="middle">the handle adds up to the blade</text>
+  <text class="fig-muted" x="150" y="322" text-anchor="middle">Nat.sum_Icc_choose; values in the table</text>
+</svg>

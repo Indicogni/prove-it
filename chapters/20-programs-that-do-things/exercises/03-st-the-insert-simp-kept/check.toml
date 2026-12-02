@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 20-03-st (read the state, off the clock). The answers are graded against the protected
+# ANSWERS.toml; the proof is graded as usual. The hash map lemmas have no construct rows yet, so
+# `search = true` (constants wait for DECISIONS/open-20-requests.md §3). Maintainer notes:
+# solutions/chapters/20-programs-that-do-things/exercises/03-st-the-insert-simp-kept/NOTES.md.
+expect     = "sorry bump_twice"
+goal       = "pass"
+locked     = ["bump_twice"]
+witness    = "none reason=no hypotheses: the statement holds for every map and client"
+hypotheses = "all-used"
+search     = true

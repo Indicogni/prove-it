@@ -1,0 +1,5 @@
+25-03-ex2  SafeCompaction.lean  (theorem spec_ref, statement spec)
+elaborated: no errors
+chapters/25-refinement/exercises/03-ex2-safe-compaction/SafeCompaction.lean:69:4: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/03-ex2-safe-compaction/SafeCompaction.lean:77:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

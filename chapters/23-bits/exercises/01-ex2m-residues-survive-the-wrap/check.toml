@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 23-01-ex2m (core, math lens). The residue modulo 8 survives reduction modulo 2 ^ 64.
+# `names_used` keeps the addition fact in the answer.
+# grind is refused: an unused `have` naming the lemma would satisfy names_used (open-23-names-used-dot-notation §2).
+expect     = "sorry add_mod8"
+goal       = "pass"
+locked     = ["add_mod8"]
+witness    = "none reason=no hypotheses: the statement is about every pair of words"
+hypotheses = "all-used"
+names_used = { add_mod8 = ["UInt64.toNat_add"] }
+tactics_deny = ["bv_decide", "grind"]

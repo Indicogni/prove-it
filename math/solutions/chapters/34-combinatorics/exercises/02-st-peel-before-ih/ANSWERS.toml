@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 34-02-st. `failing_tactic` is the step line Lean underlines in
+# math/chapters/34-combinatorics/demos/IhTooEarlyAttempt.lean (generated/out/…/IhTooEarlyAttempt.txt);
+# `peel_first` is the lemma that splits the goal's sum over `Finset.range (k + 1 + 1)` into ih's sum
+# over `Finset.range (k + 1)` plus the last term.
+
+[failing_tactic]
+answer = "rw [ih]"
+
+[peel_first]
+answer = "Finset.sum_range_succ"

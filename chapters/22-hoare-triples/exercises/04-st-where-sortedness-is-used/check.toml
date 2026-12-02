@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 22-04-st: three answers read from the states of the supplied completeness proof (graded against
+# solutions/…/ANSWERS.toml), then a one-line use of that theorem. The witness applies the learner's
+# theorem to the sorted timestamps; their sortedness is decided cell by cell.
+expect          = "sorry bsearch_finds bsearch_finds_witness"
+goal            = "pass"
+locked          = ["bsearch_complete", "bsearch_finds", "bsearch_finds_witness"]
+witness         = ["bsearch_finds_witness"]
+witness_applies = { bsearch_finds_witness = "bsearch_finds" }
+hypotheses      = "all-used"

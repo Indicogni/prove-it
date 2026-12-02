@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-04 (local tag sorry-field-harmless; groundwork for 21-review). The `sorry` in the proof field
+# reaches every theorem that mentions `Split.ofPercent`. `claim` and `not_claim` are both accepted:
+# together they would prove `False`. `#eval` refuses the value; `#eval!` would run it.
+expect = "sorry Split.ofPercent claim not_claim"

@@ -1,0 +1,9 @@
+30-meeting-mathlib/demos/WrongSideGuess  WrongSideGuess.lean
+elaborated: 1 error (line 13: Type mismatch)
+math/chapters/30-meeting-mathlib/demos/WrongSideGuess.lean:13:2: error: Type mismatch
+  add_le_add_left h z
+has type
+  x + z ≤ y + z
+but is expected to have type
+  z + x ≤ z + y
+as expected: error type-mismatch

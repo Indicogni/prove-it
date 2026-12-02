@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 26-mx (mixed, unlabelled): fencing tokens (26-04) kept in a fixed-width field, `Fin 256` (21-03),
+# with the wraparound of an 8-bit counter (23) and `decide +kernel` (23-05); induction over rounds
+# (08) for the unbounded version.
+expect          = "sorry LeaderNotFenced holds_equal holds_behind kills_ahead kills_one_ahead wraps fenced_before_wrap wrap_fences_leader nat_tokens_ok fenced_before_wrap_witness"
+goal            = "pass"
+locked          = ["holds_equal", "holds_behind", "kills_ahead", "kills_one_ahead", "wraps", "fenced_before_wrap", "wrap_fences_leader", "nat_tokens_ok"]
+learner_defs    = ["LeaderNotFenced"]
+kills           = ["holds_equal", "holds_behind", "kills_ahead", "kills_one_ahead", "fenced_before_wrap", "wrap_fences_leader"]
+vocabulary      = ["Nat", "Fin", "Store", "Store.issued", "Store.fence"]
+witness         = ["fenced_before_wrap_witness"]
+witness_applies = { fenced_before_wrap_witness = "fenced_before_wrap" }
+hypotheses      = "all-used"

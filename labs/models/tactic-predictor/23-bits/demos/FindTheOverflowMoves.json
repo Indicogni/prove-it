@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 23-02: the step after `unfold midNaive` in midNaive_in_range, anchor t1. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/23-bits/demos/FindTheOverflowMoves.json. 64-bit goal only: no 8-bit decide here (about ten seconds each).",
+  "anchors": [
+    {
+      "anchor": "t1",
+      "prompt": "Predict for each candidate: does it prove the goal, say the claim is false, or stop with a message that says neither? Read bv_decide, the new tool, last.",
+      "candidates": [
+        "decide",
+        "omega",
+        "grind",
+        "bv_decide"
+      ]
+    }
+  ]
+}

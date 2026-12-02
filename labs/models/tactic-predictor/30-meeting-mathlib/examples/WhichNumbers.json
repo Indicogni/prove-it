@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 30-04 (tactic mode): the two-squares inequality over six types of numbers, anchors r (ℝ), q (ℚ), z (ℤ), n (ℕ), b (UInt8) and f (Fin 5) of math/chapters/30-meeting-mathlib/examples/WhichNumbers.lean. The same three candidates at every anchor: the lemma, the search, and decide (which refuses a goal with variables at once, so it does not run away on bytes). ./prove dev labs writes generated/labs/tactic-predictor/30-meeting-mathlib/examples/WhichNumbers.json. Every anchor is an example, so exact? finds only the library (open-11-03-predictor-environment). Prompts name no answer.",
+  "anchors": [
+    {
+      "anchor": "r",
+      "prompt": "The two-squares inequality over the real numbers ℝ. Which lines close it?",
+      "candidates": ["exact two_mul_le_add_sq a b", "exact?", "decide"]
+    },
+    {
+      "anchor": "q",
+      "prompt": "The same inequality over the rational numbers ℚ. Which lines close it?",
+      "candidates": ["exact two_mul_le_add_sq a b", "exact?", "decide"]
+    },
+    {
+      "anchor": "z",
+      "prompt": "The same inequality over the integers ℤ. Which lines close it?",
+      "candidates": ["exact two_mul_le_add_sq a b", "exact?", "decide"]
+    },
+    {
+      "anchor": "n",
+      "prompt": "The same inequality over the natural numbers ℕ, which have no negatives. Which lines close it?",
+      "candidates": ["exact two_mul_le_add_sq a b", "exact?", "decide"]
+    },
+    {
+      "anchor": "b",
+      "prompt": "The same inequality over bytes, UInt8: 0 to 255, wrapping around past 255. Which lines close it?",
+      "candidates": ["exact two_mul_le_add_sq a b", "exact?", "decide"]
+    },
+    {
+      "anchor": "f",
+      "prompt": "The same inequality over Fin 5: 0 to 4, wrapping around past 4. Which lines close it?",
+      "candidates": ["exact two_mul_le_add_sq a b", "exact?", "decide"]
+    }
+  ]
+}

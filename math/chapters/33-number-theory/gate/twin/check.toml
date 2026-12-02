@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Gate 33 twin, stage III: parallel to the gate. The file supplies every statement and the type of
+# `IsGcd`; the learner writes its body, any helpers and every proof. Policy lesson 33-05 (README
+# `lesson:`). The same import allow-list and forbidden names as the gate
+# (DECISIONS/open-33-requests.md §4). `Nat.gcd` is left out of the vocabulary, so the definition
+# has to say what a greatest common divisor is.
+expect           = "sorry"
+goal             = "pass"
+locked           = ["exists_prime_between", "sq_mod_eight", "sum_three_sq_ne", "holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family", "unique"]
+learner_defs     = ["IsGcd"]
+kills            = ["holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family", "unique"]
+vocabulary       = ["Dvd.dvd"]
+witness          = ["isGcd_witness", "unique_witness"]
+witness_applies  = { isGcd_witness = "holds_family", unique_witness = "unique" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic", "Mathlib.Data.Nat.Factorial.Basic", "Mathlib.Tactic.IntervalCases"]
+forbid_constants = ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOfPred_prime", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOfPred_prime", "Nat.infinite_setOf_prime"]
+hidden           = "Hidden.lean"
+banned           = "gate"

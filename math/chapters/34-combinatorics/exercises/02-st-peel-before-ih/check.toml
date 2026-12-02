@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 34-02-st: read the IhTooEarlyAttempt message, answer two questions in ANSWERS.toml, then write the
+# step case. The answers are graded against the protected copy under solutions/.
+expect     = "sorry sum_evens"
+goal       = "pass"
+locked     = ["sum_evens"]
+witness    = "none reason=the theorem has no hypotheses: it quantifies over a number only"
+hypotheses = "all-used"
+search     = true

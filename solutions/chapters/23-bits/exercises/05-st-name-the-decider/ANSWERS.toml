@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 23-05-st (demos/FourFootprints.lean, read with `./prove axioms`).
+# check_p is native_decide (its list ends with a `._native.native_decide.` axiom), check_r is
+# bv_decide after unfold (the SAT solver runs; `._native.bv_decide.` axiom), check_q is decide and
+# check_s is decide +kernel: both lists are [propext, Quot.sound], so the list cannot tell them apart.
+
+[solver]
+answer = ["r", "check_r", "FourFootprints.check_r", "`check_r`"]
+lesson = "23-05"
+
+[compiled]
+answer = ["p", "check_p", "FourFootprints.check_p", "`check_p`"]
+lesson = "23-05"
+
+[same_list]
+answer = ["q s", "q, s", "s q", "s, q", "q and s", "s and q", "check_q check_s", "check_q, check_s", "check_s, check_q", "check_q and check_s", "check_s and check_q"]
+lesson = "23-05"
+
+[tell_apart]
+answer = ["no", "No", "no.", "No."]
+lesson = "23-05"

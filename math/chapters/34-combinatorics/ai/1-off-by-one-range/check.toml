@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# AI item 34-ai1 (flawed: spec-mismatch; revealed by kills). The assistant's definition sits in the
+# statement gap s1 with a GAP marker; the contract's three theorems are locked kills about it.
+expect          = "sorry triangle_three triangle_zero two_mul_triangle"
+goal            = "pass"
+learner_defs    = ["triangle"]
+locked          = ["triangle_three", "triangle_zero", "two_mul_triangle"]
+kills           = ["triangle_three", "triangle_zero", "two_mul_triangle"]
+vocabulary      = ["Finset.sum", "Finset.range", "Finset.Icc"]
+witness         = "none reason=the contract's theorems have no hypotheses; triangle_three and triangle_zero are the concrete checks"
+hypotheses      = "all-used"
+search          = true

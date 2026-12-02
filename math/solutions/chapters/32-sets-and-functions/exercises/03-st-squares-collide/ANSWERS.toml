@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 32-03-st (read the state of demos/SquareInjAttempt.lean after
+# `simp only at h`, anchor q2: `h : a * a = b * b`, goal `a = b`). The statement is false: a = 3 and
+# b = -3 make `h` true and the goal false. One table per question; `lesson` is where a wrong answer
+# sends the learner.
+
+[statement_true]
+answer = ["no", "No", "no.", "No."]
+lesson = "32-03"
+
+[other_input]
+answer = ["-3", "(-3)", "- 3", "b = -3", "-3 : ℤ", "(-3 : ℤ)"]
+lesson = "32-03"

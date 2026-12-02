@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# 26-01-st. Write each answer between the quotes; ./prove check grades them. README.md has the
+# questions in full.
+
+# 1. `release_frees_leader`: how many goals are open after the `cases ha` line with anchor c1?
+[goals_c1]
+answer = ""
+
+# 2. `release_frees_leader`: after c1, what is the type of the hypothesis that `cases` added? Write
+# it as Lean prints it after the colon.
+[guard_c1]
+answer = ""
+
+# 3. `release_frees_leader`: after c1, which of the two states `s` and `t` is still in the context?
+[kept_c1]
+answer = ""
+
+# 4. `lost_is_stuck`: how many goals are open after the `cases ha` line with anchor c2?
+[goals_c2]
+answer = ""

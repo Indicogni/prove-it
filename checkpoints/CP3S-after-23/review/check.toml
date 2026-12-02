@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP3S-after-23/review/Hidden.lean
+expect          = "sorry export_finishes"
+goal            = "pass"
+locked          = ["export_complete", "export_finishes"]
+learner_defs    = ["exportAll"]
+vocabulary      = ["Nat", "Export", "Cmd.loop", "Cmd.assign", "Cmd.seq", "Cmd.ite", "Cmd.skip", "Export.done", "Export.total", "Export.page", "Export.mk", "if", "LT.lt", "LE.le", "Nat.decEq", "Nat.decLt", "Nat.decLe", "Decidable.decide"]
+hidden          = "Hidden.lean"
+witness         = ["export_complete_witness"]
+hypotheses      = "all-used"
+axioms          = "standard"
+banned          = "gate"

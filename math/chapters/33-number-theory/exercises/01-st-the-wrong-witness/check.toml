@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 33-01-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/WrongWitnessAttempt.lean (anchors a1, a2, a3); answers are in the protected mirror. The
+# proof part keeps the teammate's first step outside the GAP. The search tactics would find a library
+# lemma in place of the witness, so they are denied. `search = false` and the denied spine lemmas
+# (fixer round 1) close the library routes around the witness.
+expect          = "sorry dvd_add_self_of_dvd dvd_add_self_of_dvd_witness"
+goal            = "pass"
+locked          = ["dvd_add_self_of_dvd", "dvd_add_self_of_dvd_witness"]
+witness         = ["dvd_add_self_of_dvd_witness"]
+witness_applies = { dvd_add_self_of_dvd_witness = "dvd_add_self_of_dvd" }
+hypotheses      = "all-used"
+search          = false
+tactics_deny    = ["exact?", "apply?", "hint", "aesop"]
+constructs_deny        = ["Nat.dvd_add", "Nat.dvd_mul_right", "Nat.dvd_refl"]
+constructs_deny_reason = "give `use` (or a pair) the witness that works, as the lesson's multiple of six does"

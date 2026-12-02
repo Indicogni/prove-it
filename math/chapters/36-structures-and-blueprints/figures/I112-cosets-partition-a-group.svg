@@ -1,0 +1,65 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img">
+  <title>The left cosets of a subgroup cut the group into blocks of equal size that never overlap; so the size of the subgroup divides the size of the group</title>
+  <desc>At the top, one coset worked out: H = {r0, r2}, an arrow labelled r1 · (multiply on the left by r1), then {r1*r0, r1*r2}, and under it = {r1, r3} = r1·H. Below, the eight moves of the square, drawn twice in the same grid: the rotations r0, r2, r1, r3 in the top row and the flips s0, s2, s1, s3 in the bottom row. Panel one, the left cosets of H, the subgroup of r0 and r2. Dashed fences group the moves in pairs: r0 with r2, labelled r0·H, which is H itself; r1 with r3, labelled r1·H = r3·H; s0 with s2, labelled s0·H = s2·H; s1 with s3, labelled s1·H = s3·H. Each coset has one name per element: multiplying H on the left by either member of a block gives the same block. Panel two, the left cosets of R, the subgroup of the four rotations. One fence holds the top row, labelled r0·R, which is R; the other holds the bottom row, the flips, labelled s0·R. In both panels every move lies in exactly one fence and all fences have the same size. A note at the bottom: blocks never overlap and together they hold every move, so the size of G is the size of H times the number of blocks.</desc>
+  <defs>
+    <marker id="i112ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">left cosets: equal blocks, never overlapping</text>
+  <text class="fig-muted" x="150" y="40" text-anchor="middle">forming r1·H: put r1 in front of each h</text>
+  <text class="fig-ink" x="55" y="66" text-anchor="middle">H = {r0, r2}</text>
+  <path class="fig-arrow" d="M100 62 L144 62" marker-end="url(#i112ah)"/>
+  <text class="fig-label" x="122" y="54" text-anchor="middle">r1 ·</text>
+  <text class="fig-ink" x="210" y="66" text-anchor="middle">{r1*r0, r1*r2}</text>
+  <text class="fig-goal" x="210" y="84" text-anchor="middle">= {r1, r3} = r1·H</text>
+  <rect class="fig-fill" x="6" y="94" width="288" height="152" rx="10"/>
+  <text class="fig-label" x="14" y="112">H = {r0, r2}</text>
+  <text class="fig-mid" x="75" y="134" text-anchor="middle">r0·H = H</text>
+  <rect class="fig-fence" x="14" y="140" width="122" height="32" rx="8"/>
+  <rect class="fig-line" x="20" y="144" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="46" y="160" text-anchor="middle">r0</text>
+  <rect class="fig-line" x="78" y="144" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="104" y="160" text-anchor="middle">r2</text>
+  <text class="fig-mid" x="225" y="134" text-anchor="middle">r1·H = r3·H</text>
+  <rect class="fig-fence" x="164" y="140" width="122" height="32" rx="8"/>
+  <rect class="fig-line" x="170" y="144" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="196" y="160" text-anchor="middle">r1</text>
+  <rect class="fig-line" x="228" y="144" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="254" y="160" text-anchor="middle">r3</text>
+  <text class="fig-mid" x="75" y="192" text-anchor="middle">s0·H = s2·H</text>
+  <rect class="fig-fence" x="14" y="198" width="122" height="32" rx="8"/>
+  <rect class="fig-line" x="20" y="202" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="46" y="218" text-anchor="middle">s0</text>
+  <rect class="fig-line" x="78" y="202" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="104" y="218" text-anchor="middle">s2</text>
+  <text class="fig-mid" x="225" y="192" text-anchor="middle">s1·H = s3·H</text>
+  <rect class="fig-fence" x="164" y="198" width="122" height="32" rx="8"/>
+  <rect class="fig-line" x="170" y="202" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="196" y="218" text-anchor="middle">s1</text>
+  <rect class="fig-line" x="228" y="202" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="254" y="218" text-anchor="middle">s3</text>
+  <rect class="fig-fill" x="6" y="256" width="288" height="152" rx="10"/>
+  <text class="fig-label" x="14" y="274">R = the rotations</text>
+  <text class="fig-mid" x="150" y="296" text-anchor="middle">r0·R = R</text>
+  <rect class="fig-fence" x="14" y="302" width="272" height="32" rx="8"/>
+  <rect class="fig-line" x="20" y="306" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="46" y="322" text-anchor="middle">r0</text>
+  <rect class="fig-line" x="78" y="306" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="104" y="322" text-anchor="middle">r2</text>
+  <rect class="fig-line" x="170" y="306" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="196" y="322" text-anchor="middle">r1</text>
+  <rect class="fig-line" x="228" y="306" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="254" y="322" text-anchor="middle">r3</text>
+  <text class="fig-mid" x="150" y="354" text-anchor="middle">s0·R: the flips</text>
+  <rect class="fig-fence" x="14" y="360" width="272" height="32" rx="8"/>
+  <rect class="fig-line" x="20" y="364" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="46" y="380" text-anchor="middle">s0</text>
+  <rect class="fig-line" x="78" y="364" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="104" y="380" text-anchor="middle">s2</text>
+  <rect class="fig-line" x="170" y="364" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="196" y="380" text-anchor="middle">s1</text>
+  <rect class="fig-line" x="228" y="364" width="52" height="24" rx="4"/>
+  <text class="fig-ink" x="254" y="380" text-anchor="middle">s3</text>
+  <text class="fig-muted" x="150" y="426" text-anchor="middle">no overlaps: every move in one block</text>
+  <text class="fig-closed" x="150" y="442" text-anchor="middle">|G| = |H| × (number of blocks)</text>
+</svg>

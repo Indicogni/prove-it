@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 21-05 warm-up, a definition item graded by kills (§5.1): the learner writes `Pool.release` inside
+# the type, so the body must build the proof field. Two closed evaluations, written with
+# constructors only, are the kills; they have no hypotheses, so there is nothing to witness.
+expect          = "sorry Pool.release kills_three kills_zero kills_seven kills_one"
+goal            = "pass"
+learner_defs    = ["Pool.release"]
+locked          = ["kills_three", "kills_zero", "kills_seven", "kills_one"]
+kills           = ["kills_three", "kills_zero", "kills_seven", "kills_one"]
+vocabulary      = ["Pool", "HSub.hSub"]
+witness         = "none reason=the kills are closed evaluations with no hypotheses"
+hypotheses      = "all-used"

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 26-02 warm-up (blank proof, stage IV): the statement is locked, the body is one GAP. The model
+# (`withRegrant`), the checker, `replay`, `Reach` and `replay_reach` are supplied and proved.
+expect     = "sorry regrant_two_leaders"
+goal       = "pass"
+locked     = ["regrant_two_leaders"]
+witness    = "none reason=an existential statement with no hypotheses: the proof itself names the state"
+hypotheses = "all-used"

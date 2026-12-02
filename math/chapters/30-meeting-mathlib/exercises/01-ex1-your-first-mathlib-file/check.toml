@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 30-01-ex1 warm-up (stage III: modify). The model `exists_above_three` is supplied outside the
+# GAPs. Each graded theorem must use Mathlib's `use`; core's `exists` or an anonymous pair would
+# skip the skill (reading the goal `use` leaves). search = true: chapter-30 policy
+# (DECISIONS/open-30-requests.md section 1). Neither theorem has a hypothesis.
+expect          = "sorry exists_square_between exists_negative_root"
+goal            = "pass"
+locked          = ["exists_square_between", "exists_negative_root"]
+witness         = "none reason=neither theorem has a hypothesis"
+hypotheses      = "all-used"
+search          = true
+tactics_require = { exists_square_between = ["use"], exists_negative_root = ["use"] }
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term"]

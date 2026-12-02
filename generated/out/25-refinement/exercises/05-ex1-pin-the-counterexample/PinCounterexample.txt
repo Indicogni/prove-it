@@ -1,0 +1,6 @@
+25-05-ex1  PinCounterexample.lean  (theorem model_shrunk, theorem model_put_get, theorem model_forgets)
+elaborated: no errors
+chapters/25-refinement/exercises/05-ex1-pin-the-counterexample/PinCounterexample.lean:49:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/05-ex1-pin-the-counterexample/PinCounterexample.lean:55:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/05-ex1-pin-the-counterexample/PinCounterexample.lean:62:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

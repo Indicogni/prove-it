@@ -1,0 +1,7 @@
+24-ai1  RecordCodec.lean  (theorem assistant_evidence, theorem canonical_strict, theorem roundTrip_strict, statement Canonical)
+elaborated: no errors
+chapters/24-round-trips/ai/1-roundtrip-only/RecordCodec.lean:69:4: warning: declaration uses `sorry`
+chapters/24-round-trips/ai/1-roundtrip-only/RecordCodec.lean:73:8: warning: declaration uses `sorry`
+chapters/24-round-trips/ai/1-roundtrip-only/RecordCodec.lean:78:8: warning: declaration uses `sorry`
+chapters/24-round-trips/ai/1-roundtrip-only/RecordCodec.lean:83:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

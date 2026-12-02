@@ -1,0 +1,15 @@
+34-gate  CountingGate.lean  (theorem sum_odd, theorem row_sum, theorem holds_ref, theorem holds_neg, theorem kills_m1, theorem kills_single, theorem kills_m2, theorem kills_m3, theorem holds_family, theorem kills_family, theorem odd_degree_even, def SharesResidue)
+elaborated: no errors
+math/chapters/34-combinatorics/gate/CountingGate.lean:32:4: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:42:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:50:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:58:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:64:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:70:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:76:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:82:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:88:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:94:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:101:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/CountingGate.lean:111:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03 (and the `:::preview` of 31-01): `norm_num`
+# evaluates arithmetic on numerals in any of the number systems, including `ℝ`, where nothing can
+# be run. It proves `0.1 + 0.2 = 0.3` over the reals, the equation that `Float` gets wrong
+# (`OneExpressionFourTypes.lean`).
+expect = "pass"

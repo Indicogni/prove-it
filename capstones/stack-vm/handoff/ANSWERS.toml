@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Stack-VM capstone, hand-off part.
+# tag: the one tag of the course's AI taxonomy that names the reply's flaw (handoff/README.md,
+#      step 5, lists the tags with their meanings), in lower case and spelled as there.
+# changed: the name of the one definition of the contract that the reply does not keep as it
+#      was given, as it is written in the contract, for example "lookup".
+
+[tag]
+answer = ""
+
+[changed]
+answer = ""

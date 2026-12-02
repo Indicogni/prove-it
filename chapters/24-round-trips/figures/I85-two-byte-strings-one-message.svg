@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>A decoder built on take sends a frame and a short frame to the same payload; a canonical decoder accepts only the frame</title>
+  <desc>Two panels, each with the same two byte strings on the left, drawn as rows of byte boxes. The top row is 2, 7, 8: a frame whose length byte says two bytes follow, and two do. The bottom row is 5, 7, 8: a short frame, whose length byte promises more bytes than arrive. On the right of each panel is the payload 7, 8, with nothing after it. Top panel, under decodeTake: a solid arrow from each byte string goes to the same payload, so two different byte strings decode to one message. Bottom panel, under decodeFrame: the arrow from the frame is solid and reaches the payload; the arrow from the short frame is dashed, stops short and is marked with a cross and the word none. A note under the panels says that canonicity means each accepted byte string is the encoding of what it decodes to.</desc>
+  <defs>
+    <marker id="i85ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">UNDER decodeTake</text>
+  <g class="fig-card"><rect x="16" y="28" width="24" height="24" rx="3"/></g>
+  <text class="fig-goal" x="28" y="44" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="44" y="28" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="56" y="44" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="72" y="28" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="84" y="44" text-anchor="middle">8</text>
+  <text class="fig-muted" x="56" y="66" text-anchor="middle">a frame</text>
+  <g class="fig-card"><rect x="16" y="80" width="24" height="24" rx="3"/></g>
+  <text class="fig-goal" x="28" y="96" text-anchor="middle">5</text>
+  <g class="fig-card"><rect x="44" y="80" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="56" y="96" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="72" y="80" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="84" y="96" text-anchor="middle">8</text>
+  <text class="fig-muted" x="56" y="118" text-anchor="middle">a short frame</text>
+  <g class="fig-card"><rect x="218" y="54" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="230" y="70" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="246" y="54" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="258" y="70" text-anchor="middle">8</text>
+  <text class="fig-accent" x="244" y="92" text-anchor="middle">payload</text>
+  <text class="fig-muted" x="244" y="105" text-anchor="middle">nothing after</text>
+  <path class="fig-arrow" d="M102 40 L212 62" marker-end="url(#i85ah)"/>
+  <path class="fig-arrow" d="M102 92 L212 72" marker-end="url(#i85ah)"/>
+  <text class="fig-ink" x="150" y="140" text-anchor="middle">two byte strings, one message</text>
+  <path class="fig-line" d="M8 154 L292 154"/>
+  <text class="fig-label" x="8" y="176">UNDER decodeFrame</text>
+  <g class="fig-card"><rect x="16" y="188" width="24" height="24" rx="3"/></g>
+  <text class="fig-goal" x="28" y="204" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="44" y="188" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="56" y="204" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="72" y="188" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="84" y="204" text-anchor="middle">8</text>
+  <text class="fig-muted" x="56" y="226" text-anchor="middle">a frame</text>
+  <g class="fig-card"><rect x="16" y="240" width="24" height="24" rx="3"/></g>
+  <text class="fig-goal" x="28" y="256" text-anchor="middle">5</text>
+  <g class="fig-card"><rect x="44" y="240" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="56" y="256" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="72" y="240" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="84" y="256" text-anchor="middle">8</text>
+  <text class="fig-muted" x="56" y="278" text-anchor="middle">a short frame</text>
+  <g class="fig-card"><rect x="218" y="214" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="230" y="230" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="246" y="214" width="24" height="24" rx="3"/></g>
+  <text class="fig-ink" x="258" y="230" text-anchor="middle">8</text>
+  <text class="fig-accent" x="244" y="252" text-anchor="middle">payload</text>
+  <text class="fig-muted" x="244" y="265" text-anchor="middle">nothing after</text>
+  <path class="fig-arrow" d="M102 200 L212 222" marker-end="url(#i85ah)"/>
+  <path class="fig-arrow dead" d="M102 252 L150 252"/>
+  <text class="fig-failed" x="158" y="256">✗ none</text>
+  <text class="fig-ink" x="150" y="300" text-anchor="middle">only the frame decodes to it</text>
+  <text class="fig-muted" x="150" y="318" text-anchor="middle">canonical: accepted bytes are an encoding</text>
+</svg>

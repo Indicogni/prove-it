@@ -1,0 +1,68 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" role="img">
+  <title>An off-by-one bound changes the answer: bsearch keeps cell 1 in its window and finds 8, while bsearchFast drops cell 1 after the first call and ends with an empty window and none</title>
+  <desc>Four rows of the five cells of stamps, indices 0 to 4 above values 3, 8, 15, 21 and 40. A marker labelled j sits above cell 1, the cell that holds 8, and stays there for every row. Row 1, the first call of both searches for 8: a dashed fence encloses all five cells; mid is cell 2, which holds 15, more than 8, so both keep the left part. Row 2, bsearch, which sets hi to mid: the fence encloses cells 0 and 1; mid is cell 1, which holds 8, so the search finds it. Row 3, bsearchFast, which sets hi to mid minus 1: the fence encloses cell 0 only; cell 1 is a dashed failure card; mid is cell 0, which holds 3, less than 8, so it keeps the right part. Row 4, bsearchFast again: lo is 1 and hi is 1, so the window is empty, drawn as a dashed line with no cell inside; cell 1 is still a dashed failure card. The search returns none, and cell 1 was never read.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">searching stamps for 8</text>
+  <text class="fig-muted" x="150" y="30" text-anchor="middle">j marks cell 1, the cell that holds 8</text>
+  <text class="fig-muted" x="37" y="48" text-anchor="middle">0</text>
+  <text class="fig-muted" x="93" y="48" text-anchor="middle">1</text>
+  <text class="fig-muted" x="149" y="48" text-anchor="middle">2</text>
+  <text class="fig-muted" x="205" y="48" text-anchor="middle">3</text>
+  <text class="fig-muted" x="261" y="48" text-anchor="middle">4</text>
+  <text class="fig-accent" x="93" y="62" text-anchor="middle">▾ j</text>
+  <text class="fig-label" x="8" y="80">first call, both: window 0 to 4</text>
+  <rect class="fig-fence" x="6" y="88" width="286" height="34" rx="5"/>
+  <rect class="fig-line" x="10" y="92" width="54" height="26" rx="3"/>
+  <text class="fig-ink" x="37" y="109" text-anchor="middle">3</text>
+  <rect class="fig-line" x="66" y="92" width="54" height="26" rx="3"/>
+  <text class="fig-ink" x="93" y="109" text-anchor="middle">8</text>
+  <rect class="fig-line-accent" x="122" y="92" width="54" height="26" rx="3"/>
+  <text class="fig-goal" x="149" y="109" text-anchor="middle">15</text>
+  <rect class="fig-line" x="178" y="92" width="54" height="26" rx="3"/>
+  <text class="fig-ink" x="205" y="109" text-anchor="middle">21</text>
+  <rect class="fig-line" x="234" y="92" width="54" height="26" rx="3"/>
+  <text class="fig-ink" x="261" y="109" text-anchor="middle">40</text>
+  <text class="fig-muted" x="150" y="136" text-anchor="middle">mid holds 15, more than 8: keep the left part</text>
+  <line class="fig-line" x1="8" y1="146" x2="292" y2="146"/>
+  <text class="fig-label" x="8" y="158">bsearch: hi := mid, cells 0 and 1</text>
+  <rect class="fig-fence" x="6" y="166" width="118" height="34" rx="5"/>
+  <rect class="fig-line" x="10" y="170" width="54" height="26" rx="3"/>
+  <text class="fig-ink" x="37" y="187" text-anchor="middle">3</text>
+  <rect class="fig-line-accent" x="66" y="170" width="54" height="26" rx="3"/>
+  <text class="fig-goal" x="93" y="187" text-anchor="middle">8</text>
+  <rect class="fig-line" x="122" y="170" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="149" y="187" text-anchor="middle">15</text>
+  <rect class="fig-line" x="178" y="170" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="205" y="187" text-anchor="middle">21</text>
+  <rect class="fig-line" x="234" y="170" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="261" y="187" text-anchor="middle">40</text>
+  <text class="fig-muted" x="150" y="214" text-anchor="middle">mid is cell 1, j, which holds 8: found</text>
+  <line class="fig-line" x1="8" y1="224" x2="292" y2="224"/>
+  <text class="fig-label" x="8" y="236">bsearchFast: hi := mid - 1, cell 0</text>
+  <rect class="fig-fence" x="6" y="244" width="62" height="34" rx="5"/>
+  <rect class="fig-line-accent" x="10" y="248" width="54" height="26" rx="3"/>
+  <text class="fig-goal" x="37" y="265" text-anchor="middle">3</text>
+  <g class="fig-card failed"><rect x="66" y="248" width="54" height="26" rx="3"/></g>
+  <text class="fig-muted" x="93" y="265" text-anchor="middle">8</text>
+  <rect class="fig-line" x="122" y="248" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="149" y="265" text-anchor="middle">15</text>
+  <rect class="fig-line" x="178" y="248" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="205" y="265" text-anchor="middle">21</text>
+  <rect class="fig-line" x="234" y="248" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="261" y="265" text-anchor="middle">40</text>
+  <text class="fig-muted" x="150" y="292" text-anchor="middle">mid holds 3, less than 8: keep the right part</text>
+  <line class="fig-line" x1="8" y1="302" x2="292" y2="302"/>
+  <text class="fig-label" x="8" y="314">bsearchFast, next: lo := 1, hi stays 1</text>
+  <path class="fig-fence" d="M64 322 V356"/>
+  <rect class="fig-line" x="10" y="326" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="37" y="343" text-anchor="middle">3</text>
+  <g class="fig-card failed"><rect x="66" y="326" width="54" height="26" rx="3"/></g>
+  <text class="fig-muted" x="93" y="343" text-anchor="middle">8</text>
+  <rect class="fig-line" x="122" y="326" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="149" y="343" text-anchor="middle">15</text>
+  <rect class="fig-line" x="178" y="326" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="205" y="343" text-anchor="middle">21</text>
+  <rect class="fig-line" x="234" y="326" width="54" height="26" rx="3"/>
+  <text class="fig-muted" x="261" y="343" text-anchor="middle">40</text>
+  <text class="fig-muted" x="150" y="370" text-anchor="middle">empty window: none; j never read</text>
+</svg>

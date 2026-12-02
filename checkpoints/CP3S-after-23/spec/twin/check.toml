@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP3S-after-23/spec/twin/Hidden.lean
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref", "ticksNaive_wraps", "ticks_toNat"]
+learner_defs       = ["ticks"]
+learner_statements = ["spec"]
+vocabulary         = ["if", "Membership.mem", "Prod", "Prod.mk", "Prod.fst", "Prod.snd", "Option.none", "Option.some", "Ne", "LT.lt", "LE.le", "Nat.decEq", "instDecidableEqNat", "Nat.decLt", "Nat.decLe", "UInt64.decEq", "instDecidableEqUInt64", "UInt64.decLt", "UInt64.decLe"]
+mutation           = { spec = "spec", impl = "freePort", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=no locked statement has a hypothesis: spec_ref and ticks_toNat hold for every input, and ticksNaive_wraps names its inputs"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+tactics_deny       = ["grind"]

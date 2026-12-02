@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-04 fold on the length cap (added by the 24-04 builder):
+# plain injectivity of encodeFrame needs no cap (`injection` on `::` closes it), but the append
+# form does: a 256-byte payload of zeros gets the length byte 0, so its frame with nothing after it
+# equals the empty payload's frame followed by the same 256 zeros (`collide` is true while
+# `payloadsDiffer` is false).
+expect = "pass"

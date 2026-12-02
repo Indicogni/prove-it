@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# 24-05 core, a mutation item (AUTHORING §5.1 kind 4): the learner writes `Agrees dec` and proves it
+# for `decodeAcc`. Review round 2: the reader's lemma `takeAcc_eq` is supplied with its proof,
+# outside the regions, so the item fits its nine minutes (the accumulator induction was a third
+# GAP); the decoder was renamed from `decodeFast` so that 24-05 no longer has three functions of
+# one name. Check 17 decides `Agrees` on Hidden.inputs for four hand mutants and for the killable
+# systematic mutants of `decodeAcc`; a hidden theorem derives the full statement from `Agrees` at a
+# symbolic byte string, so a statement that holds only on short inputs fails (review round 1).
+# `search = true`: `UInt8` has no schedule row yet (DECISIONS/open-24-construct-rows.md), and the
+# proof uses `List.reverse` facts. The vocabulary has no `List.length` and no `Nat` (review round
+# 1): `Agrees` speaks about every byte string. `fun_induction`, `grind` and `simp_all` are refused,
+# as in the chapter's other proof items.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["takeAcc_eq", "agrees_decodeAcc"]
+learner_statements = ["Agrees"]
+vocabulary         = ["FastFrame.decodeFrame", "FastFrame.encodeFrame", "List.nil", "Prod.fst", "Prod.snd", "Prod.mk", "Option.some", "Option.none", "HAppend.hAppend"]
+mutation           = { spec = "Agrees", impl = "decodeAcc", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorems have no hypotheses; agrees_decodeAcc shows the statement holds for decodeAcc"
+hypotheses         = "all-used"
+search             = true
+tactics_deny       = ["fun_induction", "grind", "simp_all"]

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 25-03 read-the-state demo (25-03-st): without `generalizing next`, `ih` is about
+# `stamp next rest`, and the step asks about `stamp (next + 1) rest`; omega sees two unrelated atoms.
+expect = "error omega-failed"

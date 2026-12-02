@@ -1,0 +1,38 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "tauto",
+   "range": [29, 2, 29, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tauto",
+   "failed": false,
+   "decl": "ExactVersusTauto._example",
+   "closed": [],
+   "before":
+   [{"text": "α : Type u_1\ns t : Set α\nx : α\nh : x ∈ s ∩ t\n⊢ x ∈ t ∩ s",
+     "target": "x ∈ t ∩ s",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type u_1", "names": ["α"]},
+      {"value": null, "type": "Set α", "names": ["s", "t"]},
+      {"value": null, "type": "α", "names": ["x"]},
+      {"value": null, "type": "x ∈ s ∩ t", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text": "α : Type u_1\ns t : Set α\nx : α\nh : x ∈ s ∩ t\n⊢ x ∈ t ∩ s",
+     "target": "x ∈ t ∩ s",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type u_1", "names": ["α"]},
+      {"value": null, "type": "Set α", "names": ["s", "t"]},
+      {"value": null, "type": "α", "names": ["x"]},
+      {"value": null, "type": "x ∈ s ∩ t", "names": ["h"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "32-sets-and-functions/demos/ExactVersusTauto",
+ "decl": "ExactVersusTauto._example"}

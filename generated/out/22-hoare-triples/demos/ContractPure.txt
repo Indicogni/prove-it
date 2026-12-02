@@ -1,0 +1,9 @@
+22-hoare-triples/demos/ContractPure  ContractPure.lean
+elaborated: 3 errors (line 17: failed to synthesize instance of type class)
+chapters/22-hoare-triples/demos/ContractPure.lean:17:0: error: failed to synthesize instance of type class
+  WP Nat Nat Prop ?m.1
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+chapters/22-hoare-triples/demos/ContractPure.lean:17:0: error: vcgen: could not determine the program type of the goal
+chapters/22-hoare-triples/demos/ContractPure.lean:17:0: error: Invalid 'spec': target was neither a Hoare triple specification nor a 'simp' lemma
+as expected: error failed-to-synthesize

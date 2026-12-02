@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 33-04-ex1 warm-up (stage III: modify). The worked last digit is supplied outside the GAP; the
+# learner adapts it to division by 3. The search tactics and `aesop` are denied: each could close
+# the goal without the case split the lesson teaches. No hypotheses beyond a natural number.
+expect       = "sorry sq_mod_three"
+goal         = "pass"
+locked       = ["sq_mod_three"]
+witness      = "none reason=no hypotheses beyond a natural number"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["exact?", "apply?", "hint", "aesop"]

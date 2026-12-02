@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 290" role="img">
+  <title>A sequence with a limit is bounded: the band bounds the tail, the largest size bounds the head, and the larger of the two bounds every term</title>
+  <desc>Terms of a sequence plotted by index, with the index axis, the value 0, across the middle. The limit L sits clearly above the axis; its label stands in the gap between the head box and the band, at the height of L. Before the threshold N, a boxed head of a few terms jumps far above and below the axis; the box is labelled with the largest size before N. From N on, the terms stay inside a shaded band from L − 1 to L + 1, which stays clear of the axis. Two dotted lines, labelled |L| + 1 and −(|L| + 1), bound the size of every tail term; the upper one runs along the top of the band, because L is positive. Two accent lines further out, at plus and minus the largest head size, are labelled the larger of the two bounds: every term, head and tail, lies between them.</desc>
+  <text class="fig-goal" x="150" y="14" text-anchor="middle">the head and the tail each need a bound;</text>
+  <text class="fig-goal" x="150" y="28" text-anchor="middle">the larger one bounds every term</text>
+  <line class="fig-line-accent" x1="18" y1="50" x2="292" y2="50"/>
+  <line class="fig-line-accent" x1="18" y1="238" x2="292" y2="238"/>
+  <text class="fig-label" x="204" y="44" text-anchor="middle">the larger of the two bounds</text>
+  <text class="fig-label" x="204" y="254" text-anchor="middle">and its negative</text>
+  <g class="fig-card"><rect x="26" y="42" width="82" height="204" rx="3"/></g>
+  <rect class="fig-fill" x="118" y="92" width="172" height="24"/>
+  <line class="fig-fence" x1="118" y1="116" x2="290" y2="116"/>
+  <line class="fig-open" x1="118" y1="92" x2="290" y2="92"/>
+  <line class="fig-open" x1="118" y1="188" x2="290" y2="188"/>
+  <text class="fig-ink" x="286" y="84" text-anchor="end">|L| + 1, dotted</text>
+  <text class="fig-ink" x="286" y="202" text-anchor="end">−(|L| + 1), dotted</text>
+  <text class="fig-muted" x="204" y="130" text-anchor="middle">tail: inside the band L ± 1</text>
+  <line class="fig-line" x1="18" y1="140" x2="292" y2="140"/>
+  <text class="fig-muted" x="15" y="144" text-anchor="end">0</text>
+  <line class="fig-line" x1="113" y1="135" x2="113" y2="145"/>
+  <text class="fig-accent" x="113" y="158" text-anchor="middle">N</text>
+  <text class="fig-accent" x="113" y="108" text-anchor="middle">L</text>
+  <circle class="fig-dot" cx="36" cy="80" r="2.6"/>
+  <circle class="fig-dot" cx="52" cy="214" r="2.6"/>
+  <circle class="fig-dot" cx="68" cy="50" r="2.6"/>
+  <circle class="fig-dot" cx="84" cy="176" r="2.6"/>
+  <circle class="fig-dot" cx="100" cy="66" r="2.6"/>
+  <circle class="fig-dot" cx="149" cy="99" r="2.4"/>
+  <circle class="fig-dot" cx="168" cy="110" r="2.4"/>
+  <circle class="fig-dot" cx="187" cy="100" r="2.4"/>
+  <circle class="fig-dot" cx="206" cy="108" r="2.4"/>
+  <circle class="fig-dot" cx="225" cy="101.5" r="2.4"/>
+  <circle class="fig-dot" cx="244" cy="106.5" r="2.4"/>
+  <circle class="fig-dot" cx="263" cy="102.5" r="2.4"/>
+  <circle class="fig-dot" cx="282" cy="105" r="2.4"/>
+  <text class="fig-label" x="67" y="266" text-anchor="middle">the largest size</text>
+  <text class="fig-label" x="67" y="280" text-anchor="middle">before N</text>
+  <text class="fig-muted" x="290" y="156" text-anchor="end">index n</text>
+</svg>

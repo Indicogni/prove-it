@@ -1,0 +1,6 @@
+21-05-ex2  NoRoom.lean  (theorem acquire_none_of_zero, theorem acquire_zero, theorem dropOldest_room)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/05-ex2-a-pool-with-no-room/NoRoom.lean:44:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex2-a-pool-with-no-room/NoRoom.lean:50:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex2-a-pool-with-no-room/NoRoom.lean:56:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry acquire_none_of_zero acquire_zero dropOldest_room acquire_none_of_zero_witness dropOldest_room_witness); fill the GAP regions next

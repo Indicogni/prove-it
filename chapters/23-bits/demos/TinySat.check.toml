@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-00: the four clauses are unsatisfiable (every assignment gives false); dropping `¬r` leaves
+# three satisfying assignments, each with r = true. The lesson's paper refutation resolves
+# (p ∨ q) with (¬p ∨ r) to (q ∨ r), then with (¬q ∨ r) to (r), then with (¬r) to the empty clause
+# (figure I2301). Variable names p, q, r match the Truth Table lab's atoms.
+expect = "pass"

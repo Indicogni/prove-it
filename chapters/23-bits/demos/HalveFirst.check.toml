@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-04 COMMIT a, choice "halve first": nothing wraps, but each halving drops a remainder, so two
+# odd ends lose 1 together (1 and 1 give 0; the largest word with itself gives a value below it).
+# Pinned by #guard_msgs (the bv_decide message kind is missing, open-23-engine-requests §2).
+expect = "sorry HalveFirst.midHalves_in_range"
+version_scoped = true

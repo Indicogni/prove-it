@@ -1,0 +1,4 @@
+32-03-st  SquaresCollide.lean  (theorem square_not_injective)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/03-st-squares-collide/SquaresCollide.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry square_not_injective); fill the GAP regions next

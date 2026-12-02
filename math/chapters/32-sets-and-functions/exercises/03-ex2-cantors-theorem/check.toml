@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 32-03-ex2 core (stage III: blank proof from a locked statement, helpers region first). Cantor's
+# theorem for sets. Search tactics and whole-goal automation are denied; the library's own name for
+# the theorem is not introduced on any path, so the policy check refuses it. Held to the
+# constructive list, as the gate's `cantor_bool` is: the lesson says Cantor needs no classical step.
+expect       = "sorry cantor"
+goal         = "pass"
+locked       = ["cantor"]
+witness      = "none reason=no hypotheses: the statement is about every map f into the sets of alpha"
+hypotheses   = "all-used"
+axioms       = "constructive"
+tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]

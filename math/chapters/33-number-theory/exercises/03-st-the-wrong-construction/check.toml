@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 33-03-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/WrongConstructionAttempt.lean (anchors c1, c2, c3); answers are in the protected mirror.
+# The proof part proves the teammate's statement. The import list leaves out the library's
+# infinitude module, as in the lesson's other items.
+expect           = "sorry prime_not_dvd_of_ne_zero prime_not_dvd_of_ne_zero_witness"
+goal             = "pass"
+locked           = ["prime_not_dvd_of_ne_zero", "prime_not_dvd_of_ne_zero_witness"]
+witness          = ["prime_not_dvd_of_ne_zero_witness"]
+witness_applies  = { prime_not_dvd_of_ne_zero_witness = "prime_not_dvd_of_ne_zero" }
+hypotheses       = "all-used"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic"]
+forbid_constants = ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOfPred_prime", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOfPred_prime", "Nat.infinite_setOf_prime"]
+tactics_deny     = ["exact?", "apply?", "hint", "aesop"]

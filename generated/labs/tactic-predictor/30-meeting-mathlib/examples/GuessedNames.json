@@ -1,0 +1,75 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "30-meeting-mathlib/examples/GuessedNames",
+ "decl": "GuessedNames._example",
+ "anchors":
+ [{"prompt":
+   "The two-squares inequality. Does a name spelled from the convention close it?",
+   "line": 16,
+   "decl": "GuessedNames._example",
+   "candidates":
+   [{"tactic": "exact two_mul_le_sq_add_sq a b",
+     "result": "error",
+     "messages":
+     [{"text": "Unknown identifier `two_mul_le_sq_add_sq`",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact sq_add_sq_ge_two_mul a b",
+     "result": "error",
+     "messages":
+     [{"text": "Unknown identifier `sq_add_sq_ge_two_mul`",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact four_mul_le_sq_add a b",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  four_mul_le_sq_add a b\nhas type\n  4 * a * b ≤ (a + b) ^ 2\nbut is expected to have type\n  2 * a * b ≤ a ^ 2 + b ^ 2",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact sq_nonneg (a - b)",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  sq_nonneg (a - b)\nhas type\n  0 ≤ (a - b) ^ 2\nbut is expected to have type\n  2 * a * b ≤ a ^ 2 + b ^ 2",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b : ℝ\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "g1"},
+  {"prompt":
+   "From h : x ≤ y, add z on the left of both sides. Which line closes it?",
+   "line": 22,
+   "decl": "GuessedNames._example",
+   "candidates":
+   [{"tactic": "exact add_le_add_left h z",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  add_le_add_left h z\nhas type\n  x + z ≤ y + z\nbut is expected to have type\n  z + x ≤ z + y",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact add_le_add_right h z",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "exact h",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  h\nhas type\n  x ≤ y\nbut is expected to have type\n  z + x ≤ z + y",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "x y z : ℝ\nh : x ≤ y\n⊢ z + x ≤ z + y",
+     "target": "z + x ≤ z + y",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["x", "y", "z"]},
+      {"value": null, "type": "x ≤ y", "names": ["h"]}],
+     "case": null}],
+   "anchor": "g2"}]}

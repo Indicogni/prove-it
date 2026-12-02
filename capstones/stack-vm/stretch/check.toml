@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Stack-VM capstone, Stretch (CURRICULUM §4.12: "Stretch: `let`
+# bindings"). Optional: capstone.toml does not require it, so the capstone passes with it in its
+# starter state. Both statements are locked; the hidden fragment runs a rule with a `let` and
+# applies the theorems. Policy: the capstone's step of the software path.
+expect             = "sorry compile_exec compile_correct"
+goal               = "pass"
+locked             = ["compile_exec", "compile_correct"]
+witness            = "none reason=no locked theorem has a hypothesis"
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"

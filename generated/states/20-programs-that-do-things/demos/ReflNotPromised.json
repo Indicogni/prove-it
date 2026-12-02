@@ -1,0 +1,57 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp",
+   "range": [23, 2, 23, 6],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "ReflNotPromised._example",
+   "closed": ["g1"],
+   "before":
+   [{"text": "t : TxId\nids : List TxId\n⊢ (t :: ids).contains t = true",
+     "target": "(t :: ids).contains t = true",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "TxId", "names": ["t"]},
+      {"value": null, "type": "List TxId", "names": ["ids"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "t : TxId\nids : List TxId\n⊢ (t == t) = true ∨ ids.contains t = true",
+     "target": "(t == t) = true ∨ ids.contains t = true",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "TxId", "names": ["t"]},
+      {"value": null, "type": "List TxId", "names": ["ids"]}],
+     "case": null}]},
+  {"tactic": "simp",
+   "range": [31, 2, 31, 6],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "ReflNotPromised._example",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "t : LawfulTxId\nids : List LawfulTxId\n⊢ (t :: ids).contains t = true",
+     "target": "(t :: ids).contains t = true",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "LawfulTxId", "names": ["t"]},
+      {"value": null, "type": "List LawfulTxId", "names": ["ids"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/ReflNotPromised",
+ "decl": "ReflNotPromised._example"}

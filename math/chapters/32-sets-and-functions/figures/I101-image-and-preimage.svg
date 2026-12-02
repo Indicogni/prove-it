@@ -1,0 +1,61 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 446" role="img">
+  <title>The image pushes a set of inputs forward; the preimage pulls a set of outputs back, collects every input that lands in it, and exists for every map, with no inverse</title>
+  <desc>Two panels, inputs on the left and outputs on the right, with an arrow from each input to its output. Panel one, the image, pushes s forward. The map is doubling, n goes to 2 times n. The inputs 1 and 2 lie in a dashed region s; their arrows go to 2 and 4, which lie in a dashed region labelled f '' s, the image of s. The input 3 lies outside s; its arrow goes to 6, outside the image. A point y is in the image when some x in s has f x equal to y. Panel two, the preimage, pulls t back. The map is squaring, n goes to n times n. The outputs 4 and 5 lie in a dashed region t. Two arrows land on 4, from minus 2 and from 2; no arrow lands on 5. The inputs minus 2 and 2 lie in a dashed region labelled f ⁻¹' t, the preimage of t. The input 3 goes to 9, outside t. Notes: 4 is hit twice, so the preimage holds both minus 2 and 2; 5 is hit by nothing, and contributes nothing. An input x is in the preimage when f x is in t, so no inverse map is needed.</desc>
+  <defs>
+    <marker id="i101ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">image: forward · preimage: back</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">inputs on the left, outputs on the right</text>
+
+  <rect class="fig-fill" x="6" y="44" width="288" height="182" rx="10"/>
+  <text class="fig-label" x="16" y="62">IMAGE: PUSH s FORWARD</text>
+  <text class="fig-muted" x="150" y="78" text-anchor="middle">doubling: n goes to 2 * n</text>
+  <text class="fig-label" x="61" y="98" text-anchor="middle">s</text>
+  <text class="fig-label" x="233" y="98" text-anchor="middle">f '' s</text>
+  <rect class="fig-fence" x="36" y="104" width="50" height="54" rx="8"/>
+  <rect class="fig-fence" x="208" y="104" width="50" height="54" rx="8"/>
+  <circle class="fig-dot" cx="70" cy="118" r="3"/>
+  <text class="fig-ink" x="60" y="122" text-anchor="end">1</text>
+  <circle class="fig-dot" cx="70" cy="144" r="3"/>
+  <text class="fig-ink" x="60" y="148" text-anchor="end">2</text>
+  <circle class="fig-dot" cx="70" cy="178" r="3"/>
+  <text class="fig-ink" x="60" y="182" text-anchor="end">3</text>
+  <circle class="fig-dot" cx="220" cy="118" r="3"/>
+  <text class="fig-ink" x="230" y="122">2</text>
+  <circle class="fig-dot" cx="220" cy="144" r="3"/>
+  <text class="fig-ink" x="230" y="148">4</text>
+  <circle class="fig-dot" cx="220" cy="178" r="3"/>
+  <text class="fig-ink" x="230" y="182">6</text>
+  <path class="fig-arrow" d="M76 118 L212 118" marker-end="url(#i101ah)"/>
+  <path class="fig-arrow" d="M76 144 L212 144" marker-end="url(#i101ah)"/>
+  <path class="fig-arrow" d="M76 178 L212 178" marker-end="url(#i101ah)"/>
+  <text class="fig-muted" x="150" y="210" text-anchor="middle">y ∈ f '' s: some x in s has f x = y</text>
+
+  <rect class="fig-fill" x="6" y="236" width="288" height="200" rx="10"/>
+  <text class="fig-label" x="16" y="254">PREIMAGE: PULL t BACK</text>
+  <text class="fig-muted" x="150" y="270" text-anchor="middle">squaring: n goes to n * n</text>
+  <text class="fig-label" x="61" y="290" text-anchor="middle">f ⁻¹' t</text>
+  <text class="fig-label" x="233" y="290" text-anchor="middle">t</text>
+  <rect class="fig-fence" x="30" y="296" width="56" height="54" rx="8"/>
+  <rect class="fig-fence" x="208" y="296" width="50" height="62" rx="8"/>
+  <circle class="fig-dot" cx="70" cy="310" r="3"/>
+  <text class="fig-ink" x="60" y="314" text-anchor="end">-2</text>
+  <circle class="fig-dot" cx="70" cy="336" r="3"/>
+  <text class="fig-ink" x="60" y="340" text-anchor="end">2</text>
+  <circle class="fig-dot" cx="70" cy="372" r="3"/>
+  <text class="fig-ink" x="60" y="376" text-anchor="end">3</text>
+  <circle class="fig-dot" cx="220" cy="318" r="3"/>
+  <text class="fig-ink" x="230" y="322">4</text>
+  <circle class="fig-dot" cx="220" cy="344" r="3"/>
+  <text class="fig-ink" x="230" y="348">5</text>
+  <circle class="fig-dot" cx="220" cy="372" r="3"/>
+  <text class="fig-ink" x="230" y="376">9</text>
+  <path class="fig-arrow" d="M76 310 L212 317" marker-end="url(#i101ah)"/>
+  <path class="fig-arrow" d="M76 336 L212 320" marker-end="url(#i101ah)"/>
+  <path class="fig-arrow" d="M76 372 L212 372" marker-end="url(#i101ah)"/>
+  <text class="fig-tag" x="263" y="322">twice</text>
+  <text class="fig-tag" x="263" y="348">none</text>
+  <text class="fig-muted" x="150" y="400" text-anchor="middle">x ∈ f ⁻¹' t: f x ∈ t</text>
+  <text class="fig-muted" x="150" y="416" text-anchor="middle">many inputs, or none: no inverse needed</text>
+</svg>

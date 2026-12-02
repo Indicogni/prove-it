@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03 (misconception M46, revisited): the two
+# midpoint claims of `MidpointTwoTools.lean` with the tools swapped. `linarith` on the `ℕ`
+# version, where `/` rounds down, and `omega` on the `ℝ` version, which is not about `ℕ` or `ℤ`.
+# Both claims are true; both tools fail. The sidecar expects the first failure; the output shows
+# both.
+# linarith failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
+expect = "error unclassified linarith failed"

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 22-03 core (stage III, §3.3): blank proof of a loop triple from its statement; the learner
+# chooses the invariant.
+expect     = "sorry count_le_length"
+goal       = "pass"
+locked     = ["count_le_length"]
+witness    = "none reason=the precondition is True, so every state meets it"
+hypotheses = "all-used"

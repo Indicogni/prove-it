@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+Only `deliver` adds a leader, so the derivation ends with a `deliver` step from the state with one grant in flight. That state comes from `start` by one `grant` step. The proof is the derivation: `Reachable.start`, then a `grant` step whose guard is `0 < start.server`, then a `deliver` step whose guard is `0 < 1`. It shows that one run reaches the state, `[grant, deliver]`. It says nothing about states with two leaders, and nothing about the real lock service beyond these four rules.

@@ -1,0 +1,6 @@
+31-02-ex2  RangeLength.lean  (theorem range_len_real, theorem range_len_needs_le, theorem mid_le_hi_real, theorem range_len_real_witness, theorem mid_le_hi_real_witness)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/02-ex2-the-length-of-a-range/RangeLength.lean:29:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/02-ex2-the-length-of-a-range/RangeLength.lean:35:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/02-ex2-the-length-of-a-range/RangeLength.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry range_len_real range_len_needs_le mid_le_hi_real range_len_real_witness mid_le_hi_real_witness); fill the GAP regions next

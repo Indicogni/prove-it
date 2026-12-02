@@ -1,0 +1,8 @@
+26-review  Failover.lean  (theorem at_most_one_primary, def canInstall)
+elaborated: 1 error (line 79: omega could not prove the goal:)
+chapters/26-state-machines/review/Failover.lean:79:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+where
+ a := ↑p
+starter state: as shipped, as expected (error omega-failed); fill the GAP regions next

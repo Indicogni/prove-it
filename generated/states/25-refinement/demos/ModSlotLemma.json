@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [14, 25, 14, 30],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "ModSlotLemma.mod_slot_lt",
+   "closed": ["g1"],
+   "before":
+   [{"text": "cap i n : Nat\nhi : i < cap\n⊢ 0 < cap",
+     "target": "0 < cap",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["cap", "i", "n"]},
+      {"value": null, "type": "i < cap", "names": ["hi"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "25-refinement/demos/ModSlotLemma",
+ "decl": "ModSlotLemma.mod_slot_lt"}

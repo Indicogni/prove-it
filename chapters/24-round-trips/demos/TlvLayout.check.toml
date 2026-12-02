@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-01 trunk (CURRICULUM: TLV defined in 24-01's trunk):
+# the layout only, with evals. No decoder and no theorem about TLV appears in any lesson, example
+# or demo: Gate 24 is a TLV codec (gate leak rule).
+expect = "pass"

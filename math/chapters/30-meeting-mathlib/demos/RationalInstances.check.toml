@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state item 30-04-st. Which declaration answers each `#synth` depends on Mathlib's
+# instance graph, which changes between Mathlib versions; so does the trace.
+expect         = "pass"
+version_scoped = true

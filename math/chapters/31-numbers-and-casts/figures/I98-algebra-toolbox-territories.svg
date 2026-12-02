@@ -1,0 +1,39 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 490" role="img">
+  <title>Each algebra tool has its own territory: the territories of ring, linarith and norm_num overlap, omega reaches whole-number goals, positivity reads the shape of one expression, and some true inequalities sit outside every territory</title>
+  <desc>A map of overlapping regions, each labelled with the tool's name, with sample goals placed in them. At the top right, a region with a dashed border: norm_num, arithmetic on numerals in every number type. Its own part holds "0.1 + 0.2 = 0.3 and 7 / 2 = 3.5", two decimal facts about real numbers joined by "and", which only norm_num closes among the five tools. To the left, a region with a thin border: ring, identities true in every commutative ring. Its own part holds "x to the power n + 1 equals x times x to the power n", which only ring closes. A wide region with a thick border, linarith, linear facts that follow from the hypotheses, over ordered fields and also over the natural numbers and integers, overlaps both. Where ring, linarith and norm_num all overlap sits "0.1 + 0.2 = 0.3" over the real numbers. Where ring and linarith overlap, outside norm_num, sits "(a + b) squared equals a squared plus 2ab plus b squared". In linarith's own part: "lo is at most (lo + hi) / 2 when lo is at most hi", over the real numbers. Below, a region with a thin border, omega from lesson 10-02, natural numbers and integers with division and remainder by constants and truncated subtraction. It overlaps linarith's bottom edge, and the overlap holds "a is at most b + 1 when a is at most b", over the natural numbers. omega's own part holds the midpoint "(lo + hi) / 2 is at least lo when lo is at most hi", over the natural numbers, where division rounds down. To the right of omega, a separate region: positivity, which proves 0 less than e from the shape of e; it holds "0 less than x squared plus 1" and "0 at most x squared". At the bottom, a box with a dashed border marked "none of these" holds the two-square inequality "2ab is at most a squared plus b squared", taken up in lessons 31-04 and 31-05.</desc>
+  <text class="fig-label" x="150" y="12" text-anchor="middle">Where each tool usually works</text>
+  <rect class="fig-fence" x="112" y="20" width="182" height="170" rx="12"/>
+  <rect class="fig-line" x="14" y="78" width="212" height="172" rx="12"/>
+  <rect class="fig-line-accent" x="8" y="160" width="284" height="196" rx="14"/>
+  <text class="fig-goal" x="119" y="36">norm_num</text>
+  <text class="fig-muted" x="119" y="50">numerals, every type</text>
+  <text class="fig-ink" x="119" y="68">• 0.1+0.2=0.3 ∧ 7/2=3.5</text>
+  <text class="fig-goal" x="22" y="96">ring</text>
+  <text class="fig-muted" x="22" y="110">identities of</text>
+  <text class="fig-muted" x="22" y="124">every ring</text>
+  <text class="fig-ink" x="22" y="144">• xⁿ⁺¹ = x·xⁿ</text>
+  <text class="fig-ink" x="136" y="180">• 0.1+0.2=0.3</text>
+  <text class="fig-ink" x="22" y="180">• (a+b)² =</text>
+  <text class="fig-ink" x="34" y="194">a²+2ab+b²</text>
+  <text class="fig-goal" x="16" y="268">linarith</text>
+  <text class="fig-muted" x="16" y="282">linear facts from hypotheses;</text>
+  <text class="fig-muted" x="16" y="296">ordered fields, also ℕ and ℤ</text>
+  <text class="fig-ink" x="16" y="316">• lo ≤ (lo+hi)/2 if lo ≤ hi (ℝ)</text>
+  <rect class="fig-line" x="14" y="330" width="172" height="114" rx="12"/>
+  <text class="fig-ink" x="20" y="348">• a ≤ b+1 if a ≤ b (ℕ)</text>
+  <text class="fig-goal" x="20" y="374">omega</text>
+  <text class="fig-muted" x="62" y="374">(10-02)</text>
+  <text class="fig-muted" x="20" y="388">ℕ and ℤ; / and % by</text>
+  <text class="fig-muted" x="20" y="402">constants; ℕ subtraction</text>
+  <text class="fig-ink" x="20" y="420">• (lo+hi)/2 ≥ lo</text>
+  <text class="fig-ink" x="32" y="434">if lo ≤ hi (ℕ)</text>
+  <rect class="fig-arrow" x="192" y="366" width="100" height="78" rx="12"/>
+  <text class="fig-goal" x="198" y="382">positivity</text>
+  <text class="fig-muted" x="198" y="396">shape of e</text>
+  <text class="fig-ink" x="198" y="414">• 0 &lt; x²+1</text>
+  <text class="fig-ink" x="198" y="430">• 0 ≤ x²</text>
+  <rect class="fig-arrow dead" x="8" y="450" width="284" height="36" rx="10"/>
+  <text class="fig-failed" x="16" y="466">✗ none of these</text>
+  <text class="fig-ink" x="16" y="480">• 2ab ≤ a²+b²: 31-04, 31-05</text>
+</svg>

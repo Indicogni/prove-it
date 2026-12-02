@@ -1,0 +1,4 @@
+35-04-ex1  BorrowTheLibrary.lean  (theorem recip_tendsTo_zero')
+elaborated: no errors
+math/chapters/35-limits/exercises/04-ex1-borrow-the-library/BorrowTheLibrary.lean:45:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry recip_tendsTo_zero'); fill the GAP regions next

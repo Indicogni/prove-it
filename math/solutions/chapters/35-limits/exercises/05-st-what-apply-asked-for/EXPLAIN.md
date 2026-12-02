@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 35-05-st · Model answer
+
+After the `apply`, two goals are open, as for the square root of 2, and each carries `hab : 1 ≤ 2` in its context: the hypothesis was supplied by name on the `apply` line, which also fixed `a = 1` and `b = 2`, and Lean prints it without the `(1 : ℝ)` ascription of the `have` line. The goal tagged `case hf` asks for continuity. The goal tagged `case a` is `0 ∈ Set.Icc (1 * 1 * 1 - 1 - 1) (2 * 2 * 2 - 2 - 1)`: the target value 0 must lie between `f 1` and `f 2`, which `apply` writes out without computing them. `constructor` splits the membership into two inequalities, `case a.left` (`1 * 1 * 1 - 1 - 1 ≤ 0`) and `case a.right`, `0 ≤ 2 * 2 * 2 - 2 - 1`; `norm_num` computes each. The values are `-1` and `5`: opposite signs at the two ends are what bisection needs, and what the theorem asks for.

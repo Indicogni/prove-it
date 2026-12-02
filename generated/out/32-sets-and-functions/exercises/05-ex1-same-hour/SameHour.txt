@@ -1,0 +1,5 @@
+32-05-ex1  SameHour.lean  (theorem sameHour_equiv, theorem sameHour_example)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/05-ex1-same-hour/SameHour.lean:24:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/05-ex1-same-hour/SameHour.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sameHour_equiv sameHour_example); fill the GAP regions next

@@ -1,0 +1,3 @@
+23-bits/demos/CanAffordCounterexample  CanAffordCounterexample.lean
+elaborated: no errors
+as expected: sorry CanAffordCounterexample.canAfford_cost_le

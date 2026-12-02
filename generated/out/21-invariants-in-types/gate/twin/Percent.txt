@@ -1,0 +1,23 @@
+21-gate-twin  Percent.lean  (theorem clamp_val_le, theorem ofNat?_none, theorem ofNat?_val, theorem ofNat?_some, theorem clamp_of_le, theorem complement_complement, theorem kills_clamp, theorem kills_complement, theorem kills_ofNat, theorem holds_ref, theorem holds_ref2, theorem kills_m1, theorem kills_m2, theorem approval_of_gt, theorem no_approval_of_le, theorem complement_of_approval, def Percent.ofNat?, def Percent.clamp, def Percent.complement, def NeedsApproval)
+elaborated: no errors
+chapters/21-invariants-in-types/gate/twin/Percent.lean:36:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:42:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:48:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:54:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:62:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:68:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:74:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:80:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:86:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:92:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:98:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:104:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:110:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:116:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:122:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:128:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:134:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:140:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:146:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/gate/twin/Percent.lean:152:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Percent.ofNat? Percent.clamp Percent.complement NeedsApproval clamp_val_le ofNat?_none ofNat?_val ofNat?_some clamp_of_le complement_complement kills_clamp kills_complement kills_ofNat holds_ref holds_ref2 kills_m1 kills_m2 approval_of_gt no_approval_of_le complement_of_approval); fill the GAP regions next

@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" role="img">
+  <title>A #check card has a name, a size level, arguments Lean fills in itself, arguments you pass, and after the last colon the conclusion; the brackets around each argument say who supplies it</title>
+  <desc>The card of mul_pos, cut into seven parts and drawn as a column of boxes, from top to bottom. Beside each box, who supplies that part. First, the name, mul_pos, which spells the conclusion. Second, a size level for types, which Lean picks and you can skip. Third, the type in curly braces: implicit, Lean infers it from your terms. Fourth, the requirements in square brackets, three of them for mul_pos: instance arguments, found by search one by one. Fifth, the numbers in curly braces: implicit, read from your hypotheses. Sixth, the hypotheses in round brackets: explicit, you pass them, in this order. Seventh, after the last colon, the conclusion: what you get. Only the round-bracket arguments are written by you. A note at the bottom says that braces and square brackets can interleave on a real card, as they do on mul_pos itself, so each argument is read by its brackets, not by its place.</desc>
+  <text class="fig-tag" x="4" y="14">A CARD'S PARTS</text>
+  <text class="fig-muted" x="4" y="30">left: the part · right: who supplies it</text>
+  <g class="fig-card"><rect x="4" y="40" width="124" height="34" rx="6"/></g>
+  <text class="fig-goal" x="66" y="61" text-anchor="middle">mul_pos</text>
+  <text class="fig-label" x="134" y="54">the name</text>
+  <text class="fig-muted" x="134" y="68">spells the conclusion</text>
+  <path class="fig-arrow" d="M66 74 V82"/>
+  <g class="fig-card"><rect x="4" y="82" width="124" height="34" rx="6"/></g>
+  <text class="fig-goal" x="66" y="103" text-anchor="middle">.{ size }</text>
+  <text class="fig-label" x="134" y="96">a size level</text>
+  <text class="fig-muted" x="134" y="110">Lean picks it; skip it</text>
+  <path class="fig-arrow" d="M66 116 V124"/>
+  <g class="fig-card"><rect x="4" y="124" width="124" height="34" rx="6"/></g>
+  <text class="fig-goal" x="66" y="145" text-anchor="middle">{ the type }</text>
+  <text class="fig-label" x="134" y="138">implicit</text>
+  <text class="fig-muted" x="134" y="152">Lean infers it</text>
+  <path class="fig-arrow" d="M66 158 V166"/>
+  <g class="fig-card"><rect x="4" y="166" width="124" height="34" rx="6"/></g>
+  <text class="fig-goal" x="66" y="187" text-anchor="middle">[ requirements ]</text>
+  <text class="fig-label" x="134" y="180">instance arguments</text>
+  <text class="fig-muted" x="134" y="194">found by search</text>
+  <path class="fig-arrow" d="M66 200 V208"/>
+  <g class="fig-card"><rect x="4" y="208" width="124" height="34" rx="6"/></g>
+  <text class="fig-goal" x="66" y="229" text-anchor="middle">{ the numbers }</text>
+  <text class="fig-label" x="134" y="222">implicit</text>
+  <text class="fig-muted" x="134" y="236">from your hypotheses</text>
+  <path class="fig-arrow" d="M66 242 V250"/>
+  <g class="fig-card"><rect x="4" y="250" width="124" height="34" rx="6"/></g>
+  <text class="fig-goal" x="66" y="271" text-anchor="middle">( hypotheses )</text>
+  <text class="fig-label" x="134" y="264">explicit</text>
+  <text class="fig-muted" x="134" y="278">you pass them, in order</text>
+  <path class="fig-arrow" d="M66 284 V292"/>
+  <g class="fig-card"><rect x="4" y="292" width="124" height="34" rx="6"/></g>
+  <text class="fig-goal" x="66" y="313" text-anchor="middle">: the conclusion</text>
+  <text class="fig-label" x="134" y="306">after the last colon</text>
+  <text class="fig-muted" x="134" y="320">what you get</text>
+  <text class="fig-ink" x="4" y="352">You write only the round brackets.</text>
+  <text class="fig-muted" x="4" y="370">Braces and brackets can interleave.</text>
+</svg>

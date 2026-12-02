@@ -1,0 +1,66 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold midSafe",
+   "range": [17, 2, 17, 16],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "BvDecideNeedsImport.midSafe_in_range",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ midSafe lo hi ∧ midSafe lo hi ≤ hi",
+     "target": "lo ≤ midSafe lo hi ∧ midSafe lo hi ≤ hi",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "target": "lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "bv_decide",
+   "range": [18, 2, 18, 11],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "bvDecide",
+   "failed": false,
+   "decl": "BvDecideNeedsImport.midSafe_in_range",
+   "closed": [],
+   "before":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "target": "lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "target": "lo ≤ lo + (hi - lo) / 2 ∧ lo + (hi - lo) / 2 ≤ hi",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "23-bits/demos/BvDecideNeedsImport",
+ "decl": "BvDecideNeedsImport.midSafe_in_range"}

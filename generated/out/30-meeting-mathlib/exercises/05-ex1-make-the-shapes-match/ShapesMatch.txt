@@ -1,0 +1,6 @@
+30-05-ex1  ShapesMatch.lean  (theorem diff_ge, theorem in_range, theorem prime_divisor, theorem diff_ge_witness, theorem in_range_witness, theorem prime_divisor_witness)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/05-ex1-make-the-shapes-match/ShapesMatch.lean:14:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/05-ex1-make-the-shapes-match/ShapesMatch.lean:20:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/05-ex1-make-the-shapes-match/ShapesMatch.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry diff_ge in_range prime_divisor diff_ge_witness in_range_witness prime_divisor_witness); fill the GAP regions next

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 21-05 (REASON, after the RewriteIndex read-the-error). `simp` rewrites through an `if` condition
+# and its `Decidable` instance (its congruence handling of `dite`), so `acquire_none_of_zero` closes
+# without `subst`; it cannot rewrite `cap` inside the type of `pool`, so on `inUse_le_three` it
+# makes no progress (pinned, kept with `sorry`). Backs the 21-05-ex2 README's note that `subst` is
+# the clean route there, not a requirement.
+expect = "sorry inUse_le_three"

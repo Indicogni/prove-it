@@ -1,0 +1,10 @@
+32-review  ImageInter.lean
+elaborated: 1 error (line 29: Type mismatch)
+math/chapters/32-sets-and-functions/review/ImageInter.lean:17:60: warning: Variable name `hf` is not explicitly referenced.
+math/chapters/32-sets-and-functions/review/ImageInter.lean:29:2: error: Type mismatch
+  image_inter_of_injective (fun n => 2 * n) (fun a b h => ?m.1) ?m.2 ?m.3
+has type
+  (fun n => 2 * n) '' (?m.2 ∩ ?m.3) ⊆ (fun n => 2 * n) '' ?m.2 ∩ (fun n => 2 * n) '' ?m.3
+but is expected to have type
+  (fun n => 2 * n) '' ({1, 2} ∩ {2, 3}) = (fun n => 2 * n) '' {1, 2} ∩ (fun n => 2 * n) '' {2, 3}
+starter state: as shipped, as expected (error type-mismatch); fill the GAP regions next

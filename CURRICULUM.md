@@ -520,7 +520,7 @@ Entry: CP2, or CP1 plus the math-express list (§4.2). All files live under `mat
 - **Misconceptions:** M37 (revisit: `Finset` versus `Set`), M38 (revisit), M45 (revisit), M56 (revisit).
 - **Figures:** I106, I107, I108, I109, I140.
 - **Exercises:** **Gate 34:** the sum of the first n odd numbers via `Finset`; `∑ (n choose k) = 2ⁿ` (Pascal allowed); among n + 1 integers two share a residue mod n; the number of odd-degree vertices is even (`forbid_constants`: `SimpleGraph.even_card_odd_degree_vertices` [V]). **Twin:** four parallel statements.
-- **AI segment:** `ai/1-off-by-one-range` · contract · flawed · `wrong-type` · revealed_by `kills` (`range n` is `{0, …, n − 1}`). `ai/2-pigeonhole-ok` · review · **correct**.
+- **AI segment:** `ai/1-off-by-one-range` · contract · flawed · `spec-mismatch` · revealed_by `kills` (`range n` is `{0, …, n − 1}`). `ai/2-pigeonhole-ok` · review · **correct**.
 - **Skills:** search, adversarial-inputs.
 
 ##### 35 · Limits and continuity (`math/chapters/35-limits`) — math · core

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. In the message of demos/OmegaWithoutField.lean, the line that starts `a :=` names the one
+# number omega reasons about. Write what follows `a :=`, exactly as Lean prints it.
+[atom]
+answer = ""
+
+# 2. After the step at anchor f1 in OmegaField.lean, write the type of the new hypothesis `this`.
+[this_type_f1]
+answer = ""
+
+# 3. Which field of `Split` supplied that hypothesis? Write the field's name.
+[field_f1]
+answer = ""

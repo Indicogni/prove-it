@@ -1,0 +1,4 @@
+34-04-ex1  DegreeParity.lean  (theorem degree_sum_ne_seven)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/04-ex1-no-seven/DegreeParity.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry degree_sum_ne_seven); fill the GAP regions next

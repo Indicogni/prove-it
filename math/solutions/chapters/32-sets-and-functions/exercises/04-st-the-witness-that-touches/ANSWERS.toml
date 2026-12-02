@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 32-04-st (demos/SqueezeAttempt.lean, theorem ge_of_forall).
+
+[dead_step]
+answer = ["w2", "use y - x", "use y-x"]
+lesson = "32-04"
+hint = "compare the goal at w1 with the goal at w2: at which anchor does a part appear that is false whatever x and y are?"
+
+[false_part]
+answer = ["second", "2", "the second"]
+lesson = "32-04"
+hint = "the goal at w2 has two parts joined by ∧; check each with x := 0 and y := 1."
+
+[false_part_reads]
+answer = ["y < y"]
+lesson = "32-04"
+hint = "in the second part, add x and y - x; what is left on each side of <?"

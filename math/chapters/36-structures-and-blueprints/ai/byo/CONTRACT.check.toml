@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 36-05, the optional bring-your-own-assistant exercise: the contract you hand to your own
+# assistant, the six statements of the chapter's blueprint (examples/PrimeCyclicPlan.lean) under
+# the blueprint imports of demos/NoShortcut. Every proof is `sorry` on purpose.
+expect = "sorry exists_ne_one card_zpowers_dvd card_zpowers_ne_one card_zpowers_eq zpowers_eq_top isCyclic_of_card_prime"

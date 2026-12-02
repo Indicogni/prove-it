@@ -1,0 +1,5 @@
+34-01-ex1  SubsetCounts.lean  (theorem card_subsets_range_twelve, theorem evens_le_range)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/01-ex1-count-the-subsets/SubsetCounts.lean:13:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex1-count-the-subsets/SubsetCounts.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry card_subsets_range_twelve evens_le_range); fill the GAP regions next

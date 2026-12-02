@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 36. The assistant makes the three rotations of a triangle a Mathlib Group and declares associativity as an axiom, because the case split over 27 triples felt tedious. The axiom happens to be true, and the file builds with no sorry; ./prove axioms lists it for the instance and for every theorem that uses the group. The fix proves the law by cases."
+}

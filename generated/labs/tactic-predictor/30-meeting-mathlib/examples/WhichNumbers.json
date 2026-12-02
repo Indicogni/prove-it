@@ -1,0 +1,186 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "30-meeting-mathlib/examples/WhichNumbers",
+ "decl": "WhichNumbers._example",
+ "anchors":
+ [{"prompt":
+   "The two-squares inequality over the real numbers ℝ. Which lines close it?",
+   "line": 15,
+   "decl": "WhichNumbers._example",
+   "candidates":
+   [{"tactic": "exact two_mul_le_add_sq a b",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "exact?",
+     "result": "closed",
+     "messages":
+     [{"text": "Try this:\n  [apply] exact two_mul_le_add_sq a b",
+       "severity": "information"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  2 * a * b ≤ a ^ 2 + b ^ 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b : ℝ\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "r"},
+  {"prompt":
+   "The same inequality over the rational numbers ℚ. Which lines close it?",
+   "line": 19,
+   "decl": "WhichNumbers._example",
+   "candidates":
+   [{"tactic": "exact two_mul_le_add_sq a b",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "exact?",
+     "result": "closed",
+     "messages":
+     [{"text": "Try this:\n  [apply] exact two_mul_le_add_sq a b",
+       "severity": "information"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  2 * a * b ≤ a ^ 2 + b ^ 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b : ℚ\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "ℚ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "q"},
+  {"prompt": "The same inequality over the integers ℤ. Which lines close it?",
+   "line": 23,
+   "decl": "WhichNumbers._example",
+   "candidates":
+   [{"tactic": "exact two_mul_le_add_sq a b",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "exact?",
+     "result": "closed",
+     "messages":
+     [{"text": "Try this:\n  [apply] exact two_mul_le_add_sq a b",
+       "severity": "information"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  2 * a * b ≤ a ^ 2 + b ^ 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b : ℤ\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+     "mvar": "g3",
+     "hyps": [{"value": null, "type": "ℤ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "z"},
+  {"prompt":
+   "The same inequality over the natural numbers ℕ, which have no negatives. Which lines close it?",
+   "line": 27,
+   "decl": "WhichNumbers._example",
+   "candidates":
+   [{"tactic": "exact two_mul_le_add_sq a b",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "exact?",
+     "result": "closed",
+     "messages":
+     [{"text": "Try this:\n  [apply] exact two_mul_le_add_sq a b",
+       "severity": "information"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  2 * a * b ≤ a ^ 2 + b ^ 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b : ℕ\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+     "mvar": "g4",
+     "hyps": [{"value": null, "type": "ℕ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "n"},
+  {"prompt":
+   "The same inequality over bytes, UInt8: 0 to 255, wrapping around past 255. Which lines close it?",
+   "line": 32,
+   "decl": "WhichNumbers._example",
+   "candidates":
+   [{"tactic": "exact two_mul_le_add_sq a b",
+     "result": "error",
+     "messages":
+     [{"text":
+       "failed to synthesize instance of type class\n  CommSemiring UInt8\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact?",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  2 * a * b ≤ a ^ 2 + b ^ 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b : UInt8\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+     "mvar": "g5",
+     "hyps": [{"value": null, "type": "UInt8", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "b"},
+  {"prompt":
+   "The same inequality over Fin 5: 0 to 4, wrapping around past 4. Which lines close it?",
+   "line": 37,
+   "decl": "WhichNumbers._example",
+   "candidates":
+   [{"tactic": "exact two_mul_le_add_sq a b",
+     "result": "error",
+     "messages":
+     [{"text":
+       "failed to synthesize instance of type class\n  CommSemiring (Fin 5)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact?",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  2 * a * b ≤ a ^ 2 + b ^ 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b : Fin 5\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+     "mvar": "g6",
+     "hyps": [{"value": null, "type": "Fin 5", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "f"}]}

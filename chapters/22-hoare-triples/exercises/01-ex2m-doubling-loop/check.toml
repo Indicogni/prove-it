@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 22-01 core (math): the learner writes `doubling`, a while loop for two to the power n, and proves
+# four locked closed runs (a definition item graded by kills, §5.1). The leftover start state
+# refuses a program that skips the set-up; the hidden checks pin the shape (a set-up, then one loop
+# that does the work), because no set of runs can refuse a deep enough chain of unrolled steps.
+expect       = "sorry doubling run_zero run_three run_ten run_short"
+goal         = "pass"
+learner_defs = ["doubling"]
+locked       = ["run_zero", "run_three", "run_ten", "run_short"]
+kills        = ["run_zero", "run_three", "run_ten", "run_short"]
+vocabulary   = ["Cmd", "Cmd.seq", "Cmd.ite", "Cmd.assign", "Cmd.skip", "Cmd.loop", "PowState", "PowState.mk", "PowState.n", "PowState.i", "PowState.p", "Nat", "Decidable.decide", "Nat.decLe", "Nat.decLt", "instDecidableNot"]
+hidden       = "Hidden.lean"
+witness      = "none reason=closed runs with no hypotheses"
+hypotheses   = "all-used"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 33-02 REASON. `euclidMeasureOnly` is refused under #guard_msgs (the goal `a % b < b` is pinned)
+# and keeps `sorryAx`. `euclid` is accepted (axioms pinned: propext, Quot.sound); `#eval` and
+# `#guard` compute it, `decide` and `rfl` do not (M93), `norm_num [euclid]` does.
+expect = "sorry EuclidComputes.euclidMeasureOnly"

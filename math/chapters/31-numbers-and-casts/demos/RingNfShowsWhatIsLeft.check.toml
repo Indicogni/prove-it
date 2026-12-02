@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-05: `ring_nf` puts both sides of an equation in
+# `ring`'s normal form and leaves the result in the goal. On a false identity, the "freshman's
+# cube" `(a + b) ^ 3 = a ^ 3 + b ^ 3`, the normal form shows the terms that do not cancel. The
+# sidecar expects the unsolved goal.
+expect = "unsolved"

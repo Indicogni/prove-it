@@ -1,0 +1,9 @@
+{
+  "_comment": "Lesson 36-05: the blueprint of 'a group of prime size is cyclic' at three stages. Statements first (every proof sorry), then the leaves and the main theorem (two sorry, one blocked), then the finished file. The sorry count falls stage by stage.",
+  "title": "A group of prime size is cyclic",
+  "stages": [
+    "math/chapters/36-structures-and-blueprints/examples/PrimeCyclicPlan.lean",
+    "math/chapters/36-structures-and-blueprints/examples/PrimeCyclicLeaves.lean",
+    "math/chapters/36-structures-and-blueprints/examples/PrimeCyclic.lean"
+  ]
+}

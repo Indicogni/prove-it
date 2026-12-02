@@ -1,8 +1,8 @@
 {
   "v": 1,
   "id": "M74",
-  "belief": "Differential testing against a proved model proves the implementation.",
-  "truth": "It samples; it proves nothing about inputs it did not try.",
+  "belief": "Differential testing against a spec, which other code is proved to meet, proves the implementation under test.",
+  "truth": "It samples: it says nothing about inputs it did not try. The proofs are about the code they mention, not about the implementation the test runs.",
   "placements": [
     {
       "lesson": "25-05"

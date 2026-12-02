@@ -1,0 +1,55 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [121, 2, 121, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "ChargeRun._example",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ exec 4 charge big = some { amount := 50000, fee := 500, total := 50500 }",
+     "target":
+     "exec 4 charge big = some { amount := 50000, fee := 500, total := 50500 }",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "decide",
+   "range": [130, 2, 130, 8],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "ChargeRun._example",
+   "closed": [],
+   "before":
+   [{"text":
+     "⊢ exec 2 charge big = some { amount := 50000, fee := 500, total := 50500 }",
+     "target":
+     "exec 2 charge big = some { amount := 50000, fee := 500, total := 50500 }",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "⊢ exec 2 charge big = some { amount := 50000, fee := 500, total := 50500 }",
+     "target":
+     "exec 2 charge big = some { amount := 50000, fee := 500, total := 50500 }",
+     "mvar": "g2",
+     "hyps": [],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "22-hoare-triples/examples/ChargeRun",
+ "decl": "ChargeRun._example"}

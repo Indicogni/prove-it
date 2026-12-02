@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 372" role="img">
+  <title>A Finset is finite data, a list without repeats read up to order, so its size can be computed; a Set is a membership test, which can be infinite and has no size field</title>
+  <desc>Two regions, one above the other. Top, labelled Finset of natural numbers, finite data: a card holding three different numbers, 1, 2 and 3, in boxes. Under the boxes, two notes: it is a list read up to order, and no element appears twice. A last note says its size, s.card, can be computed. Bottom, labelled Set of natural numbers, a membership test: a dashed fence with no list and no boxes inside, only a question, is n in the set, asked of each natural number n, with a yes or no answer that is a proposition. Notes say the test may answer yes for infinitely many numbers, so the set may be infinite, and that there is no list inside, so there is no card field. Between the regions, on the left, a solid arrow goes down from the Finset to the Set, labelled up-arrow s, the Finset as a set: every Finset gives a Set. On the right, a dotted arrow goes up from the Set to the Finset, labelled with the condition for going back: it needs a proof that the set is finite.</desc>
+  <defs>
+    <marker id="ah140" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">FINSET ℕ: FINITE DATA</text>
+  <g class="fig-card"><rect x="40" y="26" width="220" height="112" rx="8"/></g>
+  <g class="fig-card"><rect x="88" y="40" width="32" height="26" rx="5"/></g>
+  <text class="fig-goal" x="104" y="57" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="134" y="40" width="32" height="26" rx="5"/></g>
+  <text class="fig-goal" x="150" y="57" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="180" y="40" width="32" height="26" rx="5"/></g>
+  <text class="fig-goal" x="196" y="57" text-anchor="middle">3</text>
+  <text class="fig-ink" x="150" y="86" text-anchor="middle">a list, read up to order</text>
+  <text class="fig-ink" x="150" y="102" text-anchor="middle">no element twice</text>
+  <text class="fig-accent" x="150" y="124" text-anchor="middle">size: s.card computes</text>
+  <path class="fig-arrow" d="M110 146 V212" marker-end="url(#ah140)"/>
+  <text class="fig-ink" x="102" y="172" text-anchor="end">↑s</text>
+  <text class="fig-muted" x="102" y="188" text-anchor="end">as a set</text>
+  <path class="fig-open" d="M190 212 V146" marker-end="url(#ah140)"/>
+  <text class="fig-muted" x="198" y="168">back: needs a</text>
+  <text class="fig-muted" x="198" y="184">proof that the</text>
+  <text class="fig-muted" x="198" y="200">set is finite</text>
+  <text class="fig-label" x="8" y="236">SET ℕ: A MEMBERSHIP TEST</text>
+  <rect class="fig-fence" x="40" y="246" width="220" height="118" rx="8"/>
+  <text class="fig-goal" x="150" y="272" text-anchor="middle">n ↦ is n in the set?</text>
+  <text class="fig-ink" x="150" y="290" text-anchor="middle">a yes/no question: a Prop</text>
+  <text class="fig-ink" x="150" y="314" text-anchor="middle">may say yes forever:</text>
+  <text class="fig-ink" x="150" y="330" text-anchor="middle">infinite sets allowed</text>
+  <text class="fig-muted" x="150" y="352" text-anchor="middle">no list inside, no .card</text>
+</svg>

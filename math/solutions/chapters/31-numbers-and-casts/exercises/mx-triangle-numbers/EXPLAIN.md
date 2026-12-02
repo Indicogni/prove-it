@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 31-mx · Model answer
+
+Both proofs are by induction on `n`, because `sumTo` is defined by recursion on `n`. In `two_mul_sumTo` the zero case holds by computation; in the step, `rw [sumTo]` unfolds `sumTo (k + 1)` into `sumTo k + (k + 1)`, `Nat.mul_add` distributes the `2`, and the induction hypothesis replaces `2 * sumTo k`. What is left is a polynomial identity in `k`, which `ring` closes. In `sumTo_rat` the zero case is `simp [sumTo]`. In the step, after `rw [sumTo]` the goal holds the cast of a sum, so `push_cast` moves the cast inside before the induction hypothesis about `↑(sumTo k)` can be used; `ring` then closes what is left, a polynomial identity in `↑k` with a division by `2`, which is exact over `ℚ`. The ℕ statement doubles both sides to avoid a division that rounds down; the ℚ statement keeps the paper formula, and needs no guard because its only divisor is `2`.

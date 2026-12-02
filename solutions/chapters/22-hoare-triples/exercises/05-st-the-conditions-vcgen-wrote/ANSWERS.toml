@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 22-05-st, read from generated/states/22-hoare-triples/demos/VcgenLoop.json
+# (`./prove goals chapters/22-hoare-triples/demos/VcgenLoop.lean`: the vcgen step of
+# totalLatency_spec leaves the condition before the loop and the condition for one pass; the
+# vcgen step of totalLatency_weak leaves one goal). Version-scoped: recheck on a new pin.
+
+[goals_after_vcgen]
+answer = "2"
+
+[obligation_without_goal]
+answer = "finish"
+
+[goals_after_weak_vcgen]
+answer = "1"

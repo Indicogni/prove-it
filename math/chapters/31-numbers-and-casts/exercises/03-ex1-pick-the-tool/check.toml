@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 31-03-ex1 warm-up (stage III: modify). The worked `square_of_sum` is supplied outside the GAPs;
+# the learner closes four statements about real numbers, one tactic each, chosen by the shape of
+# the goal. Only `mean_le_upper` has a hypothesis; its witness applies it at 0 and 1.
+expect          = "sorry square_of_diff mean_le_upper sum_sq_add_one_pos tenths mean_le_upper_witness"
+goal            = "pass"
+locked          = ["square_of_sum", "square_of_diff", "mean_le_upper", "sum_sq_add_one_pos", "tenths", "mean_le_upper_witness"]
+witness         = ["mean_le_upper_witness"]
+witness_applies = { mean_le_upper_witness = "mean_le_upper" }
+hypotheses      = "all-used"
+tactics_require = { square_of_diff = ["ring"], mean_le_upper = ["linarith"], sum_sq_add_one_pos = ["positivity"], tenths = ["norm_num"] }

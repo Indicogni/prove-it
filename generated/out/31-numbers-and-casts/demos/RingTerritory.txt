@@ -1,0 +1,11 @@
+31-numbers-and-casts/demos/RingTerritory  RingTerritory.lean
+elaborated: 2 errors (line 29: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/RingTerritory.lean:29:61: error: unsolved goals
+a b : ℕ
+h : b ≤ a
+⊢ a - b + b = a
+math/chapters/31-numbers-and-casts/demos/RingTerritory.lean:32:55: error: unsolved goals
+a b : ℝ
+h : a = b
+⊢ a = b
+as expected: unsolved

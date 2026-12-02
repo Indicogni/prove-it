@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 33-02-ex1 · Model answer
+
+The sum `a * x + b * y + a * b * z` is `(a * x + b * y) + (a * b) * z`, so one `Nat.dvd_add` splits it into the worked combination and one new term. After `set d := Nat.gcd a b with hd`, the facts `h1 : d ∣ a` and `h2 : d ∣ b` come from `Nat.gcd_dvd_left` and `Nat.gcd_dvd_right`, as in the worked proof. For the new term, `Nat.dvd_mul_right_of_dvd h1 b` gives `d ∣ a * b`, and applying it again with `z` gives `d ∣ a * b * z`. The inner `Nat.dvd_add` is the worked proof's last line. Another route uses the worked theorem itself: the sum equals `a * (x + b * z) + b * y`, so `gcd_dvd_combination a b (x + b * z) y` proves it after a rewrite by `ring`; the GAP still needs `set`. The proof says nothing about which combinations reach the gcd itself; that is Bézout's identity.

@@ -1,0 +1,4 @@
+36-05-ex2  OnlyTwoSubgroups.lean  (theorem eq_bot_or_eq_top, theorem eq_bot_or_eq_top_witness)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/05-ex2-only-two-subgroups/OnlyTwoSubgroups.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry eq_bot_or_eq_top eq_bot_or_eq_top_witness); fill the GAP regions next

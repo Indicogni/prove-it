@@ -1,0 +1,4 @@
+34-04-st  FourRegular.lean  (theorem card_edges_of_four_regular)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/04-st-what-the-sum-became/FourRegular.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry card_edges_of_four_regular card_edges_of_four_regular_witness); fill the GAP regions next

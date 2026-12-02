@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 25-01 read-the-state item: four answers about view_run in examples/LogStoreSquare.lean (anchors r0,
+# r1 to r4), graded against solutions/…/ANSWERS.toml.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

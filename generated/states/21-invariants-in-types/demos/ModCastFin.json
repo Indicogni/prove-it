@@ -1,0 +1,28 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact_mod_cast h",
+   "range": [19, 2, 19, 18],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticExact_mod_cast_",
+   "failed": false,
+   "decl": "ModCastFin.same_slot_cast",
+   "closed": ["g1"],
+   "before":
+   [{"text": "cap : Nat\na b : Fin cap\nh : ↑a = ↑b\n⊢ a = b",
+     "target": "a = b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["cap"]},
+      {"value": null, "type": "Fin cap", "names": ["a", "b"]},
+      {"value": null, "type": "↑a = ↑b", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "21-invariants-in-types/demos/ModCastFin",
+ "decl": "ModCastFin.same_slot_cast"}

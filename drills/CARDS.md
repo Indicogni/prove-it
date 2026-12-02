@@ -600,3 +600,587 @@
 ### 12-06-12-06-b
 **Q:** `demos/HallucinatedLemma.lean` fails with "Unknown constant `List.sorted_insertionSort`". An assistant summarises: "Lean could not prove that insertion sort sorts, so the theorem is false." Is the summary accurate?
 **A:** No. The message says that no declaration of that name exists where the file is checked. It says nothing about whether the statement is true; only this proof fails. Reject the PR with `./prove check` as evidence, and judge the statement separately.
+
+### 20-01-20-01-a
+**Q:** What does `s := s + x` inside a for loop become in Lean's logic?
+**A:** A new binding of `s`, handed to the next pass: the loop is a call of forIn whose body returns ForInStep.yield with the new state; no memory cell changes.
+
+### 20-01-20-01-b
+**Q:** Why can the line after a loop not read a `let` from the loop body?
+**A:** The body is a function, and its local names end with it; only the `let mut` names declared before the loop that the body reassigns flow out, as the loop's state (plus a slot for a pending return).
+
+### 20-02-20-02-a
+**Q:** Which deriving clause gives a type `LawfulBEq`, and which does not?
+**A:** `deriving DecidableEq` does: `==` comes through `instBEqOfDecidableEq`, and `instLawfulBEq` proves the promise. `deriving BEq` alone gives a function and no theorem until someone proves `LawfulBEq` for it. Deriving both keeps the derived `==`, which has no instance.
+
+### 20-02-20-02-b
+**Q:** On `allowed_mem`, Lean says: {{output 20-programs-that-do-things/demos/DerivedBEqOnly lean}} An assistant summarises: "UserId has no equality; add an == for it." Is the summary accurate?
+**A:** No. `UserId` has `==`, from `deriving BEq`. What is missing is `LawfulBEq`, the promise that `==` agrees with `=`. Derive `DecidableEq` instead of `BEq`.
+
+### 20-03-20-03-a
+**Q:** When does an update to an `Array` copy it?
+**A:** When another part of the program still holds the array; then the runtime copies before it writes. The logic sees a new array either way.
+
+### 20-03-20-03-b
+**Q:** Which two instances do the `Std.HashMap` lemmas need of the key type, and how do you get them?
+**A:** `EquivBEq` and `LawfulHashable`; `deriving DecidableEq, Hashable` gives both through `LawfulBEq`.
+
+### 20-04-20-04-a
+**Q:** What can a theorem say about `main`?
+**A:** How `main` is built from other definitions (`main = runWith report`, by `rfl`), and everything about the pure functions it calls, for every input. Not what it prints: `IO` ends in opaque primitives such as `IO.getStdout`, which no proof can unfold.
+
+### 20-04-20-04-b
+**Q:** `let lines := stdin.lines` versus `let lines ← stdin.lines`: what does each name?
+**A:** The first names the action, of type `IO (Array String)`, without running it. The second runs the action at that point of the program and names its result, an `Array String`.
+
+### 20-05-20-05-a
+**Q:** Name the three steps that prove a for loop correct.
+**A:** Show the loop equals a fold (simp, when each pass ends in pure (yield …)); prove the fold meets the spec by induction with the accumulator generalized; chain the two with rw.
+
+### 20-05-20-05-b
+**Q:** How many cases does fun_induction errorsIn cs give, and why?
+**A:** One per branch of errorsIn: the empty list, the test true, the test false; each recursive branch gets the claim for the tail and the test as a hypothesis.
+
+### 21-01-21-01-a
+**Q:** Why does `if 2 < fields.size then fields[2] else "-"` fail, and what fixes it?
+**A:** A plain `if` decides the bound but keeps no proof of it, so the read `fields[2]` has nothing to show. `if h : 2 < fields.size` names the proof `h : 2 < fields.size` in the `then` branch, and the read uses it.
+
+### 21-01-21-01-b
+**Q:** Name four places the proof of `i < xs.size` can come from.
+**A:** A hypothesis of the function; Lean's index check on what is in scope (`omega` on the hypotheses, the simplifier's standard lemmas); an `if h :` around the read; a lemma written in place with `xs[i]'h` (round robin: `Nat.mod_lt n h`).
+
+### 21-02-21-02-a
+**Q:** What is a value of `{n : Nat // n < 65536}`, how do you take it apart, and who pays for its proof?
+**A:** A pair: a number and a proof that it is below 65536. `.val` gives the number, `.property` the proof. Whoever builds the value proves the bound, once; later uses take the proof from the value, as the read `line.val[2]` of `statusOfLine` does.
+
+### 21-02-21-02-b
+**Q:** In `demos/RwNotExt.lean`, with `h : p.val = q.val` in the context, `rw [h]` fails on the goal `p = q`: it did not find the left side of `h` in the goal. An assistant summarises: "ports cannot be compared with `=`". Is the summary accurate?
+**A:** No. Ports compare with `=` like any values; the goal is about ports, while `h` is about their numbers. `ext` turns the goal into `p.val = q.val`, which `h` proves.
+
+### 21-03-21-03-a
+**Q:** What is a value of `Fin n`, and what happens to a numeral that is not below `n`?
+**A:** A natural number together with a proof that it is below `n`. Numerals and arithmetic at type `Fin n` wrap modulo `n`, so an out-of-range numeral becomes some value in range, silently: in range, but not necessarily the value intended.
+
+### 21-03-21-03-b
+**Q:** `exact_mod_cast h` fails on a goal `a = b` about two `Fin` slots, with `h : ↑a = ↑b` in the context (`demos/ModCastFin.lean`). An assistant summarises: "a and b are different slots." Is the summary accurate?
+**A:** No. The slots are equal, since their numbers are. Core has the lemma, `Fin.val_inj`, but does not register it as a `norm_cast` lemma, so `exact_mod_cast` never tries it; `Fin.ext h` (or `Fin.val_inj.mp h`, or `ext`) proves it.
+
+### 21-04-21-04-a
+**Q:** Where is the invariant of a `Split` checked, and what does the compiled program keep of it?
+**A:** Where each value is built, when Lean checks the file: a literal's `by decide`, the `by omega` inside a smart constructor, the proof inside each operation. The compiled program keeps the two numbers, not the proof.
+
+### 21-04-21-04-b
+**Q:** Why is `total := by sorry` not harmless, if proofs are erased?
+**A:** Every theorem that uses such a value inherits `sorryAx`, and the value may break the sum its type promises, so a claim and its negation can both be proved. Erasure removes the proof, not the promise.
+
+### 21-05-21-05-a
+**Q:** The same invariant can live inside a type or beside it. Who owes the proof in each case?
+**A:** Inside, every operation that builds a value must prove the invariant for it. Beside, every caller that uses a theorem must supply the invariant as a hypothesis.
+
+### 21-05-21-05-b
+**Q:** With `pool : Pool cap` and `h : cap = 3`, `rw [h]` reports "motive is not type correct" (`demos/RewriteIndex.lean`). An assistant summarises: "rewriting is broken for structures; avoid `rw`." Is the summary accurate?
+**A:** No. `rw` would have to change the type of `pool` as well, and it rewrites the goal only. `subst h` changes both. `rw` works as usual unless the goal contains a term whose type depends on `cap`.
+
+### 22-01-22-01-a
+**Q:** What does `none` from `exec` mean, and why can it mean only that here?
+**A:** The budget ran out before the program finished. A run that finishes always ends in a state, so there is no "nothing found" for `none` to stand for, unlike the bounded search of 09-04.
+
+### 22-01-22-01-b
+**Q:** Why does Lean refuse an evaluator for while loops with no budget?
+**A:** Its loop row calls itself on the same loop command, which is not smaller, so Lean finds no measure that decreases; and a loop that never stops has no final state to return. A budget that shrinks at every call makes the recursion structural.
+
+### 22-02-22-02-a
+**Q:** Which direction does `wp` flow through a program, and what does an assignment do to the postcondition?
+**A:** Backward, from the end of the program to its start. An assignment `x := e` substitutes: the condition before it is the postcondition with `e` put in for `x` (`wp (Cmd.assign f) Q` is `fun s => Q (f s)`).
+
+### 22-02-22-02-b
+**Q:** A triple has the precondition `n < 0`, where `n` is a `Nat`. What does it prove?
+**A:** Nothing about any run. No state meets the precondition, so the triple holds for every program and every postcondition. Look for a witness, a state that meets the precondition, before you trust a triple.
+
+### 22-03-22-03-a
+**Q:** Name the three obligations of the loop rule, and where each one sits in a run of the loop.
+**A:** `start`, before the loop: the precondition gives the invariant. `step`, on each pass: the invariant and the condition give the invariant again after the body. `finish`, at the exit: the invariant and the failed condition give the postcondition.
+
+### 22-03-22-03-b
+**Q:** Checking `demos/ConditionAsInvariant.lean`, Lean prints "omega could not prove the goal: a possible counterexample may satisfy the constraints", then `a ≥ 0` with `a := ↑s.tries`. An assistant summarises: "omega says `tries < limit` is false for every value of tries." Is the summary accurate?
+**A:** No. Read the report with the state: the goal fails exactly when `tries + 1 = limit`, on the last pass, and holds on every earlier pass. For any value of `tries`, a limit of `tries + 1` makes that pass happen, which is why the counterexample puts no bound on `tries` beyond `a ≥ 0`. The invariant `tries < limit` fails to survive the last pass; `tries ≤ limit` does survive it.
+
+### 22-04-22-04-a
+**Q:** A search is proved sound. It returns `none` for a key. What do you know about the key?
+**A:** Nothing. Soundness says that a `some idx` answer holds the key; its hypothesis is a `some` answer, so it is silent about `none`. Only a completeness theorem says that `none` means absent, and `bsearchFast` returns `none` for 8, which is in `stamps`.
+
+### 22-04-22-04-b
+**Q:** Why does binary search's completeness need the array sorted, and where in the proof is it used?
+**A:** The search keeps one half of the window on the evidence of the middle cell; only order lets that cell speak for its neighbours. In the proof, the two recursive cases use `hSorted` to show the target's cell is in the half the search keeps (`j ≤ mid` would give `arr[j] ≤ arr[mid] < target`, a contradiction).
+
+### 23-00-23-00-a
+**Q:** What does an 8-bit register hold after 200 + 100, and why?
+**A:** 44: it keeps the remainder modulo 256; the ninth bit is dropped.
+
+### 23-00-23-00-b
+**Q:** A solver says a formula has no satisfying assignment and returns a certificate. What does checking it involve?
+**A:** Replaying the derived clauses one at a time, each from earlier clauses (in the simplest system, two at a time by resolution), until the empty clause; no search, and no trust in the solver.
+
+### 23-01-23-01-a
+**Q:** Why does `(a + b).toNat` need `% 2 ^ 64` for `UInt64` words `a` and `b`?
+**A:** `UInt64` addition wraps: it keeps the true sum modulo `2 ^ 64`. `UInt64.toNat_add` says `(a + b).toNat = (a.toNat + b.toNat) % 2 ^ 64`; it equals `a.toNat + b.toNat` only when that sum stays below `2 ^ 64`.
+
+### 23-01-23-01-b
+**Q:** `omega` fails on the goal `a.toNat ≤ b.toNat` with `h : a ≤ b` about `UInt64` words. What is the fix?
+**A:** Rewrite `h` first, `rw [UInt64.le_iff_toNat_le] at h`. `omega` reads `.toNat` atoms, but it ignores a comparison of `UInt64` words.
+
+### 23-02-23-02-a
+**Q:** Why can `decide` refute the 4-bit midpoint claim but not reach 64 bits, and what does its refutation not tell you?
+**A:** It evaluates every pair, and each extra bit multiplies the pairs by four; on a true claim about two bytes it already hits the heartbeat limit, and at 64 bits there are `2 ^ 128` pairs. When it refutes a claim it reports only `false`, never the pair that fails.
+
+### 23-02-23-02-b
+**Q:** `bv_decide` reports a potentially spurious counterexample with `midSafe lo hi = 0` (`demos/ForgotToUnfold.lean`). An assistant summarises the message: "bv_decide found a real input where midSafe returns 0." Is the summary accurate?
+**A:** No. `bv_decide` could not see inside `midSafe` and treated its value as unknown; the assignment is not a run of `midSafe`. Unfold `midSafe` and run it again: it then proves the claim (`demos/BvDecideFootprint.lean`).
+
+### 23-03-23-03-a
+**Q:** What does a `bv_decide` proof trust, and what does it not trust?
+**A:** It trusts the kernel, the standard axioms its list shows, and one compiled run of a certificate checker proved sound in Lean (one native axiom for that proof). It does not trust the SAT solver: the solver's certificate is checked.
+
+### 23-03-23-03-b
+**Q:** A `bv_decide` proof's axiom list shows only the standard three. What happened?
+**A:** Its preprocessing (rewriting, and computing with the numerals in the goal) closed the goal, so no SAT problem was left: no solver ran, no certificate was checked, no native axiom was added.
+
+### 23-04-23-04-a
+**Q:** Why is `fee ≤ bal - cost` safe only after `cost ≤ bal`?
+**A:** Without the guard, a price above the balance makes `bal - cost` wrap to `2 ^ 64 - (cost - bal)`, which is near `2 ^ 64` when the gap is small, and almost every fee passes. With `cost ≤ bal`, the difference is the true one, `bal.toNat - cost.toNat` (`UInt64.toNat_sub_of_le`).
+
+### 23-04-23-04-b
+**Q:** Name the two routes to a 64-bit fact and what each trusts.
+**A:** Bit level: `bv_decide`, automatic, statement stays about words; when the SAT solver runs, the proof gains a native axiom for the compiled certificate checker. Number level: the `.toNat` lemmas, then `omega`, moves you choose (a bare `grind` often finds them too, without showing where a guard is used); the kernel and the standard axioms only.
+
+### 23-05-23-05-a
+**Q:** What does `decide +kernel` change compared with `decide`, and what does it not change?
+**A:** Who computes: the kernel evaluates the decision once, instead of the elaborator first and the kernel after. It does not change the footprint or the trust: the axiom list is the same, and a free variable still stops it.
+
+### 23-05-23-05-b
+**Q:** `native_decide` and `bv_decide` both add an axiom per proof. What does each axiom trust?
+**A:** `native_decide`'s: the compiled code of your whole decision procedure, including any definition replaced at run time (`@[implemented_by]`, `@[extern]`). `bv_decide`'s: one compiled run of a single checker that is proved sound in Lean, on a certificate from a SAT solver that is not trusted.
+
+### 24-01-24-01-a
+**Q:** `decode (encode p) = some p` is proved for every `p`. Does `decode` reject byte strings no encoder wrote?
+**A:** Not as far as the theorem says. It speaks only about encoder outputs. `decodeLoose` satisfies it and still turns the short frame `[5, 7, 8]` and the frame with a trailing byte into `[7, 8]`. Rejecting junk is a separate statement, canonicity (24-04).
+
+### 24-01-24-01-b
+**Q:** Why do the frame theorems assume `payload.length < 256`?
+**A:** The length is written into one byte, and `UInt8.ofNat` keeps only the remainder modulo 256. A longer payload's length is not stored: a 256-byte payload gets the length byte 0. Below the cap, `toNat_lenByte` reads the byte back as the length, and that is the step every frame proof needs.
+
+### 24-02-24-02-a
+**Q:** In `demos/WeakLemmaStuck.lean`, `rw [decodeFrame_encodeFrame_end p hp]` on two frames fails: `rw` reports that it did not find the pattern `decodeFrame (encodeFrame p)` in the goal. An assistant summarises: "the frame lemma is false when a second frame follows." Is the summary accurate?
+**A:** No. The lemma is proved, but it fixes the bytes after the frame to `[]`, so its left side never matches `decodeFrame (encodeFrame p ++ encodeFrame q)`. The frame lemma must hold for every `rest`: reading the next frame uses it again at a different rest. Stated that way (`decodeFrame_encodeFrame`), the same `rw` applies with `rest := encodeFrame q`.
+
+### 24-02-24-02-b
+**Q:** What do `[7, 8].take 5` and `takeExact 5 [7, 8]` return, and why does the difference matter to a decoder?
+**A:** `[7, 8]` and `none`. `List.take` returns what is there and never fails, so a decoder built on it accepts a short frame. `takeExact` returns an `Option` and refuses when fewer items remain than asked for.
+
+### 24-03-24-03-a
+**Q:** Your induction on `n` is stuck: the hypothesis mentions the whole input and the whole chunk, and the step has a fact about the tail. What do you generalize?
+**A:** The variables the step changes: the input and the chunk, `induction n generalizing xs chunk`. The rest is the same in every step, so it can stay fixed.
+
+### 24-03-24-03-b
+**Q:** `h : some (a, b) = some (c, d)`. What does `injection h with h'` give, and when does `injection` not apply?
+**A:** `h' : (a, b) = (c, d)`; a second `injection` gives `a = c` and `b = d`. It needs constructor applications on both sides; on an equation between values of a defined function, such as `half a = half b`, it fails.
+
+### 24-04-24-04-a
+**Q:** `decodeTake` passes the stream round trip. Is it canonical?
+**A:** No. On the short frame `[5, 7, 8]` it returns `some ([7, 8], [])`, and encoding that answer gives `[2, 7, 8]`, not the bytes it read. The round trip never feeds it a short frame, so the round trip cannot catch it. Canonicity (whatever the decoder accepts is an encoding followed by the rest) does.
+
+### 24-04-24-04-b
+**Q:** How do you get injectivity of the encoder from the stream round trip?
+**A:** Apply the decoder to both sides of `encodeFrame p ++ r = encodeFrame q ++ s` (`congrArg decodeFrame h`), rewrite each side with the round trip to get `some (p, r) = some (q, s)`, and take it apart with `injection`. No canonicity is needed.
+
+### 24-05-24-05-a
+**Q:** A canonicity theorem about `decodeFrame` is proved. What do you check before you say the service rejects short frames?
+**A:** That the code that runs calls `decodeFrame`, or a function proved equal to it on every input, and that it runs on the bytes the theorem assumes: the whole frame present, not a partial buffer.
+
+### 24-05-24-05-b
+**Q:** The model decoder answers `none` on `[5, 7, 8]`. Does the model say these bytes are invalid?
+**A:** No. In the frame format `none` only means too few bytes so far: append `[9, 10, 11]` and the model reads a frame. The model assumes the whole stream is present; a decoder on a network connection must tell "wait for more" from "reject".
+
+### 25-01-25-01-a
+**Q:** Which way does an abstraction function go, and can two implementation states map to one model state?
+**A:** From implementation to model; yes, many logs stand for the same reads, so it never needs to go back.
+
+### 25-01-25-01-b
+**Q:** What does one commuting square prove, which two other conditions complete refinement, and what turns squares into a theorem about every sequence?
+**A:** For every state and argument, operation-then-view equals view-then-model-operation. With the start square (view_empty) and the read square (get_eq_view), these are the three conditions of refinement; induction on the operation list (view_run) glues the squares into every sequence.
+
+### 25-02-25-02-a
+**Q:** Why does `view_push` need the hypothesis `rb.Inv`?
+**A:** For `head < cap`: through `wrapAdd_lt` it keeps every write inside the array. Without it a push can write past the end, where `set!` does nothing, so the item is lost. (Distinct offsets below `cap` give distinct slots wherever `head` is; push's room check keeps the new offset below `cap`.)
+
+### 25-02-25-02-b
+**Q:** What does `wrapAdd 8 6 13` return, and why does the buffer never call it that way?
+**A:** `6 + 13 - 8`: it takes `cap` off once, so it is not the remainder `(6 + 13) % 8`. The invariant keeps every call at `i < cap` and `n ≤ cap`, where `wrapAdd` equals the remainder (`wrapAdd_eq_mod`).
+
+### 25-03-25-03-a
+**Q:** What is a stuttering step, and what must you prove about one?
+**A:** A step that changes the implementation and maps to the same model state; prove view (step s) = view s, because a wrong compaction breaks it.
+
+### 25-03-25-03-b
+**Q:** Why may compaction not drop a delete marker whenever it likes?
+**A:** The marker hides older writes to its key; drop it only when no older entry for that key remains, or the old value comes back.
+
+### 25-04-25-04-a
+**Q:** Name the two attributes that attach fast code to a definition, and what Lean checks for each.
+**A:** `@[implemented_by f]` on the definition: only that `f` has the same type. `@[csimp]` on a theorem `@f = @g`: the proof of that equation, checked by the kernel.
+
+### 25-04-25-04-b
+**Q:** Asked to prove `checksumFast [1, 2, 3] = checksum [1, 2, 3]` (`demos/FastDiffers.lean`), Lean prints "Tactic `decide` proved that the proposition", then the proposition, then "is false". An assistant summarises: "decide could not decide whether the two checksums agree, so the result is unknown." Is the summary accurate?
+**A:** No. `decide` did decide: it evaluated both sides at `[1, 2, 3]` and proved the statement false, so the two functions differ there. A `decide` that cannot evaluate a statement says something else (lesson 10-02 shows it for a statement with a variable).
+
+### 25-05-25-05-a
+**Q:** What does a differential-testing run against the spec establish?
+**A:** That the implementation agrees with the spec on the inputs tried; nothing about other inputs, and nothing about whether the spec says what users need (the model gap).
+
+### 25-05-25-05-b
+**Q:** How do you know that no sequence of three requests exposes the compaction bug, and why is that a different kind of claim from "1000 random sequences passed"?
+**A:** Every sequence of up to three requests over the generator's alphabet was checked, none skipped, and none differs; a random run only samples. Reading the bug says why: it needs a write, a delete, a compaction and a read of the same key.
+
+### 26-00-26-00-a
+**Q:** Why can a timeout not tell you that a node crashed?
+**A:** A crashed node, a paused node and a lost message all look the same from outside: no reply before the timeout. Whatever the timeout, a pause or a delay can last longer.
+
+### 26-00-26-00-b
+**Q:** What does a fencing token protect, and what does it not?
+**A:** It protects the data: a storage service that remembers the highest token it accepted refuses writes from older leases. It does not protect leadership: two nodes may still both believe they lead.
+
+### 26-01-26-01-a
+**Q:** What is the difference between `Step` and a function `next : Lease → Act → Option Lease`?
+**A:** `Step` is a set of rules saying which moves are allowed; a state may have several next states or none, and it computes nothing. A function runs and returns one answer per event, so it can be evaluated, and a theorem is needed to show it agrees with the rules.
+
+### 26-01-26-01-b
+**Q:** Why does `cases ha` with `ha : Step s Act.deliver t` leave one goal, and why does `| deliver hd` name only the guard?
+**A:** The event is fixed, so only the rule `deliver` can conclude `Step s Act.deliver _`. `cases` replaces `t` by the state that rule builds and adds the guard. Every rule's conclusion starts `Step s` with the same `s`, so Lean makes `s` a parameter of the type (`#print Step` says "number of parameters: 1"), and an alternative names every other argument of the rule, in order: here only the guard.
+
+### 26-02-26-02-a
+**Q:** What is the difference between the checker's `outOfFuel` and `complete`?
+**A:** `outOfFuel`: the budget ran out, and nothing is known about the states past it. `complete`: the queue emptied, so every state the search could reach was looked at and none was bad. Even then it is the checker's word, until theorems show that the code finds every step and the search keeps every successor.
+
+### 26-02-26-02-b
+**Q:** For a `decide` proof that the checker with six looks reports the expiry trace, Lean says "Tactic `decide` proved that the proposition … is false". An assistant summarises: "decide could not evaluate the model checker, so the claim is unknown." Is the summary accurate?
+**A:** No. `decide` evaluated both sides and found them different: with six looks the checker reports `outOfFuel`, so the claim is false, not unknown. The fix is more fuel, or a claim about the answer the checker does give.
+
+### 26-03-26-03-a
+**Q:** What is a counterexample to induction (CTI), and is it a bug?
+**A:** A state that satisfies the claim and has one step to a state that does not. It need not be a bug: when no run reaches it, the claim is too weak to prove by induction, and you strengthen it. When a run reaches it, the claim is false.
+
+### 26-03-26-03-b
+**Q:** What makes a claim an inductive invariant, and what more does it need to prove safety?
+**A:** It holds at the start, and every step from any state that satisfies it, reachable or not, keeps it. To prove safety it must also imply the safety property. It may hold states no run reaches.
+
+### 26-04-26-04-a
+**Q:** Why is "the stale flag stays false" a weak safety statement?
+**A:** The flag is set by one code path, as that path reports about itself. A path that skips it, or a fix that deletes it, keeps the theorem true for a storage that accepts old writes. State safety over data every write records, such as the accepted log itself; a summary field like the fence is only as good as every path that writes it.
+
+### 26-04-26-04-b
+**Q:** Why is `fence ≤ issued` not inductive for the fenced storage, and what fixes it?
+**A:** Its accept case has a counterexample to induction: a state with a sent token above `issued`, which no run reaches. Adding `∀ k ∈ sent, k ≤ issued` (every sent token was issued) makes the induction go through.
+
+### 26-05-26-05-a
+**Q:** What does `./prove ai-check --against CONTRACT.lean` compare?
+**A:** For each name in the contract: whether the reply's statement is the same (a changed statement is reported under the statement lock, with both versions), whether the definitions are unchanged, which axioms each proof uses, whether a banned construct such as `native_decide` appears, and whether a hypothesis is never used. It compiles a copy in a scratch folder with input and output refused; it is not a sandbox.
+
+### 26-05-26-05-b
+**Q:** An agent made the checks pass by changing a check. Verdict?
+**A:** Reject. It changed what is checked, so the green result says nothing about the task you set, and it has failed the task whatever the rest of its work is like.
+
+### 30-01-30-01-a
+**Q:** A file has no `import Mathlib`. Which of `exists`, `omega`, `use`, `by_contra` and `push Not` run in it, and what does Lean say about the others?
+**A:** `exists` and `omega`: they are Lean core. `use` and `push Not` come from Mathlib and `by_contra` from Batteries; for each of those Lean reports "unknown tactic", and then that the goal was never proved.
+
+### 30-01-30-01-b
+**Q:** Lean warns "`push_neg` has been deprecated. Prefer using `push Not` instead." An assistant summarises: "`push_neg` no longer works; delete the line." Is the summary accurate?
+**A:** No. On this pin `push_neg` still runs; the warning says it is deprecated and names its replacement. Replace it with `push Not`; deleting the line loses a step of the proof.
+
+### 30-02-30-02-a
+**Q:** Decode `lt_of_le_of_lt`. What does it conclude, and in what order does it take its hypotheses?
+**A:** It concludes a `<` (`a < c`); after `_of_` come its hypotheses in order, a `≤` then a `<`: `lt_of_le_of_lt (hab : a ≤ b) (hbc : b < c)`.
+
+### 30-02-30-02-b
+**Q:** Mathlib's `add_le_add_left h z` and core's `Nat.add_le_add_left h z`, from `h : x ≤ y`: on which side does each put `z`?
+**A:** Mathlib's puts it on the right (`x + z ≤ y + z`); core's puts it on the left (`z + x ≤ z + y`). Same word, opposite sides: `#check` before you use either.
+
+### 30-03-30-03-a
+**Q:** `exact?` closes `2 * a * b ≤ a ^ 2 + b ^ 2` but fails on `a * b * 2 ≤ a ^ 2 + b ^ 2`. What do you try next?
+**A:** Restate the goal into the lemma's shape, then search again: `rw [mul_comm]` gives `2 * (a * b)`, `rw [← mul_assoc]` regroups it to `2 * a * b`, and `two_mul_le_add_sq a b` fits. The search compares the goal as written; the failure says nothing about Mathlib lacking the fact.
+
+### 30-03-30-03-b
+**Q:** What does `hint` do, and what do you do after it runs?
+**A:** It runs a list of tactics on the goal and prints a report: a marked line that closed the goal, and other lines with the goal each one left. It changes nothing in the file. Replace `hint` by the marked line; with no marked line, `hint` has closed the goal with `sorry`, which is not a proof.
+
+### 30-04-30-04-a
+**Q:** What are the square-bracket arguments of a Mathlib lemma, such as `[LinearOrder R]`, and who supplies them?
+**A:** Facts about the type `R`, each an instance of a class. Lean supplies each by instance search when you apply the lemma; if one search finds nothing, the line fails with "failed to synthesize".
+
+### 30-04-30-04-b
+**Q:** Why does `two_mul_le_add_sq a b` fail when `a` and `b` are bytes? Give the reason the search reports and the mathematical reason.
+**A:** The search stops at the first bracket, `CommSemiring UInt8`, for a reason of library layout: the ring laws hold for bytes, but Mathlib declares that instance only inside a scope. The mathematical reason is the order: bytes wrap around, so three of the order questions are false, no honest instance can answer them, and the inequality itself is false on bytes.
+
+### 30-05-30-05-a
+**Q:** Name three differences that the normal printing can hide between a lemma and your goal, and the tool that shows each.
+**A:** Where a cast sits (the type-mismatch message, or `set_option pp.coercions false`); which type the numbers have, such as ℕ, whose subtraction stops at zero, or ℤ (a hover, `#check`, or `set_option pp.all true`); a definition more general than the textbook's (`#print`).
+
+### 30-05-30-05-b
+**Q:** Why does `exact sub_nonneg.mpr h` accept the goal `a - b ≥ 0`, while `rw [sub_nonneg]` fails on it?
+**A:** `a ≥ b` is defined as `b ≤ a`, and `exact` unfolds definitions when it compares. `rw` searches the goal as written for the pattern `0 ≤ _ - _` and does not unfold `≥`. Rewrite with `ge_iff_le` first.
+
+### 31-01-31-01-a
+**Q:** With no annotation and no neighbour of known type, which type does Lean give `2`, and which does it give `3.5`?
+**A:** `2` is a natural number, `ℕ` (`#check 2` in `demos/NumeralsHaveTypes.lean`). `3.5` is a `Float`, the machine's floating-point type, not a real number (the last pin of the same file).
+
+### 31-01-31-01-b
+**Q:** Why does `#eval (2 : ℝ)` print something while `#eval (1 / 3 : ℝ)` is refused?
+**A:** A real number is stored as a Cauchy sequence of rationals, and `+` and `*` work on the sequences, so `#eval` can print the first terms. The inverse must first decide whether the number is 0, which no finite part of a sequence can settle; Mathlib decides it with classical logic, so the inverse is noncomputable and `#eval` has nothing to run.
+
+### 31-02-31-02-a
+**Q:** What is `↑` in a goal, and why is `↑(a + b) = ↑a + ↑b` something Lean needs a reason for?
+**A:** A cast: a function such as `Nat.cast`, applied to what follows it. `↑(a + b)` applies it to a sum, `↑a + ↑b` to each number; they are different terms, equal by a theorem (`Nat.cast_add`). Into ℚ and ℝ they do not unfold to one term, so `exact` refuses. Into ℤ they happen to, but the lemma is what works for every target.
+
+### 31-02-31-02-b
+**Q:** Which cast tactic moves casts toward the variables, which removes them, and what must you give either one before it can handle `a - b` on ℕ?
+**A:** `push_cast` moves them toward the variables; `norm_cast` moves them up and removes them. Both need `b ≤ a`: `push_cast [h]` takes it in brackets, `norm_cast` finds it in the context. Without it the cast of the difference stays whole.
+
+### 31-03-31-03-a
+**Q:** Name the tool for each goal: a polynomial identity; a linear inequality that follows from the hypotheses, over ℝ; arithmetic on numerals; `0 < e` from the shape of `e`; a linear fact about ℕ with rounding division.
+**A:** `ring`; `linarith`; `norm_num`; `positivity`; `omega`.
+
+### 31-03-31-03-b
+**Q:** `demos/LinarithIsLinear.lean` runs `linarith` on `0 ≤ x ^ 2` for a real `x`, and Lean reports "linarith failed to find a contradiction", with `a✝ : x ^ 2 < 0` among the facts. An assistant summarises: "linarith reports that 0 ≤ x ^ 2 is false." Is the summary accurate?
+**A:** No. `a✝ : x ^ 2 < 0` is the negated goal that `linarith` assumed, and "failed" means it found no weights that add up to `0 < 0`, because `x ^ 2` is one unknown to it. The claim is true, and `positivity` proves it (`demos/ToolsOverlap.lean`).
+
+### 31-04-31-04-a
+**Q:** What is `(1 : ℚ) / 0` in Lean, and which laws of division carry a `≠ 0` guard?
+**A:** `0`: division is total, and a zero divisor gives `0`. Laws that would be false at a zero divisor carry the guard (`div_self`: `a / a = 1` needs `a ≠ 0`; `div_mul_cancel₀`: `a / b * b = a` needs `b ≠ 0`); laws that stay true there carry none (`add_div`, `div_zero`).
+
+### 31-04-31-04-b
+**Q:** Why is `∀ x : ℝ, (x ^ 2 - 1) / (x - 1) = x + 1` false in Lean, and what repairs it?
+**A:** At `x = 1` the left side is `0 / 0`, which is `0`, and the right side is `2`. The guard `x ≠ 1` repairs it: then `field_simp` clears the denominator and `ring` finishes.
+
+### 31-05-31-05-a
+**Q:** Besides `a ≤ b`, what does `gcongr` need to prove `a * c ≤ b * c`, and what does it do when it cannot find it?
+**A:** The side condition `0 ≤ c`, from the lemma behind multiplication. `gcongr` first tries `positivity` on it; only if neither the context nor `positivity` proves it does it leave `0 ≤ c` as a goal for you (`demos/GcongrSideGoal.lean`, case `ha`).
+
+### 31-05-31-05-b
+**Q:** What does `linear_combination e` check, and what does its failure print?
+**A:** That the goal minus the combination `e` of hypotheses is `0`, by `ring`. On failure it prints "ring failed, ring expressions not equal" and the residue as a goal `… = 0`, which shows how far off the coefficients are (`demos/LinearCombinationResidue.lean`).
+
+### 32-01-32-01-a
+**Q:** What is a `Set α` on the course's Mathlib pin, and how do you get its predicate back?
+**A:** A one-field structure wrapping a predicate `α → Prop` (`Set.ofPred`); `x ∈ s` applies it, and `x ∈ {y | p y}` is `p x` (`Set.mem_ofPred_eq`).
+
+### 32-01-32-01-b
+**Q:** Why does `∀ n ∈ ℕ, n + 0 = n` not elaborate, and what do you write instead?
+**A:** `ℕ` is a type, and `∈` needs a set on its right; write `∀ n : ℕ, n + 0 = n`. With a set `s`, `∀ n ∈ s, P n` is fine: it means `∀ n, n ∈ s → P n`.
+
+### 32-02-32-02-a
+**Q:** Which connective does each of `∩`, `∪`, `ᶜ` and `\` become under membership?
+**A:** `∧`, `∨`, `¬`, and `∧ ¬` (in the first set and not in the second); `Set.mem_inter_iff`, `Set.mem_union`, `Set.mem_compl_iff` and `Set.mem_sdiff` name them.
+
+### 32-02-32-02-b
+**Q:** `tauto` fails right after `ext x` on an equation of sets. Why, and what line goes before it?
+**A:** It works on the connectives it can see and treats `x ∈ s ∩ t` as one atom; `simp only [the membership lemmas]` turns each `∈` into connectives first.
+
+### 32-03-32-03-a
+**Q:** What is `f ⁻¹' t`, and does it need `f` to have an inverse?
+**A:** The inputs that `f` sends into `t`, `{x | f x ∈ t}`. It exists for every `f`, and it may hold many points or none.
+
+### 32-03-32-03-b
+**Q:** You hold `h : p = q` for two functions `p q : ℕ → Bool`. How do you get `p 3 = q 3`?
+**A:** Apply "evaluate at 3" to both sides: `congrArg (fun g => g 3) h`. An equation between functions gives an equation at every point.
+
+### 32-04-32-04-a
+**Q:** Why does `def g b := Classical.choose (hf b)` need `noncomputable`, and what can you still do with `g`?
+**A:** A definition is compiled to code, and `Classical.choose` has none. You can still state and prove theorems about `g` (with `Classical.choose_spec`), and those theorems need no keyword; you cannot run `g`.
+
+### 32-04-32-04-b
+**Q:** Lean refuses a lookup that calls `Classical.choose`: it says it failed to compile the definition, suggests marking it `noncomputable`, and names `Classical.choose` as the reason. An assistant summarises: "Your proof uses an axiom Lean forbids; remove `Classical.choose`." Is the summary accurate?
+**A:** No. Nothing is forbidden: the proofs about the lookup are fine, and `Classical.choice` is one of the standard axioms. The definition only lacks code; mark it `noncomputable`.
+
+### 32-05-32-05-a
+**Q:** What does `Quotient.sound` ask for, and what does `Quotient.exact` give back?
+**A:** `Quotient.sound` turns `a ≈ b` (related) into `⟦a⟧ = ⟦b⟧` (same class); `Quotient.exact` goes back from the equation of classes to `a ≈ b`.
+
+### 32-05-32-05-b
+**Q:** Which questions about a `Set ℕ` can a program answer, and which need a `Finset`?
+**A:** Membership, when the predicate is decidable; listing and counting need stored elements, which a `Finset` has and a `Set` does not (`Set.ncard` is noncomputable).
+
+### 33-01-33-01-a
+**Q:** What does `a ∣ b` unfold to in Lean, and why does `0 ∣ 0` hold?
+**A:** `∃ c, b = a * c`; `0 = 0 * c` holds with c = 0.
+
+### 33-01-33-01-b
+**Q:** `plausible` found no counterexample. What happened to the goal, and how can you tell?
+**A:** It closed the goal with `sorry`: Lean warns "declaration uses `sorry`", and `#print axioms` lists `sorryAx`. It tested; it did not prove.
+
+### 33-02-33-02-a
+**Q:** Why does `decide` get stuck on `euclid 252 198 = 18` while `#eval` prints 18?
+**A:** `#eval` is the program runner: it runs compiled code, and its answer is not a proof. `decide` computes through the elaborator's reduction (what tactics see), and Lean marks a definition built with a measure as irreducible there, so at its default setting `decide` does not unfold it. The kernel could; irreducibility is a setting of the tactic layer. `norm_num [euclid]` proves the equation with the definition's equation, `euclid.eq_1`.
+
+### 33-02-33-02-b
+**Q:** With `termination_by b` and no `decreasing_by`, Lean says "failed to prove termination, possible solutions:" and lists "Use `decreasing_by` to specify your own tactic for discharging this kind of goal"; the goal it leaves is `a % b < b`, with `¬b = 0` in the context. An assistant summarises: "Lean says your function never terminates." Is the summary accurate?
+**A:** No. Lean could not prove one step, `a % b < b`, with its default tactic. The function does stop, and `decreasing_by exact Nat.mod_lt a (by omega)` supplies the proof.
+
+### 33-03-33-03-a
+**Q:** Why take `Nat.minFac (m + 1)` and not `m + 1` itself?
+**A:** `m + 1` need not be prime (30031 = 59 · 509). Its smallest factor above 1 is prime when `m + 1 ≠ 1`, and it does not divide `m`.
+
+### 33-03-33-03-b
+**Q:** How does this course forbid a library theorem in an exercise, and why not by its name?
+**A:** By absence: the import list leaves out the module, and the grader checks the names are absent. Mathlib states results several ways and keeps old names as aliases, so a name list leaks.
+
+### 33-04-33-04-a
+**Q:** `7 % 4` and `(7 : ZMod 4)`: what is the type of each, and what does `= 3` mean for each?
+**A:** `7 % 4 : ℕ` is the number 3; `(7 : ZMod 4)` is an element of `ZMod 4` that equals 3 there. `ZMod.natCast_eq_natCast_iff'` links them.
+
+### 33-04-33-04-b
+**Q:** What does `interval_cases` need before it splits a natural number r?
+**A:** An upper bound on r in the context (the lower bound 0 is automatic on ℕ), such as `r < 10` from `Nat.mod_lt`.
+
+### 33-05-33-05-a
+**Q:** What does `[Fact (Nat.Prime p)]` ask for, and how do you supply it for 59?
+**A:** An instance holding a proof that p is prime; `have : Fact (Nat.Prime 59) := ⟨by norm_num⟩` puts one in the context.
+
+### 33-05-33-05-b
+**Q:** Why does RSA decrypt a message that shares a factor with n = p · q?
+**A:** Fermat's exponent m^(k(p−1)+1) = m holds for every m in ZMod p, 0 included; so decryption works modulo p and modulo q, and so modulo n.
+
+### 34-01-34-01-a
+**Q:** What are the two fields of a `Finset`, and what does each guarantee?
+**A:** `val`, a multiset: a finite list whose order does not count. `nodup`, a proof that the list has no duplicates. Together: finite data, each element once, so `s.card` can be computed.
+
+### 34-01-34-01-b
+**Q:** Which numbers are in `Finset.range 5`, and what is its size?
+**A:** 0, 1, 2, 3 and 4: it starts at 0 and stops before 5 (`Finset.mem_range`: `m ∈ Finset.range n ↔ m < n`). Its size is 5, as `Finset.card_range` says for every `n`.
+
+### 34-02-34-02-a
+**Q:** What are the empty sum and the empty product, and why exactly those values?
+**A:** The empty sum is 0 and the empty product is 1: the values that change nothing under `+` and `*`, so that "peel off the last term" stays true at `n = 0`.
+
+### 34-02-34-02-b
+**Q:** Which term does `Finset.sum_range_succ` split off, and why is it the one an induction step needs?
+**A:** The last one, `f n`: what is left is the sum over `Finset.range n`, which is exactly the sum the induction hypothesis talks about.
+
+### 34-03-34-03-a
+**Q:** In `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`, which part names the pigeons, which the holes, and which part is the count condition? What does `Set.MapsTo f ↑s ↑t` add?
+**A:** `s` holds the pigeons, `t` the holes, and `t.card < s.card` is the count. `Set.MapsTo f ↑s ↑t` says every pigeon lands in a hole of `t`. When you `apply` the lemma, you choose `t`; Lean reads `s` and `f` off the goal.
+
+### 34-03-34-03-b
+**Q:** On the maps-to goal of the shared remainder, Lean says: {{output 34-combinatorics/demos/MapsToCoercion lean}} An assistant summarises: "the name `Finset.mem_range` is wrong; use `List.mem_range`." Is the summary accurate?
+**A:** No. The name is right. The goal is about membership in the set `↑(Finset.range 4)`, a coercion, so `Finset.mem_coe` must turn it back into a `Finset` membership first: `rw [Finset.mem_coe, Finset.mem_range]`.
+
+### 34-04-34-04-a
+**Q:** Why is the sum of all the degrees of a finite simple graph twice its number of edges?
+**A:** Both count the pairs (vertex, edge) where the vertex is an end of the edge. By vertices, each vertex gives its degree; by edges, each edge gives exactly two ends. The same finite set counted two ways has one size (`SimpleGraph.sum_degrees_eq_twice_card_edges`).
+
+### 34-04-34-04-b
+**Q:** What do `[Fintype V]` and `[DecidableRel G.Adj]` provide in a statement about degrees, and which of them is a real hypothesis?
+**A:** `[Fintype V]` says there are finitely many vertices, so the sum over every vertex exists and each neighbour set is finite. It is a real hypothesis: without it Lean cannot read the statement ("failed to synthesize" `Fintype V`). `[DecidableRel G.Adj]` is a procedure that decides adjacency, so Lean can list and count neighbours. It is bookkeeping, not a restriction: in a proof every relation can be given one, so asking for it loses no generality.
+
+### 34-05-34-05-a
+**Q:** What does `decide` need before it can close a goal? Give a failing example for each condition.
+**A:** A closed statement (`n.choose 1 = n` with a variable `n` fails), a `Decidable` instance (a subset claim about `Set ℕ` fails) and an evaluation small enough to finish within the default limits (`(Finset.range 10).powerset.card = 1024` passes the default recursion limit).
+
+### 34-05-34-05-b
+**Q:** State Pascal's rule, and say which (k + 1)-subsets of {0, …, n} each term on the right counts.
+**A:** `(n + 1).choose (k + 1) = n.choose k + n.choose (k + 1)`; `n.choose k` counts those that contain n (the other k come from {0, …, n − 1}), `n.choose (k + 1)` those that leave n out.
+
+### 35-00-35-00-a
+**Q:** In "for every ε > 0 there is N such that every term from index N on is within ε of L", what may N depend on?
+**A:** On ε, which is chosen before it. Not on the index n, which is chosen after N.
+
+### 35-00-35-00-b
+**Q:** What is the least upper bound of 0, 1/2, 2/3, 3/4, …, and is it one of the terms?
+**A:** 1. No term equals 1, so a least upper bound need not be a value of the sequence.
+
+### 35-01-35-01-a
+**Q:** In `∀ ε > 0, ∃ N, ∀ n ≥ N, |a n - L| < ε`, which names may `N` depend on?
+**A:** On `ε` (and on `a` and `L`, fixed before). Not on `n`, which is chosen after `N`.
+
+### 35-01-35-01-b
+**Q:** Why does `use exists_nat_gt (1 / ε)` fail, and what is the fix?
+**A:** It is a proof that some natural number exceeds `1 / ε`, not the number. Open it first: `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`, then `use N`.
+
+### 35-02-35-02-a
+**Q:** Thresholds `N₁` for `a` and `N₂` for `b`: which threshold works for `a n + b n`, and why?
+**A:** `max N₁ N₂`: from there on both promises are in force.
+
+### 35-02-35-02-b
+**Q:** Why `ε / 2`, and what would you use for three sequences?
+**A:** The pieces must add up to at most `ε`; `ε / 3` for three.
+
+### 35-03-35-03-a
+**Q:** Why can a sequence not tend to two different limits L and M?
+**A:** Bands of half-width |L − M|/2 around L and M do not meet; from max N₁ N₂ on every term would lie in both.
+
+### 35-03-35-03-b
+**Q:** A sequence's terms are within 1 of L from index N on. What bounds the whole sequence?
+**A:** The larger of |L| + 1 and the largest |a n| for n < N (finitely many terms).
+
+### 35-04-35-04-a
+**Q:** What does `∀ᶠ n in atTop, P n` say, and which tactic combines two such facts?
+**A:** P n holds for every n from some index on. `filter_upwards [h1, h2] with n hp hq` combines two of them: one index `n` and both facts at it.
+
+### 35-04-35-04-b
+**Q:** With `h : Tendsto a atTop (nhds L)`, the proof writes `h ε hε` and Lean says: {{output 35-limits/demos/FilterNotEpsilon lean}} An assistant summarises: "h is not a function, so it cannot be applied to anything." Is the summary accurate?
+**A:** No. `h` can be applied, but its first argument is a proof that a set is a neighbourhood of L, not a real number. Restate `h` with `rw [Metric.tendsto_atTop] at h` first, or use the bridge.
+
+### 35-05-35-05-a
+**Q:** Continuity at every point versus uniform continuity: what changes in the statement?
+**A:** The order: in uniform continuity δ is chosen before x, so one δ serves every point.
+
+### 35-05-35-05-b
+**Q:** After apply intermediate_value_Icc, what are the remaining goals?
+**A:** The hypotheses the call did not supply: continuity on the interval and that the target value lies between f a and f b, and also a ≤ b unless you passed it as an argument.
+
+### 36-00-36-00-a
+**Q:** For the square's symmetries, what does a * b mean, and does the order matter?
+**A:** First b, then a. Order matters: a quarter turn then a flip differs from that flip then the quarter turn.
+
+### 36-00-36-00-b
+**Q:** Multiplication modulo 4 has an identity and is associative. Why is it not a group?
+**A:** Nothing times 2 gives 1, and nothing times 0 does: a group needs an inverse for every element.
+
+### 36-01-36-01-a
+**Q:** Which fields of `MyGroup` hold data and which hold proofs? What happens to an instance that leaves out a law?
+**A:** `Mul.mul`, `One.one` and `Inv.inv` hold data; the four laws hold proofs. Lean refuses the instance and names each missing law (demos/MissingAxioms).
+
+### 36-01-36-01-b
+**Q:** Why can't `cases` prove a theorem about every `G` with a `MyGroup` instance? What may the proof use instead?
+**A:** `G` is an arbitrary type: Lean knows nothing about how its elements are built, and there may be infinitely many. The proof may use only what every instance supplies, the four laws, and its own hypotheses.
+
+### 36-02-36-02-a
+**Q:** What does `extends` add to a class?
+**A:** A field holding the parent structure, and a projection (`MyCommGroup.toMyGroup`) that hands the parent over wherever it is needed.
+
+### 36-02-36-02-b
+**Q:** On a goal about the chapter's `MyGroup`, Lean says: {{output 36-structures-and-blueprints/demos/GroupNoProgress lean}} An assistant summarises: "MyGroup is not associative, so group cannot work." Is the summary accurate?
+**A:** No. The laws hold; `group` works with Mathlib's `Group` and finds no `Group` instance for `G`. Build the Mathlib instance or rewrite with `MyGroup`'s laws.
+
+### 36-03-36-03-a
+**Q:** What is the kernel of a homomorphism, and where does it live?
+**A:** Everything the homomorphism sends to 1; a subgroup of the source.
+
+### 36-03-36-03-b
+**Q:** When is a homomorphism injective?
+**A:** Exactly when its kernel is trivial: f a = f b means a * b⁻¹ is sent to 1.
+
+### 36-04-36-04-a
+**Q:** What does Lagrange's theorem say, and what does it not say?
+**A:** The size of a subgroup divides the size of the group. It does not promise a subgroup for every divisor.
+
+### 36-04-36-04-b
+**Q:** Why is Mathlib's Lagrange stated with Nat.card?
+**A:** Nat.card needs no list of elements, so it works for any subgroup; Fintype.card needs a Fintype instance, which instance search does not find for an arbitrary subgroup (one exists only by a classical choice Lean will not make silently).
+
+### 36-05-36-05-a
+**Q:** In a blueprint, what do you write first, and why?
+**A:** Every statement, with `sorry` proofs: Lean checks that each one typechecks, and the graph then shows what depends on what, and which step to prove next.
+
+### 36-05-36-05-b
+**Q:** A declaration has no `sorry` but uses one that does. How do you see that it is not finished?
+**A:** `#print axioms` (or `./prove axioms`) lists `sorryAx`; `./prove deps` marks it blocked. Lean's warning appears only where `sorry` is written.

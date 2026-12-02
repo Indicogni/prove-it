@@ -1,0 +1,10 @@
+30-meeting-mathlib/demos/IffWithoutDirection  IffWithoutDirection.lean
+elaborated: 1 error (line 12: Function expected at)
+math/chapters/30-meeting-mathlib/demos/IffWithoutDirection.lean:12:8: error: Function expected at
+  max_le_iff
+but this term has type
+  max ?m.1 ?m.2 ≤ ?m.3 ↔ ?m.1 ≤ ?m.3 ∧ ?m.2 ≤ ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  h
+as expected: error function-expected

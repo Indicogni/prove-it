@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-05: `exact` accepts a proof of `0 ≤ a - b` for the goal `a - b ≥ 0`, because `≥`
+# unfolds to `≤` (the `rfl` line); `rw` matches the written pattern and does not unfold.
+expect = "pass"

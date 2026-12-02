@@ -1,0 +1,72 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 376" role="img">
+  <title>Each square-bracket argument of a lemma is a question about the type; the lemma applies only when instance search answers every one, and for bytes three of the answers are false</title>
+  <desc>A card at the top holds the two-squares lemma, 2 * a * b ≤ a ^ 2 + b ^ 2, stated for any type R. Below it, a table lists the six questions its square-bracket arguments ask about R, in order: 1, can you add and multiply with the laws of a commutative semiring (no subtraction is asked for); 2, do any two numbers compare; 3, if a ≤ b, is b equal to a plus some c; 4, does multiplying by a positive number keep less-than; 5, can you cancel the same added term on both sides of ≤; 6, does adding the same number to both sides keep ≤. Two columns answer them. The column for the reals has a solid card marked with a check and the word found in every row. The column for bytes has solid cards with the words holds, undeclared in rows 1 and 2, holds in row 3, and dashed cards marked with a cross and the word fails in rows 4, 5 and 6. Under the table: the reals, all six answered, so the lemma applies; bytes, questions 1 and 2 hold but Mathlib declares no instance for them outside a scope, and questions 4 to 6 fail, so no honest instance can exist.</desc>
+  <text class="fig-tag" x="12" y="14">ONE LEMMA, SIX QUESTIONS ABOUT THE TYPE</text>
+
+  <!-- The lemma -->
+  <g class="fig-card"><rect x="12" y="22" width="276" height="42" rx="6"/></g>
+  <text class="fig-goal" x="22" y="39">the two-squares lemma, for any type R</text>
+  <text class="fig-ink" x="22" y="55">2 * a * b ≤ a ^ 2 + b ^ 2</text>
+
+  <!-- Column heads -->
+  <text class="fig-tag" x="12" y="84">ASKED ABOUT R, IN ORDER</text>
+  <text class="fig-label" x="200" y="84" text-anchor="middle">the reals</text>
+  <text class="fig-label" x="264" y="84" text-anchor="middle">bytes</text>
+
+  <!-- Row 1 -->
+  <text class="fig-ink" x="12" y="104">1 commutative</text>
+  <text class="fig-ink" x="22" y="117">semiring: + and ×?</text>
+  <g class="fig-card"><rect x="172" y="94" width="56" height="26" rx="5"/></g>
+  <text class="fig-closed" x="200" y="111" text-anchor="middle">✓ found</text>
+  <g class="fig-card"><rect x="232" y="94" width="64" height="26" rx="5"/></g>
+  <text class="fig-closed" x="264" y="105" text-anchor="middle">holds,</text>
+  <text class="fig-tag" x="264" y="116" text-anchor="middle">undeclared</text>
+
+  <!-- Row 2 -->
+  <text class="fig-ink" x="12" y="138">2 do any two numbers</text>
+  <text class="fig-ink" x="22" y="151">compare?</text>
+  <g class="fig-card"><rect x="172" y="128" width="56" height="26" rx="5"/></g>
+  <text class="fig-closed" x="200" y="145" text-anchor="middle">✓ found</text>
+  <g class="fig-card"><rect x="232" y="128" width="64" height="26" rx="5"/></g>
+  <text class="fig-closed" x="264" y="139" text-anchor="middle">holds,</text>
+  <text class="fig-tag" x="264" y="150" text-anchor="middle">undeclared</text>
+
+  <!-- Row 3 -->
+  <text class="fig-ink" x="12" y="172">3 a ≤ b: is b = a + c</text>
+  <text class="fig-ink" x="22" y="185">for some c?</text>
+  <g class="fig-card"><rect x="172" y="162" width="56" height="26" rx="5"/></g>
+  <text class="fig-closed" x="200" y="179" text-anchor="middle">✓ found</text>
+  <g class="fig-card"><rect x="232" y="162" width="64" height="26" rx="5"/></g>
+  <text class="fig-closed" x="264" y="179" text-anchor="middle">holds</text>
+
+  <!-- Row 4 -->
+  <text class="fig-ink" x="12" y="206">4 × by a positive</text>
+  <text class="fig-ink" x="22" y="219">number: keeps &lt;?</text>
+  <g class="fig-card"><rect x="172" y="196" width="56" height="26" rx="5"/></g>
+  <text class="fig-closed" x="200" y="213" text-anchor="middle">✓ found</text>
+  <g class="fig-card failed"><rect x="232" y="196" width="64" height="26" rx="5"/></g>
+  <text class="fig-failed" x="264" y="213" text-anchor="middle">✗ fails</text>
+
+  <!-- Row 5 -->
+  <text class="fig-ink" x="12" y="240">5 cancel one added</text>
+  <text class="fig-ink" x="22" y="253">term on both sides?</text>
+  <g class="fig-card"><rect x="172" y="230" width="56" height="26" rx="5"/></g>
+  <text class="fig-closed" x="200" y="247" text-anchor="middle">✓ found</text>
+  <g class="fig-card failed"><rect x="232" y="230" width="64" height="26" rx="5"/></g>
+  <text class="fig-failed" x="264" y="247" text-anchor="middle">✗ fails</text>
+
+  <!-- Row 6 -->
+  <text class="fig-ink" x="12" y="274">6 add one number to</text>
+  <text class="fig-ink" x="22" y="287">both sides: keeps ≤?</text>
+  <g class="fig-card"><rect x="172" y="264" width="56" height="26" rx="5"/></g>
+  <text class="fig-closed" x="200" y="281" text-anchor="middle">✓ found</text>
+  <g class="fig-card failed"><rect x="232" y="264" width="64" height="26" rx="5"/></g>
+  <text class="fig-failed" x="264" y="281" text-anchor="middle">✗ fails</text>
+
+  <!-- Verdicts -->
+  <text class="fig-closed" x="12" y="316">✓ the reals: all six answered,</text>
+  <text class="fig-ink" x="24" y="330">so the lemma applies</text>
+  <text class="fig-failed" x="12" y="350">✗ bytes: 1 and 2 hold, undeclared;</text>
+  <text class="fig-ink" x="24" y="364">4 to 6 fail, so no honest instance</text>
+</svg>

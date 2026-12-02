@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-04 commit a: `hi - (hi - lo) / 2` (the ceiling of the average) stays in range when lo ≤ hi;
+# bv_decide reaches the SAT solver, so the proof carries the per-proof certificate axiom.
+# Version-scoped (`…ax_1` in the worker, `…ax_1_5` in the editor).
+expect = "axioms MidFromTop.midTop_in_range._native.bv_decide.ax_1"
+version_scoped = true

@@ -1,0 +1,27 @@
+31-numbers-and-casts/demos/GcongrWrongShape  GcongrWrongShape.lean
+elaborated: 1 error (line 22: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/GcongrWrongShape.lean:22:71: error: unsolved goals
+case c0
+a b c : ℝ
+h : a ≤ b
+hc : 0 ≤ c
+⊢ 0 ≤ a
+
+case b0
+a b c : ℝ
+h : a ≤ b
+hc : 0 ≤ c
+⊢ 0 ≤ b
+
+case h₁
+a b c : ℝ
+h : a ≤ b
+hc : 0 ≤ c
+⊢ c ≤ b
+
+case h₂
+a b c : ℝ
+h : a ≤ b
+hc : 0 ≤ c
+⊢ a ≤ c
+as expected: unsolved

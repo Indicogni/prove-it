@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 23-02-ex2 (core, code lens): the learner finds a triple with bv_decide in a scratch file of their
+# own (the overlay rule keeps this file's regions for the answer), then pins it with decide on hex
+# literals (standard axioms).
+expect     = "sorry withinQuota_wrongly_approves"
+goal       = "pass"
+locked     = ["withinQuota_wrongly_approves"]
+witness    = "none reason=the theorem is itself an existential, proved by a concrete triple"
+hypotheses = "all-used"

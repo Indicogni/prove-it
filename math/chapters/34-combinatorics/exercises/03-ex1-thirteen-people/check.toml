@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 34-03-ex1 warm-up: a blank proof of the pigeonhole shape, thirteen people and twelve months. The
+# months are numbered 1 to 12, so the holes are not a `Finset.range` and the learner chooses them
+# (`Finset.Icc 1 12`) and finds their size and membership lemmas. The witness applies the locked
+# theorem to a real month function.
+expect          = "sorry two_share_month two_share_month_witness"
+goal            = "pass"
+locked          = ["two_share_month", "two_share_month_witness"]
+witness         = ["two_share_month_witness"]
+witness_applies = { two_share_month_witness = "two_share_month" }
+hypotheses      = "all-used"
+search          = true

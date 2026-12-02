@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 22-01-st, read from runs the lesson does not show, pinned in
+# chapters/22-hoare-triples/examples/ChargeRun.lean (anchor `mid`) and
+# chapters/22-hoare-triples/examples/SearchRun.lean (anchors `key23`, `budget23`); the same runs sit
+# in the item's own file. The first entry of each list is the form the README asks for.
+# Plausible wrong answers and what they show: fee_mid = "510" (the cap was skipped: 3 percent of
+# 17000 is above 500); budget_23 = "5" (one unit per pass, without the levels of the body and the
+# seq above the loop) or "9" (read the first `some` in the wrong place); index_23 = "5" (counted
+# from 1, or read the index after one more pass) or "9" (the leftover start value).
+
+[fee_mid]
+answer = ["500"]
+lesson = "22-01"
+hint = "3 percent of 17000 is above 500, so the cap applies"
+
+[budget_23]
+answer = ["8"]
+lesson = "22-01"
+hint = "the four results are for the budgets 6, 7, 8 and 9, in that order; find the first one that is not none"
+
+[index_23]
+answer = ["4"]
+lesson = "22-01"
+hint = "cells are counted from 0, and the loop stops at the cell that matches"

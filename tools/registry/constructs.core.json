@@ -2728,6 +2728,258 @@
       "reading": "is not equal to",
       "meaning": "`a ≠ b` is `¬ (a = b)`",
       "counts": true
+    },
+    {
+      "key": "0b…",
+      "id": "binary-numeral",
+      "kind": null,
+      "constant": null,
+      "reading": "binary, then the digits (`0b1010`: binary one zero one zero)",
+      "meaning": "a numeral written in base 2; Lean reads it as the same number",
+      "counts": false
+    },
+    {
+      "key": "0x…",
+      "id": "hex-numeral",
+      "kind": null,
+      "constant": null,
+      "reading": "hex, then the digits (`0xFF`: hex F F)",
+      "meaning": "a numeral written in base 16; Lean reads it as the same number",
+      "counts": false
+    },
+    {
+      "key": "^",
+      "id": "pow",
+      "kind": "«term_^_»",
+      "constant": null,
+      "reading": "to the power",
+      "meaning": "`a ^ n` is `a` multiplied by itself `n` times",
+      "counts": true
+    },
+    {
+      "key": "Nat.toDigits",
+      "id": "Nat.toDigits",
+      "kind": null,
+      "constant": "Nat.toDigits",
+      "reading": null,
+      "meaning": "the digits of a number in a base, as characters",
+      "counts": false
+    },
+    {
+      "key": "UInt8",
+      "id": "UInt8",
+      "kind": null,
+      "constant": "UInt8",
+      "reading": null,
+      "meaning": "8-bit words: the numbers 0 to 255, arithmetic modulo 2 ^ 8",
+      "counts": false
+    },
+    {
+      "key": "UInt64",
+      "id": "UInt64",
+      "kind": null,
+      "constant": "UInt64",
+      "reading": null,
+      "meaning": "64-bit words: arithmetic modulo 2 ^ 64",
+      "counts": false
+    },
+    {
+      "key": "BitVec",
+      "id": "BitVec",
+      "kind": null,
+      "constant": "BitVec",
+      "reading": null,
+      "meaning": "`BitVec w`: bit vectors of width `w`, arithmetic modulo 2 ^ w",
+      "counts": false
+    },
+    {
+      "key": "x#w",
+      "id": "bitvec-literal",
+      "kind": "BitVec.«term__#__»",
+      "constant": null,
+      "reading": "x as a w-bit vector",
+      "meaning": "the bit vector of width `w` whose value is `x` modulo 2 ^ w",
+      "counts": true
+    },
+    {
+      "key": "UInt8.toNat",
+      "id": "UInt8.toNat",
+      "kind": null,
+      "constant": "UInt8.toNat",
+      "reading": null,
+      "meaning": "an 8-bit word read as a natural number",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat",
+      "id": "UInt64.toNat",
+      "kind": null,
+      "constant": "UInt64.toNat",
+      "reading": null,
+      "meaning": "a 64-bit word read as a natural number",
+      "counts": false
+    },
+    {
+      "key": "BitVec.toNat",
+      "id": "BitVec.toNat",
+      "kind": null,
+      "constant": "BitVec.toNat",
+      "reading": null,
+      "meaning": "a bit vector read as a natural number",
+      "counts": false
+    },
+    {
+      "key": "UInt8.size",
+      "id": "UInt8.size",
+      "kind": null,
+      "constant": "UInt8.size",
+      "reading": null,
+      "meaning": "2 ^ 8, the number of 8-bit words",
+      "counts": false
+    },
+    {
+      "key": "UInt64.size",
+      "id": "UInt64.size",
+      "kind": null,
+      "constant": "UInt64.size",
+      "reading": null,
+      "meaning": "2 ^ 64, the number of 64-bit words",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_add",
+      "id": "UInt64.toNat_add",
+      "kind": null,
+      "constant": "UInt64.toNat_add",
+      "reading": null,
+      "meaning": "`(a + b).toNat = (a.toNat + b.toNat) % 2 ^ 64`",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_sub_of_le",
+      "id": "UInt64.toNat_sub_of_le",
+      "kind": null,
+      "constant": "UInt64.toNat_sub_of_le",
+      "reading": null,
+      "meaning": "for `b ≤ a`, `(a - b).toNat = a.toNat - b.toNat`",
+      "counts": false
+    },
+    {
+      "key": "UInt64.le_iff_toNat_le",
+      "id": "UInt64.le_iff_toNat_le",
+      "kind": null,
+      "constant": "UInt64.le_iff_toNat_le",
+      "reading": null,
+      "meaning": "`a ≤ b` between words exactly when `a.toNat ≤ b.toNat`",
+      "counts": false
+    },
+    {
+      "key": "UInt64.lt_iff_toNat_lt",
+      "id": "UInt64.lt_iff_toNat_lt",
+      "kind": null,
+      "constant": "UInt64.lt_iff_toNat_lt",
+      "reading": null,
+      "meaning": "`a < b` between words exactly when `a.toNat < b.toNat`",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_lt",
+      "id": "UInt64.toNat_lt",
+      "kind": null,
+      "constant": "UInt64.toNat_lt",
+      "reading": null,
+      "meaning": "every word is below 2 ^ 64: `a.toNat < 2 ^ 64`",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_div",
+      "id": "UInt64.toNat_div",
+      "kind": null,
+      "constant": "UInt64.toNat_div",
+      "reading": null,
+      "meaning": "`(a / b).toNat = a.toNat / b.toNat`",
+      "counts": false
+    },
+    {
+      "key": "UInt8.toNat_add",
+      "id": "UInt8.toNat_add",
+      "kind": null,
+      "constant": "UInt8.toNat_add",
+      "reading": null,
+      "meaning": "`(a + b).toNat = (a.toNat + b.toNat) % 2 ^ 8`",
+      "counts": false
+    },
+    {
+      "key": "&&&",
+      "id": "and-bits",
+      "kind": "«term_&&&_»",
+      "constant": null,
+      "reading": "bitwise and",
+      "meaning": "the bits set in both words",
+      "counts": true
+    },
+    {
+      "key": "|||",
+      "id": "or-bits",
+      "kind": "«term_|||_»",
+      "constant": null,
+      "reading": "bitwise or",
+      "meaning": "the bits set in either word",
+      "counts": true
+    },
+    {
+      "key": "^^^",
+      "id": "xor-bits",
+      "kind": "«term_^^^_»",
+      "constant": null,
+      "reading": "bitwise xor",
+      "meaning": "the bits set in exactly one of the words",
+      "counts": true
+    },
+    {
+      "key": "^^",
+      "id": "bool-xor",
+      "kind": "Bool.«term_^^_»",
+      "constant": null,
+      "reading": "xor",
+      "meaning": "true when exactly one side is true",
+      "counts": true
+    },
+    {
+      "key": "Bool.toNat",
+      "id": "Bool.toNat",
+      "kind": null,
+      "constant": "Bool.toNat",
+      "reading": null,
+      "meaning": "`true` as 1, `false` as 0",
+      "counts": false
+    },
+    {
+      "key": ">>>",
+      "id": "shift-right",
+      "kind": "«term_>>>_»",
+      "constant": null,
+      "reading": "shift right",
+      "meaning": "`x >>> k` moves the bits of `x` down by `k` places, dropping the low ones",
+      "counts": true
+    },
+    {
+      "key": "Bool.and_eq_true",
+      "id": "Bool.and_eq_true",
+      "kind": null,
+      "constant": "Bool.and_eq_true",
+      "reading": null,
+      "meaning": "`(a && b) = true` exactly when `a = true ∧ b = true`",
+      "counts": false
+    },
+    {
+      "key": "decide_eq_true_eq",
+      "id": "decide_eq_true_eq",
+      "kind": null,
+      "constant": "decide_eq_true_eq",
+      "reading": null,
+      "meaning": "`decide p = true` exactly when `p`",
+      "counts": false
     }
   ]
 }

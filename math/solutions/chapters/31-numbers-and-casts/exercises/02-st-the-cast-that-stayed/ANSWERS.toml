@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 31-02-st, read from generated/out/31-numbers-and-casts/demos/ZifyNeedsTheFact.txt
+# and CastSubNeedsLe.txt. Both goals still hold `↑(hi - lo)`: the cast of the truncated difference,
+# which neither tactic may split without `lo ≤ hi` (`Nat.cast_sub`). `gap_add` is false at
+# lo = 8, hi = 3 (3 - 8 + 8 = 8 in ℕ). The engine trims and collapses runs of spaces but does not
+# remove them, so each answer is listed with and without spaces around its operators.
+
+[stuck_cast]
+answer = ["↑(hi - lo)", "↑(hi-lo)", "↑(hi -lo)", "↑(hi- lo)", "hi - lo", "hi-lo", "(hi - lo)", "(hi-lo)"]
+lesson = "31-02"
+hint = "look at the left side of each goal: which part still has the arrow in front of a bracket?"
+
+[missing_fact]
+answer = ["lo ≤ hi", "lo≤hi", "lo ≤hi", "lo≤ hi", "lo <= hi", "lo<=hi", "lo <=hi", "lo<= hi", "hi ≥ lo", "hi≥lo", "hi >= lo", "hi>=lo", "h : lo ≤ hi", "h : lo <= hi"]
+lesson = "31-02"
+hint = "the second theorem of each demo passes; compare its hypotheses with the first's"
+
+[true_without_fact]
+answer = ["no"]
+lesson = "31-02"
+hint = "try lo = 8 and hi = 3 in ℕ, where 3 - 8 is 0"
+
+[why]
+answer = ["A", "a"]
+lesson = "31-02"
+hint = "zify did change the goal; ask what it changed and what it left"

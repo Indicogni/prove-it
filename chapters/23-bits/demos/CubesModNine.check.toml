@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-02 two-handed math pair "cubes modulo 9": bv_decide refutes the 64-bit version of the
+# classical fact n^3 mod 9 in {0, 1, 8} with x = 2^64 - 1 (its cube wraps to 2^64 - 1, which is
+# 6 mod 9, because 9 does not divide 2^64). Contrast OddSquare: 8 divides 2^64, so the remainder
+# mod 8 survives the wrap. Pinned (kind missing, open-23-engine-requests §2); error recovery leaves
+# sorryAx. The exercise 23-02-ex2m pins the same x as a theorem with another name.
+expect = "sorry CubesModNine.cube_mod_nine_word"
+version_scoped = true

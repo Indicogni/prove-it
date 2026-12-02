@@ -1,0 +1,7 @@
+25-01-ex1  TombstoneSquare.lean  (theorem view_delete, theorem get_eq_view, theorem view_modify, theorem view_put_delete)
+elaborated: no errors
+chapters/25-refinement/exercises/01-ex1-the-tombstone-square/TombstoneSquare.lean:58:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/01-ex1-the-tombstone-square/TombstoneSquare.lean:63:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/01-ex1-the-tombstone-square/TombstoneSquare.lean:80:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/01-ex1-the-tombstone-square/TombstoneSquare.lean:86:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry view_delete get_eq_view view_modify view_put_delete); fill the GAP regions next

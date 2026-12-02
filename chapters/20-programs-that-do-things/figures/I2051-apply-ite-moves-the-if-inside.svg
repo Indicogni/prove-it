@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 398" role="img">
+  <title>Used from right to left, apply_ite moves the function out of both branches of an if, so one pure ends up around the whole if</title>
+  <desc>Two trees, one above the other. Before: the root is if c ≥ 500, with two branches; each branch is pure, above yield, above a leaf: __s + 1 on the left, __s on the right (__s is the state, a name Lean made up). An arrow labelled simp only [← apply_ite], twice, leads down. After: the root is pure, above yield, above if c ≥ 500, whose two branches are the leaves __s + 1 and __s. A note says: this is the shape the loop-to-fold lemma matches, one pure around one yield.</desc>
+  <defs><marker id="i2051ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="fig-label" x="8" y="16">BEFORE: an if around two pures</text>
+  <g class="fig-card"><rect x="95.0" y="26" width="110" height="22" rx="4"/></g>
+  <text class="fig-goal" x="150" y="41" text-anchor="middle">if c ≥ 500</text>
+  <line class="fig-line" x1="150" y1="48" x2="80" y2="66"/>
+  <line class="fig-line" x1="150" y1="48" x2="220" y2="66"/>
+  <g class="fig-card"><rect x="45.0" y="66" width="70" height="22" rx="4"/></g>
+  <text class="fig-goal" x="80" y="81" text-anchor="middle">pure</text>
+  <g class="fig-card"><rect x="185.0" y="66" width="70" height="22" rx="4"/></g>
+  <text class="fig-goal" x="220" y="81" text-anchor="middle">pure</text>
+  <line class="fig-line" x1="80" y1="88" x2="80" y2="100"/>
+  <line class="fig-line" x1="220" y1="88" x2="220" y2="100"/>
+  <g class="fig-card"><rect x="45.0" y="100" width="70" height="22" rx="4"/></g>
+  <text class="fig-goal" x="80" y="115" text-anchor="middle">yield</text>
+  <g class="fig-card"><rect x="185.0" y="100" width="70" height="22" rx="4"/></g>
+  <text class="fig-goal" x="220" y="115" text-anchor="middle">yield</text>
+  <line class="fig-line" x1="80" y1="122" x2="80" y2="134"/>
+  <line class="fig-line" x1="220" y1="122" x2="220" y2="134"/>
+  <g class="fig-card"><rect x="45.0" y="134" width="70" height="22" rx="4"/></g>
+  <text class="fig-ink" x="80" y="149" text-anchor="middle">__s + 1</text>
+  <g class="fig-card"><rect x="185.0" y="134" width="70" height="22" rx="4"/></g>
+  <text class="fig-ink" x="220" y="149" text-anchor="middle">__s</text>
+  <path class="fig-arrow" d="M150 166 V194" marker-end="url(#i2051ah)"/>
+  <text class="fig-accent" x="158" y="178">simp only</text>
+  <text class="fig-accent" x="158" y="192">[← apply_ite]</text>
+  <text class="fig-muted" x="142" y="184" text-anchor="end">used twice</text>
+  <text class="fig-label" x="8" y="214">AFTER: one pure, the if inside</text>
+  <g class="fig-card"><rect x="115.0" y="224" width="70" height="22" rx="4"/></g>
+  <text class="fig-goal" x="150" y="239" text-anchor="middle">pure</text>
+  <line class="fig-line" x1="150" y1="246" x2="150" y2="258"/>
+  <g class="fig-card"><rect x="115.0" y="258" width="70" height="22" rx="4"/></g>
+  <text class="fig-goal" x="150" y="273" text-anchor="middle">yield</text>
+  <line class="fig-line" x1="150" y1="280" x2="150" y2="292"/>
+  <g class="fig-card"><rect x="95.0" y="292" width="110" height="22" rx="4"/></g>
+  <text class="fig-goal" x="150" y="307" text-anchor="middle">if c ≥ 500</text>
+  <line class="fig-line" x1="150" y1="314" x2="80" y2="332"/>
+  <line class="fig-line" x1="150" y1="314" x2="220" y2="332"/>
+  <g class="fig-card"><rect x="45.0" y="332" width="70" height="22" rx="4"/></g>
+  <text class="fig-ink" x="80" y="347" text-anchor="middle">__s + 1</text>
+  <g class="fig-card"><rect x="185.0" y="332" width="70" height="22" rx="4"/></g>
+  <text class="fig-ink" x="220" y="347" text-anchor="middle">__s</text>
+  <text class="fig-muted" x="150" y="376" text-anchor="middle">the shape the loop-to-fold lemma matches:</text>
+  <text class="fig-muted" x="150" y="390" text-anchor="middle">one pure around one yield</text>
+</svg>

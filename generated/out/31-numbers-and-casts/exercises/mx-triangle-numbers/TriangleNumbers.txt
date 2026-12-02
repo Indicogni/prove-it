@@ -1,0 +1,5 @@
+31-mx  TriangleNumbers.lean  (theorem two_mul_sumTo, theorem sumTo_rat)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/mx-triangle-numbers/TriangleNumbers.lean:30:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/mx-triangle-numbers/TriangleNumbers.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

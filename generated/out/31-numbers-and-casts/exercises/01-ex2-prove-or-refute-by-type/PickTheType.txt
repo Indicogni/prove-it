@@ -1,0 +1,9 @@
+31-01-ex2  PickTheType.lean  (theorem mid_le_hi, theorem mid_le_hi_neg, theorem mid_lt_hi, theorem mid_lt_hi_neg, theorem half_back, theorem half_back_neg)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/01-ex2-prove-or-refute-by-type/PickTheType.lean:18:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/01-ex2-prove-or-refute-by-type/PickTheType.lean:24:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/01-ex2-prove-or-refute-by-type/PickTheType.lean:30:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/01-ex2-prove-or-refute-by-type/PickTheType.lean:36:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/01-ex2-prove-or-refute-by-type/PickTheType.lean:42:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/01-ex2-prove-or-refute-by-type/PickTheType.lean:48:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

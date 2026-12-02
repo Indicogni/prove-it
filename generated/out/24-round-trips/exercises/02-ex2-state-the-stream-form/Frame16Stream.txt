@@ -1,0 +1,5 @@
+24-02-ex2  Frame16Stream.lean  (theorem streamRoundTrip_decodeFrame16, statement StreamRoundTrip)
+elaborated: no errors
+chapters/24-round-trips/exercises/02-ex2-state-the-stream-form/Frame16Stream.lean:59:4: warning: declaration uses `sorry`
+chapters/24-round-trips/exercises/02-ex2-state-the-stream-form/Frame16Stream.lean:64:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Review 30 (policy lesson 30-05, the chapter's last). One flaw, explained in the protected
+# REVIEW-ANSWER.md beside the solution (never here: this file ships to learners). The proof region
+# starts at the theorem's header (AUTHORING §7.6 exception). No `locked` key: with it the starter
+# fails its own frame (DECISIONS/open-20-review-statement-lock.md); the protected hidden fragment
+# pins the statement instead, and the course check below the region gives the starter outcome.
+expect       = "error type-mismatch"
+goal         = "pass"
+witness      = "none reason=no hypotheses: the statement holds for every pair of counts"
+hypotheses   = "all-used"
+axioms       = "standard"
+search       = true
+hidden       = "Hidden.lean"
+tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp?", "simp_all", "omega", "decide", "grind"]

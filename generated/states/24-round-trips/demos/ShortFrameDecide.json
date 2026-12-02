@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [16, 2, 16, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  decodeLoose [5, 7, 8] = none\nis false",
+     "severity": "error",
+     "range": [16, 2, 16, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "ShortFrameDecide.decodeLoose_rejects_short",
+   "closed": [],
+   "before":
+   [{"text": "⊢ decodeLoose [5, 7, 8] = none",
+     "target": "decodeLoose [5, 7, 8] = none",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "24-round-trips/demos/ShortFrameDecide",
+ "decl": "ShortFrameDecide.decodeLoose_rejects_short"}

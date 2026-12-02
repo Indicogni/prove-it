@@ -1,0 +1,4 @@
+35-01-ex1  TwiceReciprocal.lean  (theorem twoOver_tendsTo_zero)
+elaborated: no errors
+math/chapters/35-limits/exercises/01-ex1-twice-the-reciprocal/TwiceReciprocal.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry twoOver_tendsTo_zero); fill the GAP regions next

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 25-04 warm-up: the accumulator lemma of a counting loop and the `@[csimp]` theorem built on it.
+# The attribute sits on the locked header, outside the GAPs (banned in learner regions, §7.9).
+expect     = "sorry countErrorsAcc_eq countErrors_eq_countErrorsTR"
+goal       = "pass"
+locked     = ["countErrorsAcc_eq", "countErrors_eq_countErrorsTR"]
+axioms     = "standard"
+witness    = "none reason=no hypotheses: both theorems are about every log and every count"
+hypotheses = "all-used"
+# fun_induction, `induction … using countErrorsAcc.induct` and a term that applies `countErrorsAcc.induct` all
+# generalize the accumulator for the learner; the item practises doing it by hand.
+tactics_deny = ["fun_induction", "induction-using"]
+forbid_local = { countErrorsAcc_eq = ["countErrorsAcc.induct", "countErrorsAcc.induct_unfolding"] }

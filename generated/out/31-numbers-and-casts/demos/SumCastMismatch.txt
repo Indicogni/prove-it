@@ -1,0 +1,9 @@
+31-numbers-and-casts/demos/SumCastMismatch  SumCastMismatch.lean
+elaborated: 1 error (line 24: Type mismatch)
+math/chapters/31-numbers-and-casts/demos/SumCastMismatch.lean:24:2: error: Type mismatch
+  h
+has type
+  ↑(a + b) = 5
+but is expected to have type
+  ↑a + ↑b = 5
+as expected: error type-mismatch

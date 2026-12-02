@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-01-ex2 · model answer
+
+`pick_empty` holds by computation: the check `0 < #[].size` fails, so `pick` returns `none`, and `rfl` sees it. For `pick_some`, `unfold pick` exposes the `if`, and `simp [h]` uses `h : 0 < backends.size` to take the `then` branch, after which `some` of the read is the witness for `∃ b`. For `pick_second_round`, the pool is not empty because `n < backends.size` (`omega` gives `hpos`); `simp` removes the `if` with `hpos` and rewrites the index with `Nat.add_mod_right` (adding the divisor keeps the remainder) and `Nat.mod_eq_of_lt h` (a number below the divisor is its own remainder). `rw` cannot do that last step, because the read carries a proof about the very index being rewritten; `simp` rewrites the index and its proof together. The theorems say nothing about health checks, weights or what happens when the pool changes between two requests.

@@ -1,0 +1,6 @@
+25-mx  RunLengthLog.lean  (theorem expand_push, theorem push_inv, theorem expand_pushAll)
+elaborated: no errors
+chapters/25-refinement/exercises/mx-run-length-log/RunLengthLog.lean:50:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/mx-run-length-log/RunLengthLog.lean:56:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/mx-run-length-log/RunLengthLog.lean:62:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry expand_push push_inv expand_pushAll push_inv_witness); fill the GAP regions next

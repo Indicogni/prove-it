@@ -1,0 +1,10 @@
+35-limits/demos/FixedThreshold  FixedThreshold.lean
+elaborated: 1 error (line 18: unsolved goals)
+math/chapters/35-limits/demos/FixedThreshold.lean:18:51: error: unsolved goals
+case h
+ε : ℝ
+hε : ε > 0
+n : ℕ
+hn : n ≥ 100
+⊢ |1 / (↑n + 1)| < ε
+as expected: unsolved

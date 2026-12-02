@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+expect          = "sorry IsFirstMatch holds_ref holds_absent holds_family kills_later kills_sound_only kills_wrong_cell kills_past_end kills_family before_of found_of bound_of findIdx_correct"
+goal            = "pass"
+learner_defs    = ["IsFirstMatch"]
+locked          = ["holds_ref", "holds_absent", "holds_family", "kills_later", "kills_sound_only", "kills_wrong_cell", "kills_past_end", "kills_family", "before_of", "found_of", "bound_of", "findIdx_correct"]
+kills           = ["holds_ref", "holds_absent", "holds_family", "kills_later", "kills_sound_only", "kills_wrong_cell", "kills_past_end", "kills_family"]
+vocabulary      = ["FirstMatch.readAt", "List.length"]
+witness         = ["findIdx_run_witness", "findIdx_absent_witness"]
+hypotheses      = "all-used"
+axioms          = "standard"
+hidden          = "Hidden.lean"
+banned          = "gate"

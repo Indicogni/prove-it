@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 25-05 read-the-error: the shrunk counterexample kept as a regression `#guard`; it fails
+# until `Imp.compact` keeps a tombstone that still hides an older write.
+expect = "error guard-failed"

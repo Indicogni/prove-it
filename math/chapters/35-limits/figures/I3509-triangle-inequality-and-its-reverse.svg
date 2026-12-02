@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 284" role="img">
+  <title>The triangle inequality: a detour through y is never shorter than going from x to z directly; its reverse: two sizes differ by at most the distance between the numbers</title>
+  <desc>Two number lines. Upper line: three points x, y and z, with y to the right of z. A long accent arc from x to z is labelled |x − z|, the direct way. Two arcs, from x to y and from y back to z, are labelled |x − y| and |y − z|, the detour. Below: |x − z| ≤ |x − y| + |y − z|, a detour is never shorter. Lower line: b to the left of 0, and a to the right of 0. The distance from 0 to a is |a|, the size of a; from b to 0 is |b|; the accent arc below, from b to a, is |a − b|, much longer than |a| − |b| here, because a and b lie on opposite sides of 0. Below: |a| − |b| ≤ |a − b|, two sizes differ by at most the distance between the numbers; the two sides are equal only when b lies between 0 and a.</desc>
+  <defs>
+    <marker id="ah3509" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="8" y="14">THE TRIANGLE INEQUALITY</text>
+  <line class="fig-line" x1="14" y1="78" x2="288" y2="78"/>
+  <circle class="fig-dot" cx="40" cy="78" r="3"/>
+  <circle class="fig-dot" cx="170" cy="78" r="3"/>
+  <circle class="fig-dot" cx="250" cy="78" r="3"/>
+  <text class="fig-goal" x="40" y="96" text-anchor="middle">x</text>
+  <text class="fig-goal" x="170" y="96" text-anchor="middle">z</text>
+  <text class="fig-goal" x="250" y="96" text-anchor="middle">y</text>
+  <path class="fig-line-accent" d="M40 72 Q105 44 170 72" marker-end="url(#ah3509)"/>
+  <text class="fig-label" x="105" y="46" text-anchor="middle">|x − z|</text>
+  <path class="fig-arrow" d="M40 84 Q145 128 250 84" marker-end="url(#ah3509)"/>
+  <path class="fig-arrow" d="M250 72 Q210 40 170 72" marker-end="url(#ah3509)"/>
+  <text class="fig-ink" x="145" y="122" text-anchor="middle">|x − y|</text>
+  <text class="fig-ink" x="222" y="42" text-anchor="middle">|y − z|</text>
+  <text class="fig-goal" x="150" y="144" text-anchor="middle">|x − z| ≤ |x − y| + |y − z|</text>
+  <text class="fig-tag" x="8" y="160">ITS REVERSE</text>
+  <path class="fig-arrow" d="M110 180 H250" marker-start="url(#ah3509)" marker-end="url(#ah3509)"/>
+  <text class="fig-ink" x="180" y="174" text-anchor="middle">|a|</text>
+  <line class="fig-line" x1="14" y1="200" x2="288" y2="200"/>
+  <circle class="fig-dot" cx="40" cy="200" r="3"/>
+  <circle class="fig-dot" cx="110" cy="200" r="3"/>
+  <circle class="fig-dot" cx="250" cy="200" r="3"/>
+  <text class="fig-goal" x="40" y="218" text-anchor="middle">b</text>
+  <text class="fig-goal" x="110" y="218" text-anchor="middle">0</text>
+  <text class="fig-goal" x="250" y="218" text-anchor="middle">a</text>
+  <text class="fig-ink" x="75" y="192" text-anchor="middle">|b|</text>
+  <path class="fig-line-accent" d="M40 226 Q145 258 250 226" marker-end="url(#ah3509)"/>
+  <text class="fig-label" x="145" y="256" text-anchor="middle">|a − b|, from b to a</text>
+  <text class="fig-goal" x="150" y="278" text-anchor="middle">|a| − |b| ≤ |a − b|</text>
+</svg>

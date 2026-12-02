@@ -1,0 +1,6 @@
+34-ai1  TriangleContract.lean  (theorem triangle_three, theorem triangle_zero, theorem two_mul_triangle, def triangle)
+elaborated: no errors
+math/chapters/34-combinatorics/ai/1-off-by-one-range/TriangleContract.lean:19:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/ai/1-off-by-one-range/TriangleContract.lean:25:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/ai/1-off-by-one-range/TriangleContract.lean:31:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

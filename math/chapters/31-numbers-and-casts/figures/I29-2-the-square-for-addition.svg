@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>Frame 2: adding then casting and casting then adding end at the same real number, and a lemma says so</title>
+  <desc>Frame 2 of 3. A square of arrows. Top left: a and b, natural numbers. Top right: a + b, added in ℕ. Bottom left: ↑a and ↑b, the two numbers cast into ℝ. Bottom right: one point where both paths end. The top arrow is addition in ℕ and the right arrow casts the sum, which gives ↑(a + b). The left arrow casts each number and the bottom arrow is addition in ℝ, which gives ↑a + ↑b. Both paths end at the same point, marked with a check and the words paths meet, for every a and b. The lines below say this is a theorem, Nat.cast_add, not a definition, and that Nat.cast_mul draws the same square for multiplication.</desc>
+  <defs>
+    <marker id="i29b" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="15">2 · ADDITION: THE TWO PATHS MEET</text>
+  <text class="fig-goal" x="62" y="52" text-anchor="middle">a, b</text>
+  <text class="fig-muted" x="62" y="66" text-anchor="middle">in ℕ</text>
+  <text class="fig-goal" x="238" y="52" text-anchor="middle">a + b</text>
+  <text class="fig-muted" x="238" y="66" text-anchor="middle">in ℕ</text>
+  <text class="fig-goal" x="62" y="180" text-anchor="middle">↑a, ↑b</text>
+  <text class="fig-muted" x="62" y="194" text-anchor="middle">in ℝ</text>
+  <circle class="fig-dot" cx="238" cy="176" r="5"/>
+  <text class="fig-closed" x="238" y="200" text-anchor="middle">✓ paths meet</text>
+  <path class="fig-arrow" d="M92 48 L198 48" marker-end="url(#i29b)"/>
+  <text class="fig-label" x="145" y="40" text-anchor="middle">add in ℕ</text>
+  <path class="fig-arrow" d="M62 74 L62 160" marker-end="url(#i29b)"/>
+  <text class="fig-label" x="70" y="120">cast each</text>
+  <path class="fig-arrow" d="M238 74 L238 164" marker-end="url(#i29b)"/>
+  <text class="fig-label" x="230" y="104" text-anchor="end">cast the sum</text>
+  <text class="fig-muted" x="230" y="120" text-anchor="end">↑(a + b)</text>
+  <path class="fig-arrow" d="M96 176 L226 176" marker-end="url(#i29b)"/>
+  <text class="fig-label" x="160" y="168" text-anchor="middle">add in ℝ</text>
+  <text class="fig-muted" x="160" y="192" text-anchor="middle">↑a + ↑b</text>
+  <text class="fig-ink" x="150" y="232" text-anchor="middle">for every a and b: a theorem, Nat.cast_add,</text>
+  <text class="fig-ink" x="150" y="248" text-anchor="middle">not a definition</text>
+  <text class="fig-muted" x="150" y="272" text-anchor="middle">Nat.cast_mul draws the same square for ×</text>
+</svg>

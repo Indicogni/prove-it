@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-03: the `#check` card for `Bool.toNat` (AUTHORING §3.7 rule 6) and the four rows of `^^`
+# (xor on Bool, syntax kind `Bool.«term_^^_»` on the pin). Pinned by #guard_msgs.
+expect = "pass"

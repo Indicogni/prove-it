@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 34-02 read-the-error: after the rewrites the goal is nonlinear, `k * (k + 1) + 2 * (k + 1) =
+# (k + 1) * (k + 1 + 1)`; omega treats each product of variables as an opaque atom and reports a
+# possible counterexample over the atoms. The lesson's fix is `ring` (31-03).
+expect = "error omega-failed"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 33-02 COMMIT a reveal and :::read-the-error (math-express first meeting with termination;
+# recall of 09-03 on the math path): no argument shrinks structurally and no measure is found;
+# the message ends "Please use `termination_by` to specify a decreasing measure."
+expect = "error termination-failed"

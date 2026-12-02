@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Policy-engine capstone, part 3. Write verdict = "accept" or "reject", and evidence = the ./prove
+# command whose output decides it, naming the reply's Lean file from the repository root:
+# evidence = "./prove <command> capstones/policy-engine/impl/agent-handoff/PolicySlice.lean …"
+
+[handoff]
+verdict  = ""
+evidence = ""

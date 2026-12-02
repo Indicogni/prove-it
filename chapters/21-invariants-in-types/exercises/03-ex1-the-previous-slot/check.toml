@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 21-03 warm-up, a definition item graded by kills (§5.1): the learner writes `prevSlot` and proves
+# three closed evaluations about it, written with constructors only (no supplied definition is
+# named in them). The single-slot buffer is the edge case.
+expect       = "sorry prevSlot kills_middle kills_wrap kills_single kills_first kills_last"
+goal         = "pass"
+learner_defs = ["prevSlot"]
+locked       = ["kills_middle", "kills_wrap", "kills_single", "kills_first", "kills_last"]
+kills        = ["kills_middle", "kills_wrap", "kills_single", "kills_first", "kills_last"]
+vocabulary   = ["if", "Fin", "HSub.hSub"]
+witness      = "none reason=closed statements with no hypotheses"
+hypotheses   = "all-used"

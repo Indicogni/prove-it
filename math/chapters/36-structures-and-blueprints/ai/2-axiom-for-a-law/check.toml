@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# AI item 36-ai2 (review, flawed: axiom-smuggled; revealed by `./prove axioms`). The assistant's
+# definitions, axiom, instance and check sit outside the GAP regions and are not locked, so the
+# declared axiom is evidence, not a failure. The learner proves the law and shows that a one-entry
+# typo makes the same statement false. Policy lesson 36-05.
+expect     = "sorry draft_not_assoc mul_assoc_proved"
+goal       = "pass"
+locked     = ["draft_not_assoc", "mul_assoc_proved"]
+witness    = "none reason=neither locked theorem has hypotheses: one is a negation about a fixed table, the other a law over all triples of the three rotations"
+hypotheses = "all-used"
+axioms     = "standard"

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 36-01-ex1 warm-up (stage IV: blank proof from a locked statement). The class is supplied; the
+# learner's proof uses its laws only.
+expect     = "sorry inv_mul_cancel_left"
+goal       = "pass"
+locked     = ["inv_mul_cancel_left"]
+witness    = "none reason=the theorem has no hypotheses beyond the MyGroup instance, which examples/RotMyGroup.lean shows exists"
+hypotheses = "all-used"

@@ -1,0 +1,15 @@
+20-programs-that-do-things/demos/OkFoldAttempt  OkFoldAttempt.lean
+elaborated: 1 error (line 26: omega could not prove the goal:)
+chapters/20-programs-that-do-things/demos/OkFoldAttempt.lean:26:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a + b - d - e ≥ 1
+where
+ a := ↑acc
+ b := ↑(if c < 400 then okIn cs + 1 else okIn cs)
+ d := ↑(if c < 400 then acc + 1 else acc)
+ e := ↑(okIn cs)
+as expected: error omega-failed

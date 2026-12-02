@@ -1,0 +1,5 @@
+30-05-ex3  TwoRoutes.lean  (theorem cast_route, theorem cast_route_real)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/05-ex3-two-routes-to-the-cast/TwoRoutes.lean:15:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/05-ex3-two-routes-to-the-cast/TwoRoutes.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cast_route cast_route_real); fill the GAP regions next

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the failed attempt,
+# chapters/22-hoare-triples/demos/UploadNoBound.lean, in your editor first.
+
+# In UploadNoBound, which obligation of the loop rule fails? Write start, step or finish.
+[failing_obligation]
+answer = ""
+
+# At the line marked u1, after `intro s hinv ht`: copy the type of `ht` as Lean prints it.
+[failed_condition]
+answer = ""
+
+# The fact about offset and size that the invariant is missing, written about the state s
+# (for example `s.acks = s.offset`).
+[missing_fact]
+answer = ""

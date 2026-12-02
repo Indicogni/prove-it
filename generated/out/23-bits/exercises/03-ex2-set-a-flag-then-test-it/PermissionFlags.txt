@@ -1,0 +1,5 @@
+23-03-ex2  PermissionFlags.lean  (theorem hasFlag_setFlag_write, theorem setFlag_write_keeps_exec)
+elaborated: no errors
+chapters/23-bits/exercises/03-ex2-set-a-flag-then-test-it/PermissionFlags.lean:32:8: warning: declaration uses `sorry`
+chapters/23-bits/exercises/03-ex2-set-a-flag-then-test-it/PermissionFlags.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry hasFlag_setFlag_write setFlag_write_keeps_exec); fill the GAP regions next

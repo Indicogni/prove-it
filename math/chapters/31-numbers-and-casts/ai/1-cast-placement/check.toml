@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# AI item 31-ai1 (flawed: wrong-type; revealed by kills). The assistant's definition and theorem
+# sit outside the GAP regions; the learner proves where the two definitions agree, the kill at the
+# empty list, and the refutation of "equivalent". Policy lesson 31-02 (README `lesson:`).
+expect          = "sorry"
+goal            = "pass"
+locked          = ["lastIndexAI_succ", "ai_agrees_pos", "kill_at_zero", "not_equivalent"]
+kills           = ["kill_at_zero", "not_equivalent"]
+witness         = ["ai_agrees_witness"]
+witness_applies = { ai_agrees_witness = "ai_agrees_pos" }
+hypotheses      = "all-used"

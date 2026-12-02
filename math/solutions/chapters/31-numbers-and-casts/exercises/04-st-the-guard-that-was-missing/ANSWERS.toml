@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 31-04-st, read from generated/out/31-numbers-and-casts/demos/
+# FieldSimpNeedsGuard.txt and NlinarithNeedsAHint.txt. The engine trims and collapses runs of
+# spaces but does not remove them, so each goal is listed with and without spaces around its
+# operators.
+
+[goal_left]
+answer = ["x / x = 1", "x/x = 1", "x / x=1", "x/x=1", "⊢ x / x = 1"]
+lesson = "31-04"
+hint = "the report prints the context, then a line that starts with ⊢; copy what follows it."
+
+[lhs_at_zero]
+answer = ["0", "(0 : ℝ)", "0 / 0 = 0"]
+lesson = "31-04"
+hint = "x / x at x = 0 is 0 / 0; the junk-value demo of lesson 31-04 gives the value of a division by zero."
+
+[negated_goal]
+answer = ["a ^ 2 + b ^ 2 < 2 * a * b", "a^2 + b^2 < 2 * a * b", "a ^ 2 + b ^ 2 < 2*a*b", "a^2+b^2<2*a*b", "a ^ 2 + b ^ 2<2 * a * b", "a✝ : a ^ 2 + b ^ 2 < 2 * a * b", "2 * a * b > a ^ 2 + b ^ 2"]
+lesson = "31-04"
+hint = "look for the hypothesis named a✝ in the second report: it is the goal, turned around."
+
+[hint]
+answer = ["A", "a"]
+lesson = "31-04"
+hint = "which square, expanded, holds a term -2 * a * b, the term the goal needs to cancel?"

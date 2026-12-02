@@ -1,0 +1,4 @@
+30-05-st  TwoErrors.lean  (theorem diff_nonneg_as_int, theorem diff_nonneg_as_int_witness)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/05-st-two-errors-one-cause/TwoErrors.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry diff_nonneg_as_int diff_nonneg_as_int_witness); fill the GAP regions next

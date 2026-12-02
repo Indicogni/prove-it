@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-01. A hole `_` makes Lean print its context. In `namedHoles` the `then` branch holds
+# `h : 2 < fields.size` and the `else` branch `h : ¬2 < fields.size` (Lean reports the `else` hole
+# first); in `plainHoles` neither branch holds anything about the size. Both are kept with `sorry`.
+expect = "sorry namedHoles plainHoles"

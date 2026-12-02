@@ -1,0 +1,4 @@
+23-04-ex1  MidSafeRange.lean  (theorem midSafe_in_range, theorem midSafe_in_range_witness)
+elaborated: no errors
+chapters/23-bits/exercises/04-ex1-the-safe-midpoint-in-range/MidSafeRange.lean:16:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry midSafe_in_range midSafe_in_range_witness); fill the GAP regions next

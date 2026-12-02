@@ -1,0 +1,17 @@
+23-bits/demos/ForgotSubLemma  ForgotSubLemma.lean
+elaborated: 1 error (line 20: omega could not prove the goal:)
+chapters/23-bits/demos/ForgotSubLemma.lean:20:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+  a - b - d ≤ -1
+where
+ a := ↑bal.toNat
+ b := ↑cost.toNat
+ c := ↑(bal - cost).toNat
+ d := ↑fee.toNat
+as expected: error omega-failed

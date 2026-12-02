@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 31-05-st, read from generated/out/31-numbers-and-casts/demos/GcongrWrongShape.txt
+# (four goals: case c0 `0 ≤ a`, case b0 `0 ≤ b`, case h₁ `c ≤ b`, case h₂ `a ≤ c`). The fix in
+# question 4 is examples/GcongrShapes.lean (`rw [mul_comm b c]`, then `gcongr`).
+
+[side_case]
+answer = ["b0", "case b0", "b₀"]
+lesson = "31-05"
+
+[wrong_pair_case]
+answer = ["h₁", "h1", "case h₁", "case h1"]
+lesson = "31-05"
+
+[which_follow]
+answer = ["D", "d"]
+lesson = "31-05"
+
+[fix]
+answer = ["B", "b"]
+lesson = "31-05"

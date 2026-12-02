@@ -1,0 +1,57 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to": "exec 10 (Cmd.seq feeStep (Cmd.seq capStep totalStep)) big",
+     "from": "exec 10 charge big",
+     "by": "rfl"},
+    {"to":
+     "match exec 9 feeStep big with | some s₁ => exec 9 (Cmd.seq capStep totalStep) s₁ | none => none",
+     "from": "exec 10 (Cmd.seq feeStep (Cmd.seq capStep totalStep)) big",
+     "by": "rfl"},
+    {"to":
+     "exec 9 (Cmd.seq capStep totalStep) { amount := 50000, fee := 1500, total := 0 }",
+     "from":
+     "match exec 9 feeStep big with | some s₁ => exec 9 (Cmd.seq capStep totalStep) s₁ | none => none",
+     "by": "rfl"},
+    {"to":
+     "match exec 8 capStep { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 8 totalStep s₁ | none => none",
+     "from":
+     "exec 9 (Cmd.seq capStep totalStep) { amount := 50000, fee := 1500, total := 0 }",
+     "by": "rfl"},
+    {"to": "exec 8 totalStep { amount := 50000, fee := 500, total := 0 }",
+     "from":
+     "match exec 8 capStep { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 8 totalStep s₁ | none => none",
+     "by": "rfl"},
+    {"to": "some { amount := 50000, fee := 500, total := 50500 }",
+     "from": "exec 8 totalStep { amount := 50000, fee := 500, total := 0 }",
+     "by": "rfl"}],
+   "id": "budget-10"},
+  {"stuck": null,
+   "steps":
+   [{"to":
+     "match exec 2 feeStep big with | some s₁ => exec 2 (Cmd.seq capStep totalStep) s₁ | none => none",
+     "from": "exec 3 charge big",
+     "by": "rfl"},
+    {"to":
+     "exec 2 (Cmd.seq capStep totalStep) { amount := 50000, fee := 1500, total := 0 }",
+     "from":
+     "match exec 2 feeStep big with | some s₁ => exec 2 (Cmd.seq capStep totalStep) s₁ | none => none",
+     "by": "rfl"},
+    {"to":
+     "match exec 1 capStep { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 1 totalStep s₁ | none => none",
+     "from":
+     "exec 2 (Cmd.seq capStep totalStep) { amount := 50000, fee := 1500, total := 0 }",
+     "by": "rfl"},
+    {"to":
+     "match exec 0 (Cmd.assign fun s => { s with fee := 500 }) { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 1 totalStep s₁ | none => none",
+     "from":
+     "match exec 1 capStep { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 1 totalStep s₁ | none => none",
+     "by": "rfl"},
+    {"to": "none",
+     "from":
+     "match exec 0 (Cmd.assign fun s => { s with fee := 500 }) { amount := 50000, fee := 1500, total := 0 } with | some s₁ => exec 1 totalStep s₁ | none => none",
+     "by": "rfl"}],
+   "id": "budget-3"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/22-hoare-triples/examples/ChargeRun.lean"}

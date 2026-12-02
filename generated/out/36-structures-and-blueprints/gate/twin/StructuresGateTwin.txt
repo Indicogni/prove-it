@@ -1,0 +1,20 @@
+36-gate-twin  StructuresGateTwin.lean  (theorem RightGroup.inv_mul_cancel, theorem RightGroup.one_mul, theorem holds_id, theorem holds_diag, theorem holds_family, theorem kills_double, theorem kills_square, theorem kills_zero, theorem kills_shear, theorem kills_family, theorem respects_add, theorem id_on_prod, theorem fst_of_diag, theorem cast_of_fst, theorem cast_of_neg, theorem diag_of_neg, def IsRingHom)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:31:4: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:41:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:47:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:55:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:61:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:67:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:73:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:79:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:85:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:91:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:97:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:103:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:112:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:118:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:124:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:130:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/twin/StructuresGateTwin.lean:136:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

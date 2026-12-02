@@ -1,0 +1,69 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 464" role="img">
+  <title>The diagonal set D answers each diagonal question the other way, so D differs from every set f a at the element a, and no f : α → Set α hits D</title>
+  <desc>Panel one: a table with one row for each set f a and one column for each element of α; four of them are shown, a, b, c and d, standing for elements of any type, countable or not. Each cell says whether the column's element is in or out of the row's set. Row f a reads in, out, in, out. Row f b reads out, out, in, in. Row f c reads in, in, in, out. Row f d reads out, in, out, out. The diagonal cells, where the column's element is the row's own element, are boxed: in for a and f a, out for b and f b, in for c and f c, out for d and f d. Below a rule, the row D = {x | x ∉ f x} flips each boxed entry, with an arrow from each boxed cell down to its flipped cell: out, in, out, in. The table only illustrates; the proof never decides whether any cell is in or out. Panel two, one cell decides: suppose f a = D for some a, and look only at the cell in row f a and column a. That cell says whether a ∈ f a. D's entry in column a says the opposite, and f a = D says they are the same entry. They cannot be both, so no a has f a = D: f misses D. A note says the proof never decides a cell: it only shows the two cells cannot be equal.</desc>
+  <defs>
+    <marker id="i102ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">D = {x | x ∉ f x}: flip the diagonal</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">cell: column in or out of the row's set</text>
+  <rect class="fig-fill" x="6" y="44" width="288" height="226" rx="10"/>
+  <text class="fig-label" x="16" y="62">THE SETS f x, ONE ROW EACH</text>
+  <text class="fig-goal" x="96" y="82" text-anchor="middle">a</text>
+  <text class="fig-goal" x="146" y="82" text-anchor="middle">b</text>
+  <text class="fig-goal" x="196" y="82" text-anchor="middle">c</text>
+  <text class="fig-goal" x="246" y="82" text-anchor="middle">d</text>
+  <text class="fig-goal" x="44" y="100" text-anchor="middle">f a</text>
+  <text class="fig-ink" x="96" y="100" text-anchor="middle">in</text>
+  <text class="fig-ink" x="146" y="100" text-anchor="middle">out</text>
+  <text class="fig-ink" x="196" y="100" text-anchor="middle">in</text>
+  <text class="fig-ink" x="246" y="100" text-anchor="middle">out</text>
+  <text class="fig-goal" x="44" y="124" text-anchor="middle">f b</text>
+  <text class="fig-ink" x="96" y="124" text-anchor="middle">out</text>
+  <text class="fig-ink" x="146" y="124" text-anchor="middle">out</text>
+  <text class="fig-ink" x="196" y="124" text-anchor="middle">in</text>
+  <text class="fig-ink" x="246" y="124" text-anchor="middle">in</text>
+  <text class="fig-goal" x="44" y="148" text-anchor="middle">f c</text>
+  <text class="fig-ink" x="96" y="148" text-anchor="middle">in</text>
+  <text class="fig-ink" x="146" y="148" text-anchor="middle">in</text>
+  <text class="fig-ink" x="196" y="148" text-anchor="middle">in</text>
+  <text class="fig-ink" x="246" y="148" text-anchor="middle">out</text>
+  <text class="fig-goal" x="44" y="172" text-anchor="middle">f d</text>
+  <text class="fig-ink" x="96" y="172" text-anchor="middle">out</text>
+  <text class="fig-ink" x="146" y="172" text-anchor="middle">in</text>
+  <text class="fig-ink" x="196" y="172" text-anchor="middle">out</text>
+  <text class="fig-ink" x="246" y="172" text-anchor="middle">out</text>
+  <rect class="fig-line-accent" x="79" y="87" width="34" height="18" rx="4"/>
+  <rect class="fig-line-accent" x="129" y="111" width="34" height="18" rx="4"/>
+  <rect class="fig-line-accent" x="179" y="135" width="34" height="18" rx="4"/>
+  <rect class="fig-line-accent" x="229" y="159" width="34" height="18" rx="4"/>
+  <g class="fig-card"><rect x="79" y="219" width="34" height="18" rx="4"/></g>
+  <text class="fig-goal" x="96" y="232" text-anchor="middle">out</text>
+  <g class="fig-card"><rect x="129" y="219" width="34" height="18" rx="4"/></g>
+  <text class="fig-goal" x="146" y="232" text-anchor="middle">in</text>
+  <g class="fig-card"><rect x="179" y="219" width="34" height="18" rx="4"/></g>
+  <text class="fig-goal" x="196" y="232" text-anchor="middle">out</text>
+  <g class="fig-card"><rect x="229" y="219" width="34" height="18" rx="4"/></g>
+  <text class="fig-goal" x="246" y="232" text-anchor="middle">in</text>
+  <path class="fig-arrow" d="M75 96 L75 226" marker-end="url(#i102ah)"/>
+  <path class="fig-arrow" d="M125 120 L125 226" marker-end="url(#i102ah)"/>
+  <path class="fig-arrow" d="M175 144 L175 226" marker-end="url(#i102ah)"/>
+  <path class="fig-arrow" d="M225 168 L225 226" marker-end="url(#i102ah)"/>
+  <path class="fig-line" d="M14 206 L286 206"/>
+  <text class="fig-mid" x="44" y="232" text-anchor="middle">D</text>
+  <text class="fig-muted" x="150" y="254" text-anchor="middle">a row and a column for every element</text>
+  <text class="fig-muted" x="150" y="266" text-anchor="middle">of α, countable or not; four shown</text>
+  <rect class="fig-fill" x="6" y="280" width="288" height="142" rx="10"/>
+  <text class="fig-label" x="16" y="298">ONE CELL DECIDES</text>
+  <text class="fig-ink" x="150" y="318" text-anchor="middle">suppose f a = D, and look only at</text>
+  <text class="fig-ink" x="150" y="332" text-anchor="middle">row f a, column a:</text>
+  <g class="fig-card"><rect x="60" y="342" width="80" height="22" rx="4"/></g>
+  <text class="fig-goal" x="100" y="357" text-anchor="middle">a ∈ f a ?</text>
+  <g class="fig-card"><rect x="160" y="342" width="80" height="22" rx="4"/></g>
+  <text class="fig-goal" x="200" y="357" text-anchor="middle">a ∈ D ?</text>
+  <text class="fig-muted" x="150" y="380" text-anchor="middle">D flips this cell, and f a = D says</text>
+  <text class="fig-muted" x="150" y="394" text-anchor="middle">the two cells are one: impossible</text>
+  <text class="fig-ink" x="150" y="412" text-anchor="middle">the proof never decides a cell</text>
+  <text class="fig-goal" x="150" y="440" text-anchor="middle">D differs from every f a at column a,</text>
+  <text class="fig-goal" x="150" y="456" text-anchor="middle">so f misses D</text>
+</svg>

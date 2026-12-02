@@ -1,0 +1,7 @@
+32-sets-and-functions/demos/QuotientDecide  QuotientDecide.lean
+elaborated: 1 error (line 24: failed to synthesize)
+math/chapters/32-sets-and-functions/demos/QuotientDecide.lean:24:2: error: failed to synthesize
+  Decidable (2 ≈ 7)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

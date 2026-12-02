@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the answer is in the protected mirror
+# (solutions/chapters/23-bits/ai/1-native-decide/ANSWER.md). AI item 23-ai1, kind claim, graded in two
+# parts: a verdict with its evidence command in VERDICTS.toml (AUTHORING §5.1 kind 8), and a named
+# copy of the assistant's statement proved within the standard axioms. The assistant's theorem stays
+# in output/ (a .lean.txt fixture), so no graded file or solution holds its native_decide.
+expect     = "sorry hexValue_hexDigit_checked"
+goal       = "pass"
+locked     = ["hexValue_hexDigit_checked"]
+witness    = "none reason=the statement has no hypotheses; it is decided on every nibble"
+hypotheses = "all-used"
+axioms     = "standard"

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 23-01-ex2 (core, code lens). Two GAPs: the bridge proof under the fit condition, and a concrete
+# refutation without it. `names_used` keeps the subtraction fact in the first answer.
+# grind is refused: an unused `have` naming the lemma would satisfy names_used (open-23-names-used-dot-notation §2).
+expect     = "sorry sub_add_toNat sub_add_needs_le sub_add_toNat_witness"
+goal       = "pass"
+locked     = ["sub_add_toNat", "sub_add_needs_le", "sub_add_toNat_witness"]
+witness    = ["sub_add_toNat_witness"]
+witness_applies = { sub_add_toNat_witness = "sub_add_toNat" }
+hypotheses = "all-used"
+names_used = { sub_add_toNat = ["UInt64.toNat_sub_of_le"] }
+tactics_deny = ["bv_decide", "grind"]

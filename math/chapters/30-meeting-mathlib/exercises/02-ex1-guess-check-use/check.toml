@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 30-02-ex1 warm-up: guess a Mathlib name from the conclusion, `#check` it, use it in one line.
+# Finding the name is the exercise, so the item sets `search = true` (DECISIONS/open-30-requests.md
+# §1) and turns off every tactic that would find or avoid the name: the search tactics, `simp` in
+# all its forms, `omega`, `decide` and `grind`. Each learner proof is a single tactic. Each witness
+# applies its theorem to numbers whose hypotheses hold; `below_max` has no hypothesis. No lesson
+# prints the three names: the dictionary of 30-02 produces them.
+expect          = "sorry nonneg_product pos_sum below_max nonneg_product_witness pos_sum_witness"
+goal            = "pass"
+locked          = ["nonneg_product", "pos_sum", "below_max", "nonneg_product_witness", "pos_sum_witness"]
+witness         = ["nonneg_product_witness", "pos_sum_witness"]
+witness_applies = { nonneg_product_witness = "nonneg_product", pos_sum_witness = "pos_sum" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+one_tactic      = ["nonneg_product", "pos_sum", "below_max"]

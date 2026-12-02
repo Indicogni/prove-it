@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 20-02: the same five first moves on the same allow-list goal, at anchor m1 (key type deriving BEq) and m2 (key type deriving DecidableEq). Commit a asks about the lemma candidate. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/20-programs-that-do-things/demos/AllowListMoves.json.",
+  "anchors": [
+    {
+      "anchor": "m1",
+      "prompt": "The key type says deriving BEq. The check said yes; show the user is on the list. Which moves close the goal?",
+      "candidates": [
+        "exact h",
+        "exact List.mem_of_elem_eq_true h",
+        "rw [isAllowed, List.contains_iff_mem] at h",
+        "simpa [isAllowed] using h",
+        "simp [isAllowed, List.contains_iff_exists_mem_beq] at h"
+      ]
+    },
+    {
+      "anchor": "m2",
+      "prompt": "The same goal, but the key type says deriving DecidableEq. Which moves close it now?",
+      "candidates": [
+        "exact h",
+        "exact List.mem_of_elem_eq_true h",
+        "rw [isAllowed, List.contains_iff_mem] at h",
+        "simpa [isAllowed] using h",
+        "simp [isAllowed, List.contains_iff_exists_mem_beq] at h"
+      ]
+    }
+  ]
+}

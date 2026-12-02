@@ -1,0 +1,6 @@
+25-refinement/demos/RegressionGuard  RegressionGuard.lean
+elaborated: 1 error (line 91: Expression)
+chapters/25-refinement/demos/RegressionGuard.lean:91:0: error: Expression
+  Model.empty.replies shrunk == { log := #[] }.replies shrunk
+did not evaluate to `true`
+as expected: error guard-failed

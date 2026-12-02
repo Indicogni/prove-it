@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 33-04 :::read-the-error. `decide` checks all four residues of `ZMod 4`; over `ℕ` the `∀` has no
+# `Decidable` instance (infinitely many cases), so the message is "failed to synthesize".
+expect = "error failed-to-synthesize"

@@ -1,0 +1,4 @@
+23-01-st  WriteFits.lean  (theorem write_fits, theorem write_fits_witness)
+elaborated: no errors
+chapters/23-bits/exercises/01-st-where-h-becomes-a-nat-fact/WriteFits.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry write_fits write_fits_witness); fill the GAP regions next

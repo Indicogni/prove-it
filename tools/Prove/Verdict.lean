@@ -44,6 +44,10 @@ structure ItemResult where
   /-- Some gaps are done and some still have their markers: the progress line printed in place of
   "starter state not as expected". -/
   progress : Option String := none
+  /-- A file still in its starter state (no gap answered) of an item whose other file has left its
+  starter state, so it counts as not met (§7.8): said as "not started yet", never as "not as
+  expected" with the starter's own `sorry` lines (open-CP3S-requests §2). -/
+  waiting : Bool := false
   /-- Print information messages too (`#print`, `#check`, `#eval` output): files of the learner's
   own `my-proofs/`, which have no editor-free way to show them otherwise. -/
   showInfo : Bool := false
@@ -196,8 +200,12 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
   let missing := (fails.filter fun f => f.check == .statementLock && f.message.startsWith "no theorem named").filterMap (·.decl)
   if let some n := r.note then
     ls := ls.push (if r.met then green c n else red c n)
-  else if r.starter && !r.met && r.progress.isSome then
-    ls := ls.push s!"progress: {r.progress.getD ""}"
+  else if r.starter && r.progress.isSome then
+    -- some gaps are answered: never "as shipped", even when the left gaps' `sorry` is what
+    -- `expect` names (open-CP3S-requests §2)
+    ls := ls.push (if r.met then s!"starter state: partly done; {r.progress.getD ""}" else s!"progress: {r.progress.getD ""}")
+  else if r.starter && r.waiting then
+    ls := ls.push (red c "starter state: not started yet, while another file of this item has your work; fill its GAP regions next")
   else if r.starter && !r.met && fails.any (·.check == .markers) then
     ls := ls.push (red c "goal not met: your answers are in, but GAP markers are left")
   else if r.starter then
@@ -225,8 +233,12 @@ def renderText (c : Ctx) (r : ItemResult) : String := Id.run do
     ls := ls.push (red c s!"goal not met: expected {r.target}, got {got}; the file was not checked to its end")
   else
     ls := ls.push (red c s!"goal not met: expected {r.target}, got {got}")
+  -- a file that waits shows no failure of its own: they are the starter's (`sorry`, witnesses)
+  let showFails := (!r.met || (r.starter && r.progress.isSome)) && !(r.waiting && r.progress.isNone)
+  -- while gaps are left, their `sorry` is the progress line's, not a failure to list
+  let gapSorry := fun (f : Finding) => r.starter && r.met && f.check == .axioms && (f.message.splitOn "contains `sorry`").length > 1
   for f in r.findings do
-    if f.status == .fail && !r.met then
+    if f.status == .fail && showFails && !gapSorry f then
       ls := ls.push s!"  {f.check.slug}: {f.message}{findingWhere f}"
       if let some l := f.lesson then ls := ls.push s!"    revisit {l}: {siteBase}{l}"
     else if f.status == .advice then ls := ls.push s!"  advice: {f.message}{findingWhere f}"

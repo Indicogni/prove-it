@@ -70,6 +70,84 @@
         }
       ],
       "misread": "choice computes the preimage"
+    },
+    {
+      "id": "I3201",
+      "title": "A set is a predicate in a one-field box: `Set.ofPred` puts it in, `∈` takes it out",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-01"
+        }
+      ],
+      "misread": "the box stores the elements"
+    },
+    {
+      "id": "I3202",
+      "title": "`convert` lines up two terms and leaves each mismatch as a goal; `using n` stops it at depth n",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-03"
+        }
+      ],
+      "misread": "the goals convert leaves are always true"
+    },
+    {
+      "id": "I33b",
+      "title": "A set of natural numbers and its subtype (math variant of I33)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-01"
+        }
+      ],
+      "misread": "a set is a smaller type"
+    },
+    {
+      "id": "I3203",
+      "title": "Injective and surjective are independent: one, the other, both, neither",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-03"
+        }
+      ],
+      "misread": "onto implies one-to-one"
+    },
+    {
+      "id": "I3204",
+      "title": "`Quotient.lift`: a function on numbers gives a function on classes only when it is constant on each block",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-05"
+        }
+      ],
+      "misread": "any function on the numbers works on the classes"
+    },
+    {
+      "id": "I3205",
+      "title": "`contrapose!`: the hypothesis and the goal trade places, each negated",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "32-04"
+        }
+      ],
+      "misread": "contrapose! only negates the goal"
     }
   ]
 }

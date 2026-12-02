@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 34-05-st: the teammate's draft. `fin_cases hk` splits `k ∈ Finset.range 4` into four closed goals;
+# the third is left as `sorry`, so the file elaborates with a sorry warning.
+expect = "sorry choose_mul_factorials_three"

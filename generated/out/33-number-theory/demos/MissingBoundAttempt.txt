@@ -1,0 +1,3 @@
+33-number-theory/demos/MissingBoundAttempt  MissingBoundAttempt.lean
+elaborated: no errors
+as expected: sorry MissingBoundAttempt.cube_mod_nine

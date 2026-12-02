@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-04-st. Sources: generated/out/36-structures-and-blueprints/demos/
+# FintypeCardLagrange.txt (the failed instance), demos/LagrangeCards.lean (the statement of
+# Subgroup.card_subgroup_dvd_card) and demos/SizeCards.lean (Nat.card_eq_zero_of_infinite).
+# Evidence for the third answer: solutions/chapters/36-structures-and-blueprints/SubgroupsLagrangeEvidence.lean.
+
+# 1. The instance Lean could not find in the teammate's file, as Lean prints it.
+[missing_instance]
+answer = ["Fintype ↥H", "Fintype H", "Fintype (↥H)", "Fintype ↑H", "Fintype (H)", "Fintype ↥H.carrier"]
+lesson = "36-04"
+hint = "the line under \"failed to synthesize instance of type class\" names it"
+
+# 2. The size function in the statement of Subgroup.card_subgroup_dvd_card.
+[lagrange_size]
+answer = ["Nat.card", "@Nat.card"]
+lesson = "36-04"
+hint = "read the type on the card: what is written before ↥s and before α?"
+
+# 3. The value of Nat.card ℤ. Write the number.
+[infinite_size]
+answer = ["0", "(0)", "0 : ℕ", "(0 : ℕ)"]
+lesson = "36-04"
+hint = "ℤ has infinitely many elements; read the card for Nat.card_eq_zero_of_infinite"

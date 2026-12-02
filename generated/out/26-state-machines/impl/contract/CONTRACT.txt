@@ -1,0 +1,8 @@
+26-state-machines/impl/contract/CONTRACT  CONTRACT.lean
+elaborated: no errors
+chapters/26-state-machines/impl/contract/CONTRACT.lean:55:4: warning: declaration uses `sorry`
+chapters/26-state-machines/impl/contract/CONTRACT.lean:58:8: warning: declaration uses `sorry`
+chapters/26-state-machines/impl/contract/CONTRACT.lean:62:8: warning: declaration uses `sorry`
+chapters/26-state-machines/impl/contract/CONTRACT.lean:66:8: warning: declaration uses `sorry`
+chapters/26-state-machines/impl/contract/CONTRACT.lean:70:8: warning: declaration uses `sorry`
+as expected: sorry handle handle_sound handle_complete handle_monotone handle_accepts_newest

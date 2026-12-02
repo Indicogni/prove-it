@@ -1,0 +1,4 @@
+33-02-ex2  ConsecutiveCoprime.lean  (theorem gcd_succ_eq_one)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/02-ex2-consecutive-numbers/ConsecutiveCoprime.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry gcd_succ_eq_one); fill the GAP regions next

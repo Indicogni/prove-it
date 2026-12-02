@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Backs the 24-mx README (review round 1): plain `decide` on
+# the 255-byte witness stops at the recursion limit (pinned); `decide +kernel` (23-05) evaluates it.
+# The reference witness proof uses `length_zeros` and `omega`.
+expect = "pass"
+version_scoped = true

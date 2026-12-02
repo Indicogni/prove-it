@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. The instance Lean could not find in the teammate's file, as Lean prints it.
+[missing_instance]
+answer = ""
+
+# 2. The size function in the statement of Subgroup.card_subgroup_dvd_card.
+[lagrange_size]
+answer = ""
+
+# 3. The value of Nat.card ℤ. Write the number.
+[infinite_size]
+answer = ""

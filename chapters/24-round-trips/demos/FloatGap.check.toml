@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-05 two-handed math half ("the tenths"): a statement
+# about exact fractions says nothing about the `Float` program; `floatShown` prints six decimals
+# and hides the difference that `floatSum` reports.
+expect = "pass"

@@ -1,0 +1,66 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 470" role="img">
+  <title>A theorem about the model reaches the deployed decoder only through evidence that connects the two; a list ends where a buffer does not, and bytes that arrive in pieces make the model's none ambiguous</title>
+  <desc>Three stacked panels. Top, the proved model inside Lean: three cells holding the bytes 5, 7 and 8, then a thick wall marking the end of the list. A reader asks for five payload bytes and finds two; an arrow leads to a card reading none. A check mark and the words proved: round trip, canonicity. Middle, the gap, drawn as a dotted muted outline, crossed only by evidence, with five ways across: a proof that the shipped code equals the model; differential tests, which cover the inputs sampled; review that the entry point calls the proved function; bounds checks in the deployed code; size checks where the encoder is called. Bottom, a solid panel for the deployed decoder, what runs. First, a buffer in memory: the same three cells inside a dashed accent fence that marks the buffer's bound, then three more cells outside it labelled other memory. A dashed failure arrow labelled copies 5 bytes runs from the payload cells across the edge of the buffer into the other memory, with a cross and the words over-read. Second, a timeline of bytes arriving in pieces: after the first piece, 5, 7 and 8, the model answers none; after the next piece, 9, 10 and 11, the same frame decodes. So none may mean wait for more, or reject, and the transport must tell them apart. A cross and the words no theorem about it.</desc>
+  <defs>
+    <marker id="i86ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="14">THE PROVED MODEL, inside Lean</text>
+  <rect class="fig-line" x="8" y="20" width="284" height="90" rx="4"/>
+  <g class="fig-card"><rect x="18" y="28" width="28" height="24" rx="3"/></g>
+  <text class="fig-goal" x="32" y="44" text-anchor="middle">5</text>
+  <g class="fig-card"><rect x="48" y="28" width="28" height="24" rx="3"/></g>
+  <text class="fig-goal" x="62" y="44" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="78" y="28" width="28" height="24" rx="3"/></g>
+  <text class="fig-goal" x="92" y="44" text-anchor="middle">8</text>
+  <path class="fig-line-accent" d="M113 24 V58"/>
+  <text class="fig-muted" x="120" y="38">end of</text>
+  <text class="fig-muted" x="120" y="52">the list</text>
+  <path class="fig-arrow" d="M182 44 H214" marker-end="url(#i86ah)"/>
+  <g class="fig-card"><rect x="220" y="31" width="62" height="24" rx="5"/></g>
+  <text class="fig-goal" x="251" y="47" text-anchor="middle">none</text>
+  <text class="fig-ink" x="18" y="76">asks for 5 bytes, finds 2</text>
+  <text class="fig-closed" x="150" y="100" text-anchor="middle">✓ proved: round trip, canonicity</text>
+  <rect class="fig-open" x="8" y="124" width="284" height="96" rx="4"/>
+  <text class="fig-label" x="150" y="140" text-anchor="middle">THE GAP: crossed only by evidence</text>
+  <path class="fig-open" d="M150 111 V122 M150 222 V233"/>
+  <path class="fig-arrowhead" d="M146 117 L150 110 L154 117 Z"/>
+  <path class="fig-arrowhead" d="M146 228 L150 235 L154 228 Z"/>
+  <circle class="fig-dot" cx="18" cy="152" r="2"/>
+  <text class="fig-ink" x="26" y="156">a proof: shipped code = model</text>
+  <circle class="fig-dot" cx="18" cy="166" r="2"/>
+  <text class="fig-ink" x="26" y="170">differential tests: inputs sampled</text>
+  <circle class="fig-dot" cx="18" cy="180" r="2"/>
+  <text class="fig-ink" x="26" y="184">review: what the entry point calls</text>
+  <circle class="fig-dot" cx="18" cy="194" r="2"/>
+  <text class="fig-ink" x="26" y="198">bounds checks in the deployed code</text>
+  <circle class="fig-dot" cx="18" cy="208" r="2"/>
+  <text class="fig-ink" x="26" y="212">size checks where encode is called</text>
+  <text class="fig-label" x="8" y="250">THE DEPLOYED DECODER, what runs</text>
+  <rect class="fig-line" x="8" y="256" width="284" height="208" rx="4"/>
+  <text class="fig-muted" x="18" y="272">a buffer in memory</text>
+  <rect class="fig-fence" x="14" y="278" width="96" height="34" rx="4"/>
+  <g class="fig-card"><rect x="18" y="283" width="28" height="24" rx="3"/></g>
+  <text class="fig-goal" x="32" y="299" text-anchor="middle">5</text>
+  <g class="fig-card"><rect x="48" y="283" width="28" height="24" rx="3"/></g>
+  <text class="fig-goal" x="62" y="299" text-anchor="middle">7</text>
+  <g class="fig-card"><rect x="78" y="283" width="28" height="24" rx="3"/></g>
+  <text class="fig-goal" x="92" y="299" text-anchor="middle">8</text>
+  <g class="fig-card"><rect x="116" y="283" width="28" height="24" rx="3"/></g>
+  <g class="fig-card"><rect x="146" y="283" width="28" height="24" rx="3"/></g>
+  <g class="fig-card"><rect x="176" y="283" width="28" height="24" rx="3"/></g>
+  <text class="fig-muted" x="212" y="293">other</text>
+  <text class="fig-muted" x="212" y="307">memory</text>
+  <path class="fig-arrow dead" d="M52 318 H198" marker-end="url(#i86ah)"/>
+  <text class="fig-failed" x="18" y="336">✗ copies 5 bytes: an over-read</text>
+  <text class="fig-muted" x="18" y="360">bytes that arrive in pieces</text>
+  <text class="fig-ink" x="18" y="378">first piece:  5 7 8</text>
+  <path class="fig-arrow" d="M170 374 H200" marker-end="url(#i86ah)"/>
+  <text class="fig-ink" x="206" y="378">none</text>
+  <text class="fig-ink" x="18" y="396">then:  + 9 10 11</text>
+  <path class="fig-arrow" d="M170 392 H200" marker-end="url(#i86ah)"/>
+  <text class="fig-ink" x="206" y="396">a frame</text>
+  <text class="fig-ink" x="18" y="418">none may mean wait, or reject:</text>
+  <text class="fig-ink" x="18" y="432">the transport must tell them apart</text>
+  <text class="fig-failed" x="150" y="454" text-anchor="middle">✗ no theorem about it</text>
+</svg>

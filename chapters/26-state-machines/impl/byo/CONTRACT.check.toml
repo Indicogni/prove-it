@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-05, the optional bring-your-own-assistant exercise: the contract you hand to your own
+# assistant. The handler and every proof are `sorry` on purpose.
+expect = "sorry next next_sound next_complete next_trips"

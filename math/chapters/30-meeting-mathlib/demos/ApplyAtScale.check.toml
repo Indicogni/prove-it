@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03 (words only in the lesson; this file backs the claim). `apply?` on the reordered
+# inequality lists lemmas through `Real.toNNReal`, `ENNReal.ofReal`, `EReal`, `Real.sqrt`,
+# `Complex`, `Real.exp`, `Real.log` and more; the pin is a substring (two consecutive entries),
+# because the full report is very long. Some suggestions also ask for `0 < a * b * 2`, which is
+# false for a = 0. The suggestions and their order change between Mathlib versions.
+expect         = "pass"
+version_scoped = true

@@ -1,0 +1,4 @@
+20-02-st  TwoWaysToCompare.lean  (theorem not_mem_of_not_revoked)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/02-st-two-ways-to-compare/TwoWaysToCompare.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry not_mem_of_not_revoked not_mem_of_not_revoked_witness); fill the GAP regions next

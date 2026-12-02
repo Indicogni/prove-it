@@ -1,0 +1,4 @@
+31-numbers-and-casts/demos/RealNoEval  RealNoEval.lean
+elaborated: 1 error (line 22: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable')
+math/chapters/31-numbers-and-casts/demos/RealNoEval.lean:22:0: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+as expected: error unclassified failed to compile definition

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 20-05-ex1 · model answer
+
+`fold_add` is proved by induction on the list with `acc` generalized: in the step, `List.foldl_cons` turns the fold over `x :: xs` from `acc` into the fold over `xs` from `acc + x`, so the hypothesis is needed at the starting total `acc + x`, which only a hypothesis for every `acc` provides. After `ih` and `List.sum_cons`, both sides add the same three numbers in a different grouping, and `omega` closes it. `sumArr_eq_sum` rewrites the loop into the fold and the fold into `0 + a.toList.sum`, and `omega` removes the `0 +`. The theorem says the loop and `List.sum` agree on every array; it says nothing about overflow, because `Nat` has none, and a fixed-width counter in compiled code elsewhere would need its own proof (chapter 23).

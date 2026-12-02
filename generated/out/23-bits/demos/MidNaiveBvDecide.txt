@@ -1,0 +1,3 @@
+23-bits/demos/MidNaiveBvDecide  MidNaiveBvDecide.lean
+elaborated: no errors
+as expected: sorry MidNaiveBvDecide.midNaive_in_range

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 22-05 (experimental) `:::deeper`: contracts. Correct ensures proves (`.spec` exists), a wrong
+# one lists its unproved conditions, a weak one passes; a plain `Nat → Nat → Nat` definition fails
+# to elaborate (`ContractPure`). The wrong one's `.spec` theorem is kept with `sorry` by error
+# recovery: hence the expect line. Prose never names the case tags in the pinned message.
+expect = "sorry ContractCheck.pickTimeoutWrong.spec"
+version_scoped = true

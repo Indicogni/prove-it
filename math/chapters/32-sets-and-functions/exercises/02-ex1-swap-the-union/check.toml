@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-02-ex1 warm-up (modify). The worked inclusion `inter_swap_sub` is supplied outside the GAPs;
+# the learner adapts its `rintro` pattern to a union and to a difference. Automation that closes
+# these inclusions without the chase is denied, and so is bare `simp`.
+expect       = "sorry union_swap_sub diff_sub_self"
+goal         = "pass"
+locked       = ["union_swap_sub", "diff_sub_self"]
+witness      = "none reason=no hypotheses: each inclusion holds for all sets of any type"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]

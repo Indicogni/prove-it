@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-00-st. The definition is the one demos/ReadTheDefinition.lean prints;
+# the state is generated/states/35-limits/demos/FixedThreshold.json at anchor s3, whose goal is
+# |recip n - 0| < ε with hn : n ≥ 100. At n = 100 it reads 1/101 < ε, false exactly when ε ≤ 1/101,
+# so the largest failing tolerance is 1/101. The lesson prints the claim at n = 500, not at 100.
+# Plausible wrong answers and what they show: chosen_first = "N" (the definition read as "there is
+# an N" first; one-threshold-for-all), n_depends_on = "n" (local tag n-depends-on-n),
+# largest_failing_eps = "1/100" (the term with index 100 read as 1/100; off-by-one-index) or
+# "1/1000" (an example tolerance taken for the boundary; tolerance-misread).
+
+[chosen_first]
+answer = ["ε", "epsilon", "eps", "Epsilon"]
+lesson = "35-00"
+hint = "read the printed definition from left to right: the first quantifier names the first value chosen"
+
+[n_depends_on]
+answer = ["ε", "epsilon", "eps", "Epsilon"]
+lesson = "35-00"
+hint = "a value may depend only on what was chosen before it; which of the two comes before N?"
+
+[largest_failing_eps]
+answer = ["1/101", "1 / 101"]
+lesson = "35-00"
+hint = "the goal at n = 100 says that the term with index 100 is below ε; what is that term, and for which ε is it not below ε?"

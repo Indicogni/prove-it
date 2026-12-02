@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+expect          = "sorry RingInv ringInv_start ringInv_one_appending ringInv_step ringInv_safe mutual_exclusion mutant_breaks"
+goal            = "pass"
+locked          = ["ringInv_start", "ringInv_one_appending", "ringInv_step", "ringInv_safe", "mutual_exclusion", "mutant_breaks"]
+learner_defs    = ["RingInv"]
+kills           = ["ringInv_start", "ringInv_one_appending", "ringInv_step", "ringInv_safe"]
+vocabulary      = ["Nat", "Ring", "Ring.idle", "Ring.holders", "Ring.inCS", "Ring.inFlight", "Ring.mode", "Mode", "Mode.running", "Mode.recovering", "MutualExclusion"]
+witness         = ["ringInv_step_witness", "ringInv_safe_witness", "mutual_exclusion_witness"]
+witness_applies = { ringInv_step_witness = "ringInv_step", ringInv_safe_witness = "ringInv_safe", mutual_exclusion_witness = "mutual_exclusion" }
+hypotheses      = "all-used"
+axioms          = "standard"
+hidden          = "Hidden.lean"
+banned          = "gate"

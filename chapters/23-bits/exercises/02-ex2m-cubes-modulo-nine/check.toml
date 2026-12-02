@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 23-02-ex2m (core, math lens): the 64-bit version of "cubes are 0, 1 or 8 mod 9" fails because
+# 9 does not divide 2^64; the learner finds x with bv_decide in a scratch file and pins it with
+# decide (standard axioms).
+expect     = "sorry cube_mod_nine_fails"
+goal       = "pass"
+locked     = ["cube_mod_nine_fails"]
+witness    = "none reason=the theorem is itself an existential, proved by a concrete word"
+hypotheses = "all-used"

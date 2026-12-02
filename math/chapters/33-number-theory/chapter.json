@@ -7,6 +7,7 @@
   "folder": "math/chapters/33-number-theory",
   "package": "math",
   "block": "math",
+  "part": "",
   "tags": [
     "math",
     "core"
@@ -16,7 +17,10 @@
     "intent"
   ],
   "gate": true,
-  "labs": [],
+  "labs": [
+    "Tactic Predictor (territory mode)",
+    "Proof Theater"
+  ],
   "ai": [
     {
       "id": "33-ai1",
@@ -47,7 +51,133 @@
     "I104",
     "I105",
     "I138",
-    "I139"
+    "I139",
+    "I105b",
+    "I3301",
+    "I3302",
+    "I3303"
+  ],
+  "local_tags": [
+    {
+      "tag": "dvd-is-division",
+      "lesson": "33-01",
+      "belief": "`a ∣ b` names a number, the result of dividing `b` by `a`, so `0 ∣ 0` is undefined, like division by zero.",
+      "truth": "`a ∣ b` is a proposition, `∃ c, b = a * c`. `0 ∣ 0` holds (any `c` works), `0 ∣ 5` fails, `5 ∣ 0` holds (I138)."
+    },
+    {
+      "tag": "dvd-zero-backwards",
+      "lesson": "33-01",
+      "belief": "Nothing divides 0, or 0 divides everything.",
+      "truth": "Every number divides 0, since `0 = a * 0`; 0 divides only 0."
+    },
+    {
+      "tag": "dvd-by-junk-division",
+      "lesson": "33-01",
+      "belief": "`0 ∣ 0` holds because Lean defines `0 / 0 = 0`.",
+      "truth": "`∣` never computes a quotient. `0 ∣ 0` holds because `0 = 0 * c` has a witness; `0 / 0 = 0` is a separate junk value of `/`."
+    },
+    {
+      "tag": "plausible-proves",
+      "lesson": "33-01",
+      "belief": "When `plausible` finds no counterexample, the goal is proved.",
+      "truth": "`plausible` tests random inputs. When it finds no counterexample it closes the goal with `sorry`, and the axiom list shows `sorryAx`."
+    },
+    {
+      "tag": "omega-any-divisor",
+      "lesson": "33-01",
+      "belief": "`omega` handles divisibility by any term.",
+      "truth": "Divisibility by a numeral is linear arithmetic; `a ∣ n` with a variable `a` is outside `omega`'s territory."
+    },
+    {
+      "tag": "trace-is-proof",
+      "lesson": "33-02",
+      "belief": "Running Euclid's algorithm on an example shows that it computes the gcd.",
+      "truth": "A trace covers one input. A statement about every input needs a proof (I104)."
+    },
+    {
+      "tag": "bezout-in-nat",
+      "lesson": "33-02",
+      "belief": "Bézout's coefficients are natural numbers.",
+      "truth": "One of them is usually negative, so the identity lives in `ℤ`: `Nat.gcd_eq_gcd_ab` casts both sides."
+    },
+    {
+      "tag": "set-changes-goal",
+      "lesson": "33-02",
+      "belief": "`set d := e` replaces `e` by something new, so the goal now says something different.",
+      "truth": "`set` only names `e`: the goal states the same thing, and `hd : d = e` records the name."
+    },
+    {
+      "tag": "euclid-number-prime",
+      "lesson": "33-03",
+      "belief": "The product of the listed primes, plus one, is a prime.",
+      "truth": "It need not be: 30031 = 59 · 509. Its smallest prime factor is a prime missing from the list (I139)."
+    },
+    {
+      "tag": "new-prime-is-larger",
+      "lesson": "33-03",
+      "belief": "Euclid's construction yields a prime larger than every listed prime.",
+      "truth": "It yields a prime missing from the list, which can be smaller: from `[3, 5]` it yields 2."
+    },
+    {
+      "tag": "true-but-weaker",
+      "lesson": "33-03",
+      "belief": "A true statement about primes says what you meant.",
+      "truth": "A true statement can be weaker than the claim: `∀ n, ∃ p, Nat.Prime p ∧ p ∣ n + 2` holds for every `n`, but it never puts a prime above `n`, so it does not say the primes go on."
+    },
+    {
+      "tag": "minfac-always-prime",
+      "lesson": "33-03",
+      "belief": "`Nat.minFac n` is always a prime.",
+      "truth": "`Nat.minFac 1 = 1`. The library promises a prime only when `n ≠ 1` (`Nat.minFac_prime`)."
+    },
+    {
+      "tag": "forbid-by-name",
+      "lesson": "33-03",
+      "belief": "Forbidding a library theorem by its name stops a proof from using it.",
+      "truth": "Mathlib states a result more than once and keeps old names as aliases. The course forbids by absence: the import list leaves the module out."
+    },
+    {
+      "tag": "mod-is-zmod",
+      "lesson": "33-04",
+      "belief": "`7 % 4` and `(7 : ZMod 4)` are the same thing.",
+      "truth": "`%` is a function on `ℕ` that returns the least remainder; in `ZMod 4`, `7 = 3` is an equation between elements. `ZMod.natCast_eq_natCast_iff'` links the two (I105)."
+    },
+    {
+      "tag": "zmod-literal-range",
+      "lesson": "33-04",
+      "belief": "A numeral such as `7` is not allowed in `ZMod 4`, since only 0 to 3 exist.",
+      "truth": "Numerals are cast into `ZMod 4` and wrap around: `(7 : ZMod 4) = 3`."
+    },
+    {
+      "tag": "decide-infinite-forall",
+      "lesson": "33-04",
+      "belief": "If `decide` proves a statement over `ZMod 4`, it proves the same statement over `ℕ`.",
+      "truth": "Over `ZMod 4` there are four cases to check; over `ℕ` the `∀` has no `Decidable` instance. A cast lemma moves the result from one to the other."
+    },
+    {
+      "tag": "interval-cases-unbounded",
+      "lesson": "33-04",
+      "belief": "`interval_cases n` splits on any natural number.",
+      "truth": "It needs a lower and an upper bound on `n` in the context, such as `n % 10 < 10` from `Nat.mod_lt`."
+    },
+    {
+      "tag": "fermat-any-modulus",
+      "lesson": "33-05",
+      "belief": "`a ^ (n - 1) = 1` in `ZMod n` for every `n` and every `a ≠ 0`.",
+      "truth": "Fermat's little theorem needs `n` prime: in `ZMod 4`, `2 ^ 3 = 0`."
+    },
+    {
+      "tag": "lean-knows-59-prime",
+      "lesson": "33-05",
+      "belief": "Lean knows that 59 is prime, so the library lemma applies to `ZMod 59` directly.",
+      "truth": "The lemma takes a `Fact (Nat.Prime 59)` instance argument; you supply it from a proof such as `by norm_num`."
+    },
+    {
+      "tag": "rsa-needs-coprime",
+      "lesson": "33-05",
+      "belief": "RSA decryption fails for messages that share a factor with `n`.",
+      "truth": "For `n = p * q` with distinct primes, `m ^ (e * d) = m` holds modulo `p` and modulo `q` for every `m`, zero residues included, so it holds for every message below `n`."
+    }
   ],
   "lessons": [
     {
@@ -67,13 +197,16 @@
       "requires": [],
       "misconceptions": [
         {
-          "id": "M1"
+          "id": "M1",
+          "note": "revisit"
         },
         {
-          "id": "M45"
+          "id": "M45",
+          "note": "revisit"
         },
         {
-          "id": "M67"
+          "id": "M67",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -100,10 +233,22 @@
         "decreasing_by"
       ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M41",
+          "note": "revisit"
+        },
+        {
+          "id": "M93",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I104"
+        },
+        {
+          "id": "I3303"
         }
       ],
       "milestone": 0
@@ -120,7 +265,12 @@
       "introduces": [],
       "constructs": [],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M18",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I139"
@@ -148,6 +298,9 @@
       "figures": [
         {
           "id": "I105"
+        },
+        {
+          "id": "I3302"
         }
       ],
       "milestone": 0
@@ -164,10 +317,21 @@
       "introduces": [],
       "constructs": [],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M2",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I105"
+        },
+        {
+          "id": "I105b"
+        },
+        {
+          "id": "I3301"
         }
       ],
       "milestone": 0

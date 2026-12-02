@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/30-meeting-mathlib/demos/NatSubHasNoGroup.lean, and its two errors first;
+# then the pp.all fences and the rewrite failure in demos/HiddenDifferences.lean.
+
+# 1. The type class instance Lean failed to find for `sub_nonneg` on ℕ. Copy it from the message.
+[missing_instance]
+answer = ""
+
+# 2. Which error do you fix first, and why does the other one go with it? Write one letter.
+#    a: The second: it names the zero, which is where the two statements differ.
+#    b: The first: the lemma's `0` and `-` are built from the instance Lean did not find, so the
+#       second error follows from the first.
+#    c: Either: they are two separate problems, and each needs its own fix.
+#    d: The second: Lean reports errors from the last line of a file up.
+[fix_first]
+answer = ""
+
+# 3. Under `set_option pp.all true`, the instance that `HSub.hSub` uses for subtraction on ℕ.
+#    Write its name.
+[nat_sub_instance]
+answer = ""
+
+# 4. Which pattern did `rw [sub_nonneg]` look for in the goal `a - b ≥ 0`? Write one letter.
+#   a: _ - _ ≥ 0
+#   b: 0 ≤ _ - _
+#   c: _ ≤ _
+[rw_pattern]
+answer = ""

@@ -1,0 +1,6 @@
+20-02-ex2  CompatibleVersions.lean  (theorem compat_ne, theorem version_not_lawful, theorem contains_not_mem)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/02-ex2-compatible-versions/CompatibleVersions.lean:24:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex2-compatible-versions/CompatibleVersions.lean:30:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/02-ex2-compatible-versions/CompatibleVersions.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry compat_ne version_not_lawful contains_not_mem); fill the GAP regions next

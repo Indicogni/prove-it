@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 26-01-ex2 (core), a kills item (§5.1): the learner writes `Run` from the prose and proves the
+# locked theorems about it. Two runs it must accept (one concrete, one family over `n`) and four it
+# must refuse: the empty run that moves the lease; a family over every end state of a run that
+# starts with a delivery, which also refuses a `Run` that ignores the event's label; a family over
+# every end state of a run whose second event cannot happen, which refuses a `Run` that checks
+# only the first event; and a one-event run that claims the wrong end state. The accepted runs are
+# the satisfiability evidence; no theorem has hypotheses to witness.
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["Run"]
+locked          = ["holds_two", "kills_stay", "holds_cycle", "kills_wrong_event", "kills_bad_second", "kills_wrong_end"]
+kills           = ["holds_two", "kills_stay", "holds_cycle", "kills_wrong_event", "kills_bad_second", "kills_wrong_end"]
+vocabulary      = ["RunDef.Step", "RunDef.Lease", "RunDef.Act", "Eq", "Exists", "And", "List.nil", "List.cons", "List.casesOn", "List.below", "List.brecOn"]
+witness         = "none reason=the locked theorems have no hypotheses; holds_two and holds_cycle are the runs that show Run is satisfiable"
+hypotheses      = "all-used"

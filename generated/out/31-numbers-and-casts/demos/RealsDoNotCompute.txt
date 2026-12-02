@@ -1,0 +1,18 @@
+31-numbers-and-casts/demos/RealsDoNotCompute  RealsDoNotCompute.lean
+elaborated: 3 errors (line 31: Tactic `decide` failed to reduce)
+math/chapters/31-numbers-and-casts/demos/RealsDoNotCompute.lean:31:32: error: Tactic `decide` failed to reduce
+  @decide (2 + 2 = 4) ((2 + 2).decidableEq 4)
+to `true` or `false`.
+
+After unfolding the instances `Classical.propDecidable`, `LinearOrder.toDecidableEq`, and `Real.decidableEq`, reduction got stuck at
+  Classical.choice ⋯
+
+Hint: Reduction got stuck on `Classical.choice`, which indicates that a `Decidable` instance is defined using classical reasoning, proving an instance exists rather than giving a concrete construction. The `decide` tactic works by evaluating a decision procedure via reduction, and it cannot make progress with such instances. This can occur due to the `open scoped Classical` command, which enables the instance `Classical.propDecidable`.
+math/chapters/31-numbers-and-casts/demos/RealsDoNotCompute.lean:33:32: error: Tactic `rfl` failed: The left-hand side
+  2 + 2
+is not definitionally equal to the right-hand side
+  4
+
+⊢ 2 + 2 = 4
+math/chapters/31-numbers-and-casts/demos/RealsDoNotCompute.lean:35:32: error: `simp` made no progress
+as expected: error decide-stuck

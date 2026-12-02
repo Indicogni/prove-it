@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 34-02-ex3 stretch (stage IV: the learner states the helper lemma). Locked: the sum of the cubes up
+# to n is the square of the sum up to n. The statement's `^` is supplied text; the learner's helper
+# and proof need no `^`.
+expect       = "sorry sum_cubes"
+goal         = "pass"
+locked       = ["sum_cubes"]
+witness      = "none reason=no hypotheses: the statement quantifies over a number only"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["aesop", "exact?", "apply?", "hint"]

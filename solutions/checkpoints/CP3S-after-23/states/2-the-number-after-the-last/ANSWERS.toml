@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP3-S states task 2. Each answer is a list of the accepted spellings
+# (normAnswer ignores spaces next to operators), with the lesson to revisit and a hint that names
+# where to look, never the answer.
+#
+# Maintainer notes moved from the shipped check.toml (answer-leak lint): CP3-S states task 2, a
+# claim that is false at one input. `nextSeq s = s + 1` wraps on purpose; the teammate's
+# `s < nextSeq s` fails at `s = 2 ^ 64 - 1`, where the next number is 0. After
+# `rw [UInt64.toNat_add]` (line 20) the goal is `s.toNat < (s.toNat + (1 : UInt64).toNat) % 2 ^ 64`;
+# omega's report has `b ≥ 1` for the quotient `(s.toNat + 1) / 2 ^ 64`, the wrap, and with every
+# word below `2 ^ 64` that leaves `s.toNat = 2 ^ 64 - 1`. The goal was false from the start:
+# reason (b), because the wrap is the intended behaviour (the README says so). The fix proves the
+# claim under `s < t` for some word `t`, crossing the hypothesis to `Nat` and adding
+# `UInt64.toNat_lt t`; the statement does not print the failing value, so the fix file gives no
+# answer away (round 1). `grind` is denied so that the crossing is written out (Gate 23's reason).
+
+# attempt/SeqAttempt.lean, line 20: `rw [UInt64.toNat_add]`.
+[wrap_shows_at]
+answer = ["20"]
+lesson = "23-01"
+hint = "step through the proof and watch the right-hand side of the goal: which rewrite turned the sum of words into arithmetic on natural numbers?"
+
+[failing_s]
+answer = ["18446744073709551615", "0xFFFF_FFFF_FFFF_FFFF", "0xFFFFFFFFFFFFFFFF", "0xffff_ffff_ffff_ffff", "0xffffffffffffffff", "2 ^ 64 - 1"]
+lesson = "23-02"
+hint = "in omega's report, b counts how many times 2 ^ 64 fits into s.toNat + 1; which value of s.toNat makes b at least 1, given that every word is below 2 ^ 64?"
+
+[reason]
+answer = ["b"]
+lesson = "11-01"
+hint = "reread what the README says sequence numbers are meant to do after the largest one, then ask which of the two disagrees with that: the code, or the claim"

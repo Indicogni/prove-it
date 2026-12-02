@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 23-04-st. The states are the ones `./prove goals` prints for
+# chapters/23-bits/exercises/04-st-where-the-guard-is-used/GuardSteps.lean; the same proof, with
+# anchors s1 to s9 for a1 to a9, is the lesson's example (generated/states/23-bits/examples/
+# SafeCanAfford.json). One string per answer; the README names the exact form asked for.
+
+[no_word_comparison]
+answer = "a4"
+lesson = "23-04"
+hint = "compare `h` before and after each step of the first case: when does it stop being a comparison of words?"
+
+[guard_used]
+answer = "a3"
+lesson = "23-04"
+hint = "which line has `h` as an argument, and which lemma needs `cost ≤ bal` before it says anything about `bal - cost`?"
+
+[unknown_term]
+answer = "(bal - cost).toNat"
+lesson = "23-04"
+hint = "the second case never states a fact about the difference; find the `.toNat` in the goal that is applied to a subtraction"

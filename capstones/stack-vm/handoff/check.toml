@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Stack-VM capstone, hand-off part (CURRICULUM §4.12, "AI
+# handoff step"): a verdict with its evidence command on the canned agent reply (VERDICTS.toml),
+# a taxonomy tag and the name of what the reply changed (ANSWERS.toml), graded against the
+# protected copies; AgentSize.lean locks two theorems about the agent's optimizer, copied
+# unchanged, measured with the contract's own definitions. The answer-bearing notes are in the
+# protected mirror. Policy: the capstone's step of the software path.
+expect             = "sorry agent_sound agent_grows"
+goal               = "pass"
+locked             = ["agent_sound", "agent_grows"]
+witness            = "none reason=neither locked theorem has a hypothesis"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

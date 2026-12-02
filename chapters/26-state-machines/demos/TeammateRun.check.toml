@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-02, read-the-state item 26-02-st: the state after each prefix of a teammate's
+# eight-event run, anchors e0 (no event) to e8 (the whole run). No #guard_msgs: the learner reads
+# the states in the editor; the values are generated facts for the protected answers.
+expect = "pass"

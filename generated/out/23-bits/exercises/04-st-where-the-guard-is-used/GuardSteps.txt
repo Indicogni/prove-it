@@ -1,0 +1,4 @@
+23-04-st  GuardSteps.lean  (theorem safeCanAfford_iff, theorem safeCanAfford_smaller_fee, theorem safeCanAfford_smaller_fee_witness)
+elaborated: no errors
+chapters/23-bits/exercises/04-st-where-the-guard-is-used/GuardSteps.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry safeCanAfford_smaller_fee safeCanAfford_smaller_fee_witness); fill the GAP regions next

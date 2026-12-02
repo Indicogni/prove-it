@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# AI item 26-ai1 (contract, flawed, `spec-tautology`, revealed by human judgement). The assistant's
+# theorem is locked and kept outside the GAP regions. The learner writes `NoRollback` over the
+# applied versions and proves the kills; `rolledBack` is in the vocabulary on purpose, so the
+# kills, not the vocabulary, reject a statement about the flag. `kills_rollback_under` quantifies
+# over the rest of the history, so a statement that holds only for short histories fails it.
+expect          = "sorry NoRollback holds_correct kills_assistant holds_family kills_family kills_skip_back kills_rollback_under holds_correct_witness"
+goal            = "pass"
+learner_defs    = ["NoRollback"]
+locked          = ["never_rolls_back", "holds_correct", "kills_assistant", "holds_family", "kills_family", "kills_skip_back", "kills_rollback_under", "holds_correct_witness"]
+kills           = ["holds_correct", "holds_correct_witness", "kills_assistant", "holds_family", "kills_family", "kills_skip_back", "kills_rollback_under"]
+vocabulary      = ["Replica", "Replica.published", "Replica.current", "Replica.history", "Replica.rolledBack", "Bool", "List", "Nat", "Membership.mem"]
+witness         = ["holds_correct_witness"]
+witness_applies = { holds_correct_witness = "holds_correct" }
+hypotheses      = "all-used"

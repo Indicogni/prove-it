@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The README hook and 22-04 COMMIT. `bsearchFast` (hi := mid - 1) is sound and incomplete: it
+# returns none for 8, which is cell 1. Both soundness theorems build with the same proof.
+expect = "pass"

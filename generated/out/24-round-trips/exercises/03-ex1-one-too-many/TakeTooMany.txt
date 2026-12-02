@@ -1,0 +1,4 @@
+24-03-ex1  TakeTooMany.lean  (theorem takeExact_none_of_short, theorem takeExact_none_of_short_witness)
+elaborated: no errors
+chapters/24-round-trips/exercises/03-ex1-one-too-many/TakeTooMany.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry takeExact_none_of_short takeExact_none_of_short_witness); fill the GAP regions next

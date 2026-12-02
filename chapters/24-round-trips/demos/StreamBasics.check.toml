@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-02: the whole-buffer decoders on two frames in a row
+# (one loses the second frame, the other refuses the stream), the stream decoder and `decodeN`,
+# and `takeExact` against `List.take` on a short input. Definitions are the chapter's shared ones
+# (see the chapter plan: encodeFrame, decodeLoose, decodeExact, takeExact, decodeFrame, encodeAll,
+# decodeN), copied verbatim.
+expect = "pass"

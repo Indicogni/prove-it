@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03: `#check` cards for the Mathlib names the lesson and its items use that
+# demos/NameCards.lean does not hold. `add_pow_two` is the name `exact?` prints for the expanded
+# square on this pin; `add_sq` (NameCards) states the same equation.
+expect         = "pass"
+version_scoped = true

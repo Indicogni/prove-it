@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-03-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/SquareInjAttempt.lean (anchors q1, q2); answers are graded against the protected copy. The
+# proof part is a locked negation. Search tactics and whole-goal automation are denied.
+expect       = "sorry square_not_injective"
+goal         = "pass"
+locked       = ["square_not_injective"]
+witness      = "none reason=no hypotheses: the statement is closed"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]

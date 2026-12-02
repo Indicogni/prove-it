@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03. The list of tactics `hint` tries is registered by Mathlib and changes between
+# versions; so does what each one leaves. Checked stable over three runs on the build machine.
+expect         = "pass"
+version_scoped = true

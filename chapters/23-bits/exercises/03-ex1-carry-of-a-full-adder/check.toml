@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 23-03-ex1 (warm-up), a definition item graded by kills (§5.1): the learner writes `carryBit` and
+# proves the full adder's equation, which pins the carry on all eight rows. The hidden fragment
+# evaluates the rows one by one, so a wrong carry is named by its row.
+expect       = "sorry carryBit full_adder"
+goal         = "pass"
+learner_defs = ["carryBit"]
+locked       = ["full_adder"]
+kills        = ["full_adder"]
+vocabulary   = ["Bool", "Bool.true", "Bool.false", "and", "or", "not", "Bool.xor", "bne", "instBEqOfDecidableEq", "cond", "ite", "instDecidableEqBool", "Bool.decEq", "Eq"]
+hidden       = "Hidden.lean"
+witness      = "none reason=the statement quantifies over all eight rows and has no hypotheses"
+hypotheses   = "all-used"
+tactics_deny = ["bv_decide"]

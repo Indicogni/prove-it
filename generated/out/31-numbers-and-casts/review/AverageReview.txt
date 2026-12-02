@@ -1,0 +1,4 @@
+31-review  AverageReview.lean  (theorem average_add_count)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/review/AverageReview.lean:30:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

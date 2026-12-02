@@ -1,0 +1,4 @@
+22-04-st  SortedUse.lean  (theorem bsearch_complete, theorem bsearch_finds, theorem bsearch_finds_witness)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/04-st-where-sortedness-is-used/SortedUse.lean:67:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bsearch_finds bsearch_finds_witness); fill the GAP regions next

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-04-ex3 · Model answer
+
+`decodeN_canonical` says that whenever `decodeN n` accepts a byte string, that string is the frames of the returned payloads, back to back, followed by the returned rest. The proof is by induction on `n`, generalizing the input and the payload list, because the step reads its `n` frames from the bytes after the first frame and returns a shorter list. In the step, `split at h` twice takes apart the two `match`es, `injection` turns the result into equations, the induction hypothesis rebuilds the tail, `List.append_assoc` regroups the bytes, and `decodeFrame_canonical` rebuilds the first frame. No length cap appears: canonicity needs none, because the length byte the decoder read is the one the frame carries. The theorem says nothing about whether `n` is the number of frames the sender meant.

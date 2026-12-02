@@ -1,0 +1,4 @@
+23-00-ex1  BytesBE.lean
+elaborated: no errors
+chapters/23-bits/exercises/00-ex1-bytes-in-network-order/BytesBE.lean:13:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry BytesBE.bytesBE); fill the GAP regions next

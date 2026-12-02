@@ -1,0 +1,12 @@
+26-05-ex2  HandlerSpec.lean  (theorem holds_ref, theorem kills_unfenced, theorem kills_refuse_all, theorem kills_strict, theorem kills_forget_log, theorem holds_nested, theorem kills_incomplete, theorem kills_unsound, def HandlerOk)
+elaborated: no errors
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:38:4: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:72:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:77:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:82:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:88:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:93:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:98:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:103:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/05-ex2-a-contract-with-teeth/HandlerSpec.lean:109:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

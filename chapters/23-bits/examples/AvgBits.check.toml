@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 23-04 example: the bit trick equals the safe midpoint when lo ≤ hi, proved by bv_decide, which
+# reaches the SAT solver here, so the proof depends on one per-proof certificate axiom besides the
+# standard three. Version-scoped (the suffix is `…ax_1` in the worker, `…ax_1_5` in the editor);
+# prose quotes the list only through {{fact 23-bits/examples/AvgBits axioms}}.
+expect = "axioms AvgBits.avgBits_eq_midSafe._native.bv_decide.ax_1"
+version_scoped = true

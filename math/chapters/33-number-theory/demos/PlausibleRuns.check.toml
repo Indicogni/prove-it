@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 33-01 REASON. The seeded run (randomSeed 42) finds a counterexample to Euclid's lemma without
+# "prime"; the true claim gets "Unable to find a counter-example" and `plausible` closes the goal
+# with `sorry`, so `le_of_dvd_guess` depends on `sorryAx`. Both outputs pinned by #guard_msgs.
+expect = "sorry PlausibleRuns.le_of_dvd_guess"

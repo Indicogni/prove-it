@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-01-ex1 · Model answer
+
+`trailing_accepted` holds because `decodeLoose` takes as many bytes as the length byte says and drops the rest: `[2, 7, 8, 0]` (any fourth byte works) decodes to `some [7, 8]`. `short_accepted` holds because `List.take` returns the bytes that are there when fewer than asked for remain: `[3, 7, 8]` (any first byte from 3 to 255) promises three payload bytes, delivers two, and still decodes to `some [7, 8]`. Neither byte string is something `encodeFrame` writes, and `decodeLoose_encodeFrame` is still true, because it speaks only about encoder outputs. Both theorems are false for `decodeExact`, which refuses a buffer whose length does not match its length byte; the weak round trip cannot tell the two decoders apart.

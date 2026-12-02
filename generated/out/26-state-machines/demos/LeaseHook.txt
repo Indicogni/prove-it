@@ -1,0 +1,3 @@
+26-state-machines/demos/LeaseHook  LeaseHook.lean
+elaborated: no errors
+as expected: sorry at_most_one_leader

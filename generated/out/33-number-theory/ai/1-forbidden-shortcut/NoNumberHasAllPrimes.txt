@@ -1,0 +1,4 @@
+33-ai1  NoNumberHasAllPrimes.lean  (theorem not_all_primes_divide, theorem not_all_primes_divide_witness)
+elaborated: no errors
+math/chapters/33-number-theory/ai/1-forbidden-shortcut/NoNumberHasAllPrimes.lean:13:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

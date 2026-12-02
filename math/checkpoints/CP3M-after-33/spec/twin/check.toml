@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Checkpoint CP3-M, blank-page item, twin; graded like a gate. Maintainer notes are in the
+# protected mirror, never here, because this file ships to learners:
+# math/solutions/checkpoints/CP3M-after-33/spec/twin/Hidden.lean
+expect           = "sorry"
+goal             = "pass"
+locked           = ["batch_cubeOrders", "batch_steady", "batch_counted", "batch_twoDay", "batch_crates", "not_batch_cubeOrders_three", "not_batch_cubeOrders_twelve", "not_batch_steady_four", "not_batch_idle", "not_batch_tripled", "batch_unique", "batch_of_first", "batch_dvd_add"]
+learner_defs     = ["BatchSize"]
+kills            = ["batch_cubeOrders", "batch_steady", "batch_counted", "batch_twoDay", "batch_crates", "not_batch_cubeOrders_three", "not_batch_cubeOrders_twelve", "not_batch_steady_four", "not_batch_idle", "not_batch_tripled", "batch_unique", "batch_of_first", "batch_dvd_add"]
+vocabulary       = ["Dvd.dvd", "LE.le", "LT.lt"]
+witness          = ["batch_crates_witness", "not_batch_tripled_witness", "batch_unique_witness", "batch_of_first_witness", "batch_dvd_add_witness"]
+witness_applies  = { batch_crates_witness = "batch_crates", not_batch_tripled_witness = "not_batch_tripled", batch_unique_witness = "batch_unique", batch_of_first_witness = "batch_of_first", batch_dvd_add_witness = "batch_dvd_add" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Tactic.IntervalCases"]
+hidden           = "Hidden.lean"
+banned           = "gate"

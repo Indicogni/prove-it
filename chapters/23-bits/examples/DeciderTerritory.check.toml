@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 23-05 LAB (Tactic Predictor, territory mode, labs/models/tactic-predictor/23-bits/examples/
+# DeciderTerritory.json). The file's own steps: t1 decide (4-bit, 256 pairs), t2 bv_decide after
+# unfold (reaches the SAT solver), t3 decide +kernel (plain decide hits max recursion on `2 ^ 64` at
+# UInt64), t4 omega, t5 bv_decide (reaches the SAT solver). The two SAT-backed proofs each carry the
+# per-proof certificate axiom. Version-scoped: suffix `…ax_1` in the worker, `…ax_1_5` in the
+# editor; prose quotes the lists only through {{fact 23-bits/examples/DeciderTerritory axioms}}.
+# No 8-bit goal (about ten seconds per candidate); native_decide is never a candidate.
+expect = "axioms DeciderTerritory.midSafe_in_range._native.bv_decide.ax_1 DeciderTerritory.odd_square_mod_eight._native.bv_decide.ax_1"
+version_scoped = true

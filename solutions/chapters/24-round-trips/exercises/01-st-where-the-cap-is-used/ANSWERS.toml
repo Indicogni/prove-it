@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 24-01-st (examples/WeakRoundTrip.lean).
+
+[if_appears]
+answer = ["w2", "rw [decodeExact]"]
+lesson = "24-01"
+
+[cap_step]
+answer = ["w3", "rw [toNat_lenByte payload.length h]"]
+lesson = "24-01"
+
+[cap_hypothesis]
+answer = ["h", "h : payload.length < 256"]
+lesson = "24-01"

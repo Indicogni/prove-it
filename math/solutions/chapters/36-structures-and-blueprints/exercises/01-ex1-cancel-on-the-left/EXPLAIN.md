@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 36-01-ex1 · Model answer
+
+The goal `a⁻¹ * (a * b) = b` is grouped to the right, and no law's left side appears in it except the right side of associativity, `?a * (?b * ?c)`. Rewriting with `← MyGroup.mul_assoc` regroups it to `a⁻¹ * a * b`, where `a⁻¹ * a` is now a subterm; `MyGroup.inv_mul_cancel` turns it into `1`, and `MyGroup.one_mul` turns `1 * b` into `b`, after which both sides are the same term and `rw` closes the goal. Starting with the inverse law fails with "Did not find an occurrence of the pattern `?a⁻¹ * ?a`", because the parentheses put `a` inside another product. The proof uses three of the four laws and nothing about any particular group, so it holds in every `MyGroup`, `Rot` included. It does not say that any type has a `MyGroup` instance.

@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 26-02. The flaw is a fuel-blind search: the checker answers a Bool, true for both 'no bad state is reachable' and 'the budget ran out', and the budget of 4 stops one look before the bad state. The decide proof is real; it proves a fact about the search, not about the queue. Revealed by running the same search with more fuel, then certified by replay."
+}

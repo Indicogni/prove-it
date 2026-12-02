@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-00 `#check` card (AUTHORING §3.7 rule 6) for `Nat.toDigits`, first used in 23-00
+# (`demos/ByteArithmetic.lean`, `examples/BinaryByHand.lean`): a base and a number in, a list of
+# digit characters out, most significant first. Pinned.
+expect = "pass"

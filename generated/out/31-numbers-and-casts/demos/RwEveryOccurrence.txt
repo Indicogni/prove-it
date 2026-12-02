@@ -1,0 +1,11 @@
+31-numbers-and-casts/demos/RwEveryOccurrence  RwEveryOccurrence.lean
+elaborated: 2 errors (line 22: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/RwEveryOccurrence.lean:22:54: error: unsolved goals
+a : ℝ
+h : a = 2
+⊢ 2 + 2 = 2 * 2
+math/chapters/31-numbers-and-casts/demos/RwEveryOccurrence.lean:25:57: error: unsolved goals
+a : ℝ
+h : a = 2
+⊢ a + 2 = 2 * a
+as expected: unsolved

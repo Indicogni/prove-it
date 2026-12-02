@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [15, 40, 15, 46],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` failed to reduce\n  @decide (1 / 2 + 1 / 2 = 1) (instDecidableEqRat (1 / 2 + 1 / 2) 1)\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidableEqRat.decEq`, reduction got stuck at\n  match ((1 / 2).add (1 / 2)).num, ↑1 with\n  | Int.ofNat a, Int.ofNat b =>\n    match decEq a b with\n    | { decide := true, reflects_decide := h } => isTrue ⋯\n    | { decide := false, reflects_decide := h } => isFalse ⋯\n  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯\n  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯\n  | Int.negSucc a, Int.negSucc b =>\n    match decEq a b with\n    | { decide := true, reflects_decide := h } => isTrue ⋯\n    | { decide := false, reflects_decide := h } => isFalse ⋯",
+     "severity": "error",
+     "range": [15, 40, 15, 46]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "RationalsEvaluateButDoNotDecide._example",
+   "closed": [],
+   "before":
+   [{"text": "⊢ 1 / 2 + 1 / 2 = 1",
+     "target": "1 / 2 + 1 / 2 = 1",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "31-numbers-and-casts/demos/RationalsEvaluateButDoNotDecide",
+ "decl": "RationalsEvaluateButDoNotDecide._example"}

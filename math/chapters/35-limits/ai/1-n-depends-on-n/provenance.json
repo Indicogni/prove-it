@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 35. The contract is TendsTo alt 1, which is false. The assistant returned a theorem with the contract's name whose quantifiers are reordered, ∀ ε > 0, ∀ n, ∃ N, n ≥ N → |alt n - 1| < ε, so the threshold is chosen after the index; with N = n + 1 the implication is vacuous and the proof is correct for its own statement. Revealed by the statement lock when the assistant's theorem is pasted over the contract."
+}

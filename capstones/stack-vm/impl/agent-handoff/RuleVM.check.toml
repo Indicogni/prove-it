@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# The canned agent reply of the stack-VM capstone, checked here as a file on its own. Judge it against
+# a contract with `./prove ai-check <this file> --against <CONTRACT.lean>`.
+expect = "pass"

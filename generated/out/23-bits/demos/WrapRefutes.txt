@@ -1,0 +1,6 @@
+23-bits/demos/WrapRefutes  WrapRefutes.lean
+elaborated: 1 error (line 11: Tactic `decide` proved that the proposition)
+chapters/23-bits/demos/WrapRefutes.lean:11:2: error: Tactic `decide` proved that the proposition
+  255 + 1 > 255
+is false
+as expected: error decide-failed

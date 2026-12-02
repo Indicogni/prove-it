@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-01 COMMIT and read-the-error: `decide` evaluates (255 : UInt8) + 1 to 0 and reports that the
+# proposition is false. A reader who thinks UInt8 is Nat (M59) predicts that it proves it.
+expect = "error decide-failed"

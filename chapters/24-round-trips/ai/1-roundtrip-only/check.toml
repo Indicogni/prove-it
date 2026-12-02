@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the verdict and its evidence are in the protected mirror
+# (solutions/chapters/24-round-trips/ai/1-roundtrip-only/ANSWER.md). AI item 24-ai1, revealed by
+# mutation. The assistant's code and proof sit outside the GAP regions (overlay rule). The learner
+# writes `Canonical` (a mutation item, AUTHORING §5.1 kind 4) and proves the three locked theorems;
+# check 17 decides the statement on Hidden.inputs against four hand mutants and the killable
+# systematic mutants of `decodeRecordStrict`, and a hidden theorem derives the full statement at a
+# symbolic byte string (review round 2). Review round 2 also renamed the course's decoder and the
+# locked theorems to neutral names. `search = true`: the byte lemmas are the search part of 24-04
+# (DECISIONS/open-24-construct-rows.md). Policy: lesson 24-04 (README `lesson:`).
+expect             = "sorry Canonical assistant_evidence canonical_strict roundTrip_strict"
+goal               = "pass"
+locked             = ["assistant_evidence", "canonical_strict", "roundTrip_strict"]
+learner_statements = ["Canonical"]
+vocabulary         = ["RecordCodec.Record", "RecordCodec.encodeRecord", "HAppend.hAppend", "Prod.fst", "Prod.snd", "Membership.mem"]
+mutation           = { spec = "Canonical", impl = "decodeRecordStrict", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorems state properties of decodeRecordStrict and have no hypotheses of their own"
+hypotheses         = "all-used"
+axioms             = "standard"
+search             = true

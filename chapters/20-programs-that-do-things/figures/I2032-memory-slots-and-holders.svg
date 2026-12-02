@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 196" role="img">
+  <title>Memory is a row of slots; an array is a run of them, and holders refer to that run without copying it</title>
+  <desc>A row of twelve small boxes labelled memory, numbered slots. Four neighbouring boxes holding 0, 0, 0, 0 are fenced and labelled block A, one array. Above the row, two cards, hist and a second holder, each with an arrow to the start of block A. A note under the row: a holder refers to the block; it does not hold a copy. Two holders means the block is shared.</desc>
+  <defs><marker id="i2032ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+
+  <g class="fig-card"><rect x="20" y="16" width="70" height="24" rx="4"/></g>
+  <text class="fig-goal" x="55" y="32" text-anchor="middle">hist</text>
+  <g class="fig-card"><rect x="150" y="16" width="120" height="24" rx="4"/></g>
+  <text class="fig-goal" x="210" y="32" text-anchor="middle">another holder</text>
+  <path class="fig-arrow" d="M55 40 L76 90" marker-end="url(#i2032ah)"/>
+  <path class="fig-arrow" d="M200 40 L84 90" marker-end="url(#i2032ah)"/>
+  <text class="fig-label" x="6" y="88">MEMORY</text>
+  <g class="fig-card"><rect x="6" y="96" width="22" height="26" rx="2"/><rect x="30" y="96" width="22" height="26" rx="2"/><rect x="54" y="96" width="22" height="26" rx="2"/><rect x="78" y="96" width="22" height="26" rx="2"/><rect x="102" y="96" width="22" height="26" rx="2"/><rect x="126" y="96" width="22" height="26" rx="2"/><rect x="150" y="96" width="22" height="26" rx="2"/><rect x="174" y="96" width="22" height="26" rx="2"/><rect x="198" y="96" width="22" height="26" rx="2"/><rect x="222" y="96" width="22" height="26" rx="2"/><rect x="246" y="96" width="22" height="26" rx="2"/><rect x="270" y="96" width="22" height="26" rx="2"/></g>
+  <text class="fig-ink" x="89" y="113" text-anchor="middle">0</text>
+  <text class="fig-ink" x="113" y="113" text-anchor="middle">0</text>
+  <text class="fig-ink" x="137" y="113" text-anchor="middle">0</text>
+  <text class="fig-ink" x="161" y="113" text-anchor="middle">0</text>
+  <rect class="fig-fence" x="76" y="92" width="98" height="34" rx="4"/>
+  <text class="fig-muted" x="123" y="142" text-anchor="middle">block A: one array</text>
+  <text class="fig-ink" x="150" y="160" text-anchor="middle">a holder refers to the block;</text>
+  <text class="fig-ink" x="150" y="174" text-anchor="middle">it holds no copy</text>
+  <text class="fig-muted" x="150" y="188" text-anchor="middle">two holders: the block is shared</text>
+</svg>

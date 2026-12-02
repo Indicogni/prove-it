@@ -1,0 +1,4 @@
+33-05-ex2  RsaModPrime.lean  (theorem pow_mul_sub_one_add_one, theorem rsa_mod_prime, theorem rsa_mod_prime_witness)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/05-ex2-rsa-modulo-a-prime/RsaModPrime.lean:27:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry rsa_mod_prime rsa_mod_prime_witness); fill the GAP regions next

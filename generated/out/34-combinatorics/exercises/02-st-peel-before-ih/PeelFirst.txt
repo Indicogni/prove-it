@@ -1,0 +1,4 @@
+34-02-st  PeelFirst.lean  (theorem sum_evens)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/02-st-peel-before-ih/PeelFirst.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sum_evens); fill the GAP regions next

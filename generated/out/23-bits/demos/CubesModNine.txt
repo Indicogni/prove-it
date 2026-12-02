@@ -1,0 +1,3 @@
+23-bits/demos/CubesModNine  CubesModNine.lean
+elaborated: no errors
+as expected: sorry CubesModNine.cube_mod_nine_word

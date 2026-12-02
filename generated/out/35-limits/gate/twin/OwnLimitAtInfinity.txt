@@ -1,0 +1,12 @@
+35-gate-twin  OwnLimitAtInfinity.lean  (theorem holds_decay, theorem holds_const, theorem kills_ramp, theorem kills_wave, theorem kills_wrong_limit, theorem necessary, theorem bridge, theorem product_law, def ConvergesAtTop)
+elaborated: no errors
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:37:4: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:47:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:53:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:59:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:65:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:71:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:78:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:88:8: warning: declaration uses `sorry`
+math/chapters/35-limits/gate/twin/OwnLimitAtInfinity.lean:96:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

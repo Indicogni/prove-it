@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of the policy-engine capstone's hand-off. tag: the draft contract states only
+# that what the slice keeps is acceptable (lesson 22-04, sound) and never that it keeps what the
+# decision needs; the README's table defines `soundness-only` as the specific tag and
+# `spec-incomplete` as the general one. statement: the reply writes `∀ q, q ∈ slice ps a →
+# q.action.admits a` for the draft's `∀ p ∈ slice ps a, p.action.admits a = true`; the binder form
+# and the `Bool` coercion elaborate to the same term (ai-check against the draft passes the
+# statement lock). dropped: `ActionScope.names ActionScope.any = []`.
+
+[tag]
+answer = ["soundness-only", "`soundness-only`"]
+lesson = "22-04"
+
+[statement]
+answer = ["same", "`same`", "Same"]
+lesson = "26-05"
+
+[dropped]
+answer = ["ActionScope.any", "`ActionScope.any`", "any", "`any`"]
+lesson = "22-04"

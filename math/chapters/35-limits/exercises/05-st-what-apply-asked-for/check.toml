@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 35-05-st read the state: three answers about the state after the apply step of
+# examples/SqrtTwo.lean (anchor s1), graded against the protected ANSWERS.toml in the solutions
+# mirror. No .lean file of its own.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

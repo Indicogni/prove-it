@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 34-02-ex3 · Model answer
+
+I proved that for every natural number `n` the sum of the cubes `0 ^ 3` to `n ^ 3` equals the square of the sum `0 + 1 + … + n`. The proof is an induction on `n`. In the step, `Finset.sum_range_succ` peels the last term off both sums, and after `ih` the goal says `S ^ 2 + (k + 1) ^ 3 = (S + (k + 1)) ^ 2`, where `S` is the sum up to `k`. Multiplying out the right side leaves `(k + 1) ^ 3 = 2 * S * (k + 1) + (k + 1) ^ 2`, which is true exactly because `2 * S = k * (k + 1)`, the Gauss sum. So the step needs a fact the statement never mentions, which is the helper `two_mul_sum`; `nlinarith` multiplies that equation by `k + 1` and finishes. Without the helper, `ih` alone cannot close the step, because it is about cubes and the gap is about the plain sum. The theorem is about natural numbers summed from 0; it says nothing about other starting points or other powers.

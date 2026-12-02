@@ -1191,4 +1191,82 @@ example : Prop := 2 ∈ [1, 2, 3]
 -- @entry ne
 example : Prop := 1 ≠ 2
 
+-- @entry pow
+#eval 2 ^ 10
+
+-- @entry Nat.toDigits
+#eval Nat.toDigits 2 10
+
+-- @entry UInt8
+#check (200 : UInt8)
+
+-- @entry UInt64
+#check (5 : UInt64)
+
+-- @entry BitVec
+#check (BitVec 8)
+
+-- @entry bitvec-literal
+#check 5#8
+
+-- @entry UInt8.toNat
+#check @UInt8.toNat
+
+-- @entry UInt64.toNat
+#check @UInt64.toNat
+
+-- @entry BitVec.toNat
+#check @BitVec.toNat
+
+-- @entry UInt8.size
+#check UInt8.size
+
+-- @entry UInt64.size
+#check UInt64.size
+
+-- @entry UInt64.toNat_add
+#check @UInt64.toNat_add
+
+-- @entry UInt64.toNat_sub_of_le
+#check @UInt64.toNat_sub_of_le
+
+-- @entry UInt64.le_iff_toNat_le
+#check @UInt64.le_iff_toNat_le
+
+-- @entry UInt64.lt_iff_toNat_lt
+#check @UInt64.lt_iff_toNat_lt
+
+-- @entry UInt64.toNat_lt
+#check @UInt64.toNat_lt
+
+-- @entry UInt64.toNat_div
+#check @UInt64.toNat_div
+
+-- @entry UInt8.toNat_add
+#check @UInt8.toNat_add
+
+-- @entry and-bits
+#eval (12 : UInt8) &&& 10
+
+-- @entry or-bits
+#eval (12 : UInt8) ||| 10
+
+-- @entry xor-bits
+#eval (12 : UInt8) ^^^ 10
+
+-- @entry bool-xor
+#eval true ^^ false
+
+-- @entry Bool.toNat
+#check @Bool.toNat
+
+-- @entry shift-right
+#eval (16 : UInt64) >>> 2
+
+-- @entry Bool.and_eq_true
+#check @Bool.and_eq_true
+
+-- @entry decide_eq_true_eq
+#check @decide_eq_true_eq
+
 end Constructs

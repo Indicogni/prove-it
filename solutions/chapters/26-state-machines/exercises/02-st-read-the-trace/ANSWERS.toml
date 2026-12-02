@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 26-02-st, from generated/facts/26.json: TeammateRun#e6 is the first
+# state with server 1 and leaders 1 (e3 has the lease back at the server and no leader);
+# TeammateRun#e7 has inFlight 1.
+
+[first_bad_event]
+answer = "6"
+
+[in_flight]
+answer = "1"

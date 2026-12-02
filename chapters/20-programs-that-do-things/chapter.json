@@ -7,6 +7,7 @@
   "folder": "chapters/20-programs-that-do-things",
   "package": "core",
   "block": "software",
+  "part": "",
   "tags": [
     "software",
     "core"
@@ -34,7 +35,159 @@
     "I70",
     "I71",
     "I72",
-    "I156"
+    "I156",
+    "I2041",
+    "I2021",
+    "I2031",
+    "I2032",
+    "I2042",
+    "I2051"
+  ],
+  "local_tags": [
+    {
+      "tag": "return-leaves-loop-only",
+      "lesson": "20-01",
+      "belief": "`return` inside a `for` loop leaves only the loop, and the lines after the loop still run.",
+      "truth": "`return` inside the loop ends the whole `do` block with that value: the body gives `ForInStep.done` with the answer, and the code after the loop hands it back without running anything else (`demos/LoopExits.lean`)."
+    },
+    {
+      "tag": "loop-visits-every-element",
+      "lesson": "20-01",
+      "belief": "A `for` loop always visits every element; an early `return` or `throw` only records the answer.",
+      "truth": "The loop is a call of `forIn`; a body that gives `ForInStep.done`, or a `throw` in `Except`, stops it at that element (`demos/LoopExits.lean`)."
+    },
+    {
+      "tag": "closure-blocks-mut",
+      "lesson": "20-01",
+      "belief": "Once a function has read a `let mut` variable, the variable can no longer be reassigned, or the function sees the new value.",
+      "truth": "Reassignment makes a new binding with the same name; a function built earlier keeps the value it read (`demos/MutIsRebinding.lean`)."
+    },
+    {
+      "tag": "derived-beq-lawful",
+      "lesson": "20-02",
+      "belief": "`deriving BEq` also proves that `==` agrees with `=`, so lemmas about `contains` apply.",
+      "truth": "`deriving BEq` writes a function and proves nothing about it. `deriving DecidableEq` gives `==` through `instBEqOfDecidableEq`, together with a `LawfulBEq` instance (`demos/DerivedBEqOnly.lean`, `demos/DecidableEqLaws.lean`)."
+    },
+    {
+      "tag": "beq-always-reflexive",
+      "lesson": "20-02",
+      "belief": "Every value is `==` to itself, and two values that are `==` are equal.",
+      "truth": "`==` is whatever its instance computes. On `Float`, NaN is not `==` to itself and `0.0 == -0.0` holds for two different values (`demos/FloatEquality.lean`); a hand-written `==` may compare one field only (`demos/JobById.lean`)."
+    },
+    {
+      "tag": "beq-eq-swapped",
+      "lesson": "20-02",
+      "belief": "On `Float`, `==` is the comparison that matches equality of values, and `=` is the IEEE 754 one, so NaN is `==` to itself but not equal to itself.",
+      "truth": "It is the other way round: `==` is the IEEE 754 comparison, where NaN is not `==` to itself, and `=` is equality of values in Lean's logic, where every value equals itself (`demos/FloatEquality.lean`)."
+    },
+    {
+      "tag": "pure-update-always-copies",
+      "lesson": "20-03",
+      "belief": "A pure function cannot change an array, so every update copies the whole array.",
+      "truth": "When no other part of the program holds the array, the compiled code updates it in place; the logic sees a new array either way (`demos/SharedCopy.lean`, figure I71)."
+    },
+    {
+      "tag": "insert-keeps-old-value",
+      "lesson": "20-03",
+      "belief": "`HashMap.insert` with a key that is already present keeps the old value, or stores a second entry.",
+      "truth": "`insert` replaces the value stored for that key; `getD` then returns the new value (`demos/HashMapLawful.lean`)."
+    },
+    {
+      "tag": "update-twice-copies",
+      "lesson": "20-03",
+      "belief": "An array that is updated twice in a row is shared by the second update, so that update copies it.",
+      "truth": "An array is shared when two parts of the running program hold it, not when it is updated often. Each update in `bumpTwice` receives the only reference and writes in place (`demos/SharedCopy.lean`)."
+    },
+    {
+      "tag": "bump-counts-all",
+      "lesson": "20-03",
+      "belief": "A counter keyed by client counts every request, so `getD` on one client returns the total.",
+      "truth": "A hash map stores one value per key; `getD c 0` returns the count stored under `c` only (`examples/ClientCounts.lean`)."
+    },
+    {
+      "tag": "getd-always-default",
+      "lesson": "20-03",
+      "belief": "`getD m k d` returns the default `d`.",
+      "truth": "`getD` returns the value stored under `k` when the key is present, and the default only when it is missing (`examples/ClientCounts.lean`)."
+    },
+    {
+      "tag": "io-proof-covers-output",
+      "lesson": "20-04",
+      "belief": "A theorem about `main` can state and prove what the program prints.",
+      "truth": "`IO` bottoms out in opaque primitives such as `IO.getStdout`; a proof can relate `main` to other definitions, never to the text on the terminal (`demos/IoIsOpaque.lean`, `demos/ShellWiring.lean`)."
+    },
+    {
+      "tag": "core-proof-covers-program",
+      "lesson": "20-04",
+      "belief": "Once the pure core is proved, the whole program is verified.",
+      "truth": "The proof covers the core; the shell that reads, splits and prints is tested or trusted (figure I69)."
+    },
+    {
+      "tag": "rfl-means-trivial",
+      "lesson": "20-04",
+      "belief": "A theorem that `rfl` can check says nothing worth knowing.",
+      "truth": "`rfl` checks that both sides compute to the same term; the equation still carries information. `main_uses_report : main = runWith report` stops checking as soon as `main` is rewired to another core (`demos/ShellWiring.lean`)."
+    },
+    {
+      "tag": "proof-never-runs",
+      "lesson": "20-04",
+      "belief": "A proof about a function says nothing about a program that calls it, since proofs never apply to code that runs.",
+      "truth": "The program calls the same function the theorem is about, so the theorem holds of the values it computes; what it cannot reach is the part of the program outside its statement, and the compiler that turns the function into machine code is trusted (figure I69)."
+    },
+    {
+      "tag": "proof-is-a-test",
+      "lesson": "20-04",
+      "belief": "A theorem checked on a few fixed inputs covers only those inputs, as a test does.",
+      "truth": "A theorem covers every input its statement allows; the `#guard` lines beside it are the tests, and they check only what they name (`examples/LogStat.lean`)."
+    },
+    {
+      "tag": "rfl-proves-safety",
+      "lesson": "20-04",
+      "belief": "A theorem about `main` checked by `rfl` shows that the program cannot crash.",
+      "truth": "`main_uses_report` is an equation between two definitions; it says nothing about what happens while the program runs: the input, memory or the operating system (`demos/ShellWiring.lean`)."
+    },
+    {
+      "tag": "simp-sees-through-loops",
+      "lesson": "20-05",
+      "belief": "`simp` turns every `for` loop into a fold.",
+      "truth": "Its library lemma matches only a body of the form `pure (ForInStep.yield …)`; an `if` around two `pure`s blocks it (`demos/LoopNeedsShape.lean`)."
+    },
+    {
+      "tag": "fun-induction-per-constructor",
+      "lesson": "20-05",
+      "belief": "`fun_induction` gives one case per constructor, as `induction` does.",
+      "truth": "It gives one case per branch of the function's definition, so an `if` around a recursive call makes two cases, each with the test as a hypothesis."
+    },
+    {
+      "tag": "loop-needs-special-logic",
+      "lesson": "20-05",
+      "belief": "Proving a loop correct needs a special logic of programs.",
+      "truth": "In Lean the loop is a fold, an ordinary function, and induction on the list proves facts about it (figure I72); chapter 22 adds loop invariants for a language of commands."
+    },
+    {
+      "tag": "simp-cannot-unfold-do",
+      "lesson": "20-05",
+      "belief": "`simp [f]` cannot unfold a definition written with `do`, `let mut` or `for`.",
+      "truth": "A `do` block is notation for ordinary terms; `simp [countErrors]` unfolds it to a call of `forIn`. What can block is the next step, a lemma about `forIn` that does not match the loop body (`demos/LoopNeedsShape.lean`)."
+    },
+    {
+      "tag": "branching-loop-not-fold",
+      "lesson": "20-05",
+      "belief": "A loop whose body branches with `if` is not a fold, so a claim that it equals one is false.",
+      "truth": "The fold's step may branch too (`fun n c => if c ≥ 500 then n + 1 else n`); the claim is true, and `simp [countErrors, ← apply_ite]` proves it (`demos/LoopShapeFixed.lean`)."
+    },
+    {
+      "tag": "fun-induction-one-goal",
+      "lesson": "20-05",
+      "belief": "`fun_induction` leaves one goal, with an induction hypothesis added.",
+      "truth": "It splits the proof into one goal per branch of the function's definition (`examples/CountErrors.lean`)."
+    },
+    {
+      "tag": "fun-induction-per-element",
+      "lesson": "20-05",
+      "belief": "`fun_induction` opens one goal per element of the list, or per recursive call made at run time.",
+      "truth": "Its cases come from the text of the definition, one per branch, whatever the list; each recursive branch gets a hypothesis for the call's argument (`examples/CountErrors.lean`)."
+    }
   ],
   "lessons": [
     {
@@ -93,6 +246,9 @@
       "figures": [
         {
           "id": "I156"
+        },
+        {
+          "id": "I2021"
         }
       ],
       "milestone": 0
@@ -117,6 +273,12 @@
       "figures": [
         {
           "id": "I71"
+        },
+        {
+          "id": "I2031"
+        },
+        {
+          "id": "I2032"
         }
       ],
       "milestone": 0
@@ -141,6 +303,12 @@
       "figures": [
         {
           "id": "I69"
+        },
+        {
+          "id": "I2041"
+        },
+        {
+          "id": "I2042"
         }
       ],
       "milestone": 0
@@ -161,6 +329,9 @@
       "figures": [
         {
           "id": "I72"
+        },
+        {
+          "id": "I2051"
         }
       ],
       "milestone": 0

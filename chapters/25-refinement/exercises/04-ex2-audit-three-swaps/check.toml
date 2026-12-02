@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 25-04 core: three proposed `implemented_by` swaps, each as a prove-or-refute pair. Exactly one
+# slot of each pair is true; the protected solution says which.
+# search = true is a stopgap until the 25-04 construct rows land (`List.foldl`, `max`:
+# DECISIONS/open-25-construct-rows.md); restore step in AUDIT-LOG/25.md.
+expect     = "sorry eq1 ne1 eq2 ne2 eq3 ne3"
+goal       = "pass"
+locked     = ["eq1", "ne1", "eq2", "ne2", "eq3", "ne3"]
+either     = [["eq1", "ne1"], ["eq2", "ne2"], ["eq3", "ne3"]]
+axioms     = "standard"
+witness    = "none reason=no hypotheses: every slot is about every input"
+hypotheses = "all-used"
+search     = true

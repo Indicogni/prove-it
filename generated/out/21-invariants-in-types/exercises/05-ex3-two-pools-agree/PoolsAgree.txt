@@ -1,0 +1,6 @@
+21-05-ex3  PoolsAgree.lean  (theorem acquire_agrees, theorem release_agrees, theorem acquire_fits_of_pool)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/05-ex3-two-pools-agree/PoolsAgree.lean:39:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex3-two-pools-agree/PoolsAgree.lean:46:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex3-two-pools-agree/PoolsAgree.lean:53:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry acquire_agrees release_agrees acquire_fits_of_pool acquire_fits_of_pool_witness); fill the GAP regions next

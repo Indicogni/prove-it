@@ -1,0 +1,4 @@
+23-01-ex1  ToNatLe.lean  (theorem toNat_le_of_le, theorem toNat_le_of_le_witness)
+elaborated: no errors
+chapters/23-bits/exercises/01-ex1-move-the-comparison-to-nat/ToNatLe.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry toNat_le_of_le toNat_le_of_le_witness); fill the GAP regions next

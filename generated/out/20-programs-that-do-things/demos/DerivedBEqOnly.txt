@@ -1,0 +1,7 @@
+20-programs-that-do-things/demos/DerivedBEqOnly  DerivedBEqOnly.lean
+elaborated: 1 error (line 24: failed to synthesize instance of type class)
+chapters/20-programs-that-do-things/demos/DerivedBEqOnly.lean:24:2: error: failed to synthesize instance of type class
+  LawfulBEq UserId
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp [countErrors, ← apply_ite]",
+   "range": [26, 2, 26, 33],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "LoopShapeFixed.countErrors_eq_foldl",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "codes : Array Nat\n⊢ countErrors codes = List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "target":
+     "countErrors codes = List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Array Nat", "names": ["codes"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/LoopShapeFixed",
+ "decl": "LoopShapeFixed.countErrors_eq_foldl"}

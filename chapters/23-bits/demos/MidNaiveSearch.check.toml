@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-02 IN YOUR EDITOR: the anchor b1 gives the line of the bv_decide call ({{fact … #b1 line}}).
+# The same counterexample as MidNaiveBvDecide (lo = hi = 2^64 - 1), pinned again here because
+# that demo has no anchor. Kind missing (open-23-engine-requests §2); error recovery leaves sorryAx.
+expect = "sorry MidNaiveSearch.midNaive_in_range"
+version_scoped = true

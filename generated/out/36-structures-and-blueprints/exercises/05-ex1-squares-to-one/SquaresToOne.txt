@@ -1,0 +1,5 @@
+36-05-ex1  SquaresToOne.lean  (theorem inv_self, theorem comm_of_sq, theorem inv_self_witness, theorem comm_of_sq_witness)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/05-ex1-squares-to-one/SquaresToOne.lean:16:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/05-ex1-squares-to-one/SquaresToOne.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inv_self comm_of_sq inv_self_witness comm_of_sq_witness); fill the GAP regions next

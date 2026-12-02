@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 313" role="img">
+  <title>Frame 1: the pair (252, 198) is a 252 by 198 rectangle, not yet cut</title>
+  <desc>Frame 1 of 6. A rectangle 252 units wide and 198 units tall, drawn to scale and outlined in the accent colour, because it is the pair Euclid works on now. Nothing has been cut from it yet. Below it: the pair (252, 198), and the rule for every frame: cut off the largest squares that fit; what is left is the next pair.</desc>
+  <text class="fig-tag" x="12" y="15">START: THE WHOLE RECTANGLE</text>
+  <text class="fig-muted" x="156" y="36" text-anchor="middle">252</text>
+  <text class="fig-muted" x="26" y="145" text-anchor="end">198</text>
+  <rect class="fig-line-accent" x="30" y="42" width="252" height="198"/>
+  <text class="fig-goal" x="150" y="258" text-anchor="middle">pair (a, b) = (252, 198)</text>
+  <text class="fig-muted" x="150" y="273" text-anchor="middle">cut the largest squares that fit;</text>
+  <text class="fig-muted" x="150" y="288" text-anchor="middle">the piece left over is the next pair</text>
+</svg>

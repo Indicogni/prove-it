@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03: on this pin `injection` closes the goal itself when
+# one of the equations it produces is the goal, so the next line meets no goal at all.
+expect = "error no-goals"

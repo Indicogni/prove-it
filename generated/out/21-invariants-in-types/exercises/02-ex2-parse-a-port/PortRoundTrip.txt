@@ -1,0 +1,6 @@
+21-02-ex2  PortRoundTrip.lean  (theorem port_eq, theorem parse_roundtrip, theorem parse_injective)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/02-ex2-parse-a-port/PortRoundTrip.lean:25:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/02-ex2-parse-a-port/PortRoundTrip.lean:31:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/02-ex2-parse-a-port/PortRoundTrip.lean:37:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry port_eq parse_roundtrip parse_injective port_eq_witness parse_injective_witness); fill the GAP regions next

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 21-05-st: read the state after `rw [h] at pool` in the supplied start of `inUse_le_three`, answer
+# in ANSWERS.toml, then finish that proof. The witness applies the theorem to a real pool.
+expect          = "sorry inUse_le_three inUse_le_three_witness"
+goal            = "pass"
+locked          = ["inUse_le_three"]
+witness         = ["inUse_le_three_witness"]
+witness_applies = { inUse_le_three_witness = "inUse_le_three" }
+hypotheses      = "all-used"

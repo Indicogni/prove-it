@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md, next to this file, says which file to read.
+
+# 1. Lean reports one goal of demos/TailOnly.lean as unsolved. What is the name of its case?
+[case_left]
+answer = ""
+
+# 2. For the sequence in README.md, at which index n does |a n| ≤ |L| + 1 fail?
+[index_breaks_bound]
+answer = ""
+
+# 3. For the same sequence, what is the smallest C with |a n| ≤ C for every n?
+[smallest_bound]
+answer = ""

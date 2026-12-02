@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 34-05-ex1 · Model answer
+
+I proved that row 3 of Pascal's triangle is symmetric: for each `k` in `Finset.range 4`, that is `k` from 0 to 3, the entry `(3 : ℕ).choose k` equals the entry `(3 : ℕ).choose (3 - k)`. `decide` cannot check the statement as given, because `k` is a variable and `decide` evaluates only closed propositions. `fin_cases hk` replaces the one goal by four, one for each element of `Finset.range 4`, with that number in place of `k`; each of those is closed, small and decidable, so `all_goals decide` evaluates both sides of each. If `hk` said `k ∈ Finset.range 5`, the case `k = 4` would compare `(3 : ℕ).choose 4`, which is 0, with `(3 : ℕ).choose (3 - 4)`, which is `(3 : ℕ).choose 0` because natural subtraction stops at 0, so that case is false. The theorem is about row 3 only; it does not prove symmetry for any other row, which is `Nat.choose_symm` and needs `k ≤ n`.

@@ -1,0 +1,4 @@
+33-ai2  LastDigit.lean  (theorem pow_five_mod_ten)
+elaborated: no errors
+math/chapters/33-number-theory/ai/2-checked-to-1000/LastDigit.lean:14:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

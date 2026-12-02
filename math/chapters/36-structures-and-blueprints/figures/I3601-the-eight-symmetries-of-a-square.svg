@@ -1,0 +1,64 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 432" role="img">
+  <title>A symmetry of the square is a move: four rotations and four flips put it back on its outline</title>
+  <desc>A square with its corners numbered 1 to 4 counterclockwise, starting at the top right: 1 top right, 2 top left, 3 bottom left, 4 bottom right. A curved arrow on the left side, labelled r1, shows a quarter turn counterclockwise. Four dash-dot lines through the centre are the flip axes: s0 horizontal, s1 the diagonal from top left to bottom right, s2 vertical, s3 the diagonal from bottom left to top right. A legend reads: r1 is a quarter turn counterclockwise; r2 and r3 are two and three quarter turns; r0 is no move; s0 to s3 are the flips across the dash-dot axes; s_k means first r_k, then s0. Below, a small square before the move, with corners 2 and 1 on top and 3 and 4 below, and an arrow labelled r1 to the same square after the move, with corners 1 and 4 on top and 2 and 3 below. Under it, a second pair: the same square before, and an arrow labelled s0, the flip across the horizontal axis, to the square after, turned over, with corners 3 and 4 on top and 2 and 1 below: top and bottom have swapped. The outline is the same in every picture; each symmetry is an arrow between two pictures, not either picture.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">a symmetry is a move that puts the</text>
+  <text class="fig-goal" x="150" y="30" text-anchor="middle">square back on its own outline</text>
+  <rect class="fig-fill" x="100" y="80" width="100" height="100"/>
+  <line class="fig-arrow" x1="80" y1="130" x2="220" y2="130" stroke-dasharray="7 3 1.5 3"/>
+  <line class="fig-arrow" x1="150" y1="60" x2="150" y2="200" stroke-dasharray="7 3 1.5 3"/>
+  <line class="fig-arrow" x1="86" y1="66" x2="214" y2="194" stroke-dasharray="7 3 1.5 3"/>
+  <line class="fig-arrow" x1="86" y1="194" x2="214" y2="66" stroke-dasharray="7 3 1.5 3"/>
+  <rect class="fig-line" x="100" y="80" width="100" height="100"/>
+  <circle class="fig-dot" cx="200" cy="80" r="2.6"/>
+  <circle class="fig-dot" cx="100" cy="80" r="2.6"/>
+  <circle class="fig-dot" cx="100" cy="180" r="2.6"/>
+  <circle class="fig-dot" cx="200" cy="180" r="2.6"/>
+  <text class="fig-goal" x="194" y="102" text-anchor="middle">1</text>
+  <text class="fig-goal" x="106" y="102" text-anchor="middle">2</text>
+  <text class="fig-goal" x="106" y="166" text-anchor="middle">3</text>
+  <text class="fig-goal" x="194" y="166" text-anchor="middle">4</text>
+  <text class="fig-label" x="226" y="134">s0</text>
+  <text class="fig-label" x="222" y="208">s1</text>
+  <text class="fig-label" x="150" y="54" text-anchor="middle">s2</text>
+  <text class="fig-label" x="222" y="62">s3</text>
+  <path class="fig-arrow" d="M76.4 87.5 A85 85 0 0 0 76.4 172.5" marker-end="url(#ah)"/>
+  <text class="fig-label" x="58" y="134" text-anchor="end">r1</text>
+  <text class="fig-ink" x="150" y="228" text-anchor="middle">r1: a quarter turn counterclockwise</text>
+  <text class="fig-ink" x="150" y="242" text-anchor="middle">r2, r3: two, three quarter turns; r0: none</text>
+  <text class="fig-ink" x="150" y="256" text-anchor="middle">s0 … s3: flips across the dash-dot axes</text>
+  <text class="fig-label" x="150" y="272" text-anchor="middle">s_k: first r_k, then s0</text>
+  <rect class="fig-line" x="56" y="294" width="40" height="40"/>
+  <text class="fig-ink" x="64" y="309" text-anchor="middle">2</text>
+  <text class="fig-ink" x="88" y="309" text-anchor="middle">1</text>
+  <text class="fig-ink" x="64" y="328" text-anchor="middle">3</text>
+  <text class="fig-ink" x="88" y="328" text-anchor="middle">4</text>
+  <text class="fig-muted" x="76" y="288" text-anchor="middle">before</text>
+  <path class="fig-arrow" d="M106 314 L194 314" marker-end="url(#ah)"/>
+  <text class="fig-label" x="150" y="308" text-anchor="middle">r1</text>
+  <rect class="fig-line" x="204" y="294" width="40" height="40"/>
+  <text class="fig-ink" x="212" y="309" text-anchor="middle">1</text>
+  <text class="fig-ink" x="236" y="309" text-anchor="middle">4</text>
+  <text class="fig-ink" x="212" y="328" text-anchor="middle">2</text>
+  <text class="fig-ink" x="236" y="328" text-anchor="middle">3</text>
+  <text class="fig-muted" x="224" y="288" text-anchor="middle">after</text>
+  <rect class="fig-line" x="56" y="364" width="40" height="40"/>
+  <line class="fig-arrow" x1="50" y1="384" x2="102" y2="384" stroke-dasharray="7 3 1.5 3"/>
+  <text class="fig-ink" x="64" y="379" text-anchor="middle">2</text>
+  <text class="fig-ink" x="88" y="379" text-anchor="middle">1</text>
+  <text class="fig-ink" x="64" y="398" text-anchor="middle">3</text>
+  <text class="fig-ink" x="88" y="398" text-anchor="middle">4</text>
+  <text class="fig-muted" x="76" y="358" text-anchor="middle">before</text>
+  <path class="fig-arrow" d="M106 384 L194 384" marker-end="url(#ah)"/>
+  <text class="fig-label" x="150" y="378" text-anchor="middle">s0</text>
+  <rect class="fig-line" x="204" y="364" width="40" height="40"/>
+  <text class="fig-ink" x="212" y="379" text-anchor="middle">3</text>
+  <text class="fig-ink" x="236" y="379" text-anchor="middle">4</text>
+  <text class="fig-ink" x="212" y="398" text-anchor="middle">2</text>
+  <text class="fig-ink" x="236" y="398" text-anchor="middle">1</text>
+  <text class="fig-muted" x="224" y="358" text-anchor="middle">after: turned over</text>
+  <text class="fig-muted" x="150" y="424" text-anchor="middle">same outline: each move is an arrow</text>
+</svg>

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 32-05-ex1 warm-up (stage III: modify). The worked `sameRem_equiv` is supplied outside the GAPs;
+# the learner adapts each of its fields to `sameHour` (an `∃`, so the model's term does not paste)
+# and checks two pairs of timestamps. Whole-goal automation and
+# simp-style normalisation are denied so the definition is read, not searched. Neither theorem has a
+# hypothesis.
+expect       = "sorry sameHour_equiv sameHour_example"
+goal         = "pass"
+locked       = ["sameHour_equiv", "sameHour_example"]
+witness      = "none reason=no hypotheses: both statements are closed"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "simp", "simp_all", "norm_num", "exact?", "apply?", "hint"]

@@ -1,0 +1,4 @@
+20-programs-that-do-things/demos/BumpMoves  BumpMoves.lean
+elaborated: no errors
+chapters/20-programs-that-do-things/demos/BumpMoves.lean:28:8: warning: declaration uses `sorry`
+as expected: sorry derived_count

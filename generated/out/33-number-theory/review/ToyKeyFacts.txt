@@ -1,0 +1,3 @@
+33-review  ToyKeyFacts.lean  (theorem prime_59, theorem prime_509, theorem coprime_5)
+elaborated: no errors
+starter state: as shipped, as expected (policy native_decide); fill the GAP regions next

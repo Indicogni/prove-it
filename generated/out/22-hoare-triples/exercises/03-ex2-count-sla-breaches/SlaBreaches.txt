@@ -1,0 +1,4 @@
+22-03-ex2  SlaBreaches.lean  (theorem count_le_length)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/03-ex2-count-sla-breaches/SlaBreaches.lean:142:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry count_le_length); fill the GAP regions next

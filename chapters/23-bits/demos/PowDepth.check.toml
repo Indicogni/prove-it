@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-05: `decide` closes `(2 : UInt64) ^ 40 = …` and hits the elaborator's recursion limit on
+# `^ 63`; `decide +kernel` closes `^ 63`. The error is pinned by #guard_msgs, so error recovery
+# leaves `sorryAx` in pow_sixty_three, which `expect` records.
+expect = "sorry PowDepth.pow_sixty_three"

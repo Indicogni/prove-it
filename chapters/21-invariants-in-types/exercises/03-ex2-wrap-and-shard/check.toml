@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 21-03 core: four locked facts (a dependent `if` taken apart, equality of `Fin` values, casts under
+# a binder, a cast of a sum moved onto its parts). Each witness applies its theorem to real values.
+# `grind`, `simp_all` and `simpa` would skip the moves the lesson teaches; the per-theorem denies
+# keep the step that `same_shard` and `reported_frames` test (review round 2: both closed by
+# `simp`, `omega` or `exact_mod_cast` before). `reported_le` has two honest routes, both kept.
+expect          = "sorry nextSlot_last same_shard reported_le reported_frames nextSlot_last_witness same_shard_witness reported_le_witness reported_frames_witness"
+goal            = "pass"
+locked          = ["nextSlot_last", "same_shard", "reported_le", "reported_frames"]
+witness         = ["nextSlot_last_witness", "same_shard_witness", "reported_le_witness", "reported_frames_witness"]
+witness_applies = { nextSlot_last_witness = "nextSlot_last", same_shard_witness = "same_shard", reported_le_witness = "reported_le", reported_frames_witness = "reported_frames" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind", "simp_all", "simpa"]
+tactics_deny_by_name = { same_shard = ["simp", "simp-only", "omega", "decide"], reported_frames = ["exact_mod_cast", "norm_cast", "omega", "simp", "simp-only"] }

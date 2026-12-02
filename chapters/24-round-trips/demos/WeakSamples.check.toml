@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-01 reveals: the cells of the byte string | decodeLoose |
+# decodeExact tables that WeakAccepts has no anchor for. `[0]` is the encoding of the empty
+# payload, so both decoders accept it. Owned by the 24-01 builder.
+expect = "pass"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-03-ex1 · model answer
+
+The step's goal is the `wp` of the body for the invariant, so `simp only [wp]` first pushes the two assignments through it, backward: `done := done + 1` and then `pending := pending - 1` substitute into `pending + done = total`, which becomes `s.pending - 1 + (s.done + 1) = s.total`. `omega` closes it from `hinv` and the condition `ht : s.pending > 0`; the condition matters, because in `Nat` the subtraction `pending - 1` is `0` when `pending` is `0`, and the sum would then grow by one. `omega` before `simp only [wp]` fails, because the goal is still a `wp` that it reads as an unknown, and `exact hinv` after it fails with a type mismatch, because the goal is about the state after the pass, not before it. The triple says nothing about whether the worker stops, how long it takes, or about jobs that arrive while it runs.

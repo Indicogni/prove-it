@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 21-05-st. The states are the ones `./prove goals` prints for the starter
+# (the same as demos/RewriteAtCopies.lean at r1). Single strings or lists, no `lesson` field:
+# `--reference` grades this file against itself (the 07-01-st workaround).
+
+# 1. After `rw [h] at pool` (anchor r1), the goal mentions one pool. Write its name exactly as Lean
+# prints it.
+[goal_pool_r1]
+answer = ["pool✝", "pool†"]
+
+# 2. After r1, write the type of the hypothesis named `pool`.
+[new_pool_type_r1]
+answer = "Pool 3"
+
+# 3. Write the type of the pool the goal mentions.
+[old_pool_type_r1]
+answer = "Pool cap"
+
+# 4. Name a tactic that gives that pool a name you can type (the tactic only, no arguments).
+[namer]
+answer = ["rename_i", "next"]

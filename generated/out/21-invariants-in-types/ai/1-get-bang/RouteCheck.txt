@@ -1,0 +1,8 @@
+21-ai1  RouteCheck.lean  (theorem route_empty, theorem route_some, theorem route_agrees, theorem kills_old_default, theorem kills_rotates)
+elaborated: no errors
+chapters/21-invariants-in-types/ai/1-get-bang/RouteCheck.lean:32:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/ai/1-get-bang/RouteCheck.lean:38:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/ai/1-get-bang/RouteCheck.lean:45:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/ai/1-get-bang/RouteCheck.lean:52:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/ai/1-get-bang/RouteCheck.lean:58:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

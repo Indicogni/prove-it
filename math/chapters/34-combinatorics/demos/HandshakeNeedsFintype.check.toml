@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 34-04 read-the-error: without `[Fintype V]` neither `G.degree v` (a finite neighbour set) nor the
+# sum over all of `V` can be elaborated; the first message is about `Fintype ↑(G.neighborSet v)`.
+# The statement never reaches the proof, so its `sorry` is not the outcome.
+expect = "error failed-to-synthesize"

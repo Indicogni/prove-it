@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 34-05-st. `goals` is the goals_after fact of demos/FourCasesDraft#f1
+# (generated/facts/34.json); `third_value` is the value in the third case, «2», since `fin_cases`
+# lists the elements of `Finset.range 4` in order; `free_variable` is `k`, the only variable of the
+# statement once `hk` mentions it.
+
+[goals]
+answer = "4"
+lesson = "34-05"
+
+[third_value]
+answer = "2"
+lesson = "34-05"
+
+[free_variable]
+answer = "k"
+lesson = "34-05"

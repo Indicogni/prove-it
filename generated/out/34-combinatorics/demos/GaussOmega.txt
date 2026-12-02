@@ -1,0 +1,14 @@
+34-combinatorics/demos/GaussOmega  GaussOmega.lean
+elaborated: 1 error (line 17: omega could not prove the goal:)
+math/chapters/34-combinatorics/demos/GaussOmega.lean:17:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a ≥ 0
+  2*a - b + 2*c ≤ -3
+where
+ a := ↑(∑ i ∈ Finset.range (k + 1), i)
+ b := ↑(k + 1) * ↑(k + 1 + 1)
+ c := ↑k
+as expected: error omega-failed

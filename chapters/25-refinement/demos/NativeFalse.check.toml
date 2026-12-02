@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 25-04 deeper fold (@readonly: native_decide). implemented_by plus native_decide proves
+# False; the per-use native axiom is the only trace in the axiom list. Version-scoped: worker
+# suffix `…ax_1`, editor `…ax_1_1` (as 23-bits/demos/MidFourNative records), so the axiom list is
+# not pinned with #guard_msgs; quote it through {{fact 25-refinement/demos/NativeFalse axioms}}.
+expect = "axioms NativeFalse.compiled_says._native.native_decide.ax_1"
+version_scoped = true

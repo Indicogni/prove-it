@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 22-03-st (read the proof state): the answers are graded against the protected ANSWERS.toml, and
+# the proof of the statement the failed demo tried is graded against its lock. The witness is
+# supplied text outside the GAP (overlay-locked), so witness_applies is not set.
+expect     = "sorry upload_acks upload_acks_witness"
+goal       = "pass"
+locked     = ["upload_acks"]
+witness    = ["upload_acks_witness"]
+hypotheses = "all-used"

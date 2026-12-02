@@ -1,0 +1,4 @@
+33-03-st  ConstructionFix.lean  (theorem prime_not_dvd_of_ne_zero, theorem prime_not_dvd_of_ne_zero_witness)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/03-st-the-wrong-construction/ConstructionFix.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry prime_not_dvd_of_ne_zero prime_not_dvd_of_ne_zero_witness); fill the GAP regions next

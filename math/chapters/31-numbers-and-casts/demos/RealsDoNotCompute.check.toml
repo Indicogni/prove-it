@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-01: three moves that prove `2 + 2 = 4` about
+# natural numbers, tried on real numbers. `decide` needs a decision procedure that runs, and the
+# one Mathlib gives for equality of reals is classical; `rfl` needs both sides to compute to the
+# same value; `simp` with its default set makes no progress (its simprocs add numerals in `ℕ` and
+# `ℤ`, as the first lines show, but none adds real numerals). Each one fails. The tool for this
+# goal arrives in lesson 31-03.
+# The first error is `decide` on a real-number equation; the output shows all three failures.
+expect = "error decide-stuck"

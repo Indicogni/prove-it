@@ -1,0 +1,4 @@
+20-ai1  LogStatBytes.lean  (theorem servedBytes_correct, theorem servedBytesFast_eq, theorem report_uses_spec)
+elaborated: no errors
+chapters/20-programs-that-do-things/ai/1-io-in-proof/LogStatBytes.lean:52:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): The chapter 31 hook. Two expressions that read "2 minus 3,
+# as an integer". In the first the subtraction happens in `ℕ` and the result is cast to `ℤ`; in
+# the second both numbers are integers before the subtraction. `decide` proves they differ, and
+# `#eval` shows each value. The last command prints the first expression with every numeral's
+# type, so you can see where the cast sits. Chapter README and lesson 31-01.
+expect = "pass"

@@ -1,0 +1,31 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact add_le_add_left h z",
+   "range": [13, 2, 13, 27],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Type mismatch\n  add_le_add_left h z\nhas type\n  x + z ≤ y + z\nbut is expected to have type\n  z + x ≤ z + y",
+     "severity": "error",
+     "range": [13, 2, 13, 27]}],
+   "label": null,
+   "kind": "exact",
+   "failed": true,
+   "decl": "WrongSideGuess.add_on_the_left",
+   "closed": [],
+   "before":
+   [{"text": "x y z : ℝ\nh : x ≤ y\n⊢ z + x ≤ z + y",
+     "target": "z + x ≤ z + y",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["x", "y", "z"]},
+      {"value": null, "type": "x ≤ y", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "30-meeting-mathlib/demos/WrongSideGuess",
+ "decl": "WrongSideGuess.add_on_the_left"}

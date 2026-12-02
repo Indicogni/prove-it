@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 20-01-st, read from `#print firstClientError` (pinned in
+# chapters/20-programs-that-do-things/demos/ClientErrorsPrint.lean). The first entry of each list
+# is the form the README asks for.
+# Plausible wrong answers and what they show: constructor = "yield" (the early return was read as
+# one more pass that goes on); start_state = "none" or "0" (only the first component, or a
+# running total, was expected; the state pairs the pending answer with the unit value);
+# result = "some 429" (the loop was taken to keep going after the first match).
+
+[constructor]
+answer = ["done", "ForInStep.done", ".done"]
+lesson = "20-01"
+hint = "find the branch of the body that runs when the test holds, and read the word after ForInStep"
+
+[start_state]
+answer = ["(none, ())", "(none,())", "none, ()"]
+lesson = "20-01"
+hint = "the starting state is the second argument of forIn, written right after the array"
+
+[result]
+answer = ["some 404", "(some 404)"]
+lesson = "20-01"
+hint = "the loop stops at the first code for which the body gives ForInStep.done"

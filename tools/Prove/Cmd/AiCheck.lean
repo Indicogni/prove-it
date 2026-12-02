@@ -140,7 +140,11 @@ def aiCheckFile (c : Ctx) (path : FilePath) (contract? : Option FilePath) (keep 
     let .ok gw := gw
       | let why := if rg.timedOut then s!"it did not finish within {maxTimeout} s" else (stopMessage rg.exitCode rg.stderr #[]).1
         return (#[Finding.mk' .builds .fail s!"the file could not be elaborated: {why}"], #[], #[])
-    let theorems := (cw.decls.filter (·.kind == "theorem")).map (·.name)
+    -- the theorems the contract's source declares: not the equations Lean generates for its
+    -- types (`Expr.brecOn.eq`, `Op.ofNat_ctorIdx`), which no implementer is asked to prove
+    let declared := ((ctext.map namespaceDecls).getD #[]).flatMap (·.2)
+    let theorems := (cw.decls.filter fun d => d.kind == "theorem" &&
+      declared.contains ((d.name.splitOn ".").getLastD d.name)).map (·.name)
     let holes := (cw.decls.filter fun d => d.kind == "def" && d.usesSorry).map (·.name)
     let checks := if ctext.isSome then #[CheckId.imports, .kernelReplay, .statementLock, .definitionBodies, .hypothesesUsed]
       else #[.imports, .kernelReplay, .hypothesesUsed]
@@ -156,10 +160,18 @@ def aiCheckFile (c : Ctx) (path : FilePath) (contract? : Option FilePath) (keep 
       lessons := #[], checks, heartbeats := heartbeatCap }
     let (rr, rep) ← if gw.headerOk then runGrader c ws pkg req maxTimeout
       else pure ({ exitCode := some 0, stdout := "", stderr := "", elapsedMs := 0 }, none)
+    -- the grader's messages speak to a learner who owns a GAP file; here the file is an
+    -- implementer's, judged against a contract (stack-VM capstone review)
+    let forContract := fun (m : String) =>
+      ((m.replace ". Only the proof is yours; restore the statement exactly as given"
+          ". The contract fixes this statement: the file must prove it exactly as the contract states it").replace
+        ". The locked statements use it, so it must stay exactly as given; restore it from the original file"
+          ". The contract's statements use it, so the file must keep it exactly as the contract gives it").replace
+        "the exercise supplied" "the contract supplies"
     let mut fs := bannedFindings text
     if changed then fs := fs.push (Finding.mk' .kernelReplay .fail challengeChangedMessage)
     match rep with
-    | some r => fs := fs ++ r.findings
+    | some r => fs := fs ++ r.findings.map fun x => if ctext.isSome then { x with message := forContract x.message } else x
     | none => if gw.headerOk then
         fs := fs.push (Finding.mk' .kernelReplay .fail s!"the clean grading process stopped without a report: {capText rr.stderr 1000}")
     let rows := (rep.map (·.axioms)).getD #[]
@@ -168,7 +180,11 @@ def aiCheckFile (c : Ctx) (path : FilePath) (contract? : Option FilePath) (keep 
         fs := fs.push (Finding.mk' .axioms .fail (Grade.axiomMessage a.toName standardAxioms) (decl := some r.decl)
           (line := (gw.decls.find? (·.name == r.decl)).bind (·.range) |>.map (·.line)))
     if ctext.isSome then IO.println s!"contract: {theorems.size} theorem{if theorems.size == 1 then "" else "s"} to prove, {holes.size} definition{if holes.size == 1 then "" else "s"} to write"
-    return (fs, rows, gw.learnerMessages.filter (·.severity != "information"))
+    -- the rows printed: the file's own declarations, not the equations Lean generates for its
+    -- types (`Expr.brecOn.eq`); a non-standard axiom on any of them is a finding above
+    let own := (namespaceDecls text).flatMap (·.2)
+    let shown := rows.filter fun r => own.contains ((r.decl.splitOn ".").getLastD r.decl)
+    return (fs, shown, gw.learnerMessages.filter (·.severity != "information"))
   finally
     unless keep do ws.remove
 
@@ -208,8 +224,11 @@ def cmdAiCheck (c : Ctx) (args : List String) : IO UInt32 := do
       let at_ := ((x.line.map (s!"line {·}")).toList ++ x.decl.toList)
       let tail := if at_.isEmpty then "" else s!" ({", ".intercalate at_})"
       IO.println s!"  {if x.status == .fail then "" else "advice: "}{x.check.slug}: {x.message}{tail}"
+    -- a check passes when none of its lines failed (statement-lock with one changed statement is
+    -- not also "passed": stack-VM capstone review)
+    let failedSlugs := bad.map (·.check.slug)
     let passed := fs.filter (·.status == .pass) |>.map (·.check.slug)
-    let passedSlugs := passed.foldl (fun acc s => if acc.contains s then acc else acc.push s) #[]
+    let passedSlugs := passed.foldl (fun acc s => if acc.contains s || failedSlugs.contains s then acc else acc.push s) #[]
     unless passedSlugs.isEmpty do IO.println s!"  passed: {", ".intercalate passedSlugs.toList}"
     let problems := bad.size + errs.size
     let unusedHyps := (fs.filter fun x => x.check == .hypothesesUsed && x.status == .advice).size

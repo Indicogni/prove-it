@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Mixed item 30-mx, unlabelled. Draws on 06 (∀ goals and hypotheses), 08 (induction on ℕ) and 30-02
+# (reading and guessing Mathlib's order lemmas). Policy: lesson 30-05, math paths. Library names
+# are allowed (`search`), as everywhere in chapter 30. `induction` is required: Mathlib has
+# lemmas that prove the whole claim from the step condition in one line, and the item practises
+# the induction (a learner walk with such a lemma passed before this key).
+expect          = "sorry never_decreases never_decreases_witness"
+goal            = "pass"
+locked          = ["never_decreases"]
+witness         = ["never_decreases_witness"]
+witness_applies = { never_decreases_witness = "never_decreases" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint"]
+tactics_require = { never_decreases = ["induction"] }

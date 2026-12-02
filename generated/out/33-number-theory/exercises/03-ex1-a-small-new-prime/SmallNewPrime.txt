@@ -1,0 +1,4 @@
+33-03-ex1  SmallNewPrime.lean  (theorem exists_prime_not_dvd, theorem exists_prime_not_dvd_le, theorem exists_prime_not_dvd_le_witness)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/03-ex1-a-small-new-prime/SmallNewPrime.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry exists_prime_not_dvd_le exists_prime_not_dvd_le_witness); fill the GAP regions next

@@ -1,0 +1,5 @@
+36-ai2  TriangleTurns.lean  (theorem draft_not_assoc, theorem mul_assoc_proved)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/ai/2-axiom-for-a-law/TriangleTurns.lean:79:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/ai/2-axiom-for-a-law/TriangleTurns.lean:86:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

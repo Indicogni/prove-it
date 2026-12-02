@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 21-01 (REASON "Rewriting inside a read") and 21-05 (rewriting with dependents). The
+# read `backends[(n + backends.size) % backends.size]` carries the proof `pick._proof_1 …` about that
+# index, so abstracting it gives an ill-typed motive; `simp` (its simp lemma `Nat.add_mod_right`)
+# rewrites the index and the proof together. `next_round_rw` fails on purpose, so the message reaches generated/out/ and the
+# lesson renders it with {{output}}.
+expect = "error rewrite-motive"

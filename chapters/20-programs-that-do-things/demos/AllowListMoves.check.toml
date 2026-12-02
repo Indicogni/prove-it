@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 20-02 lab: the Tactic Predictor runs five first moves at m1 (derived `BEq`) and m2
+# (`DecidableEq`) (labs/models/tactic-predictor/20-programs-that-do-things/demos/AllowListMoves.json).
+# `derived_mem` stays `sorry`: no proof from the library lemmas exists without `LawfulBEq`.
+# IN YOUR EDITOR shows the state after m2.
+expect = "sorry derived_mem"

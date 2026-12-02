@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# 36-05-ex2 core (stage IV: the main statement is locked; the learner states and proves the
+# blueprint's middle node, whose name the README fixes, and cites it). Forbid by absence: the
+# imports are the blueprint set of demos/NoShortcut, under which the four names below do not
+# exist (checked with these imports, 2026-12-02). The witness group is the remainders modulo 3
+# written multiplicatively; ZMod is reachable under the same imports.
+expect           = "sorry eq_bot_or_eq_top eq_bot_or_eq_top_witness"
+goal             = "pass"
+locked           = ["eq_bot_or_eq_top", "eq_bot_or_eq_top_witness"]
+witness          = ["eq_bot_or_eq_top_witness"]
+witness_applies  = { eq_bot_or_eq_top_witness = "eq_bot_or_eq_top" }
+names_used       = { eq_bot_or_eq_top = ["card_one_or_p"] }
+hypotheses       = "all-used"
+search           = true
+imports          = ["Init", "Mathlib.GroupTheory.Coset.Card", "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic", "Mathlib.Algebra.Group.Subgroup.Finite", "Mathlib.Data.Nat.Prime.Defs"]
+forbid_constants = ["Subgroup.eq_bot_or_eq_top_of_prime_card", "isCyclic_of_prime_card", "zpowers_eq_top_of_prime_card", "mem_zpowers_of_prime_card"]
+# Fixer round 1: `names_used` alone passed an unused `have _h := card_one_or_p` with a helper that
+# restated the target. The hidden fragment applies the helper to a group and a subgroup the file
+# does not name, with the README's hypotheses in the README's order.
+hidden          = "Hidden.lean"
+helpers_checked = ["card_one_or_p"]

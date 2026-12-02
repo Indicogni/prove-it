@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 31-01-st, read from generated/out/31-numbers-and-casts/demos/RealsDoNotCompute.txt.
+# The engine trims and collapses runs of spaces but does not remove them, so spacing variants are
+# listed. Keep these equal to the output when the demo or the pin changes.
+
+# 1. The term that the decide message says reduction got stuck at, copied from the message.
+[stuck_at]
+answer = ["Classical.choice", "Classical.choice ⋯", "Classical.choice ...", "Classical.choice…", "Classical.choice …", "`Classical.choice`", "Classical.choice⋯"]
+lesson = "31-01"
+hint = "read the line after 'reduction got stuck at' in the decide message"
+
+# 2. The last instance the decide message says it unfolded: the one for equality of real numbers.
+[instance]
+answer = ["Real.decidableEq", "`Real.decidableEq`"]
+lesson = "31-01"
+hint = "the decide message lists three instances after 'After unfolding the instances'; one of them names Real"
+
+# 3. What Lean says about simp, copied from its message.
+[simp_says]
+answer = ["`simp` made no progress", "simp made no progress", "'simp' made no progress", "error: `simp` made no progress"]
+lesson = "31-01"
+hint = "the last error of the report is on the simp line; copy the text after 'error:'"
+
+# 4. Why all three moves fail: one letter, A, B or C (README.md lists them).
+[why]
+answer = ["C", "c"]
+lesson = "31-01"
+hint = "read the three messages side by side: each names a different obstacle, none mentions an inverse, and none says the statement is false"

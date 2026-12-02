@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 23-03-ex2 (core). Two grant-then-check properties of 8-bit permission flags, for all 256 bytes,
+# under the standard axioms, and two footprint questions in ANSWERS.toml (graded against the
+# protected copy; precedent 07-05-ex3). The 64-bit proof the questions compare with is
+# examples/WideFlags.lean, outside every graded theorem (DECISIONS/open-23-engine-requests.md §1
+# and §3 stay open to restore a graded 64-bit item). solutions/…/mutants/M1 must fail.
+expect       = "sorry hasFlag_setFlag_write setFlag_write_keeps_exec"
+goal         = "pass"
+locked       = ["hasFlag_setFlag_write", "setFlag_write_keeps_exec"]
+axioms       = "standard"
+witness      = "none reason=no hypotheses: each statement covers every permission byte"
+hypotheses   = "all-used"
+tactics_deny = ["bv_decide"]

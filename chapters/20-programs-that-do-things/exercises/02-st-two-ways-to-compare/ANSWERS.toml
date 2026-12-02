@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. Which instance does `==` on `ApiKey` use? Write the name `#synth` prints.
+[apikey_beq]
+answer = ""
+
+# 2. Does `#synth LawfulBEq ApiKey` find an instance? Write `yes` or `no`.
+[apikey_lawful]
+answer = ""
+
+# 3. Which instance does `==` on `FixedKey` use? Write the name `#synth` prints.
+[fixedkey_beq]
+answer = ""
+
+# 4. Which class, derived on its own, gives a key type both `==` and `LawfulBEq`?
+[one_clause]
+answer = ""

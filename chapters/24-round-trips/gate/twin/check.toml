@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the answer-bearing notes are in the protected mirror
+# (solutions/chapters/24-round-trips/gate/twin/Hidden.lean). Gate 24 twin, the same shape as the gate:
+# Part A locks the stream round trip `decodeVarint_encodeVarint`; Part B is a mutation item
+# (AUTHORING §5.1 kind 4) on `Canonical`, decided on Hidden.inputs against five hand mutants and
+# the killable systematic mutants of `decodeVarint`. `search = true`: the library facts about bytes
+# are the search part (DECISIONS/open-24-construct-rows.md). Policy: lesson 24-05, with
+# the tactics in `tactics_deny` refused (review round 2): the inductions are the skill. A hidden
+# theorem `canonical_full` derives the full statement from `Canonical` at a symbolic byte string.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["decodeVarint_encodeVarint", "canonical_decodeVarint"]
+learner_statements = ["Canonical"]
+vocabulary         = ["VarintCodec.encodeVarint", "HAppend.hAppend", "Prod.fst", "Prod.snd", "Membership.mem", "Option.some"]
+mutation           = { spec = "Canonical", impl = "decodeVarint", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=decodeVarint_encodeVarint has no hypotheses; the hidden #guards evaluate the round trip on concrete numbers"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"
+search             = true
+tactics_deny       = ["fun_induction", "grind", "simp_all"]

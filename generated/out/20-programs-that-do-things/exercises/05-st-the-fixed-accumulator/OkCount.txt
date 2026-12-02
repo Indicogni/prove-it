@@ -1,0 +1,4 @@
+20-05-st  OkCount.lean  (theorem foldl_ok)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/05-st-the-fixed-accumulator/OkCount.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry foldl_ok); fill the GAP regions next

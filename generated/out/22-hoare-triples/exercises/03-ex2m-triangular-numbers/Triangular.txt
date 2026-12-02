@@ -1,0 +1,4 @@
+22-03-ex2m  Triangular.lean  (theorem triangle_closed)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/03-ex2m-triangular-numbers/Triangular.lean:129:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry triangle_closed); fill the GAP regions next

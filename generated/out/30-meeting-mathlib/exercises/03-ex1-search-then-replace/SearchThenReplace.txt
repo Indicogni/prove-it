@@ -1,0 +1,6 @@
+30-03-ex1  SearchThenReplace.lean  (theorem square_self_nonneg, theorem abs_nonneg_here, theorem sum_square)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/03-ex1-search-then-replace/SearchThenReplace.lean:13:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/03-ex1-search-then-replace/SearchThenReplace.lean:19:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/03-ex1-search-then-replace/SearchThenReplace.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry square_self_nonneg abs_nonneg_here sum_square); fill the GAP regions next

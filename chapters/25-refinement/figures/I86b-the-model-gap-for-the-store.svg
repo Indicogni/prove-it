@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 472" role="img">
+  <title>For the key-value store, the proofs cover the spec and the write log; the code that runs is reached only by evidence, sampled differential tests and a bounded exhaustive check, which leave longer sequences, the protocol's limits and concurrency outside</title>
+  <desc>A revisit of the model gap from lesson 24-05, for the store of chapter 25. Top panel, shaded because its idea carries over from 24-05: "inside Lean". Its bullets: the spec, a function from keys to optional values; the write log, proved to refine the spec with compactions anywhere (25-01, 25-03). A check mark and the words "proved: view_exec". Middle, a dashed accent fence labelled "the gap: crossed only by evidence", outlined because its contents are new here: differential tests against the spec, which cover the sampled sequences only; an exhaustive check of every sequence of up to four requests over the generator's alphabet, none skipped, and nothing longer; the protocol, which cannot send a value with a space, so no run tries one; two clients at once and a crash during compaction, which are in neither the spec nor the tests. Bottom, a dotted card labelled "what runs": Imp, or the shipped store, with arrays and loops, possibly in another language. A cross and the words "no theorem about it". A footer reads: shaded, carried over from 24-05; outlined, new.</desc>
+  <rect class="fig-fill" x="4" y="4" width="292" height="126" rx="6"/>
+  <text class="fig-label" x="12" y="22">INSIDE LEAN</text>
+  <circle class="fig-dot" cx="18" cy="40" r="2"/>
+  <text class="fig-ink" x="26" y="44">the spec: keys to optional values</text>
+  <circle class="fig-dot" cx="18" cy="60" r="2"/>
+  <text class="fig-ink" x="26" y="64">the write log, proved to refine it,</text>
+  <text class="fig-ink" x="26" y="78">compactions anywhere (25-01, 25-03)</text>
+  <text class="fig-closed" x="150" y="112" text-anchor="middle">✓ proved: view_exec</text>
+  <rect class="fig-line-accent" x="4" y="146" width="292" height="198" rx="6"/>
+  <rect class="fig-fence" x="10" y="152" width="280" height="186" rx="4"/>
+  <text class="fig-label" x="150" y="170" text-anchor="middle">THE GAP: crossed only by evidence</text>
+  <path class="fig-open" d="M150 132 V144 M150 346 V358"/>
+  <path class="fig-arrowhead" d="M146 138 L150 131 L154 138 Z"/>
+  <path class="fig-arrowhead" d="M146 352 L150 359 L154 352 Z"/>
+  <circle class="fig-dot" cx="22" cy="188" r="2"/>
+  <text class="fig-ink" x="30" y="192">differential tests against the spec:</text>
+  <text class="fig-ink" x="30" y="206">the sampled sequences only</text>
+  <circle class="fig-dot" cx="22" cy="222" r="2"/>
+  <text class="fig-ink" x="30" y="226">an exhaustive check: every sequence</text>
+  <text class="fig-ink" x="30" y="240">of up to four requests, none skipped</text>
+  <circle class="fig-dot" cx="22" cy="256" r="2"/>
+  <text class="fig-ink" x="30" y="260">the protocol: a value with a space</text>
+  <text class="fig-ink" x="30" y="274">cannot be sent, so no run tries one</text>
+  <circle class="fig-dot" cx="22" cy="290" r="2"/>
+  <text class="fig-ink" x="30" y="294">two clients at once, a crash during</text>
+  <text class="fig-ink" x="30" y="308">compaction: in neither spec nor tests</text>
+  <text class="fig-label" x="8" y="376">WHAT RUNS</text>
+  <rect class="fig-open" x="4" y="384" width="292" height="66" rx="4"/>
+  <circle class="fig-dot" cx="16" cy="402" r="2"/>
+  <text class="fig-ink" x="24" y="406">Imp, or the shipped store: arrays,</text>
+  <text class="fig-ink" x="24" y="420">loops, maybe another language</text>
+  <text class="fig-failed" x="150" y="440" text-anchor="middle">✗ no theorem about it</text>
+  <text class="fig-muted" x="150" y="466" text-anchor="middle">shaded: from 24-05 · outlined: new</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 20-03 (tactic mode): the bucket-size goal `(bumpBucket hist i).size = hist.size` of examples/BucketSizes.lean, first folded (anchor p1, the `unfold bumpBucket` step) and then unfolded (anchor p2, the `exact Array.size_modify` step). The anchors sit in an `example`, so a search tactic does not find a theorem of the file (tools/ARCHITECTURE.md, Tactic Predictor and search tactics). ./prove dev labs writes generated/labs/tactic-predictor/20-programs-that-do-things/examples/BucketSizes.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "p1",
+      "prompt": "Counting a response must not lose a bucket. The goal still says bumpBucket. For each move: does it close the goal, leave a goal, or fail?",
+      "candidates": ["exact?", "simp [bumpBucket]", "rfl", "decide", "omega", "unfold bumpBucket"]
+    },
+    {
+      "anchor": "p2",
+      "prompt": "The same goal after unfold bumpBucket: the left side now shows Array.modify. Which moves close it now?",
+      "candidates": ["exact?", "rfl", "omega", "exact Array.size_modify"]
+    }
+  ]
+}

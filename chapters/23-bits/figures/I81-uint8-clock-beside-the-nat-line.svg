@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>UInt8 addition wraps around a clock, so 200 + 100 lands on 44; Nat addition keeps going along a line, so the same sum is 300</title>
+  <desc>Top line: the same sum, two types. Panel 1, UInt8 is a clock: a dial with positions marked 0 at the top, 64 on the right, 128 at the bottom and 192 on the left; 255 sits directly to the left of 0, so after 255 comes 0. A dot marks 200, on the upper left. An accent arrow labelled plus 100 runs clockwise inside the dial from 200, over the top past 255 and 0, and ends at an accent dot on 44, on the upper right. Under the dial: UInt8, 200 + 100 lands on 44; after 255 comes 0: it wraps. Panel 2, Nat is a line: a number line from 0 to the right edge with ticks at 0, 100, 200, 255 and 300, ending in an arrowhead. A dashed accent fence surrounds the part from 0 to 255, labelled the UInt8 range. An arrow labelled plus 100 arches from 200 to an accent dot at 300, outside the fence. Under the line: Nat, 200 + 100 is 300: it keeps going. Bottom lines: UInt8 keeps the remainder modulo 2 ^ 8 of the Nat result; the two agree only while the sum stays below 2 ^ 8.</desc>
+  <defs>
+    <marker id="i81a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">200 + 100: the same sum, two types</text>
+
+  <rect class="fig-fill" x="6" y="28" width="288" height="196" rx="10"/>
+  <text class="fig-label" x="16" y="44">UInt8: A CLOCK</text>
+  <circle class="fig-line" cx="150" cy="112" r="56"/>
+  <circle class="fig-dot" cx="150" cy="56" r="3"/>
+  <circle class="fig-dot" cx="142.2" cy="56.5" r="3"/>
+  <circle class="fig-dot" cx="206" cy="112" r="3"/>
+  <circle class="fig-dot" cx="150" cy="168" r="3"/>
+  <circle class="fig-dot" cx="94" cy="112" r="3"/>
+  <circle class="fig-dot" cx="95.1" cy="101.1" r="3"/>
+  <circle class="fig-accent" cx="199.4" cy="85.6" r="5"/>
+  <text class="fig-ink" x="156" y="50">0</text>
+  <text class="fig-ink" x="137" y="50" text-anchor="end">255</text>
+  <text class="fig-ink" x="214" y="116">64</text>
+  <text class="fig-ink" x="150" y="182" text-anchor="middle">128</text>
+  <text class="fig-ink" x="86" y="120" text-anchor="end">192</text>
+  <text class="fig-ink" x="88" y="96" text-anchor="end">200</text>
+  <text class="fig-goal" x="208" y="82">44</text>
+  <path class="fig-line-accent" d="M108.8 103.8 A42 42 0 0 1 187 92.2" marker-end="url(#i81a)"/>
+  <text class="fig-ink" x="150" y="104" text-anchor="middle">+ 100</text>
+  <text class="fig-goal" x="150" y="120" text-anchor="middle">wraps</text>
+  <text class="fig-goal" x="150" y="200" text-anchor="middle">UInt8: 200 + 100 lands on 44</text>
+  <text class="fig-muted" x="150" y="215" text-anchor="middle">after 255 comes 0: it wraps</text>
+
+  <rect class="fig-fill" x="6" y="234" width="288" height="120" rx="10"/>
+  <text class="fig-label" x="16" y="250">Nat: A LINE</text>
+  <rect class="fig-fence" x="14" y="280" width="228" height="22" rx="4"/>
+  <text class="fig-muted" x="20" y="275">the UInt8 range</text>
+  <path class="fig-line" d="M20 291 L286 291" marker-end="url(#i81a)"/>
+  <path class="fig-line" d="M20 286 L20 296 M105 286 L105 296 M190 286 L190 296 M236.8 286 L236.8 296 M275 286 L275 296"/>
+  <circle class="fig-dot" cx="190" cy="291" r="3"/>
+  <circle class="fig-accent" cx="275" cy="291" r="5"/>
+  <path class="fig-line-accent" d="M190 285 Q232 250 273 284" marker-end="url(#i81a)"/>
+  <text class="fig-ink" x="214" y="262" text-anchor="end">+ 100</text>
+  <text class="fig-ink" x="20" y="316" text-anchor="middle">0</text>
+  <text class="fig-ink" x="105" y="316" text-anchor="middle">100</text>
+  <text class="fig-ink" x="190" y="316" text-anchor="middle">200</text>
+  <text class="fig-ink" x="236.8" y="316" text-anchor="middle">255</text>
+  <text class="fig-goal" x="275" y="316" text-anchor="middle">300</text>
+  <text class="fig-goal" x="150" y="342" text-anchor="middle">Nat: 200 + 100 is 300: it keeps going</text>
+
+  <text class="fig-muted" x="150" y="372" text-anchor="middle">UInt8 keeps the Nat result modulo 2 ^ 8;</text>
+  <text class="fig-muted" x="150" y="386" text-anchor="middle">they agree while the sum stays below 2 ^ 8</text>
+</svg>

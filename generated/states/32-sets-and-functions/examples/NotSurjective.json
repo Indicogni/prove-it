@@ -1,0 +1,88 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold Function.Surjective",
+   "range": [15, 2, 15, 28],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "NotSurjective.not_surj_iff",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "α β : Type\nf : α → β\n⊢ ¬Function.Surjective f ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "target": "¬Function.Surjective f ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]}],
+     "case": null}],
+   "anchor": "n1",
+   "after":
+   [{"text":
+     "α β : Type\nf : α → β\n⊢ (¬∀ (b : β), ∃ a, f a = b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "target": "(¬∀ (b : β), ∃ a, f a = b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]}],
+     "case": null}]},
+  {"tactic": "push Not",
+   "range": [16, 2, 16, 10],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "pushStx",
+   "failed": false,
+   "decl": "NotSurjective.not_surj_iff",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "α β : Type\nf : α → β\n⊢ (¬∀ (b : β), ∃ a, f a = b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "target": "(¬∀ (b : β), ∃ a, f a = b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]}],
+     "case": null}],
+   "anchor": "n2",
+   "after":
+   [{"text":
+     "α β : Type\nf : α → β\n⊢ (∃ b, ∀ (a : α), f a ≠ b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "target": "(∃ b, ∀ (a : α), f a ≠ b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]}],
+     "case": null}]},
+  {"tactic": "rfl",
+   "range": [17, 2, 17, 5],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": false,
+   "decl": "NotSurjective.not_surj_iff",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "α β : Type\nf : α → β\n⊢ (∃ b, ∀ (a : α), f a ≠ b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "target": "(∃ b, ∀ (a : α), f a ≠ b) ↔ ∃ b, ∀ (a : α), f a ≠ b",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]}],
+     "case": null}],
+   "anchor": "n3",
+   "after": []}],
+ "mathlib": null,
+ "file": "32-sets-and-functions/examples/NotSurjective",
+ "decl": "NotSurjective.not_surj_iff"}

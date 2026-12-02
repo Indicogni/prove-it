@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img">
+  <title>Rule 3: two large sets meet in a large set; for atTop, a tail from an early point and a tail from a later point meet in the later tail</title>
+  <desc>Stepped figure, frame 3 of 4. One row where P holds from an early point on, fenced; one row where Q holds from a later point on, fenced; and a third, shaded row where both hold, which starts at the later of the two points. The caption says that eventually P and eventually Q give eventually both.</desc>
+  <defs>
+    <marker id="ah111" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="8" y="14">FRAME 3: TWO TAILS MEET IN A TAIL</text>
+  <text class="fig-label" x="8" y="38">eventually P</text>
+  <circle class="fig-dot" cx="20" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="38" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="56" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="74" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="92" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="110" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="128" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="146" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="164" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="182" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="200" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="218" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="236" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="254" cy="58" r="2.4"/>
+  <circle class="fig-dot" cx="272" cy="58" r="2.4"/>
+  <path class="fig-fence" d="M298 48 H66 V68 H298"/>
+  <text class="fig-label" x="8" y="92">eventually Q</text>
+  <circle class="fig-dot" cx="20" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="38" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="56" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="74" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="92" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="110" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="128" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="146" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="164" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="182" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="200" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="218" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="236" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="254" cy="112" r="2.4"/>
+  <circle class="fig-dot" cx="272" cy="112" r="2.4"/>
+  <path class="fig-fence" d="M298 102 H156 V122 H298"/>
+  <text class="fig-label" x="8" y="146">both, from the later start on</text>
+  <rect class="fig-fill" x="156" y="156" width="142" height="20"/>
+  <circle class="fig-dot" cx="20" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="38" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="56" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="74" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="92" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="110" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="128" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="146" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="164" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="182" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="200" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="218" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="236" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="254" cy="166" r="2.4"/>
+  <circle class="fig-dot" cx="272" cy="166" r="2.4"/>
+  <path class="fig-fence" d="M298 156 H156 V176 H298"/>
+  <text class="fig-goal" x="150" y="194" text-anchor="middle">eventually P and eventually Q</text>
+  <text class="fig-goal" x="150" y="207" text-anchor="middle">give eventually both</text>
+</svg>

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03 (and its Core item 30-03-ex2, read-the-state item 30-03-st): `exact?` matches the
+# goal as written. The sum in the other order, the factor 2 inside the product, and the product
+# grouped as `2 * (a * b)` each defeat it, and `exact two_mul_le_add_sq a b` refuses the swapped
+# sum with a Type mismatch. The restatements are the exercises' answers and live only in the
+# protected solutions. The first example pins what a search that runs out of time prints
+# (search-timed-out): it must stay the first search in the file, because the first search also
+# pays for building Mathlib's lemma index, and a later one finishes under the same low limit.
+expect         = "pass"
+version_scoped = true

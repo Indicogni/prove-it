@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/FinArithmetic  FinArithmetic.lean
+elaborated: no errors
+as expected: sorry slotSeventy

@@ -1,0 +1,5 @@
+24-05-ex2  FastFrame.lean  (theorem takeAcc_eq, theorem agrees_decodeAcc, statement Agrees)
+elaborated: no errors
+chapters/24-round-trips/exercises/05-ex2-the-code-that-runs/FastFrame.lean:71:4: warning: declaration uses `sorry`
+chapters/24-round-trips/exercises/05-ex2-the-code-that-runs/FastFrame.lean:75:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

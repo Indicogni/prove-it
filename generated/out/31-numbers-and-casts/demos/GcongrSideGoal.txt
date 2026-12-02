@@ -1,0 +1,13 @@
+31-numbers-and-casts/demos/GcongrSideGoal  GcongrSideGoal.lean
+elaborated: 2 errors (line 23: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/GcongrSideGoal.lean:23:69: error: unsolved goals
+case ha
+a b c : ℝ
+h : a ≤ b
+⊢ 0 ≤ c
+math/chapters/31-numbers-and-casts/demos/GcongrSideGoal.lean:26:60: error: unsolved goals
+case ha
+x y : ℝ
+h : x ≤ y
+⊢ 0 ≤ x
+as expected: unsolved

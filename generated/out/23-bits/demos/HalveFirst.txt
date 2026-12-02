@@ -1,0 +1,3 @@
+23-bits/demos/HalveFirst  HalveFirst.lean
+elaborated: no errors
+as expected: sorry HalveFirst.midHalves_in_range

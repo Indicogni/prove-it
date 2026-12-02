@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/StatusHook  StatusHook.lean
+elaborated: no errors
+as expected: sorry statusOf

@@ -1,0 +1,19 @@
+36-gate  StructuresGate.lean  (theorem LeftGroup.mul_inv_cancel, theorem LeftGroup.mul_one, theorem holds_id, theorem holds_square, theorem holds_family, theorem kills_zero, theorem kills_two, theorem kills_succ, theorem kills_family, theorem respects_mul, theorem id_on_int, theorem cube_then_square, theorem natAbs_then_square, theorem square_of_pow, theorem natAbs_of_pow, def IsMonoidHom)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:30:4: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:40:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:46:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:54:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:60:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:66:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:72:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:78:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:84:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:90:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:96:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:105:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:111:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:117:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:123:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/gate/StructuresGate.lean:129:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

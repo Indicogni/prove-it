@@ -1,0 +1,11 @@
+34-01-ex2  BelowCover.lean  (theorem holds_ref, theorem kills_m1, theorem kills_m2, theorem holds_family, theorem holds_super, theorem kills_family, theorem necessary, theorem necessary_witness, def CoversBelow)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:26:4: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:31:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:37:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:43:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:49:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:55:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:61:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/01-ex2-covers-below/BelowCover.lean:67:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

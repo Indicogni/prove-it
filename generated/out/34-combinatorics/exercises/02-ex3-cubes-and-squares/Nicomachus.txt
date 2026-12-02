@@ -1,0 +1,4 @@
+34-02-ex3  Nicomachus.lean  (theorem sum_cubes)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/02-ex3-cubes-and-squares/Nicomachus.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sum_cubes); fill the GAP regions next

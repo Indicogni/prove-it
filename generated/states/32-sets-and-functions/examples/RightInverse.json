@@ -1,0 +1,63 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "choose g hg using hf",
+   "range": [16, 2, 16, 22],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": "safe",
+   "kind": "choose",
+   "failed": false,
+   "decl": "RightInverse.exists_right_inverse",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "α β : Type\nf : α → β\nhf : Function.Surjective f\n⊢ ∃ g, ∀ (b : β), f (g b) = b",
+     "target": "∃ g, ∀ (b : β), f (g b) = b",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]},
+      {"value": null, "type": "Function.Surjective f", "names": ["hf"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "α β : Type\nf : α → β\ng : β → α\nhg : ∀ (b : β), f (g b) = b\n⊢ ∃ g, ∀ (b : β), f (g b) = b",
+     "target": "∃ g, ∀ (b : β), f (g b) = b",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]},
+      {"value": null, "type": "β → α", "names": ["g"]},
+      {"value": null, "type": "∀ (b : β), f (g b) = b", "names": ["hg"]}],
+     "case": null}]},
+  {"tactic": "exact ⟨g, hg⟩",
+   "range": [17, 2, 17, 15],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": "safe",
+   "kind": "exact",
+   "failed": false,
+   "decl": "RightInverse.exists_right_inverse",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "α β : Type\nf : α → β\ng : β → α\nhg : ∀ (b : β), f (g b) = b\n⊢ ∃ g, ∀ (b : β), f (g b) = b",
+     "target": "∃ g, ∀ (b : β), f (g b) = b",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["α", "β"]},
+      {"value": null, "type": "α → β", "names": ["f"]},
+      {"value": null, "type": "β → α", "names": ["g"]},
+      {"value": null, "type": "∀ (b : β), f (g b) = b", "names": ["hg"]}],
+     "case": null}],
+   "anchor": "s2",
+   "after": []}],
+ "mathlib": null,
+ "file": "32-sets-and-functions/examples/RightInverse",
+ "decl": "RightInverse.exists_right_inverse"}

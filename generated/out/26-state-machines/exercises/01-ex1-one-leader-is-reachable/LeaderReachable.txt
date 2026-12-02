@@ -1,0 +1,4 @@
+26-01-ex1  LeaderReachable.lean  (theorem leader_reachable)
+elaborated: no errors
+chapters/26-state-machines/exercises/01-ex1-one-leader-is-reachable/LeaderReachable.lean:45:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry leader_reachable); fill the GAP regions next

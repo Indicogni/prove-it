@@ -1,0 +1,57 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold avgBits midSafe",
+   "range": [46, 2, 46, 24],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "AvgBits.avgBits_eq_midSafe",
+   "closed": ["g1"],
+   "before":
+   [{"text": "lo hi : UInt64\nh : lo ≤ hi\n⊢ avgBits lo hi = midSafe lo hi",
+     "target": "avgBits lo hi = midSafe lo hi",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ (lo &&& hi) + (lo ^^^ hi) >>> 1 = lo + (hi - lo) / 2",
+     "target": "(lo &&& hi) + (lo ^^^ hi) >>> 1 = lo + (hi - lo) / 2",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "bv_decide",
+   "range": [47, 2, 47, 11],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "bvDecide",
+   "failed": false,
+   "decl": "AvgBits.avgBits_eq_midSafe",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ (lo &&& hi) + (lo ^^^ hi) >>> 1 = lo + (hi - lo) / 2",
+     "target": "(lo &&& hi) + (lo ^^^ hi) >>> 1 = lo + (hi - lo) / 2",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/examples/AvgBits",
+ "decl": "AvgBits.avgBits_eq_midSafe"}

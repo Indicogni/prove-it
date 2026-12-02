@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-02-st (demos/OverBudget.lean, theorem tendsTo_add). After `rw [e]`
+# (anchor o10) the context holds h₁ : |a n - A| < ε and h₂ : |b n - B| < ε, and the goal is
+# |a n - A + (b n - B)| < ε (generated/states/35-limits/demos/OverBudget.json, anchor o10). With
+# ε = 1 and both errors 0.9, h₁ and h₂ hold (0.9 < 1) and the left side is |1.8| = 1.8, which is
+# not below 1: the hypotheses do not give the goal. The first step that asks a sequence for the
+# whole tolerance is the first obtain (o2). The lesson does not print this demo's states (fixer
+# round 2 chose questions the page does not answer).
+# Plausible wrong answers and what they show: too_much = "o3" (the second request read as the
+# first), goal_at_sorry = "|(fun n => a n + b n) n - (A + B)| < ε" (the goal before `rw [e]`),
+# example_size = "0.9" (one error read as the whole distance) or "1" (the tolerance read as the size).
+
+[too_much]
+answer = ["o2", "obtain ⟨N₁, hN₁⟩ := ha ε hε"]
+lesson = "35-02"
+hint = "two steps ask a sequence for a tolerance; the question asks for the first of them, by its anchor."
+
+[goal_at_sorry]
+answer = ["|a n - A + (b n - B)| < ε", "⊢ |a n - A + (b n - B)| < ε", "case h ⊢ |a n - A + (b n - B)| < ε", "|a n - A + (b n - B)| < eps", "|a n - A + (b n - B)| < epsilon", "abs (a n - A + (b n - B)) < ε"]
+lesson = "35-02"
+hint = "print the state at the sorry line and copy the line after ⊢; the rw [e] right before it has already rewritten the distance."
+
+[example_size]
+answer = ["1.8", "9/5", "1.80"]
+lesson = "35-02"
+hint = "the left side is the size of (a n - A) + (b n - B); add the two errors, then take the size."

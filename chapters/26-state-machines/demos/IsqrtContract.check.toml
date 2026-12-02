@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-05 (two-handed math): r * r ≤ n < (r + 1) * (r + 1) has one solution r, the integer
+# square root. With ≤ in place of <, the wrong root `isqrt (n - 1)` meets both statements for every
+# n; the contract rejects it at n = 4.
+expect = "pass"

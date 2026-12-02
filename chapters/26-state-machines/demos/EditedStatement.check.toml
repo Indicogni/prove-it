@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-05 (:::read-the-error): the agent added `hk : s.fence ≤ k` to `handle_monotone`. Its
+# own proof builds; the caller written against the contract does not, because the argument it
+# passes where the contract had `h` now lands on `hk`. An edited statement moves the failure to
+# every caller; `./prove ai-check --against` names the drift at the theorem itself.
+expect = "error app-type-mismatch"

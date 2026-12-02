@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/33-number-theory/demos/WrongWitnessAttempt.lean, first.
+
+# 1. The anchor of the step after which no tactic could finish the proof: a1, a2 or a3.
+[dead_step]
+answer = ""
+
+# 2. The witness that works, in terms of the `c` that `obtain` named. Write it in Lean notation.
+[right_witness]
+answer = ""

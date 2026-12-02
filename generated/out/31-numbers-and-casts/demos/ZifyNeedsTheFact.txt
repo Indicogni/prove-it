@@ -1,0 +1,6 @@
+31-numbers-and-casts/demos/ZifyNeedsTheFact  ZifyNeedsTheFact.lean
+elaborated: 1 error (line 23: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/ZifyNeedsTheFact.lean:23:51: error: unsolved goals
+lo hi : ℕ
+⊢ ↑(hi - lo) + ↑lo = ↑hi
+as expected: unsolved

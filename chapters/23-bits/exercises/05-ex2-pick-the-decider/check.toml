@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 23-05-ex2 (core): three claims, one tactic each; the learner picks the decider per claim.
+# native_decide is refused by the default policy (readonly_only); bv_decide and grind are denied
+# so the choice stays between decide, decide +kernel and omega (spike in the protected EXPLAIN.md).
+# A per-name refusal of `decide +kernel` alone is not possible yet (denying decide-kernel also
+# refuses plain decide): DECISIONS/open-23-engine-requests.md §5.
+expect          = "sorry naive_ok_low_half last_index_last_slot sector_aligned sector_aligned_witness"
+goal            = "pass"
+locked          = ["naive_ok_low_half", "last_index_last_slot", "sector_aligned"]
+one_tactic      = ["naive_ok_low_half", "last_index_last_slot", "sector_aligned"]
+tactics_deny    = ["bv_decide", "grind"]
+witness         = ["sector_aligned_witness"]
+witness_applies = { sector_aligned_witness = "sector_aligned" }
+hypotheses      = "all-used"

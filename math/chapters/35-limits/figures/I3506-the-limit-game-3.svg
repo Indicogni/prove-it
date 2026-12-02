@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 184" role="img">
+  <title>Round 1, move 3: the sceptic picks the index n = 37, the term 1/38 is inside the band, and you win the round</title>
+  <desc>Stepped figure, frame 3 of 4. The sceptic now picks an index n ≥ 10, here n = 37. The term with index 37 is 1/38, drawn as a highlighted dot well inside the band, with a check mark and the words 1/38 &lt; 1/10: you win this round. A note says that one won round is not a proof: a proof answers every ε.</desc>
+  <text class="fig-tag" x="8" y="14">ROUND 1 · ε FIRST</text>
+  <text class="fig-ink" x="10" y="40">1. sceptic: ε = 1/10</text>
+  <text class="fig-ink" x="10" y="55">2. you: N = 10</text>
+  <text class="fig-goal" x="10" y="70">3. sceptic: n = 37</text>
+  <line class="fig-line" x1="30" y1="120" x2="292" y2="120"/>
+  <line class="fig-line" x1="30" y1="114" x2="30" y2="126"/>
+  <text class="fig-ink" x="30" y="140" text-anchor="middle">0</text>
+  <rect class="fig-fill" x="30" y="106" width="130.0" height="28"/>
+  <line class="fig-fence" x1="160.0" y1="100" x2="160.0" y2="140"/>
+  <text class="fig-label" x="160.0" y="96" text-anchor="middle">ε = 1/10</text>
+  <text class="fig-muted" x="292" y="140" text-anchor="end">value →</text>
+  <circle class="fig-accent" cx="64.2" cy="120" r="4"/>
+  <text class="fig-label" x="64.2" y="154" text-anchor="middle">1/38</text>
+  <text class="fig-closed" x="220" y="160" text-anchor="middle">✓ 1/38 &lt; 1/10: you win</text>
+  <text class="fig-muted" x="150" y="174" text-anchor="middle">one round won; a proof answers every ε</text>
+</svg>

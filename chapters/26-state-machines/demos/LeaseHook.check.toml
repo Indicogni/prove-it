@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Chapter 26 hook (README). The random-run count and the stuck induction case are pinned with
+# `#guard_msgs`; the pinned error leaves the `sorry` Lean adds after it, so that is the outcome.
+expect = "sorry at_most_one_leader"

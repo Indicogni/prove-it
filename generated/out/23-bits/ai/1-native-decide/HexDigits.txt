@@ -1,0 +1,4 @@
+23-ai1  HexDigits.lean  (theorem hexValue_hexDigit_checked)
+elaborated: no errors
+chapters/23-bits/ai/1-native-decide/HexDigits.lean:23:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

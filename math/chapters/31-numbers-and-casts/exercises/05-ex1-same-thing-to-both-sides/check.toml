@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 31-05-ex1 warm-up (stage III: modify). The worked `add_both` and `x_eq_three` are supplied outside
+# the GAPs; the learner adapts them to multiplying and squaring both sides, to a second combination
+# of the same equations, and to a coefficient that is an expression. Each witness applies its
+# theorem to numbers whose hypotheses hold.
+expect          = "sorry mul_both square_both y_eq_two sq_sub_sq_of_sub_eq_one mul_both_witness square_both_witness y_eq_two_witness sq_sub_sq_of_sub_eq_one_witness"
+goal            = "pass"
+locked          = ["add_both", "x_eq_three", "mul_both", "square_both", "y_eq_two", "sq_sub_sq_of_sub_eq_one", "mul_both_witness", "square_both_witness", "y_eq_two_witness", "sq_sub_sq_of_sub_eq_one_witness"]
+witness         = ["mul_both_witness", "square_both_witness", "y_eq_two_witness", "sq_sub_sq_of_sub_eq_one_witness"]
+witness_applies = { mul_both_witness = "mul_both", square_both_witness = "square_both", y_eq_two_witness = "y_eq_two", sq_sub_sq_of_sub_eq_one_witness = "sq_sub_sq_of_sub_eq_one" }
+hypotheses      = "all-used"
+tactics_require = { mul_both = ["gcongr"], square_both = ["gcongr"], y_eq_two = ["linear_combination"], sq_sub_sq_of_sub_eq_one = ["linear_combination"] }

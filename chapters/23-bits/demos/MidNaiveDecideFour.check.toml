@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-02: decide refutes the 4-bit claim ("proved that the proposition … is false") but names no
+# failing pair; #eval and bv_decide do.
+expect = "error decide-failed"

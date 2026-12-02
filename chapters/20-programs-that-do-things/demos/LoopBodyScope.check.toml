@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 20-01 read-the-error: the loop body is the function passed to `forIn`, so a `let` inside it is
+# local to that function. Only `s`, declared with `let mut` before the loop, flows out (as the
+# loop's state). The fix is `return s`.
+expect = "error unknown-identifier"

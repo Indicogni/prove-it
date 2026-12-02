@@ -1,0 +1,4 @@
+26-04-ex1  FenceMonotone.lean  (theorem fence_monotone, theorem fence_monotone_witness)
+elaborated: no errors
+chapters/26-state-machines/exercises/04-ex1-the-fence-never-goes-down/FenceMonotone.lean:39:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fence_monotone fence_monotone_witness); fill the GAP regions next

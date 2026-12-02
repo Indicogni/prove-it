@@ -1,0 +1,4 @@
+32-04-st  Squeeze.lean  (theorem ge_of_forall)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/04-st-the-witness-that-touches/Squeeze.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ge_of_forall ge_of_forall_witness); fill the GAP regions next

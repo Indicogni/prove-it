@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Blueprint capstone, option (a) (CURRICULUM §4.12): infinitely
+# many primes that leave remainder 3 after division by 4. Graded by `./prove check --capstone
+# blueprint` with gate rules at the step `capstone-blueprint` (site/paths.json). Stage IV: the two
+# forms of the result and five statement tests are locked; the learner plans the blueprint and
+# states and proves its nodes in `helpers`. BRIEF.md fixes two of them, nodes 3 and 5, because the
+# main theorem must cite them (`names_used`): the hidden fragment restates both in BRIEF.md's form
+# (`helpers_checked`), so a narrower one fails, and applies each at values where its hypotheses
+# hold. The other nodes are the learner's choice, and nothing here names them. Forbid by
+# absence: the import allow-list leaves out Mathlib's theorems on primes in residue classes
+# (Dirichlet's theorem in NumberTheory.LSeries.PrimesInAP, primes congruent to 1 in
+# NumberTheory.PrimesCongruentOne); the names below are absent under these imports (checked on the
+# pin, 2026-12-02), and Euclid's `Nat.exists_infinite_primes` is absent too. The hand-off answer
+# files are graded with the Lean file (the agent's reply answers this option's result statements).
+expect           = "sorry exists_prime_mod_four_eq_three_gt infinite_setOfPred_prime_mod_four_eq_three without_bound without_prime residue_two_fails residue_one_fails hypothesis_needed"
+goal             = "pass"
+locked           = ["exists_prime_mod_four_eq_three_gt", "infinite_setOfPred_prime_mod_four_eq_three", "without_bound", "without_prime", "residue_two_fails", "residue_one_fails", "hypothesis_needed"]
+witness          = ["node3_witness", "node5_witness"]
+names_used       = { exists_prime_mod_four_eq_three_gt = ["exists_prime_dvd_mod_four_eq_three", "lt_of_prime_dvd_four_mul_factorial_sub_one"] }
+helpers_checked  = ["exists_prime_dvd_mod_four_eq_three", "lt_of_prime_dvd_four_mul_factorial_sub_one"]
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic", "Mathlib.Data.Nat.Factorial.Basic", "Mathlib.Tactic.IntervalCases", "Mathlib.Order.Preorder.Finite"]
+forbid_constants = ["Nat.forall_exists_prime_gt_and_eq_mod", "Nat.forall_exists_prime_gt_and_zmodEq", "Nat.forall_exists_prime_gt_and_modEq", "Nat.frequently_atTop_prime_and_modEq", "Nat.infinite_setOfPred_prime_and_modEq", "Nat.infinite_setOf_prime_and_modEq", "Nat.infinite_setOfPred_prime_and_eq_mod", "Nat.infinite_setOf_prime_and_eq_mod", "Nat.exists_prime_gt_modEq_one", "Nat.frequently_atTop_modEq_one", "Nat.infinite_setOfPred_prime_modEq_one", "Nat.infinite_setOf_prime_modEq_one"]
+hidden           = "Hidden.lean"
+banned           = "gate"

@@ -1,0 +1,7 @@
+31-04-ex2  Average.lean  (theorem average_mul, theorem average_zero, theorem average_mul_needs_guard, theorem half_even)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/04-ex2-the-average-of-nothing/Average.lean:31:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/04-ex2-the-average-of-nothing/Average.lean:37:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/04-ex2-the-average-of-nothing/Average.lean:43:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/04-ex2-the-average-of-nothing/Average.lean:49:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

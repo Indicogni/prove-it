@@ -1,0 +1,6 @@
+20-mx  MaxLatency.lean  (theorem le_maxLatency, theorem maxLatency_attained)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/mx-slowest-response/MaxLatency.lean:23:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/mx-slowest-response/MaxLatency.lean:29:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/mx-slowest-response/MaxLatency.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry le_maxLatency maxLatency_attained maxLatency_attained_witness); fill the GAP regions next

@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 352" role="img">
+  <title>native_decide trusts compiled code for your whole decision procedure; bv_decide trusts compiled code for one checker that is proved sound, and does not trust the SAT solver</title>
+  <desc>Two rows, one per decider, each a small pipeline of boxes joined by arrows, with a tag in words under each box and notes under the pipeline. A legend says: dotted outline, not trusted, its answer is checked; hatched, with a heavy outline and the word axiom, trusted without a proof. Row native_decide: compiled code runs your whole decision, drawn hatched and tagged axiom; then the kernel accepts the axiom, tagged trusted base. Notes: trusts the compiler for your whole procedure, and run-time replacements. Row bv_decide: a SAT solver searches, drawn with a dotted outline and tagged untrusted; then the checker's compiled run, drawn hatched and tagged axiom; then the kernel accepts, tagged trusted base. Notes: the checker itself is proved sound in Lean; trusts the compiler for that one checker; the solver is checked. A closing line: both axioms are made by one function that runs compiled code and records true, and the axiom's name names the tactic.</desc>
+  <defs><pattern id="i83hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="fig-line" d="M0 0 V5" stroke-opacity="0.35"/></pattern><marker id="i83ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="fig-label" x="8" y="16">WHO COMPUTES: native_decide, bv_decide</text>
+  <text class="fig-muted" x="8" y="32">dotted: not trusted, its answer is checked</text>
+  <text class="fig-muted" x="8" y="45">hatched, AXIOM: trusted without a proof</text>
+  <path class="fig-line" d="M8 56 H292"/>
+  <text class="fig-goal" x="8" y="74">native_decide</text>
+  <rect class="fig-fill" x="8" y="82" width="130" height="36" rx="5"/>
+  <rect x="8" y="82" width="130" height="36" rx="5" fill="url(#i83hatch)"/>
+  <rect x="8" y="82" width="130" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+  <text class="fig-ink" x="73" y="97" text-anchor="middle">compiled code runs</text>
+  <text class="fig-ink" x="73" y="110" text-anchor="middle">your whole decision</text>
+  <text class="fig-tag fig-goal" x="73" y="130" text-anchor="middle">AXIOM</text>
+  <path class="fig-arrow" d="M140 100 H170" marker-end="url(#i83ah)"/>
+  <g class="fig-card"><rect x="172" y="82" width="120" height="36" rx="5"/></g>
+  <text class="fig-ink" x="232" y="97" text-anchor="middle">kernel accepts</text>
+  <text class="fig-ink" x="232" y="110" text-anchor="middle">the axiom's claim</text>
+  <text class="fig-tag fig-muted" x="232" y="130" text-anchor="middle">trusted base</text>
+  <text class="fig-ink" x="8" y="150">trusts: the compiler, for your whole</text>
+  <text class="fig-ink" x="8" y="164">procedure, and run-time replacements</text>
+  <path class="fig-line" d="M8 180 H292"/>
+  <text class="fig-goal" x="8" y="198">bv_decide</text>
+  <rect class="fig-open" x="8" y="206" width="88" height="36" rx="5"/>
+  <text class="fig-ink" x="52" y="221" text-anchor="middle">SAT solver</text>
+  <text class="fig-ink" x="52" y="234" text-anchor="middle">searches</text>
+  <text class="fig-tag fig-failed" x="52" y="254" text-anchor="middle">UNTRUSTED</text>
+  <path class="fig-arrow" d="M98 224 H103" marker-end="url(#i83ah)"/>
+  <rect class="fig-fill" x="105" y="206" width="88" height="36" rx="5"/>
+  <rect x="105" y="206" width="88" height="36" rx="5" fill="url(#i83hatch)"/>
+  <rect x="105" y="206" width="88" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+  <text class="fig-ink" x="149" y="221" text-anchor="middle">checker's</text>
+  <text class="fig-ink" x="149" y="234" text-anchor="middle">compiled run</text>
+  <text class="fig-tag fig-goal" x="149" y="254" text-anchor="middle">AXIOM</text>
+  <path class="fig-arrow" d="M195 224 H200" marker-end="url(#i83ah)"/>
+  <g class="fig-card"><rect x="202" y="206" width="90" height="36" rx="5"/></g>
+  <text class="fig-ink" x="247" y="221" text-anchor="middle">kernel</text>
+  <text class="fig-ink" x="247" y="234" text-anchor="middle">accepts</text>
+  <text class="fig-tag fig-muted" x="247" y="254" text-anchor="middle">trusted base</text>
+  <text class="fig-ink" x="8" y="274">the checker itself is proved in Lean;</text>
+  <text class="fig-ink" x="8" y="288">trusts: the compiler, for that one checker</text>
+  <path class="fig-line" d="M8 304 H292"/>
+  <text class="fig-muted" x="150" y="322" text-anchor="middle">Both axioms are made by one function:</text>
+  <text class="fig-muted" x="150" y="336" text-anchor="middle">it runs compiled code and records "true";</text>
+  <text class="fig-muted" x="150" y="350" text-anchor="middle">the axiom's name names the tactic.</text>
+</svg>

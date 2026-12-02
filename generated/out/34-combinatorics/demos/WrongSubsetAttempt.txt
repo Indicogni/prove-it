@@ -1,0 +1,4 @@
+34-combinatorics/demos/WrongSubsetAttempt  WrongSubsetAttempt.lean
+elaborated: no errors
+math/chapters/34-combinatorics/demos/WrongSubsetAttempt.lean:14:8: warning: declaration uses `sorry`
+as expected: sorry range_four_le

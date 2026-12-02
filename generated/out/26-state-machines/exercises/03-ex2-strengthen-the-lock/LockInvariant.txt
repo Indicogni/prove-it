@@ -1,0 +1,7 @@
+26-03-ex2  LockInvariant.lean  (theorem inv_start, theorem inv_step, theorem inv_safe, theorem lock_safe, theorem inv_step_witness, theorem inv_safe_witness, def LockInv)
+elaborated: no errors
+chapters/26-state-machines/exercises/03-ex2-strengthen-the-lock/LockInvariant.lean:60:4: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-ex2-strengthen-the-lock/LockInvariant.lean:66:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-ex2-strengthen-the-lock/LockInvariant.lean:73:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/03-ex2-strengthen-the-lock/LockInvariant.lean:79:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

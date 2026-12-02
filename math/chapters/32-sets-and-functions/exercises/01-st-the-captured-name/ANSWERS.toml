@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. Which numbers are in the teammate's `below 5`? Write none, or list them separated by commas.
+[members_below]
+answer = ""
+
+# 2. After the `rw` line (anchor b2), write the goal after the turnstile, exactly as Lean prints it.
+[goal_b2]
+answer = ""

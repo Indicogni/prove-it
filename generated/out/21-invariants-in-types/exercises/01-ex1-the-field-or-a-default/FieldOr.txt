@@ -1,0 +1,9 @@
+21-01-ex1  FieldOr.lean  (theorem kills_short, theorem kills_full, theorem kills_path, theorem kills_first, theorem kills_fallback, def fieldOr)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:16:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:21:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:27:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:33:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:39:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:45:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fieldOr kills_short kills_full kills_path kills_first kills_fallback); fill the GAP regions next

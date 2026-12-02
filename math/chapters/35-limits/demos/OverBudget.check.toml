@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-02: the attempt that the read-the-state item 35-02-st reads. Every step elaborates and
+# the proof ends in `sorry`; the anchors o1 to o10 feed `:::state` and the item. The item's answers
+# and why they are right are in the protected ANSWERS.toml under math/solutions/, not here.
+expect = "sorry tendsTo_add"

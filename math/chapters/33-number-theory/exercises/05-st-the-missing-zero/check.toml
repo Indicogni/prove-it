@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 33-05-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/MissingZeroAttempt.lean (anchors z1, z2); answers are graded against the protected copy.
+# The proof part keeps the case split and the teammate's rewrite outside the GAP. The witness
+# applies the theorem with an instance for 59.
+expect          = "sorry pow_mul_sub_one_add_one pow_mul_sub_one_add_one_witness"
+goal            = "pass"
+locked          = ["pow_mul_sub_one_add_one", "pow_mul_sub_one_add_one_witness"]
+witness         = ["pow_mul_sub_one_add_one_witness"]
+witness_applies = { pow_mul_sub_one_add_one_witness = "pow_mul_sub_one_add_one" }
+hypotheses      = "all-used"
+search          = true

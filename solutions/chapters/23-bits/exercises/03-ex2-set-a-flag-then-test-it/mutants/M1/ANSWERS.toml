@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Mutant M1 of 23-03-ex2: correct proofs, wrong footprint answers.
+
+[compiled_code]
+answer = "hasFlag_setFlag_write"
+
+[whose_run]
+answer = "CaDiCaL"

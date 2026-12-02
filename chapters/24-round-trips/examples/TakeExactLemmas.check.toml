@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03 LAB (Proof Theater), REASON and IN YOUR EDITOR.
+# takeExact_append: induction on xs; a3 shows the cons step's input unfolded with a `show` (no
+# library name written), a4 closes it with the definition and ih. takeExact_cons_some: one step
+# of takeExact read back from its answer; k2 `split at h` (heq names the inner read), k4/k5 the
+# two `injection` steps (`some` peeled, then the pair), k6 `subst`, k8 `injection` on a clash of
+# constructors. takeExact_sound: induction on n generalizing xs and chunk (rest stays fixed: it is
+# the same in every step); s3 applies the step lemma (the `rfl` pattern substitutes chunk), s4
+# applies ih to the tail tl and the shorter chunk c. The step lemma exists so that every state of
+# the lab stays within 12 lines (§10.4; review round 1). 24-03-st asks about t1/k4/k5. Owned by the
+# 24-03 builder.
+expect = "pass"

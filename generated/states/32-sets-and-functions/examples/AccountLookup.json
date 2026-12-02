@@ -1,0 +1,63 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "funext n",
+   "range": [29, 2, 29, 10],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticFunext___",
+   "failed": false,
+   "decl": "AccountLookup.id_comp_lookup",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "hf : Function.Surjective Account.id\n⊢ Account.id ∘ lookup hf = id",
+     "target": "Account.id ∘ lookup hf = id",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null,
+       "type": "Function.Surjective Account.id",
+       "names": ["hf"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "hf : Function.Surjective Account.id\nn : ℕ\n⊢ (Account.id ∘ lookup hf) n = id n",
+     "target": "(Account.id ∘ lookup hf) n = id n",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type": "Function.Surjective Account.id",
+       "names": ["hf"]},
+      {"value": null, "type": "ℕ", "names": ["n"]}],
+     "case": null}]},
+  {"tactic": "exact lookup_spec hf n",
+   "range": [30, 2, 30, 24],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "AccountLookup.id_comp_lookup",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "hf : Function.Surjective Account.id\nn : ℕ\n⊢ (Account.id ∘ lookup hf) n = id n",
+     "target": "(Account.id ∘ lookup hf) n = id n",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null,
+       "type": "Function.Surjective Account.id",
+       "names": ["hf"]},
+      {"value": null, "type": "ℕ", "names": ["n"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "32-sets-and-functions/examples/AccountLookup",
+ "decl": "AccountLookup.id_comp_lookup"}

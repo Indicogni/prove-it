@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 33-03. The flaw is a forbidden library theorem: the item forbids the library's infinitude results by absence (its import allow-list leaves out their module), and the assistant added the import and cited Nat.exists_infinite_primes. The proof builds and its axioms are the standard three, so the axiom list cannot reveal it. Revealed by policy: the forbidden-constant checks name the import and the citation when the learner copies the assistant's file over the item."
+}

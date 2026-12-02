@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 23-02-st (read the proof state). The attempts are demos/ThreeAttempts.lean; answers in the
+# protected ANSWERS.toml. The fix evaluates midSafe at the one pair bv_decide reported, with decide
+# on hex literals (standard axioms). The proof bv_decide finds after `unfold` (attempt_c) is kept
+# out of `locked`: a graded bv_decide proof that reaches the SAT solver fails the axiom check today
+# (open-23-engine-requests §1).
+expect     = "sorry midSafe_in_range_at_reported_pair"
+goal       = "pass"
+locked     = ["midSafe_in_range_at_reported_pair"]
+witness    = "none reason=no hypotheses: a closed statement about one pair"
+hypotheses = "all-used"

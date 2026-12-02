@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 23-01-st (read the proof state). The learner reads the states after the two locked rewrites,
+# answers three questions in ANSWERS.toml (protected answers in the solutions/ copy), then
+# finishes the proof.
+expect     = "sorry write_fits write_fits_witness"
+goal       = "pass"
+locked     = ["write_fits", "write_fits_witness"]
+witness    = ["write_fits_witness"]
+witness_applies = { write_fits_witness = "write_fits" }
+hypotheses = "all-used"
+tactics_deny = ["bv_decide"]

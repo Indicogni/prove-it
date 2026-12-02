@@ -48,7 +48,7 @@
     },
     {
       "id": "I96",
-      "title": "Hidden differences under `pp.all`",
+      "title": "Hidden differences: what the printer leaves out",
       "form": [
         "S",
         "G"
@@ -59,6 +59,97 @@
         }
       ],
       "misread": "identical printing means identical terms"
+    },
+    {
+      "id": "I3001",
+      "title": "Where a tactic comes from: Lean core, Batteries, Mathlib",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-01"
+        }
+      ],
+      "misread": "every tactic you see online is part of Lean"
+    },
+    {
+      "id": "I3002",
+      "title": "Instance arguments are questions Lean answers by search",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-04"
+        }
+      ],
+      "misread": "square-bracket arguments are assumed without checking"
+    },
+    {
+      "id": "I3031",
+      "title": "A search matches the goal as written: the product's grouping as a tree",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-03"
+        }
+      ],
+      "misread": "Lean sees a * b * 2 and 2 * a * b as the same expression"
+    },
+    {
+      "id": "I3032",
+      "title": "`hint` prints a report; you replace it by the marked line",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-03"
+        }
+      ],
+      "misread": "hint writes the proof into your file"
+    },
+    {
+      "id": "I3021",
+      "title": "A card's parts: who supplies each argument of a #check card",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-02"
+        }
+      ],
+      "misread": "every argument on a card is one you must write"
+    },
+    {
+      "id": "I28b",
+      "title": "The search ladder at Mathlib scale, with the restate-and-search-again branch",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-03"
+        }
+      ],
+      "misread": "a failed search sends you up the ladder every time"
+    },
+    {
+      "id": "I158b",
+      "title": "The files of a Mathlib project and the versions they pin",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "30-01"
+        }
+      ],
+      "misread": "any Lean version can build any Mathlib"
     }
   ]
 }

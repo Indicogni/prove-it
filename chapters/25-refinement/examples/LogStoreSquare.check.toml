@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 25-01 LAB (Proof Theater on view_run), REASON and IN YOUR EDITOR: the write log of
+# demos/DeleteResurrects.lean with the honest delete (a tombstone), the three squares view_put,
+# view_delete and get_eq_view by rfl, two logs with the same reads (twoWrites, oneWrite), and
+# view_run by induction on the operation list. Anchors r1 (induction, two goals), r0 (nil), r2 (simp only),
+# r3 (rw [ih]), r4 (rw [view_apply]) feed the lab, the read-the-state item 25-01-st and the editor beat. Owned by the 25-01
+# builder; 25-03 copies Op, run and view_run from here.
+expect = "pass"

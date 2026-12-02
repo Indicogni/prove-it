@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 24-04 warm-up (stage IV: a blank proof of a locked statement): a ping and a data message never
+# write the same stream. Review round 2: a ping is the empty frame, so the first bytes of the two
+# messages differ only through the length byte, and both hypotheses (a nonempty payload, the cap)
+# are needed by every proof; the round-1 version closed with one `simp` on the tag bytes. The
+# supplied witness applies the theorem with the payload [7] and empty rests. `grind` closes the
+# goal in one line from the definitions, so it is refused with `fun_induction` and `simp_all`, as
+# in the chapter's other proof items.
+expect          = "sorry ping_ne_data ping_ne_data_witness"
+goal            = "pass"
+locked          = ["ping_ne_data", "ping_ne_data_witness"]
+witness         = ["ping_ne_data_witness"]
+witness_applies = { ping_ne_data_witness = "ping_ne_data" }
+hypotheses      = "all-used"
+tactics_deny    = ["fun_induction", "grind", "simp_all"]

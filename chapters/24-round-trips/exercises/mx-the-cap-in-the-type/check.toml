@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 24-mx (mixed, unlabelled): a subtype carries the length cap (21-02: `.val`, `.property`); the
+# stream round trip of 24-02 then needs no hypothesis. The witness applies the theorem at 255
+# zero bytes, so a bare `decide` or `rfl` cannot stand in for it.
+expect          = "sorry decodeFrame_encodeShort decodeFrame_encodeShort_witness"
+goal            = "pass"
+locked          = ["decodeFrame_encodeShort", "decodeFrame_encodeShort_witness"]
+witness         = ["decodeFrame_encodeShort_witness"]
+witness_applies = { decodeFrame_encodeShort_witness = "decodeFrame_encodeShort" }
+hypotheses      = "all-used"

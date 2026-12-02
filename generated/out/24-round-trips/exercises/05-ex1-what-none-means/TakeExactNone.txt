@@ -1,0 +1,4 @@
+24-05-ex1  TakeExactNone.lean  (theorem short_of_takeExact_none, theorem takeExact_none)
+elaborated: no errors
+chapters/24-round-trips/exercises/05-ex1-what-none-means/TakeExactNone.lean:36:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry short_of_takeExact_none takeExact_none); fill the GAP regions next

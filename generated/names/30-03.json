@@ -1,0 +1,251 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "prefixes":
+ [{"prefix": "two_mul_",
+   "names":
+   [{"type":
+     "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] [Nontrivial α],\n  2 * Fintype.card ↥(alternatingGroup α) = Fintype.card (Equiv.Perm α)",
+     "name": "two_mul_card_alternatingGroup",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : Field α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α]\n  {a b ε : α}, 0 < ε → 2 * a * b ≤ ε * a ^ 2 + ε⁻¹ * b ^ 2",
+     "name": "two_mul_le_add_mul_sq",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R]\n  [MulPosStrictMono R] [PosMulStrictMono R] [AddLeftReflectLE R] [AddLeftMono R] {a b r : R},\n  0 ≤ a → 0 ≤ b → r ^ 2 ≤ a * b → 2 * r ≤ a + b",
+     "name": "two_mul_le_add_of_sq_le_mul",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R]\n  [MulPosStrictMono R] [AddLeftReflectLE R] [AddLeftMono R] (a b : R), 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "name": "two_mul_le_add_pow_two",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R]\n  [MulPosStrictMono R] [AddLeftReflectLE R] [AddLeftMono R] (a b : R), 2 * a * b ≤ a ^ 2 + b ^ 2",
+     "name": "two_mul_le_add_sq",
+     "kind": "theorem"},
+    {"type": "∀ (k : ℤ), 2 * ↑(pentagonal k) = k * (3 * k - 1)",
+     "name": "two_mul_natCast_pentagonal",
+     "kind": "theorem"},
+    {"type": "∀ (k : ℤ), 2 * ↑(pentagonal (-k)) = k * (3 * k + 1)",
+     "name": "two_mul_natCast_pentagonal_neg",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] [Nontrivial α],\n  2 * Nat.card ↥(alternatingGroup α) = Nat.card (Equiv.Perm α)",
+     "name": "two_mul_nat_card_alternatingGroup",
+     "kind": "theorem"},
+    {"type":
+     "∀ {k : ℕ},\n  2 ≤ k → Even k → 2 * riemannZeta ↑k = ∑' (n : ℤ), (↑n ^ k)⁻¹",
+     "name": "two_mul_riemannZeta_eq_tsum_int_inv_pow_of_even",
+     "kind": "theorem"}]},
+  {"prefix": "abs_sub_",
+   "names":
+   [{"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  (a b : G), |a| - |b| ≤ |a + b|",
+     "name": "abs_sub_abs_le_abs_add",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  (a b : G), |a| - |b| ≤ |a - b|",
+     "name": "abs_sub_abs_le_abs_sub",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : Lattice α] [inst_1 : AddGroup α] (a b : α), |a - b| = |b - a|",
+     "name": "abs_sub_comm",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : Lattice α] [inst_1 : AddCommGroup α] [AddLeftMono α]\n  (a : α), |a| - a = 2 • a⁻",
+     "name": "abs_sub_eq_two_nsmul_negPart",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  (a b c : G), |a - c| ≤ |a - b| + |b - c|",
+     "name": "abs_sub_le",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  {a b c : G}, |a - b| ≤ c ↔ a - b ≤ c ∧ b - a ≤ c",
+     "name": "abs_sub_le_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  {a b c : G}, a ≤ b → b ≤ c → ∀ (d : G), |b - d| ≤ max (c - d) (d - a)",
+     "name": "abs_sub_le_max_sub",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  {a b lb ub : G}, lb ≤ a → a ≤ ub → lb ≤ b → b ≤ ub → |a - b| ≤ ub - lb",
+     "name": "abs_sub_le_of_le_of_le",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G]\n  [IsOrderedAddMonoid G] {a b n : G}, 0 ≤ a → a ≤ n → 0 ≤ b → b ≤ n → |a - b| ≤ n",
+     "name": "abs_sub_le_of_nonneg_of_le",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  {a b c : G}, |a - b| < c ↔ a - b < c ∧ b - a < c",
+     "name": "abs_sub_lt_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : AddGroup α] [inst_1 : LinearOrder α] [AddLeftMono α]\n  [AddRightMono α] {N M n m : α}, 0 ≤ n → 0 ≤ m → n < N → m < M → |n - m| < max N M",
+     "name": "abs_sub_lt_of_lt_lt",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G]\n  [IsOrderedAddMonoid G] {a b n : G}, 0 ≤ a → a < n → 0 ≤ b → b < n → |a - b| < n",
+     "name": "abs_sub_lt_of_nonneg_of_lt",
+     "kind": "theorem"},
+    {"type":
+     "∀ {F : Type u_1} {α : Type u_2} {β : Type u_3} [inst : FunLike F α β] [inst_1 : Group α]\n  [inst_2 : AddCommGroup β] [inst_3 : LinearOrder β] [IsOrderedAddMonoid β] [GroupSeminormClass F α β] (f : F)\n  (x y : α), |f x - f y| ≤ f (x / y)",
+     "name": "abs_sub_map_le_div",
+     "kind": "theorem"},
+    {"type":
+     "∀ {F : Type u_1} {α : Type u_2} {β : Type u_3} [inst : FunLike F α β] [inst_1 : AddGroup α]\n  [inst_2 : AddCommGroup β] [inst_3 : LinearOrder β] [IsOrderedAddMonoid β] [AddGroupSeminormClass F α β] (f : F)\n  (x y : α), |f x - f y| ≤ f (x - y)",
+     "name": "abs_sub_map_le_sub",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G]\n  {a b : G}, |a - b| ≤ 0 ↔ a = b",
+     "name": "abs_sub_nonpos",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : LinearOrder G] [IsOrderedAddMonoid G] {a b : G},\n  0 < |a - b| ↔ a ≠ b",
+     "name": "abs_sub_pos",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_2} [inst : Field α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α]\n  [inst_3 : FloorRing α] (x : α), |x - ↑(round x)| ≤ 1 / 2",
+     "name": "abs_sub_round",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_2} [inst : Field α] [inst_1 : LinearOrder α] [IsStrictOrderedRing α]\n  [inst_3 : FloorRing α] {m n : ℕ}, |↑m / ↑n - ↑(round (↑m / ↑n))| = ↑(min (m % n) (n - m % n)) / ↑n",
+     "name": "abs_sub_round_div_natCast_eq",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_2} [inst : Ring α] [inst_1 : LinearOrder α] [inst_2 : FloorRing α]\n  [IsStrictOrderedRing α] (x : α), |x - ↑(round x)| = min (Int.fract x) (1 - Int.fract x)",
+     "name": "abs_sub_round_eq_min",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : CommRing α] [inst_1 : LinearOrder α] (a b : α),\n  |a - b| * |a - b| = a * a + b * b - (1 + 1) * a * b",
+     "name": "abs_sub_sq",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : Lattice α] [inst_1 : AddCommGroup α] [AddLeftMono α]\n  (a b c : α), |a ⊔ c - b ⊔ c| + |a ⊓ c - b ⊓ c| = |a - b|",
+     "name": "abs_sub_sup_add_abs_sub_inf",
+     "kind": "theorem"}]},
+  {"prefix": "mul_self_",
+   "names":
+   [{"type":
+     "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] {a b : R}\n  [NoZeroDivisors R] [ExistsAddOfLE R] [PosMulMono R] [AddLeftMono R], a * a + b * b = 0 ↔ a = 0 ∧ b = 0",
+     "name": "mul_self_add_mul_self_eq_zero",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G₀ : Type u_2} [inst : GroupWithZero G₀] (a : G₀), a * a / a = a",
+     "name": "mul_self_div_self",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : NonUnitalNonAssocCommRing R] [NoZeroDivisors R] {a b : R},\n  a * a = b * b ↔ a = b ∨ a = -b",
+     "name": "mul_self_eq_mul_self_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : NonAssocRing R] [NoZeroDivisors R] {a : R},\n  a * a = 1 ↔ a = 1 ∨ a = -1",
+     "name": "mul_self_eq_one_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a : M₀}, a * a = 0 ↔ a = 0",
+     "name": "mul_self_eq_zero",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] [PosMulStrictMono R] [MulPosMono R]\n  {a b : R}, 0 ≤ a → 0 ≤ b → (a * a = b * b ↔ a = b)",
+     "name": "mul_self_inj",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_3} [inst : CommRing α] [NoZeroDivisors α] [inst_2 : PartialOrder α]\n  [IsStrictOrderedRing α] {a b : α}, 0 ≤ a → 0 ≤ b → (a * a = b * b ↔ a = b)",
+     "name": "mul_self_inj_of_nonneg",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : MulZeroClass α] {a b : α} [inst_1 : Preorder α] [PosMulMono α]\n  [MulPosMono α], 0 ≤ a → a ≤ b → a * a ≤ b * b",
+     "name": "mul_self_le_mul_self",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] [PosMulStrictMono R]\n  [MulPosMono R] {a b : R}, 0 ≤ a → 0 ≤ b → (a ≤ b ↔ a * a ≤ b * b)",
+     "name": "mul_self_le_mul_self_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : Ring R] [inst_1 : LinearOrder R] {a b : R}\n  [MulPosMono R] [PosMulMono R] [AddLeftMono R], a ≤ b → -a ≤ b → a * a ≤ b * b",
+     "name": "mul_self_le_mul_self_of_le_of_neg_le",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : CommMonoid α] [inst_1 : LinearOrder α] [IsOrderedMonoid α]\n  {a : α}, a * a ≤ 1 ↔ a ≤ 1",
+     "name": "mul_self_le_one_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {M₀ : Type u_2} [inst : MonoidWithZero M₀] [inst_1 : PartialOrder M₀] {a b : M₀}\n  [PosMulStrictMono M₀] [MulPosMono M₀], 0 ≤ a → a < b → a * a < b * b",
+     "name": "mul_self_lt_mul_self",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] [PosMulStrictMono R]\n  [MulPosMono R] {a b : R}, 0 ≤ a → 0 ≤ b → (a < b ↔ a * a < b * b)",
+     "name": "mul_self_lt_mul_self_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {α : Type u_1} [inst : CommMonoid α] [inst_1 : LinearOrder α] [IsOrderedMonoid α]\n  {a : α}, a * a < 1 ↔ a < 1",
+     "name": "mul_self_lt_one_iff",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G₀ : Type u_2} [inst : GroupWithZero G₀] (a : G₀), a * a * a⁻¹ = a",
+     "name": "mul_self_mul_inv",
+     "kind": "theorem"},
+    {"type":
+     "∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a : M₀}, a * a ≠ 0 ↔ a ≠ 0",
+     "name": "mul_self_ne_zero",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R] [PosMulMono R]\n  [AddLeftMono R] (a : R), 0 ≤ a * a",
+     "name": "mul_self_nonneg",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R] [PosMulStrictMono R]\n  [MulPosStrictMono R] [AddLeftStrictMono R] [AddLeftReflectLT R] {a : R}, 0 < a * a ↔ a ≠ 0",
+     "name": "mul_self_pos",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : NonUnitalNonAssocCommRing R] (a b : R),\n  a * a - b * b = (a + b) * (a - b)",
+     "name": "mul_self_sub_mul_self",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : NonAssocRing R] (a : R), a * a - 1 = (a + 1) * (a - 1)",
+     "name": "mul_self_sub_one",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : PartialOrder R]\n  [CanonicallyOrderedAdd R] [inst_3 : Sub R] [OrderedSub R] [Std.Total fun x1 x2 => x1 ≤ x2] [AddLeftReflectLE R]\n  (a b : R), a * a - b * b = (a + b) * (a - b)",
+     "name": "mul_self_tsub_mul_self",
+     "kind": "theorem"},
+    {"type":
+     "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : PartialOrder R] [CanonicallyOrderedAdd R]\n  [inst_3 : Sub R] [OrderedSub R] [Std.Total fun x1 x2 => x1 ≤ x2] [AddLeftReflectLE R] (a : R),\n  a * a - 1 = (a + 1) * (a - 1)",
+     "name": "mul_self_tsub_one",
+     "kind": "theorem"},
+    {"type":
+     "∀ {G : Type u_3} [inst : Group G] (a : G) (n : ℤ), a * a ^ n = a ^ (n + 1)",
+     "name": "mul_self_zpow",
+     "kind": "theorem"}]}],
+ "names":
+ [{"type":
+   "∀ {α : Type u_1} [inst : Lattice α] [inst_1 : AddGroup α] [AddLeftMono α] [AddRightMono α] (a : α),\n  0 ≤ |a|",
+   "name": "abs_nonneg",
+   "kind": "theorem"},
+  {"type":
+   "∀ {α : Type u} [inst : CommSemiring α] (a b : α), (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2",
+   "name": "add_pow_two",
+   "kind": "theorem"},
+  {"type":
+   "∀ {α : Type u} [inst : CommSemiring α] (a b : α), (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2",
+   "name": "add_sq",
+   "kind": "theorem"},
+  {"type":
+   "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R]\n  [MulPosStrictMono R] [AddLeftReflectLE R] [AddLeftMono R] (a b : R), 4 * a * b ≤ (a + b) ^ 2",
+   "name": "four_mul_le_sq_add",
+   "kind": "theorem"},
+  {"type":
+   "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R] [PosMulMono R]\n  [AddLeftMono R] (a : R), 0 ≤ a * a",
+   "name": "mul_self_nonneg",
+   "kind": "theorem"},
+  {"type":
+   "∀ {R : Type u} [inst : Semiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R] [PosMulMono R]\n  [AddLeftMono R] (a : R), 0 ≤ a ^ 2",
+   "name": "sq_nonneg",
+   "kind": "theorem"},
+  {"type":
+   "∀ {R : Type u} [inst : CommSemiring R] [inst_1 : LinearOrder R] [ExistsAddOfLE R]\n  [MulPosStrictMono R] [AddLeftReflectLE R] [AddLeftMono R] (a b : R), 2 * a * b ≤ a ^ 2 + b ^ 2",
+   "name": "two_mul_le_add_sq",
+   "kind": "theorem"}],
+ "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+ "lesson": "30-03",
+ "imports": ["Mathlib"]}

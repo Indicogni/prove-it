@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-01 fold "why not `exact h`": `a ≤ b` on UInt64 is defined as `a.toNat ≤ b.toNat`, so `exact h`
+# closes the goal by definitional unfolding (no axioms). `omega` still drops `h`
+# (demos/OmegaBlindToUInt.lean): it reads hypotheses by their syntax, not up to unfolding. The
+# Warm-up asks for the named lemma so that the crossing is visible in the proof.
+expect = "pass"

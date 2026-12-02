@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Policy-engine capstone, part 2 (AUTHORING §5.1 kind 4,
+# CURRICULUM §4.12 "mutation on the learner's own optimizer statements"): the optimizer's
+# equivalence and the simplifier's soundness are locked; the learner writes `spec`, decided on
+# Hidden.inputs against the hand mutants under solutions/…/optimizer/mutants and the killable
+# systematic mutants of `simplify`. The vocabulary admits `Cond` and the notions under its name
+# but not `Term`, `Val`, `foldEq`, `foldLe` or the folding constructors, so a statement cannot
+# rebuild `simplify` (`./prove dev vacuity`). Attacks: solutions/…/optimizer/cheats.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["simplify_sound", "optimize_equiv", "spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Cond", "Cond.eval", "Cond.folded", "Cond.size", "Request", "Prod", "Bool", "Nat"]
+mutation           = { spec = "spec", impl = "simplify", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the locked theorems have no hypotheses, and the learner's statement quantifies over every pair"
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

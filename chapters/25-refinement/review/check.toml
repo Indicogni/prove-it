@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Review 25 (AUTHORING §7.11): one flaw, a `sorry` in a
+# dependency. As shipped, the file builds and the named declarations depend on `sorry`. The
+# learner's `put` is a definition region; `view_put` is locked so that a `put` that stops writing
+# the log fails. The hidden #guards pin reads after writes; vacuity/Constant.lean refutes a
+# constant `put`. Notes with the flaw and the fix: solutions/…/review/REVIEW-ANSWER.md.
+expect          = "sorry get_put get_put_witness put_cacheOk"
+goal            = "pass"
+locked          = ["get_eq_view", "view_put", "put_cacheOk", "get_put"]
+learner_defs    = ["CachedStore.put"]
+vocabulary      = ["CachedStore.CachedStore", "Entry", "Option.some", "Option.none", "List.cons", "List.nil", "match", "constructors", "if"]
+hidden          = "Hidden.lean"
+witness         = ["get_put_witness"]
+witness_applies = { get_put_witness = "get_put" }
+hypotheses      = "all-used"

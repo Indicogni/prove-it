@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 36-01-ex3 stretch (the chapter's one Stretch). Two locked theorems; the cancellation law is
+# supplied and proved.
+expect     = "sorry mul_inv_cancel mul_inv_rev"
+goal       = "pass"
+locked     = ["mul_inv_cancel", "mul_inv_rev"]
+witness    = "none reason=the theorems have no hypotheses beyond the MyGroup instance, which examples/RotMyGroup.lean shows exists"
+hypotheses = "all-used"

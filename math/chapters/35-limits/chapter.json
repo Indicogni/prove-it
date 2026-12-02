@@ -7,6 +7,7 @@
   "folder": "math/chapters/35-limits",
   "package": "math",
   "block": "math",
+  "part": "",
   "tags": [
     "math",
     "core"
@@ -17,7 +18,8 @@
   ],
   "gate": true,
   "labs": [
-    "Quantifier Game (ε–N mode: rational fixtures, each fixture's claim proved in CI)"
+    "Proof Theater",
+    "Quantifier Game, ε–N mode: tier-2 cut to the static stepped figure I3506 in 35-00 (AUTHORING §16.3; the interactive mode is requested in DECISIONS/open-35-engine-and-site.md §1)"
   ],
   "ai": [
     {
@@ -46,7 +48,168 @@
     "I111",
     "I141",
     "I142",
-    "I154"
+    "I154",
+    "I3501",
+    "I3502",
+    "I3503",
+    "I3504",
+    "I3505",
+    "I3506",
+    "I3507",
+    "I3508",
+    "I3509"
+  ],
+  "local_tags": [
+    {
+      "tag": "closer-means-limit",
+      "lesson": "35-00",
+      "belief": "If the terms keep getting closer to L, the sequence tends to L.",
+      "truth": "The terms of 1 + 1/(n + 1) get closer to 0 at every step and tend to 1. Tending to L means getting within every tolerance of L and staying there."
+    },
+    {
+      "tag": "limit-must-be-reached",
+      "lesson": "35-00",
+      "belief": "A sequence tends to L only if some term equals L, or L is its last term.",
+      "truth": "1/(n + 1) never equals 0 and tends to 0. A sequence has no last term; the definition speaks about every index from some index on."
+    },
+    {
+      "tag": "one-threshold-for-all",
+      "lesson": "35-01",
+      "belief": "A sequence has a limit when one index works for every tolerance.",
+      "truth": "That is the order ∃ N, ∀ ε, and it holds only for sequences that are eventually constant. The threshold is chosen after the tolerance and may depend on it."
+    },
+    {
+      "tag": "sup-is-largest-term",
+      "lesson": "35-00",
+      "belief": "The least upper bound of a sequence's values is its largest term.",
+      "truth": "0, 1/2, 2/3, … has least upper bound 1 and no largest term; 1 is not one of its values."
+    },
+    {
+      "tag": "n-depends-on-n",
+      "lesson": "35-01",
+      "belief": "The threshold N may be chosen separately for each index n.",
+      "truth": "N comes before n in the definition, so it may depend on ε only. A threshold chosen after n can make the condition vacuous."
+    },
+    {
+      "tag": "half-is-a-trick",
+      "lesson": "35-02",
+      "belief": "ε/2 is a fixed trick to memorise.",
+      "truth": "You choose each tolerance so that the pieces add up to at most ε: ε/2 for two pieces, ε/3 for three, ε/(|c| + 1) for a factor c."
+    },
+    {
+      "tag": "first-threshold-enough",
+      "lesson": "35-02",
+      "belief": "In the sum law, the threshold of the first sequence is enough.",
+      "truth": "The second sequence's promise starts at its own threshold N₂; the threshold must be at least both, max N₁ N₂."
+    },
+    {
+      "tag": "bounded-tail-is-enough",
+      "lesson": "35-03",
+      "belief": "Bounding the terms from some index on bounds the whole sequence.",
+      "truth": "The first N terms need a bound too. There are finitely many, so their largest size works, and the bound is the larger of the two."
+    },
+    {
+      "tag": "bounded-means-convergent",
+      "lesson": "35-03",
+      "belief": "A bounded sequence has a limit.",
+      "truth": "The alternating sequence 1, −1, 1, … is bounded by 1 and has no limit. Bounded and monotone is enough (35-05)."
+    },
+    {
+      "tag": "two-limits-possible",
+      "lesson": "35-03",
+      "belief": "A sequence can tend to two different limits if it keeps returning to both.",
+      "truth": "Limits are unique: bands of half-width |L − M|/2 around L and M do not meet, and the tail cannot lie in both. A sequence that keeps returning to two values has no limit."
+    },
+    {
+      "tag": "one-tolerance-decides",
+      "lesson": "35-03",
+      "belief": "A sequence with no limit fails the limit test at every tolerance.",
+      "truth": "It fails at some tolerance, not at every one: a large tolerance can hold all the values. Refuting a limit means choosing a tolerance small enough to separate the values the terms keep returning to."
+    },
+    {
+      "tag": "eventually-means-at-the-end",
+      "lesson": "35-00",
+      "belief": "'Eventually' means at the last index, or at infinity.",
+      "truth": "'Eventually P' means P holds at every index from some index on. There is no last index, and no index called infinity."
+    },
+    {
+      "tag": "continuous-means-uniform",
+      "lesson": "35-05",
+      "belief": "A function continuous at every point has one δ that works at every point.",
+      "truth": "That is uniform continuity, where δ is chosen before x. The square function is continuous on ℝ and not uniformly continuous."
+    },
+    {
+      "tag": "hypotheses-are-formalities",
+      "lesson": "35-05",
+      "belief": "Once a theorem's conclusion matches the goal, its hypotheses are formalities.",
+      "truth": "Each hypothesis is a goal you must discharge. The intermediate value theorem fails for a function with a jump."
+    },
+    {
+      "tag": "tolerance-misread",
+      "lesson": "35-00",
+      "belief": "The tolerance ε and the threshold N are the same kind of number.",
+      "truth": "ε is a distance between values; N is an index. A smaller ε usually needs a larger N: for 1/(n + 1), ε = 1/100 needs N = 100."
+    },
+    {
+      "tag": "reciprocal-order-kept",
+      "lesson": "35-00",
+      "belief": "Taking reciprocals keeps the direction of an inequality: 1/(N + 1) < 1/100 means N + 1 < 100.",
+      "truth": "For positive numbers, taking reciprocals reverses the inequality: 1/(N + 1) < 1/100 exactly when N + 1 > 100, so a smaller tolerance needs a later index."
+    },
+    {
+      "tag": "off-by-one-index",
+      "lesson": "35-00",
+      "belief": "The term with index n of the reciprocal sequence is 1/n.",
+      "truth": "Indices start at 0, so the term with index n is 1/(n + 1); the term 1/100 has index 99."
+    },
+    {
+      "tag": "smallest-threshold-matters",
+      "lesson": "35-00",
+      "belief": "The definition needs the smallest threshold that works.",
+      "truth": "It needs one threshold from which the terms stay within ε; any larger threshold works as well, and proofs rarely find the smallest."
+    },
+    {
+      "tag": "earliest-threshold",
+      "lesson": "35-02",
+      "belief": "Of two thresholds, the smaller one is better, because it covers more terms.",
+      "truth": "Below the larger threshold one of the two promises is not yet in force; the threshold for the sum must be at least both."
+    },
+    {
+      "tag": "smaller-tolerance-earlier-threshold",
+      "lesson": "35-02",
+      "belief": "Asking a sequence for a smaller tolerance gives an earlier threshold.",
+      "truth": "A smaller tolerance usually needs a later threshold: the terms need longer to come that close. The budget ε/2 is chosen so that two distances add up to less than ε."
+    },
+    {
+      "tag": "eventually-means-infinitely-often",
+      "lesson": "35-04",
+      "belief": "'Eventually P' means P holds for infinitely many indices.",
+      "truth": "Infinitely many is 'frequently'. The alternating sequence equals 1 at infinitely many indices and is never eventually 1."
+    },
+    {
+      "tag": "conclusion-must-match-syntactically",
+      "lesson": "35-05",
+      "belief": "apply works only when the goal is written exactly like the theorem's conclusion.",
+      "truth": "apply unfolds definitions to compare: ⊆ is a ∀ over members, and membership in an image is an ∃, so an ∃ goal can match a ⊆ conclusion."
+    },
+    {
+      "tag": "library-limit-disagrees",
+      "lesson": "35-04",
+      "belief": "Mathlib's limit can disagree with the textbook's limit for a sequence of reals.",
+      "truth": "For real sequences indexed by ℕ the two definitions accept exactly the same sequences; the bridge tendsTo_iff_tendsto proves it."
+    },
+    {
+      "tag": "same-shape-everywhere",
+      "lesson": "35-05",
+      "belief": "A function whose graph has one shape everywhere, such as x * x, can use one window δ at every point.",
+      "truth": "The slope of x * x grows with x, so the window that keeps the values within ε must shrink far out; one δ for every point is uniform continuity, which x * x lacks on ℝ."
+    },
+    {
+      "tag": "finite-head-unbounded",
+      "lesson": "35-03",
+      "belief": "The terms before a threshold can be too large for any bound.",
+      "truth": "There are finitely many of them, each a fixed number, so their sizes have a largest value; that value and |L| + 1 together bound the whole sequence."
+    }
   ],
   "lessons": [
     {
@@ -71,7 +234,16 @@
           "id": "I110"
         },
         {
+          "id": "I3506"
+        },
+        {
+          "id": "I3505"
+        },
+        {
           "id": "I154"
+        },
+        {
+          "id": "I3501"
         }
       ],
       "milestone": 0,
@@ -105,6 +277,9 @@
       ],
       "figures": [
         {
+          "id": "I3508"
+        },
+        {
           "id": "I14"
         },
         {
@@ -128,7 +303,13 @@
       "misconceptions": [],
       "figures": [
         {
+          "id": "I3509"
+        },
+        {
           "id": "I141"
+        },
+        {
+          "id": "I3503"
         }
       ],
       "milestone": 0
@@ -149,6 +330,15 @@
       "figures": [
         {
           "id": "I142"
+        },
+        {
+          "id": "I3505"
+        },
+        {
+          "id": "I3502"
+        },
+        {
+          "id": "I3509"
         }
       ],
       "milestone": 0
@@ -199,10 +389,19 @@
       "misconceptions": [],
       "figures": [
         {
+          "id": "I154"
+        },
+        {
           "id": "I14"
         },
         {
-          "id": "I154"
+          "id": "I3507"
+        },
+        {
+          "id": "I3504"
+        },
+        {
+          "id": "I3501"
         }
       ],
       "milestone": 0

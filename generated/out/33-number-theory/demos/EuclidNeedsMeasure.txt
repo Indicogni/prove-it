@@ -1,0 +1,21 @@
+33-number-theory/demos/EuclidNeedsMeasure  EuclidNeedsMeasure.lean
+elaborated: 1 error (line 13: fail to show termination for)
+math/chapters/33-number-theory/demos/EuclidNeedsMeasure.lean:13:4: error: fail to show termination for
+  EuclidNeedsMeasure.euclid
+with errors
+failed to infer structural recursion:
+Cannot use parameter a:
+  failed to eliminate recursive application
+    euclid b (a % b)
+Cannot use parameter b:
+  failed to eliminate recursive application
+    euclid b (a % b)
+
+
+Could not find a decreasing measure.
+The basic measures relate at each recursive call as follows:
+(<, ≤, =: relation proved, ? all proofs failed, _: no proof attempted)
+            a b
+1) 14:23-39 ? ?
+Please use `termination_by` to specify a decreasing measure.
+as expected: error termination-failed

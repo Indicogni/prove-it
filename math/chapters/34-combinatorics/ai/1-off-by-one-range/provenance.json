@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 34-01 and 34-02 (figure I3401). The flaw is an off-by-one range: the definition sums over `Finset.range n`, the numbers 0 to n − 1, where the contract asks for 1 to n; the message claims the range covers 1 to n. The definition builds; the contract's kills `triangle_three` and `two_mul_triangle` reveal it. The definition is written with `Finset.sum` applied to a function, not with the `∑` notation, while the course's construct check refuses `∑` in a learner region (DECISIONS/open-34-gate-requests.md §1)."
+}

@@ -7,6 +7,7 @@
   "folder": "chapters/22-hoare-triples",
   "package": "core",
   "block": "software",
+  "part": "",
   "tags": [
     "software",
     "core (22-05 experimental, optional)"
@@ -35,13 +36,158 @@
     "I77",
     "I78",
     "I79",
-    "I80"
+    "I80",
+    "I2201",
+    "I2202",
+    "I2203",
+    "I2201b",
+    "I2204"
+  ],
+  "local_tags": [
+    {
+      "tag": "program-is-text",
+      "lesson": "22-01",
+      "belief": "A program in this chapter is source text that Lean runs when the file is checked.",
+      "truth": "A program is a value of the type `Cmd σ`, a tree of statements that Lean can take apart; nothing runs until `exec` is applied to it (figure I2201)."
+    },
+    {
+      "tag": "none-means-crash",
+      "lesson": "22-01",
+      "belief": "`exec` returning `none` means the program failed or crashed.",
+      "truth": "`none` means the budget ran out; a run that finishes with some budget finishes, in the same state, with any larger one (`exec_mono` in `demos/TinyLang`; anchors `pay3` and `find3`)."
+    },
+    {
+      "tag": "fuel-counts-loops-only",
+      "lesson": "22-01",
+      "belief": "Fuel counts only the passes of loops, so a program with no loop needs no fuel.",
+      "truth": "In `exec`, each statement keeps one unit of the budget and hands the rest to each of its parts, so a program with no loop needs a budget as deep as its deepest path; the loop-free payment returns `none` on a budget of 3 (`examples/ChargeRun`, anchor `fuel3`)."
+    },
+    {
+      "tag": "eval-without-fuel",
+      "lesson": "22-01",
+      "belief": "Lean accepts an evaluator for while loops without a budget, because loops in real programs end.",
+      "truth": "A loop makes the evaluator call itself on the same command, which does not get smaller; Lean refuses the definition (`demos/RunWithoutFuel`)."
+    },
+    {
+      "tag": "budget-returns-partial",
+      "lesson": "22-01",
+      "belief": "When the budget runs out, `exec` returns the state the program had reached so far.",
+      "truth": "`exec` returns `none` when the budget runs out anywhere in the program; a `some` result always holds the state at the end of a finished run (`demos/TinyLang`, anchor `pay3`; `examples/ChargeRun`, anchor `cap1`)."
+    },
+    {
+      "tag": "triple-runs-program",
+      "lesson": "22-02",
+      "belief": "Proving a triple runs the program on a few start states.",
+      "truth": "A triple is a statement about every start state; its proof reasons about `exec` and never runs the program (figure I77, misread line)."
+    },
+    {
+      "tag": "wp-forward",
+      "lesson": "22-02",
+      "belief": "The weakest precondition is found by running the program forward from the start state.",
+      "truth": "It is computed backward from the postcondition, statement by statement: an assignment substitutes, a branch splits, a sequence composes."
+    },
+    {
+      "tag": "wp-strongest",
+      "lesson": "22-02",
+      "belief": "The weakest precondition is the strongest condition under which the program works.",
+      "truth": "It is the least demanding one: every precondition that makes the triple hold implies it."
+    },
+    {
+      "tag": "invariant-only-at-start",
+      "lesson": "22-03",
+      "belief": "A loop invariant has to hold only before the loop starts.",
+      "truth": "It must hold before the loop, after every pass of the body, and therefore at the exit, where it meets the failed condition."
+    },
+    {
+      "tag": "triple-means-terminates",
+      "lesson": "22-03",
+      "belief": "A proved triple about a loop means the loop stops.",
+      "truth": "The triple speaks only about runs that finish; a loop that never stops meets every triple, even one with `False` after it (`demos/SpinForever`)."
+    },
+    {
+      "tag": "none-means-absent",
+      "lesson": "22-04",
+      "belief": "If a search returns `none`, the key is not in the array.",
+      "truth": "Only a completeness theorem says that; `bsearchFast` returns `none` for a key that is present and still meets the soundness theorem (`demos/NoneIsNotAbsent`)."
+    },
+    {
+      "tag": "sorted-not-needed",
+      "lesson": "22-04",
+      "belief": "Completeness of binary search holds for any array.",
+      "truth": "It needs the array sorted: on an unsorted array the search can step away from the half that holds the key."
+    },
+    {
+      "tag": "warning-means-unchecked",
+      "lesson": "22-05",
+      "belief": "The experimental warning means the kernel did not check the proof.",
+      "truth": "The kernel checks the proof as usual; the warning says that the tool's behaviour and output may change between releases (M80)."
+    },
+    {
+      "tag": "contract-on-any-def",
+      "lesson": "22-05",
+      "belief": "Any definition can carry an `ensures` clause.",
+      "truth": "On this pin contracts apply to `Id`-valued definitions; on a plain `Nat → Nat → Nat` definition the clause fails to elaborate (`demos/ContractPure`)."
+    },
+    {
+      "tag": "nat-total-negative",
+      "lesson": "22-02",
+      "belief": "A subtraction inside a program can take a `Nat` field, such as the total, below zero.",
+      "truth": "Subtraction on `Nat` stops at zero (`5 - 7` is `0`), so every `Nat` field is at least zero after any run, and `total ≥ 0` holds for every program (`demos/WeakPostcondition`)."
+    },
+    {
+      "tag": "fuel-counts-statements",
+      "lesson": "22-01",
+      "belief": "The budget of `exec` counts statements: a program with three statements finishes on a budget of 3.",
+      "truth": "Each statement keeps one unit and hands the rest to each of its parts, so the budget bounds nesting depth, not the number of statements; `charge` has three statements and returns `none` on a budget of 3 (`examples/ChargeRun`, anchor `fuel3`; figure I2201b)."
+    },
+    {
+      "tag": "wp-unchanged",
+      "lesson": "22-02",
+      "belief": "The condition before an assignment is the postcondition unchanged, because the assignment only sets a variable.",
+      "truth": "The condition before `x := e` is the postcondition with `e` put in for `x`; the old value of `x` no longer matters (`examples/ChargeCapped`, anchor `c3`)."
+    },
+    {
+      "tag": "invariant-is-postcondition",
+      "lesson": "22-03",
+      "belief": "The invariant of a loop is the postcondition the loop should establish.",
+      "truth": "The invariant must hold before the first pass too; the postcondition often does not hold there, and it is the invariant together with the failed condition that gives it."
+    },
+    {
+      "tag": "invariant-is-precondition",
+      "lesson": "22-03",
+      "belief": "The invariant of a loop is its precondition, the fact that holds when the loop starts.",
+      "truth": "The precondition holds at the start but the body changes the state; the invariant must survive every pass, which `tries = 0` does not."
+    },
+    {
+      "tag": "type-is-the-spec",
+      "lesson": "22-04",
+      "belief": "A statement that follows from the result type, such as \"the result is `none` or `some`\", is a useful specification.",
+      "truth": "Every function of that type meets it, so it rules out no program and cannot catch a bug."
+    },
+    {
+      "tag": "option-enables-tool",
+      "lesson": "22-05",
+      "belief": "A `set_option` line that names a tool switches the tool on; without it the tool only parses.",
+      "truth": "`experimental.vcgen` only acknowledges the experimental status and silences the warning; the tactic runs and the kernel checks its result either way (`demos/VcgenLoop`)."
+    },
+    {
+      "tag": "lean-warns-on-weak-spec",
+      "lesson": "22-05",
+      "belief": "Lean warns when a contract is too weak to say anything.",
+      "truth": "Lean has no check for weak contracts; a clause that every result meets is accepted silently (`demos/ContractCheck`, `pickTimeoutWeak`)."
+    },
+    {
+      "tag": "triple-claims-a-run",
+      "lesson": "22-03",
+      "belief": "A proved triple says that some run from the precondition reaches a state that meets the postcondition.",
+      "truth": "A triple speaks about every finished run and claims none exists; when no run finishes, it holds for any postcondition, `False` included (`demos/SpinForever`)."
+    }
   ],
   "lessons": [
     {
       "id": "22-01",
       "title": "A tiny language and what its programs mean",
-      "slug": "a-tiny-language-and-what-its",
+      "slug": "a-tiny-language-and-its-meaning",
       "track": "core",
       "branch": "software",
       "lane": "none",
@@ -54,11 +200,18 @@
         {
           "id": "M75",
           "note": "preview"
+        },
+        {
+          "id": "M2",
+          "note": "revisit"
         }
       ],
       "figures": [
         {
-          "id": "I77"
+          "id": "I2201"
+        },
+        {
+          "id": "I2201b"
         }
       ],
       "milestone": 0
@@ -81,6 +234,10 @@
         },
         {
           "id": "M75"
+        },
+        {
+          "id": "M20",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -89,6 +246,9 @@
         },
         {
           "id": "I77"
+        },
+        {
+          "id": "I2204"
         }
       ],
       "milestone": 0
@@ -108,11 +268,22 @@
       "misconceptions": [
         {
           "id": "M61"
+        },
+        {
+          "id": "M20",
+          "note": "revisit"
+        },
+        {
+          "id": "M96",
+          "note": "revisit"
         }
       ],
       "figures": [
         {
           "id": "I78"
+        },
+        {
+          "id": "I2202"
         }
       ],
       "milestone": 0
@@ -131,12 +302,24 @@
       "requires": [],
       "misconceptions": [
         {
-          "id": "M71"
+          "id": "M71",
+          "note": "revisit"
+        },
+        {
+          "id": "M2",
+          "note": "revisit"
+        },
+        {
+          "id": "M75",
+          "note": "revisit"
         }
       ],
       "figures": [
         {
           "id": "I79"
+        },
+        {
+          "id": "I2203"
         }
       ],
       "milestone": 0

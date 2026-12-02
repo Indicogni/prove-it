@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 22-02 M75: `total ≥ 0` holds for `charge` and for a program that charges nothing; so does the
+# lesson's own fee bound. A postcondition that rules out nothing passes.
+expect = "pass"

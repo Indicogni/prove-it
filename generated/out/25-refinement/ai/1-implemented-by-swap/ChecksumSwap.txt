@@ -1,0 +1,6 @@
+25-ai1  ChecksumSwap.lean  (theorem pairs_differs, theorem checksum_eq_checksumFixed, def checksumFixed)
+elaborated: no errors
+chapters/25-refinement/ai/1-implemented-by-swap/ChecksumSwap.lean:38:4: warning: declaration uses `sorry`
+chapters/25-refinement/ai/1-implemented-by-swap/ChecksumSwap.lean:43:8: warning: declaration uses `sorry`
+chapters/25-refinement/ai/1-implemented-by-swap/ChecksumSwap.lean:49:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

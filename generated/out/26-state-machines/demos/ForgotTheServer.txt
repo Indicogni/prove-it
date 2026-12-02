@@ -1,0 +1,10 @@
+26-state-machines/demos/ForgotTheServer  ForgotTheServer.lean
+elaborated: 1 error (line 56: omega could not prove the goal:)
+chapters/26-state-machines/demos/ForgotTheServer.lean:56:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  0 ≤ a ≤ 1
+where
+ a := ↑s.leaders
+ b := ↑s.server
+as expected: error omega-failed

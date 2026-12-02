@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 35-04-st (read the state, answers only): read the state after `intro ε hε` in
+# demos/TendstoUnfolds.lean (anchor s1), graded against the protected ANSWERS.toml in the
+# solutions mirror. No .lean file of its own.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

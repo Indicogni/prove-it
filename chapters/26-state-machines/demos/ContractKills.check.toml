@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-05: each wrong handler fails one statement of the contract and meets others, so each
+# statement earns its place. The strict handler is sound and only complete rejects it; the
+# refuse-all handler is sound and monotone, and complete and the witness reject it. Two handlers
+# that are sound and complete agree on every input (the :::paper argument).
+expect = "pass"

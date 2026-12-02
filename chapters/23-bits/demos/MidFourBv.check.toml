@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-05, figure I83 (footprint 4 of 4): the standard three plus the per-proof
+# `<decl>._native.bv_decide.ax_…` for the compiled LRAT check. Version-scoped (worker `…ax_1`,
+# editor `…ax_1_5`); quote through {{fact 23-bits/demos/MidFourBv axioms}}.
+expect = "axioms MidFourBv.midSafe4_in_range._native.bv_decide.ax_1"
+version_scoped = true

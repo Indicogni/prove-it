@@ -1,0 +1,26 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp [sumArr]",
+   "range": [17, 2, 17, 15],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SumArrFold.sumArr_fold",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "a : Array Nat\n⊢ sumArr a = List.foldl (fun x1 x2 => x1 + x2) 0 a.toList",
+     "target": "sumArr a = List.foldl (fun x1 x2 => x1 + x2) 0 a.toList",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Array Nat", "names": ["a"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/SumArrFold",
+ "decl": "SumArrFold.sumArr_fold"}

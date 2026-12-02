@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-04, the M56 callout. `intro ε hε` succeeds on a `Tendsto` goal: `≤` on filters unfolds
+# to "every set in the target filter is in the source filter", so `ε` is a set of reals and `hε`
+# says it is a neighbourhood of L. The theorem is unprovable (no hypothesis about a) and stays
+# `sorry`; the file exists for the state at s1.
+expect = "sorry intro_on_tendsto"

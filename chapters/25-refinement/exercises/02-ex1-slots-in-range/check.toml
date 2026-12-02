@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 25-02 warm-up: blank proofs of three supplied statements about the ring buffer: the slot
+# arithmetic of pop, the start of the refinement, and one square applied to an empty buffer.
+# wrapAdd_succ and view_push_empty each have a supplied witness that applies them at values where
+# every hypothesis holds; view_new has no hypotheses. tactics_require keeps the move each proof
+# practises, and names_used makes the third proof go through the square.
+expect          = "sorry wrapAdd_succ view_new view_push_empty wrapAdd_succ_witness view_push_empty_witness"
+goal            = "pass"
+locked          = ["wrapAdd_succ", "view_new", "view_push_empty"]
+witness         = ["wrapAdd_succ_witness", "view_push_empty_witness"]
+witness_applies = { wrapAdd_succ_witness = "wrapAdd_succ", view_push_empty_witness = "view_push_empty" }
+hypotheses      = "all-used"
+tactics_require = { wrapAdd_succ = ["split"], view_push_empty = ["rw"] }
+names_used      = { view_push_empty = ["view_push"] }

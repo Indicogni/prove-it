@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 36-00 read-the-error (paper lesson; the learner reads Lean's verdict, writes no Lean): the
+# remainders modulo 4 under multiplication have an identity, `1`, but `0` and `2` have no
+# inverse, so the table is not a group (local tag `identity-enough`, figure I163's misread).
+expect = "error decide-failed"

@@ -1,0 +1,4 @@
+32-02-st  ActiveEditors.lean  (theorem active_editors)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/02-st-what-tauto-saw/ActiveEditors.lean:15:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry active_editors); fill the GAP regions next

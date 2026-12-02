@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 32-04 shows the context before and after the one `push Not` step (anchor p1). The goal is
+# `True`, so the six hypotheses are never used after the step, and the unused-variable linter says
+# so; that warning is the declared outcome, not a defect.
+expect = "linter unusedVariables"

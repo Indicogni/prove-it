@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Read-the-error for 32-02: after `ext u`, `tauto` sees `u ∈ … \ …` and `u ∈ … ∪ …`, not the
+# connectives; the fix is `simp only [Set.mem_sdiff, Set.mem_union]` before `tauto`. The message has
+# no course kind yet (DECISIONS/open-32-integrator-requests.md §4), so the outcome names its text.
+expect = "error unclassified Tactic `tauto` failed"

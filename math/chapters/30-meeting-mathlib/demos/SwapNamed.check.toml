@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state item 30-03-st. The teammate's rewrite names both factors, so it swaps `a` and `b`
+# and leaves the 2 at the end; the search fails on that goal as it failed before the rewrite. The
+# goal after `n1` is the item's first question. The `sorry` marks where the teammate stopped.
+expect         = "sorry swapped_by_name"
+version_scoped = true

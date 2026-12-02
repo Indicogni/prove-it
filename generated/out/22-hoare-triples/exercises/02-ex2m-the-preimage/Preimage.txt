@@ -1,0 +1,5 @@
+22-02-ex2m  Preimage.lean  (theorem wp_assign_weakest, theorem wp_assign_weakest_witness)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/02-ex2m-the-preimage/Preimage.lean:131:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/02-ex2m-the-preimage/Preimage.lean:138:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry wp_assign_weakest wp_assign_weakest_witness); fill the GAP regions next

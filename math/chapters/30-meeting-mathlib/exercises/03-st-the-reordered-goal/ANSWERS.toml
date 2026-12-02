@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/30-meeting-mathlib/demos/SwapNamed.lean (anchor n1), first.
+
+# 1. The goal after `rw [mul_comm a b]` (anchor n1): copy the inequality the Infoview shows,
+#    without the turnstile in front of it.
+[after_named_swap]
+answer = ""
+
+# 2. What did `rw [mul_comm a b]` change in the goal? Write one letter.
+#    a: It moved the 2 to the front of the product.
+#    b: It swapped a and b, and left the 2 at the end.
+#    c: It regrouped the product as a * (b * 2).
+#    d: Nothing: a * b and b * a print the same.
+[what_changed]
+answer = ""
+
+# 3. Why did `exact?` fail after that rewrite? Write one letter.
+#    a: Mathlib has no lemma about a product of a, b and 2 written that way.
+#    b: The search ran out of time before it reached the lemma in Mathlib.
+#    c: The lemma's left side is 2 * a * b, and the goal still has its 2 at the end.
+#    d: The rewrite turned the true inequality into a false one about a, b.
+[why_it_failed]
+answer = ""

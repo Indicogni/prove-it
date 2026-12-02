@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 22-01 core (code): the learner writes `countSlow`, a while loop, and proves four locked closed
+# runs (a definition item graded by kills, §5.1). The latency equal to the limit, the leftover
+# start state and the empty batch each refuse a different shortcut; the hidden checks pin the shape
+# (a set-up, then one loop that does the work), because no set of runs can refuse a deep enough
+# chain of unrolled steps.
+expect       = "sorry countSlow run_batch run_strict run_empty run_short"
+goal         = "pass"
+learner_defs = ["countSlow"]
+locked       = ["run_batch", "run_strict", "run_empty", "run_short"]
+kills        = ["run_batch", "run_strict", "run_empty", "run_short"]
+vocabulary   = ["Cmd", "Cmd.seq", "Cmd.ite", "Cmd.assign", "Cmd.skip", "Cmd.loop", "Slow", "Slow.mk", "Slow.arr", "Slow.limit", "Slow.i", "Slow.count", "readAt", "List.length", "List", "Nat", "Decidable.decide", "Nat.decLe", "Nat.decLt", "instDecidableAnd", "instDecidableNot"]
+hidden       = "Hidden.lean"
+witness      = "none reason=closed runs with no hypotheses"
+hypotheses   = "all-used"

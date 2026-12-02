@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 20-05 IN YOUR EDITOR (delete `generalizing acc`): the general statement, with `acc` left fixed by
+# `fun_induction`. In the second case `ih` is about the fold from `acc` while the goal's fold starts
+# from `acc + 1`, so the `ih` in the simp list is unused and omega fails. examples/CountErrors.lean
+# has the generalized proof.
+expect = "error omega-failed"

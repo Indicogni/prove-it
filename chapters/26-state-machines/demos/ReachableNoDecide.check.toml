@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-01 (:::read-the-error): `Reachable` is defined by rules, so there is no `Decidable`
+# instance to run (as with `Ev` in 08-06). The derivation, built rule by rule, is the proof; the
+# search that 26-02 writes is the procedure `decide` lacks.
+expect = "error failed-to-synthesize"

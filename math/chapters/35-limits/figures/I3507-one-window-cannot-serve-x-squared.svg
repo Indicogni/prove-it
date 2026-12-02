@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 318" role="img">
+  <title>For x · x, the window that keeps the values within ε shrinks as x grows, so no single window serves every point</title>
+  <desc>The graph of y = x · x for x from 0 to about 3.6. At x = 1 a shaded horizontal band of half-width ε = 1 around the value 1 and, on the x axis, an accent window around 1 of half-width about 0.41 over which the graph stays in the band. At x = 3 a band of the same half-width around the value 9, and a much narrower accent window around 3, of half-width about 0.16. The window from x = 1, moved to x = 3, is drawn dashed in the failure style: over it the graph leaves the band at both ends, marked with crosses. A note says: same ε, steeper graph, narrower δ.</desc>
+  <text class="fig-goal" x="150" y="14" text-anchor="middle">same ε, steeper graph, narrower δ</text>
+  <line class="fig-line" x1="34" y1="236" x2="292" y2="236"/>
+  <line class="fig-line" x1="34" y1="236" x2="34" y2="20"/>
+  <text class="fig-muted" x="292" y="250" text-anchor="end">x →</text>
+  <text class="fig-muted" x="38" y="28">y = x · x</text>
+  <rect class="fig-fill" x="34" y="202.0" width="133.0" height="34.0"/>
+  <rect class="fig-fill" x="34" y="66.0" width="245.0" height="34.0"/>
+  <line class="fig-fence" x1="34" y1="202.0" x2="167.0" y2="202.0"/>
+  <line class="fig-fence" x1="34" y1="66.0" x2="279.0" y2="66.0"/>
+  <line class="fig-fence" x1="34" y1="100.0" x2="279.0" y2="100.0"/>
+  <text class="fig-ink" x="30" y="223.0" text-anchor="end">1</text>
+  <text class="fig-ink" x="30" y="87.0" text-anchor="end">9</text>
+  <polyline class="fig-line" points="34.0,236.0 37.5,236.0 41.0,235.8 44.5,235.6 48.0,235.3 51.5,234.9 55.0,234.5 58.5,233.9 62.0,233.3 65.5,232.6 69.0,231.8 72.5,230.9 76.0,229.9 79.5,228.8 83.0,227.7 86.5,226.4 90.0,225.1 93.5,223.7 97.0,222.2 100.5,220.7 104.0,219.0 107.5,217.3 111.0,215.4 114.5,213.5 118.0,211.5 121.5,209.4 125.0,207.3 128.5,205.0 132.0,202.7 135.5,200.3 139.0,197.8 142.5,195.2 146.0,192.5 149.5,189.7 153.0,186.9 156.5,183.9 160.0,180.9 163.5,177.8 167.0,174.6 170.5,171.4 174.0,168.0 177.5,164.6 181.0,161.0 184.5,157.4 188.0,153.7 191.5,149.9 195.0,146.1 198.5,142.1 202.0,138.1 205.5,134.0 209.0,129.8 212.5,125.5 216.0,121.1 219.5,116.6 223.0,112.1 226.5,107.4 230.0,102.7 233.5,97.9 237.0,93.0 240.5,88.1 244.0,83.0 247.5,77.9 251.0,72.6 254.5,67.3 258.0,61.9 261.5,56.4 265.0,50.9 268.5,45.2 272.0,39.5 275.5,33.7 279.0,27.8 282.5,21.8 286.0,15.7"/>
+  <line class="fig-line-accent" x1="75.0" y1="226" x2="133.0" y2="226"/>
+  <line class="fig-line-accent" x1="232.6" y1="226" x2="255.4" y2="226"/>
+  <text class="fig-label" x="104.0" y="264" text-anchor="middle">δ at 1</text>
+  <text class="fig-label" x="244.0" y="264" text-anchor="middle">δ at 3</text>
+  <text class="fig-ink" x="104.0" y="250" text-anchor="middle">1</text>
+  <text class="fig-ink" x="244.0" y="250" text-anchor="middle">3</text>
+  <path class="fig-arrow dead" d="M215.0 214 H273.0"/>
+  <text class="fig-failed" x="213.0" y="126.3" text-anchor="end">✗</text>
+  <text class="fig-failed" x="275.0" y="41.8">✗</text>
+  <text class="fig-failed" x="292" y="208" text-anchor="end">δ from 1, used at 3</text>
+  <text class="fig-muted" x="150" y="284" text-anchor="middle">inside the old window, the graph</text>
+  <text class="fig-muted" x="150" y="298" text-anchor="middle">leaves the band at 3; far out, no</text>
+  <text class="fig-muted" x="150" y="312" text-anchor="middle">fixed window is narrow enough</text>
+</svg>

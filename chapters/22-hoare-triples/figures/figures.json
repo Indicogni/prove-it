@@ -18,14 +18,11 @@
     },
     {
       "id": "I77",
-      "title": "Evaluation of a `Cmd` program, then `wp` flowing backward through it",
+      "title": "`wp` flowing backward through a `Cmd` program",
       "form": [
         "F"
       ],
       "placements": [
-        {
-          "lesson": "22-01"
-        },
         {
           "lesson": "22-02"
         }
@@ -56,7 +53,7 @@
           "lesson": "22-04"
         }
       ],
-      "misread": "\"found means correct\" is enough"
+      "misread": "“found means correct” is enough"
     },
     {
       "id": "I80",
@@ -70,6 +67,71 @@
         }
       ],
       "misread": "experimental output is stable"
+    },
+    {
+      "id": "I2201",
+      "title": "A program is a tree: `charge` as `Cmd` nodes beside its pseudocode",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-01"
+        }
+      ],
+      "misread": "a `Cmd` value does something when it is defined"
+    },
+    {
+      "id": "I2202",
+      "title": "Runs that finish and runs that do not: what a triple quantifies over",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-03"
+        }
+      ],
+      "misread": "a proved triple says the program stops"
+    },
+    {
+      "id": "I2203",
+      "title": "`bsearchFast`'s window: the cell `mid - 1` that the left half leaves out",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-04"
+        }
+      ],
+      "misread": "an off-by-one bound changes only the speed of a search, not its answers"
+    },
+    {
+      "id": "I2201b",
+      "title": "The budget handed down: `exec`'s fuel bounds nesting depth, and a loop goes one level deeper per pass",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-01"
+        }
+      ],
+      "misread": "the budget counts the statements a run executes"
+    },
+    {
+      "id": "I2204",
+      "title": "Two triples joined at the middle condition R (the sequence rule)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "22-02"
+        }
+      ],
+      "misread": "any two triples about c₁ and c₂ chain, whatever their middle conditions"
     }
   ]
 }

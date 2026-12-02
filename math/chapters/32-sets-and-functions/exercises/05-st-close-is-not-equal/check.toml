@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-05-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/WithinOneAttempt.lean (anchors t1, t2). The proof part refutes the teammate's claim.
+# Whole-goal automation and search are denied.
+expect       = "sorry withinOne_not_equiv"
+goal         = "pass"
+locked       = ["withinOne_not_equiv"]
+witness      = "none reason=no hypotheses: the statement is closed"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "simp_all", "exact?", "apply?", "hint"]

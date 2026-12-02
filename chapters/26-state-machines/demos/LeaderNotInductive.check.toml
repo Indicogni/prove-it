@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-03 (:::read-the-error, and the LAB's stuck state at anchor i6): the direct induction on
+# `Reachable` for `leaders ≤ 1` fails in the `deliver` case. omega's counterexample lists only
+# `s.inFlight ≥ 1`; `ih` and the failed goal fix `s.leaders` at 1. That state (no copy at the server,
+# one grant in flight, one leader) is the counterexample to induction; no run reaches it.
+expect = "error omega-failed"

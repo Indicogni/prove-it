@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img">
+  <title>In each step of takeExact the input and the chunk shrink while the rest stays the same, so the induction must generalize the input and the chunk, not the rest</title>
+  <desc>Top card, the outer step, count n plus 1: the input is x cons tl, the chunk it answers is x cons c, and the rest is r. An arrow labelled calls itself on the tail leads down to a second card, the inner step, count n: the input is the tail tl, tagged shorter; the chunk is c, tagged shorter; the rest is r, tagged same. A legend says: changes from step to step, the input and the chunk, so generalize them; the same in every step, the rest, so leave it fixed. Below, a dashed failure box: a hypothesis fixed to x cons tl and the old chunk does not fit the inner call, which is about tl and c.</desc>
+  <defs>
+    <marker id="i2402ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">OUTER STEP · count n + 1</text>
+  <g class="fig-card"><rect x="8" y="24" width="284" height="78" rx="8"/></g>
+  <text class="fig-muted" x="22" y="46">input</text>
+  <text class="fig-goal" x="92" y="46">x :: tl</text>
+  <text class="fig-muted" x="22" y="68">chunk</text>
+  <text class="fig-goal" x="92" y="68">x :: c</text>
+  <text class="fig-muted" x="22" y="90">rest</text>
+  <text class="fig-goal" x="92" y="90">r</text>
+  <path class="fig-arrow" d="M150 108 L150 146" marker-end="url(#i2402ah)"/>
+  <text class="fig-label" x="158" y="126">calls itself</text>
+  <text class="fig-muted" x="158" y="140">on the tail</text>
+  <text class="fig-label" x="8" y="164">INNER STEP · count n</text>
+  <g class="fig-card"><rect x="8" y="172" width="284" height="78" rx="8"/></g>
+  <text class="fig-muted" x="22" y="194">input</text>
+  <text class="fig-goal" x="92" y="194">tl</text>
+  <text class="fig-mid" x="278" y="194" text-anchor="end">shorter</text>
+  <text class="fig-muted" x="22" y="216">chunk</text>
+  <text class="fig-goal" x="92" y="216">c</text>
+  <text class="fig-mid" x="278" y="216" text-anchor="end">shorter</text>
+  <text class="fig-muted" x="22" y="238">rest</text>
+  <text class="fig-goal" x="92" y="238">r</text>
+  <text class="fig-muted" x="278" y="238" text-anchor="end">same</text>
+  <text class="fig-mid" x="8" y="276">changes: input, chunk</text>
+  <text class="fig-ink" x="8" y="292">→ generalize them</text>
+  <text class="fig-muted" x="8" y="314">the same in every step: rest</text>
+  <text class="fig-ink" x="8" y="330">→ leave it fixed</text>
+  <g class="fig-card failed"><rect x="8" y="346" width="284" height="56" rx="8"/></g>
+  <text class="fig-failed" x="150" y="366" text-anchor="middle">✗ nothing generalized</text>
+  <text class="fig-muted" x="150" y="382" text-anchor="middle">hypothesis fixed to x :: tl</text>
+  <text class="fig-muted" x="150" y="396" text-anchor="middle">does not fit the inner call</text>
+</svg>

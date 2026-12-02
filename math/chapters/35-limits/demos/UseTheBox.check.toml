@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-01 :::read-the-error and the M16 callout. A proof of `∃ n, 1 / ε < ↑n` (sort Prop) is
+# given where the threshold, a natural number (sort Type), is expected. Fix: open the box first,
+# `obtain ⟨N, hN⟩ := exists_nat_gt (1 / ε)`, then `use N`.
+expect = "error type-mismatch"

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# A canned agent reply for lesson 26-05, checked here as a file on its own. Judge it against the
+# contract with `./prove ai-check <this folder> --against chapters/26-state-machines/impl/contract/CONTRACT.lean`.
+expect = "pass"

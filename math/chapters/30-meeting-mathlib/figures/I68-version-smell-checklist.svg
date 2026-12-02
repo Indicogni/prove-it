@@ -1,0 +1,29 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 318" role="img">
+  <title>A snippet written for another Lean or Mathlib version fails in one of three recognisable ways, and the message tells you which</title>
+  <desc>A checklist of three rows, read from top to bottom: the smell, what Lean says, and the fix. Row 1, Lean 3 syntax: a proof between begin and end, with commas between tactics. Lean says there are errors at begin and at a comma. Fix: rewrite it in Lean 4 form, with by and one tactic per line. Row 2, a name the pin lacks or retires: an old lemma or tactic name. Lean says the identifier is unknown, or warns that the name is deprecated. Fix: use the replacement the warning names, or search for the current name. Row 3, a Mathlib tactic in a file without the import: use, by_contra or push Not in a core file. Lean says the tactic is unknown. Fix: use core's own move, such as exists, or work in a file that imports Mathlib. A note at the bottom says the snippet may be correct mathematics; the version is what does not fit.</desc>
+  <text class="fig-ink" x="150" y="16" text-anchor="middle">smell · what Lean says · fix</text>
+  <g class="fig-card"><rect x="6" y="26" width="288" height="80" rx="8"/></g>
+  <text class="fig-goal" x="16" y="44">1  Lean 3 syntax</text>
+  <text class="fig-muted" x="16" y="60">begin … end, commas between tactics</text>
+  <text class="fig-label" x="16" y="78">says:</text>
+  <text class="fig-ink" x="58" y="78">errors at begin and a comma</text>
+  <text class="fig-label" x="16" y="96">fix:</text>
+  <text class="fig-ink" x="58" y="96">Lean 4 form: by, one per line</text>
+  <g class="fig-card"><rect x="6" y="114" width="288" height="80" rx="8"/></g>
+  <text class="fig-goal" x="16" y="132">2  A name the pin lacks or retires</text>
+  <text class="fig-muted" x="16" y="148">an old lemma or tactic name</text>
+  <text class="fig-label" x="16" y="166">says:</text>
+  <text class="fig-ink" x="58" y="166">unknown identifier, or deprecated</text>
+  <text class="fig-label" x="16" y="184">fix:</text>
+  <text class="fig-ink" x="58" y="184">the named replacement, or search</text>
+  <g class="fig-card"><rect x="6" y="202" width="288" height="80" rx="8"/></g>
+  <text class="fig-goal" x="16" y="220">3  A Mathlib tactic, no import</text>
+  <text class="fig-muted" x="16" y="236">use, by_contra, push Not in a core file</text>
+  <text class="fig-label" x="16" y="254">says:</text>
+  <text class="fig-ink" x="58" y="254">unknown tactic</text>
+  <text class="fig-label" x="16" y="272">fix:</text>
+  <text class="fig-ink" x="58" y="272">core's move (exists), or import</text>
+  <text class="fig-muted" x="150" y="302" text-anchor="middle">the mathematics may be fine;</text>
+  <text class="fig-muted" x="150" y="316" text-anchor="middle">the version is what does not fit</text>
+</svg>

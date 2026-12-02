@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 30-05-ex2 core: the cast inequality with the sum of squares cast as one natural number, and the
+# cast of a natural-number difference. `search = true` (DECISIONS/open-30-requests.md §1). The
+# search tactics (including `simp?`, used while working and replaced by the line it prints), bare
+# `simp`, `simp_all`, `omega`, `decide` and `grind` are off; `simp only` and `rw` stay. `omega`
+# would close the second theorem without showing where the hypothesis is needed. The first
+# theorem has no hypotheses; the second has a witness.
+expect          = "sorry two_mul_le_cast_sum cast_of_difference cast_of_difference_witness"
+goal            = "pass"
+locked          = ["two_mul_le_cast_sum", "cast_of_difference", "cast_of_difference_witness"]
+witness         = ["cast_of_difference_witness"]
+witness_applies = { cast_of_difference_witness = "cast_of_difference" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp?", "simp_all", "omega", "decide", "grind"]

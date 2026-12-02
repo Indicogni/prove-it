@@ -1,0 +1,40 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp [bump]",
+   "range": [26, 2, 26, 13],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages":
+   [{"text":
+     "unsolved goals\nm : Std.HashMap ClientId Nat\nc : ClientId\n⊢ (m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+     "severity": "error",
+     "range": [25, 44, 26, 13]}],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "HashMapDerivedBEq.bump_count",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "m : Std.HashMap ClientId Nat\nc : ClientId\n⊢ (bump m c).getD c 0 = m.getD c 0 + 1",
+     "target": "(bump m c).getD c 0 = m.getD c 0 + 1",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Std.HashMap ClientId Nat", "names": ["m"]},
+      {"value": null, "type": "ClientId", "names": ["c"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "m : Std.HashMap ClientId Nat\nc : ClientId\n⊢ (m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+     "target": "(m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Std.HashMap ClientId Nat", "names": ["m"]},
+      {"value": null, "type": "ClientId", "names": ["c"]}],
+     "case": null}]}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/HashMapDerivedBEq",
+ "decl": "HashMapDerivedBEq.bump_count"}

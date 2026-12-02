@@ -1,0 +1,3 @@
+23-bits/demos/MidSafeNeedsOrder  MidSafeNeedsOrder.lean
+elaborated: no errors
+as expected: sorry MidSafeNeedsOrder.midSafe_in_range_any

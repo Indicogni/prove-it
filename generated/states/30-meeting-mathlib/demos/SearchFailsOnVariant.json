@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "exact?",
+   "range": [12, 2, 12, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "`exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+     "severity": "error",
+     "range": [12, 2, 12, 8]}],
+   "label": null,
+   "kind": "exact?",
+   "failed": true,
+   "decl": "SearchFailsOnVariant.two_mul_le_reordered",
+   "closed": [],
+   "before":
+   [{"text": "a b : ℝ\n⊢ a * b * 2 ≤ a ^ 2 + b ^ 2",
+     "target": "a * b * 2 ≤ a ^ 2 + b ^ 2",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "30-meeting-mathlib/demos/SearchFailsOnVariant",
+ "decl": "SearchFailsOnVariant.two_mul_le_reordered"}

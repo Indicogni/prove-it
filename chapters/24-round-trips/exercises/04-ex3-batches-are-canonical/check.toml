@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 24-04 stretch (the chapter's one Stretch; stage IV: a blank proof of a locked statement):
+# canonicity of reading n frames in a row, from canonicity of one frame. The supplied witness
+# applies the theorem to two frames followed by one byte. `search = true`: finding how the
+# supplied lemma and the list lemmas compose is part of the task.
+expect          = "sorry decodeN_canonical decodeN_canonical_witness"
+goal            = "pass"
+locked          = ["decodeN_canonical", "decodeN_canonical_witness"]
+witness         = ["decodeN_canonical_witness"]
+witness_applies = { decodeN_canonical_witness = "decodeN_canonical" }
+hypotheses      = "all-used"
+search          = true

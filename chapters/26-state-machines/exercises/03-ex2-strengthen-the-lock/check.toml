@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 26-03 Core (AUTHORING §5.1 kind 5, learner-proved kills): the learner writes the invariant
+# `LockInv`, proves that it is inductive and that it implies safety; `lock_safe`, supplied,
+# turns them into safety for every reachable state. The reachable set is infinite (`ask` has no
+# bound), so no search can list it. The two witnesses apply inv_step and inv_safe at the start, so
+# they need inv_start. The expected answer and the vacuity notes are in the protected mirror (EXPLAIN.md, vacuity/).
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["LockInv"]
+kills           = ["inv_start", "inv_step", "inv_safe"]
+locked          = ["inv_start", "inv_step", "inv_safe", "lock_safe", "inv_step_witness", "inv_safe_witness"]
+witness         = ["inv_step_witness", "inv_safe_witness"]
+witness_applies = { inv_step_witness = "inv_step", inv_safe_witness = "inv_safe" }
+hypotheses      = "all-used"
+vocabulary      = ["Nat", "LockInvariant.Lock", "LockInvariant.Lock.waiting", "LockInvariant.Lock.free", "LockInvariant.Lock.grants", "LockInvariant.Lock.holders", "LockInvariant.Lock.releases"]

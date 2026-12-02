@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "source": "labs/models/mutation-arena/24-round-trips/FrameArena.lean",
+  "impl": "decodeFrame",
+  "inputs": "inputs",
+  "mutants": "labs/models/mutation-arena/24-round-trips/FrameArena/mutants",
+  "statements": [
+    { "name": "weakRoundTrip", "label": "weak round trip: a frame alone comes back" },
+    { "name": "streamRoundTrip", "label": "stream round trip: a frame and its rest come back" },
+    { "name": "canonical", "label": "canonical: what it accepts is a frame and its rest" },
+    { "name": "both", "label": "both: stream round trip and canonical" }
+  ]
+}

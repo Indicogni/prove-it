@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [21, 2, 21, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  checksumFast [1, 2, 3] = checksum [1, 2, 3]\nis false",
+     "severity": "error",
+     "range": [21, 2, 21, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "FastDiffers._example",
+   "closed": [],
+   "before":
+   [{"text": "⊢ checksumFast [1, 2, 3] = checksum [1, 2, 3]",
+     "target": "checksumFast [1, 2, 3] = checksum [1, 2, 3]",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "25-refinement/demos/FastDiffers",
+ "decl": "FastDiffers._example"}

@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>Frame 3: when every state meets the postcondition, every program meets the triple, so it rules out no wrong program</title>
+  <desc>Stepped figure, frame 3 of 4. The same two panels. In the left panel the region P covers the whole panel and holds three dots. In the right panel the dashed region Q also covers the whole panel and is labelled total at least 0. The program between them is any program c. Arrows from the dots of P land in Q wherever they go. Under the left panel: P is True; under the right panel: Q is total at least 0. Text under the panels: every end state meets Q, so every program meets the triple, even one that charges nothing; the last line says, in the accent colour: it rules out nothing.</desc>
+  <defs>
+    <marker id="i35ah3" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="16">3 · A POSTCONDITION THAT IS EVERY STATE</text>
+  <text class="fig-muted" x="68" y="36" text-anchor="middle">before</text>
+  <text class="fig-muted" x="232" y="36" text-anchor="middle">after</text>
+  <text class="fig-goal" x="150" y="36" text-anchor="middle">any c</text>
+  <g class="fig-card"><rect x="8" y="44" width="120" height="128" rx="8"/></g>
+  <g class="fig-card"><rect x="172" y="44" width="120" height="128" rx="8"/></g>
+  <rect class="fig-fence" x="14" y="50" width="108" height="116" rx="8"/>
+  <text class="fig-label" x="24" y="68">P</text>
+  <rect class="fig-fence" x="178" y="50" width="108" height="116" rx="8"/>
+  <text class="fig-label" x="188" y="68">Q</text>
+  <circle class="fig-dot" cx="60" cy="84" r="4"/>
+  <circle class="fig-dot" cx="88" cy="110" r="4"/>
+  <circle class="fig-dot" cx="52" cy="140" r="4"/>
+  <circle class="fig-dot" cx="232" cy="86" r="4"/>
+  <circle class="fig-dot" cx="258" cy="122" r="4"/>
+  <circle class="fig-dot" cx="208" cy="148" r="4"/>
+  <path class="fig-arrow" d="M66 84 C130 74 180 78 225 86" marker-end="url(#i35ah3)"/>
+  <path class="fig-arrow" d="M94 110 C150 108 200 116 251 121" marker-end="url(#i35ah3)"/>
+  <path class="fig-arrow" d="M58 140 C110 150 160 152 201 148" marker-end="url(#i35ah3)"/>
+  <text class="fig-ink" x="232" y="190" text-anchor="middle">Q: total ≥ 0</text>
+  <text class="fig-ink" x="68" y="190" text-anchor="middle">P: True</text>
+  <text class="fig-ink" x="150" y="210" text-anchor="middle">every end state meets Q</text>
+  <text class="fig-accent" x="150" y="228" text-anchor="middle">every program passes: rules out nothing</text>
+</svg>

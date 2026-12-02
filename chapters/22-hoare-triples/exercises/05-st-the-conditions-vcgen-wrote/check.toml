@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 22-05-st (read the proof state; experimental lesson, ungraded on every path). The learner reads
+# `./prove goals chapters/22-hoare-triples/demos/VcgenLoop.lean` and answers in ANSWERS.toml, then
+# proves the three obligations of loop_rule for VcgenLoop's invariant by hand. Answers in the
+# protected mirror. Policy: check 12 cannot decide a policy for a lesson on no path
+# (DECISIONS/open-22-05-experimental-lesson.md). Until it lands, the goal declares that one
+# verdict (outcome grammar, AUTHORING §7.8): every other check passes. Restore `goal = "pass"` when
+# open-22-05 §1 is resolved (restore table there).
+expect     = "sorry inv_start inv_step inv_finish inv_step_witness inv_finish_witness"
+goal       = "policy lesson 22-05 is on no path"
+locked     = ["inv_start", "inv_step", "inv_finish"]
+witness    = ["inv_step_witness", "inv_finish_witness"]
+witness_applies = { inv_step_witness = "inv_step", inv_finish_witness = "inv_finish" }
+hypotheses = "all-used"

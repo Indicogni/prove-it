@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 21-02 core, stage III (§3.3): three locked facts about the supplied `Port.parse?`; the learner
+# may state a helper lemma of their own. Each witness applies its theorem to real ports.
+expect          = "sorry port_eq parse_roundtrip parse_injective port_eq_witness parse_injective_witness"
+goal            = "pass"
+locked          = ["port_eq", "parse_roundtrip", "parse_injective"]
+witness         = ["port_eq_witness", "parse_injective_witness"]
+witness_applies = { port_eq_witness = "port_eq", parse_injective_witness = "parse_injective" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind", "simp_all"]

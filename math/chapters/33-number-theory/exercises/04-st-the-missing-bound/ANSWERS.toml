@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/33-number-theory/demos/MissingBoundAttempt.lean, first.
+
+# 1. The anchor of the line Lean rejects: m1, m2 or m3.
+[failing_anchor]
+answer = ""
+
+# 2. Which bound on r does that tactic not find: lower or upper?
+[missing_bound]
+answer = ""
+
+# 3. The name of the library lemma that supplies the missing bound.
+[bound_lemma]
+answer = ""

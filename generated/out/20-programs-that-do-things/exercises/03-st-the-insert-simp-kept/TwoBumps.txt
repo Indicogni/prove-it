@@ -1,0 +1,4 @@
+20-03-st  TwoBumps.lean  (theorem bump_twice)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/03-st-the-insert-simp-kept/TwoBumps.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry bump_twice); fill the GAP regions next

@@ -1,0 +1,6 @@
+31-numbers-and-casts/demos/RingNfShowsWhatIsLeft  RingNfShowsWhatIsLeft.lean
+elaborated: 1 error (line 22: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/RingNfShowsWhatIsLeft.lean:22:65: error: unsolved goals
+a b : ℝ
+⊢ a * b ^ 2 * 3 + a ^ 2 * b * 3 + a ^ 3 + b ^ 3 = a ^ 3 + b ^ 3
+as expected: unsolved

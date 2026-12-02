@@ -1,0 +1,6 @@
+23-gate  FeeTransfer.lean  (theorem canTransfer_wraps, theorem safeTransfer_iff, def safeTransfer)
+elaborated: no errors
+chapters/23-bits/gate/FeeTransfer.lean:20:4: warning: declaration uses `sorry`
+chapters/23-bits/gate/FeeTransfer.lean:28:8: warning: declaration uses `sorry`
+chapters/23-bits/gate/FeeTransfer.lean:35:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry safeTransfer canTransfer_wraps safeTransfer_iff); fill the GAP regions next

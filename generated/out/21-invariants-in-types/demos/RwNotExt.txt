@@ -1,0 +1,11 @@
+21-invariants-in-types/demos/RwNotExt  RwNotExt.lean
+elaborated: 1 error (line 13: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+chapters/21-invariants-in-types/demos/RwNotExt.lean:13:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p.val
+in the target expression
+  p = q
+
+p q : Port
+h : p.val = q.val
+⊢ p = q
+as expected: error rewrite-no-occurrence

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 24-02 warm-up (stage IV: a blank proof of a locked statement): the stream round trip of a
+# two-byte big-endian length header. The supplied witness applies the theorem at n = 300 with
+# the byte 9 after the header.
+expect          = "sorry decodeU16_encodeU16 decodeU16_encodeU16_witness"
+goal            = "pass"
+locked          = ["decodeU16_encodeU16", "decodeU16_encodeU16_witness"]
+witness         = ["decodeU16_encodeU16_witness"]
+witness_applies = { decodeU16_encodeU16_witness = "decodeU16_encodeU16" }
+hypotheses      = "all-used"

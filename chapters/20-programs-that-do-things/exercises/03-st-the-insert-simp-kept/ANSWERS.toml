@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. In demos/HashMapDerivedBEq.lean, which instance does `#synth BEq ClientId` name? Write its
+# name as Lean prints it.
+[derived_beq]
+answer = ""
+
+# 2. In your copy, with `deriving BEq, ReflBEq, LawfulBEq, Hashable`, which instance does
+# `#synth LawfulBEq ClientId` name? Write its name as Lean prints it.
+[lawful_instance]
+answer = ""
+
+# 3. In TwoBumps.lean, after `simp only [bump]`, how many times does `insert` appear on the left
+# side of the goal's `=`? Write a number.
+[inserts_after_unfold]
+answer = ""

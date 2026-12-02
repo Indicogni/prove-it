@@ -2007,13 +2007,26 @@ function partsMinutes(parts) {
   return { minutes: main.reduce((n, d) => n + (Number.isInteger(d.fm.minutes) ? d.fm.minutes : 0), 0), untimed: main.filter((d) => !Number.isInteger(d.fm.minutes)) };
 }
 
+/**
+ * A set's parts in the order its README names them (the first `` `folder/…` `` mention of each
+ * part's folder in the README's table of parts), so the page lists them in the order to do them; a
+ * part the README does not name keeps folder order, after the named ones (CP3-S round 1).
+ */
+function readmeOrder(parts, folder, body) {
+  // the table rows when the README has a table of parts, else its whole text
+  const rows = body.split('\n').filter((l) => l.startsWith('|')).join('\n');
+  const text = rows.includes('`') ? rows : body;
+  const at = (d) => { const i = text.indexOf('`' + d.dir.slice(folder.length + 1) + '/'); return i < 0 ? Infinity : i; };
+  return parts.map((d, i) => [at(d), i, d]).sort((a, b) => (a[0] - b[0]) || (a[1] - b[1])).map((x) => x[2]);
+}
+
 const SETS = { checkpoints: [], capstones: [] };
 
 function buildCheckpoints() {
   for (const [id, def] of Object.entries(PATHS.checkpoints || {})) {
     const readme = def.folder ? readDoc(`${def.folder}/README.md`) : null;
     if (!readme) { SETS.checkpoints.push({ id, def, built: false }); continue; }
-    const parts = setParts(def.folder);
+    const parts = readmeOrder(setParts(def.folder), def.folder, readme.body);
     const { minutes, untimed } = partsMinutes(parts);
     const href = url('checkpoints', id);
     SETS.checkpoints.push({ id, def, built: true, href, title: readme.title, minutes, parts: parts.map((d) => partId(d, id, def.folder)) });
@@ -2031,24 +2044,46 @@ function buildCheckpoints() {
 }
 
 /** Minutes of a capstone: the longest of its one_of options, every required part, and the documents (D3). */
-function capstoneMinutes(name, readme, parts) {
-  const tomlP = join(ROOT, 'capstones', name, 'capstone.toml');
+function capstoneMinutes(folder, readme, parts) {
+  // `folder` is the capstone's folder from PATHS.capstones (`math/capstones/blueprint` for a math capstone).
+  const tomlP = join(ROOT, folder, 'capstone.toml');
   const toml = existsSync(tomlP) ? readFileSync(tomlP, 'utf8') : '';
   const listOf = (k) => [...((new RegExp(`^${k}\\s*=\\s*(\\[[\\s\\S]*?\\])\\s*$`, 'm').exec(toml) || [])[1] || '').matchAll(/"([^"]+)"/g)].map((m) => m[1]);
   const required = listOf('required');
   const options = listOf('one_of');
-  const of = (part) => parts.find((d) => d.dir === `capstones/${name}/${part}`)?.fm.minutes || 0;
+  const of = (part) => parts.find((d) => d.dir === `${folder}/${part}`)?.fm.minutes || 0;
   // D3, the documents: `documents_minutes` in the README's front matter, else its Time table's documents row.
   let docs = Number.isInteger(readme.fm.documents_minutes) ? readme.fm.documents_minutes : null;
   if (docs === null) { const m = /^\s*\|[^|\n]*documents[^|\n]*\|\s*(\d+)/im.exec(readme.body); docs = m ? Number(m[1]) : 0; }
   const option = options.length ? Math.max(...options.map(of)) : 0;
-  return { total: option + required.reduce((n, p) => n + of(p), 0) + docs, option, docs, required: required.reduce((n, p) => n + of(p), 0) };
+  return { total: option + required.reduce((n, p) => n + of(p), 0) + docs, option, docs, required: required.reduce((n, p) => n + of(p), 0), hasRequired: required.length > 0 };
+}
+
+/**
+ * The prose lint over every document of a capstone (README, BRIEF, RUBRIC, HINTS, the parts'
+ * READMEs, templates/, worked/), outside the untrusted `impl/` fixtures: banned words (§2.8) and
+ * overclaims (§12.7) are errors, as in lessons (policy-engine capstone review). The hand-typed
+ * number check is left out here: a capstone's step numbers and task parameters trip it, and
+ * whether they need `lint-allow: number` is open (DECISIONS/open-capstone-stack-vm-requests.md §6).
+ */
+function lintCapstoneProse(folder) {
+  const walk = (rel0) => ls(join(ROOT, rel0)).flatMap((e) => {
+    const r = `${rel0}/${e}`;
+    if (isDir(join(ROOT, r))) return e === 'impl' ? [] : walk(r);
+    return e.endsWith('.md') ? [r] : [];
+  });
+  const r = { error: (f, l, m) => { if (!/^hand-typed number /.test(m)) report.error(f, l, m); }, warn: (f, l, m) => report.warn(f, l, m) };
+  for (const f of walk(folder)) {
+    const fm = parseFrontMatter(readFileSync(join(ROOT, f), 'utf8'));
+    lint.lintProse(f, fm.body, fm.bodyLine, r);
+  }
 }
 
 function buildCapstones() {
   for (const [name, folder] of Object.entries(PATHS.capstones || {})) {
     const readme = readDoc(`${folder}/README.md`);
     if (!readme) { SETS.capstones.push({ name, built: false }); continue; }
+    lintCapstoneProse(folder);
     const id = `capstone-${name}`;
     const href = url('capstones', name);
     const parts = setParts(folder).filter((d) => d.depth === 0 && d.fm.id);
@@ -2063,11 +2098,11 @@ function buildCapstones() {
         if (cur) cur.lines.push(l);
       });
     }
-    const t = capstoneMinutes(name, readme, parts);
+    const t = capstoneMinutes(folder, readme, parts);
     SETS.capstones.push({ name, built: true, href, title: readme.title, minutes: t.total, parts: parts.map((d) => partId(d, id, folder)) });
     const doc = (f, label, sid) => { const d = readDoc(`${folder}/${f}`); return d ? sec(label, renderDoc(d.body, d.file, d.bodyLine, { doc: true, idPrefix: `${sid}-` }), sid) : ''; };
     const worked = readDoc(`${folder}/worked/README.md`);
-    const head = `<ul class="meta"><li>Time: about ${fmtMinutes(t.total)}: ${fmtMinutes(t.option)} for the option, ${fmtMinutes(t.required)} for the required part${t.docs ? `, ${fmtMinutes(t.docs)} for the documents` : ''}</li><li>${graderLine(id, `./prove check --capstone ${name}`)}</li></ul>`;
+    const head = `<ul class="meta"><li>Time: about ${fmtMinutes(t.total)}: ${fmtMinutes(t.option)} for the option${t.hasRequired ? `, ${fmtMinutes(t.required)} for the required part` : ''}${t.docs ? `, ${fmtMinutes(t.docs)} for the documents` : ''}</li><li>${graderLine(id, `./prove check --capstone ${name}`)}</li></ul>`;
     simplePage(href, 'Capstone', readme.title,
       sec('About', head + renderDoc(readme.body, readme.file, readme.bodyLine, { doc: true }), 'about') + doc('BRIEF.md', 'Brief', 'brief') + doc('RUBRIC.md', 'Rubric', 'rubric') +
       sec('The parts', partsHtml(parts, { hints, setId: id, folder }) + (worked ? `<p>Worked examples of both options: <code class="path">${escapeHtml(worked.file)}</code>. Reading the one for your own option is the same as opening hint 4.</p>` : ''), 'parts'),

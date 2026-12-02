@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 25-01-st (examples/LogStoreSquare.lean, theorem view_run).
+
+[goals_after_r1]
+answer = ["2", "two"]
+lesson = "25-01"
+hint = "count the goals in the Infoview right after the step at r1"
+
+[nil_right]
+answer = ["s.view.run []", "Model.run s.view []", "(s.view.run [])"]
+lesson = "25-01"
+hint = "read the goal tagged nil, before the step at r0: the right side of the `=`"
+
+[ih_binds]
+answer = ["s"]
+lesson = "25-01"
+hint = "read the hypothesis ih in the cons goal: the name right after `∀ (`"
+
+[left_after_r3]
+answer = ["(s.apply op).view", "LogStore.view (s.apply op)", "(LogStore.apply s op).view"]
+lesson = "25-01"
+hint = "read the goal after r3: the left side is `X.run ops`; write X"

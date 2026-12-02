@@ -1,0 +1,8 @@
+25-gate  QuoteCache.lean  (theorem empty_inv, theorem spec_ref, def Memo.view, def pricesOk, statement spec)
+elaborated: no errors
+chapters/25-refinement/gate/QuoteCache.lean:42:4: warning: declaration uses `sorry`
+chapters/25-refinement/gate/QuoteCache.lean:47:4: warning: declaration uses `sorry`
+chapters/25-refinement/gate/QuoteCache.lean:55:4: warning: declaration uses `sorry`
+chapters/25-refinement/gate/QuoteCache.lean:65:8: warning: declaration uses `sorry`
+chapters/25-refinement/gate/QuoteCache.lean:71:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

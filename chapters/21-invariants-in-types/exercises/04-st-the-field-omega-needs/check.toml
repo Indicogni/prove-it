@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 21-04-st: read the states around `have := s.total` in the supplied proof of `canary_le` and the
+# message of `demos/OmegaWithoutField.lean`, answer in ANSWERS.toml, then prove `canary_eq`.
+expect     = "sorry canary_eq"
+goal       = "pass"
+locked     = ["canary_eq"]
+witness    = "none reason=no hypotheses beyond a value of the type"
+hypotheses = "all-used"

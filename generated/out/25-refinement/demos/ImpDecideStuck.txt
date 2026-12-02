@@ -1,0 +1,39 @@
+25-refinement/demos/ImpDecideStuck  ImpDecideStuck.lean
+elaborated: 1 error (line 103: Tactic `decide` failed to reduce)
+chapters/25-refinement/demos/ImpDecideStuck.lean:103:2: error: Tactic `decide` failed to reduce
+  @decide ({ log := #[] }.replies shrunk = ["ok", "ok", "ok", "found 2"])
+    (instDecidableEqList ({ log := #[] }.replies shrunk) ["ok", "ok", "ok", "found 2"])
+to `true` or `false`.
+
+After unfolding the instances `decEq`, `instDecidableEqBitVec`, `instDecidableEqBool`, `instDecidableEqFin`, `instDecidableEqList`, `instDecidableEqNat`, `instDecidableEqString`, `instDecidableEqUInt8`, `instDecidableOr`, `BitVec.decEq`, `Bool.decEq`, `isTrue`, `List.hasDecEq`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `String.decEq`, and `UInt8.decEq`, reduction got stuck at
+  match
+    (match { log := { log := { log := #[] }.log.push ("b", some "2") }.log.push ("b", none) }.compact.get "b" with
+          | some v => toString "found " ++ toString v
+          | none => "missing").1.1.toList with
+  | [] =>
+    match
+      ((((((#[].push (UInt8.ofNat 'f'.val.toNat)).push (UInt8.ofNat 'o'.val.toNat)).push
+                          (UInt8.ofNat 'u'.val.toNat)).push
+                      (UInt8.ofNat 'n'.val.toNat)).push
+                  (UInt8.ofNat 'd'.val.toNat)).push
+              (UInt8.ofNat ' '.val.toNat)).toList.concat
+        (UInt8.ofNat '2'.val.toNat) with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match
+      ((((((#[].push (UInt8.ofNat 'f'.val.toNat)).push (UInt8.ofNat 'o'.val.toNat)).push
+                          (UInt8.ofNat 'u'.val.toNat)).push
+                      (UInt8.ofNat 'n'.val.toNat)).push
+                  (UInt8.ofNat 'd'.val.toNat)).push
+              (UInt8.ofNat ' '.val.toNat)).toList.concat
+        (UInt8.ofNat '2'.val.toNat) with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+as expected: error decide-stuck

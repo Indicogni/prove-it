@@ -1,0 +1,9 @@
+35-limits/demos/EverywhereNotOn  EverywhereNotOn.lean
+elaborated: 1 error (line 18: Type mismatch)
+math/chapters/35-limits/demos/EverywhereNotOn.lean:18:4: error: Type mismatch
+  hc
+has type
+  Continuous fun x => x * x
+but is expected to have type
+  ContinuousOn (fun a => a * a) (Set.Icc 1 2)
+as expected: error type-mismatch

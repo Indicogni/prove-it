@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-02-st · Model answer
+
+The frame lemma is applied at `n8`, `rw [decodeFrame_encodeFrame p _ hp]`, with its `rest` left as `_`. The goal before that step holds `decodeFrame (encodeFrame p ++ (encodeAll ps ++ rest))`, and after it the pair `(p, encodeAll ps ++ rest)`: Lean filled the `_` with `encodeAll ps ++ rest`, the later frames followed by the original rest. That grouping exists only after `n6`, where `List.append_assoc` moves the parentheses so that everything after the first frame is one list. The induction hypothesis, `ih'` once its bounds are supplied, is still about the original `rest`: in `decodeN_encodeAll` the bytes after all the frames never change, while the bytes after the first frame do. A frame lemma stated only for `rest = []` could not be used at `n8`, because the bytes after the first frame are not empty.

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-02: `push_cast` rewrites with cast lemmas and
+# nothing else. It moves every cast toward the variables, and it does not close a goal whose two
+# sides have become the same; even `a = a` is left open. Follow it with a move that finishes, such
+# as `rfl`. The sidecar expects the unsolved goal of `sum_cast`; the output also shows `self_eq`.
+expect = "unsolved"

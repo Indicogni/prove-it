@@ -1,0 +1,4 @@
+35-01-ex2  PickTheThreshold.lean  (theorem fracSeq_tendsTo_two)
+elaborated: no errors
+math/chapters/35-limits/exercises/01-ex2-pick-the-threshold/PickTheThreshold.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fracSeq_tendsTo_two); fill the GAP regions next

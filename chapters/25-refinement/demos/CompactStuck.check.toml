@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 25-03 read-the-error: without `generalizing seen`, the induction hypothesis is about
+# `compactLog seen rest`, and the kept-entry branch needs it about `compactLog (e.key :: seen) rest`.
+expect = "error type-mismatch"

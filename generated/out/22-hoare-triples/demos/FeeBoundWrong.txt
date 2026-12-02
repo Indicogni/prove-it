@@ -1,0 +1,20 @@
+22-hoare-triples/demos/FeeBoundWrong  FeeBoundWrong.lean
+elaborated: 2 errors (line 146: omega could not prove the goal:)
+chapters/22-hoare-triples/demos/FeeBoundWrong.lean:146:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 501
+  -99 ≤ 100*a - 3*b ≤ 0
+where
+ a := ↑(s.amount * 3) / 100
+ b := ↑s.amount
+chapters/22-hoare-triples/demos/FeeBoundWrong.lean:147:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≤ 500
+  a ≥ 401
+  -99 ≤ 100*a - 3*b ≤ 0
+where
+ a := ↑(s.amount * 3) / 100
+ b := ↑s.amount
+as expected: error omega-failed

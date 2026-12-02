@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 22-02-st. One string per answer (see 08-04-st); the README names the exact
+# form asked for (a field name in lower case; a number in digits).
+
+[substituted_first]
+answer = "delay"
+
+[goals_after_split]
+answer = "2"

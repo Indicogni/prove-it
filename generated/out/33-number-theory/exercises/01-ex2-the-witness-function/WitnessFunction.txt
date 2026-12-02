@@ -1,0 +1,4 @@
+33-01-ex2  WitnessFunction.lean  (theorem quotientIfDivides_of_dvd, theorem quotientIfDivides_of_dvd_witness)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/01-ex2-the-witness-function/WitnessFunction.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry quotientIfDivides_of_dvd quotientIfDivides_of_dvd_witness); fill the GAP regions next

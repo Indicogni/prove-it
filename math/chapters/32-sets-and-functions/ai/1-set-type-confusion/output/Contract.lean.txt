@@ -1,0 +1,9 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Even-complete sets of natural numbers.
+
+/-- A set `S : Set ℕ` is even-complete when every even number is in `S`. -/
+def EvenComplete (S : Set ℕ) : Prop := ∀ x : S, Even (x : ℕ)
+
+/-- Check: the even numbers are even-complete. -/
+theorem evens_complete : EvenComplete {n | Even n} := fun x => x.2

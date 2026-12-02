@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 21-03-st. The states are the ones `./prove goals` prints for the starter.
+# Single strings, no `lesson` field: `--reference` grades this file against itself (the 07-01-st
+# workaround).
+
+# 1. After `split at hWrap` (anchor r2), how does Lean print `cur.val`?
+[print_r2]
+answer = "↑cur"
+hint = "the goal shows `cur.val` with the cast arrow; copy it from the state at r2"
+
+# 2. In the first goal after r2 (case isTrue), write the type of the hypothesis `split` added.
+[true_type_r2]
+answer = "↑cur + 1 < cap"
+hint = "copy the type of `h✝` in the case isTrue goal at r2, arrow and all"
+
+# 3. In the second goal after r2 (case isFalse), write the type of that hypothesis.
+[false_type_r2]
+answer = "¬↑cur + 1 < cap"
+hint = "copy the type of `h✝` in the case isFalse goal at r2, arrow and all"
+
+# 4. In the second goal after r2, write the type of `hWrap` exactly as Lean prints it.
+[wrap_type_r2]
+answer = "↑⟨0, hCap⟩ = 0"
+hint = "copy the type of `hWrap` in the case isFalse goal at r2; it still shows the pair `nextSlot` built"
+
+# 5. After `have := cur.isLt` (anchor r4), write the type of `this`.
+[this_type_r4]
+answer = "↑cur < cap"
+hint = "copy the type of `this` from the state at r4, arrow and all"

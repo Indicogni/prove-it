@@ -1,0 +1,6 @@
+36-structures-and-blueprints/demos/NotAHom  NotAHom.lean
+elaborated: 1 error (line 19: Tactic `decide` proved that the proposition)
+math/chapters/36-structures-and-blueprints/demos/NotAHom.lean:19:17: error: Tactic `decide` proved that the proposition
+  ∀ (x y : DihedralGroup 4), x * y * (x * y) = x * x * (y * y)
+is false
+as expected: error decide-failed

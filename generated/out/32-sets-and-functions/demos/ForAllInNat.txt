@@ -1,0 +1,7 @@
+32-sets-and-functions/demos/ForAllInNat  ForAllInNat.lean
+elaborated: 1 error (line 11: failed to synthesize instance of type class)
+math/chapters/32-sets-and-functions/demos/ForAllInNat.lean:11:23: error: failed to synthesize instance of type class
+  Membership ?m.1 Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

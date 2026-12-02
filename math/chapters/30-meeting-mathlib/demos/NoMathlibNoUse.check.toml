@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-01 (M82): without `import Mathlib`, `use` and `by_contra` do not parse; Lean says
+# "unknown tactic" at the tactic name, then reports the goal left unsolved. The message has no course
+# kind, and the verdict does not count it as a parse error although the "elaborated:" line does
+# (DECISIONS/open-30-requests.md §2), so the outcome names its text. Keep the docstring free of
+# the answer: 30-01 commit a asks it.
+expect = "error unclassified unknown tactic"

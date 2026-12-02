@@ -1,0 +1,4 @@
+24-round-trips/demos/InjectionClosesGoal  InjectionClosesGoal.lean
+elaborated: 1 error (line 12: No goals to be solved)
+chapters/24-round-trips/demos/InjectionClosesGoal.lean:12:2: error: No goals to be solved
+as expected: error no-goals

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 32-01-ex2 core (stage III: blank proof from a locked statement, helpers region after the supplied
+# definitions). An equation of sets and an inclusion, both about the odd numbers. Search tactics and
+# whole-goal automation are denied so the learner reads each membership; neither theorem has a
+# hypothesis.
+expect       = "sorry odds_two_ways evens_shift"
+goal         = "pass"
+locked       = ["odds_two_ways", "evens_shift"]
+witness      = "none reason=no hypotheses: both statements are closed"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "exact?", "apply?", "hint", "decide", "simp", "simp_all", "trivial"]

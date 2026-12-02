@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 25-01 IN YOUR EDITOR and CONCEPTS: view_run without `generalizing s`. After simp only the left side
+# runs the rest from `s.apply op`, while `ih` is about `s` itself, so `rw [ih]` finds no occurrence.
+# Owned by the 25-01 builder.
+expect = "error rewrite-no-occurrence"

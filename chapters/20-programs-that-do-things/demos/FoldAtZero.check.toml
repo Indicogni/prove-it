@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 20-05 REASON (why the accumulator must be general): the claim is fixed at a count of 0, so in
+# the second case `ih` is about a fold from 0 while the goal's fold starts from `0 + 1`. omega
+# sees two different atoms and fails. examples/CountErrors.lean proves the general form.
+expect = "error omega-failed"

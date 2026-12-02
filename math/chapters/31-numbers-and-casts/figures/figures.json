@@ -44,7 +44,7 @@
     },
     {
       "id": "I99",
-      "title": "AM–GM and monotonicity for `gcongr`",
+      "title": "The two-square inequality (the core of AM–GM) and monotonicity for `gcongr`",
       "form": [
         "S"
       ],
@@ -53,7 +53,98 @@
           "lesson": "31-05"
         }
       ],
-      "misread": "`gcongr` works on any inequality"
+      "misread": "the area picture covers negative a and b, and squaring keeps ≤ everywhere"
+    },
+    {
+      "id": "I3101",
+      "title": "A real number is an infinite object: rationals closing in, and no last digit to print",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-01"
+        }
+      ],
+      "misread": "ℝ is a more precise `Float`"
+    },
+    {
+      "id": "I3102",
+      "title": "`push_cast` moves casts toward the leaves; `norm_cast` moves them to the top and removes them",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-02"
+        }
+      ],
+      "misread": "the cast tactics are interchangeable"
+    },
+    {
+      "id": "I3103",
+      "title": "`linarith` adds hypotheses, each scaled by a nonnegative constant, until `0 < 0` appears",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-03"
+        }
+      ],
+      "misread": "`linarith` tries values until one works"
+    },
+    {
+      "id": "I3104",
+      "title": "The junk value fills the hole: `(x ^ 2 - 1) / (x - 1)` against `x + 1` at `x = 1`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-04"
+        }
+      ],
+      "misread": "the function Lean defines has a gap at 1"
+    },
+    {
+      "id": "I3105",
+      "title": "`gcongr` pairs the two sides position by position and asks for the side conditions",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-05"
+        }
+      ],
+      "misread": "`gcongr` compares the values of the two sides"
+    },
+    {
+      "id": "I3106",
+      "title": "Junk values on the graph: `1 / 0 = 0`, and `√x = 0` for every `x ≤ 0`",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-04"
+        }
+      ],
+      "misread": "every junk value is 0"
+    },
+    {
+      "id": "I3107",
+      "title": "`linear_combination` as weighted rows: the goal minus the combination, and the residue",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "31-05"
+        }
+      ],
+      "misread": "`linear_combination` searches for the coefficients"
     }
   ]
 }

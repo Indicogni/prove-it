@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>An injective map from s into t sends different elements to different places, so t has at least as many elements as s; with fewer holes than pigeons no map can be injective</title>
+  <desc>Left, a dashed region s holds the pigeons, drawn as dots in a column. Right, a dashed region t holds the holes, drawn as boxes in a column; there are more boxes than dots. Arrows labelled f go from every dot to a box, and no two arrows end in the same box; one box receives no arrow and is labelled "unused". Below, three lines explain the other face of the pigeonhole lemma: Set.InjOn f ↑s says no two arrows end in one hole; s.card ≤ t.card says there are at least as many holes as pigeons; and the contrapositive: with fewer holes than pigeons, no map is injective, which is the pigeonhole lemma.</desc>
+  <defs>
+    <marker id="ahb" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="60" y="16" text-anchor="middle">s: pigeons</text>
+  <text class="fig-label" x="238" y="16" text-anchor="middle">t: holes</text>
+  <text class="fig-ink" x="128" y="34" text-anchor="middle">f</text>
+  <rect class="fig-fence" x="24" y="44" width="72" height="128" rx="10"/>
+  <circle class="fig-dot" cx="60" cy="72" r="5"/>
+  <circle class="fig-dot" cx="60" cy="108" r="5"/>
+  <circle class="fig-dot" cx="60" cy="144" r="5"/>
+  <rect class="fig-fence" x="186" y="36" width="104" height="162" rx="10"/>
+  <rect class="fig-line" x="196" y="48" width="34" height="24" rx="3"/>
+  <rect class="fig-line" x="196" y="86" width="34" height="24" rx="3"/>
+  <rect class="fig-line" x="196" y="124" width="34" height="24" rx="3"/>
+  <rect class="fig-fence" x="196" y="162" width="34" height="24" rx="3"/>
+  <text class="fig-muted" x="238" y="178">unused</text>
+  <path class="fig-arrow" d="M67 72 C120 72 140 60 192 60" marker-end="url(#ahb)"/>
+  <path class="fig-arrow" d="M67 108 C120 108 140 98 192 98" marker-end="url(#ahb)"/>
+  <path class="fig-arrow" d="M67 144 C120 144 140 136 192 136" marker-end="url(#ahb)"/>
+  <text class="fig-label" x="8" y="230">Set.InjOn f ↑s</text>
+  <text class="fig-muted" x="8" y="244">no two arrows end in one hole</text>
+  <text class="fig-label" x="8" y="268">s.card ≤ t.card</text>
+  <text class="fig-muted" x="8" y="282">at least as many holes as pigeons</text>
+  <text class="fig-accent" x="8" y="306">fewer holes than pigeons:</text>
+  <text class="fig-accent" x="8" y="320">no injective map, a shared hole</text>
+</svg>

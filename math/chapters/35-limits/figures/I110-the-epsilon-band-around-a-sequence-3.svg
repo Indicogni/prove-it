@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>From some index N on, every term lies inside the band; the terms before N do not matter</title>
+  <desc>Frame 3 of 4. A horizontal axis of indices n starting at 0, a vertical axis of values, and a horizontal line at the height L. Sixteen dots, one per index, alternate above and below L and come closer to it from left to right. The band of half-width ε is drawn as before. A vertical accent line marks the index N, the sixth dot. Every dot from N on, to the right of the line, is inside the band, clear of its edges. The five dots before N are drawn muted and lie outside the band; a note says that before N anything goes. The definition asks nothing of them.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="166" y="14" text-anchor="middle">from N on, every term stays inside</text>
+  <g transform="translate(0 10)">
+    <line class="fig-line" x1="24" y1="186" x2="292" y2="186"/>
+    <line class="fig-line" x1="24" y1="22" x2="24" y2="186"/>
+    <text class="fig-muted" x="292" y="202" text-anchor="end">index n →</text>
+    <text class="fig-muted" x="24" y="202" text-anchor="middle">0</text>
+    <text class="fig-muted" x="4" y="18">value</text>
+    <rect class="fig-fill" x="25" y="76" width="267" height="48"/>
+    <line class="fig-fence" x1="25" y1="76" x2="292" y2="76"/>
+    <line class="fig-fence" x1="25" y1="124" x2="292" y2="124"/>
+    <line class="fig-line" x1="24" y1="100" x2="292" y2="100"/>
+    <text class="fig-goal" x="12" y="104" text-anchor="middle">L</text>
+    <circle class="fig-muted" cx="36" cy="30" r="3"/>
+    <circle class="fig-muted" cx="52" cy="156" r="3"/>
+    <circle class="fig-muted" cx="68" cy="55" r="3"/>
+    <circle class="fig-muted" cx="84" cy="136" r="3"/>
+    <circle class="fig-muted" cx="100" cy="68" r="3"/>
+    <circle class="fig-dot" cx="116" cy="118" r="3"/>
+    <circle class="fig-dot" cx="132" cy="83" r="3"/>
+    <circle class="fig-dot" cx="148" cy="116.5" r="3"/>
+    <circle class="fig-dot" cx="164" cy="84" r="3"/>
+    <circle class="fig-dot" cx="180" cy="104" r="3"/>
+    <circle class="fig-dot" cx="196" cy="96.5" r="3"/>
+    <circle class="fig-dot" cx="212" cy="103" r="3"/>
+    <circle class="fig-dot" cx="228" cy="97.5" r="3"/>
+    <circle class="fig-dot" cx="244" cy="102" r="3"/>
+    <circle class="fig-dot" cx="260" cy="98.5" r="3"/>
+    <circle class="fig-dot" cx="276" cy="101" r="3"/>
+    <path class="fig-arrow" d="M289 98 V79" marker-end="url(#ah)"/>
+    <text class="fig-label" x="279" y="92" text-anchor="middle">ε</text>
+    <line class="fig-line-accent" x1="116" y1="26" x2="116" y2="186"/>
+    <text class="fig-label" x="116" y="202" text-anchor="middle">N</text>
+    <text class="fig-muted" x="82" y="218" text-anchor="middle">before N: anything goes</text>
+  </g>
+</svg>

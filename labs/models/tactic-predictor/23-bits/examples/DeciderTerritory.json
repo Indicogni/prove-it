@@ -1,0 +1,57 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 23-05, territory mode: at each anchor the learner picks the deciders whose territory closes the goal. ./prove dev labs runs every candidate where the file's own step starts and writes generated/labs/tactic-predictor/23-bits/examples/DeciderTerritory.json. Spike on the pin: t1 (4-bit midpoint) closed by decide and decide +kernel, omega fails, bv_decide reports a potentially spurious counterexample (no unfold); t2 (64-bit midpoint, after unfold) closed by bv_decide (with its certificate axiom) and by grind (standard axioms, through its UInt64 support), decide and decide +kernel stop at the free variables; t3 (hook claim written with 2 ^ 64) closed by decide +kernel only, bv_decide abstracts canAfford (spurious); decide is left out at t3 because its max-recursion failure escapes the lab worker (DECISIONS/open-23-05-lab-max-recursion.md); lesson 23-05 shows that failure with :::read-the-error 23-bits/demos/DecideOnPow; t4 (linear Nat) omega only; t5 (odd square on UInt64) bv_decide only. No 8-bit goal (about ten seconds per candidate). native_decide is never a candidate (readonly_only). Prompts are neutral: they name no territory.",
+  "mode": "territory",
+  "anchors": [
+    {
+      "anchor": "t1",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "decide +kernel",
+        "omega",
+        "bv_decide"
+      ]
+    },
+    {
+      "anchor": "t2",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "decide +kernel",
+        "omega",
+        "grind",
+        "bv_decide"
+      ]
+    },
+    {
+      "anchor": "t3",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide +kernel",
+        "omega",
+        "bv_decide"
+      ]
+    },
+    {
+      "anchor": "t4",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "decide +kernel",
+        "omega",
+        "bv_decide"
+      ]
+    },
+    {
+      "anchor": "t5",
+      "prompt": "Which candidates close it?",
+      "candidates": [
+        "decide",
+        "decide +kernel",
+        "omega",
+        "bv_decide"
+      ]
+    }
+  ]
+}

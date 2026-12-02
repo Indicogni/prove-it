@@ -1,0 +1,4 @@
+34-mx  AverageOfRange.lean  (theorem average_range)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/mx-average-of-a-range/AverageOfRange.lean:14:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry average_range average_four); fill the GAP regions next

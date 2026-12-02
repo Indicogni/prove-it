@@ -1,0 +1,10 @@
+34-02-ex2  RunningSums.lean  (theorem holds_ref, theorem holds_const, theorem kills_off_by_one, theorem kills_family, theorem at_zero, theorem step, def SumsTo)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/02-ex2-sums-to/RunningSums.lean:24:4: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/02-ex2-sums-to/RunningSums.lean:29:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/02-ex2-sums-to/RunningSums.lean:35:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/02-ex2-sums-to/RunningSums.lean:41:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/02-ex2-sums-to/RunningSums.lean:47:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/02-ex2-sums-to/RunningSums.lean:53:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/02-ex2-sums-to/RunningSums.lean:59:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

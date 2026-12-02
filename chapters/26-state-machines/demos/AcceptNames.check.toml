@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-05: `accept` has one parameter (the state) and three named arguments, the token `k` and
+# the guards `hk` and `hf`. `| accept hk hf` names the first two of those three: `hk` lands on the
+# token, which `cases` then replaces by 1, `hf` lands on the membership guard, and the fence guard
+# stays inaccessible. Nothing reports the misbinding; the `decide` that follows refutes the wrong
+# fact. Pinned with `#guard_msgs` (trace_state and the error), so the theorem counts as using `sorry` (Lean recovers from the error); the outcome is that `sorry`.
+expect = "sorry late_write_refused"

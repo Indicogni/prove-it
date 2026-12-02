@@ -1,0 +1,9 @@
+30-meeting-mathlib/demos/CastMismatch  CastMismatch.lean
+elaborated: 1 error (line 13: Type mismatch)
+math/chapters/30-meeting-mathlib/demos/CastMismatch.lean:13:2: error: Type mismatch
+  two_mul_le_add_sq ↑m ↑n
+has type
+  2 * ↑m * ↑n ≤ ↑m ^ 2 + ↑n ^ 2
+but is expected to have type
+  ↑(2 * m * n) ≤ ↑m ^ 2 + ↑n ^ 2
+as expected: error type-mismatch

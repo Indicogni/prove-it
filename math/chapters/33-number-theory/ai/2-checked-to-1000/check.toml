@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# AI item 33-ai2 (claim, flawed, `overclaimed-evidence`, revealed by the statement lock). The proof
+# region g1 starts at the claim's header (AUTHORING §7.6 exception; shape 2 of
+# DECISIONS/open-08-ai-statement-lock.md): pasting the assistant's theorem over it makes check 7
+# report the difference. demos/DecideBounded.lean pins the three kinds of evidence (a #guard to
+# 1000, `decide` below 100, `decide` below 1000 at the recursion limit). No hypotheses, so no
+# witness.
+expect     = "sorry pow_five_mod_ten"
+goal       = "pass"
+locked     = ["pow_five_mod_ten"]
+witness    = "none reason=the claim has no hypotheses: it is one statement about every natural number"
+hypotheses = "all-used"
+search     = true

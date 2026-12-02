@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 36-05-st · Model answer
+
+`./prove deps` lists six declarations in the second stage. Two of them have `sorry` written in their own proof: `card_zpowers_eq` (sentence 4) and `zpowers_eq_top` (sentence 5); either one answers the first question. `isCyclic_of_card_prime` is blocked: its proof cites `exists_ne_one`, which is proved, and `zpowers_eq_top`, which is not, so `sorryAx` reaches its axiom list through a declaration it uses, and Lean prints no warning on it. To choose the next proof, follow the edges of the blueprint backwards. Sentence 5 needs sentence 4, which is still `sorry`; proving it now would leave it blocked. Sentence 4 needs sentences 2 and 3, and both are proved. So `card_zpowers_eq` is the node to prove next: once it is done, `zpowers_eq_top` becomes the only open node, and when that is done, the main theorem turns from blocked to proved without a change to its own proof.

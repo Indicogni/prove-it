@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-00: binary and hex literals are ordinary Nat numerals; wrap-around on 8 bits computed by
+# hand with `% 256` (44 is also what `(200 : UInt8) + 100` gives in 23-01, UInt8Clock); 3 - 5 on
+# 8 bits by adding 256 first; port 443 (0x01BB) as two bytes, big-endian [1, 187] (network order)
+# and little-endian [187, 1]. All outputs pinned.
+expect = "pass"

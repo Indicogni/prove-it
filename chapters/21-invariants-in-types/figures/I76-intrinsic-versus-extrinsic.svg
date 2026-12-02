@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 452" role="img">
+  <title>One invariant can live inside a type or beside it, and each home moves the proof obligation somewhere else</title>
+  <desc>Top line: one invariant, inUse at most cap. Upper panel, inside the type: a dashed fenced region labelled Pool cap holds two value cards, each a count with its proof fits attached, n with fits on the left and n plus 1 with fits on the right. An arrow labelled acquire goes from the left card to the right one, and an arrow labelled release comes back, both inside the fence. A tag under the arrows says each operation owes a proof. Under the fence: a caller who holds a Pool carries nothing more; matching and rewriting cap get harder. Lower panel, beside the type: two plain cards, n as a Nat and n plus 1 as a Nat, joined by an arrow labelled acquire; no proof is built and none is owed. Below them a theorem card, release_fits, which gives release inUse at most cap. Into it goes a dotted card, the hypothesis h : inUse at most cap, with the tag: every caller owes this hypothesis. Beside the hypothesis, a separate plain card, a call of release inUse with no h; from it a dashed failure path marked with a cross: the result is one that nothing says fits. Last lines, with no winner drawn: each style costs somewhere; the proof is owed by each operation or by each caller.</desc>
+  <defs>
+    <marker id="i76ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">one invariant: inUse ≤ cap</text>
+
+  <rect class="fig-fill" x="4" y="30" width="292" height="180" rx="10"/>
+  <text class="fig-label" x="14" y="48">INSIDE THE TYPE</text>
+  <rect class="fig-fence" x="14" y="58" width="272" height="104" rx="8"/>
+  <text class="fig-muted" x="276" y="74" text-anchor="end">the type Pool cap</text>
+  <g class="fig-card"><rect x="24" y="82" width="84" height="40" rx="4"/></g>
+  <text class="fig-goal" x="66" y="99" text-anchor="middle">inUse n</text>
+  <text class="fig-ink" x="66" y="114" text-anchor="middle">+ proof fits</text>
+  <g class="fig-card"><rect x="192" y="82" width="84" height="40" rx="4"/></g>
+  <text class="fig-goal" x="234" y="99" text-anchor="middle">inUse n + 1</text>
+  <text class="fig-ink" x="234" y="114" text-anchor="middle">+ proof fits</text>
+  <path class="fig-arrow" d="M110 92 L190 92" marker-end="url(#i76ah)"/>
+  <text class="fig-ink" x="150" y="86" text-anchor="middle">acquire</text>
+  <path class="fig-arrow" d="M190 114 L110 114" marker-end="url(#i76ah)"/>
+  <text class="fig-ink" x="150" y="128" text-anchor="middle">release</text>
+  <text class="fig-label" x="150" y="152" text-anchor="middle">proof owed by each operation</text>
+  <text class="fig-ink" x="150" y="180" text-anchor="middle">a caller holds a Pool: nothing to carry</text>
+  <text class="fig-muted" x="150" y="196" text-anchor="middle">matching and rewriting cap get harder</text>
+
+  <rect class="fig-fill" x="4" y="220" width="292" height="186" rx="10"/>
+  <text class="fig-label" x="14" y="238">BESIDE THE TYPE</text>
+  <g class="fig-card"><rect x="14" y="248" width="86" height="26" rx="4"/></g>
+  <text class="fig-goal" x="57" y="265" text-anchor="middle">n : Nat</text>
+  <g class="fig-card"><rect x="200" y="248" width="86" height="26" rx="4"/></g>
+  <text class="fig-goal" x="243" y="265" text-anchor="middle">n + 1 : Nat</text>
+  <path class="fig-arrow" d="M102 261 L198 261" marker-end="url(#i76ah)"/>
+  <text class="fig-ink" x="150" y="255" text-anchor="middle">acquire</text>
+  <text class="fig-muted" x="150" y="290" text-anchor="middle">no proof built, none owed</text>
+  <g class="fig-card"><rect x="14" y="300" width="272" height="40" rx="4"/></g>
+  <text class="fig-goal" x="150" y="317" text-anchor="middle">theorem release_fits</text>
+  <text class="fig-ink" x="150" y="332" text-anchor="middle">gives: release inUse ≤ cap</text>
+  <rect class="fig-open" x="14" y="352" width="118" height="24" rx="4"/>
+  <text class="fig-ink" x="73" y="368" text-anchor="middle">h : inUse ≤ cap</text>
+  <path class="fig-arrow" d="M73 352 L73 342" marker-end="url(#i76ah)"/>
+  <text class="fig-label" x="73" y="390" text-anchor="middle">owed by every caller</text>
+  <g class="fig-card"><rect x="160" y="352" width="126" height="24" rx="4"/></g>
+  <text class="fig-ink" x="223" y="368" text-anchor="middle">release, no h</text>
+  <path class="fig-arrow dead" d="M223 376 L223 386" marker-end="url(#i76ah)"/>
+  <text class="fig-failed" x="286" y="400" text-anchor="end">✗ nothing says it fits</text>
+
+  <text class="fig-goal" x="150" y="428" text-anchor="middle">each style costs somewhere</text>
+  <text class="fig-muted" x="150" y="444" text-anchor="middle">a proof in each operation, or in each caller</text>
+</svg>

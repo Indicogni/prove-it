@@ -1,0 +1,4 @@
+30-ai1  MeanLe.lean  (theorem mean_le)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/ai/1-old-mathlib-name/MeanLe.lean:13:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

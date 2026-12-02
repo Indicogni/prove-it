@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-03 read-the-state item: three answers about examples/ThreeFlagProofs.lean, read from
+# `./prove axioms`, graded against the protected ANSWERS.toml. The item has no Lean file of its own:
+# the SAT-backed proof stays in the example, outside every graded theorem, so check 9 never sees
+# its certificate axiom (AUDIT-LOG/23.md, 23-03 entry).
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-02 read-the-error (maintainer note). On this pin Mathlib's `add_le_add_left h c` has
+# type `a + c ≤ b + c` (the added term on the right), while core's `Nat.add_le_add_left` adds on
+# the left; the fix is `add_le_add_right h c`. Keep the docstring free of this.
+expect = "error type-mismatch"

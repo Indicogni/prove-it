@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 22-01 read-the-error: an evaluator with no budget is refused; the loop case calls `run` on the
+# same command. Motivates fuel (09-04 revisited).
+expect = "error termination-failed"

@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 408" role="img">
+  <title>You own the statements, the agent writes the bodies and proofs, and an audit gate that you run decides; an agent that edits a statement or a check has failed</title>
+  <desc>Three stacked boxes joined by arrows that run down the page. Top box, marked you own these, locked: the statements, that is, the definitions, the theorem statements, the witnesses, the mutants with their kills, and the checks. An arrow labelled the contract runs down to the middle box, the agent, which writes the bodies and the proofs and may read the statements but not change them. From the right side of the agent's box a dashed arrow in the failure style curves back up to the statements box, with a cross and the words: edits a statement or a check, the task has failed. An arrow labelled the reply runs down from the agent to a dashed fenced box, the audit gate, which asks four questions: are the statements unchanged, are the axioms only the standard ones, do the witnesses and kills still hold, is there no banned construct. Beside the gate a note says it is run by you, never by the agent. An arrow runs down from the gate to two outcomes: a check mark and the word accept, every answer yes; a cross and the word reject, any answer no.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <g class="fig-card"><rect x="10" y="10" width="190" height="98" rx="6"/></g>
+  <text class="fig-goal" x="105" y="30" text-anchor="middle">you own these, locked</text>
+  <text x="105" y="50" text-anchor="middle">definitions</text>
+  <text x="105" y="66" text-anchor="middle">theorem statements</text>
+  <text x="105" y="82" text-anchor="middle">witnesses, mutants, kills</text>
+  <text x="105" y="98" text-anchor="middle">checks</text>
+
+  <path class="fig-arrow" d="M105 108 L105 136" marker-end="url(#ah)"/>
+  <text class="fig-label" x="113" y="126">the contract</text>
+
+  <g class="fig-card"><rect x="10" y="138" width="190" height="60" rx="6"/></g>
+  <text class="fig-goal" x="105" y="158" text-anchor="middle">the agent writes these</text>
+  <text x="105" y="176" text-anchor="middle">bodies and proofs</text>
+  <text class="fig-muted" x="105" y="192" text-anchor="middle">reads the statements only</text>
+
+  <path class="fig-arrow dead" d="M200 168 C224 166 224 58 204 56" marker-end="url(#ah)"/>
+  <text class="fig-failed" x="262" y="88" text-anchor="middle">✗ edits a</text>
+  <text class="fig-failed" x="262" y="102" text-anchor="middle">statement</text>
+  <text class="fig-failed" x="262" y="116" text-anchor="middle">or a check:</text>
+  <text class="fig-failed" x="262" y="130" text-anchor="middle">failed</text>
+
+  <path class="fig-arrow" d="M105 198 L105 232" marker-end="url(#ah)"/>
+  <text class="fig-label" x="113" y="220">the reply</text>
+
+  <rect class="fig-fence" x="10" y="234" width="190" height="104" rx="6"/>
+  <text class="fig-goal" x="105" y="254" text-anchor="middle">the audit gate</text>
+  <text x="22" y="274">statements unchanged?</text>
+  <text x="22" y="290">standard axioms only?</text>
+  <text x="22" y="306">witnesses, kills hold?</text>
+  <text x="22" y="322">no banned construct?</text>
+  <text class="fig-muted" x="250" y="278" text-anchor="middle">run by you,</text>
+  <text class="fig-muted" x="250" y="292" text-anchor="middle">never by</text>
+  <text class="fig-muted" x="250" y="306" text-anchor="middle">the agent</text>
+
+  <path class="fig-arrow" d="M105 338 L105 360" marker-end="url(#ah)"/>
+  <text class="fig-closed" x="18" y="380">✓ accept: every answer yes</text>
+  <text class="fig-failed" x="18" y="398">✗ reject: any answer no</text>
+</svg>

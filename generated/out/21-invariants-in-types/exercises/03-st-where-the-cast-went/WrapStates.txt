@@ -1,0 +1,4 @@
+21-03-st  WrapStates.lean  (theorem nextSlot_wraps)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/03-st-where-the-cast-went/WrapStates.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry nextSlot_wraps nextSlot_wraps_witness); fill the GAP regions next

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 26-04-st, from generated/out/26-state-machines/demos/AcceptedIssued.txt:
+# omega's `where` list has a := ↑s.fence, b := ↑j, c := ↑s.issued, and `b - c ≥ 1`. One string per
+# answer; the learner's ANSWERS.toml names the exact form asked for.
+
+[failing_rule]
+answer = "accept"
+
+[token_letter]
+answer = "b"
+
+[token_vs_issued]
+answer = "above"
+
+[cti_reachable]
+answer = "no"

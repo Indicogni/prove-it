@@ -1,0 +1,3 @@
+26-state-machines/demos/AcceptNames  AcceptNames.lean
+elaborated: no errors
+as expected: sorry late_write_refused

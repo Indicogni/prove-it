@@ -1,0 +1,52 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>With lo and hi in the upper half of the 64-bit range, lo + hi runs past 2 ^ 64 and wraps, so its half lands far below lo; lo plus half the gap hi - lo stays between lo and hi</title>
+  <desc>Two number lines, each from 0 on the left to 2 ^ 64 on the right, with 2 ^ 63 marked in the middle. On both, lo and hi are dots in the upper half, lo at about six tenths of the range and hi at about eight tenths; a dotted tick marks 2 ^ 63. Top panel, add then halve, (lo + hi) / 2: a dashed failure-style arrow starts at hi and runs right to the end of the line, labelled runs past 2 ^ 64; a second dashed arrow starts again at 0 and ends at a dot at about four tenths of the range, labelled wraps to here and, under the line, wrapped. A curved arrow labelled divide by 2 goes from that dot left to a dot at about two tenths, labelled half, with the words: half of it, far below lo. Bottom panel, add half the gap, lo + (hi - lo) / 2: a bracket over the line spans from lo to hi, labelled hi - lo, which cannot wrap when lo is at most hi. An accent arrow starts at lo and covers half the bracket, ending at a dot at seven tenths, labelled mid: in range, between lo and hi. The line under both panels: every value drawn is a 64-bit word except the true sum lo + hi.</desc>
+  <defs>
+    <marker id="i135a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">Two midpoints of the same lo and hi</text>
+
+  <text class="fig-label" x="12" y="40">ADD, THEN HALVE: (lo + hi) / 2</text>
+  <text class="fig-failed" x="240" y="60" text-anchor="middle">runs past 2 ^ 64</text>
+  <path class="fig-arrow dead" d="M228 72 L284 72" marker-end="url(#i135a)"/>
+  <path class="fig-arrow dead" d="M20 72 L122 72" marker-end="url(#i135a)"/>
+  <text class="fig-failed" x="70" y="64" text-anchor="middle">wraps to here</text>
+  <path class="fig-line" d="M20 92 L280 92"/>
+  <path class="fig-line" d="M20 86 L20 98 M280 86 L280 98"/>
+  <path class="fig-open" d="M150 86 L150 98"/>
+  <circle class="fig-dot" cx="176" cy="92" r="3.5"/>
+  <circle class="fig-dot" cx="228" cy="92" r="3.5"/>
+  <circle class="fig-dot" cx="124" cy="92" r="3.5"/>
+  <text class="fig-goal" x="176" y="110" text-anchor="middle">lo</text>
+  <text class="fig-goal" x="228" y="110" text-anchor="middle">hi</text>
+  <text class="fig-failed" x="132" y="114" text-anchor="middle">wrapped</text>
+  <text class="fig-failed" x="64" y="114" text-anchor="middle">half</text>
+  <path class="fig-arrow dead" d="M122 97 Q100 106 78 97" marker-end="url(#i135a)"/>
+  <text class="fig-failed" x="100" y="127" text-anchor="middle">÷ 2</text>
+  <circle class="fig-dot" cx="72" cy="92" r="3.5"/>
+  <text class="fig-muted" x="20" y="138" text-anchor="middle">0</text>
+  <text class="fig-muted" x="150" y="138" text-anchor="middle">2 ^ 63</text>
+  <text class="fig-muted" x="290" y="138" text-anchor="end">2 ^ 64</text>
+  <text class="fig-failed" x="12" y="156">✗ half of it: far below lo</text>
+
+  <text class="fig-label" x="12" y="186">ADD HALF THE GAP: lo + (hi - lo) / 2</text>
+  <path class="fig-line-accent" d="M176 206 L228 206 M176 201 L176 211 M228 201 L228 211"/>
+  <text class="fig-accent" x="202" y="198" text-anchor="middle">hi - lo</text>
+  <path class="fig-line" d="M20 232 L280 232"/>
+  <path class="fig-line" d="M20 226 L20 238 M280 226 L280 238"/>
+  <path class="fig-open" d="M150 226 L150 238"/>
+  <path class="fig-line-accent" d="M176 220 L198 220" marker-end="url(#i135a)"/>
+  <circle class="fig-dot" cx="176" cy="232" r="3.5"/>
+  <circle class="fig-dot" cx="228" cy="232" r="3.5"/>
+  <circle class="fig-dot" cx="202" cy="232" r="3.5"/>
+  <text class="fig-goal" x="176" y="250" text-anchor="middle">lo</text>
+  <text class="fig-goal" x="228" y="250" text-anchor="middle">hi</text>
+  <text class="fig-accent" x="202" y="250" text-anchor="middle">mid</text>
+  <text class="fig-muted" x="20" y="250" text-anchor="middle">0</text>
+  <text class="fig-accent" x="12" y="272">in range: between lo and hi,</text>
+  <text class="fig-accent" x="12" y="286">and hi - lo cannot wrap when lo ≤ hi</text>
+
+  <text class="fig-muted" x="150" y="312" text-anchor="middle">every value drawn fits in 64 bits,</text>
+  <text class="fig-muted" x="150" y="326" text-anchor="middle">except the true sum lo + hi</text>
+</svg>

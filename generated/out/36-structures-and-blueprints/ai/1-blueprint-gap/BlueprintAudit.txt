@@ -1,0 +1,6 @@
+36-ai1  BlueprintAudit.lean  (theorem pow_card_zpowers_mine, theorem pow_card_eq_one_mine, theorem assistant_hyp_fails)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/ai/1-blueprint-gap/BlueprintAudit.lean:43:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/ai/1-blueprint-gap/BlueprintAudit.lean:50:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/ai/1-blueprint-gap/BlueprintAudit.lean:59:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

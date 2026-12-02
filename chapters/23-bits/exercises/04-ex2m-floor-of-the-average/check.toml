@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 23-04-ex2m (core, math lens). A blank proof that the safe midpoint is the floor of the average,
+# as natural numbers, when lo ≤ hi. The witness applies it to a pair whose true sum does not fit
+# in 64 bits. bv_decide is denied (the statement is about `.toNat`, outside its fragment anyway).
+# grind is refused: an unused `have` naming the lemma would satisfy names_used (open-23-names-used-dot-notation §2).
+expect          = "sorry midSafe_toNat midSafe_toNat_witness"
+goal            = "pass"
+locked          = ["midSafe_toNat", "midSafe_toNat_witness"]
+witness         = ["midSafe_toNat_witness"]
+witness_applies = { midSafe_toNat_witness = "midSafe_toNat" }
+hypotheses      = "all-used"
+tactics_deny    = ["bv_decide", "grind"]
+names_used      = { midSafe_toNat = ["UInt64.toNat_sub_of_le"] }

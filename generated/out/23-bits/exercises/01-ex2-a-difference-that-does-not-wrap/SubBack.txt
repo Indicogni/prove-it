@@ -1,0 +1,5 @@
+23-01-ex2  SubBack.lean  (theorem sub_add_toNat, theorem sub_add_needs_le, theorem sub_add_toNat_witness)
+elaborated: no errors
+chapters/23-bits/exercises/01-ex2-a-difference-that-does-not-wrap/SubBack.lean:16:8: warning: declaration uses `sorry`
+chapters/23-bits/exercises/01-ex2-a-difference-that-does-not-wrap/SubBack.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sub_add_toNat sub_add_needs_le sub_add_toNat_witness); fill the GAP regions next

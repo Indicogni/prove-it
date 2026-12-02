@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 20-03 LAB (Tactic Predictor): the bump_count goal for two key types, deriving BEq versus deriving
+# DecidableEq. The BEq side has no proof (it needs EquivBEq and LawfulHashable), so it keeps a sorry.
+expect = "sorry derived_count"

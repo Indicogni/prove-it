@@ -1,0 +1,4 @@
+26-state-machines/impl/agent-handoff/reply-a/StoreHandler  StoreHandler.lean
+elaborated: no errors
+as expected: axioms StoreHandler.handle_accepts_newest._native.native_decide.ax_1
+  advice: banned construct in graded work: `native_decide`; it trusts compiled code; `./prove axioms` names its axiom (line 75)

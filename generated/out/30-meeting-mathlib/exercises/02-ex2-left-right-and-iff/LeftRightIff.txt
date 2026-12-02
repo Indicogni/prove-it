@@ -1,0 +1,7 @@
+30-02-ex2  LeftRightIff.lean  (theorem add_both_sides, theorem diff_nonpos, theorem both_below, theorem squeeze_eq, theorem add_both_sides_witness, theorem diff_nonpos_witness, theorem both_below_witness, theorem squeeze_eq_witness)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/02-ex2-left-right-and-iff/LeftRightIff.lean:15:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/02-ex2-left-right-and-iff/LeftRightIff.lean:21:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/02-ex2-left-right-and-iff/LeftRightIff.lean:27:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/02-ex2-left-right-and-iff/LeftRightIff.lean:33:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry add_both_sides diff_nonpos both_below squeeze_eq add_both_sides_witness diff_nonpos_witness both_below_witness squeeze_eq_witness); fill the GAP regions next

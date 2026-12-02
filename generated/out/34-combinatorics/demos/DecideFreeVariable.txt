@@ -1,0 +1,7 @@
+34-combinatorics/demos/DecideFreeVariable  DecideFreeVariable.lean
+elaborated: 1 error (line 13: Expected type must not contain free variables)
+math/chapters/34-combinatorics/demos/DecideFreeVariable.lean:13:2: error: Expected type must not contain free variables
+  n.choose 1 = n
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+as expected: error decide-free-variables

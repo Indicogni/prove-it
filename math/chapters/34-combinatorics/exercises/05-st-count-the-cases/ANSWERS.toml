@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 34-05-st. Write each answer between the quotes; ./prove check grades them with the proof.
+
+# In demos/FourCasesDraft.lean, how many goals are open right after the `fin_cases hk` line?
+# Write a number.
+[goals]
+answer = ""
+
+# In the third of those goals, which number stands where `k` stood? Write a number.
+[third_value]
+answer = ""
+
+# Before `fin_cases`, `decide` refuses this statement with "Expected type must not contain free
+# variables". Which variable is free there? Write its name only.
+[free_variable]
+answer = ""

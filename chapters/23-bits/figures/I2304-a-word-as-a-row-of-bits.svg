@@ -1,0 +1,102 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" role="img">
+  <title>Bitwise operations work on each bit position alone, with no carries: a mask keeps the bits where it has 1s, and permission flags are single bits that or sets and and tests</title>
+  <desc>Two panels. Panel one, a mask: three rows of eight bit boxes, aligned column by column. Row x: the byte hex A7, bits 1 0 1 0 0 1 1 1. Row mask: hex 0F, bits 0 0 0 0 1 1 1 1. A rule, then the row x and mask: bits 0 0 0 0 0 1 1 1, where the four low bits of x are kept, drawn in accent text, and the four high bits are cleared to 0. A note says: each column alone, no carry between columns. Panel two, permission flags: three columns labelled execute, write and read, the bit positions 2, 1 and 0 of one permission word. Row perms, read and execute: 1 0 1. Row or write: 0 1 0. Result row: 1 1 1, with the new write bit in accent text; a note says or sets a flag. Then a test on the new word: new and write gives 0 1 0, the write flag itself, with the write bit in accent text, so the note says: equals write, granted.</desc>
+  <text class="fig-label" x="8" y="16">A MASK KEEPS SOME BITS</text>
+  <text class="fig-muted" x="77" y="34" text-anchor="middle">top</text>
+  <text class="fig-muted" x="280" y="34" text-anchor="middle">bit 0</text>
+  <text class="fig-goal" x="8" y="51">x</text>
+  <text class="fig-muted" x="8" y="64">0xA7</text>
+  <g class="fig-card"><rect x="64" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="77" y="55" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="93" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="106" y="55" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="122" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="135" y="55" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="151" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="164" y="55" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="180" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="193" y="55" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="209" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="222" y="55" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="238" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="251" y="55" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="267" y="40" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="280" y="55" text-anchor="middle">1</text>
+  <text class="fig-goal" x="8" y="79">mask</text>
+  <text class="fig-muted" x="8" y="92">0x0F</text>
+  <g class="fig-card"><rect x="64" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="77" y="83" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="93" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="106" y="83" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="122" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="135" y="83" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="151" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="164" y="83" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="180" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="193" y="83" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="209" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="222" y="83" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="238" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="251" y="83" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="267" y="68" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="280" y="83" text-anchor="middle">1</text>
+  <path class="fig-line" d="M62 98 H292"/>
+  <text class="fig-goal" x="8" y="121">x &amp;&amp;&amp; mask</text>
+  <g class="fig-card"><rect x="64" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="77" y="143" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="93" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="106" y="143" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="122" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="135" y="143" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="151" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="164" y="143" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="180" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-goal" x="193" y="143" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="209" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-mid" x="222" y="143" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="238" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-mid" x="251" y="143" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="267" y="128" width="26" height="22" rx="3"/></g>
+  <text class="fig-mid" x="280" y="143" text-anchor="middle">1</text>
+  <text class="fig-muted" x="150" y="168" text-anchor="middle">kept where the mask has 1s;</text>
+  <text class="fig-muted" x="150" y="182" text-anchor="middle">no carry between columns</text>
+  <path class="fig-open" d="M8 196 H292"/>
+  <text class="fig-label" x="8" y="216">FLAGS: ONE BIT PER PERMISSION</text>
+  <text class="fig-muted" x="96" y="234" text-anchor="middle">execute</text>
+  <text class="fig-muted" x="152" y="234" text-anchor="middle">write</text>
+  <text class="fig-muted" x="208" y="234" text-anchor="middle">read</text>
+  <text class="fig-goal" x="8" y="255">perms</text>
+  <g class="fig-card"><rect x="72" y="240" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="96" y="255" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="128" y="240" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="152" y="255" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="184" y="240" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="208" y="255" text-anchor="middle">1</text>
+  <text class="fig-goal" x="8" y="283">||| write</text>
+  <g class="fig-card"><rect x="72" y="268" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="96" y="283" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="128" y="268" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="152" y="283" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="184" y="268" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="208" y="283" text-anchor="middle">0</text>
+  <path class="fig-line" d="M8 298 H292"/>
+  <g class="fig-card"><rect x="72" y="304" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="96" y="319" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="128" y="304" width="48" height="22" rx="3"/></g>
+  <text class="fig-mid" x="152" y="319" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="184" y="304" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="208" y="319" text-anchor="middle">1</text>
+  <text class="fig-accent" x="240" y="319">or sets</text>
+  <text class="fig-goal" x="8" y="356">new</text>
+  <text class="fig-goal" x="8" y="369">&amp;&amp;&amp; write</text>
+  <g class="fig-card"><rect x="72" y="350" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="96" y="365" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="128" y="350" width="48" height="22" rx="3"/></g>
+  <text class="fig-mid" x="152" y="365" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="184" y="350" width="48" height="22" rx="3"/></g>
+  <text class="fig-goal" x="208" y="365" text-anchor="middle">0</text>
+  <text class="fig-muted" x="152" y="340" text-anchor="middle">test the new word: keep the write bit</text>
+  <text class="fig-closed" x="240" y="358">= write:</text>
+  <text class="fig-closed" x="240" y="372">granted</text>
+</svg>

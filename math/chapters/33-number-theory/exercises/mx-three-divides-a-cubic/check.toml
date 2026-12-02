@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 33-mx (mixed, unlabelled). One locked divisibility for every natural number; more than one route
+# passes (protected mirror, EXPLAIN.md). The search tactics and `aesop` are denied. No hypotheses
+# beyond a natural number.
+expect       = "sorry three_dvd_cube_add_two_mul"
+goal         = "pass"
+locked       = ["three_dvd_cube_add_two_mul"]
+witness      = "none reason=no hypotheses beyond a natural number"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["exact?", "apply?", "hint", "aesop"]

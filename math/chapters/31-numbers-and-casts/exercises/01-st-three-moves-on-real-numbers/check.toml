@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 31-01 read-the-state: four answers about Lean's output on demos/RealsDoNotCompute.lean, graded
+# against the protected ANSWERS.toml.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

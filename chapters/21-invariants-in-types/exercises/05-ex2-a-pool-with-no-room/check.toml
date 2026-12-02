@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 21-05 core: three locked theorems about supplied definitions. The first has the capacity in the
+# type of `p`; the second is the same fact beside the type; the third needs the list and its proof
+# taken apart together. Witnesses apply the two theorems with hypotheses to real values.
+expect          = "sorry acquire_none_of_zero acquire_zero dropOldest_room acquire_none_of_zero_witness dropOldest_room_witness"
+goal            = "pass"
+locked          = ["acquire_none_of_zero", "acquire_zero", "dropOldest_room"]
+witness         = ["acquire_none_of_zero_witness", "dropOldest_room_witness"]
+witness_applies = { acquire_none_of_zero_witness = "acquire_none_of_zero", dropOldest_room_witness = "dropOldest_room" }
+hypotheses      = "all-used"
+tactics_deny    = ["grind", "simp_all"]

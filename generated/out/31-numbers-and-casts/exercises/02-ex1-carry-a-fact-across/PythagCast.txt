@@ -1,0 +1,7 @@
+31-02-ex1  PythagCast.lean  (theorem pythag_real, theorem pythag_int, theorem pythag_nat, theorem sub_of_cast_add, theorem cast_sub_of_le, theorem pythag_int_witness, theorem pythag_nat_witness, theorem sub_of_cast_add_witness, theorem cast_sub_of_le_witness)
+elaborated: no errors
+math/chapters/31-numbers-and-casts/exercises/02-ex1-carry-a-fact-across/PythagCast.lean:31:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/02-ex1-carry-a-fact-across/PythagCast.lean:38:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/02-ex1-carry-a-fact-across/PythagCast.lean:45:8: warning: declaration uses `sorry`
+math/chapters/31-numbers-and-casts/exercises/02-ex1-carry-a-fact-across/PythagCast.lean:51:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry pythag_int pythag_nat sub_of_cast_add cast_sub_of_le pythag_int_witness pythag_nat_witness sub_of_cast_add_witness cast_sub_of_le_witness); fill the GAP regions next

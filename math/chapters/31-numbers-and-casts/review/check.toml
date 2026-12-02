@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Review 31 (policy lesson 31-05, the chapter's last). One flaw, explained in the protected
+# REVIEW-ANSWER.md beside the solution (never here: this file ships to learners). The helper
+# region is the learner's; the statement of `average_add_count` and the witness are locked.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["average_add_count"]
+witness         = ["average_add_count_witness"]
+witness_applies = { average_add_count_witness = "average_add_count" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+banned          = "gate"

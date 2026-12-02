@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03: the three behaviours of `injection` the lesson
+# shows as generated states: peel `some`, then the pair (two equations); peel a list cell (head
+# and tail); and a goal closed outright when the constructors differ (`some` against `none`).
+expect = "pass"

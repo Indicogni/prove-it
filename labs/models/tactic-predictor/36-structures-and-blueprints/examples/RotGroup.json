@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 36-02: the goal of RotGroup.rot_conj, anchor c1, a * b * a⁻¹ = b for two rotations. It holds in Rot only because rotations commute; it fails in groups that do not commute, such as the square's eight symmetries. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/36-structures-and-blueprints/examples/RotGroup.json. group uses only the group laws, so it normalises and stops; the rewrite with mul_inv_eq_iff_eq_mul turns the goal into a * b = b * a, which is the commutativity the goal needs; cases checks the sixteen pairs; decide refuses free variables; mul_inv_cancel_right has the shape a * b * b⁻¹ = a. Cards: demos/InstanceCards.lean. The prompt names no answer.",
+  "anchors": [
+    {
+      "anchor": "c1",
+      "prompt": "The goal says that a * b * a⁻¹ is b, for any two rotations. What does each move do to it?",
+      "candidates": [
+        "group",
+        "cases a <;> cases b <;> rfl",
+        "decide",
+        "simp",
+        "exact mul_inv_cancel_right a b",
+        "rw [mul_inv_eq_iff_eq_mul]"
+      ]
+    }
+  ]
+}

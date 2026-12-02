@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 216" role="img">
+  <title>Bands of half-width |L − M|/2 around two different limits L and M do not overlap, so no term can lie in both</title>
+  <desc>A number line with two points L and M, and the midpoint between them. Around L a shaded band reaches halfway to M; around M a shaded band reaches halfway to L. The two bands are disjoint: their edges touch at the midpoint, and both bands are open, so the midpoint belongs to neither. Dots for the terms of the sequence from some index on sit inside the band around L. A dashed circle at the midpoint, marked with a cross, says that a term in both bands would be needed and that no point lies in both. Arrows mark each half-width as |L − M| / 2.</desc>
+  <defs>
+    <marker id="ah142" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="14" text-anchor="middle">from some index on, every term must lie</text>
+  <text class="fig-goal" x="150" y="28" text-anchor="middle">near L and near M at once</text>
+  <rect class="fig-fill" x="30" y="48" width="120" height="78"/>
+  <rect class="fig-fill" x="150" y="48" width="120" height="78"/>
+  <line class="fig-line" x1="30" y1="48" x2="30" y2="126"/>
+  <line class="fig-line" x1="270" y1="48" x2="270" y2="126"/>
+  <line class="fig-line" x1="150" y1="48" x2="150" y2="126"/>
+  <text class="fig-label" x="90" y="62" text-anchor="middle">band around L</text>
+  <text class="fig-label" x="210" y="62" text-anchor="middle">band around M</text>
+  <circle class="fig-dot" cx="72" cy="84" r="2.6"/>
+  <circle class="fig-dot" cx="112" cy="84" r="2.6"/>
+  <circle class="fig-dot" cx="80" cy="84" r="2.6"/>
+  <circle class="fig-dot" cx="101" cy="84" r="2.6"/>
+  <circle class="fig-dot" cx="86" cy="84" r="2.6"/>
+  <circle class="fig-dot" cx="95" cy="84" r="2.6"/>
+  <circle class="fig-dot" cx="90" cy="84" r="2.6"/>
+  <text class="fig-muted" x="90" y="76" text-anchor="middle">terms</text>
+  <circle class="fig-arrow dead" cx="150" cy="84" r="9"/>
+  <text class="fig-failed" x="210" y="82" text-anchor="middle">✗ a term in</text>
+  <text class="fig-failed" x="210" y="96" text-anchor="middle">both bands</text>
+  <path class="fig-arrow" d="M92 110 L146 110" marker-start="url(#ah142)" marker-end="url(#ah142)"/>
+  <path class="fig-arrow" d="M154 110 L208 110" marker-start="url(#ah142)" marker-end="url(#ah142)"/>
+  <text class="fig-label" x="150" y="123" text-anchor="middle">each arrow: |L − M| / 2</text>
+  <line class="fig-line" x1="10" y1="140" x2="290" y2="140"/>
+  <line class="fig-line-accent" x1="90" y1="132" x2="90" y2="148"/>
+  <line class="fig-line-accent" x1="210" y1="132" x2="210" y2="148"/>
+  <line class="fig-line" x1="150" y1="135" x2="150" y2="145"/>
+  <text class="fig-accent" x="90" y="160" text-anchor="middle">L</text>
+  <text class="fig-accent" x="210" y="160" text-anchor="middle">M</text>
+  <text class="fig-muted" x="150" y="160" text-anchor="middle">midpoint</text>
+  <text class="fig-failed" x="150" y="182" text-anchor="middle">no point lies in both bands:</text>
+  <text class="fig-muted" x="150" y="196" text-anchor="middle">the bands are disjoint; their edges touch</text>
+  <text class="fig-muted" x="150" y="209" text-anchor="middle">at the midpoint, which neither contains</text>
+</svg>

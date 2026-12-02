@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 30-03 core: `exact?` fails on both statements as written (demos/SearchFailsAsWritten.lean). The
+# skill is to restate the goal into the lemma's shape with rw and then apply the lemma, so rw is
+# required in both theorems, and the tactics that would search or rearrange without naming a
+# lemma are refused. search = true: the lemmas have no construct rows (open-30-requests §1).
+expect          = "sorry two_mul_le_swapped inner_two"
+goal            = "pass"
+locked          = ["two_mul_le_swapped", "inner_two"]
+witness         = "none reason=no hypotheses: each statement holds for every pair of real numbers"
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_require = { two_mul_le_swapped = ["rw"], inner_two = ["rw"] }

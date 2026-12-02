@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-01, for a `:::deeper` fold: rational numbers
+# compute when a program runs them, so `#eval` and `#guard` answer. `decide` instead evaluates by
+# unfolding definitions while Lean checks the proof, and on `ℚ` that unfolding gets stuck inside
+# the definition of addition, as the message shows. `#guard` checks by running compiled code, a
+# weaker kind of evidence than a kernel check (chapter 12's trust ladder).
+expect = "error decide-stuck"

@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 178" role="img">
+  <title>Pulling back: a tends to L when, for every neighbourhood of L, the indices whose terms land in it form a large set; every neighbourhood of L contains a band around L</title>
+  <desc>Stepped figure, frame 4 of 4. A vertical value axis with the number L. A dashed band around L stands for a band inside a neighbourhood of L: any neighbourhood of L contains such a band. The terms of a sequence are drawn over their indices, jumping above and below L and then staying inside the band. An arrow pulls the band back to the index line below, where a fence marks the indices whose terms land in the band, its preimage: every index from some point on, a tail, so a large set.</desc>
+  <defs>
+    <marker id="ah111" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="8" y="14">FRAME 4: PULL THE BAND BACK</text>
+  <text class="fig-ink" x="8" y="28">a neighbourhood of L contains a band</text>
+  <line class="fig-line" x1="30" y1="36" x2="30" y2="104"/>
+  <line class="fig-line-accent" x1="24" y1="62" x2="36" y2="62"/>
+  <text class="fig-accent" x="18" y="66" text-anchor="middle">L</text>
+  <rect class="fig-fence" x="30" y="50" width="266" height="24"/>
+  <circle class="fig-dot" cx="48" cy="40" r="2.4"/>
+  <circle class="fig-dot" cx="66" cy="92" r="2.4"/>
+  <circle class="fig-dot" cx="84" cy="40" r="2.4"/>
+  <circle class="fig-dot" cx="102" cy="84" r="2.4"/>
+  <circle class="fig-dot" cx="120" cy="57" r="2.4"/>
+  <circle class="fig-dot" cx="138" cy="70" r="2.4"/>
+  <circle class="fig-dot" cx="156" cy="56" r="2.4"/>
+  <circle class="fig-dot" cx="174" cy="66" r="2.4"/>
+  <circle class="fig-dot" cx="192" cy="59" r="2.4"/>
+  <circle class="fig-dot" cx="210" cy="64" r="2.4"/>
+  <circle class="fig-dot" cx="228" cy="60.5" r="2.4"/>
+  <circle class="fig-dot" cx="246" cy="63" r="2.4"/>
+  <circle class="fig-dot" cx="264" cy="61.2" r="2.4"/>
+  <circle class="fig-dot" cx="282" cy="62.5" r="2.4"/>
+  <path class="fig-arrow" d="M30 120 L292 120" marker-end="url(#ah111)"/>
+  <circle class="fig-dot" cx="48" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="66" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="84" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="102" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="120" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="138" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="156" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="174" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="192" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="210" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="228" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="246" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="264" cy="120" r="1.8"/>
+  <circle class="fig-dot" cx="282" cy="120" r="1.8"/>
+  <path class="fig-arrow" d="M140 78 L140 108" marker-end="url(#ah111)"/>
+  <path class="fig-fence" d="M298 112 H112 V128 H298"/>
+  <text class="fig-ink" x="150" y="146" text-anchor="middle">the preimage: the indices whose terms</text>
+  <text class="fig-ink" x="150" y="160" text-anchor="middle">land in the band, a tail, so large</text>
+</svg>

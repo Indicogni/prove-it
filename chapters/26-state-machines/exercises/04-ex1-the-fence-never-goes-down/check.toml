@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 26-04 warm-up (blank proof, stage IV): the statement is locked, the body is one GAP. The witness
+# applies the theorem to a real accept step (token 1 at fence 0), so a bare `decide` cannot stand
+# in for it.
+expect          = "sorry fence_monotone fence_monotone_witness"
+goal            = "pass"
+locked          = ["fence_monotone", "fence_monotone_witness"]
+witness         = ["fence_monotone_witness"]
+witness_applies = { fence_monotone_witness = "fence_monotone" }
+hypotheses      = "all-used"

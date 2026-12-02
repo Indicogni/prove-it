@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 23-05-ex1 (warm-up): a closed claim written with `2 ^ 63`. Its skill is choosing the decider by
+# where the computation runs; the shortcuts that also close it are denied here (the protected
+# mirror's EXPLAIN.md lists the spike).
+expect       = "sorry big_price_passes"
+goal         = "pass"
+locked       = ["big_price_passes"]
+one_tactic   = ["big_price_passes"]
+tactics_deny = ["bv_decide", "grind"]
+witness      = "none reason=a closed statement with no hypotheses: nothing can be vacuous"
+hypotheses   = "all-used"

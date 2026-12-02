@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-01 (misconception M9): a proof that `0 < 1` for
+# natural numbers, offered as a proof that `0 < 1` for integers. The two statements print alike,
+# but their numerals have different types, so they are different propositions. Lean's message adds
+# the types to the numerals to show it.
+expect = "error type-mismatch"

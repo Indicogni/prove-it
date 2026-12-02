@@ -1,0 +1,4 @@
+22-03-st  UploadRepair.lean  (theorem upload_acks)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/03-st-which-obligation-fails/UploadRepair.lean:164:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry upload_acks upload_acks_witness); fill the GAP regions next

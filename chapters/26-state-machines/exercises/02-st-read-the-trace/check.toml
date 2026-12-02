@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 26-02-st (read the proof state): the learner reads demos/TeammateRun.lean, answers two
+# questions in ANSWERS.toml and proves where the run ends. Answers in solutions/…/ANSWERS.toml.
+expect     = "sorry teammate_run_ends"
+goal       = "pass"
+locked     = ["teammate_run_ends"]
+witness    = "none reason=no hypotheses: a closed statement about one run"
+hypotheses = "all-used"

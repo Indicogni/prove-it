@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-02 LAB (Tactic Predictor, labs/models/tactic-predictor/23-bits/demos/FindTheOverflowMoves.json):
+# the candidates run at anchor t1, after `unfold midNaive`. Only bv_decide names a pair; decide
+# stops at the free variables, omega and grind fail without naming one. The file's own step is a
+# `sorry`, so its outcome is the sorry.
+expect = "sorry FindTheOverflowMoves.midNaive_in_range"

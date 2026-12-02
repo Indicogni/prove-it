@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 35-04-ex1 warm-up: get the chapter's TendsTo recip 0 from Mathlib's fact through the supplied
+# bridge. The threshold-by-hand route of 35-01 is refused, so the item tests the transfer. The
+# statement has no hypotheses, so there is nothing for a witness to satisfy.
+expect     = "sorry recip_tendsTo_zero'"
+goal       = "pass"
+locked     = ["recip_tendsTo_zero'"]
+witness    = "none reason=the statement has no hypotheses"
+hypotheses = "all-used"
+search     = true # until DECISIONS/open-35-construct-rows.md lands
+# The proof is one term (no `by`, fixer round 2): a hand threshold needs tactics, and a term-level
+# `have` that only mentions the bridge does not choose a threshold. The Archimedean and rounding
+# lemmas of the threshold-by-hand route are refused as well, and the bridge must be cited
+# (AUDIT-LOG/35, fixer rounds 1 and 2).
+term_only  = ["recip_tendsTo_zero'"]
+constructs_deny = ["exists_nat_gt", "exists_nat_ge", "exists_nat_one_div_lt", "Archimedean.arch", "exists_lt_nsmul", "Nat.ceil", "Nat.le_ceil", "Nat.lt_ceil", "Nat.floor", "Nat.lt_floor_add_one", "Int.ceil", "Int.le_ceil", "exists_rat_gt", "exists_pos_rat_lt"]
+constructs_deny_reason = "borrow the limit from the library through the bridge; choosing a threshold again is 35-01's exercise"
+names_used = { "recip_tendsTo_zero'" = ["tendsTo_iff_tendsto"] }

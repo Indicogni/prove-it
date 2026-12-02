@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>A certificate of "no solution" is a short chain of resolution steps ending in the empty clause; each step can be checked on its own, and no step lists an assignment</title>
+  <desc>A ladder of resolution steps for the four clauses p or q, not p or r, not q or r, and not r. Each rung has two parent clauses on the left, joined by a plus sign, an arrow, and the derived clause on the right. Rung one: p or q, plus not p or r, gives q or r; the note says resolve on p, q or r remains. Rung two: q or r, carried down from rung one by an arrow, plus not q or r, gives r; the note says resolve on q, r remains. Rung three: r, carried down from rung two, plus not r, gives the empty clause, drawn as a dashed box with the words empty clause: no assignment satisfies it; the note says resolve on r, nothing remains. Cards with accent text hold derived clauses; the others are given. Notes at the bottom: each step needs only its two parents, so a checker can test it alone, without search; no step lists an assignment.</desc>
+  <defs><marker id="i2301ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+  <text class="fig-label" x="8" y="16">A CERTIFICATE, ONE STEP PER RUNG</text>
+  <g class="fig-card"><rect x="8" y="34" width="70" height="28" rx="5"/></g>
+  <text class="fig-goal" x="43" y="52" text-anchor="middle">p ∨ q</text>
+  <text class="fig-ink" x="83" y="52" text-anchor="middle">+</text>
+  <g class="fig-card"><rect x="88" y="34" width="70" height="28" rx="5"/></g>
+  <text class="fig-goal" x="123" y="52" text-anchor="middle">¬p ∨ r</text>
+  <path class="fig-arrow" d="M163 48 H193" marker-end="url(#i2301ah)"/>
+  <g class="fig-card"><rect x="198" y="34" width="94" height="28" rx="5"/></g>
+  <text class="fig-mid" x="245" y="52" text-anchor="middle">q ∨ r</text>
+  <text class="fig-tag fig-muted" x="8" y="80">resolve on p: q ∨ r remains</text>
+  <path class="fig-arrow" d="M245 62 V92 H43 V110" marker-end="url(#i2301ah)"/>
+  <g class="fig-card"><rect x="8" y="112" width="70" height="28" rx="5"/></g>
+  <text class="fig-mid" x="43" y="130" text-anchor="middle">q ∨ r</text>
+  <text class="fig-ink" x="83" y="130" text-anchor="middle">+</text>
+  <g class="fig-card"><rect x="88" y="112" width="70" height="28" rx="5"/></g>
+  <text class="fig-goal" x="123" y="130" text-anchor="middle">¬q ∨ r</text>
+  <path class="fig-arrow" d="M163 126 H193" marker-end="url(#i2301ah)"/>
+  <g class="fig-card"><rect x="198" y="112" width="94" height="28" rx="5"/></g>
+  <text class="fig-mid" x="245" y="130" text-anchor="middle">r</text>
+  <text class="fig-tag fig-muted" x="8" y="158">resolve on q: r remains</text>
+  <path class="fig-arrow" d="M245 140 V170 H43 V188" marker-end="url(#i2301ah)"/>
+  <g class="fig-card"><rect x="8" y="190" width="70" height="28" rx="5"/></g>
+  <text class="fig-mid" x="43" y="208" text-anchor="middle">r</text>
+  <text class="fig-ink" x="83" y="208" text-anchor="middle">+</text>
+  <g class="fig-card"><rect x="88" y="190" width="70" height="28" rx="5"/></g>
+  <text class="fig-goal" x="123" y="208" text-anchor="middle">¬r</text>
+  <path class="fig-arrow" d="M163 204 H179" marker-end="url(#i2301ah)"/>
+  <g class="fig-card failed"><rect x="184" y="190" width="110" height="54" rx="5"/></g>
+  <text class="fig-failed" x="239" y="206" text-anchor="middle">empty clause:</text>
+  <text class="fig-failed" x="239" y="221" text-anchor="middle">no assignment</text>
+  <text class="fig-failed" x="239" y="236" text-anchor="middle">satisfies it</text>
+  <text class="fig-tag fig-muted" x="8" y="236">resolve on r: nothing remains</text>
+  <text class="fig-muted" x="150" y="276" text-anchor="middle">accent text: a derived clause</text>
+  <text class="fig-muted" x="150" y="296" text-anchor="middle">each step needs only its two parents:</text>
+  <text class="fig-muted" x="150" y="310" text-anchor="middle">a checker tests it alone, with no search</text>
+  <text class="fig-muted" x="150" y="324" text-anchor="middle">no step lists an assignment</text>
+</svg>

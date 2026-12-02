@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-04-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/SqueezeAttempt.lean (anchors w1, w2, w3); the proof part proves the same statement.
+expect          = "sorry ge_of_forall ge_of_forall_witness"
+goal            = "pass"
+locked          = ["ge_of_forall"]
+witness         = ["ge_of_forall_witness"]
+witness_applies = { ge_of_forall_witness = "ge_of_forall" }
+hypotheses      = "all-used"
+tactics_deny    = ["aesop", "exact?", "apply?", "hint", "by_contra"]

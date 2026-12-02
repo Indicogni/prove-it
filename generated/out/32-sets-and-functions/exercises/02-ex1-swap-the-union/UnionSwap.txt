@@ -1,0 +1,5 @@
+32-02-ex1  UnionSwap.lean  (theorem union_swap_sub, theorem diff_sub_self)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/02-ex1-swap-the-union/UnionSwap.lean:19:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/02-ex1-swap-the-union/UnionSwap.lean:25:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry union_swap_sub diff_sub_self); fill the GAP regions next

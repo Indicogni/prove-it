@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 34-02-st. Write each answer between the quotes; ./prove check grades them with the proof.
+
+# Which line of the teammate's step did Lean refuse? Write the tactic exactly as it appears in
+# demos/IhTooEarlyAttempt.lean.
+[failing_tactic]
+answer = ""
+
+# Which lemma must rewrite the goal before that line can work? Write its full name only.
+[peel_first]
+answer = ""

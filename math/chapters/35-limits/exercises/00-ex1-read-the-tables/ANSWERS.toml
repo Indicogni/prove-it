@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md, next to this file, has the questions in full.
+
+# 1. The term with index 4 of the reciprocal sequence, as a fraction such as 1/7.
+[recip_index_4]
+answer = ""
+
+# 2. The smallest index N from which every term of the running mean is within 10 ms of 120 ms.
+[spike_within_10]
+answer = ""
+
+# 3. Is there an index from which every term of the alternating sequence is within 1/2 of 1?
+#    yes or no, in lower case.
+[alt_within_half_of_1]
+answer = ""

@@ -7,6 +7,7 @@
   "folder": "chapters/26-state-machines",
   "package": "core",
   "block": "software",
+  "part": "",
   "tags": [
     "software",
     "core"
@@ -55,7 +56,165 @@
     "I91",
     "I92",
     "I93",
-    "I94"
+    "I94",
+    "I2601",
+    "I2602",
+    "I2603",
+    "I2604",
+    "I2605",
+    "I2606"
+  ],
+  "local_tags": [
+    {
+      "tag": "no-reply-means-crashed",
+      "lesson": "26-00",
+      "belief": "A node that does not answer before the timeout has crashed.",
+      "truth": "A timeout cannot tell a crashed node from a slow one, a paused one or a lost message; the node may still be running and still acting."
+    },
+    {
+      "tag": "lease-expiry-stops-holder",
+      "lesson": "26-00",
+      "belief": "When a lease expires, the old holder stops acting as leader.",
+      "truth": "Nobody tells the old holder; after a pause it may still act on the lease it believes it holds."
+    },
+    {
+      "tag": "lease-prevents-stale-writes",
+      "lesson": "26-00",
+      "belief": "A lease alone prevents stale writes.",
+      "truth": "A lease says who should write; only a storage that checks a fencing token refuses a write from a holder whose lease has expired."
+    },
+    {
+      "tag": "timestamps-order-writes",
+      "lesson": "26-00",
+      "belief": "Keeping the write with the latest timestamp keeps the newest lease's data.",
+      "truth": "Timestamps come from the senders' clocks, which drift, and a paused node stamps its write after it wakes; only a number the lock service hands out per lease, a token, orders the leases."
+    },
+    {
+      "tag": "reachable-is-all-states",
+      "lesson": "26-01",
+      "belief": "Every value of the state type is a state the system can reach.",
+      "truth": "Reachable states are the ones the rules build from the start; many values of the type are never reached."
+    },
+    {
+      "tag": "step-is-a-function",
+      "lesson": "26-01",
+      "belief": "`Step` is a function Lean runs to get the next state.",
+      "truth": "`Step` is a `Prop` that says which moves are allowed, and Lean cannot run it. For each event it allows at most one next state, but a state may have several next states, one per event that can fire, or none."
+    },
+    {
+      "tag": "ignores-guards",
+      "lesson": "26-01",
+      "belief": "Any event can happen in any state; the rules only say what the event does.",
+      "truth": "Each rule has a guard, a condition on the state before the step; the server cannot grant without a copy, so a second grant needs a release first."
+    },
+    {
+      "tag": "guard-reads-other-nodes",
+      "lesson": "26-01",
+      "belief": "A guard may read any part of the state, including what other nodes hold or have received.",
+      "truth": "A guard is checked by the node that takes the step, so it reads only what that node can observe; a guard that reads another node's state is a modelling bug that no real node can run, and it can hide the protocol's real problem."
+    },
+    {
+      "tag": "decide-searches-states",
+      "lesson": "26-01",
+      "belief": "`decide` proves that a state is reachable by searching the states, since there are finitely many.",
+      "truth": "`decide` runs only a procedure that the definitions supply, and rules that build proofs supply none. Reachability here is decidable in principle, but the search is a program someone writes and proves correct."
+    },
+    {
+      "tag": "complete-is-a-proof",
+      "lesson": "26-02",
+      "belief": "When the checker reports `complete`, the protocol is proved safe.",
+      "truth": "`complete` means the search ran out of states to look at; it becomes a proof only with theorems that the code lists every step the rules allow and that the search kept every successor."
+    },
+    {
+      "tag": "more-fuel-same-answer",
+      "lesson": "26-02",
+      "belief": "More fuel only makes the checker slower; the answer stays the same.",
+      "truth": "A small budget can stop before a bad state; more fuel can turn `outOfFuel` into `violation`."
+    },
+    {
+      "tag": "fuel-counts-events",
+      "lesson": "26-02",
+      "belief": "Fuel counts events, so a budget of n looks covers every run of n events.",
+      "truth": "Fuel counts looks at states, one state per unit, including looks that skip a state already seen and the last look at an empty queue; many states sit at the same number of events from the start."
+    },
+    {
+      "tag": "grant-is-delivery",
+      "lesson": "26-02",
+      "belief": "A grant and its delivery are one event.",
+      "truth": "The network sits between them: a grant can be in flight, lost or delivered late, so sending and delivering are separate events, and a trace lists both."
+    },
+    {
+      "tag": "doubts-the-claim",
+      "lesson": "26-03",
+      "belief": "The induction for at most one leader fails because `complete` may have missed a reachable state with two leaders.",
+      "truth": "The claim is true, and a stronger claim proves it; the induction stops because the arithmetic in the step case sees only the claim and the guard, which an unreachable state also satisfies."
+    },
+    {
+      "tag": "stronger-is-harder",
+      "lesson": "26-03",
+      "belief": "Adding a conjunct to the invariant can only make the proof harder.",
+      "truth": "A stronger invariant is also a stronger induction hypothesis; it can turn a step that fails into one that goes through."
+    },
+    {
+      "tag": "inv-equals-reachable",
+      "lesson": "26-03",
+      "belief": "An inductive invariant must describe exactly the reachable states.",
+      "truth": "It must hold at the start and be kept by every step, and to prove safety it must also imply it; it may contain unreachable states, as long as no step leads out of it."
+    },
+    {
+      "tag": "forgot-a-place",
+      "lesson": "26-03",
+      "belief": "Counting the copies of the lease on the network and at the leaders is enough to prove at most one leader.",
+      "truth": "`grant` moves a copy from the server onto the network; a claim that ignores the server lets a state with a copy at the server and one elsewhere take that step and make two."
+    },
+    {
+      "tag": "conserved-exactly",
+      "lesson": "26-03",
+      "belief": "The lease is never lost, so the count of copies stays exactly one.",
+      "truth": "`drop` loses a grant on the network, and a run reaches that state; the count can fall to zero, so `= 1` is false, while `≤ 1` holds."
+    },
+    {
+      "tag": "bound-each-field",
+      "lesson": "26-03",
+      "belief": "Bounding each count on its own (at most one at the server, in flight and at the leaders) is enough.",
+      "truth": "Each bound allows two copies in different places, such as one leader and one grant in flight; the induction step fails there. The bound must be on the sum."
+    },
+    {
+      "tag": "ghost-flag-is-safety",
+      "lesson": "26-04",
+      "belief": "If the stale-write flag is never set, no stale write happened.",
+      "truth": "A flag records what one code path says about itself; a path that does not set it, or a fix that deletes it, leaves the theorem true of a storage that accepts old writes."
+    },
+    {
+      "tag": "fencing-stops-two-leaders",
+      "lesson": "26-04",
+      "belief": "Fencing tokens make two leaders impossible.",
+      "truth": "Two nodes may still both believe they lead; the token lets the storage refuse the older one's writes."
+    },
+    {
+      "tag": "stale-needs-duplicates",
+      "lesson": "26-04",
+      "belief": "A stale write needs the network to deliver a message twice; with each write delivered once, a theorem about the stale flag is enough.",
+      "truth": "One late delivery is enough: the old holder's write arrives once, after the newer one, and a storage without the check accepts it whatever its flag says."
+    },
+    {
+      "tag": "agent-may-edit-checks",
+      "lesson": "26-05",
+      "belief": "An agent may change a statement in the contract if every check then passes.",
+      "truth": "The statements are the requirement; an agent that edits them, or a check, has changed what is checked and has failed the task."
+    },
+    {
+      "tag": "builds-means-meets-contract",
+      "lesson": "26-05",
+      "belief": "A file that builds with no errors meets the contract.",
+      "truth": "It may prove different statements, use banned constructs or extra axioms; `./prove ai-check --against` compares it with the contract name by name."
+    },
+    {
+      "tag": "contract-needs-no-witness",
+      "lesson": "26-05",
+      "belief": "A contract made of theorems needs no witness.",
+      "truth": "Without a witness, an implementation that refuses every input can meet many contracts without doing anything."
+    }
   ],
   "lessons": [
     {
@@ -78,6 +237,12 @@
       "figures": [
         {
           "id": "I93"
+        },
+        {
+          "id": "I2601"
+        },
+        {
+          "id": "I2602"
         }
       ],
       "milestone": 0,
@@ -99,6 +264,9 @@
       "figures": [
         {
           "id": "I91"
+        },
+        {
+          "id": "I2603"
         }
       ],
       "milestone": 0
@@ -123,6 +291,9 @@
       "figures": [
         {
           "id": "I63b"
+        },
+        {
+          "id": "I2604"
         }
       ],
       "milestone": 0
@@ -147,6 +318,9 @@
       "figures": [
         {
           "id": "I92"
+        },
+        {
+          "id": "I2605"
         }
       ],
       "milestone": 0
@@ -167,6 +341,9 @@
       "figures": [
         {
           "id": "I93"
+        },
+        {
+          "id": "I2606"
         }
       ],
       "milestone": 0

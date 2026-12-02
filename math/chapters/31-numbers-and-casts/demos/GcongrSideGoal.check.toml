@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-05: `gcongr` proves `a * c ≤ b * c` from `a ≤ b`
+# by the monotonicity of multiplication, which holds only when `c` is not negative. It tries to
+# prove `0 ≤ c` itself; when it cannot, it leaves that side goal for you. The same happens for
+# squares: `x ^ 2 ≤ y ^ 2` from `x ≤ y` needs `0 ≤ x`. The sidecar expects the unsolved side goal
+# of `mul_le_mul_right'`.
+expect = "unsolved"

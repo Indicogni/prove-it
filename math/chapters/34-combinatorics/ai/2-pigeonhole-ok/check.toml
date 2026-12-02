@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# AI item 34-ai2 (correct; the task asks for evidence). The assistant's theorem sits outside the
+# GAP regions (the overlay rule locks its text); the learner proves the same statement under a new
+# name, and the kill shows that six is the smallest batch the claim holds for.
+expect     = "sorry six_jobs_share_a_shard_mine kills_five_jobs"
+goal       = "pass"
+locked     = ["six_jobs_share_a_shard_mine", "kills_five_jobs"]
+kills      = ["kills_five_jobs"]
+witness    = "none reason=the statement has no hypotheses; the ids `a` are a parameter and every function is allowed"
+hypotheses = "all-used"
+search     = true

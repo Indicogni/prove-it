@@ -1,0 +1,3 @@
+35-limits/demos/IrrationalCard  IrrationalCard.lean
+elaborated: no errors
+goal met: pass  (no sorry)

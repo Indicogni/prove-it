@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/SplitInvariant  SplitInvariant.lean
+elaborated: no errors
+as expected: sorry noProof tooMuch

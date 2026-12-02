@@ -1,0 +1,58 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold bumpBucket",
+   "range": [29, 2, 29, 19],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "BucketSizes._example",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "hist : Array Nat\ni : Nat\n⊢ (bumpBucket hist i).size = hist.size",
+     "target": "(bumpBucket hist i).size = hist.size",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Array Nat", "names": ["hist"]},
+      {"value": null, "type": "Nat", "names": ["i"]}],
+     "case": null}],
+   "anchor": "p1",
+   "after":
+   [{"text":
+     "hist : Array Nat\ni : Nat\n⊢ (hist.modify i fun x => x + 1).size = hist.size",
+     "target": "(hist.modify i fun x => x + 1).size = hist.size",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Array Nat", "names": ["hist"]},
+      {"value": null, "type": "Nat", "names": ["i"]}],
+     "case": null}]},
+  {"tactic": "exact Array.size_modify",
+   "range": [30, 2, 30, 25],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "BucketSizes._example",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "hist : Array Nat\ni : Nat\n⊢ (hist.modify i fun x => x + 1).size = hist.size",
+     "target": "(hist.modify i fun x => x + 1).size = hist.size",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Array Nat", "names": ["hist"]},
+      {"value": null, "type": "Nat", "names": ["i"]}],
+     "case": null}],
+   "anchor": "p2",
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/examples/BucketSizes",
+ "decl": "BucketSizes._example"}

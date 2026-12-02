@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-03, read-the-state item 26-03-st: the direct induction for "at most one holder" on the
+# lock service fails in the `enter` case only. `ih` and the failed goal fix the holder count at one,
+# the guard asks for a grant in flight; omega lists the grant count. No run reaches such a state.
+expect = "error omega-failed"

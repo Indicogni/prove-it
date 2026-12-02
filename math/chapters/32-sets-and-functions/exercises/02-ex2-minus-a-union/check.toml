@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 32-02-ex2 core (blank proof from a locked statement). A law of set algebra and a share-policy fact,
+# each an equation of sets. `aesop` closes both and bare `simp` closes the second, so they are
+# denied with the search tactics; `tauto` stays allowed, because it needs the lesson's step before
+# it (`ext`, then `simp only` with the membership lemmas).
+expect       = "sorry diff_union_eq suspended_editors_disjoint"
+goal         = "pass"
+locked       = ["diff_union_eq", "suspended_editors_disjoint"]
+witness      = "none reason=no hypotheses: each equation holds for all sets of any type"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]

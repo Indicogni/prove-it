@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-02-st (read the proof state): the teammate's three attempts. attempt_a's counterexample is
+# real (lo = hi = 2^64 - 1); attempt_b's is potentially spurious (midSafe lo hi abstracted);
+# attempt_c proves the claim and depends on the certificate axiom (23-03). The two messages are
+# pinned (kinds missing, open-23-engine-requests §2); error recovery leaves sorryAx in a and b.
+# Answers: solutions/…/02-st-spurious-or-real/ANSWERS.toml.
+expect = "sorry ThreeAttempts.attempt_a ThreeAttempts.attempt_b"
+version_scoped = true

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "_comment": "Lesson 24-05 LAB. A copy of demos/ModelGap.lean as a teammate's pull request. The build is clean and the axioms are standard; the theorem is about decodeFrame while handle calls decodeFast (spec-mismatch). The probe runs the service on a short frame. Verdicts are real runs by ./prove dev labs.",
+  "file": "labs/models/plausible-proof/24-round-trips/FrameService.lean.txt",
+  "claim": "Proved: the frame service rejects short frames. Canonicity is proved, the build is green, standard axioms only.",
+  "tags": [
+    "correct",
+    "spec-mismatch",
+    "implemented-by-swap",
+    "sorry-hidden"
+  ],
+  "tag": "spec-mismatch",
+  "suspect": [
+    {
+      "lines": [31],
+      "why": "handle calls decodeFast. The canonicity theorem is about decodeFrame, and nothing in the file connects the two functions, so the theorem says nothing about what handle does."
+    },
+    {
+      "lines": [26],
+      "why": "decodeFast is built on List.take, which returns whatever bytes there are when fewer arrive. It accepts a short frame and hands the service the bytes that did arrive."
+    }
+  ],
+  "probes": [
+    {
+      "tool": "Lean (#eval of the service on a short frame)",
+      "code": "#eval handle [5, 7, 8]"
+    }
+  ]
+}

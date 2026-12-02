@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-02-st · model answer
+
+`h : p.val = n` has the variable `n` alone on one side, so `subst h` replaces `n` by `p.val` everywhere and removes `n` and `h`; the goal becomes `Port.parse? p.val = some p`. In the lab the equation was `⟨n, h✝⟩ = p`, with the port alone on one side, so `subst` removed `p` instead: it always removes the variable that the equation defines. After `split`, the `isTrue` case holds `p.val < 65536` and its goal `some ⟨p.val, h✝⟩ = some p` closes by `rfl`, because a pair rebuilt from `p`'s own parts is `p`. The `isFalse` case holds `¬p.val < 65536`, while `p.property` proves `p.val < 65536`; after `next hBig =>`, `exact absurd p.property hBig` closes it. `contradiction` fails there, because the proof of the bound is inside the value `p`, not a hypothesis in the context.

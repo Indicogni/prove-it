@@ -1,0 +1,7 @@
+20-programs-that-do-things/demos/HashMapDerivedBEq  HashMapDerivedBEq.lean
+elaborated: 1 error (line 25: unsolved goals)
+chapters/20-programs-that-do-things/demos/HashMapDerivedBEq.lean:25:44: error: unsolved goals
+m : Std.HashMap ClientId Nat
+c : ClientId
+⊢ (m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1
+as expected: unsolved

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-02 (LAB): the checker's looks, one line each, for the handoff (complete at look 6: four
+# new states, one re-look at the start, one look at the empty queue) and for the handoff with
+# expiry (two leaders at look 9). `looks` is `bfs` with a log; `#guard` lines pin `check` itself
+# at budgets 5 and 6 (handoff) and 6, 8 and 9 (with expiry), the same answers as the fuel facts of
+# examples/LeaseChecker.lean (handoff5, handoff6, fuel6, fuel8, fuel9). Pinned with #guard_msgs.
+expect = "pass"

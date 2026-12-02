@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for chapter 20. The flaw is a specification mismatch: the assistant proved a theorem about servedBytesSpec, a structural function over a list, while the line the program prints comes from servedBytesFast, a for loop over an array that no theorem mentions. The claim 'IO-verified' also overstates what any theorem about a pure function covers. Revealed by a human reading which function report calls."
+}

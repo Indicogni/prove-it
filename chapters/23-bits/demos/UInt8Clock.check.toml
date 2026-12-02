@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-01, figure I81 (the UInt8 clock beside the Nat line): 255 + 1 wraps to 0; 200 + 100 is 44
+# (the same value ByteArithmetic computes by hand with % 256); an oversized numeral wraps silently,
+# with no warning; `.toNat` before and after the addition gives 256 and 0; 2 ^ 64 at type UInt64 is 0.
+expect = "pass"

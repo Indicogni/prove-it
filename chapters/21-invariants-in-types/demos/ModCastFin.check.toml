@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-03 (CURRICULUM: "in core, exact_mod_cast does not turn ↑a = ↑b into a = b for Fin"). Core has
+# no norm_cast lemma for `Fin.val` equality; `Fin.ext` and `Fin.val_inj` are the tools.
+# `same_slot_cast` is kept with `sorry`.
+expect = "sorry same_slot_cast"

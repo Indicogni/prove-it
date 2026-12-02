@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-05, figure I83 (footprint 3 of 4), @readonly (`native_decide` is in the schedule's
+# readonly_only list): a per-use axiom `<decl>._native.native_decide.ax_…` asserting that the
+# compiled Decidable instance returned true. Version-scoped: worker suffix `…ax_1`, editor
+# `…ax_1_1` (as in 12-honest-statements/demos/NativeDecideAxiom), so not pinned; quote it through
+# {{fact 23-bits/demos/MidFourNative axioms}}.
+expect = "axioms MidFourNative.midSafe4_in_range._native.native_decide.ax_1"
+version_scoped = true

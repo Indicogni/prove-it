@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# AI item 30-ai1 (flawed: deprecated-name, hallucinated-lemma; revealed by an elaboration error).
+# The assistant's proof stays in output/Proof.lean.txt; the learner writes a proof of the same
+# statement that builds on the pin. Policy lesson 30-03 (README `lesson:`). Library names are the
+# point, so `search` is on, and the search tactics are denied in the answer.
+expect          = "sorry mean_le mean_le_witness"
+goal            = "pass"
+locked          = ["mean_le"]
+witness         = ["mean_le_witness"]
+witness_applies = { mean_le_witness = "mean_le" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint"]

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. Which field of the teammate's proof can no proof finish: refl, symm or trans?
+[failing_field]
+answer = ""
+
+# 2. The smallest three numbers x, y, z (smallest first) for which that field fails.
+[counterexample]
+answer = ""

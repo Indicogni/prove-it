@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-00 read-the-error: the literal stops at the first digit that is not 0 or 1, so `#eval 0b10`
+# runs (it prints 2) and the stray `2` is a parse error ("unexpected token; expected command").
+expect = "parse-error"

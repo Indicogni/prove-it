@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 36-02 read-the-error: `group` normalises with Mathlib's lemmas about `Group`; for a type that is
+# only a `MyGroup` it finds no `Group` instance to use and reports that it made no progress. The
+# message has no course kind (a Mathlib tactic; DECISIONS/open-36-requests.md), so `unclassified`.
+expect = "error unclassified `group` made no progress"

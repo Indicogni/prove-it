@@ -1,0 +1,4 @@
+32-ai2  ShiftByThree.lean  (theorem shift_bijective)
+elaborated: no errors
+math/chapters/32-sets-and-functions/ai/2-bijection-half/ShiftByThree.lean:16:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

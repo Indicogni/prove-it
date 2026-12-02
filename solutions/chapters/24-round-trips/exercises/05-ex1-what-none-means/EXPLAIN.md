@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-05-ex1 · Model answer
+
+`short_of_takeExact_none` says that when `takeExact n xs` is `none`, `xs` holds fewer than `n` items; with the supplied converse, `takeExact_none` says `none` happens exactly then. The proof is an induction on `n` that covers every `xs`, because the step reads one byte and goes on with the tail. At `0` the reader always succeeds, so the hypothesis is impossible. At `n + 1` with an empty input the length 0 is below `n + 1`; with a byte in front, `split at h` separates the inner read's two answers: `some` contradicts `h`, and in the `none` branch the induction hypothesis at the tail gives a length fact that `omega` finishes. So in the model `none` means "too few bytes" and nothing else: it never says that the bytes present are wrong. The proof does not establish anything about a decoder that reads from a socket, where too few bytes so far and a bad frame need different answers.

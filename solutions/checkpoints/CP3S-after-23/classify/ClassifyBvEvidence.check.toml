@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Questions 2 and 7: a bv_decide proof that reaches the SAT solver depends on one per-proof axiom
+# beyond the standard three (version-scoped: the suffix differs between the course worker and the
+# editor, as in chapters/23-bits/demos/BvDecideFootprint.check.toml).
+expect = "pass"
+axioms = ["propext", "Classical.choice", "Quot.sound", "ClassifyBvEvidence.capped_le._native.bv_decide.ax_1"]
+version_scoped = true

@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state attempt for 32-03-st (exercises/03-st-squares-collide). The teammate's statement is
+# false; the item's ANSWERS.toml asks about it. Anchors q1 (after `intro a b h`) and q2 (after
+# `simp only at h`) give the states the README points at.
+expect = "sorry"

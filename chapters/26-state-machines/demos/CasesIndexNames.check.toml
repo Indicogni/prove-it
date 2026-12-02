@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-01: `#print Step` says "number of parameters: 1". Every rule's conclusion starts
+# `Step s …` with the same `s`, so Lean makes that first index a parameter of the whole type, and a
+# `cases` alternative names only the other constructor arguments (here the guard). Naming the state
+# in `| deliver s hd` is refused. The message has no kind in generated/lean-kinds.json, so it is
+# pinned with `#guard_msgs`; Lean reports it and still finishes the proof (the extra name is
+# ignored), so the file passes. The `#print` pin uses `whitespace := lax` because the worker prints
+# at 100 columns and the editor at 120.
+expect = "pass"

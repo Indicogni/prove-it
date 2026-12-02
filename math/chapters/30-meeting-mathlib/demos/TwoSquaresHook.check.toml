@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Chapter 30 hook (README and 30-01). The `sorry` is the question. Answer (maintainer note, not
+# learner text): `exact two_mul_le_add_sq a b`, pinned in demos/SearchLadder.lean.
+expect = "sorry two_squares"

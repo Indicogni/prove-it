@@ -1,0 +1,3 @@
+26-state-machines/demos/DecideNeedsUnfold  DecideNeedsUnfold.lean
+elaborated: no errors
+as expected: sorry cti_inside

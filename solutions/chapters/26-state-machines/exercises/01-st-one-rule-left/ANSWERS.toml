@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 26-01-st. The states are the ones `./prove goals` prints for
+# chapters/26-state-machines/exercises/01-st-one-rule-left/OneRuleLeft.lean at anchors c1 and c2;
+# the same shapes are generated for the lesson's example at
+# generated/states/26-state-machines/examples/LeaseRules.json (anchors c1 and v1). Single strings
+# and no `lesson` field, as in 08-06-st (DECISIONS/open-07-04-answers-reference.md).
+
+[goals_c1]
+answer = "1"
+
+[guard_c1]
+answer = "0 < s.leaders"
+
+[kept_c1]
+answer = "s"
+
+[goals_c2]
+answer = "4"

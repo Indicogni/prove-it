@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 30-02 (tactic mode): at g1 (the two-squares inequality) and g2 (z added on the left of x ≤ y) of math/chapters/30-meeting-mathlib/examples/GuessedNames.lean, each candidate is a name guessed from the convention, used with exact. g1 has no search candidate and no candidate with the real name: 30-02 ends with the guesses failing, and 30-03 finds the name with exact?. ./prove dev labs runs every candidate where the file's own step starts and writes generated/labs/tactic-predictor/30-meeting-mathlib/examples/GuessedNames.json. Prompts name no answer.",
+  "anchors": [
+    {
+      "anchor": "g1",
+      "prompt": "The two-squares inequality. Does a name spelled from the convention close it?",
+      "candidates": [
+        "exact two_mul_le_sq_add_sq a b",
+        "exact sq_add_sq_ge_two_mul a b",
+        "exact four_mul_le_sq_add a b",
+        "exact sq_nonneg (a - b)"
+      ]
+    },
+    {
+      "anchor": "g2",
+      "prompt": "From h : x ≤ y, add z on the left of both sides. Which line closes it?",
+      "candidates": [
+        "exact add_le_add_left h z",
+        "exact add_le_add_right h z",
+        "exact h"
+      ]
+    }
+  ]
+}

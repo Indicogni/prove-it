@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [19, 17, 19, 23],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  ∀ (x y : DihedralGroup 4), x * y * (x * y) = x * x * (y * y)\nis false",
+     "severity": "error",
+     "range": [19, 17, 19, 23]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "NotAHom.twice",
+   "closed": [],
+   "before":
+   [{"text": "⊢ ∀ (x y : DihedralGroup 4), x * y * (x * y) = x * x * (y * y)",
+     "target": "∀ (x y : DihedralGroup 4), x * y * (x * y) = x * x * (y * y)",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "36-structures-and-blueprints/demos/NotAHom",
+ "decl": "NotAHom.twice"}

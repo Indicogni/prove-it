@@ -1,0 +1,112 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 436" role="img">
+  <title>A parity bit is a homomorphism: the received word is the sent word plus an error word, its parity is the sum of their parities, so a one-bit error is seen and a two-bit error lies in the kernel and is not seen</title>
+  <desc>Rows of eight bits, numbered 0 to 7 from the left, each followed by its parity bit, the sum of the eight bits modulo 2. At the top, the sent word v: 1 0 1 1 0 0 1 0, parity 0. Panel one, one bit flipped: the error word e is 0 0 0 0 0 1 0 0, with bit 5 outlined, and its parity is 1; below it, after an equals sign, the received word v plus e: 1 0 1 1 0 1 1 0, parity 1. A check mark and the words: seen, parity of v plus e is 0 plus 1. Panel two, two bits flipped: the error word e is 1 0 0 1 0 0 0 0, with bits 0 and 3 outlined, and its parity is 0; the received word v plus e is 0 0 1 0 0 0 1 0, parity 0, the same as sent. This panel has a dashed box with a cross and the words: not seen, e is in the kernel. Under it: parity of v plus e equals parity of v plus parity of e, and parity of e is 0.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">parity bit = sum of the bits, modulo 2</text>
+  <text class="fig-muted" x="110" y="34" text-anchor="middle">bits 0 to 7</text>
+  <text class="fig-muted" x="261" y="34" text-anchor="middle">parity</text>
+  <rect class="fig-fill" x="6" y="42" width="288" height="62" rx="10"/>
+  <text class="fig-label" x="14" y="60">SENT v</text>
+  <rect class="fig-line" x="14" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="25" y="85" text-anchor="middle">1</text>
+  <rect class="fig-line" x="40" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="51" y="85" text-anchor="middle">0</text>
+  <rect class="fig-line" x="66" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="77" y="85" text-anchor="middle">1</text>
+  <rect class="fig-line" x="92" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="103" y="85" text-anchor="middle">1</text>
+  <rect class="fig-line" x="118" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="129" y="85" text-anchor="middle">0</text>
+  <rect class="fig-line" x="144" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="155" y="85" text-anchor="middle">0</text>
+  <rect class="fig-line" x="170" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="181" y="85" text-anchor="middle">1</text>
+  <rect class="fig-line" x="196" y="70" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="207" y="85" text-anchor="middle">0</text>
+  <rect class="fig-line" x="246" y="70" width="30" height="22" rx="3"/>
+  <text class="fig-goal" x="261" y="85" text-anchor="middle">0</text>
+  <rect class="fig-fill" x="6" y="114" width="288" height="138" rx="10"/>
+  <text class="fig-label" x="14" y="132">+ ERROR e: bit 5 flipped</text>
+  <rect class="fig-line" x="14" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="25" y="155" text-anchor="middle">0</text>
+  <rect class="fig-line" x="40" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="51" y="155" text-anchor="middle">0</text>
+  <rect class="fig-line" x="66" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="77" y="155" text-anchor="middle">0</text>
+  <rect class="fig-line" x="92" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="103" y="155" text-anchor="middle">0</text>
+  <rect class="fig-line" x="118" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="129" y="155" text-anchor="middle">0</text>
+  <rect class="fig-line-accent" x="144" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="155" y="155" text-anchor="middle">1</text>
+  <rect class="fig-line" x="170" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="181" y="155" text-anchor="middle">0</text>
+  <rect class="fig-line" x="196" y="140" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="207" y="155" text-anchor="middle">0</text>
+  <rect class="fig-line" x="246" y="140" width="30" height="22" rx="3"/>
+  <text class="fig-goal" x="261" y="155" text-anchor="middle">1</text>
+  <text class="fig-label" x="14" y="182">= RECEIVED v + e</text>
+  <rect class="fig-line" x="14" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="25" y="205" text-anchor="middle">1</text>
+  <rect class="fig-line" x="40" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="51" y="205" text-anchor="middle">0</text>
+  <rect class="fig-line" x="66" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="77" y="205" text-anchor="middle">1</text>
+  <rect class="fig-line" x="92" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="103" y="205" text-anchor="middle">1</text>
+  <rect class="fig-line" x="118" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="129" y="205" text-anchor="middle">0</text>
+  <rect class="fig-line-accent" x="144" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="155" y="205" text-anchor="middle">1</text>
+  <rect class="fig-line" x="170" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="181" y="205" text-anchor="middle">1</text>
+  <rect class="fig-line" x="196" y="190" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="207" y="205" text-anchor="middle">0</text>
+  <rect class="fig-line" x="246" y="190" width="30" height="22" rx="3"/>
+  <text class="fig-goal" x="261" y="205" text-anchor="middle">1</text>
+  <text class="fig-closed" x="14" y="230">✓ seen: parity 0 + 1 = 1, sent 0</text>
+  <text class="fig-muted" x="14" y="244">parity(v + e) = parity(v) + parity(e)</text>
+  <rect class="fig-fill" x="6" y="262" width="288" height="166" rx="10"/>
+  <text class="fig-label" x="14" y="280">+ ERROR e: bits 0 and 3 flipped</text>
+  <rect class="fig-line-accent" x="14" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="25" y="303" text-anchor="middle">1</text>
+  <rect class="fig-line" x="40" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="51" y="303" text-anchor="middle">0</text>
+  <rect class="fig-line" x="66" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="77" y="303" text-anchor="middle">0</text>
+  <rect class="fig-line-accent" x="92" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="103" y="303" text-anchor="middle">1</text>
+  <rect class="fig-line" x="118" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="129" y="303" text-anchor="middle">0</text>
+  <rect class="fig-line" x="144" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="155" y="303" text-anchor="middle">0</text>
+  <rect class="fig-line" x="170" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="181" y="303" text-anchor="middle">0</text>
+  <rect class="fig-line" x="196" y="288" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="207" y="303" text-anchor="middle">0</text>
+  <rect class="fig-line" x="246" y="288" width="30" height="22" rx="3"/>
+  <text class="fig-goal" x="261" y="303" text-anchor="middle">0</text>
+  <text class="fig-label" x="14" y="330">= RECEIVED v + e</text>
+  <rect class="fig-line-accent" x="14" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="25" y="353" text-anchor="middle">0</text>
+  <rect class="fig-line" x="40" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="51" y="353" text-anchor="middle">0</text>
+  <rect class="fig-line" x="66" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="77" y="353" text-anchor="middle">1</text>
+  <rect class="fig-line-accent" x="92" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="103" y="353" text-anchor="middle">0</text>
+  <rect class="fig-line" x="118" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="129" y="353" text-anchor="middle">0</text>
+  <rect class="fig-line" x="144" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="155" y="353" text-anchor="middle">0</text>
+  <rect class="fig-line" x="170" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="181" y="353" text-anchor="middle">1</text>
+  <rect class="fig-line" x="196" y="338" width="22" height="22" rx="3"/>
+  <text class="fig-ink" x="207" y="353" text-anchor="middle">0</text>
+  <rect class="fig-line" x="246" y="338" width="30" height="22" rx="3"/>
+  <text class="fig-goal" x="261" y="353" text-anchor="middle">0</text>
+  <rect class="fig-arrow dead" x="10" y="370" width="280" height="24" rx="6"/>
+  <text class="fig-failed" x="150" y="386" text-anchor="middle">✗ not seen: e is in the kernel</text>
+  <text class="fig-muted" x="14" y="410">parity(e) = 0, so</text>
+  <text class="fig-muted" x="14" y="424">parity(v + e) = parity(v)</text>
+</svg>

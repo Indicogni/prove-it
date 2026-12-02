@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 31-03-ex2 core (stage III: blank proof from a statement). Four statements about a range
+# `lo ≤ hi`: two over `ℝ`, one over `ℕ` where `/` rounds down, and one strict. The three theorems
+# with a hypothesis each have a witness that applies them.
+expect          = "sorry mid_between mid_between_nat mid_dist half_gap_pos mid_between_witness mid_between_nat_witness half_gap_pos_witness"
+goal            = "pass"
+locked          = ["mid_between", "mid_between_nat", "mid_dist", "half_gap_pos", "mid_between_witness", "mid_between_nat_witness", "half_gap_pos_witness"]
+witness         = ["mid_between_witness", "mid_between_nat_witness", "half_gap_pos_witness"]
+witness_applies = { mid_between_witness = "mid_between", mid_between_nat_witness = "mid_between_nat", half_gap_pos_witness = "half_gap_pos" }
+hypotheses      = "all-used"

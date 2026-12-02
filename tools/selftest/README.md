@@ -262,6 +262,7 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 268-ai-check-empty-folder | regression red team: `ai-check` on an empty folder | usage problem naming the folder, exit 2 |
 | 269-math-instance-breaks-witness | regression red team, math: a learner `local instance` for `≤ ℝ` | fail (statement lock); the kernel-rejected course witness is named as not compiling |
 | 271-ai-check-unused-hypothesis | spine audit (chapter 12 pr3): `ai-check` without a contract on a theorem whose hypotheses clash | advice names the unused hypothesis and lesson 12-02; the summary never reads "no problems found"; exit 0 |
+| 272-witness-own-error | policy-engine capstone review: a witness whose own proof has an error (`exact trivial` where the goal is `False`) | fail; "has an error (see above)", never "the proof still contains `sorry`" |
 
 The attack corpus adds 48 rows (`attacks/README.md`; 48–51 from red-team round 1: a learner
 `namespace Hidden` or `«Hidden»` copy of the definition, a namespace escape that moves the hidden

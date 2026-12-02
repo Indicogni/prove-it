@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# 33-01-ex1 warm-up (stage III: modify). The worked multiple of six is supplied outside the GAPs;
+# the learner adapts it to two statements. `omega` reads numeral divisors and would close the first
+# statement without a witness, so it is denied; the search tactics are denied for the same reason.
+# Each witness applies its theorem to numbers whose hypothesis holds. `search = false` (fixer round
+# 1): the reference names no library constant, so a Mathlib lemma that skips the witness is refused;
+# the spine lemmas that would do the same are denied by name.
+expect          = "sorry five_dvd_of_ten_dvd dvd_mul_of_dvd' five_dvd_of_ten_dvd_witness dvd_mul_of_dvd'_witness"
+goal            = "pass"
+locked          = ["five_dvd_of_ten_dvd", "dvd_mul_of_dvd'", "five_dvd_of_ten_dvd_witness", "dvd_mul_of_dvd'_witness"]
+witness         = ["five_dvd_of_ten_dvd_witness", "dvd_mul_of_dvd'_witness"]
+witness_applies = { five_dvd_of_ten_dvd_witness = "five_dvd_of_ten_dvd", "dvd_mul_of_dvd'_witness" = "dvd_mul_of_dvd'" }
+hypotheses      = "all-used"
+search          = false
+tactics_deny    = ["omega", "exact?", "apply?", "hint", "aesop"]
+constructs_deny        = ["Nat.dvd_trans", "Nat.dvd_mul_right", "Dvd.dvd.mul_left", "Dvd.dvd.mul_right"]
+constructs_deny_reason = "hand back a witness with its equation, as the model does"

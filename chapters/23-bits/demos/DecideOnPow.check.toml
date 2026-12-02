@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-05: decide's evaluation in the elaborator unfolds `2 ^ 64` at type UInt64 and reaches the
+# recursion limit; DecideKernelOnPow closes the same claim with decide +kernel and no axioms.
+# The kind max-recursion is in generated/lean-kinds.json.
+expect = "error max-recursion"

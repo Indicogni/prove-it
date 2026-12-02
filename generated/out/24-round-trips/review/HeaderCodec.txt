@@ -1,0 +1,3 @@
+24-review  HeaderCodec.lean  (theorem headerSpec_decodeHeader, statement HeaderSpec)
+elaborated: no errors
+starter state: as shipped, as expected (survives HeaderSpec); fill the GAP regions next

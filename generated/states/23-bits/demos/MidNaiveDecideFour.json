@@ -1,0 +1,31 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [16, 2, 16, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `decide` proved that the proposition\n  ∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midNaive4 lo hi ∧ midNaive4 lo hi ≤ hi\nis false",
+     "severity": "error",
+     "range": [16, 2, 16, 8]}],
+   "label": null,
+   "kind": "decide",
+   "failed": true,
+   "decl": "MidNaiveDecideFour.midNaive4_in_range",
+   "closed": [],
+   "before":
+   [{"text":
+     "⊢ ∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midNaive4 lo hi ∧ midNaive4 lo hi ≤ hi",
+     "target":
+     "∀ (lo hi : BitVec 4), lo ≤ hi → lo ≤ midNaive4 lo hi ∧ midNaive4 lo hi ≤ hi",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/MidNaiveDecideFour",
+ "decl": "MidNaiveDecideFour.midNaive4_in_range"}

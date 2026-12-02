@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-01 read-the-error: omega reads `a.toNat` and `b.toNat` as atoms (it knows they are naturals),
+# but `h : a ≤ b` is a UInt64 comparison it cannot read, so the counterexample it reports has
+# a.toNat > b.toNat. The fix rewrites h with UInt64.le_iff_toNat_le first (ToNatCards).
+expect = "error omega-failed"

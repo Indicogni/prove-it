@@ -1,0 +1,4 @@
+20-01-st  ClientErrors.lean
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/01-st-read-a-desugared-loop/ClientErrors.lean:23:4: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry ClientErrors.lastClientError); fill the GAP regions next

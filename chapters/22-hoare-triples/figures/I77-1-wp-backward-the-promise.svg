@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 328" role="img">
+  <title>Frame 1: the weakest precondition starts from the promise Q, after the last statement, and works toward the start</title>
+  <desc>Frame 1 of the backward pass, the weakest precondition of the payment program charge. The program is drawn as three statement cards, top to bottom: fee := amount * 3 / 100; if fee > 500 then fee := 500; total := amount + fee. Below the last card sits the promise Q: total ≤ amount + 500. An arrow on the left, labelled wp, points up: the condition is carried from the end of the program back to its start. In this frame only Q is filled in, in the accent colour; the gaps above each card hold a question mark. Note under the cards: start at the end, with the promise Q; then carry it up, statement by statement.</desc>
+  <defs>
+    <marker id="i77ah1" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="14">FRAME 1: WP STARTS FROM THE PROMISE</text>
+  <path class="fig-arrow" d="M16 274 V34" marker-end="url(#i77ah1)"/>
+  <text class="fig-label" x="16" y="292" text-anchor="middle">wp</text>
+  <g class="fig-card"><rect x="28" y="88" width="264" height="24" rx="5"/></g>
+  <text class="fig-goal" x="40" y="104">fee := amount * 3 / 100</text>
+  <g class="fig-card"><rect x="28" y="180" width="264" height="24" rx="5"/></g>
+  <text class="fig-goal" x="40" y="196">if fee &gt; 500 then fee := 500</text>
+  <g class="fig-card"><rect x="28" y="234" width="264" height="24" rx="5"/></g>
+  <text class="fig-goal" x="40" y="250">total := amount + fee</text>
+  <text class="fig-muted" x="32" y="52">?</text>
+  <text class="fig-muted" x="32" y="148">?</text>
+  <text class="fig-muted" x="32" y="224">?</text>
+  <text class="fig-label" x="32" y="276">Q: total ≤ amount + 500</text>
+  <text class="fig-ink" x="158" y="306" text-anchor="middle">start at the end, with the promise Q</text>
+  <text class="fig-muted" x="158" y="320" text-anchor="middle">then carry it up, statement by statement</text>
+</svg>

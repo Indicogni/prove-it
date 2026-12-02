@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full. Read the teammate's
+# attempt, math/chapters/33-number-theory/demos/MissingZeroAttempt.lean, first.
+
+# 1. The anchor of the step after which no tactic could finish the proof: z1 or z2.
+[dead_step]
+answer = ""
+
+# 2. The value of m that makes the goal left at the `sorry` false. Write the number.
+[breaking_value]
+answer = ""

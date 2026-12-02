@@ -1,0 +1,5 @@
+34-ai2  ShardAudit.lean  (theorem six_jobs_share_a_shard_mine, theorem kills_five_jobs)
+elaborated: no errors
+math/chapters/34-combinatorics/ai/2-pigeonhole-ok/ShardAudit.lean:16:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/ai/2-pigeonhole-ok/ShardAudit.lean:24:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

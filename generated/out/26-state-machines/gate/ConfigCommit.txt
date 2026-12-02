@@ -1,0 +1,10 @@
+26-gate  ConfigCommit.lean  (theorem inv_start, theorem inv_all_committed, theorem inv_step, theorem inv_agreement, theorem agreement, theorem mutant_disagrees, def Inv)
+elaborated: no errors
+chapters/26-state-machines/gate/ConfigCommit.lean:199:4: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/ConfigCommit.lean:206:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/ConfigCommit.lean:211:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/ConfigCommit.lean:216:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/ConfigCommit.lean:221:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/ConfigCommit.lean:226:8: warning: declaration uses `sorry`
+chapters/26-state-machines/gate/ConfigCommit.lean:231:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Inv inv_start inv_all_committed inv_step inv_agreement agreement mutant_disagrees); fill the GAP regions next

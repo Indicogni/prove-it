@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 22-03 warm-up (stage III, §3.3): the loop rule's step obligation for a supplied invariant. The
+# start and finish bullets are supplied. The witness is supplied text outside the GAP: it drains a
+# batch of three jobs through `drain_done.holds` (witness_applies reads the head constant, which
+# is the projection `Triple.holds`, so it is not set; the overlay rule locks the witness proof).
+expect     = "sorry drain_done drain_done_witness"
+goal       = "pass"
+locked     = ["drain_done"]
+witness    = ["drain_done_witness"]
+hypotheses = "all-used"

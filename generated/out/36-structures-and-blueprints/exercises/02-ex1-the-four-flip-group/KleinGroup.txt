@@ -1,0 +1,10 @@
+36-02-ex1  KleinGroup.lean  (theorem klein_mul_assoc, theorem klein_one_mul, theorem klein_mul_one, theorem klein_inv_mul_cancel, theorem klein_sq, theorem klein_identity, theorem square_diff)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/02-ex1-the-four-flip-group/KleinGroup.lean:48:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/02-ex1-the-four-flip-group/KleinGroup.lean:55:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/02-ex1-the-four-flip-group/KleinGroup.lean:61:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/02-ex1-the-four-flip-group/KleinGroup.lean:67:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/02-ex1-the-four-flip-group/KleinGroup.lean:83:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/02-ex1-the-four-flip-group/KleinGroup.lean:89:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/02-ex1-the-four-flip-group/KleinGroup.lean:96:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry klein_mul_assoc klein_one_mul klein_mul_one klein_inv_mul_cancel instGroupKlein klein_sq klein_identity square_diff); fill the GAP regions next

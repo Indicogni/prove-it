@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-01-ex2 · Model answer
+
+`RoundTrip dec` says: for every payload shorter than 256 bytes, `dec (encodeFrame payload) = some payload`. The cap is needed because the length byte keeps the length only below 256; without it the statement is false for every decoder of this format, and the proof stops at the rewrite with `toNat_lenByte`, which needs `h`. Saying `= some payload`, and not only "the result is not `none`", is what rejects the decoders that drop, reverse or replace the payload. The statement says nothing about byte strings `encodeFrame` never writes, so `decodeLoose`, which accepts short frames and trailing bytes, satisfies it too. It was tested on four payloads against four hand-written wrong decoders and the systematic ones; it is proved only for `decodeExact`.

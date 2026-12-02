@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 25-01 read-the-error: `decide` evaluates one point of the delete square and reports the
+# proposition false. The three #guard tests above it pass (M73: outputs match on the tests).
+expect = "error decide-failed"

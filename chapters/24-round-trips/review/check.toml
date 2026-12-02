@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text); the flaw and its fix are described in the protected mirror
+# (solutions/chapters/24-round-trips/review/REVIEW-ANSWER.md). Review 24 (AUTHORING §7.11): one
+# flaw, in the teammate's statement. As shipped, the starter proves `headerSpec_decodeHeader`, and
+# check 17 runs on the `-- @shipped` regions and names the surviving hand and systematic mutants:
+# that is the outcome `survives HeaderSpec` (DECISIONS/open-12-gate-requests.md §3). `search = true`
+# only so that a learner's helper may name the byte lemmas the file's own lemmas use
+# (DECISIONS/open-24-construct-rows.md); the reference fix names only the file's lemmas.
+# Policy: lesson 24-05.
+expect             = "survives HeaderSpec"
+goal               = "pass"
+locked             = ["headerSpec_decodeHeader"]
+learner_statements = ["HeaderSpec"]
+vocabulary         = ["HeaderCodec.encodeHeader", "HAppend.hAppend", "Prod.fst", "Prod.snd", "Membership.mem", "Option.some"]
+mutation           = { spec = "HeaderSpec", impl = "decodeHeader", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses of its own; headerSpec_decodeHeader shows it holds for decodeHeader"
+hypotheses         = "all-used"
+axioms             = "standard"
+search             = true

@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 31-03-st, read from generated/out/31-numbers-and-casts/demos/MidpointWrongTool.txt.
+# 1: linarith negates the goal `lo ≤ (lo + hi) / 2` and adds it as the unnamed hypothesis `a✝`;
+# the engine trims and collapses runs of spaces, so the line is listed with and without spaces
+# around its operators and with or without the name `a✝ :`. 2: the first sentence after
+# "omega could not prove the goal:". 3: C, linarith treats the natural-number division
+# `(lo + hi) / 2` as one unknown (it cancels division by numerals only in fields), and the claim
+# is true, so A is wrong; it listed `h` among the hypotheses it worked with, so B is wrong.
+# 4: B, omega works on facts about ℕ and ℤ, and every fact here is about ℝ; it converts nothing to
+# integers (no constraints at all), so A is wrong; the claim is true over ℝ (the linarith proof in
+# demos/MidpointTwoTools.lean), so C is wrong.
+
+# 1. The hypothesis in linarith's report that the theorem did not state.
+[negated_goal]
+answer = ["a✝ : (lo + hi) / 2 < lo", "(lo + hi) / 2 < lo", "(lo+hi)/2<lo", "(lo + hi)/2<lo", "(lo+hi) / 2<lo", "(lo+hi)/2 < lo", "a✝:(lo+hi)/2<lo", "(lo + hi) / 2<lo", "(lo + hi)/2 < lo", "(lo+hi) / 2 < lo", "a✝ :(lo+hi)/2<lo", "a✝: (lo+hi)/2<lo", "a✝ : (lo+hi)/2<lo", "a✝:(lo + hi)/2<lo", "a✝:(lo+hi) / 2<lo", "a✝:(lo+hi)/2 < lo", "a✝ :(lo + hi)/2<lo", "a✝ :(lo+hi) / 2<lo", "a✝ :(lo+hi)/2 < lo", "a✝: (lo + hi)/2<lo", "a✝: (lo+hi) / 2<lo", "a✝: (lo+hi)/2 < lo", "a✝ : (lo + hi)/2<lo", "a✝ : (lo+hi) / 2<lo", "a✝ : (lo+hi)/2 < lo", "a✝:(lo + hi) / 2<lo", "a✝:(lo + hi)/2 < lo", "a✝:(lo+hi) / 2 < lo", "a✝ :(lo + hi) / 2<lo", "a✝ :(lo + hi)/2 < lo", "a✝ :(lo+hi) / 2 < lo", "a✝: (lo + hi) / 2<lo", "a✝: (lo + hi)/2 < lo", "a✝: (lo+hi) / 2 < lo", "a✝ : (lo + hi) / 2<lo", "a✝ : (lo + hi)/2 < lo", "a✝ : (lo+hi) / 2 < lo", "a✝:(lo + hi) / 2 < lo", "a✝ :(lo + hi) / 2 < lo", "a✝: (lo + hi) / 2 < lo"]
+lesson = "31-03"
+hint = "read the lines under the first error: one hypothesis is not in the statement of lo_le_mid_nat"
+
+# 2. The first sentence of omega's explanation, up to its first full stop.
+[omega_reason]
+answer = ["No usable constraints found", "No usable constraints found.", "no usable constraints found", "no usable constraints found."]
+lesson = "31-03"
+hint = "read the line after 'omega could not prove the goal:' in the second error"
+
+# 3. Why linarith failed on the natural-number midpoint: one letter.
+[why_linarith]
+answer = ["C", "c"]
+lesson = "31-03"
+hint = "is the claim true on ℕ? did linarith see h? what does / mean on ℕ?"
+
+# 4. Why omega failed on the real-number midpoint: one letter.
+[why_omega]
+answer = ["B", "b"]
+lesson = "31-03"
+hint = "what type are lo and hi in the second theorem?"

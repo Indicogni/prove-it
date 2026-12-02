@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 22-01-st (read the state): three answers about runs of `charge` and `search`, graded against the
+# protected ANSWERS.toml in the solutions mirror, and one locked closed run.
+expect     = "sorry small_three"
+goal       = "pass"
+locked     = ["small_three"]
+witness    = "none reason=a closed run with no hypotheses"
+hypotheses = "all-used"

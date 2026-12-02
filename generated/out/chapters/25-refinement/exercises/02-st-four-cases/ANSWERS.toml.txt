@@ -1,0 +1,2 @@
+25-02-st  ANSWERS.toml  (goals_after_split, bound_in_mixed_case, no_bound_case, mixed_case_happens)
+starter state: no answer yet; write one for goals_after_split, bound_in_mixed_case, no_bound_case, mixed_case_happens

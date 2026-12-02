@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# CP3-S states task 2: the teammate's attempt, read in the editor or with `./prove goals`. It
+# stops with an error on purpose; the task README says what to look for.
+expect = "error omega-failed"

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Policy-engine capstone, part 1, graded by
+# `./prove check --capstone policy-engine` at the capstone's step on the software path
+# (`capstone-policy-engine`, site/paths.json). Every statement is locked: the meaning of `anyMatch`,
+# the engine's three rules, the two order rules, and five statements about three wrong engines
+# (two "still holds" and three kills, CURRICULUM §4.12 "order independence"). Each rule with a
+# hypothesis has a locked witness on the team's pack that must apply it (`witness_applies`), so a
+# bare `decide` cannot stand in. Hand mutants under solutions/…/engine/mutants are attacks
+# (scripts/ci/gate-attacks.mjs). `tactics_require` asks for the induction on the proof of `~` in
+# `authorize_perm`: `grind` alone closes the membership goal from `h : ps ~ qs` with the library's
+# permutation facts, which the course has not introduced (mutant M7). Design record:
+# AUDIT-LOG/policy-engine-capstone.md.
+expect             = "sorry anyMatch_iff default_deny forbid_wins permit_allows authorize_congr authorize_perm allow_witness deny_witness forbid_wins_witness perm_witness dup_witness permitWins_default_deny permitWins_killed openByDefault_killed firstMatch_default_deny firstMatch_killed"
+goal               = "pass"
+locked             = ["anyMatch_iff", "default_deny", "forbid_wins", "permit_allows", "authorize_congr", "authorize_perm", "permitWins_default_deny", "permitWins_killed", "openByDefault_killed", "firstMatch_default_deny", "firstMatch_killed"]
+witness            = ["allow_witness", "deny_witness", "forbid_wins_witness", "perm_witness", "dup_witness"]
+witness_applies    = { allow_witness = "permit_allows", deny_witness = "default_deny", forbid_wins_witness = "forbid_wins", perm_witness = "authorize_perm", dup_witness = "authorize_congr" }
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"
+tactics_require    = { authorize_perm = ["induction"] }

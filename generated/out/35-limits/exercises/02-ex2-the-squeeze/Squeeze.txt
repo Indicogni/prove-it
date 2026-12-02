@@ -1,0 +1,10 @@
+35-02-ex2  Squeeze.lean  (theorem holds_half, theorem holds_late, theorem holds_const, theorem kills_above, theorem kills_below, theorem tendsTo_squeeze, def EventuallyBetween)
+elaborated: no errors
+math/chapters/35-limits/exercises/02-ex2-the-squeeze/Squeeze.lean:48:4: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/02-ex2-the-squeeze/Squeeze.lean:58:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/02-ex2-the-squeeze/Squeeze.lean:64:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/02-ex2-the-squeeze/Squeeze.lean:70:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/02-ex2-the-squeeze/Squeeze.lean:76:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/02-ex2-the-squeeze/Squeeze.lean:82:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/02-ex2-the-squeeze/Squeeze.lean:91:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

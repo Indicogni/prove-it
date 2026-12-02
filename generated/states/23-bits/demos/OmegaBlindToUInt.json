@@ -1,0 +1,31 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "omega",
+   "range": [12, 2, 12, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 1\nwhere\n c := ↑a.toNat\n d := ↑b.toNat",
+     "severity": "error",
+     "range": [12, 2, 12, 7]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "OmegaBlindToUInt.toNat_le_of_le",
+   "closed": [],
+   "before":
+   [{"text": "a b : UInt64\nh : a ≤ b\n⊢ a.toNat ≤ b.toNat",
+     "target": "a.toNat ≤ b.toNat",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["a", "b"]},
+      {"value": null, "type": "a ≤ b", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/OmegaBlindToUInt",
+ "decl": "OmegaBlindToUInt.toNat_le_of_le"}

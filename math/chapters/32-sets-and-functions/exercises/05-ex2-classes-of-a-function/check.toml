@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-05-ex2 core (stage III: blank proof from a locked statement). The setoid and the lifted function
+# are supplied; the learner proves the three facts with the quotient's rules. Search and whole-goal
+# automation are denied. No theorem has a hypothesis beyond a function and elements of its domain.
+expect       = "sorry mk_eq_iff classValue_mk classValue_injective"
+goal         = "pass"
+locked       = ["mk_eq_iff", "classValue_mk", "classValue_injective"]
+witness      = "none reason=no hypotheses beyond a function and elements of its domain"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "exact?", "apply?", "hint"]

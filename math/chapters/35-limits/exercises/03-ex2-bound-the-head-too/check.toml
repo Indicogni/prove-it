@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# 35-03-ex2 core, a kills item (stage IV, blank page including the statement): the learner writes
+# `Bounded a` and proves the locked theorems about it. `kills_counting` refutes a lower bound
+# alone and `kills_below` an upper bound alone; `holds_alt` and the family `holds_const` refute
+# an always-false statement and a list of the named sequences; `bounded_of_tendsTo` is the
+# head-and-tail argument, the item's skill. `bounds_every_term` (fixer round 2) makes the skill
+# unavoidable: on ℕ a statement that bounds only the terms from some index on is equivalent to the
+# right one, so no kill separates them, and such a statement has to bound the head there, with
+# `prefix_bounded`. The witnesses apply both theorems to constant sequences.
+# Item-wide `constructs_deny`, helpers included, names the limit and boundedness routes (AUDIT-LOG/35,
+# fixer rounds 1 and 2). Vacuity guard: `./prove dev vacuity 35-03-ex2`.
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["Bounded"]
+locked          = ["prefix_bounded", "holds_const", "holds_alt", "kills_counting", "kills_below", "bounded_of_tendsTo", "bounds_every_term"]
+kills           = ["holds_const", "holds_alt", "kills_counting", "kills_below", "bounded_of_tendsTo", "bounds_every_term"]
+vocabulary      = ["abs", "Real.lattice"]
+witness         = ["bounded_of_tendsTo_witness", "bounds_every_term_witness"]
+witness_applies = { bounded_of_tendsTo_witness = "bounded_of_tendsTo", bounds_every_term_witness = "bounds_every_term" }
+hypotheses      = "all-used"
+search          = true # until DECISIONS/open-35-construct-rows.md lands
+# The deny list refuses the named library routes only (fixer round 2): the grader reads the names a
+# learner writes, so an unlisted lemma whose statement mentions `Filter.Tendsto` still passes. Request
+# for a check on the statements of the constants used: DECISIONS/open-35-type-based-deny.md.
+constructs_deny = ["Filter.Tendsto", "Filter.Eventually", "Metric.tendsto_atTop", "Metric.tendsto_nhds", "Metric.isBounded_range_of_tendsto", "Filter.Tendsto.bddAbove_range", "Filter.Tendsto.bddBelow_range", "CauchySeq.isBounded_range", "Bornology.IsBounded", "BddAbove", "BddBelow", "Filter.Tendsto.add", "Filter.Tendsto.mul", "Filter.Tendsto.mul_const", "Filter.Tendsto.const_mul", "Filter.Tendsto.comp", "Filter.Tendsto.eventually", "Filter.Tendsto.eventually_lt_const", "Filter.Tendsto.eventually_const_lt", "Filter.eventually_atTop", "Filter.tendsto_atTop'", "Filter.tendsto_add_atTop_nat", "Metric.tendsto_atTop'", "tendsto_order", "tendsto_nhds_unique", "tendsto_one_div_atTop_nhds_zero_nat", "tendsto_one_div_add_atTop_nhds_zero_nat", "tendsto_inv_atTop_nhds_zero_nat", "tendsto_const_div_atTop_nhds_zero_nat"]
+constructs_deny_reason = "this exercise asks for the head-and-tail bound by hand; Mathlib's boundedness lemmas skip it"

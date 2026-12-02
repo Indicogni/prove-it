@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 26-00-ex2. Fence after each write: 1, 2, 2, 2, 3, 3. The rule is the one
+# of FenceRuns.fenced and of 26-04's Step.accept (`s.fence ≤ k`), so a token equal to the fence is
+# accepted. Plausible wrong answers and what they show: w3 = "refuse" (the rule read as "token
+# above the fence"), w4 or w6 = "accept" (no fencing, or the token compared with the write
+# before it rather than with the fence), fence_after = "2" (the fence taken as the last token to
+# arrive, refused writes included).
+
+[w1]
+answer = ["accept", "accepted", "Accept"]
+lesson = "26-00"
+hint = "the fence starts at 0; compare the token with it"
+
+[w2]
+answer = ["accept", "accepted", "Accept"]
+lesson = "26-00"
+hint = "compare the token with the fence after W1"
+
+[w3]
+answer = ["accept", "accepted", "Accept"]
+lesson = "26-00"
+hint = "the rule refuses only a token lower than the fence; a token equal to it comes from the same lease writing again"
+
+[w4]
+answer = ["refuse", "refused", "Refuse"]
+lesson = "26-00"
+hint = "compare the token with the fence at that moment, the highest token accepted so far, not with the write just before"
+
+[w5]
+answer = ["accept", "accepted", "Accept"]
+lesson = "26-00"
+hint = "compare the token with the fence after W4"
+
+[w6]
+answer = ["refuse", "refused", "Refuse"]
+lesson = "26-00"
+hint = "a copy of an old write carries the old token; compare it with the fence after W5"
+
+[fence_after]
+answer = "3"
+lesson = "26-00"
+hint = "the fence changes only when a write is accepted, and it never goes down"

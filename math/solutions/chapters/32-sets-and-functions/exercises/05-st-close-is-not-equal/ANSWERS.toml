@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 32-05-st. The states are the ones `./prove goals` prints for
+# demos/WithinOneAttempt.lean (anchors t1 and t2). Answers are compared after trimming, collapsing
+# spaces and dropping spaces next to operators and brackets.
+
+# 1. Which field of the teammate's proof can no proof finish: refl, symm or trans?
+[failing_field]
+answer = ["trans", "transitivity", "transitive", "Equivalence.trans"]
+lesson = "32-05"
+hint = "read the goal after the line that ends `-- @at t2`: does it follow from the two hypotheses for every x, y and z?"
+
+# 2. The smallest three numbers x, y, z (smallest first) for which that field fails.
+[counterexample]
+answer = ["0 1 2", "0, 1, 2", "0,1,2", "x=0 y=1 z=2", "x = 0, y = 1, z = 2"]
+lesson = "32-05"
+hint = "y must be within one of x and within one of z; how far apart can x and z then be?"

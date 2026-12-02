@@ -1,0 +1,4 @@
+33-03-ex2  EuclidList.lean  (theorem exists_prime_not_mem, theorem exists_prime_not_mem_witness)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/03-ex2-euclids-own-words/EuclidList.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry exists_prime_not_mem exists_prime_not_mem_witness); fill the GAP regions next

@@ -1,0 +1,5 @@
+25-02-ex2  PushContract.lean  (theorem spec_ref, statement spec)
+elaborated: no errors
+chapters/25-refinement/exercises/02-ex2-the-push-contract/PushContract.lean:81:4: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/02-ex2-the-push-contract/PushContract.lean:86:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

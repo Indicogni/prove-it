@@ -95,13 +95,20 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
   let bad := (axiomsOf c.graded n).filter (!allowed.contains ·.toString)
   if bad.isEmpty then
     #[Finding.mk' check .pass s!"{passWhat}axioms within the allow-list" (decl := n.toString) (line := line)]
-  else bad.map fun a =>
+  else
+  -- a `sorry` in `n` itself when Lean reported an error inside it is the one error recovery put
+  -- there, not one the learner wrote (policy-engine capstone review: a failed `decide` in a witness
+  -- read "the proof still contains `sorry`")
+  let own := fun (a : Name) => if a == ``sorryAx && hasError c.gradedOut n
+    then s!"`{shortName n}` has an error (see above); Lean put a `sorry` in place of the proof that fails, so there is no `sorry` of yours to look for"
+    else axiomMessage a allowed
+  bad.map fun a =>
     let srcs := if a == ``sorryAx then sorrySources c n else #[]
     let other := srcs.filter (· != userDecl n)
     match other[0]? with
     | some h =>
       if srcs.contains (userDecl n) then
-        Finding.mk' check .fail (what ++ axiomMessage a allowed) (decl := n.toString)
+        Finding.mk' check .fail (what ++ own a) (decl := n.toString)
           (line := line) (lesson := c.lessonOf? n)
       else
         let hl := lineOf c.gradedOut h
@@ -110,7 +117,7 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
           else s!"`{shortName h}`{at_} still contains `sorry`, and `{shortName n}` uses it"
         Finding.mk' check .fail s!"{what}{msg}"
           (decl := h.toString) (line := hl.orElse fun _ => line) (lesson := c.lessonOf? n)
-    | none => Finding.mk' check .fail (what ++ axiomMessage a allowed) (decl := n.toString)
+    | none => Finding.mk' check .fail (what ++ own a) (decl := n.toString)
         (line := line) (lesson := c.lessonOf? n)
 
 /-- The axiom rows of the report: every graded theorem that `Graded.lean` declares (a locked

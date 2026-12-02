@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 33-01-ex2 core (stage III: blank proof from a locked statement; helpers region after the supplied
+# definition). The converse of the lesson's eq_mul_of_quotientIfDivides. No `0 < d` hypothesis is
+# needed: `0 ∣ n` forces `n = 0`, and `0 % 0 = 0`. The search tactics are denied so the learner
+# opens the `if` and reads both branches.
+expect          = "sorry quotientIfDivides_of_dvd quotientIfDivides_of_dvd_witness"
+goal            = "pass"
+locked          = ["quotientIfDivides_of_dvd", "quotientIfDivides_of_dvd_witness"]
+witness         = ["quotientIfDivides_of_dvd_witness"]
+witness_applies = { quotientIfDivides_of_dvd_witness = "quotientIfDivides_of_dvd" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "hint", "aesop"]

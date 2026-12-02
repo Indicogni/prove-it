@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 22-03-st: the teammate's failed attempt, read in the editor. Anchor u1 is the state of the
+# obligation that fails, before the tactic that fails on it.
+expect = "error omega-failed"

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-04-ex1 · Model answer
+
+`Split.shift` builds a new `Split`, so it owes a new proof that the new shares add up to 10000. That proof needs two facts: the old split's `total`, which `have := s.total` brings into the context, and `d ≤ s.stable`, which only an `if` that names its proof provides; without it, `s.stable - d` may be cut off at zero and the sum is no longer 10000. With both in the context, `omega` proves `s.stable - d + (s.canary + d) = 10000`. When the stable share is too small, returning `s` reuses a value whose proof already exists. The two evaluations are closed statements, and `rfl` proves them because proofs inside the structures do not take part in the comparison. They check two inputs; they say nothing about steps on other splits.

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Gate 31, stage III: the file supplies every statement and the type of `Shortfall`; the learner
+# writes its body, any helpers and every proof. Policy lesson 31-05 (README `lesson:`). The
+# references name Mathlib lemmas, and finding them is part of the task, so `search` is on.
+expect           = "sorry"
+goal             = "pass"
+locked           = ["scaled_triple", "triangle_rat", "gap_sq", "two_mul_le_nat", "shipped_vacuous", "repaired", "holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family"]
+learner_defs     = ["Shortfall"]
+kills            = ["repaired", "holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family"]
+vocabulary       = ["Nat.cast", "Int", "Rat"]
+witness          = ["triple_witness", "gap_witness", "repaired_witness", "shortfall_witness"]
+witness_applies  = { triple_witness = "scaled_triple", gap_witness = "gap_sq", repaired_witness = "repaired", shortfall_witness = "holds_family" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+# One theorem has tactics denied by name; the reason is in the gate notes under solutions/.
+tactics_deny_by_name = { shipped_vacuous = ["simp", "simp_all", "norm_num"] }
+hidden           = "Hidden.lean"
+banned           = "gate"

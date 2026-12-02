@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 21-02 (commit a's question, settled in the LAB): the first move on the goal of port_eq, anchor e1, where h equates the numbers of two ports and the goal equates the ports. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/21-invariants-in-types/examples/PortEq.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "e1",
+      "prompt": "h says the two ports have the same number; the goal says they are the same port. For each move: does it close the goal, leave a goal, or fail?",
+      "candidates": ["rw [h]", "exact h", "subst h", "ext"]
+    }
+  ]
+}

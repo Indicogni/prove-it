@@ -1,0 +1,4 @@
+23-bits/demos/MidFourNative  MidFourNative.lean
+elaborated: no errors
+as expected: axioms MidFourNative.midSafe4_in_range._native.native_decide.ax_1
+  advice: banned construct in graded work: `native_decide`; it trusts compiled code; `./prove axioms` names its axiom (line 17)

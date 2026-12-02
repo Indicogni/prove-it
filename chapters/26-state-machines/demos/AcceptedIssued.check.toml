@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Item 26-04-st reads this attempt: a direct induction for `AcceptedIssued` that fails at one
+# `omega`. The item's questions are answered in its protected mirror
+# (solutions/chapters/26-state-machines/exercises/04-st-the-write-from-the-future/).
+expect = "error omega-failed"

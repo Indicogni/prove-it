@@ -11,6 +11,9 @@
       ],
       "placements": [
         {
+          "lesson": "36-00"
+        },
+        {
           "lesson": "36-04"
         }
       ],
@@ -57,7 +60,20 @@
           "lesson": "36-03"
         }
       ],
-      "misread": "the kernel is the image of zero"
+      "misread": "the kernel is the value 1, the image of the identity"
+    },
+    {
+      "id": "I144b",
+      "title": "Each value of a homomorphism is reached by a coset of its kernel",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-03"
+        }
+      ],
+      "misread": "a homomorphism that is not injective repeats its values at random"
     },
     {
       "id": "I163",
@@ -71,6 +87,71 @@
         }
       ],
       "misread": "every table with an identity is a group"
+    },
+    {
+      "id": "I3601",
+      "title": "The eight symmetries of a square: four rotations and four flips",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-00"
+        }
+      ],
+      "misread": "a symmetry is a picture of the square, not a move of it"
+    },
+    {
+      "id": "I3602",
+      "title": "Extending a class: the parent sits inside the new structure, with a projection back",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-02"
+        }
+      ],
+      "misread": "extends copies the parent's methods, as in object-oriented inheritance"
+    },
+    {
+      "id": "I3603",
+      "title": "A checksum is a homomorphism; its kernel is the errors it cannot see",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-03"
+        }
+      ],
+      "misread": "a check that passes means the data arrived unchanged"
+    },
+    {
+      "id": "I3604",
+      "title": "Fermat's little theorem from Lagrange: the units modulo p form a group of p − 1 elements",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-04"
+        }
+      ],
+      "misread": "every element's order equals the size of the group"
+    },
+    {
+      "id": "I3605",
+      "title": "Mathlib's group chain: the fields each class adds, and the projections between them",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "36-02"
+        }
+      ],
+      "misread": "Group is one class with every law in it, as MyGroup is"
     }
   ]
 }

@@ -1,0 +1,8 @@
+26-state-machines/demos/LeaderNotInductive  LeaderNotInductive.lean
+elaborated: 1 error (line 57: omega could not prove the goal:)
+chapters/26-state-machines/demos/LeaderNotInductive.lean:57:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 1
+where
+ a := ↑s.inFlight
+as expected: error omega-failed

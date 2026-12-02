@@ -1,0 +1,4 @@
+23-02-ex2  QuotaBug.lean  (theorem withinQuota_wrongly_approves)
+elaborated: no errors
+chapters/23-bits/exercises/02-ex2-find-the-quota-bug/QuotaBug.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry withinQuota_wrongly_approves); fill the GAP regions next

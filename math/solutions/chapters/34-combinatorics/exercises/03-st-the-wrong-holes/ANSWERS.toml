@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 34-03-st. Single strings, as in 08-04-st; the README names the exact form
+# asked for (the tactic without its comment; a number in digits).
+
+[unprovable_after]
+answer = "apply Finset.exists_ne_map_eq_of_card_lt_of_maps_to (t := Finset.range 5)"
+hint   = "the rewrite only changed how the size goal looks. Compare the size goal right after `apply` with the one after `rw`: was it ever provable?"
+
+[right_holes]
+answer = "4"
+hint   = "the holes are the places the map `fun x => a x % 4` can send a number. How many remainders mod 4 are there?"

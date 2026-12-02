@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 36-04-ex1 warm-up (stage IV: blank proof; the statement is supplied and locked). Lagrange's
+# theorem as a tool in the square's group. The statement quantifies over an arbitrary subgroup and
+# has no hypotheses, so there is nothing for a witness to satisfy.
+expect     = "sorry no_subgroup_of_three"
+goal       = "pass"
+locked     = ["no_subgroup_of_three"]
+witness    = "none reason=the statement has no hypotheses; H ranges over every subgroup of the square's group"
+hypotheses = "all-used"
+search     = true

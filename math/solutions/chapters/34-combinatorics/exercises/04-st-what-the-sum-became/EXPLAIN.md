@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 34-04-st · Model answer
+
+After the teammate's `simp only [h, Finset.sum_const] at hs` (anchor `f2` in `demos/FourRegularAttempt.lean`), `hs` reads `Finset.univ.card • 4 = 2 * G.edgeFinset.card`. Nothing links `Finset.univ.card • 4` to `Fintype.card V` for `omega`, which reads only linear arithmetic, so `hs` constrains neither atom of the goal; the atom list in its message shows only `G.edgeFinset.card` and `Fintype.card V`, and the values it suggests break the goal without breaking anything it could read. Two rewrites are missing: `Finset.card_univ` turns `Finset.univ.card` into `Fintype.card V`, and `smul_eq_mul` turns `•` into `*`. With both in the `simp only` list, `hs` becomes `Fintype.card V * 4 = 2 * G.edgeFinset.card`, which is linear in the two atoms, and `omega` proves the goal. The statement was true all along; the attempt stopped one rewrite short.

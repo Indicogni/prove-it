@@ -1,0 +1,3 @@
+32-sets-and-functions/demos/AesopScript  AesopScript.lean
+elaborated: no errors
+goal met: pass  (no sorry)

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 25-05-st (demos/OracleRun.lean #found, the 8-request sequence; evidence in
+# residue/ShrunkRunEvidence.lean).
+
+[first_split]
+answer = ["4", "request 4", "the second compact"]
+lesson = "25-05"
+
+[log_after]
+answer = ["1", "one"]
+lesson = "25-05"
+
+[model_reply]
+answer = ["missing", "\"missing\""]
+lesson = "25-05"
+
+[imp_reply]
+answer = ["found 2", "\"found 2\""]
+lesson = "25-05"
+
+[log_end]
+answer = ["3", "three"]
+lesson = "25-05"

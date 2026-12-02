@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-02-st (read the proof state). The attempt is demos/TautoAfterExt.lean; the learner answers two
+# questions about it in ANSWERS.toml and proves the same statement. `aesop`, bare `simp` and the
+# search tactics would skip the step the item reads, so they are denied.
+expect       = "sorry active_editors"
+goal         = "pass"
+locked       = ["active_editors"]
+witness      = "none reason=no hypotheses: the equation holds for all sets of users of any type"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]

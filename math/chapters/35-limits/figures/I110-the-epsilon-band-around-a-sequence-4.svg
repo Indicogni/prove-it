@@ -1,0 +1,51 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>A smaller tolerance ε needs a later threshold N</title>
+  <desc>Frame 4 of 4. A horizontal axis of indices n starting at 0, a vertical axis of values, and a horizontal line at the height L. Sixteen dots, one per index, alternate above and below L and come closer to it from left to right. The band is now narrower: a smaller ε. The edges of the earlier, wider band remain as dotted lines labelled earlier band, and the earlier threshold remains as a dotted vertical line labelled earlier N. The four dots from the earlier N up to the new one fall outside the narrow band, each marked with a cross, so the new threshold N, an accent vertical line at the tenth dot, lies further right. Every dot from the new N on is inside the narrow band; the dots before the earlier N are muted.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="166" y="14" text-anchor="middle">smaller ε, later N</text>
+  <g transform="translate(0 10)">
+    <line class="fig-line" x1="24" y1="186" x2="292" y2="186"/>
+    <line class="fig-line" x1="24" y1="22" x2="24" y2="186"/>
+    <text class="fig-muted" x="292" y="202" text-anchor="end">index n →</text>
+    <text class="fig-muted" x="24" y="202" text-anchor="middle">0</text>
+    <text class="fig-muted" x="4" y="18">value</text>
+    <line class="fig-open" x1="25" y1="76" x2="292" y2="76"/>
+    <line class="fig-open" x1="25" y1="124" x2="292" y2="124"/>
+    <text class="fig-muted" x="292" y="72" text-anchor="end">earlier band</text>
+    <rect class="fig-fill" x="25" y="90" width="267" height="20"/>
+    <line class="fig-fence" x1="25" y1="90" x2="292" y2="90"/>
+    <line class="fig-fence" x1="25" y1="110" x2="292" y2="110"/>
+    <line class="fig-line" x1="24" y1="100" x2="292" y2="100"/>
+    <text class="fig-goal" x="12" y="104" text-anchor="middle">L</text>
+    <circle class="fig-muted" cx="36" cy="30" r="3"/>
+    <circle class="fig-muted" cx="52" cy="156" r="3"/>
+    <circle class="fig-muted" cx="68" cy="55" r="3"/>
+    <circle class="fig-muted" cx="84" cy="136" r="3"/>
+    <circle class="fig-muted" cx="100" cy="68" r="3"/>
+    <circle class="fig-dot" cx="116" cy="118" r="3"/>
+    <circle class="fig-dot" cx="132" cy="83" r="3"/>
+    <circle class="fig-dot" cx="148" cy="116.5" r="3"/>
+    <circle class="fig-dot" cx="164" cy="84" r="3"/>
+    <circle class="fig-dot" cx="180" cy="104" r="3"/>
+    <circle class="fig-dot" cx="196" cy="96.5" r="3"/>
+    <circle class="fig-dot" cx="212" cy="103" r="3"/>
+    <circle class="fig-dot" cx="228" cy="97.5" r="3"/>
+    <circle class="fig-dot" cx="244" cy="102" r="3"/>
+    <circle class="fig-dot" cx="260" cy="98.5" r="3"/>
+    <circle class="fig-dot" cx="276" cy="101" r="3"/>
+    <text class="fig-failed" x="116" y="132" text-anchor="middle">✗</text>
+    <text class="fig-failed" x="132" y="76" text-anchor="middle">✗</text>
+    <text class="fig-failed" x="148" y="130.5" text-anchor="middle">✗</text>
+    <text class="fig-failed" x="164" y="77" text-anchor="middle">✗</text>
+    <path class="fig-arrow" d="M289 98 V93" marker-end="url(#ah)"/>
+    <text class="fig-label" x="279" y="87" text-anchor="middle">ε</text>
+    <line class="fig-open" x1="116" y1="26" x2="116" y2="186"/>
+    <text class="fig-muted" x="116" y="202" text-anchor="middle">earlier N</text>
+    <line class="fig-line-accent" x1="180" y1="26" x2="180" y2="186"/>
+    <text class="fig-label" x="180" y="202" text-anchor="middle">N</text>
+    <text class="fig-failed" x="148" y="218" text-anchor="middle">✗ outside the narrow band</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Gate 23 twin, stage III: the file supplies the shipped update and the types; the learner writes
+# the saturating `satAdd` and every proof. Answer-bearing notes are in the protected mirror
+# (solutions/chapters/23-bits/gate/twin/Hidden.lean). Policy: lesson 23-05, software path.
+# `names_used` keeps the .toNat route in the proof (a one-line automatic proof would skip it).
+# The automatic tactic of lesson 10-03 is denied as well: a local fact that names the lemma but is
+# never used satisfies names_used (open-23-names-used-dot-notation §2), so names_used alone does
+# not stop it.
+expect       = "sorry satAdd bump_wraps satAdd_toNat"
+goal         = "pass"
+locked       = ["bump_wraps", "satAdd_toNat"]
+learner_defs = ["satAdd"]
+vocabulary   = ["if", "and", "or", "not"]
+witness      = ["saturates_witness"]
+hypotheses   = "all-used"
+axioms       = "standard"
+hidden       = "Hidden.lean"
+banned       = "gate"
+names_used   = { satAdd_toNat = ["UInt64.toNat_add"] }
+tactics_deny = ["grind"]

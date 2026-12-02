@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-01 trunk: what a byte holds and how `UInt8.ofNat` wraps
+# (eval anchors), and the bridge lemma `toNat_lenByte` that every frame proof of the chapter copies.
+# Its states (s1, s2) show `% 2 ^ 8` and the hypothesis doing the work.
+expect = "pass"

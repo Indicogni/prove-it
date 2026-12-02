@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 36-05 (I113's misread "a node with no `sorry` is finished mathematics"): `main` contains no
+# `sorry`, and Lean warns only on `step`; the axiom list of `main` still holds `sorryAx`. The
+# Blueprint Viewer marks such a node `blocked` (tools/ARCHITECTURE.md, Blueprint Viewer).
+expect = "sorry main step"

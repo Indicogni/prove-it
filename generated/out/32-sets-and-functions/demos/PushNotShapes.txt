@@ -1,0 +1,9 @@
+32-sets-and-functions/demos/PushNotShapes  PushNotShapes.lean
+elaborated: no errors
+math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:13:43: warning: Variable name `h1` is not explicitly referenced.
+math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:13:59: warning: Variable name `h2` is not explicitly referenced.
+math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:13:75: warning: Variable name `h3` is not explicitly referenced.
+math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:14:5: warning: Variable name `h4` is not explicitly referenced.
+math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:14:19: warning: Variable name `h5` is not explicitly referenced.
+math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:14:33: warning: Variable name `h6` is not explicitly referenced.
+as expected: linter unusedVariables

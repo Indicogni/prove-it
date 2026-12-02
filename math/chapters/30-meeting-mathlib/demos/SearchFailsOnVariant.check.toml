@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03 read-the-error (maintainer note). `exact?` matches the goal as written; the lemma
+# is `two_mul_le_add_sq` with `2 * a * b` on the left, so the reordered product defeats it (M49).
+# demos/SearchLadder pins the fix `rw [mul_comm]`, `rw [← mul_assoc]`, then the lemma.
+expect = "error exact-search-failed"

@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 172" role="img">
+  <title>The least upper bound of 0, 1/2, 2/3, … is 1, and no term equals it</title>
+  <desc>A number line, with a break between a little above 1 and 2. Dots mark the terms of the climbing sequence 0, 1/2, 2/3, 3/4 and so on; they crowd closer and closer to 1 from the left, and none reaches it. The point 1 is marked by an accent line labelled least upper bound, not a term. Further right, 2 and 7 are marked and labelled upper bounds too, not least. Below the line, 0.9 is marked with a cross and the note that 0.9 is no bound, because later terms pass it.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <line class="fig-line" x1="22" y1="92" x2="206" y2="92"/>
+  <path class="fig-line" d="M208 98 L214 86 M213 98 L219 86"/>
+  <line class="fig-line" x1="221" y1="92" x2="292" y2="92"/>
+  <circle class="fig-dot" cx="30" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="110" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="136.7" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="150" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="158" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="163.3" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="167.1" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="170" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="172.2" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="174" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="175.5" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="176.7" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="177.7" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="178.6" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="179.3" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="180" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="180.6" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="181.1" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="181.6" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="182" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="182.4" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="182.7" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="183" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="183.3" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="183.6" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="183.8" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="184.1" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="184.3" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="184.5" cy="92" r="2.6"/>
+  <circle class="fig-dot" cx="184.7" cy="92" r="2.6"/>
+  <text class="fig-muted" x="30" y="110" text-anchor="middle">0</text>
+  <text class="fig-muted" x="110" y="110" text-anchor="middle">1/2</text>
+  <text class="fig-muted" x="136.7" y="110" text-anchor="middle">2/3</text>
+  <text class="fig-ink" x="30" y="78">terms 0, 1/2, 2/3, …</text>
+  <line class="fig-line" x1="174" y1="96" x2="174" y2="102"/>
+  <text class="fig-muted" x="177" y="114" text-anchor="end">0.9</text>
+  <path class="fig-arrow" d="M171 119 L152 134"/>
+  <text class="fig-failed" x="120" y="148" text-anchor="middle">✗ 0.9 is no bound:</text>
+  <text class="fig-muted" x="120" y="162" text-anchor="middle">later terms pass it</text>
+  <line class="fig-line-accent" x1="190" y1="62" x2="190" y2="102"/>
+  <text class="fig-accent" x="190" y="114" text-anchor="middle">1</text>
+  <text class="fig-label" x="190" y="44" text-anchor="middle">least upper bound</text>
+  <text class="fig-label" x="190" y="57" text-anchor="middle">not a term</text>
+  <line class="fig-line" x1="236" y1="86" x2="236" y2="98"/>
+  <text class="fig-muted" x="236" y="114" text-anchor="middle">2</text>
+  <line class="fig-line" x1="280" y1="86" x2="280" y2="98"/>
+  <text class="fig-muted" x="280" y="114" text-anchor="middle">7</text>
+  <text class="fig-muted" x="258" y="134" text-anchor="middle">bounds, too,</text>
+  <text class="fig-muted" x="258" y="148" text-anchor="middle">not least</text>
+  <text class="fig-goal" x="150" y="14" text-anchor="middle">every term is below 1, and 1 is the least</text>
+  <text class="fig-goal" x="150" y="28" text-anchor="middle">number with that property</text>
+</svg>

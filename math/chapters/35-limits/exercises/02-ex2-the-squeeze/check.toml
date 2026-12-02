@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# 35-02-ex2 core, a kills item (stage IV, blank page including the statement): the learner writes
+# `EventuallyBetween a b c` and proves the locked theorems about it. `holds_late` refutes "at every
+# index" (late is above 0 before index 3); `kills_above` and `kills_below` refute a one-sided
+# statement; the squeeze itself refutes "at some index" and "infinitely often" (neither implies the
+# limit); the family `holds_const` refutes a list of the named sequences. The witness applies the
+# squeeze to half the reciprocal sequence. Item-wide `constructs_deny`, helpers included, names
+# the library routes that skip the squeeze (AUDIT-LOG/35, fixer rounds 1 and 2). Vacuity guard: `./prove dev vacuity 35-02-ex2`.
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["EventuallyBetween"]
+locked          = ["holds_half", "holds_late", "holds_const", "kills_above", "kills_below", "tendsTo_squeeze"]
+kills           = ["holds_half", "holds_late", "holds_const", "kills_above", "kills_below", "tendsTo_squeeze"]
+vocabulary      = []
+witness         = ["tendsTo_squeeze_witness"]
+witness_applies = { tendsTo_squeeze_witness = "tendsTo_squeeze" }
+hypotheses      = "all-used"
+search          = true # until DECISIONS/open-35-construct-rows.md lands
+# The deny list refuses the named library routes only (fixer round 2): the grader reads the names a
+# learner writes, so an unlisted lemma whose statement mentions `Filter.Tendsto` still passes. Request
+# for a check on the statements of the constants used: DECISIONS/open-35-type-based-deny.md.
+constructs_deny = ["Filter.Tendsto", "Filter.Eventually", "Metric.tendsto_atTop", "Metric.tendsto_nhds", "tendsto_of_tendsto_of_tendsto_of_le_of_le", "tendsto_of_tendsto_of_tendsto_of_le_of_le'", "squeeze_zero", "squeeze_zero'", "Filter.Tendsto.add", "Filter.Tendsto.mul", "Filter.Tendsto.mul_const", "Filter.Tendsto.const_mul", "Filter.Tendsto.comp", "Filter.Tendsto.eventually", "Filter.Tendsto.eventually_lt_const", "Filter.Tendsto.eventually_const_lt", "Filter.eventually_atTop", "Filter.tendsto_atTop'", "Filter.tendsto_add_atTop_nat", "Metric.tendsto_atTop'", "tendsto_order", "tendsto_nhds_unique", "tendsto_one_div_atTop_nhds_zero_nat", "tendsto_one_div_add_atTop_nhds_zero_nat", "tendsto_inv_atTop_nhds_zero_nat", "tendsto_const_div_atTop_nhds_zero_nat"]
+constructs_deny_reason = "this exercise asks for the squeeze by hand; Mathlib's limit library proves it in one line"

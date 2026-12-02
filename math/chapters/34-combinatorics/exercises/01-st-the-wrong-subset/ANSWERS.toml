@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# math/chapters/34-combinatorics/demos/WrongSubsetAttempt.lean, first. README.md has the questions in full.
+
+# 1. The tactic line after which no proof could finish: copy the tactic, without the comment after it.
+[dead_line]
+answer = ""
+
+# 2. The element of `Finset.range 4` that `{1, 2, 3, 4}` does not contain: write the number.
+[missing]
+answer = ""
+
+# 3. Is the teammate's statement true? Write yes or no, in lower case.
+[statement_true]
+answer = ""

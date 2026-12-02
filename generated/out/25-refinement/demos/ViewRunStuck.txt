@@ -1,0 +1,13 @@
+25-refinement/demos/ViewRunStuck  ViewRunStuck.lean
+elaborated: 1 error (line 90: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+chapters/25-refinement/demos/ViewRunStuck.lean:90:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (s.run ops).view
+in the target expression
+  ((s.apply op).run ops).view = (s.view.apply op).run ops
+
+s : LogStore
+op : Op
+ops : List Op
+ih : (s.run ops).view = s.view.run ops
+⊢ ((s.apply op).run ops).view = (s.view.apply op).run ops
+as expected: error rewrite-no-occurrence

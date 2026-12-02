@@ -1,0 +1,78 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 528" role="img">
+  <title>Each line of a loop with let mut becomes a named value or a call of forIn, and each pass hands back yield or done</title>
+  <desc>Top part, a map from what you write to what #print shows, one row per line. Id.run do becomes (do …).run. let mut s := 0 becomes have s := 0. for x in a do becomes let __s ← forIn a s fun x __s =>, followed by have s := __s: the loop's last state is named __s. s := s + x becomes have s := s + x, then pure (ForInStep.yield s). return s becomes have s : Nat := __s, then pure s. Bottom part, the passes of forIn. The state s₀ goes into the body of pass 1, with element x₁; the body hands back yield s₁, a new state. s₁ goes into the body of pass 2, with element x₂; this body hands back done v. done ends the loop: pass 3 is drawn dotted and marked skipped, and the result is v. A note says: a pass that yields hands on a new state; done ends the loop, and later passes never run; when every pass yields, the result is the last state; nothing is overwritten.</desc>
+  <defs>
+    <marker id="i70ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-label" x="8" y="14">YOU WRITE</text>
+  <text class="fig-label" x="127" y="14">#print SHOWS</text>
+
+  <g class="fig-card"><rect x="4" y="22" width="292" height="22" rx="4"/></g>
+  <text class="fig-goal" x="8" y="37">Id.run do</text>
+  <path class="fig-arrow" d="M112 33 L122 33" marker-end="url(#i70ah)"/>
+  <text class="fig-ink" x="127" y="37">(do … ).run</text>
+
+  <g class="fig-card"><rect x="4" y="48" width="292" height="22" rx="4"/></g>
+  <text class="fig-goal" x="8" y="63">let mut s := 0</text>
+  <path class="fig-arrow" d="M112 59 L122 59" marker-end="url(#i70ah)"/>
+  <text class="fig-ink" x="127" y="63">have s := 0;</text>
+
+  <g class="fig-card"><rect x="4" y="74" width="292" height="52" rx="4"/></g>
+  <text class="fig-goal" x="8" y="89">for x in a do</text>
+  <path class="fig-arrow" d="M112 85 L122 85" marker-end="url(#i70ah)"/>
+  <text class="fig-ink" x="127" y="89">let __s ←</text>
+  <text class="fig-ink" x="135" y="104">forIn a s fun x __s =&gt;</text>
+  <text class="fig-ink" x="143" y="119">have s := __s;</text>
+
+  <g class="fig-card"><rect x="4" y="130" width="292" height="36" rx="4"/></g>
+  <text class="fig-goal" x="8" y="145">s := s + x</text>
+  <path class="fig-arrow" d="M112 141 L122 141" marker-end="url(#i70ah)"/>
+  <text class="fig-ink" x="127" y="145">have s := s + x;</text>
+  <text class="fig-ink" x="127" y="160">pure (ForInStep.yield s)</text>
+
+  <g class="fig-card"><rect x="4" y="170" width="292" height="36" rx="4"/></g>
+  <text class="fig-goal" x="8" y="185">return s</text>
+  <path class="fig-arrow" d="M112 181 L122 181" marker-end="url(#i70ah)"/>
+  <text class="fig-ink" x="127" y="185">have s : Nat := __s</text>
+  <text class="fig-ink" x="127" y="200">pure s</text>
+
+  <line class="fig-line" x1="4" y1="220" x2="296" y2="220"/>
+  <text class="fig-label" x="8" y="238">THE PASSES OF forIn</text>
+
+  <g class="fig-card"><rect x="8" y="248" width="98" height="26" rx="6"/></g>
+  <text class="fig-goal" x="57" y="265" text-anchor="middle">state s₀</text>
+
+  <g class="fig-card"><rect x="120" y="268" width="172" height="40" rx="6"/></g>
+  <text class="fig-muted" x="206" y="284" text-anchor="middle">pass 1, element x₁</text>
+  <text class="fig-goal" x="206" y="300" text-anchor="middle">body x₁ s₀</text>
+
+  <g class="fig-card"><rect x="8" y="316" width="98" height="26" rx="6"/></g>
+  <text class="fig-goal" x="57" y="333" text-anchor="middle">yield s₁</text>
+
+  <g class="fig-card"><rect x="120" y="336" width="172" height="40" rx="6"/></g>
+  <text class="fig-muted" x="206" y="352" text-anchor="middle">pass 2, element x₂</text>
+  <text class="fig-goal" x="206" y="368" text-anchor="middle">body x₂ s₁</text>
+
+  <g class="fig-card"><rect x="8" y="384" width="98" height="26" rx="6"/></g>
+  <text class="fig-goal" x="57" y="401" text-anchor="middle">done v</text>
+
+  <rect class="fig-open" x="120" y="404" width="172" height="40" rx="6"/>
+  <text class="fig-muted" x="206" y="420" text-anchor="middle">pass 3, element x₃</text>
+  <text class="fig-muted" x="206" y="436" text-anchor="middle">skipped</text>
+
+  <path class="fig-arrow" d="M106 263 L118 278" marker-end="url(#i70ah)"/>
+  <path class="fig-arrow" d="M120 302 L108 320" marker-end="url(#i70ah)"/>
+  <path class="fig-arrow" d="M106 331 L118 346" marker-end="url(#i70ah)"/>
+  <path class="fig-arrow" d="M120 370 L108 388" marker-end="url(#i70ah)"/>
+  <path class="fig-open" d="M106 400 L118 414"/>
+
+  <path class="fig-arrow" d="M57 410 L57 448" marker-end="url(#i70ah)"/>
+  <g class="fig-card closed"><rect x="8" y="450" width="98" height="26" rx="6"/></g>
+  <text class="fig-goal" x="57" y="467" text-anchor="middle">result: v</text>
+
+  <text class="fig-muted" x="150" y="492" text-anchor="middle">yield hands on a new state;</text>
+  <text class="fig-muted" x="150" y="506" text-anchor="middle">done ends the loop. All yields:</text>
+  <text class="fig-muted" x="150" y="520" text-anchor="middle">the result is the last state.</text>
+</svg>

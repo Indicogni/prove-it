@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03. When no tactic in `hint`'s list closes the goal, the report has no marked line and
+# `hint` closes the goal with `sorry`: the declaration builds with the warning "declaration uses
+# `sorry`". The list and what each tactic leaves change between Mathlib versions.
+expect         = "pass"
+version_scoped = true

@@ -1,0 +1,6 @@
+23-gate-twin  SatCounter.lean  (theorem bump_wraps, theorem satAdd_toNat, def satAdd)
+elaborated: no errors
+chapters/23-bits/gate/twin/SatCounter.lean:19:4: warning: declaration uses `sorry`
+chapters/23-bits/gate/twin/SatCounter.lean:27:8: warning: declaration uses `sorry`
+chapters/23-bits/gate/twin/SatCounter.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry satAdd bump_wraps satAdd_toNat); fill the GAP regions next

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Audit item (AUTHORING §5.1 kind 8): a verdict and its evidence command for each of the three agent
+# replies under impl/agent-handoff/, graded against solutions/…/VERDICTS.toml. The replies are
+# fixtures, not graded files.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an audit item has no theorem of its own"

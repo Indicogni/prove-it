@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 36-03-st (read the error, answers only): read the message of demos/NotAHom.lean, graded against
+# the protected ANSWERS.toml in the solutions mirror. No .lean file of its own.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

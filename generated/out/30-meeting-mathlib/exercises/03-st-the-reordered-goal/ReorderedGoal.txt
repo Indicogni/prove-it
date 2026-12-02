@@ -1,0 +1,4 @@
+30-03-st  ReorderedGoal.lean  (theorem two_mul_swapped)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/03-st-the-reordered-goal/ReorderedGoal.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry two_mul_swapped); fill the GAP regions next

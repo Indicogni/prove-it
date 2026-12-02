@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 21-03 (M59, commit a and its reveal). Numerals and `+`/`-` at `Fin n` wrap modulo `n`; a value
+# built with its proof, `⟨70, by decide⟩ : Fin 64`, is refused instead (`slotSeventy`, kept with
+# `sorry`). `<` is the order of the representatives (`orderMid`, `orderTop`) and `/` is division of
+# the representatives in `Nat` (`half`).
+expect = "sorry slotSeventy"

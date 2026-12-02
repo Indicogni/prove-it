@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-05: decide +kernel proves the 8-bit claim that plain decide could not (MidSafeDecideEight,
+# heartbeat timeout in the elaborator); no axiom beyond the library's. About ten seconds; never
+# quote timings. Not usable at 64 bits (2^128 pairs): that is bv_decide's territory.
+expect = "pass"

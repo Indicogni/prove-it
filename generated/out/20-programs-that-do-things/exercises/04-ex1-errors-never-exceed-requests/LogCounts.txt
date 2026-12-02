@@ -1,0 +1,4 @@
+20-04-ex1  LogCounts.lean  (theorem requests_eq_length, theorem errors_le_requests)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/04-ex1-errors-never-exceed-requests/LogCounts.lean:57:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry errors_le_requests); fill the GAP regions next

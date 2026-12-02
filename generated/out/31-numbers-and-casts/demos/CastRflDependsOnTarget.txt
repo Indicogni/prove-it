@@ -1,0 +1,17 @@
+31-numbers-and-casts/demos/CastRflDependsOnTarget  CastRflDependsOnTarget.lean
+elaborated: 2 errors (line 35: Tactic `rfl` failed: The left-hand side)
+math/chapters/31-numbers-and-casts/demos/CastRflDependsOnTarget.lean:35:2: error: Tactic `rfl` failed: The left-hand side
+  ↑(a + b)
+is not definitionally equal to the right-hand side
+  ↑a + ↑b
+
+a b : ℕ
+⊢ ↑(a + b) = ↑a + ↑b
+math/chapters/31-numbers-and-casts/demos/CastRflDependsOnTarget.lean:38:2: error: Tactic `rfl` failed: The left-hand side
+  ↑(a + b)
+is not definitionally equal to the right-hand side
+  ↑a + ↑b
+
+a b : ℕ
+⊢ ↑(a + b) = ↑a + ↑b
+as expected: error rfl-failed

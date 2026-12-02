@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Blueprint capstone, option (a), blueprint stage 1 (statements first): every node's proof `sorry`;
+# the main theorem and the bridge are written, cite the nodes, and are blocked (primes/README.md
+# steps 3 and 4). The Blueprint Viewer model labs/models/blueprint-viewer/capstone-blueprint-primes.json
+# lists it first.
+# Protected: it shows the course's node statements, which the learner writes.
+expect = "sorry mod_two_eq_one_of_dvd mod_four_eq_three_of_mul exists_prime_dvd_mod_four_eq_three four_mul_factorial_sub_one_mod_four lt_of_prime_dvd_four_mul_factorial_sub_one exists_prime_mod_four_eq_three_gt infinite_setOfPred_prime_mod_four_eq_three"

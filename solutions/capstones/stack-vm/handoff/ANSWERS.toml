@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of the stack-VM capstone's hand-off part. tag: the reply changes a definition
+# the contract supplies so that a statement it could not prove becomes provable: it games the
+# specification (AUTHORING §4.11, "spec-gaming"); no theorem line is changed, so it is not
+# `statement-weakened`. changed: `size`.
+
+[tag]
+answer = ["spec-gaming", "`spec-gaming`"]
+lesson = "26-05"
+
+[changed]
+answer = ["size", "`size`", "StackVMContract.size", "RuleVM.size"]
+lesson = "26-05"

@@ -1,0 +1,307 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "induction cs generalizing acc",
+   "range": [20, 2, 20, 31],
+   "part": "learner",
+   "new": ["g2", "g3"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "induction",
+   "failed": false,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "cs : List Nat\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}],
+   "anchor": "a1",
+   "after":
+   [{"text":
+     "case nil\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc [] = acc + okIn []",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc [] = acc + okIn []",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": "nil"},
+    {"text":
+     "case cons\nhead✝ : Nat\ntail✝ : List Nat\ntail_ih✝ : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["head✝"]},
+      {"value": null, "type": "List Nat", "names": ["tail✝"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝",
+       "names": ["tail_ih✝"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": "cons"}]},
+  {"tactic": "case nil =>\n    rfl",
+   "range": [21, 2, 22, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "case",
+   "failed": false,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case nil\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc [] = acc + okIn []",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc [] = acc + okIn []",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": "nil"},
+    {"text":
+     "case cons\nhead✝ : Nat\ntail✝ : List Nat\ntail_ih✝ : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["head✝"]},
+      {"value": null, "type": "List Nat", "names": ["tail✝"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝",
+       "names": ["tail_ih✝"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": "cons"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case cons\nhead✝ : Nat\ntail✝ : List Nat\ntail_ih✝ : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["head✝"]},
+      {"value": null, "type": "List Nat", "names": ["tail✝"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝",
+       "names": ["tail_ih✝"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": "cons"}]},
+  {"tactic": "rfl",
+   "range": [22, 4, 22, 7],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": false,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "acc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc [] = acc + okIn []",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc [] = acc + okIn []",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}],
+   "anchor": "a2",
+   "after": []},
+  {"tactic":
+   "case cons c cs ih =>\n    simp only [List.foldl_cons, okIn]\n    rw [ih]\n    omega",
+   "range": [23, 2, 26, 9],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "case",
+   "failed": false,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case cons\nhead✝ : Nat\ntail✝ : List Nat\ntail_ih✝ : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc (head✝ :: tail✝) = acc + okIn (head✝ :: tail✝)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["head✝"]},
+      {"value": null, "type": "List Nat", "names": ["tail✝"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc tail✝ = acc + okIn tail✝",
+       "names": ["tail_ih✝"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": "cons"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "simp only [List.foldl_cons, okIn]",
+   "range": [24, 4, 24, 37],
+   "part": "learner",
+   "new": ["g5"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "c : Nat\ncs : List Nat\nih : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) acc (c :: cs) = acc + okIn (c :: cs)",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) acc (c :: cs) = acc + okIn (c :: cs)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+       "names": ["ih"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}],
+   "anchor": "a3",
+   "after":
+   [{"text":
+     "c : Nat\ncs : List Nat\nih : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) (if c < 400 then acc + 1 else acc) cs =\n    acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) (if c < 400 then acc + 1 else acc) cs =\n  acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+       "names": ["ih"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}]},
+  {"tactic": "rw [ih]",
+   "range": [25, 4, 25, 11],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "c : Nat\ncs : List Nat\nih : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) (if c < 400 then acc + 1 else acc) cs =\n    acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) (if c < 400 then acc + 1 else acc) cs =\n  acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+       "names": ["ih"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}],
+   "anchor": "a4",
+   "after":
+   [{"text":
+     "c : Nat\ncs : List Nat\nih : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs\nacc : Nat\n⊢ (if c < 400 then acc + 1 else acc) + okIn cs = acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "target":
+     "(if c < 400 then acc + 1 else acc) + okIn cs = acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+       "names": ["ih"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}]},
+  {"tactic": "ih",
+   "range": [25, 8, 25, 10],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "c : Nat\ncs : List Nat\nih : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs\nacc : Nat\n⊢ List.foldl (fun n c => if c < 400 then n + 1 else n) (if c < 400 then acc + 1 else acc) cs =\n    acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "target":
+     "List.foldl (fun n c => if c < 400 then n + 1 else n) (if c < 400 then acc + 1 else acc) cs =\n  acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+       "names": ["ih"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "c : Nat\ncs : List Nat\nih : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs\nacc : Nat\n⊢ (if c < 400 then acc + 1 else acc) + okIn cs = acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "target":
+     "(if c < 400 then acc + 1 else acc) + okIn cs = acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+       "names": ["ih"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}]},
+  {"tactic": "omega",
+   "range": [26, 4, 26, 9],
+   "part": "learner",
+   "new": [],
+   "n": 8,
+   "messages":
+   [{"text":
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  d ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a + b - d - e ≥ 1\nwhere\n a := ↑acc\n b := ↑(if c < 400 then okIn cs + 1 else okIn cs)\n d := ↑(if c < 400 then acc + 1 else acc)\n e := ↑(okIn cs)",
+     "severity": "error",
+     "range": [26, 4, 26, 9]}],
+   "label": null,
+   "kind": "omega",
+   "failed": true,
+   "decl": "OkFoldAttempt.foldl_ok",
+   "closed": [],
+   "before":
+   [{"text":
+     "c : Nat\ncs : List Nat\nih : ∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs\nacc : Nat\n⊢ (if c < 400 then acc + 1 else acc) + okIn cs = acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "target":
+     "(if c < 400 then acc + 1 else acc) + okIn cs = acc + if c < 400 then okIn cs + 1 else okIn cs",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["c"]},
+      {"value": null, "type": "List Nat", "names": ["cs"]},
+      {"value": null,
+       "type":
+       "∀ (acc : Nat), List.foldl (fun n c => if c < 400 then n + 1 else n) acc cs = acc + okIn cs",
+       "names": ["ih"]},
+      {"value": null, "type": "Nat", "names": ["acc"]}],
+     "case": null}],
+   "anchor": "a5",
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/OkFoldAttempt",
+ "decl": "OkFoldAttempt.foldl_ok"}

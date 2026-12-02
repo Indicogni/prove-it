@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 25, stage IV (AUTHORING §5.1 kinds 4 and 6): the
+# learner writes the abstraction function `Memo.view`, the invariant check `pricesOk` and the
+# statement `spec`. `spec` is decided on Hidden.inputs against the hand mutants under
+# solutions/…/gate/mutants and the killable systematic mutants of `Memo.quote`; `Memo.view` and
+# `pricesOk` are pinned by the hidden #guards. The vocabulary has no list function and no
+# `Memo.quote`, so a statement cannot recompute the quote. The witness is the hidden
+# `inv_witness`. Attacks: solutions/…/gate/cheats (scripts/ci/gate-attacks.mjs). Design record:
+# DECISIONS/open-25-gate.md. Policy: lesson 25-05, software path.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["empty_inv", "spec_ref"]
+learner_defs       = ["Memo.view", "pricesOk"]
+learner_statements = ["spec"]
+vocabulary         = ["Memo", "Option", "lookup", "shippingCost", "pricesOk", "Prod.fst", "Prod.snd", "BEq.beq", "and", "or", "not", "Membership.mem", "match", "constructors", "if"]
+mutation           = { spec = "spec", impl = "Memo.quote", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["inv_witness"]
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

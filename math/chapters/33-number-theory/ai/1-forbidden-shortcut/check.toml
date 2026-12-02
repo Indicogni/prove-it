@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# AI item 33-ai1 (flawed: forbidden-lemma; revealed by policy, the forbidden-constant checks). The
+# item forbids by absence: the import allow-list leaves out the library's infinitude module, and
+# the five names below must stay absent under it (DECISIONS/open-33-requests.md §4 and §6).
+expect           = "sorry"
+goal             = "pass"
+locked           = ["not_all_primes_divide", "not_all_primes_divide_witness"]
+witness          = ["not_all_primes_divide_witness"]
+witness_applies  = { not_all_primes_divide_witness = "not_all_primes_divide" }
+hypotheses       = "all-used"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic"]
+forbid_constants = ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOfPred_prime", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOfPred_prime", "Nat.infinite_setOf_prime"]
+banned           = "gate"

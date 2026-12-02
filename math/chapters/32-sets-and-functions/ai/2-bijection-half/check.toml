@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# AI item 32-ai2 (claim, flawed, `spec-incomplete`, revealed by the statement lock). The proof region
+# g1 starts at the claim's header (AUTHORING §7.6 exception; shape 2 of
+# DECISIONS/open-08-ai-statement-lock.md): pasting the assistant's theorem over it makes check 7
+# report the difference. No hypotheses, so no witness.
+expect     = "sorry shift_bijective"
+goal       = "pass"
+locked     = ["shift_bijective"]
+witness    = "none reason=the claim has no hypotheses; it is about one fixed map"
+hypotheses = "all-used"
+tactics_deny = ["aesop", "tauto", "simp_all", "exact?", "apply?", "rw?", "hint"]

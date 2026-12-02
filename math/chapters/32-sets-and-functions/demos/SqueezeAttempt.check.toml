@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: MIT
+# Attempt for 32-04-st. The starter state is the point: the proof stops at a `sorry`.
+expect = "sorry ge_of_forall"

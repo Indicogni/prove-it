@@ -1,0 +1,4 @@
+26-03-ex1  CtiUnreachable.lean  (theorem cti_unreachable)
+elaborated: no errors
+chapters/26-state-machines/exercises/03-ex1-the-cti-is-unreachable/CtiUnreachable.lean:81:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cti_unreachable); fill the GAP regions next

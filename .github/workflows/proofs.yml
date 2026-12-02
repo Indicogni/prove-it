@@ -5,8 +5,9 @@
 # as shipped against `expect`, every protected solution as a reference against `goal`), the
 # generated-data checks, and `./prove dev selftest` (the planted variants, the grader's attack
 # corpus, the authoring lints on the planted courses and the extractor golden cases); the lab
-# cross-checks, every recorded gate, checkpoint and capstone attack (scripts/ci/gate-attacks.mjs)
-# and the protected evidence files (scripts/ci/evidence-check.mjs).
+# cross-checks, every recorded gate, checkpoint and capstone attack (scripts/ci/gate-attacks.mjs),
+# the protected evidence files (scripts/ci/evidence-check.mjs) and the capstone hand-off replies
+# against their first drafts (scripts/ci/handoff-replies.mjs).
 # Sharding by chapter lands with the chapters (Phase 1); today one job runs everything.
 # The comparator job is non-blocking (`continue-on-error`) until it has passed on main five times
 # in a row (owner ruling 6, DECISIONS/0000-owner-rulings.md); `--sandbox` is still a stub.
@@ -99,6 +100,10 @@ jobs:
       - name: Protected evidence files elaborate
         if: ${{ !cancelled() }}
         run: node scripts/ci/evidence-check.mjs
+
+      - name: Capstone hand-off replies against their first drafts
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/handoff-replies.mjs
 
       - name: Keep the raw logs of a failing run
         if: ${{ failure() }}

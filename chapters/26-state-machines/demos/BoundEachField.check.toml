@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-03, commit b (wrong choice "server ≤ 1 ∧ inFlight ≤ 1 ∧ leaders ≤ 1", tag
+# bound-each-field): three cases fail (grant, deliver, release). Each counterexample keeps every
+# count within its bound and holds two copies of the lease; the deliver one is commit a's state.
+expect = "error omega-failed"

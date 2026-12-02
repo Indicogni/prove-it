@@ -1,0 +1,6 @@
+21-invariants-in-types/demos/SplitTooMuch  SplitTooMuch.lean
+elaborated: 1 error (line 17: Tactic `decide` proved that the proposition)
+chapters/21-invariants-in-types/demos/SplitTooMuch.lean:17:67: error: Tactic `decide` proved that the proposition
+  9000 + 2000 = 10000
+is false
+as expected: error decide-failed

@@ -1,0 +1,11 @@
+30-meeting-mathlib/demos/NoMathlibNoUse  NoMathlibNoUse.lean
+elaborated: 4 errors (line 12: unknown tactic)
+math/chapters/30-meeting-mathlib/demos/NoMathlibNoUse.lean:12:3: error: unknown tactic
+math/chapters/30-meeting-mathlib/demos/NoMathlibNoUse.lean:11:30: error: unsolved goals
+⊢ ∃ n, 3 < n
+math/chapters/30-meeting-mathlib/demos/NoMathlibNoUse.lean:15:3: error: unknown tactic
+math/chapters/30-meeting-mathlib/demos/NoMathlibNoUse.lean:14:37: error: unsolved goals
+p : Prop
+hp : p
+⊢ ¬¬p
+as expected: error unclassified unknown tactic

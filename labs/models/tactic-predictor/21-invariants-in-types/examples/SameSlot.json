@@ -1,0 +1,18 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 21-03 (REASON, \"When two slots are equal\"): the first move on the goal of same_slot, anchor p1, where h equates the numbers of two Fin slots and the goal equates the slots. The cast tactics are taught later in the lesson, so none is a candidate. ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/21-invariants-in-types/examples/SameSlot.json.",
+  "mode": "tactic",
+  "anchors": [
+    {
+      "anchor": "p1",
+      "prompt": "h says the two slots have the same number; the goal says they are the same slot. For each move: does it close the goal, leave a goal, or fail?",
+      "candidates": [
+        "exact Fin.ext h",
+        "omega",
+        "rw [h]",
+        "exact h",
+        "ext"
+      ]
+    }
+  ]
+}

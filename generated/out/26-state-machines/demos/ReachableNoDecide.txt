@@ -1,0 +1,7 @@
+26-state-machines/demos/ReachableNoDecide  ReachableNoDecide.lean
+elaborated: 1 error (line 45: failed to synthesize)
+chapters/26-state-machines/demos/ReachableNoDecide.lean:45:2: error: failed to synthesize
+  Decidable (Reachable { server := 0, inFlight := 0, leaders := 1 })
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+as expected: error failed-to-synthesize

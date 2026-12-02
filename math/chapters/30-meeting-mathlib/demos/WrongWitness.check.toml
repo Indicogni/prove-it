@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Read-the-state item 30-01-st (maintainer note): `use 3` commits to a witness that makes the
+# remaining goal false, so `decide` reports that the proposition is false. The item asks for the
+# goal after `w1` and the step that made it unprovable; answers live in the protected mirror.
+expect = "error decide-failed"

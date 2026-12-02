@@ -1,0 +1,11 @@
+30-gate  LemmaHunt.lean  (theorem inverse_positive, theorem distance_symm, theorem divide_keeps_lt, theorem lt_of_positive_gap, theorem scale_keeps_le, theorem prime_not_below_two, theorem cast_sum_square_le, theorem difference_of_squares)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:15:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:21:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:27:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:33:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:40:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:46:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:53:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/LemmaHunt.lean:60:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inverse_positive distance_symm divide_keeps_lt lt_of_positive_gap scale_keeps_le prime_not_below_two cast_sum_square_le difference_of_squares); fill the GAP regions next

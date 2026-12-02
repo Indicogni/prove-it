@@ -1,0 +1,121 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "20-programs-that-do-things/demos/BumpMoves",
+ "decl": "BumpMoves.derived_count",
+ "anchors":
+ [{"prompt":
+   "The client id says deriving BEq, Hashable. Show that a bump adds one to this client's count. Which moves close the goal?",
+   "line": 30,
+   "decl": "BumpMoves.derived_count",
+   "candidates":
+   [{"tactic": "simp [bump]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "m : Std.HashMap DerivedClient Nat\nc : DerivedClient\n⊢ (m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "target": "(m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null,
+         "type": "Std.HashMap DerivedClient Nat",
+         "names": ["m"]},
+        {"value": null, "type": "DerivedClient", "names": ["c"]}],
+       "case": null}]},
+    {"tactic": "exact Std.HashMap.getD_insert_self",
+     "result": "error",
+     "messages":
+     [{"text":
+       "failed to synthesize instance of type class\n  EquivBEq BumpMoves.DerivedClient\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp only [bump]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "m : Std.HashMap DerivedClient Nat\nc : DerivedClient\n⊢ (m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "target": "(m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "mvar": "g3",
+       "hyps":
+       [{"value": null,
+         "type": "Std.HashMap DerivedClient Nat",
+         "names": ["m"]},
+        {"value": null, "type": "DerivedClient", "names": ["c"]}],
+       "case": null}]},
+    {"tactic": "rw [bump, Std.HashMap.getD_insert_self]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "failed to synthesize instance of type class\n  EquivBEq DerivedClient\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+       "severity": "error"},
+      {"text":
+       "failed to synthesize instance of type class\n  LawfulHashable DerivedClient\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp [bump, Std.HashMap.getD_insert]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "m : Std.HashMap DerivedClient Nat\nc : DerivedClient\n⊢ (m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "target": "(m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "mvar": "g4",
+       "hyps":
+       [{"value": null,
+         "type": "Std.HashMap DerivedClient Nat",
+         "names": ["m"]},
+        {"value": null, "type": "DerivedClient", "names": ["c"]}],
+       "case": null}]}],
+   "before":
+   [{"text":
+     "m : Std.HashMap DerivedClient Nat\nc : DerivedClient\n⊢ (bump m c).getD c 0 = m.getD c 0 + 1",
+     "target": "(bump m c).getD c 0 = m.getD c 0 + 1",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Std.HashMap DerivedClient Nat", "names": ["m"]},
+      {"value": null, "type": "DerivedClient", "names": ["c"]}],
+     "case": null}],
+   "anchor": "k1"},
+  {"prompt":
+   "The same goal, but the client id says deriving DecidableEq, Hashable. Which moves close it now?",
+   "line": 36,
+   "decl": "BumpMoves.decided_count",
+   "candidates":
+   [{"tactic": "simp [bump]", "result": "closed", "messages": [], "after": []},
+    {"tactic": "exact Std.HashMap.getD_insert_self",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "simp only [bump]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "m : Std.HashMap DecidedClient Nat\nc : DecidedClient\n⊢ (m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "target": "(m.insert c (m.getD c 0 + 1)).getD c 0 = m.getD c 0 + 1",
+       "mvar": "g6",
+       "hyps":
+       [{"value": null,
+         "type": "Std.HashMap DecidedClient Nat",
+         "names": ["m"]},
+        {"value": null, "type": "DecidedClient", "names": ["c"]}],
+       "case": null}]},
+    {"tactic": "rw [bump, Std.HashMap.getD_insert_self]",
+     "result": "closed",
+     "messages": [],
+     "after": []},
+    {"tactic": "simp [bump, Std.HashMap.getD_insert]",
+     "result": "closed",
+     "messages": [],
+     "after": []}],
+   "before":
+   [{"text":
+     "m : Std.HashMap DecidedClient Nat\nc : DecidedClient\n⊢ (bump m c).getD c 0 = m.getD c 0 + 1",
+     "target": "(bump m c).getD c 0 = m.getD c 0 + 1",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Std.HashMap DecidedClient Nat", "names": ["m"]},
+      {"value": null, "type": "DecidedClient", "names": ["c"]}],
+     "case": null}],
+   "anchor": "k2"}]}

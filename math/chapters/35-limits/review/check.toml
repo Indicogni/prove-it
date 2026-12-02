@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Review 35: one flaw in the teammate's pull request; the file as submitted fails to elaborate.
+# Policy lesson 35-05 (the chapter's last). The witness is in the protected Hidden.lean; the flaw
+# and the fix are described in the protected REVIEW-ANSWER.md.
+expect          = "error app-type-mismatch"
+goal            = "pass"
+locked          = ["tendsTo_add3", "near_add", "all_near"]
+witness         = ["add3_witness"]
+witness_applies = { add3_witness = "tendsTo_add3" }
+hypotheses      = "all-used"
+hidden          = "Hidden.lean"

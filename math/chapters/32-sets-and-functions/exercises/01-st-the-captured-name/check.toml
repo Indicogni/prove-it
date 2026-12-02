@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 32-01-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/BelowAttempt.lean (anchors b1, b2). The proof part works on a `below` whose bound name is
+# new. Evaluation and whole-goal automation are denied so the membership is read, not computed.
+expect       = "sorry three_below_five below_mono"
+goal         = "pass"
+locked       = ["three_below_five", "below_mono"]
+witness      = "none reason=no hypotheses: both statements are closed"
+hypotheses   = "all-used"
+tactics_deny = ["decide", "simp", "simp_all", "aesop", "exact?", "apply?", "hint", "trivial"]

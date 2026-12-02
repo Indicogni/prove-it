@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes: group, or the first requirement that fails (closure,
+# associativity, identity or inverse, checked in that order). README.md, next to this file, has
+# the six candidates in full.
+
+# 1. {1, 2, 3, 4} under multiplication modulo 5.
+[a_mod5]
+answer = ""
+
+# 2. {0, 1, 2, 3, 4} under multiplication modulo 5.
+[b_mod5_with_zero]
+answer = ""
+
+# 3. The square's moves {r0, r1}.
+[c_two_rotations]
+answer = ""
+
+# 4. The square's moves {r0, r2, s0, s2}.
+[d_four_moves]
+answer = ""
+
+# 5. The integers under subtraction.
+[e_subtraction]
+answer = ""
+
+# 6. The even integers under multiplication.
+[f_even_products]
+answer = ""

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-02: the `#check` cards for the cast lemmas the
+# lesson names. Each says how the cast `↑` passes through one operation. Addition and
+# multiplication need nothing; subtraction needs `m ≤ n`; division needs `n ∣ m` and a nonzero
+# divisor. `Int.cast_natCast` says that casting `ℕ → ℤ → ℝ` agrees with casting `ℕ → ℝ` directly.
+# The last pin casts 5 into `ZMod 5` (clock arithmetic modulo 5) and gets 0: without `CharZero`
+# the cast is not injective, which is why `Nat.cast_inj` and `Nat.cast_le` carry `[CharZero R]`.
+# The comparisons are pinned with lax whitespace, because their types are long enough to wrap at
+# different widths.
+expect = "pass"

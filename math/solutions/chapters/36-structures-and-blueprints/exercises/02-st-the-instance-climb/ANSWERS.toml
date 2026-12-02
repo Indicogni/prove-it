@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-02-st. The trace is pinned in demos/InstanceClimb.lean (`#synth Monoid
+# Rot` under trace.Meta.synthInstance). Lean starts from the goal and works backwards: it applies
+# DivInvMonoid.toMonoid to Monoid Rot, which leaves DivInvMonoid Rot; Group.toDivInvMonoid leaves
+# Group Rot; the declared instGroupRot closes it. Plausible wrong answers and what they show:
+# first_applied = "instGroupRot" (the search read as starting from the declared instance and
+# climbing up, M55, M68); new_goal = "Group Rot" (one step skipped, or the same belief);
+# closed_by = "Group.toDivInvMonoid" (a projection read as a declared instance, M55).
+
+[first_applied]
+answer = ["DivInvMonoid.toMonoid", "@DivInvMonoid.toMonoid"]
+lesson = "36-02"
+hint = "find the first line of the trace that starts with `apply`; what is it applied to?"
+
+[new_goal]
+answer = ["DivInvMonoid Rot", "InstanceClimb.DivInvMonoid Rot", "DivInvMonoid InstanceClimb.Rot"]
+lesson = "36-02"
+hint = "read the `new goal` line just below the first `apply` line"
+
+[closed_by]
+answer = ["instGroupRot", "InstanceClimb.instGroupRot", "@instGroupRot"]
+lesson = "36-02"
+hint = "find the `apply` line whose goal is `Group Rot`; which instance has a name the file chose, not a library name?"

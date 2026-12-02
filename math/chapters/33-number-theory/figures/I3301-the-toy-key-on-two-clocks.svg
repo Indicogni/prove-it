@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 418" role="img">
+  <title>Decryption returns every message modulo 59 and modulo 509, by Fermat's exponent, even the message 177 that lands on 0 modulo 59; the two clocks agreeing makes the clock of 30031 agree</title>
+  <desc>The toy key: e times d is 5 times 5893, which is 1 plus 508 times 58, and 58 and 508 are 59 minus 1 and 509 minus 1. Two clocks side by side. Left, the clock of 59: the message 177, which is 3 times 59, lands on 0, highlighted at the top, and a loop arrow for the power e times d leaves 0 and returns to 0. Under it: k equals 508, and 0 comes back. Right, the clock of 509: 177 is not 0 there; it sits about a third of the way round, and a loop arrow returns it to 177. Under it: k equals 58, and 177 comes back. Two arrows marked both agree join the clocks into a third clock below, the clock of 30031, which is 59 times 509, where 177 comes back. The note beside it: 59 and 509 are coprime, so numbers that agree modulo 59 and modulo 509 agree modulo 30031. Positions are not drawn to scale.</desc>
+  <defs>
+    <marker id="i3301ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">the message 177 on two clocks, then one</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">e · d = 5 · 5893 = 1 + 508 · 58</text>
+  <rect class="fig-fill" x="6" y="44" width="140" height="178" rx="10"/>
+  <text class="fig-label" x="76" y="62" text-anchor="middle">MODULO 59</text>
+  <circle class="fig-line" cx="76" cy="112" r="30"/>
+  <path class="fig-arrow" d="M72.8 78.2 C60.2 66.7 91.8 66.7 80.5 76.6" marker-end="url(#i3301ah)"/>
+  <circle class="fig-accent" cx="76" cy="82" r="5"/>
+  <text class="fig-mid" x="76" y="102" text-anchor="middle">0</text>
+  <text class="fig-ink" x="76" y="162" text-anchor="middle">177 = 3 · 59</text>
+  <text class="fig-muted" x="76" y="177" text-anchor="middle">lands on 0</text>
+  <text class="fig-ink" x="76" y="196" text-anchor="middle">k = 508</text>
+  <text class="fig-closed" x="76" y="212" text-anchor="middle">0 comes back</text>
+  <rect class="fig-fill" x="154" y="44" width="140" height="178" rx="10"/>
+  <text class="fig-label" x="224" y="62" text-anchor="middle">MODULO 509</text>
+  <circle class="fig-line" cx="224" cy="112" r="30"/>
+  <path class="fig-arrow" d="M253.5 128.9 C270.1 125.2 251.9 151 250.3 136.1" marker-end="url(#i3301ah)"/>
+  <circle class="fig-accent" cx="248.5" cy="129.3" r="5"/>
+  <circle class="fig-muted" cx="224" cy="82" r="2.5"/>
+  <text class="fig-muted" x="224" y="98" text-anchor="middle">0</text>
+  <text class="fig-mid" x="231.1" y="123.2" text-anchor="middle">177</text>
+  <text class="fig-ink" x="224" y="162" text-anchor="middle">177 stays 177</text>
+  <text class="fig-muted" x="224" y="177" text-anchor="middle">not 0 here</text>
+  <text class="fig-ink" x="224" y="196" text-anchor="middle">k = 58</text>
+  <text class="fig-closed" x="224" y="212" text-anchor="middle">177 comes back</text>
+  <path class="fig-arrow" d="M76 224 L76 244 L132 262" marker-end="url(#i3301ah)"/>
+  <path class="fig-arrow" d="M224 224 L224 244 L168 262" marker-end="url(#i3301ah)"/>
+  <text class="fig-label" x="150" y="240" text-anchor="middle">both agree</text>
+  <rect class="fig-fill" x="6" y="266" width="288" height="144" rx="10"/>
+  <text class="fig-label" x="14" y="284">MODULO 30031 = 59 · 509</text>
+  <circle class="fig-line" cx="70" cy="342" r="36"/>
+  <path class="fig-arrow" d="M93.1 309.4 C90.8 292.5 115.1 312.9 100 313.2" marker-end="url(#i3301ah)"/>
+  <circle class="fig-accent" cx="93.1" cy="314.4" r="5"/>
+  <text class="fig-mid" x="76.2" y="331.4" text-anchor="middle">177</text>
+  <text class="fig-closed" x="128" y="320">177 comes back</text>
+  <text class="fig-muted" x="128" y="342">59, 509 coprime:</text>
+  <text class="fig-muted" x="128" y="356">agree mod 59 and</text>
+  <text class="fig-muted" x="128" y="370">mod 509, so agree</text>
+  <text class="fig-muted" x="128" y="384">mod 30031</text>
+  <text class="fig-tag" x="128" y="402">positions not to scale</text>
+</svg>

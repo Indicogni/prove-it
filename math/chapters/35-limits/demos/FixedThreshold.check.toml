@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-00 :::read-the-error. The threshold 100 is chosen without looking at ε, so the goal
+# left after the rewrite, |1 / (↑n + 1)| < ε for every n ≥ 100, is false for ε = 1/1000 at n = 100.
+# Lean reports it as an unsolved goal at the theorem's `by`.
+expect = "unsolved"

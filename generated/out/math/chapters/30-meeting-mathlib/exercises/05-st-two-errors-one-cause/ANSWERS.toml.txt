@@ -1,0 +1,2 @@
+30-05-st  ANSWERS.toml  (missing_instance, fix_first, nat_sub_instance, rw_pattern)
+starter state: no answer yet; write one for missing_instance, fix_first, nat_sub_instance, rw_pattern

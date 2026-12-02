@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's run,
+# chapters/26-state-machines/demos/TeammateRun.lean, first: each line replays one more event.
+
+# The number of the first event after which the server holds a copy of the lease while a node
+# leads (count the events from 1). Write a number.
+[first_bad_event]
+answer = ""
+
+# After the seventh event, how many grants are in flight? Write a number.
+[in_flight]
+answer = ""

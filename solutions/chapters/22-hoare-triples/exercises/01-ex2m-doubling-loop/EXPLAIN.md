@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-01-ex2m · model answer
+
+`doubling` sets `i := 0, p := 1`, then loops while `i < n`, and each pass makes the parallel assignment `i := i + 1, p := p * 2`, both read from the state before the pass. After `k` passes `p` is two to the power `k`, so the loop stops with `i = n` and `p` equal to two to the power `n`. The runs pin `n = 0` (no pass, `p` stays 1), `n = 3` from leftover values of `i` and `p` (which refuses a program that skips the first assignment), and `n = 10` (1024); `run_short` refuses a program with no loop, which would finish within a budget of 5 where ten passes cannot. Each is a test of one input, proved by `decide` evaluating the run. "After `k` passes `p` is two to the power `k`" is the loop's invariant; lesson 22-03 proves claims of that shape for every `n`.

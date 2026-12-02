@@ -1,0 +1,16 @@
+33-gate  PrimesAndResidues.lean  (theorem exists_prime_gt, theorem sq_mod_four, theorem sum_two_sq_ne, theorem holds_ref, theorem holds_ref2, theorem kills_m1, theorem kills_m2, theorem kills_m3, theorem kills_m4, theorem holds_family, theorem kills_family, theorem necessary, def NoCommonFactor)
+elaborated: no errors
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:19:4: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:29:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:37:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:43:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:51:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:57:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:63:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:69:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:75:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:81:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:87:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:93:8: warning: declaration uses `sorry`
+math/chapters/33-number-theory/gate/PrimesAndResidues.lean:99:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

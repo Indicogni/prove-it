@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 20-04 read-the-error: `stdin.lines` is an `IO (Array String)`, a description of an action that
+# reads the lines, not the lines. `let lines := …` names the action; `let lines ← …` runs it and
+# names its result. The fix is `←` (demos/ShellWiring.lean).
+expect = "error app-type-mismatch"

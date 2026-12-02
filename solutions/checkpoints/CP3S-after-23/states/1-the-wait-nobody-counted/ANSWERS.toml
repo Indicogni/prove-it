@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of CP3-S states task 1. Each answer is a list of the accepted spellings
+# (normAnswer ignores spaces next to operators), with the lesson to revisit and a hint that names
+# where to look, never the answer.
+#
+# Maintainer notes moved from the shipped check.toml (answer-leak lint): CP3-S states task 1
+# (CURRICULUM §4.8, CP3-S row: the loop-invariant step that fails at exit). The attempt applies the
+# loop rule with the invariant `s.tries ≤ s.limit ∧ s.waited ≤ 250 * s.tries`. Start and step hold;
+# the finish goal `… → ¬ s.tries < s.limit → s.tries = s.limit ∧ s.waited = 250 * s.limit` is false
+# (tries 1, limit 1, waited 0), so it was false right after `apply loop_rule`, and `omega` only
+# reports it (`250*a - b ≥ 1`). The invariant already carries the bound on the counter, the fix of
+# chapter item 22-03-st; what it lacks is the other side of the second field, `250 * s.tries ≤
+# s.waited`, so the exit fails for a different cause than in the chapter (round 1 redesign). The
+# claim is true (the fix proves it), so the reason is (c), as against states task 2's (b).
+
+# attempt/RetryAttempt.lean, line 144: `apply loop_rule _ (fun s => …) _`.
+[false_after]
+answer = ["144"]
+lesson = "22-03"
+hint = "put the cursor after each line of the proof and read the three goals the loop rule leaves: which one has a state that meets its hypotheses and not its conclusion?"
+
+[missing]
+answer = ["250 * s.tries ≤ s.waited", "250 * s.tries <= s.waited", "s.tries * 250 ≤ s.waited", "s.tries * 250 <= s.waited", "s.waited ≥ 250 * s.tries", "s.waited >= 250 * s.tries", "s.waited ≥ s.tries * 250", "s.waited >= s.tries * 250", "s.waited = 250 * s.tries", "s.waited = s.tries * 250", "250 * s.tries = s.waited", "s.tries * 250 = s.waited"]
+lesson = "22-03"
+hint = "omega's report names s.tries and s.waited: pick numbers that meet its constraints and ask whether a run of retryAll can reach them; what every run keeps between those two fields is what the invariant lacks"
+
+[reason]
+answer = ["c"]
+lesson = "11-01"
+hint = "decide first whether the teammate's claim is true, by following one run of retryAll by hand; then ask which of the four reasons fits what you found"

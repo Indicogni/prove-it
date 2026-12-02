@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 34-03-ex2 core, a kills item (§5.1 kind 5): the learner writes `Collides f s` ("two different
+# elements of s have the same image under f") and proves the locked theorems about it.
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["Collides"]
+locked          = ["holds_ref", "kills_single", "kills_inj", "holds_family", "ordered", "ordered_witness"]
+kills           = ["holds_ref", "kills_single", "kills_inj", "holds_family", "ordered"]
+vocabulary      = ["Membership.mem", "Finset.instMembership", "Ne"]
+witness         = ["ordered_witness"]
+witness_applies = { ordered_witness = "ordered" }
+hypotheses      = "all-used"
+search          = true
+tactics_require = { ordered = ["wlog"] }

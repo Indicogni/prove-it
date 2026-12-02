@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Gate 33, stage III: the file supplies every statement and the type of `NoCommonFactor`; the
+# learner writes its body, any helpers and every proof. Policy lesson 33-05 (README `lesson:`).
+# Forbid by absence: the import allow-list leaves out the library's infinitude module, and the
+# five names below must stay absent under it (DECISIONS/open-33-requests.md §4). Finding the
+# factorial and smallest-factor lemmas is part of the task, so `search` stays on.
+expect           = "sorry"
+goal             = "pass"
+locked           = ["exists_prime_gt", "sq_mod_four", "sum_two_sq_ne", "holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "kills_m4", "holds_family", "kills_family", "necessary"]
+learner_defs     = ["NoCommonFactor"]
+kills            = ["holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "kills_m4", "holds_family", "kills_family", "necessary"]
+vocabulary       = ["Nat.gcd", "Dvd.dvd"]
+witness          = ["sum_two_sq_witness", "noCommonFactor_witness", "necessary_witness"]
+witness_applies  = { sum_two_sq_witness = "sum_two_sq_ne", noCommonFactor_witness = "holds_family", necessary_witness = "necessary" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic", "Mathlib.Data.Nat.Factorial.Basic", "Mathlib.Tactic.IntervalCases"]
+forbid_constants = ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOfPred_prime", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOfPred_prime", "Nat.infinite_setOf_prime"]
+hidden           = "Hidden.lean"
+banned           = "gate"

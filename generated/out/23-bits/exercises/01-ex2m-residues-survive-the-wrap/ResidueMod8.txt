@@ -1,0 +1,4 @@
+23-01-ex2m  ResidueMod8.lean  (theorem add_mod8)
+elaborated: no errors
+chapters/23-bits/exercises/01-ex2m-residues-survive-the-wrap/ResidueMod8.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry add_mod8); fill the GAP regions next

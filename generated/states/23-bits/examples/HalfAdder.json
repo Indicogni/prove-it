@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "decide",
+   "range": [39, 2, 39, 8],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "decide",
+   "failed": false,
+   "decl": "HalfAdder.half_adder",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "⊢ ∀ (a b : Bool), (halfSum a b).toNat + 2 * (halfCarry a b).toNat = a.toNat + b.toNat",
+     "target":
+     "∀ (a b : Bool), (halfSum a b).toNat + 2 * (halfCarry a b).toNat = a.toNat + b.toNat",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": "s1",
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/examples/HalfAdder",
+ "decl": "HalfAdder.half_adder"}

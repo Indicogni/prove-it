@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# 36-02-ex2 core (stage IV: the main statement is locked; the learner states the helper the README
+# names, in the helpers region, and uses it). The grader checks that the main proof names both the
+# helper and Mathlib's lemma, so a proof by cases alone does not pass. The statement has no
+# hypothesis beyond its variables.
+expect     = "sorry rot_inv_mul_distrib"
+goal       = "pass"
+locked     = ["rot_inv_mul_distrib"]
+witness    = "none reason=the statement has no hypothesis beyond its variables"
+hypotheses = "all-used"
+search     = true
+names_used = { rot_inv_mul_distrib = ["rot_mul_comm", "mul_inv_rev"] }
+# Fixer round 1: a learner walk passed with `cases a <;> cases b <;> rfl` in the main proof and an
+# unused `have _h := rot_mul_comm`. The hidden fragment applies the helper to arbitrary rotations,
+# so its statement must be the commutativity the README asks for; the main
+# proof may not split cases. Fixer round 2: `induction a <;> induction b <;> exact Eq.refl _` passed,
+# so induction and the other case-splitting forms are refused too, and `Eq.refl`/`rfl` as terms.
+hidden          = "Hidden.lean"
+helpers_checked = ["rot_mul_comm"]
+tactics_deny_by_name = { rot_inv_mul_distrib = ["cases", "decide", "rfl", "induction", "rcases", "obtain", "fin_cases", "match", "grind"] }
+constructs_deny_by_name = { rot_inv_mul_distrib = ["Eq.refl", "rfl", "Rot.rec", "Rot.casesOn"] }
+constructs_deny_reason = "this exercise asks for the route through `mul_inv_rev` and your `rot_mul_comm`, not a check of every pair of rotations"

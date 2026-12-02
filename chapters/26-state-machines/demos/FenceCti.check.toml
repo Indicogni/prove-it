@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-04 (:::read-the-error): `fence ≤ issued` is not inductive. In the `accept` case omega
+# describes a token `k` above `s.issued` with `s.fence ≤ k`: a write from the future, which no run
+# sends. Strengthening with the in-flight bound `∀ k ∈ s.sent, k ≤ s.issued` (salvaged from
+# FencingKV) makes it inductive.
+expect = "error omega-failed"

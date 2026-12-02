@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 30-02-st. Sources: the cards in demos/NameCards.lean (`add_le_add_left`,
+# `add_le_add_right`, `le_max_iff`, `lt_of_lt_of_le`; the last two are not printed in the lesson)
+# and the error of
+# demos/WrongSideGuess.lean, whose "has type" line is `x + z ≤ y + z`.
+
+# 1. On which side of `x` and of `y` does Mathlib's `add_le_add_left h z` put `z`? Write left or right.
+[side]
+answer = ["right"]
+lesson = "30-02"
+hint = "read the line under \"has type\" in the teammate's error: where is z?"
+
+# 2. The Mathlib lemma that closes `z + x ≤ z + y` when it is applied as `<name> h z`. Write its name.
+[closer]
+answer = ["add_le_add_right"]
+lesson = "30-02"
+hint = "the card of the other side lemma: which one puts its new term in front?"
+
+# 3. The card of `le_max_iff`: "and" or "or" on the right of its `↔`?
+[max_connective]
+answer = ["or", "∨"]
+lesson = "30-02"
+hint = "read the card after its ↔: ∧ is and, ∨ is or; it is not the same as max_le_iff, whose card the lesson printed"
+
+# 4. The card of `lt_of_lt_of_le`: the relation in its first hypothesis, `hab`.
+[first_hypothesis]
+answer = ["<", "lt"]
+lesson = "30-02"
+hint = "the parts after each _of_ are the hypotheses, in order; the card's (hab : …) confirms the first"

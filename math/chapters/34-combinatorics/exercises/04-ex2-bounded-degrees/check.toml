@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 34-04-ex2 core (stage IV: the learner states and proves a helper, then proves two locked
+# statements). Both locked theorems follow from the handshake lemma: one by bounding the sum of
+# degrees term by term, one through a helper about regular graphs. The witnesses use the complete
+# graph on `Bool × Bool` (K4), whose every degree is 3, checked by `decide`. `exact?` stays on:
+# finding the term-by-term bound is the search skill of this Core.
+expect          = "sorry two_mul_card_edges_le card_even_of_cubic two_mul_card_edges_le_witness card_even_of_cubic_witness"
+goal            = "pass"
+locked          = ["two_mul_card_edges_le", "card_even_of_cubic"]
+witness         = ["two_mul_card_edges_le_witness", "card_even_of_cubic_witness"]
+witness_applies = { two_mul_card_edges_le_witness = "two_mul_card_edges_le", card_even_of_cubic_witness = "card_even_of_cubic" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["aesop", "hint"]

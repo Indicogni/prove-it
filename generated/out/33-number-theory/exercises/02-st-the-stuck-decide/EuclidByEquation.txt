@@ -1,0 +1,4 @@
+33-02-st  EuclidByEquation.lean  (theorem euclid_30_12)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/02-st-the-stuck-decide/EuclidByEquation.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry euclid_30_12); fill the GAP regions next

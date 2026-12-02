@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-05: `gcongr` matches the two sides of an
+# inequality position by position. Here the sides are `c * a` and `b * c`, with `c` in different
+# places, so the positions pair `c` with `b` and `a` with `c`. The goals it leaves compare the
+# wrong things and cannot be proved from `h`. Writing the right side as `c * b` (or rewriting with
+# `mul_comm` first) fixes it. The sidecar expects the unsolved goals.
+expect = "unsolved"

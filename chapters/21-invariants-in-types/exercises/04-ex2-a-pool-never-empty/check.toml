@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# 21-04 core, a definition item graded by kills (§5.1) plus three locked theorems about the
+# learner's `NonEmptyList.append`. The kills are written with constructors only, so no supplied
+# definition becomes a forbidden object; the general theorems name `toList` and stay in `locked`.
+# The shape lemma `toList_length_pos` is supplied as a statement (review round 1: stating it was
+# too much for a Core); the learner proves it and uses it. `length_lt_append` must cite it
+# (`names_used`), and the unfolding routes are refused there (`tactics_deny_by_name`), so the
+# lemma is the step the theorem tests.
+expect       = "sorry NonEmptyList.append append_two_pools append_one_pool toList_append length_append toList_length_pos length_lt_append"
+goal         = "pass"
+learner_defs = ["NonEmptyList.append"]
+locked       = ["append_two_pools", "append_one_pool", "toList_append", "length_append", "toList_length_pos", "length_lt_append"]
+kills        = ["append_two_pools", "append_one_pool"]
+vocabulary   = ["NonEmptyList", "NonEmptyList.toList", "List", "HAppend.hAppend"]
+witness      = "none reason=no hypotheses beyond two values of the type"
+hypotheses   = "all-used"
+names_used   = { length_lt_append = ["toList_length_pos"] }
+tactics_deny_by_name = { length_lt_append = ["simp", "simp_all", "simpa", "grind", "decide"] }

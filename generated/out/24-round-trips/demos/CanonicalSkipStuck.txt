@@ -1,0 +1,13 @@
+24-round-trips/demos/CanonicalSkipStuck  CanonicalSkipStuck.lean
+elaborated: 1 error (line 66: unsolved goals)
+chapters/24-round-trips/demos/CanonicalSkipStuck.lean:66:4: error: unsolved goals
+case h_1
+len : UInt8
+bytes : List UInt8
+x✝ : Option (List UInt8 × List UInt8)
+p r : List UInt8
+heq : takeExact len.toNat bytes = some (p, r)
+hl : p.length = len.toNat
+ha : p ++ r = bytes
+⊢ len :: (p ++ r) = len :: (p ++ List.drop 1 r)
+as expected: unsolved

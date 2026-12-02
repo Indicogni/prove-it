@@ -1,0 +1,3 @@
+33-number-theory/demos/ZModIsARing  ZModIsARing.lean
+elaborated: no errors
+goal met: pass  (no sorry)

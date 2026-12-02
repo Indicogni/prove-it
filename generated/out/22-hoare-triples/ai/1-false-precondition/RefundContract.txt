@@ -1,0 +1,5 @@
+22-ai1  RefundContract.lean  (theorem refund_safe, theorem refund_safe_no_start, theorem refund_capped)
+elaborated: no errors
+chapters/22-hoare-triples/ai/1-false-precondition/RefundContract.lean:170:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/ai/1-false-precondition/RefundContract.lean:175:8: warning: declaration uses `sorry`
+starter state: the AI item as shipped; judge it before you change anything

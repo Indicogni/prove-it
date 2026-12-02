@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+expect     = "sorry"
+goal       = "pass"
+locked     = ["model_shrunk", "model_put_get", "model_forgets"]
+witness    = "none reason=the statements have no hypotheses"
+hypotheses = "all-used"

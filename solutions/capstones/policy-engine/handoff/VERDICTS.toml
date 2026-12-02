@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the policy-engine capstone's hand-off. The reply meets the first draft of
+# the slice contract (its statements match, standard axioms, no banned construct), so `./prove
+# check`, `./prove axioms` and `ai-check` against the draft all pass. The draft is sound only; the
+# reply's index drops every policy whose action scope is `ActionScope.any`, the risk freeze among
+# them, so a risky session's read is allowed. The learner's contract adds completeness, and
+# `./prove ai-check <reply> --against <the learner's contract>` names the missing (or changed)
+# theorem on a statement-lock line: that output decides the verdict.
+# `shows`: the grader reruns the learner's ai-check command (its target and its `--against`
+# contract only) and requires a line holding "statement-lock:". So `ai-check` with no `--against`
+# (no statement lock at all) or against the first draft (statement-lock passed, "no problems
+# found") is refused: neither output decides a reject (cheats C10, C11).
+# `reference_against`: the tightened reference contract, for `--reference` and `check --all`,
+# which therefore rerun ai-check on the reply and keep this verdict from going stale.
+
+[handoff]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "impl/agent-handoff/PolicySlice.lean"
+shows    = ["statement-lock:"]
+reference_against = "solutions/capstones/policy-engine/handoff/contract/CONTRACT.lean"
+lesson   = "26-05"

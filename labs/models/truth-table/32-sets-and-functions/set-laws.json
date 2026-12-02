@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "skin": "sets",
+  "formulas": [
+    {
+      "id": "distributive",
+      "text": "s ∧ (t ∨ u) ↔ (s ∧ t) ∨ (s ∧ u)",
+      "note": "The distributive law, read on one point x: s ∩ (t ∪ u) = (s ∩ t) ∪ (s ∩ u)?"
+    },
+    {
+      "id": "complement-of-union",
+      "text": "¬(s ∨ t) ↔ ¬s ∧ ¬t",
+      "note": "The complement of a union: (s ∪ t)ᶜ = sᶜ ∩ tᶜ?"
+    },
+    {
+      "id": "minus-a-union",
+      "text": "s ∧ ¬(t ∨ u) ↔ (s ∧ ¬t) ∧ (s ∧ ¬u)",
+      "note": "Minus a union, the law of exercise 32-02-ex2: s \\ (t ∪ u) = (s \\ t) ∩ (s \\ u)?"
+    },
+    {
+      "id": "inclusion",
+      "text": "s ∧ t → s",
+      "note": "An inclusion is an arrow on membership: s ∩ t ⊆ s?"
+    },
+    {
+      "id": "take-away-add-back",
+      "text": "(s ∧ ¬t) ∨ t ↔ s",
+      "note": "Take t away and add it back: (s \\ t) ∪ t = s?"
+    },
+    {
+      "id": "classical-corner",
+      "text": "s ∧ ¬(t ∧ u) → (s ∧ ¬t) ∨ (s ∧ ¬u)",
+      "note": "Minus an intersection, as an inclusion: s \\ (t ∩ u) ⊆ (s \\ t) ∪ (s \\ u)?"
+    }
+  ]
+}

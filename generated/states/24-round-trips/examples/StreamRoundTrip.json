@@ -1,0 +1,594 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic":
+   "show decodeFrame (UInt8.ofNat payload.length :: (payload ++ rest)) = some (payload, rest)",
+   "range": [67, 2, 67, 91],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "show",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeFrame_encodeFrame",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "target":
+     "decodeFrame (encodeFrame payload ++ rest) = some (payload, rest)",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "f1",
+   "after":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ decodeFrame (UInt8.ofNat payload.length :: (payload ++ rest)) = some (payload, rest)",
+     "target":
+     "decodeFrame (UInt8.ofNat payload.length :: (payload ++ rest)) = some (payload, rest)",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "simp only [decodeFrame]",
+   "range": [68, 2, 68, 25],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeFrame_encodeFrame",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ decodeFrame (UInt8.ofNat payload.length :: (payload ++ rest)) = some (payload, rest)",
+     "target":
+     "decodeFrame (UInt8.ofNat payload.length :: (payload ++ rest)) = some (payload, rest)",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "f2",
+   "after":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ takeExact (UInt8.ofNat payload.length).toNat (payload ++ rest) = some (payload, rest)",
+     "target":
+     "takeExact (UInt8.ofNat payload.length).toNat (payload ++ rest) = some (payload, rest)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "rw [toNat_lenByte payload.length h]",
+   "range": [69, 2, 69, 37],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeFrame_encodeFrame",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ takeExact (UInt8.ofNat payload.length).toNat (payload ++ rest) = some (payload, rest)",
+     "target":
+     "takeExact (UInt8.ofNat payload.length).toNat (payload ++ rest) = some (payload, rest)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "f3",
+   "after":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ takeExact payload.length (payload ++ rest) = some (payload, rest)",
+     "target":
+     "takeExact payload.length (payload ++ rest) = some (payload, rest)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "toNat_lenByte payload.length h",
+   "range": [69, 6, 69, 36],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeFrame_encodeFrame",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ takeExact (UInt8.ofNat payload.length).toNat (payload ++ rest) = some (payload, rest)",
+     "target":
+     "takeExact (UInt8.ofNat payload.length).toNat (payload ++ rest) = some (payload, rest)",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ takeExact payload.length (payload ++ rest) = some (payload, rest)",
+     "target":
+     "takeExact payload.length (payload ++ rest) = some (payload, rest)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}]},
+  {"tactic": "exact takeExact_append payload rest",
+   "range": [70, 2, 70, 37],
+   "part": "learner",
+   "new": [],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "exact",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeFrame_encodeFrame",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "payload rest : List UInt8\nh : payload.length < 256\n⊢ takeExact payload.length (payload ++ rest) = some (payload, rest)",
+     "target":
+     "takeExact payload.length (payload ++ rest) = some (payload, rest)",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["payload", "rest"]},
+      {"value": null, "type": "payload.length < 256", "names": ["h"]}],
+     "case": null}],
+   "anchor": "f4",
+   "after": []},
+  {"tactic":
+   "induction ps with\n  | nil => rfl\n  | cons p ps ih =>\n    have hp : p.length < 256 := h p (List.mem_cons.mpr (Or.inl rfl))\n    have ih' := ih (fun q hq => h q (List.mem_cons.mpr (Or.inr hq)))\n    clear ih h\n    simp only [List.length_cons, encodeAll, List.append_assoc]\n    simp only [decodeN]\n    rw [decodeFrame_encodeFrame p _ hp]\n    simp only [ih']",
+   "range": [77, 2, 86, 19],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "induction",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "ps : List (List UInt8)\nrest : List UInt8\nh : ∀ (p : List UInt8), p ∈ ps → p.length < 256\n⊢ decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+     "target": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "List UInt8", "names": ["rest"]},
+      {"value": null,
+       "type": "∀ (p : List UInt8), p ∈ ps → p.length < 256",
+       "names": ["h"]}],
+     "case": null}],
+   "anchor": "n1",
+   "after": []},
+  {"tactic": "| nil =>",
+   "range": [78, 2, 78, 10],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "alt",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g6"],
+   "before":
+   [{"text":
+     "case nil\nrest : List UInt8\nh : ∀ (p : List UInt8), p ∈ [] → p.length < 256\n⊢ decodeN [].length (encodeAll [] ++ rest) = some ([], rest)",
+     "target": "decodeN [].length (encodeAll [] ++ rest) = some ([], rest)",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest"]},
+      {"value": null,
+       "type": "∀ (p : List UInt8), p ∈ [] → p.length < 256",
+       "names": ["h"]}],
+     "case": "nil"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "rfl",
+   "range": [78, 11, 78, 14],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "tacticRfl",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g6"],
+   "before":
+   [{"text":
+     "case nil\nrest : List UInt8\nh : ∀ (p : List UInt8), p ∈ [] → p.length < 256\n⊢ decodeN [].length (encodeAll [] ++ rest) = some ([], rest)",
+     "target": "decodeN [].length (encodeAll [] ++ rest) = some ([], rest)",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest"]},
+      {"value": null,
+       "type": "∀ (p : List UInt8), p ∈ [] → p.length < 256",
+       "names": ["h"]}],
+     "case": "nil"}],
+   "anchor": "n2",
+   "after": []},
+  {"tactic": "| cons p ps ih =>",
+   "range": [79, 2, 79, 19],
+   "part": "learner",
+   "new": [],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "alt",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g7"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nih : (∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\nh : ∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null,
+       "type":
+       "(∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih"]},
+      {"value": null,
+       "type": "∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256",
+       "names": ["h"]}],
+     "case": "cons"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "have hp : p.length < 256 := h p (List.mem_cons.mpr (Or.inl rfl))",
+   "range": [80, 4, 80, 68],
+   "part": "learner",
+   "new": ["g8"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g7"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nih : (∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\nh : ∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null,
+       "type":
+       "(∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih"]},
+      {"value": null,
+       "type": "∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256",
+       "names": ["h"]}],
+     "case": "cons"}],
+   "anchor": "n3",
+   "after":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nih : (∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\nh : ∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256\nhp : p.length < 256\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null,
+       "type":
+       "(∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih"]},
+      {"value": null,
+       "type": "∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256",
+       "names": ["h"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]}],
+     "case": "cons"}]},
+  {"tactic": "have ih' := ih (fun q hq => h q (List.mem_cons.mpr (Or.inr hq)))",
+   "range": [81, 4, 81, 68],
+   "part": "learner",
+   "new": ["g9"],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g8"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nih : (∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\nh : ∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256\nhp : p.length < 256\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null,
+       "type":
+       "(∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih"]},
+      {"value": null,
+       "type": "∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256",
+       "names": ["h"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]}],
+     "case": "cons"}],
+   "anchor": "n4",
+   "after":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nih : (∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\nh : ∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null,
+       "type":
+       "(∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih"]},
+      {"value": null,
+       "type": "∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256",
+       "names": ["h"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}]},
+  {"tactic": "clear ih h",
+   "range": [82, 4, 82, 14],
+   "part": "learner",
+   "new": ["g10"],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "clear",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g9"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nih : (∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\nh : ∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null,
+       "type":
+       "(∀ (p : List UInt8), p ∈ ps → p.length < 256) → decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih"]},
+      {"value": null,
+       "type": "∀ (p_1 : List UInt8), p_1 ∈ p :: ps → p_1.length < 256",
+       "names": ["h"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}],
+   "anchor": "n5",
+   "after":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g10",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}]},
+  {"tactic": "simp only [List.length_cons, encodeAll, List.append_assoc]",
+   "range": [83, 4, 83, 62],
+   "part": "learner",
+   "new": ["g11"],
+   "n": 8,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g10"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "target":
+     "decodeN (p :: ps).length (encodeAll (p :: ps) ++ rest) = some (p :: ps, rest)",
+     "mvar": "g10",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}],
+   "anchor": "n6",
+   "after":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ decodeN (ps.length + 1) (encodeFrame p ++ (encodeAll ps ++ rest)) = some (p :: ps, rest)",
+     "target":
+     "decodeN (ps.length + 1) (encodeFrame p ++ (encodeAll ps ++ rest)) = some (p :: ps, rest)",
+     "mvar": "g11",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}]},
+  {"tactic": "simp only [decodeN]",
+   "range": [84, 4, 84, 23],
+   "part": "learner",
+   "new": ["g12"],
+   "n": 9,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g11"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ decodeN (ps.length + 1) (encodeFrame p ++ (encodeAll ps ++ rest)) = some (p :: ps, rest)",
+     "target":
+     "decodeN (ps.length + 1) (encodeFrame p ++ (encodeAll ps ++ rest)) = some (p :: ps, rest)",
+     "mvar": "g11",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}],
+   "anchor": "n7",
+   "after":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ (match decodeFrame (encodeFrame p ++ (encodeAll ps ++ rest)) with\n    | none => none\n    | some (p, rest) =>\n      match decodeN ps.length rest with\n      | none => none\n      | some (ps, rest') => some (p :: ps, rest')) =\n    some (p :: ps, rest)",
+     "target":
+     "(match decodeFrame (encodeFrame p ++ (encodeAll ps ++ rest)) with\n  | none => none\n  | some (p, rest) =>\n    match decodeN ps.length rest with\n    | none => none\n    | some (ps, rest') => some (p :: ps, rest')) =\n  some (p :: ps, rest)",
+     "mvar": "g12",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}]},
+  {"tactic": "rw [decodeFrame_encodeFrame p _ hp]",
+   "range": [85, 4, 85, 39],
+   "part": "learner",
+   "new": ["g13"],
+   "n": 10,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g12"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ (match decodeFrame (encodeFrame p ++ (encodeAll ps ++ rest)) with\n    | none => none\n    | some (p, rest) =>\n      match decodeN ps.length rest with\n      | none => none\n      | some (ps, rest') => some (p :: ps, rest')) =\n    some (p :: ps, rest)",
+     "target":
+     "(match decodeFrame (encodeFrame p ++ (encodeAll ps ++ rest)) with\n  | none => none\n  | some (p, rest) =>\n    match decodeN ps.length rest with\n    | none => none\n    | some (ps, rest') => some (p :: ps, rest')) =\n  some (p :: ps, rest)",
+     "mvar": "g12",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}],
+   "anchor": "n8",
+   "after":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ (match some (p, encodeAll ps ++ rest) with\n    | none => none\n    | some (p, rest) =>\n      match decodeN ps.length rest with\n      | none => none\n      | some (ps, rest') => some (p :: ps, rest')) =\n    some (p :: ps, rest)",
+     "target":
+     "(match some (p, encodeAll ps ++ rest) with\n  | none => none\n  | some (p, rest) =>\n    match decodeN ps.length rest with\n    | none => none\n    | some (ps, rest') => some (p :: ps, rest')) =\n  some (p :: ps, rest)",
+     "mvar": "g13",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}]},
+  {"tactic": "decodeFrame_encodeFrame p _ hp",
+   "range": [85, 8, 85, 38],
+   "part": "learner",
+   "new": ["g13"],
+   "n": 11,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g12"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ (match decodeFrame (encodeFrame p ++ (encodeAll ps ++ rest)) with\n    | none => none\n    | some (p, rest) =>\n      match decodeN ps.length rest with\n      | none => none\n      | some (ps, rest') => some (p :: ps, rest')) =\n    some (p :: ps, rest)",
+     "target":
+     "(match decodeFrame (encodeFrame p ++ (encodeAll ps ++ rest)) with\n  | none => none\n  | some (p, rest) =>\n    match decodeN ps.length rest with\n    | none => none\n    | some (ps, rest') => some (p :: ps, rest')) =\n  some (p :: ps, rest)",
+     "mvar": "g12",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ (match some (p, encodeAll ps ++ rest) with\n    | none => none\n    | some (p, rest) =>\n      match decodeN ps.length rest with\n      | none => none\n      | some (ps, rest') => some (p :: ps, rest')) =\n    some (p :: ps, rest)",
+     "target":
+     "(match some (p, encodeAll ps ++ rest) with\n  | none => none\n  | some (p, rest) =>\n    match decodeN ps.length rest with\n    | none => none\n    | some (ps, rest') => some (p :: ps, rest')) =\n  some (p :: ps, rest)",
+     "mvar": "g13",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}]},
+  {"tactic": "simp only [ih']",
+   "range": [86, 4, 86, 19],
+   "part": "learner",
+   "new": [],
+   "n": 12,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "StreamRoundTrip.decodeN_encodeAll",
+   "closed": ["g13"],
+   "before":
+   [{"text":
+     "case cons\nrest p : List UInt8\nps : List (List UInt8)\nhp : p.length < 256\nih' : decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)\n⊢ (match some (p, encodeAll ps ++ rest) with\n    | none => none\n    | some (p, rest) =>\n      match decodeN ps.length rest with\n      | none => none\n      | some (ps, rest') => some (p :: ps, rest')) =\n    some (p :: ps, rest)",
+     "target":
+     "(match some (p, encodeAll ps ++ rest) with\n  | none => none\n  | some (p, rest) =>\n    match decodeN ps.length rest with\n    | none => none\n    | some (ps, rest') => some (p :: ps, rest')) =\n  some (p :: ps, rest)",
+     "mvar": "g13",
+     "hyps":
+     [{"value": null, "type": "List UInt8", "names": ["rest", "p"]},
+      {"value": null, "type": "List (List UInt8)", "names": ["ps"]},
+      {"value": null, "type": "p.length < 256", "names": ["hp"]},
+      {"value": null,
+       "type": "decodeN ps.length (encodeAll ps ++ rest) = some (ps, rest)",
+       "names": ["ih'"]}],
+     "case": "cons"}],
+   "anchor": "n9",
+   "after": []}],
+ "mathlib": null,
+ "file": "24-round-trips/examples/StreamRoundTrip",
+ "decl": "StreamRoundTrip.decodeFrame_encodeFrame"}

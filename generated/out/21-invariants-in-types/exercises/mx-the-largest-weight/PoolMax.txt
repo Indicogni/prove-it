@@ -1,0 +1,5 @@
+21-mx  PoolMax.lean  (theorem le_maxOf, theorem maxOf_mem)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/mx-the-largest-weight/PoolMax.lean:41:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/mx-the-largest-weight/PoolMax.lean:47:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry le_maxOf maxOf_mem); fill the GAP regions next

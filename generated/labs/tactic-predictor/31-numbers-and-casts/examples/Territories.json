@@ -1,0 +1,291 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "mode": "territory",
+ "file": "31-numbers-and-casts/examples/Territories",
+ "decl": "Territories.lo_le_mean",
+ "anchors":
+ [{"prompt": "Which candidates close it?",
+   "line": 26,
+   "decl": "Territories.lo_le_mean",
+   "candidates":
+   [{"tactic": "ring",
+     "result": "progress",
+     "messages":
+     [{"text":
+       "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.",
+       "severity": "information"}],
+     "after":
+     [{"text": "lo hi : ℝ\nh : lo ≤ hi\n⊢ lo ≤ lo * (1 / 2) + hi * (1 / 2)",
+       "target": "lo ≤ lo * (1 / 2) + hi * (1 / 2)",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "ℝ", "names": ["lo", "hi"]},
+        {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "linarith", "result": "closed", "messages": [], "after": []},
+    {"tactic": "norm_num",
+     "result": "no-change",
+     "messages": [],
+     "after":
+     [{"text": "lo hi : ℝ\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2",
+       "target": "lo ≤ (lo + hi) / 2",
+       "mvar": "g1",
+       "hyps":
+       [{"value": null, "type": "ℝ", "names": ["lo", "hi"]},
+        {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "positivity",
+     "result": "error",
+     "messages": [{"text": "not a positivity goal", "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "lo hi : ℝ\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2",
+     "target": "lo ≤ (lo + hi) / 2",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t1"},
+  {"prompt": "Which candidates close it?",
+   "line": 30,
+   "decl": "Territories.pow_step",
+   "candidates":
+   [{"tactic": "ring", "result": "closed", "messages": [], "after": []},
+    {"tactic": "linarith",
+     "result": "error",
+     "messages":
+     [{"text":
+       "linarith failed to find a contradiction\ncase h1\nx : ℝ\nn : ℕ\na✝ : x ^ (n + 1) < x * x ^ n\n⊢ False\nfailed",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "norm_num",
+     "result": "no-change",
+     "messages": [],
+     "after":
+     [{"text": "x : ℝ\nn : ℕ\n⊢ x ^ (n + 1) = x * x ^ n",
+       "target": "x ^ (n + 1) = x * x ^ n",
+       "mvar": "g3",
+       "hyps":
+       [{"value": null, "type": "ℝ", "names": ["x"]},
+        {"value": null, "type": "ℕ", "names": ["n"]}],
+       "case": null}]},
+    {"tactic": "positivity",
+     "result": "error",
+     "messages": [{"text": "not a positivity goal", "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "x : ℝ\nn : ℕ\n⊢ x ^ (n + 1) = x * x ^ n",
+     "target": "x ^ (n + 1) = x * x ^ n",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["x"]},
+      {"value": null, "type": "ℕ", "names": ["n"]}],
+     "case": null}],
+   "anchor": "t2"},
+  {"prompt": "Which candidates close it?",
+   "line": 34,
+   "decl": "Territories.lo_le_midpoint",
+   "candidates":
+   [{"tactic": "ring",
+     "result": "no-change",
+     "messages":
+     [{"text":
+       "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.",
+       "severity": "information"}],
+     "after":
+     [{"text": "lo hi : ℕ\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2",
+       "target": "lo ≤ (lo + hi) / 2",
+       "mvar": "g5",
+       "hyps":
+       [{"value": null, "type": "ℕ", "names": ["lo", "hi"]},
+        {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "linarith",
+     "result": "error",
+     "messages":
+     [{"text":
+       "linarith failed to find a contradiction\nlo hi : ℕ\nh : lo ≤ hi\na✝ : (lo + hi) / 2 < lo\n⊢ False\nfailed",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "norm_num",
+     "result": "no-change",
+     "messages": [],
+     "after":
+     [{"text": "lo hi : ℕ\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2",
+       "target": "lo ≤ (lo + hi) / 2",
+       "mvar": "g4",
+       "hyps":
+       [{"value": null, "type": "ℕ", "names": ["lo", "hi"]},
+        {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "positivity",
+     "result": "error",
+     "messages": [{"text": "not a positivity goal", "severity": "error"}],
+     "after": []},
+    {"tactic": "omega", "result": "closed", "messages": [], "after": []}],
+   "before":
+   [{"text": "lo hi : ℕ\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2",
+     "target": "lo ≤ (lo + hi) / 2",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "ℕ", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t3"},
+  {"prompt": "Which candidates close it?",
+   "line": 38,
+   "decl": "Territories.sq_add_one_pos",
+   "candidates":
+   [{"tactic": "ring",
+     "result": "progress",
+     "messages":
+     [{"text":
+       "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.",
+       "severity": "information"}],
+     "after":
+     [{"text": "x : ℝ\n⊢ 0 < 1 + x ^ 2",
+       "target": "0 < 1 + x ^ 2",
+       "mvar": "g7",
+       "hyps": [{"value": null, "type": "ℝ", "names": ["x"]}],
+       "case": null}]},
+    {"tactic": "linarith",
+     "result": "error",
+     "messages":
+     [{"text":
+       "linarith failed to find a contradiction\nx : ℝ\na✝ : x ^ 2 + 1 ≤ 0\n⊢ False\nfailed",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "norm_num",
+     "result": "no-change",
+     "messages": [],
+     "after":
+     [{"text": "x : ℝ\n⊢ 0 < x ^ 2 + 1",
+       "target": "0 < x ^ 2 + 1",
+       "mvar": "g6",
+       "hyps": [{"value": null, "type": "ℝ", "names": ["x"]}],
+       "case": null}]},
+    {"tactic": "positivity", "result": "closed", "messages": [], "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "x : ℝ\n⊢ 0 < x ^ 2 + 1",
+     "target": "0 < x ^ 2 + 1",
+     "mvar": "g6",
+     "hyps": [{"value": null, "type": "ℝ", "names": ["x"]}],
+     "case": null}],
+   "anchor": "t4"},
+  {"prompt": "Which candidates close it?",
+   "line": 42,
+   "decl": "Territories.tenths_and_half",
+   "candidates":
+   [{"tactic": "ring",
+     "result": "progress",
+     "messages":
+     [{"text":
+       "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.",
+       "severity": "information"}],
+     "after":
+     [{"text": "⊢ True ∧ True",
+       "target": "True ∧ True",
+       "mvar": "g9",
+       "hyps": [],
+       "case": null}]},
+    {"tactic": "linarith",
+     "result": "error",
+     "messages":
+     [{"text": "linarith failed to find a contradiction\n⊢ False\nfailed",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "norm_num", "result": "closed", "messages": [], "after": []},
+    {"tactic": "positivity",
+     "result": "error",
+     "messages": [{"text": "not a positivity goal", "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "⊢ 0.1 + 0.2 = 0.3 ∧ 7 / 2 = 3.5",
+     "target": "0.1 + 0.2 = 0.3 ∧ 7 / 2 = 3.5",
+     "mvar": "g8",
+     "hyps": [],
+     "case": null}],
+   "anchor": "t5"},
+  {"prompt": "Which candidates close it?",
+   "line": 46,
+   "decl": "Territories.mean_of_three_le",
+   "candidates":
+   [{"tactic": "ring",
+     "result": "progress",
+     "messages":
+     [{"text":
+       "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.",
+       "severity": "information"}],
+     "after":
+     [{"text":
+       "a b c : ℝ\nha : a ≤ c\nhb : b ≤ c\n⊢ a * (1 / 3) + b * (1 / 3) + c * (1 / 3) ≤ c",
+       "target": "a * (1 / 3) + b * (1 / 3) + c * (1 / 3) ≤ c",
+       "mvar": "g11",
+       "hyps":
+       [{"value": null, "type": "ℝ", "names": ["a", "b", "c"]},
+        {"value": null, "type": "a ≤ c", "names": ["ha"]},
+        {"value": null, "type": "b ≤ c", "names": ["hb"]}],
+       "case": null}]},
+    {"tactic": "linarith", "result": "closed", "messages": [], "after": []},
+    {"tactic": "norm_num",
+     "result": "no-change",
+     "messages": [],
+     "after":
+     [{"text": "a b c : ℝ\nha : a ≤ c\nhb : b ≤ c\n⊢ (a + b + c) / 3 ≤ c",
+       "target": "(a + b + c) / 3 ≤ c",
+       "mvar": "g10",
+       "hyps":
+       [{"value": null, "type": "ℝ", "names": ["a", "b", "c"]},
+        {"value": null, "type": "a ≤ c", "names": ["ha"]},
+        {"value": null, "type": "b ≤ c", "names": ["hb"]}],
+       "case": null}]},
+    {"tactic": "positivity",
+     "result": "error",
+     "messages": [{"text": "not a positivity goal", "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "a b c : ℝ\nha : a ≤ c\nhb : b ≤ c\n⊢ (a + b + c) / 3 ≤ c",
+     "target": "(a + b + c) / 3 ≤ c",
+     "mvar": "g10",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["a", "b", "c"]},
+      {"value": null, "type": "a ≤ c", "names": ["ha"]},
+      {"value": null, "type": "b ≤ c", "names": ["hb"]}],
+     "case": null}],
+   "anchor": "t6"}]}

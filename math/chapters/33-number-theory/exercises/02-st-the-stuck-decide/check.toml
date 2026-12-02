@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 33-02-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/EuclidStuckAttempt.lean (anchors run, d1, r1); answers are in the protected mirror. The
+# definition is supplied outside the GAP. The equation is closed, so there is no hypothesis to witness.
+expect          = "sorry euclid_30_12"
+goal            = "pass"
+locked          = ["euclid_30_12"]
+witness         = "none reason=no hypotheses: a closed equation about one input"
+hypotheses      = "all-used"
+search          = true

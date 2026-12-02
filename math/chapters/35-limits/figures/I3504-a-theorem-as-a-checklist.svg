@@ -1,0 +1,63 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 542" role="img">
+  <title>A theorem gives its conclusion only when every hypothesis is discharged; with one slot empty there is no conclusion</title>
+  <desc>The intermediate value theorem drawn twice as a machine with three input slots on top and one output card below. Top panel, all slots filled: the slots read a at most b, f continuous on the interval from a to b, and y between f a and f b; each is marked with a check and the word proved. An arrow leads down to a closed output card: some c in the interval from a to b has f c equal to y, marked with a check and the words yours to use. Bottom panel, one slot empty: the middle slot, f continuous on the interval, is drawn dotted and marked with a cross and the word empty, while the other two slots are proved. The arrow down is dashed, and the output card is dashed and marked with a cross and the words no conclusion. Below it, a small graph shows why the slot matters: a function on the interval from a to b climbs to just below a dashed level y, then jumps over it to just above, so no point c has f c equal to y, although y lies between f a and f b. The caption line says: a jump skips y.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="14" text-anchor="middle">fill every slot, then take the conclusion</text>
+
+  <text class="fig-label" x="12" y="38">ALL SLOTS FILLED</text>
+  <rect class="fig-line" x="8" y="46" width="284" height="98" rx="8"/>
+  <text class="fig-muted" x="150" y="62" text-anchor="middle">the intermediate value theorem</text>
+  <g class="fig-card closed"><rect x="16" y="72" width="86" height="62" rx="4"/></g>
+  <text class="fig-ink" x="59" y="94" text-anchor="middle">a ≤ b</text>
+  <text class="fig-closed" x="59" y="124" text-anchor="middle">✓ proved</text>
+  <g class="fig-card closed"><rect x="107" y="72" width="86" height="62" rx="4"/></g>
+  <text class="fig-ink" x="150" y="90" text-anchor="middle">f continuous</text>
+  <text class="fig-ink" x="150" y="104" text-anchor="middle">on [a, b]</text>
+  <text class="fig-closed" x="150" y="124" text-anchor="middle">✓ proved</text>
+  <g class="fig-card closed"><rect x="198" y="72" width="86" height="62" rx="4"/></g>
+  <text class="fig-ink" x="241" y="90" text-anchor="middle">y between</text>
+  <text class="fig-ink" x="241" y="104" text-anchor="middle">f a and f b</text>
+  <text class="fig-closed" x="241" y="124" text-anchor="middle">✓ proved</text>
+  <path class="fig-arrow" d="M150 144 V164" marker-end="url(#ah)"/>
+  <g class="fig-card closed"><rect x="40" y="166" width="220" height="42" rx="4"/></g>
+  <text class="fig-goal" x="150" y="183" text-anchor="middle">some c in [a, b] has f c = y</text>
+  <text class="fig-closed" x="150" y="199" text-anchor="middle">✓ yours to use</text>
+
+  <path class="fig-arrow" d="M6 222 H294"/>
+
+  <text class="fig-label" x="12" y="244">ONE SLOT EMPTY</text>
+  <rect class="fig-line" x="8" y="252" width="284" height="98" rx="8"/>
+  <text class="fig-muted" x="150" y="268" text-anchor="middle">the intermediate value theorem</text>
+  <g class="fig-card closed"><rect x="16" y="278" width="86" height="62" rx="4"/></g>
+  <text class="fig-ink" x="59" y="300" text-anchor="middle">a ≤ b</text>
+  <text class="fig-closed" x="59" y="330" text-anchor="middle">✓ proved</text>
+  <g class="fig-card open"><rect x="107" y="278" width="86" height="62" rx="4"/></g>
+  <text class="fig-muted" x="150" y="296" text-anchor="middle">f continuous</text>
+  <text class="fig-muted" x="150" y="310" text-anchor="middle">on [a, b]</text>
+  <text class="fig-failed" x="150" y="330" text-anchor="middle">✗ empty</text>
+  <g class="fig-card closed"><rect x="198" y="278" width="86" height="62" rx="4"/></g>
+  <text class="fig-ink" x="241" y="296" text-anchor="middle">y between</text>
+  <text class="fig-ink" x="241" y="310" text-anchor="middle">f a and f b</text>
+  <text class="fig-closed" x="241" y="330" text-anchor="middle">✓ proved</text>
+  <path class="fig-arrow dead" d="M150 350 V370"/>
+  <g class="fig-card failed"><rect x="40" y="372" width="220" height="42" rx="4"/></g>
+  <text class="fig-muted" x="150" y="389" text-anchor="middle">some c in [a, b] has f c = y</text>
+  <text class="fig-failed" x="150" y="405" text-anchor="middle">✗ no conclusion</text>
+
+  <line class="fig-line" x1="50" y1="520" x2="270" y2="520"/>
+  <line class="fig-line" x1="50" y1="430" x2="50" y2="520"/>
+  <line class="fig-open" x1="50" y1="474" x2="270" y2="474"/>
+  <text class="fig-goal" x="38" y="478" text-anchor="middle">y</text>
+  <path class="fig-line-accent" d="M70 508 C100 504 130 496 150 486"/>
+  <circle class="fig-dot" cx="150" cy="486" r="3"/>
+  <circle class="fig-line" cx="150" cy="462" r="3"/>
+  <path class="fig-line-accent" d="M153 460 C185 452 215 446 250 442"/>
+  <line class="fig-line" x1="70" y1="516" x2="70" y2="524"/>
+  <line class="fig-line" x1="250" y1="516" x2="250" y2="524"/>
+  <text class="fig-muted" x="70" y="536" text-anchor="middle">a</text>
+  <text class="fig-muted" x="250" y="536" text-anchor="middle">b</text>
+  <text class="fig-failed" x="208" y="502" text-anchor="middle">✗ a jump skips y</text>
+</svg>

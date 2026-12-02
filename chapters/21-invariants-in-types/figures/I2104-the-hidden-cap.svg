@@ -1,0 +1,47 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 432" role="img">
+  <title>A goal about a pool mentions cap twice, once in sight and once hidden; rw replaces both in the goal but cannot change the type of pool, so the link breaks; subst changes cap everywhere, pool's type included</title>
+  <desc>Top panel: the context, pool of type Pool cap and h saying cap equals 3, and the goal written with every argument shown, @Pool.inUse cap pool at most cap. Two occurrences of cap are in the goal. The hidden one, the argument of Pool.inUse, is underlined, and so is the cap in the type of pool, because they must be the same; a note says the underlined caps are the hidden one and the one in pool's type. The other cap, at the end of the goal, is in sight. Lower left panel, rw [h]: rw replaces both caps in the goal by 3, but pool keeps the type Pool cap, so @Pool.inUse 3 pool no longer fits the type of pool; a dashed path marked with a cross ends in the words the link breaks, rw refuses. Lower right panel, subst h: cap becomes 3 everywhere at once, in the goal and in the type of pool, which is now Pool 3; the goal reads … at most 3, and then exact pool.fits closes it, because the types agree. Last line: rw rewrites the goal only; subst rewrites the whole context.</desc>
+  <defs>
+    <marker id="i2104a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="4" y="6" width="292" height="166" rx="10"/>
+  <text class="fig-label" x="14" y="24">THE GOAL, WITH EVERY ARGUMENT</text>
+  <g class="fig-card"><rect x="14" y="34" width="272" height="46" rx="4"/></g>
+  <text class="fig-ink" x="24" y="51">pool : Pool <tspan class="fig-accent">cap</tspan></text>
+  <line class="fig-line" x1="103" y1="55" x2="123" y2="55"/>
+  <text class="fig-ink" x="24" y="70">h : cap = 3</text>
+  <g class="fig-card"><rect x="14" y="90" width="272" height="30" rx="4"/></g>
+  <text class="fig-ink" x="24" y="109">goal: @Pool.inUse <tspan class="fig-accent">cap</tspan> pool ≤ <tspan class="fig-accent">cap</tspan></text>
+  <line class="fig-line" x1="143" y1="113" x2="163" y2="113"/>
+  <text class="fig-muted" x="150" y="138" text-anchor="middle">underlined: the hidden cap and</text>
+  <text class="fig-muted" x="150" y="151" text-anchor="middle">the cap in pool's type, the same;</text>
+  <text class="fig-muted" x="150" y="164" text-anchor="middle">the cap at the end is in sight</text>
+
+  <rect class="fig-fill" x="4" y="182" width="144" height="196" rx="10"/>
+  <text class="fig-label" x="14" y="200">rw [h]</text>
+  <text class="fig-ink" x="14" y="220">replaces both caps</text>
+  <text class="fig-ink" x="14" y="234">in the goal by 3</text>
+  <text class="fig-ink" x="14" y="256">pool keeps the</text>
+  <text class="fig-ink" x="14" y="270">type Pool cap</text>
+  <path class="fig-arrow dead" d="M76 280 L76 304" marker-end="url(#i2104a)"/>
+  <text class="fig-failed" x="14" y="322">✗ the link breaks:</text>
+  <text class="fig-failed" x="14" y="336">@Pool.inUse 3 pool</text>
+  <text class="fig-failed" x="14" y="350">does not fit;</text>
+  <text class="fig-failed" x="14" y="364">rw refuses</text>
+
+  <rect class="fig-fill" x="152" y="182" width="144" height="196" rx="10"/>
+  <text class="fig-label" x="162" y="200">subst h</text>
+  <text class="fig-ink" x="162" y="220">cap becomes 3</text>
+  <text class="fig-ink" x="162" y="234">everywhere at once</text>
+  <g class="fig-card"><rect x="160" y="246" width="128" height="44" rx="4"/></g>
+  <text class="fig-ink" x="168" y="263">pool : Pool 3</text>
+  <text class="fig-ink" x="168" y="280">goal: … ≤ 3</text>
+  <path class="fig-arrow" d="M224 290 L224 312" marker-end="url(#i2104a)"/>
+  <text class="fig-closed" x="162" y="330">✓ then exact</text>
+  <text class="fig-closed" x="162" y="344">pool.fits closes it</text>
+  <text class="fig-ink" x="162" y="358">the types agree</text>
+
+  <text class="fig-goal" x="150" y="404" text-anchor="middle">rw rewrites the goal only;</text>
+  <text class="fig-goal" x="150" y="420" text-anchor="middle">subst rewrites the whole context</text>
+</svg>

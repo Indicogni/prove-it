@@ -1,0 +1,56 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "30-meeting-mathlib/demos/SearchLadder",
+ "decl": "SearchLadder._example",
+ "anchors":
+ [{"prompt":
+   "The reordered inequality, with the product written a * b * 2. Mathlib's lemma two_mul_le_add_sq states 2 * a * b ≤ a ^ 2 + b ^ 2. For each first move: does it close the goal, leave a goal (which one?), or fail?",
+   "line": 39,
+   "decl": "SearchLadder._example",
+   "candidates":
+   [{"tactic": "exact?",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact two_mul_le_add_sq a b",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  two_mul_le_add_sq a b\nhas type\n  2 * a * b ≤ a ^ 2 + b ^ 2\nbut is expected to have type\n  a * b * 2 ≤ a ^ 2 + b ^ 2",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "rw [← mul_assoc]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * (?b * ?c)\nin the target expression\n  a * b * 2 ≤ a ^ 2 + b ^ 2\n\na b : ℝ\n⊢ a * b * 2 ≤ a ^ 2 + b ^ 2",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "rw [mul_comm]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b : ℝ\n⊢ 2 * (a * b) ≤ a ^ 2 + b ^ 2",
+       "target": "2 * (a * b) ≤ a ^ 2 + b ^ 2",
+       "mvar": "g2",
+       "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+       "case": null}]},
+    {"tactic": "rw [mul_comm, ← mul_assoc]",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "a b : ℝ\n⊢ 2 * a * b ≤ a ^ 2 + b ^ 2",
+       "target": "2 * a * b ≤ a ^ 2 + b ^ 2",
+       "mvar": "g3",
+       "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+       "case": null}]}],
+   "before":
+   [{"text": "a b : ℝ\n⊢ a * b * 2 ≤ a ^ 2 + b ^ 2",
+     "target": "a * b * 2 ≤ a ^ 2 + b ^ 2",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "ℝ", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": "r1"}]}

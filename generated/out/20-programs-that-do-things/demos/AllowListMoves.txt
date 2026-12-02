@@ -1,0 +1,4 @@
+20-programs-that-do-things/demos/AllowListMoves  AllowListMoves.lean
+elaborated: no errors
+chapters/20-programs-that-do-things/demos/AllowListMoves.lean:27:8: warning: declaration uses `sorry`
+as expected: sorry derived_mem

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 33-03-ex2 core (stage III: blank proof from a locked statement, helpers region first). Euclid's
+# own form over a list. Forbid by absence: the import list leaves out the library's infinitude
+# module, and the five names below must stay absent under it (checked with these imports,
+# 2026-12-01). Finding the list lemmas is part of the task, so search stays on (search = true),
+# but a final file may not keep `exact?` or `apply?` (fixer round 2): the graded proof names its lemmas.
+expect           = "sorry exists_prime_not_mem exists_prime_not_mem_witness"
+goal             = "pass"
+locked           = ["exists_prime_not_mem", "exists_prime_not_mem_witness"]
+witness          = ["exists_prime_not_mem_witness"]
+witness_applies  = { exists_prime_not_mem_witness = "exists_prime_not_mem" }
+hypotheses       = "all-used"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic", "Mathlib.Algebra.BigOperators.Group.List.Lemmas", "Mathlib.Algebra.BigOperators.Ring.List"]
+forbid_constants = ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOfPred_prime", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOfPred_prime", "Nat.infinite_setOf_prime"]
+tactics_deny     = ["hint", "aesop", "exact?", "apply?"]

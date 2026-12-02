@@ -1,0 +1,81 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Indicogni LLC
+/-!
+# VarintCodec
+Gate 24 twin. A log format writes every length and counter as a LEB128 varint: seven bits of the
+number per byte, lowest group first, and a byte of 128 or more says "another byte follows".
+Part A: prove that the decoder reads back every number, whatever follows it. Part B: write
+`Canonical`, the statement that the decoder accepts nothing else, and prove it for
+`decodeVarint`. The file says nothing about numbers that arrive in pieces or about how many
+bytes a number may take.
+-/
+namespace VarintCodec
+
+/-- Write `n` in LEB128 using at most `fuel` bytes. -/
+def varintGo : Nat → Nat → List UInt8
+  | 0, _ => []
+  | fuel + 1, n =>
+    if n < 128 then [UInt8.ofNat n]
+    else UInt8.ofNat (n % 128 + 128) :: varintGo fuel (n / 128)
+
+/-- Write `n` in LEB128. The budget `n + 1` is more than `n` ever needs. -/
+def encodeVarint (n : Nat) : List UInt8 := varintGo (n + 1) n
+
+/-- Read one LEB128 number from the front of a stream, refusing a padded form. -/
+def decodeVarint : List UInt8 → Option (Nat × List UInt8)
+  | [] => none
+  | b :: bytes =>
+    if b.toNat < 128 then some (b.toNat, bytes)
+    else
+      match decodeVarint bytes with
+      | some (m, rest) => if m = 0 then none else some (b.toNat - 128 + 128 * m, rest)
+      | none => none
+
+/-- The budget does not matter once it is larger than the number (supplied). -/
+theorem go_fuel (f g n : Nat) (hf : n < f) (hg : n < g) : varintGo f n = varintGo g n := by
+  induction f generalizing g n with
+  | zero => omega
+  | succ f ih =>
+    rcases g with _ | g
+    · omega
+    · by_cases hn : n < 128
+      · rw [varintGo, varintGo, ite_eq_left hn, ite_eq_left hn]
+      · rw [varintGo, varintGo, ite_eq_right hn, ite_eq_right hn,
+          ih g (n / 128) (by omega) (by omega)]
+
+/-- A number below 128 is one byte (supplied). -/
+theorem encode_small (n : Nat) (h : n < 128) : encodeVarint n = [UInt8.ofNat n] := by
+  unfold encodeVarint
+  rw [varintGo, ite_eq_left h]
+
+/-- A number of 128 or more is its low group with the flag bit, then the rest of the number
+(supplied). -/
+theorem encode_step (n : Nat) (h : ¬ n < 128) :
+    encodeVarint n = UInt8.ofNat (n % 128 + 128) :: encodeVarint (n / 128) := by
+  unfold encodeVarint
+  rw [varintGo, ite_eq_right h, go_fuel n (n / 128 + 1) (n / 128) (by omega) (by omega)]
+
+-- >>> GAP helpers (optional): your own definitions and lemmas
+-- <<< GAP helpers
+
+/-! ## Part A: every number comes back -/
+
+theorem decodeVarint_encodeVarint (n : Nat) (rest : List UInt8) :
+    decodeVarint (encodeVarint n ++ rest) = some (n, rest) := by
+  -- >>> GAP g1 (twin): decodeVarint reads back the number and hands back the rest
+  sorry -- GAP
+  -- <<< GAP g1
+
+/-! ## Part B: nothing else gets in -/
+
+-- >>> GAP s1 (twin): every byte string dec accepts is an encoding followed by the rest
+def Canonical (dec : List UInt8 → Option (Nat × List UInt8)) : Prop :=
+  sorry -- GAP
+-- <<< GAP s1
+
+theorem canonical_decodeVarint : Canonical decodeVarint := by
+  -- >>> GAP g2 (twin): prove your statement for `decodeVarint`
+  sorry -- GAP
+  -- <<< GAP g2
+
+end VarintCodec

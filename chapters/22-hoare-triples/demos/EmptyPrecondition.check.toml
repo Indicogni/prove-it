@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 22-02 built-but and M60: an unsatisfiable precondition (amount < 0 on Nat) proves any
+# postcondition; the refutation `charge_million_no_witness` shows no witness exists.
+expect = "pass"

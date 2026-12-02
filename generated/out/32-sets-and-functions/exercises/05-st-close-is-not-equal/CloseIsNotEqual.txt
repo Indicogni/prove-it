@@ -1,0 +1,4 @@
+32-05-st  CloseIsNotEqual.lean  (theorem withinOne_not_equiv)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/05-st-close-is-not-equal/CloseIsNotEqual.lean:16:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry withinOne_not_equiv); fill the GAP regions next

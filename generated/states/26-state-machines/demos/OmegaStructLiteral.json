@@ -1,0 +1,152 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "cases ha",
+   "range": [52, 2, 52, 10],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "cases",
+   "failed": false,
+   "decl": "OmegaStructLiteral.no_leader_then_one",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "s t : Lease\nh : s.leaders = 0\nha : Step s Act.deliver t\n⊢ t.leaders ≤ 1",
+     "target": "t.leaders ≤ 1",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s", "t"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "Step s Act.deliver t", "names": ["ha"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case deliver\ns : Lease\nh : s.leaders = 0\nh✝ : 0 < s.inFlight\n⊢ { server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "target":
+     "{ server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h✝"]}],
+     "case": "deliver"}]},
+  {"tactic": "omega",
+   "range": [53, 2, 53, 7],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "OmegaStructLiteral.no_leader_then_one",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "case deliver\ns : Lease\nh : s.leaders = 0\nh✝ : 0 < s.inFlight\n⊢ { server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "target":
+     "{ server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h✝"]}],
+     "case": "deliver"}],
+   "anchor": null,
+   "after": []},
+  {"tactic": "cases ha",
+   "range": [58, 2, 58, 10],
+   "part": "learner",
+   "new": ["g4"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "cases",
+   "failed": false,
+   "decl": "OmegaStructLiteral.no_leader_then_one'",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "s t : Lease\nh : s.leaders = 0\nha : Step s Act.deliver t\n⊢ t.leaders ≤ 1",
+     "target": "t.leaders ≤ 1",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s", "t"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "Step s Act.deliver t", "names": ["ha"]}],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case deliver\ns : Lease\nh : s.leaders = 0\nh✝ : 0 < s.inFlight\n⊢ { server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "target":
+     "{ server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h✝"]}],
+     "case": "deliver"}]},
+  {"tactic": "show s.leaders + 1 ≤ 1",
+   "range": [59, 2, 59, 24],
+   "part": "learner",
+   "new": ["g5"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "show",
+   "failed": false,
+   "decl": "OmegaStructLiteral.no_leader_then_one'",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case deliver\ns : Lease\nh : s.leaders = 0\nh✝ : 0 < s.inFlight\n⊢ { server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "target":
+     "{ server := s.server, inFlight := s.inFlight - 1, leaders := s.leaders + 1 }.leaders ≤ 1",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h✝"]}],
+     "case": "deliver"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case deliver\ns : Lease\nh : s.leaders = 0\nh✝ : 0 < s.inFlight\n⊢ s.leaders + 1 ≤ 1",
+     "target": "s.leaders + 1 ≤ 1",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h✝"]}],
+     "case": "deliver"}]},
+  {"tactic": "omega",
+   "range": [60, 2, 60, 7],
+   "part": "learner",
+   "new": [],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "OmegaStructLiteral.no_leader_then_one'",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "case deliver\ns : Lease\nh : s.leaders = 0\nh✝ : 0 < s.inFlight\n⊢ s.leaders + 1 ≤ 1",
+     "target": "s.leaders + 1 ≤ 1",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "Lease", "names": ["s"]},
+      {"value": null, "type": "s.leaders = 0", "names": ["h"]},
+      {"value": null, "type": "0 < s.inFlight", "names": ["h✝"]}],
+     "case": "deliver"}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "26-state-machines/demos/OmegaStructLiteral",
+ "decl": "OmegaStructLiteral.no_leader_then_one"}

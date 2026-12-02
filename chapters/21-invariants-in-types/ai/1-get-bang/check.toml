@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# The assistant's `backendAt` and `route` sit outside the GAP regions (the overlay rule locks their
+# text). The learner proves what the claim implies and two concrete kills; `search = true` lets the
+# item ask for a library lemma the learner finds (lesson 11-03).
+expect          = "sorry route_empty route_some route_agrees kills_old_default kills_rotates route_agrees_witness route_some_witness"
+goal            = "pass"
+locked          = ["route_empty", "route_some", "route_agrees", "kills_old_default", "kills_rotates"]
+kills           = ["kills_old_default", "kills_rotates"]
+witness         = ["route_agrees_witness", "route_some_witness"]
+witness_applies = { route_agrees_witness = "route_agrees", route_some_witness = "route_some" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true

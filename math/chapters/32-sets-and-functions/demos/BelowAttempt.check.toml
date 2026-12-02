@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 32-01-st: the teammate's attempt. `below` captures its own parameter (M19), so `below 5` is empty;
+# the state at b2 is a false goal and the proof stops at `sorry`. The unused-variable warning on
+# `below` is left unpinned on purpose: it is the clue the learner should find in the editor.
+expect = "sorry three_below_five"

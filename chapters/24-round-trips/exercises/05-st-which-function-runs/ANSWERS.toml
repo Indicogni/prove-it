@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The README says what each question asks.
+
+[sends_with]
+answer = ""
+
+[ih_left]
+answer = ""
+
+[goal_buffer]
+answer = ""
+
+[ih_step]
+answer = ""

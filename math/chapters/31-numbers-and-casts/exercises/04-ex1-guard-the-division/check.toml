@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 31-04-ex1 warm-up (stage III: modify a worked proof). Three proofs are worked outside the GAPs;
+# each GAP adapts one of them to a new statement, so each must use the tactic its model uses.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["div_self_guarded", "mul_self_le_of_le", "nonneg_int_is_nat", "div_mul_guarded", "sum_of_reciprocals", "mul_le_mul_self", "nonneg_int_succ"]
+witness         = ["div_self_guarded_witness", "mul_self_le_of_le_witness", "nonneg_int_is_nat_witness", "div_mul_guarded_witness", "sum_of_reciprocals_witness", "mul_le_mul_self_witness", "nonneg_int_succ_witness"]
+witness_applies = { div_self_guarded_witness = "div_self_guarded", mul_self_le_of_le_witness = "mul_self_le_of_le", nonneg_int_is_nat_witness = "nonneg_int_is_nat", div_mul_guarded_witness = "div_mul_guarded", sum_of_reciprocals_witness = "sum_of_reciprocals", mul_le_mul_self_witness = "mul_le_mul_self", nonneg_int_succ_witness = "nonneg_int_succ" }
+hypotheses      = "all-used"
+tactics_deny    = ["aesop", "exact?", "apply?", "hint"]
+tactics_require = { div_mul_guarded = ["field_simp"], sum_of_reciprocals = ["field_simp"], mul_le_mul_self = ["nlinarith"], nonneg_int_succ = ["lift"] }

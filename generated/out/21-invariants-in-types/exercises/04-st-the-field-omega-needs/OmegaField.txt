@@ -1,0 +1,4 @@
+21-04-st  OmegaField.lean  (theorem canary_eq)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/04-st-the-field-omega-needs/OmegaField.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry canary_eq); fill the GAP regions next

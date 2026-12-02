@@ -1,0 +1,5 @@
+24-mx  ShortPayload.lean  (theorem decodeFrame_encodeShort, theorem decodeFrame_encodeShort_witness)
+elaborated: no errors
+chapters/24-round-trips/exercises/mx-the-cap-in-the-type/ShortPayload.lean:59:8: warning: declaration uses `sorry`
+chapters/24-round-trips/exercises/mx-the-cap-in-the-type/ShortPayload.lean:66:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry decodeFrame_encodeShort decodeFrame_encodeShort_witness); fill the GAP regions next

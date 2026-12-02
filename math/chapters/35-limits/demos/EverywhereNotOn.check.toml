@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-05 :::read-the-error. `Continuous f` is given where `ContinuousOn f (Set.Icc 1 2)` is the
+# goal: a type mismatch. Fix: `exact (continuous_id.mul continuous_id).continuousOn`; a function
+# continuous everywhere is continuous on every set (`Continuous.continuousOn`).
+expect = "error type-mismatch"

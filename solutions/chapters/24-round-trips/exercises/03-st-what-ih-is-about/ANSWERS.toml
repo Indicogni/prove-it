@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 24-03-st (examples/TakeExactLemmas.lean, theorem takeExact_sound).
+
+[ih_binders]
+answer = ["xs chunk", "xs, chunk", "xs and chunk", "(xs chunk : List α)", "∀ (xs chunk : List α)", "chunk xs", "chunk, xs"]
+lesson = "24-03"
+
+[peel_some]
+answer = ["k4", "injection h with hpair"]
+lesson = "24-03"
+
+[h2_after_k5]
+answer = ["r = rest", "h2 : r = rest"]
+lesson = "24-03"

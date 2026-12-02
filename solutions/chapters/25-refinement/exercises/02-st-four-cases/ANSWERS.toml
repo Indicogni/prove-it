@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 25-02-st (examples/WrapAddProofs.lean, theorem wrapAdd_inj). Evidence:
+# residue/CasesEvidence.lean beside this file.
+
+[goals_after_split]
+answer = ["4", "four"]
+lesson = "25-02"
+
+[bound_in_mixed_case]
+answer = ["hb", "hb : b < cap"]
+lesson = "25-02"
+
+[no_bound_case]
+answer = ["isTrue.isTrue", "isFalse.isFalse", "case isTrue.isTrue", "case isFalse.isFalse"]
+lesson = "25-02"
+
+[mixed_case_happens]
+answer = ["no", "No"]
+lesson = "25-02"

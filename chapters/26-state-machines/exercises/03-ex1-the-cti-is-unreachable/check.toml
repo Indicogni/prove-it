@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# 26-03 Warm-up (stage IV, blank proof): the statement `cti_unreachable` is locked; the model,
+# `copies`, `copies_step` and `copies_reachable` are supplied with their proofs. `decide` cannot
+# run `Reachable` (no Decidable instance, demos/ReachableNoDecide.lean), and splitting the
+# hypothesis once leaves a step from an earlier state. Notes with the expected answer are in the
+# protected mirror (EXPLAIN.md).
+expect     = "sorry cti_unreachable"
+goal       = "pass"
+locked     = ["cti_unreachable"]
+witness    = "none reason=no hypotheses: the statement is a closed negation about one state"
+hypotheses = "all-used"

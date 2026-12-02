@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 20-03-ex2 · model answer
+
+I proved that a bump adds one to the bumped client's count and leaves every other client's count unchanged, for every map and every pair of different clients. Both proofs rest on two hash map lemmas, `Std.HashMap.getD_insert_self` and `Std.HashMap.getD_insert`, and both lemmas ask for `EquivBEq ClientId` and `LawfulHashable ClientId`; `deriving DecidableEq, Hashable` supplies them, and with `deriving BEq, Hashable` the same `simp` calls stop with the `insert` still in the goal. Dropping `h : c ≠ d` breaks `bump_other`: for `d = c` the count changes. The theorems say nothing about the time a lookup takes, how well the hash spreads the keys, or whether the compiled map is updated in place; they are about the map's logical model.

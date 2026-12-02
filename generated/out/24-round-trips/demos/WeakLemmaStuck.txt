@@ -1,0 +1,12 @@
+24-round-trips/demos/WeakLemmaStuck  WeakLemmaStuck.lean
+elaborated: 1 error (line 45: Tactic `rewrite` failed: Did not find an occurrence of the pattern)
+chapters/24-round-trips/demos/WeakLemmaStuck.lean:45:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  decodeFrame (encodeFrame p)
+in the target expression
+  decodeFrame (encodeFrame p ++ encodeFrame q) = some (p, encodeFrame q)
+
+p q : List UInt8
+hp : p.length < 256
+hq : q.length < 256
+⊢ decodeFrame (encodeFrame p ++ encodeFrame q) = some (p, encodeFrame q)
+as expected: error rewrite-no-occurrence

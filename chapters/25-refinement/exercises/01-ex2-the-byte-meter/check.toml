@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# 25-01 core, a mutation item (AUTHORING §5.1 kind 4): the learner writes `spec`, the square for
+# `record` seen through the abstraction function `Meter.total`, and proves it for `record`.
+# Check 17 decides the statement on Hidden.inputs, (meter, size) pairs, for the hand mutants and
+# the killable systematic mutants of `record`. The probe applies the statement to one input,
+# so the statement quantifies over one pair (DECISIONS/open-25-01-mutation-requests.md §2; `record` is not `Meter.record` because of §1 there).
+expect             = "sorry"
+goal               = "pass"
+locked             = ["spec_ref"]
+learner_statements = ["spec"]
+vocabulary         = ["Meter", "Meter.total", "Prod", "Prod.fst", "Prod.snd"]
+mutation           = { spec = "spec", impl = "record", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = "none reason=the statement has no hypotheses; spec_ref shows it holds for record"
+hypotheses         = "all-used"

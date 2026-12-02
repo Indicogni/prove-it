@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>Frame 2: when no state meets the precondition, the triple holds for every postcondition and says nothing</title>
+  <desc>Stepped figure, frame 2 of 4. The same two panels. In the left panel the dashed region P is labelled amount below 0 and is empty: the words no state sit inside it, and the dots of the panel all sit outside it. No arrow leaves P. In the right panel the region Q is labelled total is one million cents. Text under the panels: no start state meets P, so there is no run to check; the triple holds for every Q, and the last line says, in the accent colour: it says nothing.</desc>
+  <text class="fig-tag" x="12" y="16">2 · AN EMPTY PRECONDITION</text>
+  <text class="fig-muted" x="68" y="36" text-anchor="middle">before</text>
+  <text class="fig-muted" x="232" y="36" text-anchor="middle">after</text>
+  <text class="fig-goal" x="150" y="36" text-anchor="middle">c</text>
+  <g class="fig-card"><rect x="8" y="44" width="120" height="128" rx="8"/></g>
+  <g class="fig-card"><rect x="172" y="44" width="120" height="128" rx="8"/></g>
+  <rect class="fig-fence" x="20" y="56" width="96" height="60" rx="10"/>
+  <text class="fig-label" x="28" y="72">P</text>
+  <text class="fig-muted" x="68" y="96" text-anchor="middle">no state</text>
+  <rect class="fig-fence" x="184" y="56" width="96" height="60" rx="10"/>
+  <text class="fig-label" x="192" y="72">Q</text>
+  <circle class="fig-dot" cx="36" cy="134" r="4"/>
+  <circle class="fig-dot" cx="68" cy="150" r="4"/>
+  <circle class="fig-dot" cx="100" cy="134" r="4"/>
+  <circle class="fig-dot" cx="208" cy="138" r="4"/>
+  <circle class="fig-dot" cx="252" cy="150" r="4"/>
+  <text class="fig-ink" x="68" y="190" text-anchor="middle">P: amount &lt; 0</text>
+  <text class="fig-ink" x="232" y="190" text-anchor="middle">Q: total = 1000000</text>
+  <text class="fig-ink" x="150" y="210" text-anchor="middle">no start state, no run to check</text>
+  <text class="fig-accent" x="150" y="228" text-anchor="middle">holds for every Q: it says nothing</text>
+</svg>

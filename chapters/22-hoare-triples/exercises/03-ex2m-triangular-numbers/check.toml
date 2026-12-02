@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 22-03 core, math variant (stage III, §3.3): blank proof of a loop triple from its statement; the
+# learner chooses the invariant. The step's goal multiplies two variables.
+expect     = "sorry triangle_closed"
+goal       = "pass"
+locked     = ["triangle_closed"]
+witness    = "none reason=the precondition is True, so every state meets it"
+hypotheses = "all-used"

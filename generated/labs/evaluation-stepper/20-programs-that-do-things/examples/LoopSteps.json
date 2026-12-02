@@ -1,0 +1,68 @@
+{"v": 1,
+ "traces":
+ [{"stuck": null,
+   "steps":
+   [{"to":
+     "Id.run (forIn #[3, 4] 0 (fun x s => pure (ForInStep.yield (s + x))))",
+     "from": "sumArr #[3, 4]",
+     "by": "rfl"},
+    {"to":
+     "Id.run (forIn #[4] (0 + 3) (fun x s => pure (ForInStep.yield (s + x))))",
+     "from":
+     "Id.run (forIn #[3, 4] 0 (fun x s => pure (ForInStep.yield (s + x))))",
+     "by": "rfl"},
+    {"to":
+     "Id.run (forIn #[] ((0 + 3) + 4) (fun x s => pure (ForInStep.yield (s + x))))",
+     "from":
+     "Id.run (forIn #[4] (0 + 3) (fun x s => pure (ForInStep.yield (s + x))))",
+     "by": "rfl"},
+    {"to": "(0 + 3) + 4",
+     "from":
+     "Id.run (forIn #[] ((0 + 3) + 4) (fun x s => pure (ForInStep.yield (s + x))))",
+     "by": "rfl"},
+    {"to": "7", "from": "(0 + 3) + 4", "by": "rfl"}],
+   "id": "sum"},
+  {"stuck": null,
+   "steps":
+   [{"to":
+     "match (Id.run (forIn #[3, 250, 7] (none, ()) (overBody 100))).1 with | some r => r | none => none",
+     "from": "firstOver 100 #[3, 250, 7]",
+     "by": "rfl"},
+    {"to":
+     "match (Id.run (do let step ← overBody 100 3 (none, ()); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[250, 7] b (overBody 100))).1 with | some r => r | none => none",
+     "from":
+     "match (Id.run (forIn #[3, 250, 7] (none, ()) (overBody 100))).1 with | some r => r | none => none",
+     "by": "rfl"},
+    {"to":
+     "match (Id.run (do let step ← pure (ForInStep.yield (none, ())); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[250, 7] b (overBody 100))).1 with | some r => r | none => none",
+     "from":
+     "match (Id.run (do let step ← overBody 100 3 (none, ()); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[250, 7] b (overBody 100))).1 with | some r => r | none => none",
+     "by": "rfl"},
+    {"to":
+     "match (Id.run (forIn #[250, 7] (none, ()) (overBody 100))).1 with | some r => r | none => none",
+     "from":
+     "match (Id.run (do let step ← pure (ForInStep.yield (none, ())); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[250, 7] b (overBody 100))).1 with | some r => r | none => none",
+     "by": "rfl"},
+    {"to":
+     "match (Id.run (do let step ← overBody 100 250 (none, ()); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[7] b (overBody 100))).1 with | some r => r | none => none",
+     "from":
+     "match (Id.run (forIn #[250, 7] (none, ()) (overBody 100))).1 with | some r => r | none => none",
+     "by": "rfl"},
+    {"to":
+     "match (Id.run (do let step ← pure (ForInStep.done (some (some 250), ())); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[7] b (overBody 100))).1 with | some r => r | none => none",
+     "from":
+     "match (Id.run (do let step ← overBody 100 250 (none, ()); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[7] b (overBody 100))).1 with | some r => r | none => none",
+     "by": "rfl"},
+    {"to": "match (some (some 250), ()).1 with | some r => r | none => none",
+     "from":
+     "match (Id.run (do let step ← pure (ForInStep.done (some (some 250), ())); match step with | ForInStep.done b => pure b | ForInStep.yield b => forIn #[7] b (overBody 100))).1 with | some r => r | none => none",
+     "by": "rfl"},
+    {"to": "match some (some 250) with | some r => r | none => none",
+     "from": "match (some (some 250), ()).1 with | some r => r | none => none",
+     "by": "rfl"},
+    {"to": "some 250",
+     "from": "match some (some 250) with | some r => r | none => none",
+     "by": "rfl"}],
+   "id": "search"}],
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "source": "chapters/20-programs-that-do-things/examples/LoopSteps.lean"}

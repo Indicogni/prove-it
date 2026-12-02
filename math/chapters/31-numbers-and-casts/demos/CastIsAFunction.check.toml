@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-02: the arrow `↑` (read "cast") is how Lean
+# prints a function application. Writing `((a + b : ℕ) : ℝ)` adds in `ℕ` and casts the sum;
+# writing `(a + b : ℝ)` casts `a` and `b` and adds in `ℝ`. With `pp.coercions false` and
+# `pp.fieldNotation false` Lean prints the functions by name: `Nat.cast` from `ℕ`, `Int.cast` from
+# `ℤ`, `Rat.cast` from `ℚ`.
+expect = "pass"

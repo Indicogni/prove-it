@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 23-01-ex1 (warm-up). The learner moves a UInt64 comparison to Nat with the bridge lemma;
+# `names_used` keeps that lemma in the answer (why: the protected EXPLAIN.md).
+# grind is refused: an unused `have` naming the lemma would satisfy names_used (open-23-names-used-dot-notation §2).
+expect     = "sorry toNat_le_of_le toNat_le_of_le_witness"
+goal       = "pass"
+locked     = ["toNat_le_of_le", "toNat_le_of_le_witness"]
+witness    = ["toNat_le_of_le_witness"]
+witness_applies = { toNat_le_of_le_witness = "toNat_le_of_le" }
+hypotheses = "all-used"
+names_used = { toNat_le_of_le = ["UInt64.le_iff_toNat_le"] }
+tactics_deny = ["bv_decide", "grind"]

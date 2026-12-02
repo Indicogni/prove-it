@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" role="img">
+  <title>Round 1, move 2: you answer with the threshold N = 10, chosen after seeing ε, and every term from index 10 on lies inside the band</title>
+  <desc>Stepped figure, frame 2 of 4. The moves so far: the sceptic named ε = 1/10; you answer N = 10, chosen after seeing ε. On the number line, dots for the terms 1/11, 1/12, 1/13 and onward, all inside the band, left of its edge at 1/10.</desc>
+  <text class="fig-tag" x="8" y="14">ROUND 1 · ε FIRST</text>
+  <text class="fig-ink" x="10" y="40">1. sceptic: ε = 1/10</text>
+  <text class="fig-goal" x="10" y="55">2. you: N = 10, after seeing ε</text>
+  <text class="fig-muted" x="10" y="70">3. sceptic: an index n ≥ 10</text>
+  <line class="fig-line" x1="30" y1="120" x2="292" y2="120"/>
+  <line class="fig-line" x1="30" y1="114" x2="30" y2="126"/>
+  <text class="fig-ink" x="30" y="140" text-anchor="middle">0</text>
+  <rect class="fig-fill" x="30" y="106" width="130.0" height="28"/>
+  <line class="fig-fence" x1="160.0" y1="100" x2="160.0" y2="140"/>
+  <text class="fig-label" x="160.0" y="96" text-anchor="middle">ε = 1/10</text>
+  <text class="fig-muted" x="292" y="140" text-anchor="end">value →</text>
+  <circle class="fig-dot" cx="148.2" cy="120" r="2.6"/>
+  <circle class="fig-dot" cx="138.3" cy="120" r="2.6"/>
+  <circle class="fig-dot" cx="130.0" cy="120" r="2.6"/>
+  <circle class="fig-dot" cx="122.9" cy="120" r="2.6"/>
+  <circle class="fig-dot" cx="116.7" cy="120" r="2.6"/>
+  <circle class="fig-dot" cx="111.2" cy="120" r="2.6"/>
+  <circle class="fig-dot" cx="106.5" cy="120" r="2.6"/>
+  <circle class="fig-dot" cx="102.2" cy="120" r="2.6"/>
+  <text class="fig-ink" x="150" y="156" text-anchor="middle">terms from index 10 on: 1/11, 1/12, …</text>
+</svg>

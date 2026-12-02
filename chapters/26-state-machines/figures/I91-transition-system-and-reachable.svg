@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 392" role="img">
+  <title>The reachable states are the ones the rules build from start; other values of the state type are never reached</title>
+  <desc>A transition system for the lease handoff. Each state is written as a tuple of three numbers, (server, in flight, leaders): copies of the lease at the server, in flight, and at leaders; a key under the heading says so. Inside a dashed fence labelled reachable, what the rules build from start, four state cards. Top left, the start state, one copy at the server, written (1, 0, 0), noted at the server. Top right, (0, 1, 0), noted grant in flight. Bottom left, (0, 0, 1), noted one leader. Bottom right, (0, 0, 0), noted grant lost. Arrows labelled with events connect them: grant from the start to the grant in flight; deliver from the grant in flight diagonally down to one leader; release from one leader up to the start; drop from the grant in flight down to grant lost. No arrow leaves the grant lost state. Below the fence, a row of three dotted cards, labelled other values of Lease that no run reaches: (0, 1, 1), noted two copies; (2, 0, 0), noted two copies; and (0, 0, 2), noted two leaders, marked with a cross in a circle and the words bad state. A footer says the arrows are the rules of Step, and that Reachable is every state the arrows reach from start, and nothing else.</desc>
+  <defs>
+    <marker id="i91ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">reachable: what the rules build from start</text>
+  <text class="fig-muted" x="8" y="32">a state is (server, in flight, leaders)</text>
+  <rect class="fig-fence" x="4" y="42" width="292" height="204" rx="8"/>
+  <g class="fig-card"><rect x="14" y="56" width="112" height="40" rx="8"/></g>
+  <text class="fig-goal" x="70" y="72" text-anchor="middle">(1, 0, 0)</text>
+  <text class="fig-accent" x="70" y="88" text-anchor="middle">start</text>
+  <g class="fig-card"><rect x="174" y="56" width="112" height="40" rx="8"/></g>
+  <text class="fig-goal" x="230" y="72" text-anchor="middle">(0, 1, 0)</text>
+  <text class="fig-muted" x="230" y="88" text-anchor="middle">grant in flight</text>
+  <g class="fig-card"><rect x="14" y="192" width="112" height="40" rx="8"/></g>
+  <text class="fig-goal" x="70" y="208" text-anchor="middle">(0, 0, 1)</text>
+  <text class="fig-muted" x="70" y="224" text-anchor="middle">one leader</text>
+  <g class="fig-card"><rect x="174" y="192" width="112" height="40" rx="8"/></g>
+  <text class="fig-goal" x="230" y="208" text-anchor="middle">(0, 0, 0)</text>
+  <text class="fig-muted" x="230" y="224" text-anchor="middle">grant lost</text>
+  <path class="fig-arrow" d="M126 82 H172" marker-end="url(#i91ah)"/>
+  <text class="fig-ink" x="150" y="74" text-anchor="middle">grant</text>
+  <path class="fig-arrow" d="M196 96 L106 190" marker-end="url(#i91ah)"/>
+  <text class="fig-ink" x="162" y="150">deliver</text>
+  <path class="fig-arrow" d="M44 192 V98" marker-end="url(#i91ah)"/>
+  <text class="fig-ink" x="50" y="148">release</text>
+  <path class="fig-arrow" d="M262 96 V190" marker-end="url(#i91ah)"/>
+  <text class="fig-ink" x="256" y="130" text-anchor="end">drop</text>
+  <text class="fig-ink" x="8" y="266">other values of Lease: no run reaches them</text>
+  <g class="fig-card open"><rect x="6" y="276" width="90" height="40" rx="8"/></g>
+  <text class="fig-goal" x="51" y="292" text-anchor="middle">(0, 1, 1)</text>
+  <text class="fig-muted" x="51" y="308" text-anchor="middle">two copies</text>
+  <g class="fig-card open"><rect x="105" y="276" width="90" height="40" rx="8"/></g>
+  <text class="fig-goal" x="150" y="292" text-anchor="middle">(2, 0, 0)</text>
+  <text class="fig-muted" x="150" y="308" text-anchor="middle">two copies</text>
+  <g class="fig-card open"><rect x="204" y="276" width="90" height="40" rx="8"/></g>
+  <text class="fig-goal" x="249" y="292" text-anchor="middle">(0, 0, 2)</text>
+  <text class="fig-muted" x="249" y="308" text-anchor="middle">two leaders</text>
+  <circle class="fig-line" cx="222" cy="332" r="7"/>
+  <text class="fig-failed" x="222" y="336" text-anchor="middle">✗</text>
+  <text class="fig-failed" x="234" y="336">bad state</text>
+  <text class="fig-ink" x="150" y="364" text-anchor="middle">the arrows are the rules of Step; Reachable</text>
+  <text class="fig-ink" x="150" y="380" text-anchor="middle">is every state they reach from start</text>
+</svg>

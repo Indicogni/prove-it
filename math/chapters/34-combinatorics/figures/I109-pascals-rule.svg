@@ -1,0 +1,94 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 518" role="img">
+  <title>Pascal's rule: every inner cell of row n + 1 is the sum of the two cells above it in row n, because a subset either contains the last number n or leaves it out</title>
+  <desc>Top: Pascal's triangle drawn as five rows of empty cells, one cell in the first row and one more in each row below; no values are printed. The cells on the left and right edges carry a dot. The fourth row is labelled row n and the fifth row n + 1. In row n two neighbouring inner cells are outlined and marked a and b; two arrows lead from them into the cell between them in row n + 1, which is outlined and marked a + b. A legend says the arrows are the lemma Nat.choose_succ_succ', that a is n.choose k, b is n.choose (k + 1) and a + b is (n + 1).choose (k + 1), and that the dotted edge cells come from Nat.choose_zero_right and Nat.choose_self. Bottom panel, one instance of why the rule holds: the 2-element subsets of {0, 1, 2, 3}, drawn as four-bit masks for bits 3, 2, 1 and 0 with a filled cell for a bit that is on, split into two boxes by bit 3. Left box, bit 3 on: the masks for {0, 3}, {1, 3} and {2, 3}; the other element comes from {0, 1, 2}, so this box is counted by a with n = 3 and k = 1. Right box, bit 3 off: the masks for {0, 1}, {0, 2} and {1, 2}; both elements come from {0, 1, 2}, counted by b. No mask is in both boxes and none is missed, so the whole group is a + b.</desc>
+  <defs>
+    <marker id="i109ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">Pascal's rule</text>
+  <text class="fig-muted" x="150" y="32" text-anchor="middle">each inner cell of row n + 1 is the sum</text>
+  <text class="fig-muted" x="150" y="44" text-anchor="middle">of the two cells above it in row n</text>
+  <!-- row 0 -->
+  <g class="fig-card"><rect x="150" y="56" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="168" cy="66" r="3"/>
+  <!-- row 1 -->
+  <g class="fig-card"><rect x="129" y="96" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="147" cy="106" r="3"/>
+  <g class="fig-card"><rect x="171" y="96" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="189" cy="106" r="3"/>
+  <!-- row 2 -->
+  <g class="fig-card"><rect x="108" y="136" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="126" cy="146" r="3"/>
+  <g class="fig-card"><rect x="150" y="136" width="36" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="192" y="136" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="210" cy="146" r="3"/>
+  <!-- row 3 -->
+  <g class="fig-card"><rect x="87" y="176" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="105" cy="186" r="3"/>
+  <g class="fig-card"><rect x="129" y="176" width="36" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="171" y="176" width="36" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="213" y="176" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="231" cy="186" r="3"/>
+  <!-- row 4 -->
+  <g class="fig-card"><rect x="66" y="216" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="84" cy="226" r="3"/>
+  <g class="fig-card"><rect x="108" y="216" width="36" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="150" y="216" width="36" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="192" y="216" width="36" height="20" rx="5"/></g>
+  <g class="fig-card"><rect x="234" y="216" width="36" height="20" rx="5"/></g>
+  <circle class="fig-dot" cx="252" cy="226" r="3"/>
+  <rect class="fig-line-accent" x="129" y="176" width="36" height="20" rx="5"/>
+  <text class="fig-goal" x="147" y="190" text-anchor="middle">a</text>
+  <rect class="fig-line-accent" x="171" y="176" width="36" height="20" rx="5"/>
+  <text class="fig-goal" x="189" y="190" text-anchor="middle">b</text>
+  <rect class="fig-line-accent" x="150" y="216" width="36" height="20" rx="5"/>
+  <text class="fig-goal" x="168" y="230" text-anchor="middle">a + b</text>
+  <path class="fig-arrow" d="M151 197 L162 212" marker-end="url(#i109ah)"/>
+  <path class="fig-arrow" d="M185 197 L174 212" marker-end="url(#i109ah)"/>
+  <text class="fig-label" x="81" y="190" text-anchor="end">row n</text>
+  <text class="fig-label" x="60" y="230" text-anchor="end">row n + 1</text>
+
+  <text class="fig-label" x="150" y="264" text-anchor="middle">arrows: Nat.choose_succ_succ'</text>
+  <text class="fig-ink" x="150" y="282" text-anchor="middle">a = n.choose k, b = n.choose (k + 1)</text>
+  <text class="fig-ink" x="150" y="298" text-anchor="middle">a + b = (n + 1).choose (k + 1)</text>
+  <text class="fig-muted" x="150" y="316" text-anchor="middle">edge cells, marked with a dot, come from</text>
+  <text class="fig-muted" x="150" y="330" text-anchor="middle">Nat.choose_zero_right, Nat.choose_self</text>
+
+  <rect class="fig-fill" x="6" y="344" width="288" height="168" rx="10"/>
+  <text class="fig-label" x="16" y="362">WHY, ONE CASE: n = 3, k + 1 = 2</text>
+  <text class="fig-muted" x="16" y="378">2-subsets of {0, 1, 2, 3}, split by bit 3</text>
+  <rect class="fig-fence" x="14" y="388" width="132" height="118" rx="8"/>
+  <rect class="fig-fence" x="154" y="388" width="132" height="118" rx="8"/>
+  <rect class="fig-accent" x="58" y="404" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="69" y="404" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="80" y="404" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="91" y="404" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="58" y="419" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="69" y="419" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="80" y="419" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="91" y="419" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="58" y="434" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="69" y="434" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="80" y="434" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="91" y="434" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="198" y="404" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="209" y="404" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="220" y="404" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="231" y="404" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="198" y="419" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="209" y="419" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="220" y="419" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="231" y="419" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="198" y="434" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="209" y="434" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="220" y="434" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="231" y="434" width="10" height="10" rx="2"/></g>
+  <text class="fig-goal" x="80" y="458" text-anchor="middle">bit 3 on</text>
+  <text class="fig-muted" x="80" y="471" text-anchor="middle">one more</text>
+  <text class="fig-muted" x="80" y="484" text-anchor="middle">from {0, 1, 2}</text>
+  <text class="fig-accent" x="80" y="499" text-anchor="middle">counted by a</text>
+  <text class="fig-goal" x="220" y="458" text-anchor="middle">bit 3 off</text>
+  <text class="fig-muted" x="220" y="471" text-anchor="middle">both</text>
+  <text class="fig-muted" x="220" y="484" text-anchor="middle">from {0, 1, 2}</text>
+  <text class="fig-accent" x="220" y="499" text-anchor="middle">counted by b</text>
+</svg>

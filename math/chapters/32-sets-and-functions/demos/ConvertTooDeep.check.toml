@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Read-the-error for 32-03: without `using`, `convert` matches `x * 2` against `2 * x` argument by
+# argument and leaves `x = 2` and `2 = x`; `exact Nat.mul_comm x 2` then meets `x = 2`.
+# The fix is `convert … using 1`, which leaves `x * 2 = 2 * x`.
+expect = "error type-mismatch"

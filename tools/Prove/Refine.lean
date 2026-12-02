@@ -169,8 +169,12 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
         progress := progressLine scan ((fs.filter fun f => f.check == .statementLock && f.status == .fail).filterMap (·.line)) exempt
         -- the `sorry` of a gap that still has its marker is the starter's, not a finding
         let unfinished := fun (l : Nat) => (regionOf? scan l).any scan.hasMarker
+        -- and so is a vocabulary or mutation verdict on a statement or definition whose gap still has
+        -- its marker: it judges the starter's `sorry` (open-CP3S-requests §2)
         fs := fs.filter fun f =>
-          !(f.check == .axioms && isSorryFinding f && (f.line.map unfinished).getD false)
+          !((f.check == .axioms && isSorryFinding f ||
+              f.status == .fail && (f.check == .vocabulary || f.check == .mutation)) &&
+            (f.line.map unfinished).getD false)
   -- hidden checks that inherit the learner's errors, gaps, changed statements or axioms: a
   -- fragment that failed to elaborate inherits errors and statements; an unproved one also
   -- inherits the learner's `sorry` and disallowed axioms
@@ -185,8 +189,15 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
          !ax.isEmpty && (f.message.splitOn s!"`{ax}`").length > 1))
   -- the mutation probes read the learner's statement: while the file breaks, a surviving mutant is
   -- only the breakage again (the errors above say what to fix)
+  -- While other gaps are left, a verdict on a finished statement still stands: a learner can test a
+  -- statement before proving it (open-CP3S-requests §2); one on a statement whose own gap still
+  -- has its marker does not
+  let mutBreaks := !errLines.isEmpty || statementFails || overlayFails
+  let inMarked := fun (f : Finding) => match scan?, f.line with
+    | some sc, some l => (regionOf? sc l).any sc.hasMarker
+    | _, _ => true
   if breaks then fs := fs.filter fun f => !(f.check == .mutation && f.status == .fail &&
-    !(f.message.startsWith "course problem"))
+    !(f.message.startsWith "course problem") && (mutBreaks || inMarked f))
   if fs.any derived then
     let keep := fs.filter (!derived ·)
     -- while gaps are left the progress line says it all; otherwise say once why they wait

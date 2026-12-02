@@ -7,6 +7,7 @@
   "folder": "math/chapters/30-meeting-mathlib",
   "package": "math",
   "block": "math",
+  "part": "",
   "tags": [
     "math",
     "core"
@@ -47,13 +48,20 @@
     "I27",
     "I68",
     "I95",
-    "I96"
+    "I96",
+    "I3001",
+    "I3002",
+    "I3031",
+    "I3032",
+    "I3021",
+    "I28b",
+    "I158b"
   ],
   "lessons": [
     {
       "id": "30-01",
       "title": "Setting up the math package, and what changes",
-      "slug": "setting-up-the-math-package-and",
+      "slug": "setting-up-the-math-package",
       "track": "core",
       "branch": "math",
       "lane": "none",
@@ -69,12 +77,7 @@
         "ℤ",
         "ℚ",
         "ℝ",
-        "ℕ",
         "Nat",
-        "#check",
-        "Type*",
-        "Sort*",
-        "variable {G : Type*} [Group G]",
         "import Mathlib.…"
       ],
       "requires": [],
@@ -98,6 +101,12 @@
         },
         {
           "id": "I158"
+        },
+        {
+          "id": "I158b"
+        },
+        {
+          "id": "I3001"
         }
       ],
       "milestone": 0
@@ -122,6 +131,9 @@
       "figures": [
         {
           "id": "I27"
+        },
+        {
+          "id": "I3021"
         }
       ],
       "milestone": 0
@@ -142,12 +154,22 @@
       "requires": [],
       "misconceptions": [
         {
-          "id": "M49"
+          "id": "M49",
+          "note": "revisit"
         }
       ],
       "figures": [
         {
           "id": "I28"
+        },
+        {
+          "id": "I28b"
+        },
+        {
+          "id": "I3031"
+        },
+        {
+          "id": "I3032"
         }
       ],
       "milestone": 0
@@ -155,21 +177,27 @@
     {
       "id": "30-04",
       "title": "How Lean knows ℝ is a field",
-      "slug": "how-lean-knows-real-is-a",
+      "slug": "lean-knows-r-is-a-field",
       "track": "core",
       "branch": "math",
       "lane": "none",
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Type*",
+        "Sort*",
+        "variable {G : Type*} [Group G]"
+      ],
       "requires": [],
       "misconceptions": [
         {
-          "id": "M10"
+          "id": "M10",
+          "note": "revisit"
         },
         {
-          "id": "M55"
+          "id": "M55",
+          "note": "revisit"
         }
       ],
       "figures": [
@@ -178,6 +206,9 @@
         },
         {
           "id": "I95"
+        },
+        {
+          "id": "I3002"
         }
       ],
       "milestone": 0
@@ -209,6 +240,134 @@
         }
       ],
       "milestone": 0
+    }
+  ],
+  "local_tags": [
+    {
+      "tag": "deprecated-means-gone",
+      "lesson": "30-01",
+      "belief": "A deprecated tactic or lemma name no longer works.",
+      "truth": "On the pin a deprecated name still runs and prints a warning that names its replacement (`demos/PushNegRetired.lean`, `demos/OldNames.lean`); it is removed in a later release, so update it now."
+    },
+    {
+      "tag": "use-closes-goal",
+      "lesson": "30-01",
+      "belief": "Once the witness is right, `use` finishes an existential goal.",
+      "truth": "On this pin `use 4` on `∃ n : ℕ, 3 < n` leaves `3 < 4` to prove (`demos/UseLeavesAGoal.lean`); core's `exists 4` tries to close that goal itself."
+    },
+    {
+      "tag": "name-is-the-statement",
+      "lesson": "30-02",
+      "belief": "If a guessed name exists, its statement is the one the name suggests.",
+      "truth": "The convention guides the guess; the statement may be more general or take its arguments in another order (`add_pos` on this pin takes `b < c` and `0 < a`). `#check` it before you use it (`demos/NameCards.lean`)."
+    },
+    {
+      "tag": "left-names-the-side",
+      "lesson": "30-02",
+      "belief": "In a lemma name, `left` tells you on which side the new term is added.",
+      "truth": "Mathlib's `add_le_add_left h c : a + c ≤ b + c` and core's `Nat.add_le_add_left h k : k + n ≤ k + m` put the added term on opposite sides; only `#check` settles it (`demos/NameCards.lean`, `demos/WrongSideGuess.lean`)."
+    },
+    {
+      "tag": "iff-always-says-iff",
+      "lesson": "30-02",
+      "belief": "A lemma that states an `↔` has `_iff` in its name.",
+      "truth": "`sub_nonneg : 0 ≤ a - b ↔ b ≤ a` has none. `_iff` marks the iff form when the plain name belongs to a one-way lemma (`max_le`, `max_le_iff`)."
+    },
+    {
+      "tag": "name-reads-hypotheses",
+      "lesson": "30-02",
+      "belief": "A lemma name lists the hypotheses first and the conclusion last.",
+      "truth": "A name describes the conclusion; hypotheses follow `_of_`, in order, when they are named at all (`mul_pos`, `lt_of_le_of_lt`; `demos/NameCards.lean`)."
+    },
+    {
+      "tag": "order-is-invisible",
+      "lesson": "30-02",
+      "belief": "Lean treats `c + a` and `a + c`, or `a * b * 2` and `2 * a * b`, as the same expression when it checks or searches.",
+      "truth": "They are equal by a lemma (`add_comm`, `mul_comm`), not the same term: `exact` and `exact?` compare the goal as written. Reorder it with `rw` first (`demos/WrongSideGuess.lean`, `demos/SearchLadder.lean`)."
+    },
+    {
+      "tag": "search-timed-out",
+      "lesson": "30-03",
+      "belief": "When `exact?` fails on a Mathlib goal, it ran out of time.",
+      "truth": "A timeout prints a heartbeat message. \"could not close the goal\" means the search finished and no lemma matched the goal as written (`demos/SearchFailsOnVariant.lean`)."
+    },
+    {
+      "tag": "hint-writes-proof",
+      "lesson": "30-03",
+      "belief": "`hint` proves the goal and writes the proof into your file.",
+      "truth": "`hint` runs a list of tactics and prints a report: which one closed the goal and what the others left. You copy the line you choose (`demos/HintOnTheHook.lean`)."
+    },
+    {
+      "tag": "apply-suggestions-are-progress",
+      "lesson": "30-03",
+      "belief": "Every suggestion `apply?` prints is a step toward a proof.",
+      "truth": "`apply?` lists lemmas whose conclusion fits the goal; at Mathlib's scale most leave a goal harder than the one you had. Read each remaining goal before you choose."
+    },
+    {
+      "tag": "brackets-are-assumed",
+      "lesson": "30-04",
+      "belief": "Square-bracket arguments such as `[LinearOrder R]` are assumptions Lean accepts on trust.",
+      "truth": "Lean must find a declaration for each one by instance search; when it finds none (`CommSemiring UInt8`), the lemma does not apply (`demos/BytesHaveNoOrderedRing.lean`)."
+    },
+    {
+      "tag": "ge-same-for-rw",
+      "lesson": "30-05",
+      "belief": "`a - b ≥ 0` and `0 ≤ a - b` are the same to every tactic.",
+      "truth": "`exact` accepts either, because `≥` unfolds to `≤`; `rw` looks for the written pattern and fails on the other form (`demos/HiddenDifferences.lean`)."
+    },
+    {
+      "tag": "cast-is-invisible",
+      "lesson": "30-05",
+      "belief": "A cast of a product and a product of casts are the same term.",
+      "truth": "They are equal by a lemma, not the same term: `exact` refuses one for the other (`demos/CastMismatch.lean`)."
+    },
+    {
+      "tag": "set-finset-same",
+      "lesson": "30-05",
+      "belief": "`Finset.range 5` and `Set.Iio 5` are the same set to Lean.",
+      "truth": "They have different types, so a lemma about membership in one does not accept the other (`demos/HiddenDifferences.lean`)."
+    },
+    {
+      "tag": "name-lists-every-hypothesis",
+      "lesson": "30-02",
+      "belief": "A Mathlib name always lists every hypothesis of the lemma after `_of_`.",
+      "truth": "Hypotheses are often left out when the conclusion already identifies the lemma: `mul_pos` takes `0 < a` and `0 < b` and names neither, and `mul_pos_of_pos_of_pos` does not exist on this pin (`demos/NameCards.lean`, `demos/GuessCards.lean`)."
+    },
+    {
+      "tag": "bytes-hold-any-number",
+      "lesson": "30-04",
+      "belief": "A byte holds the result of any natural-number computation: on bytes, 2 * 1 * 200 is 400.",
+      "truth": "A byte holds 0 to 255, and its arithmetic wraps around: 400 becomes 400 - 256 (`demos/BytesWrap.lean`)."
+    },
+    {
+      "tag": "bytes-overflow-is-zero",
+      "lesson": "30-04",
+      "belief": "A byte result past 255 becomes 0.",
+      "truth": "Byte arithmetic starts again from 0 and keeps counting: 256 is 0, 257 is 1, and 400 is 400 - 256 (`demos/BytesWrap.lean`)."
+    },
+    {
+      "tag": "refusal-means-argument-order",
+      "lesson": "30-02",
+      "belief": "When Lean refuses a lemma application, the arguments were given in the wrong order.",
+      "truth": "The arguments can be in the card's order and the term still refused: the term is built, and its type, what it proves, differs from the goal."
+    },
+    {
+      "tag": "hint-removes-itself",
+      "lesson": "30-03",
+      "belief": "`hint` removes itself from the file once it has closed the goal.",
+      "truth": "No tactic edits the file it runs in: `hint` stays where you typed it and runs again at every check, until you replace it by the line it marked."
+    },
+    {
+      "tag": "numeral-is-the-difference",
+      "lesson": "30-05",
+      "belief": "A cast goal is refused because the numeral 2 in ℕ and the numeral 2 in ℝ differ.",
+      "truth": "The cast sits outside the whole product: even `↑(m * n)` against `↑m * ↑n`, with no numeral, differs. The ℕ numeral is inside the cast only because the whole product is computed in ℕ."
+    },
+    {
+      "tag": "rw-needs-equation",
+      "lesson": "30-05",
+      "belief": "`rw` rewrites only with equations, so it cannot use an iff such as `sub_nonneg`.",
+      "truth": "`rw` rewrites with an iff as with an equation, replacing one side by the other; it fails on `a - b ≥ 0` because the pattern `0 ≤ _ - _` is not in the goal as written."
     }
   ]
 }

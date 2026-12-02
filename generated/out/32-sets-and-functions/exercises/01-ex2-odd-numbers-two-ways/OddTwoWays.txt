@@ -1,0 +1,5 @@
+32-01-ex2  OddTwoWays.lean  (theorem odds_two_ways, theorem evens_shift)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/01-ex2-odd-numbers-two-ways/OddTwoWays.lean:18:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/01-ex2-odd-numbers-two-ways/OddTwoWays.lean:24:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry odds_two_ways evens_shift); fill the GAP regions next

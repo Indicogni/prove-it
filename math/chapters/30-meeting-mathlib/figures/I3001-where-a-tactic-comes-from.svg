@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 346" role="img">
+  <title>A file can run a tactic only if it imports the library that defines it: Lean core reaches every file, Batteries and Mathlib only a file that imports Mathlib</title>
+  <desc>Three nested regions, one inside the other. The innermost region is Lean core, with the note "in every file"; its tactics include exists, omega, decide, simp, exact? and apply?. Around it is Batteries, a library that Mathlib builds on, with the note "with import Mathlib"; its tactic here is by_contra. The outermost region is Mathlib, also marked "with import Mathlib"; its tactics here are use, push Not and hint. Below the regions a line reads: a file sees only what it imports. Two file cards follow. On the left, a file with no import, such as a file of the core course, sees Lean core only; under it, marked with a cross, use and by_contra are unknown there. On the right, a file that says import Mathlib sees all three regions, because Mathlib brings Batteries and Lean core with it; under it, use and by_contra run.</desc>
+  <g class="fig-card"><rect x="6" y="6" width="288" height="196" rx="10"/></g>
+  <text class="fig-label" x="16" y="24">Mathlib</text>
+  <text class="fig-muted" x="284" y="24" text-anchor="end">with import Mathlib</text>
+  <text class="fig-goal" x="16" y="42">use · push Not · hint</text>
+  <g class="fig-card"><rect x="18" y="54" width="264" height="136" rx="10"/></g>
+  <text class="fig-label" x="28" y="72">Batteries</text>
+  <text class="fig-muted" x="272" y="72" text-anchor="end">with import Mathlib</text>
+  <text class="fig-goal" x="28" y="90">by_contra</text>
+  <g class="fig-card"><rect x="30" y="102" width="240" height="76" rx="10"/></g>
+  <text class="fig-label" x="40" y="120">Lean core</text>
+  <text class="fig-muted" x="260" y="120" text-anchor="end">in every file</text>
+  <text class="fig-goal" x="40" y="140">exists · omega · decide</text>
+  <text class="fig-goal" x="40" y="158">simp · exact? · apply?</text>
+  <text class="fig-ink" x="150" y="224" text-anchor="middle">a file sees only what it imports</text>
+  <g class="fig-card"><rect x="6" y="236" width="140" height="64" rx="8"/></g>
+  <text class="fig-goal" x="76" y="256" text-anchor="middle">no import</text>
+  <text class="fig-muted" x="76" y="272" text-anchor="middle">(core course file)</text>
+  <text class="fig-ink" x="76" y="290" text-anchor="middle">sees Lean core</text>
+  <g class="fig-card"><rect x="154" y="236" width="140" height="64" rx="8"/></g>
+  <text class="fig-goal" x="224" y="256" text-anchor="middle">import Mathlib</text>
+  <text class="fig-muted" x="224" y="272" text-anchor="middle">(math package file)</text>
+  <text class="fig-ink" x="224" y="290" text-anchor="middle">sees all three</text>
+  <text class="fig-failed" x="76" y="320" text-anchor="middle">✗ use, by_contra:</text>
+  <text class="fig-failed" x="76" y="336" text-anchor="middle">unknown here</text>
+  <text class="fig-ink" x="224" y="320" text-anchor="middle">use, by_contra:</text>
+  <text class="fig-ink" x="224" y="336" text-anchor="middle">they run</text>
+</svg>

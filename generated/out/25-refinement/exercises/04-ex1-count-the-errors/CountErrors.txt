@@ -1,0 +1,5 @@
+25-04-ex1  CountErrors.lean  (theorem countErrorsAcc_eq, theorem countErrors_eq_countErrorsTR)
+elaborated: no errors
+chapters/25-refinement/exercises/04-ex1-count-the-errors/CountErrors.lean:26:8: warning: declaration uses `sorry`
+chapters/25-refinement/exercises/04-ex1-count-the-errors/CountErrors.lean:34:17: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry countErrorsAcc_eq countErrors_eq_countErrorsTR); fill the GAP regions next

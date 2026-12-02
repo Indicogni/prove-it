@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 30-04-st. Sources: the pinned `Semifield ℚ` trace and `#synth LinearOrder ℚ`
+# in demos/RationalInstances.lean. The lesson prints the ℝ trace, not this one.
+
+# 1. In the search for `Semifield ℚ`, the first instance Lean applies. Write its name.
+[first_instance]
+answer = ["Field.toSemifield", "@Field.toSemifield"]
+lesson = "30-04"
+hint = "read the first line of the trace that starts with apply, or the single candidate under the first new goal"
+
+# 2. The smaller goal that instance opens. Write it as Lean prints it.
+[subgoal]
+answer = ["Field ℚ", "Field Rat"]
+lesson = "30-04"
+hint = "the goal one level below the first one: what does that instance need before it can answer?"
+
+# 3. The declaration that answers that smaller goal. Write its name.
+[answered_by]
+answer = ["Rat.instField"]
+lesson = "30-04"
+hint = "under the smaller goal, three candidates are listed; which one does the next apply line use?"
+
+# 4. The instance `#synth LinearOrder ℚ` reports. Write its name.
+[linear_order]
+answer = ["Rat.linearOrder"]
+lesson = "30-04"
+hint = "the #synth line at the top of demos/RationalInstances.lean"

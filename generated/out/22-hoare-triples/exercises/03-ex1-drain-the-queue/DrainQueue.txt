@@ -1,0 +1,4 @@
+22-03-ex1  DrainQueue.lean  (theorem drain_done)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/03-ex1-drain-the-queue/DrainQueue.lean:116:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry drain_done drain_done_witness); fill the GAP regions next

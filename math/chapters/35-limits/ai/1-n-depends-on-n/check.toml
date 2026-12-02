@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# AI item 35-ai1 (claim, flawed: statement-weakened; revealed by the statement lock). The proof
+# region g1 starts at the contract theorem's header (AUTHORING §7.6 exception, DECISIONS/0006 #8),
+# so pasting the assistant's theorem over it makes check 7 report the changed statement. The two
+# slots are an `either` pair. Policy lesson 35-03 (re-homed from 35-01 in fixer round 1: step 4 uses 35-03's alt_not_tendsTo). `search = true` until
+# DECISIONS/open-35-construct-rows.md lands.
+expect     = "sorry alt_tendsTo_one alt_not_tendsTo_one"
+goal       = "pass"
+locked     = ["alt_tendsTo_one", "alt_not_tendsTo_one"]
+either     = [["alt_tendsTo_one", "alt_not_tendsTo_one"]]
+witness    = "none reason=neither slot has hypotheses; the contract is a closed statement about the sequence alt"
+hypotheses = "all-used"
+search     = true

@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>Frame 1: each step from ℕ to ℤ to ℚ to ℝ is a function, and the direct cast from ℕ to ℝ is one more</title>
+  <desc>Frame 1 of 3. Four boxes stacked from top to bottom: ℕ, the natural numbers, with examples 0, 1, 2; ℤ, the integers, with −1, 0, 1; ℚ, the rationals, with 1/2 and −7/2; ℝ, the reals, with √2 and π. An arrow leads down from each box to the next, labelled with the function that does the step: Nat.cast from ℕ to ℤ, Int.cast from ℤ to ℚ, Rat.cast from ℚ to ℝ. A curved arrow on the right goes from ℕ straight to ℝ, labelled Nat.cast, direct. The lines below say: Lean prints every one of these functions as the arrow ↑, read cast, and the lemma Int.cast_natCast says that the route through ℤ and the direct route give the same real number.</desc>
+  <defs>
+    <marker id="i29a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="15">1 · THE LADDER: EVERY STEP IS A FUNCTION</text>
+  <g class="fig-card"><rect x="88" y="30" width="44" height="28" rx="6"/></g>
+  <text class="fig-goal" x="110" y="48" text-anchor="middle">ℕ</text>
+  <text class="fig-muted" x="80" y="48" text-anchor="end">0, 1, 2, …</text>
+  <g class="fig-card"><rect x="88" y="90" width="44" height="28" rx="6"/></g>
+  <text class="fig-goal" x="110" y="108" text-anchor="middle">ℤ</text>
+  <text class="fig-muted" x="80" y="108" text-anchor="end">−1, 0, 1</text>
+  <g class="fig-card"><rect x="88" y="150" width="44" height="28" rx="6"/></g>
+  <text class="fig-goal" x="110" y="168" text-anchor="middle">ℚ</text>
+  <text class="fig-muted" x="80" y="168" text-anchor="end">1/2, −7/2</text>
+  <g class="fig-card"><rect x="88" y="210" width="44" height="28" rx="6"/></g>
+  <text class="fig-goal" x="110" y="228" text-anchor="middle">ℝ</text>
+  <text class="fig-muted" x="80" y="228" text-anchor="end">√2, π</text>
+  <path class="fig-arrow" d="M110 59 L110 87" marker-end="url(#i29a)"/>
+  <text class="fig-label" x="118" y="77">Nat.cast</text>
+  <path class="fig-arrow" d="M110 119 L110 147" marker-end="url(#i29a)"/>
+  <text class="fig-label" x="118" y="137">Int.cast</text>
+  <path class="fig-arrow" d="M110 179 L110 207" marker-end="url(#i29a)"/>
+  <text class="fig-label" x="118" y="197">Rat.cast</text>
+  <path class="fig-arrow" d="M133 44 C 215 50, 215 218, 135 224" marker-end="url(#i29a)"/>
+  <text class="fig-label" x="258" y="128" text-anchor="middle">Nat.cast</text>
+  <text class="fig-muted" x="258" y="142" text-anchor="middle">direct</text>
+  <text class="fig-ink" x="150" y="266" text-anchor="middle">Lean prints each of them as ↑, read "cast"</text>
+  <text class="fig-muted" x="150" y="288" text-anchor="middle">Int.cast_natCast: through ℤ or direct,</text>
+  <text class="fig-muted" x="150" y="304" text-anchor="middle">a natural number lands on the same real</text>
+</svg>

@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempts,
+# chapters/23-bits/demos/ThreeAttempts.lean, first.
+
+# Which attempt's counterexample is potentially spurious? Write the theorem's name as the file
+# writes it, without the namespace (for example attempt_x).
+[spurious]
+answer = ""
+
+# Which expression did bv_decide treat as an unknown value in that attempt? Copy it as the message
+# prints it, without backticks.
+[unknown]
+answer = ""

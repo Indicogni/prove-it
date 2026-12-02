@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 20-01: `do` needs a monad in the expected type; `Nat` is not one. The message is pinned under
+# `#guard_msgs` and the definition is kept with `sorry`. Its kind ("invalid `do` notation") is not
+# in generated/lean-kinds.json (DECISIONS/open-20-requests.md §1).
+expect = "sorry sumNoRun"

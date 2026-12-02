@@ -1,0 +1,8 @@
+31-numbers-and-casts/demos/LinearCombinationResidue  LinearCombinationResidue.lean
+elaborated: 1 error (line 24: ring failed, ring expressions not equal)
+math/chapters/31-numbers-and-casts/demos/LinearCombinationResidue.lean:24:2: error: ring failed, ring expressions not equal
+x y : ℝ
+h1 : x + y = 5
+h2 : x - y = 1
+⊢ 3 - x = 0
+as expected: error unclassified ring failed

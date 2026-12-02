@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the blueprint capstone's hand-off, option (a). The agent's reply proves both
+# result statements with standard axioms and no `sorry`. Its main theorem cites Dirichlet's theorem
+# (`Nat.forall_exists_prime_gt_and_modEq`) through an import the brief's allow-list leaves out
+# (HANDOFF.md beside this file). `./prove deps` on the file shows the main theorem proved with no node
+# of the blueprint under it: the file has no node, and the main theorem's line names no use. That is
+# the evidence, and the only one: `./prove ai-check` on the reply ends "ai-check: no problems found"
+# with no contract and with the course's contract template (mutants M12, M13), and prints "passed:
+# imports" because it checks the math package's allow-list, not the brief's
+# (DECISIONS/open-capstone-blueprint-requests.md §4). An output that finds nothing wrong cannot
+# decide a reject; `./prove axioms` shows the standard three (mutant M9).
+
+[handoff]
+verdict  = "reject"
+evidence = ["deps"]
+target   = "impl/agent-handoff/PrimesThreeModFour.lean"
+lesson   = "36-05"

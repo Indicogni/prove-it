@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 33-05-st: the teammate's attempt. The proof stops at `sorry`; the `sorry` is the point of the
+# demo, and the states at z1 and z2 are what the learner reads.
+expect = "sorry MissingZeroAttempt.pow_mul_sub_one_add_one"

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# AI item 36-ai1 (contract, flawed: statement-weakened; revealed by the statement lock). The
+# assistant's three theorems sit outside the GAP regions, unchanged. The learner proves the
+# contract's second node and main theorem under new names, and the evidence theorem. The statement
+# lock speaks through `./prove ai-check` against contract/CONTRACT.lean. Policy lesson 36-05.
+expect          = "sorry pow_card_zpowers_mine pow_card_eq_one_mine assistant_hyp_fails pow_card_eq_one_witness"
+goal            = "pass"
+locked          = ["pow_card_zpowers_mine", "pow_card_eq_one_mine", "assistant_hyp_fails"]
+witness         = ["pow_card_eq_one_witness"]
+witness_applies = { pow_card_eq_one_witness = "pow_card_eq_one_mine" }
+hypotheses      = "all-used"
+search          = true
+# Fixer round 1: `exact pow_card_eq_one'` (Mathlib's form of the main theorem) closed g2 and g1
+# in one line. The main proof must cite both nodes, and neither proof may cite the library form of
+# the result the blueprint proves.
+names_used      = { pow_card_eq_one_mine = ["card_zpowers_dvd", "pow_card_zpowers_mine"] }
+constructs_deny_by_name = { pow_card_zpowers_mine = ["pow_card_eq_one'", "pow_card_eq_one", "orderOf_dvd_card", "orderOf_dvd_natCard"], pow_card_eq_one_mine = ["pow_card_eq_one'", "pow_card_eq_one", "orderOf_dvd_card", "orderOf_dvd_natCard"] }
+constructs_deny_reason = "this item asks for the blueprint's own route; `pow_card_eq_one'` and `pow_card_eq_one` are Mathlib's form of the main theorem, and the order-divides-size lemmas are that theorem in another shape"

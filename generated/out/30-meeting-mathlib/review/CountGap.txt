@@ -1,0 +1,9 @@
+30-review  CountGap.lean
+elaborated: 1 error (line 31: Type mismatch)
+math/chapters/30-meeting-mathlib/review/CountGap.lean:31:2: error: Type mismatch
+  margin_sq_le 2 5
+has type
+  ↑((2 - 5) ^ 2) ≤ ↑2 ^ 2 + ↑5 ^ 2
+but is expected to have type
+  (↑2 - ↑5) ^ 2 ≤ ↑2 ^ 2 + ↑5 ^ 2
+starter state: as shipped, as expected (error type-mismatch); fill the GAP regions next

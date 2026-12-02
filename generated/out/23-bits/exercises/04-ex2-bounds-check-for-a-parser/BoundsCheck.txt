@@ -1,0 +1,5 @@
+23-04-ex2  BoundsCheck.lean  (theorem inBounds_admits_overread, theorem safeIndex_iff)
+elaborated: no errors
+chapters/23-bits/exercises/04-ex2-bounds-check-for-a-parser/BoundsCheck.lean:22:8: warning: declaration uses `sorry`
+chapters/23-bits/exercises/04-ex2-bounds-check-for-a-parser/BoundsCheck.lean:32:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry inBounds_admits_overread safeIndex_iff); fill the GAP regions next

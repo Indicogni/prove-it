@@ -1,0 +1,9 @@
+25-refinement/demos/CompactStuck  CompactStuck.lean
+elaborated: 1 error (line 75: Type mismatch)
+chapters/25-refinement/demos/CompactStuck.lean:75:8: error: Type mismatch
+  ih
+has type
+  replay (compactLog seen rest) k = replay rest k
+but is expected to have type
+  replay (compactLog (e.key :: seen) rest) k = replay rest k
+as expected: error type-mismatch

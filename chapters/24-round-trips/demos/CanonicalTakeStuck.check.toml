@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-04 read-the-error: the goal that remains says the length
+# byte must equal `UInt8.ofNat (min len.toNat bytes.length)`; it fails exactly when fewer bytes
+# arrive than the length byte promises (the `min` is the bug).
+expect = "unsolved"

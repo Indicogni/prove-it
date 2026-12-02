@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-01. `pickStuck` is refused under `#guard_msgs` (the goal shows `h : 0 < backends.size` but
+# the index tactic does not know `Nat.mod_lt`) and kept with `sorry`. `pick` passes the proof with
+# `xs[i]'h`, the explicit form of the same construct.
+expect = "sorry pickStuck"

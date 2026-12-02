@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 34-mx (mixed, unlabelled). One locked statement about an average in ℚ, with a guard hypothesis;
+# the witness applies it at n = 4.
+expect          = "sorry average_range average_four"
+goal            = "pass"
+locked          = ["average_range"]
+witness         = ["average_four"]
+witness_applies = { average_four = "average_range" }
+hypotheses      = "all-used"
+search          = true

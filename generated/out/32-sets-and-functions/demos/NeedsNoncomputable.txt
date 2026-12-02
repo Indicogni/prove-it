@@ -1,0 +1,4 @@
+32-sets-and-functions/demos/NeedsNoncomputable  NeedsNoncomputable.lean
+elaborated: 1 error (line 19: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.choose', which is 'noncomputable')
+math/chapters/32-sets-and-functions/demos/NeedsNoncomputable.lean:19:4: error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Classical.choose', which is 'noncomputable'
+as expected: error unclassified failed to compile definition

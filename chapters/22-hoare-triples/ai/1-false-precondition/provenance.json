@@ -1,0 +1,5 @@
+{
+  "class": "curated",
+  "date": "2026-12",
+  "notes": "Written by the course for lesson 22-02. The flaw is a precondition no state meets: it names two of the service's checks, Overdraw (paid < requested) and Validated (requested \u2264 paid), which contradict each other, so the triple holds for every program and postcondition; omega closes it from the precondition alone and never looks at refundCmd. Revealed by a failed witness hunt for the precondition and by proving that no state meets it."
+}

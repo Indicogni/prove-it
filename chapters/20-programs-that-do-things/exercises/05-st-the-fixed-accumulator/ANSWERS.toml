@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions.
+
+[ih_name]
+answer = ""
+
+[broken_case]
+answer = ""
+
+[goal_start]
+answer = ""
+
+[ifs_after_rw]
+answer = ""

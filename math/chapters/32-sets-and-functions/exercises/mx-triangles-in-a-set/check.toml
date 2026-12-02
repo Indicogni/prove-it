@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 32-mx (mixed, unlabelled). One locked membership about a structurally recursive function. Search
+# and whole-goal automation are denied; the closing algebra is open.
+expect       = "sorry triangle_mem"
+goal         = "pass"
+locked       = ["triangle_mem"]
+witness      = "none reason=no hypotheses beyond a natural number"
+hypotheses   = "all-used"
+tactics_deny = ["aesop", "exact?", "apply?", "hint"]

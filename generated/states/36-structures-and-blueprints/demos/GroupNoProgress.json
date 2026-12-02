@@ -1,0 +1,32 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "group",
+   "range": [21, 2, 21, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "`group` made no progress\nG : Type\ninst✝ : MyGroup G\na b : G\n⊢ a * b * b⁻¹ = a",
+     "severity": "error",
+     "range": [21, 2, 21, 7]}],
+   "label": null,
+   "kind": "group",
+   "failed": true,
+   "decl": "GroupNoProgress.cancel_right",
+   "closed": [],
+   "before":
+   [{"text": "G : Type\ninst✝ : MyGroup G\na b : G\n⊢ a * b * b⁻¹ = a",
+     "target": "a * b * b⁻¹ = a",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["G"]},
+      {"value": null, "type": "MyGroup G", "names": ["inst✝"]},
+      {"value": null, "type": "G", "names": ["a", "b"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "36-structures-and-blueprints/demos/GroupNoProgress",
+ "decl": "GroupNoProgress.cancel_right"}

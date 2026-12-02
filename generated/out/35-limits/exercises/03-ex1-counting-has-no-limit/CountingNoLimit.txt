@@ -1,0 +1,4 @@
+35-03-ex1  CountingNoLimit.lean  (theorem counting_not_tendsTo, theorem counting_max_ge)
+elaborated: no errors
+math/chapters/35-limits/exercises/03-ex1-counting-has-no-limit/CountingNoLimit.lean:28:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry counting_not_tendsTo); fill the GAP regions next

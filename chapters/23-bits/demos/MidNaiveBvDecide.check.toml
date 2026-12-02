@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 23-02, figure I82: bv_decide refutes the 64-bit claim with a concrete pair, lo = hi = 2^64 - 1;
+# lo + hi wraps to 2^64 - 2, and half of that is below lo. The message kind "The prover found a
+# counterexample" is not in generated/lean-kinds.json (DECISIONS/open-23-engine-requests.md §2),
+# so the message is pinned by #guard_msgs and error recovery leaves `sorryAx`, which `expect`
+# records. When the kind lands this becomes `expect = "error bv-counterexample"`.
+expect = "sorry MidNaiveBvDecide.midNaive_in_range"
+version_scoped = true

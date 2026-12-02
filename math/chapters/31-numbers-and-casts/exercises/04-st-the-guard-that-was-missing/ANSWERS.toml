@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions.
+
+[goal_left]
+answer = ""
+
+[lhs_at_zero]
+answer = ""
+
+[negated_goal]
+answer = ""
+
+[hint]
+answer = ""

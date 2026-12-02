@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-04, `:::deeper` only (read-only: `pp.numericTypes` is a 31-01 construct). Bare numerals
+# leave `R` to the default numeral type, which is `ℕ`; `(R := ℝ)` fixes it.
+expect         = "pass"
+version_scoped = true

@@ -1,0 +1,4 @@
+23-02-ex1  MidNaiveBreaks.lean  (theorem midNaive_breaks)
+elaborated: no errors
+chapters/23-bits/exercises/02-ex1-pin-the-midpoint-counterexample/MidNaiveBreaks.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry midNaive_breaks); fill the GAP regions next

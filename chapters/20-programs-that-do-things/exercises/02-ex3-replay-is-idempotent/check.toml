@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 20-02 stretch: replaying a ledger entry twice is the same as once, and an entry conserves money.
+# search = true: constants wait for DECISIONS/open-20-requests.md §3. The witness applies
+# `applyEntry_of_seen` to a ledger that has already applied the entry.
+# tactics_deny: `grind [applyEntry]` closes all four theorems by case analysis on the `if`s, so the
+# Stretch's composition step disappears (the gate denies it for the same reason). names_used keeps
+# applyEntry_idem a composition of the two theorems before it.
+expect          = "sorry applyEntry_marks applyEntry_of_seen applyEntry_idem applyEntry_conserves applyEntry_of_seen_witness"
+goal            = "pass"
+locked          = ["applyEntry_marks", "applyEntry_of_seen", "applyEntry_idem", "applyEntry_conserves"]
+witness         = ["applyEntry_of_seen_witness"]
+witness_applies = { applyEntry_of_seen_witness = "applyEntry_of_seen" }
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["grind"]
+names_used      = { applyEntry_idem = ["applyEntry_of_seen", "applyEntry_marks"] }

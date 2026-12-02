@@ -1,0 +1,73 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" role="img">
+  <title>Two values built by the same constructor are equal only if their parts are equal; values built by different constructors are never equal; a defined function has neither property</title>
+  <desc>Top panel, same constructor: a hypothesis h equates two nested boxes. On the left, a box labelled some holds a box labelled pair, which holds a and b. On the right, a box labelled some holds a pair holding c and d. An arrow labelled injection leads to one equation between the two pairs: the some layer is gone. A second arrow labelled injection leads to two separate equations, a equals c and b equals d: one equation per argument. Next, two list cells: x cons c equals y cons d, and injection gives x equals y and c equals d, the heads and the tails. Then, different constructors: a dashed failure box holds some p equals none, marked with a cross and the words never equal: the goal closes at once, because no value is built both ways. Bottom panel, not a constructor: two cards, 6 and 7, each with an arrow labelled half that ends on one card, one value. The two inputs meet at one output. Below, a dashed failure line with a cross says that injection is refused: two inputs reached one output, so from half 6 = half 7 nothing follows about 6 and 7.</desc>
+  <defs>
+    <marker id="i2401ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="16">SAME CONSTRUCTOR ON BOTH SIDES</text>
+  <text class="fig-muted" x="8" y="32">h: two values, built the same way</text>
+  <rect class="fig-line" x="8" y="40" width="130" height="66" rx="8"/>
+  <text class="fig-goal" x="73" y="55" text-anchor="middle">some</text>
+  <g class="fig-card"><rect x="20" y="62" width="106" height="36" rx="6"/></g>
+  <text class="fig-muted" x="73" y="76" text-anchor="middle">pair</text>
+  <text class="fig-goal" x="55" y="92" text-anchor="middle">a</text>
+  <text class="fig-goal" x="91" y="92" text-anchor="middle">b</text>
+  <text class="fig-ink" x="150" y="77" text-anchor="middle">=</text>
+  <rect class="fig-line" x="162" y="40" width="130" height="66" rx="8"/>
+  <text class="fig-goal" x="227" y="55" text-anchor="middle">some</text>
+  <g class="fig-card"><rect x="174" y="62" width="106" height="36" rx="6"/></g>
+  <text class="fig-muted" x="227" y="76" text-anchor="middle">pair</text>
+  <text class="fig-goal" x="209" y="92" text-anchor="middle">c</text>
+  <text class="fig-goal" x="245" y="92" text-anchor="middle">d</text>
+  <path class="fig-arrow" d="M150 112 L150 138" marker-end="url(#i2401ah)"/>
+  <text class="fig-label" x="158" y="129">injection</text>
+  <text class="fig-muted" x="142" y="129" text-anchor="end">some peeled</text>
+  <g class="fig-card"><rect x="20" y="144" width="106" height="36" rx="6"/></g>
+  <text class="fig-muted" x="73" y="158" text-anchor="middle">pair</text>
+  <text class="fig-goal" x="55" y="174" text-anchor="middle">a</text>
+  <text class="fig-goal" x="91" y="174" text-anchor="middle">b</text>
+  <text class="fig-ink" x="150" y="166" text-anchor="middle">=</text>
+  <g class="fig-card"><rect x="174" y="144" width="106" height="36" rx="6"/></g>
+  <text class="fig-muted" x="227" y="158" text-anchor="middle">pair</text>
+  <text class="fig-goal" x="209" y="174" text-anchor="middle">c</text>
+  <text class="fig-goal" x="245" y="174" text-anchor="middle">d</text>
+  <path class="fig-arrow" d="M150 186 L150 212" marker-end="url(#i2401ah)"/>
+  <text class="fig-label" x="158" y="203">injection</text>
+  <text class="fig-muted" x="142" y="203" text-anchor="end">pair peeled</text>
+  <g class="fig-card"><rect x="20" y="218" width="106" height="30" rx="6"/></g>
+  <text class="fig-goal" x="73" y="237" text-anchor="middle">a = c</text>
+  <g class="fig-card"><rect x="174" y="218" width="106" height="30" rx="6"/></g>
+  <text class="fig-goal" x="227" y="237" text-anchor="middle">b = d</text>
+  <text class="fig-muted" x="150" y="266" text-anchor="middle">one equation per argument</text>
+  <text class="fig-label" x="8" y="288">TWO LIST CELLS</text>
+  <g class="fig-card"><rect x="20" y="296" width="106" height="28" rx="6"/></g>
+  <text class="fig-goal" x="73" y="314" text-anchor="middle">x :: c</text>
+  <text class="fig-ink" x="150" y="314" text-anchor="middle">=</text>
+  <g class="fig-card"><rect x="174" y="296" width="106" height="28" rx="6"/></g>
+  <text class="fig-goal" x="227" y="314" text-anchor="middle">y :: d</text>
+  <path class="fig-arrow" d="M150 328 L150 348" marker-end="url(#i2401ah)"/>
+  <text class="fig-label" x="158" y="342">injection</text>
+  <text class="fig-muted" x="142" y="342" text-anchor="end">:: peeled</text>
+  <g class="fig-card"><rect x="20" y="352" width="106" height="26" rx="6"/></g>
+  <text class="fig-goal" x="73" y="369" text-anchor="middle">x = y</text>
+  <g class="fig-card"><rect x="174" y="352" width="106" height="26" rx="6"/></g>
+  <text class="fig-goal" x="227" y="369" text-anchor="middle">c = d</text>
+  <text class="fig-label" x="8" y="388">DIFFERENT CONSTRUCTORS</text>
+  <g class="fig-card failed"><rect x="40" y="396" width="220" height="30" rx="6"/></g>
+  <text class="fig-goal" x="150" y="415" text-anchor="middle">some p   =   none</text>
+  <text class="fig-failed" x="150" y="442" text-anchor="middle">✗ never equal: the goal closes</text>
+  <text class="fig-label" x="8" y="470">NOT A CONSTRUCTOR</text>
+  <g class="fig-card"><rect x="40" y="478" width="60" height="26" rx="6"/></g>
+  <text class="fig-goal" x="70" y="495" text-anchor="middle">6</text>
+  <g class="fig-card"><rect x="200" y="478" width="60" height="26" rx="6"/></g>
+  <text class="fig-goal" x="230" y="495" text-anchor="middle">7</text>
+  <path class="fig-arrow" d="M76 506 L136 534" marker-end="url(#i2401ah)"/>
+  <path class="fig-arrow" d="M224 506 L164 534" marker-end="url(#i2401ah)"/>
+  <text class="fig-label" x="94" y="530" text-anchor="end">half</text>
+  <text class="fig-label" x="206" y="530">half</text>
+  <g class="fig-card"><rect x="100" y="538" width="100" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="555" text-anchor="middle">one value</text>
+  <path class="fig-arrow dead" d="M40 574 L260 574"/>
+  <text class="fig-failed" x="150" y="592" text-anchor="middle">✗ injection refused: one output</text>
+</svg>

@@ -1,0 +1,372 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "unfold safeCanAfford",
+   "range": [22, 2, 22, 22],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "unfold",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "bal cost fee : UInt64\n⊢ safeCanAfford bal cost fee = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "safeCanAfford bal cost fee = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "bal cost fee : UInt64\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]}],
+     "case": null}]},
+  {"tactic": "by_cases h : cost ≤ bal",
+   "range": [23, 2, 23, 25],
+   "part": "learner",
+   "new": ["g3", "g4"],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "«tacticBy_cases_:_»",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "bal cost fee : UInt64\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g2",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]}],
+     "case": null}],
+   "anchor": "s2",
+   "after":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost ≤ bal\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost ≤ bal", "names": ["h"]}],
+     "case": "pos"},
+    {"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost ≤ bal\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost ≤ bal", "names": ["h"]}],
+     "case": "neg"}]},
+  {"tactic": "have hsub := UInt64.toNat_sub_of_le bal cost h",
+   "range": [24, 4, 24, 50],
+   "part": "learner",
+   "new": ["g5"],
+   "n": 3,
+   "messages": [],
+   "label": null,
+   "kind": "tacticHave__",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g3"],
+   "before":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost ≤ bal\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost ≤ bal", "names": ["h"]}],
+     "case": "pos"}],
+   "anchor": "s3",
+   "after":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost ≤ bal\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost ≤ bal", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}]},
+  {"tactic": "rw [UInt64.le_iff_toNat_le] at h",
+   "range": [25, 4, 25, 36],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 4,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost ≤ bal\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost ≤ bal", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}],
+   "anchor": "s4",
+   "after":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost.toNat ≤ bal.toNat\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost.toNat ≤ bal.toNat", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}]},
+  {"tactic": "UInt64.le_iff_toNat_le",
+   "range": [25, 8, 25, 30],
+   "part": "learner",
+   "new": ["g6"],
+   "n": 5,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g5"],
+   "before":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost ≤ bal\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g5",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost ≤ bal", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost.toNat ≤ bal.toNat\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost.toNat ≤ bal.toNat", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}]},
+  {"tactic":
+   "simp only [Bool.and_eq_true, decide_eq_true_eq, UInt64.le_iff_toNat_le, hsub]",
+   "range": [26, 4, 26, 81],
+   "part": "learner",
+   "new": ["g7"],
+   "n": 6,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g6"],
+   "before":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost.toNat ≤ bal.toNat\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g6",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost.toNat ≤ bal.toNat", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}],
+   "anchor": "s5",
+   "after":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost.toNat ≤ bal.toNat\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ bal.toNat - cost.toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ bal.toNat - cost.toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost.toNat ≤ bal.toNat", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}]},
+  {"tactic": "omega",
+   "range": [27, 4, 27, 9],
+   "part": "learner",
+   "new": [],
+   "n": 7,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g7"],
+   "before":
+   [{"text":
+     "case pos\nbal cost fee : UInt64\nh : cost.toNat ≤ bal.toNat\nhsub : (bal - cost).toNat = bal.toNat - cost.toNat\n⊢ cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ bal.toNat - cost.toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ bal.toNat - cost.toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g7",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "cost.toNat ≤ bal.toNat", "names": ["h"]},
+      {"value": null,
+       "type": "(bal - cost).toNat = bal.toNat - cost.toNat",
+       "names": ["hsub"]}],
+     "case": "pos"}],
+   "anchor": "s6",
+   "after": []},
+  {"tactic": "rw [UInt64.le_iff_toNat_le] at h",
+   "range": [28, 4, 28, 36],
+   "part": "learner",
+   "new": ["g8"],
+   "n": 8,
+   "messages": [],
+   "label": null,
+   "kind": "rwSeq",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost ≤ bal\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost ≤ bal", "names": ["h"]}],
+     "case": "neg"}],
+   "anchor": "s7",
+   "after":
+   [{"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost.toNat ≤ bal.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost.toNat ≤ bal.toNat", "names": ["h"]}],
+     "case": "neg"}]},
+  {"tactic": "UInt64.le_iff_toNat_le",
+   "range": [28, 8, 28, 30],
+   "part": "learner",
+   "new": ["g8"],
+   "n": 9,
+   "messages": [],
+   "label": null,
+   "kind": "rwRule",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g4"],
+   "before":
+   [{"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost ≤ bal\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g4",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost ≤ bal", "names": ["h"]}],
+     "case": "neg"}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost.toNat ≤ bal.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost.toNat ≤ bal.toNat", "names": ["h"]}],
+     "case": "neg"}]},
+  {"tactic":
+   "simp only [Bool.and_eq_true, decide_eq_true_eq, UInt64.le_iff_toNat_le]",
+   "range": [29, 4, 29, 75],
+   "part": "learner",
+   "new": ["g9"],
+   "n": 10,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g8"],
+   "before":
+   [{"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost.toNat ≤ bal.toNat\n⊢ (decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "(decide (cost ≤ bal) && decide (fee ≤ bal - cost)) = true ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g8",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost.toNat ≤ bal.toNat", "names": ["h"]}],
+     "case": "neg"}],
+   "anchor": "s8",
+   "after":
+   [{"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost.toNat ≤ bal.toNat\n⊢ cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ (bal - cost).toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ (bal - cost).toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost.toNat ≤ bal.toNat", "names": ["h"]}],
+     "case": "neg"}]},
+  {"tactic": "omega",
+   "range": [30, 4, 30, 9],
+   "part": "learner",
+   "new": [],
+   "n": 11,
+   "messages": [],
+   "label": null,
+   "kind": "omega",
+   "failed": false,
+   "decl": "SafeCanAfford.safeCanAfford_iff",
+   "closed": ["g9"],
+   "before":
+   [{"text":
+     "case neg\nbal cost fee : UInt64\nh : ¬cost.toNat ≤ bal.toNat\n⊢ cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ (bal - cost).toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "target":
+     "cost.toNat ≤ bal.toNat ∧ fee.toNat ≤ (bal - cost).toNat ↔ cost.toNat + fee.toNat ≤ bal.toNat",
+     "mvar": "g9",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["bal", "cost", "fee"]},
+      {"value": null, "type": "¬cost.toNat ≤ bal.toNat", "names": ["h"]}],
+     "case": "neg"}],
+   "anchor": "s9",
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/examples/SafeCanAfford",
+ "decl": "SafeCanAfford.safeCanAfford_iff"}

@@ -1,0 +1,4 @@
+23-02-ex2m  CubesModNine.lean  (theorem cube_mod_nine_fails)
+elaborated: no errors
+chapters/23-bits/exercises/02-ex2m-cubes-modulo-nine/CubesModNine.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cube_mod_nine_fails); fill the GAP regions next

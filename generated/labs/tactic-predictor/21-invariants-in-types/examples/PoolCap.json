@@ -1,0 +1,67 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "21-invariants-in-types/examples/PoolCap",
+ "decl": "PoolCap.inUse_le_three",
+ "anchors":
+ [{"prompt": "Which first move keeps the goal provable?",
+   "line": 21,
+   "decl": "PoolCap.inUse_le_three",
+   "candidates":
+   [{"tactic": "rw [h]",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => pool.inUse ≤ 3\nError: Application type mismatch: The argument\n  pool\nhas type\n  PoolCap.Pool cap\nbut is expected to have type\n  PoolCap.Pool _a\nin the application\n  pool.inUse\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\ncap : Nat\npool : PoolCap.Pool cap\nh : cap = 3\n⊢ pool.inUse ≤ 3",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "rw [h] at pool",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text":
+       "cap : Nat\npool✝ : Pool cap\npool : Pool 3\nh : cap = 3\n⊢ pool✝.inUse ≤ 3",
+       "target": "pool✝.inUse ≤ 3",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Nat", "names": ["cap"]},
+        {"value": null, "type": "Pool cap", "names": ["pool✝"]},
+        {"value": null, "type": "Pool 3", "names": ["pool"]},
+        {"value": null, "type": "cap = 3", "names": ["h"]}],
+       "case": null}]},
+    {"tactic": "subst h",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "pool : Pool 3\n⊢ pool.inUse ≤ 3",
+       "target": "pool.inUse ≤ 3",
+       "mvar": "g3",
+       "hyps": [{"value": null, "type": "Pool 3", "names": ["pool"]}],
+       "case": null}]},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  a ≥ 4\nwhere\n a := ↑pool.inUse",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "exact pool.fits",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  pool.fits\nhas type\n  pool.inUse ≤ cap\nbut is expected to have type\n  pool.inUse ≤ 3",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "simp [h]",
+     "result": "error",
+     "messages": [{"text": "`simp` made no progress", "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text": "cap : Nat\npool : Pool cap\nh : cap = 3\n⊢ pool.inUse ≤ 3",
+     "target": "pool.inUse ≤ 3",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["cap"]},
+      {"value": null, "type": "Pool cap", "names": ["pool"]},
+      {"value": null, "type": "cap = 3", "names": ["h"]}],
+     "case": null}],
+   "anchor": "q1"}]}

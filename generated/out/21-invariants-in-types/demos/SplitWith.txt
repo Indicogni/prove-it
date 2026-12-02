@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/SplitWith  SplitWith.lean
+elaborated: no errors
+as expected: sorry Split.bump

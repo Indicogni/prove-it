@@ -1,0 +1,5 @@
+20-05-ex1  SumBytes.lean  (theorem sumArr_fold, theorem fold_add, theorem sumArr_eq_sum)
+elaborated: no errors
+chapters/20-programs-that-do-things/exercises/05-ex1-bytes-are-a-sum/SumBytes.lean:23:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/exercises/05-ex1-bytes-are-a-sum/SumBytes.lean:29:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fold_add sumArr_eq_sum); fill the GAP regions next

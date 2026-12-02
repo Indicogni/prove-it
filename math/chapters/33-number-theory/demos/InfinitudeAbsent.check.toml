@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 33-03 :::read-the-error and the forbid-by-absence explanation (Gate 33): under the two imports
+# `Nat.minFac_prime` exists (pinned) and `Nat.exists_infinite_primes` does not.
+expect = "error unknown-constant"
+imports = ["Init", "Mathlib.Data.Nat.Prime.Basic", "Mathlib.Data.Nat.Factorial.Basic"]

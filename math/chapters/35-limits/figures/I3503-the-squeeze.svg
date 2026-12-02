@@ -1,0 +1,126 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 464" role="img">
+  <title>The squeeze: if a n ≤ b n ≤ c n at every index and a and c tend to the same limit L, then b tends to L; if the outer limits differ, b is only trapped between them</title>
+  <desc>Two panels, one above the other. Top panel, titled same limit L: b is squeezed. A shaded band from L − ε to L + ε, its edges dashed. At each index a hollow square marks a term of a, below, and a filled square marks a term of c, above, joined by a dotted vertical segment; a round accent dot marks the term of b, always on that segment between them. The hollow squares rise and the filled squares fall towards L. A solid accent vertical line labelled max N₁ N₂ marks the threshold from which both a and c are inside the band; from there on b, held between them, is inside too. Text: from max N₁ N₂ on, a and c are in the band and a n ≤ b n ≤ c n puts b in it too. Bottom panel, titled outer limits differ: not squeezed, drawn with dashed failure lines at two different levels L₁ and L₂. The hollow squares of a settle at L₁ and the filled squares of c settle at L₂; the dots of b stay between them but jump from near L₂ to near L₁ and back. Text with a cross: a tends to L₁, c tends to L₂; b stays between them and keeps jumping: trapped, not squeezed, and it has no limit.</desc>
+  <text class="fig-tag" x="8" y="14">SAME LIMIT L: b IS SQUEEZED</text>
+  <rect class="fig-fill" x="72" y="68" width="220" height="48"/>
+  <path class="fig-fence" d="M72 68 H292 M72 116 H292"/>
+  <path class="fig-line" d="M72 92 H292"/>
+  <text class="fig-ink" x="68" y="72" text-anchor="end">L + ε</text>
+  <text class="fig-goal" x="68" y="96" text-anchor="end">L</text>
+  <text class="fig-ink" x="68" y="120" text-anchor="end">L − ε</text>
+  <path class="fig-line-accent" d="M179 18 V166"/>
+  <text class="fig-label" x="179" y="180" text-anchor="middle">max N₁ N₂</text>
+  <path class="fig-open" d="M80 22 V162"/>
+  <rect class="fig-ink" x="77.4" y="19.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="77.4" y="159.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="80" cy="72" r="2.8"/>
+  <path class="fig-open" d="M98 26 V154"/>
+  <rect class="fig-ink" x="95.4" y="23.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="95.4" y="151.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="98" cy="132" r="2.8"/>
+  <path class="fig-open" d="M116 40 V147"/>
+  <rect class="fig-ink" x="113.4" y="37.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="113.4" y="144.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="116" cy="62" r="2.8"/>
+  <path class="fig-open" d="M134 45 V142"/>
+  <rect class="fig-ink" x="131.4" y="42.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="131.4" y="139.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="134" cy="112" r="2.8"/>
+  <path class="fig-open" d="M152 51 V136"/>
+  <rect class="fig-ink" x="149.4" y="48.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="149.4" y="133.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="152" cy="77" r="2.8"/>
+  <path class="fig-open" d="M170 58 V122"/>
+  <rect class="fig-ink" x="167.4" y="55.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="167.4" y="119.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="170" cy="82" r="2.8"/>
+  <path class="fig-open" d="M188 70 V113"/>
+  <rect class="fig-ink" x="185.4" y="67.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="185.4" y="110.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="188" cy="104" r="2.8"/>
+  <path class="fig-open" d="M206 74 V109"/>
+  <rect class="fig-ink" x="203.4" y="71.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="203.4" y="106.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="206" cy="83" r="2.8"/>
+  <path class="fig-open" d="M224 78 V105"/>
+  <rect class="fig-ink" x="221.4" y="75.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="221.4" y="102.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="224" cy="97" r="2.8"/>
+  <path class="fig-open" d="M242 81 V102"/>
+  <rect class="fig-ink" x="239.4" y="78.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="239.4" y="99.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="242" cy="88" r="2.8"/>
+  <path class="fig-open" d="M260 83 V100"/>
+  <rect class="fig-ink" x="257.4" y="80.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="257.4" y="97.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="260" cy="95" r="2.8"/>
+  <path class="fig-open" d="M278 85 V98"/>
+  <rect class="fig-ink" x="275.4" y="82.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="275.4" y="95.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="278" cy="90" r="2.8"/>
+  <rect class="fig-ink" x="186" y="27" width="5.2" height="5.2"/>
+  <text class="fig-ink" x="196" y="33">c, above</text>
+  <circle class="fig-accent" cx="264" cy="30" r="2.8"/>
+  <text class="fig-ink" x="271" y="33">b</text>
+  <rect class="fig-line" x="186" y="152" width="5.2" height="5.2"/>
+  <text class="fig-ink" x="196" y="158">a, below</text>
+  <text class="fig-ink" x="150" y="198" text-anchor="middle">from max N₁ N₂ on, a and c are in the band</text>
+  <text class="fig-ink" x="150" y="213" text-anchor="middle">and a n ≤ b n ≤ c n puts b in it too</text>
+  <path class="fig-line" d="M8 236 H292"/>
+  <text class="fig-tag" x="8" y="252">OUTER LIMITS DIFFER: NOT SQUEEZED</text>
+  <path class="fig-arrow dead" d="M72 306 H292 M72 370 H292"/>
+  <text class="fig-ink" x="68" y="310" text-anchor="end">L₂</text>
+  <text class="fig-ink" x="68" y="374" text-anchor="end">L₁</text>
+  <path class="fig-open" d="M80 272 V404"/>
+  <rect class="fig-ink" x="77.4" y="269.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="77.4" y="401.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="80" cy="298" r="2.8"/>
+  <path class="fig-open" d="M98 276 V400"/>
+  <rect class="fig-ink" x="95.4" y="273.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="95.4" y="397.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="98" cy="388" r="2.8"/>
+  <path class="fig-open" d="M116 282 V396"/>
+  <rect class="fig-ink" x="113.4" y="279.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="113.4" y="393.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="116" cy="308" r="2.8"/>
+  <path class="fig-open" d="M134 288 V390"/>
+  <rect class="fig-ink" x="131.4" y="285.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="131.4" y="387.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="134" cy="370" r="2.8"/>
+  <path class="fig-open" d="M152 294 V383"/>
+  <rect class="fig-ink" x="149.4" y="291.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="149.4" y="380.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="152" cy="308" r="2.8"/>
+  <path class="fig-open" d="M170 298 V380"/>
+  <rect class="fig-ink" x="167.4" y="295.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="167.4" y="377.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="170" cy="368" r="2.8"/>
+  <path class="fig-open" d="M188 301 V376"/>
+  <rect class="fig-ink" x="185.4" y="298.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="185.4" y="373.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="188" cy="310" r="2.8"/>
+  <path class="fig-open" d="M206 303 V374"/>
+  <rect class="fig-ink" x="203.4" y="300.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="203.4" y="371.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="206" cy="368" r="2.8"/>
+  <path class="fig-open" d="M224 304 V373"/>
+  <rect class="fig-ink" x="221.4" y="301.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="221.4" y="370.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="224" cy="309" r="2.8"/>
+  <path class="fig-open" d="M242 305 V372"/>
+  <rect class="fig-ink" x="239.4" y="302.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="239.4" y="369.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="242" cy="368" r="2.8"/>
+  <path class="fig-open" d="M260 305 V371"/>
+  <rect class="fig-ink" x="257.4" y="302.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="257.4" y="368.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="260" cy="308" r="2.8"/>
+  <path class="fig-open" d="M278 306 V371"/>
+  <rect class="fig-ink" x="275.4" y="303.4" width="5.2" height="5.2"/>
+  <rect class="fig-line" x="275.4" y="368.4" width="5.2" height="5.2"/>
+  <circle class="fig-accent" cx="278" cy="369" r="2.8"/>
+  <text class="fig-failed" x="150" y="426" text-anchor="middle">✗ a tends to L₁, c tends to L₂</text>
+  <text class="fig-ink" x="150" y="441" text-anchor="middle">b stays between them and keeps jumping:</text>
+  <text class="fig-ink" x="150" y="456" text-anchor="middle">trapped, not squeezed, and it has no limit</text>
+</svg>

@@ -1,0 +1,7 @@
+31-numbers-and-casts/demos/RingDoesNotCancel  RingDoesNotCancel.lean
+elaborated: 1 error (line 33: unsolved goals)
+math/chapters/31-numbers-and-casts/demos/RingDoesNotCancel.lean:33:87: error: unsolved goals
+count b : ℕ
+h : count ≠ 0
+⊢ ↑count * ↑b * (↑count)⁻¹ = ↑b
+as expected: unsolved

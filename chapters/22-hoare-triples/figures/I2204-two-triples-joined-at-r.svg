@@ -1,0 +1,34 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 214" role="img">
+  <title>Two triples chain into one when the postcondition of the first is the precondition of the second: P, then c₁ to R, then c₂ to Q</title>
+  <desc>Three panels in a row: start states, middle states and end states. Each holds a dashed fenced region: P in the first, R in the second, Q in the third. A dot in P has an arrow labelled c₁ to a dot in R, and that dot has an arrow labelled c₂ to a dot in Q. Under the first arrow a bracket reads first triple: P, c₁, R. Under the second, second triple: R, c₂, Q. A line below reads: the R where the first triple ends is the R where the second begins, so P, c₁ then c₂, Q holds. A last line names the rule: seq_rule, with R as the middle condition.</desc>
+  <defs>
+    <marker id="i2204ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="12" y="16">SEQUENCE: CUT AT THE MIDDLE</text>
+  <text class="fig-muted" x="46" y="36" text-anchor="middle">before</text>
+  <text class="fig-muted" x="150" y="36" text-anchor="middle">middle</text>
+  <text class="fig-muted" x="254" y="36" text-anchor="middle">after</text>
+  <g class="fig-card"><rect x="8" y="44" width="76" height="80" rx="8"/></g>
+  <g class="fig-card"><rect x="112" y="44" width="76" height="80" rx="8"/></g>
+  <g class="fig-card"><rect x="216" y="44" width="76" height="80" rx="8"/></g>
+  <rect class="fig-fence" x="18" y="56" width="56" height="56" rx="10"/>
+  <rect class="fig-fence" x="122" y="56" width="56" height="56" rx="10"/>
+  <rect class="fig-fence" x="226" y="56" width="56" height="56" rx="10"/>
+  <text class="fig-label" x="26" y="72">P</text>
+  <text class="fig-label" x="130" y="72">R</text>
+  <text class="fig-label" x="234" y="72">Q</text>
+  <circle class="fig-dot" cx="50" cy="92" r="4"/>
+  <circle class="fig-dot" cx="150" cy="92" r="4"/>
+  <circle class="fig-dot" cx="254" cy="92" r="4"/>
+  <path class="fig-arrow" d="M56 92 L143 92" marker-end="url(#i2204ah)"/>
+  <path class="fig-arrow" d="M156 92 L247 92" marker-end="url(#i2204ah)"/>
+  <text class="fig-goal" x="98" y="86" text-anchor="middle">c₁</text>
+  <text class="fig-goal" x="202" y="86" text-anchor="middle">c₂</text>
+  <path class="fig-line" d="M46 134 V140 H150 V134"/>
+  <path class="fig-line" d="M150 148 V154 H254 V148"/>
+  <text class="fig-ink" x="98" y="154" text-anchor="middle">P, c₁, R</text>
+  <text class="fig-ink" x="202" y="168" text-anchor="middle">R, c₂, Q</text>
+  <text class="fig-muted" x="150" y="190" text-anchor="middle">where the first ends, the second begins:</text>
+  <text class="fig-accent" x="150" y="206" text-anchor="middle">P, c₁ then c₂, Q  (seq_rule)</text>
+</svg>

@@ -1,0 +1,11 @@
+24-round-trips/demos/RoundTripNoCap  RoundTripNoCap.lean
+elaborated: 1 error (line 34: omega could not prove the goal:)
+chapters/24-round-trips/demos/RoundTripNoCap.lean:34:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 1
+  a ≥ 0
+  0 ≤ a - 256*b ≤ 255
+where
+ a := ↑payload.length
+ b := ↑payload.length / 256
+as expected: error omega-failed

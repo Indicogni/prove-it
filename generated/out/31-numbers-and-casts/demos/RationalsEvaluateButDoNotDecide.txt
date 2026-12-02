@@ -1,0 +1,19 @@
+31-numbers-and-casts/demos/RationalsEvaluateButDoNotDecide  RationalsEvaluateButDoNotDecide.lean
+elaborated: 1 error (line 15: Tactic `decide` failed to reduce)
+math/chapters/31-numbers-and-casts/demos/RationalsEvaluateButDoNotDecide.lean:15:40: error: Tactic `decide` failed to reduce
+  @decide (1 / 2 + 1 / 2 = 1) (instDecidableEqRat (1 / 2 + 1 / 2) 1)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqRat`, `Int.decEq`, `Int.instDecidableEq`, and `instDecidableEqRat.decEq`, reduction got stuck at
+  match ((1 / 2).add (1 / 2)).num, ↑1 with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+as expected: error decide-stuck

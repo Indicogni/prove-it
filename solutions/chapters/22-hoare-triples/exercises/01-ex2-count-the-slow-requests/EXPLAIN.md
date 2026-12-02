@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-01-ex2 · model answer
+
+`countSlow` sets `i` and `count` to 0, then loops while `i` is below the length of the batch. Each pass reads cell `i`, adds one to `count` when the latency is strictly above the limit (`Cmd.skip` otherwise), and moves `i` on by one. The four runs each refuse a shortcut: the latency of exactly 500 refuses `≥`; the start state with `i := 3, count := 8` and the empty batch refuse a program that forgets the first assignment; and `run_short` refuses a program with no loop, which would finish within a budget of 5, where a loop over five cells cannot (the `seq`, one unit per pass, and the body of the last pass). `decide` proves each run by evaluating it. On other batches, and on budgets below 20 for longer batches, nothing here says what the program does: the runs are tests of four start states.

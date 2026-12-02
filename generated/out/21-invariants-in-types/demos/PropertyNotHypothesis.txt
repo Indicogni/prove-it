@@ -1,0 +1,9 @@
+21-invariants-in-types/demos/PropertyNotHypothesis  PropertyNotHypothesis.lean
+elaborated: 1 error (line 20: Tactic `contradiction` failed)
+chapters/21-invariants-in-types/demos/PropertyNotHypothesis.lean:20:4: error: Tactic `contradiction` failed
+
+case isFalse
+p : Port
+h✝ : ¬p.val < 65536
+⊢ none = some p
+as expected: error contradiction-failed

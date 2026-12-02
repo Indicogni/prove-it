@@ -1,0 +1,8 @@
+21-05-ex1  ReleaseInside.lean  (theorem kills_three, theorem kills_zero, theorem kills_seven, theorem kills_one, def Pool.release)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/05-ex1-release-a-connection/ReleaseInside.lean:27:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex1-release-a-connection/ReleaseInside.lean:32:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex1-release-a-connection/ReleaseInside.lean:38:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex1-release-a-connection/ReleaseInside.lean:44:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/05-ex1-release-a-connection/ReleaseInside.lean:50:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry Pool.release kills_three kills_zero kills_seven kills_one); fill the GAP regions next

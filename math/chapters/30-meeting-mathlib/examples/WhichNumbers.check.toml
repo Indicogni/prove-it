@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-04, the Tactic Predictor's file (labs/models/tactic-predictor/30-meeting-mathlib/
+# examples/WhichNumbers.json). Every goal is an `example` whose own step is the same line,
+# `exact two_mul_le_add_sq a b`. The four number systems of school mathematics answer every
+# instance argument; bytes and Fin 5 do not, so their lines fail with "failed to synthesize"
+# (CommSemiring UInt8, CommSemiring (Fin 5)), and the inequality is false on both
+# (demos/BytesWrap, demos/InstanceCards). The anchors are examples, not theorems: as theorems
+# with a `sorry`, `exact?` at those anchors found the sorried theorem itself
+# (open-11-03-predictor-environment).
+expect = "error failed-to-synthesize"

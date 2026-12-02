@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 224" role="img">
+  <title>f is continuous at x₀ when, for every band of half-width ε around f(x₀), some window of half-width δ around x₀ keeps the graph inside the band</title>
+  <desc>Axes x horizontal and value vertical, and the graph of a function f, a curve rising from left to right. A point on the curve above x₀ is marked, at height f(x₀). A horizontal shaded band with dashed edges runs from f(x₀) minus ε to f(x₀) plus ε; an arrow labelled ε shows its half-width. A vertical window with dashed edges runs from x₀ minus δ to x₀ plus δ; an arrow labelled δ shows its half-width. The piece of the curve above the window is drawn thick in the accent colour, and it lies entirely inside the band. Outside the window the curve leaves the band, which the definition allows. The band is chosen first; the window is found after it.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <rect class="fig-fill" x="35" y="114.7" width="257" height="52"/>
+  <line class="fig-fence" x1="35" y1="114.7" x2="292" y2="114.7"/>
+  <line class="fig-fence" x1="35" y1="166.7" x2="292" y2="166.7"/>
+  <line class="fig-fence" x1="137" y1="30" x2="137" y2="200"/>
+  <line class="fig-fence" x1="199" y1="30" x2="199" y2="200"/>
+  <line class="fig-line" x1="34" y1="200" x2="292" y2="200"/>
+  <line class="fig-line" x1="34" y1="22" x2="34" y2="200"/>
+  <path class="fig-line" d="M36 190 40 189.7 44 189.4 48 188.9 52 188.4 56 187.7 60 187 64 186.1 68 185.2 72 184.2 76 183.1 80 182 84 180.8 88 179.5 92 178.1 96 176.7 100 175.2 104 173.7 108 172.1 112 170.4 116 168.6 120 166.8 124 165 128 163 132 161.1 136 159 140 156.9 144 154.8 148 152.6 152 150.3 156 148 160 145.6 164 143.2 168 140.7 172 138.2 176 135.6 180 133 184 130.3 188 127.6 192 124.8 196 122 200 119.1 204 116.2 208 113.2 212 110.2 216 107.1 220 104 224 100.8 228 97.6 232 94.4 236 91 240 87.7 244 84.3 248 80.8 252 77.4 256 73.8 260 70.2 264 66.6 268 62.9 272 59.2 276 55.5 280 51.7 284 47.8 288 43.9 292 40"/>
+  <polyline class="fig-line-accent" points="137 158.5 139 157.5 141 156.4 143 155.3 145 154.2 147 153.1 149 152 151 150.9 153 149.7 155 148.6 157 147.4 159 146.2 161 145 163 143.8 165 142.6 167 141.4 169 140.1 171 138.9 173 137.6 175 136.3 177 135 179 133.7 181 132.4 183 131 185 129.7 187 128.3 189 126.9 191 125.5 193 124.1 195 122.7 197 121.3 199 119.8"/>
+  <line class="fig-open" x1="34" y1="140.7" x2="168" y2="140.7"/>
+  <line class="fig-open" x1="168" y1="140.7" x2="168" y2="200"/>
+  <circle class="fig-dot" cx="168" cy="140.7" r="3"/>
+  <text class="fig-muted" x="292" y="216" text-anchor="end">x →</text>
+  <text class="fig-goal" x="168" y="216" text-anchor="middle">x₀</text>
+  <path class="fig-arrow" d="M170 190 H196" marker-end="url(#ah)"/>
+  <text class="fig-label" x="184.5" y="186" text-anchor="middle">δ</text>
+  <path class="fig-arrow" d="M284 138.7 V117.7" marker-end="url(#ah)"/>
+  <text class="fig-label" x="274" y="131.7" text-anchor="middle">ε</text>
+  <text class="fig-goal" x="4" y="144.7">f(x₀)</text>
+  <text class="fig-muted" x="40" y="108.7">band: ± ε</text>
+  <text class="fig-muted" x="168" y="26" text-anchor="middle">window: x₀ ± δ</text>
+  <text class="fig-goal" x="150" y="12" text-anchor="middle">over the window, the curve stays in the band</text>
+</svg>

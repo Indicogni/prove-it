@@ -1,0 +1,64 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "intro ε hε",
+   "range": [19, 2, 19, 12],
+   "part": "learner",
+   "new": ["g3"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "intro",
+   "failed": false,
+   "decl": "DeltaBeforeX.sq_unifCont",
+   "closed": ["g1"],
+   "before":
+   [{"text": "⊢ UnifCont fun x => x * x",
+     "target": "UnifCont fun x => x * x",
+     "mvar": "g1",
+     "hyps": [],
+     "case": null}],
+   "anchor": null,
+   "after":
+   [{"text":
+     "ε : ℝ\nhε : ε > 0\n⊢ ∃ δ > 0, ∀ (x y : ℝ), |y - x| < δ → |(fun x => x * x) y - (fun x => x * x) x| < ε",
+     "target":
+     "∃ δ > 0, ∀ (x y : ℝ), |y - x| < δ → |(fun x => x * x) y - (fun x => x * x) x| < ε",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["ε"]},
+      {"value": null, "type": "ε > 0", "names": ["hε"]}],
+     "case": null}]},
+  {"tactic": "use min 1 (ε / (2 * abs x + 1))",
+   "range": [20, 2, 20, 33],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages":
+   [{"text": "Unknown identifier `x`",
+     "severity": "error",
+     "range": [20, 26, 20, 27]},
+    {"text":
+     "unsolved goals\ncase h\nε : ℝ\nhε : ε > 0\n⊢ min 1 (ε / (2 * |sorry| + 1)) > 0 ∧\n    ∀ (x y : ℝ), |y - x| < min 1 (ε / (2 * |sorry| + 1)) → |(fun x => x * x) y - (fun x => x * x) x| < ε",
+     "severity": "error",
+     "range": [18, 51, 20, 33]}],
+   "label": null,
+   "kind": "useSyntax",
+   "failed": true,
+   "decl": "DeltaBeforeX.sq_unifCont",
+   "closed": [],
+   "before":
+   [{"text":
+     "ε : ℝ\nhε : ε > 0\n⊢ ∃ δ > 0, ∀ (x y : ℝ), |y - x| < δ → |(fun x => x * x) y - (fun x => x * x) x| < ε",
+     "target":
+     "∃ δ > 0, ∀ (x y : ℝ), |y - x| < δ → |(fun x => x * x) y - (fun x => x * x) x| < ε",
+     "mvar": "g3",
+     "hyps":
+     [{"value": null, "type": "ℝ", "names": ["ε"]},
+      {"value": null, "type": "ε > 0", "names": ["hε"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "35-limits/demos/DeltaBeforeX",
+ "decl": "DeltaBeforeX.sq_unifCont"}

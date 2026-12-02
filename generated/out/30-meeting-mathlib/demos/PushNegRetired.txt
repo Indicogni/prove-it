@@ -1,0 +1,3 @@
+30-meeting-mathlib/demos/PushNegRetired  PushNegRetired.lean
+elaborated: no errors
+goal met: pass  (no sorry)

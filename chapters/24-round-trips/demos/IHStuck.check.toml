@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). 24-03 read-the-error: `ih` is about the whole input `xs`
+# and the whole chunk, fixed before the induction; the step has `heq` about the tail and a
+# shorter chunk. Generalizing `xs` and `chunk` (the variables the step changes) fixes it; `rest`
+# stays the same in every step. The trailing `sorry` keeps the rest out of the picture.
+expect = "error app-type-mismatch"

@@ -1,0 +1,4 @@
+35-03-ex3  ConvergentIsCauchy.lean  (theorem cauchy_of_tendsTo)
+elaborated: no errors
+math/chapters/35-limits/exercises/03-ex3-convergent-is-cauchy/ConvergentIsCauchy.lean:23:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry cauchy_of_tendsTo cauchy_of_tendsTo_witness); fill the GAP regions next

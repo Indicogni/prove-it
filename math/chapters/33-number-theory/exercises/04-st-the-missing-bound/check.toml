@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 33-04-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/MissingBoundAttempt.lean (anchors m1, m2, m3); answers are in the protected mirror. The
+# proof part keeps the teammate's two lines outside the GAP. The search tactics and `aesop` are
+# denied. No hypotheses beyond a natural number.
+expect       = "sorry cube_mod_nine"
+goal         = "pass"
+locked       = ["cube_mod_nine"]
+witness      = "none reason=no hypotheses beyond a natural number"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["exact?", "apply?", "hint", "aesop"]

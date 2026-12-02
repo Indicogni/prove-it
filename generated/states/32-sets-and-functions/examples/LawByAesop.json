@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "aesop",
+   "range": [15, 2, 15, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "aesopTactic",
+   "failed": false,
+   "decl": "LawByAesop.inter_union_by_aesop",
+   "closed": ["g1"],
+   "before":
+   [{"text": "α : Type u_1\ns t u : Set α\n⊢ s ∩ (t ∪ u) = s ∩ t ∪ s ∩ u",
+     "target": "s ∩ (t ∪ u) = s ∩ t ∪ s ∩ u",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type u_1", "names": ["α"]},
+      {"value": null, "type": "Set α", "names": ["s", "t", "u"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "32-sets-and-functions/examples/LawByAesop",
+ "decl": "LawByAesop.inter_union_by_aesop"}

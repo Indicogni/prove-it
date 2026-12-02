@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-00-st. The first accepted form is the one the README asks for. The
+# chain is proved step by step, each step by the named law, in ../../GroupsOnPaperEvidence.lean
+# (a `calc` in a Mathlib `Group`: one_mul, inv_mul_cancel, mul_assoc, the hypothesis).
+# Plausible wrong answers and what they show: second_equals = "identity" (the 1 is there, but
+# the move replaces 1 by g⁻¹ * g, which is the inverse law read right to left); third_equals =
+# "inverse" (only the brackets move); fourth_equals = "associativity" (g * a becomes g * b: that
+# is the hypothesis, used inside a bigger product); seventh_equals = "inverse".
+
+[second_equals]
+answer = ["inverse", "Inverse", "inverses", "the inverse law"]
+lesson = "36-00"
+hint = "the 1 is replaced by g⁻¹ * g; which law says those two are equal?"
+
+[third_equals]
+answer = ["associativity", "Associativity", "associative"]
+lesson = "36-00"
+hint = "compare the two lines symbol by symbol: the same three things in the same order; what changed?"
+
+[fourth_equals]
+answer = ["hypothesis", "Hypothesis", "the hypothesis"]
+lesson = "36-00"
+hint = "the part inside the brackets changes from g * a to g * b; where in the statement does that equality come from?"
+
+[seventh_equals]
+answer = ["identity", "Identity", "the identity law"]
+lesson = "36-00"
+hint = "1 * b becomes b; which law says multiplying by 1 on the left changes nothing?"

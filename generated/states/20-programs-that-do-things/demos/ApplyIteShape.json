@@ -1,0 +1,55 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "simp only [countErrors, ← apply_ite]",
+   "range": [19, 2, 19, 38],
+   "part": "learner",
+   "new": ["g2"],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "ApplyIteShape.countErrors_eq_foldl",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "codes : Array Nat\n⊢ countErrors codes = List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "target":
+     "countErrors codes = List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "mvar": "g1",
+     "hyps": [{"value": null, "type": "Array Nat", "names": ["codes"]}],
+     "case": null}],
+   "anchor": "s1",
+   "after":
+   [{"text":
+     "codes : Array Nat\n⊢ (do\n        let __s ← forIn codes 0 fun c __s => pure (ForInStep.yield (if c ≥ 500 then __s + 1 else __s))\n        pure __s).run =\n    List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "target":
+     "(do\n      let __s ← forIn codes 0 fun c __s => pure (ForInStep.yield (if c ≥ 500 then __s + 1 else __s))\n      pure __s).run =\n  List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Array Nat", "names": ["codes"]}],
+     "case": null}]},
+  {"tactic": "simp",
+   "range": [20, 2, 20, 6],
+   "part": "learner",
+   "new": [],
+   "n": 2,
+   "messages": [],
+   "label": null,
+   "kind": "simp",
+   "failed": false,
+   "decl": "ApplyIteShape.countErrors_eq_foldl",
+   "closed": ["g2"],
+   "before":
+   [{"text":
+     "codes : Array Nat\n⊢ (do\n        let __s ← forIn codes 0 fun c __s => pure (ForInStep.yield (if c ≥ 500 then __s + 1 else __s))\n        pure __s).run =\n    List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "target":
+     "(do\n      let __s ← forIn codes 0 fun c __s => pure (ForInStep.yield (if c ≥ 500 then __s + 1 else __s))\n      pure __s).run =\n  List.foldl (fun n c => if c ≥ 500 then n + 1 else n) 0 codes.toList",
+     "mvar": "g2",
+     "hyps": [{"value": null, "type": "Array Nat", "names": ["codes"]}],
+     "case": null}],
+   "anchor": "s2",
+   "after": []}],
+ "mathlib": null,
+ "file": "20-programs-that-do-things/demos/ApplyIteShape",
+ "decl": "ApplyIteShape.countErrors_eq_foldl"}

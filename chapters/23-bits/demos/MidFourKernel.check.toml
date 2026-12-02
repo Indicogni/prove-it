@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-05, figure I83 (footprint 2 of 4): decide +kernel skips the elaborator's evaluation and lets
+# the kernel check the instance; same axioms as decide. Pinned.
+expect = "pass"

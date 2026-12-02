@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 262" role="img">
+  <title>A frame is a length byte, then the payload; a TLV record puts a tag byte in front; in both, the length counts only the bytes after the header</title>
+  <desc>Two rows of boxes, one box per byte. Top row, a frame: a box labelled length, then three boxes labelled byte. A brace under the three byte boxes is labelled payload, counted by the length. Bottom row, a TLV record: a box labelled tag, a box labelled length, then three boxes labelled byte. A brace under the three byte boxes is labelled value, counted by the length. A bracket under the tag and length boxes is labelled header, not counted. Notes at the bottom: the tag says what kind of value follows; a frame is a TLV record without the tag.</desc>
+  <text class="fig-label" x="8" y="16">A FRAME</text>
+  <g class="fig-card"><rect x="16" y="26" width="58" height="30" rx="4"/></g>
+  <text class="fig-goal" x="45" y="45" text-anchor="middle">length</text>
+  <g class="fig-card"><rect x="80" y="26" width="38" height="30" rx="4"/></g>
+  <text class="fig-ink" x="99" y="45" text-anchor="middle">byte</text>
+  <g class="fig-card"><rect x="122" y="26" width="38" height="30" rx="4"/></g>
+  <text class="fig-ink" x="141" y="45" text-anchor="middle">byte</text>
+  <g class="fig-card"><rect x="164" y="26" width="38" height="30" rx="4"/></g>
+  <text class="fig-ink" x="183" y="45" text-anchor="middle">byte</text>
+  <path class="fig-line-accent" d="M80 62 L80 68 L202 68 L202 62 M141 68 L141 74"/>
+  <text class="fig-accent" x="141" y="88" text-anchor="middle">payload</text>
+  <text class="fig-accent" x="141" y="101" text-anchor="middle">counted by the length</text>
+  <text class="fig-label" x="8" y="130">A TLV RECORD</text>
+  <g class="fig-card"><rect x="16" y="140" width="44" height="30" rx="4"/></g>
+  <text class="fig-goal" x="38" y="159" text-anchor="middle">tag</text>
+  <g class="fig-card"><rect x="64" y="140" width="58" height="30" rx="4"/></g>
+  <text class="fig-goal" x="93" y="159" text-anchor="middle">length</text>
+  <g class="fig-card"><rect x="128" y="140" width="38" height="30" rx="4"/></g>
+  <text class="fig-ink" x="147" y="159" text-anchor="middle">byte</text>
+  <g class="fig-card"><rect x="170" y="140" width="38" height="30" rx="4"/></g>
+  <text class="fig-ink" x="189" y="159" text-anchor="middle">byte</text>
+  <g class="fig-card"><rect x="212" y="140" width="38" height="30" rx="4"/></g>
+  <text class="fig-ink" x="231" y="159" text-anchor="middle">byte</text>
+  <path class="fig-line-accent" d="M128 176 L128 182 L250 182 L250 176 M189 182 L189 188"/>
+  <text class="fig-accent" x="189" y="202" text-anchor="middle">value</text>
+  <text class="fig-accent" x="189" y="215" text-anchor="middle">counted by the length</text>
+  <path class="fig-line" d="M16 176 L16 182 L122 182 L122 176 M69 182 L69 188"/>
+  <text class="fig-ink" x="69" y="202" text-anchor="middle">header</text>
+  <text class="fig-ink" x="69" y="215" text-anchor="middle">not counted</text>
+  <text class="fig-muted" x="150" y="238" text-anchor="middle">the tag says what kind of value follows</text>
+  <text class="fig-muted" x="150" y="254" text-anchor="middle">a frame is a TLV record without the tag</text>
+</svg>

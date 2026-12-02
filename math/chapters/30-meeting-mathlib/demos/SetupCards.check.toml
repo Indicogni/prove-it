@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-01: #check cards for the Mathlib names 30-01 uses (lt_add_one in REASON; half_pos and
+# half_lt_self in 30-01-ex2 and its hints). Lines over 100 columns, so the pins are lax.
+expect         = "pass"
+version_scoped = true

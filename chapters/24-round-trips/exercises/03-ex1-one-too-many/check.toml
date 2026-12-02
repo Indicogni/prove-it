@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 24-03 warm-up (stage IV: a blank proof of a locked statement): takeExact refuses a read longer
+# than the list. Review round 2: the statement is `xs.length < n → takeExact n xs = none`, by
+# induction on the count generalizing the list, the lesson's skill (the round-1 statement,
+# `takeExact (xs.length + 1) xs = none`, needed no generalizing and closed by one `simp`).
+# 24-05-ex1 supplies the same lemma and cites this item. `fun_induction`, `grind` and `simp_all`
+# are refused: each closes it without the induction the lesson teaches (review round 1).
+expect          = "sorry takeExact_none_of_short takeExact_none_of_short_witness"
+goal            = "pass"
+locked          = ["takeExact_none_of_short", "takeExact_none_of_short_witness"]
+witness         = ["takeExact_none_of_short_witness"]
+witness_applies = { takeExact_none_of_short_witness = "takeExact_none_of_short" }
+hypotheses      = "all-used"
+tactics_deny    = ["fun_induction", "grind", "simp_all"]

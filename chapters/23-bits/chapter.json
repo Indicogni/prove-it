@@ -7,6 +7,7 @@
   "folder": "chapters/23-bits",
   "package": "core",
   "block": "software",
+  "part": "",
   "tags": [
     "software",
     "core"
@@ -16,7 +17,11 @@
     "evidence"
   ],
   "gate": true,
-  "labs": [],
+  "labs": [
+    "Truth Table / Proposition Builder (Tier B)",
+    "Proof Theater",
+    "Tactic Predictor (tactic and territory modes)"
+  ],
   "ai": [
     {
       "id": "23-ai1",
@@ -38,8 +43,227 @@
     "I81",
     "I82",
     "I83",
+    "I83b",
     "I135",
-    "I162"
+    "I162",
+    "I2301",
+    "I2302",
+    "I2303",
+    "I2304",
+    "I2305",
+    "I2306"
+  ],
+  "local_tags": [
+    {
+      "tag": "endian-changes-value",
+      "lesson": "23-00",
+      "belief": "Little-endian and big-endian order store different numbers.",
+      "truth": "They store the same number with its bytes in opposite orders; only reading the bytes in the wrong order gives a different number (`demos/ByteArithmetic.lean`: port 443 is the bytes 1, 187 in network order and 187, 1 in little-endian order)."
+    },
+    {
+      "tag": "unsat-means-bug",
+      "lesson": "23-00",
+      "belief": "When a SAT solver answers \"unsatisfiable\", it has found a bug.",
+      "truth": "A tool like `bv_decide` asks the solver for an input that breaks the claim. \"Unsatisfiable\" means no such input exists, so the claim holds; a satisfying assignment is the counterexample (`demos/TinySat.lean`)."
+    },
+    {
+      "tag": "certificate-lists-assignments",
+      "lesson": "23-00",
+      "belief": "A certificate that a formula has no solution lists every assignment and shows that each one fails.",
+      "truth": "It is a chain of derived clauses that ends in the empty clause; each step is derived from earlier clauses (in the simplest system, two at a time by resolution) and can be checked on its own (figure I2301)."
+    },
+    {
+      "tag": "wrap-saturates",
+      "lesson": "23-00",
+      "belief": "Adding to a full byte stops at the largest value, 255.",
+      "truth": "An 8-bit register keeps the remainder modulo 256, so 200 + 100 leaves 44, not 255; stopping at the top is a different operation, saturation, that code must ask for (`demos/ByteArithmetic.lean`)."
+    },
+    {
+      "tag": "binary-read-as-decimal",
+      "lesson": "23-00",
+      "belief": "`0b1011` is the decimal number one thousand and eleven, written with a prefix.",
+      "truth": "The prefix `0b` says the digits are binary: each position is worth twice the one to its right, so `0b1011` is 8 + 2 + 1 (`demos/ByteArithmetic.lean`)."
+    },
+    {
+      "tag": "bits-read-backwards",
+      "lesson": "23-00",
+      "belief": "In a binary numeral the leftmost digit is worth 1.",
+      "truth": "As in decimal, the rightmost digit is worth 1 and values grow to the left: 1, 2, 4, 8, …"
+    },
+    {
+      "tag": "register-widens",
+      "lesson": "23-00",
+      "belief": "A register makes room when a sum does not fit, so 200 + 100 in an 8-bit register is 300.",
+      "truth": "The width is fixed: the ninth bit of the sum has nowhere to go and is dropped, which leaves the remainder modulo 256, 44 (figure I162)."
+    },
+    {
+      "tag": "binary-digits-counted",
+      "lesson": "23-00",
+      "belief": "A binary numeral's value is how many digits it has, or how many of them are 1.",
+      "truth": "Each digit is worth its place, 1, 2, 4, 8, … from the right, and the value is the sum of the places that hold a 1: `0b1011` is 8 + 2 + 1 (`examples/BinaryByHand.lean`)."
+    },
+    {
+      "tag": "wrap-raises-error",
+      "lesson": "23-01",
+      "belief": "Lean stops with an error, or at least a warning, when fixed-width arithmetic overflows.",
+      "truth": "`UInt8` and `UInt64` arithmetic wraps silently: the result is the true value modulo `2 ^ 8` or `2 ^ 64`, with no error and no warning (`demos/UInt8Clock.lean`)."
+    },
+    {
+      "tag": "numeral-checked",
+      "lesson": "23-01",
+      "belief": "A numeral too large for its type is rejected, as in a language with checked literals.",
+      "truth": "`(300 : UInt8)` is 44, with no warning: the numeral is reduced modulo 256 (`demos/UInt8Clock.lean`)."
+    },
+    {
+      "tag": "wrap-is-truncate",
+      "lesson": "23-01",
+      "belief": "Unsigned subtraction below zero stops at zero, as `Nat` subtraction does.",
+      "truth": "`Nat` truncates at 0; `UInt8` and `UInt64` wrap to the top of their range, so `(3 : UInt8) - 5` is 254 (`demos/ThreeMinusFive.lean`)."
+    },
+    {
+      "tag": "tonat-distributes",
+      "lesson": "23-01",
+      "belief": "`(a + b).toNat` is `a.toNat + b.toNat`.",
+      "truth": "It is `(a.toNat + b.toNat) % 2 ^ 64` (`UInt64.toNat_add`, `demos/ToNatCards.lean`); the two agree only when the sum does not wrap (figure I2302)."
+    },
+    {
+      "tag": "omega-reads-uint",
+      "lesson": "23-01",
+      "belief": "`omega` understands comparisons between `UInt64` values.",
+      "truth": "`omega` reads `a.toNat` as a natural-number atom but cannot read a hypothesis `a ≤ b` about `UInt64`; rewrite it with `UInt64.le_iff_toNat_le` first (`demos/OmegaBlindToUInt.lean`)."
+    },
+    {
+      "tag": "subtraction-reversed",
+      "lesson": "23-01",
+      "belief": "`(3 : UInt8) - 5` is 5 − 3, the difference without its sign.",
+      "truth": "It is five steps down from 3, continuing from 255 below 0: two below `2 ^ 8` (`examples/WrapOrTruncate.lean`)."
+    },
+    {
+      "tag": "overflow-needs-absurd-inputs",
+      "lesson": "23-02",
+      "belief": "Overflow needs absurd inputs, so tests with realistic values cover it.",
+      "truth": "Any two values whose sum reaches `2 ^ 64` wrap: file offsets and identifiers near the top of their range do, and an attacker picks the input (`demos/MidNaiveTests.lean`, figure I82)."
+    },
+    {
+      "tag": "decide-scales",
+      "lesson": "23-02",
+      "belief": "If `decide` checks a claim about 4-bit numbers, it checks the same claim about 64-bit numbers, only more slowly.",
+      "truth": "Each extra bit doubles the inputs; on a true claim about two bytes `decide` already runs out of heartbeats (`demos/MidSafeDecideEight.lean`), and at 64 bits enumeration is out of reach for any tool."
+    },
+    {
+      "tag": "spurious-is-real",
+      "lesson": "23-02",
+      "belief": "Every counterexample `bv_decide` prints is a real bug.",
+      "truth": "When it could not see inside a definition, it says \"potentially spurious\" and lists the expressions it treated as unknowns; unfold the definition and run it again (`demos/ForgotToUnfold.lean`)."
+    },
+    {
+      "tag": "halving-undoes-wrap",
+      "lesson": "23-02",
+      "belief": "Dividing the wrapped sum by 2 brings the midpoint back into range.",
+      "truth": "The carry is already gone when the division runs: half of the wrapped sum is about `2 ^ 63` below the true midpoint (`demos/MidNaiveTests.lean`, figure I82)."
+    },
+    {
+      "tag": "small-width-verdict-transfers",
+      "lesson": "23-02",
+      "belief": "A verdict about a claim at 4 bits holds for the same claim at every width.",
+      "truth": "`decide` reports on the claim it was given, at the width in the statement. A claim can hold at one width and fail at another, so each width needs its own check (`demos/MidNaiveDecideFour.lean`)."
+    },
+    {
+      "tag": "bv-decide-standard-axioms",
+      "lesson": "23-03",
+      "belief": "A `bv_decide` proof depends on the standard axioms only, like a `decide` proof.",
+      "truth": "When the SAT solver runs, the proof also depends on one axiom of its own, recording that the compiled certificate checker answered `true` (`demos/BvDecideFootprint.lean`); when preprocessing alone closes the goal, no such axiom appears (`demos/BvDecideNoSat.lean`)."
+    },
+    {
+      "tag": "checking-is-searching",
+      "lesson": "23-03",
+      "belief": "Checking the solver's certificate costs as much as the solver's search.",
+      "truth": "The solver searches for a refutation; the checker replays the certificate's steps one by one, each a local check of a few clauses (figure I36)."
+    },
+    {
+      "tag": "kernel-checks-everything",
+      "lesson": "23-03",
+      "belief": "A proof that builds with no warning was checked step by step by the kernel, so its axiom list is empty or standard.",
+      "truth": "Some tactics run a computation outside the kernel and record its result as an axiom made for that proof; the kernel checks only the step from that axiom to the claim (`demos/BvDecideFootprint.lean`)."
+    },
+    {
+      "tag": "solver-answer-is-sorry",
+      "lesson": "23-03",
+      "belief": "A SAT solver's answer enters a `bv_decide` proof as `sorry`, because it is not a proof.",
+      "truth": "`sorryAx` appears only where `sorry` was written or an error left a hole. The solver's certificate is checked by a checker proved sound; the compiled run of that checker is recorded as its own axiom (`demos/BvDecideFootprint.lean`, `demos/CertificateChecker.lean`)."
+    },
+    {
+      "tag": "safe-mid-any-order",
+      "lesson": "23-04",
+      "belief": "`lo + (hi - lo) / 2` stays in range for every pair of inputs.",
+      "truth": "It needs `lo ≤ hi`; otherwise `hi - lo` wraps and the result leaves the range (`demos/MidSafeNeedsOrder.lean`)."
+    },
+    {
+      "tag": "wider-type-fixes-overflow",
+      "lesson": "23-04",
+      "belief": "Moving to a wider type removes overflow.",
+      "truth": "It moves the boundary: `UInt64` sums wrap at `2 ^ 64` as `UInt32` sums wrap at `2 ^ 32`. The repair is to avoid computing the sum: compare `fee ≤ bal - cost` after checking `cost ≤ bal`."
+    },
+    {
+      "tag": "bv-decide-all-naturals",
+      "lesson": "23-04",
+      "belief": "A `bv_decide` proof about 64-bit words proves the same fact about all natural numbers.",
+      "truth": "It covers the `2 ^ 64` values of the width it was given; the claim about `Nat` needs its own proof (`demos/OddSquare.lean`)."
+    },
+    {
+      "tag": "halve-first-safe",
+      "lesson": "23-04",
+      "belief": "`lo / 2 + hi / 2` is a safe midpoint: halving first means nothing can wrap.",
+      "truth": "Nothing wraps, but each halving drops a remainder: for `lo = hi = 1` it gives 0, below `lo`. `lo + (hi - lo) / 2` keeps the result between `lo` and `hi` when `lo ≤ hi`."
+    },
+    {
+      "tag": "subtraction-is-safe",
+      "lesson": "23-04",
+      "belief": "Replacing a sum by a subtraction removes the overflow.",
+      "truth": "`bal - cost` wraps when `cost > bal`, to `2 ^ 64 - (cost - bal)`, which is near `2 ^ 64` when the gap is small, so `fee ≤ bal - cost` holds for almost every fee; the subtraction is safe only behind the guard `cost ≤ bal`."
+    },
+    {
+      "tag": "guard-one-operand",
+      "lesson": "23-04",
+      "belief": "Checking `cost ≤ bal` before `cost + fee ≤ bal` stops the sum from wrapping.",
+      "truth": "The fee alone can make the sum wrap: with `bal = 100` and `cost = 1`, a fee of `2 ^ 64 - 1` makes `cost + fee` wrap to 0, and both checks pass. The fee must be compared with what is left, `bal - cost`."
+    },
+    {
+      "tag": "mid-from-top-unsafe",
+      "lesson": "23-04",
+      "belief": "Of the midpoints that avoid `lo + hi`, only `lo + (hi - lo) / 2` stays in range.",
+      "truth": "`hi - (hi - lo) / 2` stays in range too when `lo ≤ hi`: half the gap is at most the gap, so subtracting it from `hi` cannot pass below `lo` (`demos/MidFromTop.lean`)."
+    },
+    {
+      "tag": "kernel-flag-trusts-more",
+      "lesson": "23-05",
+      "belief": "`decide +kernel` adds trust, as `native_decide` does.",
+      "truth": "It changes who evaluates the decision (the kernel instead of the elaborator); its axiom list is the same as `decide`'s (`demos/MidFourKernel.lean`, `demos/MidFourDecide.lean`)."
+    },
+    {
+      "tag": "native-decide-is-fast-decide",
+      "lesson": "23-05",
+      "belief": "`native_decide` is `decide`, only faster.",
+      "truth": "It replaces the kernel's check by a run of compiled code and adds an axiom per use, which trusts the compiler and any code that replaces a definition at run time (`demos/MidFourNative.lean`, figure I83)."
+    },
+    {
+      "tag": "kernel-flag-adds-axiom",
+      "lesson": "23-05",
+      "belief": "`decide +kernel` runs compiled code and records its answer as an axiom, as `native_decide` does.",
+      "truth": "`+kernel` hands the evaluation to the kernel itself; no axiom is added, and the footprint is the one `decide` gives (`demos/MidFourKernel.lean`, `demos/MidFourDecide.lean`)."
+    },
+    {
+      "tag": "kernel-flag-skips-check",
+      "lesson": "23-05",
+      "belief": "With `+kernel`, the kernel accepts a decidable claim without evaluating it.",
+      "truth": "The kernel evaluates the decision for every case, as the elaborator tried to; `+kernel` changes which program does the work, not how much (`demos/MidSafeKernelEight.lean`)."
+    },
+    {
+      "tag": "same-mechanism-same-footprint",
+      "lesson": "23-05",
+      "belief": "Two deciders whose per-proof axiom comes from the same mechanism have identical axiom lists.",
+      "truth": "Each per-proof axiom is named after its own theorem and the tactic that made it, and `bv_decide`'s list also holds `Classical.choice`, which its library lemmas bring in. Only `decide` and `decide +kernel`, which add nothing, give identical lists."
+    }
   ],
   "lessons": [
     {
@@ -56,12 +280,20 @@
       ],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "0b…",
+        "0x…",
+        "^",
+        "Nat.toDigits"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
           "id": "I162"
+        },
+        {
+          "id": "I2301"
         }
       ],
       "milestone": 0,
@@ -77,7 +309,26 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "0x…",
+        "^",
+        "UInt8",
+        "UInt64",
+        "BitVec",
+        "x#w",
+        "UInt8.toNat",
+        "UInt64.toNat",
+        "BitVec.toNat",
+        "UInt8.size",
+        "UInt64.size",
+        "UInt64.toNat_add",
+        "UInt64.toNat_sub_of_le",
+        "UInt64.le_iff_toNat_le",
+        "UInt64.lt_iff_toNat_lt",
+        "UInt64.toNat_lt",
+        "UInt64.toNat_div",
+        "UInt8.toNat_add"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -87,6 +338,9 @@
       "figures": [
         {
           "id": "I81"
+        },
+        {
+          "id": "I2302"
         }
       ],
       "milestone": 0
@@ -108,6 +362,9 @@
       "misconceptions": [],
       "figures": [
         {
+          "id": "I2305"
+        },
+        {
           "id": "I82"
         }
       ],
@@ -123,7 +380,14 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "&&&",
+        "|||",
+        "^^^",
+        "^^",
+        "!=",
+        "Bool.toNat"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -132,7 +396,16 @@
       ],
       "figures": [
         {
+          "id": "I2304"
+        },
+        {
+          "id": "I2301"
+        },
+        {
           "id": "I36"
+        },
+        {
+          "id": "I2306"
         }
       ],
       "milestone": 0
@@ -147,12 +420,19 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        ">>>",
+        "Bool.and_eq_true",
+        "decide_eq_true_eq"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
         {
           "id": "I135"
+        },
+        {
+          "id": "I2303"
         }
       ],
       "milestone": 0
@@ -178,7 +458,7 @@
       ],
       "figures": [
         {
-          "id": "I26"
+          "id": "I83b"
         },
         {
           "id": "I83"

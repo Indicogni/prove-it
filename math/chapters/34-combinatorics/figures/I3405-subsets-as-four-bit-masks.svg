@@ -1,0 +1,139 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 346" role="img">
+  <title>A subset of {0, 1, 2, 3} is four independent yes/no choices, one per element, so the choices multiply: every path through the tree ends in a different subset, drawn as a four-bit mask</title>
+  <desc>A binary tree with four levels of choice nodes. The node at the top is marked 3 and asks whether 3 is in the subset; the two nodes of the next level are marked 2, the four of the level below are marked 1, and the eight of the last level are marked 0. From every node a dashed branch goes down to the left, meaning "leave the element out", and a solid branch goes down to the right, meaning "put it in". The branches of the last level end in sixteen leaves. Each leaf is a mask drawn as a column of four cells for bits 3, 2, 1 and 0 from top to bottom, with a filled cell for an element that is in: the leftmost leaf has no cell filled, the empty subset, and the rightmost has all four filled, the whole set. Every path picks one branch per level and ends in its own mask, and every mask is reached by exactly one path. Below, a legend (dashed branch: out, solid branch: in), a key line saying the mask cells are bits 3, 2, 1 and 0 from top to bottom, and the rule: bit i is on exactly when i is in the subset, and each level of choices doubles the number of paths, so the choices multiply.</desc>
+  <text class="fig-label" x="8" y="16">SUBSETS OF {0, 1, 2, 3} AS CHOICES</text>
+  <text class="fig-muted" x="8" y="32">node i asks: is i in the subset?</text>
+  <path class="fig-fence" d="M155.1 51 L84.1 77"/>
+  <path class="fig-line" d="M155.1 51 L226.1 77"/>
+  <path class="fig-fence" d="M84.1 91 L48.6 117"/>
+  <path class="fig-line" d="M84.1 91 L119.6 117"/>
+  <path class="fig-fence" d="M226.1 91 L190.6 117"/>
+  <path class="fig-line" d="M226.1 91 L261.6 117"/>
+  <path class="fig-fence" d="M48.6 131 L30.9 157"/>
+  <path class="fig-line" d="M48.6 131 L66.4 157"/>
+  <path class="fig-fence" d="M119.6 131 L101.9 157"/>
+  <path class="fig-line" d="M119.6 131 L137.4 157"/>
+  <path class="fig-fence" d="M190.6 131 L172.9 157"/>
+  <path class="fig-line" d="M190.6 131 L208.4 157"/>
+  <path class="fig-fence" d="M261.6 131 L243.9 157"/>
+  <path class="fig-line" d="M261.6 131 L279.4 157"/>
+  <path class="fig-fence" d="M30.9 171 L22.0 190"/>
+  <path class="fig-line" d="M30.9 171 L39.8 190"/>
+  <path class="fig-fence" d="M66.4 171 L57.5 190"/>
+  <path class="fig-line" d="M66.4 171 L75.2 190"/>
+  <path class="fig-fence" d="M101.9 171 L93.0 190"/>
+  <path class="fig-line" d="M101.9 171 L110.8 190"/>
+  <path class="fig-fence" d="M137.4 171 L128.5 190"/>
+  <path class="fig-line" d="M137.4 171 L146.2 190"/>
+  <path class="fig-fence" d="M172.9 171 L164.0 190"/>
+  <path class="fig-line" d="M172.9 171 L181.8 190"/>
+  <path class="fig-fence" d="M208.4 171 L199.5 190"/>
+  <path class="fig-line" d="M208.4 171 L217.2 190"/>
+  <path class="fig-fence" d="M243.9 171 L235.0 190"/>
+  <path class="fig-line" d="M243.9 171 L252.8 190"/>
+  <path class="fig-fence" d="M279.4 171 L270.5 190"/>
+  <path class="fig-line" d="M279.4 171 L288.2 190"/>
+  <g class="fig-card"><rect x="148.1" y="37" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="155.1" y="48" text-anchor="middle">3</text>
+  <g class="fig-card"><rect x="77.1" y="77" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="84.1" y="88" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="219.1" y="77" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="226.1" y="88" text-anchor="middle">2</text>
+  <g class="fig-card"><rect x="41.6" y="117" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="48.6" y="128" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="112.6" y="117" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="119.6" y="128" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="183.6" y="117" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="190.6" y="128" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="254.6" y="117" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="261.6" y="128" text-anchor="middle">1</text>
+  <g class="fig-card"><rect x="23.9" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="30.9" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="59.4" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="66.4" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="94.9" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="101.9" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="130.4" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="137.4" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="165.9" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="172.9" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="201.4" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="208.4" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="236.9" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="243.9" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="272.4" y="157" width="14" height="14" rx="7"/></g>
+  <text class="fig-goal" x="279.4" y="168" text-anchor="middle">0</text>
+  <g class="fig-card"><rect x="17.0" y="194" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="17.0" y="205" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="17.0" y="216" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="17.0" y="227" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="34.8" y="194" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="34.8" y="205" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="34.8" y="216" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="34.8" y="227" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="52.5" y="194" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="52.5" y="205" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="52.5" y="216" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="52.5" y="227" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="70.2" y="194" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="70.2" y="205" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="70.2" y="216" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="70.2" y="227" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="88.0" y="194" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="88.0" y="205" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="88.0" y="216" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="88.0" y="227" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="105.8" y="194" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="105.8" y="205" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="105.8" y="216" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="105.8" y="227" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="123.5" y="194" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="123.5" y="205" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="123.5" y="216" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="123.5" y="227" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="141.2" y="194" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="141.2" y="205" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="141.2" y="216" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="141.2" y="227" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="159.0" y="194" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="159.0" y="205" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="159.0" y="216" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="159.0" y="227" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="176.8" y="194" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="176.8" y="205" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="176.8" y="216" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="176.8" y="227" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="194.5" y="194" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="194.5" y="205" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="194.5" y="216" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="194.5" y="227" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="212.2" y="194" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="212.2" y="205" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="212.2" y="216" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="212.2" y="227" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="230.0" y="194" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="230.0" y="205" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="230.0" y="216" width="10" height="10" rx="2"/></g>
+  <g class="fig-card"><rect x="230.0" y="227" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="247.8" y="194" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="247.8" y="205" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="247.8" y="216" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="247.8" y="227" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="265.5" y="194" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="265.5" y="205" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="265.5" y="216" width="10" height="10" rx="2"/>
+  <g class="fig-card"><rect x="265.5" y="227" width="10" height="10" rx="2"/></g>
+  <rect class="fig-accent" x="283.2" y="194" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="283.2" y="205" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="283.2" y="216" width="10" height="10" rx="2"/>
+  <rect class="fig-accent" x="283.2" y="227" width="10" height="10" rx="2"/>
+  <path class="fig-line" d="M8 252 H292"/>
+  <path class="fig-fence" d="M14 270 H40"/>
+  <text class="fig-ink" x="46" y="274">left: out</text>
+  <path class="fig-line" d="M160 270 H186"/>
+  <text class="fig-ink" x="192" y="274">right: in</text>
+  <text class="fig-muted" x="150" y="294" text-anchor="middle">mask cells, top to bottom: bits 3, 2, 1, 0</text>
+  <text class="fig-accent" x="150" y="314" text-anchor="middle">bit i is on exactly when i is in the subset</text>
+  <text class="fig-accent" x="150" y="332" text-anchor="middle">choices multiply: each level doubles</text>
+</svg>

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Gate 31 twin, stage III: the file supplies every statement and the type of `Oversold`; the
+# learner writes its body, any helpers and every proof. Policy lesson 31-05 (README `lesson:`).
+# The references name Mathlib lemmas, and finding them is part of the task, so `search` is on.
+expect           = "sorry"
+goal             = "pass"
+locked           = ["scaled_triple_rat", "pairs_rat", "gap_sq_rat", "amgm_rat", "stock_vacuous", "stock_repaired", "holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family"]
+learner_defs     = ["Oversold"]
+kills            = ["stock_repaired", "holds_ref", "holds_ref2", "kills_m1", "kills_m2", "kills_m3", "holds_family", "kills_family"]
+vocabulary       = ["Nat.cast", "Rat"]
+witness          = ["triple_witness", "gap_witness", "repaired_witness", "oversold_witness"]
+witness_applies  = { triple_witness = "scaled_triple_rat", gap_witness = "gap_sq_rat", repaired_witness = "stock_repaired", oversold_witness = "holds_family" }
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+# One theorem has tactics denied by name; the reason is in the gate notes under solutions/.
+tactics_deny_by_name = { stock_vacuous = ["simp", "simp_all", "norm_num"] }
+hidden           = "Hidden.lean"
+banned           = "gate"

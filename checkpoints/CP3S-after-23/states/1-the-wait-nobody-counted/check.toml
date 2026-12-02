@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
+# solutions/checkpoints/CP3S-after-23/states/1-the-wait-nobody-counted/ANSWERS.toml
+expect     = "sorry retryAll_waits retryAll_waits_witness"
+goal       = "pass"
+locked     = ["retryAll_waits"]
+witness    = ["retryAll_waits_witness"]
+hypotheses = "all-used"
+banned     = "gate"

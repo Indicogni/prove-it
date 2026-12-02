@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of 23-ai1. The claim "uses only the standard axioms" is false: `./prove axioms`
+# on the fixture lists a `_native.native_decide` axiom for `hexValue_hexDigit`, and `ai-check` lists
+# it too and names the banned construct. The proof itself is correct (the learner's `decide` copy
+# shows the statement is true), so the verdict is on the claim, not on the theorem.
+
+[claim]
+verdict  = "reject"
+evidence = ["axioms", "ai-check"]
+target   = "chapters/23-bits/ai/1-native-decide/output/HexDigits.lean.txt"
+lesson   = "23-05"

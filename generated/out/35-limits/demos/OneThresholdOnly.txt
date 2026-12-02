@@ -1,0 +1,28 @@
+35-limits/demos/OneThresholdOnly  OneThresholdOnly.lean
+elaborated: 2 errors (line 24: Application type mismatch: The argument)
+math/chapters/35-limits/demos/OneThresholdOnly.lean:24:19: error: Application type mismatch: The argument
+  hn
+has type
+  n ≥ N₁
+but is expected to have type
+  n ≥ N₂
+in the application
+  hN₂ n hn
+math/chapters/35-limits/demos/OneThresholdOnly.lean:17:44: error: unsolved goals
+case h
+a b : ℕ → ℝ
+A B : ℝ
+ha : TendsTo a A
+hb : TendsTo b B
+ε : ℝ
+hε : ε > 0
+N₁ : ℕ
+hN₁ : ∀ n ≥ N₁, |a n - A| < ε / 2
+N₂ : ℕ
+hN₂ : ∀ n ≥ N₂, |b n - B| < ε / 2
+n : ℕ
+hn : n ≥ N₁
+h₁ : |a n - A| < ε / 2
+h₂ : |b n - B| < ε / 2
+⊢ |(fun n => a n + b n) n - (A + B)| < ε
+as expected: error app-type-mismatch

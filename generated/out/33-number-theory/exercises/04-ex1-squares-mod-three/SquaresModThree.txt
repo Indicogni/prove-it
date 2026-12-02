@@ -1,0 +1,4 @@
+33-04-ex1  SquaresModThree.lean  (theorem sq_mod_three)
+elaborated: no errors
+math/chapters/33-number-theory/exercises/04-ex1-squares-mod-three/SquaresModThree.lean:19:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry sq_mod_three); fill the GAP regions next

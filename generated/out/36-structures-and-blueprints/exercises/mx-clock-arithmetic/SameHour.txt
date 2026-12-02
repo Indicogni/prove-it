@@ -1,0 +1,5 @@
+36-mx  SameHour.lean  (theorem same_hour, theorem minus_one_is_twenty_three)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/mx-clock-arithmetic/SameHour.lean:15:8: warning: declaration uses `sorry`
+math/chapters/36-structures-and-blueprints/exercises/mx-clock-arithmetic/SameHour.lean:21:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry same_hour minus_one_is_twenty_three); fill the GAP regions next

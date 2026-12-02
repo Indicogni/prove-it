@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 412" role="img">
+  <title>extends builds a bigger structure that holds its parent as a field, with a projection that hands the parent back; it does not copy the parent's laws into a subclass</title>
+  <desc>Two panels, top to bottom. Top panel, headed "what extends builds": a dashed fence stands for the structure MyCommGroup G. Inside it are two cards. The larger card is the field toMyGroup, a whole MyGroup G: its three operations, times, one and inverse, and its four laws, mul_assoc, one_mul, mul_one and inv_mul_cancel. The smaller card below it is the one new field, mul_comm, which says a times b equals b times a. On the right, an arrow labelled toMyGroup runs from the top of the fence into the MyGroup card; the note beside it says that toMyGroup is a function from the whole structure to its group part. Under the fence: a lemma about MyGroup G gets its group from toMyGroup, so no law is proved twice. Bottom panel, headed "not this", drawn dashed with a cross: a subclass whose own body holds copies of the four laws, with no separate group part to hand over. The cross and the words "not what Lean builds" mark it as the wrong picture.</desc>
+  <defs>
+    <marker id="i3602ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">extends puts the parent inside</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">one field holds a whole MyGroup G</text>
+  <text class="fig-label" x="10" y="58">WHAT extends BUILDS</text>
+  <rect class="fig-fence" x="8" y="66" width="284" height="196" rx="10"/>
+  <text class="fig-goal" x="20" y="86">MyCommGroup G</text>
+  <g class="fig-card"><rect x="20" y="98" width="186" height="104" rx="8"/></g>
+  <text class="fig-muted" x="113" y="116" text-anchor="middle">field toMyGroup</text>
+  <text class="fig-goal" x="113" y="134" text-anchor="middle">MyGroup G</text>
+  <text class="fig-ink" x="113" y="152" text-anchor="middle">operations: *  1  ⁻¹</text>
+  <text class="fig-muted" x="113" y="172" text-anchor="middle">mul_assoc  one_mul</text>
+  <text class="fig-muted" x="113" y="188" text-anchor="middle">mul_one  inv_mul_cancel</text>
+  <g class="fig-card"><rect x="20" y="212" width="186" height="38" rx="8"/></g>
+  <text class="fig-muted" x="113" y="227" text-anchor="middle">new field</text>
+  <text class="fig-ink" x="113" y="242" text-anchor="middle">mul_comm: a*b = b*a</text>
+  <text class="fig-label" x="250" y="86" text-anchor="middle">toMyGroup</text>
+  <path class="fig-arrow" d="M250 92 C250 124 236 142 208 146" marker-end="url(#i3602ah)"/>
+  <text class="fig-muted" x="250" y="176" text-anchor="middle">function:</text>
+  <text class="fig-muted" x="250" y="190" text-anchor="middle">whole in,</text>
+  <text class="fig-muted" x="250" y="204" text-anchor="middle">group</text>
+  <text class="fig-muted" x="250" y="218" text-anchor="middle">part out</text>
+  <text class="fig-ink" x="150" y="280" text-anchor="middle">a lemma about MyGroup G reaches the</text>
+  <text class="fig-ink" x="150" y="294" text-anchor="middle">laws through toMyGroup: none proved twice</text>
+  <text class="fig-failed" x="10" y="322">✗ NOT THIS</text>
+  <g class="fig-card failed"><rect x="8" y="330" width="284" height="74" rx="8"/></g>
+  <text class="fig-muted" x="150" y="350" text-anchor="middle">a subclass with the four laws</text>
+  <text class="fig-muted" x="150" y="365" text-anchor="middle">copied into its own body,</text>
+  <text class="fig-muted" x="150" y="380" text-anchor="middle">no group part to hand over</text>
+  <text class="fig-failed" x="150" y="396" text-anchor="middle">not what Lean builds</text>
+</svg>

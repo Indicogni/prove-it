@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Gate 30, stage II: eight supplied statements, each closed by a found Mathlib lemma. Policy
+# lesson 30-05 (README `lesson:`). Library names are the point, so `search` is on. Five answers
+# are one tactic step (the last one may be either of two tactics, so it has no tactics_require
+# entry); three goals are written so that the search finds nothing as stated, and their answers
+# take two steps (see the README). Search tactics and deciders are denied.
+expect          = "sorry inverse_positive distance_symm divide_keeps_lt lt_of_positive_gap scale_keeps_le prime_not_below_two cast_sum_square_le difference_of_squares"
+goal            = "pass"
+locked          = ["inverse_positive", "distance_symm", "divide_keeps_lt", "lt_of_positive_gap", "scale_keeps_le", "prime_not_below_two", "cast_sum_square_le", "difference_of_squares"]
+witness         = ["inverse_positive_witness", "divide_keeps_lt_witness", "lt_of_positive_gap_witness", "scale_keeps_le_witness", "prime_not_below_two_witness"]
+witness_applies = { inverse_positive_witness = "inverse_positive", divide_keeps_lt_witness = "divide_keeps_lt", lt_of_positive_gap_witness = "lt_of_positive_gap", scale_keeps_le_witness = "scale_keeps_le", prime_not_below_two_witness = "prime_not_below_two" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+hidden          = "Hidden.lean"
+banned          = "gate"
+one_tactic      = ["inverse_positive", "distance_symm", "divide_keeps_lt", "lt_of_positive_gap", "difference_of_squares"]
+tactics_require = { inverse_positive = ["exact"], distance_symm = ["exact"], divide_keeps_lt = ["exact"], lt_of_positive_gap = ["exact"], scale_keeps_le = ["rw", "exact"], prime_not_below_two = ["rw", "exact"], cast_sum_square_le = ["rw", "exact"] }
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]

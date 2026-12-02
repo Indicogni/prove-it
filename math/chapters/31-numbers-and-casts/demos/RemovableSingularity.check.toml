@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-04: `(x ^ 2 - 1) / (x - 1) = x + 1` is the
+# school simplification. On paper it carries the side condition `x ≠ 1`. In Lean, at `x = 1` the
+# left side is `0 / 0`, which is `0`, while the right side is `2`, so the unguarded statement is
+# false, and Lean proves it false. With the guard, `field_simp` clears the denominator once it
+# knows `x - 1 ≠ 0`, and `ring` finishes.
+expect = "pass"

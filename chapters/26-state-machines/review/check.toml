@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+expect          = "error omega-failed"
+goal            = "pass"
+locked          = ["at_most_one_primary"]
+learner_defs    = ["canInstall"]
+kills           = ["at_most_one_primary", "primary_reachable", "install_enabled"]
+vocabulary      = ["Nat", "Shard", "Shard.controller", "Shard.inFlight", "Shard.primaries"]
+witness         = ["primary_reachable"]
+hypotheses      = "all-used"

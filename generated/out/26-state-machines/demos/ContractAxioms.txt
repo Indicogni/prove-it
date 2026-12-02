@@ -1,0 +1,5 @@
+26-state-machines/demos/ContractAxioms  ContractAxioms.lean
+elaborated: no errors
+chapters/26-state-machines/demos/ContractAxioms.lean:20:4: warning: declaration uses `sorry`
+chapters/26-state-machines/demos/ContractAxioms.lean:23:8: warning: declaration uses `sorry`
+as expected: sorry handle handle_monotone

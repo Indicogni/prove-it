@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 21-01-st: read the state after `split` in the supplied proof of `statusOr_full`, answer in
+# ANSWERS.toml, then close the remaining case of that proof.
+expect          = "sorry statusOr_full statusOr_full_witness"
+goal            = "pass"
+locked          = ["statusOr_full"]
+witness         = ["statusOr_full_witness"]
+witness_applies = { statusOr_full_witness = "statusOr_full" }
+hypotheses      = "all-used"
+tactics_deny    = ["omega", "grind", "contradiction", "simp_all", "assumption", "trivial", "simp"]

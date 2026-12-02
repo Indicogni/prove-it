@@ -1,0 +1,7 @@
+36-structures-and-blueprints/demos/FintypeCardLagrange  FintypeCardLagrange.lean
+elaborated: 1 error (line 14: failed to synthesize instance of type class)
+math/chapters/36-structures-and-blueprints/demos/FintypeCardLagrange.lean:14:4: error: failed to synthesize instance of type class
+  Fintype ↥H
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+as expected: error failed-to-synthesize

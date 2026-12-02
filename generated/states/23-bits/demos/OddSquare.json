@@ -1,0 +1,27 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "bv_decide",
+   "range": [13, 2, 13, 11],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "bvDecide",
+   "failed": false,
+   "decl": "OddSquare.odd_sq_word",
+   "closed": ["g1"],
+   "before":
+   [{"text": "x : UInt64\nh : x % 2 = 1\n⊢ x * x % 8 = 1",
+     "target": "x * x % 8 = 1",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["x"]},
+      {"value": null, "type": "x % 2 = 1", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "23-bits/demos/OddSquare",
+ "decl": "OddSquare.odd_sq_word"}

@@ -1,0 +1,11 @@
+30-gate-twin  LemmaHuntTwin.lean  (theorem quotient_positive, theorem triangle_with_square, theorem lt_quotient_iff, theorem lt_of_negative_gap, theorem scale_swapped_keeps_le, theorem one_below_prime, theorem power_grows, theorem abs_of_product)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:15:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:22:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:28:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:34:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:41:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:47:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:53:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/gate/twin/LemmaHuntTwin.lean:59:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry quotient_positive triangle_with_square lt_quotient_iff lt_of_negative_gap scale_swapped_keeps_le one_below_prime power_grows abs_of_product); fill the GAP regions next

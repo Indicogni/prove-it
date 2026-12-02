@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 31-mx mixed item: the triangle numbers, by recursion and induction, in ℕ and then in ℚ.
+expect          = "sorry"
+goal            = "pass"
+locked          = ["two_mul_sumTo", "sumTo_rat"]
+witness         = "none reason=neither theorem has a hypothesis"
+hypotheses      = "all-used"
+tactics_deny    = ["aesop", "exact?", "apply?", "hint"]

@@ -1,0 +1,3 @@
+23-bits/examples/BitOps  BitOps.lean
+elaborated: no errors
+goal met: pass  (no sorry)

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-05: decide +kernel closes the closed claim DecideOnPow could not; the kernel computes with
+# fast natural-number arithmetic and needs no axiom. Pinned.
+expect = "pass"

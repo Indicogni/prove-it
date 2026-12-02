@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-02: `zify` restates a goal about natural numbers
+# as a goal about integers. A truncated subtraction becomes an integer subtraction only when
+# `zify` is given the fact `lo ≤ hi`; without it, the cast of the difference stays and the goal is
+# no easier. `zify` runs `simp only` with the cast lemmas and the facts it is given, so when the
+# rewritten goal is reflexive it closes it: `gap_cast_of_le` needs nothing after `zify [h]`. The
+# sidecar expects the unsolved goal of the first theorem; the output shows the goal `zify` left.
+expect = "unsolved"

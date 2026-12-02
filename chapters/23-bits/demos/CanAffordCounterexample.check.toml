@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-02: bv_decide's counterexample to "canAfford says yes, so cost ≤ bal" is a balance of 0 and
+# a price and fee of 2^63 each, whose sum wraps to 0. It is not the hook's triple: the solver
+# returns some assignment, not the one you tried. Pinned (kind missing, open-23-engine-requests §2).
+expect = "sorry CanAffordCounterexample.canAfford_cost_le"
+version_scoped = true

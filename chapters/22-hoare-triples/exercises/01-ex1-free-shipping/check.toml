@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 22-01 warm-up: the learner writes `checkout` (a definition item graded by kills, §5.1) and
+# proves two locked closed runs. The hidden fragment runs the edges of the rule.
+expect       = "sorry checkout run_big run_small"
+goal         = "pass"
+learner_defs = ["checkout"]
+locked       = ["run_big", "run_small"]
+kills        = ["run_big", "run_small"]
+vocabulary   = ["Cmd", "Cmd.seq", "Cmd.ite", "Cmd.assign", "Cmd.skip", "Cart", "Cart.mk", "Cart.subtotal", "Cart.shipping", "Cart.total", "Nat", "Decidable.decide", "Nat.decLe", "Nat.decLt"]
+hidden       = "Hidden.lean"
+witness      = "none reason=closed runs with no hypotheses"
+hypotheses   = "all-used"

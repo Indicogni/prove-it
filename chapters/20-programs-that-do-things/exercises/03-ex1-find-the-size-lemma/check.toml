@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 20-03-ex1 warm-up (search item). Finding the library fact is the exercise, so `search = true`
+# (allowed from 11-03 on every core path; the constants also wait for
+# DECISIONS/open-20-requests.md §3). The automation that would close both goals without naming a
+# fact, and the search tactics themselves, are refused here, so the finished file names its
+# lemmas. Maintainer notes: solutions/chapters/20-programs-that-do-things/exercises/03-ex1-find-the-size-lemma/NOTES.md.
+expect       = "sorry bumpBucket_size addBucket_size"
+goal         = "pass"
+locked       = ["bumpBucket_size", "addBucket_size"]
+witness      = "none reason=no hypotheses: both statements hold for every array and index"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["simp", "simp?", "simp_all", "simpa", "grind", "exact?", "apply?", "rw?", "show_term", "try?"]

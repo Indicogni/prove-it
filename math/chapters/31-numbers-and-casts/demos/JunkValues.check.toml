@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-04 (misconception M52, revisited): every
+# operation in Mathlib is a total function, so it returns a value at inputs where paper says
+# "undefined". Division by zero returns `0` in every number system here, the inverse of `0` is
+# `0`, the square root of every real `x ≤ 0` is `0` (`Real.sqrt_eq_zero'`) and the logarithm of
+# `0` is `0`; for negative `x`, `log x` is not a junk `0` but `log |x|` (`Real.log_neg_eq_log`).
+# `0⁻¹ = 0` is an axiom of a group with zero (`GroupWithZero.inv_zero`, a structure field). The rational
+# values are computed by `#eval`; the real ones are theorems. The `#check` cards show which laws
+# carry a guard hypothesis and which do not.
+expect = "pass"

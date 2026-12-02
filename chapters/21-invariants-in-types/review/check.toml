@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+expect          = "sorry Split.ofPercent ofPercent_canary kills_over kills_quarter ofPercent_canary_witness"
+goal            = "pass"
+locked          = ["ofPercent_canary", "kills_over", "kills_quarter"]
+learner_defs    = ["Split.ofPercent"]
+kills           = ["kills_over", "kills_quarter"]
+vocabulary      = ["if", "Split", "Nat"]
+witness         = ["ofPercent_canary_witness"]
+witness_applies = { ofPercent_canary_witness = "ofPercent_canary" }
+hypotheses      = "all-used"

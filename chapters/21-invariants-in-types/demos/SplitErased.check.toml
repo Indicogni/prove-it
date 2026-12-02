@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 21-04 `:::deeper` only (`@readonly`: `set_option trace.compiler.ir.result` is not a course
+# construct). The IR builds `Split.mk` from the two numbers only; the proof argument `h` is the
+# erased type `◾`, and the proof field `total` has no slot. The IR text format is internal to the
+# compiler and changes between releases.
+version_scoped = true
+expect = "pass"

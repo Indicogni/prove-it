@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 364" role="img">
+  <title>An update writes into the same block only when nothing else holds the array; otherwise it copies to a new block first</title>
+  <desc>Two panels, one above the other, each showing what the running program does with memory when bucket 1 of a four-bucket histogram is bumped. Top panel, bumpTwice, held once: only the call of bumpBucket holds block A, which holds 0, 0, 0, 0. An arrow labelled modify 1, write in place, leads to block A again, now holding 0, 1, 0, 0: the address stays A. Bottom panel, keepOld, held twice: the first slot of the pair and the call of bumpBucket both hold block A, which holds 0, 0, 0, 0 and stays unchanged. An arrow labelled modify 1, copy first, leads to a new block B holding 0, 1, 0, 0: the address changes from A to B. A note at the bottom: in the logic both updates give the same array value; only the memory differs.</desc>
+  <defs><marker id="i71ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs>
+
+  <text class="fig-label" x="8" y="16">bumpTwice: held once</text>
+  <g class="fig-card"><rect x="4" y="28" width="84" height="24" rx="4"/></g>
+  <text class="fig-goal" x="46" y="44" text-anchor="middle">bumpBucket</text>
+  <path class="fig-arrow" d="M88 40 H96" marker-end="url(#i71ah)"/>
+  <g class="fig-card"><rect x="100" y="28" width="42" height="24" rx="2"/><rect x="146" y="28" width="42" height="24" rx="2"/><rect x="192" y="28" width="42" height="24" rx="2"/><rect x="238" y="28" width="42" height="24" rx="2"/></g>
+  <text class="fig-ink" x="121" y="44" text-anchor="middle">0</text>
+  <text class="fig-ink" x="167" y="44" text-anchor="middle">0</text>
+  <text class="fig-ink" x="213" y="44" text-anchor="middle">0</text>
+  <text class="fig-ink" x="259" y="44" text-anchor="middle">0</text>
+  <text class="fig-muted" x="290" y="16" text-anchor="end">block A</text>
+  <path class="fig-arrow" d="M192 56 V86" marker-end="url(#i71ah)"/>
+  <text class="fig-ink" x="184" y="75" text-anchor="end">modify 1</text>
+  <text class="fig-accent" x="200" y="75">write in place</text>
+  <g class="fig-card"><rect x="100" y="90" width="42" height="24" rx="2"/><rect x="146" y="90" width="42" height="24" rx="2"/><rect x="192" y="90" width="42" height="24" rx="2"/><rect x="238" y="90" width="42" height="24" rx="2"/></g>
+  <text class="fig-ink" x="121" y="106" text-anchor="middle">0</text>
+  <text class="fig-goal" x="167" y="106" text-anchor="middle">1</text>
+  <text class="fig-ink" x="213" y="106" text-anchor="middle">0</text>
+  <text class="fig-ink" x="259" y="106" text-anchor="middle">0</text>
+  <text class="fig-ink" x="192" y="132" text-anchor="middle">still block A: address A → A</text>
+
+  <line class="fig-line" x1="4" y1="148" x2="296" y2="148"/>
+
+  <text class="fig-label" x="8" y="170">keepOld: held twice</text>
+  <g class="fig-card"><rect x="4" y="180" width="84" height="24" rx="4"/></g>
+  <text class="fig-goal" x="46" y="196" text-anchor="middle">pair, slot 1</text>
+  <g class="fig-card"><rect x="4" y="210" width="84" height="24" rx="4"/></g>
+  <text class="fig-goal" x="46" y="226" text-anchor="middle">bumpBucket</text>
+  <path class="fig-arrow" d="M88 192 L96 200" marker-end="url(#i71ah)"/>
+  <path class="fig-arrow" d="M88 222 L96 214" marker-end="url(#i71ah)"/>
+  <g class="fig-card"><rect x="100" y="195" width="42" height="24" rx="2"/><rect x="146" y="195" width="42" height="24" rx="2"/><rect x="192" y="195" width="42" height="24" rx="2"/><rect x="238" y="195" width="42" height="24" rx="2"/></g>
+  <text class="fig-ink" x="121" y="211" text-anchor="middle">0</text>
+  <text class="fig-ink" x="167" y="211" text-anchor="middle">0</text>
+  <text class="fig-ink" x="213" y="211" text-anchor="middle">0</text>
+  <text class="fig-ink" x="259" y="211" text-anchor="middle">0</text>
+  <text class="fig-muted" x="290" y="170" text-anchor="end">block A</text>
+  <text class="fig-muted" x="192" y="234" text-anchor="middle">block A stays unchanged</text>
+  <path class="fig-line-accent" d="M192 240 V274" marker-end="url(#i71ah)"/>
+  <text class="fig-ink" x="184" y="262" text-anchor="end">modify 1</text>
+  <text class="fig-accent" x="200" y="262">copy first</text>
+  <g class="fig-card"><rect x="100" y="278" width="42" height="24" rx="2"/><rect x="146" y="278" width="42" height="24" rx="2"/><rect x="192" y="278" width="42" height="24" rx="2"/><rect x="238" y="278" width="42" height="24" rx="2"/></g>
+  <text class="fig-ink" x="121" y="294" text-anchor="middle">0</text>
+  <text class="fig-goal" x="167" y="294" text-anchor="middle">1</text>
+  <text class="fig-ink" x="213" y="294" text-anchor="middle">0</text>
+  <text class="fig-ink" x="259" y="294" text-anchor="middle">0</text>
+  <text class="fig-ink" x="192" y="320" text-anchor="middle">a new block B: address A → B</text>
+
+  <text class="fig-muted" x="150" y="350" text-anchor="middle">the same array value in the logic, either way</text>
+</svg>

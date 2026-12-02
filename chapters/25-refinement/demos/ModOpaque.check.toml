@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 25-02 read-the-error: omega treats `(i + n) % cap` as an unknown number when `cap` is a
+# variable, so `mod_slot_lt` fails; `wrapAdd_slot_lt` closes by `split` and `omega`.
+expect = "error omega-failed"

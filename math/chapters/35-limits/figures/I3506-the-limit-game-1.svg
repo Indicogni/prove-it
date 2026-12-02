@@ -1,0 +1,17 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160" role="img">
+  <title>Round 1, move 1: the sceptic names the tolerance ε = 1/10, a band from 0 to 1/10 around the limit 0</title>
+  <desc>Stepped figure, frame 1 of 4: the limit game for the reciprocal sequence 1/(n + 1) and the limit 0. A list of moves: the sceptic names ε = 1/10. Below, a number line of values from 0 rightward with a shaded band from 0 up to 1/10, its edge dashed and labelled ε = 1/10. The terms are positive, so only the right half of the band is drawn, and a note under the line says so.</desc>
+  <text class="fig-tag" x="8" y="14">ROUND 1 · ε FIRST</text>
+  <text class="fig-goal" x="10" y="40">1. sceptic: ε = 1/10</text>
+  <text class="fig-muted" x="10" y="55">2. you: N = ?</text>
+  <text class="fig-muted" x="10" y="70">3. sceptic: an index n ≥ N</text>
+  <line class="fig-line" x1="30" y1="120" x2="292" y2="120"/>
+  <line class="fig-line" x1="30" y1="114" x2="30" y2="126"/>
+  <text class="fig-ink" x="30" y="140" text-anchor="middle">0</text>
+  <rect class="fig-fill" x="30" y="106" width="130.0" height="28"/>
+  <line class="fig-fence" x1="160.0" y1="100" x2="160.0" y2="140"/>
+  <text class="fig-label" x="160.0" y="96" text-anchor="middle">ε = 1/10</text>
+  <text class="fig-muted" x="292" y="140" text-anchor="end">value →</text>
+  <text class="fig-muted" x="150" y="156" text-anchor="middle">terms are positive: only 0 to ε drawn</text>
+</svg>

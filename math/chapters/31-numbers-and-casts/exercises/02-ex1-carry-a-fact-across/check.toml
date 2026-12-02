@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# 31-02-ex1 warm-up (stage III: modify). The worked `pythag_real` is supplied outside the GAPs; the
+# learner adapts it to a new target type, to the way back, to a sum under one cast that the goal
+# solves for one term, and to a subtraction under a cast. Each witness applies its theorem to numbers whose hypothesis holds.
+expect          = "sorry pythag_int pythag_nat sub_of_cast_add cast_sub_of_le pythag_int_witness pythag_nat_witness sub_of_cast_add_witness cast_sub_of_le_witness"
+goal            = "pass"
+locked          = ["pythag_real", "pythag_int", "pythag_nat", "sub_of_cast_add", "cast_sub_of_le", "pythag_int_witness", "pythag_nat_witness", "sub_of_cast_add_witness", "cast_sub_of_le_witness"]
+witness         = ["pythag_int_witness", "pythag_nat_witness", "sub_of_cast_add_witness", "cast_sub_of_le_witness"]
+witness_applies = { pythag_int_witness = "pythag_int", pythag_nat_witness = "pythag_nat", sub_of_cast_add_witness = "sub_of_cast_add", cast_sub_of_le_witness = "cast_sub_of_le" }
+hypotheses      = "all-used"

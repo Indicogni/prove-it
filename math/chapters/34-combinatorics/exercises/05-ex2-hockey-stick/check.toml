@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 34-05-ex2 core (stage IV: blank proof of a locked statement). Forbid by absence: under these
+# imports Mathlib's column sum (`Nat.sum_Icc_choose`) and row sum (`Nat.sum_range_choose`) do not
+# exist, so the induction with Pascal's rule is the learner's.
+expect           = "sorry hockey_stick"
+goal             = "pass"
+locked           = ["hockey_stick"]
+witness          = "none reason=no hypotheses: the statement quantifies over two numbers only"
+hypotheses       = "all-used"
+search           = true
+imports          = ["Init", "Mathlib.Data.Nat.Choose.Basic", "Mathlib.Algebra.BigOperators.Group.Finset.Basic", "Mathlib.Tactic.Ring", "Mathlib.Tactic.NormNum.Basic"]
+forbid_constants = ["Nat.sum_Icc_choose", "Nat.sum_range_choose"]
+tactics_deny     = ["aesop", "exact?", "apply?", "hint"]

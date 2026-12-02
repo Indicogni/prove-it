@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-05: the contract handed to the agent. Every body and proof is `sorry` on purpose; the
+# three replies under impl/agent-handoff/ are checked against it with
+# `./prove ai-check <reply> --against chapters/26-state-machines/impl/contract/CONTRACT.lean`.
+# What a reply may use: the standard axioms, and nothing on the gate's banned list (§7.9).
+# `ai-check` does not read this file; it reports banned constructs and lists axioms on its own.
+axioms = "standard"
+banned = "gate"
+expect = "sorry handle handle_sound handle_complete handle_monotone handle_accepts_newest"

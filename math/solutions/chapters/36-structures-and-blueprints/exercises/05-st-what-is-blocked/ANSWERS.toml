@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-05-st. Source: `./prove deps` on
+# math/chapters/36-structures-and-blueprints/examples/PrimeCyclicLeaves.lean, the same data as stage
+# 2 of generated/deps/36-structures-and-blueprints-PrimeCyclic.json: proved exists_ne_one,
+# card_zpowers_dvd, card_zpowers_ne_one; sorry card_zpowers_eq, zpowers_eq_top; blocked
+# isCyclic_of_card_prime (uses exists_ne_one and zpowers_eq_top). The README's edge list (sentence 4
+# uses 2 and 3; sentence 5 uses 4) makes card_zpowers_eq the only sorry node whose uses are all
+# proved. Plausible wrong answers and what they show: blocked_node = a sorry node (blocked read as
+# "not done"; local tag no-sorry-finished), sorry_node = isCyclic_of_card_prime (the warning list
+# read as the whole story; sorry-warns-everywhere), prove_next = zpowers_eq_top (it uses
+# card_zpowers_eq, still sorry, so proving it now leaves it blocked) or isCyclic_of_card_prime
+# (already has a proof; it waits on others).
+
+[sorry_node]
+answer = ["card_zpowers_eq", "zpowers_eq_top", "PrimeCyclicLeaves.card_zpowers_eq", "PrimeCyclicLeaves.zpowers_eq_top"]
+lesson = "36-05"
+hint = "a node is `sorry` when the word `sorry` is written in its own proof; ./prove deps says `sorry` after its line number"
+
+[blocked_node]
+answer = ["isCyclic_of_card_prime", "PrimeCyclicLeaves.isCyclic_of_card_prime"]
+lesson = "36-05"
+hint = "a blocked node has no `sorry` of its own and uses one that has; ./prove deps says `blocked` and lists what it uses"
+
+[prove_next]
+answer = ["card_zpowers_eq", "PrimeCyclicLeaves.card_zpowers_eq"]
+lesson = "36-05"
+hint = "take the sorry nodes one by one, look up what each uses in the README's edge list, and keep the one whose uses are all proved"

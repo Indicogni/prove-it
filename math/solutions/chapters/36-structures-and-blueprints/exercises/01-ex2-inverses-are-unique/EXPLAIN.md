@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 36-01-ex2 · Model answer
+
+`inv_unique` says: if `a * b = 1`, then `b = a⁻¹`. On paper, `b = 1 * b = (a⁻¹ * a) * b = a⁻¹ * (a * b) = a⁻¹ * 1 = a⁻¹`, using the left identity, the inverse law read backwards, associativity, the hypothesis and the right identity. Applied with `a⁻¹` in the place of `a` and `a` in the place of `b`, its hypothesis `a⁻¹ * a = 1` is the inverse law itself, and it returns `a = a⁻¹⁻¹`; `.symm` turns that into the locked statement. The order of the product matters: the lemma "if `b * a = 1` then `b = a⁻¹`" is also true, but applied to the inverse law it gives only `a⁻¹ = a⁻¹`. Removing the right identity law `mul_one` from the class breaks the last step of `inv_unique` as written. The proof says nothing about Mathlib's `Group`, where `inv_inv` is a separate library theorem.

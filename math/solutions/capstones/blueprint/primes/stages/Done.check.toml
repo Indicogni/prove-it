@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Blueprint capstone, option (a), blueprint stage 3: every node proved. Last stage of the Blueprint
+# Viewer model labs/models/blueprint-viewer/capstone-blueprint-primes.json; the same proofs as the
+# reference, without the statement tests.
+expect = "pass"

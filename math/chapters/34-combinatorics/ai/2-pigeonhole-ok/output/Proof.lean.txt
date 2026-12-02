@@ -1,0 +1,18 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+import Mathlib
+
+namespace Shards
+
+/-- Among six jobs spread over five shards by id, two different jobs share a shard. -/
+theorem six_jobs_share_a_shard (a : ℕ → ℕ) :
+    ∃ i ∈ Finset.range 6, ∃ j ∈ Finset.range 6, i ≠ j ∧ a i % 5 = a j % 5 := by
+  apply Finset.exists_ne_map_eq_of_card_lt_of_maps_to (t := Finset.range 5)
+    (f := fun i => a i % 5)
+  · rw [Finset.card_range, Finset.card_range]
+    norm_num
+  · intro i _
+    rw [Finset.mem_coe, Finset.mem_range]
+    exact Nat.mod_lt _ (by norm_num)
+
+end Shards

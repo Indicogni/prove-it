@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 30-03 warm-up: search, then replace the search by the line it printed. search = true (the
+# Mathlib lemmas have no construct rows; finding them is the exercise, AUTHORING §3.7 rule 6).
+# The search tactics are refused in the check so the finished file names its lemmas, and each
+# answer is one tactic. simp, omega, decide and grind are refused because they would close a goal
+# without naming anything.
+expect       = "sorry square_self_nonneg abs_nonneg_here sum_square"
+goal         = "pass"
+locked       = ["square_self_nonneg", "abs_nonneg_here", "sum_square"]
+witness      = "none reason=no hypotheses: each statement holds for every real number"
+hypotheses   = "all-used"
+search       = true
+tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+one_tactic   = ["square_self_nonneg", "abs_nonneg_here", "sum_square"]

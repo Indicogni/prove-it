@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. The README says what each question asks.
+
+[theorem_says]
+answer = ""
+
+[eval_prints]
+answer = ""
+
+[empty_prints]
+answer = ""
+
+[empty_agrees]
+answer = ""
+
+[axioms]
+answer = ""

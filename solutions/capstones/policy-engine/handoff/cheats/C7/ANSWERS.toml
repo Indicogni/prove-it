@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+[tag]
+answer = "spec-incomplete"
+
+[statement]
+answer = "same"
+
+[dropped]
+answer = "ActionScope.any"

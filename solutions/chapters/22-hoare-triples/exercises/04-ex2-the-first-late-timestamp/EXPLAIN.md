@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-04-ex2 · Model answer
+
+Both proofs follow `lowerBound` with `fun_induction`, which opens one case for the left part, one for the right part and one for the empty window. For the bounds, each recursive case gets `ih` for its smaller window once `omega` proves that window's `lo ≤ hi`, and `omega` widens the bounds; the empty window returns `lo`, which lies between `lo` and `hi`. For `lowerBound_below`, the left case passes `hlo` and `hr` straight to `ih`, and the empty window contradicts `lo ≤ k < lo`. Only the right case uses order: if `k` is at most `mid`, sortedness gives `arr[k] ≤ arr[mid]`, and the branch condition says `arr[mid]` is below `target`; otherwise `k` is in the right part and `ih` applies. The two theorems do not show that the cell at the answer is late enough, the other half of "first late timestamp", and they assume the log is sorted, which nothing checks when the service runs.

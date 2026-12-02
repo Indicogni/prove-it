@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 34-02-ex1 · Model answer
+
+I proved that the powers `2 ^ 0` to `2 ^ (n - 1)`, plus one, add up to `2 ^ n`, for every natural number `n`; the `+ 1` sits outside the sum, because the body of a `∑` stops before `+`. The proof is an induction on `n`. At `n = 0` the sum is empty, so it is 0, and `0 + 1 = 2 ^ 0` is a computation. In the step, `Finset.sum_range_succ` splits the last power `2 ^ k` off the sum over `Finset.range (k + 1)`, which leaves exactly the sum that `ih` is about, and `omega` finishes: it combines `ih` with the goal, and it relates `2 ^ (k + 1)` to `2 ^ k` because the base is the fixed number 2 (`rw [pow_succ]` first makes that step explicit). If the statement had added 1 to every term instead, it would be false (at `n = 0` the left side would be the empty sum, 0, and the right side 1). The theorem says nothing about machine integers, where `2 ^ n` overflows.

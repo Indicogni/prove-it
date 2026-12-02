@@ -1,0 +1,4 @@
+22-01-st  SmallestBudget.lean  (theorem small_three)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/01-st-the-smallest-budget/SmallestBudget.lean:106:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry small_three); fill the GAP regions next

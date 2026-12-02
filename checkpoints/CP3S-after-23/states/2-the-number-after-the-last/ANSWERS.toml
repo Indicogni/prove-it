@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. Read the teammate's attempt,
+# checkpoints/CP3S-after-23/states/2-the-number-after-the-last/attempt/SeqAttempt.lean, first.
+
+# The line number of the tactic after which the goal first shows the wrap as arithmetic, with
+# `% 2 ^ 64`: the number the editor and `./prove goals` show for that line, digits only.
+[wrap_shows_at]
+answer = ""
+
+# The one value of s for which the teammate's claim is false: in decimal, or in hexadecimal as
+# Lean writes it (`0x…`).
+[failing_s]
+answer = ""
+
+# Which of the four reasons a proof is stuck is it? Write a, b, c or d: (a) a bug in the code,
+# (b) a false statement, (c) what the proof carries is too weak, (d) a missing lemma.
+[reason]
+answer = ""

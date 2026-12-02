@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# 26-02 core (code), a kills item (§5.1): the learner writes the executable handoff `next` and
+# proves that it agrees with the rules of `Step` in both directions. An always-`none` function
+# fails next_complete; one that drops a guard fails next_sound. The two witnesses apply the
+# theorems to the first grant from the start.
+expect          = "sorry"
+goal            = "pass"
+learner_defs    = ["next"]
+kills           = ["next_sound", "next_complete"]
+locked          = ["next_sound", "next_complete", "next_complete_witness", "next_sound_witness"]
+witness         = ["next_complete_witness", "next_sound_witness"]
+witness_applies = { next_complete_witness = "next_complete", next_sound_witness = "next_sound" }
+hypotheses      = "all-used"
+vocabulary      = ["Nat", "RulesAndCode.instReprAct.repr.match_1", "ite", "dite", "Nat.decLt", "Option.some", "Option.none", "RulesAndCode.Lease", "RulesAndCode.Lease.mk", "RulesAndCode.Lease.server", "RulesAndCode.Lease.inFlight", "RulesAndCode.Lease.leaders", "RulesAndCode.Act"]

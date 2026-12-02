@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Gate 25 twin, isomorphic to the gate: the learner writes
+# `SortedSet.view`, the invariant check `increasing` and `spec` over `SortedSet.insert`, and proves
+# the observation square `contains_eq_view`. `spec` is decided on Hidden.inputs against the hand
+# mutants under solutions/…/gate/twin/mutants; `view` and `increasing` are pinned by hidden
+# #guards. `UserIds` keeps the type `List` out of the bodies, so the vocabulary refuses list
+# functions. Attacks: solutions/…/gate/twin/cheats. Design record: DECISIONS/open-25-gate.md.
+expect             = "sorry"
+goal               = "pass"
+locked             = ["empty_inv", "spec_ref", "contains_eq_view"]
+learner_defs       = ["SortedSet.view", "increasing"]
+learner_statements = ["spec"]
+vocabulary         = ["SortedSet.SortedSet", "UserIds", "increasing", "Nat", "Prod", "Bool", "or", "and", "not", "BEq.beq", "Membership.mem", "List.Pairwise", "LawfulBEq", "match", "constructors", "if"]
+mutation           = { spec = "spec", impl = "SortedSet.insert", inputs = "Hidden.inputs", max = 12 }
+hidden             = "Hidden.lean"
+witness            = ["contains_witness"]
+witness_applies    = { contains_witness = "contains_eq_view" }
+hypotheses         = "all-used"
+axioms             = "standard"
+banned             = "gate"

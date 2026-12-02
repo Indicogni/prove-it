@@ -1,0 +1,2 @@
+25-04-st  ANSWERS.toml  (theorem_says, eval_prints, empty_prints, empty_agrees, axioms)
+starter state: no answer yet; write one for theorem_says, eval_prints, empty_prints, empty_agrees, axioms

@@ -1,0 +1,16 @@
+22-gate  Peak.lean  (theorem holds_ref, theorem holds_dup, theorem holds_family, theorem kills_unattained, theorem kills_first, theorem kills_last, theorem kills_empty, theorem kills_family, theorem kills_late, theorem upper_of, theorem attained_of, theorem peak_correct, def IsMaxOf)
+elaborated: no errors
+chapters/22-hoare-triples/gate/Peak.lean:188:4: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:198:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:203:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:208:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:213:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:218:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:223:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:228:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:233:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:238:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:243:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:248:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/gate/Peak.lean:255:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry IsMaxOf holds_ref holds_dup holds_family kills_unattained kills_first kills_last kills_empty kills_family kills_late upper_of attained_of peak_correct); fill the GAP regions next

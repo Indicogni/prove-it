@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-02 :::read-the-error. `hn : n ≥ N₁` is given where `hN₂` needs `n ≥ N₂`. The fix is a
+# threshold past both: `use max N₁ N₂`, then `obtain ⟨hn₁, hn₂⟩ := max_le_iff.mp hn`.
+expect = "error app-type-mismatch"

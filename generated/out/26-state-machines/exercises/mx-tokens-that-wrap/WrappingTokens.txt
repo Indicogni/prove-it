@@ -1,0 +1,12 @@
+26-mx  WrappingTokens.lean  (theorem holds_equal, theorem holds_behind, theorem kills_ahead, theorem kills_one_ahead, theorem wraps, theorem fenced_before_wrap, theorem wrap_fences_leader, theorem nat_tokens_ok, def LeaderNotFenced)
+elaborated: no errors
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:77:4: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:81:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:86:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:91:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:96:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:103:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:108:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:113:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/mx-tokens-that-wrap/WrappingTokens.lean:118:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry LeaderNotFenced holds_equal holds_behind kills_ahead kills_one_ahead wraps fenced_before_wrap wrap_fences_leader nat_tokens_ok fenced_before_wrap_witness); fill the GAP regions next

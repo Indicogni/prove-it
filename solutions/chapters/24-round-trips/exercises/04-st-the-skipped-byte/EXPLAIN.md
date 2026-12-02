@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 24-04-st · Model answer
+
+After the last `rw`, the goal says `len :: (p ++ r) = len :: (p ++ List.drop 1 r)`: the bytes the decoder read on the left, and on the right the frame of the payload it returned followed by the rest it handed back. The two agree up to the payload; they differ in `List.drop 1 r`, where a canonical decoder would have `r`. On `[1, 7, 9]` the payload is `[7]`, `r` is `[9]`, and `List.drop 1 r` is empty, so the goal is false: the decoder lost the byte 9, which may be the first byte of the next frame. On `[1, 7]`, `[0]` and `[2, 7, 8]` nothing follows the payload, `r` is empty, dropping one byte from it changes nothing, and the goal holds. The decoder loses exactly one byte after every payload. The round trip with an empty rest cannot see this; the stream round trip and canonicity both can.

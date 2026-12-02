@@ -1,0 +1,49 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 206" role="img">
+  <title>Rule 1 and the tails: a set of indices is large for atTop when it holds every index from some point on; the even indices are not large</title>
+  <desc>Stepped figure, frame 1 of 4. A row of indices drawn as dots going on to the right without end. A dashed fence encloses every index from a point N on and is open to the right; it is labelled large. Below it, a second row keeps only the even indices, with the odd places drawn as empty dotted circles; this row is outlined with a dashed failure line, marked with a cross and the words not large, because after every point it still misses an odd index. The set of all indices is the tail from 0, so it is large too.</desc>
+  <defs>
+    <marker id="ah111" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-tag" x="8" y="14">FRAME 1: TAILS ARE LARGE</text>
+  <text class="fig-label" x="8" y="40">a tail</text>
+  <path class="fig-arrow" d="M10 62 L292 62" marker-end="url(#ah111)"/>
+  <circle class="fig-dot" cx="20" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="38" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="56" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="74" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="92" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="110" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="128" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="146" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="164" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="182" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="200" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="218" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="236" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="254" cy="62" r="2.4"/>
+  <circle class="fig-dot" cx="272" cy="62" r="2.4"/>
+  <path class="fig-fence" d="M298 50 H102 V74 H298"/>
+  <text class="fig-muted" x="110" y="88" text-anchor="middle">N</text>
+  <text class="fig-accent" x="292" y="44" text-anchor="end">large</text>
+  <text class="fig-label" x="8" y="112">the even indices</text>
+  <circle class="fig-dot" cx="20" cy="134" r="2.4"/>
+  <circle class="fig-open" cx="38" cy="134" r="3.2"/>
+  <circle class="fig-dot" cx="56" cy="134" r="2.4"/>
+  <circle class="fig-open" cx="74" cy="134" r="3.2"/>
+  <circle class="fig-dot" cx="92" cy="134" r="2.4"/>
+  <circle class="fig-open" cx="110" cy="134" r="3.2"/>
+  <circle class="fig-dot" cx="128" cy="134" r="2.4"/>
+  <circle class="fig-open" cx="146" cy="134" r="3.2"/>
+  <circle class="fig-dot" cx="164" cy="134" r="2.4"/>
+  <circle class="fig-open" cx="182" cy="134" r="3.2"/>
+  <circle class="fig-dot" cx="200" cy="134" r="2.4"/>
+  <circle class="fig-open" cx="218" cy="134" r="3.2"/>
+  <circle class="fig-dot" cx="236" cy="134" r="2.4"/>
+  <circle class="fig-open" cx="254" cy="134" r="3.2"/>
+  <circle class="fig-dot" cx="272" cy="134" r="2.4"/>
+  <rect class="fig-arrow dead" x="10" y="122" width="282" height="24" rx="6"/>
+  <text class="fig-failed" x="150" y="164" text-anchor="middle">✗ not large</text>
+  <text class="fig-muted" x="150" y="178" text-anchor="middle">it misses an odd index after every point</text>
+  <text class="fig-ink" x="150" y="198" text-anchor="middle">all indices: the tail from 0, large</text>
+</svg>

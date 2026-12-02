@@ -1,0 +1,2 @@
+36-00-ex1  ANSWERS.toml  (r2_times_s1, s0_times_s2, s2_times_s1, s3_times_r1)
+starter state: no answer yet; write one for r2_times_s1, s0_times_s2, s2_times_s1, s3_times_r1

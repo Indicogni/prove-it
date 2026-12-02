@@ -1,0 +1,48 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "23-bits/demos/FindTheOverflowMoves",
+ "decl": "FindTheOverflowMoves.midNaive_in_range",
+ "anchors":
+ [{"prompt":
+   "Predict for each candidate: does it prove the goal, say the claim is false, or stop with a message that says neither? Read bv_decide, the new tool, last.",
+   "line": 18,
+   "decl": "FindTheOverflowMoves.midNaive_in_range",
+   "candidates":
+   [{"tactic": "decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Expected type must not contain free variables\n  lo ≤ (lo + hi) / 2 ∧ (lo + hi) / 2 ≤ hi\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "omega",
+     "result": "error",
+     "messages":
+     [{"text":
+       "omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "grind",
+     "result": "error",
+     "messages":
+     [{"text":
+       "`grind` failed\ncase grind.1.1\nlo hi : UInt64\nh : lo ≤ hi\nh_2 : ¬lo ≤ (lo + hi) / 2\nh_3 : lo + hi = (lo + hi) / 2\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] lo ≤ hi\n    [prop] ¬lo ≤ (lo + hi) / 2 ∨ ¬(lo + hi) / 2 ≤ hi\n    [prop] (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 % 2 + -1 ≤ 0\n    [prop] -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 % 2) ≤ 0\n    [prop] 2 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 / 2) +\n              -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616) +\n            (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 % 2 =\n          0\n    [prop] (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 + -18446744073709551615 ≤ 0\n    [prop] -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616) ≤ 0\n    [prop] -1 * ↑lo.toBitVec.toNat + -1 * ↑hi.toBitVec.toNat +\n              18446744073709551616 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) / 18446744073709551616) +\n            (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 =\n          0\n    [prop] lo.toBitVec.toNat ≤ 18446744073709551615\n    [prop] hi.toBitVec.toNat ≤ 18446744073709551615\n    [prop] (lo + hi).toBitVec.toNat ≤ 18446744073709551615\n    [prop] ((lo + hi) / 2).toBitVec.toNat ≤ 18446744073709551615\n    [prop] ((lo + hi) / 2).toBitVec.toNat = (lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616 / 2\n    [prop] (lo + hi).toBitVec.toNat = (lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616\n    [prop] ¬lo ≤ (lo + hi) / 2\n    [prop] lo + hi = (lo + hi) / 2\n    [prop] (lo + hi).toBitVec.toNat = ((lo + hi) / 2).toBitVec.toNat\n    [prop] (lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616 =\n          (lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616 / 2\n  [eqc] True propositions\n    [prop] ¬lo ≤ (lo + hi) / 2\n    [prop] ¬lo ≤ (lo + hi) / 2 ∨ ¬(lo + hi) / 2 ≤ hi\n    [prop] lo + hi = (lo + hi) / 2\n    [prop] (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 + -18446744073709551615 ≤ 0\n    [prop] (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 % 2 + -1 ≤ 0\n    [prop] -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616) ≤ 0\n    [prop] -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 % 2) ≤ 0\n    [prop] lo.toBitVec.toNat ≤ hi.toBitVec.toNat\n    [prop] lo.toBitVec.toNat ≤ 18446744073709551615\n    [prop] hi.toBitVec.toNat ≤ 18446744073709551615\n    [prop] (lo + hi).toBitVec.toNat ≤ 18446744073709551615\n    [prop] ((lo + hi) / 2).toBitVec.toNat ≤ hi.toBitVec.toNat\n    [prop] ((lo + hi) / 2).toBitVec.toNat ≤ 18446744073709551615\n    [prop] lo ≤ hi\n    [prop] (lo + hi) / 2 ≤ hi\n  [eqc] False propositions\n    [prop] ¬(lo + hi) / 2 ≤ hi\n    [prop] lo.toBitVec.toNat ≤ ((lo + hi) / 2).toBitVec.toNat\n    [prop] lo ≤ (lo + hi) / 2\n  [eqc] Equivalence classes\n    [eqc] {(lo + hi).toBitVec, ((lo + hi) / 2).toBitVec, lo.toBitVec + hi.toBitVec, (lo.toBitVec + hi.toBitVec) / 2}\n    [eqc] {(lo + hi).toBitVec.toNat,\n        ((lo + hi) / 2).toBitVec.toNat,\n        (lo.toBitVec + hi.toBitVec).toNat,\n        ((lo.toBitVec + hi.toBitVec) / 2).toNat,\n        (lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616 / 2,\n        (lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616}\n    [eqc] {lo + hi, (lo + hi) / 2}\n    [eqc] others\n      [eqc] {↑(lo + hi).toBitVec.toNat,\n          ↑((lo + hi) / 2).toBitVec.toNat,\n          ↑((lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616 / 2),\n          ↑((lo.toBitVec.toNat + hi.toBitVec.toNat) % 18446744073709551616)}\n      [eqc] {↑0,\n          0,\n          -1 * ↑lo.toBitVec.toNat + -1 * ↑hi.toBitVec.toNat +\n              18446744073709551616 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) / 18446744073709551616) +\n            (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616,\n          2 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 / 2) +\n              -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616) +\n            (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 % 2}\n  [cases] Case analyses\n    [cases] [1/2]: ¬lo ≤ (lo + hi) / 2 ∨ ¬(lo + hi) / 2 ≤ hi\n      [cases] source: Initial goal\n    [cases] [1/2]: lo + hi = (lo + hi) / 2\n      [cases] source: Model-based theory combination at argument #0 of\n            ((lo + hi) / 2).toBitVec\n          and\n            (lo + hi).toBitVec\n  [ematch] E-matching patterns\n    [thm] BitVec.toNat_zero_length: [@BitVec.toNat `[0] #0]\n    [thm] BitVec.toNat_zero: [@BitVec.toNat #0 (@OfNat.ofNat (BitVec _) `[0] _)]\n    [thm] BitVec.toNat_one: [@BitVec.toNat #1 (@OfNat.ofNat (BitVec _) `[1] _)]\n  [cutsat] Assignment satisfying linear constraints\n    [assign] lo.toBitVec := 1\n    [assign] hi.toBitVec := 18446744073709551615\n    [assign] (lo + hi).toBitVec := 0\n    [assign] ((lo + hi) / 2).toBitVec := 0\n  [ring] Ring `Int`\n    [basis] Basis\n      [_] ↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat +\n                -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616) +\n              -18446744073709551616 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) / 18446744073709551616) =\n            0\n      [_] ↑((lo + hi) / 2).toBitVec.toNat + -1 * ↑(lo + hi).toBitVec.toNat = 0\n      [_] (↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 % 2 +\n                2 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616 / 2) +\n              -1 * ((↑lo.toBitVec.toNat + ↑hi.toBitVec.toNat) % 18446744073709551616) =\n            0",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "bv_decide",
+     "result": "error",
+     "messages":
+     [{"text":
+       "The prover found a counterexample, consider the following assignment:\nhi = 18446744073709551615\nlo = 18446744073709551615",
+       "severity": "error"}],
+     "after": []}],
+   "before":
+   [{"text":
+     "lo hi : UInt64\nh : lo ≤ hi\n⊢ lo ≤ (lo + hi) / 2 ∧ (lo + hi) / 2 ≤ hi",
+     "target": "lo ≤ (lo + hi) / 2 ∧ (lo + hi) / 2 ≤ hi",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "UInt64", "names": ["lo", "hi"]},
+      {"value": null, "type": "lo ≤ hi", "names": ["h"]}],
+     "case": null}],
+   "anchor": "t1"}]}

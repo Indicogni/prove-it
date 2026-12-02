@@ -7,6 +7,7 @@
   "folder": "chapters/21-invariants-in-types",
   "package": "core",
   "block": "software",
+  "part": "",
   "tags": [
     "software",
     "core"
@@ -44,7 +45,152 @@
     "I73",
     "I74",
     "I75",
-    "I76"
+    "I76",
+    "I2101",
+    "I2102",
+    "I2103",
+    "I2104",
+    "I2105"
+  ],
+  "local_tags": [
+    {
+      "tag": "plain-if-forgets",
+      "lesson": "21-01",
+      "belief": "A plain `if` before an index is enough: inside the `then` branch Lean knows the condition holds.",
+      "truth": "A plain `if` decides the condition but puts no proof of it in scope; `if h :` names the proof, and the index goal uses it (`demos/PlainIfForgets.lean`)."
+    },
+    {
+      "tag": "bang-checked-at-compile",
+      "lesson": "21-01",
+      "belief": "`xs[i]!` is safe because Lean checks the index when it checks the file.",
+      "truth": "`xs[i]!` checks while the program runs; out of range it reports a panic and returns the default value, and a theorem about it sees only that value (09-06, `ai/2-bang-is-safe`)."
+    },
+    {
+      "tag": "index-tactic-knows-lemmas",
+      "lesson": "21-01",
+      "belief": "Once `h : 0 < backends.size` is in scope, Lean proves any index into `backends` that stays below its size.",
+      "truth": "The index check tries `omega` on what is in scope, the simplifier with its standard lemmas, and `trivial`; `n % backends.size < backends.size`, for a size that is a variable, is beyond `omega`, and the lemma that gives it, `Nat.mod_lt`, needs a side condition and is not a standard simp lemma (`demos/RoundRobin.lean`, `demos/IndexCheck.lean`)."
+    },
+    {
+      "tag": "index-checked-at-run-time",
+      "lesson": "21-01",
+      "belief": "Plain `xs[i]` still checks the bound while the program runs, so Lean accepts any index there.",
+      "truth": "Plain `xs[i]` has no run-time check; Lean accepts it only with a proof that the index is in range, which is why the compiled read needs no check (`demos/RoundRobin.lean`)."
+    },
+    {
+      "tag": "subtype-rechecked",
+      "lesson": "21-02",
+      "belief": "A value of `{n : Nat // n < 65536}` is checked against its bound again each time it is used.",
+      "truth": "The bound is proved once, where the value is built; the proof travels with the number and nothing checks it again (`demos/PortParse.lean`)."
+    },
+    {
+      "tag": "bound-proved-for-input",
+      "lesson": "21-02",
+      "belief": "Lean proves a subtype's bound when it checks the file, so no check runs while the program runs, even for a number read from a config or a request.",
+      "truth": "A number read while the program runs is unknown when Lean checks the file; its proof comes from a check that runs then, the `if h :` inside `Port.parse?`, once per number (`demos/PortParse.lean`)."
+    },
+    {
+      "tag": "rw-closes-subtype-eq",
+      "lesson": "21-02",
+      "belief": "With `h : p.val = q.val`, `rw [h]` proves `p = q`.",
+      "truth": "`rw [h]` looks for `p.val` in the goal `p = q` and finds none; `ext` turns the goal into `p.val = q.val` (`demos/RwNotExt.lean`)."
+    },
+    {
+      "tag": "def-alias-transparent",
+      "lesson": "21-02",
+      "belief": "`def Port := {n : Nat // …}` and `abbrev Port := {n : Nat // …}` behave the same in proofs.",
+      "truth": "`def` makes a new name that `ext` and instance search do not unfold; `abbrev` is unfolded (`demos/DefHidesSubtype.lean`)."
+    },
+    {
+      "tag": "subtype-eq-needs-proofs",
+      "lesson": "21-02",
+      "belief": "Two subtype values with the same number can still differ, because their proofs may differ.",
+      "truth": "Lean's logic treats any two proofs of the same proposition as equal, by definition (`proofs_agree` in `demos/DefHidesSubtype.lean` is `rfl`), so equal numbers give equal subtype values; `ext` proves it."
+    },
+    {
+      "tag": "fin-literal-refused",
+      "lesson": "21-03",
+      "belief": "`(7 : Fin 5)` is an error, because 7 is out of range.",
+      "truth": "A numeral of type `Fin 5` is taken modulo 5, so `(7 : Fin 5)` is `2`, and `Fin` addition and subtraction wrap the same way (`demos/FinArithmetic.lean`)."
+    },
+    {
+      "tag": "zero-in-every-fin",
+      "lesson": "21-03",
+      "belief": "`0` is a value of `Fin n` for every `n`.",
+      "truth": "The library's numerals at `Fin n` need an instance `NeZero n`, which Lean cannot find for an arbitrary `cap`, and `Fin 0` has no values, so `(0 : Fin cap)` is refused; `Fin (cap + 1)` and `[NeZero cap]` supply the instance (`demos/FinZero.lean`)."
+    },
+    {
+      "tag": "mod-cast-fin-eq",
+      "lesson": "21-03",
+      "belief": "`exact_mod_cast` turns `h : ↑a = ↑b` into `a = b` for `Fin` values.",
+      "truth": "In core, `exact_mod_cast` refuses it; `Fin.ext h` or `Fin.val_inj.mp h` does it (`demos/ModCastFin.lean`)."
+    },
+    {
+      "tag": "omega-opens-forall",
+      "lesson": "21-03",
+      "belief": "`omega` understands casts, so it proves any statement whose only difficulty is casts.",
+      "truth": "`omega` reads linear facts and casts, but it does not use a `∀` hypothesis; `exact_mod_cast` moves the casts under the binder (`demos/CastsUnderBinder.lean`)."
+    },
+    {
+      "tag": "coercion-runs",
+      "lesson": "21-03",
+      "belief": "`↑` is a conversion that runs while the program runs.",
+      "truth": "A coercion is a function that Lean inserts when it checks the file; for `Fin` it is `.val`, and `#print` shows the inserted call (`demos/CoeKinds.lean`)."
+    },
+    {
+      "tag": "invariant-checked-at-run-time",
+      "lesson": "21-04",
+      "belief": "An invariant stored in a structure field is checked while the program runs.",
+      "truth": "It is checked when Lean checks the file, where each value is built; the compiled program carries no proof (`demos/SplitInvariant.lean`, `demos/ErasedAtRunTime.lean`)."
+    },
+    {
+      "tag": "proof-field-costs",
+      "lesson": "21-04",
+      "belief": "Carrying a proof in every value makes the compiled program larger or slower.",
+      "truth": "The compiler erases proofs: a function taking a subtype receives the bare number (`demos/ErasedAtRunTime.lean`)."
+    },
+    {
+      "tag": "sorry-field-harmless",
+      "lesson": "21-04",
+      "belief": "A `sorry` in a proof field is harmless, because proofs are erased at run time.",
+      "truth": "Erasure removes the proof, not the promise: theorems that use the field inherit `sorryAx`, and the value may break the invariant its type advertises (`review/`)."
+    },
+    {
+      "tag": "erased-means-unchecked",
+      "lesson": "21-04",
+      "belief": "Because proofs are erased from the compiled program, a proof field is never checked.",
+      "truth": "Erasure comes after the check: every proof is checked when Lean checks the file, and only then does the compiler drop it (`demos/SplitTooMuch.lean`)."
+    },
+    {
+      "tag": "intrinsic-always-better",
+      "lesson": "21-05",
+      "belief": "Putting an invariant inside the type is always the better design.",
+      "truth": "Inside the type, every operation must build the proof and rewriting the index gets harder; beside it, every caller must carry the hypothesis. Each style costs somewhere (figure I76)."
+    },
+    {
+      "tag": "rw-index-harmless",
+      "lesson": "21-05",
+      "belief": "`rw [h]` with `h : cap = 3` works on any goal that mentions `cap`.",
+      "truth": "When the goal contains a term whose type depends on `cap` (`pool.inUse` hides `cap` as an implicit argument, the type of `pool`), `rw` refuses with \"motive is not type correct\"; `subst h` works (`demos/RewriteIndex.lean`)."
+    },
+    {
+      "tag": "omega-ignores-lengths",
+      "lesson": "21-05",
+      "belief": "`omega` cannot reason about list lengths.",
+      "truth": "`omega` treats `rest.length` as an unknown number; it fails in `dropOldest` because no fact links that number to `r.events.length` (`demos/MatchForgets.lean`)."
+    },
+    {
+      "tag": "rw-at-refuses-index",
+      "lesson": "21-05",
+      "belief": "`rw [h] at pool` fails when the type of `pool` mentions `cap`, the way `rw [h]` fails on a goal that uses `pool`.",
+      "truth": "`rw … at pool` rewrites the type of `pool` and adds the result as a new hypothesis; the old `pool` stays as `pool✝` because the goal still mentions it (`demos/RewriteAtCopies.lean`)."
+    },
+    {
+      "tag": "fin-has-junk-value",
+      "lesson": "21-03",
+      "belief": "Like `7 % 0`, a function into `Fin cap` can return a junk value when `cap` is 0.",
+      "truth": "A junk value is still a value of its type; `Fin 0` has no values at all, so Lean refuses `(0 : Fin cap)` for an arbitrary `cap` (`demos/FirstSlotZero.lean`)."
+    }
   ],
   "lessons": [
     {
@@ -70,6 +216,12 @@
       "figures": [
         {
           "id": "I73"
+        },
+        {
+          "id": "I2101"
+        },
+        {
+          "id": "I2102"
         }
       ],
       "milestone": 0
@@ -97,6 +249,9 @@
       "figures": [
         {
           "id": "I33"
+        },
+        {
+          "id": "I2105"
         }
       ],
       "milestone": 0
@@ -119,8 +274,6 @@
         "Fin n",
         "↑",
         "Coe",
-        "CoeFun",
-        "CoeSort",
         "Fin.ext",
         "Fin.val_inj"
       ],
@@ -133,6 +286,9 @@
       "figures": [
         {
           "id": "I75"
+        },
+        {
+          "id": "I2103"
         }
       ],
       "milestone": 0
@@ -153,6 +309,9 @@
       "figures": [
         {
           "id": "I74"
+        },
+        {
+          "id": "I2101"
         }
       ],
       "milestone": 0
@@ -181,6 +340,9 @@
       "figures": [
         {
           "id": "I76"
+        },
+        {
+          "id": "I2104"
         }
       ],
       "milestone": 6,

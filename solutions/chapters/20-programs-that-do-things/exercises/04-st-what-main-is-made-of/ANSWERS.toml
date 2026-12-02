@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 20-04-st. Question 1 is the chain #print IO.eprintln -> IO.eprint ->
+# `opaque IO.getStderr` (the lesson walks the IO.println chain to IO.getStdout). Question 3 is the
+# list `./prove axioms` printed for the solution on the pin; no IO primitive is in it, and
+# `./prove axioms IO.getStderr` prints "axioms: none" (EXPLAIN.md).
+
+# 1. Follow `IO.eprintln` down with `#print`, one definition at a time, until `#print` shows
+# `opaque`. Write the full name of that opaque constant.
+[bottom_of_eprintln]
+answer = ["IO.getStderr"]
+lesson = "20-04"
+hint = "keep following the chain: #print the function `IO.eprintln` calls, then the action that function runs first"
+
+# 2. According to `main_wiring`, which function makes the text that `main` prints on standard
+# error? Write its short name, without the namespace.
+[stderr_text]
+answer = ["complaint"]
+lesson = "20-04"
+hint = "read `runWith`: which of its two arguments goes to `IO.eprintln`?"
+
+# 3. After you prove `main_wiring`, run `./prove axioms` on ShellReading.lean. Write the axioms
+# in the list of `main_wiring`, separated by commas, in any order.
+[wiring_axioms]
+answer = ["propext, Classical.choice, Quot.sound", "propext, Quot.sound, Classical.choice", "Classical.choice, propext, Quot.sound", "Classical.choice, Quot.sound, propext", "Quot.sound, propext, Classical.choice", "Quot.sound, Classical.choice, propext", "[propext, Classical.choice, Quot.sound]", "[propext, Quot.sound, Classical.choice]", "[Classical.choice, propext, Quot.sound]", "[Classical.choice, Quot.sound, propext]", "[Quot.sound, propext, Classical.choice]", "[Quot.sound, Classical.choice, propext]"]
+lesson = "20-04"
+hint = "copy the list from the line for main_wiring; the order does not matter"

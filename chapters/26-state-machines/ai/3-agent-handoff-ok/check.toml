@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# AI item 26-ai3 (correct, revealed by mutation). The agent's definitions and theorems sit outside
+# the GAP regions (the overlay rule locks their text); the learner proves `next_sound_mine`, the
+# contract's `next_sound` under a new name, and the witness applies it. The two kills are hand
+# mutants the team's test rejects, proved as shipped.
+expect          = "sorry next_sound_mine next_sound_witness"
+goal            = "pass"
+locked          = ["next_sound_mine", "kills_overfill", "kills_serve_empty"]
+kills           = ["kills_overfill", "kills_serve_empty"]
+witness         = ["next_sound_witness"]
+witness_applies = { next_sound_witness = "next_sound_mine" }
+hypotheses      = "all-used"

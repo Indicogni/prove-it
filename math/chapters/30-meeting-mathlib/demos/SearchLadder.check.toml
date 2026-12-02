@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03. What `exact?` finds depends on the Mathlib version and on the imports.
+# The three-step proof (anchors r1-r3) is an `example`, not a theorem: the Tactic Predictor runs
+# its candidates in the whole file's environment, so `exact?` at r1 found a theorem of this file
+# with the same statement and "closed" the goal (open-11-03-predictor-environment). An example
+# leaves nothing in the environment, and the lab then agrees with the pinned failures above it.
+expect         = "pass"
+version_scoped = true

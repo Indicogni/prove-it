@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Gate 30 twin, stage II: eight supplied statements, each closed by a found Mathlib lemma. Policy
+# lesson 30-05 (README `lesson:`). Library names are the point, so `search` is on. Five answers
+# are one tactic step; three goals are written so that the search finds nothing as stated, and
+# their answers take two steps (see the README). Search tactics and deciders are denied.
+expect          = "sorry quotient_positive triangle_with_square lt_quotient_iff lt_of_negative_gap scale_swapped_keeps_le one_below_prime power_grows abs_of_product"
+goal            = "pass"
+locked          = ["quotient_positive", "triangle_with_square", "lt_quotient_iff", "lt_of_negative_gap", "scale_swapped_keeps_le", "one_below_prime", "power_grows", "abs_of_product"]
+witness         = ["quotient_positive_witness", "lt_quotient_iff_witness", "lt_of_negative_gap_witness", "scale_swapped_keeps_le_witness", "one_below_prime_witness", "power_grows_witness"]
+witness_applies = { quotient_positive_witness = "quotient_positive", lt_quotient_iff_witness = "lt_quotient_iff", lt_of_negative_gap_witness = "lt_of_negative_gap", scale_swapped_keeps_le_witness = "scale_swapped_keeps_le", one_below_prime_witness = "one_below_prime", power_grows_witness = "power_grows" }
+hypotheses      = "all-used"
+axioms          = "standard"
+search          = true
+hidden          = "Hidden.lean"
+banned          = "gate"
+one_tactic      = ["quotient_positive", "lt_quotient_iff", "lt_of_negative_gap", "power_grows", "abs_of_product"]
+tactics_require = { quotient_positive = ["exact"], triangle_with_square = ["rw", "exact"], lt_quotient_iff = ["exact"], lt_of_negative_gap = ["exact"], scale_swapped_keeps_le = ["rw", "exact"], one_below_prime = ["rw", "exact"], power_grows = ["exact"], abs_of_product = ["rw"] }
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]

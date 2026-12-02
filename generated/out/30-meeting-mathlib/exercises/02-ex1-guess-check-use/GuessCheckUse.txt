@@ -1,0 +1,6 @@
+30-02-ex1  GuessCheckUse.lean  (theorem nonneg_product, theorem pos_sum, theorem below_max, theorem nonneg_product_witness, theorem pos_sum_witness)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/02-ex1-guess-check-use/GuessCheckUse.lean:14:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/02-ex1-guess-check-use/GuessCheckUse.lean:20:8: warning: declaration uses `sorry`
+math/chapters/30-meeting-mathlib/exercises/02-ex1-guess-check-use/GuessCheckUse.lean:26:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry nonneg_product pos_sum below_max nonneg_product_witness pos_sum_witness); fill the GAP regions next

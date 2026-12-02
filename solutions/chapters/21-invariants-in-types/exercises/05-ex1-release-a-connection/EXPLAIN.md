@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-05-ex1 · model answer
+
+`Pool.release` returns a pool, and every pool carries the proof `fits`, so the definition must prove that `p.inUse - 1 ≤ cap` before it can return anything. That is the cost of keeping the invariant inside the type: the operation owes the proof, not its caller. The proof comes from the old pool: `have hp := p.fits` puts `p.inUse ≤ cap` in the context, and `omega` knows that subtracting one on `Nat` never makes a number larger (at `0` it stays `0`). The two kills check the count itself, three to two and zero to zero; they are closed by `rfl`, because both sides compute to the same pool and any two proofs of the same `fits` are equal. The definition does not say which connection comes back, or that it was in use at all.

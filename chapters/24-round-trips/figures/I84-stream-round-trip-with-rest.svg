@@ -1,0 +1,70 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 482" role="img">
+  <title>The stream round trip hands back the bytes after the frame unchanged, for any such bytes, so reading a second frame uses the same fact again at a longer rest; the weak round trip has no output for those bytes and does not compose</title>
+  <desc>Three panels. Panel one, the stream form: a row of boxes on the wire, a length byte, then the payload, then a dashed box labelled "rest: any bytes". The first two boxes together are the encoding of the payload. An arrow labelled decodeFrame points down to what comes back: the payload, and the same rest, handed back unchanged. Panel two, two frames in a row: length byte, payload 1, length byte, payload 2, then the rest. A bracket marks everything after the first frame as the rest of step 1. Step 1 returns payload 1 and that longer rest, which still starts with the second frame. Step 2 reads that rest the same way and returns payload 2 and the original rest. The same fact is used twice, at two different rests. Panel three, the weak form, drawn small: a length byte and a payload go into decode, and only a payload comes out. A dashed box marked with a cross shows that there is no output for bytes after the frame, so a second frame has nowhere to go.</desc>
+  <text class="fig-label" x="8" y="16">STREAM FORM: one frame, then any bytes</text>
+  <rect class="fig-line" x="10" y="28" width="40" height="22"/>
+  <text class="fig-ink" x="30" y="43" text-anchor="middle">len</text>
+  <rect class="fig-line" x="50" y="28" width="120" height="22"/>
+  <text class="fig-ink" x="110" y="43" text-anchor="middle">payload</text>
+  <rect class="fig-fence" x="172" y="28" width="118" height="22"/>
+  <text class="fig-ink" x="231" y="43" text-anchor="middle">rest: any bytes</text>
+  <path class="fig-line" d="M10 56 V60 H170 V56"/>
+  <text class="fig-muted" x="90" y="73" text-anchor="middle">the encoding of payload</text>
+  <path class="fig-arrow" d="M150 80 V108"/>
+  <path class="fig-arrowhead" d="M146 103 L150 110 L154 103 Z"/>
+  <text class="fig-ink" x="158" y="98">decodeFrame</text>
+  <text class="fig-muted" x="8" y="131">out</text>
+  <rect class="fig-line" x="50" y="116" width="120" height="22"/>
+  <text class="fig-ink" x="110" y="131" text-anchor="middle">payload</text>
+  <rect class="fig-fence" x="172" y="116" width="118" height="22"/>
+  <text class="fig-ink" x="231" y="131" text-anchor="middle">the same rest</text>
+  <text class="fig-closed" x="231" y="154" text-anchor="middle">unchanged</text>
+  <path class="fig-line" d="M8 166 H292"/>
+  <text class="fig-label" x="8" y="182">COMPOSES: two frames in a row</text>
+  <rect class="fig-line" x="10" y="192" width="30" height="22"/>
+  <text class="fig-ink" x="25" y="207" text-anchor="middle">len</text>
+  <rect class="fig-line" x="40" y="192" width="80" height="22"/>
+  <text class="fig-ink" x="80" y="207" text-anchor="middle">payload 1</text>
+  <rect class="fig-line" x="122" y="192" width="30" height="22"/>
+  <text class="fig-ink" x="137" y="207" text-anchor="middle">len</text>
+  <rect class="fig-line" x="152" y="192" width="70" height="22"/>
+  <text class="fig-ink" x="187" y="207" text-anchor="middle">payload 2</text>
+  <rect class="fig-fence" x="224" y="192" width="66" height="22"/>
+  <text class="fig-ink" x="257" y="207" text-anchor="middle">rest</text>
+  <path class="fig-line" d="M122 220 V224 H290 V220"/>
+  <text class="fig-label" x="206" y="237" text-anchor="middle">rest of step 1</text>
+  <path class="fig-arrow" d="M80 220 V256"/>
+  <path class="fig-arrowhead" d="M76 251 L80 258 L84 251 Z"/>
+  <text class="fig-ink" x="74" y="242" text-anchor="end">step 1</text>
+  <rect class="fig-line" x="40" y="264" width="80" height="22"/>
+  <text class="fig-ink" x="80" y="279" text-anchor="middle">payload 1</text>
+  <rect class="fig-fence" x="122" y="262" width="168" height="26"/>
+  <text class="fig-ink" x="137" y="279" text-anchor="middle">len</text>
+  <text class="fig-ink" x="187" y="279" text-anchor="middle">payload 2</text>
+  <text class="fig-ink" x="257" y="279" text-anchor="middle">rest</text>
+  <path class="fig-line" d="M152 266 V284 M224 266 V284"/>
+  <path class="fig-arrow" d="M187 292 V320"/>
+  <path class="fig-arrowhead" d="M183 315 L187 322 L191 315 Z"/>
+  <text class="fig-ink" x="181" y="310" text-anchor="end">step 2</text>
+  <rect class="fig-line" x="152" y="328" width="70" height="22"/>
+  <text class="fig-ink" x="187" y="343" text-anchor="middle">payload 2</text>
+  <rect class="fig-fence" x="224" y="328" width="66" height="22"/>
+  <text class="fig-ink" x="257" y="343" text-anchor="middle">rest</text>
+  <text class="fig-muted" x="150" y="368" text-anchor="middle">the same fact, used at two different rests</text>
+  <path class="fig-line" d="M8 380 H292"/>
+  <text class="fig-label" x="8" y="396">WEAK FORM: nowhere to put the rest</text>
+  <rect class="fig-line" x="8" y="416" width="28" height="18"/>
+  <text class="fig-muted" x="22" y="429" text-anchor="middle">len</text>
+  <rect class="fig-line" x="36" y="416" width="60" height="18"/>
+  <text class="fig-muted" x="66" y="429" text-anchor="middle">payload</text>
+  <path class="fig-arrow" d="M100 425 H124"/>
+  <path class="fig-arrowhead" d="M119 421 L126 425 L119 429 Z"/>
+  <text class="fig-muted" x="113" y="412" text-anchor="middle">decode</text>
+  <rect class="fig-line" x="132" y="416" width="60" height="18"/>
+  <text class="fig-muted" x="162" y="429" text-anchor="middle">payload</text>
+  <g class="fig-card failed"><rect x="200" y="416" width="92" height="18"/></g>
+  <text class="fig-failed" x="246" y="429" text-anchor="middle">✗ no rest</text>
+  <text class="fig-failed" x="150" y="454" text-anchor="middle">a second frame has nowhere to go</text>
+  <text class="fig-muted" x="150" y="472" text-anchor="middle">dashed accent boxes: any bytes at all</text>
+</svg>

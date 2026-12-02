@@ -12,12 +12,22 @@
       "placements": [
         {
           "lesson": "25-01"
-        },
+        }
+      ],
+      "misread": "refinement means equal outputs on tests"
+    },
+    {
+      "id": "I87b",
+      "title": "The stuttering step as a square whose model side does not move (variant of I87)",
+      "form": [
+        "S"
+      ],
+      "placements": [
         {
           "lesson": "25-03"
         }
       ],
-      "misread": "refinement means equal outputs on tests"
+      "misread": "a stuttering step needs no proof"
     },
     {
       "id": "I88",
@@ -31,6 +41,19 @@
         }
       ],
       "misread": "the ring buffer needs its own spec"
+    },
+    {
+      "id": "I88b",
+      "title": "Why one subtraction is enough: i + n on a number line from 0 to 2 · cap (variant of I88)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-02"
+        }
+      ],
+      "misread": "wrap-around needs a division"
     },
     {
       "id": "I89",
@@ -57,6 +80,45 @@
         }
       ],
       "misread": "many passing cases make a proof"
+    },
+    {
+      "id": "I2501",
+      "title": "A ladder of squares: one square per operation, glued by induction",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-01"
+        }
+      ],
+      "misread": "each square is a separate test of one sequence"
+    },
+    {
+      "id": "I2501b",
+      "title": "A ladder of squares with a stuttering cell (variant of I2501)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-03"
+        }
+      ],
+      "misread": "a compaction breaks the ladder, so runs with compactions need a new proof from scratch"
+    },
+    {
+      "id": "I86b",
+      "title": "The model gap for the key-value store (variant of I86, chapter 24)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "25-05"
+        }
+      ],
+      "misread": "a proved spec and a passing oracle run make the shipped store verified"
     }
   ]
 }

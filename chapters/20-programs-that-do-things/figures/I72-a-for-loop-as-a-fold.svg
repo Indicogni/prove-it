@@ -1,0 +1,78 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 612" role="img">
+  <title>A for loop over a list is a fold: each pass maps the state and the next element to the next state</title>
+  <desc>Top part, labelled "The fold". Three rows, one per pass. In each row a state card on the left and an element card on the right both point into a card in the middle labelled "step". Row 1: acc₀ and c₁ go into step, which hands out acc₁; acc₁ starts row 2. Row 2: acc₁ and c₂ go into step, which hands out acc₂. Row 3: acc₂ and c₃ go into step, which hands out acc₃. Below the rows a card with a check mark says "acc₃ is the result". Under it a card writes the whole fold as one expression: foldl step acc₀ [c₁, c₂, c₃] equals step (step (step acc₀ c₁) c₂) c₃. Bottom part, a dashed fence labelled "The induction step". It shows one equation: foldl step acc (c :: cs) equals foldl step (step acc c) cs, with "step acc c" highlighted and marked "new start". Two cards follow. The first is dashed, with a cross and the words: hypothesis about acc only, does not fit the new start. The second is solid, with a check and the words: hypothesis for every acc, fits; generalize acc. Two last lines say: the claim for every acc is the loop's invariant, proved by ordinary induction on the list. A note says: a loop body takes the element, then the state; the step of foldl takes the state, then the element.</desc>
+  <defs>
+    <marker id="i72ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+
+  <text class="fig-label" x="10" y="16">THE FOLD</text>
+  <text class="fig-muted" x="40" y="34" text-anchor="middle">state</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">one pass</text>
+  <text class="fig-muted" x="255" y="34" text-anchor="middle">element</text>
+
+  <!-- row 1 -->
+  <g class="fig-card"><rect x="10" y="44" width="60" height="26" rx="6"/></g>
+  <text class="fig-goal" x="40" y="61" text-anchor="middle">acc₀</text>
+  <g class="fig-card"><rect x="110" y="44" width="80" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="61" text-anchor="middle">step</text>
+  <g class="fig-card"><rect x="230" y="44" width="50" height="26" rx="6"/></g>
+  <text class="fig-goal" x="255" y="61" text-anchor="middle">c₁</text>
+  <path class="fig-arrow" d="M70 57 L108 57" marker-end="url(#i72ah)"/>
+  <path class="fig-arrow" d="M230 57 L192 57" marker-end="url(#i72ah)"/>
+  <path class="fig-arrow" d="M140 70 L66 98" marker-end="url(#i72ah)"/>
+
+  <!-- row 2 -->
+  <g class="fig-card"><rect x="10" y="100" width="60" height="26" rx="6"/></g>
+  <text class="fig-goal" x="40" y="117" text-anchor="middle">acc₁</text>
+  <g class="fig-card"><rect x="110" y="100" width="80" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="117" text-anchor="middle">step</text>
+  <g class="fig-card"><rect x="230" y="100" width="50" height="26" rx="6"/></g>
+  <text class="fig-goal" x="255" y="117" text-anchor="middle">c₂</text>
+  <path class="fig-arrow" d="M70 113 L108 113" marker-end="url(#i72ah)"/>
+  <path class="fig-arrow" d="M230 113 L192 113" marker-end="url(#i72ah)"/>
+  <path class="fig-arrow" d="M140 126 L66 154" marker-end="url(#i72ah)"/>
+
+  <!-- row 3 -->
+  <g class="fig-card"><rect x="10" y="156" width="60" height="26" rx="6"/></g>
+  <text class="fig-goal" x="40" y="173" text-anchor="middle">acc₂</text>
+  <g class="fig-card"><rect x="110" y="156" width="80" height="26" rx="6"/></g>
+  <text class="fig-goal" x="150" y="173" text-anchor="middle">step</text>
+  <g class="fig-card"><rect x="230" y="156" width="50" height="26" rx="6"/></g>
+  <text class="fig-goal" x="255" y="173" text-anchor="middle">c₃</text>
+  <path class="fig-arrow" d="M70 169 L108 169" marker-end="url(#i72ah)"/>
+  <path class="fig-arrow" d="M230 169 L192 169" marker-end="url(#i72ah)"/>
+  <path class="fig-arrow" d="M140 182 L66 210" marker-end="url(#i72ah)"/>
+
+  <!-- result -->
+  <g class="fig-card closed"><rect x="10" y="212" width="170" height="26" rx="6"/></g>
+  <text class="fig-goal" x="95" y="229" text-anchor="middle">✓ acc₃ is the result</text>
+
+  <!-- the whole fold as one expression -->
+  <g class="fig-card"><rect x="10" y="254" width="280" height="46" rx="6"/></g>
+  <text class="fig-goal" x="20" y="272">foldl step acc₀ [c₁, c₂, c₃]</text>
+  <text class="fig-goal" x="20" y="290">= step (step (step acc₀ c₁) c₂) c₃</text>
+
+  <!-- the induction step -->
+  <rect class="fig-fence" x="6" y="322" width="288" height="182" rx="8"/>
+  <text class="fig-label" x="16" y="340">THE INDUCTION STEP</text>
+  <text class="fig-goal" x="20" y="362">foldl step acc (c :: cs)</text>
+  <text class="fig-goal" x="20" y="380">= foldl step <tspan class="fig-accent">(step acc c)</tspan> cs</text>
+  <path class="fig-line-accent" d="M106 385 L186 385"/>
+  <text class="fig-mid" x="149" y="399" text-anchor="middle">new start</text>
+
+  <g class="fig-card failed"><rect x="16" y="410" width="268" height="36" rx="6"/></g>
+  <text class="fig-failed" x="26" y="425">✗ hypothesis about acc only:</text>
+  <text class="fig-muted" x="26" y="440">does not fit the new start</text>
+
+  <g class="fig-card closed"><rect x="16" y="452" width="268" height="36" rx="6"/></g>
+  <text class="fig-closed" x="26" y="467">✓ hypothesis for every acc: fits</text>
+  <text class="fig-mid" x="26" y="482">generalize acc</text>
+
+  <text class="fig-muted" x="150" y="528" text-anchor="middle">the claim for every acc is</text>
+  <text class="fig-muted" x="150" y="542" text-anchor="middle">the loop's invariant, proved by</text>
+  <text class="fig-muted" x="150" y="556" text-anchor="middle">ordinary induction on the list</text>
+  <text class="fig-ink" x="150" y="576" text-anchor="middle">note: a loop body takes</text>
+  <text class="fig-ink" x="150" y="590" text-anchor="middle">(element, state); foldl's step</text>
+  <text class="fig-ink" x="150" y="604" text-anchor="middle">takes (state, element)</text>
+</svg>

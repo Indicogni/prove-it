@@ -1,0 +1,5 @@
+24-01-ex2  FrameRoundTrip.lean  (theorem roundTrip_decodeExact, statement RoundTrip)
+elaborated: no errors
+chapters/24-round-trips/exercises/01-ex2-state-the-round-trip/FrameRoundTrip.lean:30:4: warning: declaration uses `sorry`
+chapters/24-round-trips/exercises/01-ex2-state-the-round-trip/FrameRoundTrip.lean:35:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

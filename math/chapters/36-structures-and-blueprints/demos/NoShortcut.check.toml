@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# 36-05 read-the-error: forbid by absence (AUTHORING §7.8). Under these four imports Lagrange's
+# theorem (`Subgroup.card_subgroup_dvd_card`), `Subgroup.zpowers` and `IsCyclic` exist, while
+# Mathlib's `isCyclic_of_prime_card` (and `zpowers_eq_top_of_prime_card`,
+# `Subgroup.eq_bot_or_eq_top_of_prime_card`, `mem_zpowers_of_prime_card`) do not: they live in
+# `Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup`, which none of the four imports reaches
+# (checked in a scratch file with `Lean.Environment.contains`, 2026-12-01).
+expect = "error unknown-identifier"

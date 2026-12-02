@@ -57,6 +57,72 @@
         }
       ],
       "misread": "decode accepts only encoder output"
+    },
+    {
+      "id": "I2401",
+      "title": "Constructors are injective and disjoint: what `injection` takes apart",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-03"
+        }
+      ],
+      "misread": "injection works on any function"
+    },
+    {
+      "id": "I2402",
+      "title": "Generalize what the step changes: the input and the chunk shrink, the rest stays",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-03"
+        }
+      ],
+      "misread": "the induction hypothesis follows the tail by itself"
+    },
+    {
+      "id": "I2403",
+      "title": "Two halves of a codec: round trip and canonicity",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-04"
+        }
+      ],
+      "misread": "either half gives the other"
+    },
+    {
+      "id": "I2404",
+      "title": "A frame and a TLV record, byte by byte",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "24-01"
+        }
+      ],
+      "misread": "the length counts its own header bytes"
+    },
+    {
+      "id": "I2405",
+      "title": "LEB128: seven bits per byte, low group first, a flag on top",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "chapter": "24",
+          "item": "gate-twin"
+        }
+      ],
+      "misread": "the most significant group comes first"
     }
   ]
 }

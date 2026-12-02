@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# CP3-M states task 2: a teammate's attempt, shipped as data for the task. The answers and what
+# the states show are in the protected mirror:
+# math/solutions/checkpoints/CP3M-after-33/states/2-the-factor-that-had-to-be-even/
+expect = "sorry two_dvd_mul_succ"
+search = true

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# 26-04 core (stage IV, kills item, §5.1 kind 5): the learner writes `NoStale` over the data the
+# storage keeps. Three supplied models: the fenced `Step`, the old unfenced `StepU` (raises `stale`
+# on its old-token path) and the teammate's flagless `StepF` (GhostFlag's storage). The `stale`
+# field is in the vocabulary on purpose, so the kills, not the vocabulary, reject a statement
+# about the flag. `kills_stale_under` quantifies over the rest of the log, so a statement that holds
+# only for short logs fails it (the length-bounded mutant in the protected mirror).
+expect          = "sorry NoStale holds_fenced kills_unfenced kills_flagless holds_in_order kills_stale_under kills_skip_back holds_fenced_witness"
+goal            = "pass"
+learner_defs    = ["NoStale"]
+locked          = ["holds_fenced", "kills_unfenced", "kills_flagless", "holds_in_order", "kills_stale_under", "kills_skip_back", "holds_fenced_witness"]
+kills           = ["holds_fenced", "holds_fenced_witness", "kills_unfenced", "kills_flagless", "holds_in_order", "kills_stale_under", "kills_skip_back"]
+vocabulary      = ["Store", "Store.issued", "Store.sent", "Store.fence", "Store.accepted", "Store.stale", "Bool", "List", "Nat", "Membership.mem"]
+witness         = ["holds_fenced_witness"]
+witness_applies = { holds_fenced_witness = "holds_fenced" }
+hypotheses      = "all-used"

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 23-02: three #guard tests at ordinary sizes pass; near the top, lo + hi wraps and the "midpoint"
+# is about 2^63, far below lo (the salvaged safeMidU64 input pair, AUTHORING §15 row 9). Pinned.
+expect = "pass"

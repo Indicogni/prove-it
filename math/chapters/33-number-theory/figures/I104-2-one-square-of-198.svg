@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 313" role="img">
+  <title>Frame 2: one 198-square fits, and a 198 by 54 strip is left: the pair (198, 54)</title>
+  <desc>Frame 2 of 6. One square of side 198 is cut from the left of the 252 by 198 rectangle and shaded. The strip left on the right, 54 wide and 198 tall, is outlined in the accent colour: it is the next pair, (198, 54). Below: 252 = 1 × 198 + 54.</desc>
+  <text class="fig-tag" x="12" y="15">STEP 1: SQUARES OF SIDE 198</text>
+  <text class="fig-muted" x="156" y="36" text-anchor="middle">252</text>
+  <text class="fig-muted" x="26" y="145" text-anchor="end">198</text>
+  <rect class="fig-fill" x="30" y="42" width="198" height="198"/>
+  <rect class="fig-line" x="30" y="42" width="198" height="198"/>
+  <text x="129" y="145" text-anchor="middle">198</text>
+  <rect class="fig-line-accent" x="228" y="42" width="54" height="198"/>
+  <text class="fig-goal" x="150" y="258" text-anchor="middle">pair (a, b) = (198, 54)</text>
+  <text x="150" y="273" text-anchor="middle">252 = 1 × 198 + 54</text>
+  <text class="fig-muted" x="150" y="288" text-anchor="middle">one 198-square; a 198 × 54 strip is left</text>
+</svg>

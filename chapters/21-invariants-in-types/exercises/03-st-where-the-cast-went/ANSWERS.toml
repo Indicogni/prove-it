@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md has the questions in full.
+
+# 1. After `split at hWrap` (anchor r2), how does Lean print `cur.val`?
+[print_r2]
+answer = ""
+
+# 2. In the first goal after r2 (case isTrue), write the type of the hypothesis `split` added.
+[true_type_r2]
+answer = ""
+
+# 3. In the second goal after r2 (case isFalse), write the type of that hypothesis.
+[false_type_r2]
+answer = ""
+
+# 4. In the second goal after r2, write the type of `hWrap` exactly as Lean prints it.
+[wrap_type_r2]
+answer = ""
+
+# 5. After `have := cur.isLt` (anchor r4), write the type of `this`.
+[this_type_r4]
+answer = ""

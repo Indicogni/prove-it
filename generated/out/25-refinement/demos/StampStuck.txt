@@ -1,0 +1,11 @@
+25-refinement/demos/StampStuck  StampStuck.lean
+elaborated: 1 error (line 31: omega could not prove the goal:)
+chapters/25-refinement/demos/StampStuck.lean:31:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑rest.length
+ b := ↑(stamp (next + 1) rest).length
+as expected: error omega-failed

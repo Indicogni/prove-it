@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 36-05, blueprint stage 2: the three leaves and the main theorem are proved; card_zpowers_eq and
+# zpowers_eq_top are still `sorry`. Lean warns on those two only; the main theorem has no `sorry`
+# of its own and still depends on `sorryAx` through zpowers_eq_top (status "blocked" in the
+# Blueprint Viewer data). 36-05-st reads this stage with `./prove deps`.
+expect = "sorry card_zpowers_eq zpowers_eq_top isCyclic_of_card_prime"

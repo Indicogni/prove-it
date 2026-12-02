@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" role="img">
+  <title>Frame 3: from max N₁ N₂ on, both promises hold, and the two errors, each below ε/2, stack to less than ε, so every term of the sum lies within ε of A + B</title>
+  <desc>Stepped figure, frame 3 of 4. Dots for the terms of the sum a + b. A shaded band of half-width ε surrounds the line at A + B, its edges dashed: this band is the goal. Two vertical lines: a dotted, muted one at N₁ and a solid accent one at the later threshold, labelled max N₁ N₂. Before max N₁ N₂ the dots are muted: one of the two promises is not yet in force, so the sum may be anywhere, inside or outside. From max N₁ N₂ on every dot lies inside the band. At one of those indices a stacked bar rises from A + B to the dot: its lower part is a's error, below ε/2, and its upper part is b's error, below ε/2, so the whole bar is below ε. Under the plot: from max N₁ N₂ on, both promises hold: ε/2 + ε/2 = ε.</desc>
+  <rect class="fig-fill" x="72" y="40" width="220" height="100"/>
+  <path class="fig-fence" d="M72 40 H292 M72 140 H292"/>
+  <path class="fig-line" d="M72 90 H292"/>
+  <text class="fig-ink" x="68" y="44" text-anchor="end">A+B + ε</text>
+  <text class="fig-goal" x="68" y="94" text-anchor="end">A + B</text>
+  <text class="fig-ink" x="68" y="144" text-anchor="end">A+B − ε</text>
+  <path class="fig-open" d="M161 20 V162"/>
+  <text class="fig-muted" x="161" y="14" text-anchor="middle">N₁</text>
+  <path class="fig-line-accent" d="M197 20 V162"/>
+  <text class="fig-label" x="197" y="176" text-anchor="middle">max N₁ N₂</text>
+  <circle class="fig-muted" cx="80" cy="30" r="2.8"/>
+  <circle class="fig-muted" cx="98" cy="118" r="2.8"/>
+  <circle class="fig-muted" cx="116" cy="70" r="2.8"/>
+  <circle class="fig-muted" cx="134" cy="26" r="2.8"/>
+  <circle class="fig-muted" cx="152" cy="156" r="2.8"/>
+  <circle class="fig-muted" cx="170" cy="104" r="2.8"/>
+  <circle class="fig-muted" cx="188" cy="152" r="2.8"/>
+  <circle class="fig-dot" cx="206" cy="64" r="2.8"/>
+  <circle class="fig-dot" cx="224" cy="112" r="2.8"/>
+  <circle class="fig-dot" cx="242" cy="74" r="2.8"/>
+  <circle class="fig-dot" cx="260" cy="101" r="2.8"/>
+  <circle class="fig-dot" cx="278" cy="82" r="2.8"/>
+  <rect class="fig-accent" x="203" y="78" width="6" height="12"/>
+  <rect class="fig-muted" x="203" y="66" width="6" height="12"/>
+  <text class="fig-label" x="214" y="88">a</text>
+  <text class="fig-label" x="214" y="75">b</text>
+  <path class="fig-arrow" d="M72 162 H288"/>
+  <path class="fig-arrowhead" d="M292 162 l-6 -3 v6 z"/>
+  <text class="fig-muted" x="292" y="176" text-anchor="end">index n</text>
+  <text class="fig-tag" x="8" y="14">THE SUM a + b</text>
+  <text class="fig-muted" x="132" y="190" text-anchor="middle">before max N₁ N₂: one promise is missing</text>
+  <text class="fig-ink" x="150" y="206" text-anchor="middle">from max N₁ N₂ on: a's error + b's error,</text>
+  <text class="fig-label" x="150" y="222" text-anchor="middle">each below ε/2, stack to less than ε</text>
+</svg>

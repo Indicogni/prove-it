@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 21-03-ex1 · model answer
+
+`prevSlot` returns a `Fin cap`, so each branch must build a pair: a number and a proof that it is below `cap`. An `if` that names its proof, `if h : 0 < cur.val`, splits the two cases. When `cur` is past slot 0 the result is `⟨cur.val - 1, by omega⟩`: `omega` knows that `cur.val` is below `cap`, because `cur` is a `Fin cap`, so one less is below `cap` too. At slot 0 the result is the last slot, `⟨cap - 1, by omega⟩`, and here `omega` needs `hCap`: with no slot at all there is no last slot to return. The literal `0` would not do as a result for an arbitrary `cap`, since `Fin 0` has no values; the evaluations are closed by `rfl` because both sides compute to the same pair, and Lean ignores which proof each pair carries.

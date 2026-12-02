@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 22-03 repair: invariant `tries ≤ limit` survives the last pass and gives the exit. Anchors r1-r4
+# for the three obligations (state views).
+expect = "pass"

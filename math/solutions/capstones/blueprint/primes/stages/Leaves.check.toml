@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Blueprint capstone, option (a), blueprint stage 2: the leaves (nodes 1, 2, 4, 5) proved, node 3
+# `sorry`, the main theorem and the bridge written and blocked. Second stage of the Blueprint
+# Viewer model labs/models/blueprint-viewer/capstone-blueprint-primes.json.
+expect = "sorry exists_prime_dvd_mod_four_eq_three exists_prime_mod_four_eq_three_gt infinite_setOfPred_prime_mod_four_eq_three"

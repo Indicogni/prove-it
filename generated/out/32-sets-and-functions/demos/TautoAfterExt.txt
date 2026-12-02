@@ -1,0 +1,9 @@
+32-sets-and-functions/demos/TautoAfterExt  TautoAfterExt.lean
+elaborated: 1 error (line 16: Tactic `tauto` failed)
+math/chapters/32-sets-and-functions/demos/TautoAfterExt.lean:16:2: error: Tactic `tauto` failed
+
+User : Type u_1
+owners editors suspended : Set User
+u : User
+⊢ u ∈ (owners ∪ editors) \ suspended ↔ u ∈ owners \ suspended ∪ editors \ suspended
+as expected: error unclassified Tactic `tauto` failed

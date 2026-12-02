@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 33-01, territory mode: the three zero goals (z1 to z3) settle commit a; at each anchor of examples/DvdTerritory.lean exactly one candidate closes the goal (the widget asks for one), and every other candidate fails for a reason the lesson teaches: a number is not a proof (z1), contradiction needs an impossible hypothesis (z1, z2), intro opens a negation and leaves False (z2, t2), a wrong witness (z3, t1; 30031 / 60 is commit b's floor division), omega reads neither primality (t2) nor a variable divisor (t4), norm_num leaves a goal with a variable unchanged (t3, t4), decide refuses a statement with a variable (t3, t4). decide is not a candidate at t2 while the worker stops on its recursion-limit error (DECISIONS/open-33-01-split-mastery.md section 2). ./prove dev labs runs every candidate where the file's own step starts and writes generated/labs/tactic-predictor/33-number-theory/examples/DvdTerritory.json. plausible is never a candidate: its runs are random. Prompts are neutral: they name no territory.",
+  "mode": "territory",
+  "anchors": [
+    {
+      "anchor": "z1",
+      "prompt": "Which candidate closes it?",
+      "candidates": [
+        "decide",
+        "contradiction",
+        "exact 0 / 0"
+      ]
+    },
+    {
+      "anchor": "z2",
+      "prompt": "Which candidate closes it?",
+      "candidates": [
+        "contradiction",
+        "decide",
+        "intro h"
+      ]
+    },
+    {
+      "anchor": "z3",
+      "prompt": "Which candidate closes it?",
+      "candidates": [
+        "exact ⟨5, rfl⟩",
+        "exact ⟨1, rfl⟩",
+        "exact ⟨0, rfl⟩"
+      ]
+    },
+    {
+      "anchor": "t1",
+      "prompt": "Which candidate closes it?",
+      "candidates": [
+        "exact ⟨59, by norm_num⟩",
+        "exact ⟨509, by norm_num⟩",
+        "exact ⟨30031 / 60, by norm_num⟩"
+      ]
+    },
+    {
+      "anchor": "t2",
+      "prompt": "Which candidate closes it?",
+      "candidates": [
+        "omega",
+        "intro h",
+        "norm_num"
+      ]
+    },
+    {
+      "anchor": "t3",
+      "prompt": "Which candidate closes it?",
+      "candidates": [
+        "decide",
+        "norm_num",
+        "omega"
+      ]
+    },
+    {
+      "anchor": "t4",
+      "prompt": "Which candidate closes it?",
+      "candidates": [
+        "decide",
+        "norm_num",
+        "omega",
+        "exact Dvd.dvd.mul_left h 2"
+      ]
+    }
+  ]
+}

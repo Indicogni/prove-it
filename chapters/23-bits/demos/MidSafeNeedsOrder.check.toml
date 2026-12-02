@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 23-04 read-the-error: without lo ≤ hi, `hi - lo` wraps and the "midpoint" leaves the range; the
+# counterexample has lo > hi. The precondition is part of the contract, so it belongs in the
+# statement (and in the caller's code). Pinned (kind missing, open-23-engine-requests §2).
+expect = "sorry MidSafeNeedsOrder.midSafe_in_range_any"
+version_scoped = true

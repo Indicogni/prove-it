@@ -1,0 +1,4 @@
+36-04-ex2  UnitsModTen.lean  (theorem units_mod_ten)
+elaborated: no errors
+math/chapters/36-structures-and-blueprints/exercises/04-ex2-units-mod-ten/UnitsModTen.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry units_mod_ten); fill the GAP regions next

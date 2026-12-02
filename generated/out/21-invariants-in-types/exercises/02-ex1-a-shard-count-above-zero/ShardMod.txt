@@ -1,0 +1,9 @@
+21-02-ex1  ShardMod.lean  (theorem shardOf_lt, theorem kills_17, theorem kills_4, theorem kills_0, theorem kills_100, def shardOf)
+elaborated: no errors
+chapters/21-invariants-in-types/exercises/02-ex1-a-shard-count-above-zero/ShardMod.lean:20:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/02-ex1-a-shard-count-above-zero/ShardMod.lean:25:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/02-ex1-a-shard-count-above-zero/ShardMod.lean:31:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/02-ex1-a-shard-count-above-zero/ShardMod.lean:37:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/02-ex1-a-shard-count-above-zero/ShardMod.lean:43:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/02-ex1-a-shard-count-above-zero/ShardMod.lean:49:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry shardOf shardOf_lt kills_17 kills_4 kills_0 kills_100 shardOf_lt_witness); fill the GAP regions next

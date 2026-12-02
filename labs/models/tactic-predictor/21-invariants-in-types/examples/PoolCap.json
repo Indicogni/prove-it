@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "_comment": "Tactic Predictor model for lesson 21-05: the first move on the goal of inUse_le_three, anchor q1 (a pool whose capacity sits in its type, and h : cap = 3). ./prove dev labs runs each candidate where the file's own step starts and writes generated/labs/tactic-predictor/21-invariants-in-types/examples/PoolCap.json.",
+  "anchors": [
+    {
+      "anchor": "q1",
+      "prompt": "Which first move keeps the goal provable?",
+      "candidates": ["rw [h]", "rw [h] at pool", "subst h", "omega", "exact pool.fits", "simp [h]"]
+    }
+  ]
+}

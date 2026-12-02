@@ -1,0 +1,3 @@
+26-state-machines/demos/OmegaStructLiteral  OmegaStructLiteral.lean
+elaborated: no errors
+as expected: sorry no_leader_then_one

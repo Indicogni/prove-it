@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 36-00-ex2. The first accepted form is the one the README asks for. Every
+# verdict is checked in ../../GroupsOnPaperEvidence.lean (`decide` in ZMod 5 and DihedralGroup 4;
+# ℤ by a short proof). Fixer round 1: the candidates now fail first on each of closure,
+# associativity, identity and inverse, so the lesson's headline belief (identity-enough) is tested.
+# Plausible wrong answers and what they show: a_mod5 = "inverse" (no inverse of 2 spotted: 3 * 2
+# leaves 1 modulo 5); b_mod5_with_zero = "group" (closed, associative, with the identity 1, so it
+# looks like a group; 0 has no inverse; local tag identity-enough); c_two_rotations = "group" (the
+# subset holds the identity; local tag subgroup-any-subset); d_four_moves = "closure" (s0 * s2 = r2
+# is in the set); e_subtraction = "identity" (0 is only a right identity, but associativity comes
+# first in the README's order) or "group"; f_even_products = "inverse" (2 has no inverse, but there
+# is no identity to be an inverse for: 1 is odd).
+
+[a_mod5]
+answer = ["group", "Group"]
+lesson = "36-00"
+hint = "multiply each pair and keep the remainder; does 0 ever come out, and which value times 2 leaves 1?"
+
+[b_mod5_with_zero]
+answer = ["inverse", "Inverse", "inverses", "Inverses"]
+lesson = "36-00"
+hint = "closure and associativity hold, and 1 is still an identity; now look at the row of 0 in the table: does any product in it give 1?"
+
+[c_two_rotations]
+answer = ["closure", "Closure"]
+lesson = "36-00"
+hint = "do r1 twice: which move is that, and is it in the set?"
+
+[d_four_moves]
+answer = ["group", "Group"]
+lesson = "36-00"
+hint = "fill the four-by-four table of the set from the lesson's table; does every entry stay inside, does r0 sit in it, and does each row contain r0?"
+
+[e_subtraction]
+answer = ["associativity", "Associativity"]
+lesson = "36-00"
+hint = "go through the requirements in the README's order and stop at the first that fails; try three integers such as 1, 2 and 3"
+
+[f_even_products]
+answer = ["identity", "Identity"]
+lesson = "36-00"
+hint = "an identity e would need e * 2 = 2; which integer is that, and is it in the set?"

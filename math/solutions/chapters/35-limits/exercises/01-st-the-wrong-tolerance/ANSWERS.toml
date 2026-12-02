@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-01-st (demos/AboveEpsilon.lean, theorem recip_tendsTo_zero).
+
+[wrong_step]
+answer = ["a2", "obtain ⟨N, hN⟩ := exists_nat_gt ε", "obtain ⟨N,hN⟩ := exists_nat_gt ε"]
+lesson = "35-01"
+hint = "the last goal compares 1 / ε with ↑n + 1; which hypothesis was meant to bound 1 / ε, and what does it bound instead?"
+
+[failing_n]
+answer = ["1"]
+lesson = "35-01"
+hint = "with ε = 1/2 the last goal reads 2 < ↑n + 1; try the smallest index n ≥ N."

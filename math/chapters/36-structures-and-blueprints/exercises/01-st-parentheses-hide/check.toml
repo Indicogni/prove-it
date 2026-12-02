@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 36-01-st read the state: three answers about demos/ParenthesesHide.lean, graded against the
+# protected ANSWERS.toml in the solutions mirror, and one fix file with one GAP.
+expect     = "sorry cancel_on_right"
+goal       = "pass"
+locked     = ["cancel_on_right"]
+witness    = "none reason=the theorem has no hypotheses beyond the MyGroup instance, which examples/RotMyGroup.lean shows exists"
+hypotheses = "all-used"
+tactics_require = { cancel_on_right = ["rw"] }

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-05. `gcongr` builds an ordinary proof term from a
+# monotonicity lemma: `mul_le_mul_of_nonneg_right h hc` for multiplying by `c`, and
+# `pow_le_pow_left₀ hx h 2` for squaring. Each lemma has the side condition `0 ≤ …` as an argument,
+# which is why `gcongr` asks for it (demos/GcongrSideGoal.lean). `scale_by_square` passes with no
+# fact about `x`: `gcongr` discharges `0 ≤ x ^ 2` with `positivity`. `strict_closes` passes: a main
+# goal `a ≤ b` is closed by a hypothesis `a < b` (the strict version). The cards are pinned with lax
+# whitespace because the worker (100 columns) and the editor (120) wrap them differently
+# (DECISIONS/open-31-engine-requests.md §2).
+expect = "pass"

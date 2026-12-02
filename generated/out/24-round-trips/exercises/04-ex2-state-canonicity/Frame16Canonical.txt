@@ -1,0 +1,5 @@
+24-04-ex2  Frame16Canonical.lean  (theorem canonical_decodeFrame16, statement Canonical)
+elaborated: no errors
+chapters/24-round-trips/exercises/04-ex2-state-canonicity/Frame16Canonical.lean:97:4: warning: declaration uses `sorry`
+chapters/24-round-trips/exercises/04-ex2-state-canonicity/Frame16Canonical.lean:102:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

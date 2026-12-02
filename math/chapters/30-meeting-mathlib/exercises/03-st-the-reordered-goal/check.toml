@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 30-03-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
+# demos/SwapNamed.lean (anchor n1), and the failed search after its rewrite; answers are in the
+# protected mirror. The proof needs a restatement before the lemma fits, so rw is required and the
+# search tactics are refused.
+expect          = "sorry two_mul_swapped"
+goal            = "pass"
+locked          = ["two_mul_swapped"]
+witness         = "none reason=no hypotheses: the statement holds for every pair of real numbers"
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_require = { two_mul_swapped = ["rw"] }

@@ -1,0 +1,5 @@
+22-05-ex3  PeakWithVcgen.lean  (theorem peak_upper, theorem peak_attained)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/05-ex3-peak-with-vcgen/PeakWithVcgen.lean:27:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/05-ex3-peak-with-vcgen/PeakWithVcgen.lean:34:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry peak_upper peak_attained); fill the GAP regions next

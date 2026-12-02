@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# Lesson 35-01, the M18 callout. In `TendsTo'` the threshold comes first, so at the first line no
+# `ε` exists yet: "Unknown identifier `ε`". The statement is false for recip (35-01 refutes it).
+expect = "error unknown-identifier"

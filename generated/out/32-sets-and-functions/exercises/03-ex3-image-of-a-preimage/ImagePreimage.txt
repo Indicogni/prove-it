@@ -1,0 +1,4 @@
+32-03-ex3  ImagePreimage.lean  (theorem image_preimage_of_surjective)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/03-ex3-image-of-a-preimage/ImagePreimage.lean:17:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry image_preimage_of_surjective image_preimage_witness); fill the GAP regions next

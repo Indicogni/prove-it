@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# 25-03 warm-up (blank proofs of supplied statements, fade stage IV). Two locked theorems about the
+# write log's compaction; the key lemma is supplied and proved outside the gaps.
+expect     = "sorry compactLog_length view_compact"
+goal       = "pass"
+locked     = ["compactLog_length", "view_compact"]
+witness    = "none reason=no hypotheses: both theorems are about every log and every store"
+hypotheses = "all-used"
+# fun_induction, `induction … using compactLog.induct` and a term that applies `compactLog.induct` all
+# generalize the accumulator for the learner; the item practises doing it by hand.
+tactics_deny = ["fun_induction", "induction-using"]
+forbid_local = { compactLog_length = ["compactLog.induct", "compactLog.induct_unfolding"] }

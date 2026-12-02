@@ -1,0 +1,5 @@
+32-01-st  BelowFixed.lean  (theorem three_below_five, theorem below_mono)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/01-st-the-captured-name/BelowFixed.lean:16:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/01-st-the-captured-name/BelowFixed.lean:22:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry three_below_five below_mono); fill the GAP regions next

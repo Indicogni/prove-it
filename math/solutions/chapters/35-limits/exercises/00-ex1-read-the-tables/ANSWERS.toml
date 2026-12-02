@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of 35-00-ex1. The first accepted form is the one the README asks for.
+# spike_within_10 equals the generated fact 35-limits/demos/FirstTerms#spike10 (the first index at
+# which the running mean minus 120 drops below 10, computed over ℚ).
+# Plausible wrong answers and what they show: recip_index_4 = "1/4" (the term with index n read as
+# 1/n; local tag off-by-one-index), spike_within_10 = "87" (880/88 = 10 is not below 10: the
+# inequality is strict) or "89", alt_within_half_of_1 = "yes" (the terms return to 1 infinitely
+# often, but never stay: every odd index gives -1).
+
+[recip_index_4]
+answer = ["1/5", "1 / 5", "0.2"]
+lesson = "35-00"
+hint = "indices start at 0, so the term with index n is 1/(n + 1); count from the first term, which has index 0"
+
+[spike_within_10]
+answer = ["88", "N = 88", "N=88"]
+lesson = "35-00"
+hint = "you need 880/(N + 1) < 10; multiply out and solve for N, and keep the inequality strict: a mean of exactly 130 ms is not within 10 ms"
+
+[alt_within_half_of_1]
+answer = ["no", "No"]
+lesson = "35-00"
+hint = "from any index on, there is an odd index; what is the term there, and how far is it from 1?"

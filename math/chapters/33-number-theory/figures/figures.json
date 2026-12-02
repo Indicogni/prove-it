@@ -7,8 +7,7 @@
       "id": "I104",
       "title": "Euclid's algorithm trace",
       "form": [
-        "F",
-        "G"
+        "F"
       ],
       "placements": [
         {
@@ -58,6 +57,58 @@
         }
       ],
       "misread": "the product plus one is prime"
+    },
+    {
+      "id": "I105b",
+      "title": "Powers on a prime clock",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "33-05"
+        }
+      ],
+      "misread": "every nonzero residue comes back to 1, whatever the modulus"
+    },
+    {
+      "id": "I3301",
+      "title": "The toy key on two clocks",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "33-05"
+        }
+      ],
+      "misread": "a message that shares a factor with the modulus breaks the round trip"
+    },
+    {
+      "id": "I3302",
+      "title": "Last digits as ten cases",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "33-04"
+        }
+      ],
+      "misread": "interval_cases checks infinitely many numbers one by one"
+    },
+    {
+      "id": "I3303",
+      "title": "The measure shrinks",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "33-02"
+        }
+      ],
+      "misread": "Lean sees that the measure shrinks without being told"
     }
   ]
 }

@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MIT
+# 34-01 read-the-error: `.card` on a `Set`. Field notation looks for `Set.card`, which does not
+# exist; the Finset function is `Finset.card`, and the Set function is `Set.ncard`.
+expect = "error invalid-field"

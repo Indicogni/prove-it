@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 21-05, M29 callout source. After `rw [h] at pool` the context holds `pool✝ : Pool cap` (the old
+# hypothesis, which the goal still mentions and which source text cannot name) and a new
+# `pool : Pool 3`. `rename_i` (11-06) would name it; `subst h` avoids the copy.
+expect = "sorry inUse_le_three"

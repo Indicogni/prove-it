@@ -1,0 +1,3 @@
+23-bits/demos/ThreeAttempts  ThreeAttempts.lean
+elaborated: no errors
+as expected: sorry ThreeAttempts.attempt_a ThreeAttempts.attempt_b

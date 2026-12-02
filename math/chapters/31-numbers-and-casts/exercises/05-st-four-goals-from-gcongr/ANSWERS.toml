@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Write each answer between the quotes. README.md asks the questions.
+
+[side_case]
+answer = ""
+
+[wrong_pair_case]
+answer = ""
+
+[which_follow]
+answer = ""
+
+[fix]
+answer = ""

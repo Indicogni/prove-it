@@ -1,0 +1,5 @@
+35-05-ex2  DischargeTheHypotheses.lean  (theorem rise_bdd, theorem rise_sup)
+elaborated: no errors
+math/chapters/35-limits/exercises/05-ex2-discharge-the-hypotheses/DischargeTheHypotheses.lean:56:8: warning: declaration uses `sorry`
+math/chapters/35-limits/exercises/05-ex2-discharge-the-hypotheses/DischargeTheHypotheses.lean:62:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry rise_bdd rise_sup); fill the GAP regions next

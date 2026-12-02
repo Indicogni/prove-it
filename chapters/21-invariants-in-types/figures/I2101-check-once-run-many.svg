@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 402" role="img">
+  <title>Lean checks every proof once, before the program exists; the program then runs many times, and only checks such as if, ? and ! act on its data</title>
+  <desc>A timeline from top to bottom, with a line down the left edge. First, you write the file: code and proofs. Second, the first moment, drawn in the accent: Lean checks the file once, every definition and every proof, for every input the program will ever see. Third, the compiler turns the definitions into a program and drops every proof. Fourth, the second moment: the program runs, drawn as a stack of three cards because it runs many times, each time on new data such as a request, a config value or a log line. Inside the stack: an if h : decides its condition on this data, a ? read checks the index and may give none, a ! read checks the index and may panic. A note beside the first moment says a proof lives here, and beside the second that a check lives here. Last line: a proof is checked once and covers every run; a check runs every time.</desc>
+  <defs>
+    <marker id="i2101a" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <line class="fig-line" x1="14" y1="20" x2="14" y2="350"/>
+  <circle class="fig-dot" cx="14" cy="38" r="3"/>
+  <circle class="fig-dot" cx="14" cy="104" r="3"/>
+  <circle class="fig-dot" cx="14" cy="182" r="3"/>
+  <circle class="fig-dot" cx="14" cy="262" r="3"/>
+
+  <g class="fig-card"><rect x="28" y="22" width="262" height="34" rx="4"/></g>
+  <text class="fig-goal" x="40" y="43">1. you write code and proofs</text>
+
+  <path class="fig-arrow" d="M159 56 L159 76" marker-end="url(#i2101a)"/>
+  <rect class="fig-line-accent" x="28" y="78" width="262" height="58" rx="6"/>
+  <text class="fig-label" x="40" y="94">FIRST MOMENT, ONCE</text>
+  <text class="fig-goal" x="40" y="110">2. Lean checks the file</text>
+  <text class="fig-accent" x="40" y="126">every proof, for every input</text>
+
+  <path class="fig-arrow" d="M159 136 L159 156" marker-end="url(#i2101a)"/>
+  <g class="fig-card"><rect x="28" y="158" width="262" height="48" rx="4"/></g>
+  <text class="fig-goal" x="40" y="178">3. the compiler builds a program</text>
+  <text class="fig-muted" x="40" y="194">and drops every proof</text>
+
+  <path class="fig-arrow" d="M159 206 L159 226" marker-end="url(#i2101a)"/>
+  <rect class="fig-open" x="40" y="228" width="250" height="104" rx="6"/>
+  <rect class="fig-open" x="34" y="234" width="250" height="104" rx="6"/>
+  <g class="fig-card"><rect x="28" y="240" width="250" height="104" rx="6"/></g>
+  <text class="fig-label" x="40" y="256">SECOND MOMENT, MANY TIMES</text>
+  <text class="fig-goal" x="40" y="272">4. the program runs on new data</text>
+  <text class="fig-ink" x="48" y="292">if h : decides its condition</text>
+  <text class="fig-ink" x="48" y="308">xs[i]? checks, may give none</text>
+  <text class="fig-ink" x="48" y="324">xs[i]! checks, may panic</text>
+
+  <text class="fig-goal" x="150" y="372" text-anchor="middle">a proof: checked once, covers every run;</text>
+  <text class="fig-goal" x="150" y="388" text-anchor="middle">a check: runs every time</text>
+</svg>

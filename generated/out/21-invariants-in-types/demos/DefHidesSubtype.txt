@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/DefHidesSubtype  DefHidesSubtype.lean
+elaborated: no errors
+as expected: sorry eq_of_val_d below_d

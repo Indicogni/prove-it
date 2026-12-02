@@ -1,0 +1,70 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" role="img">
+  <title>The two-square inequality, the core of AM–GM, comes from a square that is never negative (the area picture needs a &gt; b &gt; 0, the algebra holds for every real), and squaring both sides of x ≤ y is safe only when x is not negative</title>
+  <desc>Top panel, for lengths a &gt; b &gt; 0: a square of side a + b is cut into four rectangles of size a by b, arranged in a ring, and a small square in the middle of side a − b. The labels beside it read: the big square is (a + b)², the four tiles make 4ab, the middle square is (a − b)², which is never negative; so (a + b)² ≥ 4ab, which is the same as a² + b² ≥ 2ab. A last line says the picture needs positive lengths, while the algebra holds for every real a and b. Bottom panel: the curve of x squared. To the right of 0 the curve rises: two points x ≤ y on the horizontal axis are carried up to x² ≤ y² on the vertical axis, and the side condition 0 ≤ x is written beside them. To the left of 0 the curve is drawn dotted and falls, with the words: left of 0 the curve falls, so squaring can turn ≤ round.</desc>
+  <text class="fig-tag" x="12" y="14">TWO SQUARES, FOR a &gt; b &gt; 0</text>
+
+  <!-- The big square, side a + b (a = 80 units, b = 40 units) -->
+  <rect class="fig-fill" x="56" y="70" width="40" height="40"/>
+  <rect class="fig-line" x="16" y="30" width="120" height="120"/>
+  <!-- four a x b tiles in a ring -->
+  <rect class="fig-line" x="16" y="30" width="80" height="40"/>
+  <rect class="fig-line" x="96" y="30" width="40" height="80"/>
+  <rect class="fig-line" x="56" y="110" width="80" height="40"/>
+  <rect class="fig-line" x="16" y="70" width="40" height="80"/>
+  <text class="fig-ink" x="56" y="54" text-anchor="middle">a × b</text>
+  <text class="fig-ink" x="96" y="134" text-anchor="middle">a × b</text>
+  <text class="fig-ink" x="116" y="66" text-anchor="middle">a</text>
+  <text class="fig-ink" x="116" y="80" text-anchor="middle">×</text>
+  <text class="fig-ink" x="116" y="94" text-anchor="middle">b</text>
+  <text class="fig-ink" x="36" y="106" text-anchor="middle">a</text>
+  <text class="fig-ink" x="36" y="120" text-anchor="middle">×</text>
+  <text class="fig-ink" x="36" y="134" text-anchor="middle">b</text>
+  <text class="fig-label" x="76" y="94" text-anchor="middle">a−b</text>
+  <!-- side lengths -->
+  <text class="fig-muted" x="56" y="26" text-anchor="middle">a</text>
+  <text class="fig-muted" x="116" y="26" text-anchor="middle">b</text>
+  <text class="fig-muted" x="10" y="54" text-anchor="middle">b</text>
+  <text class="fig-muted" x="10" y="114" text-anchor="middle">a</text>
+
+  <!-- the reading -->
+  <text class="fig-goal" x="142" y="40">(a + b)²</text>
+  <text class="fig-muted" x="142" y="54">the big square</text>
+  <text class="fig-goal" x="142" y="74">4ab</text>
+  <text class="fig-muted" x="142" y="88">the four tiles</text>
+  <text class="fig-goal" x="142" y="108">(a − b)²</text>
+  <text class="fig-muted" x="142" y="122">the middle, never &lt; 0</text>
+  <text class="fig-label" x="142" y="142">(a + b)² ≥ 4ab</text>
+  <text class="fig-ink" x="142" y="158">so a² + b² ≥ 2ab</text>
+  <text class="fig-muted" x="142" y="174">algebra: all real a, b</text>
+
+  <text class="fig-tag" x="12" y="190">SQUARING KEEPS ≤ ONLY FROM 0 UP</text>
+  <!-- axes -->
+  <path class="fig-line" d="M20 310 H220"/>
+  <path class="fig-line" d="M110 316 V204"/>
+  <text class="fig-muted" x="110" y="328" text-anchor="middle">0</text>
+  <!-- right branch: rises -->
+  <path class="fig-line-accent" d="M110 310 Q160 310 210 200"/>
+  <!-- left branch: falls (dotted) -->
+  <path class="fig-open" d="M110 310 Q80 310 50 270.4"/>
+  <!-- x and y carried up -->
+  <path class="fig-arrow" d="M150 310 V292.4 H110" stroke-dasharray="3 3"/>
+  <path class="fig-arrow" d="M190 310 V239.6 H110" stroke-dasharray="3 3"/>
+  <circle class="fig-dot" cx="150" cy="292.4" r="2.5"/>
+  <circle class="fig-dot" cx="190" cy="239.6" r="2.5"/>
+  <text class="fig-ink" x="150" y="326" text-anchor="middle">x</text>
+  <text class="fig-ink" x="190" y="326" text-anchor="middle">y</text>
+  <text class="fig-ink" x="106" y="296" text-anchor="end">x²</text>
+  <text class="fig-ink" x="106" y="243" text-anchor="end">y²</text>
+  <text class="fig-label" x="224" y="214">side</text>
+  <text class="fig-label" x="224" y="228">condition</text>
+  <text class="fig-label" x="224" y="242">0 ≤ x</text>
+  <text class="fig-muted" x="224" y="262">then x ≤ y</text>
+  <text class="fig-muted" x="224" y="276">gives</text>
+  <text class="fig-muted" x="224" y="290">x² ≤ y²</text>
+  <text class="fig-muted" x="12" y="214">left of 0 the</text>
+  <text class="fig-muted" x="12" y="228">curve falls,</text>
+  <text class="fig-muted" x="12" y="242">so squaring</text>
+  <text class="fig-muted" x="12" y="256">can turn ≤</text>
+  <text class="fig-muted" x="12" y="270">round</text>
+</svg>

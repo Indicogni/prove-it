@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+# 25-03 stretch (the chapter's one). Two locked theorems about compactions that also drop
+# tombstones: one is a stuttering step, the other changes a read. The learner states and proves the
+# helper lemmas the first one needs in the helpers region.
+expect     = "sorry view_compactFull dropThenDedup_resurrects"
+goal       = "pass"
+locked     = ["view_compactFull", "dropThenDedup_resurrects"]
+witness    = "none reason=no hypotheses: view_compactFull is about every store, and the refutation names its own store"
+hypotheses = "all-used"

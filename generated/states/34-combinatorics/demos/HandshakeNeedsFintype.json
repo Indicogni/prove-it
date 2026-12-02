@@ -1,0 +1,29 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "sorry",
+   "range": [14, 2, 14, 7],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages": [],
+   "label": null,
+   "kind": "tacticSorry",
+   "failed": false,
+   "decl": "HandshakeNeedsFintype.degree_sum_even",
+   "closed": ["g1"],
+   "before":
+   [{"text":
+     "V : Type\nG : SimpleGraph V\ninst✝ : DecidableRel G.Adj\n⊢ Even (∑ v, sorry)",
+     "target": "Even (∑ v, sorry)",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Type", "names": ["V"]},
+      {"value": null, "type": "SimpleGraph V", "names": ["G"]},
+      {"value": null, "type": "DecidableRel G.Adj", "names": ["inst✝"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "34-combinatorics/demos/HandshakeNeedsFintype",
+ "decl": "HandshakeNeedsFintype.degree_sum_even"}

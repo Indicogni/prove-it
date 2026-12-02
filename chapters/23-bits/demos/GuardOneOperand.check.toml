@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# 23-04 COMMIT b, choice "cost ≤ bal && cost + fee ≤ bal": the guard covers the price, not the fee;
+# a fee of 2^64 - 1 makes cost + fee wrap to 0, and both checks pass. Checked by decide on hex
+# literals (never `2 ^ 64 - 1` at type UInt64: demos/DecideOnPow). Pinned.
+expect = "pass"

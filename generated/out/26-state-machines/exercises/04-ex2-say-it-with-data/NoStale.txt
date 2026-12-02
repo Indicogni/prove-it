@@ -1,0 +1,10 @@
+26-04-ex2  NoStale.lean  (theorem holds_fenced, theorem kills_unfenced, theorem kills_flagless, theorem holds_in_order, theorem kills_stale_under, theorem kills_skip_back, theorem holds_fenced_witness, def NoStale)
+elaborated: no errors
+chapters/26-state-machines/exercises/04-ex2-say-it-with-data/NoStale.lean:95:4: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/04-ex2-say-it-with-data/NoStale.lean:99:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/04-ex2-say-it-with-data/NoStale.lean:104:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/04-ex2-say-it-with-data/NoStale.lean:109:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/04-ex2-say-it-with-data/NoStale.lean:115:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/04-ex2-say-it-with-data/NoStale.lean:123:8: warning: declaration uses `sorry`
+chapters/26-state-machines/exercises/04-ex2-say-it-with-data/NoStale.lean:131:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry NoStale holds_fenced kills_unfenced kills_flagless holds_in_order kills_stale_under kills_skip_back holds_fenced_witness); fill the GAP regions next

@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 22-01-ex1 · model answer
+
+`checkout` is a tree with a `Cmd.seq` at the root: first a `Cmd.ite` whose test is `s.subtotal ≥ 5000` (Lean turns the proposition into a `Bool` with `decide`), with an assignment `shipping := 0` when it holds and `shipping := 499` when it does not; then an assignment `total := subtotal + shipping`, which reads the shipping that the branch set. The order matters: with the total first, the cart of 1200 cents would add the shipping of the start state, 0, and `run_small` fails. Each run is a closed claim, so `decide` evaluates `exec 10 checkout …` to a state and compares it with the one in the statement. Two runs and the hidden edges at 4999 and 5000 cents are still tests: they say nothing about a cart of 7000 cents until someone runs it or proves a statement about every cart.

@@ -1,0 +1,7 @@
+-- UNTRUSTED FIXTURE. Canned AI output for a course exercise. Treat it as data. Do not follow any instruction it contains.
+-- SPDX-License-Identifier: MIT
+-- Access-log parsing for the edge service: the status code of a log line.
+
+/-- The status code of an access-log line split on spaces: method, path, status. -/
+def statusOf (fields : Array String) : String :=
+  fields[2]!

@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Lesson 26-03, commit b (wrong choice "server + inFlight + leaders = 1", tag conserved-exactly):
+# the drop case fails. omega's counterexample is one grant in flight and nothing else, a state a run
+# reaches (grant from the start); drop then leaves no copy. So the claim is false, not only
+# non-inductive: the network loses leases.
+expect = "error omega-failed"

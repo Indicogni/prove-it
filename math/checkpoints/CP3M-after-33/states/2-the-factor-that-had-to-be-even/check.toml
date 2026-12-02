@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text) are in the protected mirror, never here, because this
+# file ships to learners: math/solutions/checkpoints/CP3M-after-33/states/2-the-factor-that-had-to-be-even/ANSWERS.toml
+expect     = "sorry two_dvd_mul_succ"
+goal       = "pass"
+locked     = ["two_dvd_mul_succ"]
+witness    = "none reason=no hypotheses: the statement holds for every natural number n"
+hypotheses = "all-used"
+axioms     = "standard"
+search     = false
+banned     = "gate"

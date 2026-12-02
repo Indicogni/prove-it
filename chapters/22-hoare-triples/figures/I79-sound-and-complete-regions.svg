@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>Soundness and completeness are separate promises: bsearchFast keeps the first and breaks the second; only a search that keeps both can be relied on</title>
+  <desc>Searches over a sorted array, placed by the promises they keep. Two overlapping dashed regions: the left one is labelled sound, the right one complete, and the part where they overlap is shaded. In the overlap sits bsearch, marked with a check and the words keeps both. In the part of the sound region outside the overlap sits bsearchFast in a dashed card, marked with a cross and the words misses 8; below it, in muted text, a search that always returns none. In the part of the complete region outside the overlap, in muted text, a search that always answers cell 0. Under the regions, the two promises in words: sound means every answer it returns is a cell that holds the target; complete means every target that is in the window gets an answer. A last line says the dashed card keeps the first promise and breaks the second.</desc>
+  <text class="fig-goal" x="150" y="16" text-anchor="middle">two promises of a search</text>
+  <text class="fig-muted" x="150" y="32" text-anchor="middle">searches over a sorted array</text>
+  <rect class="fig-fill" x="112" y="52" width="76" height="160"/>
+  <rect class="fig-fence" x="8" y="52" width="180" height="160" rx="14"/>
+  <rect class="fig-fence" x="112" y="52" width="180" height="160" rx="14"/>
+  <text class="fig-label" x="18" y="70">sound</text>
+  <text class="fig-label" x="282" y="70" text-anchor="end">complete</text>
+  <text class="fig-goal" x="150" y="122" text-anchor="middle">bsearch</text>
+  <text class="fig-closed" x="150" y="138" text-anchor="middle">✓ keeps</text>
+  <text class="fig-closed" x="150" y="152" text-anchor="middle">both</text>
+  <g class="fig-card failed"><rect x="14" y="98" width="92" height="50" rx="4"/></g>
+  <text class="fig-ink" x="60" y="116" text-anchor="middle">bsearchFast</text>
+  <text class="fig-failed" x="60" y="136" text-anchor="middle">✗ misses 8</text>
+  <text class="fig-muted" x="60" y="178" text-anchor="middle">always</text>
+  <text class="fig-muted" x="60" y="192" text-anchor="middle">none</text>
+  <text class="fig-muted" x="240" y="122" text-anchor="middle">always</text>
+  <text class="fig-muted" x="240" y="136" text-anchor="middle">answers</text>
+  <text class="fig-muted" x="240" y="150" text-anchor="middle">cell 0</text>
+  <line class="fig-line" x1="8" y1="228" x2="292" y2="228"/>
+  <text class="fig-label" x="8" y="248">sound:</text>
+  <text class="fig-ink" x="58" y="248">every answer it returns</text>
+  <text class="fig-ink" x="58" y="262">is a cell holding the target</text>
+  <text class="fig-label" x="8" y="284">complete:</text>
+  <text class="fig-ink" x="80" y="284">every target that is in</text>
+  <text class="fig-ink" x="80" y="298">the window gets an answer</text>
+  <text class="fig-failed" x="8" y="320">✗ dashed: keeps one promise, breaks one</text>
+</svg>

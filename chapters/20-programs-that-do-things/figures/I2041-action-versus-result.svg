@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img">
+  <title>Naming an IO action with := keeps the action unrun; naming it with ← runs it and keeps its result</title>
+  <desc>At the top, a card for stdin.lines: an IO action, a description of reading every line of standard input. Two arrows lead down to two columns. The left column is headed let lines := stdin.lines. Below it a box says: lines names the action itself; nothing has been read. A dashed arrow leads to a dashed card marked with a cross and the word refused: report lines gets an action instead of an array. The right column is headed let lines ← stdin.lines. Below it a box says: when main runs, the input is read, and lines names the array of lines. An arrow leads to a solid card marked with a check and the word accepted: report lines gets the array. A note at the bottom says that Lean finds the left-hand mistake while checking the file, before any program runs.</desc>
+  <defs>
+    <marker id="i2041ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <g class="fig-card"><rect x="40" y="6" width="220" height="54" rx="8"/></g>
+  <text class="fig-goal" x="150" y="24" text-anchor="middle">stdin.lines</text>
+  <text class="fig-ink" x="150" y="39" text-anchor="middle">an IO action: a description</text>
+  <text class="fig-muted" x="150" y="53" text-anchor="middle">of reading every input line</text>
+  <path class="fig-arrow" d="M110 60 L80 78" marker-end="url(#i2041ah)"/>
+  <path class="fig-arrow" d="M190 60 L220 78" marker-end="url(#i2041ah)"/>
+  <text class="fig-goal" x="77" y="94" text-anchor="middle">let lines :=</text>
+  <text class="fig-goal" x="77" y="108" text-anchor="middle">stdin.lines</text>
+  <text class="fig-goal" x="223" y="94" text-anchor="middle">let lines ←</text>
+  <text class="fig-goal" x="223" y="108" text-anchor="middle">stdin.lines</text>
+  <rect class="fig-line" x="8" y="116" width="138" height="58" rx="8"/>
+  <text class="fig-ink" x="77" y="134" text-anchor="middle">lines names</text>
+  <text class="fig-ink" x="77" y="148" text-anchor="middle">the action itself;</text>
+  <text class="fig-muted" x="77" y="164" text-anchor="middle">nothing is read</text>
+  <rect class="fig-line" x="154" y="116" width="138" height="58" rx="8"/>
+  <text class="fig-ink" x="223" y="134" text-anchor="middle">when main runs,</text>
+  <text class="fig-ink" x="223" y="148" text-anchor="middle">the input is read;</text>
+  <text class="fig-ink" x="223" y="164" text-anchor="middle">lines is the array</text>
+  <path class="fig-arrow dead" d="M77 174 V194" marker-end="url(#i2041ah)"/>
+  <path class="fig-arrow" d="M223 174 V194" marker-end="url(#i2041ah)"/>
+  <g class="fig-card failed"><rect x="8" y="198" width="138" height="58" rx="8"/></g>
+  <text class="fig-failed" x="77" y="216" text-anchor="middle">✗ refused</text>
+  <text class="fig-ink" x="77" y="232" text-anchor="middle">report lines gets</text>
+  <text class="fig-ink" x="77" y="246" text-anchor="middle">an action instead</text>
+  <g class="fig-card closed"><rect x="154" y="198" width="138" height="58" rx="8"/></g>
+  <text class="fig-closed" x="223" y="216" text-anchor="middle">✓ accepted</text>
+  <text class="fig-ink" x="223" y="232" text-anchor="middle">report lines gets</text>
+  <text class="fig-ink" x="223" y="246" text-anchor="middle">the array</text>
+  <text class="fig-muted" x="150" y="278" text-anchor="middle">Lean finds the mistake on the left</text>
+  <text class="fig-muted" x="150" y="292" text-anchor="middle">while checking the file, before any run</text>
+</svg>

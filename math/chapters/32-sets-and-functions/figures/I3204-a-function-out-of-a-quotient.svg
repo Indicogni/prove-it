@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 442" role="img">
+  <title>Quotient.lift turns a function on numbers into a function on classes only when the function gives one answer on every whole block</title>
+  <desc>Two panels about the numbers modulo 5. In each, a fenced block on the left holds 2, 7 and 12, three numbers with remainder 2, and an arrow from each number shows where the function sends it. A note says that mk sends the whole block to one value of the quotient, the class of 2, drawn below the block. Panel 1, the remainder n % 5: the arrows from 2, 7 and 12 all end at the same output, 2. Below, a solid arrow labelled lift, with a check mark and the words one answer, leads from the class of 2 to the output 2. Panel 2, the quotient n / 5: the arrow from 2 ends at 0, the arrow from 7 at 1, and the arrow from 12 at 2, three different outputs. Below, a dashed arrow from the class of 2 stops short, with a cross and the words which one: the class does not say which number it came from, so no single answer exists, and the proof that lift asks for is false. Bottom notes: lift asks for a proof that related numbers give equal answers; only functions that are constant on each block pass.</desc>
+  <defs>
+    <marker id="i3204ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-goal" x="150" y="18" text-anchor="middle">a function out of a quotient</text>
+  <text class="fig-muted" x="150" y="34" text-anchor="middle">numbers modulo 5; one block shown</text>
+  <rect class="fig-fill" x="6" y="44" width="288" height="170" rx="10"/>
+  <text class="fig-label" x="16" y="62">n % 5: THE SAME ON THE WHOLE BLOCK</text>
+  <rect class="fig-fence" x="22" y="72" width="40" height="84" rx="8"/>
+  <text class="fig-ink" x="42" y="98" text-anchor="middle">2</text>
+  <text class="fig-ink" x="42" y="122" text-anchor="middle">7</text>
+  <text class="fig-ink" x="42" y="146" text-anchor="middle">12</text>
+  <text class="fig-muted" x="146" y="86" text-anchor="middle">n % 5</text>
+  <path class="fig-arrow" d="M68 94 L220 116" marker-end="url(#i3204ah)"/>
+  <path class="fig-arrow" d="M68 118 L220 118" marker-end="url(#i3204ah)"/>
+  <path class="fig-arrow" d="M68 142 L220 120" marker-end="url(#i3204ah)"/>
+  <circle class="fig-dot" cx="230" cy="118" r="4"/>
+  <text class="fig-ink" x="242" y="122">2</text>
+  <text class="fig-muted" x="72" y="168">mk sends the whole block to ⟦2⟧</text>
+  <text class="fig-closed" x="153" y="182" text-anchor="middle">lift: ✓ one answer</text>
+  <circle class="fig-accent" cx="30" cy="196" r="6"/>
+  <text class="fig-ink" x="42" y="200">⟦2⟧</text>
+  <path class="fig-line-accent" d="M76 196 L220 196" marker-end="url(#i3204ah)"/>
+  <circle class="fig-dot" cx="230" cy="196" r="4"/>
+  <text class="fig-ink" x="242" y="200">2</text>
+  <rect class="fig-fill" x="6" y="224" width="288" height="170" rx="10"/>
+  <text class="fig-label" x="16" y="242">n / 5: NOT THE SAME ON THE BLOCK</text>
+  <rect class="fig-fence" x="22" y="252" width="40" height="84" rx="8"/>
+  <text class="fig-ink" x="42" y="278" text-anchor="middle">2</text>
+  <text class="fig-ink" x="42" y="302" text-anchor="middle">7</text>
+  <text class="fig-ink" x="42" y="326" text-anchor="middle">12</text>
+  <text class="fig-muted" x="146" y="264" text-anchor="middle">n / 5</text>
+  <path class="fig-arrow" d="M68 274 L220 274" marker-end="url(#i3204ah)"/>
+  <path class="fig-arrow" d="M68 298 L220 298" marker-end="url(#i3204ah)"/>
+  <path class="fig-arrow" d="M68 322 L220 322" marker-end="url(#i3204ah)"/>
+  <circle class="fig-dot" cx="230" cy="274" r="4"/>
+  <text class="fig-ink" x="242" y="278">0</text>
+  <circle class="fig-dot" cx="230" cy="298" r="4"/>
+  <text class="fig-ink" x="242" y="302">1</text>
+  <circle class="fig-dot" cx="230" cy="322" r="4"/>
+  <text class="fig-ink" x="242" y="326">2</text>
+  <text class="fig-muted" x="72" y="348">mk sends the whole block to ⟦2⟧</text>
+  <text class="fig-failed" x="150" y="362" text-anchor="middle">lift: ✗ which one?</text>
+  <circle class="fig-accent" cx="30" cy="376" r="6"/>
+  <text class="fig-ink" x="42" y="380">⟦2⟧</text>
+  <path class="fig-arrow dead" d="M76 376 L196 376"/>
+  <text class="fig-failed" x="208" y="380">0, 1 or 2?</text>
+  <text class="fig-goal" x="150" y="414" text-anchor="middle">lift asks: related numbers, equal answers</text>
+  <text class="fig-muted" x="150" y="432" text-anchor="middle">it passes only if constant on each block</text>
+</svg>

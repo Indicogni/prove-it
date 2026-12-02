@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-02: `push_cast` moves a cast through a
+# subtraction only when it is given the fact that makes `Nat.cast_sub` apply. Without `h`, the
+# cast of the difference stays as it is. The sidecar expects the unsolved goal of the first
+# theorem; the second, with `h` passed to `push_cast`, is finished by `rfl`.
+expect = "unsolved"

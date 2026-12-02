@@ -1,0 +1,8 @@
+22-01-ex2m  Doubling.lean  (theorem run_zero, theorem run_three, theorem run_ten, theorem run_short, def doubling)
+elaborated: no errors
+chapters/22-hoare-triples/exercises/01-ex2m-doubling-loop/Doubling.lean:68:4: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2m-doubling-loop/Doubling.lean:75:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2m-doubling-loop/Doubling.lean:82:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2m-doubling-loop/Doubling.lean:89:8: warning: declaration uses `sorry`
+chapters/22-hoare-triples/exercises/01-ex2m-doubling-loop/Doubling.lean:96:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry doubling run_zero run_three run_ten run_short); fill the GAP regions next

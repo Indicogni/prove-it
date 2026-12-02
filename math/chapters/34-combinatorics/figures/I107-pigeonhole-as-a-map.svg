@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 366" role="img">
+  <title>A map from more pigeons into fewer holes sends two different pigeons to the same hole</title>
+  <desc>Left, a dashed region s holds the pigeons, drawn as dots in a column; two of them are labelled x and y. Right, a dashed region t holds the holes, drawn as boxes in a column; there are fewer boxes than dots. Arrows labelled f go from every dot to a box, so every arrow ends inside t. The arrows from x and from y are drawn in the accent colour and end in the same box, which is outlined in the accent colour and labelled "same hole". Below, three lines explain the parts of the pigeonhole lemma: Set.MapsTo f ↑s ↑t says every arrow ends in t; t.card &lt; s.card says there are fewer holes than pigeons; the conclusion x ≠ y and f x = f y says two different pigeons share a hole. A last muted line warns that the lemma says such a pair exists, not which one: the pair drawn is only an example.</desc>
+  <defs>
+    <marker id="ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+    <marker id="aha" class="fig-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fig-accent" d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="60" y="16" text-anchor="middle">s: pigeons</text>
+  <text class="fig-label" x="238" y="16" text-anchor="middle">t: holes</text>
+  <text class="fig-ink" x="128" y="34" text-anchor="middle">f</text>
+  <rect class="fig-fence" x="24" y="26" width="72" height="182" rx="10"/>
+  <circle class="fig-dot" cx="60" cy="48" r="5"/>
+  <circle class="fig-dot" cx="60" cy="84" r="5"/>
+  <circle class="fig-dot" cx="60" cy="120" r="5"/>
+  <circle class="fig-dot" cx="60" cy="156" r="5"/>
+  <circle class="fig-dot" cx="60" cy="192" r="5"/>
+  <text class="fig-ink" x="46" y="88" text-anchor="end">x</text>
+  <text class="fig-ink" x="46" y="160" text-anchor="end">y</text>
+  <rect class="fig-fence" x="186" y="36" width="104" height="162" rx="10"/>
+  <rect class="fig-line" x="196" y="48" width="34" height="24" rx="3"/>
+  <rect class="fig-line-accent" x="196" y="86" width="34" height="24" rx="3"/>
+  <rect class="fig-line" x="196" y="124" width="34" height="24" rx="3"/>
+  <rect class="fig-line" x="196" y="162" width="34" height="24" rx="3"/>
+  <text class="fig-label" x="238" y="96">same</text>
+  <text class="fig-label" x="238" y="110">hole</text>
+  <path class="fig-arrow" d="M67 48 C120 48 140 60 192 60" marker-end="url(#ah)"/>
+  <path class="fig-line-accent" d="M67 84 C120 84 140 98 192 98" marker-end="url(#aha)"/>
+  <path class="fig-arrow" d="M67 120 C120 120 140 136 192 136" marker-end="url(#ah)"/>
+  <path class="fig-line-accent" d="M67 156 C120 156 150 104 192 101" marker-end="url(#aha)"/>
+  <path class="fig-arrow" d="M67 192 C120 192 140 174 192 174" marker-end="url(#ah)"/>
+  <text class="fig-label" x="8" y="234">Set.MapsTo f ↑s ↑t</text>
+  <text class="fig-muted" x="8" y="248">every arrow ends in t</text>
+  <text class="fig-label" x="8" y="272">t.card &lt; s.card</text>
+  <text class="fig-muted" x="8" y="286">fewer holes than pigeons</text>
+  <text class="fig-label" x="8" y="310">x ≠ y ∧ f x = f y</text>
+  <text class="fig-muted" x="8" y="324">two different pigeons, one hole</text>
+  <text class="fig-muted" x="8" y="346">the lemma says such a pair exists,</text>
+  <text class="fig-muted" x="8" y="360">not which one</text>
+</svg>

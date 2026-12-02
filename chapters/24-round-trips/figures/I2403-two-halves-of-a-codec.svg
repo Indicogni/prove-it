@@ -1,0 +1,48 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img">
+  <title>The round trip and canonicity are two separate halves of a codec specification; a decoder can have either one without the other</title>
+  <desc>Top panel, round trip: a card labelled payload and rest on the left, a card labelled encoding on the right. An arrow labelled encode goes right, an arrow labelled decode comes back left. Under them, marked with a check: you get back where you started; and a note: silent on bytes no encoder wrote. Middle panel, canonicity: a card labelled payload and rest on the left, a card labelled accepted bytes on the right. This time the start is on the right: an arrow labelled decode goes left, an arrow labelled encode comes back right. Under them, marked with a check: you get back the same bytes; and a note: silent on whether encodings decode. Bottom panel, one half only: a small table. The take-based decoder decodeTake holds the round trip and fails canonicity, drawn with a check and the word holds, then a dashed box with a cross and the word fails. A decoder that refuses everything fails the round trip and holds canonicity. A last line says that a codec specification needs both halves.</desc>
+  <defs>
+    <marker id="i2403ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
+  </defs>
+  <text class="fig-label" x="8" y="14">ROUND TRIP</text>
+  <text class="fig-muted" x="66" y="28" text-anchor="middle">start here</text>
+  <g class="fig-card"><rect x="16" y="34" width="100" height="30" rx="6"/></g>
+  <text class="fig-goal" x="66" y="53" text-anchor="middle">payload, rest</text>
+  <g class="fig-card"><rect x="184" y="34" width="100" height="30" rx="6"/></g>
+  <text class="fig-goal" x="234" y="53" text-anchor="middle">encoding</text>
+  <path class="fig-arrow" d="M120 42 L180 42" marker-end="url(#i2403ah)"/>
+  <text class="fig-ink" x="150" y="35" text-anchor="middle">encode</text>
+  <path class="fig-arrow" d="M180 56 L120 56" marker-end="url(#i2403ah)"/>
+  <text class="fig-ink" x="150" y="76" text-anchor="middle">decode</text>
+  <text class="fig-closed" x="150" y="94" text-anchor="middle">✓ back where you started</text>
+  <text class="fig-muted" x="150" y="108" text-anchor="middle">silent on bytes no encoder wrote</text>
+  <path class="fig-line" d="M8 120 L292 120"/>
+  <text class="fig-label" x="8" y="136">CANONICITY</text>
+  <text class="fig-muted" x="234" y="150" text-anchor="middle">start here</text>
+  <g class="fig-card"><rect x="16" y="156" width="100" height="30" rx="6"/></g>
+  <text class="fig-goal" x="66" y="175" text-anchor="middle">payload, rest</text>
+  <g class="fig-card"><rect x="184" y="156" width="100" height="30" rx="6"/></g>
+  <text class="fig-goal" x="234" y="175" text-anchor="middle">accepted bytes</text>
+  <path class="fig-arrow" d="M180 164 L120 164" marker-end="url(#i2403ah)"/>
+  <text class="fig-ink" x="150" y="157" text-anchor="middle">decode</text>
+  <path class="fig-arrow" d="M120 178 L180 178" marker-end="url(#i2403ah)"/>
+  <text class="fig-ink" x="150" y="198" text-anchor="middle">encode</text>
+  <text class="fig-closed" x="150" y="216" text-anchor="middle">✓ back to the same bytes</text>
+  <text class="fig-muted" x="150" y="230" text-anchor="middle">silent on whether encodings decode</text>
+  <path class="fig-line" d="M8 242 L292 242"/>
+  <text class="fig-label" x="8" y="258">ONE HALF ONLY</text>
+  <text class="fig-muted" x="182" y="258" text-anchor="middle">round trip</text>
+  <text class="fig-muted" x="256" y="258" text-anchor="middle">canonical</text>
+  <text class="fig-ink" x="12" y="280">decodeTake</text>
+  <g class="fig-card closed"><rect x="150" y="267" width="64" height="18" rx="3"/></g>
+  <text class="fig-closed" x="182" y="280" text-anchor="middle">✓ holds</text>
+  <g class="fig-card failed"><rect x="224" y="267" width="64" height="18" rx="3"/></g>
+  <text class="fig-failed" x="256" y="280" text-anchor="middle">✗ fails</text>
+  <text class="fig-ink" x="12" y="302">refuses all</text>
+  <g class="fig-card failed"><rect x="150" y="289" width="64" height="18" rx="3"/></g>
+  <text class="fig-failed" x="182" y="302" text-anchor="middle">✗ fails</text>
+  <g class="fig-card closed"><rect x="224" y="289" width="64" height="18" rx="3"/></g>
+  <text class="fig-closed" x="256" y="302" text-anchor="middle">✓ holds</text>
+  <text class="fig-ink" x="150" y="324" text-anchor="middle">a codec spec needs both halves</text>
+</svg>

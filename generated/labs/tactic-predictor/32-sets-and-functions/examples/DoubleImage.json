@@ -1,0 +1,63 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "file": "32-sets-and-functions/examples/DoubleImage",
+ "decl": "DoubleImage.double_mem",
+ "anchors":
+ [{"prompt":
+   "The goal says x * 2 is in the image of s under doubling. The library gives 2 * x in that image. What does each move leave?",
+   "line": 16,
+   "decl": "DoubleImage.double_mem",
+   "candidates":
+   [{"tactic": "exact Set.mem_image_of_mem (fun n => 2 * n) hx",
+     "result": "error",
+     "messages":
+     [{"text":
+       "Type mismatch\n  Set.mem_image_of_mem (fun n => 2 * n) hx\nhas type\n  2 * x ∈ (fun n => 2 * n) '' s\nbut is expected to have type\n  x * 2 ∈ (fun n => 2 * n) '' s",
+       "severity": "error"}],
+     "after": []},
+    {"tactic": "convert Set.mem_image_of_mem (fun n => 2 * n) hx",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "case e'_5\ns : Set ℕ\nx : ℕ\nhx : x ∈ s\n⊢ x = 2",
+       "target": "x = 2",
+       "mvar": "g2",
+       "hyps":
+       [{"value": null, "type": "Set ℕ", "names": ["s"]},
+        {"value": null, "type": "ℕ", "names": ["x"]},
+        {"value": null, "type": "x ∈ s", "names": ["hx"]}],
+       "case": "e'_5"},
+      {"text": "case e'_6\ns : Set ℕ\nx : ℕ\nhx : x ∈ s\n⊢ 2 = x",
+       "target": "2 = x",
+       "mvar": "g3",
+       "hyps":
+       [{"value": null, "type": "Set ℕ", "names": ["s"]},
+        {"value": null, "type": "ℕ", "names": ["x"]},
+        {"value": null, "type": "x ∈ s", "names": ["hx"]}],
+       "case": "e'_6"}]},
+    {"tactic": "convert Set.mem_image_of_mem (fun n => 2 * n) hx using 1",
+     "result": "progress",
+     "messages": [],
+     "after":
+     [{"text": "s : Set ℕ\nx : ℕ\nhx : x ∈ s\n⊢ x * 2 = 2 * x",
+       "target": "x * 2 = 2 * x",
+       "mvar": "g4",
+       "hyps":
+       [{"value": null, "type": "Set ℕ", "names": ["s"]},
+        {"value": null, "type": "ℕ", "names": ["x"]},
+        {"value": null, "type": "x ∈ s", "names": ["hx"]}],
+       "case": null}]},
+    {"tactic": "exact ⟨x, hx, Nat.mul_comm 2 x⟩",
+     "result": "closed",
+     "messages": [],
+     "after": []}],
+   "before":
+   [{"text": "s : Set ℕ\nx : ℕ\nhx : x ∈ s\n⊢ x * 2 ∈ (fun n => 2 * n) '' s",
+     "target": "x * 2 ∈ (fun n => 2 * n) '' s",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Set ℕ", "names": ["s"]},
+      {"value": null, "type": "ℕ", "names": ["x"]},
+      {"value": null, "type": "x ∈ s", "names": ["hx"]}],
+     "case": null}],
+   "anchor": "c1"}]}

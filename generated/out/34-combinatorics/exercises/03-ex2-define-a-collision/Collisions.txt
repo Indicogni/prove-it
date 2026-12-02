@@ -1,0 +1,9 @@
+34-03-ex2  Collisions.lean  (theorem holds_ref, theorem kills_single, theorem kills_inj, theorem holds_family, theorem ordered, theorem ordered_witness, def Collides)
+elaborated: no errors
+math/chapters/34-combinatorics/exercises/03-ex2-define-a-collision/Collisions.lean:19:4: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/03-ex2-define-a-collision/Collisions.lean:24:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/03-ex2-define-a-collision/Collisions.lean:30:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/03-ex2-define-a-collision/Collisions.lean:36:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/03-ex2-define-a-collision/Collisions.lean:42:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/exercises/03-ex2-define-a-collision/Collisions.lean:49:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry); fill the GAP regions next

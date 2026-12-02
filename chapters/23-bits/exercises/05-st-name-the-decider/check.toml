@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 23-05 read-the-state item: four answers about demos/FourFootprints.lean, read from
+# `./prove axioms`, graded against the protected ANSWERS.toml. The item has no Lean file of its own:
+# the native_decide and bv_decide proofs stay in a @readonly demo, outside every graded theorem.
+expect  = "sorry"
+goal    = "pass"
+witness = "none reason=an answers item has no theorem of its own"

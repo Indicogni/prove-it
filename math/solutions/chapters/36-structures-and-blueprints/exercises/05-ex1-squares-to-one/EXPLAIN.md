@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+# 36-05-ex1 · Model answer
+
+`inv_self` is one library fact: `inv_eq_of_mul_eq_one_right` turns `a * b = 1` into `a⁻¹ = b`, and `h g` supplies `g * g = 1`. `comm_of_sq` follows the second sentence as rewrites. Rewriting backwards with `inv_self h (a * b)` replaces `a * b` by `(a * b)⁻¹`; `mul_inv_rev` expands that to `b⁻¹ * a⁻¹`; `inv_self h a` and `inv_self h b` remove the two inverses, and the goal `b * a = b * a` closes by `rfl`, which `rw` tries on its own. The second proof cites the first, so it is finished only when the first is: with `inv_self` left as `sorry`, `comm_of_sq` has no `sorry` of its own and still depends on `sorryAx`. Both statements need the hypothesis `h`: among the eight symmetries of a square, a quarter turn is not its own inverse, and a quarter turn and a flip do not commute.

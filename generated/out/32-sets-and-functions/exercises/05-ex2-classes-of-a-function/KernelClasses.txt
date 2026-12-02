@@ -1,0 +1,6 @@
+32-05-ex2  KernelClasses.lean  (theorem mk_eq_iff, theorem classValue_mk, theorem classValue_injective)
+elaborated: no errors
+math/chapters/32-sets-and-functions/exercises/05-ex2-classes-of-a-function/KernelClasses.lean:27:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/05-ex2-classes-of-a-function/KernelClasses.lean:34:8: warning: declaration uses `sorry`
+math/chapters/32-sets-and-functions/exercises/05-ex2-classes-of-a-function/KernelClasses.lean:41:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry mk_eq_iff classValue_mk classValue_injective); fill the GAP regions next
