@@ -176,6 +176,10 @@ jobs:
           ./prove dev tactics --check
           ./prove dev constructs --check
 
+      - name: Evaluation Stepper cross-check with Mathlib (math-package models, frames by rfl)
+        if: ${{ !cancelled() }}
+        run: node site/tools/evaluation-stepper-lean.mjs --run
+
       - name: Math chapters, every reference
         if: ${{ !cancelled() }}
         run: |

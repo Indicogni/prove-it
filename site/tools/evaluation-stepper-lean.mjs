@@ -11,6 +11,10 @@
 //   node site/tools/evaluation-stepper-lean.mjs [--root <repo>]          print the Lean files' names
 //   node site/tools/evaluation-stepper-lean.mjs [--root <repo>] --run    elaborate each with `lean`
 //
+// A model whose source is in the math package (`math/…`) is elaborated with `lake env lean` inside
+// math/, so Mathlib is on the path; without a built Mathlib there (`cd math && lake exe cache get`)
+// it is reported as skipped, not failed (the core job has no Mathlib; the math job runs it).
+//
 // Exit 1 when a model is malformed, a frame pair does not check, or a stuck claim checks.
 // The proofs workflow runs it beside the Truth Table cross-check (.github/workflows/proofs.yml).
 
@@ -42,6 +46,8 @@ export function stepperLean(model, source) {
   return out.join('\n');
 }
 
+const MATH = join(ROOT, 'math');
+const mathReady = existsSync(join(MATH, '.lake', 'packages', 'mathlib', '.lake', 'build'));
 let bad = 0;
 const tmp = RUN ? mkdtempSync(join(tmpdir(), 'stepper-')) : null;
 for (const f of walk(DIR)) {
@@ -55,9 +61,13 @@ for (const f of walk(DIR)) {
   const lean = stepperLean(model, source);
   const pairs = model.traces.reduce((n, t) => n + Math.max(0, t.frames.length - 1), 0);
   if (!RUN) { console.log(`${name}: ${pairs} frame pairs, ${model.traces.filter((t) => t.stuck).length} stuck claims`); continue; }
+  const inMath = (model.source || '').startsWith('math/');
+  if (inMath && !mathReady) { console.log(`${name}: skipped (math package: Mathlib is not built in math/)`); continue; }
   const file = join(tmp, 'Stepper.lean');
   writeFileSync(file, lean);
-  const r = spawnSync('lean', [file], { encoding: 'utf8' });
+  const r = inMath
+    ? spawnSync('lake', ['env', 'lean', file], { encoding: 'utf8', cwd: MATH })
+    : spawnSync('lean', [file], { encoding: 'utf8' });
   // A stuck trace ends in `sorry`, so its warning is expected; anything else is a failure.
   const errs = (r.stdout + r.stderr).split('\n').filter((l) => /: error:/.test(l));
   if (r.status !== 0 && errs.length) { bad++; console.log(`${name}: does not check\n${r.stdout}${r.stderr}`); } else console.log(`${name}: ${pairs} frame pairs checked by rfl; ${model.traces.filter((t) => t.stuck).length} stuck claims fail rfl as the page says`);
