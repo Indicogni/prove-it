@@ -1,0 +1,1 @@
+def PropIsNotBool.asBool: axioms: sorryAx (uses sorry)

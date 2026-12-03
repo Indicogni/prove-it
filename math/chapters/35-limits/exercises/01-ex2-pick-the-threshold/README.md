@@ -11,8 +11,6 @@ lesson: 35-01
 
 Here the terms sit below 2, so the distance is 2 − fracSeq n; `abs_sub_lt_iff` (the 35-01 card) handles that, or `abs_sub_comm`, which turns a distance around.
 
-In your own proof lines write `abs x` for the absolute value; Lean prints it back as `|x|`.
-
 The grader refuses `Filter.Tendsto` and the best-known lemmas of Mathlib's limit library here; it cannot catch every lemma, so stay away from the library on your own: choosing the threshold is the exercise.
 
 The file is `math/chapters/35-limits/exercises/01-ex2-pick-the-threshold/PickTheThreshold.lean`.

@@ -10,4 +10,3 @@ goal       = "pass"
 locked     = ["pow_five_mod_ten"]
 witness    = "none reason=the claim has no hypotheses: it is one statement about every natural number"
 hypotheses = "all-used"
-search     = true

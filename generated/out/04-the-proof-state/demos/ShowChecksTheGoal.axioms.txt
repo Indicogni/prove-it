@@ -1,0 +1,2 @@
+theorem ShowChecksTheGoal.share_ready: axioms: none (within this file's allow-list)
+theorem ShowChecksTheGoal.share_ready_misread: axioms: sorryAx (uses sorry)

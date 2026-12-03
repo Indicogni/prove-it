@@ -1,0 +1,2 @@
+def SlotStuck.nextSlot: axioms: none (within this file's allow-list)
+theorem SlotStuck.nextSlot_lt: axioms: sorryAx (uses sorry)

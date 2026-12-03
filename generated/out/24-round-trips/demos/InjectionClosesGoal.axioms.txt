@@ -1,0 +1,1 @@
+theorem InjectionClosesGoal.tail_of_cons: axioms: none (within this file's allow-list)

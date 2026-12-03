@@ -1,10 +1,12 @@
 # SPDX-License-Identifier: MIT
 # 34-01-st read the state. The questions in ANSWERS.toml are about the teammate's attempt,
 # demos/WrongSubsetAttempt.lean (anchors w1 to w4). The proof part proves the same statement
-# without the subset route; any route through the sizes passes.
+# without the subset route, by rewriting a size into a number (tactics_require: `rw`); the
+# closers that would finish it without reading a size are refused (tactics_deny).
 expect     = "sorry range_four_le"
 goal       = "pass"
 locked     = ["range_four_le"]
 witness    = "none reason=no hypotheses: the statement is closed"
 hypotheses = "all-used"
-search     = true
+tactics_require = { range_four_le = ["rw"] }
+tactics_deny    = ["simp", "simp-only", "simp?", "simp_all", "simpa", "norm_num", "aesop", "trivial", "exact?", "apply?", "rw?", "show_term", "hint", "grind"]

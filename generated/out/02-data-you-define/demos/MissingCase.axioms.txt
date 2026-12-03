@@ -1,0 +1,8 @@
+inductive MissingCase.Phase: axioms: none (within this file's allow-list)
+def MissingCase.label: axioms: sorryAx (uses sorry)
+constructor MissingCase.Phase.active: axioms: none (within this file's allow-list)
+def MissingCase.Phase.ctorElimType: axioms: none (within this file's allow-list)
+constructor MissingCase.Phase.expired: axioms: none (within this file's allow-list)
+recursor MissingCase.Phase.rec: axioms: none (within this file's allow-list)
+constructor MissingCase.Phase.revoked: axioms: none (within this file's allow-list)
+constructor MissingCase.Phase.signedOut: axioms: none (within this file's allow-list)

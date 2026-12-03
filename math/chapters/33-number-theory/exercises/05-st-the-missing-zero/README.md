@@ -20,7 +20,7 @@ A `?_` in a rewrite does not prove the lemma's hypothesis; it turns it into a go
 1. `dead_step`: the anchor of the step after which no tactic could finish the proof (`z1` or `z2`).
 2. `breaking_value`: the value of `m` that makes the goal left at the `sorry` false. Write the number.
 
-Then open `MissingZeroFix.lean`. Its proof splits on `m = 0` first; the teammate's rewrite is supplied for the other case, with the hypothesis it needs. Prove the case `m = 0` inside the GAP. The last theorem in the file applies yours at `p = 59` to the message `0`; it passes once your proof does.
+Then open `MissingZeroFix.lean`. Its proof splits on `m = 0` first; the teammate's rewrite is supplied for the other case, with the hypothesis it needs. Prove the case `m = 0` inside the GAP with `rw`, so that the proof says why the power is 0. `simp`, `simp only`, `simp_all`, `norm_num`, `ring`, `grind`, `aesop` and the search tactics are turned off here, since each closes the case without saying why. The last theorem in the file applies yours at `p = 59` to the message `0`; it passes once your proof does.
 
 Files: `math/chapters/33-number-theory/exercises/05-st-the-missing-zero/MissingZeroFix.lean` and `ANSWERS.toml` beside it.
 

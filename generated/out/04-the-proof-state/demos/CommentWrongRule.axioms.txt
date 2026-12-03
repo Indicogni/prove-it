@@ -1,0 +1,1 @@
+theorem CommentWrongRule.may_comment: axioms: sorryAx (uses sorry)

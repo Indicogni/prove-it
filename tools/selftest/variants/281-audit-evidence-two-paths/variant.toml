@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts: an evidence command with two path arguments (another pull request's file first) is not the evidence (open-capstone-blueprint-requests §6 a)"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = "`pr1`: .* is not the evidence: .*as its one path argument"
+owner   = "CLI"

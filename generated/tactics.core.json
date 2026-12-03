@@ -641,6 +641,26 @@
    "with `at h`: \"Type mismatch: The rewritten hypothesis …\" when the rewritten `h` is not the goal",
    "demo": "tools/registry/core/Tactics.lean#rwa"},
   {"versionScoped": false,
+   "territory": "a rewrite that leaves a hypothesis",
+   "predicate":
+   {"withClause": null,
+    "usingClause": null,
+    "only": null,
+    "location": null,
+    "indexedMajor": null,
+    "generalizing": null,
+    "config": []},
+   "package": "core",
+   "name": "rwa",
+   "meaning":
+   "rewrites the goal, then closes it with `assumption`; with `at h`, closes the goal with the rewritten `h` (up to computation)",
+   "kind": "Lean.Parser.Tactic.rwa",
+   "introducedBy": [{"path": "*", "lesson": "07-03"}],
+   "id": "rwa-goal",
+   "fails":
+   "without `at`: fails when no hypothesis matches the rewritten goal; with `at h`: \"Type mismatch: The rewritten hypothesis …\" when the rewritten `h` is not the goal",
+   "demo": "tools/registry/core/Tactics.lean#rwa-goal"},
+  {"versionScoped": false,
    "territory": "goals of the form f = g",
    "predicate":
    {"withClause": null,
@@ -1403,10 +1423,35 @@
    "meaning":
    "splits on the value of an expression and names the equation `h : e = …` in each case",
    "kind": "Lean.Parser.Tactic.cases",
-   "introducedBy": [{"path": "*", "lesson": "40-02"}],
+   "introducedBy":
+   [{"path": "software", "lesson": "21-01"},
+    {"path": "mastery-software", "lesson": "21-01"},
+    {"path": "mastery-math", "lesson": "40-02"}],
    "id": "cases-eq",
    "fails": "fails when the expression's type is not an inductive type",
    "demo": "tools/registry/core/Tactics.lean#cases-eq"},
+  {"versionScoped": false,
+   "territory": "the `cases h : e` split written with an `rcases` pattern",
+   "predicate":
+   {"withClause": null,
+    "usingClause": null,
+    "only": null,
+    "location": null,
+    "indexedMajor": null,
+    "generalizing": null,
+    "config": ["(h : e)"]},
+   "package": "core",
+   "name": "rcases",
+   "meaning":
+   "splits the value of an expression by a pattern and names the equation `h : e = …` in each case",
+   "kind": "Lean.Parser.Tactic.rcases",
+   "introducedBy":
+   [{"path": "software", "lesson": "21-01"},
+    {"path": "mastery-software", "lesson": "21-01"},
+    {"path": "mastery-math", "lesson": "40-02"}],
+   "id": "rcases-eq",
+   "fails": "fails when the pattern does not fit the expression's type",
+   "demo": "tools/registry/core/Tactics.lean#rcases-eq"},
   {"versionScoped": false,
    "territory": "statements about a computed value such as `k / 2`",
    "predicate":
@@ -1465,4 +1510,25 @@
    "introducedBy": [{"path": "*", "lesson": "43-03"}],
    "id": "macro-defined",
    "fails": "what the tactics it expands to report",
-   "demo": "tools/registry/core/Tactics.lean#macro-defined"}]}
+   "demo": "tools/registry/core/Tactics.lean#macro-defined"},
+  {"versionScoped": true,
+   "territory":
+   "Hoare triples over `Id` programs with loops (experimental lesson 22-05)",
+   "predicate":
+   {"withClause": null,
+    "usingClause": null,
+    "only": null,
+    "location": null,
+    "indexedMajor": null,
+    "generalizing": null,
+    "config": []},
+   "package": "core",
+   "name": "vcgen",
+   "meaning":
+   "writes the verification conditions of a Std.WP triple; with `invariants`, you name each loop invariant",
+   "kind": "Lean.Parser.Tactic.vcgenMacro",
+   "introducedBy": [{"path": "*", "lesson": "22-05"}],
+   "id": "vcgen",
+   "fails":
+   "leaves the conditions it cannot discharge as goals; warns that it is experimental until `set_option experimental.vcgen true`",
+   "demo": "tools/registry/core/Tactics.lean#vcgen"}]}

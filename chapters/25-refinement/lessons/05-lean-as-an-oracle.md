@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [List.filter, s!]
 requires: []
 lens: both
 lab: none

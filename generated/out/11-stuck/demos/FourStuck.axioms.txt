@@ -1,0 +1,7 @@
+theorem FourStuck.even_product: axioms: propext, sorryAx (uses sorry)
+def FourStuck.nextSlot: axioms: none (within this file's allow-list)
+theorem FourStuck.nextSlot_lt: axioms: sorryAx (uses sorry)
+def FourStuck.refund: axioms: none (within this file's allow-list)
+theorem FourStuck.refund_le_cap: axioms: propext, sorryAx, Quot.sound (uses sorry)
+def FourStuck.ticket: axioms: none (within this file's allow-list)
+theorem FourStuck.ticket_ne_seven: axioms: sorryAx (uses sorry)

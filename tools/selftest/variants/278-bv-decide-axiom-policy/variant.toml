@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`axioms = bv_decide` admits the certificate axiom `bv_decide` adds for the theorem itself (open-23-engine-requests §1)"
+item    = "05-07-ex1"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'goal met: pass(.|\n)*_native.bv_decide.ax_'
+owner   = "GRADE"

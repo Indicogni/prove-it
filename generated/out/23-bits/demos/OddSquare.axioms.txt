@@ -1,0 +1,1 @@
+theorem OddSquare.odd_sq_word: axioms: propext, Classical.choice, Quot.sound, OddSquare.odd_sq_word._native.bv_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): OddSquare.odd_sq_word._native.bv_decide.ax_1)

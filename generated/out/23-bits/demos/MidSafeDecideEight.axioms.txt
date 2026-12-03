@@ -1,0 +1,1 @@
+def MidSafeDecideEight.midSafe8: axioms: propext (within this file's allow-list)

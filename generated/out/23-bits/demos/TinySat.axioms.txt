@@ -1,0 +1,2 @@
+def TinySat.clauses: axioms: none (within this file's allow-list)
+def TinySat.threeClauses: axioms: none (within this file's allow-list)

@@ -52,7 +52,7 @@ definition that says something else makes one of them false. Judge the claim bef
    check, `conv_const`, did not notice.
 
 Readings: `ε` is "epsilon" (typed `\epsilon`); `abs x`, also written `|x|`, is "the absolute value
-of `x`", the distance from `x` to 0. In your own lines write `abs x`; Lean prints it back as `|x|`.
+of `x`", the distance from `x` to 0.
 
 Vocabulary: the body of `Conv` may use `abs`, numerals, arithmetic, order and the logic of
 chapters 03 to 06. It may not name `recip`, `alt` or `assistantConv`: the test theorems, not a word

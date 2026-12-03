@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [push_cast, norm_cast, exact_mod_cast, zify]
-constructs: []
+constructs: ["↑", Nat.cast_add, Nat.cast_mul, Nat.cast_sub, Nat.cast_div, Nat.cast_inj, Nat.cast_le, Nat.cast_lt, Int.cast_natCast]
 requires: []
 lens: both
 lab: proof-theater
@@ -156,7 +156,7 @@ Two: `Nat.cast` from ℕ to ℤ, then `Int.cast` from ℤ to ℝ. Lean prints tw
 
 Each step up the ladder is a function, and a function can be applied before or after an operation. That gives two paths from `a` and `b` to a real number: add in ℕ and cast the sum, or cast each and add in ℝ. For `a = 3`, `b = 4` both paths give 7. A **commuting square** is the name for two such paths that always end at the same place. For subtraction the paths can miss: with `lo = 8` and `hi = 3`, subtracting in ℕ and casting gives 0, while casting and subtracting gives −5. Whether a square commutes is a theorem about the cast, and the theorem may ask for a fact first.
 
-Here are the laws, as Lean states them. `{R : Type u_1}` says the lemma works for any target type `R`. Each bracket, such as `[AddMonoidWithOne R]`, is a requirement on `R`, as in "let R be a ring of characteristic zero" ({{lesson 30-04}} showed how Lean finds them for ℝ). `[CharZero R]`, on the cards for `Nat.cast_inj` and `Nat.cast_le` further down, carries a real condition:
+Here are the laws, as Lean states them. `{R : Type u_1}` says the lemma works for any target type `R`. Each bracket, such as `[AddMonoidWithOne R]`, is a requirement on `R`, as in "let R be a ring of characteristic zero" ({{lesson 30-04}} showed how Lean finds them for ℝ). `[CharZero R]`, on the cards for {{name Nat.cast_inj}} and {{name Nat.cast_le}} further down, carries a real condition:
 
 ```lean src=math/chapters/31-numbers-and-casts/demos/CastLemmas.lean
 /-- info: Nat.cast_add.{u_1} {R : Type u_1} [AddMonoidWithOne R] (m n : ℕ) : ↑(m + n) = ↑m + ↑n -/
@@ -241,7 +241,7 @@ theorem cast_add_real (a b : ℕ) : ((a + b : ℕ) : ℝ) = (a : ℝ) + b := by
   rfl
 ```
 
-Lean accepts the first two and reports on line {{fact 31-numbers-and-casts/demos/CastRflDependsOnTarget first_error_line}}, and again for ℝ, that the two sides are not definitionally equal. A cast is a function with a definition, and the definition depends on the target. Into ℤ it wraps the natural number as a nonnegative integer (`Int.ofNat`), and integer addition of two wrapped naturals is defined as the wrapped sum, so both sides compute to one term. Into ℚ a number is a fraction in lowest terms, and into ℝ a Cauchy sequence of them ({{lesson 31-01}}); there the two sides do not reduce to one term, although ℚ's addition is an ordinary function you can run. Of this chapter's targets, only ℤ lets `rfl` do it on variables. The lemma `Nat.cast_add` works for every target, and it is what the tactics use.
+Lean accepts the first two and reports on line {{fact 31-numbers-and-casts/demos/CastRflDependsOnTarget first_error_line}}, and again for ℝ, that the two sides are not definitionally equal. A cast is a function with a definition, and the definition depends on the target. Into ℤ it wraps the natural number as a nonnegative integer (`Int.ofNat`), and integer addition of two wrapped naturals is defined as the wrapped sum, so both sides compute to one term. Into ℚ a number is a fraction in lowest terms, and into ℝ a Cauchy sequence of them ({{lesson 31-01}}); there the two sides do not reduce to one term, although ℚ's addition is an ordinary function you can run. Of this chapter's targets, only ℤ lets `rfl` do it on variables. The lemma {{name Nat.cast_add}} works for every target, and it is what the tactics use.
 :::
 
 ### Four tactics, two directions
@@ -346,7 +346,7 @@ The bracketed classes on the cards work like trait or interface bounds on a gene
 :::
 
 :::from-math
-ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ are not literal subsets in Lean; the casts play the role of the inclusions, as maps. `Nat.cast_add` and `Nat.cast_mul` say that they respect `+` and `×`, `Nat.cast_inj` that they are injective, and `Nat.cast_le` that they preserve and reflect order. The inclusion ℕ → ℤ does not respect truncated subtraction, which is not a ring operation; `Nat.cast_sub` is the fact that it does on the pairs where truncation never happens.
+ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ are not literal subsets in Lean; the casts play the role of the inclusions, as maps. `Nat.cast_add` and {{name Nat.cast_mul}} say that they respect `+` and `×`, `Nat.cast_inj` that they are injective, and `Nat.cast_le` that they preserve and reflect order. The inclusion ℕ → ℤ does not respect truncated subtraction, which is not a ring operation; {{name Nat.cast_sub}} is the fact that it does on the pairs where truncation never happens.
 :::
 
 :::paper

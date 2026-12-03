@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
-# 30-04-ex2 core: the group lemma on ℤ, then the natural-number lemmas that replace it on ℕ.
-# Each proof is a single tactic; the search tactics, `simp` in all its forms, `omega`, `decide` and
-# `grind` are off, so the learner reads the failed-to-synthesize message and searches by name.
-# search = true: chapter-30 policy (DECISIONS/open-30-requests.md section 1). Each witness applies
-# its theorem at a = 1, b = 0.
+# 30-04-ex2 core: the group lemma on ℤ, then the natural-number lemmas that replace it on ℕ. Each
+# proof is a single tactic; the search tactics, `simp` in all its forms (`simpa` too), `omega`,
+# `decide`, `grind` and `try?` are off, so the learner reads the failed-to-synthesize message and
+# searches by name. search = true: chapter-30 policy (DECISIONS/open-30-requests.md section 1). Each
+# witness applies its theorem at a = 1, b = 0.
 expect          = "sorry int_gap nat_gap_back nat_gap_nonneg int_gap_witness nat_gap_back_witness"
 goal            = "pass"
 locked          = ["int_gap", "nat_gap_back", "nat_gap_nonneg", "int_gap_witness", "nat_gap_back_witness"]
@@ -11,5 +11,5 @@ witness         = ["int_gap_witness", "nat_gap_back_witness"]
 witness_applies = { int_gap_witness = "int_gap", nat_gap_back_witness = "nat_gap_back" }
 hypotheses      = "all-used"
 search          = true
-tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]
 one_tactic      = ["int_gap", "nat_gap_back", "nat_gap_nonneg"]

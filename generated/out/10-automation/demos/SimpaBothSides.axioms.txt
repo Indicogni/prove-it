@@ -1,0 +1,2 @@
+theorem SimpaBothSides.length_front: axioms: propext (within the allow-list)
+theorem SimpaBothSides.length_front_steps: axioms: propext (within the allow-list)

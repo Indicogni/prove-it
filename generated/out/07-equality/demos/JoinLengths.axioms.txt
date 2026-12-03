@@ -1,0 +1,1 @@
+theorem JoinLengths.three_lengths: axioms: propext (within this file's allow-list)

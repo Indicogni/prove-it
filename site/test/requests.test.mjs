@@ -178,3 +178,16 @@ test('lesson lints: three commits on the fast lane; revisit callouts need no com
   lint.lintLesson(o('none'), r);
   assert.match(r.errors.map((e) => e.msg).join('\n'), /COMMIT needs one or two commit blocks \(found 3\)/);
 });
+
+test('lesson lints: a first-time lesson may have four placement commits, not five (open-35-00-placement-commits)', () => {
+  const commit = (id) => ({ id, kind: 'choice', prompt: 'p', choices: [{ key: 'a', label: 'A', correct: true }, { key: 'b', label: 'B', misc: 'M1' }], feedback: { b: 'no' }, bands: {}, values: [], answer: null, line: 1 });
+  const o = (ids) => ({ file: 'f', id: '35-00', fm: { lane: 'first-time', explain: 'proof', introduces: [], constructs: [], milestone: 0 }, pre: { text: '<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->', line: 1 }, beats: [],
+    perBeat: { COMMIT: { commits: ids.map(commit), directives: ids.map((id) => ({ name: 'reveal', args: { pos: [id], kv: {} }, body: '', line: 9 })) } },
+    misc: new Set(['M1']), miscData: new Map(), leanFiles: () => [], exists: () => true, readRepo: () => '' });
+  let r = new lint.Report();
+  lint.lintLesson(o(['a', 'b', 'c', 'd']), r);
+  assert.doesNotMatch(r.errors.map((e) => e.msg).join('\n'), /COMMIT needs/);
+  r = new lint.Report();
+  lint.lintLesson(o(['a', 'b', 'c', 'd', 'e']), r);
+  assert.match(r.errors.map((e) => e.msg).join('\n'), /COMMIT needs one to four commit blocks in a first-time lesson \(found 5\)/);
+});

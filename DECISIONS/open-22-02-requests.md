@@ -52,3 +52,12 @@ problem: chapters/22-hoare-triples/exercises/02-ex2-shipping-total/ShippingTotal
 In the learner walk of `22-02-ex2m`, leaving ` -- GAP` on a one-line answer (`exact h.holds 1 s (f s) hP rfl -- GAP`, or `decide -- GAP`) prints "starter state not as expected: expected sorry wp_assign_weakest wp_assign_weakest_witness, got pass", while the same marker on one line of a multi-line answer prints "g1 still has its GAP marker; delete it when you have written your answer." Both refuse the item; the first message may puzzle a learner.
 
 **Chapter applied (§1), 2026-12-02, chapter 22 integrator.** `{ "lesson": "22-02", "note": "revisit" }` added to `site/misconceptions/M20.json` and `{ "id": "M20", "note": "revisit" }` to 22-02's `misconceptions` in `chapter.json`; the build reports no 22-02 error. §2 to §4 are still open. Until §4 lands, the lab text of 22-02, 22-03 and 22-04 tells the reader to pick the lesson's proof in the theater's declaration menu (the live theater opens at the first declaration with steps: `wp_sound` in 22-02 and 22-03, `bsearch` in 22-04). **Observation for §4 (site):** in 22-04 the menu also lists `_eval`, the `(by decide)` arguments of the `#eval` lines anchored `r1` and `u1` in `examples/BsearchComplete.lean`; a theater could leave out `#eval` declarations.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§4 landed: `:::lab proof-theater model=<key>#<decl>` (and `lab_model` with `#<decl>`); the lab opens on that declaration and scrolls the source pane to it when the menu changes. 22-02 uses `#charge_capped`, 22-03 `#retry_exact`, 22-04 `#bsearch_complete`; the "pick the last entry" sentences are gone. The declaration menu and counter keep Lean names in their case.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §3: `./prove dev gen` no longer reports a browser version over 6,000 characters as a problem: the entry in `generated/live.json` loads the raw file with `#url=` from `site.json` `repo_raw` (AUTHORING §10.6), or is skipped with a note when there is none.
+- §2: see open-22-witness-applies-projection.md. §5: see open-21-02-one-line-marker.md.

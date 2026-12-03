@@ -1,0 +1,1 @@
+def IfClassical.indicator: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

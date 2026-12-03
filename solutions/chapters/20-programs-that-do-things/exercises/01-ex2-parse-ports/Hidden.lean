@@ -4,10 +4,10 @@
 namespace ParsePorts.Hidden
 
 /-- One line of text for a result, so each check below compares two strings:
-`ok [<ports>]` for a success, `error <message>` for a failure. -/
-def describe : Except String (Array Nat) → String
+`ok [<ports>]` for a success, `error [<messages>]` for a failure. -/
+def describe : Except (Array String) (Array Nat) → String
   | Except.ok ports => "ok " ++ toString ports.toList
-  | Except.error e => "error " ++ e
+  | Except.error bad => "error " ++ toString bad.toList
 
 -- Three good fields give three ports, in the order of the fields.
 -- @lesson 20-01
@@ -17,17 +17,25 @@ def describe : Except String (Array Nat) → String
 -- @lesson 20-01
 #guard describe (parsePorts []) == "ok []"
 
--- The loop stops at the first bad field: the field that is not a number comes first.
+-- Every bad field is reported, in the order of the fields: here the one that is not a number
+-- comes first.
 -- @lesson 20-01
-#guard describe (parsePorts ["80", "x1", "70000"]) == "error not a number: x1"
+#guard describe (parsePorts ["80", "x1", "70000"])
+  == "error [not a number: x1, port out of range: 70000]"
 
--- The loop stops at the first bad field: the number out of range comes first.
+-- Every bad field is reported, in the order of the fields: here the number out of range comes
+-- first.
 -- @lesson 20-01
-#guard describe (parsePorts ["80", "70000", "x1"]) == "error port out of range: 70000"
+#guard describe (parsePorts ["80", "70000", "x1"])
+  == "error [port out of range: 70000, not a number: x1]"
+
+-- A bad field makes the whole result an error, even when a good field follows it.
+-- @lesson 20-01
+#guard describe (parsePorts ["x1", "443"]) == "error [not a number: x1]"
 
 -- Port 0 is refused.
 -- @lesson 20-01
-#guard describe (parsePorts ["0"]) == "error port out of range: 0"
+#guard describe (parsePorts ["0"]) == "error [port out of range: 0]"
 
 -- 65535 is the largest port, and it is kept.
 -- @lesson 20-01
@@ -35,6 +43,6 @@ def describe : Except String (Array Nat) → String
 
 -- 65536 is one past the largest port, and it is refused.
 -- @lesson 20-01
-#guard describe (parsePorts ["65536"]) == "error port out of range: 65536"
+#guard describe (parsePorts ["65536"]) == "error [port out of range: 65536]"
 
 end ParsePorts.Hidden

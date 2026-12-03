@@ -333,7 +333,7 @@
       "lane": "none",
       "for_paths": [],
       "experimental": true,
-      "introduces": [],
+      "introduces": ["vcgen"],
       "constructs": [],
       "requires": [],
       "misconceptions": [

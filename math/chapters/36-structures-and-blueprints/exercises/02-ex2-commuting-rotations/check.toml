@@ -8,7 +8,6 @@ goal       = "pass"
 locked     = ["rot_inv_mul_distrib"]
 witness    = "none reason=the statement has no hypothesis beyond its variables"
 hypotheses = "all-used"
-search     = true
 names_used = { rot_inv_mul_distrib = ["rot_mul_comm", "mul_inv_rev"] }
 # Fixer round 1: a learner walk passed with `cases a <;> cases b <;> rfl` in the main proof and an
 # unused `have _h := rot_mul_comm`. The hidden fragment applies the helper to arbitrary rotations,

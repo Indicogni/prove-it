@@ -1,0 +1,8 @@
+def OptionExcept.needPositive: axioms: none (within this file's allow-list)
+def OptionExcept.noEffects: axioms: none (within this file's allow-list)
+def OptionExcept.parseLine: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def OptionExcept.parseLineBind: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def OptionExcept.parsePort: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def OptionExcept.safeDiv: axioms: none (within this file's allow-list)
+def OptionExcept.splitKV: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def OptionExcept.twoSteps: axioms: none (within this file's allow-list)

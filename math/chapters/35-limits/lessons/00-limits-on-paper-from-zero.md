@@ -1,7 +1,7 @@
 ---
 id: 35-00
 title: Limits on paper, from zero
-minutes: 42
+minutes: 43
 track: core
 branch: math
 lane: first-time
@@ -11,8 +11,9 @@ explain: proof
 introduces: []
 constructs: []
 requires: []
-lens: both
-lab: none
+lens: software
+lab: quantifier-game
+lab_model: 35-limits/eps-n
 figures: [I110, I3506, I3505, I154, I3501]
 recall: [06-05-a, 06-06-a, 06-03-a]
 skills: [intent, reading-goals]
@@ -24,7 +25,7 @@ milestone: 0
 
 Three cards from chapter 06 come back, each with a job here. Quantifier order ({{lesson 06-05}}): a limit is defined by three quantifiers in a row, and swapping two of them changes which sequences have a limit. Negation ({{lesson 06-06}}): "this sequence has no limit" is a negation, proved in its pushed-in form. The sealed box of `∃` ({{lesson 06-03}}): a hypothesis "from some index N on, …" hands you an N you did not choose.
 
-This lesson has no Lean to write. It teaches, on paper, what chapter 35 turns into Lean: limits of sequences, continuity at a point, and least upper bounds. If you studied analysis, the first prediction tells you whether you can skip it.
+This lesson has no Lean to write. It teaches, on paper, what chapter 35 turns into Lean: limits of sequences, continuity at a point, and least upper bounds. If you studied analysis, the four predictions tell you whether you can skip it.
 
 ## COMMIT
 
@@ -59,7 +60,34 @@ band: high | Too high. Every index after the answer works as well, since the ter
 band: other | Solve 1/(N + 1) < 1/100 for N: multiply both sides by 100(N + 1), which is positive. The reveal in LAB shows the first index where the term drops below 1/100, computed by Lean.
 ```
 
-Prediction a is also a placement check: its reveal, in LAB, says what to do with your result.
+Two more predictions, one on the order of the words in the definition and one on least upper bounds. An *upper bound* of a sequence is a number at least as large as every term.
+
+```commit
+id: c
+kind: choice
+prompt: Here are the parts of the definition in another order: "there is an index N such that, for every tolerance ε > 0, every term from index N on is within ε of 0". Is this sentence true for the reciprocal sequence 1, 1/2, 1/3, …?
+choice: x | True: the terms drop below every tolerance, and that is what the sentence says. | misc=M18
+choice: y | True: N = 100 works, since every term from index 100 on is at most 1/101. | misc=one-threshold-for-all
+choice: z | False: no term is ever within a tolerance of 0, since no term equals 0. | misc=limit-must-be-reached
+choice: w | False: whatever N is named, the tolerance 1/(N + 1) is not beaten by the term with index N. | correct
+feedback: x | Same words, another order. Here N is named before ε, so one index must serve every tolerance at once. For the reciprocal sequence each tolerance needs its own index: the LAB table shows the threshold moving later as ε shrinks.
+feedback: y | From index 100 on, every term is at most 1/101, so it beats 1/100. The sentence asks the same N to work for every tolerance, and the tolerance 1/1000 already fails at index 100.
+feedback: z | The terms do come within every tolerance of 0, from some index on: below 1/1000 from index 1000 on. What fails is one index for all tolerances.
+```
+
+```commit
+id: d
+kind: choice
+prompt: The *least upper bound* of a sequence is the smallest of its upper bounds. What is the least upper bound of the climbing sequence 0, 1/2, 2/3, 3/4, … (the term with index n is 1 − 1/(n + 1))?
+choice: x | There is none: the sequence has no largest term. | misc=sup-is-largest-term
+choice: y | 1, although no term equals 1. | correct
+choice: z | The last term, the one the sequence reaches at infinity. | misc=eventually-means-at-the-end
+feedback: x | A least upper bound need not be a term. Every term is below 1, so 1 is an upper bound, and no smaller number is one, since late terms pass it. The sequence has no largest term and still has a least upper bound.
+feedback: y | Right. Every term is below 1, and any number below 1 is passed by a late term, so 1 is the smallest upper bound, and no term equals it.
+feedback: z | A sequence has no last term: after every index comes another. Its least upper bound is a number compared with all the terms, here 1, which no term reaches.
+```
+
+The four predictions are also a placement check: the reveal of d, in LAB, says what to do with your results.
 
 ## LAB
 
@@ -96,12 +124,20 @@ The running mean behaves the same way: it is within 1 ms of 120 ms from index {{
 
 :::reveal a
 "No: its terms never come within 1 of 0; they tend to 1." The term with index n is 1 plus 1/(n + 1), so every term is more than 1 away from 0: for the tolerance 1, no term is within it of 0, let alone every term from some index on. Its distance to 1 is 1/(n + 1), the reciprocal sequence itself. The distance table is consistent with the sequence tending to 1, though eight terms prove nothing about the rest; REASON proves that the reciprocal sequence tends to 0, which is the same claim. "Closer to 0" is true and beside the point; the terms also get closer to −5 each time.
-
-**Placement.** If you chose this answer at 90 % confidence, and your reason was that the terms stay more than 1 away from 0, you already read limits the way this chapter does: do the read-the-state item below and go on to {{lesson 35-01}}. Otherwise stay; the rest of the lesson builds that reading from zero.
 :::
 
 :::reveal b
-{{fact 35-limits/demos/FirstTerms#hundredth eval}}. 1/(N + 1) < 1/100 means N + 1 > 100. The term with index 99 is exactly 1/100, and "less than" is strict, so 99 is one index too early. Every later index works too: the question asked for the smallest, while the definition of a limit asks only for one that works. This prediction is not part of the placement check.
+{{fact 35-limits/demos/FirstTerms#hundredth eval}}. 1/(N + 1) < 1/100 means N + 1 > 100. The term with index 99 is exactly 1/100, and "less than" is strict, so 99 is one index too early. Every later index works too: the question asked for the smallest, while the definition of a limit asks only for one that works.
+:::
+
+:::reveal c
+"False: whatever N is named, the tolerance 1/(N + 1) is not beaten by the term with index N." The term with index N is 1/(N + 1), equal to that tolerance and so not less than it. Named first, N cannot know the tolerance, and the tolerance can be chosen to defeat it. REASON, in "The order of the moves", plays both orders as a game, and its lab lets you try to name an N.
+:::
+
+:::reveal d
+"1, although no term equals 1." Read the climbing row of the first table: every term is below 1, and the terms pass 0.9, 0.99 and every other number below 1 from some index on. So 1 is an upper bound and no smaller number is; REASON draws it.
+
+**Placement.** If you answered all four predictions correctly, each at 90 % confidence or more, you already read limits, the order of their quantifiers and least upper bounds the way this chapter does: do the read-the-state item below and go on to {{lesson 35-01}}. If any answer was wrong or below 90 %, stay; the rest of the lesson builds each idea from zero.
 :::
 
 ## REASON
@@ -149,6 +185,10 @@ The sequence tends to L when you have a rule that turns every ε into a winning 
 
 :::figure I3506 caption="What you're looking at: the limit game for 1/(n + 1) and L = 0. Round 1 goes ε, then N, then n: you win. Round 2 names N first; the sceptic picks ε after it, and you lose." misread="winning one round proves the limit"
 
+:::lab quantifier-game model=35-limits/eps-n caption="What you're looking at: the limit game, played. The course names a tolerance ε, you answer with a threshold N, and the course searches for an index n ≥ N whose term is not within ε."
+Play the reciprocal sequence first and write down each N you answer with: does one N serve every tolerance? Then play the running mean, and decide before you start whether the sign that flips can be won at all.
+:::
+
 Against the alternating sequence you lose at every L: the sceptic names ε = 1/2, a band 1 wide, and after any N picks an index whose term, 1 or −1, lies outside it. That is the negation, pushed inward as in {{lesson 06-06}}: for every L there is an ε > 0 such that, for every N, some n ≥ N has |a n − L| ≥ ε. Even a band twice as wide fails:
 
 :::figure I3505 caption="What you're looking at: two tries at a band of half-width 1 around a limit L. One holds 1 but misses −1; one centred at 0 reaches both ends but holds neither." misread="a bounded sequence has a limit"
@@ -195,7 +235,7 @@ For f(x) = 2x + 5, |f(x) − f(x₀)| = 2|x − x₀|, so δ = ε/2 works. The o
 
 ### Upper bounds and the least upper bound
 
-An *upper bound* of a sequence is a number at least as large as every term. The climbing sequence, 1 − 1/(n + 1), starts {{fact 35-limits/demos/FirstTerms#climb eval}}. Every term is below 1, so 1 is an upper bound; so are 2 and 7. No number below 1 is: a term's distance below 1 is 1/(n + 1), which drops below any gap, so late terms pass 0.9. So 1 is the *least upper bound*, or *supremum*, and no term equals it.
+An *upper bound* of a sequence is a number at least as large as every term. The climbing sequence, 1 − 1/(n + 1), starts {{fact 35-limits/demos/FirstTerms#climb eval}}. Every term is below 1, so 1 is an upper bound; so are 2 and 7. No number below 1 is: a term's distance below 1 is 1/(n + 1), which drops below any gap, so late terms pass 0.9. So 1 is the *least upper bound*, or *supremum*, and no term equals it. Mathlib writes the least upper bound of the terms of a sequence a as `⨆ n, a n`, read "the supremum over n of a n"; {{lesson 35-05}} reads it in a theorem.
 
 :::figure I3501 caption="What you're looking at: the climbing sequence's terms crowding toward 1 on a number line; 1 is the least upper bound and is not a term; 2 and 7 are upper bounds too; later terms pass 0.9." misread="the least upper bound is the largest term"
 
@@ -213,7 +253,6 @@ They have the rational upper bound 3/2. No. The *completeness* of ℝ, taken as 
 ```
 
 {{lesson 35-05}} uses completeness through the intermediate value theorem.
-Mathlib writes the least upper bound of the terms of a as `⨆ n, a n`, read "the supremum over n of a n" ({{lesson 35-05}}).
 :::
 
 ### When a proof ignores the order

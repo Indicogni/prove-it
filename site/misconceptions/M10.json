@@ -2,7 +2,7 @@
   "v": 1,
   "id": "M10",
   "belief": "Implicit arguments are optional defaults.",
-  "truth": "`{α}` is filled by unification; with nothing to go on you get an error.",
+  "truth": "`{α}` is filled by unification; with nothing to go on you get an error. A bare numeral with nothing else to fix its type is a natural number; that default changes the statement, so write the type.",
   "placements": [
     {
       "lesson": "01-00"

@@ -6,4 +6,3 @@ goal       = "pass"
 locked     = ["sum_evens"]
 witness    = "none reason=the theorem has no hypotheses: it quantifies over a number only"
 hypotheses = "all-used"
-search     = true

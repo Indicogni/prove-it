@@ -1,0 +1,2 @@
+theorem SorryUpstream.main: axioms: sorryAx (uses sorry)
+theorem SorryUpstream.step: axioms: sorryAx (uses sorry)

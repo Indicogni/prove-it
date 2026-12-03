@@ -1,0 +1,8 @@
+inductive MatchForgets.Recent: axioms: none (within this file's allow-list)
+def MatchForgets.Recent.dropOldest: axioms: sorryAx (uses sorry)
+def MatchForgets.Recent.dropOldest': axioms: propext, Quot.sound (within this file's allow-list)
+def MatchForgets.Recent.dropOldestEq: axioms: propext, Quot.sound (within this file's allow-list)
+def MatchForgets.Recent.events: axioms: none (within this file's allow-list)
+theorem MatchForgets.Recent.fits: axioms: none (within this file's allow-list)
+constructor MatchForgets.Recent.mk: axioms: none (within this file's allow-list)
+recursor MatchForgets.Recent.rec: axioms: none (within this file's allow-list)

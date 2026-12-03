@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [mul_comm, mul_pos, sq_nonneg, lt_of_le_of_lt, le_of_lt, sub_nonneg, max_le, max_le_iff, add_le_add_left, add_le_add_right, le_refl, le_trans]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -66,7 +66,7 @@ For each goal, predict before you look: does the candidate close the goal, or fa
 :::
 
 :::reveal a
-`mul_pos`. Its card, from the chapter's file of cards:
+{{name mul_pos}}. Its card, from the chapter's file of cards:
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/NameCards.lean
 /--
@@ -120,7 +120,7 @@ So `mul_pos hx hy` needs only the two hypotheses: Lean works out `α`, `a` and `
 
 :::figure I27 caption="What you're looking at: two Mathlib names cut into tokens, each token pointing at the symbols it spells, then the loop that uses them: guess, #check, use, and back to guessing when the card disagrees." misread="names are arbitrary"
 
-A Mathlib name has no `Nat.` or `Real.` in front when one lemma covers many types. `mul_comm` is the commutativity of `*` for every type whose `*` commutes, and `two_mul` follows the equation rule of {{lesson 07-02}}: the name spells the left side.
+A Mathlib name has no `Nat.` or `Real.` in front when one lemma covers many types. {{name mul_comm}} is the commutativity of `*` for every type whose `*` commutes, and `two_mul` follows the equation rule of {{lesson 07-02}}: the name spells the left side.
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/NameCards.lean
 /-- info: mul_comm.{u_1} {G : Type u_1} [CommMagma G] (a b : G) : a * b = b * a -/
@@ -166,7 +166,7 @@ theorem square_pos (x : ℝ) (hx : 0 < x) : 0 < x * x := by
 
 ### `_of_` names the hypotheses
 
-When a name needs its hypotheses to tell two lemmas apart, it lists them after `of`, "in the order they appear, *not* reverse order", as the naming page puts it. So `lt_of_le_of_lt` reads: a `<` conclusion, from a `≤`, from a `<`.
+When a name needs its hypotheses to tell two lemmas apart, it lists them after `of`, "in the order they appear, *not* reverse order", as the naming page puts it. So {{name lt_of_le_of_lt}} reads: a `<` conclusion, from a `≤`, from a `<`.
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/NameCards.lean
 /--
@@ -202,7 +202,7 @@ The outer `mul_pos` then takes that fact as its first hypothesis and `hc` as its
 
 ### `pos`, `nonneg`, and comparisons with zero
 
-Comparisons with zero have short words of their own: `pos` for `0 < x`, `nonneg` for `0 ≤ x`, and on the other side of zero `neg` for `x < 0` and `nonpos` for `x ≤ 0`. The naming page prefers them to `zero_lt` and `zero_le`. So "a square is at least zero" is `sq_nonneg`:
+Comparisons with zero have short words of their own: `pos` for `0 < x`, `nonneg` for `0 ≤ x`, and on the other side of zero `neg` for `x < 0` and `nonpos` for `x ≤ 0`. The naming page prefers them to `zero_lt` and `zero_le`. So "a square is at least zero" is {{name sq_nonneg}}:
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/NameCards.lean
 /--
@@ -246,7 +246,7 @@ info: max_le_iff.{u_1} {α : Type u_1} [LinearOrder α] {a b c : α} : max a b �
 #check max_le_iff
 ```
 
-`max_le` takes two facts and gives one. `max_le_iff` states both directions. As in {{lesson 05-04}}, you use an iff by taking one direction out of it: `.mp` from left to right, `.mpr` from right to left. Now read this card:
+{{name max_le}} takes two facts and gives one. {{name max_le_iff}} states both directions. As in {{lesson 05-04}}, you use an iff by taking one direction out of it: `.mp` from left to right, `.mpr` from right to left. Now read this card:
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/NameCards.lean
 /--
@@ -256,7 +256,7 @@ info: sub_nonneg.{u} {α : Type u} [AddGroup α] [LE α] [AddRightMono α] {a b 
 #check sub_nonneg
 ```
 
-An iff, with no `_iff` in its name. The naming page gives no general rule for the suffix. In `max_le_iff` it tells the iff apart from the one-way `max_le`; `sub_nonneg` has no suffix at all. So look for `↔` after the last colon, never only at the name. Both kinds in use:
+An iff, with no `_iff` in its name. The naming page gives no general rule for the suffix. In `max_le_iff` it tells the iff apart from the one-way `max_le`; {{name sub_nonneg}} has no suffix at all. So look for `↔` after the last colon, never only at the name. Both kinds in use:
 
 ```lean src=math/chapters/30-meeting-mathlib/examples/GuessedNames.lean
 theorem minus_three_nonneg (x : ℝ) (h : 3 ≤ x) : 0 ≤ x - 3 := by
@@ -291,7 +291,7 @@ info: add_le_add_right.{u_1} {α : Type u_1} {b c : α} [Add α] [LE α] [AddLef
 #check Nat.add_le_add_left
 ```
 
-Mathlib's `add_le_add_left` puts the new term on the right. Core's `Nat.add_le_add_left` puts it on the left. Same last word, opposite sides. If you picked "`left` says `z` goes on the left", this is the card that disagrees. Here is what Lean says to that guess:
+Mathlib's {{name add_le_add_left}} puts the new term on the right. Core's `Nat.add_le_add_left` puts it on the left. Same last word, opposite sides. If you picked "`left` says `z` goes on the left", this is the card that disagrees. Here is what Lean says to that guess:
 
 :::read-the-error 30-meeting-mathlib/demos/WrongSideGuess
 - Lean underlines the `exact` line, line {{fact 30-meeting-mathlib/demos/WrongSideGuess first_error_line}}: the name exists, and the term was built. The problem is its type.
@@ -389,7 +389,7 @@ Open `math/chapters/30-meeting-mathlib/examples/GuessedNames.lean` and put the c
 
 :::state 30-meeting-mathlib/examples/GuessedNames@g2 before
 
-Now rest the mouse on `add_le_add_right`. The hover shows the same statement `#check` prints, `a + b ≤ a + c`, and the lemma's documentation when it has some. Hovering is the cheapest way to read a card. Then check this lesson's exercises from the repository root:
+Now rest the mouse on {{name add_le_add_right}}. The hover shows the same statement `#check` prints, `a + b ≤ a + c`, and the lemma's documentation when it has some. Hovering is the cheapest way to read a card. Then check this lesson's exercises from the repository root:
 
 ```sh
 ./prove check 30-02

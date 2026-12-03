@@ -9,5 +9,6 @@ witness         = ["range_len_real_witness", "mid_le_hi_real_witness"]
 witness_applies = { range_len_real_witness = "range_len_real", mid_le_hi_real_witness = "mid_le_hi_real" }
 hypotheses      = "all-used"
 # `simp [h]` and `simp_all` close `range_len_real` from `h` without the step the item practises (an
-# ℕ fact carried into ℝ), so the simp family is denied there.
-tactics_deny_by_name = { range_len_real = ["simp", "simp_all", "simpa"] }
+# ℕ fact carried into ℝ), so the simp family is denied there, with `try?`, which finds `simp [*]`,
+# and `grind`, denied on its own name rather than by the paths that skip 10-03.
+tactics_deny_by_name = { range_len_real = ["simp", "simp_all", "simpa", "grind", "try?"] }

@@ -1,7 +1,7 @@
 ---
 id: 26-gate-twin
 tier: twin
-minutes: 45
+minutes: 75
 lesson: 26-05
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
@@ -9,6 +9,14 @@ lesson: 26-05
 # Gate 26, twin: one writer at a time on a token ring
 
 ## Requirement
+
+Six words first. An *append-only audit log* is a record that only grows: a writer may add an
+entry at the end and may never change or remove one. The *critical section* is the stretch of a
+writer's code in which it appends; *mutual exclusion* means at most one writer is in it at a time.
+A *token ring* passes one token from writer to writer in a fixed cycle, and only the holder may
+enter the critical section. An *epoch* is a counter put on each newly made token, used as lesson
+26-04 uses fencing tokens. The monitor below is the ring's *failure detector*: its `timeout` rule
+is the timeout of lesson 26-00, "Crashes, pauses and timeouts", applied to the token.
 
 `n + 1` writers share one append-only audit log, and only the writer that holds the token may
 append. A holder passes the token on by a message and becomes idle; an idle writer receives it.

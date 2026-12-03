@@ -1,0 +1,1 @@
+theorem TermWithBadBlock.view_and_comment: axioms: sorryAx (uses sorry)

@@ -1,0 +1,3 @@
+def RoundTripHook.decode: axioms: none (within this file's allow-list)
+def RoundTripHook.encode: axioms: none (within this file's allow-list)
+theorem RoundTripHook.roundtrip: axioms: propext (within this file's allow-list)

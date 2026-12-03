@@ -19,6 +19,4 @@ A teammate opened a pull request for the team's analysis notes: `tendsTo_add3`, 
 
 4. Write a review comment of three sentences for the teammate: what the pull request claims, which output showed that the claim was not proved, and what the design of `Near` hid. Put it in `math/chapters/35-limits/NOTES.md` (written by `./prove notes 35`) under "35-review".
 
-In your own proof lines write `abs x` for the absolute value; Lean prints it back as `|x|`.
-
 Done when: `./prove check 35-review` prints "goal met: pass". Then compare your comment with `math/solutions/chapters/35-limits/review/REVIEW-ANSWER.md`.

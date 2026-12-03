@@ -1,0 +1,1 @@
+theorem NoShortcut.cyclic_of_prime: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

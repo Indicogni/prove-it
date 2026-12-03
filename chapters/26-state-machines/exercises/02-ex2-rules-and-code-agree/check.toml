@@ -11,4 +11,4 @@ locked          = ["next_sound", "next_complete", "next_complete_witness", "next
 witness         = ["next_complete_witness", "next_sound_witness"]
 witness_applies = { next_complete_witness = "next_complete", next_sound_witness = "next_sound" }
 hypotheses      = "all-used"
-vocabulary      = ["Nat", "RulesAndCode.instReprAct.repr.match_1", "ite", "dite", "Nat.decLt", "Option.some", "Option.none", "RulesAndCode.Lease", "RulesAndCode.Lease.mk", "RulesAndCode.Lease.server", "RulesAndCode.Lease.inFlight", "RulesAndCode.Lease.leaders", "RulesAndCode.Act"]
+vocabulary      = ["Nat", "ite", "dite", "Nat.decLt", "Option.some", "Option.none", "RulesAndCode.Lease", "RulesAndCode.Lease.mk", "RulesAndCode.Lease.server", "RulesAndCode.Lease.inFlight", "RulesAndCode.Lease.leaders", "RulesAndCode.Act"]

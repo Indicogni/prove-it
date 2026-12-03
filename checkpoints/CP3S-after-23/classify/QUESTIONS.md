@@ -9,10 +9,19 @@ lesson: 23-05
 
 Ten questions, mixed on purpose. Each asks you to name the kind of problem in front of you, not to solve it: does it stop, can Lean decide it, what does the tool trust, does the number wrap or truncate, can the hypotheses hold at all. That is the first move on any proof you get stuck on, and the move a chapter makes for you by its title.
 
-Answer all ten on paper or in your own notes, without running Lean, then compare with `solutions/checkpoints/CP3S-after-23/classify/ANSWERS.md`. For each miss, write down the lesson the answer file names. Two words used below:
+Answer all ten on paper or in your own notes, without running Lean, then compare with `solutions/checkpoints/CP3S-after-23/classify/ANSWERS.md`. For each miss, write down the lesson the answer file names. Two words used below, from the lessons:
 
 - **wrap** and **truncate**: what a subtraction or a sum does when the true result does not fit its type. A type that *truncates* stops at the edge (`Nat` subtraction stops at 0); a type that *wraps* continues from the other end, keeping the true result modulo its size.
 - a **decider**: a procedure that settles a class of claims by computing a yes or a no (`decide`, `decide +kernel`, `omega`, `bv_decide`).
+
+The product terms, for readers who have not met them:
+
+- a **quota** is the amount of a resource an account may use; a **rate limiter** caps how many requests a client may send, and spends one **token** per request.
+- a **checksum** is a small number computed from data, such as the bytes of a network **packet** (one block of data sent at once), so that a changed byte is likely to change it.
+- a **pull request** is a proposed change to shared code, which teammates review before it is merged.
+- an **allow-list** is the list of users or keys that a check lets through.
+- a **ring buffer** is a fixed row of slots used in a circle: after the last slot comes the first. A **cursor** is the number of the slot a reader or a writer is at.
+- a **canary rollout** sends a small share of the traffic to a new version (the canary) and the rest to the old one (stable); a **basis point** is one hundredth of a percent, so 10000 basis points are the whole.
 
 ---
 

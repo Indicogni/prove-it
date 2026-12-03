@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [List.foldl, List.foldl_cons, List.foldl_nil, List.foldl_append, List.range, List.range_succ, List.sum, List.sum_cons, apply_ite, Array.forIn_pure_yield_eq_foldl, Array.foldl_toList, List.exists_mem_of_ne_nil, Array.forIn_toList, List.forIn_cons, List.forIn_nil, Option.or]
 requires: []
 lens: both
 lab: proof-theater
@@ -53,9 +53,9 @@ id: a
 kind: choice
 prompt: `simp [countErrors]` meets the claim about `countErrors`, the same kind of claim `simp [sumArr]` proved for the hook. What happens?
 choice: x | It closes the goal, as it did for sumArr. | misc=simp-sees-through-loops
-choice: y | It stops with an unsolved goal that still contains forIn. | correct
 choice: z | It fails at once: simp cannot unfold a definition written with do. | misc=simp-cannot-unfold-do
 choice: w | Nothing could prove it: a loop whose body branches is not a fold, so the claim is false. | misc=branching-loop-not-fold
+choice: y | It stops with an unsolved goal that still contains forIn. | correct
 choice: v | It stops, and nothing in plain Lean could finish: claims about loops need a separate logic of programs. | misc=loop-needs-special-logic
 feedback: x | `simp` has no special knowledge of loops. It rewrites with library lemmas whose left side matches the goal, and the lemma that turned the hook's loop into a fold asks for a loop body of one exact shape. This body has an `if` where that shape has a `pure`.
 feedback: y | Right. `simp` unfolds `countErrors` into its `forIn`, and then no lemma about `forIn` matches. REASON reads the goal it leaves and adds the one fact it needs.
@@ -102,7 +102,7 @@ Start at `foldl_errors`. Before you step past `fun_induction`, say how many goal
 
 ### A fold, from zero
 
-`List.foldl` is the library's left fold. Its `#check` card, from `demos/FoldCards.lean`:
+{{name List.foldl}} is the library's left fold. Its `#check` card, from `demos/FoldCards.lean`:
 
 ```lean
 /--
@@ -122,7 +122,7 @@ That is the loop of {{lesson 20-01}} with the names changed. `init` is the loop'
 
 :::figure I72 caption="What you're looking at: a fold as passes, each taking the state and the next element to the next state; below, the one equation an induction step uses, where the rest of the list starts from a new accumulator." misread="proofs about loops need special logic"
 
-The lower half of the figure is the equation `List.foldl_cons`, the whole of the fold's definition for a non-empty list:
+The lower half of the figure is the equation {{name List.foldl_cons}}, the whole of the fold's definition for a non-empty list:
 
 ```lean
 /--
@@ -165,7 +165,7 @@ If you picked "it closes the goal, as it did for sumArr", you expected `simp` to
 - The fix moves the `if` inside: `simp [countErrors, ← apply_ite]`, in `demos/LoopShapeFixed.lean`.
 :::
 
-If you picked "simp cannot unfold a definition written with do", look at that goal again: `countErrors` is gone and its `forIn` is there, so the unfolding happened. The library lemma `apply_ite` says that applying a function to an `if` is the same as applying it in each branch:
+If you picked "simp cannot unfold a definition written with do", look at that goal again: `countErrors` is gone and its `forIn` is there, so the unfolding happened. The library lemma {{name apply_ite}} says that applying a function to an `if` is the same as applying it in each branch:
 
 ```lean
 /--
@@ -292,7 +292,7 @@ theorem foldl_odd (n : Nat) : (List.range n).foldl (fun s i => s + (2 * i + 1)) 
     grind -- @at m5
 ```
 
-`List.range_succ` puts the new number at the end, `List.foldl_append` folds the old part first, from 0, and `ih` replaces that fold by `k * k`. After the rewrites the goal is {{goals 20-programs-that-do-things/examples/OddNumbers@m4}}, and `grind` closes it.
+{{name List.range_succ}} puts the new number at the end, {{name List.foldl_append}} folds the old part first, from 0, and `ih` replaces that fold by `k * k`. After the rewrites the goal is {{goals 20-programs-that-do-things/examples/OddNumbers@m4}}, and `grind` closes it.
 :::
 
 The server-error count and the sum of odd numbers differ in one place: where the new element joins. In the server-error count it is at the front, so the rest starts from a new accumulator and the claim must hold for every `acc`. In the sum of odd numbers it is at the end, after an induction on `n`, and 0 is enough.

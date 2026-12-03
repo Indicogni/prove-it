@@ -34,3 +34,7 @@ In `proofHead?`, when the head is a structure projection function (`Lean.Environ
 ## Restore step, once it lands
 
 Add `witness_applies` for the five witnesses above (gate: `{ peak_run_witness = "peak_correct" }`; twin: `{ findIdx_run_witness = "findIdx_correct", findIdx_absent_witness = "findIdx_correct" }`; review: `{ spend_witness = "spend_within_budget" }`, once the review has `locked` again (DECISIONS/open-20-review-statement-lock.md); AI item: `{ refund_capped_witness = "refund_capped" }`), rerun `./prove check <ID> --reference` for each, and append "Chapter applied" here.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved in `tools/Grade/Witness.lean` (`appliedHead?`): `witness_applies` looks through a structure projection whose major argument is the theorem (`(thm …).holds`, `.1`), `Iff.mp`/`Iff.mpr`, `Eq.mp`/`Eq.mpr`, `Eq.symm` and `Eq.trans` to their first explicit argument. The items may carry `witness_applies` again.

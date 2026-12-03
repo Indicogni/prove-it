@@ -63,6 +63,27 @@ def introsOf (k : Course) (js : Array Json) (key : String := "") : Array Intro :
 #guard (introsOf default #[Json.mkObj [("lesson", "01-01"), ("reading_only", toJson #["def"])]] "#eval").map (·.readingOnly) == #[none]
 #guard (introsOf default #[Json.mkObj [("lesson", "01-01"), ("reading_only", toJson #["def"])]] "def").map (·.readingOnly) == #[some true]
 
+/-- A construct row's `also_introduced_in` entries as rows of their own, after the row: each names
+a `lesson`, its `paths` and the `items` it introduces again there, in the row's package (the 09-03
+row gives `termination_by` to 33-02 on math-express). Before this, the generated registry dropped
+them, and check 12 refused the items on those paths (integrator, branch fixes 2026-12-02). -/
+def rowsWithAlso (rows : Array Json) : Array Json :=
+  rows.flatMap fun r =>
+    #[r] ++ (jArr r "also_introduced_in").map fun a =>
+      Json.mkObj ([("lesson", toJson (jStr a "lesson")), ("package", toJson (jStr r "package")),
+        ("items", toJson (jStrs a "items")), ("paths", toJson (jStrs a "paths"))] ++
+        match a.getObjVal? "reading_only" with
+        | .ok v => [("reading_only", v)]
+        | .error _ => [])
+
+#guard (rowsWithAlso #[Json.mkObj [("lesson", "09-03"), ("package", "core"), ("items", toJson #["termination_by", "x"]),
+    ("also_introduced_in", Json.arr #[Json.mkObj [("lesson", "33-02"), ("paths", toJson #["math-express"]),
+      ("items", toJson #["termination_by"])]])]]).map (fun j => (jStr j "lesson", jStrs j "items", jStrs j "paths")) ==
+  #[("09-03", #["termination_by", "x"], #[]), ("33-02", #["termination_by"], #["math-express"])]
+#guard ((introsOf default (rowsWithAlso #[Json.mkObj [("lesson", "09-03"), ("package", "core"), ("items", toJson #["t"]),
+    ("also_introduced_in", Json.arr #[Json.mkObj [("lesson", "33-02"), ("paths", toJson #["math-express"]),
+      ("items", toJson #["t"])]])]]) "t").map (·.lesson)) == #["09-03", "33-02"]
+
 /-- Write `j` to `p`, or with `check` compare it with the committed file. -/
 def writeOrCheck (c : Ctx) (p : FilePath) (j : Json) (check : Bool) : IO Bool := do
   let text := j.pretty ++ "\n"
@@ -88,7 +109,10 @@ def regionProblems (w : WorkerOutput) (cmds : Array ParsedCmd) (regions : Array 
     let ks := if fromWorker then
         (w.tactics.map (·.kind) ++ w.syntaxNodes.map (·.kind)).zip (w.tactics.map (·.range) ++ w.syntaxNodes.map (·.range))
           |>.filterMap fun (k, r) => if lo ≤ r.line && r.line < hi then some k else none
-      else regionKinds cmds lo hi
+      -- plus the worker's tactic kinds: a `tactic_alt` of another package is recorded as the
+      -- kind it stands for (`Worker.standsFor`: Std's `vcgen` as `vcgenMacro`), which the
+      -- parser alone does not show
+      else regionKinds cmds lo hi ++ (w.tactics.filter fun t => lo ≤ t.range.line && t.range.line < hi).map (·.kind)
     unless ks.contains k do ps := ps.push s!"{id}: kind {k} not in its demo; the region has {ks.toList}"
   return ps
 
@@ -169,7 +193,7 @@ def constantShown (parsed : Option (Array ParsedCmd × Environment)) (w : Worker
 /-- One package's construct registry (`constructs.<pkg>.json`); the core one also writes
 `generated/structural-kinds.json`. -/
 def devConstructsFor (c : Ctx) (k : Course) (pkg : Package) (check : Bool) : IO Bool := do
-  let rows := jArr (← readJson (c.layout.generatedDir / "schedule.constructs.json")) "rows"
+  let rows := rowsWithAlso (jArr (← readJson (c.layout.generatedDir / "schedule.constructs.json")) "rows")
   let src := jArr (← readJson (registryDir c / s!"constructs.{pkg}.json")) "entries"
   let demo := registryDir c / pkg.toString / "Constructs.lean"
   let w ← elaborateDemo c demo pkg
@@ -199,6 +223,16 @@ def devConstructsFor (c : Ctx) (k : Course) (pkg : Package) (check : Bool) : IO 
   let tokens := rows.filter (jStr · "package" == pkg.toString) |>.foldl (fun acc r => acc ++ (jStrs r "items").filter (!acc.contains ·)) #[]
   let pending := tokens.filter fun t => !src.any (jStr · "key" == t)
   unless pending.isEmpty do IO.println s!"{pkg}: not registered yet ({pending.size} tokens): {" ".intercalate pending.toList}"
+  -- a token a row schedules at a lesson some path takes is refused in every graded item there
+  -- until it has an entry (open-21-registry: 18 such tokens passed `--check` unnoticed), so it is
+  -- a problem; a row at a lesson on no path (an experimental lesson) is only listed
+  let onPath := match k.pathLists with
+    | .ok ps => fun (l : String) => ps.any (·.lessons.contains l)
+    | .error _ => fun _ => true
+  for t in pending do
+    let ls := (rows.filter fun r => jStr r "package" == pkg.toString && (jStrs r "items").contains t).map (jStr · "lesson")
+    if ls.any onPath then
+      problems := problems.push s!"`{t}` is scheduled at {", ".intercalate ls.toList} on a path but has no entry in tools/registry/constructs.{pkg}.json (every graded item there refuses it)"
   let waits := waiting.foldl (fun acc k => if acc.contains k then acc else acc.push k) #[]
   unless waits.isEmpty do
     IO.println s!"{pkg}: registered, waiting for a schedule row ({waits.size} tokens, refused until a row introduces them): {" ".intercalate waits.toList}"

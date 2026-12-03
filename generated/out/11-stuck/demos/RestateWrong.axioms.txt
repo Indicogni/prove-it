@@ -1,0 +1,2 @@
+theorem RestateWrong.even_add_two: axioms: sorryAx (uses sorry)
+def RestateWrong.isEven: axioms: none (within this file's allow-list)

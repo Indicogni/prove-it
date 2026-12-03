@@ -1,0 +1,1 @@
+theorem SquaringPair.squaring_breaks: axioms: propext, Quot.sound (within the allow-list)

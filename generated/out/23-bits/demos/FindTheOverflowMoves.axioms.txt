@@ -1,0 +1,2 @@
+def FindTheOverflowMoves.midNaive: axioms: propext (within this file's allow-list)
+theorem FindTheOverflowMoves.midNaive_in_range: axioms: propext, sorryAx (uses sorry)

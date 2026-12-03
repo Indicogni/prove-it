@@ -1,0 +1,1 @@
+theorem ModEqCards.ten_pow_modEq: axioms: propext (within the allow-list)

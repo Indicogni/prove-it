@@ -1,0 +1,2 @@
+def DecideUnboundedForall.SameMembers: axioms: none (within this file's allow-list)
+theorem DecideUnboundedForall.same_members_sample: axioms: sorryAx (uses sorry)

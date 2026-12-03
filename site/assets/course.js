@@ -104,7 +104,10 @@ function initPrefs() {
   applyTheme(st.theme);
   applyLens(st.lens, true);
   applyHints(st.inputHints);
-  $$('details.fold.side[data-lens]').forEach((x) => x.addEventListener('toggle', () => { x.dataset.touched = '1'; }));
+  // A fold the reader opened or closed keeps its state across lens switches. Only a click on its
+  // summary (mouse, Enter or Space) counts: the toggle event also fires, later, for the lens's own
+  // changes, which would mark every fold touched after the first switch.
+  $$('details.fold.side[data-lens] > summary').forEach((sm) => sm.addEventListener('click', () => { sm.parentElement.dataset.touched = '1'; }));
   prefs.hidden = false;
   // On a phone, theme, lens and input hints sit behind one Settings disclosure; wider, they show.
   const d = $('.prefs-d', prefs);
@@ -177,11 +180,14 @@ function initCopy() {
 
 /* ---------------- commits ---------------- */
 
+// A copy of site/lib/md.mjs bandOf: bands by distance, so a negative answer reads the same way
+// (low: below by more than half its size; high: above by more than its size; open-33-02-requests §3).
 function bandFor(guess, answer) {
   if (guess === answer) return 'exact';
-  if (Math.abs(guess - answer) <= Math.abs(answer) * 0.1) return 'close';
-  if (guess < answer / 2) return 'low';
-  if (guess > answer * 2) return 'high';
+  const d = Math.abs(guess - answer), m = Math.abs(answer);
+  if (d <= m * 0.1) return 'close';
+  if (guess < answer && d > m / 2) return 'low';
+  if (guess > answer && d > m) return 'high';
   return 'other';
 }
 const BAND_WORD = { exact: 'Exactly right.', close: 'Close: within 10 %.', low: 'Too low.', high: 'Too high.', other: 'Not quite.' };
@@ -871,7 +877,13 @@ function initPathNav() {
     const p = $('a.prev', nav), n = $('a.next', nav);
     if (p && !prevOn) p.append(off());
     if (n && !nextOn) n.append(off());
-    nav.before(h('p', { class: 'pn-note muted small', text: 'This lesson is not on your path. Your path page lists the lessons it takes.' }));
+    // A lesson another lens of the path takes is skipped by this lens, not off the path.
+    const LN = { code: 'Code', math: 'Math', both: 'Both' };
+    const others = (v.lenses || []).map((l) => LN[l] || l);
+    const said = others.length
+      ? `Your ${LN[st.lens] || 'chosen'} lens skips this lesson; the ${others.join(' and ')} lens${others.length > 1 ? 'es take' : ' takes'} it.`
+      : 'This lesson is not on your path. Your path page lists the lessons it takes.';
+    nav.before(h('p', { class: 'pn-note muted small', text: said }));
     return;
   }
   const prev = v.p ? link('prev', 'Previous', v.p) : h('span');

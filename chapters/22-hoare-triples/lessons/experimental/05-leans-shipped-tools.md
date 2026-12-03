@@ -8,7 +8,7 @@ lane: none
 for_paths: []
 experimental: true
 explain: proof
-introduces: []
+introduces: [vcgen]
 constructs: []
 requires: []
 lens: both
@@ -21,8 +21,6 @@ milestone: 0
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 
 ## RECALL
-
-> **Experimental lesson.** Everything in this lesson is experimental in Lean {{version lean}}, the version this course pins, as of {{date build}}. No path includes the lesson, and no gate, required lesson, checkpoint or capstone depends on it. The tools it shows may change their names, their output and the goals they print in a later release, so read it as a report on this pin, not as a reference.
 
 Three cards come back: what a triple proves when no state meets its precondition ({{lesson 22-02}}), the three obligations of the loop rule and where each sits in a run ({{lesson 22-03}}), and what a `do` block over `Option` returns when a step gives `none` ({{lesson 02-06}}). Today the `do` block is the program, a tool writes the three obligations for you, and the habit from the first card applies to a promise written into a definition.
 

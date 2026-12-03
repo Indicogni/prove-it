@@ -1,0 +1,2 @@
+def PropOrBool.IsEven: axioms: none (within the allow-list)
+def PropOrBool.isEven: axioms: none (within the allow-list)

@@ -1,14 +1,14 @@
 ---
 id: 30-05
 title: Hidden differences
-minutes: 39
+minutes: 40
 track: core
 branch: math
 lane: none
 for_paths: []
 experimental: false
 explain: proof
-introduces: []
+introduces: [simpa]
 constructs: []
 requires: []
 lens: both
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: what the square-bracket arguments of a Mathlib lemma are, and who supplies them ({{lesson 30-04}}); what `rw` looks for in a goal ({{lesson 07-02}}); and on which side Mathlib's `add_le_add_left` puts its new term ({{lesson 30-02}}). All three say the same thing from different angles. Lean works on the term you wrote, with every part of it, and not on the way the term looks on screen. This lesson is about the parts you cannot see.
+Three cards come back: what the square-bracket arguments of a Mathlib lemma are, and who supplies them ({{lesson 30-04}}); what `rw` looks for in a goal ({{lesson 07-02}}); and on which side Mathlib's {{name add_le_add_left}} puts its new term ({{lesson 30-02}}). All three say the same thing from different angles. Lean works on the term you wrote, with every part of it, and not on the way the term looks on screen. This lesson is about the parts you cannot see.
 
 ## COMMIT
 
@@ -214,6 +214,15 @@ That line is the LAB's first step, and after it the goal has the lemma's shape:
 
 The arrows sit on `m` and `n`, and the line commit a asked about closes the goal. Casts get their own lesson, {{lesson 31-02}}.
 
+Simplify, then apply: the pair is common enough to have one tactic, {{tactic simpa}} (on the core paths, {{lesson 10-05}} introduced it). `simpa using e` simplifies the goal and the statement of the term `e` with the same lemmas, and closes the goal with `e` when the two results match:
+
+```lean src=math/chapters/30-meeting-mathlib/demos/SimpaUsing.lean
+example (m n : ℕ) : ((2 * m * n : ℕ) : ℝ) ≤ (m : ℝ) ^ 2 + (n : ℝ) ^ 2 := by
+  simpa using two_mul_le_add_sq (m : ℝ) n
+```
+
+In Mathlib it is the usual last line for a goal one simplification away from a lemma or hypothesis. It also hides the step: the file no longer shows where the cast went. Where the step is the point, as in this chapter's exercises, write the `simp only` line and the `exact`.
+
 ### Two errors, one cause
 
 The card of `sub_nonneg` ({{lesson 30-02}}) asks for `[AddGroup α]`: every number must have a negative. A teammate uses it on natural numbers:
@@ -381,7 +390,7 @@ Mathlib's definitions are often more general than the textbook's, so that one de
 
 | Difference | How it shows | Tool that prints it | Fix |
 |---|---|---|---|
-| a cast in another place | an arrow outside or inside | the mismatch message; `pp.coercions false` | `simp?`, then its `simp only` line |
+| a cast in another place | an arrow outside or inside | the mismatch message; `pp.coercions false` | `simp?`, then its `simp only` line; or `simpa using` |
 | a different type | same symbols | hover; `#check`; `pp.all` | restate the goal, or cast |
 | `≥` for `≤` | `rw` cannot find its pattern | the rewrite message | `rw [ge_iff_le]` first |
 | `Set` for `Finset` | a type mismatch on `∈` | `#check` | the lemma for the type you hold |

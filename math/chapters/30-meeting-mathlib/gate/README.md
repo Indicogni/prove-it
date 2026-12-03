@@ -21,9 +21,7 @@ Three goals are written in a shape on which `exact?` finds nothing: a product in
 one with one `rw [...]` (its list may name more than one lemma), search again, then close it with
 one `exact`.
 
-A rewrite lemma can take its terms by name, as in `rw [mul_comm c a]`. The checker does not yet
-accept `^` in a term you write inside a proof (a request is open), so a rewrite argument that
-names a term cannot contain `^` yet: write `_` in its place, or leave the arguments out.
+A rewrite lemma can take its terms by name, as in `rw [mul_comm c a]`, or with `_` in their place.
 
 Use the whole search ladder of lesson 30-03 while you work: guess a name from the naming
 convention and `#check` it (30-02), run `exact?` in the goal, ask Loogle, ask a natural-language
@@ -61,7 +59,7 @@ Tactic policy, in plain words: the first four answers and the last are exactly o
 `exact` and a term built from Mathlib lemmas and the hypotheses (`.mp`, `.mpr` and dot notation
 such as `h.le` are part of the term), or, for the last, `rw [...]` if you prefer. The three
 restated goals take a `rw [...]` and an `exact`; the check requires both. `exact?`, `apply?`, `rw?`, `show_term`,
-`hint`, `simp` in every form, `omega`, `decide` and `grind` are refused in your answers.
+`hint`, `simp` in every form (`simpa` too), `omega`, `decide` and `grind` are refused in your answers.
 Otherwise, the tactics of lesson 30-05 on every math path.
 
 ## What the grader checks

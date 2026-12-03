@@ -15,4 +15,8 @@ search          = true
 # the result the blueprint proves.
 names_used      = { pow_card_eq_one_mine = ["card_zpowers_dvd", "pow_card_zpowers_mine"] }
 constructs_deny_by_name = { pow_card_zpowers_mine = ["pow_card_eq_one'", "pow_card_eq_one", "orderOf_dvd_card", "orderOf_dvd_natCard"], pow_card_eq_one_mine = ["pow_card_eq_one'", "pow_card_eq_one", "orderOf_dvd_card", "orderOf_dvd_natCard"] }
-constructs_deny_reason = "this item asks for the blueprint's own route; `pow_card_eq_one'` and `pow_card_eq_one` are Mathlib's form of the main theorem, and the order-divides-size lemmas are that theorem in another shape"
+# Fixer round 3: `simp` closed both theorems with the denied lemmas in its simp set
+# (`pow_card_eq_one'` and the order lemmas are simp lemmas), and `constructs_deny_by_name` reads
+# the source text only. The automation that reaches the simp set is refused on both.
+tactics_deny_by_name = { pow_card_zpowers_mine = ["simp", "simp_all", "simpa", "norm_num", "aesop", "grind"], pow_card_eq_one_mine = ["simp", "simp_all", "simpa", "norm_num", "aesop", "grind"] }
+constructs_deny_reason = "this item asks for the blueprint's own route; `pow_card_eq_one'` and `pow_card_eq_one` are Mathlib's form of the main theorem, and the order-divides-size lemmas are that theorem in another shape; `simp` and the tactics built on it reach those lemmas through the simp set"

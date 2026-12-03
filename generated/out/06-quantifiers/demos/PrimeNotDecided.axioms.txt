@@ -1,0 +1,3 @@
+def PrimeNotDecided.IsPrime: axioms: none (within this file's allow-list)
+theorem PrimeNotDecided.nine_not_prime: axioms: sorryAx (uses sorry)
+theorem PrimeNotDecided.nine_not_prime_unfolded: axioms: sorryAx (uses sorry)

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Planted math-package item at 35-05: binder sub-nodes of `∑`, `∀ᶠ` and `{x | p x}`, `push Not`
+# and Mathlib's `show` in learner lines (check 12; selftest row 274).
+expect  = "sorry sum_le sum_univ ev setb pn"
+goal    = "pass"
+locked  = ["sum_le", "sum_univ", "ev", "setb", "pn"]
+witness = "none reason=planted policy item; each theorem restates its hypothesis"
+hypotheses = "all-used"

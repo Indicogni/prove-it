@@ -1,0 +1,2 @@
+def NoDecisionForIsEven.IsEven: axioms: none (within this file's allow-list)
+def NoDecisionForIsEven.fourWord: axioms: sorryAx (uses sorry)

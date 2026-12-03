@@ -31,3 +31,7 @@ Construct rows at 20-04 (core package), replacing the 20-04 row of `open-20-requ
 | `IO.print`, `IO.getStdout`, `IO.RealWorld`, `IO.eprintln`, `IO.getStderr` | reading only (they appear in `#print` output and in `20-04-st`) | `demos/IoCards.lean` (the last two: `20-04-st` prints them) |
 
 When the rows land, set `search = false` in `20-04-ex2/check.toml` and drop its comment, then rerun `./prove check 20-04-ex2 --reference`.
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved with the chapter's rows (see `open-20-requests.md`, integrator section): the names of this file have rows at their lesson, reading-only where this file says so, and the items dropped `search = true` (except 20-03-ex1). Chapter applied.

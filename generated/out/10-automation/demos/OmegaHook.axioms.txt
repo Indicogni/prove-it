@@ -1,0 +1,2 @@
+theorem OmegaHook.sub_add_one: axioms: sorryAx (uses sorry)
+theorem OmegaHook.sub_add_one_of_pos: axioms: propext, Quot.sound (within this file's allow-list)

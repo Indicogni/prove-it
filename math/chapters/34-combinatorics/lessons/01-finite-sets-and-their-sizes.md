@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: [Finset, Finset.card]
+constructs: [Finset, Finset.card, "{a, b, c}", "#s", Finset.range, Finset.powerset, Finset.mem_range, Finset.card_range, Finset.card_le_card, Finset.card_powerset, Set.ncard]
 requires: []
 lens: both
 lab: proof-theater
@@ -29,7 +29,7 @@ Three cards come back. Which questions a program can ask a `Set`, and which need
 
 This chapter counts things, and programs lean on counts more often than it seems: more keys than buckets must collide ({{lesson 34-03}}), a loop's running total is a sum ({{lesson 34-02}}), and the settings of a 64-bit flag word fall into groups by how many flags are on (the chapter's review). Counting needs a collection you can count. In {{lesson 32-05}} a `Set` refused to be counted; this chapter works in the type that can be, the one 32-05 previewed: `Finset ℕ`, read "finite set of natural numbers". `s.card` is read "the size of s" (or "card s"). Two predictions before you meet it properly.
 
-The first is about the lab's proof, which counts the subsets of `Finset.range 4`, the numbers 0, 1, 2 and 3. Its goal is `(Finset.range 4).powerset.card = 16`: the subsets, counted. Two library facts do the counting: `Finset.card_powerset` says a finite set `s` has `2 ^ s.card` subsets (`^` is read "to the power"), and `Finset.card_range` says `Finset.range n` has `n` elements.
+The first is about the lab's proof, which counts the subsets of `Finset.range 4`, the numbers 0, 1, 2 and 3. Its goal is `(Finset.range 4).powerset.card = 16`: the subsets, counted. Two library facts do the counting: {{name Finset.card_powerset}} says a finite set `s` has `2 ^ s.card` subsets (`^` is read "to the power"), and {{name Finset.card_range}} says `Finset.range n` has `n` elements.
 
 ```commit
 id: a
@@ -43,7 +43,7 @@ feedback: z | `rw` never computes: it only replaces. The power stays a power, an
 feedback: y | Right. The rewrites replace the two sizes, and the goal that remains compares a power of 2 with 16. `rw` does not evaluate the power; the lab's last line does.
 ```
 
-Now a question {{lesson 32-05}} left open. Running code cannot count a `Set`, but a proof can still measure one, with Mathlib's `Set.ncard`. Each type has a lemma saying that a subset is no bigger than the set around it: `Finset.card_le_card` for finite sets, `Set.ncard_le_ncard` for sets. In both, `s ⊆ t` (read "s is a subset of t", typed `\sub`) gives "the size of `s` is at most the size of `t`".
+Now a question {{lesson 32-05}} left open. Running code cannot count a `Set`, but a proof can still measure one, with Mathlib's {{name Set.ncard}}. Each type has a lemma saying that a subset is no bigger than the set around it: {{name Finset.card_le_card}} for finite sets, `Set.ncard_le_ncard` for sets. In both, `s ⊆ t` (read "s is a subset of t", typed `\sub`) gives "the size of `s` is at most the size of `t`".
 
 ```commit
 id: b
@@ -174,7 +174,7 @@ error: Could not synthesize a `ToExpr`, `Repr`, or `ToString` instance for type
 #eval ({1, 2, 3} : Set ℕ)
 ```
 
-Mathlib measures sets with `Set.ncard`. Like division by zero ({{lesson 12-03}}), it is *total*: defined on every set, so an infinite set gets some value, the junk value 0. `Set.univ` (all natural numbers) is one:
+Mathlib measures sets with `Set.ncard`. Like division by zero ({{lesson 12-03}}), it is *total*: defined on every set, so an infinite set gets some value, the junk value 0. {{name Set.univ}} (all natural numbers) is one:
 
 ```lean src=math/chapters/34-combinatorics/demos/SetNotData.lean
 /-- The set of all natural numbers, measured with `Set.ncard`. What number comes out? -/
@@ -212,7 +212,7 @@ The finite set this chapter uses most is `Finset.range n`, read "range n": the n
 #check @Finset.mem_range
 ```
 
-`m ∈ Finset.range n` holds exactly when `m < n`, so the members are 0, 1, …, n − 1, and there are `n` of them: `#eval (Finset.range 5).card` prints {{fact 34-combinatorics/demos/RangeSize#range5Card eval}}. If you expected 1 to `n`, read `Finset.mem_range` twice.
+`m ∈ Finset.range n` holds exactly when `m < n`, so the members are 0, 1, …, n − 1, and there are `n` of them: `#eval (Finset.range 5).card` prints {{fact 34-combinatorics/demos/RangeSize#range5Card eval}}. If you expected 1 to `n`, read {{name Finset.mem_range}} twice.
 
 ### Comparing sizes without counting
 
@@ -286,7 +286,7 @@ open Finset in
 #check (Finset.range 3).card
 ```
 
-`#(range 3)` is the same function, `Finset.card`, in Mathlib's notation, with `range` short for `Finset.range`. This course never opens `Finset`, so Lean prints back what you wrote. In Mathlib's sources, read `#s` as "the size of s".
+`#(range 3)` is the same function, `Finset.card`, in Mathlib's notation, with `range` short for {{name Finset.range}}. This course never opens `Finset`, so Lean prints back what you wrote. In Mathlib's sources, read `#s` as "the size of s".
 
 ### The error, read
 

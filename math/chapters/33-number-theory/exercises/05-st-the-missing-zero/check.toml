@@ -9,4 +9,8 @@ locked          = ["pow_mul_sub_one_add_one", "pow_mul_sub_one_add_one_witness"]
 witness         = ["pow_mul_sub_one_add_one_witness"]
 witness_applies = { pow_mul_sub_one_add_one_witness = "pow_mul_sub_one_add_one" }
 hypotheses      = "all-used"
-search          = true
+# Fixer round 3: the case m = 0 is argued with rewrites, so `rw` is required in the learner's part,
+# and the simplifiers and search tactics that close it without the argument are denied (cheats/C1
+# in the protected mirror).
+tactics_require = { pow_mul_sub_one_add_one = ["rw"] }
+tactics_deny    = ["simp", "simp-only", "simp?", "simp_all", "simpa", "norm_num", "ring", "ring_nf", "grind", "try?", "aesop", "exact?", "apply?", "hint"]

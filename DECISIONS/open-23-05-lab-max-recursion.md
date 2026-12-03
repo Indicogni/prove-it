@@ -24,3 +24,7 @@ Catch runtime exceptions (maximum recursion, and the heartbeat limit) per candid
 ## Restore step
 
 Add `"decide"` back as the first candidate of `t3` in the model, rerun `./prove dev labs 23-bits/examples/DeciderTerritory`, and drop the sentence about the omission from the LAB body of `chapters/23-bits/lessons/05-what-each-decider-trusts.md`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved in `tools/Worker/Predict.lean`: a candidate's runtime exception (maximum recursion, heartbeats) is caught and recorded as `error` with Lean's message; `dev labs` goes on with the next candidate.

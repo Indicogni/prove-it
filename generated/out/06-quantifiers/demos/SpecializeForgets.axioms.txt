@@ -1,0 +1,2 @@
+theorem SpecializeForgets.both_can_edit: axioms: sorryAx (uses sorry)
+theorem SpecializeForgets.both_can_edit_have: axioms: sorryAx (uses sorry)

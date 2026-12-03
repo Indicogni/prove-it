@@ -22,7 +22,7 @@ Fermat's exponent wants its exponent written as `k * (p - 1) + 1`. The hypothesi
 2. State the equation Fermat's exponent needs with `have`: `e * d = k * (p - 1) + 1`. It follows from the step 1 equation and `hpos` by arithmetic on ℕ, which is `omega`'s territory. Before you call `omega`, compare the two products: `omega` reads a product of two variables as one unknown number, and `demos/ToyKeyCards.lean` shows what it reports when the two sides write the same product in two orders. The same file has the card for `Nat.mul_comm`, which turns one order into the other.
 3. The goal is a power of a power. Turn it into one power `m ^ (e * d)`; lesson 33-05 shows the cards for the two ways to split a power of a product. Rewrite the exponent with your equation from step 2. What is left is Fermat's exponent, applied to `m` and `k`.
 
-In this chapter the checker does not yet accept `^` in lines you type; the statement already contains every power you need, and none of the three steps has to write one. The `helpers` region is there for lemmas of your own, if you want any.
+State Fermat's exponent as a helper in the `helpers` region if you want one; none of the three steps has to.
 
 The last theorem in the file applies yours to the toy key modulo 59 (`e = 5`, `d = 5893`), with an instance saying 59 is prime. It shows that the hypotheses can hold, and it passes once your proof does.
 

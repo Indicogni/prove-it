@@ -1,0 +1,1 @@
+theorem ArrowIsNotHence.edit_from_rule: axioms: sorryAx (uses sorry)

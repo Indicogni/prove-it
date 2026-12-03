@@ -263,6 +263,56 @@ info: abs_sub.{u_1} {G : Type u_1} [AddCommGroup G] [LinearOrder G] [IsOrderedAd
 #guard_msgs (whitespace := lax) in
 #check abs_sub
 
+/-! ### 35-04, limits by composition: the quotient, negation and squeeze laws -/
+
+/--
+info: Filter.Tendsto.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀]
+  [TopologicalSpace G₀] [ContinuousInv₀ G₀] [ContinuousMul G₀] {f g : α → G₀} {l : Filter α}
+  {a b : G₀} (hf : Filter.Tendsto f l (nhds a)) (hg : Filter.Tendsto g l (nhds b)) (hy : b ≠ 0)
+  : Filter.Tendsto (f / g) l (nhds (a / b))
+-/
+#guard_msgs (whitespace := lax) in
+#check Filter.Tendsto.div
+
+/--
+info: tendsto_of_tendsto_of_tendsto_of_le_of_le.{u, v} {α : Type u} {β : Type v}
+  [ts : TopologicalSpace α] [Preorder α] [OrderTopology α] {f g h : β → α} {b : Filter β} {a : α}
+  (hg : Filter.Tendsto g b (nhds a)) (hh : Filter.Tendsto h b (nhds a)) (hgf : g ≤ f)
+  (hfh : f ≤ h) : Filter.Tendsto f b (nhds a)
+-/
+#guard_msgs (whitespace := lax) in
+#check tendsto_of_tendsto_of_tendsto_of_le_of_le
+
+/--
+info: Filter.Tendsto.neg.{u_1, u_2} {G : Type u_1} {α : Type u_2} [TopologicalSpace G] [Neg G]
+  [ContinuousNeg G] {f : α → G} {l : Filter α} {y : G} (h : Filter.Tendsto f l (nhds y))
+  : Filter.Tendsto (fun x => -f x) l (nhds (-y))
+-/
+#guard_msgs (whitespace := lax) in
+#check Filter.Tendsto.neg
+
+/-- info: add_zero.{u_2} {M : Type u_2} [AddZeroClass M] (a : M) : a + 0 = a -/
+#guard_msgs (whitespace := lax) in
+#check add_zero
+
+/-- info: neg_zero.{u_1} {G : Type u_1} [NegZeroClass G] : -0 = 0 -/
+#guard_msgs (whitespace := lax) in
+#check neg_zero
+
+/--
+info: neg_div.{u_1} {R : Type u_1} [DivisionMonoid R] [HasDistribNeg R] (a b : R) :
+  -b / a = -(b / a)
+-/
+#guard_msgs (whitespace := lax) in
+#check neg_div
+
+/--
+info: funext.{u, v} {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x}
+  (h : ∀ (x : α), f x = g x) : f = g
+-/
+#guard_msgs (whitespace := lax) in
+#check funext
+
 /-! ## 35-05: continuity, and two theorems used as tools -/
 
 /--
@@ -333,6 +383,20 @@ info: ciSup_le.{u_1, u_4} {α : Type u_1} {ι : Sort u_4} [ConditionallyComplete
 -/
 #guard_msgs (whitespace := lax) in
 #check ciSup_le
+
+/--
+info: isLUB_ciSup.{u_1, u_4} {α : Type u_1} {ι : Sort u_4} [ConditionallyCompleteLattice α]
+  [Nonempty ι] {f : ι → α} (H : BddAbove (Set.range f)) : IsLUB (Set.range f) (⨆ i, f i)
+-/
+#guard_msgs (whitespace := lax) in
+#check isLUB_ciSup
+
+/--
+info: def IsLUB.{u_1} : {α : Type u_1} → [LE α] → Set α → α → Prop :=
+fun {α} [LE α] s => IsLeast (upperBounds s)
+-/
+#guard_msgs in
+#print IsLUB
 
 /-! ### 35-05, added by the lesson: the window, the bars, and reading the tools' hypotheses -/
 

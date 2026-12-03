@@ -1,0 +1,3 @@
+def CircularProof.double: axioms: none (within this file's allow-list)
+theorem CircularProof.double_eq: axioms: propext, Quot.sound (within this file's allow-list)
+theorem CircularProof.double_eq_again: axioms: sorryAx (uses sorry)

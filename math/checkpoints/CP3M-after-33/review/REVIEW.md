@@ -1,5 +1,4 @@
 ---
-id: CP3M-review
 tier: review
 minutes: 20
 lesson: 12-02
@@ -25,7 +24,7 @@ The teammate's definition and proof sit in two GAP regions marked `-- @shipped`:
 
 4. Write a review comment of three sentences for the teammate: what was wrong, why the proof went through anyway, and how they could have caught it before opening the pull request. Keep it in your own notes; there is no file for it.
 
-No hints for this part: the lessons are open, `HINTS.md` is not. The tactic policy is the CP3-M policy: the tactics introduced by chapter 33 on every path that includes CP3-M (so not `grind` or `simpa`).
+No hints for this part: the lessons are open, `HINTS.md` is not. The tactic policy is the CP3-M policy: the tactics introduced by chapter 33 on every path that includes CP3-M (so `simpa`, from lesson 30-05, but not `grind`).
 
 The check of the first step grades the fix: no `sorry`, the standard axioms, `shortfall_bounds` and `overdrawn_examples` unchanged, every hypothesis used, a hidden witness that applies `shortfall_bounds` to a concrete withdrawal, and the CP3-M tactic policy. Inside `Overdrawn` you may write comparisons, arithmetic, and the casts to `ℤ` of lesson 31-02.
 

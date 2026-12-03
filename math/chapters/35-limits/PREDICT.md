@@ -14,6 +14,17 @@ Write your answer and how sure you are before you open the lesson.
 **35-00-b.** The reciprocal sequence 1, 1/2, 1/3, …: the term with index n is 1/(n + 1), and indices start at 0. Take the tolerance ε = 1/100. What is the smallest index N such that every term from index N on is less than 1/100?
 (a number)
 
+**35-00-c.** Here are the parts of the definition in another order: "there is an index N such that, for every tolerance ε > 0, every term from index N on is within ε of 0". Is this sentence true for the reciprocal sequence 1, 1/2, 1/3, …?
+- x) True: the terms drop below every tolerance, and that is what the sentence says.
+- y) True: N = 100 works, since every term from index 100 on is at most 1/101.
+- z) False: no term is ever within a tolerance of 0, since no term equals 0.
+- w) False: whatever N is named, the tolerance 1/(N + 1) is not beaten by the term with index N.
+
+**35-00-d.** The *least upper bound* of a sequence is the smallest of its upper bounds. What is the least upper bound of the climbing sequence 0, 1/2, 2/3, 3/4, … (the term with index n is 1 − 1/(n + 1))?
+- x) There is none: the sequence has no largest term.
+- y) 1, although no term equals 1.
+- z) The last term, the one the sequence reaches at infinity.
+
 ## 35-01 · Your own definition of a limit
 
 **35-01-a.** The chapter opens with two definitions: `TendsTo` (∀ ε > 0, ∃ N, …) and `TendsTo'` (∃ N, ∀ ε > 0, …). Take `a n = 1 / (n + 1)` and `L = 0`. Which hold?

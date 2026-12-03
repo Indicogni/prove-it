@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: MIT
-# Review 20 (policy lesson 20-05, the chapter's last). The library constants it needs wait for
-# DECISIONS/open-20-requests.md §3, so search is on.
+# Review 20 (policy lesson 20-05, the chapter's last). The library constants it needs are the
+# chapter's construct rows (DECISIONS/open-20-requests.md §3); search is off.
 expect     = "error failed-to-synthesize"
 goal       = "pass"
 witness    = ["dedupe_complete_witness"]
 hypotheses = "all-used"
 hidden     = "Hidden.lean"
-search     = true # constants wait for DECISIONS/open-20-requests.md §3

@@ -8,6 +8,5 @@ locked          = ["row_three_symm", "row_three_symm_witness"]
 witness         = ["row_three_symm_witness"]
 witness_applies = { row_three_symm_witness = "row_three_symm" }
 hypotheses      = "all-used"
-search          = true
 tactics_require = { row_three_symm = ["fin_cases"] }
 tactics_deny    = ["interval_cases"]

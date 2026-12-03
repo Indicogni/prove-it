@@ -10,8 +10,20 @@ answer: x) No: its terms never come within 1 of 0; they tend to 1.
 - w: A sequence has no last term: after every index comes another. Whether it has a limit depends on what happens from some index on, forever, and the formula for the term with index n already tells you that.
 
 **35-00-b.** The reciprocal sequence 1, 1/2, 1/3, …: the term with index n is 1/(n + 1), and indices start at 0. Take the tolerance ε = 1/100. What is the smallest index N such that every term from index N on is less than 1/100?
-answer: {{fact 35-limits/demos/FirstTerms#hundredth eval}}
+answer: 100
 
+
+**35-00-c.** Here are the parts of the definition in another order: "there is an index N such that, for every tolerance ε > 0, every term from index N on is within ε of 0". Is this sentence true for the reciprocal sequence 1, 1/2, 1/3, …?
+answer: w) False: whatever N is named, the tolerance 1/(N + 1) is not beaten by the term with index N.
+- x: Same words, another order. Here N is named before ε, so one index must serve every tolerance at once. For the reciprocal sequence each tolerance needs its own index: the LAB table shows the threshold moving later as ε shrinks.
+- y: From index 100 on, every term is at most 1/101, so it beats 1/100. The sentence asks the same N to work for every tolerance, and the tolerance 1/1000 already fails at index 100.
+- z: The terms do come within every tolerance of 0, from some index on: below 1/1000 from index 1000 on. What fails is one index for all tolerances.
+
+**35-00-d.** The *least upper bound* of a sequence is the smallest of its upper bounds. What is the least upper bound of the climbing sequence 0, 1/2, 2/3, 3/4, … (the term with index n is 1 − 1/(n + 1))?
+answer: y) 1, although no term equals 1.
+- x: A least upper bound need not be a term. Every term is below 1, so 1 is an upper bound, and no smaller number is one, since late terms pass it. The sequence has no largest term and still has a least upper bound.
+- y: Right. Every term is below 1, and any number below 1 is passed by a late term, so 1 is the smallest upper bound, and no term equals it.
+- z: A sequence has no last term: after every index comes another. Its least upper bound is a number compared with all the terms, here 1, which no term reaches.
 
 ## 35-01 · Your own definition of a limit
 

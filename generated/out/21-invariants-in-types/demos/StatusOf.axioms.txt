@@ -1,0 +1,1 @@
+def StatusOf.statusOf: axioms: sorryAx (uses sorry)

@@ -46,3 +46,7 @@ The chapter conventions place the reading of `r ∈ o` for an `Option` ("`o` is 
 **What the chapter does now.** Teaches "generalize what the step changes; `rest` stays fixed", and records the deviation in `AUDIT-LOG/24.md` (review round 1).
 
 **Request (curriculum owner).** Reword the 24-03 bullet to "induction on payloads and counts; generalizing what the step changes (the input and the chunk, not the `rest`)", and the assumed-knowledge line to "TLV and LEB128 are defined in 24-01's and 24-04's trunk".
+
+## Integrator, branch fixes (2026-12-02)
+
+§4: CURRICULUM's 24-03 bullet and the Assumed knowledge line reworded as proposed (and 12-06's table now says LEB128 is in 24-04's trunk).

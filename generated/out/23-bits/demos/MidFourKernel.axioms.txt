@@ -1,0 +1,2 @@
+def MidFourKernel.midSafe4: axioms: propext (within this file's allow-list)
+theorem MidFourKernel.midSafe4_in_range: axioms: propext, Quot.sound (within this file's allow-list)

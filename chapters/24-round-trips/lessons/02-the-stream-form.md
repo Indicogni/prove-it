@@ -80,7 +80,7 @@ feedback: z | That is what a whole-buffer decoder does with the bytes after a fr
 ## LAB
 
 :::lab proof-theater model=24-round-trips/examples/StreamRoundTrip caption="What you're looking at: the stream round trip of one frame, then a proof that reads frames back to back. Watch which rest the frame lemma is used at."
-Step through `decodeFrame_encodeFrame` first. Before each step, say in words what the goal will look like after it. Then step through `decodeN_encodeAll`, which reads frames written back to back. Its `induction` line is one step whose card sums up the whole block below it; the steps of the `cons` case follow it. Stop before `rw [decodeFrame_encodeFrame p _ hp]` and say which bytes follow the first frame in the goal. Then take the step and compare.
+Step through `decodeFrame_encodeFrame` first. Before each step, say in words what the goal will look like after it. Then step through `decodeN_encodeAll`, which reads frames written back to back. Its `induction` line shows the two cases it opens, `nil` and `cons`; the steps of each case follow it. Stop before `rw [decodeFrame_encodeFrame p _ hp]` and say which bytes follow the first frame in the goal. Then take the step and compare.
 :::
 
 :::reveal a
@@ -104,7 +104,7 @@ The two whole-buffer decoders fail in opposite ways: one loses the second frame,
 | `takeExact 1 [8, 9]` | {{fact 24-round-trips/demos/StreamBasics#takeExactOne eval}} |
 | `takeExact 2 [7, 8, 9]` | {{fact 24-round-trips/demos/StreamBasics#takeExactTwo eval}} |
 
-Read the table from the top: each call puts its item in front of the chunk the call below it returned, and passes the rest up unchanged. When too few items remain, it refuses: `takeExact 5 [7, 8]` is {{fact 24-round-trips/demos/StreamBasics#takeExactShort eval}}, where `List.take` returns what is there, `[7, 8].take 5` is {{fact 24-round-trips/demos/StreamBasics#listTakeShort eval}}.
+Read the table from the top: each call puts its item in front of the chunk the call below it returned, and passes the rest up unchanged. When too few items remain, it refuses: `takeExact 5 [7, 8]` is {{fact 24-round-trips/demos/StreamBasics#takeExactShort eval}}, where {{name List.take}} returns what is there, `[7, 8].take 5` is {{fact 24-round-trips/demos/StreamBasics#listTakeShort eval}}.
 :::
 
 ## REASON
@@ -160,7 +160,7 @@ Ask for exactly as many items as `xs` has, from `xs` followed by anything, and y
 
 :::state 24-round-trips/examples/StreamRoundTrip@f1 after
 
-`encodeFrame payload ++ rest` is the length byte consed onto the payload, followed by `rest`. The library states this move as `List.cons_append` (`demos/CheckCards.lean`):
+`encodeFrame payload ++ rest` is the length byte consed onto the payload, followed by `rest`. The library states this move as {{name List.cons_append}} (`demos/CheckCards.lean`):
 
 ```lean src=chapters/24-round-trips/demos/CheckCards.lean
 /-- info: List.cons_append.{u} {α : Type u} {a : α} {as bs : List α} : a :: as ++ bs = a :: (as ++ bs) -/

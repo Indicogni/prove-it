@@ -1,0 +1,2 @@
+def LoopNeedsShape.countErrors: axioms: propext (within this file's allow-list)
+theorem LoopNeedsShape.countErrors_eq_foldl: axioms: propext, sorryAx, Quot.sound (uses sorry)

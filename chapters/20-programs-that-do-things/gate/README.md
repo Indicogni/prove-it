@@ -16,14 +16,18 @@ the file and turns each line into an `Entry`, a key and a number; it is tested, 
 core is the part in `ConfigCheck.lean`, and its definitions are supplied.
 
 `collect` walks the entries with a `for` loop and a `let mut` and records each one, so a key
-that appears twice keeps the value of its last line. `check` then looks at the result once: a
+that appears twice keeps the value of its last line. One kind of line is skipped: older versions
+of the service wrote `retries=0` to mean "use the default", so the loop's body is an `if` that
+records an entry only when it is not a `retries=0` line. `Fields.record` is that body as a
+function. `check` then looks at the result once: a
 missing port, a port outside 1 to 65535, or more than 10 retries is refused with a message, and
 anything else becomes a `Config`. `parse` is `collect` followed by `check`. `render` writes a
 `Config` back out as three entries.
 
-Prove six facts about this core. The loop is a left fold (20-05). An entry added at the end is
-applied last. A valid config survives the round trip: render it, parse the result, and you get
-the same config back. Whatever `parse` accepts is valid, so no caller of `parse` has to check the
+Prove six facts about this core. The loop is a left fold of `Fields.record` (20-05). An entry
+added at the end is applied last. A valid config with at least one retry survives the round
+trip: render it, parse the result, and you get the same config back (with 0 retries it does not,
+because `collect` skips the `retries=0` line and the default of 3 comes back). Whatever `parse` accepts is valid, so no caller of `parse` has to check the
 port again. A rendered config with a bad port is refused with the message "port out of range".
 And the port that `collect` records is the one on the last `port` line, as the specification
 `lastPort` (supplied) says: this one needs the fold lemma of 20-05, stated for any starting
@@ -44,20 +48,21 @@ File `chapters/20-programs-that-do-things/gate/ConfigCheck.lean`, namespace `Con
 | structure | `Config` | `port retries timeoutMs : Nat` (supplied) | |
 | def | `Config.Valid` | `(c : Config) : Prop` (supplied) | |
 | structure | `Fields` | `port : Option Nat`, `retries timeoutMs : Nat` (supplied) | |
-| def | `Fields.start`, `Fields.set` | `Fields`, `(f : Fields) (e : Entry) : Fields` (supplied) | |
+| def | `Fields.start`, `Fields.set`, `Fields.record` | `Fields`, `(f : Fields) (e : Entry) : Fields` (supplied) | |
 | def | `collect` | `(es : List Entry) : Fields` (supplied) | |
 | def | `check` | `(f : Fields) : Except String Config` (supplied) | |
 | def | `parse`, `render` | `List Entry → Except String Config`, `Config → List Entry` (supplied) | |
 | def | `lastPort` | `List Entry → Option Nat`, the value of the last `port` line (supplied) | |
-| theorem | `collect_fold` | `(es : List Entry) : collect es = es.foldl Fields.set Fields.start` | standard |
-| theorem | `collect_append_single` | `(es : List Entry) (e : Entry) : collect (es ++ [e]) = (collect es).set e` | standard |
-| theorem | `parse_render` | `(c : Config) (h : c.Valid) : parse (render c) = Except.ok c` | standard |
+| theorem | `collect_fold` | `(es : List Entry) : collect es = es.foldl Fields.record Fields.start` | standard |
+| theorem | `collect_append_single` | `(es : List Entry) (e : Entry) : collect (es ++ [e]) = (collect es).record e` | standard |
+| theorem | `parse_render` | `(c : Config) (h : c.Valid) (h0 : 0 < c.retries) : parse (render c) = Except.ok c` | standard |
 | theorem | `parse_ok_valid` | `(es : List Entry) (c : Config) (h : parse es = Except.ok c) : c.Valid` | standard |
 | theorem | `parse_render_bad_port` | `(c : Config) (h : c.port = 0 ∨ 65536 ≤ c.port) : parse (render c) = Except.error "port out of range"` | standard |
 | theorem | `collect_port` | `(es : List Entry) : (collect es).port = lastPort es` | standard |
 
 "Standard" axioms are `propext`, `Quot.sound` and `Classical.choice`. `=` is read "equals",
-`≤` "is at most" (typed `\le`), `∨` "or" (typed `\or`), and `++` "append".
+`≤` "is at most" (typed `\le`), `<` "is less than", `≠` "is not equal to" (typed `\ne`), `∨`
+"or" (typed `\or`), and `++` "append".
 
 Witnesses: the hidden theorems `parse_render_witness`, `parse_ok_valid_witness` and
 `parse_render_bad_port_witness` apply your theorems to the config `8080, 3, 1000`, to the one-line
@@ -67,12 +72,14 @@ them.
 **Tactic policy.** The tactics and constructs the course has introduced by lesson 20-05, on every
 path through it, except `grind`, which this gate refuses: the point is to read the branches of
 `check` yourself. Allowed, for example: `simp` and `simp only` with definitions and lemmas,
-`unfold … at h`, `split` and `split at h`, `cases`, `obtain`, `rw`, `omega` and `rfl`.
+`unfold … at h`, `split` and `split at h`, `cases`, `obtain`, `rw`, `by_cases`, `omega` and
+`rfl`. The `forIn` equations in the 20-05 fold "a route that needs no shape" (`List.forIn_cons`
+and the others) are shown for reading only, so the policy refuses them here: turn the loop into
+a fold by rewriting its body, as 20-05 does for `countErrors`.
 
-**Library facts.** The library facts this chapter needs are not yet in the course's list, so this
-gate lets you use any of them, and finding the one you need is part of the work (11-03). Every one
-still has to be a real theorem of the library: the axiom check and the kernel see through any
-name.
+**Library facts.** The library facts the course has introduced by lesson 20-05, on every path
+through it; finding the one you need among them is part of the work (11-03). A fact the course
+has not introduced, or shows for reading only, is refused with a message that names it.
 
 ## What the grader checks
 
@@ -80,7 +87,7 @@ name.
 against the locked statement, and in detail:
 
 - Each statement is locked, and the supplied definitions must stay unchanged, including the loop
-  in `collect` and the order of the tests in `check`. Only the GAP regions are yours.
+  in `collect`, its `if`, and the order of the tests in `check`. Only the GAP regions are yours.
 - No `sorry` remains, and each theorem's axioms are within the standard list.
 - The tactic policy above: a tactic or construct the course has not introduced by then, or
   `grind`, is refused in your regions.

@@ -4,10 +4,10 @@
 # and proves it for `decodeFrame16`. Check 17 decides it on Hidden.inputs for four hand mutants
 # and the killable systematic mutants of `decodeFrame16`. A hidden theorem derives the full statement
 # at a symbolic payload below 65536 bytes and a symbolic rest, so a statement whose cap only covers
-# the sampled pairs fails (review round 1). `search = true` only so that the
-# statement may name the byte type (`List UInt8 × List UInt8`) before `UInt8` has a schedule row
-# (DECISIONS/open-24-construct-rows.md); with `List _ × List _` a statement that ignores `c.2`
-# cannot infer the second `_`, so the weak form would fail to elaborate instead of being judged.
+# the sampled pairs fails (review round 1). The statement may name the byte
+# type (`List UInt8 × List UInt8`): `UInt8` has its 23-01 row (DECISIONS/open-24-construct-rows.md);
+# with `List _ × List _` a statement that ignores `c.2` cannot infer the second `_`, so the weak
+# form would fail to elaborate instead of being judged.
 expect             = "sorry"
 goal               = "pass"
 locked             = ["streamRoundTrip_decodeFrame16"]
@@ -17,4 +17,3 @@ mutation           = { spec = "StreamRoundTrip", impl = "decodeFrame16", inputs 
 hidden             = "Hidden.lean"
 witness            = "none reason=the locked theorem has no hypotheses; streamRoundTrip_decodeFrame16 shows the statement holds for decodeFrame16"
 hypotheses         = "all-used"
-search             = true

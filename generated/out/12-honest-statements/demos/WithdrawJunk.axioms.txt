@@ -1,0 +1,6 @@
+def WithdrawJunk.withdraw: axioms: none (within this file's allow-list)
+theorem WithdrawJunk.withdraw_conserves: axioms: propext, Quot.sound (within this file's allow-list)
+theorem WithdrawJunk.withdraw_never_grows: axioms: propext, Quot.sound (within this file's allow-list)
+theorem WithdrawJunk.withdraw_not_conserving: axioms: none (within this file's allow-list)
+theorem WithdrawJunk.withdraw_overdraft_empties: axioms: propext, Quot.sound (within this file's allow-list)
+theorem WithdrawJunk.zero_le_any: axioms: propext, Quot.sound (within this file's allow-list)

@@ -11,7 +11,7 @@ answer: x) True: 0 equals 0 times some number.
 - w: Right verdict, wrong reason. Lean does define `0 / 0` as 0, a junk value (12-03 Junk values), but `∣` never computes `/`. `0 ∣ 0` holds because the equation `0 = 0 * c` has a witness, and it would hold whatever `0 / 0` returned.
 
 **33-01-b.** `#eval (30031 : ℕ) / 60`. What does Lean print?
-answer: {{fact 33-number-theory/demos/FloorDivision#div60 eval}}
+answer: 500
 
 
 ## 33-02 · gcd and Bézout
@@ -23,7 +23,7 @@ answer: x) It refuses the definition: it cannot tell why the calls stop.
 - z: Lean has no "accepted with a warning" for a function it cannot show to stop. It refuses the definition, and nothing named `euclid` exists afterwards.
 - w: Some recursive functions on `ℕ` never end: one that calls itself on the same number loops. Lean accepts recursion only when it can see why it ends, and here it cannot.
 
-**33-02-b.** Suppose `euclid` is written with a measure, the second number `b`, and a proof that it shrinks at every call, so that Lean accepts it, and `#eval euclid 252 198` prints {{fact 33-number-theory/demos/EuclidComputes#euclid252 eval}}. Does `example : euclid 252 198 = 18 := by decide` (default setting) go through?
+**33-02-b.** Suppose `euclid` is written with a measure, the second number `b`, and a proof that it shrinks at every call, so that Lean accepts it, and `#eval euclid 252 198` prints 18. Does `example : euclid 252 198 = 18 := by decide` (default setting) go through?
 answer: x) No: at its default setting `decide` does not unfold `euclid`, so it never reaches a number.
 - x: Right. `#eval` is the program runner. `decide` unfolds definitions through the elaborator's reduction, the computation tactics see, and Lean marks a definition built with a measure as one that reduction does not unfold at its default setting. REASON shows what to use instead.
 - y: `#eval` runs compiled machine code, and its answer is not a proof. `decide` unfolds the definition step by step, through the elaborator's reduction, and at its default setting that reduction does not unfold `euclid`.
@@ -39,7 +39,7 @@ answer: x) `∀ n, ∃ p, n < p ∧ Nat.Prime p`
 - w: It is true, and it does not say what you meant. Every number from 2 up has a prime factor, so it holds for every `n`, but the prime can be small: at `n = 2` the number is 4, and its only prime factor, 2, is not above `n`. Nothing in the statement puts a prime above `n`, so it does not say that the primes go on.
 
 **33-03-b.** `newPrime ps` multiplies the numbers of the list `ps`, adds one, and returns `Nat.minFac` of the result: its smallest factor above one. What is `newPrime [3, 5]`?
-answer: {{fact 33-number-theory/demos/NewPrimeEvals#threeFive eval}}
+answer: 2
 
 
 ## 33-04 · Modular arithmetic
@@ -52,13 +52,13 @@ answer: x) `decide` proves it: in `ZMod 4`, 7 and 3 are the same element.
 - w: Right verdict, wrong reason. No `%` and no ℕ take part: the equation is between two elements of `ZMod 4`. A theorem links it to `7 % 4 = 3 % 4` in ℕ, and REASON names it, but `decide` never uses it here.
 
 **33-04-b.** `#eval (-1 : ZMod 4)`. What does Lean print?
-answer: {{fact 33-number-theory/demos/ZModBasics#zmodMinusOne eval}}
+answer: 3
 
 
 ## 33-05 · Fermat's little theorem and a toy RSA
 
 **33-05-a.** Fermat's little theorem: modulo a prime p, a^(p−1) = 1 when p does not divide a. Lean evaluates `(2 : ZMod 4) ^ 3`. What does it print?
-answer: {{fact 33-number-theory/demos/FermatCards#composite4 eval}}
+answer: 0
 
 
 **33-05-b.** The toy key: n = 30031 = 59 · 509, encryption m ↦ m^5 mod n, decryption c ↦ c^5893 mod n. Message 177 = 3 · 59 shares the factor 59 with n. Does decrypting its encryption give 177?

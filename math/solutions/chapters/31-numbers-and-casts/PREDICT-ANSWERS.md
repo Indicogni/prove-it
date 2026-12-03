@@ -10,7 +10,7 @@ answer: z) An error: the two statements are about two different types.
 - z: Right. The numerals in each statement got their type when Lean read it, so the proof of `zero_lt_one_nat` proves the ℕ statement, and the ℤ statement asks for a different one. The message shows the two types side by side.
 
 **31-01-b.** `def mid (lo hi : ℕ) : ℕ := lo + (hi - lo) / 2` is the midpoint a binary search probes. What does `#eval mid 8 3` print?
-answer: {{fact 31-numbers-and-casts/demos/MidpointFrames#e2 eval}}
+answer: 8
 
 
 ## 31-02 · Casts are functions

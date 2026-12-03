@@ -1,0 +1,4 @@
+def StuckInputs.nextSlot: axioms: none (within the allow-list)
+def StuckInputs.refund: axioms: none (within the allow-list)
+def StuckInputs.refundFixed: axioms: none (within the allow-list)
+def StuckInputs.ticket: axioms: none (within the allow-list)

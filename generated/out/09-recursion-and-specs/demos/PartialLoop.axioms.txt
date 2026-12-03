@@ -1,0 +1,2 @@
+opaque PartialLoop.spin: axioms: none (within this file's allow-list)
+opaque PartialLoop.spinPlain: axioms: sorryAx (uses sorry)

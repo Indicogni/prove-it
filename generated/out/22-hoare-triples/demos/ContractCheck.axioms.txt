@@ -1,0 +1,6 @@
+def ContractCheck.pickTimeout: axioms: none (within this file's allow-list)
+def ContractCheck.pickTimeoutWeak: axioms: none (within this file's allow-list)
+def ContractCheck.pickTimeoutWrong: axioms: none (within this file's allow-list)
+theorem ContractCheck.pickTimeout.spec: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ContractCheck.pickTimeoutWeak.spec: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ContractCheck.pickTimeoutWrong.spec: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

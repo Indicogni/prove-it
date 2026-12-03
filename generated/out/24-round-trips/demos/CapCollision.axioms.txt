@@ -1,0 +1,2 @@
+def CapCollision.encodeFrame: axioms: none (within this file's allow-list)
+theorem CapCollision.encodeFrame_injective_nocap: axioms: none (within this file's allow-list)

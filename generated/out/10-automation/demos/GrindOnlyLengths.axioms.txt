@@ -1,0 +1,2 @@
+theorem GrindOnlyLengths.by_grind_only: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem GrindOnlyLengths.by_simp_only: axioms: propext, Quot.sound (within the allow-list)

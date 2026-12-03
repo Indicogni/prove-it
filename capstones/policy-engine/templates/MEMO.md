@@ -5,7 +5,7 @@ The memo is the write-up a reviewer reads first. Keep it short: a sentence or tw
 
 ## What I proved
 
-One paragraph: the engine's rules, the optimizer's equivalence and your two statements, in English, and the command whose output shows they pass.
+One paragraph: the engine's rules, the optimizer's equivalence, safety of the gateway and what `revoked_denied` means for a call, and your two statements, in English, and the command whose output shows they pass.
 
 ## The evidence table, for this capstone
 
@@ -18,6 +18,7 @@ The rows are the course's evidence table (lesson 12-05), every row of it, with `
 | `native_decide` (graded work refuses it) | | |
 | `bv_decide` (not used here: say what it would cover) | | |
 | a kernel-checked theorem | | |
+| an inductive invariant (`Inv`, for every reachable state) | | |
 | mutation / kills | | |
 | differential testing against a Lean model | | |
 | `lake comparator` (not run here: say what it would cover) | | |

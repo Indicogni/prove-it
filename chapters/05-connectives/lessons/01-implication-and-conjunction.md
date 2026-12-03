@@ -49,8 +49,8 @@ id: a
 kind: choice
 prompt: The share policy gives you `rule : signedIn ∧ editor → canEdit`. The goal is `canEdit`, and the context holds nothing else. You type `exact rule`. What happens?
 choice: x | It closes the goal: the rule ends in `canEdit`, which is the goal. | misc=M14
-choice: y | A type mismatch: `rule` still needs a proof of `signedIn ∧ editor`. | correct
 choice: z | The goal becomes `signedIn ∧ editor`, the condition of the rule. | misc=M28
+choice: y | A type mismatch: `rule` still needs a proof of `signedIn ∧ editor`. | correct
 feedback: x | The rule is a function. It gives you `canEdit` only once you hand it a proof of `signedIn ∧ editor`, and nothing in this context proves that.
 feedback: y | Right. `rule` is a function waiting for its argument, and `exact` wants a finished proof of `canEdit`.
 feedback: z | That is what `apply` does. `exact` must close the goal now, with a term whose type is exactly the goal, and the type of `rule` is not `canEdit`.

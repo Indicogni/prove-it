@@ -30,3 +30,7 @@ Nothing changes in the items: the starters, solutions and READMEs are as designe
 ## Request
 
 Treat a region as unanswered only when its non-blank lines are exactly the starter's placeholder (`sorry -- GAP`) or a bare `-- GAP` comment line; a line with other code before `-- GAP` is an answer with its marker left, reported by `Gap.markerLeftMessage`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved in `tools/Prove/Refine.lean`: a region is unanswered only when its lines are the bare marker of a `meta` item (`-- GAP` alone); a finished line that kept its marker (`rfl -- GAP`) is an answer with its marker left, reported "g1 still has its GAP marker; delete it …" (selftest row 276).

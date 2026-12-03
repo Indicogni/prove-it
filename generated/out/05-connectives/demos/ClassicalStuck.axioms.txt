@@ -1,0 +1,1 @@
+theorem ClassicalStuck.not_and_split: axioms: sorryAx (uses sorry)

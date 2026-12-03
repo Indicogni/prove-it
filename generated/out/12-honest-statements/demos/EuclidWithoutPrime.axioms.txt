@@ -1,0 +1,3 @@
+axiom EuclidWithoutPrime.dvd_or_dvd_of_dvd_mul': axioms: EuclidWithoutPrime.dvd_or_dvd_of_dvd_mul' (outside this file's allow-list (propext, Quot.sound, Classical.choice): EuclidWithoutPrime.dvd_or_dvd_of_dvd_mul')
+theorem EuclidWithoutPrime.four_dvd_two: axioms: propext, EuclidWithoutPrime.dvd_or_dvd_of_dvd_mul' (outside this file's allow-list (propext, Quot.sound, Classical.choice): EuclidWithoutPrime.dvd_or_dvd_of_dvd_mul')
+theorem EuclidWithoutPrime.not_four_dvd_two: axioms: propext (within this file's allow-list)

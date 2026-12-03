@@ -2,10 +2,10 @@
   "v": 1,
   "skin": "logic",
   "formulas": [
-    { "id": "four-clauses", "text": "(p ∨ q) ∧ (¬p ∨ r) ∧ (¬q ∨ r) ∧ ¬r", "note": "Four \"or\"s joined by \"and\"; the last one has a single item, ¬r. Is any row true?" },
-    { "id": "three-clauses", "text": "(p ∨ q) ∧ (¬p ∨ r) ∧ (¬q ∨ r)", "note": "Drop ¬r. Which rows are true now, and what do they share?" },
-    { "id": "resolve-1", "text": "(p ∨ q) ∧ (¬p ∨ r) → (q ∨ r)", "note": "One resolution step: true in every row, so it never loses a solution." },
-    { "id": "resolve-2", "text": "(q ∨ r) ∧ (¬q ∨ r) → r", "note": "The second step resolves on q. Is it true in every row too?" },
-    { "id": "resolve-3", "text": "r ∧ ¬r → False", "note": "The last step: r and ¬r together leave nothing, the empty clause, written False. In which rows is the premise true?" }
+    { "id": "four-clauses", "label": "1: four clauses", "text": "(p ∨ q) ∧ (¬p ∨ r) ∧ (¬q ∨ r) ∧ ¬r", "note": "Four \"or\"s joined by \"and\"; the last one has a single item, ¬r. Is any row true?" },
+    { "id": "three-clauses", "label": "2: without ¬r", "text": "(p ∨ q) ∧ (¬p ∨ r) ∧ (¬q ∨ r)", "note": "Drop ¬r. Which rows are true now, and what do they share?" },
+    { "id": "resolve-1", "label": "3: resolve on p", "text": "(p ∨ q) ∧ (¬p ∨ r) → (q ∨ r)", "note": "One resolution step: true in every row, so it never loses a solution." },
+    { "id": "resolve-2", "label": "4: resolve on q", "text": "(q ∨ r) ∧ (¬q ∨ r) → r", "note": "The second step resolves on q. Is it true in every row too?" },
+    { "id": "resolve-3", "label": "5: the empty clause", "text": "r ∧ ¬r → False", "note": "The last step: r and ¬r together leave nothing, the empty clause, written False. In which rows is the premise true?" }
   ]
 }

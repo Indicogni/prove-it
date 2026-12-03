@@ -62,3 +62,7 @@ Rows for the core package. If chapter 23 registers `UInt8`, `UInt8.ofNat` or `UI
 **What the chapter does now.** 24-03 explains the pattern in prose at first use (three parts, one per piece of the `∃ … ∧ …`; `rfl` substitutes as `subst` does) and shows the state before and after. Its `constructs` list stays empty.
 
 **Request.** A construct row "`rfl` in an `rcases`/`obtain` pattern" at 24-03 (or wherever the schedule owner places its first teaching), a registry entry that recognises it, and then `constructs: ["rfl pattern"]` (or the agreed name) in 24-03's front matter and `chapter.json`, in one change.
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved. Rows at 24-01 (`UInt8.ofNat`, `UInt8.toNat_ofNat'`, `List.take`, `List.take_length`; `UInt8` and `UInt8.toNat` come from 23-01), 24-03 (`List.append_inj`, and `rfl pattern`, a concept entry for `rfl` in an `rcases`/`obtain` pattern, which the policy cannot tell apart) and 24-04 (`UInt8.ofNat_toNat`, `UInt8.toNat_lt`, `List.drop`, `List.take_append_drop`, `List.length_take`); `List.cons_append` comes from 20-04, so 24-02 has no row. Restore applied: `search = true` dropped from 24-02-ex2 and the review (kept where finding the lemma is the task: 24-04-ex2, 24-04-ex3, the gate and twin, 24-ai1, and 24-05-ex2, which names `List.reverse_nil`); `{{name …}}` at first mentions. `./prove check chapters/24-round-trips --reference`: "56 passed, 8 as expected, 0 not met". Chapter applied.

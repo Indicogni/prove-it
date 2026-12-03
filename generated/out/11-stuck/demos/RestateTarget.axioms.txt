@@ -1,0 +1,2 @@
+theorem RestateTarget.even_add_two: axioms: sorryAx (uses sorry)
+def RestateTarget.isEven: axioms: none (within this file's allow-list)

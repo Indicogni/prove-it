@@ -1,0 +1,8 @@
+theorem ToolsOverlap.le_add_one_by_linarith: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ToolsOverlap.le_add_one_by_omega: axioms: propext, Quot.sound (within this file's allow-list)
+theorem ToolsOverlap.sq_nonneg_by_positivity: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ToolsOverlap.square_of_sum_by_linarith: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ToolsOverlap.square_of_sum_by_ring: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ToolsOverlap.tenths_by_linarith: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ToolsOverlap.tenths_by_norm_num: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ToolsOverlap.tenths_by_ring: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

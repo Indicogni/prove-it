@@ -4,7 +4,8 @@
 //
 // The untrusted-fixture lint (AUTHORING §7.12, §13.6). Over the untrusted fixture folders that
 // `lib.mjs` `UNTRUSTED` names (AI items, reviews, checkpoint reviews, audit fixtures of gates,
-// exercises and checkpoints, capstone implementations), it fails on:
+// exercises and checkpoints, capstone implementations, a lesson's canned agent replies under
+// `chapters/*/impl/agent-handoff/`), it fails on:
 //   - a missing untrusted banner, in a file that must carry one: everything under an AI item's
 //     `output/`, a review's or an audit's `.lean` files and `PR.md`, and every `.lean` and `.md`
 //     file under a capstone's `impl/` (task text such as README.md and REVIEW.md, `check.toml`
@@ -37,6 +38,8 @@ const LEAN_EFFECT = /\b(IO|initialize|builtin_initialize|run_cmd|run_elab|run_me
 /** Must this fixture file begin with the banner? */
 function needsBanner(p) {
   const name = p.split('/').pop();
+  // the course's own sidecar for `./prove dev facts` (`<Stem>.aicheck.toml`), not part of a reply
+  if (name.endsWith('.aicheck.toml')) return false;
   if (/\/ai\/[^/]+\/output\//.test(p)) return true;
   if (/\/impl\//.test(p)) return /\.(lean|md)$/.test(name) || name.endsWith('.lean.txt');
   if (/\/(review|audit)\//.test(p)) return /\.lean(\.txt)?$/.test(name) || name === 'PR.md';

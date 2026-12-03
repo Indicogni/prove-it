@@ -9,10 +9,10 @@ def describe : Except String Config → String
   | .ok c => "ok " ++ toString c.port ++ " " ++ toString c.retries ++ " " ++ toString c.timeoutMs
   | .error e => "error " ++ e
 
-/-- Witness: `parse_render` at the config `8080, 3, 1000`, which is valid. -/
+/-- Witness: `parse_render` at the config `8080, 3, 1000`, which is valid and has a retry. -/
 -- @lesson 20-04
 theorem parse_render_witness : parse (render ⟨8080, 3, 1000⟩) = Except.ok ⟨8080, 3, 1000⟩ :=
-  parse_render ⟨8080, 3, 1000⟩ ⟨by decide, by decide, by decide⟩
+  parse_render ⟨8080, 3, 1000⟩ ⟨by decide, by decide, by decide⟩ (by decide)
 
 /-- Witness: `parse_ok_valid` at a one-line file that `parse` accepts. -/
 -- @lesson 20-01
@@ -29,14 +29,14 @@ theorem parse_render_bad_port_witness :
 -- @lesson 20-05
 theorem last_line_wins :
     collect ([⟨.port, 80⟩, ⟨.retries, 5⟩] ++ [⟨.port, 443⟩]) =
-      (collect [⟨.port, 80⟩, ⟨.retries, 5⟩]).set ⟨.port, 443⟩ :=
+      (collect [⟨.port, 80⟩, ⟨.retries, 5⟩]).record ⟨.port, 443⟩ :=
   collect_append_single [⟨.port, 80⟩, ⟨.retries, 5⟩] ⟨.port, 443⟩
 
-/-- The loop and the fold agree on a three-line file. -/
+/-- The loop and the fold agree on a three-line file whose last line is skipped. -/
 -- @lesson 20-05
 theorem fold_at_file :
     collect [⟨.timeoutMs, 250⟩, ⟨.port, 8080⟩, ⟨.retries, 0⟩] =
-      [⟨.timeoutMs, 250⟩, ⟨.port, 8080⟩, ⟨.retries, 0⟩].foldl Fields.set Fields.start :=
+      [⟨.timeoutMs, 250⟩, ⟨.port, 8080⟩, ⟨.retries, 0⟩].foldl Fields.record Fields.start :=
   collect_fold [⟨.timeoutMs, 250⟩, ⟨.port, 8080⟩, ⟨.retries, 0⟩]
 
 /-- The port that `collect` records is the last port line's, at a file with three port lines. -/
@@ -79,8 +79,16 @@ theorem repeated_key_valid : Config.Valid ⟨443, 3, 1000⟩ :=
 #guard describe (parse [⟨.port, 65535⟩, ⟨.retries, 10⟩]) == "ok 65535 10 1000"
   && describe (parse [⟨.port, 65536⟩]) == "error port out of range"
 
--- Rendering, then parsing, gives the config back.
+-- A `retries=0` line is skipped: the retries line before it stands, and with none the default
+-- of 3 does.
+-- @lesson 20-01
+#guard describe (parse [⟨.port, 80⟩, ⟨.retries, 5⟩, ⟨.retries, 0⟩]) == "ok 80 5 1000"
+  && describe (parse [⟨.retries, 0⟩, ⟨.port, 80⟩]) == "ok 80 3 1000"
+
+-- Rendering, then parsing, gives a config with a retry back; with 0 retries, the default comes
+-- back instead, which is why `parse_render` asks for `0 < c.retries`.
 -- @lesson 20-04
-#guard describe (parse (render ⟨443, 0, 30000⟩)) == "ok 443 0 30000"
+#guard describe (parse (render ⟨443, 7, 30000⟩)) == "ok 443 7 30000"
+  && describe (parse (render ⟨443, 0, 30000⟩)) == "ok 443 3 30000"
 
 end ConfigCheck.Hidden

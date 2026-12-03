@@ -53,9 +53,9 @@ feedback: w | The server cannot see the delivery: it happens at another node, an
 id: b
 kind: choice
 prompt: The states a run can reach are defined by two rules, `Reachable`, as `Ev` was in {{lesson 08-06}}: the start state is reachable, and a state one allowed event away from a reachable state is reachable. What does `decide` do with the goal "the state with one leader and nothing else is reachable"?
-choice: x | Proves it: it runs the system from the start until it finds the state. | misc=step-is-a-function
+choice: x | Proves it: it runs the system from the start until it finds the state. | misc=M94
 choice: y | Refuses it: nothing attached to `Reachable` tells Lean how to compute yes or no; rules say how to build a proof. | correct
-choice: z | Proves it, because there are only finitely many states to look at. | misc=decide-searches-states
+choice: z | Proves it, because there are only finitely many states to look at. | misc=M45
 feedback: x | `decide` runs a procedure that some definition supplies. Rules like these supply none, as with `Ev 4`. Running the system from the start is a program somebody has to write.
 feedback: y | Right. `decide` needs a procedure that answers yes or no, and two rules that build proofs are not one. You build the proof yourself, rule by rule.
 feedback: z | Finitely many reachable states does not give `decide` a way to find them. It looks for a procedure attached to the statement, and there is none; a search over the states is a program, and {{lesson 26-02}} writes one.

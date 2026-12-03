@@ -1,7 +1,7 @@
 ---
 id: 33-04
 title: Modular arithmetic
-minutes: 39
+minutes: 41
 track: core
 branch: math
 lane: none
@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [interval_cases]
-constructs: ["ZMod n"]
+constructs: ["ZMod n", Nat.pow_mod, ZMod.natCast_eq_natCast_iff', "≡ [MOD n]", Nat.ModEq, Nat.ModEq.add, Nat.ModEq.mul, Nat.ModEq.pow, "≡ [ZMOD n]", Int.ModEq, ZMod.natCast_eq_natCast_iff, ZMod.intCast_zmod_eq_zero_iff_dvd]
 requires: []
 lens: both
 lab: proof-theater
@@ -246,7 +246,7 @@ The argument `(by norm_num)` proves `0 < 10`. In `interval_cases hr : n % 10`, t
 `interval_cases` put the value into every hypothesis that mentions `n % 10`: `h` has become `0 < 10`, and `hp` says the last digit of `n ^ 2` is the last digit of `0 ^ 2`. `omega` reads `n ^ 2` as one unknown number, works out `0 ^ 2 % 10` itself, and finds `n ^ 2 % 10 = 0`, which is not 7. The other cases go the same way, and `all_goals omega` closes them.
 
 :::fold Write something before opening: why does the last digit of n² depend only on the last digit of n?
-Write n = 10q + d, where d is the last digit. Then n² = 100q² + 20qd + d² = 10(10q² + 2qd) + d², so n² and d² leave the same remainder on division by 10. That is `Nat.pow_mod` for the exponent 2 and the modulus 10.
+Write n = 10q + d, where d is the last digit. Then n² = 100q² + 20qd + d² = 10(10q² + 2qd) + d², so n² and d² leave the same remainder on division by 10. That is {{name Nat.pow_mod}} for the exponent 2 and the modulus 10.
 :::
 
 Without a bound, `interval_cases` has nothing to count up to. From `demos/IntervalCasesBounds.lean`:
@@ -259,6 +259,65 @@ theorem mod_four_cases (n : ℕ) : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n %
 ```
 
 It does not split "any natural number"; it splits an expression that the context has already fenced in. The expression to split is `n % 4`, because only it has an upper bound: with `h : n % 4 < 4` in the context, `interval_cases n` still fails with the same message, since nothing bounds `n` itself (`mod_four_cases_on_n` in the same demo). The demo's last proof adds `have h : n % 4 < 4 := Nat.mod_lt n (by norm_num)` and splits `n % 4`, and then `interval_cases n % 4` goes through.
+
+### Congruence: `≡` and `[MOD n]`
+
+On paper, "7 is 3 mod 4" is written 7 ≡ 3 (mod 4). Lean writes `7 ≡ 3 [MOD 4]`, read "7 is congruent to 3 modulo 4"; `≡` is typed `\equiv`. The statement is {{name Nat.ModEq}}, and its definition is the remainder equation, from `demos/ModEqCards.lean`:
+
+```lean
+/--
+info: def Nat.ModEq : ℕ → ℕ → ℕ → Prop :=
+fun n a b => a % n = b % n
+-/
+#guard_msgs in
+#print Nat.ModEq
+```
+
+So `7 ≡ 3 [MOD 4]` holds by `rfl`, and `unfold Nat.ModEq` turns a congruence goal into a `%` equation, where the last digit's `interval_cases` route runs as before. What the notation adds is algebra. A congruence survives the steps an equation survives: add two with the same modulus ({{name Nat.ModEq.add}}), multiply two ({{name Nat.ModEq.mul}}), raise both sides to a power:
+
+```lean
+/-- info: Nat.ModEq.pow {n a b : ℕ} (m : ℕ) (h : a ≡ b [MOD n]) : a ^ m ≡ b ^ m [MOD n] -/
+#guard_msgs in
+#check Nat.ModEq.pow
+
+/-- Ten is one more than nine, so every power of ten is congruent to a power of one. -/
+theorem ten_pow_modEq (n : ℕ) : 10 ^ n ≡ 1 ^ n [MOD 9] :=
+  Nat.ModEq.pow n rfl
+```
+
+`rfl` proves `10 ≡ 1 [MOD 9]`, and `1 ^ n` is 1: every power of ten leaves remainder 1 on division by 9, which is why a number and the sum of its digits leave the same remainder. Over ℤ the same idea is {{name Int.ModEq}}, written `a ≡ b [ZMOD n]`, with ℤ's `%`: `(-1 : ℤ) ≡ 3 [ZMOD 4]` holds by `rfl`.
+
+Congruence is also the bridge to `ZMod n`. {{name ZMod.natCast_eq_natCast_iff}} is the cast lemma in congruence form, `↑a = ↑b ↔ a ≡ b [MOD c]`, and for a divisibility in ℤ there is this one:
+
+```lean
+/-- info: ZMod.intCast_zmod_eq_zero_iff_dvd (a : ℤ) (b : ℕ) : ↑a = 0 ↔ ↑b ∣ a -/
+#guard_msgs in
+#check ZMod.intCast_zmod_eq_zero_iff_dvd
+```
+
+Together they give a third route to a claim about every number: prove it for every residue with `decide`, then carry it back. In `examples/CubeResidues.lean`, 6 divides `n ^ 3 - n` for every integer `n`:
+
+```lean src=math/chapters/33-number-theory/examples/CubeResidues.lean
+/-- In `ZMod 6`, every cube minus the number is 0. -/
+theorem cube_sub_zmod_six : ∀ x : ZMod 6, x ^ 3 - x = 0 := by
+  decide -- @at c1
+
+/-- `6` divides `n ^ 3 - n` for every integer `n`, by way of `ZMod 6`. -/
+theorem six_dvd_cube_sub (n : ℤ) : (6 : ℤ) ∣ n ^ 3 - n := by
+  apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 6).mp -- @at c2
+  push_cast -- @at c3
+  exact cube_sub_zmod_six n -- @at c4
+```
+
+`apply … .mp` reads the lemma from right to left: to show that 6 divides the integer, show that its cast into `ZMod 6` is 0.
+
+:::state 33-number-theory/examples/CubeResidues@c2 after
+
+`push_cast` moves the cast inward:
+
+:::state 33-number-theory/examples/CubeResidues@c3 after
+
+That is `cube_sub_zmod_six` at the element `↑n`. No bound, no `Nat.pow_mod` and no `omega`: the six cases are `decide`'s.
 
 ### A bounded check covers its bound
 
@@ -344,7 +403,7 @@ Then check this lesson's exercises from the repository root:
 
 **Mixed** (`33-mx`, off the clock): a divisibility for every natural number, stated in ℤ. It draws on chapter 31 as well as this lesson, and more than one route reaches it.
 
-In this chapter the checker does not yet accept `^` in lines you type; the statements already contain every power you need. When you need a power fact, let Lean state it, as the last digit does: `have hp := Nat.pow_mod n 2 10` with no type, then read it in the Infoview. For the cast lemma, write `_` for the number and let Lean read it off the goal or a hypothesis, as `examples/LastDigitResidues.lean` does.
+When you need a power fact, state it in a `have`, or let Lean state it, as the last digit does: `have hp := Nat.pow_mod n 2 10` with no type, then read it in the Infoview. For the cast lemma, write `_` for the number and let Lean read it off the goal or a hypothesis, as `examples/LastDigitResidues.lean` does.
 
 :::exercises
 
@@ -358,8 +417,8 @@ Compare your answers with "33-04 check your explanation" in `math/chapters/33-nu
 
 ```card
 id: 33-04-a
-q: `7 % 4` and `(7 : ZMod 4)`: what is the type of each, and what does `= 3` mean for each?
-a: `7 % 4 : ℕ` is the number 3; `(7 : ZMod 4)` is an element of `ZMod 4` that equals 3 there. `ZMod.natCast_eq_natCast_iff'` links them.
+q: `7 % 4`, `(7 : ZMod 4)` and `7 ≡ 3 [MOD 4]`: what is each, and what links them?
+a: `7 % 4 : ℕ` is the number 3; `(7 : ZMod 4)` is an element of `ZMod 4` that equals 3 there; `7 ≡ 3 [MOD 4]` is a statement, `Nat.ModEq`, that unfolds to `7 % 4 = 3 % 4`. The cast lemmas `ZMod.natCast_eq_natCast_iff'` and `ZMod.natCast_eq_natCast_iff` link the element to the remainder and to the congruence.
 ```
 
 ```card

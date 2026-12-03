@@ -112,6 +112,4 @@ The paper item for this gate is `PAPER.md`; its rubric is "36-gate paper rubric"
 which theorem the report names; for most checks it also names a lesson to revisit. Retake on the
 twin (`./prove check --gate 36 --twin`) after at least a day.
 
-Known course bug: the grader does not yet accept `⁻¹` or `^` in the lines you write, and Part A's proofs and the statement `map_pow_of_isMonoidHom` usually contain them. Until it is fixed, `./prove check --gate 36` cannot print the line below: your gate is passed when the only failures it prints are `policy:` lines about `⁻¹` or `^`.
-
 Done when: `./prove check --gate 36` prints "goal met: pass".

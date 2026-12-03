@@ -5,4 +5,4 @@
 # gives `2 * x = 6`, twice what the goal needs, and the residue is shown; `(h1 + h2) / 2` is the
 # right combination. The sidecar expects the failure.
 # linear_combination failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
-expect = "error unclassified ring failed"
+expect = "error ring-failed"

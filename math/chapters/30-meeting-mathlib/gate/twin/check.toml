@@ -15,4 +15,4 @@ hidden          = "Hidden.lean"
 banned          = "gate"
 one_tactic      = ["quotient_positive", "lt_quotient_iff", "lt_of_negative_gap", "power_grows", "abs_of_product"]
 tactics_require = { quotient_positive = ["exact"], triangle_with_square = ["rw", "exact"], lt_quotient_iff = ["exact"], lt_of_negative_gap = ["exact"], scale_swapped_keeps_le = ["rw", "exact"], one_below_prime = ["rw", "exact"], power_grows = ["exact"], abs_of_product = ["rw"] }
-tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]

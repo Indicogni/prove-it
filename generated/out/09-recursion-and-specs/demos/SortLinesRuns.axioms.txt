@@ -1,0 +1,4 @@
+def SortLinesRuns.insert: axioms: none (within the allow-list)
+def SortLinesRuns.insertionSort: axioms: none (within the allow-list)
+def SortLinesRuns.parseNumbers: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+def SortLinesRuns.sortNumbers: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

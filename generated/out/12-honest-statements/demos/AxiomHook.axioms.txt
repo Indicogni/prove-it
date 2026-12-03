@@ -1,0 +1,2 @@
+axiom AxiomHook.cheat: axioms: AxiomHook.cheat (outside this file's allow-list (propext, Quot.sound, Classical.choice): AxiomHook.cheat)
+theorem AxiomHook.one_eq_two: axioms: AxiomHook.cheat (outside this file's allow-list (propext, Quot.sound, Classical.choice): AxiomHook.cheat)

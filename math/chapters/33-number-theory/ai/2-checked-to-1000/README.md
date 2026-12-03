@@ -42,10 +42,8 @@ and a theorem). Judge the claim before you change anything.
    shipped, `theorem pow_five_mod_ten (n : ℕ) : n ^ 5 % 10 = n % 10 := by`, and a proof for
    every `n`. The message is right about one thing: the last digit of `n ^ 5` depends only on
    the last digit of `n`. Turn that sentence into a rewrite, then split on the ten possible last
-   digits with the tactic lesson 33-04 introduced. In this chapter the checker does not yet accept
-   `^` in lines you type, apart from that shipped header, which already contains every power the
-   proof needs. When you need a power fact, let Lean state it: `rw` with the library fact, or
-   `have h := Nat.pow_mod …` with no type, then read it in the Infoview.
+   digits with the tactic lesson 33-04 introduced. A power fact can come from `rw` with the
+   library fact, or from a `have` that states it.
 
 6. In `math/chapters/33-number-theory/NOTES.md` (written once by `./prove notes 33`), under
    33-04, write your verdict on the assistant's claim (correct or flawed) and the evidence: what

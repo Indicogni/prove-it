@@ -15,7 +15,7 @@ lesson: 23-05
 
 Before you type, sort them: which claim has a free variable, which is closed but written with a power, and which is a finite check over small words? If a tactic refuses, read its message before you try the next one. `bv_decide` and `grind` are refused here.
 
-The grader cannot tell your sorting apart from a shortcut on one point: `decide +kernel` passes `naive_ok_low_half` as well as `decide` does, and the two footprints are equal. Choosing plain `decide` there is the habit the lesson asks for, not a rule the grader enforces yet: it keeps the kernel option visible as the sign that a limit was met.
+On `naive_ok_low_half` the grader refuses `decide +kernel`, although it would close the claim with the same footprint: plain `decide` reaches it, and the kernel option is kept for the sign that a limit was met.
 
 File: `chapters/23-bits/exercises/05-ex2-pick-the-decider/PickDecider.lean`
 

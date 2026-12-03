@@ -1,0 +1,2 @@
+def NoSpaceCall.average: axioms: none (within this file's allow-list)
+def NoSpaceCall.middle: axioms: sorryAx (uses sorry)

@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [split, plausible]
-constructs: []
+constructs: [Nat.Prime, Nat.minFac, Nat.dvd_of_mod_eq_zero, Nat.mul_div_cancel', Nat.div_add_mod, Nat.mod_eq_zero_of_dvd]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -137,7 +137,7 @@ Now the three cases with zero, from the definition alone:
 - `0 ∣ 5` asks for a `c` with `5 = 0 * c`. Zero times anything is zero, so no `c` works: false.
 - `5 ∣ 0` asks for a `c` with `0 = 5 * c`. Take `c = 0`. The same witness shows that every number divides 0.
 
-`/` is the other kind of thing: a function that returns a number for every input. Mathlib states what it returns as a law. Read `Nat.div_add_mod` as "the divisor times the quotient, plus the remainder, gives the number back":
+`/` is the other kind of thing: a function that returns a number for every input. Mathlib states what it returns as a law. Read {{name Nat.div_add_mod}} as "the divisor times the quotient, plus the remainder, gives the number back":
 
 ```lean src=math/chapters/33-number-theory/demos/FloorDivision.lean
 /-- info: Nat.div_add_mod (m n : ℕ) : n * (m / n) + m % n = m -/
@@ -434,7 +434,7 @@ To check the worked file on its own, run `./prove check math/chapters/33-number-
 
 **Warm-up** (`33-01-ex1`): adapt the multiple of six to multiples of ten, then prove that `a ∣ b` gives `a ∣ b * c`. `omega` is turned off, so each proof hands back a witness.
 
-**Core** (`33-01-ex2`): the other direction of the witness function. When `d ∣ n`, `quotientIfDivides d n` answers `some (n / d)`. The proof is blank. The checker for this item does not accept `split` yet, although the worked example uses it. Split on the condition with `by_cases hmod : n % d = 0` instead, as `quotientIfDivides_some_or_none` does; it reaches the same two goals.
+**Core** (`33-01-ex2`): the other direction of the witness function. When `d ∣ n`, `quotientIfDivides d n` answers `some (n / d)`. The proof is blank. Split the `if` with `split`, as the worked example does.
 
 **Read the proof state** (`33-01-st`, off the clock): a teammate gives `use` the wrong witness. Find the step after which the proof could no longer be finished, name the witness that works, and finish the proof with it.
 

@@ -95,6 +95,7 @@
       "experimental": false,
       "introduces": [
         "cases (h : e)",
+        "rcases (h : e)",
         "nofun"
       ],
       "constructs": [],

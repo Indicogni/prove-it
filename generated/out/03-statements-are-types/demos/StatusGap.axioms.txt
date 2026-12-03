@@ -1,0 +1,4 @@
+theorem StatusGap.both_ok: axioms: sorryAx (uses sorry)
+theorem StatusGap.created_201: axioms: sorryAx (uses sorry)
+def StatusGap.isSuccess: axioms: none (within this file's allow-list)
+theorem StatusGap.ok_200: axioms: none (within this file's allow-list)

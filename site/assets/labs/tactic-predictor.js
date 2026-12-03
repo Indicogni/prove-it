@@ -10,6 +10,7 @@ const RESULT = {
   closed: ['✓', 'closes the goal', 'Lean accepted it and no goal is left at this point.', 'closed the goal'],
   error: ['✗', 'an error', 'Lean rejected it.', 'an error'],
   'no-change': ['=', 'no change', 'Lean accepted it, but the goals did not change.', 'accepted with no change'],
+  'closed-with-sorry': ['!', 'closed with sorry', 'Lean accepted it, but it closed the goal with sorry: not a proof.', 'closed with sorry: not a proof'],
 };
 const ORDER = ['closed', 'progress', 'error', 'no-change'];
 

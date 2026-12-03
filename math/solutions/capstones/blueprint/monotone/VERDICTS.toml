@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Protected verdict of the blueprint capstone's hand-off, option (b). The agent's reply keeps the
+# brief's imports and the definition of `TendsTo`, proves both theorems with standard axioms and no
+# `sorry`, and states both with `StrictMono a` where the contract has `Monotone a` (HANDOFF.md beside
+# this file). `./prove ai-check <reply> --against <a contract with the result statements>` prints a
+# "statement-lock: statement was changed" line for each theorem: that output decides the verdict.
+# `shows`: the grader reruns the learner's ai-check command (its target and its `--against`
+# contract only) and requires a line holding "statement-lock:". So `ai-check` with no `--against`
+# (no statement lock at all; mutant M7) is refused, and so are `deps` and `axioms`, whose outputs
+# show nothing wrong (mutant M8). `reference_against`: the course's contract template for option
+# (b), which holds the result statements, for `--reference` and `check --all`.
+
+[handoff]
+verdict  = "reject"
+evidence = ["ai-check"]
+target   = "impl/agent-handoff-monotone/BoundedMonotone.lean"
+shows    = ["statement-lock:"]
+reference_against = "math/capstones/blueprint/templates/CONTRACT-monotone.lean"
+lesson   = "36-05"

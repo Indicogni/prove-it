@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
 # 21-01 warm-up, a definition item graded by kills (§5.1): the learner writes `fieldOr` and proves
-# three closed evaluations about it. `!` and `?` are refused by name, so the read must carry a
-# proof of the bound.
-expect          = "sorry fieldOr kills_short kills_full kills_path kills_first kills_fallback"
+# five closed evaluations about it. `!` and `?` are refused by name, so the read must carry a
+# proof of the bound. `portOf_default_or_field` is the lesson's `cases h : e` once (ruling 0007 #5).
+expect          = "sorry fieldOr kills_short kills_full kills_path kills_first kills_fallback portField portOf portOf_default_or_field"
 goal            = "pass"
 learner_defs    = ["fieldOr"]
-locked          = ["kills_short", "kills_full", "kills_path", "kills_first", "kills_fallback"]
+locked          = ["kills_short", "kills_full", "kills_path", "kills_first", "kills_fallback", "portOf_default_or_field"]
 kills           = ["kills_short", "kills_full", "kills_path", "kills_first", "kills_fallback"]
 vocabulary      = ["if", "GetElem.getElem", "Array.size"]
 constructs_deny = ["get-bang", "get-opt"]

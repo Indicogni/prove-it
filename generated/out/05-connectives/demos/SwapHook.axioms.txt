@@ -1,0 +1,2 @@
+theorem SwapHook.and_swap: axioms: none (within the allow-list)
+theorem SwapHook.or_swap: axioms: none (within the allow-list)

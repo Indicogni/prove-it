@@ -18,4 +18,10 @@ theorem sqrt_two_exists : ∃ c ∈ Set.Icc (1 : ℝ) 2, c * c = 2 := by
   · exact (continuous_id.mul continuous_id).continuousOn -- @at s2
   · constructor <;> norm_num -- @at s3
 
+/-- The same proof, with the continuity slot discharged by `fun_prop`. -/
+theorem sqrt_two_exists' : ∃ c ∈ Set.Icc (1 : ℝ) 2, c * c = 2 := by
+  apply intermediate_value_Icc (by norm_num : (1 : ℝ) ≤ 2) -- @at p1
+  · fun_prop -- @at p2
+  · constructor <;> norm_num -- @at p3
+
 end SqrtTwo

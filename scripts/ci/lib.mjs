@@ -95,6 +95,9 @@ export const UNTRUSTED = [
   /^(math\/)?checkpoints\/.+\/audit\//,
   /^(math\/)?chapters\/[^/]+\/(gate|exercises)\/.*audit\//,
   /^(math\/)?capstones\/.+\/impl\//,
+  // canned agent replies of a lesson (26-05); the contract folders beside them are course text
+  // (open-26-05-requests §1)
+  /^(math\/)?chapters\/[^/]+\/impl\/agent-handoff\//,
 ];
 export const isUntrusted = (p) => UNTRUSTED.some((rx) => rx.test(p));
 

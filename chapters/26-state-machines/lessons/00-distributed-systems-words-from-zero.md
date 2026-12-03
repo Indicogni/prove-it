@@ -1,7 +1,7 @@
 ---
 id: 26-00
 title: Distributed systems words from zero
-minutes: 36
+minutes: 38
 track: core
 branch: software
 lane: first-time
@@ -25,6 +25,8 @@ milestone: 0
 Three cards come back, and each one returns in this lesson in a new costume. The fuel card from {{lesson 09-04}}: a result that could mean "no answer" or "ran out of budget" hides why it stopped; today a silence could mean three different things. The trust ladder from {{lesson 12-05}}: every check covers something and leaves something out; today a protection covers the data and leaves the question of who is in charge open. Vacuous truth from {{lesson 05-05}}: a statement can be true because nothing ever happens; today a storage service that refuses every write is "safe", and useless.
 
 This lesson has no Lean. It teaches the words that the rest of chapter 26 turns into Lean, for readers who have never run a service.
+
+<!-- lint-allow: read-the-error reason=first-time lesson without Lean (CURRICULUM §4.5) -->
 
 ## COMMIT
 
@@ -103,7 +105,11 @@ The network delivers most messages within milliseconds, but it promises nothing.
 
 ### Crashes, pauses and timeouts
 
-A *crash* stops a node for good: the power fails, or the program is killed. A *pause* stops a node and later lets it continue, and the node does not notice. Pauses are common. A garbage collector, the part of a language's runtime that frees memory the program no longer uses, can stop every thread (each line of execution inside the program) while it works. A virtual machine, a computer simulated in software, can be frozen while it is copied to another physical machine. Pauses of several seconds have been observed in production systems (Martin Kleppmann, *Designing Data-Intensive Applications*, chapter 8). After a pause, the program continues at the next instruction, with its memory as it was and no sense that time passed.
+A *crash* stops a node for good: the power fails, or the program is killed. A *pause* stops a node and later lets it continue, and the node does not notice. Pauses are common, and can last several seconds. After a pause, the program continues at the next instruction, with its memory as it was and no sense that time passed.
+
+:::deeper Where pauses come from
+A garbage collector, the part of a language's runtime that frees memory the program no longer uses, can stop every thread (each line of execution inside the program) while it works. A virtual machine, a computer simulated in software, can be frozen while it is copied to another physical machine. Pauses of several seconds have been observed in production systems (Martin Kleppmann, *Designing Data-Intensive Applications*, chapter 8).
+:::
 
 How does the lock service tell whether A is alive? It sends A a message and waits for a reply. A *timeout* is the length of that wait: if no reply arrives in time, the lock service treats A as gone. It is the only tool one node has to judge another, and it cannot tell three situations apart:
 
@@ -125,7 +131,7 @@ When it is wrong, the old leader was only paused. It wakes still believing it le
 
 ### Leases
 
-A *lease* is permission to lead until an expiry time, granted by the lock service: "A may lead for ten seconds from now". If the holder crashes, the others wait at most until the lease expires. A holder that is alive renews its lease before it runs out. Leases come from Cary Gray and David Cheriton (1989).
+A *lease* is permission to lead until an expiry time, granted by the lock service: "A may lead for ten seconds from now". If the holder crashes, the others wait at most until the lease expires. A holder that is alive renews its lease before it runs out.
 
 What a lease cannot give is certainty, at the holder, that its time is up. Clocks drift: each machine has its own clock, and "ten seconds" at A is not quite ten seconds at the lock service. And pauses hide time: A can read its clock, see two seconds left, and then pause for twenty seconds before the instruction that sends the write. A check followed by an action is safe only if nothing happens in between, and a pause can happen anywhere.
 
@@ -148,7 +154,7 @@ A token equal to the fence comes from the latest lease the storage has seen, so 
 Placement: if you chose the correct answer in both commits, and set the confidence control beside each answer to one of its two highest levels, the rest of this lesson reviews words you already have, and you may go on to {{lesson 26-01}}.
 :::
 
-Notice what fencing does not do. After A wakes, A and B still both believe they lead. Fencing protects the data, not the leadership. A late write from A that arrives before B has written anything is still accepted, since the storage has seen no larger token yet; B's writes then land after it, so nothing newer is undone. It also depends on both ends: the lock service must hand out tokens that only grow, and the storage itself must do the check.
+Notice what fencing does not do. After A wakes, A and B still both believe they lead. Fencing protects the data, not the leadership. A late write from A that arrives before B has written anything is still accepted, since the storage has seen no larger token yet; B's writes then land after it, so nothing newer is undone.
 
 :::fold Write something before opening: B's lease ends too, and A gets a new lease with token 3. A copy of A's old write, token 1, is still in the network, and arrives now. What happens?
 The storage refuses it. The fence is at least 2 (B's write), and it is 3 once A writes under its new lease; 1 is lower than either. A token belongs to a lease, not to a node, so A's old write is as stale as anyone's.
@@ -160,7 +166,25 @@ A *safety property* says that nothing bad ever happens: "the storage never accep
 
 A *liveness property* says that something good eventually happens: "if the leader crashes, another node eventually gets the lease". No finite timeline shows that it fails, because the good thing might still happen later.
 
-A storage service that refuses every write never accepts a stale one: safe, and useless, the way a theorem with impossible hypotheses is true and says nothing ({{lesson 05-05}}). This chapter proves safety. The sibling course [Every Possible Future: Hands-On Mastery of TLA+](https://indicogni.com/learn/tla-plus/) checks both kinds.
+A storage service that refuses every write never accepts a stale one: safe, and useless, the way a theorem with impossible hypotheses is true and says nothing ({{lesson 05-05}}). This chapter proves safety.
+
+### Two-phase commit, in one timeline
+
+The gate and `26-ai1` need a few more words. A *replica* is one of several copies of the same data, each on its own machine, so the data survives a failed machine. A change must reach every replica, and the replicas must agree on it.
+
+*Two-phase commit* makes such a change all or nothing. One node, the *coordinator*, decides for all the replicas. In the *prepare* phase, each replica answers yes (it is *prepared*: it stored the change) or no (it *refuses*). In the *decide* phase, the coordinator decides *commit* only if every replica said yes, and *abort* otherwise; it may abort without waiting, after a timeout, since a silent replica may have crashed. Each prepared replica then switches on commit, and drops the change on abort. One run with two replicas:
+
+| Time | Coordinator | Replica 1 | Replica 2 |
+|---|---|---|---|
+| 1 | asks both to prepare | | |
+| 2 | | prepares, answers yes | |
+| 3 | | | refuses, answers no |
+| 4 | decides abort | | |
+| 5 | | drops the change | dropped it at 3 |
+
+The safety property is *agreement*: no replica switched while another dropped the change. Deciding commit at time 2, on one yes, would break it.
+
+A *config service* publishes each configuration change as a numbered *version*. A replica that was paused or cut off may *resync*: catch up several versions at once. A replica *rolls back* when it runs a version older than one it already applied; like a stale write, that undoes newer work.
 
 ### The words, and where they go
 
@@ -175,13 +199,16 @@ The next five lessons turn these words into Lean. Each model keeps what the safe
 | lease, leader | permission to lead; a node that believes it holds one | copies counted in `server`, `inFlight` and `leaders` ({{lesson 26-01}}) |
 | token, fence | a growing number per lease; the highest one accepted | `issued`, `sent` and `fence` ({{lesson 26-04}}) |
 | safety property | nothing bad ever happens | at most one leader ({{lesson 26-03}}); no stale write accepted ({{lesson 26-04}}) |
+| replica, coordinator | a copy of the data; the node that decides for all | counted per phase in the gate's `Txn`, which keeps the coordinator's `decision` |
+| prepare, commit, abort | each replica's yes or no; the coordinator's decision | the gate's events (`Act`); agreement is its `Agreement` |
+| version, resync, roll back | a numbered change; catching up at once; running an older version | `current`, `history` and the event `batch` in `26-ai1` ({{lesson 26-04}}) |
 
 :::from-math
 Read a distributed system as a nondeterministic process: from each state, several events may come next, and nothing chooses among them for you. The network then plays the part of an adversary that picks the order of events, the delays and the losses, like the player who chooses for "for all" (`∀`) in a quantifier game. A safety claim must hold whatever the adversary picks, and a counterexample is one finite play in which the adversary wins. The indistinguishability in figure I2601 is also the root of a famous result: Fischer, Lynch and Paterson (1985) proved that when delays have no bound, no deterministic protocol can always reach agreement if even one node may crash.
 :::
 
 :::from-code
-Leases and fencing sit under many systems you have used: a coordination service (a small service that other services ask who leads) that elects one leader among a database's replicas (copies of the data kept on several machines), a scheduler that lets one instance run a nightly job, a distributed file system's lock on a file. The pauses are real: stop-the-world garbage collection, a virtual machine moved to another host, or a program's memory swapped to disk (moved out of fast memory, and read back slowly when the program next touches it) can stop a process for seconds. Fencing tokens appear under other names, such as epoch, term or generation number, that a storage or a replica compares before it accepts a request.
+Leases and fencing sit under many systems you have used: a coordination service (a small service that other services ask who leads) that elects one leader among a database's replicas, a scheduler that lets one instance run a nightly job, a distributed file system's lock on a file. The pauses are real: stop-the-world garbage collection, a virtual machine moved to another host, or a program's memory swapped to disk (moved out of fast memory, and read back slowly when the program next touches it) can stop a process for seconds. Fencing tokens appear under other names, such as epoch, term or generation number, that a storage or a replica compares before it accepts a request.
 :::
 
 ## IN YOUR EDITOR

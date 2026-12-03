@@ -37,9 +37,10 @@ def shapeOf (kinds : SourceKinds) (input : String) (stx : Syntax) : TacticShape 
   let textOf (p : Syntax) := (spanOf? p).map fun sp => oneLine (sp.text input)
   let isConfig (p : Syntax) := p.getKind == ``Lean.Parser.Tactic.configItem ||
     p.getKind == `Lean.Parser.Tactic.config
-  -- `cases h : e` binds an equation (40-02), and `induction e` on an expression that is not a
-  -- variable generalizes it first (40-03): both are read as config items of their own, so only
-  -- an entry that lists them admits them (open-06-cases-with-equation, capstone §8)
+  -- `cases h : e` and `rcases h : e` bind an equation (21-01 on the software path, 40-02 on the
+  -- math paths: ruling 0007 #5), and `induction e` on an expression that is not a variable
+  -- generalizes it first (40-03): each is read as a config item of its own, so only an entry
+  -- that lists it admits it (open-06-cases-with-equation, capstone §8)
   let targets := parts.filter (·.getKind == ``Lean.Parser.Tactic.elimTarget)
   let eqn := if targets.any (fun t => t[0].getNumArgs > 0) then #["(h : e)"] else #[]
   let expr := if stx.getKind == ``Lean.Parser.Tactic.induction &&
@@ -85,6 +86,19 @@ def indexedMajor? (kinds : SourceKinds) (idx : CmdIndex) (stx : Syntax) : IO (Op
     | some b => anyIndexed := anyIndexed || b
   return some anyIndexed
 
+/-- The kind a tactic node stands for. A tactic another package declares `@[tactic_alt k]` for a
+tactic of the toolchain (Mathlib's `show`, which adds a linter to core `show`) is graded as `k`,
+the tactic the course teaches: under Mathlib imports `show t` parses as
+`Mathlib.Linter.Style.show` (open-32-show-kind). Alternatives within one package (`simpa!` for
+`simpa`) keep their own kind. -/
+def standsFor (env : Environment) (k : Name) : Name :=
+  let root := fun (n : Name) => match env.getModuleIdxFor? n with
+    | some i => (env.header.moduleNames[i.toNat]?.getD .anonymous).getRoot
+    | none => Name.anonymous
+  match Lean.Parser.Tactic.Doc.alternativeOfTactic env k with
+  | some k' => if root k != root k' then k' else k
+  | none => k
+
 /-- Tactic nodes of the file, in source order. -/
 def collectTactics (env : Environment) (cmds : Array CmdIndex) (input : String) (fileMap : FileMap)
     (learnerEnd : Nat) : IO (Array WTactic) := do
@@ -96,7 +110,7 @@ def collectTactics (env : Environment) (cmds : Array CmdIndex) (input : String) 
     for (stx, sp) in nodes do
       let range := sp.range fileMap
       let shape := { shapeOf kinds input stx with indexedMajor := ← indexedMajor? kinds idx stx }
-      out := out.push { decl := idx.declAt sp, kind := stx.getKind.toString, range,
+      out := out.push { decl := idx.declAt sp, kind := (standsFor env stx.getKind).toString, range,
                         text := firstLine (sp.source input), shape,
                         part := Part.ofLine learnerEnd range.line,
                         ran := idx.seen.contains (sp.start.byteIdx, stx.getKind) }

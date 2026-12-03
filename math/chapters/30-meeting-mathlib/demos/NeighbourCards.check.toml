@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-03: three neighbours in Mathlib's source on this pin. `four_mul_le_sq_add` follows
+# `two_mul_le_add_sq` (after its alias `two_mul_le_add_pow_two`), and `mul_nonpos_iff` follows
+# `mul_neg_iff`, in Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean. Statements, instance
+# arguments and the file layout are facts about this Mathlib pin. The last example is the goal of
+# 30-03-ex3 as written: the search finds nothing until the cases are swapped.
+expect         = "pass"
+version_scoped = true

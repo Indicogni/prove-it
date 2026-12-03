@@ -1,0 +1,1 @@
+theorem CalcChainTree.full_chain: axioms: none (within this file's allow-list)

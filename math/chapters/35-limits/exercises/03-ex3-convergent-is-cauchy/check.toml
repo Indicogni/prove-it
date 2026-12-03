@@ -8,7 +8,6 @@ locked     = ["cauchy_of_tendsTo"]
 witness    = ["cauchy_of_tendsTo_witness"]
 witness_applies = { cauchy_of_tendsTo_witness = "cauchy_of_tendsTo" }
 hypotheses = "all-used"
-search     = true # until DECISIONS/open-35-construct-rows.md lands
 # Item-wide `constructs_deny`, helpers included, names the limit and Cauchy routes (AUDIT-LOG/35,
 # fixer rounds 1 and 2): `Filter.Tendsto.cauchySeq` with `Metric.cauchySeq_iff` proves the statement without
 # the ε/2 split.

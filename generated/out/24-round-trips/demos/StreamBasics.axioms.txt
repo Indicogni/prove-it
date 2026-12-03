@@ -1,0 +1,7 @@
+def StreamBasics.decodeExact: axioms: none (within this file's allow-list)
+def StreamBasics.decodeFrame: axioms: none (within this file's allow-list)
+def StreamBasics.decodeLoose: axioms: none (within this file's allow-list)
+def StreamBasics.decodeN: axioms: none (within this file's allow-list)
+def StreamBasics.encodeAll: axioms: none (within this file's allow-list)
+def StreamBasics.encodeFrame: axioms: none (within this file's allow-list)
+def StreamBasics.takeExact: axioms: none (within this file's allow-list)

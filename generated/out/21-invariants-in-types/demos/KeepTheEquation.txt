@@ -1,0 +1,3 @@
+21-invariants-in-types/demos/KeepTheEquation  KeepTheEquation.lean
+elaborated: no errors
+as expected: sorry routeForgets

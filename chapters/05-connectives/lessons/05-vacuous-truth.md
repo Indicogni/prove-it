@@ -52,9 +52,9 @@ feedback: z | Lean never checks that hypotheses can hold together. It checks tha
 id: b
 kind: choice
 prompt: You know a rule `p → q`. Which formula is true however `p` and `q` are chosen: A, `(p → q) ∧ ¬q → ¬p` ("q fails, so p fails"), or B, `(p → q) ∧ ¬p → ¬q` ("p fails, so q fails")?
-choice: x | A only: if q fails, p cannot hold, or the rule would give q. | correct
 choice: y | B only: without p the rule never fires, so q cannot hold. | misc=contrapositive-is-inverse
 choice: z | Both: each one negates the two sides of the rule. | misc=contrapositive-is-inverse
+choice: x | A only: if q fails, p cannot hold, or the rule would give q. | correct
 choice: w | Neither: a rule says nothing once a side is false. | misc=M20
 feedback: x | Right. The lab shows A true in every row and B false in one: p false, q true.
 feedback: y | "The rule never fires" is right, and it is the reason B fails: when p is false the rule says nothing about q, so q may still be true. The row p false, q true breaks B.

@@ -1,0 +1,1 @@
+theorem ArrowIsForall.arrow_is_forall: axioms: none (within the allow-list)

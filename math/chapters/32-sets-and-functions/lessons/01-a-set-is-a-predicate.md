@@ -93,7 +93,7 @@ As before, the comment above `#guard_msgs` is Lean's own output on the course's 
 :::
 
 :::misconception M54 src=math/chapters/32-sets-and-functions/demos/ForAllInNat.lean
-A set is not a type. It is a value of type `Set α`, and its elements are values of `α`: `{n : ℕ | Even n}` has type `Set ℕ`, and 6 is in it. More exactly, on the course's pin, `Set α` wraps a predicate `α → Prop` in a one-field structure: "a set is a predicate in a box". `n : ℕ` is a typing Lean checks; `n ∈ s` is a statement you prove.
+A set is not a type. It is a value of type `Set α`, and its elements are values of `α`: `{n : ℕ | Even n}` has type `Set ℕ`, and 6 is in it. `n : ℕ` is a typing Lean checks; `n ∈ s` is a statement you prove.
 :::
 
 :::reveal b
@@ -116,7 +116,7 @@ Set-builder notation `{x | p x}`, read "the set of x such that p x", writes `Set
 #check @Set.mem_ofPred_eq
 ```
 
-Read it: "`x` is in the set of `y` such that `p y`" is the statement `p x`. So `10 ∈ {n : ℕ | Even n}` is `Even 10`, and `Even` is defined as an `∃`:
+Read it: "`x` is in the set of `y` such that `p y`" is the statement `p x`. So `10 ∈ {n : ℕ | Even n}` is `Even 10`, and {{name Even}} is defined as an `∃`:
 
 ```lean
 /--
@@ -311,7 +311,7 @@ example : {n : ℕ | n % 2 = 0} = {n | Even n} := by
 ```
 :::
 
-So "same members, same set" needs a proof of its own. Mathlib proves `Set.ext` from two axioms:
+So "same members, same set" needs a proof of its own. Mathlib proves {{name Set.ext}} from two axioms:
 
 ```lean
 /-- info: 'Set.ext' depends on axioms: [propext, Quot.sound] -/
@@ -325,7 +325,7 @@ Now the lab's proof, step by step. After `ext n` you saw the goal of commit b. T
 
 :::state 32-sets-and-functions/examples/EvensTwoWays@s2 after
 
-A library fact, `Nat.even_iff`, links the two predicates:
+A library fact, {{name Nat.even_iff}}, links the two predicates:
 
 ```lean
 /-- info: @Nat.even_iff : ∀ {n : ℕ}, Even n ↔ n % 2 = 0 -/
@@ -335,7 +335,7 @@ A library fact, `Nat.even_iff`, links the two predicates:
 
 `rw [Nat.even_iff]` turns `Even n` into `n % 2 = 0`. Both sides are then the same statement, `rw` closes such a goal itself ({{lesson 07-02}}), and the proof is complete.
 
-The odd numbers work the same way. `Odd` is also an `∃`, and `Nat.odd_iff` is the matching library fact:
+The odd numbers work the same way. {{name Odd}} is also an `∃`, and {{name Nat.odd_iff}} is the matching library fact:
 
 ```lean
 /--
@@ -352,7 +352,7 @@ fun {α} [Semiring α] a => ∃ k, a = 2 * k + 1
 #check @Nat.odd_iff
 ```
 
-An `↔` can be turned around with `Iff.symm`. After `ext n`, the goal of `evens_two_ways` is `Nat.even_iff` turned around, with each side read as a membership, so one more line finishes it:
+An `↔` can be turned around with {{name Iff.symm}}. After `ext n`, the goal of `evens_two_ways` is `Nat.even_iff` turned around, with each side read as a membership, so one more line finishes it:
 
 ```lean
 /-- info: Iff.symm {a b : Prop} (h : a ↔ b) : b ↔ a -/

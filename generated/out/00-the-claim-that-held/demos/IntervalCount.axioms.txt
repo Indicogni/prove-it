@@ -1,0 +1,3 @@
+def IntervalCount.count: axioms: none (within this file's allow-list)
+theorem IntervalCount.count_pos: axioms: sorryAx (uses sorry)
+theorem IntervalCount.count_pos_of_le: axioms: propext, Quot.sound (within this file's allow-list)

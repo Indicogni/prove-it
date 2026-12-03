@@ -9,4 +9,3 @@ locked          = ["pow_508_eq_one", "pow_509_eq_self", "pow_508_eq_one_witness"
 witness         = ["pow_508_eq_one_witness"]
 witness_applies = { pow_508_eq_one_witness = "pow_508_eq_one" }
 hypotheses      = "all-used"
-search          = true

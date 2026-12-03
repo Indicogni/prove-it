@@ -1,0 +1,8 @@
+def WeakAccepts.decodeExact: axioms: none (within this file's allow-list)
+theorem WeakAccepts.decodeExact_encodeFrame: axioms: propext, Quot.sound (within this file's allow-list)
+def WeakAccepts.decodeLoose: axioms: none (within this file's allow-list)
+theorem WeakAccepts.decodeLoose_accepts_other: axioms: none (within this file's allow-list)
+theorem WeakAccepts.decodeLoose_encodeFrame: axioms: propext, Quot.sound (within this file's allow-list)
+def WeakAccepts.encodeFrame: axioms: none (within this file's allow-list)
+def WeakAccepts.samples: axioms: none (within this file's allow-list)
+theorem WeakAccepts.toNat_lenByte: axioms: propext, Quot.sound (within this file's allow-list)

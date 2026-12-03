@@ -11,4 +11,4 @@ hypotheses   = "all-used"
 axioms       = "standard"
 search       = true
 hidden       = "Hidden.lean"
-tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]

@@ -1,0 +1,4 @@
+def PairsInduct.length: axioms: none (within the allow-list)
+def PairsInduct.pairs: axioms: none (within the allow-list)
+theorem PairsInduct.pairs.induct: axioms: none (within the allow-list)
+def PairsInduct.pairs.match_1.splitter: axioms: none (within the allow-list)

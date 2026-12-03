@@ -10,6 +10,17 @@ remainders. -/
 theorem remainder_witness : SharesRemainder {1, 8, 15, 22, 40, 41, 50} 6 :=
   holds_family {1, 8, 15, 22, 40, 41, 50} 6 (by decide) (by decide)
 
+/-- Witness: the hypotheses of `places_counted_two_ways` can hold. Four players and four teams,
+team `t` made of `t`, `t + 1` and `t + 2`, read mod 4. -/
+-- @lesson 34-04
+theorem places_witness :
+    ∑ p ∈ (Finset.univ : Finset (Fin 4)),
+        ((Finset.univ : Finset (Fin 4)).filter
+          (fun t => p ∈ ({t, t + 1, t + 2} : Finset (Fin 4)))).card =
+      3 * (Finset.univ : Finset (Fin 4)).card :=
+  places_counted_two_ways Finset.univ Finset.univ (fun t => {t, t + 1, t + 2}) (by decide)
+    (by decide)
+
 /-- Witness: the hypotheses of `all_odd_even_card` can hold. The graph on two vertices with one
 edge: each vertex has degree 1, the degrees add up to `2 * 1`. -/
 -- @lesson 34-04
@@ -45,7 +56,16 @@ theorem no_share_five : ¬ SharesRemainder (Finset.range 5) 5 :=
 theorem share_four : SharesRemainder (Finset.range 5) 4 :=
   holds_family _ 4 (by decide) (by decide)
 
-/-- Part 4 says something: no graph on three vertices has every degree odd and an even degree
+/-- Part 4a says something: teams of three never fill exactly 10 places. -/
+-- @lesson 34-04
+theorem places_ne_ten {P T : Type} [DecidableEq P] (players : Finset P) (teams : Finset T)
+    (members : T → Finset P) (hsub : ∀ t ∈ teams, members t ⊆ players)
+    (hthree : ∀ t ∈ teams, (members t).card = 3) :
+    ∑ p ∈ players, (teams.filter (fun t => p ∈ members t)).card ≠ 10 := by
+  rw [places_counted_two_ways players teams members hsub hthree]
+  omega
+
+/-- Part 4b says something: no graph on three vertices has every degree odd and an even degree
 sum. -/
 -- @lesson 34-04
 theorem no_odd_three {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (m : ℕ)

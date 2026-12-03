@@ -97,3 +97,11 @@ reversed, vacuous) is ready to build. Not blocking.
 - §4 applied: `"revealed_by": "statement-lock"` added to the 34-ai2 entry of `chapter.json`, matching its README.
 - open-34-02 §4 (gate law G1 also proved elsewhere): G1 stays. CURRICULUM fixes Gate 34's first law, and chapter 08's Stretch proves a different statement (a recursive `sumOdd`, `sumOdd n = n * n`). The exact statement does appear as `odd_squares` in `math/chapters/08-induction/live/SumFormulasRing.lean`, a file outside this chapter; marking it `-- @gate-leak-ok` or rewording it is for the chapter 08 owner or the course integrator. Recorded, not changed.
 - §1, §2, §3, §5: open, unchanged.
+
+## Integrator, branch fixes (2026-12-02)
+
+§3: the CI `math` job runs the Gate 34 attacks. §5: `odd_squares` in `math/chapters/08-induction/live/SumFormulasRing.lean` is marked `-- @gate-leak-ok` (an ungraded live link of chapter 08); review 34 keeps its flaw kind (the fix differs from review 10's, and the fallback is not needed).
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: resolved with open-34-02-requests.md §1. §2: `rwa [rules]` without `at` (kind `Lean.Parser.Tactic.rwa`) is registered under the `rwa` key (entry `rwa-goal`).

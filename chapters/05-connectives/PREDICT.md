@@ -7,8 +7,8 @@ Write your answer and how sure you are before you open the lesson.
 
 **05-01-a.** The share policy gives you `rule : signedIn ∧ editor → canEdit`. The goal is `canEdit`, and the context holds nothing else. You type `exact rule`. What happens?
 - x) It closes the goal: the rule ends in `canEdit`, which is the goal.
-- y) A type mismatch: `rule` still needs a proof of `signedIn ∧ editor`.
 - z) The goal becomes `signedIn ∧ editor`, the condition of the rule.
+- y) A type mismatch: `rule` still needs a proof of `signedIn ∧ editor`.
 
 **05-01-b.** The context holds `h : p ∧ q`, and the goal is `q`. Which first move makes progress?
 - x) `constructor`, because a goal with `∧` in sight is split with `constructor`.
@@ -18,22 +18,22 @@ Write your answer and how sure you are before you open the lesson.
 ## 05-02 · Disjunction is an inductive with two constructors
 
 **05-02-a.** Someone proves the or-swap, `p ∨ q → q ∨ p`, by reusing the idea of `and_swap`: `intro h`, then `exact ⟨h.2, h.1⟩`. What does Lean do?
-- x) Accepts it: an "or" also holds two parts, one per side.
 - y) Refuses it: an "or" is not a pair, so `⟨…⟩` cannot build one.
+- x) Accepts it: an "or" also holds two parts, one per side.
 - z) Accepts it with a warning, since the idea is half right.
 
 **05-02-b.** The proof of `or_swap` in the lab has six steps: `intro h`, `rcases h with hp | hq`, then `right` and `exact hp` in one case, `left` and `exact hq` in the other. Which of them are CHOICE moves, able to lose a provable goal in some state?
 - x) All six: any tactic can send a proof the wrong way.
-- y) Only `right` and `left`: they pick a side of the goal.
 - z) `rcases` too: splitting `h` forgets which side was true.
+- y) Only `right` and `left`: they pick a side of the goal.
 
 ## 05-03 · False has no constructors; ¬P is P → False
 
 **05-03-a.** The share policy says editors can edit (`editRule : editor → canEdit`). This user cannot edit (`hNoEdit : ¬canEdit`). The goal is `¬editor`, read "not editor". Which first move keeps the goal provable?
-- x) Assume the user is an editor, and show that this leads to a contradiction.
 - y) Give up on the goal and prove False from the facts you already hold.
 - z) Point out that `hNoEdit` already contradicts the goal, and stop there.
 - w) None: "not" would need a rule of its own, and none applies here.
+- x) Assume the user is an editor, and show that this leads to a contradiction.
 
 **05-03-b.** Every user is an owner, an editor or a viewer: `h : owner ∨ editor ∨ viewer`. You type `rcases h with hOwner | hEditor | hViewer`. How many goals are open after that line?
 (a number)
@@ -56,17 +56,17 @@ Write your answer and how sure you are before you open the lesson.
 - z) It builds, with a warning that the hypotheses clash.
 
 **05-05-b.** You know a rule `p → q`. Which formula is true however `p` and `q` are chosen: A, `(p → q) ∧ ¬q → ¬p` ("q fails, so p fails"), or B, `(p → q) ∧ ¬p → ¬q` ("p fails, so q fails")?
-- x) A only: if q fails, p cannot hold, or the rule would give q.
 - y) B only: without p the rule never fires, so q cannot hold.
 - z) Both: each one negates the two sides of the rule.
+- x) A only: if q fails, p cannot hold, or the rule would give q.
 - w) Neither: a rule says nothing once a side is false.
 
 ## 05-06 · Contradiction, contrapositive and classical reasoning
 
 **05-06-a.** Can Lean prove `p ∨ ¬p` (read "p or not p") for a proposition `p` it knows nothing about?
 - x) No: Lean is constructive, so excluded middle is not allowed in it.
-- y) Yes, with `Classical.em`; the axiom list then shows a classical axiom.
 - z) Yes, by `decide`, because every proposition is true or false.
+- y) Yes, with `Classical.em`; the axiom list then shows a classical axiom.
 
 **05-06-b.** `by_cases h : P` splits a proof into the case where `P` holds and the case where it does not. A proof splits on `3 ∣ n` (read "3 divides n") this way. Does it depend on a classical axiom?
 - x) Yes: every case split on a proposition is classical.

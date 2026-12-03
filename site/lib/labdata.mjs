@@ -7,13 +7,13 @@
 // (`./prove dev labs`):
 //   { v: 1, toolchain, file, decl, mode?: tactic|rewrite|territory,
 //     anchors: [{ anchor, prompt?, before: [goal],
-//                 candidates: [{ tactic, result: progress|closed|error|no-change, after: [goal],
+//                 candidates: [{ tactic, result: progress|closed|error|no-change|closed-with-sorry, after: [goal],
 //                                messages: [{ severity, text }] }] }] }
 //   goal = { mvar, case, hyps, target, text } as in generated/states (§9.2).
 //
 // Truth Table, Tier B: labs/models/truth-table/<key>.json, written by hand and cross-checked
 // by Lean in CI (site/tools/truth-table-lean.mjs prints one `decide` example per formula):
-//   { v: 1, skin: logic|sets, formulas: [{ id, text, note? }] }
+//   { v: 1, skin: logic|sets, formulas: [{ id, text, label?, note? }] }   (label: ≤ 24 characters, shown in the selector)
 //
 // Evaluation Stepper, Tier B: labs/models/evaluation-stepper/<key>.json, written by hand, one format
 // for the site and `./prove dev labs` (which elaborates the same checks: DECISIONS/open-01-stepper-
@@ -36,6 +36,17 @@
 //   { v: 1, source, impl, implText, inputs, statements: [{ name, label, text }],
 //     mutants: [{ id: S<k>|H<k>, kind: systematic|hand, line?, before?, after?, what?, text, killedBy: [name] }] }
 
+// Name Forge, Tier A: generated/names/<lesson>.json, written by the engine (`./prove dev names` from
+// labs/models/name-forge/<lesson>.json; tools/ARCHITECTURE.md, "Name Forge"):
+//   { v: 1, toolchain, mathlib, lesson, imports, names: [{ name, kind, type, deprecated? }],
+//     prefixes: [{ prefix, names: [same records] }] }
+// Every prefix list holds every name of the pinned library that starts with it.
+//
+// Blueprint Viewer, Tier A: generated/deps/<key>.json, written by the engine (`./prove dev labs` from
+// labs/models/blueprint-viewer/<key>.json; tools/ARCHITECTURE.md, "Blueprint Viewer"):
+//   { v: 1, toolchain, key, title, stages: [{ v: 1, file, nodes: [{ name, kind, line, statement,
+//     status: proved|defined|sorry|blocked, axioms, uses }], edges: [{ from, to }], sorry, blocked, errors }] }
+
 import { parse as parseProp, table as propTable } from './prop.mjs';
 
 export function checkPredictor(d) {
@@ -48,7 +59,7 @@ export function checkPredictor(d) {
     if (!Array.isArray(a.before) || !a.before.every((g) => typeof g.text === 'string')) p.push(`anchor ${a.anchor}: "before" must be goals with their Lean text`);
     if (!Array.isArray(a.candidates) || a.candidates.length < 2) p.push(`anchor ${a.anchor}: at least two candidates`);
     for (const c of a.candidates || []) {
-      if (!['progress', 'closed', 'error', 'no-change'].includes(c.result)) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" has result "${c.result}" (progress, closed, error or no-change)`);
+      if (!['progress', 'closed', 'error', 'no-change', 'closed-with-sorry'].includes(c.result)) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" has result "${c.result}" (progress, closed, error, no-change or closed-with-sorry)`);
       if (!Array.isArray(c.after) || !c.after.every((g) => typeof g.text === 'string')) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" needs "after" goals with their Lean text`);
       if (c.result === 'error' && !(c.messages || []).some((m) => m.severity === 'error')) p.push(`anchor ${a.anchor}: candidate "${c.tactic}" is an error without Lean's message`);
     }
@@ -56,12 +67,16 @@ export function checkPredictor(d) {
   return p;
 }
 
+export const TT_LABEL_MAX = 24;
+
 export function checkTruthModel(d) {
   const problems = [];
   const tables = [];
   if (!d || d.v !== 1 || !Array.isArray(d.formulas) || !d.formulas.length) { problems.push('truth-table model needs { v: 1, formulas: [...] }'); return { problems, tables }; }
   if (d.skin && !['logic', 'sets'].includes(d.skin)) problems.push('skin is logic or sets');
   for (const f of d.formulas) {
+    // An optional short label for the selector, where a long formula would be cut at phone width (open-23-site-truth-table-labels).
+    if (f.label !== undefined && (typeof f.label !== 'string' || !f.label.trim() || f.label.length > TT_LABEL_MAX)) problems.push(`formula ${f.id}: label is a short name of at most ${TT_LABEL_MAX} characters`);
     const parsed = parseProp(f.text);
     if (!parsed.ok) { problems.push(`formula ${f.id}: ${parsed.error}`); continue; }
     tables.push({ f, parsed, t: propTable(parsed) });
@@ -146,5 +161,55 @@ export function checkArena(d) {
     if (m.kind === 'hand' && !m.what) p.push(`mutant ${m.id}: a hand mutant says what it changes`);
     if (!Array.isArray(m.killedBy) || !m.killedBy.every((n) => names.has(n))) p.push(`mutant ${m.id}: killedBy names statements of this model`);
   }
+  return p;
+}
+
+const NAME_KINDS = ['theorem', 'def', 'inductive', 'other'];
+const nameRecord = (r) => r && typeof r.name === 'string' && r.name && typeof r.type === 'string' && NAME_KINDS.includes(r.kind) &&
+  (r.deprecated === undefined || (typeof r.deprecated === 'string' && r.deprecated.length > 0));
+
+/** Name Forge data: shape only; every name and type was read from the pinned library by the engine. */
+export function checkNamesData(d) {
+  const p = [];
+  if (!d || d.v !== 1 || !Array.isArray(d.names) || !Array.isArray(d.prefixes)) { p.push('name-forge data needs { v: 1, names: [...], prefixes: [...] }'); return p; }
+  if (!d.toolchain || !d.lesson) p.push('name-forge data needs toolchain and lesson (it comes from ./prove dev names)');
+  if (!d.names.length) p.push('name-forge data needs at least one exact name to guess');
+  for (const r of d.names) if (!nameRecord(r)) p.push(`name record ${JSON.stringify(r && r.name)}: needs name, type and kind (${NAME_KINDS.join(', ')})`);
+  for (const f of d.prefixes) {
+    if (!f || typeof f.prefix !== 'string' || !f.prefix || !Array.isArray(f.names)) { p.push('each prefix entry is { prefix, names: [...] }'); continue; }
+    for (const r of f.names) {
+      if (!nameRecord(r)) p.push(`prefix ${f.prefix}: name record ${JSON.stringify(r && r.name)} needs name, type and kind`);
+      else if (!r.name.startsWith(f.prefix) && !r.name.startsWith(`${f.prefix}.`)) p.push(`prefix ${f.prefix}: ${r.name} does not start with it`);
+    }
+  }
+  return p;
+}
+
+const DEP_STATUS = ['proved', 'defined', 'sorry', 'blocked'];
+
+/** Blueprint Viewer data: every stage elaborated, its counts matching its nodes, every edge between nodes of the stage. */
+export function checkDepsData(d) {
+  const p = [];
+  if (!d || d.v !== 1 || !Array.isArray(d.stages) || !d.stages.length) { p.push('blueprint data needs { v: 1, stages: [...] }'); return p; }
+  if (!d.title) p.push('blueprint data needs a title');
+  d.stages.forEach((st, k) => {
+    const at = `stage ${k + 1}`;
+    if (!st || !Array.isArray(st.nodes) || !st.nodes.length) { p.push(`${at}: needs nodes`); return; }
+    if (typeof st.file !== 'string' || !st.file) p.push(`${at}: needs the file it was read from`);
+    if (st.errors) p.push(`${at}: ${st.file} has ${st.errors} error(s); a blueprint stage elaborates`);
+    const names = new Set();
+    for (const n of st.nodes) {
+      if (!n || typeof n.name !== 'string' || !n.name) { p.push(`${at}: a node needs a name`); continue; }
+      if (names.has(n.name)) p.push(`${at}: node ${n.name} appears twice`);
+      names.add(n.name);
+      if (!DEP_STATUS.includes(n.status)) p.push(`${at}: node ${n.name} has status "${n.status}" (${DEP_STATUS.join(', ')})`);
+      if (typeof n.statement !== 'string') p.push(`${at}: node ${n.name} needs its statement`);
+      if (!Array.isArray(n.uses)) p.push(`${at}: node ${n.name} needs a uses list`);
+    }
+    for (const e of st.edges || []) if (!names.has(e.from) || !names.has(e.to)) p.push(`${at}: edge ${e.from} → ${e.to} names a node the stage does not have`);
+    const count = (s) => st.nodes.filter((n) => n.status === s).length;
+    if (st.sorry !== count('sorry')) p.push(`${at}: sorry is ${st.sorry}, but ${count('sorry')} nodes have status sorry`);
+    if (st.blocked !== count('blocked')) p.push(`${at}: blocked is ${st.blocked}, but ${count('blocked')} nodes have status blocked`);
+  });
   return p;
 }

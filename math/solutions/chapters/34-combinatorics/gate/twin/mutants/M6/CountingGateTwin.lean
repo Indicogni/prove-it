@@ -14,10 +14,10 @@ import Mathlib.Tactic.NormNum
 Gate 34 twin: four counting laws, parallel to the gate's. Six times the sum of the squares up to
 `n`. Row `n + 1` of Pascal's triangle adds up to twice row `n`. Among more natural numbers than
 remainders, two leave the same remainder: you write what "share a remainder" means on `ℕ`, and
-theorems with known answers test your definition. In a finite graph whose degrees add up to an
-even number and are all odd, the number of vertices is even; the degree sum is given to you as the
-hypothesis `hs`, so part 4 is a parity argument: a count written as a sum, taken mod 2. Which
-counting move does each of the other three need?
+theorems with known answers test your definition. Part 4a counts the places on teams of three
+two ways. Part 4b: in a finite graph whose degrees add up to an even number and are all odd, the
+number of vertices is even; the degree sum is given to you as the hypothesis `hs`. Which counting
+move does each part need?
 -/
 namespace CountingGateTwin
 
@@ -129,20 +129,38 @@ theorem kills_family (n : ℕ) : ¬ SharesRemainder (Finset.range n) n := by
   exact hne h
   -- <<< GAP g10
 
-/-! ## Part 4. Every degree odd -/
+/-! ## Part 4a. Places on teams, counted two ways -/
+
+/-- A finite set of teams, each with three members in `players`: the players' numbers of teams add
+up to three times the number of teams. -/
+theorem places_counted_two_ways {P T : Type} [DecidableEq P] (players : Finset P)
+    (teams : Finset T) (members : T → Finset P) (hsub : ∀ t ∈ teams, members t ⊆ players)
+    (hthree : ∀ t ∈ teams, (members t).card = 3) :
+    ∑ p ∈ players, (teams.filter (fun t => p ∈ members t)).card = 3 * teams.card := by
+  -- >>> GAP g11 (gate): count the pairs (player, team the player is on) two ways.
+  simp only [Finset.card_filter]
+  rw [Finset.sum_comm]
+  have h3 : ∀ t ∈ teams, (∑ p ∈ players, if p ∈ members t then 1 else 0) = 3 := by
+    intro t ht
+    rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr (hsub t ht), ← Finset.card_eq_sum_ones,
+      hthree t ht]
+  rw [Finset.sum_congr rfl h3, Finset.sum_const, smul_eq_mul, mul_comm]
+  -- <<< GAP g11
+
+/-! ## Part 4b. Every degree odd -/
 
 /-- In a finite graph whose degrees add up to `2 * m` and are all odd, the number of vertices is
 even. -/
 theorem all_odd_even_card {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (m : ℕ)
     (hs : ∑ v, G.degree v = 2 * m) (h : ∀ v, Odd (G.degree v)) (hV : 0 < Fintype.card V) :
     Even (Fintype.card V) := by
-  -- >>> GAP g11 (gate): prove it for every finite graph.
+  -- >>> GAP g12 (gate): prove it for every finite graph.
   have hv : ∀ v, G.degree v % 2 = 1 := fun v => Nat.odd_iff.mp (h v)
   have hmod := Finset.sum_nat_mod Finset.univ 2 (fun v => G.degree v)
   simp only [hv] at hmod
   rw [← Finset.card_univ, Finset.card_eq_sum_ones, Nat.even_iff]
   rw [hs] at hmod
   omega
-  -- <<< GAP g11
+  -- <<< GAP g12
 
 end CountingGateTwin

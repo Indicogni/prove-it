@@ -184,3 +184,15 @@ Fixer round 1 teaches `change` wherever a lesson, `CONCEPTS.md` or `HINTS.md` gi
 - §6 resolved inside the chapter: I33 is drawn by chapter 21 and placed in 32-01.
 - Fixer round 1, 2026-12-02: §2 still blocking (verdicts above); §1 marked blocking for §12 accuracy; the in-chapter correcting sentence stays in the M54 callout of 32-01 until M54 is reworded. §6 is superseded by §15 (I33b).
 - Fixer round 2, 2026-12-02: §2 still **blocking**, with the exact rows, the two registry entries and the per-item verdicts recorded in §2 and AUDIT-LOG/32.md; only 32-03-ex2 and 32-05-ex2 are fully unpassable today. §1 stays **blocking for §12 accuracy**: the owner is asked for M54's reworded `truth` (suggested: "On the course's Mathlib pin, `Set α` is a one-field structure that wraps a predicate `α → Prop`; a set is a value, not a type."). Until it lands, the 32-01 callout's correcting sentence reads as a refinement ("More exactly, on the course's pin, `Set α` wraps …"); delete it when M54 changes. New §17 (numeric projection gap).
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§8 landed, every input checked against the Lean 4 editor extension's `abbreviations.json`: `ᶜ` `\compl` (also `\^c`) "complement", `≈` `\approx` (also `\~~`) "is related to", `⟦` `\[[` "the class of", `⟧` `\]]`, `''` "image of" (only between spaces, so `h''` is a name) and `⁻¹'` "inverse image of". The table has `\sub`, `\ss` and `\subseteq` all give `⊆` (`\ssub` gives `⊂`); the site card now shows `\subseteq`, as the lessons do. Set difference `\` is typed `\\` (also `\setminus`).
+
+## Integrator, branch fixes (2026-12-02)
+
+§1: M54's truth, CURRICULUM 32-01 and AUTHORING §2.7 reworded as proposed; the correcting sentence left the 32-01 callout. §2: the rows of the fixer-round-2 table landed in `generated/schedule.constructs.json` (they match `chapter.json` exactly; `split-check` reports no 32 difference), with registry entries for the syntax (`∉`, `∩`, `∪`, `\`, `ᶜ`, `∅`, `''`, `⁻¹'`, `≈`, `⟦a⟧` reading only, and the set-builder binder `Batteries.ExtendedBinder.extBinder` under the `{x | p x}` key) and every constant; the Cantor names, `Quotient.eq`, `Setoid.ker_lift_injective` and the gate's list stay unregistered. §11: the CI `math` job runs the math attacks. §15: the stale placement of I33 at 32-01 is removed from chapter 21's register. Chapter applied.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Engine owner, branch fixes: §2 (`extBinder` of `{x | p x}`) resolved: binder sub-nodes inside the notation that holds them are judged with that notation; §3 (`Not` of `push Not`) resolved; §10 (`ℕ` in the vacuity guard) resolved; §13 (PREDICT directives and bars) resolved; §16 (`show`) resolved; §9, §12, §14 partly (see open-25-goals-anchor, open-24-engine-messages); §17 (`h.trans` vs `h.3`) open.

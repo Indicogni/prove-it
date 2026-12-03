@@ -1,0 +1,8 @@
+inductive EvOneCaseLeft.Ev: axioms: none (within this file's allow-list)
+theorem EvOneCaseLeft.three_once: axioms: propext, sorryAx (uses sorry)
+constructor EvOneCaseLeft.Ev.add_two: axioms: none (within this file's allow-list)
+recursor EvOneCaseLeft.Ev.rec: axioms: none (within this file's allow-list)
+constructor EvOneCaseLeft.Ev.zero: axioms: none (within this file's allow-list)
+constructor EvOneCaseLeft.Ev.below.add_two: axioms: none (within this file's allow-list)
+recursor EvOneCaseLeft.Ev.below.rec: axioms: none (within this file's allow-list)
+constructor EvOneCaseLeft.Ev.below.zero: axioms: none (within this file's allow-list)

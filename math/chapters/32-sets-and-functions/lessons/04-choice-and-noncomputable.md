@@ -130,7 +130,7 @@ In {{lesson 06-03}}, a proof of `∃ a, f a = b` was a sealed pair: a witness an
 #check Classical.choose_spec h
 ```
 
-{{name Classical.choose}} turns the proof `h` into a value of type `α`. `Classical.choose_spec` proves that this value satisfies `p`. Nothing else is known about the value: when several `x` satisfy `p`, nobody can say which one `Classical.choose h` is.
+{{name Classical.choose}} turns the proof `h` into a value of type `α`. {{name Classical.choose_spec}} proves that this value satisfies `p`. Nothing else is known about the value: when several `x` satisfy `p`, nobody can say which one `Classical.choose h` is.
 
 Where does the value come from? From an axiom:
 
@@ -238,7 +238,7 @@ theorem makeAccount_spec (n : ℕ) : (makeAccount n).id = n := rfl
 
 `#eval` prints {{fact 32-sets-and-functions/examples/AccountLookup#v1 eval}}. `makeAccount` has the id half of `lookup_spec`, and it is not a lookup: it invents an account instead of finding one in the store, and nothing proves `makeAccount n ∈ db`. A lookup that runs must search a finite store ({{lesson 32-05}} shows the sets a program can walk through), and prove both halves of the specification.
 
-This lesson is the first time a step you write chooses. `Classical.choice` had already come in, through a library lemma (`Nat.even_iff`, {{lesson 32-01}}) and through `tauto` ({{lesson 32-02}}); proving two sets equal brought `propext` and `Quot.sound` ({{lesson 32-01}}), and Cantor's theorem needed none ({{lesson 32-03}}). Quotients, in {{lesson 32-05}}, bring no new axiom, only the place where `Quot.sound` lives. A library lemma can bring in several axioms at once, so read each proof's list instead of guessing it.
+This lesson is the first time a step you write chooses. `Classical.choice` had already come in, through a library lemma ({{name Nat.even_iff}}, {{lesson 32-01}}) and through `tauto` ({{lesson 32-02}}); proving two sets equal brought `propext` and `Quot.sound` ({{lesson 32-01}}), and Cantor's theorem needed none ({{lesson 32-03}}). Quotients, in {{lesson 32-05}}, bring no new axiom, only the place where `Quot.sound` lives. A library lemma can bring in several axioms at once, so read each proof's list instead of guessing it.
 
 ### Negations, pushed and turned around
 

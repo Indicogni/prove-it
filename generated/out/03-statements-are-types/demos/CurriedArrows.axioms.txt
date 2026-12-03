@@ -1,0 +1,5 @@
+theorem CurriedArrows.arrows_group: axioms: none (within the allow-list)
+theorem CurriedArrows.arrows_to_pair: axioms: none (within the allow-list)
+theorem CurriedArrows.chain_binders: axioms: propext (within the allow-list)
+theorem CurriedArrows.chain_forall: axioms: propext (within the allow-list)
+theorem CurriedArrows.pair_to_arrows: axioms: none (within the allow-list)

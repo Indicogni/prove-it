@@ -1,0 +1,1 @@
+def SectionVariable.applyRate: axioms: none (within this file's allow-list)

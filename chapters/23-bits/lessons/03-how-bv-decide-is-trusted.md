@@ -76,7 +76,11 @@ The first file is the midpoint proof of commit a. The second, `demos/BvDecideNoS
 ./prove axioms chapters/23-bits/demos/BvDecideNoSat.lean
 ```
 
-A proof's **footprint** is its axiom list: everything the proof trusts beyond the kernel's own rules ({{lesson 12-05}}). `./prove axioms` prints one line per declaration of the file, `def`s included; skip the `def` lines, which are about the definitions the theorem uses. A theorem's line has two parts. First the footprint, after `axioms:`. Then, in brackets, the course's verdict on it: "within this file's allow-list" when every name is one the course admits by default, the standard three, or "outside this file's allow-list", followed by the names that are not. For a demo of this lesson, an entry outside the list is expected, not a failure: the demo was written to show it, and its own check says "as expected". Compare the two files' theorem lines, then open the reveal of commit b.
+A proof's **footprint** is its axiom list: everything the proof trusts beyond the kernel's own rules ({{lesson 12-05}}). `./prove axioms` prints one line per declaration of the file, `def`s included. The first command prints:
+
+:::expected 23-bits/demos/BvDecideFootprint.axioms
+
+Skip the `def` line, which is about the definition the theorem uses. The theorem's line has two parts: the footprint after `axioms:`, then in brackets the course's verdict against the allow-list it admits by default, the standard three, with the names outside it. For a demo of this lesson, an entry outside the list is expected, not a failure: the demo was written to show it, and its own check says "as expected". Compare this theorem line with the second file's, then open the reveal of commit b.
 
 :::reveal a
 "A SAT solver sent a certificate of "no pair", and a proved checker checked it." `bv_decide` never enumerates. It writes the claim's negation, "some pair with `lo ≤ hi` has its midpoint out of range", as a formula about the 128 bits of `lo` and `hi`, and asks a SAT solver whether any assignment of bits makes that formula true. The solver says no, and hands over a certificate. Lean does not believe the solver; it runs a checker on the certificate.

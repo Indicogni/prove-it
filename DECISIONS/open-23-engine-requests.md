@@ -67,3 +67,15 @@ The first two prefixes share "The prover found a"; match the longer one first.
 **What the chapter does now.** `23-05-ex2` keeps no per-name refusal; its README says that choosing plain `decide` on `naive_ok_low_half` is the lesson's habit, not yet a rule the grader enforces.
 
 **Request.** Let a by-name denial of a config variant (`decide-kernel`, that is `decide` with `+kernel`) refuse only that variant, as denying `decide` already refuses its variants. Chapter applied, when it lands: add `tactics_deny_by_name = { naive_ok_low_half = ["decide-kernel"] }` and change the README sentence to "the grader refuses it there".
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: `axioms = "bv_decide"` and `axioms_by_name = { thm = "bv_decide" }` admit the standard axioms plus the certificate axiom `bv_decide` adds for that theorem itself (`<thm>._native.bv_decide.ax_<n>`), never another theorem's or another native axiom (`Common.axiomAllowed`; selftest rows 278, 279; also `./prove axioms`).
+- §2: kinds `bv-counterexample`, `bv-spurious`, `bv-unsupported` are generated (`tools/registry/core/Kinds.lean` now imports `Std.Tactic.BVDecide`). `bv-needs-import` needs a probe file without the import and is not generated yet.
+- §3: a `._native.bv_decide.` axiom reads "the proof uses `bv_decide`, whose certificate check runs as compiled code (axiom …); this item asks for a proof the kernel checks alone".
+- §4: (a) a locked theorem that is in the file but stopped Lean (a heartbeat error) is reported with its line and Lean's error, never "missing"; (b) `timeout` may go up to 600 s with a `timeout_reason = "…"`.
+- §5: `tactics_deny_by_name = { t = ["decide-kernel"] }` refuses `decide +kernel` and leaves plain `decide` (a denied config variant refuses only the forms that use its config items).
+
+## Chapter applied (chapter 23 fixer, round 3, 2026-12-02)
+
+§5: 23-05-ex2's `check.toml` sets `tactics_deny_by_name = { naive_ok_low_half = ["decide-kernel"] }`; the README says the grader refuses `decide +kernel` there. Reference passes; a copy with `decide +kernel` in g1 is refused ("`decide +kernel` is not allowed in this exercise (line 24, PickDecider.naive_ok_low_half)"). §4(b): 23-05-ex3 has `timeout = 240` with a `timeout_reason`; reference passes. §1 and §3 stay open only for a graded 64-bit Stretch, which the chapter has not re-posed.

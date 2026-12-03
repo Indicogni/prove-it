@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev constructs --check` fails while a token a schedule row places on a path has no registry entry; a row at a lesson on no path is only listed (open-21-registry: 18 tokens passed unnoticed)"
+item    = "05-01-ex1"
+command = "dev constructs --check"
+target  = "none"
+dest    = "generated"
+exit    = 1
+message = 'problem: `zz-unregistered` is scheduled at 05-01 on a path but has no entry'
+absent  = 'problem: `zz-orphan`'
+owner   = "CLI"

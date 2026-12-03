@@ -1,0 +1,4 @@
+opaque FixpointEquations.collatzMap: axioms: sorryAx (uses sorry)
+def FixpointEquations.collatzNext: axioms: none (within this file's allow-list)
+def FixpointEquations.collatzOpt: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem FixpointEquations.collatzOpt_two: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

@@ -1,0 +1,4 @@
+def AxiomsAfterError.Sorted: axioms: none (within this file's allow-list)
+def AxiomsAfterError.insertionSort: axioms: none (within this file's allow-list)
+theorem AxiomsAfterError.insertionSort_sorted: axioms: sorryAx (uses sorry)
+def AxiomsAfterError.orderedInsert: axioms: none (within this file's allow-list)

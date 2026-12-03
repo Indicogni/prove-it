@@ -1,0 +1,1 @@
+theorem SquareInjAttempt.square_injective: axioms: sorryAx (uses sorry)

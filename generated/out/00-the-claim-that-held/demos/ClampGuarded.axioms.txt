@@ -1,0 +1,2 @@
+def ClampGuarded.clamp: axioms: none (within the allow-list)
+theorem ClampGuarded.clamp_le_hi: axioms: propext, Quot.sound (within the allow-list)

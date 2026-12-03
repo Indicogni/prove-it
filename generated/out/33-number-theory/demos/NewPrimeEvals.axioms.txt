@@ -1,0 +1,1 @@
+def NewPrimeEvals.newPrime: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

@@ -1,0 +1,2 @@
+def NatInsideInt.refundDirect: axioms: none (within this file's allow-list)
+def NatInsideInt.refundNamed: axioms: none (within this file's allow-list)

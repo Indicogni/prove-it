@@ -14,3 +14,7 @@ Lesson 26-03 states it precisely once (REASON, "Be precise about what failed": "
 ## Request
 
 Change the truth of M65 to: "The step case has the claim and the guard about the state before the step, as numbers, and a derivation that the state is reachable, which gives no arithmetic fact until a lemma about every reachable state is proved. With the claim alone, every state the claim allows must step back inside it, reached or not; a CTI that no run reaches calls for a stronger claim."
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved: M65's truth is the wording proposed above.

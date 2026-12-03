@@ -20,6 +20,9 @@ inductive AxiomPolicy where
   | constructive
   /-- An explicit list (demos with `expect` only). -/
   | explicit (names : Array String)
+  /-- The standard axioms plus the one certificate axiom `bv_decide` adds for the theorem itself
+  (`<thm>._native.bv_decide.ax_<n>`), never another native axiom (open-23-engine-requests §1). -/
+  | bvDecide
   deriving Repr, BEq, Inhabited
 
 inductive Hypotheses where
@@ -86,6 +89,10 @@ structure CheckConfig where
   vocabularySet : Bool := false
   /-- `vocabulary_deny = ["Dvd.dvd"]`: logical-core names refused in this item (check 11). -/
   vocabularyDeny : Array String := #[]
+  /-- `vocabulary_by_name = { spec = ["LT.lt"] }`: the vocabulary of one learner definition or
+  statement, in place of `vocabulary` (open-CP3S-requests §4: one shared list let `spec` use what
+  the definition beside it needs). -/
+  vocabularyByName : Array (String × Array String) := #[]
   tacticsDeny : Array String := #[]
   tacticsAllow : Array String := #[]
   /-- Skill checks (open-04-gate-skill-checks), all in check 12 on the learner's regions:
@@ -109,11 +116,16 @@ structure CheckConfig where
   /-- `one_tactic = ["goal3"]`: the learner's part of each theorem is a single tactic (gate 10:
   pick the tactic whose territory fits; the grader runs the choice). -/
   oneTactic : Array String := #[]
+  /-- `max_tactics = { thm = 2 }`: the learner's part of `thm` holds at most that many tactics
+  (open-CP3S-requests §4: "at most two steps"). -/
+  maxTactics : Array (String × Nat) := #[]
   banned : BannedMode := .default
   mutation : Option MutationSpec := none
   libs : Array String := #[]
   hidden : Option String := none
   timeout : Nat := defaultTimeout
+  /-- `timeout_reason = "…"`: why the item needs more than `maxTimeout` seconds. -/
+  timeoutReason : Option String := none
   heartbeats : Nat := heartbeatCap
   lab : Option String := none
   /-- `helpers_checked = ["spend_le"]`: learner helpers the hidden checks may name (the item asks
@@ -132,9 +144,9 @@ def checkTomlKeys : Array String := #[
   "expect", "goal", "locked", "either", "learner_defs", "learner_statements", "kills", "witness",
   "witness_applies", "hypotheses", "meta", "search", "axioms", "axioms_by_name", "imports",
   "forbid_constants", "vocabulary", "tactics_deny", "tactics_allow", "banned", "mutation", "libs",
-  "hidden", "timeout", "heartbeats", "lab",
+  "hidden", "timeout", "timeout_reason", "heartbeats", "lab",
   "constructs_deny", "constructs_deny_by_name", "tactics_require", "term_only", "forbid_local", "names_used",
-  "one_tactic", "constructs_deny_reason", "tactics_deny_by_name", "vocabulary_deny", "version_scoped", "helpers_checked", "simp_args"]
+  "one_tactic", "max_tactics", "constructs_deny_reason", "tactics_deny_by_name", "vocabulary_deny", "vocabulary_by_name", "version_scoped", "helpers_checked", "simp_args"]
 
 namespace CheckToml
 
@@ -235,7 +247,8 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
     let a ← match v with
       | .string _ "standard" => pure AxiomPolicy.standard
       | .string _ "constructive" => pure .constructive
-      | .string _ s => throw s!"`axioms` must be standard, constructive or a list, found `{s}`"
+      | .string _ "bv_decide" => pure .bvDecide
+      | .string _ s => throw s!"`axioms` must be standard, constructive, bv_decide or a list, found `{s}`"
       | v => AxiomPolicy.explicit <$> strArray "axioms" v
     c := { c with axioms := a }
   if let some v := get? "axioms_by_name" then
@@ -246,8 +259,9 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
       let a ← match x with
         | .string _ "standard" => pure AxiomPolicy.standard
         | .string _ "constructive" => pure .constructive
-        | .string _ s => throw s!"`{k}` must be standard or constructive, found `{s}`"
-        | v => throw s!"`{k}` must be standard or constructive, found {typeName v}"
+        | .string _ "bv_decide" => pure .bvDecide
+        | .string _ s => throw s!"`{k}` must be standard, constructive or bv_decide, found `{s}`"
+        | v => throw s!"`{k}` must be standard, constructive or bv_decide, found {typeName v}"
       out := out.push (key.toString (escape := false), a)
     c := { c with axiomsByName := out }
   if let some v := get? "witness_applies" then
@@ -269,8 +283,17 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
     let .table' _ t := v | throw s!"`{k}` must be an inline table of string arrays, found {typeName v}"
     t.items.mapM fun (key, x) => do pure (key.toString (escape := false), ← strArray s!"{k}.{key}" x)
   if let some v := get? "constructs_deny" then c := { c with constructsDeny := ← strArray "constructs_deny" v }
+  c := { c with vocabularyByName := ← byName "vocabulary_by_name" }
   if let some v := get? "term_only" then c := { c with termOnly := ← strArray "term_only" v }
   if let some v := get? "one_tactic" then c := { c with oneTactic := ← strArray "one_tactic" v }
+  if let some v := get? "max_tactics" then
+    let .table' _ mt := v | throw s!"`max_tactics` must be an inline table, found {typeName v}"
+    let mut out := #[]
+    for (key, x) in mt.items do
+      let n ← nat s!"max_tactics.{key}" x
+      unless n > 0 do throw s!"`max_tactics.{key}` must be at least 1"
+      out := out.push (key.toString (escape := false), n)
+    c := { c with maxTactics := out }
   if let some v := get? "constructs_deny_reason" then c := { c with constructsDenyReason := some (← str "constructs_deny_reason" v) }
   c := { c with constructsDenyByName := ← byName "constructs_deny_by_name", tacticsRequire := ← byName "tactics_require",
                 forbidLocal := ← byName "forbid_local", namesUsed := ← byName "names_used",
@@ -297,9 +320,12 @@ private def decodeTable (t : Table) : Except String CheckConfig := do
                                      inputs := ← field "inputs", max := mx } }
   if let some v := get? "libs" then c := { c with libs := ← strArray "libs" v }
   if let some v := get? "hidden" then c := { c with hidden := some (← str "hidden" v) }
+  if let some v := get? "timeout_reason" then c := { c with timeoutReason := some (← str "timeout_reason" v) }
   if let some v := get? "timeout" then
     let n ← nat "timeout" v
-    unless 0 < n && n ≤ maxTimeout do throw s!"`timeout` must be between 1 and {maxTimeout} seconds"
+    let cap := if c.timeoutReason.isSome then maxTimeoutWithReason else maxTimeout
+    unless 0 < n && n ≤ cap do
+      throw s!"`timeout` must be between 1 and {maxTimeout} seconds, or up to {maxTimeoutWithReason} with a `timeout_reason`"
     c := { c with timeout := n }
   if let some v := get? "heartbeats" then
     let n ← nat "heartbeats" v
@@ -340,6 +366,7 @@ def _root_.Common.AxiomPolicy.allowed : AxiomPolicy → Array String
   | .standard => standardAxioms
   | .constructive => constructiveAxioms
   | .explicit ns => standardAxioms ++ ns
+  | .bvDecide => standardAxioms.push bvDecideCertificate
 
 /-- The axioms graded theorems may depend on. -/
 def allowedAxioms (c : CheckConfig) : Array String := c.axioms.allowed
@@ -450,6 +477,7 @@ lab         = \"proof-theater\"
               "expect = \"pass\"\nextra = 1",           -- unknown key
               "expect = \"pass\"\nlocked = \"x\"",      -- wrong type
               "expect = \"pass\"\ntimeout = 500",       -- above the maximum
+              "expect = \"pass\"\ntimeout = 700\ntimeout_reason = \"slow\"",  -- above it even with a reason
               "expect = \"pass\"\nheartbeats = 400000", -- above the cap
               "expect = \"bogus\"",                     -- outcome grammar
               "expect = \"pass\"\nwitness = \"none\"",  -- reason missing

@@ -1,0 +1,2 @@
+theorem TrueButDifferent.notation_only: axioms: none (within this file's allow-list)
+theorem TrueButDifferent.two_truths: axioms: sorryAx (uses sorry)

@@ -15,6 +15,6 @@ The counting sequence `counting` is `0, 1, 2, …`: the term with index `n` is `
 4. Find an index past `N` whose term is past `L + 1`, so that the promise fails there. `exists_nat_gt` gives a natural number `M` above `L + 1`, and the supplied `counting_max_ge N M` says the term with index `max N M` is at least `M`.
 5. Replace the `sorry -- GAP` line with your proof and delete the `-- GAP` marker.
 
-In your own proof lines write `abs x` for the absolute value; Lean prints it back as `|x|`. The grader refuses `Filter.Tendsto` and the best-known lemmas of Mathlib's limit library here; choose the tolerance and the index by hand.
+The grader refuses `Filter.Tendsto` and the best-known lemmas of Mathlib's limit library here; choose the tolerance and the index by hand.
 
 Done when: `./prove check 35-03-ex1` prints "goal met: pass".

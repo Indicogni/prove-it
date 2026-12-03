@@ -1,0 +1,2 @@
+theorem FunctionCards.injOn_iff: axioms: none (within the allow-list)
+theorem FunctionCards.rightInverse_is: axioms: none (within the allow-list)

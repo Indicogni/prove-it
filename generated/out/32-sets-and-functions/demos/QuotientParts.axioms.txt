@@ -1,0 +1,6 @@
+def QuotientParts.modSetoid: axioms: none (within the allow-list)
+def QuotientParts.rem5: axioms: none (within the allow-list)
+def QuotientParts.sameRem: axioms: none (within the allow-list)
+theorem QuotientParts.sameRem_equiv: axioms: none (within the allow-list)
+theorem QuotientParts.two_eq_seven: axioms: Quot.sound (within the allow-list)
+theorem QuotientParts.two_ne_three: axioms: propext (within the allow-list)

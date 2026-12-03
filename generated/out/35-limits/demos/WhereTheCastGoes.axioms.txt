@@ -1,0 +1,2 @@
+def WhereTheCastGoes.TendsTo: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem WhereTheCastGoes.floored_tendsTo_zero: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

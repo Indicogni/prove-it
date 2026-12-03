@@ -33,3 +33,7 @@ Review round 2 asked for `solutions/…/vacuity/Constant.lean` refutations for `
 - No learner can write either variant: Lean refuses the file first.
 
 `./prove --root <scratch> dev vacuity` on 2026-12-02 (patched copy) still prints NOT CAUGHT for the constant of `21-03-ex1` and of `21-04-ex2`, and for `21-gate`'s object listing (`open-21-gate-requests.md` §1); every other variant of the chapter's definition items is caught, or is an ill-typed identity that the guard reports without counting. The request above (report "not applicable" when the variant does not elaborate) covers all three.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved: a `default` variant that does not elaborate (no `Inhabited (Fin cap)`) is reported "not applicable (the variant does not elaborate, so no answer can take this form: …)" and not counted. `./prove dev vacuity 21-03-ex1` exits 0; no author refutation is needed.

@@ -3,9 +3,9 @@
 # (solutions/chapters/24-round-trips/review/REVIEW-ANSWER.md). Review 24 (AUTHORING §7.11): one
 # flaw, in the teammate's statement. As shipped, the starter proves `headerSpec_decodeHeader`, and
 # check 17 runs on the `-- @shipped` regions and names the surviving hand and systematic mutants:
-# that is the outcome `survives HeaderSpec` (DECISIONS/open-12-gate-requests.md §3). `search = true`
-# only so that a learner's helper may name the byte lemmas the file's own lemmas use
-# (DECISIONS/open-24-construct-rows.md); the reference fix names only the file's lemmas.
+# that is the outcome `survives HeaderSpec` (DECISIONS/open-12-gate-requests.md §3). The byte
+# lemmas a learner's helper may name have construct rows (23-01, 24-01, 24-04;
+# DECISIONS/open-24-construct-rows.md); the reference fix names only the file's lemmas.
 # Policy: lesson 24-05.
 expect             = "survives HeaderSpec"
 goal               = "pass"
@@ -17,4 +17,3 @@ hidden             = "Hidden.lean"
 witness            = "none reason=the statement has no hypotheses of its own; headerSpec_decodeHeader shows it holds for decodeHeader"
 hypotheses         = "all-used"
 axioms             = "standard"
-search             = true

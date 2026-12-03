@@ -1,0 +1,2 @@
+theorem VacuousLimiter.burst_is_huge: axioms: propext, Quot.sound (within this file's allow-list)
+theorem VacuousLimiter.burst_is_zero: axioms: propext, Quot.sound (within this file's allow-list)

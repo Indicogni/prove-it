@@ -1,0 +1,2 @@
+theorem FunextTheorem.zero_add_all: axioms: none (within this file's allow-list)
+theorem FunextTheorem.zero_add_fun: axioms: Quot.sound (within this file's allow-list)

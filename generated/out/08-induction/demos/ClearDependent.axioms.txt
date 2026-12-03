@@ -1,0 +1,3 @@
+theorem ClearDependent.clear_too_early: axioms: sorryAx (uses sorry)
+def ClearDependent.revAcc: axioms: none (within this file's allow-list)
+theorem ClearDependent.revert_takes_both: axioms: none (within this file's allow-list)

@@ -1,0 +1,1 @@
+def NatDivision.isSuccess: axioms: none (within the allow-list)

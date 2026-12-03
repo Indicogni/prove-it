@@ -1,0 +1,4 @@
+theorem SixDvdHalf.six_dvd_of_two_three: axioms: propext, Quot.sound (within this file's allow-list)
+theorem SixDvdHalf.six_dvd_prod: axioms: propext, sorryAx, Quot.sound (uses sorry)
+theorem SixDvdHalf.three_dvd_prod: axioms: sorryAx (uses sorry)
+theorem SixDvdHalf.two_dvd_prod: axioms: propext, Quot.sound (within this file's allow-list)

@@ -18,7 +18,7 @@ Prove it twice, by two routes that cross from `ℕ` to `ℝ` at different moment
 
 Then answer, in `NOTES.md` under 30-05 or on paper: which route asked Lean for the instances of `two_mul_le_add_sq` on ℕ, and which on ℝ? In route one, why did no cast need to move?
 
-The search tactics, `simp?` in the final answer, bare `simp`, `simp_all`, `omega`, `decide` and `grind` are turned off. Neither theorem has hypotheses, so the item has no witness.
+The search tactics, `simp?` in the final answer, bare `simp`, `simp_all`, `simpa`, `omega`, `decide` and `grind` are turned off. Neither theorem has hypotheses, so the item has no witness.
 
 The file is `math/chapters/30-meeting-mathlib/exercises/05-ex3-two-routes-to-the-cast/TwoRoutes.lean`.
 

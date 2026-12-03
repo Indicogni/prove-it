@@ -1,0 +1,2 @@
+def SubtractUnguarded.restCovers: axioms: none (within this file's allow-list)
+theorem SubtractUnguarded.restCovers_admits: axioms: none (within this file's allow-list)

@@ -1,0 +1,1 @@
+theorem ClassAsSet.class_eq_iff: axioms: propext, Quot.sound (within the allow-list)

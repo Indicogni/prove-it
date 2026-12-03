@@ -1,0 +1,1 @@
+theorem FintypeCardLagrange.lagrange: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

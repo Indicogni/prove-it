@@ -1,0 +1,1 @@
+theorem Lean3Snippet.and_swap: axioms: sorryAx (uses sorry)

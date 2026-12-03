@@ -6,4 +6,4 @@ User : Type u_1
 owners editors suspended : Set User
 u : User
 ⊢ u ∈ (owners ∪ editors) \ suspended ↔ u ∈ owners \ suspended ∪ editors \ suspended
-as expected: error unclassified Tactic `tauto` failed
+as expected: error tauto-failed

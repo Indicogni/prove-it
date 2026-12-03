@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [set]
-constructs: [termination_by, decreasing_by]
+constructs: [Nat.gcd_dvd_left, Nat.gcd_dvd_right, termination_by, decreasing_by, Nat.gcdA, Nat.gcdB, Nat.gcd_eq_gcd_ab, Nat.Coprime, Nat.dvd_one]
 requires: []
 lens: both
 lab: proof-theater
@@ -296,7 +296,7 @@ What is all this for? {{lesson 33-05}} builds a toy RSA key. Its public exponent
 Substitute from the bottom up: 18 = 54 − 36 = 54 − (198 − 3 × 54) = 4 × 54 − 198 = 4 × (252 − 198) − 198 = 4 × 252 − 5 × 198. So 18 is a sum of multiples of 252 and 198, with one coefficient negative; `back_substitution` in `examples/ExtendedLoop.lean` checks every line as integer arithmetic. That the gcd is always such a combination is *Bézout's identity*. Mathlib states it. This lesson proves its converse: the gcd divides every such combination.
 
 :::two-handed math name="the gcd divides every combination"
-Mathlib gives two functions, `Nat.gcdA` and `Nat.gcdB`, and one theorem: the gcd is `a` times the first plus `b` times the second.
+Mathlib gives two functions, {{name Nat.gcdA}} and {{name Nat.gcdB}}, and one theorem: the gcd is `a` times the first plus `b` times the second.
 
 ```lean
 /-- info: Nat.gcd_eq_gcd_ab (x y : ℕ) : ↑(x.gcd y) = ↑x * x.gcdA y + ↑y * x.gcdB y -/
@@ -331,7 +331,7 @@ theorem gcd_dvd_combination (a b x y : ℕ) : Nat.gcd a b ∣ a * x + b * y := b
 :::
 
 :::two-handed code name="the extended remainder loop"
-Euclid's loop throws each quotient away. A loop that keeps them returns the coefficients too: `examples/ExtendedLoop.lean` defines it as `extGcd` (the deeper box after this section shows its code, next to a Python version, and the test that runs it on every pair below 60). `#eval extGcd 252 198` prints {{fact 33-number-theory/examples/ExtendedLoop#loop252 eval}}: the gcd, then the two coefficients. A test of finitely many pairs is not a proof for every pair; `Nat.gcd_eq_gcd_ab` is the theorem. Mathlib's `Nat.gcdA` and `Nat.gcdB` compute as well, and they give the toy key's private exponent. `Nat.gcdA 5 29464` is {{fact 33-number-theory/demos/BezoutCards#inverseA eval}} and `Nat.gcdB 5 29464` is {{fact 33-number-theory/demos/BezoutCards#inverseB eval}}, so 5 × {{fact 33-number-theory/demos/BezoutCards#inverseA eval}} plus 29464 × ({{fact 33-number-theory/demos/BezoutCards#inverseB eval}}) is 1: five times the first number is one more than 29464. That is the `d` of {{lesson 33-05}}.
+Euclid's loop throws each quotient away. A loop that keeps them returns the coefficients too: `examples/ExtendedLoop.lean` defines it as `extGcd` (the deeper box after this section shows its code, next to a Python version, and the test that runs it on every pair below 60). `#eval extGcd 252 198` prints {{fact 33-number-theory/examples/ExtendedLoop#loop252 eval}}: the gcd, then the two coefficients. A test of finitely many pairs is not a proof for every pair; {{name Nat.gcd_eq_gcd_ab}} is the theorem. Mathlib's `Nat.gcdA` and `Nat.gcdB` compute as well, and they give the toy key's private exponent. `Nat.gcdA 5 29464` is {{fact 33-number-theory/demos/BezoutCards#inverseA eval}} and `Nat.gcdB 5 29464` is {{fact 33-number-theory/demos/BezoutCards#inverseB eval}}, so 5 × {{fact 33-number-theory/demos/BezoutCards#inverseA eval}} plus 29464 × ({{fact 33-number-theory/demos/BezoutCards#inverseB eval}}) is 1: five times the first number is one more than 29464. That is the `d` of {{lesson 33-05}}.
 :::
 
 In the worked proof that the gcd divides every combination, here is the context before and after `set`:

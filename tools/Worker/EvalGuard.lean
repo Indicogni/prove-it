@@ -55,6 +55,9 @@ def mentionsRealWorld (env : Environment) (e : Expr) (fuel : Nat := 2000) : Bool
       if isTypeFormer d.type then todo := todo ++ d.value.getUsedConstants
   return false
 
+/-- `unsafe` toolchain primitives that read a value and do no I/O. -/
+def pureUnsafePrimitives : Array Name := #[``getObjTagNat]
+
 /-- The first constant through which compiled code for `roots` can do I/O, if any. Declarations
 of this file are entered (their values and `@[implemented_by]` targets, which is what compiled
 code runs); an `@[extern]` one stops the walk. A toolchain constant stops it when it is `unsafe`
@@ -74,7 +77,9 @@ def ioReach? (env : Environment) (roots : Array Name) (fuel : Nat := 20000) : Op
     let some ci := env.find? n | continue
     if mentionsRealWorld env ci.type then return some n
     if (env.getModuleIdxFor? n).isSome then
-      if ci.isUnsafe then return some n
+      -- reading a constructor's tag (the compiled `T.ctorIdx` of an enumeration) does no I/O
+      -- (open-26-02-requests §1: a pure model checker's `#eval` was flagged and not run)
+      if ci.isUnsafe && !pureUnsafePrimitives.contains n then return some n
       continue
     if isExtern env n then return some n
     if let some impl := Compiler.getImplementedBy? env n then todo := todo.push impl

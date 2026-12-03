@@ -1,0 +1,1 @@
+theorem MissingZeroAttempt.pow_mul_sub_one_add_one: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

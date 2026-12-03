@@ -5,4 +5,4 @@ a b : ℝ
 a✝ : a ^ 2 + b ^ 2 < 2 * a * b
 ⊢ False
 failed
-as expected: error unclassified linarith failed
+as expected: error linarith-failed

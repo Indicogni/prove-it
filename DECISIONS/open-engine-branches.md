@@ -63,3 +63,11 @@ The engine writes the data (formats in `tools/ARCHITECTURE.md`); `site/site.json
 ## Engine size (owner ruling 0006 #24)
 
 Measured after this round: see `AUDIT-LOG/engine.md`, entry "Branch preparation". The estimates recorded on 2026-12-01 for the features of this round were 300 (`ai-check --against`), 150 (`deps`), 150 (`dev names`), 100 (library variants), 200 (`meta = "module"`) and 40 (free-file replay).
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§4 landed: `site/assets/labs/name-forge.js` and `blueprint-viewer.js` (phase 0 in `site/site.json`), validators `checkNamesData` and `checkDepsData` in `site/lib/labdata.mjs`, static fallbacks (a table of statements, names, types and prefix families; each blueprint stage as layers of cards with status, uses and what a blocked card waits for), and the `:::deps <key> [stage=N]` directive. 30-03 now sets `lab: name-forge` (`lab_model: 30-03`, the Tactic Predictor stays as a second lab; minutes re-stamped to the new reading floor, 44) and 36-05 `lab: blueprint-viewer` (the Goal Tree became a `:::tree` figure in LAB). The /labs/ page names planned lessons (`planned` in `site.json`) when no built lesson uses a lab.
+
+## Integrator, branch fixes (2026-12-02)
+
+§2 resolved. `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). §3: the Mathlib names of chapters 30 to 36 have rows (see each chapter's request file); `search = true` stays only where finding a name is the task. Chapter applied.

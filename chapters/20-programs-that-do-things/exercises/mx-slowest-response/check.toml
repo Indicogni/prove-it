@@ -1,12 +1,11 @@
 # SPDX-License-Identifier: MIT
 # Mixed item 20-mx (unlabelled): a loop over latencies, the upper-bound half and the attained
 # half of a maximum's specification, and a witness for the hypothesis of the attained half.
-# The learner may state helpers (stage III). search = true: constants wait for
-# DECISIONS/open-20-requests.md §3.
+# The learner may state helpers (stage III). Library constants: the chapter's
+# construct rows (`max` from 20-04).
 expect          = "sorry le_maxLatency maxLatency_attained maxLatency_attained_witness"
 goal            = "pass"
 locked          = ["le_maxLatency", "maxLatency_attained"]
 witness         = ["maxLatency_attained_witness"]
 witness_applies = { maxLatency_attained_witness = "maxLatency_attained" }
 hypotheses      = "all-used"
-search          = true

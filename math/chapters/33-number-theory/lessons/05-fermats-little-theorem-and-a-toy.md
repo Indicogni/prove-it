@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [Fact, ZMod.pow_card_sub_one_eq_one, ZMod.pow_card, Nat.modEq_and_modEq_iff_modEq_mul, pow_succ, pow_mul, pow_mul', zero_pow, one_pow, one_mul, ZMod.pow_totient, Nat.totient]
 requires: []
 lens: both
 lab: proof-theater
@@ -116,7 +116,7 @@ info: ZMod.pow_card_sub_one_eq_one {p : ℕ} [Fact (Nat.Prime p)] {a : ZMod p} (
 #check ZMod.pow_card_sub_one_eq_one
 ```
 
-"card" in the name is the number of elements of `ZMod p`, which is `p`. Lean fills in the arguments in braces, `{p}` and `{a}`, from the goal. `ha : a ≠ 0` is an ordinary hypothesis. The new piece is `[Fact (Nat.Prime p)]`, read "an instance saying p is prime". Square brackets mark an instance argument, as `[C α]` did in {{lesson 02-05}}: a standing assumption, like "throughout, p is prime", that you do not pass by hand. Lean discharges it by *instance search*, a lookup through the instances it knows and the ones in your context. `Fact` turns a hypothesis into something instance search can find; it is the smallest class there is:
+"card" in the name is the number of elements of `ZMod p`, which is `p`. Lean fills in the arguments in braces, `{p}` and `{a}`, from the goal. `ha : a ≠ 0` is an ordinary hypothesis. The new piece is `[Fact (Nat.Prime p)]`, read "an instance saying p is prime". Square brackets mark an instance argument, as `[C α]` did in {{lesson 02-05}}: a standing assumption, like "throughout, p is prime", that you do not pass by hand. Lean discharges it by *instance search*, a lookup through the instances it knows and the ones in your context. {{name Fact}} turns a hypothesis into something instance search can find; it is the smallest class there is:
 
 ```lean src=math/chapters/33-number-theory/demos/ToyKeyCards.lean
 /--
@@ -131,7 +131,7 @@ constructor:
 #print Fact
 ```
 
-A value of `Fact P` holds one proof of `P`, in its field `out`. Why wrap a proof in a class? Mathlib finds much of what it knows about `ZMod p` by instance search, and some of it, such as division, holds only for a prime `p`. Instance search looks only at instances, so the primality must be one. Apply `ZMod.pow_card_sub_one_eq_one` to the prime 59 as it stands (`demos/FermatNeedsFact.lean`):
+A value of `Fact P` holds one proof of `P`, in its field `out`. Why wrap a proof in a class? Mathlib finds much of what it knows about `ZMod p` by instance search, and some of it, such as division, holds only for a prime `p`. Instance search looks only at instances, so the primality must be one. Apply {{name ZMod.pow_card_sub_one_eq_one}} to the prime 59 as it stands (`demos/FermatNeedsFact.lean`):
 
 ```lean src=math/chapters/33-number-theory/demos/FermatNeedsFact.lean
 theorem pow_58_eq_one (a : ZMod 59) (ha : a ≠ 0) : a ^ 58 = 1 :=
@@ -309,7 +309,7 @@ After `rw [pow_mul']` the k laps are one power of `m ^ (p - 1)`:
 
 :::state 33-number-theory/examples/FermatExponent@f5 after
 
-After Fermat's lemma, each lap is the element `1`, and `one_pow` and `one_mul` finish:
+After Fermat's lemma, each lap is the element `1`, and {{name one_pow}} and {{name one_mul}} finish:
 
 :::state 33-number-theory/examples/FermatExponent@f6 after
 
@@ -329,7 +329,7 @@ No: 4 · 6 is 24, and 12 is not a multiple of 24. Write 12 as 6 · 2. The argume
 
 :::figure I3301 caption="What you're looking at: the message 177 on the clock of 59, where it is 0, and on the clock of 509; the power e · d returns it on each, so it returns on the clock of 30031." misread="a message that shares a factor with the modulus breaks the round trip"
 
-The Stretch, `33-05-ex3`, puts these pieces together in Lean and proves the round trip for every natural number `m`; its README shows the library cards it needs, for congruences, for the theorem that joins the clocks, and for moving a statement from ℕ into `ZMod 59`.
+The Stretch, `33-05-ex3`, puts these pieces together in Lean and proves the round trip for every natural number `m`; its README shows the library cards it needs, for the theorem that joins the clocks and for moving a congruence from ℕ into `ZMod 59`.
 
 <!-- lint-allow: number reason=the 0 and 1 of the paper proof are terms of the formula, not counts -->
 :::paper
@@ -337,7 +337,7 @@ Fermat's exponent, as you would write it. Let p be a prime, m an integer and k a
 :::
 
 :::not-proved
-Fermat's exponent and the Stretch prove that decryption inverts encryption, as equations modulo 59, 509 and 30031, for every message. They say nothing about how hard the key is to break: `Nat.minFac 30031` returns {{fact 33-number-theory/demos/PrimeCards#minFac30031 eval}} at once, and the private exponent then follows from {{lesson 33-02}}'s loop. Real RSA adds padding and moduli of thousands of bits. The `#guard` ran compiled `Nat.pow` on messages below 2000; the proofs are about `ZMod` and `Nat.ModEq`, not about the code of `encrypt` and `decrypt`. Fermat's exponent uses the axioms {{fact 33-number-theory/examples/FermatExponent axioms}}.
+Fermat's exponent and the Stretch prove that decryption inverts encryption, as equations modulo 59, 509 and 30031, for every message. They say nothing about how hard the key is to break: `Nat.minFac 30031` returns {{fact 33-number-theory/demos/PrimeCards#minFac30031 eval}} at once, and the private exponent then follows from {{lesson 33-02}}'s loop. Real RSA adds padding and moduli of thousands of bits. The `#guard` ran compiled `Nat.pow` on messages below 2000; the proofs are about `ZMod` and {{name Nat.ModEq}}, not about the code of `encrypt` and `decrypt`. Fermat's exponent uses the axioms {{fact 33-number-theory/examples/FermatExponent axioms}}.
 :::
 
 :::from-code
@@ -378,9 +378,9 @@ To check the worked file on its own, run `./prove check math/chapters/33-number-
 
 **Core** (`33-05-ex2`): RSA modulo one prime, with the key condition as RSA usually states it. If `p - 1` divides `e * d - 1` (and `e * d` is not 0), then `(m ^ e) ^ d = m` for every `m` in `ZMod p`. Fermat's exponent is supplied with its proof; your work is to turn the divisibility into the exponent it needs. The statement is locked and the proof is blank; a supplied witness applies it to the toy key modulo 59.
 
-**Stretch** (`33-05-ex3`, off the clock, the chapter's one Stretch): the toy key works: `(m ^ 5) ^ 5893 ≡ m [MOD 30031]` for every natural number `m`, where `≡` is read "is congruent to" (typed `\equiv`) and the bracket names the modulus.
+**Stretch** (`33-05-ex3`, off the clock, the chapter's one Stretch): the toy key works: `(m ^ 5) ^ 5893 ≡ m [MOD 30031]` for every natural number `m`, in the congruence notation of {{lesson 33-04}}.
 
-In this chapter the checker does not yet accept `^` in lines you type; the statements already contain every power you need. A helper lemma about powers would have to write `^` in its statement, so prove such a step in place, inside the theorem that needs it.
+A step about powers, such as Fermat's exponent, can be its own helper lemma in the `helpers` region, stated with `^`, or be proved in place, inside the theorem that needs it.
 
 **Read the proof state** (`33-05-st`, off the clock): a teammate rewrites with Fermat's lemma before splitting on `m = 0`. Find the step after which the proof could no longer be finished, and the value of `m` that breaks the goal it left.
 

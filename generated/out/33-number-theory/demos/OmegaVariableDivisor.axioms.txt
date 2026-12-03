@@ -1,0 +1,2 @@
+theorem OmegaVariableDivisor.dvd_two_mul_of_dvd: axioms: propext, sorryAx (uses sorry)
+theorem OmegaVariableDivisor.three_dvd_of_six_dvd: axioms: propext, Quot.sound (within this file's allow-list)

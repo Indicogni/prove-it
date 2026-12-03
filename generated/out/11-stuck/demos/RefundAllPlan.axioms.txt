@@ -1,0 +1,3 @@
+def RefundAllPlan.refundAll: axioms: none (within this file's allow-list)
+theorem RefundAllPlan.refundAll_le_cap: axioms: sorryAx (uses sorry)
+def RefundAllPlan.refundFixed: axioms: none (within this file's allow-list)

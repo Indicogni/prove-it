@@ -1,0 +1,1 @@
+theorem TermModeMismatch.both: axioms: sorryAx (uses sorry)

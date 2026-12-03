@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Lesson 31-03, `:::preview` only (read-only: `grind` is a 10-03 tactic, and the Mathematics express
+# path skips 10-03; finding "math-express never teaches simpa or grind", AUDIT-LOG/30.md). `grind`
+# closes the ring identity and the linear midpoint fact, and fails on the two-square inequality:
+# its linear-arithmetic part treats `a ^ 2` as an opaque unknown, as `linarith` does. The failure
+# message lists diagnostics that change between versions, so only its first line is pinned.
+expect         = "pass"
+version_scoped = true

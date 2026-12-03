@@ -1,0 +1,1 @@
+theorem ValueAfterBy.same: axioms: sorryAx (uses sorry)

@@ -1,0 +1,2 @@
+def ReadTheDefinition.TendsTo: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+def ReadTheDefinition.recip: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

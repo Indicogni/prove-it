@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 422" role="img">
-  <title>Mathlib builds a group in steps: each class adds a few fields to the one below it, and a projection reads the smaller structure out of the larger; the chapter's four laws sit at three different levels</title>
-  <desc>A chain of boxes from top to bottom, with an arrow from each box down to the next, labelled with the projection that reads the lower structure out of the upper one. CommGroup, which adds mul_comm; arrow CommGroup.toGroup. Group, which adds inv_mul_cancel; a note beside it says this is MyGroup's fourth law. Arrow Group.toDivInvMonoid. DivInvMonoid, which adds the inverse, division and integer powers; a note says there is no undo law for ⁻¹ yet. Arrow DivInvMonoid.toMonoid. Monoid, which adds natural-number powers. Two arrows leave Monoid: Monoid.toSemigroup, straight down to Semigroup, which adds mul_assoc, MyGroup's first law; and Monoid.toMulOneClass, labelled beside its arrow, down and to the right to a side box, MulOneClass, which adds one_mul and mul_one, MyGroup's identity laws. A note at the bottom, on two lines: each arrow reads every upper structure is a lower one; nothing is copied.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 464" role="img">
+  <title>Mathlib builds a group in steps: each class adds a few fields to the one below it, and a projection reads the smaller structure out of the larger, either a parent stored whole or one rebuilt from flattened fields; the chapter's four laws sit at three different levels</title>
+  <desc>A chain of boxes from top to bottom, with an arrow from each box down to the next, labelled with the projection that reads the lower structure out of the upper one. CommGroup, which adds mul_comm; arrow CommGroup.toGroup. Group, which adds inv_mul_cancel; a note beside it says this is MyGroup's fourth law. Arrow Group.toDivInvMonoid. DivInvMonoid, which adds the inverse, division and integer powers; a note says there is no undo law for ⁻¹ yet. Arrow DivInvMonoid.toMonoid. These three arrows are solid: each parent is stored whole, as one field. Monoid, which adds natural-number powers. Two dashed arrows leave Monoid, each marked rebuilt: Monoid.toSemigroup, straight down to Semigroup, which adds mul_assoc, MyGroup's first law; and Monoid.toMulOneClass, labelled beside its arrow, down and to the right to a side box, MulOneClass, which adds one_mul and mul_one, MyGroup's identity laws. Monoid stores no Semigroup or MulOneClass field: their fields are flattened into Monoid, and these projections rebuild the parent from them. A note at the bottom, on three lines: each arrow reads every upper structure is a lower one; solid, the parent is stored whole; dashed, it is rebuilt from flattened fields.</desc>
   <defs>
     <marker id="i3605ah" class="fig-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker>
   </defs>
@@ -29,21 +29,25 @@
   <g class="fig-card"><rect x="10" y="224" width="140" height="34" rx="6"/></g>
   <text class="fig-label" x="18" y="238">Monoid</text>
   <text class="fig-muted" x="18" y="252">adds npow</text>
-  <path class="fig-arrow" d="M50 258 L50 298" marker-end="url(#i3605ah)"/>
-  <text class="fig-ink" x="58" y="282">Monoid.toSemigroup</text>
-  <path class="fig-arrow" d="M150 248 L226 298" marker-end="url(#i3605ah)"/>
-  <g class="fig-card"><rect x="10" y="300" width="140" height="48" rx="6"/></g>
-  <text class="fig-label" x="18" y="314">Semigroup</text>
-  <text class="fig-muted" x="18" y="328">adds mul_assoc</text>
-  <text class="fig-accent" x="18" y="342">MyGroup's first law</text>
-  <g class="fig-card"><rect x="168" y="300" width="124" height="76" rx="6"/></g>
-  <text class="fig-label" x="176" y="314">MulOneClass</text>
-  <text class="fig-muted" x="176" y="328">adds one_mul,</text>
-  <text class="fig-muted" x="176" y="342">mul_one</text>
-  <text class="fig-accent" x="176" y="356">MyGroup's</text>
-  <text class="fig-accent" x="176" y="370">identity laws</text>
+  <path class="fig-arrow" d="M50 258 L50 312" stroke-dasharray="5 3" marker-end="url(#i3605ah)"/>
+  <text class="fig-ink" x="58" y="276">Monoid.</text>
+  <text class="fig-ink" x="58" y="290">toSemigroup</text>
+  <text class="fig-muted" x="58" y="304">rebuilt</text>
+  <path class="fig-arrow" d="M150 248 L226 312" stroke-dasharray="5 3" marker-end="url(#i3605ah)"/>
+  <g class="fig-card"><rect x="10" y="314" width="140" height="48" rx="6"/></g>
+  <text class="fig-label" x="18" y="328">Semigroup</text>
+  <text class="fig-muted" x="18" y="342">adds mul_assoc</text>
+  <text class="fig-accent" x="18" y="356">MyGroup's first law</text>
+  <g class="fig-card"><rect x="168" y="314" width="124" height="76" rx="6"/></g>
+  <text class="fig-label" x="176" y="328">MulOneClass</text>
+  <text class="fig-muted" x="176" y="342">adds one_mul,</text>
+  <text class="fig-muted" x="176" y="356">mul_one</text>
+  <text class="fig-accent" x="176" y="370">MyGroup's</text>
+  <text class="fig-accent" x="176" y="384">identity laws</text>
   <text class="fig-ink" x="210" y="262">Monoid.</text>
   <text class="fig-ink" x="210" y="276">toMulOneClass</text>
-  <text class="fig-muted" x="150" y="398" text-anchor="middle">each arrow reads "every … is a …";</text>
-  <text class="fig-muted" x="150" y="412" text-anchor="middle">nothing is copied</text>
+  <text class="fig-muted" x="232" y="290">rebuilt</text>
+  <text class="fig-muted" x="150" y="412" text-anchor="middle">each arrow reads "every … is a …";</text>
+  <text class="fig-muted" x="150" y="426" text-anchor="middle">solid: the parent is stored whole;</text>
+  <text class="fig-muted" x="150" y="440" text-anchor="middle">dashed: rebuilt from flattened fields</text>
 </svg>

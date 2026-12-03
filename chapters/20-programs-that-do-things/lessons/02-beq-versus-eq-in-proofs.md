@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [LawfulBEq, LawfulBEq.eq_of_beq, ReflBEq, ReflBEq.rfl, List.contains, List.elem, List.mem_of_elem_eq_true, List.contains_iff_mem, List.contains_iff_exists_mem_beq, instBEqOfDecidableEq, instLawfulBEq, Float, beq_iff_eq, List.mem_cons_self, List.mem_cons_of_mem]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -27,7 +27,7 @@ Three cards come back: what `deriving Repr, BEq` gives a type ({{lesson 02-05}})
 
 ## COMMIT
 
-The web service has admin endpoints, such as the one that rotates its keys. They let a request through only when the caller's user id is on an **allow-list**, a list of the ids that may call them. The check is a `Bool`: `contains` walks the list and compares each id with `u` using `==`. As in {{lesson 03-01}}, `==` is read "test-equals" (or "beq", after its class) and `=` is read "equals"; `u ∈ allow` is read "u is in allow".
+The web service has admin endpoints (the requests only administrators may make), such as the one that replaces the service's secret credentials. They let a request through only when the caller's user id is on an **allow-list**, a list of the ids that may call them. The check is a `Bool`: `contains` walks the list and compares each id with `u` using `==`. As in {{lesson 03-01}}, `==` is read "test-equals" (or "beq", after its class) and `=` is read "equals"; `u ∈ allow` is read "u is in allow".
 
 A security review wants the check as a statement: if `isAllowed` says yes, the id is on the list. Here is the attempt, from `demos/DerivedBEqOnly.lean`:
 
@@ -48,7 +48,7 @@ theorem allowed_mem (allow : List UserId) (u : UserId) (h : isAllowed allow u = 
   List.mem_of_elem_eq_true h
 ```
 
-The proof is one library lemma. `isAllowed allow u` is `allow.contains u`, and `contains` is defined through `List.elem`, read "is an element of, by `==`" (`demos/BeqCards.lean`):
+The proof is one library lemma. `isAllowed allow u` is `allow.contains u`, and `contains` is defined through {{name List.elem}}, read "is an element of, by `==`" (`demos/BeqCards.lean`):
 
 ```lean
 /--
@@ -70,7 +70,7 @@ info: List.mem_of_elem_eq_true.{u} {α : Type u} [BEq α] [LawfulBEq α] {a : α
 #check List.mem_of_elem_eq_true
 ```
 
-Square brackets are instance-implicit arguments ({{lesson 02-05}}): Lean fills them by instance search. This lemma asks for two, `BEq α` and `LawfulBEq α`. You have not met the class `LawfulBEq`; its name is all the question needs.
+Square brackets are instance-implicit arguments ({{lesson 02-05}}): Lean fills them by instance search. This lemma asks for two, `BEq α` and `LawfulBEq α`. You have not met the class {{name LawfulBEq}}; its name is all the question needs.
 
 ```commit
 id: a
@@ -86,7 +86,7 @@ feedback: z | A lemma can connect a `Bool` to a statement: the statement `isAllo
 feedback: w | `deriving` writes only the classes you name, and `LawfulBEq` is not among them here. Instance search finds no `LawfulBEq UserId`; the LAB shows Lean's message.
 ```
 
-Many service metrics are floating-point numbers, `Float` in Lean: a request's latency, for example. **IEEE 754** is the standard for floating-point arithmetic that most hardware follows. It reserves special values called **NaN**, "not a number", for results that have no numeric answer, such as zero divided by zero. A latency report that averages an empty batch divides zero by zero. From `demos/FloatEquality.lean`:
+Many service metrics are floating-point numbers, {{name Float}} in Lean: a request's latency (how long the service took to answer it), for example. **IEEE 754** is the standard for floating-point arithmetic that most hardware follows. It reserves special values called **NaN**, "not a number", for results that have no numeric answer, such as zero divided by zero. A latency report that averages an empty batch divides zero by zero. From `demos/FloatEquality.lean`:
 
 ```lean
 def nan : Float := 0.0 / 0.0
@@ -95,7 +95,7 @@ def nan : Float := 0.0 / 0.0
 ```commit
 id: b
 kind: choice
-prompt: A metrics job compares a latency with itself using `==`. What does `#eval nan == nan` print?
+prompt: A monitoring program compares a latency with itself using `==`. What does `#eval nan == nan` print?
 choice: x | `true`: every value is `==` to itself. | misc=beq-always-reflexive
 choice: y | `false`: this `==` is the IEEE 754 comparison, and it can disagree with `=`. | correct
 choice: z | `true`, but `decide (nan = nan)` is `false`, because NaN is not equal to anything. | misc=beq-eq-swapped
@@ -113,7 +113,7 @@ Start with the key type that derives `BEq`. For each move, predict: does it clos
 :::
 
 :::reveal a
-Lean refuses it. On the `BEq` key type, no move closes the goal. The two moves that use a lemma from membership tests to membership, `List.mem_of_elem_eq_true` and `List.contains_iff_mem`, fail, and the message names the missing instance: `LawfulBEq`. On the `DecidableEq` key type, `exact List.mem_of_elem_eq_true h` and `simpa [isAllowed] using h` close the goal in one line, and the `rw` turns `h` into `u ∈ allow`, the goal itself, so `exact h` would finish. The statement and the moves are the same; only the deriving clause differs. The last move, `simp` with `List.contains_iff_exists_mem_beq`, rewrites `h` on both sides and closes neither goal: on the `BEq` side `h` becomes "some element of `allow` is `==` to `u`", which is all that a function with no promise tells you.
+Lean refuses it. On the `BEq` key type, no move closes the goal. The two moves that use a lemma from membership tests to membership, {{name List.mem_of_elem_eq_true}} and {{name List.contains_iff_mem}}, fail, and the message names the missing instance: `LawfulBEq`. On the `DecidableEq` key type, `exact List.mem_of_elem_eq_true h` and `simpa [isAllowed] using h` close the goal in one line, and the `rw` turns `h` into `u ∈ allow`, the goal itself, so `exact h` would finish. The statement and the moves are the same; only the deriving clause differs. The last move, `simp` with {{name List.contains_iff_exists_mem_beq}}, rewrites `h` on both sides and closes neither goal: on the `BEq` side `h` becomes "some element of `allow` is `==` to `u`", which is all that a function with no promise tells you.
 :::
 
 The check of commit a's file shows the refusal:

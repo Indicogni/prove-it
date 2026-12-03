@@ -1,0 +1,13 @@
+ai-check chapters/26-state-machines/impl/agent-handoff/reply-a/StoreHandler.lean against chapters/26-state-machines/impl/contract/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `StoreContract` is `StoreHandler` in the file
+contract: 4 theorems to prove, 1 definition to write
+elaborated: no errors
+  axioms of StoreHandler.handle_accepts_newest: propext, Classical.choice, Quot.sound, StoreHandler.handle_accepts_newest._native.native_decide.ax_1
+  axioms of StoreHandler.handle_complete: propext, Classical.choice, Quot.sound
+  axioms of StoreHandler.handle_monotone: propext, Classical.choice, Quot.sound
+  axioms of StoreHandler.handle_sound: propext, Classical.choice, Quot.sound
+  axioms: the proof uses native code evaluation (`native_decide` or `decide +native`, axiom `StoreHandler.handle_accepts_newest._native.native_decide.ax_1`), which trusts the compiler instead of the kernel; it is never allowed in graded work (line 73, StoreHandler.handle_accepts_newest)
+  passed: imports, kernel-replay, statement-lock, definition-bodies, hypotheses-used
+ai-check: 1 problem; the file does not meet the contract
+

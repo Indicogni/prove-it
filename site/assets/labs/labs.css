@@ -30,7 +30,8 @@
 .pt-src .ln.cur { background: var(--mark); border-left-color: var(--accent); }
 /* Live view: long source lines wrap under their own text, never under the line number. */
 .pt-live .pt-src code { white-space: pre-wrap; overflow-wrap: anywhere; }
-.pt-live .pt-src .ln { display: block; padding-left: calc(.6rem + 2.8em); text-indent: -2.8em; }
+/* Inline-block, not block: a block line plus the newline after it would leave an empty row in pre-wrap. */
+.pt-live .pt-src .ln { display: inline-block; width: 100%; box-sizing: border-box; padding-left: calc(.6rem + 2.8em); text-indent: -2.8em; }
 @media (min-width: 1100px) { .pt-live .pt-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
 .pt-src .ln.elided { font-style: italic; }
 .pt-src .ln.elided::before { content: "⋮"; }
@@ -41,7 +42,8 @@
 .pt-legend { margin: .6rem 0 0; min-height: 1rem; }
 .pt-opts { gap: .25rem 1rem; }
 .pt-search { width: 12rem; font-size: .9rem; min-height: 2.75rem; }
-.pt-case { min-height: 2.75rem; }
+/* Lean names are case-sensitive: the declaration and case menus keep their capitals as written. */
+select.pt-case, select.pt-decl { min-height: 2.75rem; text-transform: none; letter-spacing: 0; font: .85rem var(--mono); max-width: 100%; }
 .iv-l.hit { background: var(--mark); }
 .iv-l[hidden] { display: none; }
 .pt-ask .prompt { font-size: 1.1rem; }
@@ -174,3 +176,22 @@
 .pt-srcfold > summary { cursor: pointer; display: flex; align-items: center; min-height: 2.75rem; }
 .pt-srcfold:not([open]) { border: 1px solid var(--rule); border-radius: 8px; padding: 0 .75rem; }
 .pt-go.notrun { opacity: .55; border-style: dashed; }
+/* Blueprint Viewer: the chosen card, what it uses, what uses it, and the sorry a blocked card waits for. */
+.bp-live .bp-node { cursor: pointer; }
+.bp-live .bp-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bp-node.chosen { box-shadow: 0 0 0 3px var(--accent); }
+.bp-node.is-use, .bp-node.is-user { background: var(--mark); }
+.bp-node.is-wait { box-shadow: 0 0 0 3px var(--warn); }
+.bp-node.is-use .bp-n::after { content: "used"; margin-left: auto; font: .62rem var(--mono); color: var(--accent); }
+.bp-node.is-user .bp-n::after { content: "uses it"; margin-left: auto; font: .62rem var(--mono); color: var(--accent); }
+svg.bp-edges { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.bp-edge { stroke: var(--muted); stroke-width: 1.2; }
+.bp-edge.on { stroke: var(--accent); stroke-width: 2.4; }
+.bp-panel { border-top: 1px solid var(--rule); padding-top: .5rem; }
+.bp-trend { margin: 0 0 .5rem; }
+/* Name Forge. */
+.nf-sel { text-transform: none; letter-spacing: 0; font: .9rem var(--mono); max-width: 100%; }
+.nf-guess { min-width: 0; flex: 1 1 14rem; font-family: var(--mono); }
+.nf-msg pre, .nf-fam pre { margin: .2rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+.nf-fam { max-height: 22rem; overflow-y: auto; }
+.nf-n { font-weight: 600; }

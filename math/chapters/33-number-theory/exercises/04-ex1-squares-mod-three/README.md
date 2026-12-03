@@ -11,7 +11,7 @@ The file supplies a model, `sq_last_digit_ne_seven`: no square ends in 7. It is 
 
 1. `sq_mod_three` (GAP `g1`): the square of every natural number leaves remainder 0 or 1 on division by 3. Copy the model and change what has to change: the divisor appears in each of the three lines.
 
-In this chapter the checker does not yet accept `^` in lines you type; the statement already contains every power you need. When you need a power fact, let Lean state it, as the model's second line does: `have hp := Nat.pow_mod …` with no type after `hp`, then read it in the Infoview.
+When you need a power fact, state it in a `have`, or let Lean state it, as the model's second line does: `have hp := Nat.pow_mod …` with no type after `hp`, then read it in the Infoview.
 
 `exact?`, `apply?`, `hint` and `aesop` are turned off for this item.
 

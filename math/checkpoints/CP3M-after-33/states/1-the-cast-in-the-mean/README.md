@@ -21,7 +21,7 @@ That prints the list of steps. To see the hypotheses and the goal before and aft
    - `cast_at`: the line number of the tactic after which the goal first shows the cast arrow `↑` (read "cast"), as the editor and `./prove goals` number the lines (digits only).
    - `unread`: the hypothesis that `linarith` needed and could not use. Write its name.
    - `why`: why `linarith` failed. Write one letter from the list below.
-2. Prove `one_le_mean` in `MeanFix.lean`. The statement is locked; the moves are yours. You may name library lemmas you find (`exact?` and `#check` are fine while you work), and the tactic policy is the CP3-M policy: the tactics introduced by chapter 33 on every path that includes CP3-M (so not `grind` or `simpa`).
+2. Prove `one_le_mean` in `MeanFix.lean`. The statement is locked; the moves are yours. You may name library lemmas you find (`exact?` and `#check` are fine while you work), and the tactic policy is the CP3-M policy: the tactics introduced by chapter 33 on every path that includes CP3-M (so `simpa`, from lesson 30-05, but not `grind`).
 
 The reasons for `why`:
 

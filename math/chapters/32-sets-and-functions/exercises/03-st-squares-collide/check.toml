@@ -7,4 +7,4 @@ goal         = "pass"
 locked       = ["square_not_injective"]
 witness      = "none reason=no hypotheses: the statement is closed"
 hypotheses   = "all-used"
-tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]
+tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simpa", "grind", "try?", "simp?", "exact?", "apply?", "hint"]

@@ -7,4 +7,4 @@ goal         = "pass"
 locked       = ["active_editors"]
 witness      = "none reason=no hypotheses: the equation holds for all sets of users of any type"
 hypotheses   = "all-used"
-tactics_deny = ["aesop", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]
+tactics_deny = ["aesop", "simp", "simp_all", "simpa", "grind", "try?", "simp?", "exact?", "apply?", "hint"]

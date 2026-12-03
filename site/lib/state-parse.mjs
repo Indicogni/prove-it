@@ -11,7 +11,9 @@
 //     array of them, or a worker document { v, messages: [...], steps: [{ decl, …, messages: [indices] }] }
 //
 // parseStates(input) -> { ok, decls: [{ decl, file, toolchain, steps }], errors: [string] }
-// stepDelta(step)    -> { newHyps, targetChanged, closed, opened, words }
+// stepDelta(step, info) -> { newHyps, targetChanged, closed, opened, words }
+// stepTree(steps)   -> per step: { inner, direct, opens, last, block, alt }
+// theoremTally(steps) -> per position: { open, failed, notRun, opens, block }
 
 export const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_STEPS = 4000;
@@ -123,8 +125,20 @@ export function parseStates(input, opts = {}) {
 
 const hypNames = (g) => new Set(g ? g.hyps.flatMap((h) => h.names) : []);
 
-/** What changed in one step, in words (Proof Theater and the static fallback share it). */
-export function stepDelta(step) {
+/**
+ * What changed in one step, in words (Proof Theater and the static fallback share it). `info` is
+ * the step's entry of stepTree: an `alt` step starts its case, a block step's cases follow it, and
+ * a step with a `by` inside it is closed once the steps inside are done (open-24-theater-alt-steps).
+ */
+export function stepDelta(step, info = null) {
+  if (info && info.alt) {
+    const tag = step.before[0]?.case;
+    return { newHyps: [], targetChanged: false, closed: 0, opened: 0, words: [tag ? `case ${tag} starts here` : 'this case starts here'] };
+  }
+  if (info && info.block) {
+    const n = info.opens.length;
+    return { newHyps: [], targetChanged: false, closed: 0, opened: n, words: [step.after.length ? `${n === 1 ? 'its case follows' : `its ${n} cases follow`}` : 'this block closes the goal; its cases follow'] };
+  }
   const b = step.before[0] || null;
   const a = step.after.find((g) => b && g.case === b.case) || step.after[0] || null;
   const before = hypNames(b);
@@ -139,6 +153,7 @@ export function stepDelta(step) {
   if (opened) words.push(`${opened + 1} goals from one`);
   if (goalsClosed && !step.after.length) words.push('goal closed, no goals left');
   else if (goalsClosed) words.push(goalsClosed === 1 ? 'goal closed' : `${goalsClosed} goals closed`);
+  if (info && info.opens.length && !step.failed) words.push('the steps inside it follow');
   return { newHyps, targetChanged, closed: goalsClosed, opened, words };
 }
 
@@ -146,30 +161,107 @@ const inside = (a, b) => a.range && b.range && a !== b &&
   (a.range[0] > b.range[0] || (a.range[0] === b.range[0] && a.range[1] >= b.range[1])) &&
   (a.range[2] < b.range[2] || (a.range[2] === b.range[2] && a.range[3] <= b.range[3]));
 
+// Blocks whose cases follow them as their own steps: the extractor records the whole block as one
+// step whose `after` is what is left once every case is done (DECISIONS/open-24-theater-alt-steps).
+const BLOCK_KINDS = new Set(['induction', 'cases', 'match', 'funInduction', 'funCases', 'rcases', 'case', '«tacticNext_=>_»', 'next']);
+
+/**
+ * The step structure of one declaration: for each step, the later steps inside its range (its inner
+ * steps), the direct ones among them, and the goals its direct inner steps start from that neither
+ * its own before nor its after holds (`opens`: the cases of an `induction … with`, the goal of a
+ * `by` inside a term). An `alt` step (`| succ n ih =>`) only names the case that follows it.
+ */
+export function stepTree(steps) {
+  const n = steps.length;
+  const inner = steps.map((s, k) => { const xs = []; if (s.range) for (let j = k + 1; j < n; j++) if (inside(steps[j], s)) xs.push(j); return xs; });
+  return steps.map((s, k) => {
+    const xs = inner[k];
+    const direct = xs.filter((j) => !xs.some((i) => i !== j && inner[i].includes(j)));
+    const own = new Set([...s.before, ...s.after].map((g) => g.mvar));
+    const made = new Set();
+    const opens = [];
+    for (const j of direct) {
+      for (const g of steps[j].before) if (!own.has(g.mvar) && !made.has(g.mvar) && !opens.some((o) => o.mvar === g.mvar)) opens.push(g);
+      for (const g of steps[j].after) made.add(g.mvar);
+    }
+    const last = xs.length ? xs[xs.length - 1] : -1;
+    const block = !s.failed && opens.length > 0 && BLOCK_KINDS.has(s.kind);
+    return { inner: xs, direct, opens, last, block, alt: s.kind === 'alt' };
+  });
+}
+
+/**
+ * What Proof Theater shows at position k (0 = before the first step): an `alt` step shows the state
+ * its case starts from, a block step (`induction … with`, `cases … with`, `case … =>`) the cases it
+ * opens, a failed step the goals it was given, any other step its `after`.
+ */
+export function shownGoals(steps, tree, k) {
+  if (k === 0) return steps[0]?.before || [];
+  const s = steps[k - 1], t = tree[k - 1];
+  if (t.alt || s.failed) return s.before;
+  if (t.block) return t.opens;
+  return s.after;
+}
+
 /**
  * The whole declaration around a focused state (DECISIONS/open-00-proof-theater-failed-decl,
- * open-11-theater-after-error). Generated states hold the focused goals only: inside a `·` block
- * the Infoview shows that case, not the theorem. For each position k (0 = before the first step,
- * k = after step k) this counts the theorem's goals still open and the cases whose step failed.
- * A step whose goal descends from a failed one never ran (`notRun`). A step nested in another
- * (a rewrite's single rule) does not count twice.
- * Returns [{ open, failed, notRun }] of length steps.length + 1.
+ * open-11-theater-after-error, open-24-theater-alt-steps). Generated states hold the focused goals
+ * only: inside a `·` block, an `induction` case or a `by` inside a term the Infoview shows that
+ * goal, not the theorem. For each position k (0 = before the first step, k = after step k) this
+ * counts the theorem's goals still open and the cases whose step failed. A step whose goal descends
+ * from a failed one never ran (`notRun`).
+ *
+ * A step with inner steps (a later step inside its range) is recorded with the state after the whole
+ * block; its inner steps then replay the block. While they run, the count holds the goals outside the
+ * block, the goals the inner steps work on and the cases still to come; after the last inner step it
+ * is the state after the block again. An `alt` step changes nothing. `opens` lists the goals a block
+ * step shows (its cases), `block` marks it.
+ * Returns [{ open, failed, notRun, opens, block }] of length steps.length + 1.
  */
-export function theoremTally(steps) {
-  const open = new Set((steps[0]?.before || []).map((g) => g.mvar));
+export function theoremTally(steps, tree = stepTree(steps)) {
+  let open = new Set((steps[0]?.before || []).map((g) => g.mvar));
   const dead = new Set();
   const failedSteps = [];
-  const out = [{ open: open.size, failed: 0, notRun: false }];
+  const scopes = []; // { k, resume: Set } for each block being replayed, innermost last
+  const out = [{ open: open.size, failed: 0, notRun: false, opens: null, block: false }];
+  const apply = (set, s) => { const r = new Set(set); for (const m of s.closed) r.delete(m); for (const m of s.new) r.add(m); return r; };
   steps.forEach((s, k) => {
+    const t = tree[k];
     const on = s.before.map((g) => g.mvar);
-    const nested = steps.some((p) => p !== s && inside(s, p));
     const notRun = on.length > 0 && on.every((m) => dead.has(m));
+    const inScope = scopes.length > 0;
     if (s.failed && !notRun && !failedSteps.some((p) => inside(s, p) || inside(p, s))) failedSteps.push(s);
-    if (!nested && !notRun && on.length && on.every((m) => open.has(m))) {
+    if (notRun) for (const g of s.after) dead.add(g.mvar);
+    else if (t.alt) { /* names the case that follows; the count does not move */ }
+    else if (t.inner.length && !s.failed) {
+      // A block: count it done for the positions after it, then replay it from its inner steps.
+      const resume = apply(open, s);
+      const acted = new Set(t.direct.flatMap((j) => steps[j].before.map((g) => g.mvar)));
+      const madeInside = new Set(t.inner.flatMap((j) => steps[j].after.map((g) => g.mvar)));
+      const replay = new Set(open);
+      for (const m of s.closed) if (!acted.has(m)) replay.delete(m);
+      for (const m of s.new) if (!madeInside.has(m)) replay.add(m);
+      for (const g of t.opens) replay.add(g.mvar);
+      scopes.push({ k, last: t.last, resume });
+      open = t.block ? replay : resume;
+      scopes[scopes.length - 1].replay = replay;
+    } else if (on.length && (on.every((m) => open.has(m)) || (inScope && on.every((m) => !dead.has(m))))) {
       if (s.failed) for (const m of on.slice(0, 1)) { open.delete(m); dead.add(m); }
-      else { for (const m of s.closed) open.delete(m); for (const m of s.new) open.add(m); }
-    } else if (notRun) for (const g of s.after) dead.add(g.mvar);
-    out.push({ open: open.size, failed: failedSteps.filter((f) => steps.indexOf(f) <= k).length, notRun });
+      else open = apply(open, s);
+    }
+    // The first inner step of a non-block container starts from the replay set.
+    const top = scopes[scopes.length - 1];
+    if (top && top.k === k && !t.block) {
+      out.push({ open: open.size, failed: failedSteps.filter((f) => steps.indexOf(f) <= k).length, notRun, opens: null, block: false });
+      open = top.replay;
+      return;
+    }
+    out.push({ open: open.size, failed: failedSteps.filter((f) => steps.indexOf(f) <= k).length, notRun, opens: t.block ? t.opens : null, block: t.block });
+    // After the last inner step of a block, the next step starts from the state after the block.
+    while (scopes.length && scopes[scopes.length - 1].last === k) {
+      const sc = scopes.pop();
+      open = new Set([...sc.resume].filter((m) => !dead.has(m)));
+    }
   });
   return out;
 }

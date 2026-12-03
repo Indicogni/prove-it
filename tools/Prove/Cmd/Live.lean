@@ -69,6 +69,12 @@ def browserVersions (c : Ctx) (k : Course) : IO (Array (String × Json) × Array
     acc ++ (((k.expand n).toOption.map (·.flatten)).getD #[])) #[]
   let mut out := #[]
   let mut ps := #[]
+  -- a starter too long for a link loads the raw file from the course repository instead
+  -- (open-22-02-requests §3, open-22-03-requests §1)
+  let siteJson := (← c.dataRoot) / "site" / "site.json"
+  let repoRaw : Option String ← if ← siteJson.pathExists then
+      pure ((← readJson siteJson).getObjValAs? String "repo_raw").toOption
+    else pure none
   for pkg in [Package.core] do
     for n in ← listDir (c.layout.chaptersDir pkg) do
       for j in ← jobsUnder c (c.layout.chaptersDir pkg / n) do
@@ -84,7 +90,12 @@ def browserVersions (c : Ctx) (k : Course) : IO (Array (String × Json) × Array
           let some (tier : String) := tiers[0]? | continue
           let code := browserHeader (toString f.id) ++ "\n" ++ Text.normalizeNewlines text
           if code.length > Live.maxCode then
-            ps := ps.push s!"{relOf c p}: the browser version is {code.length} characters, over the {Live.maxCode} a link carries"
+            match repoRaw with
+            | some raw =>
+              out := out.push (toString f.id, Json.mkObj [("file", relOf c p), ("lesson", l), ("tier", toJson tier),
+                ("chars", code.length), ("url", Live.urlLink (raw ++ relOf c p))])
+            | none =>
+              IO.println s!"note: {relOf c p}: no browser version ({code.length} characters, over the {Live.maxCode} a link carries, and site.json has no repo_raw)"
             continue
           out := out.push (toString f.id, Json.mkObj [("file", relOf c p), ("lesson", l), ("tier", toJson tier),
             ("chars", code.length), ("url", Live.link code)])

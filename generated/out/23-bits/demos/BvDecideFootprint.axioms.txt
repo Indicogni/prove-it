@@ -1,0 +1,2 @@
+def BvDecideFootprint.midSafe: axioms: propext (within this file's allow-list)
+theorem BvDecideFootprint.midSafe_in_range: axioms: propext, Classical.choice, Quot.sound, BvDecideFootprint.midSafe_in_range._native.bv_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): BvDecideFootprint.midSafe_in_range._native.bv_decide.ax_1)

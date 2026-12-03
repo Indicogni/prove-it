@@ -1,7 +1,7 @@
 ---
 id: 30-03
 title: The search ladder at Mathlib scale
-minutes: 40
+minutes: 45
 track: core
 branch: math
 lane: none
@@ -12,8 +12,8 @@ introduces: [hint]
 constructs: []
 requires: []
 lens: both
-lab: tactic-predictor
-lab_model: 30-meeting-mathlib/demos/SearchLadder
+lab: name-forge
+lab_model: 30-03
 figures: [I28, I28b, I3031, I3032]
 recall: [11-03-a, 30-02-a, 07-02-b]
 skills: [search, reading-goals]
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: two reasons a failed `exact?` does not mean "no such lemma" ({{lesson 11-03}}), how to decode `lt_of_le_of_lt` ({{lesson 30-02}}), and what a failed `rw` says about a lemma whose pattern is not in the goal ({{lesson 07-02}}). The first and the last meet today. A search, like a rewrite, compares the goal as it is written.
+Three cards come back: two reasons a failed `exact?` does not mean "no such lemma" ({{lesson 11-03}}), how to decode {{name lt_of_le_of_lt}} ({{lesson 30-02}}), and what a failed `rw` says about a lemma whose pattern is not in the goal ({{lesson 07-02}}). The first and the last meet today. A search, like a rewrite, compares the goal as it is written.
 
 ## COMMIT
 
@@ -58,6 +58,10 @@ feedback: z | A tactic never edits the file it runs in. `hint` stays where you t
 ```
 
 ## LAB
+
+:::lab name-forge model=30-03 caption="What you're looking at: the statements of this lesson's lemmas as the pinned Mathlib prints them; type a name for each, and the lab checks it against the names it read from that library."
+The first rung of the ladder is a guess. Read each statement left to right and build its name the way {{lesson 30-02}} decodes one, then check it. A guess that starts with `two_mul_`, `abs_sub_` or `mul_self_` gets a sure answer, because the lab holds every name with that start; for any other guess it sends you to `#check`.
+:::
 
 :::lab tactic-predictor model=30-meeting-mathlib/demos/SearchLadder caption="What you're looking at: the reordered inequality before any step, and five first moves; Lean ran each on this exact goal, and the lab shows which closed it, which failed and which left a new goal."
 Before you open each result, predict it: does the move fail, close the goal, or leave a goal? If it leaves one, write that goal. Three of the moves are rewrites. For each, point at the product you expect it to change, as in {{lesson 07-02}}.
@@ -140,7 +144,7 @@ If you picked "Mathlib has no lemma for the other order", you read a failed sear
 
 :::figure I28 caption="What you're looking at: the search ladder of chapter 11, cheapest rung at the bottom, and the note beside exact?: a failure means no single lemma matches the goal as shown." misread="`exact?` failing means no lemma exists"
 
-{{lesson 11-03}} built the ladder: hover, guess the name and `#check` it, `exact?`, `apply?` and `rw?`, Loogle, and asking someone. Each rung costs more than the rung under it, so you climb only when a rung fails. On Mathlib the ladder is the same, with two new rungs, `hint` and search by words, and far more for each rung to search. The end of this REASON draws it again, with both.
+{{lesson 11-03}} built the ladder: hover, guess the name and `#check` it, `exact?`, `apply?` and `rw?`, Loogle, and asking someone. Each rung costs more than the rung under it, so you climb only when a rung fails. Mathlib adds three rungs: reading beside a name you have, `hint`, and search by words. The end of this REASON draws the whole ladder.
 
 ### Rung: `exact?`
 
@@ -155,7 +159,7 @@ info: two_mul_le_add_sq.{u} {R : Type u} [CommSemiring R] [LinearOrder R] [Exist
 #check two_mul_le_add_sq
 ```
 
-Cut at the underscores, the name reads the conclusion: `two_mul` is `2 * _`, `le` is `≤`, `add_sq` is the right side, a sum of squares. The dictionary's guess, `two_mul_le_sq_add_sq`, spelled the right side as "square, add, square"; Mathlib spells it "add, square". A search does not care how you would spell it. `demos/SearchLadder.lean` runs `exact?` on four forms of the inequality. It succeeds on the hook and on **the `≥` form**. `≥` is read "at least" and typed `\ge`, and `x ≥ y` is notation for `y ≤ x`, so the search sees the hook's own goal:
+Cut at the underscores, the name reads the conclusion: `two_mul` is `2 * _`, `le` is `≤`, `add_sq` is the right side, a sum of squares. `demos/SearchLadder.lean` runs `exact?` on four forms of the inequality. It succeeds on the hook and on **the `≥` form**. `≥` is read "at least" and typed `\ge`, and `x ≥ y` is notation for `y ≤ x`, so the search sees the hook's own goal:
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/SearchLadder.lean
 /--
@@ -215,8 +219,28 @@ The failure, with the reordered inequality as a theorem of its own:
 - Lean underlines `exact?` itself, on line {{fact 30-meeting-mathlib/demos/SearchFailsOnVariant first_error_line}}: the statement above it is fine; the search is what failed.
 - "could not close the goal" means the search ran to the end and no lemma's conclusion matched. "Try `apply?`" offers the next rung up.
 - The cause is the shape, not the truth: the claim is true, and Mathlib proves it under the name `two_mul_le_add_sq`, but for the product written `2 * a * b`.
-- The fix: restate the goal into the lemma's shape with `rw` (`mul_comm`, `mul_assoc`, `add_comm`, `mul_left_comm`), then search again, or apply the lemma.
+- The fix: restate the goal into the lemma's shape with `rw` ({{name mul_comm}}, `mul_assoc`, `add_comm`, `mul_left_comm`), then search again, or apply the lemma.
 :::
+
+One option narrows the search: `exact? using h` keeps only the proofs that use the hypothesis `h`. Plain `exact?` may find one that ignores it:
+
+```lean src=math/chapters/30-meeting-mathlib/demos/SearchUsing.lean
+/--
+info: Try this:
+  [apply] exact sq_nonneg x
+-/
+#guard_msgs (info, drop warning) in
+example (x : ℝ) (h : 0 ≤ x) : 0 ≤ x ^ 2 := by
+  exact?
+
+/--
+info: Try this:
+  [apply] exact pow_succ_nonneg h 1
+-/
+#guard_msgs in
+example (x : ℝ) (h : 0 ≤ x) : 0 ≤ x ^ 2 := by
+  exact? using h
+```
 
 ### Rungs: `apply?` and `rw?` at scale
 
@@ -249,13 +273,13 @@ No. The new goal is equivalent to the old one, because the exponential is strict
 
 ### A search for a tactic: `hint`
 
-Where `exact?` searches the lemmas, `hint` searches a short list of tactics that Mathlib registers. It tries them in order of priority, stops at the first one that closes the goal, and prints a report that lists only the tactics that ran without an error. The line with the celebration mark closed the goal; a line followed by "Remaining subgoals" did not, and shows the goal it left, often unchanged. Then do what you did after `exact?`: replace `hint` by the marked line, so that the file names what proves the goal.
+Where `exact?` searches the lemmas, `hint` searches a short list of tactics that Mathlib registers. It tries them in order of priority, stops at the first one that closes the goal, and reports on the tactics that ran without an error, as commit b's reveal read. Then do what you did after `exact?`: replace `hint` by the marked line, so that the file names what proves the goal.
 
 :::figure I3032 caption="What you're looking at: hint tries its list and prints a report; you copy the marked line into the file. With no marked line, the goal has been closed with sorry: a warning, not a proof." misread="hint writes the proof into your file"
 
 The tactics in commit b's report (`field_simp`, `norm_num`, `ring_nf` and the rest) are Mathlib's methods for arithmetic and algebra; chapters 31 and 36 teach the ones you will use. For now, read their names; do not write them in this chapter's exercises.
 
-When nothing in the list closes the goal, there is no marked line. On the reordered inequality, the report lists the tactics that ran without an error, each with the goal it left, and then Lean warns that the declaration uses `sorry`: `hint` has closed the goal with `sorry`. The file builds, with a warning, and holds no proof.
+When nothing in the list closes the goal, there is no marked line. On the reordered inequality, the report ends with a warning that the declaration uses `sorry`: `hint` has closed the goal with `sorry`. The file builds, with a warning, and holds no proof.
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/HintFindsNothing.lean
 /--
@@ -291,7 +315,7 @@ example (a b : ℝ) : a * b * 2 ≤ a ^ 2 + b ^ 2 := by
 
 ### Search by shape and by words
 
-**Loogle** ([loogle.lean-lang.org](https://loogle.lean-lang.org/)) searches Lean and Mathlib by a pattern of the statement. `_` stands for any term, and a named placeholder such as `?a` must stand for the same term each time it appears. So `2 * ?a * ?b ≤ ?a ^ 2 + ?b ^ 2` asks for a statement containing the two-squares shape. Try it on the site, then try the reordered shape `?a * ?b * 2 ≤ ?a ^ 2 + ?b ^ 2`, and note which of the two patterns lists the lemma this lesson found. Loogle's results come from its own copy of Mathlib, which may be newer than the course's, so read each result as a candidate and `#check` it here. A pattern is a shape too.
+**Loogle** ([loogle.lean-lang.org](https://loogle.lean-lang.org/)) searches Lean and Mathlib by a pattern of the statement. `_` stands for any term, and a named placeholder such as `?a` must stand for the same term each time it appears. So `2 * ?a * ?b ≤ ?a ^ 2 + ?b ^ 2` asks for a statement containing the two-squares shape. Try it on the site, then try the reordered shape `?a * ?b * 2 ≤ ?a ^ 2 + ?b ^ 2`, and note which of the two patterns lists the lemma this lesson found. Loogle also takes a constant's name, such as `Real.exp`, and lists the statements that mention it, or a fragment of a name in quotes, such as `"add_sq"`, and lists the names that contain it. Its results come from its own copy of Mathlib, which may be newer than the course's, so read each result as a candidate and `#check` it here. A pattern is a shape too.
 
 **Search by words.** Some services take a question in plain English, such as "twice a product is at most the sum of the squares", and return Mathlib names. As of {{date build}}, [LeanSearch](https://leansearch.net/) is one; services of this kind come and go, so use the one your colleagues use.
 
@@ -319,6 +343,39 @@ info: two_mul_le_add_pow_two.{u} {R : Type u} [CommSemiring R] [LinearOrder R] [
 
 Write the name, `#check` it, and compare the card with your goal as written.
 
+### Rung: read beside a name you have
+
+A name is also an address. Go to definition on it (rung 1 of {{lesson 11-03}}), and the editor opens the Mathlib file that proves it. Lemmas about one notion sit together, so a neighbour is often the variant you need next: below `two_mul_le_add_sq` sits `four_mul_le_sq_add`, and the `≤` lemma `mul_nonpos_iff` sits next to the `<` lemma `mul_neg_iff`:
+
+```lean src=math/chapters/30-meeting-mathlib/demos/NeighbourCards.lean
+/--
+info: four_mul_le_sq_add.{u} {R : Type u} [CommSemiring R] [LinearOrder R] [ExistsAddOfLE R] [MulPosStrictMono R]
+  [AddLeftReflectLE R] [AddLeftMono R] (a b : R) : 4 * a * b ≤ (a + b) ^ 2
+-/
+#guard_msgs (whitespace := lax) in
+#check four_mul_le_sq_add
+
+/--
+info: mul_neg_iff.{u} {R : Type u} [Ring R] [LinearOrder R] {a b : R} [PosMulStrictMono R] [MulPosStrictMono R]
+  [AddLeftStrictMono R] : a * b < 0 ↔ 0 < a ∧ b < 0 ∨ a < 0 ∧ 0 < b
+-/
+#guard_msgs (whitespace := lax) in
+#check mul_neg_iff
+
+/--
+info: mul_nonpos_iff.{u} {R : Type u} [Ring R] [LinearOrder R] {a b : R} [MulPosStrictMono R] [PosMulStrictMono R]
+  [AddLeftMono R] : a * b ≤ 0 ↔ 0 ≤ a ∧ b ≤ 0 ∨ a ≤ 0 ∧ 0 ≤ b
+-/
+#guard_msgs (whitespace := lax) in
+#check mul_nonpos_iff
+```
+
+The [Mathlib documentation](https://leanprover-community.github.io/mathlib4_docs/) shows the same files as pages, and its search box finds a name from a fragment, such as `nonpos_iff`.
+
+:::deeper Reading a documentation page
+Each page is one Mathlib file. It opens with the file's own description, often a summary of its main results and the names to look for, and then lists every declaration in the order of the file: its statement with the square-bracket arguments, its docstring, and a `source` link to the line that proves it. The page of a class also lists its instances, the declarations that instance search ({{lesson 30-04}}) can find. Read the description first, then the statements near the one you know. The pages are built from the newest Mathlib, which may be ahead of this course's version, so `#check` a name before you use it.
+:::
+
 ### When nothing works: ask with a minimal working example
 
 :::familiar code
@@ -334,7 +391,7 @@ When the ladder runs out, ask a person, and send a **minimal working example**: 
 
 The whole ladder at this scale, with the branch this lesson adds:
 
-:::figure I28b caption="What you're looking at: the search ladder at Mathlib scale. hint sits beside exact? and search by words beside Loogle; a failed search branches to restating the goal's shape with rw, then searching again." misread="a failed search sends you up the ladder every time"
+:::figure I28b caption="What you're looking at: the search ladder at Mathlib scale. A new rung reads beside a name you have; hint sits beside exact?, search by words beside Loogle; a failed search branches to restating the goal with rw." misread="a failed search sends you up the ladder every time"
 
 :::two-handed code name="the ring buffer, again"
 In {{lesson 11-03}}, `exact?` failed on `nextSlot cursor capacity < capacity`, because no lemma mentions the course's own `nextSlot`. After `unfold nextSlot` the goal showed `(cursor + 1) % capacity < capacity`, and the search found `Nat.mod_lt`. The fix had the same form as today's: change how the goal is written, keep what it says, and search again. There the change was unfolding a definition; here it is reordering a product.
@@ -390,6 +447,8 @@ The search tactics (`exact?`, `apply?`, `rw?`, `show_term`, `hint`) are allowed 
 **Warm-up** (`30-03-ex1`, about 5 minutes): three facts about real numbers. Let `exact?` find each lemma, then put the line it printed in place of the search and read the lemma's card.
 
 **Core** (`30-03-ex2`, about 8 minutes): two forms of the two-squares inequality on which `exact?` fails. Restate each goal with `rw` until the lemma fits it as written, then apply the lemma.
+
+**Stretch** (`30-03-ex3`, off the clock): the `≤` version of a fact whose `<` version you have a card for. Find it beside the `<` lemma, in Mathlib's source or its documentation, then make the goal fit it as written.
 
 **Read the proof state** (`30-03-st`, off the clock): a teammate rewrote the reordered inequality once and searched again in vain. Read the steps of `demos/SearchLadder.lean`, answer three questions in `ANSWERS.toml`, then prove the goal their rewrite left.
 

@@ -1,0 +1,3 @@
+def PropertyNotHypothesis.Port: axioms: none (within this file's allow-list)
+theorem PropertyNotHypothesis.parse_of_val_stuck: axioms: sorryAx (uses sorry)
+def PropertyNotHypothesis.Port.parse?: axioms: none (within this file's allow-list)

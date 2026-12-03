@@ -26,7 +26,7 @@ answer: z) An input with lo greater than hi: no test said anything about how the
 - w: A thousand passing tests settle a thousand inputs. They say nothing about inputs the generator never produces. A suite that passes is evidence about what it tried, not about every input.
 
 **00-02-b.** A proof about clamp must handle every input, so it works one branch at a time. Its first splitting step looks at clamp's first test, x < lo. How many cases are open right after that step?
-answer: {{fact 00-the-claim-that-held/demos/ClampNoGuard#s2 goals_after}}
+answer: 2
 
 
 ## 00-03 · Your first proof, step by step
@@ -39,7 +39,7 @@ answer: x) Yes, always: both facts hold, so they hold in either order.
 - w: Time plays no part. "p and q" says that both facts hold, whatever moments they are about: "it rained on Monday and it was cold on Tuesday" swaps to "it was cold on Tuesday and it rained on Monday", and says the same thing.
 
 **00-03-b.** A proof of "if p and q, then q and p" first assumes "p and q", then unpacks it into two facts, p and q. Right after unpacking, how many goals are left?
-answer: {{fact 00-the-claim-that-held/examples/FirstProof#s2 goals_after}}
+answer: 1
 
 
 ## 00-04 · Who checks the checker

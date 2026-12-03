@@ -1,0 +1,2 @@
+def ForEveryInput.sumTo: axioms: none (within this file's allow-list)
+def ForEveryInput.triangle: axioms: none (within this file's allow-list)

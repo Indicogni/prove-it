@@ -222,8 +222,17 @@ def cmdDevSelftest (c : Ctx) (args : List String) : IO UInt32 := do
   let math ← try discard <| mathLeanPath c; pure true catch _ => pure false
   let needsMath := fun (d : FilePath) => do
     return ((parseVariant (← IO.FS.readFile (d / "variant.toml"))).find? (·.1 == "needs")).map (·.2) == some "math"
-  let rs ← parMap 8 rows fun (k, d) => do
-    if !math && (← needsMath d) then return some "@skip" else runVariant c k d
+  -- a Mathlib row holds several GB while it runs: those run one at a time (`PROVE_MATH_JOBS`,
+  -- default 1), after the others, which run eight at a time
+  let mut mathRows : Array (Corpus × FilePath) := #[]
+  let mut coreRows : Array (Corpus × FilePath) := #[]
+  for r in rows do
+    if ← needsMath r.2 then mathRows := mathRows.push r else coreRows := coreRows.push r
+  rows := coreRows ++ mathRows
+  let mathJobs := ((← IO.getEnv "PROVE_MATH_JOBS").bind String.toNat?).getD 1
+  let rs ← parMap 8 coreRows fun (k, d) => runVariant c k d
+  let rs := rs ++ (← parMap (max 1 mathJobs) mathRows fun (k, d) => do
+    if !math then return some "@skip" else runVariant c k d)
   let mut bad := 0
   for ((k, d), r) in rows.zip rs do
     let slug := s!"{k.name}/{d.fileName.getD ""}"

@@ -1,0 +1,3 @@
+theorem PowDepth.pow_forty: axioms: none (within this file's allow-list)
+theorem PowDepth.pow_sixty_three: axioms: sorryAx (uses sorry)
+theorem PowDepth.pow_sixty_three_kernel: axioms: none (within this file's allow-list)

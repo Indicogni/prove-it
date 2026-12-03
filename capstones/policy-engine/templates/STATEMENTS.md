@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Statements
 
-One block per theorem you proved and per statement you wrote, kills and witnesses included. Fill in all four lines. The English comes first: write it as you would explain the claim to a colleague who does not read Lean, then check that the Lean says the same, word for word. The last two lines are the reason the statement says something: the wrong version it rejects, or, for a theorem with a hypothesis, the witness that shows the hypothesis can hold.
+One block per theorem you proved and per statement or invariant you wrote, kills and witnesses included. Fill in all four lines. The English comes first: write it as you would explain the claim to a colleague who does not read Lean, then check that the Lean says the same, word for word. The last two lines are the reason the statement says something: the wrong version it rejects, or, for a theorem with a hypothesis, the witness that shows the hypothesis can hold.
 
 The `RUBRIC.md` skills this file shows: **intent** (the English matches the Lean) and **acceptance** (every statement rejects something plausible).
 
@@ -36,7 +36,22 @@ The `RUBRIC.md` skills this file shows: **intent** (the English matches the Lean
 
 ---
 
-## Part 3: the hand-off
+## Part 3: sessions and revocation
+
+### `Inv`
+
+- **In English:** in every state the gateway can reach, …
+- **In Lean:** your invariant, as written in `Sessions.lean`.
+- **What rules out a wrong one:** the state of `safe_not_inductive`, and which part of your `Inv` it breaks; and why `True`, `False` and `Safe` alone each fail one of `inv_start`, `inv_step`, `inv_safe`.
+- **Why `Safe` alone is a plausible first try:**
+
+### `revoked_denied`, `safety`, `sloppy_unsafe`
+
+One block each, as above. For `sloppy_unsafe`, the "wrong version" is the gateway it rejects.
+
+---
+
+## Part 4: the hand-off
 
 ### `SliceOk`
 
@@ -49,4 +64,4 @@ The `RUBRIC.md` skills this file shows: **intent** (the English matches the Lean
 
 ## One more statement of your own (optional)
 
-One property of the engine, the optimizer or the slice that the capstone does not ask for, in English and in Lean, with the wrong version it rejects. Ideas: adding a permit never turns an allow into a deny; adding a forbid never turns a deny into an allow; `optimize` never makes a pack longer; the slice of the optimized pack is the optimized slice. Prove it in your own copy if you like, never in a graded file.
+One property of the engine, the optimizer, the gateway or the slice that the capstone does not ask for, in English and in Lean, with the wrong version it rejects. Ideas: adding a permit never turns an allow into a deny; adding a forbid never turns a deny into an allow; `optimize` never makes a pack longer; the slice of the optimized pack is the optimized slice; a token, once revoked, is never active again in any later state of the same run. Prove it in your own copy if you like, never in a graded file.

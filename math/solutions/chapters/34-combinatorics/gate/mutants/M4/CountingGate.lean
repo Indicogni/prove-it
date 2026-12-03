@@ -14,10 +14,10 @@ import Mathlib.Tactic.NormNum
 Gate 34: four counting laws, each for every `n` or every finite graph. The sum of the first `n`
 odd numbers. The sum along row `n` of Pascal's triangle. Among more integers than remainders, two
 leave the same remainder: you write what "share a remainder" means, and theorems with known
-answers test your definition. In a finite graph whose degrees add up to an even number, the
-vertices of odd degree come in an even number; the degree sum is given to you as the hypothesis
-`hs`, so part 4 is the parity half of the odd-degree law: a count written as a sum, taken mod 2.
-Which counting move does each of the other three need?
+answers test your definition. In a finite graph, the vertices of odd degree come in an even
+number, in two halves: part 4a is the handshake identity for edges given as a finite set, each
+with two ends; part 4b is the parity half, with the degree sum of a library graph given to you as
+the hypothesis `hs`. Which counting move does each part need?
 -/
 namespace CountingGate
 
@@ -133,14 +133,32 @@ theorem kills_family (n : ℕ) :
   exact hne h
   -- <<< GAP g10
 
-/-! ## Part 4. Odd degrees -/
+/-! ## Part 4a. The ends of the edges, counted two ways -/
+
+/-- A finite set of edges, each with two ends in `verts`: the degrees (at each vertex, the number
+of edges it ends) add up to twice the number of edges. -/
+theorem ends_counted_two_ways {V E : Type} [DecidableEq V] (verts : Finset V) (edges : Finset E)
+    (ends : E → Finset V) (hsub : ∀ e ∈ edges, ends e ⊆ verts)
+    (htwo : ∀ e ∈ edges, (ends e).card = 2) :
+    ∑ v ∈ verts, (edges.filter (fun e => v ∈ ends e)).card = 2 * edges.card := by
+  -- >>> GAP g11 (gate): count the pairs (vertex, edge it ends) two ways.
+  simp only [Finset.card_filter]
+  rw [Finset.sum_comm]
+  have h2 : ∀ e ∈ edges, (∑ v ∈ verts, if v ∈ ends e then 1 else 0) = 2 := by
+    intro e he
+    rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr (hsub e he), ← Finset.card_eq_sum_ones,
+      htwo e he]
+  rw [Finset.sum_congr rfl h2, Finset.sum_const, smul_eq_mul, mul_comm]
+  -- <<< GAP g11
+
+/-! ## Part 4b. Odd degrees -/
 
 /-- In a finite graph whose degrees add up to `2 * m`, the vertices of odd degree come in an even
 number. -/
 theorem odd_degree_even {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (m : ℕ)
     (hs : ∑ v, G.degree v = 2 * m) :
     Even (Finset.univ.filter (fun v => Odd (G.degree v))).card := by
-  -- >>> GAP g11 (gate): prove it for every finite graph.
+  -- >>> GAP g12 (gate): prove it for every finite graph.
   have hv : ∀ v, (if Odd (G.degree v) then 1 else 0) = G.degree v % 2 := by
     intro v
     by_cases h : Odd (G.degree v)
@@ -153,6 +171,6 @@ theorem odd_degree_even {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel
   simp only [hv]
   rw [hs] at hmod
   omega
-  -- <<< GAP g11
+  -- <<< GAP g12
 
 end CountingGate

@@ -6,7 +6,7 @@
 // Left: the source with the current tactic marked. Right: the goals exactly as Lean printed
 // them. Position 0 is the state before the first tactic; position k is the state after step k.
 
-import { parseStates, stepDelta, theoremTally } from './state-parse.js';
+import { parseStates, stepDelta, stepTree, shownGoals, theoremTally } from './state-parse.js';
 
 export function mount(fig, data, api) {
   const { h, glyphs, goalList, badge, messages, announce, typing } = api;
@@ -16,6 +16,7 @@ export function mount(fig, data, api) {
   let decls = [];
   let decl = null;
   let tally = [];
+  let tree = [];
   let glosses = {};
   let pos = 0;
   let predict = false;
@@ -31,7 +32,8 @@ export function mount(fig, data, api) {
   const allCb = h('input', { type: 'checkbox' });
   const caseSel = h('select', { class: 'btn pt-case', 'aria-label': 'Show goals from one case' });
   const search = h('input', { type: 'search', class: 'num-in pt-search', placeholder: 'Find a hypothesis', 'aria-label': 'Find a hypothesis (press / to focus)' });
-  const declSel = h('select', { class: 'btn', 'aria-label': 'Declaration', hidden: true });
+  // pt-decl undoes the capitals of .btn: Lean names are case-sensitive.
+  const declSel = h('select', { class: 'btn pt-decl', 'aria-label': 'Declaration', hidden: true });
   const tac = h('p', { class: 'pt-tac' });
   const delta = h('p', { class: 'pt-delta delta' });
   const ivBox = h('div', { class: 'pt-iv', 'aria-live': 'polite' });
@@ -50,7 +52,19 @@ export function mount(fig, data, api) {
 
   const steps = () => decl.steps;
   const shortName = (n) => String(n || '').split('.').pop();
-  const goalsAt = (k) => (k === 0 ? (steps()[0]?.before || []) : steps()[k - 1].failed ? steps()[k - 1].before : steps()[k - 1].after);
+  // An alt step shows the state its case starts from, a block step the cases it opens (open-24-theater-alt-steps).
+  const goalsAt = (k) => shownGoals(steps(), tree, k);
+  const info = (k) => (k ? tree[k - 1] : null);
+  // "No goals left" only when the whole theorem has none (a closed case is not a proved theorem).
+  const words = (s, k, t) => stepDelta(s, info(k)).words.map((w) => (w === 'goal closed, no goals left' && (t.failed || t.open) ? 'case closed' : w));
+  const ivLabel = (k) => (caseFilter ? ['Goals in case ', h('code', {}, caseFilter)] : k === 0 ? 'Goals at the start' : info(k).alt ? 'Goals as this case starts' : info(k).block ? 'Cases this block opens' : 'Goals after this step');
+
+  function scrollTo(line) {
+    const pre = line && line.closest('pre');
+    if (!pre) return;
+    const top = line.offsetTop - pre.clientHeight / 3;
+    pre.scrollTo({ top: Math.max(0, top), behavior: api.reduced() ? 'auto' : 'smooth' });
+  }
 
   function paintSource() {
     if (!srcWrap) return;
@@ -62,11 +76,24 @@ export function mount(fig, data, api) {
       const l = srcWrap.querySelector(`.ln[data-line="${n}"]`);
       if (l) { l.classList.add('cur'); first = first || l; }
     }
-    if (first) {
-      const pre = first.closest('pre');
-      const top = first.offsetTop - pre.clientHeight / 3;
-      pre.scrollTo({ top: Math.max(0, top), behavior: api.reduced() ? 'auto' : 'smooth' });
-    }
+    scrollTo(first);
+  }
+
+  // The declaration's own first line (theorem, lemma, def, example …), else its first step's line.
+  function declLine() {
+    if (!srcWrap) return null;
+    const name = shortName(decl.decl);
+    const at = steps().find((x) => x.range)?.range[0] ?? Infinity;
+    const lines = [...srcWrap.querySelectorAll('.ln[data-line]')].filter((l) => Number(l.dataset.line) <= at);
+    const head = new RegExp(`\\b(theorem|lemma|def|example|instance|abbrev)\\s+(\\S+\\.)?${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w'.])`);
+    return lines.reverse().find((l) => head.test(l.textContent)) || srcWrap.querySelector(`.ln[data-line="${at}"]`);
+  }
+
+  function setDecl(d) {
+    decl = d;
+    tree = stepTree(decl.steps);
+    tally = theoremTally(decl.steps, tree);
+    declSel.value = String(decls.indexOf(d));
   }
 
   function filterGoals(gs) {
@@ -96,7 +123,7 @@ export function mount(fig, data, api) {
     const shown = filterGoals(gs);
     if (t.notRun) ivBox.append(h('p', { class: 'iv-fail notrun' }, h('span', { class: 'g', 'aria-hidden': 'true', text: '–' }), ' Not run: the step above failed.'));
     else if (!gs.length && t.failed && !s?.failed) ivBox.append(h('p', { class: 'iv-fail' }, h('span', { class: 'g', 'aria-hidden': 'true', text: '✗' }), ' This case is closed; the theorem has a failed case.'));
-    else ivBox.append(goalList(shown, caseFilter ? `Goals in case ${caseFilter}` : pos === 0 ? 'Goals at the start' : 'Goals after this step'));
+    else ivBox.append(goalList(shown, ivLabel(pos)));
     if (t.failed || t.open !== gs.length) ivBox.append(h('p', { class: 'pt-whole muted small', text: `The whole theorem: ${t.failed ? `${t.failed} case${t.failed === 1 ? '' : 's'} failed, ` : ''}${t.open} goal${t.open === 1 ? '' : 's'} open.` }));
     if (s?.anchor && glosses[s.anchor]) ivBox.append(h('p', { class: 'pt-gloss' }, h('span', { class: 'lbl', text: 'In words' }), ` ${glosses[s.anchor]}`));
     if (caseFilter && shown.length < gs.length) ivBox.append(h('p', { class: 'muted small', text: `${gs.length - shown.length} other goal${gs.length - shown.length > 1 ? 's' : ''} hidden by the case filter.` }));
@@ -115,7 +142,7 @@ export function mount(fig, data, api) {
     if (gs.some((g) => g.case)) notes.push('“case …” says which branch a goal came from.');
     if (/\?_/.test(text)) notes.push('?_ is a hole that became a goal.');
     legend.textContent = notes.join(' ');
-    delta.replaceChildren(...(s ? stepDelta(s).words.map((w) => h('span', {}, glyphs(t.failed && w === 'goal closed, no goals left' ? 'case closed' : w))) : []));
+    delta.replaceChildren(...(s ? words(s, pos, t).map((w) => h('span', {}, glyphs(w))) : []));
   }
 
   function reveal(n) {
@@ -145,20 +172,20 @@ export function mount(fig, data, api) {
 
   function paint(speak) {
     const n = steps().length;
-    counter.textContent = pos === 0 ? `Start of ${shortName(decl.decl)} · ${n} steps` : `Step ${pos} of ${n}`;
+    counter.replaceChildren(...(pos === 0 ? ['Start of ', h('code', {}, shortName(decl.decl)), ` · ${n} steps`] : [`Step ${pos} of ${n}`]));
     prevB.disabled = pos === 0;
     nextB.disabled = pos === n;
     const s = pos ? steps()[pos - 1] : null;
-    tac.replaceChildren(...(s ? [h('span', { class: 'lbl', text: s.range ? `Line ${s.range[0]}` : 'Tactic' }), ' ', h('code', {}, glyphs(s.tactic)), ' ', badge(s.label) || ''] : [h('span', { class: 'lbl', text: decl.decl })]));
+    tac.replaceChildren(...(s ? [h('span', { class: 'lbl', text: s.range ? `Line ${s.range[0]}` : 'Tactic' }), ' ', h('code', {}, glyphs(s.tactic)), ' ', badge(s.label) || ''] : [h('span', { class: 'lbl' }, h('code', {}, decl.decl))]));
     rail.querySelectorAll('.pt-go').forEach((b) => { const cur = Number(b.dataset.k) === pos; b.classList.toggle('cur', cur); if (cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     paintSource();
     paintIv();
     if (speak && !pending) {
       const gs = goalsAt(pos);
       const t = t0();
-      const words = s ? stepDelta(s).words.map((w) => (t.failed && w === 'goal closed, no goals left' ? 'case closed' : w)).join(', ') : '';
+      const said = s ? words(s, pos, t).join(', ') : '';
       const whole = t.failed || t.open !== gs.length ? ` The whole theorem: ${t.failed ? `${t.failed} failed, ` : ''}${t.open} open.` : '';
-      announce(fig, pos === 0 ? `Start of ${shortName(decl.decl)}: ${gs.length} goal${gs.length === 1 ? '' : 's'}.` : `Step ${pos}: ${s.tactic.split('\n')[0]}. ${words ? words + '. ' : ''}${gs.length} goal${gs.length === 1 ? '' : 's'} in view.${whole}`);
+      announce(fig, pos === 0 ? `Start of ${shortName(decl.decl)}: ${gs.length} goal${gs.length === 1 ? '' : 's'}.` : `Step ${pos}: ${s.tactic.split('\n')[0]}. ${said ? said + '. ' : ''}${gs.length} goal${gs.length === 1 ? '' : 's'} in view.${whole}`);
     }
   }
 
@@ -176,7 +203,7 @@ export function mount(fig, data, api) {
   allCb.addEventListener('change', () => { showAll = allCb.checked; paintIv(); });
   caseSel.addEventListener('change', () => { caseFilter = caseSel.value; paintIv(); });
   search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); paintIv(); });
-  declSel.addEventListener('change', () => { decl = decls[Number(declSel.value)]; tally = theoremTally(decl.steps); pos = 0; paintCases(); paintRail(); paint(true); });
+  declSel.addEventListener('change', () => { setDecl(decls[Number(declSel.value)]); pos = 0; paintCases(); paintRail(); paint(true); scrollTo(declLine()); });
   live.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === '/' && !typing(e.target)) { e.preventDefault(); search.focus(); return; }
@@ -188,14 +215,15 @@ export function mount(fig, data, api) {
     if (e.key === 'Enter' && (e.target === live || e.target.classList.contains('iv-text'))) { e.preventDefault(); allCb.checked = !allCb.checked; showAll = allCb.checked; paintIv(); }
   });
 
-  function use(parsed, source, label, gl) {
+  // `pick` names the declaration to open on (model=<key>#<decl>, written into the lab data at build
+  // time); without it, or when the file has no such declaration, the first one (open-22-02-requests §4).
+  function use(parsed, source, label, gl, pick) {
     decls = parsed.decls.filter((d) => d.steps.length);
-    decl = decls[0];
-    tally = theoremTally(decl.steps);
-    glosses = gl || {};
-    pos = 0;
     declSel.replaceChildren(...decls.map((d, k) => h('option', { value: String(k), text: d.decl })));
     declSel.hidden = decls.length < 2;
+    setDecl((pick && decls.find((d) => d.decl === pick || d.decl.endsWith('.' + pick))) ?? decls[0]);
+    glosses = gl || {};
+    pos = 0;
     left.replaceChildren();
     if (source && srcWrap) {
       srcFold.open = !window.matchMedia('(max-width: 600px)').matches;
@@ -216,7 +244,8 @@ export function mount(fig, data, api) {
   const parsed = parseStates(data);
   if (!parsed.ok) { announce(fig, 'This proof could not be read. The static view is still here.'); return; }
   stat.replaceWith(live);
-  use(parsed, true, data.decl, data.glosses);
+  use(parsed, true, data.decl, data.glosses, data.decl);
+  if (decl !== decls[0]) requestAnimationFrame(() => scrollTo(declLine()));
   announce(fig, `Proof Theater loaded: ${decl.decl}, ${steps().length} steps${decls.length > 1 ? `, one of ${decls.length} declarations` : ''}. Use the arrow keys to step.`);
 
   // Your own proof: .prove-out/proof-states.json, parsed in a Worker (5 MB cap, never uploaded).
@@ -245,7 +274,7 @@ export function mount(fig, data, api) {
       file.text().then((t) => w.postMessage(t)).catch(() => { clearTimeout(timer); w.terminate(); msg.textContent = 'Could not read that file.'; });
     };
     input.addEventListener('change', () => { read(input.files?.[0]); input.value = ''; });
-    back.addEventListener('click', () => { use(parsed, true, data.decl, data.glosses); back.hidden = true; msg.textContent = ''; });
+    back.addEventListener('click', () => { use(parsed, true, data.decl, data.glosses, data.decl); back.hidden = true; msg.textContent = ''; });
     for (const ev of ['dragenter', 'dragover']) drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); });
     for (const ev of ['dragleave', 'drop']) drop.addEventListener(ev, () => drop.classList.remove('over'));
     drop.addEventListener('drop', (e) => { e.preventDefault(); read(e.dataTransfer?.files?.[0]); });

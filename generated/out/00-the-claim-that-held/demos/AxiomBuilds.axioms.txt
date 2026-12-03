@@ -1,0 +1,3 @@
+def AxiomBuilds.clamp: axioms: none (within this file's allow-list)
+theorem AxiomBuilds.clamp_le_hi: axioms: AxiomBuilds.clamp_never_above (outside this file's allow-list (propext, Quot.sound, Classical.choice): AxiomBuilds.clamp_never_above)
+axiom AxiomBuilds.clamp_never_above: axioms: AxiomBuilds.clamp_never_above (outside this file's allow-list (propext, Quot.sound, Classical.choice): AxiomBuilds.clamp_never_above)

@@ -2,13 +2,14 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # DiffTest
-Stack-VM capstone, part `diff`. Production does not run the list machine of part `vm`. It runs
-`run`: the same instructions in an array, the stack in an array that grows at its end, one loop.
-`run` is faster and it is not proved. A differential test runs two programs that should agree on
-many generated inputs and reports the first input where they do not. Here the two sides are a
-machine and `eval`, the meaning of a rule. You write the generator, check it against bugs the
-machine has had, use it to find out where the next release, `runV2`, disagrees, and pin the
-smallest such rule as a theorem. The file is also a program: its `main` runs the test.
+Stack-VM capstone, part `diff`. Production runs `run`: the same instructions as the list machine
+of part `vm`, in an array, the stack in an array that grows at its end, one loop. Part `refine`
+proves that `run` does what the list machine does. The next release, `runV2`, is not proved. A
+differential test runs two programs that should agree on many generated inputs and reports the
+first input where they do not. Here the two sides are a machine and `eval`, the meaning of a rule.
+You write the generator, check it against bugs the machine has had, use it to find out where
+`runV2` disagrees, and pin the smallest such rule as a theorem. The file is also a program: its
+`main` runs the test.
 -/
 namespace DiffTest
 

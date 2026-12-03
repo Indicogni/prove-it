@@ -1,0 +1,2 @@
+def OmegaHalvingFails.average: axioms: none (within this file's allow-list)
+theorem OmegaHalvingFails.double_average: axioms: sorryAx (uses sorry)

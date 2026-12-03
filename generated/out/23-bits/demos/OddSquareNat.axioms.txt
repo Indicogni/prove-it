@@ -1,0 +1,1 @@
+theorem OddSquareNat.odd_sq_nat: axioms: sorryAx (uses sorry)

@@ -15,3 +15,5 @@ The complete design the rules were split from is kept as [`DECISIONS/AUTHORING.f
 | [0004](DECISIONS/0004-round2-red-team-rulings.md) | Arbitration log, round 2 red-team findings and rulings (former §18.2) | binding ruling record |
 | [0005](DECISIONS/0005-split-discrepancies.md) | Differences between the curriculum prose and the data tables at the split | open question (integrator) |
 | [0006](DECISIONS/0006-owner-rulings-spine.md) | Owner rulings on the spine build's open questions | binding ruling record |
+| [0007](DECISIONS/0007-owner-rulings-branches.md) | Owner rulings on the branch build's open questions | binding ruling record |
+| [0008](DECISIONS/0008-owner-rulings-blueprint-menu.md) | Owner ruling on the blueprint capstone's menu for Release 2 | binding ruling record |

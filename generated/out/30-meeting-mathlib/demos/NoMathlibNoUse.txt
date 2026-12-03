@@ -8,4 +8,4 @@ math/chapters/30-meeting-mathlib/demos/NoMathlibNoUse.lean:14:37: error: unsolve
 p : Prop
 hp : p
 ⊢ ¬¬p
-as expected: error unclassified unknown tactic
+as expected: parse-error unknown tactic

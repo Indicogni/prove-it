@@ -1,0 +1,4 @@
+theorem SixDvdPlan.six_dvd_of_two_three: axioms: sorryAx (uses sorry)
+theorem SixDvdPlan.six_dvd_prod: axioms: sorryAx (uses sorry)
+theorem SixDvdPlan.three_dvd_prod: axioms: sorryAx (uses sorry)
+theorem SixDvdPlan.two_dvd_prod: axioms: sorryAx (uses sorry)

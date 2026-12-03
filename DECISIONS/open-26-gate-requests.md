@@ -33,3 +33,11 @@ copy (`./prove --root <scratch> check 26-gate`); the AUDIT-LOG entry records eac
 
 **Request.** Give each run its own scratch folder (for example with the process id), or take a
 lock file. Not blocking.
+
+## Integrator, branch fixes (2026-12-02)
+
+§2: `gate-attacks.mjs` now runs exercise cheats (`solutions/…/exercises/<item>/cheats/<X>/`, graded under the item's README `id`) and judges an attack refused when any graded file of the part is not met.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: resolved: when no non-negated kills statement names an object of the argument type, the listing variant is "not applicable" (exit 0).

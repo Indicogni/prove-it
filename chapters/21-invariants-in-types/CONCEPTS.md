@@ -208,13 +208,13 @@ theorem canary_le_bare (s : Split) : s.canary ≤ 10000 := by
 
 **Read more.** Functional Programming in Lean, [structures](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/Structures/).
 
-## 21-05 · Inside the type or beside it
+## 21-05 · Inside or beside the type
 
 **The idea.** One rule, "at most `cap` connections are in use", can live in two places. **Inside the type:** `structure Pool (cap : Nat)` has a field `fits : inUse ≤ cap`, so every pool value carries the proof. A function that receives a pool may rely on it; one that builds a pool must prove it for the new value (`Pool.release` proves `p.inUse - 1 ≤ cap` from `p.fits`). **Beside the type:** the count is a plain `Nat`, `acquire` and `release` are plain functions, and the rule is a theorem about each, such as `release_fits (h : inUse ≤ cap) : release inUse ≤ cap`. Now the operations owe nothing, and every caller who wants the conclusion must supply the hypothesis. The literature calls these intrinsic and extrinsic invariants (figure I76).
 
 ![Figure I76: the pool's rule inside the type, where each operation owes a proof, and beside it, where each caller owes a hypothesis.](figures/I76-intrinsic-versus-extrinsic.svg)
 
-Inside the type has two more costs. Taking a value apart must take the data and its proof apart together: matching on `r.events` gives a branch a new variable `rest` but no equation linking it to `r.events`, so `r.fits` says nothing about `rest`; matching on `r` itself does (`demos/MatchForgets.lean`, a preview of 40-02). And a value that a type mentions is harder to rewrite: with `pool : Pool cap` in the context, `rw [h]` for `h : cap = 3` must change the type of `pool` too, which it cannot do. `subst h` replaces `cap` everywhere at once, types included.
+Inside the type has two more costs. Taking a value apart must take the data and its proof apart together: matching on `r.events` gives a branch a new variable `rest` but no equation linking it to `r.events`, so `r.fits` says nothing about `rest`; matching on `r` itself does, and so does `match h : r.events with`, which names the equation (21-01; `demos/MatchForgets.lean`, a preview of 40-02). And a value that a type mentions is harder to rewrite: with `pool : Pool cap` in the context, `rw [h]` for `h : cap = 3` must change the type of `pool` too, which it cannot do. `subst h` replaces `cap` everywhere at once, types included.
 
 Beside the type keeps the functions plain, so you can run and test them with no proofs attached, and it states every condition in the open; but a caller without the hypothesis gets no guarantee, and junk values (12-03) such as `release 0 = 0` stay possible. Neither style wins everywhere: inside suits an invariant that is cheap to keep and needed by every user (a port, a split that adds up); beside suits one that operations break for a moment or that depends on context. Many designs use both: a checked type at the boundary, plain functions with theorems inside.
 

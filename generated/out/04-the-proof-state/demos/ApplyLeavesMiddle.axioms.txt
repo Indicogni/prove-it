@@ -1,0 +1,2 @@
+theorem ApplyLeavesMiddle.dvd_chain: axioms: propext (within the allow-list)
+theorem ApplyLeavesMiddle.dvd_chain_named: axioms: propext (within the allow-list)

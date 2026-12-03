@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [UInt8.ofNat_toNat, UInt8.toNat_lt, List.drop, List.take_append_drop, List.length_take]
 requires: []
 lens: both
 lab: mutation-arena
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back. From {{lesson 24-01}}: the weak round trip speaks only about encoder outputs, and says nothing about bytes no encoder wrote. From {{lesson 24-02}}: `List.take` returns what is there and never fails, while `takeExact` refuses a short input. From {{lesson 12-04}}: a kill is a proof that a statement is false for a wrong version. Today the stream round trip of 24-02 meets the same limit as the weak one, and a kill shows it.
+Three cards come back. From {{lesson 24-01}}: the weak round trip speaks only about encoder outputs, and says nothing about bytes no encoder wrote. From {{lesson 24-02}}: {{name List.take}} returns what is there and never fails, while `takeExact` refuses a short input. From {{lesson 12-04}}: a kill is a proof that a statement is false for a wrong version. Today the stream round trip of 24-02 meets the same limit as the weak one, and a kill shows it.
 
 ## COMMIT
 
@@ -71,7 +71,7 @@ Four statements about a stream decoder, in words. The **weak round trip**: a fra
 Each sample is a pair of byte strings, and the two kinds of statement read it differently. Take the pair `([7], [9])`. The round trips read it as a payload and a rest: the frame of `[7]` followed by 9 is {{fact 24-round-trips/demos/TakeDecoder#sampleStream eval}}, which `decodeFrame` reads as {{fact 24-round-trips/demos/TakeDecoder#sampleStreamDecoded eval}}. Canonicity reads it as one byte string, the two glued together, `[7, 9]`: a length byte 7 and one byte after it, a short frame, on which `decodeFrame` gives {{fact 24-round-trips/demos/TakeDecoder#sampleGlued eval}}. That is how the samples reach short frames and frames with bytes after them. In the lab's code, `Sample` names such a pair, `List UInt8 × List UInt8`, and `Decoder` names the type of a stream decoder, `List UInt8 → Option (List UInt8 × List UInt8)`.
 
 :::lab mutation-arena model=24-round-trips/FrameArena caption="What you're looking at: four statements about a stream decoder, and wrong versions of decodeFrame: one systematic and four hand-written. Predict which wrong versions each statement rejects on the samples, then see what Lean decided."
-The honest decoder is `decodeFrame` of {{lesson 24-02}}. The four hand-written wrong versions are the four teammates' decoders. Their code uses `List.take` and `List.drop`, which you read here but which the exercise checks do not accept in your answers yet. A wrong version is rejected when the statement is false for it on at least one sample, as in {{lesson 12-04}}. For each statement, tick the versions you expect it to reject. Then find the one statement that rejects them all, and for each of the others, the wrong version it lets through.
+The honest decoder is `decodeFrame` of {{lesson 24-02}}. The four hand-written wrong versions are the four teammates' decoders. Their code uses `List.take` and {{name List.drop}}, which you read here but which the exercise checks do not accept in your answers yet. A wrong version is rejected when the statement is false for it on at least one sample, as in {{lesson 12-04}}. For each statement, tick the versions you expect it to reject. Then find the one statement that rejects them all, and for each of the others, the wrong version it lets through.
 :::
 
 :::reveal a
@@ -197,7 +197,7 @@ example (len : UInt8) : UInt8.ofNat len.toNat = len := by
 
 ### Where the take-based proof stops
 
-`demos/CanonicalTakeStuck.lean` runs the same plan for `decodeTake`. Its last step uses `List.take_append_drop` (taking `n` items and dropping `n` gives the list back) and `List.length_take`, whose card says what `take` really returns:
+`demos/CanonicalTakeStuck.lean` runs the same plan for `decodeTake`. Its last step uses {{name List.take_append_drop}} (taking `n` items and dropping `n` gives the list back) and {{name List.length_take}}, whose card says what `take` really returns:
 
 ```lean src=chapters/24-round-trips/demos/CheckCards.lean
 /-- info: List.length_take.{u_1} {α : Type u_1} {i : Nat} {l : List α} : (List.take i l).length = min i l.length -/

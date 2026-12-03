@@ -1,0 +1,1 @@
+def TupleCall.average: axioms: none (within this file's allow-list)

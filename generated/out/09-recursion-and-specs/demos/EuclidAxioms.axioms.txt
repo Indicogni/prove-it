@@ -1,0 +1,5 @@
+def EuclidAxioms.euclid: axioms: propext, Quot.sound (within the allow-list)
+def EuclidAxioms.euclidPlain: axioms: none (within the allow-list)
+theorem EuclidAxioms.euclid_zero: axioms: propext, Quot.sound (within the allow-list)
+theorem EuclidAxioms.rem_lt: axioms: propext, Quot.sound (within the allow-list)
+theorem EuclidAxioms.rem_lt_plain: axioms: none (within the allow-list)

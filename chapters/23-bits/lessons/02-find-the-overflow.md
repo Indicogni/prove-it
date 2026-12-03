@@ -57,7 +57,7 @@ The next question uses widths small enough to try every input. `BitVec 4` ("bit 
 id: b
 kind: choice
 prompt: Ask `decide` about the same claim for 4-bit numbers, 16 values each. What does it report?
-choice: x | That the claim is false, and the first pair that breaks it. | misc=decide-names-input
+choice: x | That the claim is false, and the first pair that breaks it. | misc=M97
 choice: z | That the claim holds: 4-bit numbers are too small to wrap. | misc=overflow-needs-absurd-inputs
 choice: w | That the claim is false at 4 bits, and so at every width. | misc=small-width-verdict-transfers
 choice: y | That the proposition is false, and nothing more. | correct
@@ -133,8 +133,8 @@ At width 8 there are `2 ^ 16` pairs; at width 64, `2 ^ 128`. If one pair cost a 
 {{tactic bv_decide}} (read "B-V decide", for bit vector) decides claims about fixed-width words without listing their values. In outline ({{lesson 23-03}} has the details):
 
 1. It negates the claim: "some `lo` and `hi` with `lo ≤ hi` have a midpoint outside the range".
-2. It turns that into a formula about individual bits. `lo` and `hi` are 128 unknown bits in all, and `+`, `/` and `≤` become the circuits a processor uses, written as logic. Take the lowest bit of each word, `a` from `lo` and `b` from `hi`: the lowest bit of `lo + hi` is "exactly one of `a` and `b` is 1", and the carry into the next column is "both are 1". Each higher column has the same shape, with the incoming carry as a third input. This step is *bit-blasting*.
-3. It hands the formula to a *SAT solver*, a program that searches for a *satisfying assignment*: a value for each bit that makes the formula true. Modern solvers often handle formulas with millions of unknowns, because they learn from each dead end which parts of the search to skip.
+2. It turns that into a formula about bits. `lo` and `hi` are 128 unknown bits, and `+`, `/` and `≤` become the *circuits* a processor uses (fixed arrangements of "and", "or" and "not" on bits; each intermediate bit is a *wire*), written as logic. Take the lowest bit of each word, `a` from `lo` and `b` from `hi`: the lowest bit of `lo + hi` is "exactly one of `a` and `b` is 1", and the carry into the next column is "both are 1". Each higher column adds the incoming carry as a third input. This step is *bit-blasting*.
+3. It hands the formula to a *SAT solver*, a program that searches for a *satisfying assignment*: a value for each bit that makes the formula true. Modern solvers often handle millions of unknowns, learning from each dead end which parts of the search to skip.
 4. If the solver finds an assignment, `bv_decide` reads the bits back as numbers and prints them: a *counterexample*, an input that breaks the claim. If the formula is *unsatisfiable*, no assignment exists, the negation is impossible, and the claim holds for every input; the solver's proof of that is checked before Lean accepts it.
 
 For the midpoint claim at 64 bits, `demos/MidNaiveBvDecide.lean`:

@@ -4,8 +4,8 @@
 # LogLineCheck
 Gate 20 twin: the pure core of an access-log parser. The shell splits a log line such as
 `status=200 bytes=512 latency_ms=38` into tokens and turns each one into a `Token`; the core
-collects the tokens, last one wins, then checks the result once and returns a `LogLine` or an
-error message. `render` writes a `LogLine` back out as tokens. The file leaves out the shell:
+collects the tokens, skipping `latency_ms=0`, last one wins, then checks the result once and
+returns a `LogLine` or an error message. `render` writes a `LogLine` back out as tokens. The file leaves out the shell:
 reading the log, splitting lines and turning text into numbers are tested, not proved.
 -/
 namespace LogLineCheck
@@ -55,12 +55,19 @@ def Draft.set (d : Draft) (t : Token) : Draft :=
   | .bytes => { d with bytes := t.value }
   | .latencyMs => { d with latencyMs := t.value }
 
-/-- Read every token in order, starting from `Draft.start`. A field that appears twice keeps
-the value of its last token. -/
+/-- One pass of `collect`: a `latency_ms=0` token is skipped, and any other token is recorded.
+The proxy writes `latency_ms=0` for a request it did not time, so an earlier timing on the same
+line stands. -/
+def Draft.record (d : Draft) (t : Token) : Draft :=
+  if t.field ≠ .latencyMs ∨ t.value ≠ 0 then d.set t else d
+
+/-- Read every token in order, starting from `Draft.start`, and record each one that is not a
+`latency_ms=0` token. A field recorded twice keeps the value of its last token. -/
 def collect (ts : List Token) : Draft := Id.run do
   let mut d := Draft.start
   for t in ts do
-    d := d.set t
+    if t.field ≠ .latencyMs ∨ t.value ≠ 0 then
+      d := d.set t
   return d
 
 /-- Check the collected fields once: is there a status, is it in range, is the latency too
@@ -92,14 +99,14 @@ def lastStatus : List Token → Option Nat
 -- >>> GAP helpers (gate): optional lemmas of your own; you may leave this region empty.
 -- <<< GAP helpers
 
--- >>> GAP g1 (gate): prove that the loop in collect is a left fold of Draft.set.
-theorem collect_fold (ts : List Token) : collect ts = ts.foldl Draft.set Draft.start := by
+-- >>> GAP g1 (gate): prove that the loop in collect is a left fold of Draft.record.
+theorem collect_fold (ts : List Token) : collect ts = ts.foldl Draft.record Draft.start := by
   sorry -- GAP
 -- <<< GAP g1
 
 -- >>> GAP g2 (gate): prove that one more token at the end is applied last.
 theorem collect_append_single (ts : List Token) (t : Token) :
-    collect (ts ++ [t]) = (collect ts).set t := by
+    collect (ts ++ [t]) = (collect ts).record t := by
   sorry -- GAP
 -- <<< GAP g2
 

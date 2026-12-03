@@ -39,7 +39,10 @@ test('highlight: keywords, tactics, declared names, comments, sorry, glyph readi
   assert.match(html, /<span class="vh"> implies, or to <\/span>/);
   assert.doesNotMatch(html, /style=/);
   // Names with dots, primes and subscripts stay whole; ⁻¹ is one glyph.
-  assert.match(highlightLean('Nat.dvd_add x₁ h\''), /Nat\.dvd_add x₁ h'/);
+  // A name keeps its subscript and prime; the subscript carries its reading (open-35-engine-and-site §2).
+  const plain = (html) => html.replace(/<span class="(vh|ih)"[^>]*>[^<]*<\/span>/g, '').replace(/<[^>]+>/g, '');
+  assert.equal(plain(highlightLean('Nat.dvd_add x₁ h\'')), 'Nat.dvd_add x₁ h\'');
+  assert.match(highlightLean('Nat.dvd_add x₁ h\''), /<span class="vh"> one <\/span>/);
   assert.match(glyphs('a⁻¹'), /<span class="vh"> inverse <\/span>/);
   assert.equal(glyphs('a < b & "c"'), 'a &lt; b &amp; &quot;c&quot;');
 });
@@ -656,4 +659,19 @@ test('lintRouteRefs: a back-reference off some route needs an alternative or a q
   // Forward pointers and lessons on every route are not flagged; neither is code in a fence.
   assert.equal(run('See {{lesson 08-06}} later.').length, 0);
   assert.equal(run('```\n{{lesson 02-03}}\n```').length, 0);
+});
+
+/* ---------------- {{time CPn}} (DECISIONS/open-CP3M-requests §9) ---------------- */
+
+test('md: {{time CPn}} quotes a checkpoint time; {{time NN lens}} keeps its form', () => {
+  const calls = [];
+  const errs = [];
+  const ctx = { time: (k, lens) => { calls.push([k, lens]); return k === 'CP3-M' ? '2 h 49 min' : '1 h'; }, error: (m) => errs.push(m) };
+  const html = render('About {{time CP3-M}}, and {{time 30 math}}.', ctx);
+  assert.match(html, /data-time="CP3-M">2 h 49 min/);
+  assert.match(html, /data-time="30 math">1 h/);
+  assert.deepEqual(calls, [['CP3-M', null], ['30', 'math']]);
+  assert.equal(errs.length, 0);
+  render('{{time 30}} and {{time CP3-X}}.', ctx);
+  assert.equal(errs.length, 2, 'a chapter number alone, or a malformed checkpoint ID, fails');
 });

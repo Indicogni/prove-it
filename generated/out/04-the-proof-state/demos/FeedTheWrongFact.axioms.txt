@@ -1,0 +1,1 @@
+theorem FeedTheWrongFact.may_view_invited: axioms: sorryAx (uses sorry)

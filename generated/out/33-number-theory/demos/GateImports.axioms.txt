@@ -1,0 +1,1 @@
+theorem GateImports.split_four: axioms: propext, Quot.sound (within the allow-list)

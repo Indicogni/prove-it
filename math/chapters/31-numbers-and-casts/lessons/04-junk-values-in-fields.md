@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [field_simp, nlinarith, qify, lift]
-constructs: []
+constructs: [div_zero, div_self, div_mul_cancel₀, add_div, sub_ne_zero]
 requires: []
 lens: both
 lab: proof-theater
@@ -174,7 +174,7 @@ info: div_mul_cancel₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] {b : G₀} 
 #check add_div
 ```
 
-Skip `.{u_2}`: it is bookkeeping Lean adds to a lemma stated for every type `G₀`. `G₀` stands for any *group with zero* (the box below says what that is), ℚ and ℝ among them; `K` with `DivisionSemiring` adds an addition, for laws such as `add_div`.
+Skip `.{u_2}`: it is bookkeeping Lean adds to a lemma stated for every type `G₀`. `G₀` stands for any *group with zero* (the box below says what that is), ℚ and ℝ among them; `K` with `DivisionSemiring` adds an addition, for laws such as {{name add_div}}.
 
 <!-- lint-allow: number reason=the zeros are the junk value and the axiom being described, not counts of Lean output -->
 :::deeper A group with zero, and its axiom `0⁻¹ = 0`
@@ -189,7 +189,7 @@ A group with zero has no addition: only a multiplication, a 0, and an inverse fo
 A field becomes a group with zero by forgetting its addition and adding the junk value at zero: its multiplication, its zero, its inverses away from zero, and the inverse of zero set to zero. There is exactly one way to do it, because the field already fixes everything except the value at zero, and the axiom fixes that.
 :::
 
-What matters is the hypotheses: `div_self` and `div_mul_cancel₀` carry `(h : … ≠ 0)`, read "is not equal to zero"; the other two carry none. `demos/GuardsAtZero.lean` reads each law at a zero divisor:
+What matters is the hypotheses: {{name div_self}} and {{name div_mul_cancel₀}} carry `(h : … ≠ 0)`, read "is not equal to zero"; the other two carry none. `demos/GuardsAtZero.lean` reads each law at a zero divisor:
 
 | Law | Statement | Guard | At a zero divisor |
 |---|---|---|---|
@@ -218,7 +218,7 @@ theorem guarded (x : ℝ) (hx : x ≠ 1) : (x ^ 2 - 1) / (x - 1) = x + 1 := by
   ring
 ```
 
-The `have` line restates the guard in the shape of the denominator, `x - 1 ≠ 0`, with the library lemma `sub_ne_zero` (its card follows this pair). Then `field_simp` clears the denominator, and `ring` checks the polynomial identity that is left.
+The `have` line restates the guard in the shape of the denominator, `x - 1 ≠ 0`, with the library lemma {{name sub_ne_zero}} (its card follows this pair). Then `field_simp` clears the denominator, and `ring` checks the polynomial identity that is left.
 :::
 
 :::two-handed code name="the average latency"
@@ -307,10 +307,6 @@ On the two-square inequality `2 * a * b ≤ a ^ 2 + b ^ 2`, the algebraic core o
 `sq_nonneg (a - b)` is a proof that the square is not negative. `examples/SquareOfLarger.lean` puts it in the context with `have hsq := sq_nonneg (a - b)`, and the Infoview shows what it says:
 
 :::state 31-numbers-and-casts/examples/SquareOfLarger@h1 after
-
-:::deeper Why does the proof not write `^`?
-Statements may use `^`, but your own proof lines cannot write it yet: the checker refuses it until the course gives `^` a row on the math paths. For now, write a square as `x * x`, or pass `sq_nonneg (…)` as a term, as this `have` does; Lean writes the `^` in the state for you.
-:::
 
 With the square in the context, the next line of `sq_add_le` is plain `linarith`: multiplied out, both sides and `hsq` are linear in `a ^ 2`, `a * b` and `b ^ 2`. `nlinarith`'s own products mattered for `mul_self_le_of_le`, which had no hint; once you hand over the right square, `linarith` may be enough.
 

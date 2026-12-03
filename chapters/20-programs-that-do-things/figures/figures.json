@@ -27,7 +27,7 @@
           "lesson": "20-03"
         }
       ],
-      "misread": "`Array.set` is always O(1)"
+      "misread": "`Array.set` always takes the same time, whatever the size of the array"
     },
     {
       "id": "I72",

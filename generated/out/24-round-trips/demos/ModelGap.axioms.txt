@@ -1,0 +1,8 @@
+def ModelGap.decodeFast: axioms: none (within this file's allow-list)
+def ModelGap.decodeFrame: axioms: none (within this file's allow-list)
+theorem ModelGap.decodeFrame_canonical: axioms: propext (within this file's allow-list)
+def ModelGap.encodeFrame: axioms: none (within this file's allow-list)
+def ModelGap.handle: axioms: none (within this file's allow-list)
+def ModelGap.takeExact: axioms: none (within this file's allow-list)
+theorem ModelGap.takeExact_sound: axioms: none (within this file's allow-list)
+def ModelGap.takeExact.match_1.splitter: axioms: none (within this file's allow-list)

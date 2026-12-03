@@ -26,3 +26,7 @@ Construct rows at 20-02 (core, every software path), in addition to the 20-02 ro
 Not needed by 20-02 (remove from §3's 20-02 row if no other lesson uses them): none; `Float` is used in prose and in `demos/FloatEquality.lean` and `demos/FloatInstances.lean`.
 
 `∉` (`List` membership negated, read "is not in", typed `\notin`) appears in locked statements of 20-02-ex2 and 20-02-st, outside the learner regions; it has no registry entry. If check 12 starts to read supplied statements, it needs a row with `∈` (06-01).
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved with the chapter's rows (see `open-20-requests.md`, integrator section): the names of this file have rows at their lesson, reading-only where this file says so, and the items dropped `search = true` (except 20-03-ex1). Chapter applied.

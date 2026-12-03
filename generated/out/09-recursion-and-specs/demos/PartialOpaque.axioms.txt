@@ -1,0 +1,2 @@
+def PartialOpaque.collatzNext: axioms: none (within the allow-list)
+opaque PartialOpaque.collatzSteps: axioms: none (within the allow-list)

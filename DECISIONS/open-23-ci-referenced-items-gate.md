@@ -10,3 +10,7 @@ Chapter 23's lessons were built while `generated/schedule.constructs.json` had n
 ## Request
 
 A CI check that, for each lesson in a release, runs `./prove check <ID> --reference` on every item the lesson lists (its `:::exercises` set, plus the gate, twin, review, Mixed and AI items that name the lesson in their README front matter), and fails the release build if any reference is refused on policy (check 12) or on axioms (check 9). Items under an open blocking request may carry an explicit, dated exception in a reviewed file, so that the failure is visible in the release notes instead of silent.
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved: `scripts/ci/referenced-items.mjs` runs `./prove check <ID> --reference` on every item a built lesson names (exercises by their `lesson:`, the gate and twin, Mixed and AI items, the review at the chapter's last lesson) and fails on a check-12 or check-9 refusal; dated exceptions live in `scripts/ci/referenced-items.exceptions.json` (a lapsed one fails). CI: the `proofs` job runs it for the core package, the new `math` job for the math package.

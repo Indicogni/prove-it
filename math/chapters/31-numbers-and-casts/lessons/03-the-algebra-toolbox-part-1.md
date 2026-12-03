@@ -198,6 +198,28 @@ The five tools side by side:
 `linarith` reads every fact multiplied out, as `ring` would, so it also proves the square of a sum: once both sides are multiplied out, the products of unknowns cancel before it needs to understand them. `ring` and `linarith` both compute with numerals, so `(0.1 + 0.2 : ℝ) = 0.3` is in three territories. `ToolsOverlap.lean` proves each of these. `norm_num` reads no hypothesis: given `h : 0 < x`, it leaves the goal `0 < x` open (`TerritoryBorders.lean`). And the two-square inequality `2 * a * b ≤ a ^ 2 + b ^ 2`, the algebraic core of AM–GM, is outside all five (`TerritoryBorders.lean`); {{lesson 31-04}} and {{lesson 31-05}} take it up.
 :::
 
+:::preview One more tool: `grind`
+On the core paths, {{lesson 10-03}} teaches `grind`, a tactic of Lean itself that covers several of these territories at once: it multiplies out as `ring` does, and it adds up linear facts from the hypotheses as `linarith` does. Here it is to read only. `demos/GrindPreview.lean` runs it on three goals of this lesson:
+
+```lean src=math/chapters/31-numbers-and-casts/demos/GrindPreview.lean
+-- The square of a sum, an equation in every commutative ring.
+example (a b : ℝ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 := by
+  grind
+
+-- The mean of two numbers is at least the smaller one, from a hypothesis.
+example (lo hi : ℝ) (h : lo ≤ hi) : lo ≤ (lo + hi) / 2 := by
+  grind
+
+-- The two-square inequality.
+/-- error: `grind` failed -/
+#guard_msgs (substring := true) in
+example (a b : ℝ) : 2 * a * b ≤ a ^ 2 + b ^ 2 := by
+  grind
+```
+
+The third goal is outside its reach for the reason it is outside `linarith`'s: `a ^ 2` is an unknown it does not look inside. A one-word close that spans several territories also says the least about why the goal holds, which is why this chapter's exercises ask for the tool whose territory fits.
+:::
+
 :::from-code
 `ring` is the expand-and-compare of a computer algebra system: `expand(lhs - rhs) == 0` in SymPy, except that it also emits a proof. `linarith` is a linear-programming solver that returns its certificate instead of a yes or no, and the certificate is checked independently of the solver. `norm_num` computes with exact fractions, as `fractions.Fraction` does in Python, never with floating point.
 :::

@@ -7,4 +7,4 @@ goal         = "pass"
 locked       = ["three_below_five", "below_mono"]
 witness      = "none reason=no hypotheses: both statements are closed"
 hypotheses   = "all-used"
-tactics_deny = ["decide", "simp", "simp_all", "aesop", "exact?", "apply?", "hint", "trivial"]
+tactics_deny = ["decide", "simp", "simp_all", "simpa", "grind", "try?", "aesop", "exact?", "apply?", "hint", "trivial"]

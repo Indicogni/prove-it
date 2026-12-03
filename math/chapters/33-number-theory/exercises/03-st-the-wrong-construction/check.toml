@@ -9,7 +9,6 @@ locked           = ["prime_not_dvd_of_ne_zero", "prime_not_dvd_of_ne_zero_witnes
 witness          = ["prime_not_dvd_of_ne_zero_witness"]
 witness_applies  = { prime_not_dvd_of_ne_zero_witness = "prime_not_dvd_of_ne_zero" }
 hypotheses       = "all-used"
-search           = true
 imports          = ["Init", "Mathlib.Data.Nat.Prime.Basic"]
 forbid_constants = ["Nat.exists_infinite_primes", "Nat.not_bddAbove_setOfPred_prime", "Nat.not_bddAbove_setOf_prime", "Nat.infinite_setOfPred_prime", "Nat.infinite_setOf_prime"]
 tactics_deny     = ["exact?", "apply?", "hint", "aesop"]

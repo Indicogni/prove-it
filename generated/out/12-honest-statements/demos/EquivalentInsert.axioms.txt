@@ -1,0 +1,6 @@
+def EquivalentInsert.Sorted: axioms: none (within this file's allow-list)
+def EquivalentInsert.insertLt: axioms: none (within this file's allow-list)
+theorem EquivalentInsert.insertLt_eq_on_sorted: axioms: propext, Quot.sound (within this file's allow-list)
+theorem EquivalentInsert.insertLt_ne_unsorted: axioms: none (within this file's allow-list)
+def EquivalentInsert.orderedInsert: axioms: none (within this file's allow-list)
+theorem EquivalentInsert.orderedInsert_front: axioms: propext (within this file's allow-list)

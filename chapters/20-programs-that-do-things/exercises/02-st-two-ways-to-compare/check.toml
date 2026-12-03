@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # 20-02 read-the-state: four answers about instance search on two key types, graded against the
 # protected ANSWERS.toml, and one locked theorem about the key type with one deriving clause.
-# search = true: constants wait for DECISIONS/open-20-requests.md §3. The witness applies the
+# Library constants: the 20-02 construct rows. The witness applies the
 # theorem to a real revocation list.
 expect          = "sorry not_mem_of_not_revoked not_mem_of_not_revoked_witness"
 goal            = "pass"
@@ -9,4 +9,3 @@ locked          = ["not_mem_of_not_revoked"]
 witness         = ["not_mem_of_not_revoked_witness"]
 witness_applies = { not_mem_of_not_revoked_witness = "not_mem_of_not_revoked" }
 hypotheses      = "all-used"
-search          = true

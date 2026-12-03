@@ -39,7 +39,7 @@ answer: y) Nothing about the states past the budget: the search stopped.
 - w: More fuel can change the answer, not only the running time. The search stops where the budget ends; with a larger one it looks further and can reach a bad state. The reveal shows the answer change between eight looks and nine.
 
 **26-02-b.** With enough fuel, the checker finds two leaders in the handoff with expiry and reports a trace from the start. How many events long is that trace? Count with the story of A and B.
-answer: {{fact 26-state-machines/examples/LeaseChecker#traceLength eval}}
+answer: 5
 
 
 ## 26-03 · Inductive invariants and counterexamples to induction

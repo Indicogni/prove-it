@@ -1,0 +1,1 @@
+theorem RwBuildsTerm.add_one_both: axioms: none (within this file's allow-list)

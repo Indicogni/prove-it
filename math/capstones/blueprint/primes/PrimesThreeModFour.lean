@@ -54,10 +54,11 @@ theorem residue_two_fails : ¬ ∀ n : ℕ, ∃ p, n < p ∧ p.Prime ∧ p % 4 =
   sorry -- GAP
   -- <<< GAP g5
 
-/-- Node 3 with 1 in place of 3 is false: a number that leaves remainder 1 need not have a prime
-factor that leaves remainder 1. -/
-theorem residue_one_fails : ¬ ∀ m : ℕ, m % 4 = 1 → ∃ p, p.Prime ∧ p ∣ m ∧ p % 4 = 1 := by
-  -- >>> GAP g6 (capstone): one number that leaves remainder 1, all of whose prime factors leave 3.
+/-- Node 3 with 1 in place of 3 is false: a number above 1 that leaves remainder 1 need not have
+a prime factor that leaves remainder 1. -/
+theorem residue_one_fails :
+    ¬ ∀ m : ℕ, 1 < m → m % 4 = 1 → ∃ p, p.Prime ∧ p ∣ m ∧ p % 4 = 1 := by
+  -- >>> GAP g6 (capstone): one number above 1 that leaves remainder 1, all of whose prime factors leave 3.
   sorry -- GAP
   -- <<< GAP g6
 

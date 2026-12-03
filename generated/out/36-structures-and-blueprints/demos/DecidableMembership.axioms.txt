@@ -1,0 +1,2 @@
+theorem DecidableMembership.lagrange: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem DecidableMembership.lagrange_classical: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

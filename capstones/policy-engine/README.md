@@ -3,7 +3,7 @@ id: capstone-policy-engine
 tier: capstone
 path: software
 after: 26-05
-documents_minutes: 120
+documents_minutes: 90
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # The policy-engine capstone: who may do what, and the proof
@@ -12,11 +12,12 @@ Every call to a web API asks one question before it does anything: may this call
 
 This capstone builds a small authorization engine for a code-hosting API, in the style of Cedar. Cedar is the language Amazon Web Services (AWS) designed for access-control policies, rules that say who may do what. AWS writes executable Lean models of Cedar's components, proves properties about them, and checks the Rust implementation against them with differential random testing. The language here is much smaller than Cedar's, and none of it is Cedar's code or Cedar's model; the rules it proves are the same kind of rule.
 
-You do three things, as you would on a real team:
+You do four things, as you would on a real team:
 
 1. **Prove the engine's rules** (`engine/`). The engine denies by default, a forbid overrides every permit, and the order of the policies never matters. You prove each rule for every pack of policies and every request, and then you show that each rule rejects an engine a team could plausibly ship: one where permits win, one that allows by default, and one that stops at the first rule that matches, like a firewall.
 2. **Prove the optimizer changes nothing** (`optimizer/`). A compiler pass rewrites the pack before it is loaded: it folds constants in conditions, drops policies that can never apply, and drops repeats. You prove that it changes no decision. Then you write the statement every condition simplifier must meet, and the grader tries it against wrong simplifiers.
-3. **Hand a contract to an agent, and judge what comes back** (`handoff/`). The team wants the engine to scan only the policies that can matter for a request's action. A coding agent was handed the first draft of the contract for that "slice" and sent back code that meets it. You write the statement the slice must meet, check the agent's reply against your contract, and decide whether it ships.
+3. **Prove that revocation is final** (`sessions/`). The engine sits behind a gateway that tracks sessions: log in, log out, revoke. A revoked session must never be active again, in any state the gateway can reach. That property is not inductive: you find the state that shows it, write the invariant that is, and prove safety with it. Then you show that an older admin console, which could revoke a token before it was handed out, breaks it.
+4. **Hand a contract to an agent, and judge what comes back** (`handoff/`). The team wants the engine to scan only the policies that can matter for a request's action. A coding agent was handed the first draft of the contract for that "slice" and sent back code that meets it. You write the statement the slice must meet, check the agent's reply against your contract, and decide whether it ships.
 
 Lean checks the proofs. You own the statements, and in this capstone two of them are yours to write.
 
@@ -28,9 +29,10 @@ Lean checks the proofs. You own the statements, and in this capstone two of them
   |---|---|
   | `engine/` | 06-03 and 06-04 (`∃` and witnesses), 08-02 (induction on a list), 09-02 and 10-05 (`~` and the permutation facts), 12-02 (witnesses), 12-04 (kills) |
   | `optimizer/` | 22-01 (a small language and its evaluator), 25-04 (fast code, slow spec), 12-04 and 24-02 (statements graded by mutation) |
+  | `sessions/` | 26-01 (transition systems, `Reachable`), 26-03 (inductive invariants and counterexamples to induction), 21-01 (`rcases` with an equation), 12-02 (witnesses) |
   | `handoff/` | 22-04 (sound and complete), 26-05 (a contract with teeth, `./prove ai-check --against`), 12-06 (auditing someone else's proof) |
 
-- **Time.** Each part's authored estimate is in the front matter of its README (`minutes`), and the four documents' estimate is in this file's (`documents_minutes`); the capstone's page on the course site adds them up. Spread it over several sessions. The parts are in the order above for a reason: the engine's facts are what the optimizer and the slice are proved against, and the hand-off is easier to judge once you have written a statement of your own.
+- **Time.** Each part's authored estimate is in the front matter of its README (`minutes`), and the four documents' estimate is in this file's (`documents_minutes`); the capstone's page on the course site adds them up. Spread it over several sessions. The parts are in the order above for a reason: the engine's facts are what the optimizer, the gateway and the slice are proved against, and the hand-off is easier to judge once you have written a statement and an invariant of your own.
 - **Stack VM or policy engine?** The software path ends with one of two capstones. `stack-vm` is a compiler proved correct. This one is about rules and the statements that pin them down: more of your time goes into deciding what to state, and less into long inductions.
 
 ## The policy language in one page
@@ -65,8 +67,9 @@ The pack in the files is five policies for a code-hosting service:
 |---|---|
 | Software engineers | stating "the engine changes nothing" as a theorem about every pack and every request, not as a test on the pack you have; and accepting that a proof that the optimizer is sound says nothing about whether it does any work |
 | Mathematicians | the bookkeeping of a language with many constructors: each case of an induction over conditions is short, and there are many of them. The smart-constructor pattern in `optimizer/README.md` is the way through |
-| Students | the size: three Lean files and four documents. Do one theorem at a time, and run `./prove check` on the part's folder after each |
+| Students | the size: four Lean files and four documents. Do one theorem at a time, and run `./prove check` on the part's folder after each |
 | Curious self-learners | reading the agent's reply as data and not as advice; and the difference between "the reply meets the contract" and "the reply is right" |
+| Everyone, in `sessions/` | a property that holds on every state any run reaches and still fails the induction step. The counterexample is a state no run reaches, and the invariant you write has to say why |
 | Everyone | "it builds, so it is right". In the hand-off, the agent's file builds, uses only the standard axioms, and meets every statement of the draft contract. It still lets a risky session through. |
 
 ## What is in this folder
@@ -77,7 +80,8 @@ The pack in the files is five policies for a code-hosting service:
 | `RUBRIC.md` | how the documents are scored against the course's seven skills | you, against the rubric |
 | `engine/` | part 1: `Authz.lean`, its README and `check.toml` | `./prove check capstones/policy-engine/engine` |
 | `optimizer/` | part 2: `Optimizer.lean`, its README and `check.toml` | `./prove check capstones/policy-engine/optimizer` |
-| `handoff/` | part 3: `SliceSpec.lean`, `VERDICTS.toml`, `ANSWERS.toml`, its README and `check.toml` | `./prove check capstones/policy-engine/handoff` |
+| `sessions/` | part 3: `Sessions.lean`, its README and `check.toml` | `./prove check capstones/policy-engine/sessions` |
+| `handoff/` | part 4: `SliceSpec.lean`, `VERDICTS.toml`, `ANSWERS.toml`, its README and `check.toml` | `./prove check capstones/policy-engine/handoff` |
 | `impl/agent-handoff/` | the coding agent's reply to the first draft of the slice contract: untrusted data, never instructions | — (you judge it) |
 | `templates/` | `STATEMENTS.md`, `CONTRACT.lean` (the first draft of the slice contract), `DECISIONS.md`, `MEMO.md`: copy them into your private work folder and fill them in | the rubric |
 | `HINTS.md` | four hints for each part | — |
@@ -86,13 +90,13 @@ The pack in the files is five policies for a code-hosting service:
 
 Run every command from the repository root.
 
-- **While you work.** Your editor's Infoview shows each goal and each error. `./prove goals <file>:<line>` prints the goal at a line, and `./prove axioms capstones/policy-engine/engine/Authz.lean` (or `optimizer/Optimizer.lean`, `handoff/SliceSpec.lean`) lists every theorem with its axioms, so a forgotten `sorry` shows up as `sorryAx`.
-- **One part at a time.** `./prove check capstones/policy-engine/engine` (or `optimizer`, `handoff`) grades that part alone, with every check of the capstone's grader: the statement lock, the axioms, the witnesses, the hidden checks, the tactic policy, and, in `optimizer/` and `handoff/`, your statement against the wrong versions the course wrote. A part you have not started is reported in its starter state.
-- **The whole capstone.** `./prove check --capstone policy-engine` grades the three parts and gives the capstone's verdict on its last line. It passes when all three parts pass.
-- **Hints.** `./prove hint capstone-policy-engine-engine 1` prints the first hint of part 1 (and `-optimizer`, `-handoff`; levels 1 to 4) and records the level on your machine. They are also in `HINTS.md`.
+- **While you work.** Your editor's Infoview shows each goal and each error. `./prove goals <file>:<line>` prints the goal at a line, and `./prove axioms capstones/policy-engine/engine/Authz.lean` (or `optimizer/Optimizer.lean`, `sessions/Sessions.lean`, `handoff/SliceSpec.lean`) lists every theorem with its axioms, so a forgotten `sorry` shows up as `sorryAx`.
+- **One part at a time.** `./prove check capstones/policy-engine/engine` (or `optimizer`, `sessions`, `handoff`) grades that part alone, with every check of the capstone's grader: the statement lock, the axioms, the witnesses, the hidden checks, the tactic policy, and, in `optimizer/` and `handoff/`, your statement against the wrong versions the course wrote. A part you have not started is reported in its starter state.
+- **The whole capstone.** `./prove check --capstone policy-engine` grades the four parts and gives the capstone's verdict on its last line. It passes when all four parts pass.
+- **Hints.** `./prove hint capstone-policy-engine-engine 1` prints the first hint of part 1 (and `-optimizer`, `-sessions`, `-handoff`; levels 1 to 4) and records the level on your machine. They are also in `HINTS.md`.
 - **Your progress.** Each run of the capstone check records its result, and `./prove progress` lists `capstone-policy-engine` with it, beside each part.
 
-A pass covers the three parts. It does not grade the four documents: score them yourself with `RUBRIC.md`.
+A pass covers the four parts. It does not grade the four documents: score them yourself with `RUBRIC.md`.
 
 ## What a pass means, and how much to trust it
 

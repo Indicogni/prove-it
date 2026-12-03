@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# 21-01, "Splitting on a result and keeping the equation". Plain `cases pick backends n` leaves
+# both goals with `pick backends n` inside `route`'s `match` and nothing to decide it, so
+# `routeForgets` is refused under `#guard_msgs` and kept with `sorry`. `cases h :` and
+# `rcases h :` name the equation, and `simp [route, h]` uses it.
+expect = "sorry routeForgets"

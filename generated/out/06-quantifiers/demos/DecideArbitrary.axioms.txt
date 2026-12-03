@@ -1,0 +1,2 @@
+theorem DecideArbitrary.lt_succ_all: axioms: sorryAx (uses sorry)
+theorem DecideArbitrary.lt_succ_all_revert: axioms: sorryAx (uses sorry)

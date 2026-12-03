@@ -33,7 +33,7 @@ export const UNICODE = [
   ['⊢', '\\|-', 'the goal is'],
   ['∈', '\\in', 'is in'],
   ['∉', '\\notin', 'is not in'],
-  ['⊆', '\\sub', 'is a subset of'],
+  ['⊆', '\\subseteq', 'is a subset of'],
   ['∪', '\\union', 'union'],
   ['∩', '\\inter', 'intersection'],
   ['∅', '\\empty', 'the empty set'],
@@ -50,14 +50,30 @@ export const UNICODE = [
   ['ℤ', '\\Z', 'the integers'],
   ['ℚ', '\\Q', 'the rationals'],
   ['ℝ', '\\R', 'the reals'],
-  ['≡', '\\equiv', 'is congruent to'],
+  ['≡', '\\==', 'is congruent to'],
   ['∑', '\\sum', 'the sum over'],
   ['∏', '\\prod', 'the product over'],
   ['⁻¹', '\\inv', 'inverse'],
-  ['✝', '\\dag', 'inaccessible name'],
+  ['✝', '\\textdied', 'inaccessible name'],
   ['⊤', '\\top', 'top'],
   ['⊥', '\\bot', 'bottom'],
   ['≃', '\\equiv', 'is equivalent to'],
+  // Chapters 32 and 35 (open-32-integrator-requests §8, open-35-engine-and-site §2). Every input below
+  // was checked against the Lean 4 editor extension's abbreviations.json (2026-12-02).
+  ['ᶜ', '\\compl', 'complement'],
+  ['≈', '\\approx', 'is related to'],
+  ['⟦', '\\[[', 'the class of'],
+  ['⟧', '\\]]', 'close class'],
+  ["''", "''", 'image of', "only with a space on both sides, as in f '' s; a name like h'' is not read"],
+  ["⁻¹'", "\\inv'", 'inverse image of'],
+  ['ε', '\\epsilon', 'epsilon'],
+  ['δ', '\\delta', 'delta'],
+  ['∀ᶠ', '\\forall\\^f', 'for all, eventually'],
+  ['ᶠ', '\\^f', 'eventually'],
+  ['⨆', '\\supr', 'the supremum over'],
+  ['₁', '\\1', 'one'],
+  ['₂', '\\2', 'two'],
+  ['|', '|', 'the absolute value of', 'only a bar written directly before a term, as in |x - L|; the bars of match, rcases and | cases are not read'],
 ];
 const GLYPH = new Map(UNICODE.map(([g, ab, say]) => [g, { ab, say }]));
 // Longest first, so ⁻¹ wins over a lone ⁻.
@@ -99,9 +115,19 @@ const REWRITE_BRACKET = /\b(rw|rewrite|rwa|erw|nth_rewrite|nth_rw|simp_rw|simp|s
  * Returns null for a glyph that is read as nothing.
  */
 export function readingAt(s, i, code = true) {
-  const g = s.startsWith('⁻¹', i) ? '⁻¹' : String.fromCodePoint(s.codePointAt(i));
+  const g = ["⁻¹'", '⁻¹', "''", '∀ᶠ'].find((x) => s.startsWith(x, i)) || String.fromCodePoint(s.codePointAt(i));
   const e = GLYPH.get(g);
   if (!e) return null;
+  // f '' s: the image, only between spaces (h'' is a name). In prose neither '' nor | is read.
+  if (g === "''") return code && /\s/.test(s[i - 1] || '') && /\s/.test(s[i + 2] || '') ? e.say : null;
+  if (g === '|') {
+    // The opening bar of |x|: written directly before a term, after a space, bracket or operator.
+    // The bars of match, rcases and cases alternatives have a space after them; ||, |>. and <|> are operators.
+    if (!code) return null;
+    const prev = s[i - 1] || ' ', next = s[i + 1] || ' ';
+    if (/[\s|>)\]},;]/.test(next) || /[|<\\]/.test(prev) || /[\w')\]}]/.test(prev)) return null;
+    return e.say;
+  }
   if (g === '·') {
     const lineStart = s.lastIndexOf('\n', i - 1) + 1;
     const before = s.slice(lineStart, i);
@@ -289,9 +315,23 @@ export function highlightLean(src) {
     // Everything else, one code point at a time (glyphs keep their reading).
     const cp = String.fromCodePoint(s.codePointAt(i));
     const two = s.slice(i, i + cp.length + 1);
+    const three = s.slice(i, i + cp.length + 2);
+    if (GLYPH.has(three)) { out += glyphHtml(three, readingAt(s, i)); i += three.length; continue; }
     if (GLYPH.has(two)) { out += glyphHtml(two, readingAt(s, i)); i += two.length; continue; }
     out += GLYPH.has(cp) ? glyphHtml(cp, readingAt(s, i)) : escapeHtml(cp);
     i += cp.length;
   }
+  return out;
+}
+
+/**
+ * Emoji that Lean prints in pinned output (hint's report, synthInstance traces) shown as words on the
+ * page, for display only: the copied text and the pinned files keep Lean's text (DECISIONS/open-30-requests
+ * §16.2; the course style has no emoji). `html` is already escaped.
+ */
+const EMOJI_WORDS = [[/\u{1F389}\u{FE0F}?/gu, 'closed'], [/\u{2705}\u{FE0F}?/gu, 'ok'], [/\u{274C}\u{FE0F}?/gu, 'failed']];
+export function emojiWords(html) {
+  let out = String(html);
+  for (const [rx, w] of EMOJI_WORDS) out = out.replace(rx, `<span class="emo-w" title="Lean prints an emoji here">[${w}]</span>`);
   return out;
 }

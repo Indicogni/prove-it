@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # 20-02 core (math): `==` as congruence modulo 7. Reflexive and symmetric (transitivity is
-# supplied), not equality, and `contains` disagrees with `∈`. search = true: constants wait for DECISIONS/open-20-requests.md §3.
+# supplied), not equality, and `contains` disagrees with `∈`. Library constants: the 20-02 construct rows.
 # The witness applies `day_symm` to two days a week apart.
 expect          = "sorry day_refl day_symm day_not_lawful day_contains_not_mem day_symm_witness"
 goal            = "pass"
@@ -8,4 +8,3 @@ locked          = ["day_trans", "day_refl", "day_symm", "day_not_lawful", "day_c
 witness         = ["day_symm_witness"]
 witness_applies = { day_symm_witness = "day_symm" }
 hypotheses      = "all-used"
-search          = true

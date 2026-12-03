@@ -7,7 +7,6 @@ locked     = ["tendsto_sub'", "tendsto_sub'_witness"]
 witness    = ["tendsto_sub'_witness"]
 witness_applies = { "tendsto_sub'_witness" = "tendsto_sub'" }
 hypotheses = "all-used"
-search     = true # until DECISIONS/open-35-construct-rows.md lands
 tactics_require = { "tendsto_sub'" = ["filter_upwards"] }
 # The library's own laws and the continuity route around filter_upwards are refused item-wide,
 # helpers included (AUDIT-LOG/35, fixer round 1).

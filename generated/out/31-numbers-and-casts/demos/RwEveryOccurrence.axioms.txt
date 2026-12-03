@@ -1,0 +1,2 @@
+theorem RwEveryOccurrence.rw_all: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem RwEveryOccurrence.rw_second: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

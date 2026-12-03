@@ -1,0 +1,5 @@
+def Hook30031.EuclidsClaim: axioms: propext (within the allow-list)
+def Hook30031.ProductPlusOneIsPrime: axioms: propext (within the allow-list)
+theorem Hook30031.euclid_number_factors: axioms: propext (within the allow-list)
+theorem Hook30031.euclid_number_not_prime: axioms: propext (within the allow-list)
+theorem Hook30031.not_productPlusOneIsPrime: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

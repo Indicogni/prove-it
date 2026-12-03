@@ -22,3 +22,7 @@ Each of the four items sets `search = true` with the comment "constants wait for
 ## Request
 
 Add rows for `Array.foldl_toList` (20-05), `List.mem_cons_self` and `List.mem_cons_of_mem` (20-02 or 20-review), next to the §3 list. When every constant an item uses has a row, the item can drop `search = true`: the gate and twin need §3's 20-05 row only.
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved: `Array.foldl_toList` at 20-05; `List.mem_cons_self` and `List.mem_cons_of_mem` at 20-02 (not 09-02: Gate 09's mutant M6 and its README rely on check 12 refusing `List.mem_cons_self` there). `search = true` dropped from the gate, twin, review and 20-ai1; all pass. Chapter applied.

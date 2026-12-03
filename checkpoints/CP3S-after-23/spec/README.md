@@ -10,7 +10,9 @@ lesson: 23-05
 
 ## Requirement
 
-An API gateway sits in front of a fleet of backend servers. For each request it looks up the backend that serves the request's route, and it reserves memory pages for the body before reading it from the network. You state what the lookup must do, and repair the page count, which miscounts huge bodies.
+An API gateway, the service that receives every request first and passes it on, sits in front of a fleet of backend servers. For each request it looks up the backend that serves the request's route, and it reserves memory pages for the body before reading it from the network. You state what the lookup must do, and repair the page count, which miscounts huge bodies.
+
+**Terms used here.** An *API* is the set of requests a program accepts from other programs; the *API gateway* passes each request on to one of the *backend* servers that do the work. A request's *route* names the service it asks for, here a number. Its *body* is the data it carries. A *page* is a fixed-size block of memory, here 4096 bytes. *Content-Length* is a header, a labelled line at the start of the request, that states the size of the body in bytes. The sender chooses it, so any value up to the largest `UInt64` can arrive.
 
 **Part A.** The routing table is a list of `(route, backend)` pairs, newest first. The supplied `route r table` returns `some b`, the backend `b` of an entry for route `r`, or `none`. Write `spec f`, what any lookup `f` must do for every route and every table: it is **sound** (the answer is `none`, or the backend of an entry whose route is `r`) and **complete** (if the table has an entry for `r`, the answer is not `none`). Then prove `spec route`. The grader decides your statement on hidden pairs of a route and a table, for wrong versions of `route` written from real lookup bugs and made by small systematic changes, and it must be false for each. Say what a correct answer satisfies, not how to compute one.
 

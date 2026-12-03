@@ -216,3 +216,16 @@ Cross-reference: §1 (third bullet) and `DECISIONS/open-engine-branches.md` §2,
 
 **Request.** A construct requirement for explicit application, for example `constructs_require = { on_reals_spelled_out = ["explicit-app"] }` matching the `@` term syntax (`Lean.Parser.Term.explicit`).
 
+## Site owner, 2026-12-02 (branch round): resolution
+
+§3: 30-03 uses Name Forge (see `open-engine-branches.md` §4). §4: `{{name X}}` now resolves in a Mathlib-branch lesson when a demo or example of the chapter pins `#check X` under `#guard_msgs`; it links to that pinned card, with the pinned type as its title (tried on 30-02's `le_antisymm` row). The chapter may switch its code spans back. §16.2: emoji in pinned output render as `[closed]`, `[ok]` and `[failed]` (copy text unchanged), and ` ```lean src=<path> lines=<a>-<b> ` with an empty body shows an excerpt of the file, for the shorter trace in 30-04. §6 (hierarchy-slice renderer, optional) is not built.
+
+## Integrator, branch fixes (2026-12-02)
+
+§1 and §16.1 resolved. `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). The optional warm-up rows of §1 landed at 30-02 (`mul_comm`, `mul_pos`, `sq_nonneg`, `lt_of_le_of_lt`, `le_of_lt`, `sub_nonneg`, `max_le`, `max_le_iff`, `add_le_add_left`, `add_le_add_right`, `le_refl`, `le_trans`); chapter 30 items keep `search = true` (finding the name is their task; the warm-ups without it were refused on `two_mul_le_add_sq`, `mul_add`, `Nat.prime_def` and similar). Restore applied: the `^` sentences are gone from the 03-ex2, 03-st, gate, twin and review READMEs and from hints 30-gate 2, 30-gate-twin 2, 30-03-ex2 and 30-review; 30-01 says that `^` is read "to the power" and typed `^`, and that learners may write it. §15.3: no v2 lesson URL was ever deployed (`main` carries v1 only), so no redirect is needed for the old 30-01 and 30-04 slugs. §15.4: 30-01 and 30-03 keep I158 and I28 beside I158b and I28b (the lessons use the originals as the core-path recall before the variant); no placement changed. §15.5 and §5: M10 and M82 truths reworded as proposed; AUTHORING §12.12 now points at `30-meeting-mathlib/demos/UseLeavesAGoal#u1`. §12: the CI `math` job runs Gate 30 attacks (`node scripts/ci/gate-attacks.mjs --math`). Chapter applied.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1 (`Not`): the argument of `push` is exempt from the constant walk (`Grade.headArgumentTactics`), so `push Not` needs no row for `Not` (selftest row 274). Items that set `search = true` only for `Not` may drop it.
+- §2: an untagged single-position error ("unknown tactic") is a parse error for the verdict as for the "elaborated:" line, and kind `unknown-tactic` exists. Applied: `demos/NoMathlibNoUse.check.toml` is `expect = "parse-error unknown tactic"` and passes.
+- §10: see open-23-05-lab-max-recursion.md and open-20-requests.md §7 (`closed-with-sorry`).

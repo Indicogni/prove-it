@@ -120,7 +120,9 @@ def planMutation (c : Ctx) (cfg : CheckConfig) (f : ItemFiles) (m : MutationSpec
   let pre := if ns.isEmpty then "" else ns ++ "."
   let implShort := (m.impl.splitOn ".").getLastD m.impl
   let base : MutationPlan := { gradedFragment := "", challengeFragment := "", rows := #[],
-                               specFull := pre ++ m.spec, implShort, forbid := #[pre ++ implShort],
+                               -- the full dotted name: `Meter.record`, never `record` alone
+                               -- (open-25-02-mutation-dotted-impl, open-25-03-mutation-dotted-impl)
+                               specFull := pre ++ m.spec, implShort, forbid := #[pre ++ m.impl],
                                problems := #[] }
   let lines := Text.splitLines solution
   let some (a, b) := Mutation.implBlock? lines m.impl

@@ -106,3 +106,17 @@ Lesson builders may remove constants their lesson does not use and add others in
 **What the chapter does now.** The candidate is replaced by `rw [isAllowed, List.contains_iff_mem] at h`, whose generated result at `m1` is the instance failure the lesson teaches ("failed to synthesize instance of type class / LawfulBEq DerivedId"). `./prove dev labs 20-programs-that-do-things/demos/AllowListMoves` regenerated the file.
 
 **Request.** Engine owner: `./prove dev labs` should refuse or flag a candidate whose recorded message contains "internal exception", or run the candidate as the editor elaborates it so that the learner's message is recorded.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§6 landed: inline code in lesson prose (`p`, `li`, table cells, `blockquote`) keeps runs of spaces (`white-space: pre-wrap`, at zero specificity so code-only table cells keep their one-line rule); checked at 390 px in headless Chrome. 20-04 may now write the log line as inline code.
+
+## Integrator, branch fixes (2026-12-02)
+
+§3 resolved: the per-lesson rows of §3 and of `open-20-0N-constructs.md` landed (reading-only rows for `forIn`, `ForIn`, `ForInStep*`, `List.forM`, `s!`, `ReflBEq`, `instBEqOfDecidableEq`, `instLawfulBEq`, `IO.*` and the others named reading only), with `List.mem_cons_self` and `List.mem_cons_of_mem` at 20-02, `max` at 20-04 and `Option.or` at 20-05 (the gate and twin folds name it). `search = true` is gone from every chapter 20 item except 20-03-ex1; `./prove check chapters/20-programs-that-do-things --reference`: "69 passed, 13 as expected, 0 not met". §4: `part: ""` confirmed as the convention for branch chapters (AUTHORING §7.3). Code spans of registered names became `{{name …}}` at first mention. Chapter applied.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: kinds `cannot-mutate` (text prefix "Variable `") and `do-not-monad` ("invalid `do` notation") are generated from `tools/registry/core/Kinds.lean`; `demos/CannotMutate.lean` and `demos/NeedsIdRun.lean` may switch to `expect = "error cannot-mutate"` / `"error do-not-monad"` and feed `:::read-the-error`.
+- §2: landed. `doFor`, `doForDecl` (key `for … in … do`), `doReassign`, `letIdDeclNoBinders` (key `let mut`) are registered at 20-01 with demo regions. Real tree: 20-01-ex1, 20-01-ex2 and 20-01-st `--reference` → "goal met: pass … constructs within the 20-01 policy" (AUDIT-LOG/20.md). `./prove dev constructs --check` now fails while a token scheduled on a path is unregistered.
+- §7: `./prove dev labs` reports a candidate whose message holds "internal exception" as a model problem; a candidate that hits the recursion or heartbeat limit is recorded as `error` with Lean's message instead of stopping the run; a candidate that closes the goal with `sorry` is recorded `closed-with-sorry` (shown "closed with sorry: not a proof").

@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [injection]
-constructs: []
+constructs: [List.append_inj, "rfl pattern"]
 requires: []
 lens: both
 lab: proof-theater
@@ -60,7 +60,7 @@ feedback: z | A constructor computes nothing: it stores its argument, so equal b
 ## LAB
 
 :::lab proof-theater model=24-round-trips/examples/TakeExactLemmas caption="What you're looking at: two facts about takeExact, each proved by induction, and one step of takeExact read back from its answer. Watch the hypothesis h lose one constructor at each injection."
-Step through `takeExact_append` first: before the `show` line, ask why no row of `takeExact` fits the goal yet. Then step through `takeExact_cons_some`. At `injection h with hpair`, settle the second prediction; at `injection hpair with h1 h2`, cover the next state and predict `h1` and `h2`. Last, `takeExact_sound`. Its `induction` line is one step whose card sums up the whole block below it, so step on to `| succ n ih =>`, where the second case opens, and read the hypothesis `ih` there. Which variables does it start with `∀` over?
+Step through `takeExact_append` first: before the `show` line, ask why no row of `takeExact` fits the goal yet. Then step through `takeExact_cons_some`. At `injection h with hpair`, settle the second prediction; at `injection hpair with h1 h2`, cover the next state and predict `h1` and `h2`. Last, `takeExact_sound`. Its `induction` line shows the two cases it opens; read the hypothesis `ih` in the `succ` case. Which variables does it start with `∀` over?
 :::
 
 :::reveal a

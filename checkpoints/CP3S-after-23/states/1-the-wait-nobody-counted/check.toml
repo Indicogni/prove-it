@@ -2,9 +2,9 @@
 # Maintainer notes (not learner text) are in the protected mirror, never here, because this
 # file ships to learners (DECISIONS/open-CP1-integrator-requests.md §8):
 # solutions/checkpoints/CP3S-after-23/states/1-the-wait-nobody-counted/ANSWERS.toml
-expect     = "sorry retryAll_waits retryAll_waits_witness"
+expect     = "sorry retryAll_waits retryAll_waits_witness backoffWait_total"
 goal       = "pass"
-locked     = ["retryAll_waits"]
+locked     = ["retryAll_waits", "backoffWait_total"]
 witness    = ["retryAll_waits_witness"]
 hypotheses = "all-used"
 banned     = "gate"

@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [gcongr, linear_combination, ring_nf, nth_rw]
-constructs: []
+constructs: [mul_le_mul_of_nonneg_right, pow_le_pow_left₀, div_le_div_iff₀]
 requires: []
 lens: both
 lab: proof-theater
@@ -121,7 +121,7 @@ info: mul_le_mul_of_nonneg_right.{u_1} {α : Type u_1} [Mul α] [Zero α] [Preor
 Its letters differ from yours: `hbc` is the inequality and `ha : 0 ≤ a` the side condition on the factor. The case name `ha` after commit a is this argument's name: the side condition `gcongr` could not supply.
 
 :::lean src=math/chapters/31-numbers-and-casts/demos/GcongrBuildsATerm.lean
-`gcongr` builds a proof term from monotonicity lemmas, `mul_le_mul_of_nonneg_right` for a factor and `pow_le_pow_left₀` for a square. The steps below say how it finds their goals and which it closes.
+`gcongr` builds a proof term from monotonicity lemmas, {{name mul_le_mul_of_nonneg_right}} for a factor and {{name pow_le_pow_left₀}} for a square. The steps below say how it finds their goals and which it closes.
 :::
 
 ### How gcongr reads a goal
@@ -145,7 +145,7 @@ Position is everything. `demos/GcongrWrongShape.lean` gives `gcongr` a true stat
 
 :::expected 31-numbers-and-casts/demos/GcongrWrongShape
 
-Both tops are `*`, so `gcongr` paired the parts by position: `c` with `b`, and `a` with `c`. The goals `c ≤ b` and `a ≤ c` are main goals that compare the wrong parts; `0 ≤ a` and `0 ≤ b` are side conditions: when both factors of a product change, the lemma behind it (a variant of `mul_le_mul`) needs them nonnegative, since `-3 ≤ 1` twice over, multiplied, would give `9 ≤ 1`. `gcongr` compares shapes, not values. The fix puts the parts in the same places first: `examples/GcongrShapes.lean` rewrites `b * c` as `c * b` with `mul_comm`, and the goal becomes:
+Both tops are `*`, so `gcongr` paired the parts by position: `c` with `b`, and `a` with `c`. The goals `c ≤ b` and `a ≤ c` are main goals that compare the wrong parts; `0 ≤ a` and `0 ≤ b` are side conditions: when both factors of a product change, the lemma behind it (a variant of `mul_le_mul`) needs them nonnegative, since `-3 ≤ 1` twice over, multiplied, would give `9 ≤ 1`. `gcongr` compares shapes, not values. The fix puts the parts in the same places first: `examples/GcongrShapes.lean` rewrites `b * c` as `c * b` with {{name mul_comm}}, and the goal becomes:
 
 :::state 31-numbers-and-casts/examples/GcongrShapes@m1 after
 
@@ -197,7 +197,7 @@ In `two_requests`, `gcongr` pairs `t` and `u` with `b` and closes both with the 
 :::
 
 :::deeper Why `a * a` and not `a ^ 2` in the chain?
-Statements may use `^`, but your own proof lines cannot write it yet: the course has not given `^` a row of its own on the math paths, and the checker refuses it in your text. Until it does, write squares in your own lines as `x * x`, or pass `sq_nonneg (…)` as a term, as `hsq` does; Lean writes the `^` in the state for you. The one-line proof below keeps chapter 30's `^` statement, because its proof line has no square in it.
+Either form works in your own lines. This chain keeps the products of its statement, because each link of a `calc` must match the form of the goal it closes; `sq_nonneg (…)` passed as a term gives the square in `^` form, and Lean writes it that way in the state. The one-line proof below keeps chapter 30's `^` statement.
 :::
 
 :::fold Write something before opening: a calc chain has an = link and then a ≤ link. What relation does the whole chain prove?
@@ -211,7 +211,7 @@ From the two-square inequality to AM–GM: for x, y ≥ 0, put a = √x and b = 
 The lab's last proof is one line, `linarith [sq_nonneg (a - b)]`, and the chain is the same proof with its steps written out for a reader to check by eye.
 
 :::deeper Why can the one-line proof be so short?
-The brackets hand `linarith` one extra fact, as they did for `nlinarith` in {{lesson 31-04}}: the lemma `sq_nonneg` applied to `a - b`. Its card:
+The brackets hand `linarith` one extra fact, as they did for `nlinarith` in {{lesson 31-04}}: the lemma {{name sq_nonneg}} applied to `a - b`. Its card:
 
 ```lean
 /--
@@ -330,7 +330,7 @@ Before you have filled anything in, the Warm-up reports its starter state:
 
 **Warm-up** (`31-05-ex1`): two proofs are worked for you, one with `gcongr` and one with `linear_combination`. Adapt them: multiply both sides, square both sides, find the other unknown of the same system, and multiply an equation by an expression.
 
-**Core** (`31-05-ex2`): blank proofs of the two-square inequality in mean form, "the product is at most the square of the mean", a three-variable relative of it, and the latency budget with overhead. The squares you need may have to be handed to the tactic; write them as `sq_nonneg (…)` terms or as `x * x`, not with `^`.
+**Core** (`31-05-ex2`): blank proofs of the two-square inequality in mean form, "the product is at most the square of the mean", a three-variable relative of it, and the latency budget with overhead. The squares you need may have to be handed to the tactic, as `sq_nonneg (…)` terms.
 
 **Read the proof state** (`31-05-st`, off the clock): read the goals `gcongr` left on `c * a ≤ b * c`, and choose the fix.
 

@@ -127,3 +127,11 @@ rows land: run `./prove check <ID> --reference` for every item, `./prove check -
 --reference`, `node scripts/ci/gate-attacks.mjs --only 21-gate`, `./prove dev constructs --check`,
 then apply the restore table (code spans to `{{name …}}`). Lesson 21-03 now shows `CoeFun` and
 `CoeSort` only in a `:::deeper` fold; see `open-21-integration.md` §5.
+
+## Integrator, branch fixes (2026-12-02)
+
+`abbrev` has a reading-only row at 21-02 (registry entry `abbrev`, kind `Lean.Parser.Command.abbrev`).
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Landed: the JSON block of "Request" as written, each entry with a demo region in `tools/registry/core/Constructs.lean`; `get-proof-explicit` shares the `xs[i]` key and does not count. Real tree: `./prove check chapters/21-invariants-in-types --reference` → "0 in starter state, 48 passed, 29 as expected, 0 not met"; `--gate 21 --reference` and `--twin` pass. Restore table applied (21-02 `{{name Subtype.val}}`, `{{name Subtype.property}}`; 21-03 `{{name Fin.ext}}`, `{{name Fin.val_inj}}`, `{{name Coe}}`); AUDIT-LOG/21.md has the pass lines. The `abbrev` reading-only row is the integrator's.

@@ -1,0 +1,1 @@
+theorem SetIsABox.ten_mem_evens: axioms: none (within the allow-list)

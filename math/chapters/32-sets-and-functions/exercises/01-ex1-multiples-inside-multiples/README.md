@@ -14,7 +14,7 @@ The file supplies a model, `four_sub_two`: every multiple of four is a multiple 
 
 Other honest routes pass too. A witness's equation may be proved by `ring` in place of `rfl`, and `omega` can close `six_sub_two` once `have` restates the membership as `6 ∣ n`, as in the lesson's senior accounts, because `omega` reads divisibility by a numeral. The chain is the move this item practises, so try it first.
 
-`decide`, `trivial` (which falls back on `decide`), `simp`, `simp_all`, `aesop`, `norm_num`, `exact?`, `apply?` and `hint` are turned off for this item: each one would find the answer without the reading of membership this lesson teaches.
+`decide`, `trivial` (which falls back on `decide`), `norm_cast` (which ends by trying `trivial`), `exact_mod_cast`, `simp`, `simp_all`, `aesop`, `norm_num`, `exact?`, `apply?` and `hint` are turned off for this item: each one would find the answer without the reading of membership this lesson teaches.
 
 The file is `math/chapters/32-sets-and-functions/exercises/01-ex1-multiples-inside-multiples/MultiplesInside.lean`.
 

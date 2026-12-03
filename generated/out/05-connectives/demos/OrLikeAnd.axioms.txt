@@ -1,0 +1,1 @@
+theorem OrLikeAnd.or_swap: axioms: sorryAx (uses sorry)

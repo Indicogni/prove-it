@@ -1,0 +1,1 @@
+theorem SetNotData.ncard_univ_nat: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

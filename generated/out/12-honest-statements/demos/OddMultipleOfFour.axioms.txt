@@ -1,0 +1,1 @@
+theorem OddMultipleOfFour.odd_multiple_of_four: axioms: propext, Quot.sound (within this file's allow-list)

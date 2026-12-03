@@ -13,7 +13,7 @@ constructs: []
 requires: []
 lens: both
 lab: proof-theater
-lab_model: 22-hoare-triples/examples/BsearchComplete
+lab_model: 22-hoare-triples/examples/BsearchComplete#bsearch_complete
 figures: [I79, I2203]
 recall: [22-03-a, 12-01-a, 08-05-a]
 skills: [intent, evidence]
@@ -75,8 +75,8 @@ feedback: w | That statement is false for `bsearch` as well: on values out of or
 
 ## LAB
 
-:::lab proof-theater model=22-hoare-triples/examples/BsearchComplete caption="What you're looking at: the binary search proved sound and complete, step by step, with Lean's goals at each step. Step with Next and Previous (or the arrow keys)."
-The lab opens on `bsearch` itself, whose steps are the small proofs inside the function. Pick `BsearchComplete.bsearch_complete` in the declaration menu: the completeness theorem of commit b, for the original `bsearch`. Its first line, `fun_induction` ({{lesson 08-05}}), opens one case for each way a call of the search can end. Before you pass it, predict how many cases appear and which of them will need `hSorted`, the hypothesis that the array is sorted. Then read the hypothesis `ih` in each case that calls the search again: which window does it talk about?
+:::lab proof-theater model=22-hoare-triples/examples/BsearchComplete#bsearch_complete caption="What you're looking at: the completeness proof of bsearch, one tactic at a time. Its goals are long: after apply ih, choose case3.hhi or another case in the case menu to read one goal at a time."
+The lab opens on `BsearchComplete.bsearch_complete`, the completeness theorem of commit b, for the original `bsearch`. Its first line, `fun_induction` ({{lesson 08-05}}), opens one case for each way a call of the search can end. Before you pass it, predict how many cases appear and which of them will need `hSorted`, the hypothesis that the array is sorted. Then read the hypothesis `ih` in each case that calls the search again: which window does it talk about?
 :::
 
 :::reveal a

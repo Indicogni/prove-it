@@ -1,0 +1,3 @@
+def JumpBackStuck.length: axioms: none (within this file's allow-list)
+def JumpBackStuck.pairs: axioms: none (within this file's allow-list)
+theorem JumpBackStuck.pairs_le: axioms: propext, sorryAx, Quot.sound (uses sorry)

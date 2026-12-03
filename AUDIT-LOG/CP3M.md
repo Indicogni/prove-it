@@ -124,3 +124,26 @@ The curriculum asks for "killing two mutants"; AUTHORING §5.1 kind 5 asks for a
 | prose lint (`.prove-out/scratch/cp3m/bin/lintdocs.mjs`), `answer-leak-lint.mjs`, `fixture-lint.mjs` | "30 files, 0 errors, 0 warnings"; 0 errors; 0 errors |
 | `./prove dev gen --check` | up to date |
 | `node site/build.mjs` | "lint: 1 errors": `chapters/26-state-machines/lessons/00-…` (another builder's), none in CP3-M; the page builds with the anchors above and `/x/CP3M-…` redirects for every part |
+
+### CP3-M fixer: placement and generated time · 2026-12-02 · not yet committed
+
+- Reviewer role: fixer agent, on one merged minor finding (site QA "README says the paths place CP3-M after chapter 36", with `DECISIONS/open-CP3M-requests.md` §6 and §9).
+- Scope: `site/paths.json` (the `software`, `math` and `math-express` branch steps); `site/lib/md.mjs`, `site/build.mjs` (`{{time CPn}}`, `checkpointTime`, the typed-total check), `site/test/lib.test.mjs`; `math/checkpoints/CP3M-after-33/README.md`, `checkpoints/CP3S-after-23/README.md`, `checkpoints/CP2-after-12/README.md` with the front matter of its `transfer/`, `classify/`, `review/` and `paper/` parts, `checkpoints/CP1-after-07/README.md` and `review/REVIEW.md`; AUTHORING §3.2 and §4.2, `site/README.md`; `DECISIONS/open-CP3M-requests.md` (resolution of §6 and §9).
+
+**Accepted.**
+
+- (Placement.) Reproduced: `paths.json` listed CP3-M after the step of chapters 30 to 36 and CP3-S after 20 to 26, while the engine (`addSteps`) and the site (`lib/paths.mjs`) insert a checkpoint after the last lesson of its `after` chapter, so `./prove path math --list` and the pager already put CP3-M between 33-05 and 34-01. Fixed at the root: the chapter steps are split at the checkpoint (20 to 23, CP3-S, 24 to 26; 30 to 33, CP3-M, 34 to 36), with `exclude` and `lens_lessons` going with their chapters. Every path's expanded step list (`lib/paths.mjs`, scratch `cp3m-fix/expand.mjs`) compared equal before and after. CURRICULUM §4.8 and the AUTHORING diagram already said 23 and 33; no ruling needed. README: "The paths place it after chapter 33, before chapter 34."
+- (Two times on the page.) `{{time CPn}}` quotes the page's generated figure; the README front matter loses `minutes: 190`, and the Time section no longer types per-part figures or a reading allowance. The page now shows one time, "2 h 49 min, the sum of the parts' own estimates". The workaround sentence ("the page shows both figures") is gone. The same for CP2 (was 170 typed, four parts untimed; now 2 h 30 min), CP3-S (185; now 3 h 5 min) and CP1 (130 and "About two hours"; now 2 h 10 min, the review's 15 minutes moved from the table into its front matter), because the build now refuses a checkpoint README with `minutes`.
+
+**Verification.**
+
+| Command | Verdict |
+|---|---|
+| `node .prove-out/scratch/cp3m-fix/expand.mjs`, before and after | identical step lists on all six paths |
+| `./prove path math --list`, `software --list` | `… 33-05 CP3-M 34-01 …`, `… 23-05 CP3-S 24-01 …` |
+| `node site/build.mjs` | "lint: 0 errors"; CP3-M page "Time: 2 h 49 min, the sum of the parts' own estimates" and the README's `{{time CP3-M}}` renders "2 h 49 min" |
+| `node --test site/test/*.test.mjs` | 0 failed (new test: `{{time CPn}}` and its malformed forms) |
+| `./prove dev facts` (full run), `./prove dev gen`, `gen --check` | facts rewritten; gen up to date (one rerun after another builder's change made `drills/CARDS.md` stale) |
+| `./prove check --checkpoint 3M` | "6 in starter state, 0 passed, 0 not met" |
+| `./prove check --checkpoint 3M --reference`, `--twin --reference` (`PROVE_MATH_JOBS=1`) | "0 in starter state, 6 passed, 0 not met"; "CP3-M: passed (review, spec, st1, st2; …)" |
+| `./prove check --checkpoint 1`, `2`, `3S` with `--reference` (front matter added to CP1 and CP2 parts) | "CP1: passed", "CP2: passed", "CP3-S: passed" |

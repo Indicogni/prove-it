@@ -12,6 +12,7 @@ locked             = ["spec_ref"]
 learner_defs       = ["isFolded"]
 learner_statements = ["spec"]
 vocabulary         = ["Expr", "Env", "Op", "Cmp", "eval", "size", "isFolded", "Int", "Nat", "Bool", "String", "Prod", "Prod.fst", "Prod.snd", "BEq.beq", "and", "or", "not", "match", "constructors", "if", "Nat.hasNotBit"]
+vocabulary_by_name = { spec = ["Expr", "Env", "eval", "size", "isFolded", "Int", "Nat", "Bool", "Prod", "Prod.fst", "Prod.snd"] }
 mutation           = { spec = "spec", impl = "optimize", inputs = "Hidden.inputs", max = 12 }
 hidden             = "Hidden.lean"
 witness            = "none reason=spec_ref has no hypothesis; the hidden #guards pin isFolded and the mutation probes read spec on the hidden inputs"

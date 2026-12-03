@@ -10,6 +10,15 @@ remainders. -/
 theorem residue_witness : SharesResidue {-7, 0, 3, 11, 20, 26} ((5 : ℕ) : ℤ) :=
   holds_family {-7, 0, 3, 11, 20, 26} 5 (by decide) (by decide)
 
+/-- Witness: the hypotheses of `ends_counted_two_ways` can hold. The triangle: three edges on three
+vertices, edge `e` with ends `e` and `e + 1`, read mod 3. -/
+-- @lesson 34-04
+theorem ends_witness :
+    ∑ v ∈ (Finset.univ : Finset (Fin 3)),
+        ((Finset.univ : Finset (Fin 3)).filter (fun e => v ∈ ({e, e + 1} : Finset (Fin 3)))).card =
+      2 * (Finset.univ : Finset (Fin 3)).card :=
+  ends_counted_two_ways Finset.univ Finset.univ (fun e => {e, e + 1}) (by decide) (by decide)
+
 /-- Witness: the hypothesis of `odd_degree_even` can hold. The graph on two vertices with one
 edge: each vertex has degree 1, the degrees add up to `2 * 1`. -/
 -- @lesson 34-04
@@ -49,13 +58,22 @@ theorem no_share_seven : ¬ SharesResidue ((Finset.range 7).image (fun i : ℕ =
 theorem share_six : SharesResidue ((Finset.range 7).image (fun i : ℕ => (i : ℤ))) ((6 : ℕ) : ℤ) :=
   holds_family _ 6 (by decide) (by decide)
 
-/-- Part 4 on the graph with two vertices and no edge: the degrees add up to `2 * 0`. -/
+/-- Part 4a says something: edges with two ends each never have degrees adding up to 7. -/
+-- @lesson 34-04
+theorem ends_sum_ne_seven {V E : Type} [DecidableEq V] (verts : Finset V) (edges : Finset E)
+    (ends : E → Finset V) (hsub : ∀ e ∈ edges, ends e ⊆ verts)
+    (htwo : ∀ e ∈ edges, (ends e).card = 2) :
+    ∑ v ∈ verts, (edges.filter (fun e => v ∈ ends e)).card ≠ 7 := by
+  rw [ends_counted_two_ways verts edges ends hsub htwo]
+  omega
+
+/-- Part 4b on the graph with two vertices and no edge: the degrees add up to `2 * 0`. -/
 -- @lesson 34-04
 theorem odd_degree_empty :
     Even (Finset.univ.filter (fun v => Odd ((⊥ : SimpleGraph Bool).degree v))).card :=
   odd_degree_even (⊥ : SimpleGraph Bool) 0 (by decide)
 
-/-- Part 4 says something: in any finite graph, exactly one vertex of odd degree is impossible. -/
+/-- Part 4b says something: in any finite graph, exactly one vertex of odd degree is impossible. -/
 -- @lesson 34-04
 theorem odd_degree_not_one {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     (m : ℕ) (hs : ∑ v, G.degree v = 2 * m) :

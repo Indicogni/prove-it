@@ -1,0 +1,1 @@
+theorem SwapNamed.swapped_by_name: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

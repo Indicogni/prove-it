@@ -1,0 +1,2 @@
+theorem SquareOmega.square_nonneg: axioms: sorryAx (uses sorry)
+theorem SquareOmega.square_nonneg': axioms: propext (within this file's allow-list)

@@ -50,7 +50,7 @@ answer: y) `Split.ofPercent` and every theorem that uses one of its values.
 - x: A theorem about `(Split.ofPercent 150).canary` mentions `Split.ofPercent`, and `#print axioms` follows every name a theorem uses, down to the `sorry` in its body (03-03 Holes and what they cost). The warning appears once, on the definition; the dependency reaches every theorem built on it.
 - z: `#print axioms` does not run the program; it reads the definitions and proofs Lean checked. Erasure happens later, in the compiler, and it removes the proof term, not the fact that a promise was never kept.
 
-## 21-05 · Inside the type or beside it
+## 21-05 · Inside or beside the type
 
 **21-05-a.** You hold `pool : Pool cap` and `h : cap = 3`, and the goal is `pool.inUse ≤ 3`. You run `rw [h] at pool`. What does the context hold afterwards?
 answer: y) Two pools: the old `pool : Pool cap`, which the goal mentions, and a new `pool : Pool 3`.

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # 20-04 core: blank proof from a statement; the learner states the helper lemmas about
-# Summary.merge in `helpers`. constants wait for DECISIONS/open-20-requests.md §3 (the list lemmas
+# Summary.merge in `helpers`. constants: the 20-04 construct rows (the list lemmas
 # and the lemmas about `max` are requested in DECISIONS/open-20-04-constructs.md). names_used asks
 # the proof of summarize_append to use merge_assoc, a lemma the learner states in `helpers`: review
 # round 2 found that one simp_all line with an empty `helpers` passed, which skips the task of
@@ -10,5 +10,4 @@ goal       = "pass"
 locked     = ["summarize_append"]
 witness    = "none reason=no hypotheses: the statement holds for every pair of shards"
 hypotheses = "all-used"
-search     = true
 names_used = { summarize_append = ["merge_assoc"] }

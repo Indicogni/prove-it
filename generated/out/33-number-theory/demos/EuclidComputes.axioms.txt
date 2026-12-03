@@ -1,0 +1,3 @@
+def EuclidComputes.euclid: axioms: propext, Quot.sound (within this file's allow-list)
+opaque EuclidComputes.euclidMeasureOnly: axioms: sorryAx (uses sorry)
+theorem EuclidComputes.euclid_252_198: axioms: propext, Quot.sound (within this file's allow-list)

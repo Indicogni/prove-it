@@ -1,0 +1,2 @@
+def CanAffordCounterexample.canAfford: axioms: none (within this file's allow-list)
+theorem CanAffordCounterexample.canAfford_cost_le: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

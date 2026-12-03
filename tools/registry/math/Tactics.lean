@@ -29,6 +29,10 @@ example (f : ℕ → ℕ) (h : ¬ ∀ n, f n ≤ 3) : ∃ n, 3 < f n := by
 example (a b : ℕ) (h : a ≤ b) : a < b + 1 := by
   hint
 
+-- @entry simpa-math
+example (m n : ℕ) : ((m * n : ℕ) : ℝ) ≤ (m : ℝ) * n := by
+  simpa using le_refl ((m : ℝ) * n)
+
 -- @entry push_cast
 example (n : ℕ) : ((n + 1 : ℕ) : ℤ) = (n : ℤ) + 1 := by
   push_cast
@@ -176,6 +180,10 @@ example (p q : ℕ → Prop) (hp : ∀ᶠ n in Filter.atTop, p n) (hpq : ∀ n, 
     ∀ᶠ n in Filter.atTop, q n := by
   filter_upwards [hp] with n hn
   exact hpq n hn
+
+-- @entry fun_prop
+example : ContinuousOn (fun x : ℝ => x * x - x) (Set.Icc 1 2) := by
+  fun_prop
 
 -- @entry group
 example {G : Type*} [Group G] (a b : G) : a * b * b⁻¹ = a := by

@@ -7,5 +7,4 @@ goal         = "pass"
 locked       = ["degree_sum_ne_seven"]
 witness      = "none reason=no hypotheses: the statement is about every finite simple graph, with instance arguments only"
 hypotheses   = "all-used"
-search       = true
 tactics_deny = ["aesop", "exact?", "apply?", "hint"]

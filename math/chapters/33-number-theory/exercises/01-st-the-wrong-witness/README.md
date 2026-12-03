@@ -20,7 +20,7 @@ Add `:<line>` to the file name, with the number of the line you want, to print t
 1. `dead_step`: the anchor of the step after which no tactic could finish the proof (`a1`, `a2` or `a3`).
 2. `right_witness`: the witness that works, written with the `c` that `obtain` named, in Lean notation.
 
-Then open `WitnessFix.lean`. Its first line, the teammate's `obtain`, is supplied. Finish the proof inside the GAP with your witness. `exact?`, `apply?`, `hint` and `aesop` are turned off here: each could find a library lemma in place of the witness.
+Then open `WitnessFix.lean`. Its first line, the teammate's `obtain`, is supplied. Finish the proof inside the GAP with your witness. `exact?`, `apply?`, `hint` and `aesop` are turned off here: each could find a library lemma in place of the witness. So are `simp`, `simp only`, `simp_all` and `norm_num`, which can close the goal after `obtain` without a witness being named.
 
 Files: `math/chapters/33-number-theory/exercises/01-st-the-wrong-witness/WitnessFix.lean` and `ANSWERS.toml` beside it.
 

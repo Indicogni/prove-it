@@ -9,4 +9,3 @@ locked     = ["four_plus_tendsTo"]
 witness    = "none reason=the statement has no hypotheses"
 hypotheses = "all-used"
 names_used = { four_plus_tendsTo = ["tendsTo_add", "tendsTo_const_mul"] }
-search     = true # until DECISIONS/open-35-construct-rows.md lands

@@ -1,0 +1,1 @@
+theorem HoleNamesItsType.pair_hole: axioms: sorryAx (uses sorry)

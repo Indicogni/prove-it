@@ -1,0 +1,2 @@
+theorem NamesInScope.nameless: axioms: none (within the allow-list)
+theorem NamesInScope.same_statement: axioms: none (within the allow-list)

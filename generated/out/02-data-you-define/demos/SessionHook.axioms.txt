@@ -1,0 +1,7 @@
+inductive SessionHook.Session: axioms: none (within this file's allow-list)
+def SessionHook.current: axioms: none (within this file's allow-list)
+def SessionHook.Session.expired: axioms: none (within this file's allow-list)
+def SessionHook.Session.loggedIn: axioms: none (within this file's allow-list)
+constructor SessionHook.Session.mk: axioms: none (within this file's allow-list)
+recursor SessionHook.Session.rec: axioms: none (within this file's allow-list)
+def SessionHook.Session.revoked: axioms: none (within this file's allow-list)

@@ -1,0 +1,1 @@
+theorem TrivialPair.pair_by_trivial: axioms: none (within the allow-list)

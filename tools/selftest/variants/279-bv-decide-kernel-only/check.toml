@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Planted item: a `bv_decide` proof graded under `axioms = "bv_decide"` (rows 278, 279).
+expect  = "sorry midSafe_in_range"
+goal    = "pass"
+locked  = ["midSafe_in_range"]
+witness = ["hyps_sat"]

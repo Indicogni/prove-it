@@ -9,5 +9,4 @@ locked          = ["quotientIfDivides_of_dvd", "quotientIfDivides_of_dvd_witness
 witness         = ["quotientIfDivides_of_dvd_witness"]
 witness_applies = { quotientIfDivides_of_dvd_witness = "quotientIfDivides_of_dvd" }
 hypotheses      = "all-used"
-search          = true
 tactics_deny    = ["exact?", "apply?", "hint", "aesop"]

@@ -202,7 +202,14 @@
       "introduces": [],
       "constructs": [
         "let mut",
-        "for … in … do"
+        "for … in … do",
+        "forIn",
+        "ForIn",
+        "ForInStep",
+        "ForInStep.yield",
+        "ForInStep.done",
+        "List.forM",
+        "s!"
       ],
       "requires": [],
       "misconceptions": [
@@ -233,7 +240,23 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "LawfulBEq",
+        "LawfulBEq.eq_of_beq",
+        "ReflBEq",
+        "ReflBEq.rfl",
+        "List.contains",
+        "List.elem",
+        "List.mem_of_elem_eq_true",
+        "List.contains_iff_mem",
+        "List.contains_iff_exists_mem_beq",
+        "instBEqOfDecidableEq",
+        "instLawfulBEq",
+        "Float",
+        "beq_iff_eq",
+        "List.mem_cons_self",
+        "List.mem_cons_of_mem"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -263,7 +286,25 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Std.HashMap",
+        "Std.HashMap.insert",
+        "Std.HashMap.getD",
+        "Std.HashMap.getD_insert_self",
+        "Std.HashMap.getD_insert",
+        "EquivBEq",
+        "LawfulHashable",
+        "Array.modify",
+        "Array.size_modify",
+        "Array.size_push",
+        "Array.set",
+        "Array.replicate",
+        "dbgTraceIfShared",
+        "Array.toList_modify",
+        "instEquivBEqOfLawfulBEq",
+        "instLawfulHashableOfLawfulBEq",
+        "PartialEquivBEq"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -293,7 +334,20 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "List.nil_append",
+        "List.cons_append",
+        "Nat.zero_max",
+        "Nat.max_assoc",
+        "String.splitOn",
+        "ToString.toString",
+        "IO.print",
+        "IO.getStdout",
+        "IO.RealWorld",
+        "IO.eprintln",
+        "IO.getStderr",
+        "max"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -323,7 +377,24 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "List.foldl",
+        "List.foldl_cons",
+        "List.foldl_nil",
+        "List.foldl_append",
+        "List.range",
+        "List.range_succ",
+        "List.sum",
+        "List.sum_cons",
+        "apply_ite",
+        "Array.forIn_pure_yield_eq_foldl",
+        "Array.foldl_toList",
+        "List.exists_mem_of_ne_nil",
+        "Array.forIn_toList",
+        "List.forIn_cons",
+        "List.forIn_nil",
+        "Option.or"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [

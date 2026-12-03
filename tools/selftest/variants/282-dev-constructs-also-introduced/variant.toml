@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "`dev constructs` reads a construct row's `also_introduced_in` entries as introductions of their own (before, the generated registry dropped them: `termination_by` at 33-02 on math-express); an unregistered item named only there is reported at that entry's lesson"
+item    = "05-01-ex1"
+command = "dev constructs --check"
+target  = "none"
+dest    = "generated"
+exit    = 1
+message = 'problem: `zz-also` is scheduled at 05-02 on a path but has no entry'
+owner   = "CLI"

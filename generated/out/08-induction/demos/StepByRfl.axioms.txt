@@ -1,0 +1,2 @@
+def StepByRfl.double: axioms: none (within this file's allow-list)
+theorem StepByRfl.double_eq: axioms: sorryAx (uses sorry)

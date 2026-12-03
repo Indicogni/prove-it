@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Pass rule of `./prove check --capstone blueprint` (tools/Prove/Sets.lean): one option of the
-# menu passes. This release ships option (a), `primes`; options (b) to (d) join the list as their
-# part folders land (CURRICULUM §4.12, AUTHORING §16 cut order). The AI hand-off answers sit in the
-# option's own part, because the agent's reply answers that option's statements.
-one_of = [["primes"]]
+# menu passes. This release ships options (a), `primes`, and (b), `monotone` (ruling
+# DECISIONS/0008-owner-rulings-blueprint-menu.md); (c) and (d) join the list as their part folders
+# land. The AI hand-off answers sit in each option's own part, because the agent's reply answers
+# that option's statements.
+one_of = [["primes", "monotone"]]

@@ -19,7 +19,7 @@ answer: y) `Set.ncard_le_ncard`, for sets.
 ## 34-02 · Big operators
 
 **34-02-a.** `∑ i ∈ Finset.range 4, i` adds `i` for every `i` in `Finset.range 4` (34-01 Finite sets and their sizes). What does `#eval` print for it?
-answer: {{fact 34-combinatorics/demos/RangeStopsBefore#sum4 eval}}
+answer: 6
 
 
 **34-02-b.** In the step case of an induction about a sum, `ih` mentions `∑ i ∈ Finset.range (k + 1), i` and the goal mentions `∑ i ∈ Finset.range (k + 1 + 1), i`. Is using `ih` here circular?
@@ -38,13 +38,13 @@ answer: z) An error: `rw` finds nothing to rewrite.
 - y: The lemma and the goal look alike, but looking alike is not enough: `rw` needs the lemma's left side, a `Finset` membership, and the goal holds a membership in the `Set` `↑(Finset.range 4)`. Nothing is rewritten, and nothing simplifies the function application either.
 
 **34-03-b.** You `apply` the lemma to the goal `∃ i ∈ Finset.range 5, ∃ j ∈ Finset.range 5, i ≠ j ∧ a i % 4 = a j % 4`, and you choose the holes with `(t := Finset.range 4)`. How many goals are open after that line?
-answer: {{fact 34-combinatorics/examples/FiveNumbers#a1 goals_after}}
+answer: 2
 
 
 ## 34-04 · Double counting
 
 **34-04-a.** Look at every subset A of `Finset.range 4`, and at every element x of A. Count the pairs (x, A) where x lies in A. For example, (2, {0, 2}) is one such pair, and (1, {0, 2}) is not. How many pairs are there?
-answer: {{fact 34-combinatorics/demos/SubsetIncidences#bySubsets eval}}
+answer: 32
 
 
 **34-04-b.** At a party, some pairs of guests shake hands, each pair at most once. Nobody shakes their own hand. Which of these numbers must be even, whatever happened at the party?
@@ -63,5 +63,5 @@ answer: x) `∀ n ∈ Finset.range 30, n.choose 2 * 2 = n * (n - 1)`
 - w: `Set ℕ` is a predicate (34-01 Finite sets and their sizes): `{1, 2, 3}` is the rule "is 1, 2 or 3", not a list Lean can walk through. Lean finds no `Decidable` instance for this subset claim. The same claim about `Finset ℕ` is decided at once.
 
 **34-05-b.** `k` is a natural number, and `hk : k ∈ Finset.range 3` is a hypothesis. The tactic `fin_cases hk` does a proof by cases on `hk`. How many goals are open right after it?
-answer: {{fact 34-combinatorics/examples/BinomialSmall#c1 goals_after}}
+answer: 3
 

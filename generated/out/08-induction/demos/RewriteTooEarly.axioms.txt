@@ -1,0 +1,2 @@
+def RewriteTooEarly.seats: axioms: none (within this file's allow-list)
+theorem RewriteTooEarly.seats_eq: axioms: sorryAx (uses sorry)

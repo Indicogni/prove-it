@@ -1,0 +1,2 @@
+def ProgressionStuck.prog: axioms: none (within this file's allow-list)
+theorem ProgressionStuck.prog_odd: axioms: sorryAx (uses sorry)

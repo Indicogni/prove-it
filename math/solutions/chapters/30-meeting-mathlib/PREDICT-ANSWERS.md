@@ -58,7 +58,7 @@ answer: y) Lean, by a search for each one; the line fails if a search fails.
 - w: `ℝ` is a type, not a class, and the type inherits nothing. Each requirement is answered by a value, an instance, that Lean finds by searching. The lesson shows each one by name.
 
 **30-04-b.** With bytes, `a = 1` and `b = 200`. What does the left side of the two-squares inequality, `2 * a * b`, evaluate to?
-answer: {{fact 30-meeting-mathlib/demos/BytesWrap#e3 eval}}
+answer: 144
 
 
 ## 30-05 · Hidden differences

@@ -1,0 +1,3 @@
+def SimpLoop.double: axioms: none (within the allow-list)
+theorem SimpLoop.double_eq: axioms: propext, Quot.sound (within the allow-list)
+theorem SimpLoop.two_mul_eq: axioms: propext, Quot.sound (within the allow-list)

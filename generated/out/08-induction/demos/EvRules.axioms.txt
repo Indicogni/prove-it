@@ -1,0 +1,8 @@
+inductive EvRules.Ev: axioms: none (within the allow-list)
+theorem EvRules.four: axioms: none (within the allow-list)
+constructor EvRules.Ev.add_two: axioms: none (within the allow-list)
+recursor EvRules.Ev.rec: axioms: none (within the allow-list)
+constructor EvRules.Ev.zero: axioms: none (within the allow-list)
+constructor EvRules.Ev.below.add_two: axioms: none (within the allow-list)
+recursor EvRules.Ev.below.rec: axioms: none (within the allow-list)
+constructor EvRules.Ev.below.zero: axioms: none (within the allow-list)

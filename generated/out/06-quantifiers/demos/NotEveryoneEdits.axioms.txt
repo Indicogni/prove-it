@@ -1,0 +1,1 @@
+theorem NotEveryoneEdits.not_everyone_edits: axioms: sorryAx (uses sorry)

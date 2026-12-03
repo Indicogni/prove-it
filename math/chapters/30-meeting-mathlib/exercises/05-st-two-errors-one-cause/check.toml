@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 # 30-05-st read the state. The questions in ANSWERS.toml are about the pinned messages of
-# demos/NatSubHasNoGroup.lean and demos/HiddenDifferences.lean; answers are in the protected
-# mirror. The proof restates the teammate's goal over the integers. `omega`, which handles casts
-# from ℕ to ℤ, the search tactics, bare `simp`, `simp_all`, `decide` and `grind` are off.
+# demos/NatSubHasNoGroup.lean and demos/HiddenDifferences.lean; answers are in the protected mirror.
+# The proof restates the teammate's goal over the integers. `omega`, which handles casts from ℕ to
+# ℤ, the search tactics, bare `simp`, `simp_all`, `simpa`, `decide`, `grind` and `try?` are off.
 expect          = "sorry diff_nonneg_as_int diff_nonneg_as_int_witness"
 goal            = "pass"
 locked          = ["diff_nonneg_as_int", "diff_nonneg_as_int_witness"]
@@ -10,4 +10,4 @@ witness         = ["diff_nonneg_as_int_witness"]
 witness_applies = { diff_nonneg_as_int_witness = "diff_nonneg_as_int" }
 hypotheses      = "all-used"
 search          = true
-tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]

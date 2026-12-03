@@ -1,0 +1,4 @@
+def SorrySpreads.IsEven: axioms: none (within this file's allow-list)
+theorem SorrySpreads.even_add_two: axioms: none (within this file's allow-list)
+theorem SorrySpreads.even_ten: axioms: sorryAx (uses sorry)
+theorem SorrySpreads.even_twelve: axioms: sorryAx (uses sorry)

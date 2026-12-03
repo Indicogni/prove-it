@@ -34,8 +34,14 @@ def cmdPath (c : Ctx) (args : List String) : IO UInt32 := do
     throw <| IO.userError s!"usage: ./prove path [{"|".intercalate k.pathNames.toList}] [--lens code|math|both]"
   unless ["code", "math", "both"].contains lens do throw <| IO.userError "usage: --lens code|math|both"
   let chosen ← (pathFile c).pathExists
-  writeJson (pathFile c) (Lean.Json.mkObj [("path", name), ("lens", lens)])
   let vs ← liftExceptStr "paths" (k.expand name)
+  -- `--list` only shows a path: it never sets it (open-31-engine-requests §6)
+  if args.contains "--list" then
+    let ls := (vs[0]?.getD #[]).filter (k.lesson? · |>.isSome)
+    IO.println s!"path: {name}  ({ls.size} lessons{if vs.size > 1 then s!", {vs.size} variants" else ""}); listed only, your path is still {cur}"
+    for (v, i) in vs.zipIdx do IO.println s!"variant {i + 1}: {" ".intercalate v.toList}"
+    return exitPass
+  writeJson (pathFile c) (Lean.Json.mkObj [("path", name), ("lens", lens)])
   let ls := (vs[0]?.getD #[]).filter (k.lesson? · |>.isSome)
   IO.println s!"path: {name}  lens: {lens}  ({ls.size} lessons{if vs.size > 1 then s!", {vs.size} variants" else ""})"
   -- leaving a path for one with lessons it skipped: `./prove next` walks the new path's order, so
@@ -50,8 +56,6 @@ def cmdPath (c : Ctx) (args : List String) : IO UInt32 := do
     if !extra.isEmpty then
       let shown := " ".intercalate (extra.extract 0 6).toList ++ (if extra.size > 6 then " …" else "")
       IO.println s!"note: {extra.size} lesson{if extra.size == 1 then "" else "s"} ahead on {name} {if extra.size == 1 then "is" else "are"} not on {cur} ({shown}); `./prove next` will name {if extra.size == 1 then "it" else "them"}. To keep your place, run `./prove path {cur}`."
-  if args.contains "--list" then
-    for (v, i) in vs.zipIdx do IO.println s!"variant {i + 1}: {" ".intercalate v.toList}"
   IO.println "next: ./prove next"
   return exitPass
 

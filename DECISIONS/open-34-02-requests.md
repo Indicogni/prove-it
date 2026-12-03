@@ -51,3 +51,12 @@ The product multiplies 1, 2, 3 and 4. Every sum over `Finset.range n` adds `f 0`
 **Evidence.** Gate law G1 (the sum of the first n odd numbers is n ^ 2) is proved in `math/chapters/08-induction/live/SumFormulasRing.lean` (`odd_squares`) and is the 08-02 Stretch (`chapters/08-induction/exercises/02-ex3-odd-squares/`). Chapter 34's lessons do not prove it.
 
 **Request.** The gate builder of 34 decides whether G1 stays a gate law, given that the spine already proves it (a learner may have it in their own files), or marks those files `-- @gate-leak-ok`. Recorded here so the decision is made once.
+
+## Integrator, branch fixes (2026-12-02)
+
+§4: see `open-34-gate-requests.md` (integrator): `odd_squares` is marked `-- @gate-leak-ok`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: resolved: `bigOpBinder`/`bigOpBinders` (and `extBinder`/`extBinders`) inside the notation that holds them are judged with that notation, so the `∑` row covers `∑ i ∈ Finset.range n, f i` as written (selftest row 274). The chapter restore (∑ form in 34-02-ex2, 34-02-ex3, 34-04 and Gate 34; 34-05-ex2 as a kills item) is the chapter's.
+- §2: resolved (open-21-02-one-line-marker).

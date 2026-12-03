@@ -4,7 +4,7 @@
 # ParsePorts
 Core 20-01-ex2. A service's config file lists the ports it listens on, as in `ports=80,443,8080`.
 Once the line is split at the commas, `parsePorts` turns the fields into an array of port numbers,
-or stops at the first field that is not a valid port and says why.
+or, when some fields are not valid ports, reports every one of them at once.
 -/
 namespace ParsePorts
 
@@ -13,12 +13,13 @@ namespace ParsePorts
 -- below `parsePorts`, and read Lean's answer beside it in the editor. Delete that line before you run
 -- `./prove check`: it refuses edits outside the GAPs.
 
-/-- The ports in `fields`, in order. A port is a number from 1 to 65535. At the first field that
-is not a number, the result is the error `"not a number: "` followed by the field; at the first
-number that is 0 or at least 65536, it is the error `"port out of range: "` followed by the field.
-What does a `throw` inside the loop do to the passes after it? -/
-def parsePorts (fields : List String) : Except String (Array Nat) :=
-  -- >>> GAP g1 (core): a do block: let mut ports, a for loop over fields, throw at a bad field
+/-- The ports in `fields`, in order, when every field is a port. A port is a number from 1 to
+65535. When some field is not, the result is an error: the array of one message per bad field, in
+the order of the fields, `"not a number: "` followed by the field for a field that is not a
+number, `"port out of range: "` followed by the field for a number that is 0 or at least 65536.
+Why can the loop not `throw` at the first bad field? -/
+def parsePorts (fields : List String) : Except (Array String) (Array Nat) :=
+  -- >>> GAP g1 (core): a do block: two let mut arrays, a for loop over fields, a throw after it
   sorry -- GAP
   -- <<< GAP g1
 

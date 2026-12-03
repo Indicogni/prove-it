@@ -1,0 +1,3 @@
+theorem PushCastDoesNotClose.self_eq: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem PushCastDoesNotClose.sum_cast: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem PushCastDoesNotClose.sum_cast': axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

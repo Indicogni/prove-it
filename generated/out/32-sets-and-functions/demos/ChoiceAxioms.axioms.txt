@@ -1,0 +1,4 @@
+theorem ChoiceAxioms.exists_right_inverse: axioms: Classical.choice (within the allow-list)
+def ChoiceAxioms.pick: axioms: Classical.choice (within the allow-list)
+theorem ChoiceAxioms.pick_five: axioms: Classical.choice (within the allow-list)
+theorem ChoiceAxioms.pick_spec: axioms: Classical.choice (within the allow-list)

@@ -1,0 +1,4 @@
+def RaisedLimit.ticket: axioms: none (within this file's allow-list)
+theorem RaisedLimit.ticket_2000: axioms: propext, Quot.sound (within this file's allow-list)
+theorem RaisedLimit.ticket_2000_raised: axioms: propext (within this file's allow-list)
+theorem RaisedLimit.ticket_eq: axioms: propext, Quot.sound (within this file's allow-list)

@@ -1,0 +1,2 @@
+def SumArrFold.sumArr: axioms: propext (within the allow-list)
+theorem SumArrFold.sumArr_fold: axioms: propext, Quot.sound (within the allow-list)

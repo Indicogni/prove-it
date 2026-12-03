@@ -9,7 +9,11 @@ This file is task text written by the course, not a fixture. `PR.md` and the tea
 
 # Checkpoint 3, Software, review: the paged export
 
-The export endpoint of a records API writes every record of an account to a file, one page at a time, and the client chooses the page size in its request. A teammate opened a pull request with the export loop and a triple about it. Read `PR.md` for their description. Then review it: run the tools before you read closely, and judge the claim by what the proof covers, not only by whether it builds.
+The export endpoint of a records API writes every record of an account to a file, one page at a time, and the client chooses the page size in its request.
+
+**Terms used here.** A *records API* is a service that other programs call over the network to read and write stored records, and an *endpoint* is one operation it offers. The *client* is the program that calls it and sends the *request*. A *page* here is a batch of records written at once, of a size the client chooses; it is not the memory page of the spec item.
+
+A teammate opened a pull request with the export loop and a triple about it. Read `PR.md` for their description. Then review it: run the tools before you read closely, and judge the claim by what the proof covers, not only by whether it builds.
 
 The teammate's loop and proof sit in two GAP regions marked `-- @shipped`: they are the teammate's text, and the GAP markers say that you have not judged them yet. Under them is the ticket's acceptance check, `export_finishes`, whose proof is a GAP for you. The file copies the tiny language of chapter 22, so `exec`, `Triple` and `loop_rule` are the ones you know.
 

@@ -1,0 +1,6 @@
+def FoldNoGeneralize.errorsIn: axioms: none (within this file's allow-list)
+theorem FoldNoGeneralize.foldl_errors: axioms: propext, sorryAx (uses sorry)
+theorem FoldNoGeneralize.errorsIn.induct_unfolding: axioms: none (within this file's allow-list)
+theorem FoldNoGeneralize.errorsIn.match_1.congr_eq_1: axioms: none (within this file's allow-list)
+theorem FoldNoGeneralize.errorsIn.match_1.congr_eq_2: axioms: none (within this file's allow-list)
+def FoldNoGeneralize.errorsIn.match_1.splitter: axioms: none (within this file's allow-list)

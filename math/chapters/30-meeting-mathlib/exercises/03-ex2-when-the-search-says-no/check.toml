@@ -9,5 +9,5 @@ locked          = ["two_mul_le_swapped", "inner_two"]
 witness         = "none reason=no hypotheses: each statement holds for every pair of real numbers"
 hypotheses      = "all-used"
 search          = true
-tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]
 tactics_require = { two_mul_le_swapped = ["rw"], inner_two = ["rw"] }

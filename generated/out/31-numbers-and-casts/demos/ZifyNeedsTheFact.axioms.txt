@@ -1,0 +1,3 @@
+theorem ZifyNeedsTheFact.gap_add: axioms: propext, sorryAx (uses sorry)
+theorem ZifyNeedsTheFact.gap_add_of_le: axioms: propext, Quot.sound (within this file's allow-list)
+theorem ZifyNeedsTheFact.gap_cast_of_le: axioms: propext (within this file's allow-list)

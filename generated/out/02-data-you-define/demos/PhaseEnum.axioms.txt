@@ -1,0 +1,7 @@
+inductive PhaseEnum.Phase: axioms: none (within this file's allow-list)
+constructor PhaseEnum.Phase.active: axioms: none (within this file's allow-list)
+def PhaseEnum.Phase.ctorElimType: axioms: none (within this file's allow-list)
+constructor PhaseEnum.Phase.expired: axioms: none (within this file's allow-list)
+recursor PhaseEnum.Phase.rec: axioms: none (within this file's allow-list)
+constructor PhaseEnum.Phase.revoked: axioms: none (within this file's allow-list)
+constructor PhaseEnum.Phase.signedOut: axioms: none (within this file's allow-list)

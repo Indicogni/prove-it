@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [abel]
-constructs: []
+constructs: ["→*", MonoidHom, MonoidHom.map_mul, MonoidHom.mem_ker, MonoidHom.ker_eq_bot_iff, injective_iff_map_eq_one]
 requires: []
 lens: both
 lab: proof-theater
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back, and each has a job here. Mathlib's lemmas see only Mathlib's `Group` ({{lesson 36-02}}): every map in this lesson goes between two of Mathlib's groups, so the library's lemmas about maps apply to them. Data fields and proof fields ({{lesson 36-01}}): a homomorphism is again a structure, with one function and two proofs, and a map whose proof field is false is refused. `ZMod n` ({{lesson 33-04}}): a parity bit lives in `ZMod 2`, and the parity check turns out to be a map that respects addition.
+Three cards come back, and each has a job here. Mathlib's lemmas see only Mathlib's {{name Group}} ({{lesson 36-02}}): every map in this lesson goes between two of Mathlib's groups, so the library's lemmas about maps apply to them. Data fields and proof fields ({{lesson 36-01}}): a homomorphism is again a structure, with one function and two proofs, and a map whose proof field is false is refused. `ZMod n` ({{lesson 33-04}}): a parity bit lives in `ZMod 2`, and the parity check turns out to be a map that respects addition.
 
 ## COMMIT
 
@@ -130,7 +130,7 @@ def isFlip : DihedralGroup 4 →* ℤˣ where
 
 There are three fields. `toFun` is the function, by cases on the move: `r _` matches any rotation, whatever its number of turns, and `sr _` any flip. `map_one'` is the proof that the identity goes to 1; `rfl` works because the identity is the rotation `r 0`. `map_mul'` is the proof that every product is respected; the group is finite, so `decide` checks the equation for every pair of moves, as the LAB's first step shows.
 
-You build the field `map_mul'`; you cite the lemma `MonoidHom.map_mul` (`demos/KernelCards.lean`):
+You build the field `map_mul'`; you cite the lemma {{name MonoidHom.map_mul}} (`demos/KernelCards.lean`):
 
 ```lean
 /--
@@ -269,7 +269,7 @@ info: @neg_add_rev : ∀ {G : Type u_1} [inst : SubtractionMonoid G] (a b : G), 
 #check @neg_add_rev
 ```
 
-`SubtractionMonoid` is the additive counterpart of `DivisionMonoid`, the class `mul_inv_rev` asks for; every additive group is one.
+`SubtractionMonoid` is the additive counterpart of `DivisionMonoid`, the class {{name mul_inv_rev}} asks for; every additive group is one.
 :::
 
 Two examples, where the kernel is what the map cannot see. The figure draws the checksum example's three words:

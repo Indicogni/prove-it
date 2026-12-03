@@ -2,6 +2,7 @@
 -- Copyright (c) 2026 Indicogni LLC
 -- @readonly
 import Std.Tactic.BVDecide
+import Std.WP
 /-!
 # Tactics
 Registry demos for generated/tactics.core.json (AUTHORING 3.7 rule 4). Each `-- @entry <id>`
@@ -181,6 +182,10 @@ example (a b : Nat) (h : a = b) (h2 : b = 3) : a = 3 := by
 -- @entry rwa
 example (a b : Nat) (h : a = b) (h2 : b = 3) : a = 3 := by
   rwa [h2] at h
+
+-- @entry rwa-goal
+example (a b : Nat) (h : a = b) (h2 : b = 7) : a = 7 := by
+  rwa [h]
 
 -- @entry funext
 example (f g : Nat → Nat) (h : ∀ x, f x = g x) : f = g := by
@@ -380,6 +385,12 @@ example (xs : List Nat) : xs.length = 0 ∨ 0 < xs.length := by
   | zero => exact Or.inl rfl
   | succ k => exact Or.inr (Nat.succ_pos k)
 
+-- @entry rcases-eq
+example (xs : List Nat) : xs.head? = none ∨ xs ≠ [] := by
+  rcases h : xs.head? with _ | x
+  · exact Or.inl rfl
+  · exact Or.inr (fun hx => by simp [hx] at h)
+
 -- @entry induction-expr
 example (k : Nat) : 0 + k / 2 = k / 2 := by
   induction k / 2 with
@@ -398,5 +409,20 @@ example (p q : Prop) (hp : p) (hq : q) : p ∧ q := by
   split_and
   exact hp
   exact hq
+
+-- @entry vcgen
+def vcgenSum (xs : List Nat) : Id Nat := do
+  let mut s := 0
+  for x in xs do
+    s := s + x
+  return s
+
+open Std.WP in
+set_option experimental.vcgen true in
+example (xs : List Nat) : ⦃ True ⦄ vcgenSum xs ⦃ fun r => r = xs.sum ⦄ := by
+  unfold vcgenSum
+  vcgen invariants
+  · fun pref _ s => s = pref.sum
+  all_goals grind
 
 end Tactics

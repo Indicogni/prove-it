@@ -1,0 +1,1 @@
+def NotAHom.twice: axioms: propext, sorryAx, Quot.sound (uses sorry)

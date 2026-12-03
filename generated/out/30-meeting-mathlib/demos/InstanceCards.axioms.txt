@@ -1,0 +1,1 @@
+theorem InstanceCards.two_squares_real: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

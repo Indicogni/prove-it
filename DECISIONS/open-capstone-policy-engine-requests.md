@@ -52,3 +52,11 @@ Status: open (§1, §3 to §6); §2 resolved 2026-12-02 by the fixer round. File
 **What the capstone does now.** `handoff/README.md` defines `soundness-only` in a wording that covers both capstones' readings ("a statement that the code never does something wrong, offered as one that it does its job"), says that the table holds only the tags likely to be in question, and points to the reference page for every tag.
 
 **Request (integrator).** Write `ai/TAXONOMY.md` (or definitions in `site/site.json`) as the one source, render it on the reference page, and generate the capstones' tag tables from it.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§3 landed: see `open-capstone-stack-vm-requests.md` §5 (figure register under the capstone folder, `:::figure` on capstone pages).
+
+## Integrator, branch fixes (2026-12-02)
+
+§1: `gate-attacks.mjs` judges a part with several graded files refused when any of them is not met, and the new `referenced-items.mjs` check runs in CI. §5: ruled in `DECISIONS/0007-owner-rulings-branches.md` #1 (0006 #18 and CURRICULUM §4.12 amended). §6: `ai/TAXONOMY.md` is the one source of the tags (meaning and example each); the reference page renders it, and `node scripts/ci/taxonomy.mjs` generates the tag tables of all four capstones from it (CI checks them); this capstone's own reading of `soundness-only` sits after its table.

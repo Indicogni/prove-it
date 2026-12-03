@@ -1,7 +1,7 @@
 ---
 id: 22-03
 title: Loop invariants
-minutes: 39
+minutes: 40
 track: core
 branch: software
 lane: none
@@ -13,7 +13,7 @@ constructs: []
 requires: []
 lens: both
 lab: proof-theater
-lab_model: 22-hoare-triples/demos/RetryInvariant
+lab_model: 22-hoare-triples/demos/RetryInvariant#retry_exact
 figures: [I78, I2202]
 recall: [22-02-a, 08-04-a, 22-01-b]
 skills: [intent, evidence]
@@ -79,8 +79,8 @@ feedback: w | No state meets `False`, so no run can end in one. The triple is tr
 
 ## LAB
 
-:::lab proof-theater model=22-hoare-triples/demos/RetryInvariant caption="What you're looking at: the proof that the retry loop stops with tries = limit, with the invariant tries ≤ limit, one tactic at a time. Pick retry_exact, the last entry in the declaration menu."
-The file starts with the chapter's language and its rules, so the menu lists their proofs too; pick `RetryInvariant.retry_exact`. Its first line applies the chapter's rule for loops, `loop_rule`, with the invariant `tries ≤ limit`. The rule asks for three proofs about the invariant: one before the loop, one for a single pass, one at the exit. Before that line, predict how many goals it leaves and what each says about `tries` and `limit`. Then step through each goal and note which hypotheses it gets.
+:::lab proof-theater model=22-hoare-triples/demos/RetryInvariant#retry_exact caption="What you're looking at: the proof that the retry loop stops with tries = limit, with the invariant tries ≤ limit, one tactic at a time."
+The lab opens on `RetryInvariant.retry_exact`; the file starts with the chapter's language and its rules, so the declaration menu lists their proofs too. The first line of `retry_exact` applies the chapter's rule for loops, `loop_rule`, with the invariant `tries ≤ limit`. The rule asks for three proofs about the invariant: one before the loop, one for a single pass, one at the exit. Before that line, predict how many goals it leaves and what each says about `tries` and `limit`. Then step through each goal and note which hypotheses it gets.
 :::
 
 :::reveal a
@@ -267,6 +267,45 @@ From `seq_rule`. Its second hypothesis is named `h₂`, so goals coming from the
 
 :::fold Write something before opening: neither branch of the search's step used hinv. Is the invariant doing anything?
 Yes, at the finish: `exact hinv` is the whole proof there. In the step, each pass rebuilds the invariant from the condition, because the condition says the flag is down, and a pass either raises it at a matching cell or leaves it down. The retry loop is the usual case: its step needs `hinv`, and `omega` uses it.
+:::
+
+### The same three obligations, on your own code
+
+Your `for` loops from chapter 20 have invariants too. `countErrors` from {{lesson 20-05}} counts the server errors in a batch, and step one of that lesson turned it into a fold. `examples/CountErrorsInvariant.lean` gives a fold its own loop rule, with `start`, `step` and `finish`:
+
+```lean
+theorem fold_rule (f : Nat → Nat → Nat) (inv : List Nat → Nat → Prop) (Q : Nat → Prop)
+    (xs : List Nat) (init : Nat)
+    (start : inv xs init)
+    (step : ∀ c rest n, inv (c :: rest) n → inv rest (f n c))
+    (finish : ∀ n, inv [] n → Q n) :
+    Q (xs.foldl f init) := by
+```
+
+Here `inv rest n` reads "with the codes `rest` still to read, the count so far is `n`". The invariant for `countErrors` is that the count so far, plus the errors still ahead, is the total:
+
+```lean
+theorem countErrors_correct (codes : Array Nat) :
+    countErrors codes = errorsIn codes.toList := by
+  rw [countErrors_eq_foldl] -- @at e0
+  apply fold_rule _ (fun rest n => n + errorsIn rest = errorsIn codes.toList) -- @at e1
+    (fun n => n = errorsIn codes.toList)
+  · show 0 + errorsIn codes.toList = errorsIn codes.toList -- @at e2
+    omega
+  · intro c rest n hinv -- @at e3
+    simp only [errorsIn] at hinv -- @at e4
+    split <;> split at hinv <;> omega
+  · intro n hinv -- @at e5
+    simp only [errorsIn] at hinv -- @at e6
+    omega
+```
+
+`apply fold_rule` leaves {{fact 22-hoare-triples/examples/CountErrorsInvariant#e1 goals_after}} goals, the same three as for `Cmd`. The step, after `simp only [errorsIn]`:
+
+:::state 22-hoare-triples/examples/CountErrorsInvariant@e4 after
+
+:::fold Write something before opening: `fold_rule` is proved by induction on the list. Where does the invariant travel from one pass to the next?
+In the induction hypothesis. In the `cons` case, `ih` says that from any count `n` with `inv rest n`, the fold over `rest` ends in `Q`. `step` turns `start` into such a count, `f init c`, and `ih` takes it from there; the `nil` case is `finish`. In {{lesson 20-05}}, `foldl_errors` was stated for every starting count `acc`, with the result `acc + errorsIn cs`: the same invariant, read from the other side. Generalizing the accumulator there was choosing an invariant.
 :::
 
 ### A loop that never stops

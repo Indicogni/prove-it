@@ -24,9 +24,15 @@ definition: two that hold on named sets, four that fail on small sets, the pigeo
 (`holds_family`), and that 0, 1, …, n − 1 share no remainder mod `n` (`kills_family`).
 Subtraction on `ℕ` stops at 0 (chapter 01), so a definition through a difference needs care.
 
-Part 4. In a finite graph whose degrees add up to `2 * m` and are all odd, the number of vertices
-is even. As in the gate, the handshake identity is supplied as the hypothesis `hs`, and what is
-left is a parity argument about a sum: take the degree sum mod 2.
+Part 4a. A club splits its places into teams: a finite set of teams, each with three members
+from a finite set of players (`members t` is the set of the members of team `t`; a player may be
+on several teams). Prove that the players' numbers of teams add up to three times the number of
+teams, by counting the pairs (player, team the player is on) two ways, as the gate's Part 4a does
+for the ends of edges.
+
+Part 4b. In a finite graph whose degrees add up to `2 * m` and are all odd, the number of vertices
+is even. As in the gate's Part 4b, the handshake identity of the library graph is supplied as the
+hypothesis `hs`, and what is left is a parity argument about a sum: take the degree sum mod 2.
 
 This is a stage IV twin: the file supplies the interface and the statements; you write the
 definition of part 3 and every proof.
@@ -43,6 +49,7 @@ definition of part 3 and every proof.
 | `CountingGateTwin.lean` | `CountingGateTwin` | `kills_m1`, `kills_single`, `kills_m2`, `kills_m3` | `¬ SharesRemainder {0, 1, 2, 3} 4`, `¬ SharesRemainder {5} 2`, `¬ SharesRemainder {4, 5} 2`, `¬ SharesRemainder {1, 2} 5` | prove (kill) |
 | `CountingGateTwin.lean` | `CountingGateTwin` | `holds_family` | `(s : Finset ℕ) (n : ℕ) (hn : 0 < n) (hs : n < s.card) : SharesRemainder s n` | prove (kill) |
 | `CountingGateTwin.lean` | `CountingGateTwin` | `kills_family` | `(n : ℕ) : ¬ SharesRemainder (Finset.range n) n` | prove (kill) |
+| `CountingGateTwin.lean` | `CountingGateTwin` | `places_counted_two_ways` | `{P T : Type} [DecidableEq P] (players : Finset P) (teams : Finset T) (members : T → Finset P) (hsub : ∀ t ∈ teams, members t ⊆ players) (hthree : ∀ t ∈ teams, (members t).card = 3) : ∑ p ∈ players, (teams.filter (fun t => p ∈ members t)).card = 3 * teams.card` | prove |
 | `CountingGateTwin.lean` | `CountingGateTwin` | `all_odd_even_card` | `{V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (m : ℕ) (hs : ∑ v, G.degree v = 2 * m) (h : ∀ v, Odd (G.degree v)) : Even (Fintype.card V)` | prove |
 
 Readings as in the gate. `Fintype.card V` is "the number of elements of the finite type `V`"
@@ -63,13 +70,14 @@ statements, no `sorry`, the standard axioms, the imports and the absent names, t
 `SharesRemainder`, the eight theorems about it (a definition that is always true, always false or
 a list of the named sets makes one of them false), the tactic policy of lesson 34-05, and the
 constructs a gate refuses. Hidden checks apply each law at concrete values (the squares up to 4,
-rows 5 and 6, the numbers 0 to 4 mod 4 and mod 5), and derive from part 4 that no graph on three
-vertices has every degree odd. Hidden witnesses apply `holds_family` to seven numbers and six
-remainders, and `all_odd_even_card` to the graph with two vertices and one edge.
+rows 5 and 6, the numbers 0 to 4 mod 4 and mod 5), derive from part 4a that teams of three never
+fill exactly 10 places, and derive from part 4b that no graph on three vertices has every degree
+odd. Hidden witnesses apply `holds_family` to seven numbers and six remainders,
+`places_counted_two_ways` to four players on four teams of three, and `all_odd_even_card` to the
+graph with two vertices and one edge.
 
 How much to trust a local pass, and how to write a sum in a line of your own: as in the gate's
-README. The checker does not yet accept `^` in lines you write: rewrite with `pow_succ` rather
-than stating a power in a `have`.
+README.
 
 The paper item for the twin is `PAPER.md`; its rubric is "34-gate-twin paper rubric" in
 `math/chapters/34-combinatorics/HINTS.md`.

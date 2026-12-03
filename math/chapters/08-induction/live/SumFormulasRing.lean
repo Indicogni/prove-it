@@ -22,6 +22,7 @@ theorem gauss (n : ℕ) : 2 * (∑ i ∈ Finset.range (n + 1), i) = n * (n + 1) 
     ring
 
 /-- The first `n` odd numbers add up to `n ^ 2`. -/
+-- @gate-leak-ok reason=chapter 08's ungraded live link, written before Gate 34; Gate 34's law G1 is the same statement, met again in a later branch chapter (DECISIONS/open-34-gate-requests.md, integrator)
 theorem odd_squares (n : ℕ) : ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2 := by
   induction n with
   | zero => simp

@@ -1,0 +1,2 @@
+def BareGrind.safeCanAfford: axioms: none (within this file's allow-list)
+theorem BareGrind.safeCanAfford_iff: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

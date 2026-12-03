@@ -1,0 +1,2 @@
+theorem RflStuck.times_one_unfolds: axioms: none (within this file's allow-list)
+theorem RflStuck.times_zero: axioms: none (within this file's allow-list)

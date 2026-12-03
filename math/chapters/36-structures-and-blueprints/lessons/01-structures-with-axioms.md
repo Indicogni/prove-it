@@ -9,12 +9,12 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: ["⁻¹", extends]
 requires: []
 lens: both
 lab: proof-theater
 lab_model: 36-structures-and-blueprints/examples/MyGroupBasics
-figures: [I143]
+figures: [I143, I18]
 recall: [34-01-a, 02-05-b, 07-02-a]
 skills: [abstraction, reading-goals]
 milestone: 0
@@ -334,6 +334,8 @@ The argument `Type` has type `Type 1` (which lives in `Type 2`, the "sort" in th
 **Why not let `Type` have type `Type`?** For the reason set theory has no set of all sets. Russell's paradox: the set of all sets that do not contain themselves would contain itself exactly when it does not. A type of all types, containing itself, lets a similar argument through: Jean-Yves Girard showed in his 1972 thesis (*Interprétation fonctionnelle et élimination des coupures de l'arithmétique d'ordre supérieur*, Université Paris VII) that such a system proves a contradiction, and Antonius Hurkens gave a much shorter version ("A simplification of Girard's paradox", TLCA 1995, LNCS 902). Set theory answers with classes, collections too big to be sets; Lean answers with the ladder `Type : Type 1 : Type 2 : …`. A definition can be polymorphic over the rung, as `Group.{u_2}` is, but no rung contains itself. `Prop`, where statements live, sits below `Type`: `Prop : Type`.
 :::
 
+:::figure I18 caption="What you're looking at: the tower of universes: values have types, ordinary types have the type Type, and Type has the type Type 1, one floor up, with no top floor." misread="you need universes to write ordinary proofs"
+
 :::misconception M12 src=math/chapters/36-structures-and-blueprints/demos/TypeOfType.lean
 `Type` is not a term of type `Type`. Types are sorted into levels, called *universes*: `Nat` and `Bool` have type `Type`, `Type` has type `Type 1`, `Type 1` has type `Type 2`, and the ladder has no top. A parameter declared `G : Type` accepts only the first level, so `MyGroup Type` is refused before anyone asks whether `Type` could carry a group.
 :::
@@ -375,8 +377,6 @@ Each exercise starts in starter state. The Warm-up, for example, prints:
 **Stretch** (`36-01-ex3`, off the clock): `MyGroup` asks only for the left inverse law. Prove that the inverse also works from the right, then the rule for the inverse of a product.
 
 **Read the proof state** (`36-01-st`, off the clock): a teammate's rewrite with the inverse law stops on its first line. Read Lean's message and say why.
-
-Known course bug: the grader does not yet accept `⁻¹` in the lines you write, and the Core and the Stretch need it. Until it is fixed, your proof of either one is right if the only failures `./prove check` prints are `policy:` lines about `⁻¹`. The Warm-up and the proof-state exercise need no `⁻¹` of yours and pass today.
 
 :::exercises
 

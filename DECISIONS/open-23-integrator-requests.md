@@ -55,3 +55,11 @@ Status: open. §1 has landed (see its first paragraph; the chapter's own reruns 
 **What the chapter does now.** 23-05's front matter and `chapter.json` list `[I83b, I83]`; the lesson has no `:::figure I26`.
 
 **Request.** Remove `{"lesson": "23-05"}` from I26's `placements` in `chapters/10-*/figures/figures.json`.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§4: the read-the-error waiver landed for first-time lessons without Lean (`open-26-00-read-the-error-lint.md`); 23-00 keeps its reading-only block. CURRICULUM's 23-00 line now says "no proofs; `#eval` and small definitions checked by `#guard`".
+
+## Integrator, branch fixes (2026-12-02)
+
+§2: AUTHORING §12.8 and §12.11 reworded as proposed (and the §12.12 list). §3: M62's truth sharpened as proposed. §5: `decide-names-input` promoted to M97 (placed at 11-02, revisit at 23-02; its truth adds that `bv_decide` prints an assignment); both commits use `misc=M97` and the local tag is gone. §6: I26's 23-05 placement removed from chapter 10's register.

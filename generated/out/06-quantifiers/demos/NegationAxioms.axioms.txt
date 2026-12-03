@@ -1,0 +1,4 @@
+theorem NegationAxioms.exists_not_of_not_forall: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem NegationAxioms.forall_not_of_not_exists: axioms: none (within the allow-list)
+theorem NegationAxioms.not_exists_of_forall_not: axioms: none (within the allow-list)
+theorem NegationAxioms.not_forall_of_exists_not: axioms: none (within the allow-list)

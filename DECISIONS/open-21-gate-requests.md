@@ -85,3 +85,8 @@ report the real problem, and four vocabulary lines on top of it send a learner l
   (gate walk W1, twin walk T1). AUTHORING §7.6 describes "g1 still has its GAP marker; delete it
   when you have written your answer." for this case. Recorded here in case the message was meant
   to appear; the items need nothing.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1 and §2: resolved in `tools/Prove/Dev/Vacuity.lean`: "lists the reference objects: not applicable (the argument type `BoundedQueue cap` depends on `cap` …)", and a `default` or object listing that does not elaborate is "not applicable (the variant does not elaborate …)". `./prove dev vacuity 21-gate` exits 0.
+- §3 (vocabulary noise): check 11 skips a learner definition with an elaboration error, never reads the arguments of `sorryAx`, and follows the auxiliary `.match_<n>`, `_sparseCasesOn_<n>`, `_proof_<n>`, `_unary` and `eq_<n>` declarations a definition reaches as part of it.

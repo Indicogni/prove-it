@@ -13,7 +13,7 @@ namespace NameEvidence
 #guard_msgs in
 #check div_le_div_of_le
 
-/-- error: Unknown identifier `Real.add_pow_two_ge_two_mul` -/
+/-- error: Unknown constant `Real.add_pow_two_ge_two_mul` -/
 #guard_msgs in
 #check Real.add_pow_two_ge_two_mul
 

@@ -287,7 +287,10 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "⁻¹",
+        "extends"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -298,6 +301,9 @@
       "figures": [
         {
           "id": "I143"
+        },
+        {
+          "id": "I18"
         }
       ],
       "milestone": 0
@@ -315,7 +321,14 @@
         "group",
         "noncomm_ring"
       ],
-      "constructs": [],
+      "constructs": [
+        "extends",
+        "Group",
+        "CommGroup",
+        "Monoid",
+        "mul_inv_rev",
+        "inv_inv"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -356,7 +369,14 @@
       "introduces": [
         "abel"
       ],
-      "constructs": [],
+      "constructs": [
+        "→*",
+        "MonoidHom",
+        "MonoidHom.map_mul",
+        "MonoidHom.mem_ker",
+        "MonoidHom.ker_eq_bot_iff",
+        "injective_iff_map_eq_one"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -382,7 +402,15 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "ˣ",
+        "Subgroup",
+        "Nat.card",
+        "Subgroup.card_subgroup_dvd_card",
+        "Subgroup.card_mul_index",
+        "pow_card_eq_one",
+        "ZMod.card_units"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -405,7 +433,18 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "⊤",
+        "⊥",
+        "IsCyclic",
+        "Subgroup.zpowers",
+        "Subgroup.eq_top_of_card_eq",
+        "Subgroup.eq_bot_of_card_eq",
+        "Subgroup.zpowers_eq_bot",
+        "Subgroup.mem_zpowers_iff",
+        "Nat.Prime.eq_one_or_self_of_dvd",
+        "Nat.finite_of_card_ne_zero"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [

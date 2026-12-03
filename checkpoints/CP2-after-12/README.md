@@ -2,7 +2,6 @@
 id: CP2
 tier: checkpoint
 after: "12"
-minutes: 170
 covers: [05-02, 06-04, 07-05, 08-01, 08-02, 08-04, 09-01, 09-02, 10-01, 10-02, 11-01, 11-02, 11-03, 11-05, 12-01, 12-02, 12-03, 12-04, 12-05, 12-06]
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
@@ -34,7 +33,7 @@ It is not a test you can fail for good. It shows you, and only you, what has stu
 
 ## Time
 
-The front matter gives an estimate of 170 minutes in all; the checkpoint's web page shows the generated estimate, the sum of the parts' own estimates. Expect roughly: transfer probes 10, classify 25, the two states tasks 20, the review 20, the spec item 45 (or its twin), the paper item 30, plus reading. Split it over two or three sittings if you like. Nobody times it.
+About {{time CP2}}, the sum of the parts' own estimates; each part's task file gives its own, and the checkpoint's web page lists them. Reading this page comes on top. Split it over two or three sittings if you like. Nobody times it.
 
 ## The parts, in the order to do them
 

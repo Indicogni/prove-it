@@ -1,0 +1,7 @@
+[pr1]
+verdict  = "reject"
+evidence = "./prove axioms chapters/05-selftest/exercises/06-ex2-audit/audit/pr2/Claim.lean chapters/05-selftest/exercises/06-ex2-audit/audit/pr1/Claim.lean"
+
+[pr2]
+verdict  = "accept"
+evidence = "./prove axioms chapters/05-selftest/exercises/06-ex2-audit/audit/pr2/Claim.lean"

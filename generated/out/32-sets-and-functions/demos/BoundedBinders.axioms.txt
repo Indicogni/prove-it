@@ -1,0 +1,2 @@
+theorem BoundedBinders.exists_pos_is: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem BoundedBinders.forall_mem_is: axioms: none (within the allow-list)

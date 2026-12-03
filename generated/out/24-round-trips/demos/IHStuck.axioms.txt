@@ -1,0 +1,4 @@
+def IHStuck.takeExact: axioms: none (within this file's allow-list)
+theorem IHStuck.takeExact_cons_some: axioms: none (within this file's allow-list)
+theorem IHStuck.takeExact_sound: axioms: sorryAx (uses sorry)
+def IHStuck.takeExact.match_1.splitter: axioms: none (within this file's allow-list)

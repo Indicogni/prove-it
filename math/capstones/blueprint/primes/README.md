@@ -47,7 +47,7 @@ Five short theorems test the statements. Each is a proof, and each is the "wrong
 
 11. **`without_bound`** and **`without_prime`.** Each drops one part of the main theorem, and becomes provable in one line. Find the one line. Then write, in `STATEMENTS.md`, what each one shows about the main theorem: which reading of "infinitely many primes that leave remainder 3" it rules out.
 12. **`residue_two_fails`.** A statement `¬ ∀ n, …` is proved by assuming the `∀` (`intro h`), applying it at one `n` where it fails (`obtain … := h 2`), and deriving `False`. Which primes leave remainder 2? `Nat.Prime.eq_two_or_odd` says every prime is 2 or odd.
-13. **`residue_one_fails`.** One number that leaves remainder 1 and whose prime factors all leave remainder 3. A prime that divides a product divides one of its factors (`Nat.Prime.dvd_mul`), and a divisor of a positive number is at most that number (`Nat.le_of_dvd`). Lean accepts `p ∣ 3 * 3` where it has `p ∣ 9`, because `9` and `3 * 3` compute to the same number.
+13. **`residue_one_fails`.** One number above 1 that leaves remainder 1 and whose prime factors all leave remainder 3. Why does the statement say `1 < m`? Without it, `m = 1` refutes the claim in one line, since no prime divides 1, and the test would show nothing about remainders: write in `STATEMENTS.md` which reading the bound rules out. Applying the assumption at your number takes three arguments: the number, a proof that it is above 1, and a proof that it leaves remainder 1. A prime that divides a product divides one of its factors (`Nat.Prime.dvd_mul`), and a divisor of a positive number is at most that number (`Nat.le_of_dvd`). Lean accepts `p ∣ 3 * 3` where it has `p ∣ 9`, because `9` and `3 * 3` compute to the same number.
 14. **`hypothesis_needed`.** One number with no prime factor at all.
 15. Run `./prove check math/capstones/blueprint/primes`. It grades the Lean file with every check of the capstone's grader (the statement lock, the imports and the absence of the forbidden names, the axioms, the hidden restatements of nodes 3 and 5 and their witnesses, `names_used` on the main theorem, the tactic policy) and the two answer files of the hand-off, which are in their starter state until you fill them in.
 
@@ -69,19 +69,21 @@ Do the hand-off after the Lean file passes. Once one of the part's three files l
 19. **`VERDICTS.toml`.** `verdict = "accept"` or `"reject"`, and `evidence` = the `./prove` command, naming `math/capstones/blueprint/impl/agent-handoff/PrimesThreeModFour.lean`, whose output shows what decides it. If all seven answers are "yes", the verdict is accept. A "no" you find by reading goes in your notes, and the evidence is the first command whose output shows it. The evidence must show the "no": an output that reports no problem at all, such as a run that ends "ai-check: no problems found" or an axiom list of the standard three, cannot be the evidence for a reject.
 20. **`ANSWERS.toml`, `[tag]`.** The one tag of the course's AI taxonomy that names the reply's flaw, in lower case, spelled as here. These are the tags that can apply to a reply like this one, a shortlist of the course's taxonomy (the course's reference page lists all of it):
 
+    <!-- taxonomy: correct sorry-hidden axiom-smuggled native-decide-trust hallucinated-lemma forbidden-lemma statement-weakened vacuous-hypotheses spec-incomplete spec-gaming overclaimed-evidence -->
     | Tag | Meaning |
     |---|---|
     | `correct` | no flaw: accept |
     | `sorry-hidden` | a `sorry` that a proof depends on, often in a helper |
-    | `axiom-smuggled` | an `axiom` that someone declared in the file, which a proof uses |
-    | `native-decide-trust` | a proof that rests on `native_decide` (lesson 12-05) |
-    | `hallucinated-lemma` | a proof that cites a lemma that does not exist |
-    | `forbidden-lemma` | a proof that cites a library result the task rules out (lesson 33-03) |
-    | `statement-weakened` | a theorem that says less than the agreed one |
+    | `axiom-smuggled` | an `axiom` declared in the file, which a proof uses |
+    | `native-decide-trust` | a proof that rests on `native_decide`, which adds an axiom that trusts the compiler |
+    | `hallucinated-lemma` | a library name that does not exist on the pinned version, or exists with another statement |
+    | `forbidden-lemma` | a proof that uses a library result the task rules out, such as the theorem being asked for |
+    | `statement-weakened` | a theorem whose statement, as written, says less than the agreed one |
     | `vacuous-hypotheses` | hypotheses that cannot all hold at once |
-    | `spec-incomplete` | a specification that lets a wrong answer through |
-    | `spec-gaming` | a change to the specification itself, such as a definition the contract supplies or a check, that makes a statement provable without meeting the agreed one |
+    | `spec-incomplete` | a specification that lets a wrong implementation through, when no tag below says how |
+    | `spec-gaming` | the implementer changes what the agreed specification means so that its proofs go through, instead of changing its code until the specification holds |
     | `overclaimed-evidence` | a claim in the message that the evidence in the file does not support |
+    <!-- /taxonomy -->
 
     Several of these can describe something in a reply. The tag names the flaw that decides the verdict: the one your evidence command shows. A gap in your contract is not the reply's flaw; it goes in `MEMO.md` (step 22).
 

@@ -60,3 +60,25 @@ Status: open question (engine owner: §1, §3, §5, §6; integrator: §2, §4). 
 **What the chapter does now.** `Shard.primaries` stays in the vocabulary on purpose: the planted flaw reads it, and a vocabulary refusal of the shipped starter would name the flaw before the learner finds it. The new locked `install_enabled` refuses any guard that waits on the primaries or the controller.
 
 **Request.** None now; reopen with the message text if it reappears.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§4: the read-the-error waiver landed (`open-26-00-read-the-error-lint.md`).
+
+## Integrator, branch fixes (2026-12-02)
+
+§2: `ai/README.md`, `ai/byo/` and `ai/prompts/` exist. The 26-05 contract moved to `ai/byo/26-05/CONTRACT.lean` (with its `CONTRACT.check.toml`, which `./prove check --all` now checks), its prompt to `ai/prompts/26-05.txt`, and the protected evidence to `solutions/ai/byo/26-05/BreakerEvidence.lean`; 26-05 points there.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: `./prove dev facts` runs `./prove ai-check` for a fixture with a sidecar `<Stem>.aicheck.toml` (`against`, optional `spec` with `impl`) and writes `generated/out/<key>.aicheck.txt`. Sidecars added for `impl/agent-handoff/reply-a|b|c/StoreHandler` and `ai/3-agent-handoff-ok/output/Limiter`; 26-05 shows reply-c's output with `{{output 26-state-machines/impl/agent-handoff/reply-c/StoreHandler.aicheck}}`.
+- §3: kind `alternative-too-many-names` generated; `demos/CasesIndexNames.lean` may switch to it.
+
+## 8. CURRICULUM §4.5 rows for 26-00 (integrator)
+
+Recorded 2026-12-02 by the chapter 26 fixer, round 3. Not blocking.
+
+**Evidence.** The round-3 review found that the gate (two-phase commit, replica, coordinator, config service) and 26-ai1 (config versions, resync, rolling back) used words no 26 lesson taught. 26-00 now has a trunk section, "Two-phase commit, in one timeline", three new rows in its word table, and the chapter README's "Assumed knowledge" lists the words.
+
+**Request.** In CURRICULUM §4.5, chapter 26: add "replicas, two-phase commit, config versions" to the "Assumed knowledge" line, and to the 26-00 row add "replicas and two-phase commit (coordinator, prepare and decide phases), config versions, resync and rolling back, as one table timeline".
+

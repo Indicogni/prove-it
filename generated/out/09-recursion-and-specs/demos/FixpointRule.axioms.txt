@@ -1,0 +1,4 @@
+def FixpointRule.bigSquare: axioms: none (within the allow-list)
+def FixpointRule.findFrom: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem FixpointRule.no_spin_equation: axioms: propext, Quot.sound (within the allow-list)
+opaque FixpointRule.spin: axioms: none (within the allow-list)

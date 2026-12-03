@@ -1,0 +1,25 @@
+ai-check chapters/26-state-machines/ai/3-agent-handoff-ok/output/Limiter.lean.txt against chapters/26-state-machines/ai/3-agent-handoff-ok/contract/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `LimiterContract` is `Limiter` in the file
+contract: 3 theorems to prove, 1 definition to write
+elaborated: no errors
+  axioms of Limiter.next_complete: propext
+  axioms of Limiter.next_serves: none
+  axioms of Limiter.next_sound: none
+  passed: imports, kernel-replay, statement-lock, definition-bodies, hypotheses-used
+ai-check: no problems found: every statement of the contract is proved, checked by the kernel against the contract's statements
+Limiter.lean: systematic mutants of `next` (line 32), statement `spec` decided over `inputs`
+  M1  line 34: `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 1 } else none` → `| Act.tick => if s.tokens ≤ capacity then some { tokens := s.tokens + 1 } else none`  killed
+  M2  line 35: `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 1 } else none` → `| Act.request => if 0 ≤ s.tokens then some { tokens := s.tokens - 1 } else none`  killed
+  M3  line 34: `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 1 } else none` → `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 2 } else none`  killed
+  M4  line 34: `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 1 } else none` → `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 0 } else none`  killed
+  M5  line 35: `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 1 } else none` → `| Act.request => if 1 < s.tokens then some { tokens := s.tokens - 1 } else none`  killed
+  M6  line 35: `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 1 } else none` → `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 2 } else none`  killed
+  M7  line 35: `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 1 } else none` → `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 0 } else none`  killed
+  M8  line 34: `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 1 } else none` → `| Act.tick => if s.tokens < capacity then none else some { tokens := s.tokens + 1 }`  killed
+  M9  line 35: `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 1 } else none` → `| Act.request => if 0 < s.tokens then none else some { tokens := s.tokens - 1 }`  killed
+  M10  line 34: `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 1 } else none` → `| Act.tick => if 0 < s.tokens then some { tokens := s.tokens - 1 } else none`  killed
+  M11  line 35: `| Act.request => if 0 < s.tokens then some { tokens := s.tokens - 1 } else none` → `| Act.request => if s.tokens < capacity then some { tokens := s.tokens + 1 } else none`  killed
+  M12  line 34: `| Act.tick => if s.tokens < capacity then some { tokens := s.tokens + 1 } else none` → `| Act.tick => none`  killed
+12 mutants: 12 killed, 0 survived; 4 candidates did not elaborate and were discarded
+

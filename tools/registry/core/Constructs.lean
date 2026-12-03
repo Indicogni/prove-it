@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2026 Indicogni LLC
 -- @readonly
+import Std.Data.HashMap
 /-!
 # Constructs
 Registry demos for generated/constructs.core.json (AUTHORING 3.7 rule 4). Each `-- @entry <id>`
@@ -1268,5 +1269,390 @@ example : Prop := 1 ≠ 2
 
 -- @entry decide_eq_true_eq
 #check @decide_eq_true_eq
+
+-- @entry doFor
+namespace RdoFor
+def total (a : Array Nat) : Nat := Id.run do
+  let mut s := 0
+  for x in a do
+    s := s + x
+  return s
+end RdoFor
+
+-- @entry doForDecl
+namespace RdoForDecl
+def total (a : Array Nat) : Nat := Id.run do
+  let mut s := 0
+  for x in a do
+    s := s + x
+  return s
+end RdoForDecl
+
+-- @entry doReassign
+namespace RdoReassign
+def bump : Nat := Id.run do
+  let mut s := 0
+  s := s + 1
+  return s
+end RdoReassign
+
+-- @entry letIdDeclNoBinders
+namespace RletIdDeclNoBinders
+def bump : Nat := Id.run do
+  let mut s := 0
+  s := s + 1
+  return s
+end RletIdDeclNoBinders
+
+-- @entry get-proof
+example (xs : Array Nat) (i : Nat) (h : i < xs.size) : Nat := xs[i]
+
+-- @entry get-proof-explicit
+example (xs : Array Nat) (i : Nat) (h : i < xs.size) : Nat := xs[i]'h
+
+-- @entry dite
+example (xs : Array Nat) (i : Nat) : Nat := if h : i < xs.size then xs[i] else 0
+
+-- @entry subtype
+#check {x : Nat // x > 0}
+
+-- @entry Subtype
+#check @Subtype
+
+-- @entry Subtype.val
+#check @Subtype.val
+
+-- @entry Subtype.property
+#check @Subtype.property
+
+-- @entry Fin
+#check (3 : Fin 5)
+
+-- @entry Fin.val
+#check @Fin.val
+
+-- @entry Fin.isLt
+#check @Fin.isLt
+
+-- @entry coe
+example (i : Fin 5) : Nat := ↑i
+
+-- @entry Coe
+#check @Coe
+
+-- @entry Fin.ext
+#check @Fin.ext
+
+-- @entry Fin.val_inj
+#check @Fin.val_inj
+
+-- @entry Nat.gcd_comm
+#check @Nat.gcd_comm
+
+-- @entry Setoid
+#check @Setoid
+
+-- @entry Quotient
+#check @Quotient
+
+-- @entry Quotient.mk
+#check @Quotient.mk
+
+-- @entry Quotient.lift
+#check @Quotient.lift
+
+-- @entry Quotient.sound
+#check @Quotient.sound
+
+-- @entry not-mem
+example (xs : List Nat) (h : ¬ (3 ∈ xs)) : 3 ∉ xs := h
+
+-- @entry forIn
+#check @ForIn.forIn
+
+-- @entry ForIn
+#check @ForIn
+
+-- @entry ForInStep
+#check @ForInStep
+
+-- @entry ForInStep.yield
+#check @ForInStep.yield
+
+-- @entry ForInStep.done
+#check @ForInStep.done
+
+-- @entry List.forM
+#check @List.forM
+
+-- @entry string-interp
+example (n : Nat) : String := s!"n = {n}"
+
+-- @entry LawfulBEq
+#check @LawfulBEq
+
+-- @entry LawfulBEq.eq_of_beq
+#check @LawfulBEq.eq_of_beq
+
+-- @entry ReflBEq
+#check @ReflBEq
+
+-- @entry ReflBEq.rfl
+#check @ReflBEq.rfl
+
+-- @entry List.contains
+#check @List.contains
+
+-- @entry List.elem
+#check @List.elem
+
+-- @entry List.mem_of_elem_eq_true
+#check @List.mem_of_elem_eq_true
+
+-- @entry List.contains_iff_mem
+#check @List.contains_iff_mem
+
+-- @entry List.contains_iff_exists_mem_beq
+#check @List.contains_iff_exists_mem_beq
+
+-- @entry instBEqOfDecidableEq
+#check @instBEqOfDecidableEq
+
+-- @entry instLawfulBEq
+#check @instLawfulBEq
+
+-- @entry Float
+#check @Float
+
+-- @entry beq_iff_eq
+#check @beq_iff_eq
+
+-- @entry List.mem_cons_self
+#check @List.mem_cons_self
+
+-- @entry List.mem_cons_of_mem
+#check @List.mem_cons_of_mem
+
+-- @entry Std.HashMap
+#check @Std.HashMap
+
+-- @entry Std.HashMap.insert
+#check @Std.HashMap.insert
+
+-- @entry Std.HashMap.getD
+#check @Std.HashMap.getD
+
+-- @entry Std.HashMap.getD_insert_self
+#check @Std.HashMap.getD_insert_self
+
+-- @entry Std.HashMap.getD_insert
+#check @Std.HashMap.getD_insert
+
+-- @entry EquivBEq
+#check @EquivBEq
+
+-- @entry LawfulHashable
+#check @LawfulHashable
+
+-- @entry Array.modify
+#check @Array.modify
+
+-- @entry Array.size_modify
+#check @Array.size_modify
+
+-- @entry Array.size_push
+#check @Array.size_push
+
+-- @entry Array.set
+#check @Array.set
+
+-- @entry Array.replicate
+#check @Array.replicate
+
+-- @entry dbgTraceIfShared
+#check @dbgTraceIfShared
+
+-- @entry Array.toList_modify
+#check @Array.toList_modify
+
+-- @entry instEquivBEqOfLawfulBEq
+#check @instEquivBEqOfLawfulBEq
+
+-- @entry instLawfulHashableOfLawfulBEq
+#check @instLawfulHashableOfLawfulBEq
+
+-- @entry PartialEquivBEq
+#check @PartialEquivBEq
+
+-- @entry List.nil_append
+#check @List.nil_append
+
+-- @entry List.cons_append
+#check @List.cons_append
+
+-- @entry Nat.zero_max
+#check @Nat.zero_max
+
+-- @entry Nat.max_assoc
+#check @Nat.max_assoc
+
+-- @entry String.splitOn
+#check @String.splitOn
+
+-- @entry ToString.toString
+#check @ToString.toString
+
+-- @entry IO.print
+#check @IO.print
+
+-- @entry IO.getStdout
+#check @IO.getStdout
+
+-- @entry IO.RealWorld
+#check @IO.RealWorld
+
+-- @entry IO.eprintln
+#check @IO.eprintln
+
+-- @entry IO.getStderr
+#check @IO.getStderr
+
+-- @entry List.foldl
+#check @List.foldl
+
+-- @entry List.foldl_cons
+#check @List.foldl_cons
+
+-- @entry List.foldl_nil
+#check @List.foldl_nil
+
+-- @entry List.foldl_append
+#check @List.foldl_append
+
+-- @entry List.range
+#check @List.range
+
+-- @entry List.range_succ
+#check @List.range_succ
+
+-- @entry List.sum
+#check @List.sum
+
+-- @entry List.sum_cons
+#check @List.sum_cons
+
+-- @entry apply_ite
+#check @apply_ite
+
+-- @entry Array.forIn_pure_yield_eq_foldl
+#check @Array.forIn_pure_yield_eq_foldl
+
+-- @entry Array.foldl_toList
+#check @Array.foldl_toList
+
+-- @entry List.exists_mem_of_ne_nil
+#check @List.exists_mem_of_ne_nil
+
+-- @entry Array.forIn_toList
+#check @Array.forIn_toList
+
+-- @entry List.forIn_cons
+#check @List.forIn_cons
+
+-- @entry List.forIn_nil
+#check @List.forIn_nil
+
+-- @entry abbrev
+abbrev Small := {n : Nat // n < 10}
+
+-- @entry UInt64.ofNat
+#check @UInt64.ofNat
+
+-- @entry UInt64.toNat_mul
+#check @UInt64.toNat_mul
+
+-- @entry UInt64.toNat_mod
+#check @UInt64.toNat_mod
+
+-- @entry UInt64.toNat_ofNat
+#check @UInt64.toNat_ofNat
+
+-- @entry UInt64.toNat_inj
+#check @UInt64.toNat_inj
+
+-- @entry UInt64.toNat.inj
+#check @UInt64.toNat.inj
+
+-- @entry UInt8.ofNat
+#check @UInt8.ofNat
+
+-- @entry UInt8.toNat_ofNat'
+#check @UInt8.toNat_ofNat'
+
+-- @entry List.take
+#check @List.take
+
+-- @entry List.take_length
+#check @List.take_length
+
+-- @entry List.append_inj
+#check @List.append_inj
+
+-- @entry UInt8.ofNat_toNat
+#check @UInt8.ofNat_toNat
+
+-- @entry UInt8.toNat_lt
+#check @UInt8.toNat_lt
+
+-- @entry List.drop
+#check @List.drop
+
+-- @entry List.take_append_drop
+#check @List.take_append_drop
+
+-- @entry List.length_take
+#check @List.length_take
+
+-- @entry Array.set!
+#check @Array.set!
+
+-- @entry List.range_succ_eq_map
+#check @List.range_succ_eq_map
+
+-- @entry Option.map
+#check @Option.map
+
+-- @entry Nat.mod_eq_of_lt
+#check @Nat.mod_eq_of_lt
+
+-- @entry Nat.mod_eq_sub_mod
+#check @Nat.mod_eq_sub_mod
+
+-- @entry inferInstance
+#check @inferInstance
+
+-- @entry List.dropLast
+#check @List.dropLast
+
+-- @entry List.length_eq_lengthTR
+#check @List.length_eq_lengthTR
+
+-- @entry List.map_eq_mapTR
+#check @List.map_eq_mapTR
+
+-- @entry max
+#check @Max.max
+
+-- @entry List.head?
+#check @List.head?
+
+-- @entry List.filter
+#check @List.filter
+
+-- @entry Option.or
+#check @Option.or
+
+-- @entry show-by
+example (n : Nat) : n + 0 = n := show n + 0 = n by simp
 
 end Constructs

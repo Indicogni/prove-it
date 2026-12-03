@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+row     = "`ai-check --against` on an enumeration: the contract counts only the declarations its author wrote (never `ofNat_ctorIdx`), and a check that reported a problem is left out of the `passed:` line (open-26-05-requests §2 and §3, open-26-ai-check-ctoridx)"
+item    = "05-01-ex1"
+command = "ai-check EnumDrift.lean --against EnumContract.lean"
+target  = "none"
+cwd     = "ai-check"
+dest    = "ai-check"
+exit    = 1
+check   = "statement-lock"
+message = 'contract: 2 theorems to prove, 1 definition to write'
+absent  = 'ctorIdx|passed: [^\n]*statement-lock'
+owner   = "CLI"

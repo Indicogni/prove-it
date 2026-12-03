@@ -492,9 +492,10 @@
         "Nat.zero_le",
         "Nat.le_refl",
         "Nat.le_trans",
-        "∈"
+        "∈",
+        "∉"
       ],
-      "text": "`∀`; binder sugar `∀ n ≥ N` and `∀ x ∈ xs` (each gives two hypotheses after `intro`, shown in a generated state); list membership `∈` (read \"is a member of\", `\\in`); `Nat.lt_add_one`, `Nat.zero_le`, `Nat.le_refl`, `Nat.le_trans` with `#check` cards"
+      "text": "`∀`; binder sugar `∀ n ≥ N` and `∀ x ∈ xs` (each gives two hypotheses after `intro`, shown in a generated state); list membership `∈` (read \"is a member of\", `\\in`); `Nat.lt_add_one`, `Nat.zero_le`, `Nat.le_refl`, `Nat.le_trans` with `#check` cards; `∉` (read \"is not in\", `\\notin`): `a ∉ xs` is `¬ (a ∈ xs)`, written with ∈ (open-34-01-requests §6.2, open-25-construct-rows)"
     },
     {
       "lesson": "06-03",
@@ -630,7 +631,20 @@
         "Nat.dvd_zero",
         "Nat.dvd_mod_iff"
       ],
-      "text": "`Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `Nat.dvd_mod_iff` with `#check` cards"
+      "text": "`Nat.gcd`, `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right`, `Nat.dvd_gcd`, `Nat.dvd_zero`, `Nat.dvd_mod_iff` with `#check` cards; `Nat.gcd_dvd_left` and `Nat.gcd_dvd_right` again at 33-02 on math-express, which skips 09 (open-33-requests §1)",
+      "also_introduced_in": [
+        {
+          "lesson": "33-02",
+          "paths": [
+            "math-express",
+            "mastery-math"
+          ],
+          "items": [
+            "Nat.gcd_dvd_left",
+            "Nat.gcd_dvd_right"
+          ]
+        }
+      ]
     },
     {
       "lesson": "09-02",
@@ -656,7 +670,8 @@
         {
           "lesson": "33-02",
           "paths": [
-            "math-express"
+            "math-express",
+            "mastery-math"
           ],
           "items": [
             "termination_by",
@@ -785,9 +800,140 @@
       "package": "core",
       "items": [
         "let mut",
-        "for … in … do"
+        "for … in … do",
+        "forIn",
+        "ForIn",
+        "ForInStep",
+        "ForInStep.yield",
+        "ForInStep.done",
+        "List.forM",
+        "s!"
       ],
-      "text": "`let mut`, `for … in … do`"
+      "text": "`let mut`, `for … in … do`; reading only: `forIn` (`ForIn.forIn`), the class `ForIn`, `ForInStep` with `ForInStep.yield` and `ForInStep.done` as `#print` shows them; `List.forM`; string interpolation `s!` (open-20-requests §3, open-20-01-constructs §1)",
+      "reading_only": [
+        "forIn",
+        "ForIn",
+        "ForInStep",
+        "ForInStep.yield",
+        "ForInStep.done",
+        "List.forM",
+        "s!"
+      ]
+    },
+    {
+      "lesson": "20-02",
+      "package": "core",
+      "items": [
+        "LawfulBEq",
+        "LawfulBEq.eq_of_beq",
+        "ReflBEq",
+        "ReflBEq.rfl",
+        "List.contains",
+        "List.elem",
+        "List.mem_of_elem_eq_true",
+        "List.contains_iff_mem",
+        "List.contains_iff_exists_mem_beq",
+        "instBEqOfDecidableEq",
+        "instLawfulBEq",
+        "Float",
+        "beq_iff_eq",
+        "List.mem_cons_self",
+        "List.mem_cons_of_mem"
+      ],
+      "text": "`LawfulBEq`, `LawfulBEq.eq_of_beq`, `beq_iff_eq`; `List.contains`, `List.elem`, `List.mem_of_elem_eq_true`, `List.contains_iff_mem`, `List.contains_iff_exists_mem_beq`; `Float`; `List.mem_cons_self` and `List.mem_cons_of_mem`, the family of `List.mem_cons` (09-02), each with a `#check` card; reading only: `ReflBEq`, `ReflBEq.rfl`, `instBEqOfDecidableEq`, `instLawfulBEq` (in `#print` and `#synth` output)",
+      "reading_only": [
+        "ReflBEq",
+        "ReflBEq.rfl",
+        "instBEqOfDecidableEq",
+        "instLawfulBEq"
+      ]
+    },
+    {
+      "lesson": "20-03",
+      "package": "core",
+      "items": [
+        "Std.HashMap",
+        "Std.HashMap.insert",
+        "Std.HashMap.getD",
+        "Std.HashMap.getD_insert_self",
+        "Std.HashMap.getD_insert",
+        "EquivBEq",
+        "LawfulHashable",
+        "Array.modify",
+        "Array.size_modify",
+        "Array.size_push",
+        "Array.set",
+        "Array.replicate",
+        "dbgTraceIfShared",
+        "Array.toList_modify",
+        "instEquivBEqOfLawfulBEq",
+        "instLawfulHashableOfLawfulBEq",
+        "PartialEquivBEq"
+      ],
+      "text": "`Std.HashMap` with `insert`, `getD`, `getD_insert_self`, `getD_insert`; `EquivBEq`, `LawfulHashable`; `Array.modify`, `Array.size_modify`, `Array.size_push`, each with a `#check` card; reading only: `Array.set`, `Array.replicate`, `dbgTraceIfShared`, `Array.toList_modify`, `instEquivBEqOfLawfulBEq`, `instLawfulHashableOfLawfulBEq`, `PartialEquivBEq` (open-20-03-constructs)",
+      "reading_only": [
+        "Array.set",
+        "Array.replicate",
+        "dbgTraceIfShared",
+        "Array.toList_modify",
+        "instEquivBEqOfLawfulBEq",
+        "instLawfulHashableOfLawfulBEq",
+        "PartialEquivBEq"
+      ]
+    },
+    {
+      "lesson": "20-04",
+      "package": "core",
+      "items": [
+        "List.nil_append",
+        "List.cons_append",
+        "Nat.zero_max",
+        "Nat.max_assoc",
+        "String.splitOn",
+        "ToString.toString",
+        "IO.print",
+        "IO.getStdout",
+        "IO.RealWorld",
+        "IO.eprintln",
+        "IO.getStderr",
+        "max"
+      ],
+      "text": "`List.nil_append`, `List.cons_append`, `Nat.zero_max`, `Nat.max_assoc`, `String.splitOn`, `ToString.toString`, each with a `#check` card; reading only: `IO.print`, `IO.getStdout`, `IO.RealWorld`, `IO.eprintln`, `IO.getStderr` (open-20-04-constructs); `max` (`Max.max`, the larger of two values), with a `#check` card",
+      "reading_only": [
+        "IO.print",
+        "IO.getStdout",
+        "IO.RealWorld",
+        "IO.eprintln",
+        "IO.getStderr"
+      ]
+    },
+    {
+      "lesson": "20-05",
+      "package": "core",
+      "items": [
+        "List.foldl",
+        "List.foldl_cons",
+        "List.foldl_nil",
+        "List.foldl_append",
+        "List.range",
+        "List.range_succ",
+        "List.sum",
+        "List.sum_cons",
+        "apply_ite",
+        "Array.forIn_pure_yield_eq_foldl",
+        "Array.foldl_toList",
+        "List.exists_mem_of_ne_nil",
+        "Array.forIn_toList",
+        "List.forIn_cons",
+        "List.forIn_nil",
+        "Option.or"
+      ],
+      "text": "`List.foldl` with `List.foldl_cons`, `List.foldl_nil`, `List.foldl_append`; `List.range`, `List.range_succ`; `List.sum`, `List.sum_cons`; `apply_ite`; `Array.forIn_pure_yield_eq_foldl`, `Array.foldl_toList`; `List.exists_mem_of_ne_nil`, each with a `#check` card; reading only (a `:::deeper` fold): `Array.forIn_toList`, `List.forIn_cons`, `List.forIn_nil` (open-20-05-constructs, open-20-gate-constructs); `Option.or` (the first `some` of two options), with a `#check` card (gate and twin folds)",
+      "reading_only": [
+        "Array.forIn_toList",
+        "List.forIn_cons",
+        "List.forIn_nil"
+      ]
     },
     {
       "lesson": "21-01",
@@ -804,9 +950,13 @@
       "items": [
         "{x : α // p x}",
         ".val",
-        ".property"
+        ".property",
+        "abbrev"
       ],
-      "text": "subtypes `{x : α // p x}`, `.val`, `.property`"
+      "text": "subtypes `{x : α // p x}`, `.val`, `.property`; `abbrev` (reading only: it names a type and lets Lean see through the name; learners never write it in a graded region, open-21-registry)",
+      "reading_only": [
+        "abbrev"
+      ]
     },
     {
       "lesson": "21-03",
@@ -818,7 +968,20 @@
         "Fin.ext",
         "Fin.val_inj"
       ],
-      "text": "`Fin n`, the coercion arrow `↑`, `Coe` (with a note on `CoeFun`, `CoeSort`); `Fin.ext`, `Fin.val_inj`"
+      "text": "`Fin n`, the coercion arrow `↑`, `Coe` (with a note on `CoeFun`, `CoeSort`); `Fin.ext`, `Fin.val_inj`; `↑` again at 31-02 on the math paths, where casts are the subject (open-31-construct-rows §2)",
+      "also_introduced_in": [
+        {
+          "lesson": "31-02",
+          "paths": [
+            "math",
+            "math-express",
+            "mastery-math"
+          ],
+          "items": [
+            "↑"
+          ]
+        }
+      ]
     },
     {
       "lesson": "23-00",
@@ -856,9 +1019,15 @@
         "UInt64.lt_iff_toNat_lt",
         "UInt64.toNat_lt",
         "UInt64.toNat_div",
-        "UInt8.toNat_add"
+        "UInt8.toNat_add",
+        "UInt64.ofNat",
+        "UInt64.toNat_mul",
+        "UInt64.toNat_mod",
+        "UInt64.toNat_ofNat",
+        "UInt64.toNat_inj",
+        "UInt64.toNat.inj"
       ],
-      "text": "`0x…` (reading only) and `^` again for Code-lens readers, who skip 23-00; `UInt8`, `UInt64`, `BitVec`, `x#w`; `.toNat`, `.size`; the `.toNat` lemmas `UInt64.toNat_add`, `UInt64.toNat_sub_of_le`, `UInt64.le_iff_toNat_le`, `UInt64.lt_iff_toNat_lt`, `UInt64.toNat_lt`, `UInt64.toNat_div`, `UInt8.toNat_add`",
+      "text": "`0x…` (reading only) and `^` again for Code-lens readers, who skip 23-00; `UInt8`, `UInt64`, `BitVec`, `x#w`; `.toNat`, `.size`; the `.toNat` lemmas `UInt64.toNat_add`, `UInt64.toNat_sub_of_le`, `UInt64.le_iff_toNat_le`, `UInt64.lt_iff_toNat_lt`, `UInt64.toNat_lt`, `UInt64.toNat_div`, `UInt8.toNat_add`; the rest of the `.toNat` family taught with `UInt64.toNat_add`: `UInt64.ofNat`, `UInt64.toNat_mul`, `UInt64.toNat_mod`, `UInt64.toNat_ofNat`, `UInt64.toNat_inj`, `UInt64.toNat.inj` (two words are equal when their values are; the pin has no `UInt64.ext`)",
       "reading_only": [
         "0x…"
       ]
@@ -885,6 +1054,74 @@
         "decide_eq_true_eq"
       ],
       "text": "`>>>` (shift right); `Bool.and_eq_true`, `decide_eq_true_eq`"
+    },
+    {
+      "lesson": "24-01",
+      "package": "core",
+      "items": [
+        "UInt8.ofNat",
+        "UInt8.toNat_ofNat'",
+        "List.take",
+        "List.take_length"
+      ],
+      "text": "`UInt8.ofNat` (a `Nat` written into a byte, modulo 256), `UInt8.toNat_ofNat'`, `List.take`, `List.take_length`, each with a `#check` card (`UInt8` and `UInt8.toNat` come from 23-01, `List.cons_append` from 20-04)"
+    },
+    {
+      "lesson": "24-03",
+      "package": "core",
+      "items": [
+        "List.append_inj",
+        "rfl pattern"
+      ],
+      "text": "`List.append_inj`, with a `#check` card; `rfl` in an `rcases`/`obtain` pattern (`obtain ⟨c, heq, rfl⟩ := h`): it substitutes the equation instead of naming it (open-24-construct-rows, review round 2)"
+    },
+    {
+      "lesson": "24-04",
+      "package": "core",
+      "items": [
+        "UInt8.ofNat_toNat",
+        "UInt8.toNat_lt",
+        "List.drop",
+        "List.take_append_drop",
+        "List.length_take"
+      ],
+      "text": "`UInt8.ofNat_toNat`, `UInt8.toNat_lt`, `List.drop`, `List.take_append_drop`, `List.length_take`, each with a `#check` card"
+    },
+    {
+      "lesson": "25-02",
+      "package": "core",
+      "items": [
+        "Array.replicate",
+        "Array.set!",
+        "List.range_succ_eq_map",
+        "Option.map",
+        "Nat.mod_eq_of_lt",
+        "Nat.mod_eq_sub_mod",
+        "inferInstance"
+      ],
+      "text": "the ring buffer's array functions (`Array.replicate`, `Array.set!`), `List.range_succ_eq_map`, `Option.map`, the two remainder lemmas behind `wrapAdd_eq_mod` (`Nat.mod_eq_of_lt`, `Nat.mod_eq_sub_mod`) and `inferInstance` in a supplied instance, each with a `#check` card (`List.range`, `List.range_succ` come from 20-05)"
+    },
+    {
+      "lesson": "25-04",
+      "package": "core",
+      "items": [
+        "attr-implemented_by",
+        "attr-csimp",
+        "List.dropLast",
+        "List.length_eq_lengthTR",
+        "List.map_eq_mapTR",
+        "List.head?"
+      ],
+      "text": "the two attributes that attach compiled code to a definition, `@[implemented_by]` and `@[csimp]` (refused in gate regions, §7.9); `List.dropLast`; two of the library's own `@[csimp]` theorems, `List.length_eq_lengthTR`, `List.map_eq_mapTR` (cards only); `List.head?`, with a `#check` card (`List.foldl` comes from 20-05, `max` from 20-04)"
+    },
+    {
+      "lesson": "25-05",
+      "package": "core",
+      "items": [
+        "List.filter",
+        "s!"
+      ],
+      "text": "the line parser's `List.filter` and string interpolation `s!` (reading only at 20-01), each with a card (`String.splitOn` comes from 20-04, `Id.run` from 02-06, `List.take` from 24-01)"
     },
     {
       "lesson": "40-00",
@@ -930,6 +1167,38 @@
       "text": "`ℕ`, `ℤ`, `ℚ`, `ℝ` as notation (`ℕ` is notation for `Nat`, shown by a generated `#check`); `import Mathlib.…`"
     },
     {
+      "lesson": "30-01",
+      "package": "math",
+      "items": [
+        "^"
+      ],
+      "text": "`^` (read \"to the power\", typed `^`) on the math paths: `a ^ n` is `a` multiplied by itself `n` times; the core paths meet it at 23-00/23-01 (open-engine-branches §2)",
+      "paths": [
+        "math",
+        "math-express",
+        "mastery-math"
+      ]
+    },
+    {
+      "lesson": "30-02",
+      "package": "math",
+      "items": [
+        "mul_comm",
+        "mul_pos",
+        "sq_nonneg",
+        "lt_of_le_of_lt",
+        "le_of_lt",
+        "sub_nonneg",
+        "max_le",
+        "max_le_iff",
+        "add_le_add_left",
+        "add_le_add_right",
+        "le_refl",
+        "le_trans"
+      ],
+      "text": "the names the warm-ups guess, each with a `#check` card in `demos/NameCards.lean`: `mul_comm`, `mul_pos`, `sq_nonneg`, `lt_of_le_of_lt`, `le_of_lt`, `sub_nonneg`, `max_le`, `max_le_iff`, `add_le_add_left`, `add_le_add_right`, `le_refl`, `le_trans` (open-30-requests §1)"
+    },
+    {
       "lesson": "30-04",
       "package": "math",
       "items": [
@@ -950,59 +1219,347 @@
       "text": "`pp.numericTypes` [V]; `ℝ` is not computable (`#eval` on a real fails; generated)"
     },
     {
+      "lesson": "31-02",
+      "package": "math",
+      "items": [
+        "Nat.cast_add",
+        "Nat.cast_mul",
+        "Nat.cast_sub",
+        "Nat.cast_div",
+        "Nat.cast_inj",
+        "Nat.cast_le",
+        "Nat.cast_lt",
+        "Int.cast_natCast"
+      ],
+      "text": "the cast lemmas `Nat.cast_add`, `Nat.cast_mul`, `Nat.cast_sub`, `Nat.cast_div`, `Nat.cast_inj`, `Nat.cast_le`, `Nat.cast_lt`, `Int.cast_natCast`, each with a `#check` card (`↑` itself: the 21-03 row, again at 31-02 on the math paths)"
+    },
+    {
+      "lesson": "31-04",
+      "package": "math",
+      "items": [
+        "div_zero",
+        "div_self",
+        "div_mul_cancel₀",
+        "add_div",
+        "sub_ne_zero"
+      ],
+      "text": "the junk-value and division lemmas `div_zero`, `div_self`, `div_mul_cancel₀`, `add_div`, `sub_ne_zero`, each with a `#check` card"
+    },
+    {
+      "lesson": "31-05",
+      "package": "math",
+      "items": [
+        "mul_le_mul_of_nonneg_right",
+        "pow_le_pow_left₀",
+        "div_le_div_iff₀"
+      ],
+      "text": "`mul_le_mul_of_nonneg_right`, `pow_le_pow_left₀`, `div_le_div_iff₀`, each with a `#check` card (31-05 builder note)"
+    },
+    {
       "lesson": "32-01",
       "package": "math",
       "items": [
         "Set α",
         "{x | p x}",
         "∈",
-        "⊆"
+        "⊆",
+        "∉",
+        "Set.ext",
+        "Set.mem_ofPred_eq",
+        "Even",
+        "Odd",
+        "Nat.even_iff",
+        "Nat.odd_iff",
+        "Iff.symm"
       ],
-      "text": "`Set α`, `{x | p x}`, `∈`, `⊆`"
+      "text": "`Set α`, `{x | p x}`, `∈`, `⊆`; `∉` (counted with `∈`); `Set.ext`, `Set.mem_ofPred_eq`, `Even`, `Odd`, `Nat.even_iff`, `Nat.odd_iff`, `Iff.symm`, each with a `#check` card; the binder of `{x | p x}` is part of the set-builder entry (open-32 §2)"
+    },
+    {
+      "lesson": "32-02",
+      "package": "math",
+      "items": [
+        "∩",
+        "∪",
+        "\\",
+        "ᶜ",
+        "∅",
+        "Set.univ",
+        "Set.mem_inter_iff",
+        "Set.mem_union",
+        "Set.mem_compl_iff",
+        "Set.mem_sdiff",
+        "Set.mem_univ",
+        "Set.notMem_empty"
+      ],
+      "text": "intersection `∩`, union `∪`, difference `\\`, complement `ᶜ`, the empty set `∅`; `Set.univ`, `Set.mem_inter_iff`, `Set.mem_union`, `Set.mem_compl_iff`, `Set.mem_sdiff`, `Set.mem_univ`, `Set.notMem_empty`, each with a `#check` card (open-32 §2)"
+    },
+    {
+      "lesson": "32-03",
+      "package": "math",
+      "items": [
+        "''",
+        "⁻¹'",
+        "Set.image",
+        "Set.preimage",
+        "Set.range",
+        "Function.Injective",
+        "Function.Surjective",
+        "Function.Bijective",
+        "Function.LeftInverse",
+        "Function.RightInverse",
+        "Set.mem_image",
+        "Set.mem_preimage",
+        "Set.mem_image_of_mem",
+        "Set.mem_range",
+        "Set.inter_comm",
+        "Function.comp_apply",
+        "mul_eq_zero"
+      ],
+      "text": "image `''` and preimage `⁻¹'`; `Set.image`, `Set.preimage`, `Set.range`, `Function.Injective`, `Function.Surjective`, `Function.Bijective`, `Function.LeftInverse`, `Function.RightInverse`, `Set.mem_image`, `Set.mem_preimage`, `Set.mem_image_of_mem`, `Set.mem_range`, `Set.inter_comm`, `Function.comp_apply`, `mul_eq_zero`, each with a `#check` card (`Function.cantor_surjective` and `Function.cantor_injective` stay unregistered: 32-03-ex2 asks for Cantor)"
     },
     {
       "lesson": "32-04",
       "package": "math",
       "items": [
         "noncomputable",
-        "Classical.choose"
+        "Classical.choose",
+        "Classical.choose_spec"
       ],
-      "text": "`noncomputable`, `Classical.choose`"
+      "text": "`noncomputable`, `Classical.choose`; `Classical.choose_spec`, with a `#check` card"
     },
     {
       "lesson": "32-05",
       "package": "math",
       "items": [
         "Setoid",
-        "Quotient"
+        "Quotient",
+        "Quotient.mk",
+        "Quotient.sound",
+        "Quotient.exact",
+        "Quotient.lift",
+        "Quotient.ind",
+        "Equivalence",
+        "Equivalence.refl",
+        "Equivalence.symm",
+        "Equivalence.trans",
+        "≈",
+        "⟦a⟧"
       ],
-      "text": "`Setoid`, `Quotient`"
+      "text": "`Setoid`, `Quotient`; `Quotient.mk`, `Quotient.sound`, `Quotient.exact`, `Quotient.lift`, `Quotient.ind`, `Equivalence` with `refl`, `symm`, `trans`, each with a `#check` card; `≈`; `⟦a⟧` reading only (the course's setoids are definitions, so learners write `Quotient.mk s a`)",
+      "reading_only": [
+        "⟦a⟧"
+      ]
+    },
+    {
+      "lesson": "33-01",
+      "package": "math",
+      "items": [
+        "Nat.Prime",
+        "Nat.minFac",
+        "Nat.dvd_of_mod_eq_zero",
+        "Nat.mul_div_cancel'",
+        "Nat.div_add_mod",
+        "Nat.mod_eq_zero_of_dvd"
+      ],
+      "text": "`Nat.Prime`, `Nat.minFac`, `Nat.dvd_of_mod_eq_zero`, `Nat.mul_div_cancel'`, `Nat.div_add_mod`, each with a `#check` card; `Nat.mod_eq_zero_of_dvd`, the converse of `Nat.dvd_of_mod_eq_zero`, with a `#check` card"
+    },
+    {
+      "lesson": "33-02",
+      "package": "math",
+      "items": [
+        "Nat.gcdA",
+        "Nat.gcdB",
+        "Nat.gcd_eq_gcd_ab",
+        "Nat.Coprime",
+        "Nat.dvd_one"
+      ],
+      "text": "`Nat.gcdA`, `Nat.gcdB`, `Nat.gcd_eq_gcd_ab`, `Nat.Coprime`, each with a `#check` card (`Nat.mod_lt` comes from 11-03; `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right` and `termination_by`, `decreasing_by` are the 09-01 and 09-03 rows, again here on math-express); `Nat.dvd_one` (33-02-ex2), with a `#check` card"
+    },
+    {
+      "lesson": "33-03",
+      "package": "math",
+      "items": [
+        "Nat.minFac_prime",
+        "Nat.minFac_dvd",
+        "Nat.minFac_le",
+        "Nat.Prime.ne_one",
+        "List.prod",
+        "List.dvd_prod",
+        "List.prod_ne_zero",
+        "Nat.not_prime_zero"
+      ],
+      "text": "`Nat.minFac_prime`, `Nat.minFac_dvd`, `Nat.minFac_le`, `Nat.Prime.ne_one`, `List.prod`, `List.dvd_prod`, `List.prod_ne_zero`, `Nat.not_prime_zero`, each with a `#check` card (`Nat.dvd_add_right` comes from 05-04)"
     },
     {
       "lesson": "33-04",
       "package": "math",
       "items": [
-        "ZMod n"
+        "ZMod n",
+        "Nat.pow_mod",
+        "ZMod.natCast_eq_natCast_iff'",
+        "≡ [MOD n]",
+        "Nat.ModEq",
+        "Nat.ModEq.add",
+        "Nat.ModEq.mul",
+        "Nat.ModEq.pow",
+        "≡ [ZMOD n]",
+        "Int.ModEq",
+        "ZMod.natCast_eq_natCast_iff",
+        "ZMod.intCast_zmod_eq_zero_iff_dvd"
       ],
-      "text": "`ZMod n`"
+      "text": "`ZMod n`; `Nat.pow_mod`, `ZMod.natCast_eq_natCast_iff'`, each with a `#check` card; congruence `a ≡ b [MOD n]` (read \"a is congruent to b modulo n\", typed `\\equiv`) as `Nat.ModEq`, with `Nat.ModEq.add`, `Nat.ModEq.mul`, `Nat.ModEq.pow`; `a ≡ b [ZMOD n]` as `Int.ModEq`; `ZMod.natCast_eq_natCast_iff`, `ZMod.intCast_zmod_eq_zero_iff_dvd` (open-33-requests §9, chapter 33 fixer round 3)"
+    },
+    {
+      "lesson": "33-05",
+      "package": "math",
+      "items": [
+        "Fact",
+        "ZMod.pow_card_sub_one_eq_one",
+        "ZMod.pow_card",
+        "Nat.modEq_and_modEq_iff_modEq_mul",
+        "pow_succ",
+        "pow_mul",
+        "pow_mul'",
+        "zero_pow",
+        "one_pow",
+        "one_mul",
+        "ZMod.pow_totient",
+        "Nat.totient"
+      ],
+      "text": "`Fact`, `ZMod.pow_card_sub_one_eq_one`, `ZMod.pow_card`, `Nat.modEq_and_modEq_iff_modEq_mul`, `pow_succ`, `pow_mul`, `pow_mul'`, `zero_pow`, `one_pow`, `one_mul`, `ZMod.pow_totient`, `Nat.totient`, each with a `#check` card (`Nat.ModEq` and `ZMod.natCast_eq_natCast_iff` come from 33-04)"
     },
     {
       "lesson": "34-01",
       "package": "math",
       "items": [
         "Finset",
-        "Finset.card"
+        "Finset.card",
+        "{a, b, c}",
+        "#s",
+        "Finset.range",
+        "Finset.powerset",
+        "Finset.mem_range",
+        "Finset.card_range",
+        "Finset.card_le_card",
+        "Finset.card_powerset",
+        "Set.ncard"
       ],
-      "text": "`Finset`, `Finset.card`"
+      "text": "`Finset`, `Finset.card`; the finite set literal `{a, b, c}`; `#s`, the `Finset.card` notation (reading only: Mathlib's files print it after `open Finset`); `Finset.range`, `Finset.powerset`, `Finset.mem_range`, `Finset.card_range`, `Finset.card_le_card`, `Finset.card_powerset`, `Set.ncard`, each with a `#check` card",
+      "reading_only": [
+        "#s"
+      ]
     },
     {
       "lesson": "34-02",
       "package": "math",
       "items": [
         "∑ x ∈ s, f x",
-        "∏ x ∈ s, f x"
+        "∏ x ∈ s, f x",
+        "Finset.sum",
+        "Finset.prod",
+        "Finset.sum_range_succ",
+        "Finset.prod_range_succ",
+        "Finset.sum_range_zero",
+        "Finset.sum_range_reflect",
+        "Finset.sum_range_sub",
+        "Finset.prod_range_add_one_eq_factorial",
+        "Nat.factorial"
       ],
-      "text": "`∑ x ∈ s, f x`, `∏ x ∈ s, f x`"
+      "text": "`∑ x ∈ s, f x`, `∏ x ∈ s, f x`; `Finset.sum`, `Finset.prod`, `Finset.sum_range_succ`, `Finset.prod_range_succ`, `Finset.sum_range_zero`, `Finset.sum_range_reflect`, `Finset.sum_range_sub`, `Finset.prod_range_add_one_eq_factorial`, `Nat.factorial`, each with a `#check` card"
+    },
+    {
+      "lesson": "34-03",
+      "package": "math",
+      "items": [
+        "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+        "Finset.card_le_card_of_injOn",
+        "Set.MapsTo",
+        "Set.InjOn",
+        "Finset.mem_coe",
+        "Finset.coe_range"
+      ],
+      "text": "the pigeonhole lemmas `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`, `Finset.card_le_card_of_injOn`; `Set.MapsTo`, `Set.InjOn`, `Finset.mem_coe`, `Finset.coe_range`, each with a `#check` card"
+    },
+    {
+      "lesson": "34-04",
+      "package": "math",
+      "items": [
+        "Finset.sum_comm",
+        "Finset.card_eq_sum_ones",
+        "Finset.sum_const",
+        "smul_eq_mul",
+        "Finset.univ",
+        "Finset.card_univ",
+        "Fintype.card",
+        "SimpleGraph",
+        "SimpleGraph.degree",
+        "SimpleGraph.edgeFinset",
+        "SimpleGraph.sum_degrees_eq_twice_card_edges"
+      ],
+      "text": "`Finset.sum_comm`, `Finset.card_eq_sum_ones`, `Finset.sum_const`, `smul_eq_mul`, `Finset.univ`, `Finset.card_univ`, `Fintype.card`, `SimpleGraph`, `SimpleGraph.degree`, `SimpleGraph.edgeFinset`, `SimpleGraph.sum_degrees_eq_twice_card_edges`, each with a `#check` card"
+    },
+    {
+      "lesson": "34-05",
+      "package": "math",
+      "items": [
+        "Nat.choose",
+        "Nat.choose_succ_succ'",
+        "Nat.choose_zero_right",
+        "Nat.choose_self",
+        "Nat.choose_one_right",
+        "Nat.choose_symm",
+        "Nat.sum_Icc_choose"
+      ],
+      "text": "`Nat.choose` with `Nat.choose_succ_succ'`, `Nat.choose_zero_right`, `Nat.choose_self`, `Nat.choose_one_right`, `Nat.choose_symm`, `Nat.sum_Icc_choose`, each with a `#check` card (`Nat.sum_range_choose` stays unregistered: Gate 34 asks for it)"
+    },
+    {
+      "lesson": "35-01",
+      "package": "math",
+      "items": [
+        "|x|",
+        "abs",
+        "exists_nat_gt",
+        "abs_of_pos",
+        "sub_zero",
+        "one_div_lt",
+        "div_lt_iff₀",
+        "abs_sub_lt_iff",
+        "lt_irrefl",
+        "abs_of_nonneg",
+        "div_le_iff₀"
+      ],
+      "text": "`|x|`, the absolute value (Mathlib's notation for `abs`, read \"the absolute value of x\", typed with the ASCII bar), with `abs`, the function behind it; the Archimedean property `exists_nat_gt`; `abs_of_pos`, `sub_zero`, `one_div_lt`, `div_lt_iff₀`, `abs_sub_lt_iff`, `lt_irrefl`, each with a `#check` card (`Nat.cast_le` from 31-02, `le_refl` from 30-02); `abs_of_nonneg` and `div_le_iff₀`, the companions of `abs_of_pos` and `div_lt_iff₀`, each with a `#check` card"
+    },
+    {
+      "lesson": "35-02",
+      "package": "math",
+      "items": [
+        "max",
+        "le_max_left",
+        "le_max_right",
+        "half_pos",
+        "add_halves",
+        "abs_add_le",
+        "abs_le",
+        "sub_self",
+        "abs_zero",
+        "abs_mul",
+        "div_pos"
+      ],
+      "text": "`max` (the constant `Max.max`); `le_max_left`, `le_max_right`, `half_pos`, `add_halves`, `abs_add_le` (the triangle inequality), `abs_le`, `sub_self`, `abs_zero`, `abs_mul`, `div_pos`, each with a `#check` card (`max_le_iff` from 30-02)"
+    },
+    {
+      "lesson": "35-03",
+      "package": "math",
+      "items": [
+        "abs_pos",
+        "abs_sub_le",
+        "abs_sub_comm",
+        "abs_sub_abs_le_abs_sub",
+        "abs_nonneg",
+        "abs_neg"
+      ],
+      "text": "`abs_pos`, `abs_sub_le`, `abs_sub_comm`, `abs_sub_abs_le_abs_sub`, `abs_nonneg`, each with a `#check` card (`sub_ne_zero` from 31-04); `abs_neg` (35-03-ex2), with a `#check` card"
     },
     {
       "lesson": "35-04",
@@ -1011,9 +1568,134 @@
         "Filter.Tendsto",
         "Filter.atTop",
         "nhds",
-        "∀ᶠ"
+        "∀ᶠ",
+        "Metric.tendsto_atTop",
+        "Real.dist_eq",
+        "Metric.tendsto_nhds",
+        "Filter.eventually_atTop",
+        "tendsto_nhds_unique",
+        "Filter.Tendsto.add",
+        "tendsto_one_div_add_atTop_nhds_zero_nat",
+        "tendsto_const_nhds",
+        "abs_sub",
+        "dist",
+        "Filter.Tendsto.div",
+        "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+        "Filter.Tendsto.neg",
+        "add_zero",
+        "neg_zero",
+        "neg_div",
+        "funext"
       ],
-      "text": "`Filter.Tendsto`, `Filter.atTop`, `nhds`, `∀ᶠ`"
+      "text": "`Filter.Tendsto`, `Filter.atTop`, `nhds`, `∀ᶠ`; the bridge lemmas `Metric.tendsto_atTop`, `Real.dist_eq`, `Metric.tendsto_nhds`, `Filter.eventually_atTop`, `tendsto_nhds_unique`, `Filter.Tendsto.add`, `tendsto_one_div_add_atTop_nhds_zero_nat`, `tendsto_const_nhds`, `abs_sub`, each with a `#check` card; `dist` (`Dist.dist`, the distance the bridge lemmas state limits with), with a `#check` card; limits by composition: the quotient law `Filter.Tendsto.div`, the squeeze `tendsto_of_tendsto_of_tendsto_of_le_of_le`, the negation law `Filter.Tendsto.neg`, with `add_zero`, `neg_zero`, `neg_div` and `funext` (`examples/ByComposition.lean`), each with a `#check` card"
+    },
+    {
+      "lesson": "35-05",
+      "package": "math",
+      "items": [
+        "div_le_one",
+        "irrational_sqrt_two",
+        "Continuous",
+        "ContinuousOn",
+        "ContinuousAt",
+        "UniformContinuous",
+        "Set.Icc",
+        "Monotone",
+        "BddAbove",
+        "intermediate_value_Icc",
+        "tendsto_atTop_ciSup",
+        "Continuous.continuousOn",
+        "continuous_id",
+        "Continuous.mul",
+        "Metric.continuousAt_iff",
+        "Metric.uniformContinuous_iff",
+        "le_ciSup",
+        "ciSup_le",
+        "min",
+        "lt_of_lt_of_le",
+        "min_le_left",
+        "min_le_right",
+        "abs_lt",
+        "one_pos",
+        "add_sub_cancel_left",
+        "sub_sub_cancel_left",
+        "continuous_const",
+        "Continuous.sub",
+        "Set.mem_Icc",
+        "upperBounds",
+        "IsLUB",
+        "isLUB_ciSup"
+      ],
+      "text": "continuity in Mathlib (`Continuous`, `ContinuousOn`, `ContinuousAt`, `UniformContinuous`), intervals `Set.Icc`, `Monotone`, `BddAbove`; the theorems used as tools `intermediate_value_Icc` and `tendsto_atTop_ciSup`; `div_le_one`, `irrational_sqrt_two`, `Continuous.continuousOn`, `continuous_id`, `Continuous.mul`, `Metric.continuousAt_iff`, `Metric.uniformContinuous_iff`, `le_ciSup`, `ciSup_le`, `min` (`Min.min`), `lt_of_lt_of_le`, `min_le_left`, `min_le_right`, `abs_lt`, `one_pos`, `add_sub_cancel_left`, `sub_sub_cancel_left`, `continuous_const`, `Continuous.sub`, `Set.mem_Icc`, `upperBounds`, each with a `#check` or `#print` card (`Set.range`, `Set.mem_image`, `Set.mem_range` from 32-03, `tendsto_nhds_unique` from 35-04); `IsLUB` (`#print` card) and `isLUB_ciSup`, which says the supremum is the least upper bound, with a `#check` card"
+    },
+    {
+      "lesson": "36-01",
+      "package": "math",
+      "items": [
+        "⁻¹",
+        "extends"
+      ],
+      "text": "inverse `⁻¹` (read \"inverse\", typed `\\inv` or `\\-1`); `extends` (reading only here: `MyGroup` is declared with it, 36-02 teaches it)",
+      "reading_only": [
+        "extends"
+      ]
+    },
+    {
+      "lesson": "36-02",
+      "package": "math",
+      "items": [
+        "extends",
+        "Group",
+        "CommGroup",
+        "Monoid",
+        "mul_inv_rev",
+        "inv_inv"
+      ],
+      "text": "`extends`, which 36-01 only showed; `Group`, `CommGroup`, `Monoid`, `mul_inv_rev`, `inv_inv`, each with a `#check` card"
+    },
+    {
+      "lesson": "36-03",
+      "package": "math",
+      "items": [
+        "→*",
+        "MonoidHom",
+        "MonoidHom.map_mul",
+        "MonoidHom.mem_ker",
+        "MonoidHom.ker_eq_bot_iff",
+        "injective_iff_map_eq_one"
+      ],
+      "text": "`→*` (read \"monoid homomorphism to\"); `MonoidHom`, `MonoidHom.map_mul`, `MonoidHom.mem_ker`, `MonoidHom.ker_eq_bot_iff`, `injective_iff_map_eq_one`, each with a `#check` card (`Function.Injective` from 32-03)"
+    },
+    {
+      "lesson": "36-04",
+      "package": "math",
+      "items": [
+        "ˣ",
+        "Subgroup",
+        "Nat.card",
+        "Subgroup.card_subgroup_dvd_card",
+        "Subgroup.card_mul_index",
+        "pow_card_eq_one",
+        "ZMod.card_units"
+      ],
+      "text": "units `ˣ` (read \"units of\", typed `\\^x`); `Subgroup`, `Nat.card`, `Subgroup.card_subgroup_dvd_card`, `Subgroup.card_mul_index`, `pow_card_eq_one`, `ZMod.card_units`, each with a `#check` card"
+    },
+    {
+      "lesson": "36-05",
+      "package": "math",
+      "items": [
+        "⊤",
+        "⊥",
+        "IsCyclic",
+        "Subgroup.zpowers",
+        "Subgroup.eq_top_of_card_eq",
+        "Subgroup.eq_bot_of_card_eq",
+        "Subgroup.zpowers_eq_bot",
+        "Subgroup.mem_zpowers_iff",
+        "Nat.Prime.eq_one_or_self_of_dvd",
+        "Nat.finite_of_card_ne_zero"
+      ],
+      "text": "`⊤` and `⊥` (read \"top\", \"bottom\": the whole group, the trivial subgroup); `IsCyclic`, `Subgroup.zpowers`, `Subgroup.eq_top_of_card_eq`, `Subgroup.eq_bot_of_card_eq`, `Subgroup.zpowers_eq_bot`, `Subgroup.mem_zpowers_iff`, `Nat.Prime.eq_one_or_self_of_dvd`, `Nat.finite_of_card_ne_zero`, each with a `#check` card"
     }
   ]
 }

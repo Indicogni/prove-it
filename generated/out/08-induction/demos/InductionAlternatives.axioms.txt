@@ -1,0 +1,3 @@
+def InductionAlternatives.double: axioms: none (within this file's allow-list)
+theorem InductionAlternatives.left_out: axioms: propext, sorryAx, Quot.sound (uses sorry)
+theorem InductionAlternatives.misspelled: axioms: sorryAx (uses sorry)

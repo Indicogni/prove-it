@@ -1,0 +1,3 @@
+def EuclidStuckAttempt.euclid: axioms: propext, Quot.sound (within this file's allow-list)
+theorem EuclidStuckAttempt.euclid_30_12: axioms: propext, sorryAx, Quot.sound (uses sorry)
+theorem EuclidStuckAttempt.euclid_30_12': axioms: propext, sorryAx, Quot.sound (uses sorry)

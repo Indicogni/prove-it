@@ -1,0 +1,1 @@
+theorem AxiomsNone.pair_of: axioms: none (within the allow-list)

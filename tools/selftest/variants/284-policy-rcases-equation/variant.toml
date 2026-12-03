@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`rcases h : e` (21-01, ruling 0007 #5) is not plain `rcases` (05-02): refused before its lesson (open-06-cases-with-equation)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'this option is not available yet: `\(h : e\)`'
+owner   = "CLI"

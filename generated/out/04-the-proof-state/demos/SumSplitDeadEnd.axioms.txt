@@ -1,0 +1,1 @@
+theorem SumSplitDeadEnd.two_dvd_one_add_one: axioms: propext, sorryAx (uses sorry)

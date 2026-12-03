@@ -18,7 +18,7 @@ answer: y) In `def refund`: its guard tests the wrong thing.
 ## 11-02 · Find the counterexample first
 
 **11-02-a.** What does `#eval nextSlot 6 0` print, where `nextSlot cursor capacity` is `(cursor + 1) % capacity`?
-answer: {{fact 11-stuck/demos/StuckInputs#slotSixEmpty eval}}
+answer: 7
 
 
 **11-02-b.** The refund of 11-01 Four reasons a proof is stuck again. `decide` reports that `∀ balance < 4, ∀ amount < 4, ∀ cap < 4, balance ≤ cap → refund balance amount cap ≤ cap` is false. What do you know now?
@@ -44,7 +44,7 @@ answer: y) Which lemma closes it, not why.
 ## 11-04 · Extract a lemma: top-down with `sorry`
 
 **11-04-a.** A plan for "6 divides n(n+1)(n+2)" has three lemmas proved by `sorry` and a main theorem assembled from them, with no `sorry` of its own. How many "declaration uses sorry" warnings does Lean print?
-answer: {{fact 11-stuck/demos/SixDvdPlan warnings}}
+answer: 3
 
 
 **11-04-b.** The plan checks: no errors, only `sorry` warnings. What has been shown?

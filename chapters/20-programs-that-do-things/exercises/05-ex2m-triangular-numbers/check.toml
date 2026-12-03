@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: MIT
 # 20-05-ex2m (core, math): the three steps for a loop over `List.range n`, with a closed form as
-# the specification. search = true: constants wait for DECISIONS/open-20-requests.md §3. No
+# the specification. Library constants: the 20-05 construct rows. No
 # statement has a hypothesis.
 expect     = "sorry triangle_eq_foldl two_mul_foldl two_mul_triangle"
 goal       = "pass"
 locked     = ["triangle_eq_foldl", "two_mul_foldl", "two_mul_triangle"]
 witness    = "none reason=no statement has a hypothesis"
 hypotheses = "all-used"
-search     = true

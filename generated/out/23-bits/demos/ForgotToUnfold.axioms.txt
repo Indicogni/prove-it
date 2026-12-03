@@ -1,0 +1,2 @@
+def ForgotToUnfold.midSafe: axioms: propext (within this file's allow-list)
+theorem ForgotToUnfold.midSafe_in_range: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

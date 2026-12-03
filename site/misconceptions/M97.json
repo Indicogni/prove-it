@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "M97",
+  "belief": "When `decide` refutes a bounded claim, its message shows the failing input.",
+  "truth": "It reports only that the proposition is false. Find the input by narrowing the bounds, reading the stuck goal, or running `#eval`. `bv_decide` is different: when it refutes a bit-vector goal it prints a counterexample assignment (23-02).",
+  "placements": [
+    {
+      "lesson": "11-02"
+    },
+    {
+      "lesson": "23-02",
+      "note": "revisit"
+    }
+  ]
+}

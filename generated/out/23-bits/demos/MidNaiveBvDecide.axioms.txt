@@ -1,0 +1,2 @@
+def MidNaiveBvDecide.midNaive: axioms: propext (within this file's allow-list)
+theorem MidNaiveBvDecide.midNaive_in_range: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

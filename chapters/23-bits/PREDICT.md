@@ -5,13 +5,14 @@ Write your answer and how sure you are before you open the lesson.
 
 ## 23-00 · Bits, bytes and SAT from zero
 
-**23-00-a.** What number is the binary numeral `0b1011`?
+**23-00-a.** A file stores a length as two bytes, `0xBB` then `0x01`, in little-endian order. What number is the length?
 (a number)
 
-**23-00-b.** An 8-bit register holds 200. The program adds 100, and the register keeps 8 bits. What does it hold now?
-- z) 300: the register grows a ninth bit to hold the sum.
-- y) 255: the register stops at the largest value it holds.
-- x) 44: the register keeps the lowest eight bits of the sum.
+**23-00-b.** A formula has 128 switches. The solver answers "unsatisfiable" within a second and attaches a certificate, and the checker accepts it. What do you now know?
+- w) The solver tried all `2 ^ 128` settings of the switches, and each one made the formula false.
+- y) No setting of the switches makes the formula true, and you know it without trusting the solver.
+- z) The solver found a problem: some setting of the switches makes the formula fail.
+- x) The certificate lists every setting of the switches, each with the part of the formula it makes false.
 
 ## 23-01 · Fixed width
 

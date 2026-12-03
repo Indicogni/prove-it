@@ -851,10 +851,42 @@
       "package": "core",
       "introduced_in": [
         {
-          "lesson": "40-02"
+          "lesson": "21-01",
+          "paths": [
+            "software",
+            "mastery-software"
+          ]
+        },
+        {
+          "lesson": "40-02",
+          "paths": [
+            "mastery-math"
+          ]
         }
       ],
-      "note": "form"
+      "note": "form; also admits the term `match h : e with`; the software path has it beside `if h :` in 21-01, the math paths in 40-02 (ruling 0007 #5)"
+    },
+    {
+      "key": "rcases (h : e)",
+      "name": "rcases",
+      "form": "h : e",
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "21-01",
+          "paths": [
+            "software",
+            "mastery-software"
+          ]
+        },
+        {
+          "lesson": "40-02",
+          "paths": [
+            "mastery-math"
+          ]
+        }
+      ],
+      "note": "form; the `cases h : e` split with an `rcases` pattern (ruling 0007 #5)"
     },
     {
       "key": "nofun",
@@ -969,6 +1001,22 @@
         }
       ],
       "note": "the search tactics `exact?`, `apply?`, `rw?` come from 11-03, which is on every path"
+    },
+    {
+      "key": "simpa",
+      "name": "simpa",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "30-05",
+          "paths": [
+            "math-express",
+            "mastery-math"
+          ]
+        }
+      ],
+      "note": "math-express skips 10-05; introduced beside `simp?` (30-05 fixer, finding 'math-express never teaches simpa or grind'); the math path has it from 10-05"
     },
     {
       "key": "push_cast",
@@ -1270,11 +1318,12 @@
         {
           "lesson": "33-01",
           "paths": [
-            "math-express"
+            "math-express",
+            "mastery-math"
           ]
         }
       ],
-      "note": "math-express skips 09"
+      "note": "math-express skips 09; mastery-math names its variant through math-express (open-33-01-split-mastery §1)"
     },
     {
       "key": "plausible",
@@ -1343,6 +1392,17 @@
       ]
     },
     {
+      "key": "fun_prop",
+      "name": "fun_prop",
+      "form": null,
+      "package": "math",
+      "introduced_in": [
+        {
+          "lesson": "35-05"
+        }
+      ]
+    },
+    {
       "key": "group",
       "name": "group",
       "form": null,
@@ -1374,6 +1434,18 @@
           "lesson": "36-03"
         }
       ]
+    },
+    {
+      "key": "vcgen",
+      "name": "vcgen",
+      "form": null,
+      "package": "core",
+      "introduced_in": [
+        {
+          "lesson": "22-05"
+        }
+      ],
+      "note": "experimental lesson 22-05 (on no path; its items follow the chapter's policy); version-scoped; needs `import Std.WP` (open-22-construct-rows)"
     }
   ],
   "readonly_only": [

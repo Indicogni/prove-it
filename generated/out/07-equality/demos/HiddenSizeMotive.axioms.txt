@@ -1,0 +1,5 @@
+inductive HiddenSizeMotive.Slot: axioms: none (within this file's allow-list)
+theorem HiddenSizeMotive.Slot.inRange: axioms: none (within this file's allow-list)
+def HiddenSizeMotive.Slot.index: axioms: none (within this file's allow-list)
+constructor HiddenSizeMotive.Slot.mk: axioms: none (within this file's allow-list)
+recursor HiddenSizeMotive.Slot.rec: axioms: none (within this file's allow-list)

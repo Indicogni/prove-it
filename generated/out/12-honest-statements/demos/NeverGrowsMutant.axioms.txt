@@ -1,0 +1,3 @@
+theorem NeverGrowsMutant.conserves_kills_empty: axioms: none (within this file's allow-list)
+def NeverGrowsMutant.withdraw: axioms: none (within this file's allow-list)
+theorem NeverGrowsMutant.withdraw_never_grows: axioms: propext, Quot.sound (within this file's allow-list)

@@ -10,7 +10,7 @@ lesson: 35-03
 The demo `math/chapters/35-limits/demos/TailOnly.lean` starts a proof that a sequence with a limit is bounded, splits on whether the index `n` is past the threshold `N`, closes one case and stops. Read it, do not change it. Open it in your editor and put the cursor at the end of the `by_cases` line (anchor `t3`), or print the state before and after that line in the terminal:
 
 ```sh
-./prove goals math/chapters/35-limits/demos/TailOnly.lean:20
+./prove goals math/chapters/35-limits/demos/TailOnly.lean@t3
 ```
 
 Then take one concrete sequence with a limit:

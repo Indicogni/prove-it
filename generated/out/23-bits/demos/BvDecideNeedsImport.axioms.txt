@@ -1,0 +1,2 @@
+def BvDecideNeedsImport.midSafe: axioms: propext (within this file's allow-list)
+theorem BvDecideNeedsImport.midSafe_in_range: axioms: propext, sorryAx (uses sorry)

@@ -1,0 +1,2 @@
+def ImplementedByType.checksum: axioms: none (within the allow-list)
+def ImplementedByType.checksumText: axioms: propext (within the allow-list)

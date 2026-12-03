@@ -35,7 +35,7 @@ answer: y) `⟨hq, hp⟩`: both proofs, in this order
 ## 03-03 · Holes and what they cost
 
 **03-03-a.** `demos/SorrySpreads.lean` proves `even_ten : IsEven 10` with `sorry`, then `even_twelve : IsEven 12 := even_add_two 10 even_ten`. How many "declaration uses `sorry`" warnings does the file print?
-answer: {{fact 03-statements-are-types/demos/SorrySpreads warnings}}
+answer: 1
 
 
 **03-03-b.** In the same file, what does `#print axioms even_twelve` report? (00-04 Who checks the checker used this command: it lists the axioms a theorem rests on.)

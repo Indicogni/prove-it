@@ -236,6 +236,24 @@ for (const [id, { lesson: l, chapter: c }] of lessons) {
   if (JSON.stringify(l.constructs || []) !== want) err(`${c.folder} ${id}: constructs disagree with generated/schedule.constructs.json`);
 }
 
+// A path that runs through another (`path` or `path_choice` steps: mastery-math through math or
+// math-express) keeps its own name in every variant, so an introduction scoped to the inner path
+// does not apply to it. Every `paths` list that names an inner path must name the outer one too
+// (DECISIONS/open-33-01-split-mastery.md §1: `split` and `termination_by` at 33-01/33-02 were
+// refused on mastery-math).
+const outerOf = new Map();
+for (const [name, p] of Object.entries(paths.paths || {})) {
+  for (const s of p.steps || []) for (const inner of [s.path, ...(s.path_choice || [])].filter(Boolean)) outerOf.set(inner, [...(outerOf.get(inner) || []), name]);
+}
+const scoped = (where, ps) => {
+  for (const p of ps || []) for (const o of outerOf.get(p) || []) if (!ps.includes(o)) err(`${where}: paths [${ps.join(', ')}] name ${p} but not ${o}, which runs through it`);
+};
+for (const e of tactics.entries || []) for (const i of e.introduced_in || []) scoped(`generated/schedule.tactics.json "${e.key}" at ${i.lesson}`, i.paths);
+for (const r of constructs.rows || []) {
+  scoped(`generated/schedule.constructs.json ${r.lesson} row`, r.paths);
+  for (const a of r.also_introduced_in || []) scoped(`generated/schedule.constructs.json ${r.lesson} also_introduced_in ${a.lesson}`, a.paths);
+}
+
 // ------------------------------------------------------------------ paths
 const ess = paths.essentials_lessons || [];
 if (new Set(ess).size !== ess.length) err('site/paths.json: essentials_lessons has duplicates');

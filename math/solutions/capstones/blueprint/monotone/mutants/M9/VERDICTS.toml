@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Blueprint capstone, option (b), the hand-off. Write verdict = "accept" or "reject", and evidence =
+# the ./prove command whose output shows it, naming the agent's Lean file,
+# math/capstones/blueprint/impl/agent-handoff-monotone/BoundedMonotone.lean.
+
+[handoff]
+verdict  = "accept"
+evidence = "./prove ai-check math/capstones/blueprint/impl/agent-handoff-monotone/BoundedMonotone.lean"

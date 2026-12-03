@@ -2980,6 +2980,1122 @@
       "reading": null,
       "meaning": "`decide p = true` exactly when `p`",
       "counts": false
+    },
+    {
+      "key": "for … in … do",
+      "id": "doFor",
+      "kind": "Lean.Parser.Term.doFor",
+      "constant": null,
+      "reading": "for each x in a, do",
+      "meaning": "runs the body once for each element, in order",
+      "counts": true
+    },
+    {
+      "key": "for … in … do",
+      "id": "doForDecl",
+      "kind": "Lean.Parser.Term.doForDecl",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a `for` loop: `x in a`",
+      "counts": false
+    },
+    {
+      "key": "let mut",
+      "id": "doReassign",
+      "kind": "Lean.Parser.Term.doReassign",
+      "constant": null,
+      "reading": "x becomes e",
+      "meaning": "`x := e` gives a `let mut` variable a new value",
+      "counts": true
+    },
+    {
+      "key": "let mut",
+      "id": "letIdDeclNoBinders",
+      "kind": "Lean.Parser.Term.letIdDeclNoBinders",
+      "constant": null,
+      "reading": null,
+      "meaning": "part of a reassignment: the name and its new value",
+      "counts": false
+    },
+    {
+      "key": "xs[i]",
+      "id": "get-proof",
+      "kind": "«term__[_]»",
+      "constant": null,
+      "reading": "xs at i",
+      "meaning": "the element at index i; Lean must prove i is in bounds",
+      "counts": true
+    },
+    {
+      "key": "xs[i]",
+      "id": "get-proof-explicit",
+      "kind": "«term__[_]'_»",
+      "constant": null,
+      "reading": "xs at i, by h",
+      "meaning": "the element at index i, with the bound proof written in place",
+      "counts": false
+    },
+    {
+      "key": "if h : … then … else",
+      "id": "dite",
+      "kind": "termDepIfThenElse",
+      "constant": null,
+      "reading": "if h holds then … else",
+      "meaning": "an `if` that names the proof of its condition in each branch",
+      "counts": true
+    },
+    {
+      "key": "{x : α // p x}",
+      "id": "subtype",
+      "kind": "«term{_:_//_}»",
+      "constant": null,
+      "reading": "the x in α such that p x",
+      "meaning": "a subtype: values of α packed with a proof of p",
+      "counts": true
+    },
+    {
+      "key": "{x : α // p x}",
+      "id": "Subtype",
+      "kind": null,
+      "constant": "Subtype",
+      "reading": null,
+      "meaning": "the type behind `{x : α // p x}`",
+      "counts": false
+    },
+    {
+      "key": ".val",
+      "id": "Subtype.val",
+      "kind": null,
+      "constant": "Subtype.val",
+      "reading": null,
+      "meaning": "the value inside a subtype element",
+      "counts": false
+    },
+    {
+      "key": ".property",
+      "id": "Subtype.property",
+      "kind": null,
+      "constant": "Subtype.property",
+      "reading": null,
+      "meaning": "the proof inside a subtype element",
+      "counts": false
+    },
+    {
+      "key": "Fin n",
+      "id": "Fin",
+      "kind": null,
+      "constant": "Fin",
+      "reading": null,
+      "meaning": "the natural numbers below n",
+      "counts": false
+    },
+    {
+      "key": "Fin n",
+      "id": "Fin.val",
+      "kind": null,
+      "constant": "Fin.val",
+      "reading": null,
+      "meaning": "the number inside a `Fin n`",
+      "counts": false
+    },
+    {
+      "key": "Fin n",
+      "id": "Fin.isLt",
+      "kind": null,
+      "constant": "Fin.isLt",
+      "reading": null,
+      "meaning": "the proof that a `Fin n` is below n",
+      "counts": false
+    },
+    {
+      "key": "↑",
+      "id": "coe",
+      "kind": "coeNotation",
+      "constant": null,
+      "reading": "coerce",
+      "meaning": "the coercion arrow: use a value at another type",
+      "counts": true
+    },
+    {
+      "key": "Coe",
+      "id": "Coe",
+      "kind": null,
+      "constant": "Coe",
+      "reading": null,
+      "meaning": "the class that tells Lean how to coerce one type to another",
+      "counts": false
+    },
+    {
+      "key": "Fin.ext",
+      "id": "Fin.ext",
+      "kind": null,
+      "constant": "Fin.ext",
+      "reading": null,
+      "meaning": "two `Fin n` with equal values are equal",
+      "counts": false
+    },
+    {
+      "key": "Fin.val_inj",
+      "id": "Fin.val_inj",
+      "kind": null,
+      "constant": "Fin.val_inj",
+      "reading": null,
+      "meaning": "a.val = b.val ↔ a = b",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd_comm",
+      "id": "Nat.gcd_comm",
+      "kind": null,
+      "constant": "Nat.gcd_comm",
+      "reading": null,
+      "meaning": "gcd m n = gcd n m",
+      "counts": false
+    },
+    {
+      "key": "Setoid",
+      "id": "Setoid",
+      "kind": null,
+      "constant": "Setoid",
+      "reading": null,
+      "meaning": "a type with an equivalence relation",
+      "counts": false
+    },
+    {
+      "key": "Quotient",
+      "id": "Quotient",
+      "kind": null,
+      "constant": "Quotient",
+      "reading": null,
+      "meaning": "the type of equivalence classes of a setoid",
+      "counts": false
+    },
+    {
+      "key": "Quotient.mk",
+      "id": "Quotient.mk",
+      "kind": null,
+      "constant": "Quotient.mk",
+      "reading": null,
+      "meaning": "the class of an element",
+      "counts": false
+    },
+    {
+      "key": "Quotient.lift",
+      "id": "Quotient.lift",
+      "kind": null,
+      "constant": "Quotient.lift",
+      "reading": null,
+      "meaning": "a function on classes from one that respects the relation",
+      "counts": false
+    },
+    {
+      "key": "Quotient.sound",
+      "id": "Quotient.sound",
+      "kind": null,
+      "constant": "Quotient.sound",
+      "reading": null,
+      "meaning": "related elements have equal classes",
+      "counts": false
+    },
+    {
+      "key": "∉",
+      "id": "not-mem",
+      "kind": "«term_∉_»",
+      "constant": null,
+      "reading": "is not in",
+      "meaning": "`a ∉ xs` is `¬ (a ∈ xs)`",
+      "counts": false
+    },
+    {
+      "key": "forIn",
+      "id": "forIn",
+      "kind": null,
+      "constant": "ForIn.forIn",
+      "reading": null,
+      "meaning": "the function a `for` loop unfolds to",
+      "counts": false
+    },
+    {
+      "key": "ForIn",
+      "id": "ForIn",
+      "kind": null,
+      "constant": "ForIn",
+      "reading": null,
+      "meaning": "the class of types a `for` loop can walk",
+      "counts": false
+    },
+    {
+      "key": "ForInStep",
+      "id": "ForInStep",
+      "kind": null,
+      "constant": "ForInStep",
+      "reading": null,
+      "meaning": "what one loop step returns: go on or stop",
+      "counts": false
+    },
+    {
+      "key": "ForInStep.yield",
+      "id": "ForInStep.yield",
+      "kind": null,
+      "constant": "ForInStep.yield",
+      "reading": null,
+      "meaning": "a loop step that goes on with a new state",
+      "counts": false
+    },
+    {
+      "key": "ForInStep.done",
+      "id": "ForInStep.done",
+      "kind": null,
+      "constant": "ForInStep.done",
+      "reading": null,
+      "meaning": "a loop step that stops with a final state",
+      "counts": false
+    },
+    {
+      "key": "List.forM",
+      "id": "List.forM",
+      "kind": null,
+      "constant": "List.forM",
+      "reading": null,
+      "meaning": "runs an action on each element of a list, in order",
+      "counts": false
+    },
+    {
+      "key": "s!",
+      "id": "string-interp",
+      "kind": "termS!_",
+      "constant": null,
+      "reading": "s-bang string",
+      "meaning": "string interpolation: `s!\"n = {n}\"` puts the value of `n` into the string",
+      "counts": true
+    },
+    {
+      "key": "LawfulBEq",
+      "id": "LawfulBEq",
+      "kind": null,
+      "constant": "LawfulBEq",
+      "reading": null,
+      "meaning": "a `==` that agrees with `=`",
+      "counts": false
+    },
+    {
+      "key": "LawfulBEq.eq_of_beq",
+      "id": "LawfulBEq.eq_of_beq",
+      "kind": null,
+      "constant": "LawfulBEq.eq_of_beq",
+      "reading": null,
+      "meaning": "`a == b = true` gives `a = b` for a lawful `==`",
+      "counts": false
+    },
+    {
+      "key": "ReflBEq",
+      "id": "ReflBEq",
+      "kind": null,
+      "constant": "ReflBEq",
+      "reading": null,
+      "meaning": "a `==` for which `a == a` is true",
+      "counts": false
+    },
+    {
+      "key": "ReflBEq.rfl",
+      "id": "ReflBEq.rfl",
+      "kind": null,
+      "constant": "ReflBEq.rfl",
+      "reading": null,
+      "meaning": "`a == a = true` for a reflexive `==`",
+      "counts": false
+    },
+    {
+      "key": "List.contains",
+      "id": "List.contains",
+      "kind": null,
+      "constant": "List.contains",
+      "reading": null,
+      "meaning": "is an element `==` to this one in the list? (a `Bool`)",
+      "counts": false
+    },
+    {
+      "key": "List.elem",
+      "id": "List.elem",
+      "kind": null,
+      "constant": "List.elem",
+      "reading": null,
+      "meaning": "`List.contains` with its arguments in the other order",
+      "counts": false
+    },
+    {
+      "key": "List.mem_of_elem_eq_true",
+      "id": "List.mem_of_elem_eq_true",
+      "kind": null,
+      "constant": "List.mem_of_elem_eq_true",
+      "reading": null,
+      "meaning": "`List.elem` answering true gives membership",
+      "counts": false
+    },
+    {
+      "key": "List.contains_iff_mem",
+      "id": "List.contains_iff_mem",
+      "kind": null,
+      "constant": "List.contains_iff_mem",
+      "reading": null,
+      "meaning": "`contains` is true exactly when the element is a member (lawful `==`)",
+      "counts": false
+    },
+    {
+      "key": "List.contains_iff_exists_mem_beq",
+      "id": "List.contains_iff_exists_mem_beq",
+      "kind": null,
+      "constant": "List.contains_iff_exists_mem_beq",
+      "reading": null,
+      "meaning": "`contains` is true exactly when some member is `==` to the element",
+      "counts": false
+    },
+    {
+      "key": "instBEqOfDecidableEq",
+      "id": "instBEqOfDecidableEq",
+      "kind": null,
+      "constant": "instBEqOfDecidableEq",
+      "reading": null,
+      "meaning": "the `==` built from decidable equality",
+      "counts": false
+    },
+    {
+      "key": "instLawfulBEq",
+      "id": "instLawfulBEq",
+      "kind": null,
+      "constant": "instLawfulBEq",
+      "reading": null,
+      "meaning": "the `==` built from decidable equality is lawful",
+      "counts": false
+    },
+    {
+      "key": "Float",
+      "id": "Float",
+      "kind": null,
+      "constant": "Float",
+      "reading": null,
+      "meaning": "binary floating-point numbers; `==` on them is not `=`",
+      "counts": false
+    },
+    {
+      "key": "beq_iff_eq",
+      "id": "beq_iff_eq",
+      "kind": null,
+      "constant": "beq_iff_eq",
+      "reading": null,
+      "meaning": "`a == b = true` exactly when `a = b`, for a lawful `==`",
+      "counts": false
+    },
+    {
+      "key": "List.mem_cons_self",
+      "id": "List.mem_cons_self",
+      "kind": null,
+      "constant": "List.mem_cons_self",
+      "reading": null,
+      "meaning": "the head is in the list: `a ∈ a :: l`",
+      "counts": false
+    },
+    {
+      "key": "List.mem_cons_of_mem",
+      "id": "List.mem_cons_of_mem",
+      "kind": null,
+      "constant": "List.mem_cons_of_mem",
+      "reading": null,
+      "meaning": "a member of the tail is a member of `b :: l`",
+      "counts": false
+    },
+    {
+      "key": "Std.HashMap",
+      "id": "Std.HashMap",
+      "kind": null,
+      "constant": "Std.HashMap",
+      "reading": null,
+      "meaning": "a hash map from keys to values",
+      "counts": false
+    },
+    {
+      "key": "Std.HashMap.insert",
+      "id": "Std.HashMap.insert",
+      "kind": null,
+      "constant": "Std.HashMap.insert",
+      "reading": null,
+      "meaning": "the map with one key set to a value",
+      "counts": false
+    },
+    {
+      "key": "Std.HashMap.getD",
+      "id": "Std.HashMap.getD",
+      "kind": null,
+      "constant": "Std.HashMap.getD",
+      "reading": null,
+      "meaning": "the value at a key, or a fallback",
+      "counts": false
+    },
+    {
+      "key": "Std.HashMap.getD_insert_self",
+      "id": "Std.HashMap.getD_insert_self",
+      "kind": null,
+      "constant": "Std.HashMap.getD_insert_self",
+      "reading": null,
+      "meaning": "reading the key that was written gives the value written",
+      "counts": false
+    },
+    {
+      "key": "Std.HashMap.getD_insert",
+      "id": "Std.HashMap.getD_insert",
+      "kind": null,
+      "constant": "Std.HashMap.getD_insert",
+      "reading": null,
+      "meaning": "reading after a write: the new value at that key, the old map elsewhere",
+      "counts": false
+    },
+    {
+      "key": "EquivBEq",
+      "id": "EquivBEq",
+      "kind": null,
+      "constant": "EquivBEq",
+      "reading": null,
+      "meaning": "a `==` that is an equivalence relation",
+      "counts": false
+    },
+    {
+      "key": "LawfulHashable",
+      "id": "LawfulHashable",
+      "kind": null,
+      "constant": "LawfulHashable",
+      "reading": null,
+      "meaning": "keys that are `==` have the same hash",
+      "counts": false
+    },
+    {
+      "key": "Array.modify",
+      "id": "Array.modify",
+      "kind": null,
+      "constant": "Array.modify",
+      "reading": null,
+      "meaning": "the array with one element changed by a function",
+      "counts": false
+    },
+    {
+      "key": "Array.size_modify",
+      "id": "Array.size_modify",
+      "kind": null,
+      "constant": "Array.size_modify",
+      "reading": null,
+      "meaning": "`modify` keeps the size",
+      "counts": false
+    },
+    {
+      "key": "Array.size_push",
+      "id": "Array.size_push",
+      "kind": null,
+      "constant": "Array.size_push",
+      "reading": null,
+      "meaning": "`push` adds one to the size",
+      "counts": false
+    },
+    {
+      "key": "Array.set",
+      "id": "Array.set",
+      "kind": null,
+      "constant": "Array.set",
+      "reading": null,
+      "meaning": "the array with one element replaced (index proved in bounds)",
+      "counts": false
+    },
+    {
+      "key": "Array.replicate",
+      "id": "Array.replicate",
+      "kind": null,
+      "constant": "Array.replicate",
+      "reading": null,
+      "meaning": "an array of `n` copies of a value",
+      "counts": false
+    },
+    {
+      "key": "dbgTraceIfShared",
+      "id": "dbgTraceIfShared",
+      "kind": null,
+      "constant": "dbgTraceIfShared",
+      "reading": null,
+      "meaning": "prints a message when an array is copied because it is shared",
+      "counts": false
+    },
+    {
+      "key": "Array.toList_modify",
+      "id": "Array.toList_modify",
+      "kind": null,
+      "constant": "Array.toList_modify",
+      "reading": null,
+      "meaning": "`modify` on an array is `modify` on its list",
+      "counts": false
+    },
+    {
+      "key": "instEquivBEqOfLawfulBEq",
+      "id": "instEquivBEqOfLawfulBEq",
+      "kind": null,
+      "constant": "instEquivBEqOfLawfulBEq",
+      "reading": null,
+      "meaning": "a lawful `==` is an equivalence",
+      "counts": false
+    },
+    {
+      "key": "instLawfulHashableOfLawfulBEq",
+      "id": "instLawfulHashableOfLawfulBEq",
+      "kind": null,
+      "constant": "instLawfulHashableOfLawfulBEq",
+      "reading": null,
+      "meaning": "with a lawful `==`, equal keys hash alike",
+      "counts": false
+    },
+    {
+      "key": "PartialEquivBEq",
+      "id": "PartialEquivBEq",
+      "kind": null,
+      "constant": "PartialEquivBEq",
+      "reading": null,
+      "meaning": "a `==` that is symmetric and transitive",
+      "counts": false
+    },
+    {
+      "key": "List.nil_append",
+      "id": "List.nil_append",
+      "kind": null,
+      "constant": "List.nil_append",
+      "reading": null,
+      "meaning": "`[] ++ l = l`",
+      "counts": false
+    },
+    {
+      "key": "List.cons_append",
+      "id": "List.cons_append",
+      "kind": null,
+      "constant": "List.cons_append",
+      "reading": null,
+      "meaning": "`(a :: l) ++ m = a :: (l ++ m)`",
+      "counts": false
+    },
+    {
+      "key": "Nat.zero_max",
+      "id": "Nat.zero_max",
+      "kind": null,
+      "constant": "Nat.zero_max",
+      "reading": null,
+      "meaning": "`max 0 n = n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.max_assoc",
+      "id": "Nat.max_assoc",
+      "kind": null,
+      "constant": "Nat.max_assoc",
+      "reading": null,
+      "meaning": "`max` is associative",
+      "counts": false
+    },
+    {
+      "key": "String.splitOn",
+      "id": "String.splitOn",
+      "kind": null,
+      "constant": "String.splitOn",
+      "reading": null,
+      "meaning": "the pieces of a string between the separators",
+      "counts": false
+    },
+    {
+      "key": "ToString.toString",
+      "id": "ToString.toString",
+      "kind": null,
+      "constant": "ToString.toString",
+      "reading": null,
+      "meaning": "a value as a string",
+      "counts": false
+    },
+    {
+      "key": "IO.print",
+      "id": "IO.print",
+      "kind": null,
+      "constant": "IO.print",
+      "reading": null,
+      "meaning": "prints a string without a newline",
+      "counts": false
+    },
+    {
+      "key": "IO.getStdout",
+      "id": "IO.getStdout",
+      "kind": null,
+      "constant": "IO.getStdout",
+      "reading": null,
+      "meaning": "the standard output stream",
+      "counts": false
+    },
+    {
+      "key": "IO.RealWorld",
+      "id": "IO.RealWorld",
+      "kind": null,
+      "constant": "IO.RealWorld",
+      "reading": null,
+      "meaning": "the token that stands for the outside world in `IO`",
+      "counts": false
+    },
+    {
+      "key": "IO.eprintln",
+      "id": "IO.eprintln",
+      "kind": null,
+      "constant": "IO.eprintln",
+      "reading": null,
+      "meaning": "prints a line to standard error",
+      "counts": false
+    },
+    {
+      "key": "IO.getStderr",
+      "id": "IO.getStderr",
+      "kind": null,
+      "constant": "IO.getStderr",
+      "reading": null,
+      "meaning": "the standard error stream",
+      "counts": false
+    },
+    {
+      "key": "List.foldl",
+      "id": "List.foldl",
+      "kind": null,
+      "constant": "List.foldl",
+      "reading": null,
+      "meaning": "folds a list from the left with a function and a start value",
+      "counts": false
+    },
+    {
+      "key": "List.foldl_cons",
+      "id": "List.foldl_cons",
+      "kind": null,
+      "constant": "List.foldl_cons",
+      "reading": null,
+      "meaning": "one step of `foldl` on `a :: l`",
+      "counts": false
+    },
+    {
+      "key": "List.foldl_nil",
+      "id": "List.foldl_nil",
+      "kind": null,
+      "constant": "List.foldl_nil",
+      "reading": null,
+      "meaning": "`foldl` on `[]` is the start value",
+      "counts": false
+    },
+    {
+      "key": "List.foldl_append",
+      "id": "List.foldl_append",
+      "kind": null,
+      "constant": "List.foldl_append",
+      "reading": null,
+      "meaning": "`foldl` over `l ++ m` is `foldl` over `m` after `foldl` over `l`",
+      "counts": false
+    },
+    {
+      "key": "List.range",
+      "id": "List.range",
+      "kind": null,
+      "constant": "List.range",
+      "reading": null,
+      "meaning": "the list `[0, 1, …, n - 1]`",
+      "counts": false
+    },
+    {
+      "key": "List.range_succ",
+      "id": "List.range_succ",
+      "kind": null,
+      "constant": "List.range_succ",
+      "reading": null,
+      "meaning": "`range (n + 1) = range n ++ [n]`",
+      "counts": false
+    },
+    {
+      "key": "List.sum",
+      "id": "List.sum",
+      "kind": null,
+      "constant": "List.sum",
+      "reading": null,
+      "meaning": "the sum of a list of numbers",
+      "counts": false
+    },
+    {
+      "key": "List.sum_cons",
+      "id": "List.sum_cons",
+      "kind": null,
+      "constant": "List.sum_cons",
+      "reading": null,
+      "meaning": "`(a :: l).sum = a + l.sum`",
+      "counts": false
+    },
+    {
+      "key": "apply_ite",
+      "id": "apply_ite",
+      "kind": null,
+      "constant": "apply_ite",
+      "reading": null,
+      "meaning": "a function applied to an `if` is the `if` of the function applied",
+      "counts": false
+    },
+    {
+      "key": "Array.forIn_pure_yield_eq_foldl",
+      "id": "Array.forIn_pure_yield_eq_foldl",
+      "kind": null,
+      "constant": "Array.forIn_pure_yield_eq_foldl",
+      "reading": null,
+      "meaning": "a pure loop that always yields is a `foldl`",
+      "counts": false
+    },
+    {
+      "key": "Array.foldl_toList",
+      "id": "Array.foldl_toList",
+      "kind": null,
+      "constant": "Array.foldl_toList",
+      "reading": null,
+      "meaning": "a `foldl` over an array is the `foldl` over its list",
+      "counts": false
+    },
+    {
+      "key": "List.exists_mem_of_ne_nil",
+      "id": "List.exists_mem_of_ne_nil",
+      "kind": null,
+      "constant": "List.exists_mem_of_ne_nil",
+      "reading": null,
+      "meaning": "a list that is not `[]` has a member",
+      "counts": false
+    },
+    {
+      "key": "Array.forIn_toList",
+      "id": "Array.forIn_toList",
+      "kind": null,
+      "constant": "Array.forIn_toList",
+      "reading": null,
+      "meaning": "a loop over an array is the loop over its list",
+      "counts": false
+    },
+    {
+      "key": "List.forIn_cons",
+      "id": "List.forIn_cons",
+      "kind": null,
+      "constant": "List.forIn_cons",
+      "reading": null,
+      "meaning": "one step of a loop over `a :: l`",
+      "counts": false
+    },
+    {
+      "key": "List.forIn_nil",
+      "id": "List.forIn_nil",
+      "kind": null,
+      "constant": "List.forIn_nil",
+      "reading": null,
+      "meaning": "a loop over `[]` returns its start value",
+      "counts": false
+    },
+    {
+      "key": "abbrev",
+      "id": "abbrev",
+      "kind": "Lean.Parser.Command.abbrev",
+      "constant": null,
+      "reading": null,
+      "meaning": "a definition Lean unfolds freely, used to name a type",
+      "counts": true
+    },
+    {
+      "key": "UInt64.ofNat",
+      "id": "UInt64.ofNat",
+      "kind": null,
+      "constant": "UInt64.ofNat",
+      "reading": null,
+      "meaning": "a natural number as a 64-bit word, modulo 2 ^ 64",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_mul",
+      "id": "UInt64.toNat_mul",
+      "kind": null,
+      "constant": "UInt64.toNat_mul",
+      "reading": null,
+      "meaning": "the value of a product of words: the product of values modulo 2 ^ 64",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_mod",
+      "id": "UInt64.toNat_mod",
+      "kind": null,
+      "constant": "UInt64.toNat_mod",
+      "reading": null,
+      "meaning": "the value of a remainder of words is the remainder of the values",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_ofNat",
+      "id": "UInt64.toNat_ofNat",
+      "kind": null,
+      "constant": "UInt64.toNat_ofNat",
+      "reading": null,
+      "meaning": "the value of `UInt64.ofNat n` is `n` modulo 2 ^ 64",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat_inj",
+      "id": "UInt64.toNat_inj",
+      "kind": null,
+      "constant": "UInt64.toNat_inj",
+      "reading": null,
+      "meaning": "two words are equal exactly when their values are",
+      "counts": false
+    },
+    {
+      "key": "UInt64.toNat.inj",
+      "id": "UInt64.toNat.inj",
+      "kind": null,
+      "constant": "UInt64.toNat.inj",
+      "reading": null,
+      "meaning": "words with equal values are equal",
+      "counts": false
+    },
+    {
+      "key": "UInt8.ofNat",
+      "id": "UInt8.ofNat",
+      "kind": null,
+      "constant": "UInt8.ofNat",
+      "reading": null,
+      "meaning": "a natural number as a byte, modulo 256",
+      "counts": false
+    },
+    {
+      "key": "UInt8.toNat_ofNat'",
+      "id": "UInt8.toNat_ofNat'",
+      "kind": null,
+      "constant": "UInt8.toNat_ofNat'",
+      "reading": null,
+      "meaning": "the value of `UInt8.ofNat n` is `n` modulo 256",
+      "counts": false
+    },
+    {
+      "key": "List.take",
+      "id": "List.take",
+      "kind": null,
+      "constant": "List.take",
+      "reading": null,
+      "meaning": "the first `n` elements of a list",
+      "counts": false
+    },
+    {
+      "key": "List.take_length",
+      "id": "List.take_length",
+      "kind": null,
+      "constant": "List.take_length",
+      "reading": null,
+      "meaning": "taking the whole length gives the list back",
+      "counts": false
+    },
+    {
+      "key": "List.append_inj",
+      "id": "List.append_inj",
+      "kind": null,
+      "constant": "List.append_inj",
+      "reading": null,
+      "meaning": "equal appends with equal-length fronts have equal parts",
+      "counts": false
+    },
+    {
+      "key": "rfl pattern",
+      "id": "rfl-pattern",
+      "kind": null,
+      "constant": null,
+      "reading": "substitute",
+      "meaning": "`rfl` as the last part of an `rcases`/`obtain` pattern substitutes the equation it would name; the policy reads it as the pattern name it is",
+      "counts": false
+    },
+    {
+      "key": "UInt8.ofNat_toNat",
+      "id": "UInt8.ofNat_toNat",
+      "kind": null,
+      "constant": "UInt8.ofNat_toNat",
+      "reading": null,
+      "meaning": "a byte written back from its value is the same byte",
+      "counts": false
+    },
+    {
+      "key": "UInt8.toNat_lt",
+      "id": "UInt8.toNat_lt",
+      "kind": null,
+      "constant": "UInt8.toNat_lt",
+      "reading": null,
+      "meaning": "the value of a byte is below 256",
+      "counts": false
+    },
+    {
+      "key": "List.drop",
+      "id": "List.drop",
+      "kind": null,
+      "constant": "List.drop",
+      "reading": null,
+      "meaning": "the list without its first `n` elements",
+      "counts": false
+    },
+    {
+      "key": "List.take_append_drop",
+      "id": "List.take_append_drop",
+      "kind": null,
+      "constant": "List.take_append_drop",
+      "reading": null,
+      "meaning": "`take n l ++ drop n l = l`",
+      "counts": false
+    },
+    {
+      "key": "List.length_take",
+      "id": "List.length_take",
+      "kind": null,
+      "constant": "List.length_take",
+      "reading": null,
+      "meaning": "the length of `take n l` is `min n l.length`",
+      "counts": false
+    },
+    {
+      "key": "Array.set!",
+      "id": "Array.set!",
+      "kind": null,
+      "constant": "Array.set!",
+      "reading": null,
+      "meaning": "the array with one element replaced (out of bounds: unchanged)",
+      "counts": false
+    },
+    {
+      "key": "List.range_succ_eq_map",
+      "id": "List.range_succ_eq_map",
+      "kind": null,
+      "constant": "List.range_succ_eq_map",
+      "reading": null,
+      "meaning": "`range (n + 1) = 0 :: map succ (range n)`",
+      "counts": false
+    },
+    {
+      "key": "Option.map",
+      "id": "Option.map",
+      "kind": null,
+      "constant": "Option.map",
+      "reading": null,
+      "meaning": "applies a function inside `some`; `none` stays `none`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mod_eq_of_lt",
+      "id": "Nat.mod_eq_of_lt",
+      "kind": null,
+      "constant": "Nat.mod_eq_of_lt",
+      "reading": null,
+      "meaning": "`a % b = a` when `a < b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.mod_eq_sub_mod",
+      "id": "Nat.mod_eq_sub_mod",
+      "kind": null,
+      "constant": "Nat.mod_eq_sub_mod",
+      "reading": null,
+      "meaning": "`a % b = (a - b) % b` when `b ≤ a`",
+      "counts": false
+    },
+    {
+      "key": "inferInstance",
+      "id": "inferInstance",
+      "kind": null,
+      "constant": "inferInstance",
+      "reading": null,
+      "meaning": "the instance Lean finds for the expected class",
+      "counts": false
+    },
+    {
+      "key": "attr-implemented_by",
+      "id": "attr-implemented_by",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[implemented_by f]` runs `f` in compiled code in place of the definition (no proof that they agree)",
+      "counts": true
+    },
+    {
+      "key": "attr-csimp",
+      "id": "attr-csimp",
+      "kind": null,
+      "constant": null,
+      "reading": null,
+      "meaning": "`@[csimp]` on a proved equation `@f = @g` makes compiled code use `g` for `f`",
+      "counts": true
+    },
+    {
+      "key": "List.dropLast",
+      "id": "List.dropLast",
+      "kind": null,
+      "constant": "List.dropLast",
+      "reading": null,
+      "meaning": "the list without its last element",
+      "counts": false
+    },
+    {
+      "key": "List.length_eq_lengthTR",
+      "id": "List.length_eq_lengthTR",
+      "kind": null,
+      "constant": "List.length_eq_lengthTR",
+      "reading": null,
+      "meaning": "`List.length` equals its tail-recursive version (a `@[csimp]` theorem)",
+      "counts": false
+    },
+    {
+      "key": "List.map_eq_mapTR",
+      "id": "List.map_eq_mapTR",
+      "kind": null,
+      "constant": "List.map_eq_mapTR",
+      "reading": null,
+      "meaning": "`List.map` equals its tail-recursive version (a `@[csimp]` theorem)",
+      "counts": false
+    },
+    {
+      "key": "max",
+      "id": "max",
+      "kind": null,
+      "constant": "Max.max",
+      "reading": null,
+      "meaning": "the larger of two values",
+      "counts": false
+    },
+    {
+      "key": "List.head?",
+      "id": "List.head?",
+      "kind": null,
+      "constant": "List.head?",
+      "reading": null,
+      "meaning": "`some` of the first element, `none` for `[]`",
+      "counts": false
+    },
+    {
+      "key": "List.filter",
+      "id": "List.filter",
+      "kind": null,
+      "constant": "List.filter",
+      "reading": null,
+      "meaning": "the elements of a list that pass a test",
+      "counts": false
+    },
+    {
+      "key": "Option.or",
+      "id": "Option.or",
+      "kind": null,
+      "constant": "Option.or",
+      "reading": null,
+      "meaning": "the first of two options that is `some`",
+      "counts": false
+    },
+    {
+      "key": "by",
+      "id": "show-by",
+      "kind": "Lean.Parser.Term.byTactic'",
+      "constant": null,
+      "reading": null,
+      "meaning": "the `by` of the term `show T by tac` (part of `show`, with the tactic block it runs)",
+      "counts": false
     }
   ]
 }

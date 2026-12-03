@@ -1,16 +1,16 @@
 # SPDX-License-Identifier: MIT
 # 30-04-ex1 warm-up: one lemma, four number systems. Each proof is a single tactic, and the search
-# tactics, `simp` in all its forms, `omega`, `decide` and `grind` are off, so the learner applies
-# the lemma by name. search = true: chapter-30 policy (DECISIONS/open-30-requests.md section 1).
-# The `@` form of on_reals_spelled_out is asked for in the README; the policy cannot require a
-# construct, so names_used only checks that the lemma itself is named there, and the README says
-# so (engine request: DECISIONS/open-30-requests.md §16.3).
+# tactics, `simp` in all its forms (`simpa` too), `omega`, `decide`, `grind` and `try?` are off, so
+# the learner applies the lemma by name. search = true: chapter-30 policy
+# (DECISIONS/open-30-requests.md section 1). The `@` form of on_reals_spelled_out is asked for in
+# the README; the policy cannot require a construct, so names_used only checks that the lemma itself
+# is named there, and the README says so (engine request: DECISIONS/open-30-requests.md §16.3).
 expect       = "sorry on_rationals on_integers on_naturals on_reals_spelled_out"
 goal         = "pass"
 locked       = ["on_rationals", "on_integers", "on_naturals", "on_reals_spelled_out"]
 witness      = "none reason=no hypotheses: every statement holds for all values of its variables"
 hypotheses   = "all-used"
 search       = true
-tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]
 one_tactic   = ["on_rationals", "on_integers", "on_naturals", "on_reals_spelled_out"]
 names_used   = { on_reals_spelled_out = ["two_mul_le_add_sq"] }

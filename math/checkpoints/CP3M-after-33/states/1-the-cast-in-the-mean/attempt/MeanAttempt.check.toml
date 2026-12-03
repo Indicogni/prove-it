@@ -3,5 +3,5 @@
 # the states show are in the protected mirror:
 # math/solutions/checkpoints/CP3M-after-33/states/1-the-cast-in-the-mean/
 # linarith failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
-expect = "error unclassified linarith failed"
+expect = "error linarith-failed"
 search = true

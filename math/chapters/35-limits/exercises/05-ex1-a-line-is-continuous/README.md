@@ -13,7 +13,7 @@ The line `t ↦ 3 * t + 1` multiplies every distance by 3. Prove from the chapte
 2. Choose the window. Values move three times as far as points, so ask which `δ` turns "`y` is within `δ` of `x`" into "the values are within `ε`".
 3. The goal mentions `(fun t => 3 * t + 1) y`. Use `change` to restate it as the distance between `3 * y + 1` and `3 * x + 1`, write that difference as a product, and split the absolute value with `abs_mul`.
 
-In your own proof lines write `abs x` for the absolute value; Lean prints it back as `|x|`. The grader refuses `Continuous`, `ContinuousAt` and the best-known lemmas of Mathlib's continuity and limit library here: choosing the window is the exercise.
+The grader refuses `Continuous`, `ContinuousAt` and the best-known lemmas of Mathlib's continuity and limit library here: choosing the window is the exercise.
 
 The file is `math/chapters/35-limits/exercises/05-ex1-a-line-is-continuous/LineContinuous.lean`.
 

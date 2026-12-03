@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "the term `match h : e with` names its equation as `cases h : e` does: refused before 21-01 (ruling 0007 #5, open-06-cases-with-equation)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`h :` in `match h : e` is not available yet'
+owner   = "CLI"

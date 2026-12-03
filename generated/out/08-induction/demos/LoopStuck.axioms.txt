@@ -1,0 +1,3 @@
+def LoopStuck.sumLoop: axioms: none (within this file's allow-list)
+theorem LoopStuck.sumLoop_eq: axioms: propext, sorryAx, Quot.sound (uses sorry)
+def LoopStuck.sumTo: axioms: none (within this file's allow-list)

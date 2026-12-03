@@ -19,7 +19,7 @@
   "gate": true,
   "labs": [
     "Proof Theater",
-    "Quantifier Game, ε–N mode: tier-2 cut to the static stepped figure I3506 in 35-00 (AUTHORING §16.3; the interactive mode is requested in DECISIONS/open-35-engine-and-site.md §1)"
+    "Quantifier Game, ε–N mode (35-00; model labs/models/quantifier-game/35-limits/eps-n.json), with the stepped figure I3506 kept in 35-00 as its static fallback"
   ],
   "ai": [
     {
@@ -74,7 +74,7 @@
     },
     {
       "tag": "one-threshold-for-all",
-      "lesson": "35-01",
+      "lesson": "35-00",
       "belief": "A sequence has a limit when one index works for every tolerance.",
       "truth": "That is the order ∃ N, ∀ ε, and it holds only for sequences that are eventually constant. The threshold is chosen after the tolerance and may depend on it."
     },
@@ -131,12 +131,6 @@
       "lesson": "35-00",
       "belief": "'Eventually' means at the last index, or at infinity.",
       "truth": "'Eventually P' means P holds at every index from some index on. There is no last index, and no index called infinity."
-    },
-    {
-      "tag": "continuous-means-uniform",
-      "lesson": "35-05",
-      "belief": "A function continuous at every point has one δ that works at every point.",
-      "truth": "That is uniform continuity, where δ is chosen before x. The square function is continuous on ℝ and not uniformly continuous."
     },
     {
       "tag": "hypotheses-are-formalities",
@@ -228,7 +222,12 @@
       "introduces": [],
       "constructs": [],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M18",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I110"
@@ -259,7 +258,19 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "|x|",
+        "abs",
+        "exists_nat_gt",
+        "abs_of_pos",
+        "sub_zero",
+        "one_div_lt",
+        "div_lt_iff₀",
+        "abs_sub_lt_iff",
+        "lt_irrefl",
+        "abs_of_nonneg",
+        "div_le_iff₀"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -298,7 +309,19 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "max",
+        "le_max_left",
+        "le_max_right",
+        "half_pos",
+        "add_halves",
+        "abs_add_le",
+        "abs_le",
+        "sub_self",
+        "abs_zero",
+        "abs_mul",
+        "div_pos"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -324,7 +347,14 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "abs_pos",
+        "abs_sub_le",
+        "abs_sub_comm",
+        "abs_sub_abs_le_abs_sub",
+        "abs_nonneg",
+        "abs_neg"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -359,7 +389,24 @@
         "Filter.Tendsto",
         "Filter.atTop",
         "nhds",
-        "∀ᶠ"
+        "∀ᶠ",
+        "Metric.tendsto_atTop",
+        "Real.dist_eq",
+        "Metric.tendsto_nhds",
+        "Filter.eventually_atTop",
+        "tendsto_nhds_unique",
+        "Filter.Tendsto.add",
+        "tendsto_one_div_add_atTop_nhds_zero_nat",
+        "tendsto_const_nhds",
+        "abs_sub",
+        "dist",
+        "Filter.Tendsto.div",
+        "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+        "Filter.Tendsto.neg",
+        "add_zero",
+        "neg_zero",
+        "neg_div",
+        "funext"
       ],
       "requires": [],
       "misconceptions": [
@@ -383,10 +430,50 @@
       "lane": "none",
       "for_paths": [],
       "experimental": false,
-      "introduces": [],
-      "constructs": [],
+      "introduces": [
+        "fun_prop"
+      ],
+      "constructs": [
+        "div_le_one",
+        "irrational_sqrt_two",
+        "Continuous",
+        "ContinuousOn",
+        "ContinuousAt",
+        "UniformContinuous",
+        "Set.Icc",
+        "Monotone",
+        "BddAbove",
+        "intermediate_value_Icc",
+        "tendsto_atTop_ciSup",
+        "Continuous.continuousOn",
+        "continuous_id",
+        "Continuous.mul",
+        "Metric.continuousAt_iff",
+        "Metric.uniformContinuous_iff",
+        "le_ciSup",
+        "ciSup_le",
+        "min",
+        "lt_of_lt_of_le",
+        "min_le_left",
+        "min_le_right",
+        "abs_lt",
+        "one_pos",
+        "add_sub_cancel_left",
+        "sub_sub_cancel_left",
+        "continuous_const",
+        "Continuous.sub",
+        "Set.mem_Icc",
+        "upperBounds",
+        "IsLUB",
+        "isLUB_ciSup"
+      ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M18",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I154"

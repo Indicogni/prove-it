@@ -1,0 +1,7 @@
+inductive SplitTooMuch.Split: axioms: none (within this file's allow-list)
+def SplitTooMuch.fifth: axioms: sorryAx (uses sorry)
+def SplitTooMuch.Split.canary: axioms: none (within this file's allow-list)
+constructor SplitTooMuch.Split.mk: axioms: none (within this file's allow-list)
+recursor SplitTooMuch.Split.rec: axioms: none (within this file's allow-list)
+def SplitTooMuch.Split.stable: axioms: none (within this file's allow-list)
+theorem SplitTooMuch.Split.total: axioms: none (within this file's allow-list)

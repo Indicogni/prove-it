@@ -1,0 +1,2 @@
+theorem SimpDecidesIf.picks_branch: axioms: propext (within the allow-list)
+theorem SimpDecidesIf.picks_else: axioms: propext (within the allow-list)

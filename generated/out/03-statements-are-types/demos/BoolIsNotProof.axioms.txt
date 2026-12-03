@@ -1,0 +1,4 @@
+def BoolIsNotProof.IsEven: axioms: none (within this file's allow-list)
+theorem BoolIsNotProof.even_four: axioms: sorryAx (uses sorry)
+def BoolIsNotProof.fourIsEven: axioms: none (within this file's allow-list)
+def BoolIsNotProof.isEven: axioms: none (within this file's allow-list)

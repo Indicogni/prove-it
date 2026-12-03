@@ -7,7 +7,7 @@ lesson: 20-02
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Two ways to compare
 
-An API gateway refuses any request whose key is on a revocation list. A teammate's key type, `ApiKey`, says `deriving BEq, DecidableEq`, and their proof that a key the check lets through is not revoked would not build. Before you change anything, ask Lean what each key type's `==` is.
+An API gateway, the service that receives every request first and passes it on, refuses any request whose key is on a revocation list. A teammate's key type, `ApiKey`, says `deriving BEq, DecidableEq`, and their proof that a key the check lets through is not revoked would not build. Before you change anything, ask Lean what each key type's `==` is.
 
 1. Open `chapters/20-programs-that-do-things/exercises/02-st-two-ways-to-compare/TwoWaysToCompare.lean`. Under the definition of `FixedKey`, add three lines of your own:
 

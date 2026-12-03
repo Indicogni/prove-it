@@ -1,0 +1,2 @@
+theorem AssumptionFails.may_view: axioms: none (within this file's allow-list)
+theorem AssumptionFails.may_view_too_soon: axioms: sorryAx (uses sorry)

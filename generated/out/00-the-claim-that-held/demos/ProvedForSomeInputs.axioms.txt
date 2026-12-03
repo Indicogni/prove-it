@@ -1,0 +1,2 @@
+def ProvedForSomeInputs.clamp: axioms: none (within this file's allow-list)
+theorem ProvedForSomeInputs.clamp_le_hi: axioms: propext, Quot.sound (within this file's allow-list)

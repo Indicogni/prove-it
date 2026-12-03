@@ -195,7 +195,8 @@
         "Nat.zero_le",
         "Nat.le_refl",
         "Nat.le_trans",
-        "∈"
+        "∈",
+        "∉"
       ],
       "requires": [],
       "misconceptions": [

@@ -24,13 +24,14 @@ Your proof uses "each pair at most once" and "a guest does not shake their own h
 one, say whether the claim survives without it, with a small party as evidence. (In Lean, a
 `SimpleGraph` has both built in.)
 
-## 3. Why part 4 takes `hs` as a hypothesis
+## 3. Why part 4 comes in two halves
 
-`odd_degree_even` in `CountingGate.lean` takes the sum of the degrees as a hypothesis,
+`ends_counted_two_ways` in `CountingGate.lean` proves a degree sum for edges given as a finite set
+with two ends each; `odd_degree_even` takes the degree sum of a library graph as a hypothesis,
 `hs : ∑ v, G.degree v = 2 * m`, instead of proving it. In two or three sentences: which part of
-your proof in question 1 does `hs` stand for, and which part does your Lean proof still have to
-do? Lesson 34-04 shows that the degree sum is even in every finite graph, from Mathlib's
-handshake lemma; why does the gate's import list leave that lemma out?
+your proof in question 1 does each half do in Lean, and which one does `hs` stand for? Lesson
+34-04 shows that the degree sum is even in every finite graph, from Mathlib's handshake lemma;
+why does the gate's import list leave that lemma out?
 
 ## 4. What the theorem does not say
 

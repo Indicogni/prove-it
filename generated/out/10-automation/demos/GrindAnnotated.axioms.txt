@@ -1,0 +1,4 @@
+def GrindAnnotated.clampBackoffMs: axioms: none (within the allow-list)
+theorem GrindAnnotated.clampBackoffMs_in_bounds: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+def GrindAnnotated.nextBackoffMs: axioms: none (within the allow-list)
+theorem GrindAnnotated.nextBackoffMs_le_max: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

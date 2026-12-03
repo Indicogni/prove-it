@@ -112,3 +112,18 @@ theorem headerSpec_full (dec : List UInt8 → Option ((List UInt8 × List UInt8)
 ```
 
 (with the full list of alternatives the gate's `canonical_full` uses), and add a sentence to `REVIEW.md` step 3.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§5 (site) landed: in a card, `{{output <key>}}` quotes Lean's first message, as `{{output <key> lean}}` already did. Card 24-02-a may quote the `rewrite` message that way.
+
+## Integrator, branch fixes (2026-12-02)
+
+§4: `scripts/ci/gate-attacks.mjs` now copies the course into `.prove-out/scratch/gate-attacks/<pid>/`, one folder per run, so two runs never share files.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: `show T by tac` is accepted where `show … from` (04-05) and `by` are: its `byTactic'` part is registered under the key `by` (entry `show-by`).
+- §2: landed (open-21-registry); README of 24-mx updated.
+- §3: already printed as progress ("starter state: partly done; g1, s1 done; g2 still has its GAP marker"), verified on a scratch copy of Gate 24.
+- §6 and §7 (hidden-check wording for learner statements) remain open.

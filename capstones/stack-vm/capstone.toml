@@ -1,4 +1,4 @@
 # SPDX-License-Identifier: MIT
 # Pass rule of `./prove check --capstone stack-vm` (tools/Prove/Sets.lean): every required part. The
 # Stretch part, `stretch`, is optional and may stay in its starter state.
-required = ["vm", "fold", "diff", "handoff"]
+required = ["vm", "fold", "refine", "diff", "handoff"]

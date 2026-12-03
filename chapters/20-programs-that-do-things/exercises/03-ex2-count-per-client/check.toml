@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
-# 20-03-ex2 core (code). The hash map lemmas have no construct rows yet, so `search = true`
-# (constants wait for DECISIONS/open-20-requests.md §3). Maintainer notes and the learner walk:
+# 20-03-ex2 core (code). The hash map lemmas are the 20-03 construct rows
+# (DECISIONS/open-20-requests.md §3), so search is off. Maintainer notes and the learner walk:
 # solutions/chapters/20-programs-that-do-things/exercises/03-ex2-count-per-client/NOTES.md.
 expect          = "sorry bump_count bump_other bump_other_witness"
 goal            = "pass"
@@ -8,4 +8,3 @@ locked          = ["bump_count", "bump_other", "bump_other_witness"]
 witness         = ["bump_other_witness"]
 witness_applies = { bump_other_witness = "bump_other" }
 hypotheses      = "all-used"
-search          = true

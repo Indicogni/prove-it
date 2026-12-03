@@ -27,3 +27,7 @@ Nothing; the first error line is the one the lesson teaches (`omega` fails), and
 ## Request
 
 In check 11 (vocabulary), skip a learner definition that has an elaboration error, as the axiom check already does ("not checked: … has an error"), or drop the constants that only an error-recovery `sorryAx` introduces.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved in `tools/Grade/Vocabulary.lean`: a learner definition with an elaboration error is skipped (its error and `sorry` report it), the arguments of `sorryAx` are never read, and generated auxiliaries (`.match_<n>`, `_sparseCasesOn_<n>`, `_proof_<n>`, `_unary`, `eq_<n>`) are followed as part of the definition that reaches them.

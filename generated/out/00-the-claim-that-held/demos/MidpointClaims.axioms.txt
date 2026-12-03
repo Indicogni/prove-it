@@ -1,0 +1,5 @@
+theorem MidpointClaims.claim1: axioms: propext, Quot.sound (within this file's allow-list)
+theorem MidpointClaims.claim2: axioms: propext, Quot.sound (within this file's allow-list)
+theorem MidpointClaims.claim3: axioms: propext, Quot.sound (within this file's allow-list)
+theorem MidpointClaims.claim4: axioms: sorryAx (uses sorry)
+def MidpointClaims.midpoint: axioms: none (within this file's allow-list)

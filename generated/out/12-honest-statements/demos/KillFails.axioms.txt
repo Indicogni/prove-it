@@ -1,0 +1,4 @@
+def KillFails.Sorted: axioms: none (within this file's allow-list)
+theorem KillFails.kill_zeroSort: axioms: sorryAx (uses sorry)
+def KillFails.samples: axioms: none (within this file's allow-list)
+def KillFails.zeroSort: axioms: none (within this file's allow-list)

@@ -16,6 +16,4 @@ The grader checks that your proof of `inv_inv` uses `inv_unique`, and a hidden c
 
 The file is `math/chapters/36-structures-and-blueprints/exercises/01-ex2-inverses-are-unique/InversesAreUnique.lean`.
 
-Known course bug: the grader does not yet accept `⁻¹` in the lines you write. Until it is fixed, `./prove check 36-01-ex2` cannot print the line below: treat the exercise as done when the only failures it prints are `policy:` lines about `⁻¹`.
-
 Done when: `./prove check 36-01-ex2` prints "goal met: pass".

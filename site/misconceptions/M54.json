@@ -2,7 +2,7 @@
   "v": 1,
   "id": "M54",
   "belief": "A set is a type.",
-  "truth": "`Set α` is `α → Prop`.",
+  "truth": "On the course's Mathlib pin, `Set α` is a one-field structure that wraps a predicate `α → Prop`; a set is a value, not a type.",
   "placements": [
     {
       "lesson": "32-01"

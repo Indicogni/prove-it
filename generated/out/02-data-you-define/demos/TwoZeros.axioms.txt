@@ -1,0 +1,7 @@
+inductive TwoZeros.SignMag: axioms: none (within this file's allow-list)
+def TwoZeros.minusZero: axioms: none (within this file's allow-list)
+def TwoZeros.plusZero: axioms: none (within this file's allow-list)
+def TwoZeros.SignMag.mag: axioms: none (within this file's allow-list)
+constructor TwoZeros.SignMag.mk: axioms: none (within this file's allow-list)
+def TwoZeros.SignMag.neg: axioms: none (within this file's allow-list)
+recursor TwoZeros.SignMag.rec: axioms: none (within this file's allow-list)

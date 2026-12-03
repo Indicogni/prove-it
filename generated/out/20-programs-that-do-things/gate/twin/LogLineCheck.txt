@@ -1,9 +1,9 @@
 20-gate-twin  LogLineCheck.lean  (theorem collect_fold, theorem collect_append_single, theorem parse_render, theorem parse_ok_valid, theorem parse_render_bad_status, theorem collect_status)
 elaborated: no errors
-chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:96:8: warning: declaration uses `sorry`
-chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:101:8: warning: declaration uses `sorry`
-chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:107:8: warning: declaration uses `sorry`
-chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:112:8: warning: declaration uses `sorry`
-chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:118:8: warning: declaration uses `sorry`
-chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:124:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:103:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:108:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:114:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:119:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:125:8: warning: declaration uses `sorry`
+chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean:131:8: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry collect_fold collect_append_single parse_render parse_ok_valid parse_render_bad_status collect_status); fill the GAP regions next

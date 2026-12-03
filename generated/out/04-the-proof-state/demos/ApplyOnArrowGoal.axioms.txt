@@ -1,0 +1,3 @@
+theorem ApplyOnArrowGoal.comment_if_verified: axioms: none (within this file's allow-list)
+theorem ApplyOnArrowGoal.comment_if_verified_open: axioms: sorryAx (uses sorry)
+theorem ApplyOnArrowGoal.dvd_links_arrow: axioms: propext (within this file's allow-list)

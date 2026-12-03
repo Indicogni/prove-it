@@ -1,0 +1,1 @@
+def SimpLeavesIf.countIf: axioms: none (within the allow-list)

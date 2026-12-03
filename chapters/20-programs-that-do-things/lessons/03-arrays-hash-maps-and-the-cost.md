@@ -1,7 +1,7 @@
 ---
 id: 20-03
 title: Arrays, hash maps and the cost model
-minutes: 38
+minutes: 39
 track: core
 branch: software
 lane: none
@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [Std.HashMap, Std.HashMap.insert, Std.HashMap.getD, Std.HashMap.getD_insert_self, Std.HashMap.getD_insert, EquivBEq, LawfulHashable, Array.modify, Array.size_modify, Array.size_push, Array.set, Array.replicate, dbgTraceIfShared, Array.toList_modify, instEquivBEqOfLawfulBEq, instLawfulHashableOfLawfulBEq, PartialEquivBEq]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -135,7 +135,7 @@ Three threads follow: an array's two faces, in a proof and in the running progra
 
 ### What a proof sees
 
-{{lesson 09-06}} asked Lean what an `Array` is (`demos/ArrayIsAList.lean`): a structure with one field, `Array.toList : List α`. To the logic, an array is a list in a wrapper, and its operations are list operations. `Array.set` makes a new array whose list is the old list with element `i` replaced: its definition is one line, `{ toList := xs.toList.set i v }` (`demos/ArraySetModel.lean`; the fold "the definitions, as Lean prints them" shows both cards). `Array.push` is a list operation in the same way; `Array.modify` is defined through `Array.modifyM`, which calls `set` (both printed in the same demo). `CONCEPTS.md` shows `push` and the theorem `Array.toList_modify`.
+{{lesson 09-06}} asked Lean what an `Array` is (`demos/ArrayIsAList.lean`): a structure with one field, `Array.toList : List α`. To the logic, an array is a list in a wrapper, and its operations are list operations. `Array.set` makes a new array whose list is the old list with element `i` replaced: its definition is one line, `{ toList := xs.toList.set i v }` (`demos/ArraySetModel.lean`; the fold "the definitions, as Lean prints them" shows both cards). `Array.push` is a list operation in the same way; {{name Array.modify}} is defined through `Array.modifyM`, which calls `set` (both printed in the same demo). `CONCEPTS.md` shows `push` and the theorem `Array.toList_modify`.
 
 :::deeper the definitions, as Lean prints them
 ```lean
@@ -186,7 +186,7 @@ The compiled program stores the two types differently. The [reference manual's p
 
 How does an update of an array, in a language where values never change, avoid copying the whole block every time? The runtime (the support code inside every compiled Lean program) keeps, for each value it allocated, a **reference count**: the number of places that still hold it ([reference manual, reference counting](https://lean-lang.org/doc/reference/4.36.0/Run-Time-Code/Reference-Counting/); Ullrich and de Moura, "Counting Immutable Beans", IFL 2019). When an update such as `modify`, `set` or `push` receives an array whose count is one, it holds the only reference. No one else can ever look at the old contents, so it writes into the same block. When the count is more than one, writing there would change what the other holder sees, so the update **allocates** (reserves) a new block, copies the elements, and then writes. The manual's arrays page puts it in one line: "Updating a shared array rules out mutation, and requires time linear in the size of the array." The rule belongs to the runtime that compiled code uses (the reference-counting page above), so a built executable copies `keepOld`'s array as the `#eval` run did.
 
-:::figure I71 caption="What you're looking at: the same update of a histogram twice. Held once, it writes into block A itself. Held twice, it copies to a new block B first, and block A stays as it was." misread="`Array.set` is always O(1)"
+:::figure I71 caption="What you're looking at: the same update of a histogram twice. Held once, it writes into block A itself. Held twice, it copies to a new block B first, and block A stays as it was." misread="`Array.set` always takes the same time, whatever the size of the array"
 
 `bumpTwice` is the top panel: `hist` goes into the inner `bumpBucket` and is never used again, and the inner result goes into the outer one the same way. `keepOld` is the bottom panel: the first slot of the pair it returns still needs `hist`, so the update had two holders and copied.
 
@@ -196,7 +196,7 @@ None of this reaches the logic. Both panels of I71 end with the same array value
 
 ### A hash map with your own key
 
-What does a proof see of a hash map? Not an abstract table from keys to values. Underneath `Std.HashMap`, two structures down, is a raw map: a size and an array of **buckets** (the fold "the structure under `Std.HashMap`" prints it).
+What does a proof see of a hash map? Not an abstract table from keys to values. Underneath {{name Std.HashMap}}, two structures down, is a raw map: a size and an array of **buckets** (the fold "the structure under `Std.HashMap`" prints it).
 
 :::deeper the structure under `Std.HashMap`
 `Std.HashMap` is a structure around a `Std.DHashMap`, which pairs a raw map with a proof that it is well formed. The raw map, from `demos/HashMapRaw.lean`:
@@ -234,7 +234,7 @@ theorem bump_count (m : Std.HashMap ClientId Nat) (c : ClientId) :
 :::read-the-error 20-programs-that-do-things/demos/HashMapDerivedBEq
 - Lean underlines the `by` at the end of the statement, on line {{fact 20-programs-that-do-things/demos/HashMapDerivedBEq first_error_line}}: the proof ran to its end with a goal still open, and the message lists that goal.
 - The goal still shows `insert` and `getD` at the same key. `simp` unfolded `bump` and then stopped. It did not fail loudly: `simp` raised no error of its own, and the only sign is the leftover goal.
-- The cause is in the card of the lemma for this shape: `Std.HashMap.getD_insert_self` asks for `[EquivBEq α] [LawfulHashable α]` (below). `deriving BEq, Hashable` gives neither, so `simp` cannot use the lemma.
+- The cause is in the card of the lemma for this shape: {{name Std.HashMap.getD_insert_self}} asks for `[EquivBEq α] [LawfulHashable α]` (below). `deriving BEq, Hashable` gives neither, so `simp` cannot use the lemma.
 - The fix is `deriving DecidableEq, Hashable` (`demos/HashMapLawful.lean`): with no other change, `simp [bump]` closes the goal.
 :::
 
@@ -248,7 +248,7 @@ info: Std.HashMap.getD_insert_self.{u, v} {α : Type u} {β : Type v} {x✝ : BE
 #check Std.HashMap.getD_insert_self
 ```
 
-Read it: for any map, looking up a key right after storing `v` under that same key gives `v`, provided the key type's `==` is an equivalence (`EquivBEq`) and equal keys hash alike (`LawfulHashable`). Two arguments print in braces with made-up names, `{x✝ : BEq α}` and `{x✝¹ : Hashable α}`. Braces mark an argument Lean fills from the types of the others (here from the type of `m`), not by instance search; `x✝` is a name Lean made up, which you cannot type. The square brackets, `[EquivBEq α] [LawfulHashable α]`, are found by instance search, as in {{lesson 20-02}}.
+Read it: for any map, looking up a key right after storing `v` under that same key gives `v`, provided the key type's `==` is an equivalence ({{name EquivBEq}}) and equal keys hash alike ({{name LawfulHashable}}). Two arguments print in braces with made-up names, `{x✝ : BEq α}` and `{x✝¹ : Hashable α}`. Braces mark an argument Lean fills from the types of the others (here from the type of `m`), not by instance search; `x✝` is a name Lean made up, which you cannot type. The square brackets, `[EquivBEq α] [LawfulHashable α]`, are found by instance search, as in {{lesson 20-02}}.
 
 Where do those two come from after the fix? `#synth` asks Lean to find an instance and print its name; from `demos/HashMapLawful.lean`:
 
@@ -268,7 +268,7 @@ In the worked file, `bump_count` takes two steps. After `simp only [bump]` the g
 
 :::state 20-programs-that-do-things/examples/ClientCounts@c1 after
 
-For a lookup at another key, the Core exercise uses `Std.HashMap.getD_insert`; `CONCEPTS.md` ("More from the lesson") reads its card.
+For a lookup at another key, the Core exercise uses {{name Std.HashMap.getD_insert}}; `CONCEPTS.md` ("More from the lesson") reads its card.
 
 :::from-math
 `EquivBEq` asks that `==` be reflexive, symmetric and transitive, an equivalence relation on keys (`#print EquivBEq` in `demos/CostModelCards.lean`), and `LawfulHashable` that `a == b` imply `hash a = hash b`: the hash is constant on each class, so it factors through the quotient. That is what a lookup needs, since any stored key equal to `k` then sits in the bucket `hash k` picks. With a lawful `==`, the classes are single values and both conditions hold for free. With `EquivBEq` and a hash that respects `==` (`LawfulHashable`; for the `Hour` of {{lesson 20-02}}, a hash of `count % 12`), the lemmas hold for a coarser `==`, with keys read up to the equivalence. `demos/HourBuckets.lean` stores `"one"` under hour 1 and looks up hour 13: with a derived hash it gets {{fact 20-programs-that-do-things/demos/HourBuckets#derived eval}}, a miss; with the hash of `count % 12` and both instances proved, {{fact 20-programs-that-do-things/demos/HourBuckets#position eval}}.

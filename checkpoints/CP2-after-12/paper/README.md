@@ -1,3 +1,7 @@
+---
+tier: checkpoint
+minutes: 30
+---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Checkpoint 2, paper item: the count of alerts
 

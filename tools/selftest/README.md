@@ -20,6 +20,7 @@ tools/selftest/
       examples/Steps.lean          Evaluation Stepper source: structural `double`, well-founded `halve`
       demos/WrongSide.lean         a demo whose sidecar WrongSide.check.toml expects its error
     checkpoints/CP1-after-07/      a planted checkpoint: spec/ (with twin/), review/, states/ (rows 205–210)
+    math/chapters/35-selftest/     a planted Mathlib item at 35-05 (binders, `push Not`, `show`; row 274)
     capstones/essentials/          a planted capstone: sort/, sums/, audit/, capstone.toml, HINTS.md (rows 211–214)
     drills/mastery/D1/             a planted drill: software/ (with twin/), math/ (row 216)
     math/chapters/31-selftest/, 33-selftest/   planted Mathlib items (rows 238–247; need `cd math && lake exe cache get`)
@@ -263,6 +264,17 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 269-math-instance-breaks-witness | regression red team, math: a learner `local instance` for `≤ ℝ` | fail (statement lock); the kernel-rejected course witness is named as not compiling |
 | 271-ai-check-unused-hypothesis | spine audit (chapter 12 pr3): `ai-check` without a contract on a theorem whose hypotheses clash | advice names the unused hypothesis and lesson 12-02; the summary never reads "no problems found"; exit 0 |
 | 272-witness-own-error | policy-engine capstone review: a witness whose own proof has an error (`exact trivial` where the goal is `False`) | fail; "has an error (see above)", never "the proof still contains `sorry`" |
+| 273-dev-constructs-unregistered | `dev constructs --check` with a planted schedule: a token at 05-01 without a registry entry, and one at a lesson on no path | exit 1, the token on a path named as a problem; the orphan only listed |
+| 274-math-binders-push-show | math, 35-05: `∑ x ∈ s, f x`, `∑ x, f x`, `∀ᶠ n in l, p n`, `{x \| p x}` written by the learner, `push Not`, and `show` (Mathlib's `tactic_alt`) | pass, "tactics within the 35-05 policy" |
+| 275-experimental-lesson-policy | an item whose README names the experimental lesson 22-05 | pass with the chapter's policy, never "is on no path" |
+| 276-one-line-answer-marker-left | `omega -- GAP` and `simp [log2] -- GAP` as the finished one-line answers | fail ("g1 still has its GAP marker", "g2 …"), never an untouched starter |
+| 277-ai-check-passed-and-count | `ai-check --against` on an enumeration's contract, one statement drifted | `contract: 2 theorems …` (no `ctorIdx`), statement-lock not in `passed:` |
+| 278-bv-decide-axiom-policy, 279-bv-decide-kernel-only | a `bv_decide` proof (`05-07-ex1`) under `axioms = "bv_decide"`, and under the standard list | pass; fail (axioms: "the proof uses `bv_decide`, whose certificate check runs as compiled code …") |
+| 280-audit-evidence-shell-operator, 281-audit-evidence-two-paths | audit verdicts whose evidence command ends `&& echo done`, or names another pull request's file before its own | fail ("write one `./prove` command, with no shell operator"; "as its one path argument") |
+| 282-max-tactics | `max_tactics = { and_swap = 1 }` on the two-tactic reference | fail (policy: "asks for at most 1 tactic; your part has 2") |
+| 283-vocabulary-by-name | `vocabulary_by_name = { spec = ["Nat.min"] }` with a `spec` that writes `Nat.succ`, which `vocabulary` allows | fail (vocabulary: `spec` uses `Nat.succ`) |
+| 284-policy-rcases-equation, 285-policy-match-equation | `rcases h : e`, the term `match h : e with` at 12-06 | fail ("this option is not available yet: `(h : e)`"; "`h :` in `match h : e` is not available yet") |
+| 282-dev-constructs-also-introduced | `dev constructs --check` with a planted schedule whose only mention of a token is a row's `also_introduced_in` entry at 05-02 | exit 1, the token named as a problem at 05-02 (the entry reached the registry generator) |
 
 The attack corpus adds 48 rows (`attacks/README.md`; 48–51 from red-team round 1: a learner
 `namespace Hidden` or `«Hidden»` copy of the definition, a namespace escape that moves the hidden

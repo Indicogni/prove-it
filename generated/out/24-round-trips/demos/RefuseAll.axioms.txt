@@ -1,0 +1,4 @@
+def RefuseAll.encodeFrame: axioms: none (within this file's allow-list)
+def RefuseAll.refuseAll: axioms: none (within this file's allow-list)
+theorem RefuseAll.refuseAll_canonical: axioms: none (within this file's allow-list)
+theorem RefuseAll.refuseAll_not_roundTrip: axioms: none (within this file's allow-list)

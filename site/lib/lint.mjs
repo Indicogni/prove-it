@@ -509,8 +509,11 @@ export function lintLesson(o, report) {
   const commits = all.commits;
   const inCommit = commits.filter((c) => c.beat === 'COMMIT');
   // A fast-lane lesson's predictions double as its placement check: up to three (§3.1, DECISIONS/0006 #5).
-  const maxCommits = fm.lane === 'math-fast' ? 3 : 2;
-  if (inCommit.length < 1 || inCommit.length > maxCommits) report.error(file, 1, `COMMIT needs ${maxCommits === 3 ? 'one to three commit blocks in a fast-lane lesson' : 'one or two commit blocks'} (found ${inCommit.length})`);
+  // A first-time lesson's predictions are its placement check too (§4.1): up to four, one per idea
+  // the skip must test (DECISIONS/open-35-00-placement-commits.md).
+  const maxCommits = fm.lane === 'math-fast' ? 3 : fm.lane === 'first-time' ? 4 : 2;
+  const range = { 3: 'one to three commit blocks in a fast-lane lesson', 4: 'one to four commit blocks in a first-time lesson' }[maxCommits] || 'one or two commit blocks';
+  if (inCommit.length < 1 || inCommit.length > maxCommits) report.error(file, 1, `COMMIT needs ${range} (found ${inCommit.length})`);
   for (const c of commits) if (c.beat !== 'COMMIT') report.error(file, c.line, 'commit blocks belong in ## COMMIT');
   const ids = new Set();
   const revealDirs = all.directives.filter((d) => d.name === 'reveal');
@@ -591,7 +594,14 @@ export function lintLesson(o, report) {
   const has = (n, f = () => true) => dirs.some((d) => d.name === n && f(d));
   const proving = fm.explain === 'proof';
   if (proving && !has('paper')) report.error(file, 1, 'a lesson that proves a theorem needs a :::paper block (§3.2)');
-  if (chNum >= 4 && chNum < 50 && !has('read-the-error')) report.error(file, 1, 'every lesson from chapter 04 on needs a :::read-the-error block (§3.2)');
+  // A first-time lesson with no Lean (CURRICULUM §4.5, 26-00) may waive the block with
+  // <!-- lint-allow: read-the-error reason=… -->; no other lesson may (open-26-00-read-the-error-lint).
+  const allows = Object.values(o.perBeat).flatMap((c) => c.allows || []);
+  const waived = (kind) => allows.find((a) => new RegExp(`^lint-allow:\\s*${kind}\\s+reason=\\S`).test(a.text));
+  const rteWaiver = waived('read-the-error');
+  if (rteWaiver && fm.lane !== 'first-time') report.error(file, rteWaiver.line, 'lint-allow: read-the-error is accepted only on a lane: first-time lesson (§3.2)');
+  else if (rteWaiver && has('read-the-error')) report.warn(file, rteWaiver.line, 'lint-allow: read-the-error is not needed: the lesson has a :::read-the-error block');
+  if (chNum >= 4 && chNum < 50 && !has('read-the-error') && !(rteWaiver && fm.lane === 'first-time')) report.error(file, 1, 'every lesson from chapter 04 on needs a :::read-the-error block (§3.2); a lane: first-time lesson without Lean may carry <!-- lint-allow: read-the-error reason=… --> instead');
   if (proving && !has('not-proved')) report.error(file, 1, 'a lesson that ends in a green check needs a :::not-proved block (§3.2)');
   for (const d of dirs.filter((x) => x.name === 'not-proved')) {
     const body = d.body.replace(/```[\s\S]*?```/g, '').trim();
@@ -610,8 +620,7 @@ export function lintLesson(o, report) {
   for (const d of dirs.filter((x) => x.name === 'fold')) {
     if (!/^Write something before opening/.test(d.raw.trim())) report.warn(file, d.line, 'Socratic folds should be marked "Write something before opening"');
   }
-  const allows = Object.values(o.perBeat).flatMap((c) => c.allows || []);
-  const lensAllowed = allows.some((a) => /^lint-allow:\s*lens\s+reason=\S/.test(a.text));
+  const lensAllowed = !!waived('lens');
   if (has('from-code') && !has('from-math') && !lensAllowed) report.error(file, 1, 'a lesson with :::from-code also needs :::from-math, or <!-- lint-allow: lens reason=… --> (§2.7)');
   for (const d of dirs.filter((x) => x.name === 'deeper')) { const w = wordCount(d.body); if (w > 400) report.warn(file, d.line, `:::deeper has ${w} words (at most 400)`); }
   for (const d of dirs.filter((x) => x.name === 'from-code' || x.name === 'from-math')) {
@@ -652,7 +661,7 @@ export function lintLesson(o, report) {
   }
   // Figures (§3.6): at least one per lesson; a concept figure where the lesson introduces something.
   for (const d of dirs.filter((x) => x.name === 'instances')) captionCheck(file, d.line, d.args.kv.caption, report);
-  const figs = dirs.filter((d) => ['figure', 'state', 'steps', 'tree', 'lab', 'instances'].includes(d.name));
+  const figs = dirs.filter((d) => ['figure', 'state', 'steps', 'tree', 'lab', 'instances', 'deps'].includes(d.name));
   if (!figs.length) report.error(file, 1, 'every lesson needs at least one figure (:::figure, :::state, :::steps, :::tree or a lab) (§3.6)');
   if ((list(fm.introduces).length || list(fm.constructs).length) && !has('figure')) report.error(file, 1, 'a lesson whose introduces or constructs list is non-empty needs a concept figure (:::figure) (§3.6)');
   for (const d of dirs.filter((x) => x.name === 'figure')) {
@@ -708,6 +717,22 @@ export function lintChapterLessons(ch, lessonDirs, report) {
   // §2.7: every spine chapter from 03 to 12 has a :::from-math live-link item that touches ℝ or
   // Mathlib, i.e. a {{live <chapter>/live/…}} link (a file of the math package) inside the fold.
   if (Number(n) >= 3 && Number(n) <= 12 && !all.some((d) => d.name === 'from-math' && LIVE_MATHLIB.test(d.body))) report.error(file, 0, `chapter ${n} needs a :::from-math fold with a Mathlib live link, {{live ${ch.folder.split('/').pop()}/live/<File>[#decl]}} to a file in math/${ch.folder}/live/ (§2.7)`);
+}
+
+/**
+ * Choice commits render their choices as A, B, C, D in file order. When one letter holds most of a
+ * chapter's correct answers (at least four choice commits), the answer can be guessed by position
+ * (DECISIONS/open-21-integration.md §6: every 05 and 21 commit had it second). `commits` are the
+ * parsed choice commits of the chapter's lessons, `{ choices: [{ correct }] }`.
+ */
+export function lintAnswerPositions(file, commits, report) {
+  const pos = commits.filter((c) => c.kind === 'choice').map((c) => c.choices.findIndex((x) => x.correct)).filter((i) => i >= 0);
+  if (pos.length < 4) return;
+  const counts = new Map();
+  for (const i of pos) counts.set(i, (counts.get(i) || 0) + 1);
+  for (const [i, k] of counts) {
+    if (k * 2 > pos.length) report.warn(file, 0, `${k} of the chapter's ${pos.length} choice commits have the correct answer at ${'ABCDEFGH'[i]}; vary its position so it cannot be guessed (§3.2)`);
+  }
 }
 
 /** A {{live …}} key in a chapter's live/ folder: a Mathlib file of the math package (§2.7, §10.6). */

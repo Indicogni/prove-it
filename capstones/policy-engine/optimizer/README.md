@@ -61,6 +61,6 @@ Run `./prove axioms capstones/policy-engine/optimizer/Optimizer.lean`, then `./p
 
 ## Then write it up
 
-Fill in the part-2 blocks of `templates/STATEMENTS.md`, including one block for `spec` with each wrong simplifier it rejects. In `templates/DECISIONS.md`, say which policies count as dead, and what `optimize_equiv` does not say (how fast the optimized pack runs, whether the pass does any work). Then go on to `handoff/README.md`.
+Fill in the part-2 blocks of `templates/STATEMENTS.md`, including one block for `spec` with each wrong simplifier it rejects. In `templates/DECISIONS.md`, say which policies count as dead, and what `optimize_equiv` does not say (how fast the optimized pack runs, whether the pass does any work). Then go on to `sessions/README.md`.
 
 Done when: `./prove check capstones/policy-engine/optimizer` prints "goal met: pass" for `Optimizer.lean`.

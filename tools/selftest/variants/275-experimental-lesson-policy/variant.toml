@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# The planted chapter copied to 22-selftest, its README naming lesson 22-05 (experimental, on no
+# path): the item follows the chapter's policy plus what 22-05 introduces.
+row     = "an item of an experimental lesson (22-05, on no path) is graded with the chapter's policy, never 'lesson 22-05 is on no path' (open-22-05-experimental-lesson §1)"
+item    = "22-01-ex1"
+copy    = "chapters/05-selftest chapters/22-selftest solutions/chapters/05-selftest solutions/chapters/22-selftest"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+message = 'within the 22-05 policy'
+absent  = 'is on no path'
+owner   = "GRADE"

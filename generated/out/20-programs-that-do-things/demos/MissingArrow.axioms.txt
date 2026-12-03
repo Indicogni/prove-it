@@ -1,0 +1,2 @@
+def MissingArrow.main: axioms: propext, sorryAx (uses sorry)
+def MissingArrow.report: axioms: propext (within this file's allow-list)

@@ -1,13 +1,12 @@
 # SPDX-License-Identifier: MIT
 # 22-05-ex3, the chapter's single Stretch (experimental, firewalled, ungraded on every path).
 # Version-scoped: vcgen, the Std.WP triple notation and the invariants clause may change in a
-# later release. Policy: check 12 cannot decide a policy for a lesson on no path, and vcgen has
-# no registry row yet (DECISIONS/open-22-05-experimental-lesson.md, open-22-construct-rows.md).
-# Until both land, the goal declares that one verdict (outcome grammar, AUTHORING §7.8): every
-# other check passes. Restore `goal = "pass"` when open-22-05 §1 is resolved (restore table there).
+# later release. Policy: the lesson is on no path, so check 12 uses the chapter's policy plus
+# what 22-05 introduces, `vcgen` among it (DECISIONS/open-22-05-experimental-lesson.md §1,
+# open-22-construct-rows.md, resolved).
 # Not a gate leak: the gate states a `Cmd` program.
 expect     = "sorry peak_upper peak_attained"
-goal       = "policy lesson 22-05 is on no path"
+goal       = "pass"
 locked     = ["peak_upper", "peak_attained"]
 witness    = "none reason=the only hypothesis is the precondition inside the triple of peak_attained, and a batch such as [120, 340, 95] meets it"
 hypotheses = "all-used"

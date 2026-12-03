@@ -34,8 +34,8 @@ The file supplies the interface and the statements; you write the definition and
 
 ## Steps
 
-1. Write `ConvergesTo` in GAP `s1`. In your own lines, the definition included, write the
-   absolute value as `abs x`; it is the function the bars denote, and Lean prints it back as `|x|`.
+1. Write `ConvergesTo` in GAP `s1`. Write the absolute value as `|x|`, or as `abs x`, the function
+   the bars denote.
 2. Prove the six theorems that test your definition (`holds_three` to `necessary`), then `bridge`,
    then `sum_law`. A theorem can cite only what is above it in the file, so a lemma you need early,
    such as your own copy of a bridge step, goes in `helpers`.

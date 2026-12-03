@@ -1,0 +1,3 @@
+def RefundNarrowed.refund: axioms: none (within this file's allow-list)
+theorem RefundNarrowed.refund_le_cap_below_one: axioms: none (within this file's allow-list)
+theorem RefundNarrowed.refund_le_cap_below_two: axioms: sorryAx (uses sorry)

@@ -47,6 +47,46 @@ def field (b : Array (String × String)) (k : String) : String := ((b.find? (·.
 def fields (b : Array (String × String)) (k : String) : Array String := (b.filter (·.1 == k)).map (·.2)
 def cells (s : String) : Array String := ((s.splitOn " | ").map Text.trim).toArray
 
+/-- A `key | text` line split on its first ` | ` only, so the text may hold a bar
+(open-32-integrator-requests §13). -/
+def firstCell (s : String) : String × String :=
+  match s.splitOn " | " with
+  | k :: rest@(_ :: _) => (Text.trim k, Text.trim (" | ".intercalate rest))
+  | _ => (Text.trim s, "")
+
+/-- A `key | text | tag` choice split on its first and last ` | `. -/
+def choiceCells (s : String) : Array String :=
+  match s.splitOn " | " with
+  | k :: rest@(_ :: _ :: _) => #[Text.trim k, Text.trim (" | ".intercalate rest.dropLast), Text.trim (rest.getLastD "")]
+  | xs => (xs.map Text.trim).toArray
+
+#guard firstCell "a | `p ∨ q` | as text" == ("a", "`p ∨ q` | as text")
+#guard choiceCells "a | `x | y` text | correct" == #["a", "`x | y` text", "correct"]
+
+/-- `{{name X}}` and `{{tactic X}}` as the code `X`, and `{{fact <key> <field>}}` as the value the
+site shows, for the terminal files (open-21-predict-answers-directives). An unknown fact stays as
+it is, and `dev gen --check` reports the `{{` left. -/
+def resolveDirectives (factOf : String → String → Option String) (t : String) : String := Id.run do
+  let parts := t.splitOn "{{"
+  let mut out := parts.headD ""
+  for part in parts.drop 1 do
+    match part.splitOn "}}" with
+    | inner :: rest@(_ :: _) =>
+      let ws := ((Text.trim inner).splitOn " ").filter (· != "")
+      let repl := match ws with
+        | ["name", x] | ["tactic", x] => some s!"`{x}`"
+        | ["fact", key, fld] => factOf key fld
+        | ["fact", key] => factOf key "verdict"
+        | _ => none
+      match repl with
+      | some r => out := out ++ r ++ "}}".intercalate rest
+      | none => out := out ++ "{{" ++ part
+    | _ => out := out ++ "{{" ++ part
+  return out
+
+#guard resolveDirectives (fun _ _ => some "3") "use {{name Fin.ext}} and {{fact k#a goals_after}} goals" == "use `Fin.ext` and 3 goals"
+#guard resolveDirectives (fun _ _ => none) "x {{fact k f}} y" == "x {{fact k f}} y"
+
 structure GenOut where
   files : Array (FilePath × String) := #[]
   problems : Array String := #[]
@@ -54,6 +94,17 @@ structure GenOut where
 /-- PREDICT, PREDICT-ANSWERS and cards of one chapter's lessons, and its front-matter lints. -/
 def genChapter (c : Ctx) (k : Course) (dir : FilePath) (pkg : Package) (g : GenOut) : IO (GenOut × Array String) := do
   let mut g := g
+  -- the facts the lessons quote, read once per chapter
+  let factsJ ← do
+    let f := c.layout.factsFile ((dir.fileName.getD "").take 2).toString
+    if ← f.pathExists then pure ((← readJson f).getObjValD "facts") else pure Json.null
+  let factOf := fun (key fld : String) => do
+    let v ← (factsJ.getObjVal? key).toOption >>= fun o => (o.getObjVal? fld).toOption
+    match v with
+    | .str s => some s
+    | .arr xs => some (if xs.isEmpty then "none" else ", ".intercalate (xs.toList.map fun x => (x.getStr?.toOption.getD x.compress)))
+    | .null => none
+    | x => some x.compress
   let mut cards := #[]
   let mut predict := #[]
   let mut answers := #[]
@@ -83,16 +134,22 @@ def genChapter (c : Ctx) (k : Course) (dir : FilePath) (pkg : Package) (g : GenO
           some (a ++ r ++ ((k.lesson? r).map (" " ++ ·.title)).getD "" ++ "}}".intercalate rest)
         | _ => some (a ++ "{{lesson " ++ part)) none |>.getD t
     for b in commits do
-      let b := b.map fun (k, v) => (k, lessonRefs v)
+      let b := b.map fun (k, v) => (k, resolveDirectives factOf (lessonRefs v))
       let q := s!"**{id}-{field b "id"}.** {field b "prompt"}"
-      let choices := (fields b "choice").map cells
+      let choices := (fields b "choice").map choiceCells
       predict := predict.push (q ++ "\n" ++ (if choices.isEmpty then "(a number)" else
         "\n".intercalate (choices.toList.map fun cs => s!"- {cs.getD 0 ""}) {cs.getD 1 ""}")) ++ "\n")
       let right := (choices.find? (·.contains "correct")).map (fun cs => s!"{cs.getD 0 ""}) {cs.getD 1 ""}") |>.getD (field b "answer")
       answers := answers.push (q ++ s!"\nanswer: {right}\n" ++ "\n".intercalate
-        ((fields b "feedback").toList.map fun f => let cs := cells f; s!"- {cs.getD 0 ""}: {cs.getD 1 ""}") ++ "\n")
+        ((fields b "feedback").toList.map fun f => let (k, v) := firstCell f; s!"- {k}: {v}") ++ "\n")
     for b in fencedBlocks text "card" do
       cards := cards.push s!"### {id}-{field b "id"}\n**Q:** {field b "q"}\n**A:** {field b "a"}\n"
+  -- a directive the terminal files cannot resolve would print raw (open-21-predict-answers-directives)
+  for (what, xs) in [("PREDICT.md", predict), ("PREDICT-ANSWERS.md", answers)] do
+    for x in xs do
+      if (x.splitOn "{{").length > 1 then
+        let at_ := ((x.splitOn "{{").getD 1 "").takeWhile (· != '}')
+        g := { g with problems := g.problems.push s!"{relOf c dir}: {what} would print `\{\{{at_}}}` raw; quote a registered name or a generated fact" }
   unless predict.isEmpty do
     let head := "<!-- Generated by ./prove dev gen from the COMMIT blocks; do not edit. -->\n"
     let ch := dir.fileName.getD ""

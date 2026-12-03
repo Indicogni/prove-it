@@ -1,0 +1,2 @@
+theorem GraphBasics.k4_every_degree: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem GraphBasics.pair_order_forgotten: axioms: Quot.sound (within the allow-list)

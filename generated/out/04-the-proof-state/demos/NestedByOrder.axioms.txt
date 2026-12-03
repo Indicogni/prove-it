@@ -1,0 +1,1 @@
+theorem NestedByOrder.both: axioms: sorryAx (uses sorry)

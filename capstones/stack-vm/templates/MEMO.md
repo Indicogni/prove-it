@@ -5,7 +5,7 @@ The memo is the write-up a reviewer reads first. Keep it short: a sentence or tw
 
 ## What I proved
 
-One paragraph: the theorems of `vm`, your `spec` from `fold`, and the two theorems of `diff`, in English, and the command whose output shows they pass.
+One paragraph: the theorems of `vm`, your `spec` from `fold`, the refinement of `refine`, and the two theorems of `diff`, in English, and the command whose output shows they pass.
 
 ## What the differential test found
 
@@ -24,6 +24,7 @@ The rows are the course's evidence table (lesson 12-05), with the methods this c
 | `decide` (the kills, the two regression theorems) | | |
 | `native_decide` (graded work refuses it) | | |
 | a kernel-checked theorem (`compile_correct`, `optimize_sound`) | | |
+| a refinement (`run_refines`, the square of `refine`) | | |
 | mutation (`fold`) | | |
 | `./prove ai-check --against` | | |
 
@@ -51,4 +52,4 @@ The rows are the course's evidence table (lesson 12-05), with the methods this c
 
 - The `bin` case of `compile_correct` without generalizing: what the goal was, which induction hypothesis did not fit, and why `compile_exec` fixed it.
 - One more step where you were stuck: what the goal was, what the Infoview or the error said, and what you changed.
-- The library facts you used, how you found or checked each one, and why you needed no others.
+- The library facts you used, how you found or checked each one, and why you needed no others. In `refine`, name the array facts behind your helpers and the query that found each one.

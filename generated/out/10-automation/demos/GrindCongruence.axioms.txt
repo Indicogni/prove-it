@@ -1,0 +1,3 @@
+theorem GrindCongruence.by_grind: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem GrindCongruence.by_simp_all: axioms: propext (within the allow-list)
+theorem GrindCongruence.nested: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

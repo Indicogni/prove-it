@@ -7,8 +7,8 @@ Write your answer and how sure you are before you open the lesson.
 
 **20-01-a.** `captured` builds a function `readX` that reads `x`, then assigns 100 to `x`, then calls `readX`. What does `#eval captured` print?
 - x) 100: the function reads x when it is called, and x is 100 by then.
-- y) 1: the function holds the value x had when the function was built.
 - z) An error: once a function has read a mutable variable, Lean refuses to assign to it.
+- y) 1: the function holds the value x had when the function was built.
 
 **20-01-b.** `firstOver 100 #[3, 250, 7, 400]` returns `some n`. What is `n`?
 (a number)
@@ -21,7 +21,7 @@ Write your answer and how sure you are before you open the lesson.
 - z) It refuses it: `isAllowed` returns a `Bool` and `u ∈ allow` is a statement, so no lemma can connect them.
 - w) It accepts it: Lean derives a `LawfulBEq` instance whenever it derives `BEq`.
 
-**20-02-b.** A metrics job compares a latency with itself using `==`. What does `#eval nan == nan` print?
+**20-02-b.** A monitoring program compares a latency with itself using `==`. What does `#eval nan == nan` print?
 - x) `true`: every value is `==` to itself.
 - y) `false`: this `==` is the IEEE 754 comparison, and it can disagree with `=`.
 - z) `true`, but `decide (nan = nan)` is `false`, because NaN is not equal to anything.
@@ -41,9 +41,9 @@ Write your answer and how sure you are before you open the lesson.
 
 **20-04-a.** `main_uses_report` is checked by `rfl`. What does it establish about the program?
 - x) That `main` prints the number of lines it reads, for every input.
-- y) That `main` is `runWith` applied to `report`.
 - z) Nothing at all: a theorem that `rfl` can check is always trivial.
 - w) That `main` cannot crash, whatever text it is given to read.
+- y) That `main` is `runWith` applied to `report`.
 
 **20-04-b.** `summarize_append` is proved for every two lists of entries. Two `#guard` lines test `summarize` on fixed logs. What does `summarize_append` guarantee?
 - x) That the three numbers `logstat` prints are right, since the theorem covers every input.
@@ -56,9 +56,9 @@ Write your answer and how sure you are before you open the lesson.
 
 **20-05-a.** `simp [countErrors]` meets the claim about `countErrors`, the same kind of claim `simp [sumArr]` proved for the hook. What happens?
 - x) It closes the goal, as it did for sumArr.
-- y) It stops with an unsolved goal that still contains forIn.
 - z) It fails at once: simp cannot unfold a definition written with do.
 - w) Nothing could prove it: a loop whose body branches is not a fold, so the claim is false.
+- y) It stops with an unsolved goal that still contains forIn.
 - v) It stops, and nothing in plain Lean could finish: claims about loops need a separate logic of programs.
 
 **20-05-b.** A proof that the fold, started from any count `acc`, matches `errorsIn cs` begins with `fun_induction errorsIn cs generalizing acc`. How many goals are open right after that line?

@@ -25,13 +25,13 @@ Start both proofs with `obtain ⟨k, hk⟩ := h`. For `5 ∣ n`, ask which numbe
 The full solution is `math/solutions/chapters/33-number-theory/exercises/01-ex1-a-multiple-of-ten/MultipleOfTen.lean`.
 
 ### 33-01-ex2 hint 1
-If `d` divides `n`, the remainder `n % d` is 0, so the function takes the `then` branch and returns `some (n / d)`. The checker for this item does not accept `split` yet, although the worked example uses it. Split on the condition with `by_cases hmod : n % d = 0` instead; it reaches the same two goals.
+If `d` divides `n`, the remainder `n % d` is 0, so the function takes the `then` branch and returns `some (n / d)`. Split the `if` with `split`, as the worked example does: one goal per branch.
 
 ### 33-01-ex2 hint 2
 The goal is about `quotientIfDivides d n`, whose body is an `if`. Replace the function by its body with `unfold`, then make one goal per branch with `by_cases` on the condition `n % d = 0`. In the `then` branch both sides are the same. In the `else` branch the condition is false, and `h` says otherwise.
 
 ### 33-01-ex2 hint 3
-After `unfold quotientIfDivides`, write `by_cases hmod : n % d = 0`. In the first goal `simp [hmod]` picks the branch, as in the lesson's `quotientIfDivides_some_or_none`. In the second goal, `Nat.mod_eq_zero_of_dvd h` proves `n % d = 0`, and `absurd` combines it with `hmod`.
+After `unfold quotientIfDivides`, write `split`, then `rfl` in the first goal. In the second goal (`next hne =>` names its hypothesis), `Nat.mod_eq_zero_of_dvd h` proves `n % d = 0`, and `absurd` combines it with `hne`. `by_cases hmod : n % d = 0` with `simp [hmod]` reaches the same two goals.
 
 ### 33-01-ex2 hint 4
 The full solution is `math/solutions/chapters/33-number-theory/exercises/01-ex2-the-witness-function/WitnessFunction.lean`.
@@ -195,13 +195,13 @@ The full solution is `math/solutions/chapters/33-number-theory/exercises/04-st-t
 `three_dvd_cube_add_two_mul`: for every natural number `n`, `n ^ 3 + 2 * n` is a multiple of 3, with the sum computed in ℤ.
 
 ### 33-mx hint 2
-The statement lives in ℤ, and the tools of lesson 33-04 for remainders work in ℕ. The goal has only casts of natural numbers in it, so a cast tactic from lesson 31-02 can move the whole goal back to ℕ. Then two routes. By remainders: whether 3 divides `n ^ 3 + 2 * n` depends only on the remainder of `n` on division by 3, and there are three. By induction (lesson 08): from the claim for `k`, show it for `k + 1`; expand and compare.
+Whether 3 divides `n ^ 3 + 2 * n` depends only on the remainder of `n` on division by 3, and there are three. Lesson 33-04 has two ways to use that. In `ZMod 3`, the three elements stand for the three remainders, and `decide` can check a claim about all of them; a cast lemma carries a divisibility in ℤ into `ZMod 3`, as `examples/CubeResidues.lean` does for 6. Or move the goal back to ℕ with a cast tactic from lesson 31-02 and split on the remainder. A third route is induction (lesson 08): from the claim for `k`, show it for `k + 1`.
 
 ### 33-mx hint 3
-`norm_cast` turns the goal into `3 ∣ n ^ 3 + 2 * n` in ℕ. By remainders: `have h : n % 3 < 3 := Nat.mod_lt n (by norm_num)`, `have hp := Nat.pow_mod n 3 3`, then `interval_cases hr : n % 3 <;> omega`. Without the cast step `omega` fails: it cannot link `↑n ^ 3` in ℤ with `n ^ 3` in ℕ. By induction, staying in ℤ: in the step, `obtain ⟨c, hc⟩ := ih` and the witness `c + k * k + k + 1`, because (k + 1)³ + 2(k + 1) = (k³ + 2k) + 3(k² + k + 1); `push_cast` and then `linear_combination hc` prove the equation.
+Through `ZMod 3`: in `helpers`, state `∀ x : ZMod 3, x ^ 3 + 2 * x = 0` and prove it by `decide`; in the proof, `apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp`, then `push_cast`, then apply your helper to `n`. By remainders: `norm_cast` turns the goal into `3 ∣ n ^ 3 + 2 * n` in ℕ, then `have h : n % 3 < 3 := Nat.mod_lt n (by norm_num)`, `have hp := Nat.pow_mod n 3 3` and `interval_cases hr : n % 3 <;> omega`; without the cast step `omega` cannot link `↑n ^ 3` in ℤ with `n ^ 3` in ℕ. By induction, staying in ℤ: in the step, `obtain ⟨c, hc⟩ := ih` and the witness `c + k * k + k + 1`, because (k + 1)³ + 2(k + 1) = (k³ + 2k) + 3(k² + k + 1); `push_cast` and then `linear_combination hc` prove the equation.
 
 ### 33-mx hint 4
-The full solution is `math/solutions/chapters/33-number-theory/exercises/mx-three-divides-a-cubic/CubicDivisible.lean`, and `EXPLAIN.md` beside it shows the induction route.
+The full solution is `math/solutions/chapters/33-number-theory/exercises/mx-three-divides-a-cubic/CubicDivisible.lean`, and `EXPLAIN.md` beside it shows the remainder and induction routes.
 
 ### 33-04 check your explanation
 **A good answer, for 33-04-ex2 (fourth powers mod five):**

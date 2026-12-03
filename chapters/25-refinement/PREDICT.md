@@ -27,7 +27,7 @@ Write your answer and how sure you are before you open the lesson.
 
 ## 25-03 · Stuttering steps
 
-**25-03-a.** The log of `demo` has {{fact 25-refinement/demos/CompactEffects#before eval}} entries, one per operation. How many entries does `demo.compact.log` have?
+**25-03-a.** The log of `demo` has 4 entries, one per operation. How many entries does `demo.compact.log` have?
 (a number)
 
 **25-03-b.** "`compact` changes the log and changes no read." Which statement should a team prove before shipping it?

@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: MIT
 # 20-02 core (code): an `==` that ignores the patch number. Three locked statements: two releases
-# that differ, no lawful instance, and `contains` without `∈`. search = true: constants wait for
-# DECISIONS/open-20-requests.md §3. No statement has a hypothesis.
+# that differ, no lawful instance, and `contains` without `∈`. Library constants: the 20-02
+# construct rows. No statement has a hypothesis.
 expect     = "sorry compat_ne version_not_lawful contains_not_mem"
 goal       = "pass"
 locked     = ["compat_ne", "version_not_lawful", "contains_not_mem"]
 witness    = "none reason=no statement has a hypothesis"
 hypotheses = "all-used"
-search     = true

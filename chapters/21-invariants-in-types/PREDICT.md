@@ -52,7 +52,7 @@ Write your answer and how sure you are before you open the lesson.
 - y) `Split.ofPercent` and every theorem that uses one of its values.
 - z) None: proofs are erased at run time, so the `sorry` never takes part.
 
-## 21-05 · Inside the type or beside it
+## 21-05 · Inside or beside the type
 
 **21-05-a.** You hold `pool : Pool cap` and `h : cap = 3`, and the goal is `pool.inUse ≤ 3`. You run `rw [h] at pool`. What does the context hold afterwards?
 - x) One `pool : Pool 3`: `rw … at` edits the hypothesis in place.

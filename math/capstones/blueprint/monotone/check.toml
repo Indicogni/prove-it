@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Blueprint capstone, option (b) (CURRICULUM §4.12; ruling
+# DECISIONS/0008-owner-rulings-blueprint-menu.md): a bounded monotone sequence of reals converges to
+# the least upper bound of its terms, with the chapter's own `TendsTo` (locked definition, lesson
+# 35-01) and across the bridge to `Filter.Tendsto`. Graded by `./prove check --capstone blueprint`
+# with gate rules at the step `capstone-blueprint` (site/paths.json). Stage IV: the two forms of the
+# result and five statement tests are locked; the learner plans the blueprint and states and proves
+# its nodes in `helpers`. BRIEF.md fixes three of them, nodes 1, 2 and 4, because the result cites
+# them (`names_used`): the hidden fragment restates them in BRIEF.md's form (`helpers_checked`) and
+# applies nodes 1 and 2 at values where their hypotheses hold (node 2 at counting, which has no
+# bound, so a node 2 that asks for one fails). The other nodes are the learner's choice. Forbid by
+# absence: the import allow-list leaves out Mathlib.Topology.Order.MonotoneConvergence, and the
+# names below are absent under these imports (checked on the pin, 2026-12-02, with an environment
+# walk of every constant whose name holds `tendsto` and `Sup`, `LUB`, `mono` or `Bdd`). The hand-off
+# answer files are graded with the Lean file (the agent's reply answers this option's statements).
+expect           = "sorry tendsTo_sSup tendsto_sSup without_monotone without_bound bound_on_wrong_side not_every_bound junk_value"
+goal             = "pass"
+locked           = ["tendsTo_sSup", "tendsto_sSup", "without_monotone", "without_bound", "bound_on_wrong_side", "not_every_bound", "junk_value"]
+witness          = ["node1_witness", "node2_witness"]
+names_used       = { tendsTo_sSup = ["le_sSup_range", "exists_gt_sSup_sub"], tendsto_sSup = ["tendsTo_sSup", "tendsTo_iff_tendsto"] }
+helpers_checked  = ["le_sSup_range", "exists_gt_sSup_sub", "tendsTo_iff_tendsto"]
+hypotheses       = "all-used"
+axioms           = "standard"
+search           = true
+imports          = ["Init", "Mathlib.Algebra.Order.Archimedean.Real.Basic", "Mathlib.Topology.MetricSpace.Pseudo.Defs", "Mathlib.Tactic.Linarith"]
+forbid_constants = ["tendsto_atTop_ciSup", "tendsto_atTop_isLUB", "tendsto_atTop_iSup", "tendsto_atTop_ciInf", "tendsto_atTop_isGLB", "tendsto_atTop_iInf", "tendsto_atBot_ciSup", "tendsto_atBot_isLUB", "tendsto_atBot_ciInf", "tendsto_atBot_isGLB", "tendsto_atTop_of_monotone", "tendsto_atTop_of_antitone", "Monotone.ge_of_tendsto", "Monotone.le_of_tendsto", "isLUB_of_tendsto_atTop", "iSup_eq_of_tendsto"]
+hidden           = "Hidden.lean"
+banned           = "gate"

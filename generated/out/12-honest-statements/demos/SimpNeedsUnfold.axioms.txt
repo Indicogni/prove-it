@@ -1,0 +1,3 @@
+def SimpNeedsUnfold.base100: axioms: none (within this file's allow-list)
+theorem SimpNeedsUnfold.kill_no_unfold: axioms: sorryAx (uses sorry)
+def SimpNeedsUnfold.weakSpec: axioms: none (within this file's allow-list)

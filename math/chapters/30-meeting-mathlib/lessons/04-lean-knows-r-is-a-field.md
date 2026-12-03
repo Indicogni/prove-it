@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: who decides what the numeral 7 means at a type of your own, and what `deriving` writes for you ({{lesson 02-05}}), and how to decode `lt_of_le_of_lt` ({{lesson 30-02}}). The first matters most today. In {{lesson 02-05}} an instance decided what a numeral meant for `Mod5`. Mathlib runs on the same mechanism, at a much larger scale: instances decide that ℝ (read "R", typed `\R`) has an addition, an order and the laws that connect them.
+Three cards come back: who decides what the numeral 7 means at a type of your own, and what `deriving` writes for you ({{lesson 02-05}}), and how to decode {{name lt_of_le_of_lt}} ({{lesson 30-02}}). The first matters most today. In {{lesson 02-05}} an instance decided what a numeral meant for `Mod5`. Mathlib runs on the same mechanism, at a much larger scale: instances decide that ℝ (read "R", typed `\R`) has an addition, an order and the laws that connect them.
 
 ## COMMIT
 
@@ -109,7 +109,7 @@ Arguments in braces or square brackets are not optional. `{R}` is filled from th
 
 ### One lemma, many number systems
 
-Here is the card again, from the chapter's file of cards:
+Here is the card again:
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/NameCards.lean
 /--
@@ -120,7 +120,7 @@ info: two_mul_le_add_sq.{u} {R : Type u} [CommSemiring R] [LinearOrder R] [Exist
 #check two_mul_le_add_sq
 ```
 
-It has the kinds of part that {{lesson 30-02}} read on the card of `mul_pos`, with more requirements, and with its two numbers in round brackets, so you write them. `{R : Type u}` is an implicit argument: a type, which Lean works out from the other arguments. Then six square-bracket arguments, each a class applied to `R`. Then `(a b : R)`, the two explicit numbers, and after the last colon the conclusion. `^` is read "to the power".
+It has the kinds of part that {{lesson 30-02}} read on the card of {{name mul_pos}}, with more requirements, and with its two numbers in round brackets, so you write them. `{R : Type u}` is an implicit argument: a type, which Lean works out from the other arguments. Then six square-bracket arguments, each a class applied to `R`. Then `(a b : R)`, the two explicit numbers, and after the last colon the conclusion. `^` is read "to the power".
 
 If you picked "optional defaults", look at how `R` gets its value. In `two_mul_le_add_sq a b` with `a b : ℝ`, the type of `a` must be `R`, so `R` is ℝ: unification ({{lesson 01-04}}, or {{lesson 01-00}} on the fast lane). When nothing fixes `R`, Lean picks a default, and the fold shows that this changes the statement.
 
@@ -158,7 +158,7 @@ Once `R` is known, Lean has six questions about it, one per square bracket. Each
 :::familiar math
 | Structure | Operations | Laws, in words | Examples |
 |---|---|---|---|
-| semiring | `+`, `*`, `0`, `1` | `+` and `*` associative, `+` commutative, `0` and `1` neutral, `0 * a = 0` and `a * 0 = 0`, `*` distributes over `+` | ℕ |
+| semiring | `+`, `*`, `0`, `1` | `+` and `*` associative, `+` commutative, `0 + a = a` and `1 * a = a` (0 and 1 change nothing), `0 * a = 0` and `a * 0 = 0`, `*` distributes over `+` | ℕ |
 | commutative semiring | the same | also `a * b = b * a` | ℕ |
 | commutative ring | adds `-` | also every number has a negative | ℤ |
 | semifield | `+`, `*`, `/` | a commutative semiring where every nonzero number has an inverse, and `0 ≠ 1` | the nonnegative reals |
@@ -210,7 +210,7 @@ info: @add_le_add_right : ∀ {α : Type u_1} {b c : α} [inst : Add α] [inst_1
 #check @add_le_add_right
 ```
 
-The first card is the one statement the class `ExistsAddOfLE` holds: a larger number is a smaller one plus something. The second is not a class but a lemma that uses one: the `add_le_add_right` of {{lesson 30-02}} needs `[AddLeftMono α]`, and adds `a` on the left. The class's `Left` and the lemma's `right` name the same move from opposite sides: the class counts where the new term goes, and Mathlib's lemma names count the other way ({{lesson 30-02}}).
+The first card is the one statement the class `ExistsAddOfLE` holds: a larger number is a smaller one plus something. The second is not a class but a lemma that uses one: the {{name add_le_add_right}} of {{lesson 30-02}} needs `[AddLeftMono α]`, and adds `a` on the left. The class's `Left` and the lemma's `right` name the same move from opposite sides: the class counts where the new term goes, and Mathlib's lemma names count the other way ({{lesson 30-02}}).
 :::
 
 For ℝ, `#synth` names the declaration that answers each question:
@@ -333,7 +333,7 @@ Bytes are the integers modulo 256 and obey every ring law, but Mathlib declares 
 :::
 
 :::two-handed math name="the natural-number subtraction"
-`sub_nonneg` says `0 ≤ a - b ↔ b ≤ a`, and its first square bracket is `[AddGroup α]`: every number has a negative. ℤ (read "Z", typed `\Z`) answers it, and the lemma applies there; ℕ does not, since it has no negatives and `a - b` stops at `0`. On ℕ the lemma fails:
+{{name sub_nonneg}} says `0 ≤ a - b ↔ b ≤ a`, and its first square bracket is `[AddGroup α]`: every number has a negative. ℤ (read "Z", typed `\Z`) answers it, and the lemma applies there; ℕ does not, since it has no negatives and `a - b` stops at `0`. On ℕ the lemma fails:
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/NatSubHasNoGroup.lean
 /--

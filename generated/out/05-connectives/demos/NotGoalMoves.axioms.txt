@@ -1,0 +1,5 @@
+theorem NotGoalMoves.try_apply: axioms: sorryAx (uses sorry)
+theorem NotGoalMoves.try_contradiction: axioms: sorryAx (uses sorry)
+theorem NotGoalMoves.try_exact: axioms: sorryAx (uses sorry)
+theorem NotGoalMoves.try_exfalso: axioms: sorryAx (uses sorry)
+theorem NotGoalMoves.try_intro: axioms: none (within this file's allow-list)

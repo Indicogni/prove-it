@@ -1,0 +1,1 @@
+theorem AndPatternOnOr.or_swap: axioms: sorryAx (uses sorry)

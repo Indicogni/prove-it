@@ -1,0 +1,6 @@
+inductive NeedsNoncomputable.Account: axioms: none (within this file's allow-list)
+def NeedsNoncomputable.lookup: axioms: Classical.choice (within this file's allow-list)
+def NeedsNoncomputable.Account.age: axioms: none (within this file's allow-list)
+def NeedsNoncomputable.Account.id: axioms: none (within this file's allow-list)
+constructor NeedsNoncomputable.Account.mk: axioms: none (within this file's allow-list)
+recursor NeedsNoncomputable.Account.rec: axioms: none (within this file's allow-list)

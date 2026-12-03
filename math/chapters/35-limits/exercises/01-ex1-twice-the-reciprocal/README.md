@@ -13,8 +13,6 @@ lesson: 35-01
 2. Work backward from `2 / (n + 1) < ε` to the threshold that does work.
 3. `twoOver_tendsTo_zero` (GAP `g1`): the statement is locked and the proof is blank. The latency spike's proof, `spikeMean_tendsTo` in the lesson, has the shape you need: a threshold from `exists_nat_gt`, then `div_lt_iff₀` to clear the fraction in the goal and in the promise about `N`.
 
-In your own proof lines write `abs x` for the absolute value; Lean prints it back as `|x|`.
-
 The grader refuses `Filter.Tendsto` and the best-known lemmas of Mathlib's limit library here; it cannot catch every lemma, so stay away from the library on your own: choosing the threshold is the exercise.
 
 The file is `math/chapters/35-limits/exercises/01-ex1-twice-the-reciprocal/TwiceReciprocal.lean`.

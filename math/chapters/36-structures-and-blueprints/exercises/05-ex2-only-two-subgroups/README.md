@@ -19,7 +19,7 @@ The main statement, `eq_bot_or_eq_top`, is locked. Its blueprint has one node in
 2. In GAP `g1`, prove `eq_bot_or_eq_top` by citing `card_one_or_p`, then turning each size into a subgroup. Lesson 36-05's `#check` cards name the two facts for that step. The second one needs Lean to know that `G` is finite: `Nat.finite_of_card_ne_zero` gives that from the size, which is not zero, since a prime is not zero.
 3. Run the check. Then try once to finish in one line with Mathlib's own theorem, `Subgroup.eq_bot_or_eq_top_of_prime_card`, and read the error. Put your proof back afterwards.
 
-You never need to type `⊥` or `⊤` in this exercise. The witness at the end of the file applies the theorem to the remainders modulo 3 written as a group with `*`, a group of prime size. It is written for you.
+You never need to type `⊥` or `⊤` in this exercise, though you may. The witness at the end of the file applies the theorem to the remainders modulo 3 written as a group with `*`, a group of prime size. It is written for you.
 
 The file is `math/chapters/36-structures-and-blueprints/exercises/05-ex2-only-two-subgroups/OnlyTwoSubgroups.lean`.
 

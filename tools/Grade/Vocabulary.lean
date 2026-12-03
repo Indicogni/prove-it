@@ -68,8 +68,24 @@ Mathlib's numerals and orders reach those through instances not named `inst…` 
 def coreClassInstance (env : Environment) (k : Name) : Bool :=
   ((env.find? k).bind fun ci => (resultOf ci.type).getAppFn.constName?).any coreClasses.contains
 
+/-- Declarations Lean generates for a definition: the matcher of a `match` (`f.match_1`, also one
+it reuses from a supplied definition of the same shape), `_sparseCasesOn_<n>`, `_proof_<n>`,
+`_unary` and the equation lemmas `eq_<n>`. They are part of the definition that reaches them, so
+check 11 follows their bodies instead of judging their names (open-21-04-vocabulary-noise,
+open-25-ai1-match-aux, open-26-mx-vocabulary). -/
+def isAuxDecl (k : Name) : Bool := match k with
+  | .str _ s => s.startsWith "match_" || s.startsWith "_sparseCasesOn_" || s.startsWith "_proof_" ||
+      s == "_unary" || s == "_binary" || (s.startsWith "eq_" && (s.drop 3).all Char.isDigit && s.length > 3)
+  | _ => false
+
+#guard isAuxDecl `F.reply.match_1 && isAuxDecl `F.x._proof_2 && isAuxDecl `F.f.eq_1 && !isAuxDecl `F.eq_of_beq
+
+/-- The constants of `e`, without the arguments of `sorryAx` (the `Lean.Name` tag a `sorry` that
+error recovery inserted carries is not a notion the learner used). -/
+def constantsNoSorry (e : Expr) : Array Name :=
+  (e.replace fun x => if x.isAppOf ``sorryAx then some (.const ``sorryAx []) else none).getUsedConstants
+
 def checkVocabulary : Check := fun c => do
-  let vocab := c.req.vocabulary
   let roots := (c.req.learnerDefs ++ c.req.learnerStatements).filterMap fun n => (c.resolveInChallenge n).map (n, ·)
   -- the objects the kills theorems name: data definitions of the challenge
   let learnerNames := roots.map (·.2)
@@ -90,6 +106,8 @@ def checkVocabulary : Check := fun c => do
   let forbidden := fun (k : Name) => c.req.forbidVocab.any (nameMatches · k.toString) || objects.contains k
   let mut fs := #[]
   for (header, root) in roots do
+    -- the definition's own list (`vocabulary_by_name`), else the item's
+    let vocab := ((c.req.vocabularyByName.find? fun (n, _) => n == header || nameMatches n root.toString).map (·.2)).getD c.req.vocabulary
     let some sig := c.challenge.find? root | continue
     let sigConsts := sig.type.getUsedConstants
     let sigTypes := sigConsts.filter fun t => (c.graded.find? t) matches some (.inductInfo _)
@@ -107,9 +125,15 @@ def checkVocabulary : Check := fun c => do
     let own := fun (k : Name) => c.inGraded k && (!c.challenge.contains k || userDecl k == root) &&
       c.partOf? k != some .appended
     let some rootCi := c.graded.find? root | continue
+    -- a definition with an elaboration error is reported by that error (and its `sorry`), not
+    -- judged here (as check 9 does)
+    let hasErr := match (c.gradedOut.decls.find? (·.name == (userDecl root).toString)).bind (·.range) with
+      | some r => c.gradedOut.messages.any fun m => m.severity == "error" && r.line ≤ m.range.line && m.range.line ≤ r.endLine
+      | none => false
+    if hasErr then continue
     let mut seen : NameSet := {}
     -- (constant, the learner declaration it was reached through)
-    let mut todo : Array (Name × Name) := ((rootCi.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[] |>.map (·, root)
+    let mut todo : Array (Name × Name) := ((rootCi.value? (allowOpaque := true)).map constantsNoSorry).getD #[] |>.map (·, root)
     let mut bad : Array (Name × Name × String) := #[]
     while h : todo.size > 0 do
       let (k, via) := todo.back
@@ -120,11 +144,18 @@ def checkVocabulary : Check := fun c => do
         let why := if objects.contains k then "one of the objects the locked theorems name: a definition that lists the objects says nothing about the property"
           else "the implementation it is meant to judge (or a wrong version of it): say what the result must satisfy, not how it is computed"
         bad := bad.push (k, via, why); continue
-      if own k then
+      -- a matcher or sparse `casesOn` of a supplied definition, reached through the learner's own
+      -- `match` when the vocabulary has `"match"`: plumbing, not followed (open-capstone-stack-vm-
+      -- requests §1); any other generated auxiliary is followed as part of the definition
+      let plumbing := !own k && vocab.contains "match" && match k with
+        | .str _ s => s.startsWith "match_" || s.startsWith "_sparseCasesOn_"
+        | _ => false
+      if plumbing then continue
+      if own k || isAuxDecl k then
         if let some ci := c.graded.find? k then
           let more := ci.type.getUsedConstants ++
-            (if ci matches .thmInfo _ then #[] else ((ci.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[])
-          todo := todo ++ more.map (·, if userDecl k == root then via else userDecl k)
+            (if ci matches .thmInfo _ then #[] else ((ci.value? (allowOpaque := true)).map constantsNoSorry).getD #[])
+          todo := todo ++ more.map (·, if userDecl k == root || isAuxDecl k then via else userDecl k)
         continue
       -- a matcher or sparse `casesOn` of a supplied definition, reached through the learner's
       -- own `match` (Lean reuses one of the same shape): plumbing, not a notion

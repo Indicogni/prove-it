@@ -5,7 +5,6 @@
 # is 0, Mathlib makes that check with classical logic, and so `Real.instDivInvMonoid` is marked
 # `noncomputable`: the compiler refuses `1 / 3`. The same expression over `ℚ` evaluates
 # (`OneExpressionFourTypes.lean`). The sidecar expects the first error.
-# The first error is the compiler refusing a noncomputable definition. Its message kind is not
-# in generated/lean-kinds.json yet (DECISIONS/open-31-engine-requests.md §1), so it is matched
-# as unclassified with a regex on its text.
-expect = "error unclassified failed to compile definition"
+# The first error is the compiler refusing a noncomputable definition, matched by its kind
+# `needs-noncomputable` (DECISIONS/open-31-engine-requests.md §1, resolved).
+expect = "error needs-noncomputable"

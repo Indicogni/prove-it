@@ -1,0 +1,2 @@
+theorem NegatedArrow.and_not_of_not_imp: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem NegatedArrow.not_imp_of_and_not: axioms: none (within the allow-list)

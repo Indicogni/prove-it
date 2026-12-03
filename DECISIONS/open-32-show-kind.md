@@ -24,3 +24,11 @@ A learner file whose only remaining `-- GAP` marker sits on a working answer lin
 ## Input of `⊆`
 
 `site/lib/lean-highlight.mjs` gives `\sub` as the input of `⊆`. The Lean 4 editor's abbreviation table was not available on the build machine to confirm it, so 32-01 prints `\subseteq` (the LaTeX name). The site owner may confirm which abbreviations the editor accepts and align the card and the lesson.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+Input of `⊆`: in the editor table `\sub`, `\ss` and `\subseteq` all give `⊆`; the site's card now shows `\subseteq`, as 32-01 does.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved: the worker records a tactic another package declares `@[tactic_alt k]` for a tactic of the toolchain under `k`, so Mathlib's `show` is the 04-04 `show` (selftest row 274). Chapters may use `show` again.

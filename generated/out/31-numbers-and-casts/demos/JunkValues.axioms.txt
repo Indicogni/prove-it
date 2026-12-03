@@ -1,0 +1,4 @@
+theorem JunkValues.log_neg_two: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem JunkValues.log_zero: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem JunkValues.real_div_zero: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem JunkValues.sqrt_neg_one: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

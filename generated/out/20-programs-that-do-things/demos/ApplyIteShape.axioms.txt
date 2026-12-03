@@ -1,0 +1,2 @@
+def ApplyIteShape.countErrors: axioms: propext (within the allow-list)
+theorem ApplyIteShape.countErrors_eq_foldl: axioms: propext, Quot.sound (within the allow-list)

@@ -1,0 +1,4 @@
+theorem PlanMismatch.six_dvd_of_two_three: axioms: sorryAx (uses sorry)
+theorem PlanMismatch.six_dvd_prod: axioms: sorryAx (uses sorry)
+theorem PlanMismatch.three_dvd_prod: axioms: sorryAx (uses sorry)
+theorem PlanMismatch.two_dvd_prod: axioms: sorryAx (uses sorry)

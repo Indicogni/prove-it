@@ -1,9 +1,10 @@
-21-01-ex1  FieldOr.lean  (theorem kills_short, theorem kills_full, theorem kills_path, theorem kills_first, theorem kills_fallback, def fieldOr)
+21-01-ex1  FieldOr.lean  (theorem kills_short, theorem kills_full, theorem kills_path, theorem kills_first, theorem kills_fallback, theorem portOf_default_or_field, def fieldOr)
 elaborated: no errors
-chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:16:4: warning: declaration uses `sorry`
-chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:21:8: warning: declaration uses `sorry`
-chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:27:8: warning: declaration uses `sorry`
-chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:33:8: warning: declaration uses `sorry`
-chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:39:8: warning: declaration uses `sorry`
-chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:45:8: warning: declaration uses `sorry`
-starter state: as shipped, as expected (sorry fieldOr kills_short kills_full kills_path kills_first kills_fallback); fill the GAP regions next
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:17:4: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:22:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:28:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:34:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:40:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:46:8: warning: declaration uses `sorry`
+chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean:61:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry fieldOr kills_short kills_full kills_path kills_first kills_fallback portField portOf portOf_default_or_field); fill the GAP regions next

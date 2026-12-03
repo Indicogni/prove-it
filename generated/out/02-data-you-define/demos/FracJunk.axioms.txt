@@ -1,0 +1,8 @@
+inductive FracJunk.Frac: axioms: none (within this file's allow-list)
+def FracJunk.alsoHalf: axioms: none (within this file's allow-list)
+def FracJunk.half: axioms: none (within this file's allow-list)
+def FracJunk.Frac.den: axioms: none (within this file's allow-list)
+constructor FracJunk.Frac.mk: axioms: none (within this file's allow-list)
+def FracJunk.Frac.num: axioms: none (within this file's allow-list)
+recursor FracJunk.Frac.rec: axioms: none (within this file's allow-list)
+def FracJunk.Frac.sameValue: axioms: none (within this file's allow-list)

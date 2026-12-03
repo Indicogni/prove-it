@@ -13,7 +13,8 @@ The first five rows are the choices you inherit (`BRIEF.md`, "The modelling choi
 | Numbers are `Int`, with no bound | | |
 | No division | | |
 | `select` computes both branches before it chooses | | |
-| The list machine `exec` is the reference; the array machine `run` is tested | | |
+| The list machine `exec` is the reference; the array machine `run` is proved to refine it; its release candidate `runV2` is tested | | |
+| your `abs`: the array stack's last element is the list stack's first | | |
 | `compile_correct` names the whole stack `stk`, not only its top | | |
 | `spec` is stated over a pair `Env × Expr` | | |
 | what `isFolded` counts as foldable | | |
@@ -35,7 +36,7 @@ For each input where something could go wrong, write what your statements say th
 
 ## Not proved
 
-What your theorems leave open. Be specific: name the property, and say why it matters or why it does not. Some places to look: whether `run` computes what `exec` computes, and what a proof of it would take (chapter 25); whether the compiled program behaves like the Lean definitions; what `runV2`'s 64-bit numbers change and whether `eval` or `runV2` is the one a shop should want; how long `optimize` and `compile` take; whether the shop's rules themselves are right; anything the kernel and `./prove` are trusted for.
+What your theorems leave open. Be specific: name the property, and say why it matters or why it does not. Some places to look: `run_refines` is about the Lean definition of `run`, not about the program the compiler builds from it, and whether the compiled program behaves like the Lean definitions; what a proof of `runV2` would take (chapter 25 and lesson 23-02), and why the team tests it instead; what `runV2`'s 64-bit numbers change and whether `eval` or `runV2` is the one a shop should want; how long `optimize` and `compile` take; whether the shop's rules themselves are right; anything the kernel and `./prove` are trusted for.
 
 -
 -

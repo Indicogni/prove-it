@@ -1,0 +1,2 @@
+theorem PrintExerciseTerms.may_comment_invited: axioms: none (within the allow-list)
+theorem PrintExerciseTerms.release_ok_script: axioms: none (within the allow-list)

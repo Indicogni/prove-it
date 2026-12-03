@@ -1,0 +1,3 @@
+def AboveEpsilon.TendsTo: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def AboveEpsilon.recip: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem AboveEpsilon.recip_tendsTo_zero: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

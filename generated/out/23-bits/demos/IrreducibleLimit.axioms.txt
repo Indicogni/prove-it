@@ -1,0 +1,3 @@
+def IrreducibleLimit.maxPacket: axioms: none (within this file's allow-list)
+theorem IrreducibleLimit.maxPacket_eq: axioms: sorryAx (uses sorry)
+theorem IrreducibleLimit.maxPacket_eq_kernel: axioms: none (within this file's allow-list)

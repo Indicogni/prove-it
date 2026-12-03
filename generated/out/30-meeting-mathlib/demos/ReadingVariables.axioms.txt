@@ -1,0 +1,2 @@
+theorem ReadingVariables.exists_of_here: axioms: none (within the allow-list)
+theorem ReadingVariables.mul_inv_here: axioms: propext (within the allow-list)

@@ -22,9 +22,10 @@ theorem quotientIfDivides_of_dvd (d n : ℕ) (h : d ∣ n) :
     quotientIfDivides d n = some (n / d) := by
   -- >>> GAP g1 (core): open the definition, then handle each branch of the `if`.
   unfold quotientIfDivides
-  by_cases hmod : n % d = 0
-  · simp [hmod]
-  · exact absurd (Nat.mod_eq_zero_of_dvd h) hmod
+  split
+  · rfl
+  · next hne =>
+    exact absurd (Nat.mod_eq_zero_of_dvd h) hne
   -- <<< GAP g1
 
 /-- `quotientIfDivides_of_dvd` applied to `59 ∣ 30031`, whose witness is 509. -/

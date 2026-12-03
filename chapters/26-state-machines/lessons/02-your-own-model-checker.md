@@ -13,7 +13,7 @@ constructs: []
 requires: []
 lens: both
 lab: proof-theater
-lab_model: 26-state-machines/examples/LeaseChecker
+lab_model: 26-state-machines/examples/LeaseChecker#replay_reach
 figures: [I63b, I2604]
 recall: [09-04-b, 26-01-a, 12-05-b]
 skills: [evidence, abstraction]
@@ -285,7 +285,7 @@ theorem replay_reach {S A : Type} (next : S → A → Option S) (start : S) (pat
       cases h -- @at r9
 ```
 
-:::lab proof-theater model=26-state-machines/examples/LeaseChecker caption="What you're looking at: the proofs of LeaseChecker, step by step, with Lean's goals. In replay_reach, watch the split at h step, and how the none case closes."
+:::lab proof-theater model=26-state-machines/examples/LeaseChecker#replay_reach caption="What you're looking at: replay_reach, step by step, with Lean's goals. After split at h, pick `h_1` in the case menu to read that goal by itself, then the case where the event could not happen."
 Step to `split at h` in the `cons` case of `replay_reach`. Before you step past it: how many goals will it leave, and what will `h` say in each? One case closes with `cases h`. Why is there nothing to prove there?
 :::
 

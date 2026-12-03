@@ -1,0 +1,3 @@
+theorem SimpCommOrdered.lengths_swapped: axioms: propext (within the allow-list)
+theorem SimpCommOrdered.three_terms: axioms: propext (within the allow-list)
+theorem SimpCommOrdered.two_terms: axioms: propext (within the allow-list)

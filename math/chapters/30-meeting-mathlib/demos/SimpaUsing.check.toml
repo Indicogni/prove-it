@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Lesson 30-05: `simpa using e` simplifies the goal and the type of `e` with the default simp set,
+# then closes the goal with `e`. On the cast inequality the simp set moves the casts (as `simp?`
+# prints in HiddenCards); on the `≥` goal it rewrites `a - b ≥ 0` to `b ≤ a`. Which lemmas the
+# default set holds is a fact about this Mathlib pin.
+expect         = "pass"
+version_scoped = true

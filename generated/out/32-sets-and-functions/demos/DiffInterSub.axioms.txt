@@ -1,0 +1,1 @@
+theorem DiffInterSub.diff_inter_sub: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

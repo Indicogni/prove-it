@@ -4,7 +4,8 @@
 # FieldOr
 Warm-up 21-01-ex1. The edge service reads one field of an access-log line by its index, with a
 fallback for lines that are too short. You write `fieldOr` so that the read needs no check while
-the program runs. Three locked evaluations test it. Nothing here says how the line was split.
+the program runs. Five locked evaluations test it, and one theorem about the port of a config
+line uses it. Nothing here says how the line was split.
 -/
 namespace FieldOr
 
@@ -46,5 +47,21 @@ theorem kills_fallback : fieldOr #["GET"] 2 "?" = "?" := by
   -- >>> GAP g5 (warm-up): both sides compute to the same string.
   sorry -- GAP
   -- <<< GAP g5
+
+/-- The port a config line such as `port 8080` names in field 1, as a number, if it is one. -/
+def portField (fields : Array String) : Option Nat := (fieldOr fields 1 "").toNat?
+
+/-- The port the service listens on: the number in field 1, or 80 when there is none. -/
+def portOf (fields : Array String) : Nat :=
+  match portField fields with
+  | some p => p
+  | none => 80
+
+/-- `portOf` never makes a port up: it is the default, or the number the line holds. -/
+theorem portOf_default_or_field (fields : Array String) :
+    portOf fields = 80 ∨ portField fields = some (portOf fields) := by
+  -- >>> GAP g6 (warm-up): split on `portField fields` and keep the equation; then `simp`.
+  sorry -- GAP
+  -- <<< GAP g6
 
 end FieldOr

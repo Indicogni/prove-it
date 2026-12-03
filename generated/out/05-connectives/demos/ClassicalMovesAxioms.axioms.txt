@@ -1,0 +1,4 @@
+theorem ClassicalMovesAxioms.cases_on_p: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem ClassicalMovesAxioms.modus_tollens: axioms: none (within the allow-list)
+theorem ClassicalMovesAxioms.not_not_elim: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem ClassicalMovesAxioms.of_contrapositive: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

@@ -1,0 +1,4 @@
+def SimpOneWay.double: axioms: none (within the allow-list)
+theorem SimpOneWay.double_add: axioms: propext, Quot.sound (within the allow-list)
+theorem SimpOneWay.double_eq: axioms: propext, Quot.sound (within the allow-list)
+theorem SimpOneWay.two_mul_eq: axioms: propext, Quot.sound (within the allow-list)

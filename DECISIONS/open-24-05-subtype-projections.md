@@ -26,3 +26,7 @@ Integrator and engine owner: land the `Subtype.val` and `Subtype.property` entri
 
 1. Drop the sentence about `.val` and `.property` from `chapters/24-round-trips/exercises/mx-the-cap-in-the-type/README.md` step 1 (keep `obtain` as one way, not the only one).
 2. Rerun `./prove check 24-mx --reference` with a reference that writes `p.property`, and append "Chapter applied" here and a line to `AUDIT-LOG/24.md`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Landed with open-21-registry: `.val` and `.property` resolve to `Subtype.val`/`Subtype.property`, registered at 21-02. Verified on a scratch copy: the 24-mx proof written with `p.val`/`p.property` passes. Applied: the README sentence is gone; `obtain` stays as one way.

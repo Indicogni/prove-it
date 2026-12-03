@@ -1,0 +1,5 @@
+theorem FunctionWords.comp_is: axioms: none (within the allow-list)
+theorem FunctionWords.image_is: axioms: none (within the allow-list)
+theorem FunctionWords.leftInverse_is: axioms: none (within the allow-list)
+theorem FunctionWords.mem_preimage_same: axioms: none (within the allow-list)
+theorem FunctionWords.preimage_is: axioms: none (within the allow-list)

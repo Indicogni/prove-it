@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [max, le_max_left, le_max_right, half_pos, add_halves, abs_add_le, abs_le, sub_self, abs_zero, abs_mul, div_pos]
 requires: []
 lens: both
 lab: proof-theater
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back. The first two are from {{lesson 35-01}}: which names the threshold `N` may depend on, and how to open the box that `exists_nat_gt` hands you. Today a threshold depends on two other thresholds, and the sum law opens two boxes. The third is from {{lesson 31-03}}, where `linarith` arrived: it closes the sum law, once the right facts are in the context.
+Three cards come back. The first two are from {{lesson 35-01}}: which names the threshold `N` may depend on, and how to open the box that {{name exists_nat_gt}} hands you. Today a threshold depends on two other thresholds, and the sum law opens two boxes. The third is from {{lesson 31-03}}, where `linarith` arrived: it closes the sum law, once the right facts are in the context.
 
 ## COMMIT
 
@@ -101,7 +101,7 @@ info: half_pos.{u_1} {α : Type u_1} [Semifield α] [PartialOrder α] [PosMulRef
 #check half_pos
 ```
 
-Read the cards as {{lesson 35-01}} taught: skip the `.{u_1}` and the `#guard_msgs` line, and read the square brackets as requirements that ℝ meets. So the budget is a sum: ask each sequence for a distance below `ε / 2`, and the triangle inequality gives a distance below `ε / 2 + ε / 2`, which is `ε`. `half_pos` supplies the proof that the tolerance `ε / 2` is positive, which `TendsTo` demands.
+Read the cards as {{lesson 35-01}} taught: skip the `.{u_1}` and the `#guard_msgs` line, and read the square brackets as requirements that ℝ meets. So the budget is a sum: ask each sequence for a distance below `ε / 2`, and the triangle inequality gives a distance below `ε / 2 + ε / 2`, which is `ε`. {{name half_pos}} supplies the proof that the tolerance `ε / 2` is positive, which `TendsTo` demands.
 
 :::figure I141 caption="What you're looking at: each sequence, asked for ε/2, answers with its own threshold; from the later one on, the sum stays within ε/2 + ε/2 = ε of A + B. The last frame asks each for ε, and the sum overshoots." misread="ε/2 is a trick, not a choice"
 
@@ -296,7 +296,7 @@ The idea reuses the sum law's moves. Ask `a` and `c` for `ε` itself, and take a
 
 L − ε < a n ≤ b n ≤ c n < L + ε
 
-So `b n` is within `ε` of `L`. In Lean, `abs_sub_lt_iff` from {{lesson 35-01}} does the translation in both directions: `|a n - L| < ε` exactly when `a n - L < ε` and `L - a n < ε`, which is the band `L - ε < a n < L + ε`.
+So `b n` is within `ε` of `L`. In Lean, {{name abs_sub_lt_iff}} from {{lesson 35-01}} does the translation in both directions: `|a n - L| < ε` exactly when `a n - L < ε` and `L - a n < ε`, which is the band `L - ε < a n < L + ε`.
 
 :::fold Write something before opening: the sum law asked each sequence for `ε / 2`. Why may the squeeze ask `a` and `c` for `ε` itself?
 Nothing is added up. The bound on `b n` comes from `a n` on one side and from `c n` on the other, each used once, so each may use the whole tolerance. A budget is needed only when errors are added.
@@ -309,7 +309,7 @@ The *damped alternating sequence* 1, −1/2, 1/3, −1/4, … is the alternating
 :::
 
 :::deeper Cards for this lesson. Which library facts did the constant and scalar laws use, besides the ones shown above?
-`sub_self`, `abs_zero`, `abs_mul` and `div_pos`. At ℝ: `a - a = 0`; `|0| = 0`; `|a * b| = |a| * |b|`; a positive number divided by a positive number is positive.
+{{name sub_self}}, {{name abs_zero}}, {{name abs_mul}} and {{name div_pos}}. At ℝ: `a - a = 0`; `|0| = 0`; `|a * b| = |a| * |b|`; a positive number divided by a positive number is positive.
 
 ```lean
 /-- info: sub_self.{u_1} {G : Type u_1} [AddGroup G] (a : G) : a - a = 0 -/
@@ -383,8 +383,6 @@ To check the worked file on its own, run `./prove check math/chapters/35-limits/
 **Core** (`35-02-ex2`): state "eventually between" yourself, test the statement, and prove the squeeze from the definition.
 
 **Read the proof state** (`35-02-st`, off the clock): a teammate asked each sequence for the whole tolerance. Read the state where their proof stops, and find an index where its hypotheses hold and its goal does not.
-
-As in {{lesson 35-01}}: in your own proof lines write `abs x`; Lean prints it back as `|x|`.
 
 :::exercises
 

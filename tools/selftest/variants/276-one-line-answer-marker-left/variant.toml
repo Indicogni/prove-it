@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "finished one-line answers that kept their `-- GAP` marker (`omega -- GAP`) are answers with the marker left (§7.6), never an untouched starter (open-21-02-one-line-marker)"
+item    = "05-02-ex3"
+file    = "LogTwo.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "markers"
+message = 'g1 still has its GAP marker(.|\n)*g2 still has its GAP marker'
+absent  = 'starter state not as expected'
+owner   = "CLI"

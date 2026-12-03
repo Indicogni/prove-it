@@ -4,7 +4,7 @@
 ## 09-01 · A short spec and a fast implementation
 
 **09-01-a.** To compute `fib (n + 2)`, `fib` calls `fib n` and `fib (n + 1)`, and each of those calls does the same, down to `fib 0` and `fib 1`. Counting the first call, how many calls of `fib` does computing `fib 25` make in total?
-answer: {{fact 09-recursion-and-specs/examples/FibTwoWays#calls25 eval}}
+answer: 242785
 
 
 **09-01-b.** The test `p x` gives a `Bool`, `true` or `false`; inside an `if`, Lean shows it as the statement `p x = true`. Does `omega` close this goal?
@@ -63,7 +63,7 @@ answer: y) Either the walk is long, or it never ends.
 ## 09-05 · Verifying `insert`
 
 **09-05-a.** The proof of `insert_sorted` starts with `induction h`, where `h : Sorted xs` is the hypothesis. How many goals are open after that line?
-answer: {{fact 09-recursion-and-specs/examples/InsertSorted#i1 goals_after}}
+answer: 3
 
 
 **09-05-b.** In each of these two goals, the next step is the rule `Sorted.cons`, with `ih` as its last premise. What else is needed before `Sorted.cons` can use `ih`?

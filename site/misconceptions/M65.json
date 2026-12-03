@@ -2,7 +2,7 @@
   "v": 1,
   "id": "M65",
   "belief": "An invariant true on every state I have seen is inductive.",
-  "truth": "Induction also checks unreachable states; a CTI forces strengthening.",
+  "truth": "The step case has the claim and the guard about the state before the step, as numbers, and a derivation that the state is reachable, which gives no arithmetic fact until a lemma about every reachable state is proved. With the claim alone, every state the claim allows must step back inside it, reached or not; a CTI that no run reaches calls for a stronger claim.",
   "placements": [
     {
       "lesson": "26-03"

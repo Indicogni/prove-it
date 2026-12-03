@@ -1,0 +1,5 @@
+def InsertPermPreview.insert: axioms: none (within the allow-list)
+theorem InsertPermPreview.insert_perm: axioms: none (within the allow-list)
+def InsertPermPreview.insertionSort: axioms: none (within the allow-list)
+theorem InsertPermPreview.insertionSort_perm: axioms: none (within the allow-list)
+def InsertPermPreview.insert.match_1.splitter: axioms: none (within the allow-list)

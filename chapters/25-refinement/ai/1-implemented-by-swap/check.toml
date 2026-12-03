@@ -9,11 +9,9 @@ expect       = "sorry checksumFixed checksum_eq_checksumFixed checksum_eq_fixed 
 goal         = "pass"
 locked       = ["pairs_differs", "checksum_eq_checksumFixed"]
 learner_defs = ["checksumFixed"]
-# `List.foldl` is in the vocabulary, and search = true lets the policy accept it, because lesson
-# 25-04 teaches the fold version of the checksum; 04-ex2 and 05-ex2 do the same. search = true is a
-# stopgap until the 25-04 construct rows land (DECISIONS/open-25-construct-rows.md).
+# `List.foldl` is in the vocabulary (lesson 25-04 teaches the fold version of the checksum) and
+# in the 20-05 construct row, so search is off.
 vocabulary   = ["Nat", "List.foldl", "match", "constructors", "if"]
-search       = true
 hidden       = "Hidden.lean"
 witness      = "none reason=neither locked theorem has a hypothesis"
 hypotheses   = "all-used"

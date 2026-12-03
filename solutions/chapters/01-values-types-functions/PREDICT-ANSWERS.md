@@ -25,7 +25,7 @@ answer: y) An unknown: a placeholder for the `α` that Lean has not filled.
 ## 01-01 · Expressions and `#eval`
 
 **01-01-a.** Lean evaluates `#eval 2 + 3 * 4`. What number does it print?
-answer: {{fact 01-values-types-functions/demos/EvalArithmetic#noParens eval}}
+answer: 14
 
 
 **01-01-b.** `double n` is defined as `n + n`. Lean can start on `double (1 + 2)` by adding 1 + 2, or by unfolding `double`, that is, replacing it by its body. Does the order change the value?

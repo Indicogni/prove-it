@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Memo
 
-Option: (a) primes that leave remainder 3.
+Option: (a) primes that leave remainder 3, or (b) a bounded monotone sequence converges. Delete the one you did not take.
 
 The memo is the write-up a reviewer reads first. Keep it short: a sentence or two per heading, and a command wherever a command is the evidence. The `RUBRIC.md` skills this file shows: **evidence**, **acceptance**, **reading-goals** and **search**.
 
@@ -15,7 +15,7 @@ The rows are the course's evidence table (lesson 12-05), every row of it, with `
 
 | Method | What it covers here | What it leaves |
 |---|---|---|
-| `#eval` / `#guard` tests (for example, the primes below 100 that leave remainder 3) | | |
+| `#eval` / `#guard` tests (for example, the primes below 100 that leave remainder 3; in (b), the first terms of a sequence, which real numbers cannot `#eval`) | | |
 | `decide` | | |
 | `native_decide` (graded work refuses it) | | |
 | `bv_decide` | | |
@@ -36,7 +36,7 @@ The rows are the course's evidence table (lesson 12-05), every row of it, with `
 
 ## What the contract caught, and what it could not
 
-- **What `./prove ai-check --against` reported** on the reply, with your contract. Paste its last line, and say what its `passed: imports` line checked: the math package's allow-list, or the brief's four imports? Which tool holds a file to the brief's imports?
+- **What `./prove ai-check --against` reported** on the reply, with your contract. Paste its last line, and say what its `passed: imports` line checked: the math package's allow-list, or your option's imports in the brief? Which tool holds a file to the brief's imports?
 - **What it caught:** which part of the reply your contract's statements, the statement lock and the axiom check stopped, or "nothing".
 - **What it could not catch:** what the reply does that your contract does not rule out. Is that a flaw of the reply, of your contract, or of contracts of statements in general?
 - **What I would tighten:** the line you would add to the contract, or the check you would ask for outside it, to reject this reply. Say which of the brief's rules a contract of statements can express, and which only the grader's setup can.
@@ -47,5 +47,5 @@ A hint you read in `HINTS.md` or on the capstone's page is recorded nowhere; `./
 
 ## What I learned from Lean
 
-- One step where you were stuck: what the goal was, what the Infoview or the error said, and what you changed. For this option, a good candidate is the moment `omega` failed in node 1 or node 3.
+- One step where you were stuck: what the goal was, what the Infoview or the error said, and what you changed. In (a), a good candidate is the moment `omega` failed in node 1 or node 3; in (b), a goal written as a function applied to an argument, which `linarith` or `exact_mod_cast` read as written.
 - The library facts you used, how you found or checked each one (`exact?`, `apply?`, `#check`, a lesson card), and why you needed no others.

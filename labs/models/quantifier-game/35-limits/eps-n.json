@@ -1,0 +1,10 @@
+{
+  "_comment": "Quantifier Game, ε–N mode (DECISIONS/open-35-engine-and-site §1). Each fixture's claim is the named theorem of a chapter 35 example, which the engine elaborates; the lab only searches for an n that breaks the learner's N. 35-00 and 35-01 place it when the chapter adds the lab.",
+  "v": 1,
+  "mode": "eps-n",
+  "fixtures": [
+    { "id": "recip", "title": "1/(n + 1) tends to 0", "seq": "1/(n+1)", "limit": "0", "claim": "true", "proof": "math/chapters/35-limits/examples/RecipLimit.lean#recip_tendsTo_zero", "note": "Each tolerance is ten times smaller than the last. Watch how your N grows." },
+    { "id": "spike-mean", "title": "The mean after one slow request tends to 120", "seq": "(1000 + 120*n)/(n+1)", "limit": "120", "claim": "true", "proof": "math/chapters/35-limits/examples/SpikeSettles.lean#spikeMean_tendsTo", "eps": ["10", "1", "1/10"], "note": "One request of 1000 ms, then n requests of 120 ms. The first terms are far from 120." },
+    { "id": "alt", "title": "The sign that flips tends to 0", "seq": "(-1)^n", "limit": "0", "claim": "false", "proof": "math/chapters/35-limits/examples/NeverSettles.lean#alt_not_tendsTo", "eps": ["1/2"], "note": "The terms are 1, -1, 1, -1, and so on.", "feedback": "Every term is 1 away from 0, so for ε = 1/2 the course picks n = N itself, whatever N you name." }
+  ]
+}

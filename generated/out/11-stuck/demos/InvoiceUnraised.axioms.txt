@@ -1,0 +1,2 @@
+def InvoiceUnraised.invoiceNo: axioms: none (within this file's allow-list)
+theorem InvoiceUnraised.invoice_3000_depth_only: axioms: propext (within this file's allow-list)

@@ -1,0 +1,1 @@
+theorem AxiomsFromDefinitions.join_by_rfl: axioms: propext (within the allow-list)

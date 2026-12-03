@@ -1,0 +1,4 @@
+theorem GcongrBuildsATerm.scale: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem GcongrBuildsATerm.scale_by_square: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem GcongrBuildsATerm.square: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem GcongrBuildsATerm.strict_closes: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

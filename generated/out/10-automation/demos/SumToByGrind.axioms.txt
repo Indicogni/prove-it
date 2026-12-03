@@ -1,0 +1,7 @@
+def SumToByGrind.sumTo: axioms: none (within the allow-list)
+theorem SumToByGrind.two_mul_sumTo: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem SumToByGrind.two_mul_sumTo': axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem SumToByGrind.sumTo.induct_unfolding: axioms: none (within the allow-list)
+theorem SumToByGrind.sumTo.match_1.congr_eq_1: axioms: none (within the allow-list)
+theorem SumToByGrind.sumTo.match_1.congr_eq_2: axioms: none (within the allow-list)
+def SumToByGrind.sumTo.match_1.splitter: axioms: none (within the allow-list)

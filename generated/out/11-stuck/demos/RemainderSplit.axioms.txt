@@ -1,0 +1,1 @@
+theorem RemainderSplit.three_dvd_one_of: axioms: propext, sorryAx (uses sorry)

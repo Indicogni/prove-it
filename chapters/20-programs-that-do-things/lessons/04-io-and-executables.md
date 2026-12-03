@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [List.nil_append, List.cons_append, Nat.zero_max, Nat.max_assoc, String.splitOn, ToString.toString, IO.print, IO.getStdout, IO.RealWorld, IO.eprintln, IO.getStderr, max]
 requires: []
 lens: both
 lab: none
@@ -50,9 +50,9 @@ id: a
 kind: choice
 prompt: `main_uses_report` is checked by `rfl`. What does it establish about the program?
 choice: x | That `main` prints the number of lines it reads, for every input. | misc=io-proof-covers-output
-choice: y | That `main` is `runWith` applied to `report`. | correct
 choice: z | Nothing at all: a theorem that `rfl` can check is always trivial. | misc=rfl-means-trivial
 choice: w | That `main` cannot crash, whatever text it is given to read. | misc=rfl-proves-safety
+choice: y | That `main` is `runWith` applied to `report`. | correct
 feedback: x | That is what you hope `main` does, and `report` does build the text from the count. But read the statement: it mentions `main`, `runWith` and `report`, and nothing else. Whether `IO.println` puts that text on your screen is not part of it. REASON follows `IO.println` down to the point where no proof can follow.
 feedback: y | Right. The statement is an equation between two programs: `main` is, by definition, the shell applied to the core. It tells you which function the input reaches. It says nothing about the text that appears on the terminal.
 feedback: z | `rfl` checks that both sides compute to the same term ({{lesson 01-05}}). Here that is quick work, but the equation still says something: rewire `main` to another core, and the theorem no longer checks. A short proof is not an empty statement.
@@ -196,7 +196,7 @@ def summarize : List Entry → Summary
 
 An `Entry` holds a status code and a response size; a `Summary` holds three counters. One request counts once, as an error when its status is at least `500` (`≥` is read "is at least", typed `\ge`), and adds its bytes. `Summary.merge` adds two summaries field by field (`a.merge b` is `Summary.merge a b`, dot notation from {{lesson 02-01}}), and `Summary.zero` is the summary of no requests.
 
-At the ends, `parseLine` splits a line at each space with `String.splitOn` and reads the third and fourth words with `String.toNat?`, and `main` reads and prints:
+At the ends, `parseLine` splits a line at each space with {{name String.splitOn}} and reads the third and fourth words with `String.toNat?`, and `main` reads and prints:
 
 ```lean
 def main : IO Unit := do
@@ -224,7 +224,7 @@ theorem summarize_append (xs ys : List Entry) :
     rw [merge_assoc] -- @at i4
 ```
 
-`xs ++ ys`, read "xs append ys", is the list of `xs` followed by `ys`. Induction on `xs` makes two cases (IN YOUR EDITOR shows them). Two library facts about `++` move the append inside the list: `List.nil_append` (`[] ++ as = as`) and `List.cons_append` (`a :: as ++ bs = a :: (as ++ bs)`); `CONCEPTS.md` ("More from the lesson") has their cards.
+`xs ++ ys`, read "xs append ys", is the list of `xs` followed by `ys`. Induction on `xs` makes two cases (IN YOUR EDITOR shows them). Two library facts about `++` move the append inside the list: {{name List.nil_append}} (`[] ++ as = as`) and {{name List.cons_append}} (`a :: as ++ bs = a :: (as ++ bs)`); `CONCEPTS.md` ("More from the lesson") has their cards.
 
 In the step, unfolding `summarize` and using the induction hypothesis `ih` leaves {{goals 20-programs-that-do-things/examples/LogStat@i3}}: the same three summaries merged in two groupings, which `merge_assoc` equates. On the LAB log, cut after its first line, the merged summaries give {{fact 20-programs-that-do-things/demos/LogStatRuns#shards eval}}, the summary of the whole: one test. The theorem says it for every log and every cut. The Warm-up proves a second fact of this kind: a summary never counts more server errors than requests.
 

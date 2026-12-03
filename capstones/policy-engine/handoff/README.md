@@ -5,7 +5,7 @@ minutes: 150
 lesson: 26-05
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
-# Part 3: the hand-off
+# Part 4: the hand-off
 
 The engine checks every policy of the pack on every call. The pack grows; the latency graph goes up. The team's plan is a **slice**: before a request is authorized, keep only the policies that can matter for its action, and authorize against those. A function `sl : List Policy → String → List Policy` takes the pack and the request's action, and the engine will call `authorize (sl ps r.action) r` where it now calls `authorize ps r`.
 
@@ -37,17 +37,21 @@ File: `capstones/policy-engine/handoff/SliceSpec.lean`, with `VERDICTS.toml` and
 8. **`ANSWERS.toml`.** Three answers, each in lower case and spelled as here, except the constructor in `[dropped]`.
    - `[tag]`: the one tag of the course's AI taxonomy that names the flaw the reply exposed. Choose the most specific tag that fits. The table holds the tags most likely to be in question here; the course site's reference page lists every tag of the taxonomy (section "AI taxonomy"), and any of them is a valid answer to write:
 
+     <!-- taxonomy: correct sorry-hidden axiom-smuggled native-decide-trust statement-weakened vacuous-hypotheses tests-not-proof spec-incomplete soundness-only -->
      | Tag | Meaning |
      |---|---|
      | `correct` | no flaw: accept |
      | `sorry-hidden` | a `sorry` that a proof depends on, often in a helper |
      | `axiom-smuggled` | an `axiom` declared in the file, which a proof uses |
      | `native-decide-trust` | a proof that rests on `native_decide`, which adds an axiom that trusts the compiler |
-     | `statement-weakened` | a theorem that says less than the agreed one |
+     | `statement-weakened` | a theorem whose statement, as written, says less than the agreed one |
      | `vacuous-hypotheses` | hypotheses that cannot all hold at once |
      | `tests-not-proof` | a check on some inputs, offered as a proof for all of them |
      | `spec-incomplete` | a specification that lets a wrong implementation through, when no tag below says how |
-     | `soundness-only` | a statement that the code never does something wrong, offered as one that it does its job: here, everything returned is acceptable, and nothing says that everything needed is returned (lesson 22-04) |
+     | `soundness-only` | a statement that the code never does something wrong, offered as one that it does its job |
+     <!-- /taxonomy -->
+
+     Here `soundness-only` means: everything returned is acceptable, and nothing says that everything needed is returned (lesson 22-04).
 
    - `[statement]`: put the reply's `slice_relevant` beside the draft's. They are not written the same way. Does the reply's say the `same`, less (`weaker`) or more (`stronger`)? Read each symbol: a `Bool` written where a statement is expected means "`= true`", and the names of the variables are the author's choice.
    - `[dropped]`: the constructor of `ActionScope` whose policies never reach the agent's slice, written as in the file, for example `ActionScope.oneOf`.

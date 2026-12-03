@@ -1,0 +1,4 @@
+{
+  "_comment": "Dated exceptions for scripts/ci/referenced-items.mjs: an item that a lesson names may be refused on policy (check 12) or axioms (check 9) only while an open blocking request covers it. Each entry: id (item), check (policy | axioms), until (YYYY-MM-DD; a lapsed date fails CI), request (the DECISIONS file), reviewed (who approved it, and when). Changes to this file are reviewed like code.",
+  "exceptions": []
+}

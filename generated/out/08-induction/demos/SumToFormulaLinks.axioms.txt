@@ -1,0 +1,2 @@
+def SumToFormulaLinks.sumTo: axioms: none (within the allow-list)
+theorem SumToFormulaLinks.sumTo_formula: axioms: propext (within the allow-list)

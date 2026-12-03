@@ -1,0 +1,3 @@
+theorem GuardsAtZero.add_div_at_zero: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem GuardsAtZero.div_mul_cancel_false_at_zero: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem GuardsAtZero.div_self_false_at_zero: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

@@ -7,16 +7,11 @@ lesson: 35-01
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # The wrong tolerance
 
-A teammate copied the worked proof that the reciprocal sequence tends to 0, changed one number, and could not finish: the proof ends with `sorry` where `linarith` used to be. The attempt is `math/chapters/35-limits/demos/AboveEpsilon.lean`. Its steps carry anchors `a1` to `a7`. Read the proof state at each one: open the file and put the cursor at the end of each line that ends `-- @at …`. In the terminal, `./prove goals <file>:<line>` prints the state before and after one line. Anchors `a1` to `a4` sit on lines 23 to 26:
+A teammate copied the worked proof that the reciprocal sequence tends to 0, changed one number, and could not finish: the proof ends with `sorry` where `linarith` used to be. The attempt is `math/chapters/35-limits/demos/AboveEpsilon.lean`. Its steps carry anchors `a1` to `a7`. Read the proof state at each one: open the file and put the cursor at the end of each line that ends `-- @at …`. In the terminal, `./prove goals <file>@<anchor>` prints the state before and after one anchored step, and `--anchors` prints every one of them; the state after `a7` is the state at the `sorry`:
 
 ```sh
-./prove goals math/chapters/35-limits/demos/AboveEpsilon.lean:24
-```
-
-Lines 27 to 29 (anchors `a5` to `a7`) hold a nested `by`, and the terminal shows the nested step there; read those three in the Infoview. Line 30, the `sorry`, prints the state after `a7` as its "before":
-
-```sh
-./prove goals math/chapters/35-limits/demos/AboveEpsilon.lean:30
+./prove goals math/chapters/35-limits/demos/AboveEpsilon.lean@a4
+./prove goals math/chapters/35-limits/demos/AboveEpsilon.lean --anchors
 ```
 
 Compare each state with the same step of `examples/RecipLimit.lean`. Then answer two questions in `ANSWERS.toml`, in this folder, between the quotes:

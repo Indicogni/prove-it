@@ -2,25 +2,24 @@
 id: CP3-S
 tier: checkpoint
 after: "23"
-minutes: 185
-covers: [08-01, 09-02, 09-03, 10-02, 11-01, 12-01, 12-02, 12-03, 12-04, 20-01, 20-02, 21-02, 21-03, 21-04, 22-01, 22-02, 22-03, 22-04, 23-00, 23-01, 23-02, 23-03, 23-04, 23-05]
+covers: [08-01, 09-02, 09-03, 10-02, 11-01, 12-01, 12-02, 12-03, 12-04, 20-01, 20-02, 20-05, 21-02, 21-03, 21-04, 22-01, 22-02, 22-03, 22-04, 23-00, 23-01, 23-02, 23-03, 23-04, 23-05]
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 
 # Checkpoint 3, Software: after chapter 23
 
-This checkpoint draws on chapters 20 to 23 together, mixed with the spine. The graded parts are about contracts on loops and fixed-width arithmetic (chapters 22 and 23); loops over arrays, `==` against `=`, and invariants carried in types (chapters 20 and 21) come back in the classify questions and a transfer probe. It does not visit every lesson; the front matter lists the ones its parts use. The items are not labelled by chapter, and they are not in chapter order. In a chapter you know which lesson an exercise comes from, and that tells you half the answer. Here you have to recognise the kind of problem yourself, which is what you will do in a code review or an incident.
+This checkpoint draws on chapters 20 to 23 together, mixed with the spine. The graded parts are about contracts on loops and fixed-width arithmetic (chapters 22 and 23), and one of them also proves a Lean `for` loop through a fold (chapter 20); loops over arrays, `==` against `=`, and invariants carried in types (chapters 20 and 21) come back in the classify questions and a transfer probe. It does not visit every lesson; the front matter lists the ones its parts use. The items are not labelled by chapter, and they are not in chapter order. In a chapter you know which lesson an exercise comes from, and that tells you half the answer. Here you have to recognise the kind of problem yourself, which is what you will do in a code review or an incident.
 
 Every part is about code of the kind you meet at work: an HTTP client's retries, a message queue, a records export, an API gateway, a connection manager. The bugs are real kinds of bug, and no part tells you which kind it holds.
 
 It is not a test you can fail for good. It shows you, and only you, what has stuck and what has not. Each answer file and explanation names the lessons to revisit when something goes wrong.
 
-**Who this is for.** Everyone on the Software path takes it after chapter 23. On the Math lens, lesson 23-00 taught binary, bytes and wrap-around from zero; the parts assume what it taught and nothing more about hardware.
+**Who this is for.** Everyone on the Software path takes it after chapter 23. On the Math lens, lesson 23-00 taught binary, bytes and wrap-around from zero; the parts assume no subject knowledge beyond 23-00, and the product terms in each part (a memory page, a backoff, a port, `Content-Length`) are glossed under "Terms used here" where they appear.
 
 ## Who finds this checkpoint hard, and why
 
 - **If you program:** the parts where the code runs and the proof checks, and something is still wrong. For each proof, ask what its statement covers, and what it leaves out.
-- **If you write proofs:** the 64-bit parts. A `UInt64` is a number modulo `2 ^ 64` (`^` is read "to the power"); move every fact to `Nat` with the lemmas of lesson 23-01 before you call `omega`.
+- **If you write proofs:** the 64-bit parts. A `UInt64` is a number modulo `2 ^ 64` (`^` is read "to the power"); move every fact to `Nat` with the lemmas of lesson 23-01 before you call `omega`. The parts are set in software products; read each part's "Terms used here" first, and treat a term as the short definition it gives.
 - **If you are a student:** the spec item's Part A, where the statement is yours and a grader tries wrong versions of the code against it. Write what a correct answer must satisfy, in words first, then in Lean.
 - **If you are learning on your own:** classify, where four tools that "decide" a claim each trust something different, and some of them can stop without telling you anything.
 - **The misconception this checkpoint aims at:** "proved means it works". A proof covers its statement and its model, nothing more. Each answer file says where a part tested that.
@@ -36,7 +35,7 @@ It is not a test you can fail for good. It shows you, and only you, what has stu
 
 ## Time
 
-The checkpoint's web page shows the generated estimate, the sum of the parts' own estimates; each part's task file gives its own. Split it over two or three sittings if you like. Nobody times it.
+About {{time CP3-S}}, the sum of the parts' own estimates; each part's task file gives its own, and the checkpoint's web page lists them. Reading this page comes on top. Split it over two or three sittings if you like. Nobody times it.
 
 ## The parts, in the order to do them
 
@@ -44,7 +43,7 @@ The checkpoint's web page shows the generated estimate, the sum of the parts' ow
 |---|---|---|---|
 | 1 | `transfer/PROBES.md` | two short predictions, done first and cold | not recorded; answers in `solutions/checkpoints/CP3S-after-23/transfer/ANSWERS.md` |
 | 2 | `classify/QUESTIONS.md` | ten mixed questions: name the kind of problem | self-checked against `solutions/checkpoints/CP3S-after-23/classify/ANSWERS.md` |
-| 3 | `states/1-the-wait-nobody-counted/` | read a loop proof's states, answer three questions, write the proof | `./prove check --checkpoint 3S`, see the task |
+| 3 | `states/1-the-wait-nobody-counted/` | read a loop proof's states, answer three questions, write the proof; then prove the wait of the same retry loop written as a Lean `for` loop | `./prove check --checkpoint 3S`, see the task |
 | 4 | `states/2-the-number-after-the-last/` | the same, for a 64-bit claim that `omega` refused | `./prove check --checkpoint 3S`, see the task |
 | 5 | `review/` | review a teammate's pull request and fix it | `./prove check --checkpoint 3S`, see `REVIEW.md` |
 | 6 | `spec/` | state what a routing lookup must do; repair a page count that wraps | `./prove check --checkpoint 3S`, like a gate |

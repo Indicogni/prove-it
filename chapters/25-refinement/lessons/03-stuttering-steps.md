@@ -145,7 +145,7 @@ theorem replay_compactLog (seen : List String) (log : List Entry) (k : String)
         exact ih (e.key :: seen) (by simp [hne, hk]) -- @at kept
 ```
 
-`k ∉ seen` is read "`k` is not in `seen`" (typed `\notin`); the Infoview prints it as `¬k ∈ seen`, the same statement. In this chapter's exercises, write it the second way, `¬ k ∈ seen`. Why must the key be new? For a key already in `seen`, the walk has kept its newest entry earlier, and from here on it skips every entry for that key on purpose. The compacted tail answers `none` for such a key while the original tail may hold an old value.
+`k ∉ seen` is read "`k` is not in `seen`" (typed `\notin`); the Infoview prints it as `¬k ∈ seen`, the same statement. Why must the key be new? For a key already in `seen`, the walk has kept its newest entry earlier, and from here on it skips every entry for that key on purpose. The compacted tail answers `none` for such a key while the original tail may hold an old value.
 
 Here is how the walk goes on `demo`, entry by entry, newest first, from `demos/CompactEffects.lean`. The column "the rest runs with" is the list of kept keys passed to the recursive call:
 

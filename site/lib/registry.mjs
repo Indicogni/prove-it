@@ -120,3 +120,23 @@ export function introducedBy(entry, lessonId) {
   if (!entry || !entry.firsts.length) return true; // nothing to compare against
   return entry.firsts.some((f) => f.lesson <= lessonId);
 }
+
+/**
+ * The `#check` cards a Lean file pins under `#guard_msgs` (AUTHORING §3.7 rule 6): Map(name ->
+ * { line, info }), `info` being the pinned message ("Nat.cast_add.{u_1} … : ↑(m + n) = ↑m + ↑n").
+ * A Mathlib-branch lesson may cite such a name with {{name …}} (open-30-requests §4).
+ */
+export function pinnedCheckCards(text) {
+  const out = new Map();
+  const lines = String(text).replace(/\r\n?/g, '\n').split('\n');
+  lines.forEach((l, k) => {
+    const m = /^\s*#check\s+@?([^\s(]+)\s*$/.exec(l);
+    if (!m || k < 1 || !/^\s*#guard_msgs\b.*\bin\s*$/.test(lines[k - 1])) return;
+    // The pinned message is the doc comment directly above #guard_msgs: /-- info: Name … -/
+    let a = k - 2;
+    while (a >= 0 && !/\/--/.test(lines[a])) a--;
+    const info = a >= 0 ? lines.slice(a, k - 1).join('\n').replace(/^\s*\/--\s*info:\s*/, '').replace(/\s*-\/\s*$/, '').trim() : '';
+    if (!out.has(m[1])) out.set(m[1], { line: k + 1, info });
+  });
+  return out;
+}

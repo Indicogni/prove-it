@@ -76,8 +76,7 @@ kernel against the locked statements, and in detail:
 - The tactic policy of lesson 31-05, as in the primary gate: what the course has introduced by
   then on every math path; library names are allowed, and finding them is part of the task.
   `decide` does not evaluate `ℚ` arithmetic (lesson 31-01); `norm_num` does. In `stock_vacuous`,
-  `simp`, `simp_all` and `norm_num` are refused. Today's check refuses `^` in a line you write,
-  although the statements use it; you can prove every statement without typing `^`.
+  `simp`, `simp_all` and `norm_num` are refused.
 - In a gate, `axiom`, `set_option`, `native_decide` and the other constructs of AUTHORING §7.9 are
   refused in your regions.
 

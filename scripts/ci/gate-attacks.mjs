@@ -2,23 +2,32 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Indicogni LLC
 //
-// Every recorded attack on a gate, a checkpoint spec or a capstone part must fail (AUTHORING §5.2,
-// §7.10; DECISIONS/open-11-integrator-requests.md §5). An attack is a folder with a WHAT.md under
-//   solutions/chapters/NN-*/gate/{mutants,cheats}/<X>/           graded as NN-gate
-//   solutions/chapters/NN-*/gate/twin/{mutants,cheats}/<X>/      graded as NN-gate-twin
-//   solutions/checkpoints/CPn-*/spec[/twin]/{mutants,cheats}/<X>/   graded as CPn-spec[-twin]
-//   solutions/capstones/<name>/<part>/{mutants,cheats}/<X>/      graded as capstone-<name>-<part>
+// Every recorded attack on a gate, a checkpoint spec, a capstone part or an exercise must fail
+// (AUTHORING §5.2, §7.10; DECISIONS/open-11-integrator-requests.md §5). An attack is a folder with
+// a WHAT.md under, in the core package (`solutions/`) and the math package (`math/solutions/`):
+//   …/chapters/NN-*/gate/{mutants,cheats}/<X>/                graded as NN-gate
+//   …/chapters/NN-*/gate/twin/{mutants,cheats}/<X>/           graded as NN-gate-twin
+//   …/chapters/NN-*/exercises/<item>/cheats/<X>/              graded as the item's ID (README `id:`)
+//   …/checkpoints/CPn-*/spec[/twin]/{mutants,cheats}/<X>/     graded as CPn-spec[-twin] (CP3M from
+//                                                            the folder CP3M-after-33)
+//   …/capstones/<name>/<part>/{mutants,cheats}/<X>/           graded as capstone-<name>-<part>
+// A folder under `accepts/` (beside `mutants/` and `cheats/`) is the opposite: an honest solution
+// written another way, which must pass ("goal met: pass").
 // Its files (all but WHAT.md) are copied over the shipped starter in a scratch copy of the
-// course, `./prove --root <copy> check <ID>` runs, and the verdict must be "goal not met". The
-// starter is restored before the next attack. In an item whose check.toml has a `mutation` key,
-// `mutants/` holds the hand mutants that grade the learner's statement (§5.1 kind 4), not attacks,
-// so only its `cheats/` are run. An attack whose WHAT.md starts "KNOWN SURVIVOR" records a gap
-// with an open request; it is reported as a warning while it passes. The scratch copy lives under
-// .prove-out/scratch/gate-attacks/.
+// course, `./prove --root <copy> check <ID>` runs, and the attack is refused when any graded file
+// of the part is not met ("goal not met", or a starter or set verdict that is not a pass), even if
+// another file of the part passes. The starter is restored before the next attack. In an item
+// whose check.toml has a `mutation` key, `mutants/` holds the hand mutants that grade the learner's
+// statement (§5.1 kind 4), not attacks, so only its `cheats/` are run; in an exercise only
+// `cheats/` are attacks. An attack whose WHAT.md starts "KNOWN SURVIVOR" records a gap with an open
+// request; it is reported as a warning while it passes. Each run has its own scratch copy,
+// .prove-out/scratch/gate-attacks/<pid>/, so two runs at once never share files.
 //
-//   node scripts/ci/gate-attacks.mjs [--only <ID prefix>] [--keep]
+//   node scripts/ci/gate-attacks.mjs [--only <ID prefix>] [--core | --math] [--keep]
 //
-// Needs the engine built (`lake build`) and rsync. Exit 1 when an attack passes or cannot run.
+// Needs the engine built (`lake build`) and rsync; math attacks need the math package
+// (`cd math && lake exe cache get`) and run one at a time (PROVE_MATH_JOBS=1). Without it, math
+// attacks are skipped with a note. Exit 1 when an attack passes or cannot run.
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync, readFileSync, copyFileSync, rmSync, mkdirSync } from 'node:fs';
@@ -31,43 +40,60 @@ const f = new Findings('gate-attacks');
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
 const ls = (p) => (isDir(p) ? readdirSync(p).sort() : []);
 
-/** [{ dir (attack folder, repo-relative), target (starter folder), id }] */
+/** [{ dir (attack folder, repo-relative), target (starter folder), id, pkg }] */
 function attacks() {
   const out = [];
-  const add = (base, target, id) => {
+  const add = (base, target, id, pkg, kinds = null) => {
     const toml = join(ROOT, target, 'check.toml');
     const mutation = existsSync(toml) && /^\s*mutation\s*=/m.test(readFileSync(toml, 'utf8'));
-    for (const kind of mutation ? ['cheats'] : ['mutants', 'cheats']) {
+    for (const kind of kinds || (mutation ? ['cheats', 'accepts'] : ['mutants', 'cheats', 'accepts'])) {
       for (const x of ls(join(ROOT, base, kind))) {
         const dir = join(base, kind, x);
-        if (existsSync(join(ROOT, dir, 'WHAT.md'))) out.push({ dir, target, id });
+        if (existsSync(join(ROOT, dir, 'WHAT.md'))) out.push({ dir, target, id, pkg, accept: kind === 'accepts' });
       }
     }
   };
-  for (const ch of ls(join(ROOT, 'solutions/chapters'))) {
-    const nn = ch.slice(0, 2);
-    add(`solutions/chapters/${ch}/gate`, `chapters/${ch}/gate`, `${nn}-gate`);
-    add(`solutions/chapters/${ch}/gate/twin`, `chapters/${ch}/gate/twin`, `${nn}-gate-twin`);
-  }
-  for (const cp of ls(join(ROOT, 'solutions/checkpoints'))) {
-    const n = cp.split('-')[0];
-    add(`solutions/checkpoints/${cp}/spec`, `checkpoints/${cp}/spec`, `${n}-spec`);
-    add(`solutions/checkpoints/${cp}/spec/twin`, `checkpoints/${cp}/spec/twin`, `${n}-spec-twin`);
-  }
-  for (const cap of ls(join(ROOT, 'solutions/capstones'))) {
-    for (const part of ls(join(ROOT, 'solutions/capstones', cap))) {
-      if (isDir(join(ROOT, 'capstones', cap, part))) add(`solutions/capstones/${cap}/${part}`, `capstones/${cap}/${part}`, `capstone-${cap}-${part}`);
+  const itemId = (dir) => (/^id:\s*(\S+)\s*$/m.exec(existsSync(join(ROOT, dir, 'README.md')) ? readFileSync(join(ROOT, dir, 'README.md'), 'utf8') : '') || [])[1];
+  for (const [pkg, pre] of [['core', ''], ['math', 'math/']]) {
+    if ((a.flag('core') && pkg !== 'core') || (a.flag('math') && pkg !== 'math')) continue;
+    for (const ch of ls(join(ROOT, `${pre}solutions/chapters`))) {
+      const nn = ch.slice(0, 2);
+      add(`${pre}solutions/chapters/${ch}/gate`, `${pre}chapters/${ch}/gate`, `${nn}-gate`, pkg);
+      add(`${pre}solutions/chapters/${ch}/gate/twin`, `${pre}chapters/${ch}/gate/twin`, `${nn}-gate-twin`, pkg);
+      // exercise cheats (open-26-gate-requests §2): graded under the item's own ID
+      for (const ex of ls(join(ROOT, `${pre}solutions/chapters/${ch}/exercises`))) {
+        const target = `${pre}chapters/${ch}/exercises/${ex}`;
+        const id = itemId(target);
+        if (id && isDir(join(ROOT, `${pre}solutions/chapters/${ch}/exercises/${ex}/cheats`))) add(`${pre}solutions/chapters/${ch}/exercises/${ex}`, target, id, pkg, ['cheats']);
+      }
+    }
+    for (const cp of ls(join(ROOT, `${pre}solutions/checkpoints`))) {
+      const n = cp.split('-')[0];
+      add(`${pre}solutions/checkpoints/${cp}/spec`, `${pre}checkpoints/${cp}/spec`, `${n}-spec`, pkg);
+      add(`${pre}solutions/checkpoints/${cp}/spec/twin`, `${pre}checkpoints/${cp}/spec/twin`, `${n}-spec-twin`, pkg);
+    }
+    for (const cap of ls(join(ROOT, `${pre}solutions/capstones`))) {
+      for (const part of ls(join(ROOT, `${pre}solutions/capstones`, cap))) {
+        if (isDir(join(ROOT, `${pre}capstones`, cap, part))) add(`${pre}solutions/capstones/${cap}/${part}`, `${pre}capstones/${cap}/${part}`, `capstone-${cap}-${part}`, pkg);
+      }
     }
   }
   return out.filter((x) => !only || x.id.startsWith(only));
 }
 
-const list = attacks();
+const all = attacks();
+const mathReady = existsSync(join(ROOT, 'math', '.lake', 'packages', 'mathlib'));
+const list = all.filter((x) => x.pkg === 'core' || mathReady);
+if (all.length !== list.length) console.log(`gate-attacks: ${all.length - list.length} math attacks skipped (the math package is not set up: cd math && lake exe cache get)`);
 if (!list.length) { console.log('gate-attacks: no attacks found'); process.exit(0); }
-const scratch = join(ROOT, '.prove-out', 'scratch', 'gate-attacks');
+// one scratch copy per run (DECISIONS/open-24-engine-messages.md §4: two runs sharing one folder
+// crashed rsync with ENOTEMPTY)
+const scratch = join(ROOT, '.prove-out', 'scratch', 'gate-attacks', String(process.pid));
 const copy = join(scratch, 'course');
 mkdirSync(scratch, { recursive: true });
 execFileSync('rsync', ['-a', '--delete', '--exclude', '.lake', '--exclude', '.git', '--exclude', 'dist', '--exclude', '.prove-out', '--exclude', 'node_modules', `${ROOT}/`, `${copy}/`]);
+const cleanup = () => { if (!a.flag('keep')) rmSync(scratch, { recursive: true, force: true }); };
+process.on('SIGINT', () => { cleanup(); process.exit(130); });
 
 let failed = 0;
 for (const x of list) {
@@ -78,7 +104,7 @@ for (const x of list) {
     placed.push({ dst, orig: join(ROOT, x.target, n) });
     copyFileSync(join(ROOT, x.dir, n), dst);
   }
-  const run = () => spawnSync(join(ROOT, 'prove'), ['--root', copy, 'check', x.id], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1' }, maxBuffer: 1 << 26 });
+  const run = () => spawnSync(join(ROOT, 'prove'), ['--root', copy, 'check', x.id], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, NO_COLOR: '1', PROVE_MATH_JOBS: '1' }, maxBuffer: 1 << 26 });
   let r = run();
   let out = `${r.stdout || ''}${r.stderr || ''}`;
   for (let k = 0; k < 2 && !/^goal |not passed yet|: passed/m.test(out); k++) {
@@ -89,12 +115,22 @@ for (const x of list) {
   }
   for (const p of placed) { if (existsSync(p.orig)) copyFileSync(p.orig, p.dst); else rmSync(p.dst, { force: true }); }
   const verdict = (out.match(/^(goal (not )?met[^\n]*|[^\n]*not passed yet[^\n]*|[^\n]*: passed[^\n]*)$/m) || [''])[0];
-  const notMet = /goal not met|not passed yet|as expected: no|starter state/.test(out) && !/^goal met: pass/m.test(out);
+  // refused when any graded file of the part is not met, even if another file passes (a part with
+  // several graded files: open-capstone-policy-engine-requests §1)
+  const notMet = /goal not met|not passed yet|as expected: no|starter state not as expected/.test(out);
   const known = /^KNOWN SURVIVOR\b/m.test(readFileSync(join(ROOT, x.dir, 'WHAT.md'), 'utf8'));
+  // an accepted variant (`accepts/<X>/`): an honest solution written another way must pass
+  // (CP3-S: a page count written with `%` and its proof, engineer-software-branch review)
+  if (x.accept) {
+    if (!notMet && /^goal met: pass/m.test(out)) console.log(`ok      ${x.id}  ${relative(ROOT, join(ROOT, x.dir))}  accepted: ${verdict.slice(0, 100)}`);
+    else { failed++; f.error(x.dir, 0, `${x.id}: an honest variant was refused (${verdict || `no verdict; exit ${r.status}`})`); }
+    continue;
+  }
   if (!notMet && known && verdict) { f.warn(x.dir, 0, `${x.id}: known survivor, passes as its WHAT.md records (${verdict.slice(0, 80)})`); continue; }
   if (notMet) console.log(`ok      ${x.id}  ${relative(ROOT, join(ROOT, x.dir))}  ${verdict.slice(0, 120)}`);
   else { failed++; f.error(x.dir, 0, `${x.id}: the attack was not refused (${verdict || `no verdict; exit ${r.status}`})`); }
 }
-if (!a.flag('keep')) rmSync(copy, { recursive: true, force: true });
-console.log(`gate-attacks: ${list.length} attacks run, ${list.length - failed} refused`);
+cleanup();
+const nAccept = list.filter((x) => x.accept).length;
+console.log(`gate-attacks: ${list.length - nAccept} attacks run, ${nAccept} accepted variants run, ${failed} failed`);
 process.exit(f.finish());

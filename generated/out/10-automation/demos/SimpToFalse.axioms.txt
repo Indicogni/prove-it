@@ -1,0 +1,1 @@
+theorem SimpToFalse.self_eq_succ: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

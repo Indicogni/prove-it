@@ -237,6 +237,8 @@
  "/learn/prove-it/30-meeting-mathlib/04-lean-knows-r-is-a-field/#30-04-ex1",
  "x/30-03-st":
  "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/#30-03-st",
+ "x/30-03-ex3":
+ "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/#30-03-ex3",
  "x/30-03-ex2":
  "/learn/prove-it/30-meeting-mathlib/03-the-search-ladder-at-mathlib-scale/#30-03-ex2",
  "x/30-03-ex1":
@@ -442,13 +444,13 @@
  "x/21-ai2": "/learn/prove-it/21-invariants-in-types/#21-ai2",
  "x/21-ai1": "/learn/prove-it/21-invariants-in-types/#21-ai1",
  "x/21-05-st":
- "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-st",
+ "/learn/prove-it/21-invariants-in-types/05-inside-or-beside-the-type/#21-05-st",
  "x/21-05-ex3":
- "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-ex3",
+ "/learn/prove-it/21-invariants-in-types/05-inside-or-beside-the-type/#21-05-ex3",
  "x/21-05-ex2":
- "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-ex2",
+ "/learn/prove-it/21-invariants-in-types/05-inside-or-beside-the-type/#21-05-ex2",
  "x/21-05-ex1":
- "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/#21-05-ex1",
+ "/learn/prove-it/21-invariants-in-types/05-inside-or-beside-the-type/#21-05-ex1",
  "x/21-04-st":
  "/learn/prove-it/21-invariants-in-types/04-structures-that-carry-invariants/#21-04-st",
  "x/21-04-ex2":
@@ -1208,7 +1210,7 @@
  "22-01":
  "/learn/prove-it/22-hoare-triples/01-a-tiny-language-and-its-meaning/",
  "21-05":
- "/learn/prove-it/21-invariants-in-types/05-inside-the-type-or-beside-it/",
+ "/learn/prove-it/21-invariants-in-types/05-inside-or-beside-the-type/",
  "21-04":
  "/learn/prove-it/21-invariants-in-types/04-structures-that-carry-invariants/",
  "21-03": "/learn/prove-it/21-invariants-in-types/03-fin-and-indices/",

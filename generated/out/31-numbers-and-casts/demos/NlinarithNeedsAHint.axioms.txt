@@ -1,0 +1,2 @@
+theorem NlinarithNeedsAHint.two_mul_le_hinted: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem NlinarithNeedsAHint.two_mul_le_unhinted: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

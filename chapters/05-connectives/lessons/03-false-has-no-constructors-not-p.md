@@ -35,10 +35,10 @@ You know two facts about a user, and you want a third.
 id: a
 kind: choice
 prompt: The share policy says editors can edit (`editRule : editor → canEdit`). This user cannot edit (`hNoEdit : ¬canEdit`). The goal is `¬editor`, read "not editor". Which first move keeps the goal provable?
-choice: x | Assume the user is an editor, and show that this leads to a contradiction. | correct
 choice: y | Give up on the goal and prove False from the facts you already hold. | misc=exfalso-always-safe
 choice: z | Point out that `hNoEdit` already contradicts the goal, and stop there. | misc=contradiction-searches
 choice: w | None: "not" would need a rule of its own, and none applies here. | misc=M24
+choice: x | Assume the user is an editor, and show that this leads to a contradiction. | correct
 feedback: x | Right. Assuming the user is an editor gives `editRule` something to work on: it yields `canEdit`, and that clashes with `hNoEdit`. The lesson shows why this is the move Lean expects, not only a habit from paper.
 feedback: y | Without the assumption that the user is an editor, the two facts you hold do not clash: a user who is neither an editor nor able to edit satisfies both. So "False" is out of reach, and a goal you could prove has become one you cannot.
 feedback: z | `hNoEdit` is about editing; the goal is about being an editor. They are different statements, and nothing clashes yet. The clash appears only after you assume the user is an editor and run `editRule` on that assumption.

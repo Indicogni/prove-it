@@ -78,7 +78,8 @@
         "ℚ",
         "ℝ",
         "Nat",
-        "import Mathlib.…"
+        "import Mathlib.…",
+        "^"
       ],
       "requires": [],
       "misconceptions": [
@@ -121,7 +122,20 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "mul_comm",
+        "mul_pos",
+        "sq_nonneg",
+        "lt_of_le_of_lt",
+        "le_of_lt",
+        "sub_nonneg",
+        "max_le",
+        "max_le_iff",
+        "add_le_add_left",
+        "add_le_add_right",
+        "le_refl",
+        "le_trans"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -222,7 +236,9 @@
       "lane": "none",
       "for_paths": [],
       "experimental": false,
-      "introduces": [],
+      "introduces": [
+        "simpa"
+      ],
       "constructs": [],
       "requires": [],
       "misconceptions": [

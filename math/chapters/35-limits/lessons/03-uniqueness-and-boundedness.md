@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [abs_pos, abs_sub_le, abs_sub_comm, abs_sub_abs_le_abs_sub, abs_nonneg, abs_neg]
 requires: []
 lens: both
 lab: proof-theater
@@ -91,7 +91,7 @@ Each promise holds from its own threshold, `N₁` (read "N one") for `L` and `N�
 With the tolerance `|L - M|`, each band reaches the other limit, so the bands overlap, and a term halfway between `L` and `M` sits in both. The two distances then add up to less than `2 * |L - M|`, which contradicts nothing. Any tolerance up to half the distance works; half is the largest, and it makes the two pieces add up to exactly `|L - M|`.
 :::
 
-The Lean proof follows that paragraph line by line. It needs four new library facts. The first two turn `L ≠ M` (read "L is not equal to M") into a positive distance. At ℝ, `abs_pos` says a number has positive size exactly when it is not 0, and `sub_ne_zero` says `a - b` is not 0 exactly when `a ≠ b`:
+The Lean proof follows that paragraph line by line. It needs four new library facts. The first two turn `L ≠ M` (read "L is not equal to M") into a positive distance. At ℝ, {{name abs_pos}} says a number has positive size exactly when it is not 0, and {{name sub_ne_zero}} says `a - b` is not 0 exactly when `a ≠ b`:
 
 ```lean
 /--
@@ -142,7 +142,7 @@ theorem tendsTo_unique {a : ℕ → ℝ} {L M : ℝ} (hL : TendsTo a L) (hM : Te
   linarith -- @at u9
 ```
 
-`by_contra hne` ({{lesson 30-01}}) assumes `hne : ¬L = M` and leaves the goal `False`. The next line makes the distance positive: `sub_ne_zero.mpr hne` turns `hne` into `L - M ≠ 0`, and `abs_pos.mpr` turns that into `0 < |L - M|` (`.mpr` uses an `↔` from right to left, {{lesson 05-04}}). The two `obtain` lines ask both promises for half of it. `half_pos` from {{lesson 35-02}} supplies the proof that the tolerance is positive. Both promises are then evaluated at `max N₁ N₂`, read "the larger of N₁ and N₂": `specialize` ({{lesson 06-01}}) replaces each promise by what it says at that one index. The rewrite names both arguments of `abs_sub_comm`, so it turns around exactly the distance `|L - a (max N₁ N₂)|` and nothing else. The proof writes `abs (L - M)` where the paper writes `|L - M|`: `abs` is the function behind the bars, and Lean prints it back with bars. Your own proof lines write `abs` the same way ({{lesson 35-01}}).
+`by_contra hne` ({{lesson 30-01}}) assumes `hne : ¬L = M` and leaves the goal `False`. The next line makes the distance positive: `sub_ne_zero.mpr hne` turns `hne` into `L - M ≠ 0`, and `abs_pos.mpr` turns that into `0 < |L - M|` (`.mpr` uses an `↔` from right to left, {{lesson 05-04}}). The two `obtain` lines ask both promises for half of it. {{name half_pos}} from {{lesson 35-02}} supplies the proof that the tolerance is positive. Both promises are then evaluated at `max N₁ N₂`, read "the larger of N₁ and N₂": `specialize` ({{lesson 06-01}}) replaces each promise by what it says at that one index. The rewrite names both arguments of {{name abs_sub_comm}}, so it turns around exactly the distance `|L - a (max N₁ N₂)|` and nothing else. The proof writes `abs (L - M)` where the paper writes `|L - M|`: {{name abs}} is the function behind the bars, and Lean prints it back with bars. Your own proof lines write `abs` the same way ({{lesson 35-01}}).
 :::
 
 :::two-handed code name="a flag that never settles"
@@ -171,7 +171,7 @@ theorem alt_not_tendsTo (L : ℝ) : ¬ TendsTo alt L := by
   linarith [h₁.1, h₂.2] -- @at v9
 ```
 
-The tolerance is 1. Past the threshold `N` the proof looks at two ticks, `2 * N` (even, flag up) and `2 * N + 1` (odd, flag down); `omega` checks that both are at least `N`. Each tick's flag value is a small lemma, `e₁` and `e₂`, and `abs_sub_lt_iff` ({{lesson 35-01}}) turns each distance into two inequalities. The states after `unfold alt` and after the first rewrite follow the pair.
+The tolerance is 1. Past the threshold `N` the proof looks at two ticks, `2 * N` (even, flag up) and `2 * N + 1` (odd, flag down); `omega` checks that both are at least `N`. Each tick's flag value is a small lemma, `e₁` and `e₂`, and {{name abs_sub_lt_iff}} ({{lesson 35-01}}) turns each distance into two inequalities. The states after `unfold alt` and after the first rewrite follow the pair.
 :::
 
 :::figure I3505 caption="What you're looking at: two tries at a band of half-width 1 around a limit L. One holds 1 but misses −1; one centred at 0 reaches both ends but holds neither." misread="a bounded sequence has a limit"
@@ -202,7 +202,7 @@ If you picked "Yes: every term is within 1 of L", you bounded the tail of the se
 
 :::figure I3502 caption="What you're looking at: a sequence plotted by index. The band around L bounds the tail by |L| + 1, the largest size before N bounds the head, and the larger bound covers every term." misread="bounding the terms from N on bounds the whole sequence"
 
-The tail comes from the band. Ask the promise for the tolerance 1: from some `N` on, `|a n - L| < 1`. A term within 1 of `L` has size at most `|L| + 1`, by the *reverse triangle inequality*, `abs_sub_abs_le_abs_sub` (its card is in "Cards for this lesson" below). At ℝ it reads `|a| - |b| ≤ |a - b|`: two sizes differ by at most the distance between the numbers, the lower line of figure I3509:
+The tail comes from the band. Ask the promise for the tolerance 1: from some `N` on, `|a n - L| < 1`. A term within 1 of `L` has size at most `|L| + 1`, by the *reverse triangle inequality*, {{name abs_sub_abs_le_abs_sub}} (its card is in "Cards for this lesson" below). At ℝ it reads `|a| - |b| ≤ |a - b|`: two sizes differ by at most the distance between the numbers, the lower line of figure I3509:
 
 :::figure I3509 caption="What you're looking at: three points on a number line. Going from x to z directly is never longer than going through y; and two numbers' sizes differ by at most their distance." misread="the triangle inequality is an equation"
 
@@ -252,7 +252,7 @@ theorem bounded_of_tendsTo (a : ℕ → ℝ) (L : ℝ) (h : TendsTo a L) : ∃ C
 Its contrapositive rules sequences out: a sequence with no bound has no limit.
 
 :::deeper Cards for this lesson: which facts does the bound use?
-`abs_sub_abs_le_abs_sub` is the reverse triangle inequality above; `le_max_left` and `le_max_right` say the larger of two bounds is at least each. At ℝ: `|a| - |b| ≤ |a - b|`; `a ≤ max a b`; `b ≤ max a b`.
+`abs_sub_abs_le_abs_sub` is the reverse triangle inequality above; {{name le_max_left}} and {{name le_max_right}} say the larger of two bounds is at least each. At ℝ: `|a| - |b| ≤ |a - b|`; `a ≤ max a b`; `b ≤ max a b`.
 
 ```lean
 /--
@@ -325,8 +325,6 @@ To check the worked uniqueness proof on its own, run `./prove check math/chapter
 **Read the proof state** (`35-03-st`, off the clock): name the case `TailOnly` leaves open, then find the term that breaks its bound in one concrete sequence.
 
 **Stretch** (`35-03-ex3`, off the clock): a sequence with a limit is a *Cauchy sequence*: for every ε > 0 there is an index from which any two terms are within ε of each other. The proof goes through the limit and the triangle inequality.
-
-In your own proof lines write `abs x`; Lean prints it back as `|x|`.
 
 :::exercises
 

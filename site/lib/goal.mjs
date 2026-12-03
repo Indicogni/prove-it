@@ -6,8 +6,8 @@
 // The goal text is exactly the `text` field Lean printed; this file only adds markup around it
 // (case tags, hypothesis names, ✝ names, ?_ holes) and the spoken readings of glyphs.
 
-import { glyphs, codeGlyphs, escapeHtml, highlightLean, stripLabels, labelBadge, splitHtmlLines } from './lean-highlight.mjs';
-import { stepDelta, theoremTally } from './state-parse.mjs';
+import { glyphs, codeGlyphs, escapeHtml, highlightLean, stripLabels, labelBadge, splitHtmlLines, emojiWords } from './lean-highlight.mjs';
+import { stepDelta, stepTree, shownGoals, theoremTally } from './state-parse.mjs';
 
 export const EXPLAIN = {
   dagger: 'A name with ✝ was made up by Lean (for example by intro without a name). You cannot type it; name it yourself with intro, rename_i or next.',
@@ -101,12 +101,12 @@ export function badgeHtml(label) {
 
 export function messagesHtml(msgs) {
   if (!msgs.length) return '';
-  return `<div class="msgs">${msgs.map((m) => `<div class="msg sev-${escapeHtml(m.severity)}"><p class="lbl"><span class="g" aria-hidden="true">${m.severity === 'error' ? '✗' : m.severity === 'warning' ? '!' : 'i'}</span> ${escapeHtml(m.severity)}</p><pre tabindex="0">${codeGlyphs(m.text)}</pre></div>`).join('')}</div>`;
+  return `<div class="msgs">${msgs.map((m) => `<div class="msg sev-${escapeHtml(m.severity)}"><p class="lbl"><span class="g" aria-hidden="true">${m.severity === 'error' ? '✗' : m.severity === 'warning' ? '!' : 'i'}</span> ${escapeHtml(m.severity)}</p><pre tabindex="0">${emojiWords(codeGlyphs(m.text))}</pre></div>`).join('')}</div>`;
 }
 
-function deltaHtml(step, failedBefore = false) {
-  const d = stepDelta(step);
-  // With a failed case in the declaration, "no goals left" would read as a proved theorem.
+function deltaHtml(step, failedBefore = false, info = null) {
+  const d = stepDelta(step, info);
+  // With a failed case or another open goal in the declaration, "no goals left" would read as a proved theorem.
   if (failedBefore) d.words = d.words.map((w) => (w === 'goal closed, no goals left' ? 'case closed' : w));
   if (!d.words.length) return '';
   return `<span class="delta">${d.words.map((w) => `<span>${glyphs(w)}</span>`).join('')}</span>`;
@@ -133,18 +133,23 @@ export function theoremLine(t) {
 
 /** An ordered list of every step, before and after (static Proof Theater, :::steps, {{steps}}). */
 export function stepsHtml(decl, opts = {}) {
-  const tally = theoremTally(decl.steps);
+  const tree = stepTree(decl.steps);
+  const tally = theoremTally(decl.steps, tree);
   const glosses = opts.glosses || {};
   const items = decl.steps.map((s, k) => {
     const t = tally[k + 1];
+    const info = tree[k];
+    // An alt step shows the state its case starts from, a block step the cases it opens (open-24-theater-alt-steps).
+    const shown = shownGoals(decl.steps, tree, k + 1);
     // After a failed step a closed case is not a proved theorem: never "No goals · closed" then.
     const after = t.notRun ? '<p class="iv-fail notrun"><span class="g" aria-hidden="true">–</span> Not run: the step above failed.</p>'
       : s.failed ? '<p class="iv-fail"><span class="g" aria-hidden="true">✗</span> This step failed; the goals stay as they were.</p>'
-        : !s.after.length && t.failed ? `<p class="iv-fail"><span class="g" aria-hidden="true">✗</span> This case is closed; the theorem has a failed case.</p>` : goalsHtml(s.after, { label: 'After' });
-    const whole = t.failed || (opts.theorem && t.open !== s.after.length && !s.failed) ? `<p class="pt-whole muted small">${theoremLine(t)}</p>` : '';
+        : !shown.length && t.failed ? `<p class="iv-fail"><span class="g" aria-hidden="true">✗</span> This case is closed; the theorem has a failed case.</p>`
+          : goalsHtml(shown, { label: info.alt ? 'Case starts' : info.block ? 'Cases' : 'After' });
+    const whole = t.failed || (opts.theorem && t.open !== shown.length && !s.failed) ? `<p class="pt-whole muted small">${theoremLine(t)}</p>` : '';
     const gloss = s.anchor && glosses[s.anchor] ? `<p class="pt-gloss"><span class="lbl">In words</span> ${escapeHtml(glosses[s.anchor])}</p>` : '';
     return `<li class="step${s.failed ? ' failed' : ''}${t.notRun ? ' notrun' : ''}" data-k="${k}"${s.anchor ? ` data-anchor="${escapeHtml(s.anchor)}"` : ''}>` +
-      `<p class="step-h"><span class="lbl">Step ${k + 1}${s.range ? ` · line ${s.range[0]}` : ''}</span> <code class="step-t">${highlightLean(s.tactic)}</code> ${badgeHtml(s.label)} ${deltaHtml(s, t.failed > 0)}</p>` +
+      `<p class="step-h"><span class="lbl">Step ${k + 1}${s.range ? ` · line ${s.range[0]}` : ''}</span> <code class="step-t">${highlightLean(s.tactic)}</code> ${badgeHtml(s.label)} ${deltaHtml(s, t.failed > 0 || (t.open > 0 && !shown.length), info)}</p>` +
       `<div class="step-ba"><div class="step-b">${goalsHtml(s.before, { label: 'Before' })}</div>` +
       `<div class="step-a">${after}${whole}${gloss}</div></div>` +
       `${messagesHtml(s.messages)}</li>`;

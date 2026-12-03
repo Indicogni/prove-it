@@ -34,3 +34,7 @@ When it lands, the 25-05 builder adds `impl/kvstore.py` (standard library only, 
 ## Scope record (§16.3), fixer round 1 (2026-12-02)
 
 The cross-language oracle that CURRICULUM 25-05 describes is cut for this release under AUTHORING §16.3, in favour of the Lean-only fallback that §12.9 allows. This file stays the engine request. The lesson now says so to the learner: 25-05 REASON states that `Imp` is imperative Lean standing in for code in another language, and that a real driver would send the same request lines to both executables and compare their output. `AUDIT-LOG/25.md` lists the cut among the open items.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Not resolved in this round: the oracle driver (about 120 lines) was not built; the §16.3 cut record stands.

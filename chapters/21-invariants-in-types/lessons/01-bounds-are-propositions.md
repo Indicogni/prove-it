@@ -1,14 +1,14 @@
 ---
 id: 21-01
 title: Bounds are propositions
-minutes: 41
+minutes: 45
 track: core
 branch: software
 lane: none
 for_paths: []
 experimental: false
 explain: proof
-introduces: []
+introduces: ["cases (h : e)", "rcases (h : e)"]
 constructs: ["xs[i]", "if h : … then … else"]
 requires: []
 lens: both
@@ -324,8 +324,7 @@ def hasErrorBefore (fields : Array String) : Bool :=
   if ∃ i < fields.size, fields[i]? = some "ERROR" then true else false
 ```
 
-`∃ i : Nat, …` is read "there is a natural number `i` such that …" (typed `\exists`); `"ERROR" ∈ fields` is read "`"ERROR"` is an element of `fields`" (typed `\in`). Lean finds a `Decidable` instance by the shape of the statement, and the library has none for "some natural number, with no bound, has this property".>>>END
- Restate it in a shape that has an instance: membership, as in `hasError`, or an `∃` bounded by the size, as in `hasErrorBefore`. A proof may split on any statement, classically ({{lesson 10-02}}); a program must compute its branch.
+`∃ i : Nat, …` is read "there is a natural number `i` such that …" (typed `\exists`); `"ERROR" ∈ fields` is read "`"ERROR"` is an element of `fields`" (typed `\in`). Lean finds a `Decidable` instance by the shape of the statement, and the library has none for "some natural number, with no bound, has this property". Restate it in a shape that has an instance: membership, as in `hasError`, or an `∃` bounded by the size, as in `hasErrorBefore`. A proof may split on any statement, classically ({{lesson 10-02}}); a program must compute its branch.
 :::
 
 ### Proving things about a dependent `if`
@@ -338,9 +337,38 @@ Each goal has the side of the check that holds there, under the name `h✝`. The
 
 Statements read arrays too, and the same sources serve them. The conclusion of `statusOr_full` is `statusOr fields = fields[2]`, and that `fields[2]` takes its proof from the theorem's own hypothesis `hs : 2 < fields.size`. Without `hs`, Lean refuses the statement itself, at that read, before any proof starts (`statusOr_full_noHyp` in `demos/DropTheProof.lean`).
 
-### `!` once more
+### Splitting on a result and keeping the equation
 
+`cases h :` does for a case split what `if h :` does for a check. The edge service routes requests with commit b's `pick` (`demos/KeepTheEquation.lean`):
+
+```lean
+/-- Request `n` goes to the backend `pick` chooses, or to `fallback` when the pool is empty. -/
+def route (backends : Array String) (fallback : String) (n : Nat) : String :=
+  match pick backends n with
+  | some b => b
+  | none => fallback
+```
+
+`route_mem`: every request goes to a backend of the pool or to the fallback.
+
+```lean
+theorem route_mem (backends : Array String) (fallback : String) (n : Nat) :
+    route backends fallback n ∈ backends ∨ route backends fallback n = fallback := by
+  cases h : pick backends n with
+  | none =>
+    right
+    simp [route, h]
+  | some b =>
+    left
+    simp [route, h]
+    exact pick_mem backends n b h
+```
+
+`cases h : e with` is read "cases on e, calling the equation h". Each case holds its equation, `h : pick backends n = none` or `h : pick backends n = some b`. `simp [route, h]` uses it to choose the `match` arm, and the demo's lemma `pick_mem` turns it into `b ∈ backends`. Plain `cases pick backends n` forgets, like a plain `if`: `simp [route]` then cannot decide the `match` (`routeForgets` in the demo). `rcases h : e with …` and, in a definition, `match h : e with` name the equation the same way; use them when a later step needs the result a call gave.
+
+:::fold Write something before opening: `fields[2]!` needs no proof. Why not read with `!` everywhere?
 `fields[2]!` is accepted with no proof because its check moved to the moment the program runs; out of range it reports a panic and carries on with the type's default value ({{lesson 09-06}}). That default is a junk value in the sense of {{lesson 12-03}}: a theorem about `fields[2]!` may hold for a reason that has nothing to do with log lines, because every short line reads as the same default. When a value must be in range, ask for the proof.
+:::
 
 :::paper
 Claim: if an access-log line has at most two fields, `statusOr` returns "-". Proof. `statusOr` checks whether 2 is less than the number of fields; take both outcomes. If the check succeeds, the line has more than two fields, which contradicts the assumption that it has at most two; this case cannot occur. If the check fails, `statusOr` returns "-" by its definition. In every case that can occur, the result is "-".
@@ -351,7 +379,7 @@ Claim: if an access-log line has at most two fields, `statusOr` returns "-". Pro
 :::
 
 :::from-code
-Rust has the same three readers: `slice.get(i)` returns an `Option`, like `?`; `slice[i]` panics out of range, like `!`; `slice.get_unchecked(i)` skips the check and is `unsafe`, because the compiler takes your word for the bound. Lean's plain `xs[i]` also skips the check, but only after you hand over a proof, so nothing is taken on trust. In Rust, `if i < v.len() { v[i] }` still asks the indexing operation to check: the language requires the check, and the optimizer may remove it, but nothing in the language ties the read to the condition. Lean's dependent `if` ties them, and the read needs no check.
+Rust has the same three readers: `slice.get(i)` returns an `Option`, like `?`; `slice[i]` panics out of range, like `!`; `slice.get_unchecked(i)` skips the check and is `unsafe`, because the compiler takes your word for the bound. Lean's plain `xs[i]` also skips the check, but only after you hand over a proof, so nothing is taken on trust. In Rust, `if i < v.len() { v[i] }` still checks inside `v[i]` (the optimizer may remove it): nothing in the language ties the read to the condition. Lean's dependent `if` ties them, and the read needs no check.
 :::
 
 :::from-math
@@ -379,7 +407,7 @@ The file reports this:
 
 ## PRACTICE
 
-**Warm-up** (`21-01-ex1`, 5 minutes): rewrite a teammate's `fields[i]!` as a read that carries its proof, then check three real lines.
+**Warm-up** (`21-01-ex1`, 7 minutes): rewrite a teammate's `fields[i]!` as a read that carries its proof, check five real lines, then split on the port of a config line with `cases h :`.
 
 **Core** (`21-01-ex2`, 8 minutes): prove three facts about round robin. The last one needs a fact about remainders that you find yourself with `exact?` ({{lesson 11-03}}), and the rewrite of REASON's "Rewriting inside a read".
 

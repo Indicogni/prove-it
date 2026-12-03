@@ -1,0 +1,1 @@
+theorem FermatCards.pow_58_eq_one: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

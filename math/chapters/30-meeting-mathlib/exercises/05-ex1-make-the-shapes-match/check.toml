@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
 # 30-05-ex1 warm-up: three goals one step from a Mathlib lemma, each separated from it by what the
-# printer hides (`≥` for `≤`, a `Finset`, Mathlib's definition of a prime). `search = true`
-# because finding the names is part of the work (DECISIONS/open-30-requests.md §1). The search
-# tactics, `simp` in all its forms, `omega`, `decide` and `grind` are off. `diff_ge` must use
-# `rw`: the README says why. `Nat.Prime.eq_one_or_self_of_dvd` is refused, so the third proof
-# goes through the bridge card the lesson shows. Each witness applies its theorem to numbers
+# printer hides (`≥` for `≤`, a `Finset`, Mathlib's definition of a prime). `search = true` because
+# finding the names is part of the work (DECISIONS/open-30-requests.md §1). The search tactics,
+# `simp` in all its forms (`simpa` too), `omega`, `decide`, `grind` and `try?` are off. `diff_ge`
+# must use `rw`: the README says why. `Nat.Prime.eq_one_or_self_of_dvd` is refused, so the third
+# proof goes through the bridge card the lesson shows. Each witness applies its theorem to numbers
 # whose hypotheses hold.
 expect          = "sorry diff_ge in_range prime_divisor diff_ge_witness in_range_witness prime_divisor_witness"
 goal            = "pass"
@@ -13,6 +13,6 @@ witness         = ["diff_ge_witness", "in_range_witness", "prime_divisor_witness
 witness_applies = { diff_ge_witness = "diff_ge", in_range_witness = "in_range", prime_divisor_witness = "prime_divisor" }
 hypotheses      = "all-used"
 search          = true
-tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]
 tactics_require = { diff_ge = ["rw"] }
 constructs_deny = ["Nat.Prime.eq_one_or_self_of_dvd"]

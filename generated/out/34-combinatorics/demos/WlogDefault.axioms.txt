@@ -1,0 +1,2 @@
+theorem WlogDefault.ordered_collision: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem WlogDefault.ordered_collision_cases: axioms: propext, Quot.sound (within the allow-list)

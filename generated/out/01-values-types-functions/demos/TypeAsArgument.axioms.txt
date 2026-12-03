@@ -1,0 +1,5 @@
+def TypeAsArgument.exclaim: axioms: propext (within this file's allow-list)
+def TypeAsArgument.ignoresF: axioms: none (within this file's allow-list)
+def TypeAsArgument.twice: axioms: none (within this file's allow-list)
+def TypeAsArgument.twiceExplicit: axioms: none (within this file's allow-list)
+def TypeAsArgument.twiceNat: axioms: none (within this file's allow-list)

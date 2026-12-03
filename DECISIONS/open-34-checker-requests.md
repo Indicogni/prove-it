@@ -18,3 +18,7 @@ Evidence. 34-04-ex2 keeps `exact?` on, because finding `Finset.sum_le_sum` is th
 What the chapter does now. The 34-04-ex2 README and hint 2 say to replace every `exact?` by the line it prints before the item is done.
 
 Request. In Core, Stretch and gate items, report a search tactic (`exact?`, `apply?`, `rw?`, `hint`) that is still in the learner's part as a failed check (or at least a warning) with the message "replace `exact?` by the line it printed", so a pass means the learner pasted and read the lemma.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §2: resolved (open-33-requests.md §7).

@@ -1,0 +1,1 @@
+theorem MissingBoundAttempt.cube_mod_nine: axioms: propext, sorryAx (uses sorry)

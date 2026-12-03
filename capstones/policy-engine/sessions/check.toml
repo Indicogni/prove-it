@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Policy-engine capstone, part 3 (finding "the branch's payoff
+# never arrives in a capstone", engineer-software-branch review): the gateway in front of the
+# engine as a transition system (26-01), a counterexample to induction for `Safe` (26-03), the
+# learner's inductive invariant `Inv` (learner_defs, AUTHORING §5.1 kind 5: the kills `inv_start`,
+# `inv_step`, `inv_safe` rule out `True`, `False` and `Safe` alone), safety on every reachable
+# state, the payoff for a call (`revoked_denied`), and a run of the sloppy console that breaks
+# safety (a kill on the protocol). The vocabulary has no `Step`, `Reach` or `Reachable`, so `Inv`
+# cannot be reachability itself. Each theorem with a hypothesis has a witness on the run login,
+# revoke. Policy: the capstone's step of the software path. Attacks: solutions/…/sessions/mutants.
+expect             = "sorry Inv safe_not_inductive inv_start inv_step inv_step_witness inv_safe inv_safe_witness safety safety_witness revoked_denied revoked_denied_witness sloppy_unsafe"
+goal               = "pass"
+locked             = ["safe_not_inductive", "inv_start", "inv_step", "inv_safe", "safety", "revoked_denied", "sloppy_unsafe"]
+learner_defs       = ["Inv"]
+kills              = ["inv_start", "inv_step", "inv_safe"]
+vocabulary         = ["Gate", "Gate.issued", "Gate.active", "Gate.revoked", "Safe", "String", "List", "Membership.mem", "List.length", "Nat"]
+witness            = ["inv_step_witness", "inv_safe_witness", "safety_witness", "revoked_denied_witness"]
+witness_applies    = { inv_step_witness = "inv_step", inv_safe_witness = "inv_safe", safety_witness = "safety", revoked_denied_witness = "revoked_denied" }
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"

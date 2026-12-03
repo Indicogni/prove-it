@@ -1,0 +1,3 @@
+def EuclidMeasure.euclid: axioms: propext, Quot.sound (within this file's allow-list)
+opaque EuclidMeasure.euclidMeasureOnly: axioms: sorryAx (uses sorry)
+theorem EuclidMeasure.rem_lt: axioms: propext, Quot.sound (within this file's allow-list)

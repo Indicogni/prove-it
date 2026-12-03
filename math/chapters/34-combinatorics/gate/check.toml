@@ -4,12 +4,12 @@
 # allow-list is narrow so that the library's own versions of the laws do not exist (absence).
 expect           = "sorry"
 goal             = "pass"
-locked           = ["sum_odd", "row_sum", "holds_ref", "holds_neg", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family", "odd_degree_even"]
+locked           = ["sum_odd", "row_sum", "holds_ref", "holds_neg", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family", "ends_counted_two_ways", "odd_degree_even"]
 learner_defs     = ["SharesResidue"]
 kills            = ["holds_ref", "holds_neg", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family"]
 vocabulary       = ["Membership.mem"]
-witness          = ["residue_witness", "odd_degree_witness"]
-witness_applies  = { residue_witness = "holds_family", odd_degree_witness = "odd_degree_even" }
+witness          = ["residue_witness", "ends_witness", "odd_degree_witness"]
+witness_applies  = { residue_witness = "holds_family", ends_witness = "ends_counted_two_ways", odd_degree_witness = "odd_degree_even" }
 hypotheses       = "all-used"
 axioms           = "standard"
 search           = true

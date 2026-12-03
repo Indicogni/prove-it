@@ -240,7 +240,7 @@ The full solution is `math/solutions/chapters/35-limits/exercises/04-ex1-borrow-
 If `a n` is eventually close to `A` and `b n` is eventually close to `B`, then eventually both are close at once, and then `a n - b n` is close to `A - B`. The proof is the LAB's sum law with one sign changed.
 
 ### 35-04-ex2 hint 2
-Restate everything with `Metric.tendsto_nhds` (`rw [Metric.tendsto_nhds] at *`), so each limit reads "for every ε > 0, eventually the distance is below ε". Take a tolerance with `intro`, and pass each hypothesis, asked for half of it with `half_pos`, straight to `filter_upwards [ha (ε / 2) (half_pos hε), hb (ε / 2) (half_pos hε)] with n h₁ h₂`. The grader refuses an eventually-fact stated first with `have h1 : ∀ᶠ n in atTop, …`, so write the direct form. Then `Real.dist_eq` turns distances into absolute values.
+Restate everything with `Metric.tendsto_nhds` (`rw [Metric.tendsto_nhds] at *`), so each limit reads "for every ε > 0, eventually the distance is below ε". Take a tolerance with `intro`, and pass each hypothesis, asked for half of it with `half_pos`, straight to `filter_upwards [ha (ε / 2) (half_pos hε), hb (ε / 2) (half_pos hε)] with n h₁ h₂`. An eventually-fact may also be stated first with `have h1 : ∀ᶠ n in atTop, …`. Then `Real.dist_eq` turns distances into absolute values.
 
 ### 35-04-ex2 hint 3
 After the rewrite to absolute values, show `a n - b n - (A - B) = (a n - A) - (b n - B)` by `ring` and rewrite with it. The difference of two errors is at most the sum of their sizes: the card `abs_sub` gives that inequality, and `linarith [abs_sub (a n - A) (b n - B)]` adds the two halves. If `linarith` fails with the whole ε in each hypothesis, the halves are missing: two errors below ε each can add up to almost 2ε.
@@ -255,7 +255,7 @@ The words `intro h ε hε` introduce whatever the goal starts with. In `Bridge.l
 `constructor` on an `↔` leaves two goals, one per direction, each with a case tag on its first line. The first direction assumes the left side of the `↔` and proves the right side, so `h` is the left side.
 
 ### 35-04-st hint 3
-Run `./prove goals math/chapters/35-limits/examples/Bridge.lean:28` and read the "after" state: the line that starts with `case`, and the lines that start with `h` and `hε`.
+Run `./prove goals math/chapters/35-limits/examples/Bridge.lean@b3` and read the "after" state: the line that starts with `case`, and the lines that start with `h` and `hε`.
 
 ### 35-04-st hint 4
 The answers and the reasoning are in `math/solutions/chapters/35-limits/exercises/04-st-what-intro-introduced/` (`ANSWERS.toml` and `EXPLAIN.md`).

@@ -6,5 +6,4 @@ goal       = "pass"
 locked     = ["prime_59", "prime_509", "coprime_5"]
 witness    = "none reason=the three theorems have no hypotheses: each is a closed statement about fixed numbers"
 hypotheses = "all-used"
-search     = true
 banned     = "gate"

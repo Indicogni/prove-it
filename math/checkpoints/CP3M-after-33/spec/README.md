@@ -61,12 +61,11 @@ the remainder, let Lean state how the remainder of a power depends on it, split 
 `interval_cases`, and finish each case with `omega`. `ring` is not imported.
 
 Tactic policy: the tactics introduced by chapter 33 on every path that includes CP3-M, so not
-`grind` or `simpa`, which the Mathematics express path does not teach (a pass says "tactics within
+`grind`, which the Mathematics express path only previews (lesson 31-03) (a pass says "tactics within
 the CP3-M policy"). You may name library lemmas you find: the search ladder of lesson 30-03 is part of
-the task, and the lemmas about `∣` and `≤` that you need are on it. One limit of the checker: it
-does not yet accept `^` in lines you type. The statements already contain every power you need;
-when you need a fact about a power, let Lean state it, as in `have hp := Nat.pow_mod n 3 3` with
-no type, and read it in the Infoview.
+the task, and the lemmas about `∣` and `≤` that you need are on it. When you need a fact about a
+power, state it in a `have`, or let Lean state it, as in `have hp := Nat.pow_mod n 3 3` with no
+type, and read it in the Infoview.
 
 Witnesses: hidden theorems apply `step_scaled`, `not_step_doubled`, `step_unique`,
 `step_of_first` and `step_dvd_add` to concrete sequences, so none of them is true only because its

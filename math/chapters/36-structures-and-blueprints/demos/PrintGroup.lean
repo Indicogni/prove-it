@@ -50,6 +50,45 @@ field notation resolution order:
 #guard_msgs (whitespace := lax) in
 #print Group
 
+/-! ## A parent stored whole, and parents flattened
+
+`Group` stores its parent `DivInvMonoid` whole: the constructor takes `[toDivInvMonoid]`.
+`Monoid` lists `Semigroup` and `MulOneClass` among its parents, but its constructor takes no field
+of either type. Where did `mul_assoc` and `one_mul` go, and what must `Monoid.toSemigroup` do to
+hand back a `Semigroup`? -/
+
+/--
+info: class Monoid.{u_2} (M : Type u_2) : Type u_2
+number of parameters: 1
+parents:
+  Monoid.toOne : One M
+  Monoid.toMul : Mul M
+  Monoid.toSemigroup : Semigroup M
+  Monoid.toMulOneClass : MulOneClass M
+  Monoid.toNPow : NPow M
+fields:
+  One.one : M
+  Mul.mul : M → M → M
+  Semigroup.mul_assoc : ∀ (a b c : M), a * b * c = a * (b * c)
+  MulOneClass.one_mul : ∀ (a : M), 1 * a = a
+  MulOneClass.mul_one : ∀ (a : M), a * 1 = a
+  NPow.npow : ℕ → M → M :=
+    npowRecAuto
+  Monoid.npow_zero : ∀ (x : M), x ^ 0 = 1 := by
+    intros; rfl
+  Monoid.npow_succ : ∀ (n : ℕ) (x : M), x ^ (n + 1) = x ^ n * x := by
+    intros; rfl
+constructor:
+  Monoid.mk.{u_2} {M : Type u_2} [toOne : One M] [toMul : Mul M] (mul_assoc : ∀ (a b c : M), a * b * c = a * (b * c))
+    (one_mul : ∀ (a : M), 1 * a = a) (mul_one : ∀ (a : M), a * 1 = a) [toNPow : NPow M]
+    (npow_zero : ∀ (x : M), x ^ 0 = 1 := by intros; rfl)
+    (npow_succ : ∀ (n : ℕ) (x : M), x ^ (n + 1) = x ^ n * x := by intros; rfl) : Monoid M
+field notation resolution order:
+  Monoid, One, Mul, Semigroup, MulOneClass, NPow, MulOne
+-/
+#guard_msgs (whitespace := lax) in
+#print Monoid
+
 /-! ## The chain, one projection at a time
 
 Each parent projection reads a poorer structure out of a richer one. Which class does each arrow

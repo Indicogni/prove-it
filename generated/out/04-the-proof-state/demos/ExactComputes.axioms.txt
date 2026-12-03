@@ -1,0 +1,2 @@
+theorem ExactComputes.two_dvd_sum: axioms: propext (within this file's allow-list)
+theorem ExactComputes.two_dvd_two: axioms: none (within this file's allow-list)

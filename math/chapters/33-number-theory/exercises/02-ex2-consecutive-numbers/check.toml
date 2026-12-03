@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
 # 33-02-ex2 core (stage III: blank proof from a locked statement; helpers region). `simp`,
 # `simp_all`, `norm_num`, `aesop` and `hint` close the goal from Mathlib's simp set without the
-# argument the item teaches, so they are denied. Searching for a name is part of the skill
-# (search = true), but a final file may not keep the search itself: `exact?` and `apply?` are
-# denied so that the graded file names the lemma it uses (fixer round 2).
+# argument the item teaches, so they are denied, with `simpa`, `grind` and `try?`. Searching for a
+# name is part of the skill (search = true), but a final file may not keep the search itself:
+# `exact?` and `apply?` are denied so that the graded file names the lemma it uses (fixer round 2).
 # The statement has no hypotheses, so there is no witness.
 expect          = "sorry gcd_succ_eq_one"
 goal            = "pass"
@@ -11,4 +11,4 @@ locked          = ["gcd_succ_eq_one"]
 witness         = "none reason=no hypotheses: the statement holds for every natural number n"
 hypotheses      = "all-used"
 search          = true
-tactics_deny    = ["simp", "simp-only", "simp?", "simp_all", "norm_num", "aesop", "hint", "exact?", "apply?"]
+tactics_deny    = ["simp", "simp-only", "simp?", "simp_all", "simpa", "grind", "try?", "norm_num", "aesop", "hint", "exact?", "apply?"]

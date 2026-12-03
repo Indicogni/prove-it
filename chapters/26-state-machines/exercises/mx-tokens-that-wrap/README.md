@@ -14,9 +14,9 @@ round, the lock service issues a new lease and its holder writes under the new t
 the store after `n` rounds. `StoreN` and `afterN` are the same system with tokens of type `Nat`.
 
 1. GAP `s1`: write `LeaderNotFenced s`, the property its doc comment states, using the two fields
-   of the store. Compare the two `Fin 256` fields directly, with `≤` between them; the grader
-   refuses `Fin.val` (written `.val`), which no lesson on every path has introduced yet, and its
-   word list for this definition holds only the store's two fields. Five theorems pin it
+   of the store. Compare the two `Fin 256` fields with `≤`, directly or through their numbers
+   (`.val`, 21-03); the word list for this definition holds only the store's two fields and
+   `Fin`. Five theorems pin it
    down: `holds_equal` and `holds_behind` must hold for it, `kills_ahead` and `kills_one_ahead`
    (for every `n`, a fence one above the newest token) must refute it, and `fenced_before_wrap`
    must hold. Prove the first four. In `kills_one_ahead`, `change` can restate `≤` between two

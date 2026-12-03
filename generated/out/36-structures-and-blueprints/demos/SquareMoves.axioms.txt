@@ -1,0 +1,3 @@
+theorem SquareMoves.eight_moves: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem SquareMoves.flip_after_turn: axioms: propext, Quot.sound (within the allow-list)
+theorem SquareMoves.order_matters: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

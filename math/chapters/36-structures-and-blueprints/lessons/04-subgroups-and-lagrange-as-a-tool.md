@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: ["ˣ", Subgroup, Nat.card, Subgroup.card_subgroup_dvd_card, Subgroup.card_mul_index, pow_card_eq_one, ZMod.card_units]
 requires: []
 lens: both
 lab: proof-theater
@@ -42,7 +42,7 @@ choice: w | For every move g, the first n with g ^ n = 1 is 8. | misc=order-equa
 feedback: x | Right. A subgroup with three elements would need 3 to divide 8, and it does not. Lagrange's theorem says this about every subgroup at once, without listing any of them.
 feedback: y | The square does have such subgroups, the four rotations for one. But that comes from finding them, not from Lagrange's theorem. The theorem runs one way only: from a subgroup to a divisor, never from a divisor to a subgroup.
 feedback: z | Containing the identity is one of three requirements. The set {r0, r1, r2, s0} has four moves and contains r0, yet r1 * r2 = r3 lies outside it, so it is not closed under products.
-feedback: w | Lagrange's theorem gives g ^ 8 = 1 for every move, but often a smaller power already gives 1: r2 * r2 = r0, and every flip done twice is r0. The first such n is the order of g; it divides 8 and need not equal it.
+feedback: w | Lagrange's theorem is about sizes of subgroups. REASON turns it into a fact about powers: g ^ 8 = 1 for every move. Often a smaller power already gives 1 (r2 * r2 = r0; every flip done twice is r0). The first such power, the order of g, is defined below.
 ```
 
 The second prediction is about two ways Lean measures a size. `Fintype.card α` is the number of elements of a type `α` that comes with a `Fintype` instance, a `Finset` of all its elements; `Nat.card α` is defined for every type.
@@ -140,7 +140,7 @@ Now compare the rotations, from the flip detector of {{lesson 36-03}}:
 def rotations : Subgroup (DihedralGroup 4) := isFlip.ker
 ```
 
-No proof in sight. {{lesson 36-03}} showed on paper that the kernel of any homomorphism contains 1 and is closed under products and inverses. Mathlib proved that once, where it defines `MonoidHom.ker`, so every kernel arrives as a finished `Subgroup`.
+No proof in sight. {{lesson 36-03}} showed on paper that the kernel of any homomorphism contains 1 and is closed under products and inverses. Mathlib proved that once, where it defines `MonoidHom.ker`, so every kernel arrives as a finished {{name Subgroup}}.
 
 A third way to get a subgroup: take every power of one element. `Subgroup.zpowers g` is the subgroup *generated* by `g`, the powers `g ^ k` for every integer `k` (`^` is read "to the power"); a negative power is a power of the inverse, g^(−k) = (g⁻¹)^k:
 
@@ -151,6 +151,25 @@ info: @Subgroup.zpowers : {G : Type u_1} → [inst : Group G] → G → Subgroup
 #guard_msgs (whitespace := lax) in
 #check @Subgroup.zpowers
 ```
+
+So the half turns need no closure proofs either: Mathlib users write them as `Subgroup.zpowers (r 2)`.
+
+:::fold Write something before opening: are `halfTurns` and `Subgroup.zpowers (r 2)` the same subgroup, and how would you prove it?
+Yes. For subgroups, `H ≤ K` means every member of `H` is in `K`, so two `≤`, one each way, give `=` (`le_antisymm`, {{lesson 30-02}}). `examples/HalfTurns.lean`:
+
+```lean src=math/chapters/36-structures-and-blueprints/examples/HalfTurns.lean
+theorem halfTurns_eq_zpowers : halfTurns = Subgroup.zpowers (r 2) := by
+  apply le_antisymm
+  · rintro g (rfl | rfl)
+    · exact Subgroup.one_mem _
+    · exact Subgroup.mem_zpowers _
+  · rw [Subgroup.zpowers_le]
+    right
+    rfl
+```
+
+The first half takes the two members, `r 0` (which is `1`) and `r 2` (which is `r 2 ^ 1`), and finds each among the powers. The second half uses `Subgroup.zpowers_le`: `zpowers g ≤ H` holds exactly when `g ∈ H`, since the powers of `g` form the smallest subgroup containing `g`.
+:::
 
 The *order* of `g` is the smallest positive `n` with `g ^ n = 1`. In a finite group it is also the size of `Subgroup.zpowers g`, since the powers of `g` cycle through that many elements before they repeat. This turns Lagrange's theorem into a statement about powers.
 
@@ -177,7 +196,7 @@ info: @Subgroup.card_mul_index : ∀ {G : Type u_1} [inst : Group G] (H : Subgro
 #check @Subgroup.card_mul_index
 ```
 
-`↥H` is read "the elements of H, as a type"; Lean inserts the arrow where a subgroup is used as a type. `Nat.card` is the next section's subject.
+`↥H` is read "the elements of H, as a type"; Lean inserts the arrow where a subgroup is used as a type. {{name Nat.card}} is the next section's subject.
 
 :::familiar math
 **Lagrange's theorem**, proved on paper as in {{lesson 36-00}} if you took it. Let H be a subgroup of a finite group G. The map h ↦ g * h sends H onto gH, and it never sends two elements to one, since g * h = g * h' gives h = h' after multiplying by g⁻¹ on the left; so gH has |H| elements. Suppose x lies in aH and in bH: x = a * h₁ = b * h₂. Then a = b * (h₂ * h₁⁻¹), so every a * h is b * (h₂ * h₁⁻¹ * h), which lies in bH because H is closed under products and inverses. So aH is inside bH, and by the same argument bH is inside aH: two cosets that meet are equal. The cosets cut G into pieces of |H| elements each, so |H| divides |G|.
@@ -225,7 +244,7 @@ info: @DihedralGroup.card : ∀ {n : ℕ} [inst : NeZero n], Fintype.card (Dihed
 #check @DihedralGroup.card
 ```
 
-Pick the card whose left side matches your goal: `DihedralGroup.card` for a `Fintype.card` goal, as here, and `DihedralGroup.nat_card` for a `Nat.card` goal, as in the Warm-up.
+Pick the card whose left side matches your goal: `DihedralGroup.card` for a {{name Fintype.card}} goal, as here, and `DihedralGroup.nat_card` for a `Nat.card` goal, as in the Warm-up.
 
 ```lean src=math/chapters/36-structures-and-blueprints/examples/LagrangeTool.lean
 theorem square_pow_eight (g : DihedralGroup 4) : g ^ 8 = 1 := by
@@ -269,7 +288,7 @@ info: @Nat.card_eq_zero_of_infinite : ∀ {α : Type u_1} [Infinite α], Nat.car
 #check @Nat.card_eq_zero_of_infinite
 ```
 
-When a `Fintype` instance exists, the two sizes agree. When the type is infinite, `Nat.card` is 0: a *junk value*, like `(5 : Nat) - 7 = 0` in {{lesson 12-03}} and `x / 0 = 0` in {{lesson 31-04}}. It keeps `Nat.card` defined everywhere, at a price: for an infinite group, Lagrange's statement reads "the size of H divides 0", which is true and says nothing. Mathlib keeps both sizes: `Nat.card` for statements about any subgroup, `Fintype.card` where a `Fintype` instance exists, as for `pow_card_eq_one` and the units below.
+When a `Fintype` instance exists, the two sizes agree. When the type is infinite, `Nat.card` is 0: a *junk value*, like `(5 : Nat) - 7 = 0` in {{lesson 12-03}} and `x / 0 = 0` in {{lesson 31-04}}. It keeps `Nat.card` defined everywhere, at a price: for an infinite group, Lagrange's statement reads "the size of H divides 0", which is true and says nothing. Mathlib keeps both sizes: `Nat.card` for statements about any subgroup, `Fintype.card` where a `Fintype` instance exists, as for {{name pow_card_eq_one}} and the units below.
 
 ### Fermat's little theorem, a second way
 
@@ -314,7 +333,7 @@ theorem fermat_units (p : ℕ) [Fact p.Prime] (a : (ZMod p)ˣ) : a ^ (p - 1) = 1
   exact pow_card_eq_one -- @at f2
 ```
 
-`rw [← ZMod.card_units p]` replaces `p - 1` by the number of units, and `pow_card_eq_one` is Lagrange's corollary in that group. Compare {{lesson 33-05}}'s `ZMod.pow_card_sub_one_eq_one`, which asks for `a ≠ 0` about an `a : ZMod p`. Here the hypothesis has moved into the type: a value of `(ZMod p)ˣ` is a residue packaged with its inverse and two proofs (`#print Units` in `demos/SubgroupFields.lean`), so it cannot be 0.
+`rw [← ZMod.card_units p]` replaces `p - 1` by the number of units, and `pow_card_eq_one` is Lagrange's corollary in that group. Compare {{lesson 33-05}}'s {{name ZMod.pow_card_sub_one_eq_one}}, which asks for `a ≠ 0` about an `a : ZMod p`. Here the hypothesis has moved into the type: a value of `(ZMod p)ˣ` is a residue packaged with its inverse and two proofs (`#print Units` in `demos/SubgroupFields.lean`), so it cannot be 0.
 :::
 
 :::two-handed code name="the exponent example"
@@ -328,7 +347,7 @@ def powReduced (a : ZMod 7) (n : ℕ) : ZMod 7 := a ^ (n % 6)
 :::
 
 :::not-proved
-This lesson used Lagrange's theorem; it did not prove it. The Lean proofs trust Mathlib's `Subgroup.card_subgroup_dvd_card`, `pow_card_eq_one` and `ZMod.card_units` as Mathlib proves them, with the axioms {{fact 36-structures-and-blueprints/examples/LagrangeTool axioms}}. `fermat_units` says nothing about the residue 0 of `ZMod p`, and nothing about a modulus that is not prime. `three_pow_hundred` is one closed statement checked by computation. `powReduced` is a definition and a few evaluations; no theorem here says it is right for every unit.
+This lesson used Lagrange's theorem; it did not prove it. The Lean proofs trust Mathlib's {{name Subgroup.card_subgroup_dvd_card}}, `pow_card_eq_one` and {{name ZMod.card_units}} as Mathlib proves them, with the axioms {{fact 36-structures-and-blueprints/examples/LagrangeTool axioms}}. `fermat_units` says nothing about the residue 0 of `ZMod p`, and nothing about a modulus that is not prime. `three_pow_hundred` is one closed statement checked by computation. `powReduced` is a definition and a few evaluations; no theorem here says it is right for every unit.
 :::
 
 :::from-code
@@ -336,7 +355,7 @@ Libraries that compute large modular powers use the same reduction. RSA decrypti
 :::
 
 :::from-math
-Lagrange's theorem has partial converses. Sylow's first theorem gives, for each prime p, a subgroup whose size is the largest power of p dividing |G|; Cauchy's theorem, which follows from it, gives an element of order p whenever p divides |G|. Neither gives a subgroup for every divisor. See Dummit and Foote, *Abstract Algebra*, 3rd edition, section 4.5.
+Lagrange's theorem has partial converses. Sylow's first theorem gives, for each prime p, a subgroup whose size is the largest power of p dividing |G|; Cauchy's theorem (usually proved first, and also a consequence of Sylow's) gives an element of order p whenever p divides |G|. Neither gives a subgroup for every divisor. See Dummit and Foote, *Abstract Algebra*, 3rd edition, section 4.5.
 :::
 
 :::deeper

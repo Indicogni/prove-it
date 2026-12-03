@@ -68,3 +68,30 @@ test('course map: long titles wrap instead of being cut; rows link to the list o
   assert.doesNotMatch(svg, /…/);
   assert.deepEqual(validateFigure(svg), []);
 });
+
+test('commits: one letter holding most of a chapter\'s correct answers is flagged (open-21-integration §6)', () => {
+  const warns = [];
+  const report = { warn: (f, l, m) => warns.push(m), error: (f, l, m) => warns.push(m) };
+  const at = (i) => ({ kind: 'choice', choices: [0, 1, 2].map((k) => ({ correct: k === i })) });
+  lint.lintAnswerPositions('x/README.md', [at(1), at(1), at(1), at(0), at(2)], report);
+  assert.equal(warns.length, 1);
+  assert.match(warns[0], /3 of the chapter's 5 choice commits have the correct answer at B/);
+  warns.length = 0;
+  lint.lintAnswerPositions('x/README.md', [at(1), at(1), at(0), at(2)], report);
+  assert.equal(warns.length, 0);
+});
+
+test('taxonomy: one source; capstone tag tables are generated from it and their markers render as nothing', async () => {
+  const { parseTaxonomy, fillTables, taxonomyProblems } = await import('../lib/taxonomy.mjs');
+  const src = '## Proof content\n\n### sorry-hidden\nMeaning: a `sorry` a proof depends on\nExample: 03-ai1.\n\n## No flaw\n\n### correct\nMeaning: no flaw: accept\nExample: 05-ai1.\n';
+  const es = parseTaxonomy(src);
+  assert.deepEqual(es.map((e) => [e.tag, e.group]), [['sorry-hidden', 'Proof content'], ['correct', 'No flaw']]);
+  assert.deepEqual(taxonomyProblems(es, ['sorry-hidden', 'correct']), []);
+  assert.equal(taxonomyProblems(es, ['correct', 'sorry-hidden']).length, 1);
+  const md = '1. Step\n\n   <!-- taxonomy: correct sorry-hidden -->\n   | Tag | Meaning |\n   |---|---|\n   | `correct` | old words |\n   <!-- /taxonomy -->\n';
+  const { text, problems } = fillTables(md, es);
+  assert.deepEqual(problems, []);
+  assert.match(text, /\n   \| `correct` \| no flaw: accept \|\n   \| `sorry-hidden` \| a `sorry` a proof depends on \|\n   <!-- \/taxonomy -->/);
+  const html = render(text, {}, { file: 'x.md', line: 1 });
+  assert.doesNotMatch(String(html.html ?? html), /taxonomy/);
+});

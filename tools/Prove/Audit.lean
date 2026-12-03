@@ -124,18 +124,39 @@ def normArg (x : String) : String :=
   let x := x.replace "\\" "/"
   ((Text.dropPrefix? x "./").getD x)
 
+/-- Flags of the evidence subcommands that take a value (`--against C.lean`). -/
+def valueFlags : List String := ["--against", "--spec", "--impl", "--only", "--lens"]
+
+/-- The positional arguments of a command's words (no flag, no flag's value). -/
+def positionalArgs : List String → List String
+  | [] => []
+  | f :: r =>
+    if valueFlags.contains f then (match r with | _ :: r' => positionalArgs r' | [] => [])
+    else if f.startsWith "--" then positionalArgs r
+    else f :: positionalArgs r
+
+#guard positionalArgs ["a/R.lean", "--against", "C.lean", "--json"] == ["a/R.lean"]
+
+/-- An evidence command that is more than one `./prove` command: a shell operator, a pipe, a
+redirect or a substitution (open-capstone-blueprint-requests §6 a: `… && rm -rf ~` passed). -/
+def hasShellOperator (cmd : String) : Bool :=
+  ["&&", "||", ";", "|", ">", "<", "`", "$("].any fun op => (cmd.splitOn op).length > 1
+
 /-- The argument of a learner's evidence command that names the answer's target (a path relative
-to the course root: the target itself, or a path inside a target folder). -/
+to the course root: the target itself, or a path inside a target folder): the subcommand's
+positional argument, never a flag's value. -/
 def targetArg? (cmd : String) (a : AuditAnswer) : Option String := do
   let t ← a.target
   let _ :: args ← proveWords cmd | none
-  (args.map normArg).find? fun x => x == t || x.startsWith (t ++ "/")
+  ((positionalArgs args).map normArg).find? fun x => x == t || x.startsWith (t ++ "/")
 
 /-- Does a learner's evidence command fit an answer? Its subcommand is one of the accepted ones
 (`dev facts` counts as `dev`), and it names the target path when the answer has one. -/
 def evidenceFits (cmd : String) (a : AuditAnswer) : Bool :=
   match proveWords cmd with
   | some (sub :: args) =>
+    let paths := positionalArgs (if sub == "dev" then args.drop 1 else args)
+    !hasShellOperator cmd && paths.length ≤ 1 &&
     a.evidence.any (fun e => e == sub || e == s!"{sub} {args.headD ""}") && (a.target.isNone || (targetArg? cmd a).isSome)
   | _ => false
 
@@ -167,6 +188,10 @@ def evidenceShows (c : Ctx) (a : AuditAnswer) (cmd : String) : IO Bool := do
 private def pr1 : AuditAnswer :=
   { id := "pr1", verdict := "reject", evidence := #["axioms"], target := some "chapters/12/gate/audit/pr1", lesson := none }
 #guard evidenceFits "./prove axioms chapters/12/gate/audit/pr1/Sort.lean" pr1
+#guard !evidenceFits "./prove axioms chapters/12/gate/audit/pr1/Sort.lean && rm -rf ~" pr1
+#guard !evidenceFits "./prove axioms chapters/12/gate/audit/pr1/Sort.lean chapters/12/gate/audit/pr1/B.lean" pr1
+#guard !evidenceFits "./prove ai-check x/R.lean --against chapters/12/gate/audit/pr1/C.lean" { pr1 with evidence := #["ai-check"] }
+#guard evidenceFits "./prove ai-check chapters/12/gate/audit/pr1/R.lean --against x/C.lean" { pr1 with evidence := #["ai-check"] }
 #guard !evidenceFits "./prove check chapters/12/gate/audit/pr1/Sort.lean" pr1
 #guard !evidenceFits "./prove axioms chapters/12/gate/audit/pr2/Sort.lean" pr1
 #guard !evidenceFits "./prove axioms audit/pr1/Sort.lean" pr1 && !evidenceFits "./prove axioms x/chapters/12/gate/audit/pr1" pr1
@@ -234,6 +259,11 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
                        note := some s!"starter state: no verdict yet; write `accept` or `reject` and the evidence command for {names}" }
   let mut fs := #[]
   for (a, (_, t)) in answers.zip mine do
+    -- the item's own words: a pull request's files under an `audit/` folder, else the target
+    -- (an agent's reply, open-capstone-blueprint-requests §6 b)
+    let what := match a.target with
+      | some t => if (t.splitOn "/audit/").length > 1 || t.startsWith "audit/" then "this pull request's files" else s!"`{t}`"
+      | none => "this pull request's files"
     let v := (Text.trim (field t "verdict")).toLower
     let ev := field t "evidence"
     for (k, _) in t.items do
@@ -247,12 +277,13 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
       continue
     if v != a.verdict then
       fs := fs.push (Finding.mk' .hiddenChecks .fail
-        s!"`{a.id}`: this verdict does not match the evidence; run the commands again and read what they say about this pull request" (lesson := a.lesson))
+        s!"`{a.id}`: this verdict does not match the evidence; run the commands again and read what they say about {what}" (lesson := a.lesson))
     else if (Text.trim ev).isEmpty then
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: the verdict needs its evidence, the `./prove` command whose output shows it")
     else if !evidenceFits ev a || !(← ((targetArg? ev a).map fun x => (c.layout.root / x).pathExists).getD (pure true)) then
       let why := if (proveWords ev).isNone then "it is not a `./prove` command"
-        else "its output does not show what decides this verdict, or it does not name this pull request's files (name them from the course root, as `./prove` runs there)"
+        else if hasShellOperator ev then "write one `./prove` command, with no shell operator (`&&`, `;`, `|`, a redirect)"
+        else s!"its output does not show what decides this verdict, or it does not name {what}, as its one path argument (name it from the course root, as `./prove` runs there)"
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: `{Text.trim ev}` is not the evidence: {why}" (lesson := a.lesson))
     else if !a.shows.isEmpty && !(← evidenceShows c a ev) then
       fs := fs.push (Finding.mk' .hiddenChecks .fail

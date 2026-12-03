@@ -54,7 +54,36 @@ def helperRanges (learner : String) : Array (Nat × Nat) :=
 and `suffices … from …` are introduced with the `have` and `suffices` tactics (red-team round 2:
 they were refused as "not part of the course yet"). -/
 def termFormTactic : List (String × String) :=
-  [("Lean.Parser.Term.have", "have"), ("Lean.Parser.Term.suffices", "suffices")]
+  [("Lean.Parser.Term.have", "have"), ("Lean.Parser.Term.suffices", "suffices"),
+   -- `match h : e with` names its equation as `cases h : e` does, and comes with it
+   -- (open-06-cases-with-equation)
+   (matchDiscrEqnKind, "cases-eq")]
+
+/-- How a refusal names a term form of `termFormTactic`: its keyword, or for the equation of a
+`match`, the form as written. -/
+def termFormShown (kind tid : String) : String :=
+  if kind == matchDiscrEqnKind then "`h :` in `match h : e`" else s!"`{tid}`"
+
+/-- The binder parts of a notation that holds them: the `x ∈ s` of `∑ x ∈ s, f x` and `∏`
+(`bigOpBinder`), the `n` of `∀ᶠ n in l, p n` and the `x` of `{x | p x}` (`extBinder`). Each is
+part of the notation around it, which check 12 judges by its own kind, so a row for the notation
+covers it as written (open-34-02-requests §1, open-34-gate-requests §1, open-35-construct-rows,
+open-32-integrator-requests §2). Outside such a notation the node is judged as any other. -/
+def binderSubKinds : List String :=
+  ["BigOperators.bigOpBinder", "BigOperators.bigOpBinders", "BigOperators.bigOpBinderParenthesized",
+   "BigOperators.bigOpBinderCollection", "Batteries.ExtendedBinder.extBinder",
+   "Batteries.ExtendedBinder.extBinders", "Batteries.ExtendedBinder.extBinderParenthesized",
+   "Batteries.ExtendedBinder.extBinderCollection"]
+
+/-- Does range `a` lie inside range `b`? -/
+def rangeWithin (a b : Range) : Bool :=
+  let le := fun (a b c d : Nat) => a < c || (a == c && b ≤ d)
+  le b.line b.col a.line a.col && le a.endLine a.endCol b.endLine b.endCol
+
+/-- Tactics whose arguments name a head symbol to work on, not a fact the proof uses: `push Not`
+moves the constant `Not`, which no row introduces as a lemma (open-30-requests §1,
+open-32-integrator-requests §3). Constants inside them are not library uses. -/
+def headArgumentTactics : List String := ["Mathlib.Tactic.Push.pushStx"]
 
 /-- Node kinds that make up an attribute list (`@[simp]`); they are judged by attribute name. -/
 def isAttributeKind (k : String) : Bool :=
@@ -100,11 +129,10 @@ def notYet (inp : PolicyInput) (is : Array Intro) : String :=
   -- skipped: none of those paths holds an introducing lesson at all (the Essentials path and
   -- 02-06); otherwise it comes later on some path
   let skipped := missing.all fun p => !is.any fun i => (i.path == "*" || i.path == p.name) && p.lessons.contains i.lesson
+  -- said without path names: the learner is on one path and reads the others' names as noise
+  -- (open-24-engine-messages §1, open-34-01-requests §6.1)
   if skipped && !names.isEmpty then
-    let list := match names.reverse with
-      | last :: (rest@(_ :: _)) => s!"{", ".intercalate rest.reverse} and {last}"
-      | _ => ", ".intercalate names
-    s!"is introduced in {introLessons is}, which the {list} path{if names.length == 1 then "" else "s"} through {pointName inp.lesson} {if names.length == 1 then "does" else "do"} not include, so it cannot be used here"
+    s!"is introduced in {introLessons is}, a lesson that not every path through {pointName inp.lesson} takes, so it cannot be used here"
   else s!"is not available yet at {pointName inp.lesson}: it is introduced in {introLessons is}"
 
 /-- A syntax kind as a reader sees it: `«term_≤_»` is `≤`, `Lean.Parser.Term.doMatch` is
@@ -132,6 +160,21 @@ def tacticAlternative : String → Option (Array String × String)
       "simplify first with `simp [...] at h ⊢`, then close the goal with `exact h`")
   | _ => none
 
+/-- Search tactics, which print a suggestion and are never part of a finished proof: left in a
+graded file they are refused whatever `search` says (open-33-requests §7, open-34-checker-requests §2:
+an item passed with `exact?` still in the file). -/
+def searchTactics : List (String × String) :=
+  [("Lean.Parser.Tactic.exact?", "exact?"), ("Lean.Parser.Tactic.apply?", "apply?"),
+   ("Lean.Parser.Tactic.rewrites?", "rw?"), ("Lean.Parser.Tactic.simpTrace", "simp?"),
+   ("Mathlib.Tactic.Hint.hintStx", "hint")]
+
+/-- A tactic's text as a refusal quotes it: its first line, at most 40 characters. -/
+def excerpt (t : String) : String :=
+  let l := ((t.splitOn "\n").headD t)
+  if l.length > 40 then (l.take 40).toString ++ "…" else l
+
+#guard excerpt "simp only [a, b]" == "simp only [a, b]" && (excerpt (String.ofList (List.replicate 50 'x'))).length == 41
+
 /-- The registry kind of a tactic the file declares itself (`macro-defined`). -/
 def fileSyntaxKind : String := "@file-syntax"
 
@@ -143,6 +186,7 @@ def tacticProblem (inp : PolicyInput) (t : WTactic) (own : Array String := #[]) 
   -- a tactic the file itself declares (a learner `macro`, `syntax` or `elab`, chapter 43 on) is
   -- the registry's `macro-defined` entry, whatever its parser kind
   let t := if own.contains t.kind then { t with kind := fileSyntaxKind } else t
+  let t := { t with text := excerpt t.text }
   let avail (e : TacticEntry) := inp.cfg.tacticsAllow.contains e.id ||
     availableOnEveryPath inp.paths e.introducedBy inp.lesson
   let deny := inp.cfg.tacticsDeny ++ (inp.cfg.tacticsDenyByName.filter (nameMatches ·.1 t.decl)).flatMap (·.2)
@@ -150,11 +194,21 @@ def tacticProblem (inp : PolicyInput) (t : WTactic) (own : Array String := #[]) 
   let open_ := entries.filter avail
   let noConfig := { t.shape with config := #[] }
   -- a denied entry takes the forms of its kind that differ only in config items with it
-  -- (`decide` denies `decide +kernel`), never another form (`simp` leaves `simp only`)
-  if deny.any fun d => d == t.kind || entries.any fun e => e.id == d && e.predicate.admits noConfig then
+  -- (`decide` denies `decide +kernel`), never another form (`simp` leaves `simp only`); a denied
+  -- config variant (`decide-kernel`) refuses only the forms that use its config items, never the
+  -- plain tactic (open-23-engine-requests §5)
+  let deniedBy := fun (e : TacticEntry) =>
+    if e.predicate.config.isEmpty then e.predicate.admits noConfig
+    else e.predicate.admits t.shape && t.shape.config.any e.predicate.config.contains
+  if deny.any fun d => d == t.kind || entries.any fun e => e.id == d && deniedBy e then
     some s!"`{t.text}` is not allowed in this exercise"
+  else if let some (_, name) := searchTactics.find? (·.1 == t.kind) then
+    some s!"`{t.text}` searches and prints a suggestion; replace `{name}` by the line it printed, so that your file holds the proof itself"
   else if inp.structural.kinds.contains t.kind then none
   else if !inp.tactics.entries.any (·.kind == t.kind) then
+    if t.text.startsWith "push_neg" then
+      some s!"`{t.text}` is deprecated on this version of Mathlib; write `push Not` (the same move, 30-01)"
+    else
     some s!"`{t.text}` is unknown to the course registry (it is not a tactic this course teaches), so it cannot be used here"
   else if entries.isEmpty then some s!"`{t.text}` is not allowed in this exercise"
   else if open_.any (·.predicate.admits t.shape) then none
@@ -170,7 +224,7 @@ def tacticProblem (inp : PolicyInput) (t : WTactic) (own : Array String := #[]) 
     -- the alternative only when every tactic it names is available here
     let alt := match (entries.filter (·.predicate.admits t.shape))[0]?.bind (tacticAlternative ·.id) with
       | some (needs, a) =>
-        if needs.all fun id => inp.tactics.entries.any fun e => e.id == id && avail e then s!"; {a}" else ""
+        if needs.all fun id => !deny.contains id && inp.tactics.entries.any fun e => e.id == id && avail e then s!"; {a}" else ""
       | none => ""
     some s!"`{t.text}` {notYet inp ((entries.filter (·.predicate.admits t.shape)).flatMap (·.introducedBy))}{alt}"
   else some s!"this form of `{t.text}` is not available yet"
@@ -239,10 +293,12 @@ def skillProblems (inp : PolicyInput) (w : WorkerOutput) (mine : Part → Range 
   let runs := fun (t : WTactic) => t.ran && !tacs.any fun (o : WTactic) => mayNotRun o.kind && inside t.range o.range
   for (thm, ids) in cfg.tacticsRequire do
     for id in ids do
-      let kinds := (inp.tactics.entries.filter fun e => e.id == id || e.kind == id).map (·.kind)
+      let kinds := (inp.tactics.entries.filter fun e => e.id == id || e.kind == id || e.name == some id).map (·.kind)
+      -- printed as the learner writes it (`push Not`, never the id `push-not`)
+      let shown := ((inp.tactics.entries.find? fun e => e.id == id || e.name == some id).bind (·.name)).getD id
       unless tacs.any fun t => nameMatches thm t.decl && (kinds.contains t.kind || t.kind == id) && runs t do
         let line := ((w.decls.find? (nameMatches thm ·.name)).bind (·.range)).map (·.line) |>.getD 0
-        out := out.push (thm, line, s!"`{short thm}` must use `{id}` in your part of its proof; this exercise practises that move")
+        out := out.push (thm, line, s!"`{short thm}` must use `{shown}` in your part of its proof; this exercise practises that move")
   -- a single tactic, per theorem
   for thm in cfg.oneTactic do
     let ts := tacs.filter fun t => nameMatches thm t.decl && !inp.structural.kinds.contains t.kind
@@ -250,6 +306,12 @@ def skillProblems (inp : PolicyInput) (w : WorkerOutput) (mine : Part → Range 
       let at? : Option WTactic := ts[1]? <|> ts[0]?
       out := out.push (thm, (at?.map (·.range.line)).getD 0,
         s!"`{short thm}` asks for one tactic that closes the goal on its own; your part has {ts.size}")
+  -- at most N tactics, per theorem
+  for (thm, n) in cfg.maxTactics do
+    let ts := tacs.filter fun t => nameMatches thm t.decl && !inp.structural.kinds.contains t.kind
+    if ts.size > n then
+      out := out.push (thm, (ts[n]?.map (·.range.line)).getD 0,
+        s!"`{short thm}` asks for at most {n} tactic{if n == 1 then "" else "s"}; your part has {ts.size}")
   -- names the learner's part of a theorem must use
   let declLines := fun (thm : String) =>
     match (w.decls.find? (nameMatches thm ·.name)).bind (·.range) with
@@ -303,6 +365,9 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
     a.range.line < b.range.line || (a.range.line == b.range.line && a.range.col < b.range.col)
   for n in nodes do
     if inp.structural.kinds.contains n.kind || inp.tactics.entries.any (·.kind == n.kind) then continue
+    -- a binder inside the notation that holds it is judged with that notation
+    if binderSubKinds.contains n.kind && nodes.any fun m =>
+        !binderSubKinds.contains m.kind && m.range != n.range && rangeWithin n.range m.range then continue
     if seenLines.contains n.range.line then continue
     -- attributes, by name: `@[simp]`/`@[grind]` in the helpers region (§7.6), else the schedule
     if isAttributeKind n.kind then
@@ -329,7 +394,7 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
       if es.any (avail ·.introducedBy) then continue
       if !es.isEmpty then
         seenLines := seenLines.push n.range.line
-        raw := raw.push (n.decl, n.range.line, s!"`{tid}` {notYet inp (es.flatMap (·.introducedBy))}")
+        raw := raw.push (n.decl, n.range.line, s!"{termFormShown n.kind tid} {notYet inp (es.flatMap (·.introducedBy))}")
         continue
     let es := inp.constructs.entries.filter (·.kind == some n.kind)
     if !es.isEmpty && avail (es.flatMap (·.introducedBy)) then continue
@@ -365,8 +430,16 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
     let arrow := ((line.splitOn "=>").headD line).length
     (Text.trim line).startsWith "|" && k.range.col < arrow &&
       !((quoteAt inp.source k.range).getD ".").contains '.'
+  -- the head symbol a `push` moves (`Not` in `push Not`) is part of the tactic, not a lemma
+  let headArg := fun (k : WConstant) => w.tactics.any fun t =>
+    headArgumentTactics.contains t.kind && rangeWithin k.range t.range
   unless inp.cfg.search do
-    for k in w.constants.filter (fun k => mine k.part k.range && !caseTag k) do
+    for k in w.constants.filter (fun k => mine k.part k.range && !caseTag k && !headArg k) do
+      -- the constant behind a numbered projection `(e).1` / `x.2` is the projection construct,
+      -- policed by its own kind, even when the constant has a row of its own elsewhere
+      -- (`Subtype.property` at 21-02 refused `x.2` on a set's element at 32-02: integrator,
+      -- branch fixes 2026-12-02)
+      if w.syntaxNodes.any fun n => n.kind == "fieldIdx" && n.range == k.range then continue
       let es := inp.constructs.entries.filter (·.constant == some k.name)
       if es.isEmpty then
         -- a constant the file declares (a supplied definition, a locked theorem, the learner's
@@ -418,13 +491,37 @@ private def statuses (inp : PolicyInput) (ts : Array WTactic) : Array Status :=
 
 #guard statuses inp0 #[tac "exact" "exact h", tac "seq" "x", tac "decide" "decide"] == #[.pass]
 #guard statuses inp0 #[tac "omega" "omega"] == #[.fail]
+private def searchInp : PolicyInput :=
+  { inp0 with tactics := { inp0.tactics with entries := inp0.tactics.entries.push (entry "exact?" "Lean.Parser.Tactic.exact?" "05-01") }, cfg := { expect := .pass, search := true } }
+#guard statuses searchInp #[tac "Lean.Parser.Tactic.exact?" "exact?"] == #[.fail]
 #guard statuses inp0 #[tac "simp" "simp"] == #[.fail]
 #guard (checkPolicy inp0 { (default : WorkerOutput) with tactics := #[tac "decide" "decide +kernel" #["+kernel"]] }).map (·.message) ==
   #["this option is not available yet: `+kernel` in `decide +kernel`"]
 #guard statuses { inp0 with cfg := { expect := .pass, tacticsDeny := #["exact"] } } #[tac "exact" "exact h"] == #[.fail]
+#guard statuses { inp0 with lesson := "23-05", cfg := { expect := .pass, tacticsDeny := #["decide-kernel"] } } #[tac "decide" "decide"] == #[.pass]
+#guard statuses { inp0 with lesson := "23-05", cfg := { expect := .pass, tacticsDeny := #["decide-kernel"] } } #[tac "decide" "decide +kernel" #["+kernel"]] == #[.fail]
+#guard statuses { inp0 with lesson := "23-05", cfg := { expect := .pass, tacticsDeny := #["decide"] } } #[tac "decide" "decide +kernel" #["+kernel"]] == #[.fail]
 #guard statuses { inp0 with lesson := "23-05" } #[tac "omega" "omega", tac "decide" "decide +kernel" #["+kernel"]] == #[.pass]
 #guard statuses { inp0 with lesson := "09-09" } #[] == #[.fail]
 #guard statuses { inp0 with ranges := some #[(5, 9)] } #[tac "omega" "omega"] == #[.pass]
+-- a binder sub-node inside its notation is judged with the notation; alone it is refused
+private def sumEntry : ConstructEntry :=
+  { id := "big-sum", kind := some "BigOperators.bigsum", constant := none, reading := none,
+    meaning := "", demo := "", counts := true, introducedBy := #[{ path := "*", lesson := "05-01" }] }
+private def nd (kind : String) (r : Range) : WSyntaxNode := { kind, range := r, decl := "T.t", part := .learner }
+#guard (checkPolicy { inp0 with constructs := { inp0.constructs with entries := #[sumEntry] } }
+  { (default : WorkerOutput) with syntaxNodes := #[nd "BigOperators.bigsum" ⟨3, 2, 3, 30⟩,
+      nd "BigOperators.bigOpBinder" ⟨3, 4, 3, 14⟩] }).map (·.status) == #[.pass]
+#guard (checkPolicy { inp0 with constructs := { inp0.constructs with entries := #[sumEntry] } }
+  { (default : WorkerOutput) with syntaxNodes := #[nd "BigOperators.bigOpBinder" ⟨3, 4, 3, 14⟩] }).map (·.status) == #[.fail]
+-- the `Not` of `push Not` is the tactic's argument, not a library lemma; elsewhere it is one
+private def notAt (r : Range) : WConstant := { name := "Not", range := r, decl := "T.t", part := .learner, inFile := false }
+private def pushInp : PolicyInput :=
+  { inp0 with tactics := { inp0.tactics with entries := inp0.tactics.entries.push (entry "push-not" "Mathlib.Tactic.Push.pushStx" "05-01") } }
+private def pushOut (t : WTactic) (k : WConstant) : WorkerOutput :=
+  { (default : WorkerOutput) with tactics := #[t], constants := #[k] }
+#guard (checkPolicy pushInp (pushOut (tac "Mathlib.Tactic.Push.pushStx" "push Not at h") (notAt ⟨3, 7, 3, 9⟩))).map (·.status) == #[.pass]
+#guard (checkPolicy pushInp (pushOut (tac "exact" "exact h") (notAt ⟨4, 7, 4, 10⟩))).map (·.status) == #[.fail]
 #guard (match Gap.scan "-- >>> GAP g1 (core): x\ntheorem t : True := by\n  trivial\n-- <<< GAP g1\n",
               Gap.scan "-- >>> GAP g1 (core): x\ntheorem t : True := by\n  sorry -- GAP\n-- <<< GAP g1\n" with
   | .ok l, .ok c => learnerRanges l c == #[(3, 3)]

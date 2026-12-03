@@ -23,3 +23,7 @@ Status: open. Not blocking (23-03-ex1's reference avoids `^^` in learner code). 
 ## Restore, once the row lands
 
 In `chapters/23-bits/exercises/03-ex1-carry-of-a-full-adder/README.md` step 2, allow `^^` (list it with `&&`, `||`, `!`, keep the sentence about `match`); optionally switch the reference back to the textbook circuit `(a && b) || (c && (a ^^ b))`, which the hidden checks and the model answer already accept; write `{{name Bool.toNat}}` in the lesson prose; rerun `./prove check 23-03-ex1 --reference`.
+
+## Integrator, branch fixes (2026-12-02)
+
+Closed: the 23-03 row with `^^` (`Bool.«term_^^_»`) and `Bool.toNat` landed earlier (`generated/constructs.core.json`, `bool-xor`); the 23-03-ex1 README already allows `^^`, and `./prove check 23-03-ex1 --reference` passes ("chapters/23-bits: 67 passed, 31 as expected, 0 not met"). The lesson prose names `Bool.toNat` only in a card fence, so there is no code span to restore. Chapter applied.

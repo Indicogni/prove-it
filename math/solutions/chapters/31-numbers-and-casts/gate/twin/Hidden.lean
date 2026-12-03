@@ -5,6 +5,11 @@
 -- because each closes it without a cast or nonnegativity step written by the learner. `linarith`
 -- and `nlinarith` alone also close it (their preprocessing adds `0 ≤ ↑n` for each cast atom);
 -- they stay allowed, since the reference route `positivity` then `linarith` needs `linarith`.
+-- Gate note (30-33 item-policies fixer): `simpa`, `grind` and `try?` are denied in `stock_vacuous` as
+-- well (each closes it in one word on the pin), and `grind` and `try?` in `gap_sq_rat` (mutant M7).
+-- `simpa` reaches every path at 30-05, so it passed here; `grind` and `try?` were refused only
+-- because math-express and mastery-math skip 10-03 and 10-04, a refusal about other paths that
+-- lapses once they reach those paths. Mutants M8 (`simpa`) and M9 (`grind`) test the denials.
 namespace CastGateTwin.Hidden
 open CastGateTwin
 

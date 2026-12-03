@@ -8,5 +8,4 @@ locked          = ["choose_mul_factorials_three", "choose_mul_factorials_three_w
 witness         = ["choose_mul_factorials_three_witness"]
 witness_applies = { choose_mul_factorials_three_witness = "choose_mul_factorials_three" }
 hypotheses      = "all-used"
-search          = true
 tactics_require = { choose_mul_factorials_three = ["fin_cases"] }

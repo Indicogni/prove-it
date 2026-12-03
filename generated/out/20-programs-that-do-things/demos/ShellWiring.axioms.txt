@@ -1,0 +1,4 @@
+def ShellWiring.main: axioms: propext (within the allow-list)
+theorem ShellWiring.main_uses_report: axioms: propext (within the allow-list)
+def ShellWiring.report: axioms: propext (within the allow-list)
+def ShellWiring.runWith: axioms: propext (within the allow-list)

@@ -98,7 +98,7 @@ pre .vh, pre .ih { user-select: none; }
 .small { font-size: .875rem; }
 .lbl, .label, .kicker, .lid, .nav a, .tier, thead th, .stats dt, .feedback dt, .commit-form legend, .callout-h, .fold-k, .lab-text summary, .card-a summary, .hint summary, .toc a, .seg button, .sym, .btn, .copy, .strip-toggle, .codebar, .out figcaption, .sofar summary { font: 600 .72rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
 .lbl, thead th, .stats dt, .feedback dt, .commit-form legend, .lab-text summary, .card-a summary, .hint summary, .toc a, .seg button, .sym, .codebar, .out figcaption, .sofar summary { color: var(--muted); }
-thead th code, .lbl code { text-transform: none; letter-spacing: 0; }
+thead th code, .lbl code, .kicker code, .label code { text-transform: none; letter-spacing: 0; }
 .lid { font-size: .8em; color: var(--accent); letter-spacing: .04em; margin-right: .5em; text-transform: none; white-space: nowrap; }
 :not(pre) > code, .code, .out, .commit, .lab, .ex, .card, .pn a, .resume, .opt, .seg, .sym, .toc a, .btn, .copy, .strip-toggle, .tier, .ck, .num-in, textarea, .built-but { border: 1px solid var(--rule); }
 .code, .out, .commit, .card, .pn a, .resume, .opt, .num-in, textarea, .built-but { border-radius: 8px; }
@@ -107,6 +107,8 @@ thead th code, .lbl code { text-transform: none; letter-spacing: 0; }
 .strip code, .src code, .ex-path code, .out figcaption code { background: none; border: 0; padding: 0; }
 code, pre { font-family: var(--mono); font-size: .9em; }
 :not(pre) > code { background: var(--code); border-radius: 4px; padding: .05em .3em; overflow-wrap: anywhere; }
+/* In lessons a run of spaces inside inline code is kept (a log line whose double space is the point). */
+:where(.is-lesson main) :where(p, li, td, th, dd, blockquote) > code { white-space: pre-wrap; }
 .msg-inline { display: block; white-space: pre-wrap; margin: .4rem 0; padding: .4rem .6rem; border-left: 3px solid var(--bad); }
 .skip { position: absolute; left: 1rem; top: -4rem; background: var(--accent); color: var(--accent-ink); padding: .6rem 1rem; z-index: 50; }
 .skip:focus { top: 1rem; }

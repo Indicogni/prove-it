@@ -1,0 +1,2 @@
+theorem LinterSilenced.payout_small_have: axioms: propext, Quot.sound (within this file's allow-list)
+theorem LinterSilenced.payout_small_underscore: axioms: propext, Quot.sound (within this file's allow-list)

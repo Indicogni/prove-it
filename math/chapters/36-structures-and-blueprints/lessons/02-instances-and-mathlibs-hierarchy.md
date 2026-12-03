@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [group, noncomm_ring]
-constructs: []
+constructs: [extends, Group, CommGroup, Monoid, mul_inv_rev, inv_inv]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -23,7 +23,7 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back, and each has a job here. From {{lesson 36-01}}: a class's law fields hold proofs, and an instance without them does not elaborate; today you hand the same four proofs to Mathlib's own `Group`. From {{lesson 30-04}}: Lean finds that ℝ is a field by searching for instances; today you watch that search work backwards from a goal to an instance you wrote. From {{lesson 02-05}}: an instance decides what a numeral means at a type; today an instance decides what `*`, `1` and `⁻¹` mean for the square's rotations.
+Three cards come back, and each has a job here. From {{lesson 36-01}}: a class's law fields hold proofs, and an instance without them does not elaborate; today you hand the same four proofs to Mathlib's own {{name Group}}. From {{lesson 30-04}}: Lean finds that ℝ is a field by searching for instances; today you watch that search work backwards from a goal to an instance you wrote. From {{lesson 02-05}}: an instance decides what a numeral means at a type; today an instance decides what `*`, `1` and `⁻¹` mean for the square's rotations.
 
 In {{lesson 36-01}} you built `MyGroup` and proved facts from its laws. None of Mathlib's group lemmas could see them. This lesson connects your type to Mathlib's hierarchy of classes, and finds the edges of what that connection buys.
 
@@ -87,7 +87,7 @@ constructor:
     (mul_comm : ∀ (a b : G), a * b = b * a) : MyCommGroup G
 ```
 
-Two arguments: a whole `MyGroup G`, named `toMyGroup`, and one proof of `mul_comm`. Nothing else, and no copy of any law.
+Two arguments: a whole `MyGroup G`, named `toMyGroup`, and one proof of {{name mul_comm}}. Nothing else, and no copy of any law.
 :::
 
 :::misconception M68 src=math/chapters/36-structures-and-blueprints/demos/ExtendsParent.lean
@@ -119,7 +119,7 @@ The same file shows the same message with `[Group G]` in place of `[CommGroup G]
 
 You built `MyGroup` with three operations and four laws. Mathlib's `Group` is the class that its lemmas and tactics are written for, and it is built in steps: each class in a chain adds a few fields to a smaller class. The figure draws the chain, its projections as `demos/PrintGroup.lean` prints them, and where your four laws sit.
 
-:::figure I3605 caption="What you're looking at: Mathlib's chain from CommGroup down to Semigroup, the fields each class adds, the projection on each arrow, and where MyGroup's four laws sit; MulOneClass is a side branch of Monoid." misread="Group is one class with every law in it, as MyGroup is"
+:::figure I3605 caption="What you're looking at: Mathlib's chain from CommGroup down to Semigroup, the fields each class adds, the projection on each arrow (dashed: rebuilt from fields), and where MyGroup's four laws sit; MulOneClass is a side branch of Monoid." misread="Group is one class with every law in it, as MyGroup is"
 
 `demos/PrintGroup.lean` prints `Group` itself; here is what to read. The top shows the class and its one parent:
 
@@ -158,9 +158,20 @@ The output ends with two lines, `field notation resolution order`, which list wh
 
 Each prefix names a smaller class with its own lemmas. A *semigroup* is a type with an associative multiplication. A *monoid* is a semigroup with a `1` on both sides. A `DivInvMonoid` is a monoid that also has `⁻¹` (read "inverse", typed `\inv` or `\-1`) and `/`, with no law saying that `a⁻¹` undoes `a` yet: its laws only say what `/` and integer powers compute. A *group* is a `DivInvMonoid` in which `a⁻¹ * a = 1`: the `parents` line says `Group` extends `DivInvMonoid` and adds only `inv_mul_cancel`.
 
-Each step down this chain is a function, such as `Group.toDivInvMonoid` in the parents line, that reads the poorer structure out of the richer one; nothing is copied. {{lesson 30-04}} drew a chain of this kind for number systems:
+Each step is a function the search can apply, such as `Group.toDivInvMonoid`, from richer to poorer. Some steps read a parent stored whole (`Group` holds a `DivInvMonoid`); others rebuild a parent whose fields were flattened in (`Monoid.toSemigroup`, `CommGroup.toCommMonoid`). {{lesson 30-04}} drew a chain of this kind for number systems:
 
 :::figure I95 caption="What you're looking at: lesson 30-04's slice of the hierarchy for number systems, built like the group chain: each arrow reads 'every … is a …'; the accent arrow is the step its search took." misread="the hierarchy is OOP inheritance"
+
+:::fold Write something before opening: a parent that is not stored. `Monoid` lists `Semigroup` among its parents. Does a value of `Monoid M` hold a whole `Semigroup M` in a field?
+No. `demos/PrintGroup.lean` also prints `Monoid`, and its constructor reads:
+
+```lean src=math/chapters/36-structures-and-blueprints/demos/PrintGroup.lean
+  Monoid.mk.{u_2} {M : Type u_2} [toOne : One M] [toMul : Mul M] (mul_assoc : ∀ (a b c : M), a * b * c = a * (b * c))
+    (one_mul : ∀ (a : M), 1 * a = a) (mul_one : ∀ (a : M), a * 1 = a) [toNPow : NPow M]
+```
+
+Mathlib's `Monoid` lists `One` and `Mul` first, so `1` and `*` are stored. `Semigroup` and `MulOneClass` would bring `*` a second time, so Lean stores neither whole, only their laws, and `Monoid.toSemigroup` builds a `Semigroup M` from `*` and `mul_assoc` each time it is applied. `Group`'s constructor, by contrast, takes `[toDivInvMonoid : DivInvMonoid G]` whole.
+:::
 
 :::fold Write something before opening: extra data with defaults. The `Rot` instance in this lesson's example gives `mul`, `one`, `inv` and the four laws, and nothing else. Does `Rot` have a division?
 Yes, the default one. Here are the ten fields skipped above:
@@ -247,7 +258,7 @@ An *instance* is a value of a class that Lean registers for search. From here on
 #check mul_inv_rev
 ```
 
-`mul_inv_rev` asks for a `DivisionMonoid G`, another class every group belongs to (`demos/InstanceCards.lean` checks that Lean finds it). Nobody declared `Rot` one, and the example applies the lemma anyway:
+{{name mul_inv_rev}} asks for a `DivisionMonoid G`, another class every group belongs to (`demos/InstanceCards.lean` checks that Lean finds it). Nobody declared `Rot` one, and the example applies the lemma anyway:
 
 ```lean src=math/chapters/36-structures-and-blueprints/examples/RotGroup.lean
 theorem rot_mul_inv_rev (a b : Rot) : (a * b)⁻¹ = b⁻¹ * a⁻¹ :=
@@ -299,7 +310,7 @@ info: mul_inv_eq_iff_eq_mul.{u_3} {G : Type u_3} [Group G] {a b c : G} : a * b�
 #check mul_inv_eq_iff_eq_mul
 ```
 
-It turned the goal into `a * b = b * a`: commutativity, in disguise. In the square's eight symmetries, also a group, two moves do not always commute (`order_matters` in `demos/SquareMoves.lean`), so no proof from the group laws alone exists, and `group` uses nothing else. Only `cases a <;> cases b <;> rfl` closed the goal, by checking the sixteen pairs against `Rot`'s table. `decide` refused the free variables `a` and `b`, and `simp` found nothing to rewrite.
+It turned the goal into `a * b = b * a`: commutativity, in disguise. In the square's eight symmetries, also a group, two moves do not always commute (`order_matters` in `demos/SquareMoves.lean`), so no proof from the group laws alone exists, and `group` uses nothing else. Only `cases a <;> cases b <;> rfl` closed the goal, by checking the sixteen pairs against `Rot`'s table.
 
 The other edge is the class itself. Point `group` at the chapter's `MyGroup`, whose four laws are in scope:
 
@@ -357,7 +368,7 @@ The laws of `Rot` were proved by computing on four elements, so they say what `R
 :::
 
 :::from-math
-A commutative group is a group together with a proof that its operation commutes, and `extends` writes exactly that. Mathlib's hierarchy is the textbook chain semigroup, monoid, group, abelian group, with each step stored as a structure that holds the one before it.
+A commutative group is a group together with a proof that its operation commutes, and `extends` writes exactly that. Mathlib's hierarchy is the textbook chain semigroup, monoid, group, abelian group; a step holds the one before it whole unless parents overlap, as `Semigroup` and `MulOneClass` do inside `Monoid`.
 :::
 
 ## IN YOUR EDITOR

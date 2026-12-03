@@ -2,7 +2,7 @@
   "v": 1,
   "id": "M62",
   "belief": "`bv_decide` enumerates inputs / trusts an unverified SAT solver.",
-  "truth": "It bit-blasts to SAT; Lean checks the solver's certificate.",
+  "truth": "It bit-blasts the claim's negation to SAT; a checker that is proved sound in Lean checks the solver's certificate, so the solver is not trusted. The check runs as compiled code, and the proof's axiom list records that (23-03).",
   "placements": [
     {
       "lesson": "23-03"

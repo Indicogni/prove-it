@@ -1,0 +1,1 @@
+theorem ApplyWrongRule.editor_can_edit: axioms: sorryAx (uses sorry)

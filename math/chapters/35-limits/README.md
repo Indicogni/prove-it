@@ -22,9 +22,9 @@ def TendsTo' (a : ℕ → ℝ) (L : ℝ) : Prop := ∃ N, ∀ ε > 0, ∀ n ≥ 
 
 ## Before you start
 
-**Assumed knowledge:** chapters 30 to 34 (casts, `linarith`, `positivity`, `gcongr`, `Set`) and quantifier order from {{lesson 06-05}}. On paper: limits of sequences, continuity at a point, least upper bounds. If one is new to you, {{lesson 35-00}} teaches all three from zero; its first prediction tells you whether to skip it.
+**Assumed knowledge:** chapters 30 to 34 (casts, `linarith`, `positivity`, `gcongr`, `Set`) and quantifier order from {{lesson 06-05}}. On paper: limits of sequences, continuity at a point, least upper bounds. If one is new to you, {{lesson 35-00}} teaches all three from zero; skip it only if you answer all four of its predictions correctly, each at 90 % confidence or more.
 
-**Time:** about {{time 35 code}} on the Code lens, {{time 35 math}} on the Math lens and {{time 35 both}} on Both.
+**Time:** about {{time 35 code}} on the Code lens, {{time 35 math}} on the Math lens and {{time 35 both}} on Both, generated from the lessons' estimates. Lesson 35-00 counts on the Code lens and on Both.
 
 ## Who finds this chapter hard, and why
 
@@ -41,8 +41,8 @@ def TendsTo' (a : ℕ → ℝ) (L : ℝ) : Prop := ∃ N, ∀ ε > 0, ∀ n ≥ 
 | 35-01 | Your own definition of a limit | `TendsTo`; 1/(n + 1) tends to 0; where the cast goes |
 | 35-02 | Limit laws by hand | the ε/2 budget; assembling limits; the squeeze |
 | 35-03 | Uniqueness and boundedness | one limit at most; head and tail; no limit |
-| 35-04 | Mathlib's limits | filters; the bridge; `filter_upwards` |
-| 35-05 | Continuity and big theorems as tools | uniform continuity; intermediate values; monotone convergence |
+| 35-04 | Mathlib's limits | filters; the bridge; `filter_upwards`; limits by composition |
+| 35-05 | Continuity and big theorems as tools | uniform continuity; intermediate values; `fun_prop`; monotone convergence |
 
 Lessons 35-01 to 35-05 each have a Warm-up, a Core and a read-the-proof-state item. Also here: the review (`35-review`), two AI items (`35-ai1`, `35-ai2`), and Gate 35 with its twin, where you write the definition from prose.
 

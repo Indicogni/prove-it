@@ -1,0 +1,3 @@
+theorem SimpOnlyAddZero.log_length: axioms: propext, sorryAx (uses sorry)
+theorem SimpOnlyAddZero.log_length_add_zero: axioms: propext (within this file's allow-list)
+theorem SimpOnlyAddZero.log_length_append_nil: axioms: propext (within this file's allow-list)

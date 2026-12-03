@@ -1,0 +1,2 @@
+def ToyKeyTested.decrypt: axioms: propext (within the allow-list)
+def ToyKeyTested.encrypt: axioms: propext (within the allow-list)

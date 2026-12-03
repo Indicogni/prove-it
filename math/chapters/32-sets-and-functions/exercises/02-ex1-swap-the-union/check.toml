@@ -7,4 +7,4 @@ goal         = "pass"
 locked       = ["union_swap_sub", "diff_sub_self"]
 witness      = "none reason=no hypotheses: each inclusion holds for all sets of any type"
 hypotheses   = "all-used"
-tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "hint"]
+tactics_deny = ["aesop", "tauto", "simp", "simp_all", "simpa", "grind", "try?", "simp?", "exact?", "apply?", "hint"]

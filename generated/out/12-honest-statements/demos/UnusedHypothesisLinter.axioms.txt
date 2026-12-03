@@ -1,0 +1,1 @@
+theorem UnusedHypothesisLinter.payout_small: axioms: propext, Quot.sound (within this file's allow-list)

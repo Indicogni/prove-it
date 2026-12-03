@@ -5,7 +5,8 @@
 Lesson 21-05 (M43, a preview of 40-02). The service keeps its most recent error messages, at
 most `cap` of them, and drops the oldest when asked. `dropOldest` matches on `r.events` and must
 prove that the rest still fits. Read the facts `omega` lists: does it know that `r.events` is the
-list it took apart? `dropOldest'` matches on `r` itself, the list and its proof together.
+list it took apart? `dropOldest'` matches on `r` itself, the list and its proof together;
+`dropOldestEq` matches on `r.events` and names the equation, `match h :` (21-01).
 -/
 namespace MatchForgets
 
@@ -45,6 +46,21 @@ def Recent.dropOldest' {cap : Nat} (r : Recent cap) : Recent cap :=
       fits := by
         simp at h -- @at g1
         omega }
+
+def Recent.dropOldestEq {cap : Nat} (r : Recent cap) : Recent cap :=
+  match h : r.events with
+  | [] => r
+  | _ :: rest =>
+    { events := rest
+      fits := by
+        have := r.fits
+        rw [h] at this
+        simp at this
+        omega }
+
+/-- info: ["timeout", "reset"] -/
+#guard_msgs in
+#eval (Recent.dropOldestEq (⟨["refused", "timeout", "reset"], by decide⟩ : Recent 3)).events
 
 /-- info: ["timeout", "reset"] -/
 #guard_msgs in

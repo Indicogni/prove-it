@@ -1,0 +1,3 @@
+def LengthCapOverflow.decodeFrame: axioms: none (within this file's allow-list)
+def LengthCapOverflow.encodeFrame: axioms: none (within this file's allow-list)
+def LengthCapOverflow.takeExact: axioms: none (within this file's allow-list)

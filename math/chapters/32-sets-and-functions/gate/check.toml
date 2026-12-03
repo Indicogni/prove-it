@@ -12,6 +12,6 @@ witness_applies = { comp_witness = "comp_injective", leftInverse_witness = "righ
 hypotheses      = "all-used"
 axioms          = "standard"
 axioms_by_name  = { comp_injective = "constructive", cantor_bool = "constructive", rightInverse_of_leftInverse = "constructive" }
-tactics_deny    = ["aesop", "tauto", "simp", "simp_all", "simp?", "exact?", "apply?", "rw?", "hint", "norm_num"]
+tactics_deny    = ["aesop", "tauto", "simp", "simp_all", "simpa", "grind", "try?", "simp?", "exact?", "apply?", "rw?", "hint", "norm_num"]
 hidden          = "Hidden.lean"
 banned          = "gate"

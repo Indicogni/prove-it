@@ -39,13 +39,13 @@ answer: x) Assume the user is an editor, and show that this leads to a contradic
 - w: "Not editor" can be read as "if the user is an editor, then something impossible". That is an implication, and you already know the first move on an implication goal: assume its premise.
 
 **05-03-b.** Every user is an owner, an editor or a viewer: `h : owner ∨ editor ∨ viewer`. You type `rcases h with hOwner | hEditor | hViewer`. How many goals are open after that line?
-answer: {{fact 05-connectives/examples/RoleSplit#s1 goals_after}}
+answer: 3
 
 
 ## 05-04 · If and only if
 
 **05-04-a.** The goal is `p ↔ q`. You type `constructor`. How many goals are open after it?
-answer: {{fact 05-connectives/demos/IffGoals#a1 goals_after}}
+answer: 2
 
 
 **05-04-b.** After that `constructor`, you type `intro hp` once. Which goals does it change?

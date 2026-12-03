@@ -119,6 +119,13 @@ def alreadyDeclared? (text : String) : Option String := do
 def waitingHiddenLine : String :=
   "the hidden checks use your theorems and definitions, so they are judged once the problems above are fixed"
 
+/-- A line that is only the GAP marker (a `meta` item's `-- GAP` placeholder): no answer on it. A
+line with code before the marker is an answer that kept its marker. -/
+def bareMarker (l : String) : Bool :=
+  Gap.isPlaceholder l && Text.isBlank ((l.splitOn "--").headD "")
+
+#guard bareMarker "  -- GAP" && bareMarker "--GAP" && !bareMarker "  rfl -- GAP" && !bareMarker "  sorry -- GAP"
+
 /-- Refine one file's findings (see the module doc). `starter` is "a GAP marker is left";
 `learnerLines` are the learner file's lines; `shippedPass` is "the item's `expect` is `pass`", under which
 a clean file whose only markers are in `-- @shipped` regions is in its starter state; `exempt` are
@@ -149,6 +156,26 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
   if let some oc := fs.find? isOpenComment then
     fs := (fs.filter fun f => f.check != .hiddenChecks && f.check != .witnesses).push
       (Finding.mk' .hiddenChecks .fail s!"the hidden checks did not run: the comment or string left open before line {oc.line.getD 0} hides them from Lean")
+  -- a locked theorem that is in the file but did not elaborate (a heartbeat error stops Lean
+  -- before it adds the theorem) is not missing: name its line and Lean's error
+  -- (open-23-engine-requests §4 a)
+  fs := fs.map fun f =>
+    if f.check == .statementLock && f.status == .fail && f.message.startsWith "no theorem named `" then
+      let n := (f.message.splitOn "`").getD 1 ""
+      let short := (n.splitOn ".").getLastD n
+      let isDecl := fun (l : String) => match ((Text.trim l).splitOn " ").filter (· != "") with
+        | kw :: x :: _ => (kw == "theorem" || kw == "lemma") && (x == short || x.endsWith ("." ++ short))
+        | _ => false
+      match learnerLines.findIdx? isDecl with
+      | some i =>
+        let ln := i + 1
+        let nextDecl := ((List.range learnerLines.size).find? fun j => j > i &&
+          ["theorem ", "lemma ", "def ", "example", "end ", "-- <<< GAP"].any fun pre => (Text.trim learnerLines[j]!).startsWith pre).getD learnerLines.size
+        match (w.errors .learner).find? fun m => m.severity == "error" && ln ≤ m.range.line && m.range.line ≤ nextDecl with
+        | some m => { f with message := s!"`{short}` is in your file (line {ln}), but Lean stopped on it with an error, so it was not added: {(m.text.splitOn "\n").headD ""} (line {m.range.line}); fix that error", line := some ln }
+        | none => f
+      | none => f
+    else f
   let learnerAxiomFails := fs.filter fun f => f.check == .axioms && f.status == .fail
   -- a changed statement, or binders the hidden checks cannot pass (statement-lock advice)
   let statementFails := fs.any fun f => f.check == .statementLock && f.status != .pass
@@ -161,14 +188,19 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
       if clean then
         -- every answer is in and works, but a marker is left (§7.6); a `-- @shipped` region of an
         -- item whose starter is meant to pass (a correct AI item) is the item as shipped
-        -- a region holding only its marker (a `meta` item's `-- GAP` comment line) is unanswered
-        for r in left.filter fun r => (scan.body r).any fun l => !Text.isBlank l && !Gap.isPlaceholder l do
+        -- a region holding only its marker (a `meta` item's `-- GAP` comment line) is unanswered;
+        -- any other line, a one-line answer that kept its marker (`rfl -- GAP`) included, is an
+        -- answer (open-21-02-one-line-marker: it read as an untouched starter, "expected sorry,
+        -- got pass")
+        for r in left.filter fun r => (scan.body r).any fun l => !Text.isBlank l && !bareMarker l do
           unless shippedPass && r.shipped do
             fs := fs.push (Finding.mk' .markers .fail (Gap.markerLeftMessage r.id) (line := some r.openLine))
       else
         progress := progressLine scan ((fs.filter fun f => f.check == .statementLock && f.status == .fail).filterMap (·.line)) exempt
         -- the `sorry` of a gap that still has its marker is the starter's, not a finding
-        let unfinished := fun (l : Nat) => (regionOf? scan l).any scan.hasMarker
+        -- (a `-- @shipped` region holds the teammate's statement as submitted: it is judged as it
+        -- is, so a review's `survives` starter keeps its mutation verdict)
+        let unfinished := fun (l : Nat) => (regionOf? scan l).any fun r => scan.hasMarker r && !r.shipped
         -- and so is a vocabulary or mutation verdict on a statement or definition whose gap still has
         -- its marker: it judges the starter's `sorry` (open-CP3S-requests §2)
         fs := fs.filter fun f =>

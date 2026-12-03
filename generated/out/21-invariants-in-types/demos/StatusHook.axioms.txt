@@ -1,0 +1,2 @@
+def StatusHook.statusOf: axioms: sorryAx (uses sorry)
+def StatusHook.statusOfLine: axioms: propext, Quot.sound (within this file's allow-list)

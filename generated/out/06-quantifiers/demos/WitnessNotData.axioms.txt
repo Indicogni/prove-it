@@ -1,0 +1,1 @@
+theorem WitnessNotData.not_all_zero: axioms: none (within the allow-list)

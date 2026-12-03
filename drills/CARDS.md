@@ -1034,8 +1034,8 @@
 **A:** By absence: the import list leaves out the module, and the grader checks the names are absent. Mathlib states results several ways and keeps old names as aliases, so a name list leaks.
 
 ### 33-04-33-04-a
-**Q:** `7 % 4` and `(7 : ZMod 4)`: what is the type of each, and what does `= 3` mean for each?
-**A:** `7 % 4 : ℕ` is the number 3; `(7 : ZMod 4)` is an element of `ZMod 4` that equals 3 there. `ZMod.natCast_eq_natCast_iff'` links them.
+**Q:** `7 % 4`, `(7 : ZMod 4)` and `7 ≡ 3 [MOD 4]`: what is each, and what links them?
+**A:** `7 % 4 : ℕ` is the number 3; `(7 : ZMod 4)` is an element of `ZMod 4` that equals 3 there; `7 ≡ 3 [MOD 4]` is a statement, `Nat.ModEq`, that unfolds to `7 % 4 = 3 % 4`. The cast lemmas `ZMod.natCast_eq_natCast_iff'` and `ZMod.natCast_eq_natCast_iff` link the element to the remainder and to the congruence.
 
 ### 33-04-33-04-b
 **Q:** What does `interval_cases` need before it splits a natural number r?

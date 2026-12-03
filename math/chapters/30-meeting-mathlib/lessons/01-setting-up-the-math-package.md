@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [use, by_contra, push Not]
-constructs: [ℕ, ℤ, ℚ, ℝ, Nat, import Mathlib.…]
+constructs: ["ℕ", "ℤ", "ℚ", "ℝ", Nat, "import Mathlib.…", "^"]
 requires: []
 lens: both
 lab: tactic-predictor
@@ -194,7 +194,7 @@ The other three number systems come the same way:
 | `ℝ` | "R" | `\R` | `Real`, the real numbers |
 :::
 
-Chapter 31 shows how they relate to each other.
+Chapter 31 shows how they relate to each other. Powers are written with `^`, read "to the power" and typed `^`: `a ^ 2` is `a * a`, and the statements of this branch write their squares that way. Your own proof lines may write it too.
 
 ### Where a tactic comes from
 

@@ -1,0 +1,3 @@
+def IndexCheck.lastPushed: axioms: propext (within this file's allow-list)
+theorem IndexCheck.pushed_bound_omega: axioms: sorryAx (uses sorry)
+theorem IndexCheck.pushed_bound_simp: axioms: propext (within this file's allow-list)

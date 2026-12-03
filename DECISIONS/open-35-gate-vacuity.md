@@ -24,3 +24,12 @@ and the same for `35-ai2` with `noncomputable def recip`. `Prove.referenceObject
 **What the chapter does now.** The gate builder copied each of the twelve mutants (`math/solutions/chapters/35-limits/gate/mutants/M1`–`M6`, `gate/twin/mutants/M1`–`M6`) over the starter on a scratch copy and ran `./prove --root <copy> check --gate 35 [--twin]`: every one is refused for the reason its `WHAT.md` states (AUDIT-LOG/35.md, gate entry).
 
 **Request.** Scan `math/solutions/chapters/*/gate[/twin]` as well (target `math/chapters/<ch>/gate[/twin]`), with `PROVE_MATH_JOBS` respected.
+
+## Integrator, branch fixes (2026-12-02)
+
+§2: the CI `math` job runs the Gate 35 attacks (`gate-attacks.mjs --math`).
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: resolved: `noncomputable def` (and `protected def`) objects are found; real-valued objects need no `noncomputable section` any more.
+- Consequence applied by the engine owner: with `noncomputable def recip` now listed, the listing variant of `35-02-ex2` is `b = recip ∨ b = late`; `math/solutions/chapters/35-limits/exercises/02-ex2-the-squeeze/vacuity/ListsObjects.lean` refutes `holds_const` at x = 1 for both objects (`./prove dev vacuity 35-02-ex2`: every variant caught).

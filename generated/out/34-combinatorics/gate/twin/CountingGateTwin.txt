@@ -1,4 +1,4 @@
-34-gate-twin  CountingGateTwin.lean  (theorem sum_sq, theorem row_sum_double, theorem holds_ref, theorem holds_zero, theorem kills_m1, theorem kills_single, theorem kills_m2, theorem kills_m3, theorem holds_family, theorem kills_family, theorem all_odd_even_card, def SharesRemainder)
+34-gate-twin  CountingGateTwin.lean  (theorem sum_sq, theorem row_sum_double, theorem holds_ref, theorem holds_zero, theorem kills_m1, theorem kills_single, theorem kills_m2, theorem kills_m3, theorem holds_family, theorem kills_family, theorem places_counted_two_ways, theorem all_odd_even_card, def SharesRemainder)
 elaborated: no errors
 math/chapters/34-combinatorics/gate/twin/CountingGateTwin.lean:32:4: warning: declaration uses `sorry`
 math/chapters/34-combinatorics/gate/twin/CountingGateTwin.lean:42:8: warning: declaration uses `sorry`
@@ -12,4 +12,5 @@ math/chapters/34-combinatorics/gate/twin/CountingGateTwin.lean:90:8: warning: de
 math/chapters/34-combinatorics/gate/twin/CountingGateTwin.lean:96:8: warning: declaration uses `sorry`
 math/chapters/34-combinatorics/gate/twin/CountingGateTwin.lean:103:8: warning: declaration uses `sorry`
 math/chapters/34-combinatorics/gate/twin/CountingGateTwin.lean:112:8: warning: declaration uses `sorry`
+math/chapters/34-combinatorics/gate/twin/CountingGateTwin.lean:124:8: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry); fill the GAP regions next

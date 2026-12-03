@@ -143,7 +143,7 @@ theorem compile_exec (env : Env) (e : Expr) (rest : List Instr) (stk : Stack) :
   | lit n => rfl
   | var x => rfl
   | bin op a b iha ihb =>
-    simp only [compile, List.append_assoc, List.cons_append, iha, ihb]
+    simp only [compile, List.append_assoc, List.singleton_append, iha, ihb]
     rfl
   | cond c a b t e iha ihb iht ihe =>
     simp only [compile, List.append_assoc, iha, ihb, iht, ihe]

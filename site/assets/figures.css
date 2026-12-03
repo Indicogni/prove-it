@@ -81,6 +81,8 @@ pre .ln-badge { margin-left: .9em; padding: 0 .4rem; font-size: .6rem; line-heig
 .figure { margin: 0 0 1.75rem; min-width: 0; }
 .fig-art { border: 1px solid var(--rule); border-radius: 10px; padding: .75rem; background: var(--paper); overflow-x: auto; position: relative; }
 .fig-art svg { display: block; width: 100%; height: auto; max-height: 34rem; }
+/* A tall figure (fig-tall: taller than 1.6 times its width) keeps its text size: no height cap, a width cap instead. */
+.fig-tall .fig-art svg { max-height: none; max-width: 22rem; margin: 0 auto; }
 /* Goal trees draw at their own size (13 px text) and scroll sideways when wider than the page. */
 .tree-wide svg { width: auto; max-width: none; max-height: none; }
 .fig.goal-tree text { font-size: 13px; }
@@ -157,6 +159,7 @@ td.cc code, th.cc code { white-space: pre; overflow-wrap: normal; }
 .fig-gen .fig-art svg { max-height: none; max-width: 40rem; margin: 0 auto; }
 .fig-map-dot { fill: none; stroke: var(--muted); stroke-width: 1.2; }
 .fig-map-dot.ess { fill: var(--accent); stroke: var(--accent); }
+.fig-map-dot.plan { stroke-dasharray: 1.6 1.4; opacity: .55; }
 .fig-map-dot.off { opacity: .15; }
 .fig-map a:hover text, .fig-map a:focus text { fill: var(--accent); text-decoration: underline; }
 .fig-filter { margin: .5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -167,3 +170,27 @@ td.cc code, th.cc code { white-space: pre; overflow-wrap: normal; }
 .out-key { margin: 0; padding: .3rem 1rem .5rem; display: flex; align-items: center; gap: .5rem; }
 .ol-ck-k { display: inline-block; width: 3px; height: 1rem; background: var(--accent); }
 .iv-lab { font: italic .78rem var(--sans); color: var(--accent); white-space: nowrap; margin-left: .75rem; }
+/* Blueprint graphs (:::deps, Blueprint Viewer): layers top to bottom, the main theorem first. Status
+   is a word and a glyph, and the border style repeats it: solid proved, dashed sorry, dotted blocked. */
+.bp-title { font-weight: 600; margin: 0 0 .5rem; }
+.bp-stage { position: relative; margin: 0 0 1rem; }
+.bp-h { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin: 0 0 .5rem; }
+.bp-h .path { overflow-wrap: anywhere; }
+.bp-layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+.bp-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.bp-node { position: relative; z-index: 1; flex: 0 1 15rem; min-width: 0; padding: .4rem .6rem; border: 2px solid var(--good); border-radius: 8px; background: var(--paper); font-size: .88rem; }
+.bp-node.st-sorry { border-style: dashed; border-color: var(--warn); }
+.bp-node.st-blocked { border-style: dotted; border-color: var(--muted); }
+.bp-n { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; }
+.bp-name { overflow-wrap: anywhere; font-weight: 600; }
+.bp-st { font: 600 .66rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--good); white-space: nowrap; }
+.st-sorry .bp-st { color: var(--warn); }
+.st-blocked .bp-st { color: var(--muted); }
+.bp-uses, .bp-waits { margin: .2rem 0 0; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.bp-stmt summary { cursor: pointer; font-size: .78rem; color: var(--muted); }
+.bp-stmt pre { margin: .3rem 0 0; font-size: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Name Forge's static view: the statements, then the names behind folds. */
+.nf-targets { padding-left: 1.4rem; }
+.nf-targets pre, .nf-type-box { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
+.nf-table code.nf-type { white-space: pre-wrap; font-size: .8rem; }
+.emo-w { color: var(--muted); font-style: italic; }

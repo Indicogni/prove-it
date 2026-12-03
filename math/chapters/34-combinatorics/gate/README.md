@@ -25,15 +25,27 @@ counterpart, that 0, 1, …, n − 1 share no remainder mod `n` (`kills_family`)
 says something else makes one of them false. Remainders are the ones from school, from 0 to
 `n − 1`, negative numbers included: -3 leaves remainder 2 after division by 5.
 
-Part 4. In a finite graph whose degrees add up to an even number `2 * m`, the vertices of odd
-degree come in an even number. This is the parity half of the odd-degree law ("every finite graph
-has an even number of vertices of odd degree"): the other half, the handshake identity that the
-degrees add up to twice the number of edges, is supplied as the hypothesis `hs`, and you do not
-prove it here. What is left is a parity argument about a sum of natural numbers: write the count
-of odd-degree vertices as a sum of ones and zeros, and take the degree sum mod 2. Lesson 34-04
-works the same argument on a finite set of numbers (`examples/OddCount.lean`): `Finset.card_filter`
-for the count, a per-term bridge from "1 if odd, else 0" to the remainder mod 2 (`by_cases`,
-`Nat.odd_iff`, `Nat.not_odd_iff_even`), and `Finset.sum_nat_mod` for the sum.
+Part 4. The odd-degree law ("every finite graph has an even number of vertices of odd degree"),
+in its two halves.
+
+Part 4a, the handshake identity by double counting. Take a finite set of edges, each with two
+ends in a finite set of vertices; the edges are any finite set, and `ends e` is the set of the two
+ends of `e`. The degree of a vertex is the number of edges it ends. Prove that the degrees add up
+to twice the number of edges, by counting the pairs (vertex, edge it ends) two ways: vertex by
+vertex, and edge by edge. Lesson 34-04 works the same count on the pairs `(x, A)` with `x ∈ A`
+(`examples/PairsTwoWays.lean`): `Finset.card_filter` to write each count as a sum of ones and
+zeros, `Finset.sum_comm` to swap the two sums, then `Finset.sum_ite_mem` and
+`Finset.card_eq_sum_ones` to read off one edge's count.
+
+Part 4b, the parity half. In a finite graph whose degrees add up to an even number `2 * m`, the
+vertices of odd degree come in an even number. The graph is Mathlib's `SimpleGraph`, and its
+handshake identity is supplied as the hypothesis `hs`: its proof needs the library's edges as
+unordered pairs (`Sym2`), which the lessons do not teach, and Part 4a has you do the same count on
+edges you can see. What is left is a parity argument about a sum of natural numbers: write the
+count of odd-degree vertices as a sum of ones and zeros, and take the degree sum mod 2. Lesson
+34-04 works the same argument on a finite set of numbers (`examples/OddCount.lean`):
+`Finset.card_filter` for the count, a per-term bridge from "1 if odd, else 0" to the remainder mod
+2 (`by_cases`, `Nat.odd_iff`, `Nat.not_odd_iff_even`), and `Finset.sum_nat_mod` for the sum.
 
 This is a stage IV gate: the file supplies the interface and the statements; you write the
 definition of part 3 and every proof.
@@ -50,12 +62,15 @@ definition of part 3 and every proof.
 | `CountingGate.lean` | `CountingGate` | `kills_m1`, `kills_single`, `kills_m2`, `kills_m3` | `¬ SharesResidue {0, 1, 2} 3`, `¬ SharesResidue {7} 1`, `¬ SharesResidue {2, 3} 2`, `¬ SharesResidue {-1, 1} 3` | prove (kill) |
 | `CountingGate.lean` | `CountingGate` | `holds_family` | `(s : Finset ℤ) (n : ℕ) (hn : 0 < n) (hs : n < s.card) : SharesResidue s n` | prove (kill) |
 | `CountingGate.lean` | `CountingGate` | `kills_family` | `(n : ℕ) : ¬ SharesResidue ((Finset.range n).image (fun i : ℕ => (i : ℤ))) n` | prove (kill) |
+| `CountingGate.lean` | `CountingGate` | `ends_counted_two_ways` | `{V E : Type} [DecidableEq V] (verts : Finset V) (edges : Finset E) (ends : E → Finset V) (hsub : ∀ e ∈ edges, ends e ⊆ verts) (htwo : ∀ e ∈ edges, (ends e).card = 2) : ∑ v ∈ verts, (edges.filter (fun e => v ∈ ends e)).card = 2 * edges.card` | prove |
 | `CountingGate.lean` | `CountingGate` | `odd_degree_even` | `{V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (m : ℕ) (hs : ∑ v, G.degree v = 2 * m) : Even (Finset.univ.filter (fun v => Odd (G.degree v))).card` | prove |
 
 Readings: `∑ i ∈ s, f i` is "the sum over `i` in `s` of `f i`" (34-02); `n.choose k` is "n choose
 k" (34-05); `s.card` is "the size of `s`" (34-01); `(Finset.range n).image g` is the finite set
 of the values `g 0`, …, `g (n − 1)`; `Finset.univ.filter p` is the finite set of the vertices
-that satisfy `p`. In Part 4, `[Fintype V]` is a real hypothesis (the graph has finitely many
+that satisfy `p`; `edges.filter (fun e => v ∈ ends e)` is the finite set of the edges that `v`
+ends, so its size is the degree of `v`. In Part 4a, `[DecidableEq V]` lets Lean decide `v ∈ ends
+e`. In Part 4b, `[Fintype V]` is a real hypothesis (the graph has finitely many
 vertices), while `[DecidableRel G.Adj]` is bookkeeping that lets Lean decide adjacency; classically
 every relation has it (34-04).
 
@@ -96,11 +111,12 @@ against the locked statements, and in detail:
   true fails `kills_m1`; one that is always false fails `holds_ref`; one that lists the named sets
   fails `holds_family`.
 - Hidden checks apply each law at concrete values (the first ten odd numbers, row 10 of Pascal's
-  triangle, the numbers 0 to 6 mod 6 and mod 7, the graph with two vertices and no edge), and
-  derive from part 4 that a graph whose degrees add up to `2 * m` never has exactly one vertex of
-  odd degree. Hidden
-  witnesses apply `holds_family` to six integers and five remainders, and `odd_degree_even` to
-  the graph with two vertices and one edge, so the hypotheses can hold.
+  triangle, the numbers 0 to 6 mod 6 and mod 7, the graph with two vertices and no edge), derive
+  from part 4a that edges with two ends each never have degrees adding up to 7, and derive from
+  part 4b that a graph whose degrees add up to `2 * m` never has exactly one vertex of odd
+  degree. Hidden witnesses apply `holds_family` to six integers and five remainders,
+  `ends_counted_two_ways` to the triangle (three edges on three vertices), and `odd_degree_even`
+  to the graph with two vertices and one edge, so the hypotheses can hold.
 - The tactic policy of lesson 34-05.
 - In a gate, `axiom`, `set_option`, `native_decide` and the other constructs of AUTHORING §7.9 are
   refused in your regions.
@@ -114,8 +130,7 @@ job; both are still being brought up, and until they land no sandboxed verdict i
 (lesson 12-05).
 
 If a line of yours states a sum, write it as `(Finset.range n).sum f`; it is the same sum as
-`∑ i ∈ Finset.range n, f i` (34-02 shows the two forms side by side). The checker does not yet accept `^`
-in lines you write either: rewrite with `pow_succ` rather than stating a power in a `have`.
+`∑ i ∈ Finset.range n, f i` (34-02 shows the two forms side by side).
 
 The paper item for this gate is `PAPER.md`; its rubric is "34-gate paper rubric" in
 `math/chapters/34-combinatorics/HINTS.md`. If the gate fails, read which check and which theorem

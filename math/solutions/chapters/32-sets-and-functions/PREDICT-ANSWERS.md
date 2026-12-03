@@ -28,7 +28,7 @@ answer: x) It fails: to `tauto`, `x ∈ s ∩ (t ∪ u)` is one statement, not a
 - w: `tauto` reasons classically when it needs to: its proofs can rest on `Classical.choice`, as this lesson's axiom lists show. Its failure here has another cause: it never sees a connective to work on.
 
 **32-02-b.** Read `∩` on membership as "and", `∪` as "or". One direction of the law has the goal `x ∈ s ∩ t ∪ s ∩ u → x ∈ s ∩ (t ∪ u)` (Lean drops the brackets around each `∩`). You type `rintro (⟨hs, ht⟩ | ⟨hs, hu⟩)`. How many goals are open after that line?
-answer: {{fact 32-sets-and-functions/examples/DistribByHand#d6 goals_after}}
+answer: 2
 
 
 ## 32-03 · Functions

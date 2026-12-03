@@ -1,0 +1,1 @@
+opaque OpaqueNoAxiom.noValue: axioms: sorryAx (uses sorry)

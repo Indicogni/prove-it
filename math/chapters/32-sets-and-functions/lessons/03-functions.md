@@ -107,7 +107,7 @@ So membership in an image is an `∃`, which hides its witness until you open it
 #check Set.mem_image f s y
 ```
 
-`Set.mem_image_of_mem` builds an image membership from one input; `Set.range f`, the image of every input, holds the outputs hit at all. The image also moves a set to another type. {{lesson 32-01}} found that a set of naturals is not a `Set ℝ`; its image under the cast from ℕ to ℝ is one:
+{{name Set.mem_image_of_mem}} builds an image membership from one input; `Set.range f`, the image of every input, holds the outputs hit at all. The image also moves a set to another type. {{lesson 32-01}} found that a set of naturals is not a `Set ℝ`; its image under the cast from ℕ to ℝ is one:
 
 ```lean
 /-- info: Nat.cast '' s : Set ℝ -/
@@ -128,7 +128,7 @@ theorem mem_preimage_same (f : α → β) (t : Set β) (a : α) : a ∈ f ⁻¹'
   ⟨fun h => h, fun h => h⟩
 ```
 
-`a ∈ f ⁻¹' t` and `f a ∈ t` are one statement (`Set.mem_preimage`), so each direction is `fun h => h`, and no inverse function appears. A law about preimages alone often holds by definition for that reason; a law that mixes images and preimages needs a chase, because the image brings an `∃`.
+`a ∈ f ⁻¹' t` and `f a ∈ t` are one statement ({{name Set.mem_preimage}}), so each direction is `fun h => h`, and no inverse function appears. A law about preimages alone often holds by definition for that reason; a law that mixes images and preimages needs a chase, because the image brings an `∃`.
 
 :::figure I101 caption="What you're looking at: doubling pushes a set s forward to its image; squaring pulls a set t back to its preimage, where 4 is hit twice and 5 by nothing." misread="preimage is an inverse function"
 

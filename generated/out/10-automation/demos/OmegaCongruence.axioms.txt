@@ -1,0 +1,1 @@
+theorem OmegaCongruence.f_eq: axioms: sorryAx (uses sorry)

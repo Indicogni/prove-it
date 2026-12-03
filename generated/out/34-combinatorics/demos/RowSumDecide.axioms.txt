@@ -1,0 +1,1 @@
+theorem RowSumDecide.row_thirty: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [ext, subst]
-constructs: ["{x : α // p x}", ".val", ".property"]
+constructs: ["{x : α // p x}", ".val", ".property", abbrev]
 requires: []
 lens: both
 lab: proof-theater
@@ -111,7 +111,7 @@ constructor:
 #print Subtype
 ```
 
-`Subtype` is a structure ({{lesson 02-01}}) with two fields. `Subtype.val` is the value, here a number. `Subtype.property` is a proof that the value has the property `p`. Its type, `p self.val`, mentions the first field: the second field's type depends on the first one's value. `self` is the value being taken apart. So a value of `Port` is a pair `⟨n, h⟩`, built with the anonymous constructor of {{lesson 02-01}}, where `h : n < 65536`. You take it apart with the two fields; `p.val` is read "the value of `p`", and `p.property` is read "its proof":
+`Subtype` is a structure ({{lesson 02-01}}) with two fields. {{name Subtype.val}} is the value, here a number. {{name Subtype.property}} is a proof that the value has the property `p`. Its type, `p self.val`, mentions the first field: the second field's type depends on the first one's value. `self` is the value being taken apart. So a value of `Port` is a pair `⟨n, h⟩`, built with the anonymous constructor of {{lesson 02-01}}, where `h : n < 65536`. You take it apart with the two fields; `p.val` is read "the value of `p`", and `p.property` is read "its proof":
 
 ```lean
 /-- info: Subtype.val.{u} {α : Sort u} {p : α → Prop} (self : Subtype p) : α -/

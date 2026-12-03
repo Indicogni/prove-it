@@ -1,0 +1,2 @@
+def MidSafeKernelEight.midSafe8: axioms: propext (within this file's allow-list)
+theorem MidSafeKernelEight.midSafe8_in_range: axioms: propext, Quot.sound (within this file's allow-list)

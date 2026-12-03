@@ -35,11 +35,14 @@ open Common System
 region after it), and whether it encloses the header. -/
 def defRegion? (scan : Gap.GapScan) (n : String) : Option (Gap.GapRegion × Nat) := do
   let short := (n.splitOn ".").getLastD n
-  let l ← (List.range scan.lines.size).find? fun i =>
-    match ((Mutation.tokens scan.lines[i]!).map (·.text)).toList.dropWhile (["protected", "noncomputable", "@"].contains ·) with
-    | "def" :: x :: _ => x == short || x.endsWith ("." ++ short)
-    | "abbrev" :: x :: _ => x == short || x.endsWith ("." ++ short)
-    | _ => false
+  let declared := fun (i : Nat) =>
+    match ((Mutation.tokens scan.lines[i]!).map (·.text)).toList.dropWhile (["protected", "noncomputable", "private", "@"].contains ·) with
+    | "def" :: x :: _ | "abbrev" :: x :: _ => some x
+    | _ => none
+  -- the full name first, then the short name as written, then any `X.short`: `CachedStore.put` is
+  -- never `Model.put` (open-25-gate §3 c)
+  let tries : List (String → Bool) := [fun x => x == n || x.endsWith ("." ++ n), (· == short), (·.endsWith ("." ++ short))]
+  let l ← tries.findSome? fun ok => (List.range scan.lines.size).find? fun i => (declared i).any ok
   let ln := l + 1
   match scan.regions.find? (fun r => r.openLine < ln && ln < r.closeLine) with
   | some r => some (r, ln)
@@ -107,6 +110,20 @@ def headerBinders (solution n : String) : Array String := Id.run do
     for w in (inner.splitOn " ").filter (· != "") do out := out.push w
   return out
 
+/-- Every binder name of `def <n>`'s header line, explicit, implicit and instance (`cap` and `q`
+for `def Full {cap : Nat} (q : BoundedQueue cap)`). -/
+def headerParamNames (solution n : String) : Array String := Id.run do
+  let some scan := (Gap.scan solution).toOption | return #[]
+  let some (_, ln) := defRegion? scan n | return #[]
+  let l := (scan.lines[ln - 1]!.splitOn ":=").headD ""
+  let mut out := #[]
+  for o in ["(", "{", "["] do
+    for seg in (l.splitOn o).drop 1 do
+      if (seg.splitOn ":").length < 2 then continue
+      for w in (((seg.splitOn ":").headD "").splitOn " ").filter (· != "") do
+        unless out.contains w do out := out.push w
+  return out
+
 /-- The type of the first explicit binder of `def <n>` (`Nat → Nat` for `(s : Nat → Nat)`). -/
 def firstBinderType (solution n : String) : String := Id.run do
   let some scan := (Gap.scan solution).toOption | return ""
@@ -145,16 +162,26 @@ def declHeader (lines : Array String) (i : Nat) : String := Id.run do
 
 #guard declHeader #["theorem t :", "    p 1 ∧ ¬ p 8 := by", "  sorry"] 1 == "theorem t : p 1 ∧ ¬ p 8"
 
+/-- `ℕ`, `ℤ`, `ℚ`, `ℝ` written as `Nat`, `Int`, `Rat`, `Real`, so a type spelled in Mathlib's
+notation compares equal to the same type spelled out. -/
+def numberTypes (t : String) : String :=
+  [("ℕ", "Nat"), ("ℤ", "Int"), ("ℚ", "Rat"), ("ℝ", "Real")].foldl (fun t (a, b) => t.replace a b) t
+
+#guard numberTypes "ℕ → ℝ" == "Nat → Real"
+
 /-- Data definitions the non-negated `kills` theorems of the solution name (the reference objects),
 of the definition's argument type `ty` when it is given: a family (`cappedAt c`) or a value of
 another type is not an object it can be applied to (open-CP1-engine-requests §2,
 open-12-01-vacuity-and-answers §1). -/
 def referenceObjects (solution ns : String) (kills : Array String) (ty : String := "") : Array String := Id.run do
   let lines := Text.splitLines solution
+  -- `noncomputable def` and `protected def` objects too (open-35-gate-vacuity §1), and `ℕ` read
+  -- as `Nat` (open-32-integrator-requests §10, open-33-gate-requests §2)
+  let ty := numberTypes ty
   let defs := lines.filterMap fun l =>
-    match ((Mutation.tokens l).map (·.text)).toList with
+    match ((Mutation.tokens l).map (·.text)).toList.dropWhile (["noncomputable", "protected", "private"].contains ·) with
     | "def" :: x :: rest =>
-      if rest.contains "Prop" || (!ty.isEmpty && declaredType l x != ty) then none else some x
+      if rest.contains "Prop" || (!ty.isEmpty && numberTypes (declaredType l x) != ty) then none else some x
     | _ => none
   let mut out := #[]
   for k in kills do
@@ -175,7 +202,9 @@ def referenceObjects (solution ns : String) (kills : Array String) (ty : String 
     -- a kill `∀ c, ¬ …` is negated too
     let body := Text.trim ((stmt.splitOn ", ").drop 1 |> ", ".intercalate)
     if stmt.startsWith "¬" || (stmt.startsWith "∀" && body.startsWith "¬") then continue
-    let closed := !(binders.contains '(') && !(stmt.startsWith "∀")
+    -- a numeral is an object only in a closed statement (`Overdrawn 5 3`), never in arithmetic
+    -- under a quantifier (`∀ b k, Overdrawn b (b + k + 1)`, whatever brackets come first)
+    let closed := !(binders.contains '(') && !(stmt.contains '∀') && !(stmt.contains '∃')
     let numeric := ty.isEmpty || ["Nat", "Int"].contains ty
     for t in Mutation.tokens stmt do
       if (t.kind == .ident && defs.contains t.text) || (closed && numeric && t.kind == .num) then
@@ -183,8 +212,16 @@ def referenceObjects (solution ns : String) (kills : Array String) (ty : String 
   let _ := ns
   return out
 
-/-- Run one refutation: does some `vacuity_refute_*` (or the author's `refute_*`) elaborate? -/
-def runRefutation (c : Ctx) (pkg : Package) (label text : String) : IO (Option String) := do
+/-- What one refutation run found: a refuted theorem's type, and the first error inside the
+variant's own declaration (the variant does not elaborate: `default` at a type with no
+`Inhabited` instance, an object listing at a dependent type). -/
+structure Refutation where
+  refuted : Option String := none
+  variantError : Option String := none
+
+/-- Run one refutation: does some `vacuity_refute_*` (or the author's `refute_*`) elaborate? With
+`decl`, also report an error inside that declaration. -/
+def runRefutationIn (c : Ctx) (pkg : Package) (label text : String) (decl : String := "") : IO Refutation := do
   let ws ← Workspace.create c label
   try
     let file := ws.dir / "Vacuity.lean"
@@ -193,15 +230,24 @@ def runRefutation (c : Ctx) (pkg : Package) (label text : String) : IO (Option S
     let a : WorkerArgs := { file := file.toString, out := out.toString, moduleName := some "Vacuity",
                             heartbeats := heartbeatCap, root := some c.layout.root.toString, states := false }
     let _ ← runWorker c pkg a.toArgs maxTimeout
-    let .ok w ← WorkerOutput.load out | return none
+    let .ok w ← WorkerOutput.load out | return {}
     let errsIn := fun (d : WDecl) => match d.range with
       | some rg => w.messages.any fun (m : WMessage) => m.severity == "error" && rg.line ≤ m.range.line && m.range.line ≤ rg.endLine
       | none => true
     let ok := w.decls.filter fun d => d.kind == "theorem" && !d.usesSorry && !errsIn d &&
       ((d.name.splitOn "vacuity_refute_").length > 1 || ((d.name.splitOn ".").getLastD "").startsWith "refute_")
-    return ok[0]?.map (·.type)
+    let ownErr := if decl.isEmpty then none else
+      (w.decls.find? fun d => nameMatches decl d.name && d.kind != "theorem").bind fun d =>
+        match d.range with
+        | some rg => (w.messages.find? fun (m : WMessage) => m.severity == "error" && rg.line ≤ m.range.line && m.range.line ≤ rg.endLine).map
+            fun m => (m.text.splitOn "\n").headD ""
+        | none => none
+    return { refuted := ok[0]?.map (·.type), variantError := ownErr }
   finally
     if (← IO.getEnv "PROVE_KEEP").isNone then ws.remove
+
+def runRefutation (c : Ctx) (pkg : Package) (label text : String) : IO (Option String) :=
+  return (← runRefutationIn c pkg label text).refuted
 
 /-- The variant with every other region's proof replaced by a bare `sorry` (no marker): the
 item is then out of its starter state and has no error, so checks 11 and 17 report on the
@@ -213,7 +259,10 @@ def othersToSorry (variant keepDef : String) : String := Id.run do
   let mut next := 0
   for r in scan.regions do
     out := out ++ scan.lines.extract next r.openLine
-    if r.id == keepR.id || r.kind == .helpers then out := out ++ scan.body r
+    -- the helpers go too: a helper about another learner definition fails once that definition is
+    -- `sorry`, and its error hid every finding of the variant (open-25-gate §3 b,
+    -- open-capstone-stack-vm-requests §3)
+    if r.id == keepR.id then out := out ++ scan.body r
     else
       let ph := (Gap.placeholderBody r (scan.body r)).toOption.getD #[]
       out := out ++ ph.map fun l => if Gap.isPlaceholder l then (l.replace " -- GAP" "") else l
@@ -279,6 +328,13 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
         let report := fun (variant : String) (caught : Bool) (how : String) => do
           IO.println (line variant caught how)
           return caught
+        -- `none`: the variant does not apply to this definition (it does not elaborate, or no object
+        -- can be listed); reported, never counted against the item (open-21-03-vacuity-fin-result,
+        -- open-21-gate-requests §1 and §2, open-26-gate-requests §1)
+        let report3 := fun (variant : String) (r : Option Bool) (how : String) => do
+          match r with
+          | none => IO.println s!"{f.id}  {d}  {variant}: not applicable ({how})"; return true
+          | some b => report variant b how
         let authorFor := fun (v : String) => do
           let p := f.solutionDir / "vacuity" / s!"{v}.lean"
           if ← p.pathExists then pure (some (← IO.FS.readFile p)) else pure none
@@ -291,35 +347,43 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
           | some i => ((Mutation.tokens (declHeader lines i)).any (·.text == short))
           | none => true
         let refute := fun (v body : String) => do
-          let some variant := replaceDefBody solution d body | return (false, "the variant could not be written")
+          let some variant := replaceDefBody solution d body | return ((some false : Option Bool), "the variant could not be written")
           let some text := refutationText variant d ns theorems targets (← authorFor v)
-            | return (false, "the refutation file could not be written")
-          match ← runRefutation c f.pkg s!"{f.id}-vacuity" text with
-          | some t => return (true, s!"a locked theorem is false for it: `{t}`")
-          | none => return (false, s!"no locked theorem was refuted; prove one false in solutions/…/vacuity/{v}.lean as `theorem refute_… : ¬ …`")
+            | return (some false, "the refutation file could not be written")
+          let r ← runRefutationIn c f.pkg s!"{f.id}-vacuity" text d
+          match r.refuted, r.variantError with
+          | some t, _ => return (some true, s!"a locked theorem is false for it: `{t}`")
+          | none, some e => return (none, s!"the variant does not elaborate, so no answer can take this form: {e}")
+          | none, none => return (some false, s!"no locked theorem was refuted; prove one false in solutions/…/vacuity/{v}.lean as `theorem refute_… : ¬ …`")
+        -- a refuted locked theorem, else a hidden evaluation that fails for the variant
+        let caughtOrHidden := fun (v body : String) => do
+          let some variant := replaceDefBody solution d body | return ((some false : Option Bool), "the variant could not be written")
+          let fs ← gradeVariantFindings c k f cfg kinds lesson fileName (othersToSorry variant d)
+          if let some h := fs.find? fun x => x.check == .hiddenChecks &&
+              ((x.message.splitOn "is false for your answer").length > 1 || (x.message.splitOn "Lean computed a different value").length > 1) then
+            return (some true, s!"a hidden check fails for it: {(h.message.splitOn ": ").drop 1 |> ": ".intercalate}")
+          refute v body
         unless isProp do
           -- a data definition (open-11-01 §2, open-11-gate §4a, CP2 §4.3): a constant and, where
           -- the types allow it, the identity must each make a locked theorem false
           let arg := (headerBinders solution d)[0]?.getD ""
           -- caught by a hidden evaluation (`#guard`, `example … := rfl`), or a locked theorem refuted
-          let dataCaught := fun (v body : String) => do
-            let some variant := replaceDefBody solution d body | return (false, "the variant could not be written")
-            let fs ← gradeVariantFindings c k f cfg kinds lesson fileName (othersToSorry variant d)
-            if let some h := fs.find? fun x => x.check == .hiddenChecks &&
-                ((x.message.splitOn "is false for your answer").length > 1 || (x.message.splitOn "Lean computed a different value").length > 1) then
-              return (true, s!"a hidden check fails for it: {(h.message.splitOn ": ").drop 1 |> ": ".intercalate}")
-            refute v body
-          let (r, how) ← dataCaught "Constant" "default"
-          ok := (← report "a constant (`default`)" r how) && ok
+          let (r, how) ← caughtOrHidden "Constant" "default"
+          ok := (← report3 "a constant (`default`)" r how) && ok
           if !arg.isEmpty then
-            let (r, how) ← dataCaught "Identity" arg
+            let (r, how) ← caughtOrHidden "Identity" arg
             -- the identity only fits when the argument has the result's type: an ill-typed variant
             -- says nothing, so it is reported, never counted against the item
-            IO.println (line "the identity" r (if r then how else s!"not shown ({how}); it fits only when `{arg}` has type `{result}`"))
+            if r.isNone then IO.println s!"{f.id}  {d}  the identity: not applicable ({how})"
+            else IO.println (line "the identity" (r == some true) (if r == some true then how else s!"not shown ({how}); it fits only when `{arg}` has type `{result}`"))
           continue
         let binders := headerBinders solution d
         let lam := fun (e : String) => if binders.isEmpty then s!"by intros; exact {e}" else e
-        if cfg.mutation.isSome then
+        -- check 17 judges the mutation item's statement only; another `Prop` definition of the item (a
+        -- representation invariant on the hypothesis side) takes the kills-style probes below
+        -- (open-25-gate §3 a)
+        let isSpec := cfg.mutation.any fun m => nameMatches m.spec d || nameMatches d m.spec
+        if isSpec then
           let m := cfg.mutation.get!
           -- True: every mutant survives
           let slugs ← match replaceDefBody solution d (lam "True") with
@@ -327,7 +391,7 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
             | none => pure #[]
           ok := (← report "always true" (slugs.contains "mutation") "check 17 must fail") && ok
           let (r, how) ← refute "AlwaysFalse" (lam "False")
-          ok := (← report "always false" r how) && ok
+          ok := (← report3 "always false" r how) && ok
           let fn := binders[0]?.getD "f"
           let mention := if binders.isEmpty then s!"fun {fn} => {fn} = {m.impl}" else s!"{fn} = {m.impl}"
           let slugs ← match replaceDefBody solution d mention with
@@ -347,7 +411,7 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
           -- that the logical core alone admits (numerals and arithmetic) no vocabulary can refuse
           let coreOnly ← if slugs.contains "vocabulary" then pure false else match variant with
             | some v => do
-              let s2 ← gradeVariant c k f { cfg with vocabulary := #[] } kinds lesson fileName v
+              let s2 ← gradeVariant c k f { cfg with vocabulary := #[], vocabularyByName := #[] } kinds lesson fileName v
               pure !(s2.contains "vocabulary")
             | none => pure false
           if coreOnly then
@@ -355,11 +419,18 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
           else
             ok := (← report "inlines a copy of the implementation" (slugs.contains "vocabulary") "check 11 must fail") && ok
         else
-          let (r, how) ← refute "AlwaysTrue" (lam "True")
-          ok := (← report "always true" r how) && ok
-          let (r, how) ← refute "AlwaysFalse" (lam "False")
-          ok := (← report "always false" r how) && ok
-          let objs := referenceObjects solution ns cfg.kills (firstBinderType solution d)
+          let probe := if cfg.mutation.isSome then caughtOrHidden else refute
+          let (r, how) ← probe "AlwaysTrue" (lam "True")
+          ok := (← report3 "always true" r how) && ok
+          let (r, how) ← probe "AlwaysFalse" (lam "False")
+          ok := (← report3 "always false" r how) && ok
+          let argTy := firstBinderType solution d
+          let objs := referenceObjects solution ns cfg.kills argTy
+          -- an argument type that mentions the definition's own parameters (`BoundedQueue cap`): no
+          -- object of one fixed type fits every `cap` (open-21-gate-requests §1)
+          let x0 := binders[0]?.getD ""
+          let dependsOn := (Mutation.tokens argTy).filter fun t => t.kind == .ident && t.text != x0 &&
+            (headerParamNames solution d).contains t.text
           -- an object declared after the definition cannot be named in its body (open-CP1-engine-requests §8)
           let defLine := fun (o : String) => lines.findIdx? fun l =>
             match ((Mutation.tokens l).map (·.text)).toList with
@@ -367,16 +438,18 @@ def cmdDevVacuity (c : Ctx) (args : List String) : IO UInt32 := do
             | _ => false
           let dLine := ((Gap.scan solution).toOption.bind (defRegion? · d)).map (·.2) |>.getD 0
           let later := objs.filter fun o => match defLine o with | some i => decide (i + 1 > dLine) | none => false
-          if objs.isEmpty then
-            ok := (← report "lists the reference objects" false "no object of the right type found in the `kills` statements") && ok
+          if let some t := dependsOn[0]? then
+            IO.println s!"{f.id}  {d}  lists the reference objects: not applicable (the argument type `{argTy}` depends on `{t.text}`, so no object of one type fits every `{t.text}`)"
+          else if objs.isEmpty then
+            IO.println s!"{f.id}  {d}  lists the reference objects: not applicable (no non-negated `kills` statement names an object of type `{argTy}`)"
           else if !later.isEmpty then
             IO.println s!"{f.id}  {d}  lists the reference objects: not applicable (the objects are defined after `{short}`, so its body cannot name them: {", ".intercalate later.toList})"
           else
             let x := binders[0]?.getD "a"
             let disj := " ∨ ".intercalate (objs.toList.map (s!"{x} = {·}"))
             let body := if binders.isEmpty then s!"fun {x} => {disj}" else disj
-            let (r, how) ← refute "ListsObjects" body
-            ok := (← report "lists the reference objects" r how) && ok
+            let (r, how) ← probe "ListsObjects" body
+            ok := (← report3 "lists the reference objects" r how) && ok
           -- the item's own regression list (open-12-requests §13): `vacuity/extra/<Name>.lean`
           -- holds a body (the lines before its first `theorem`) and optional `refute_…` theorems
           for n in (← listDir (f.solutionDir / "vacuity" / "extra")).filter (·.endsWith ".lean") do

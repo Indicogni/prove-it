@@ -40,3 +40,11 @@ A witness for a triple is naturally `drain_done.holds fuel s s' hP hrun`: the he
 **What the chapter does now.** `22-03-ex1` and `22-03-st` keep the witness as supplied text outside the GAPs (the overlay rule locks it) and leave `witness_applies` unset. 22-02's `ShippingTotal` check.toml hits the same rule in `dev gen --check`.
 
 **Request.** Let `witness_applies` accept a structure projection whose major argument is the named theorem (`Triple.holds thm …`).
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§2 landed with `open-22-02-requests.md` §4: 22-03's lab opens on `RetryInvariant.retry_exact`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: see open-22-02-requests.md §3 (a `#url=` link above 6,000 characters). §3: see open-22-witness-applies-projection.md.

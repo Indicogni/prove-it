@@ -48,3 +48,7 @@ The experimental lesson is never on a core path (AUTHORING §4.2, §12.10), so t
 ## 22-05 builder note (2026-12-02)
 
 22-05 ships no Warm-up or Core: the `vcgen` row has not landed. In their place it ships a read-the-state item, `22-05-st` (answers from the pinned states of `demos/VcgenLoop.lean`; its proofs use only `simp` and `exact`), and the chapter's Stretch, `22-05-ex3` (`vcgen`, ungraded, version-scoped). Both also wait on a policy for a lesson on no path: `DECISIONS/open-22-05-experimental-lesson.md` §1. When the `vcgen` row lands, a Warm-up and a Core for 22-05 can be added (a count loop and a bounded sum, as the brief planned); record that in `AUDIT-LOG/22.md`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Engine part: `vcgen` registered (tactic registry, demo region in `tools/registry/core/Tactics.lean`, schedule entry at 22-05). Its kind is recorded as `Lean.Parser.Tactic.vcgenMacro`: the worker records a `tactic_alt` of another package as the kind it stands for. The triple notation and contracts sit in supplied statements, which check 12 does not police; `List.sum` has its 20-05 row. 22-05-ex3 passes `--reference` with `goal = "pass"`. The 22-02 row for `decide_eq_true_eq` is the integrator's.

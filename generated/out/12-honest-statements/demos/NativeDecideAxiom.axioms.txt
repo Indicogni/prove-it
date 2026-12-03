@@ -1,0 +1,1 @@
+theorem NativeDecideAxiom.big_sum: axioms: NativeDecideAxiom.big_sum._native.native_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): NativeDecideAxiom.big_sum._native.native_decide.ax_1)

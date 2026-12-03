@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: ["∑ x ∈ s, f x", "∏ x ∈ s, f x"]
+constructs: ["∑ x ∈ s, f x", "∏ x ∈ s, f x", Finset.sum, Finset.prod, Finset.sum_range_succ, Finset.prod_range_succ, Finset.sum_range_zero, Finset.sum_range_reflect, Finset.sum_range_sub, Finset.prod_range_add_one_eq_factorial, Nat.factorial]
 requires: []
 lens: both
 lab: proof-theater
@@ -157,7 +157,7 @@ These values are not a convention picked for neatness. They are the only ones th
 
 ### Peeling off the last term
 
-One lemma does most of the work with sums over `Finset.range`. Here is its card, and the card of its twin for products:
+One lemma does most of the work with sums over {{name Finset.range}}. Here is its card, and the card of its twin for products:
 
 ```lean src=math/chapters/34-combinatorics/demos/SumLemmas.lean
 /--
@@ -210,7 +210,7 @@ theorem two_mul_sum_range (n : ℕ) : 2 * ∑ i ∈ Finset.range (n + 1), i = n 
     ring -- @at g6
 ```
 
-The zero case is a computation: both sides are 0. In the step, `Finset.sum_range_succ` peels off the last term, `k + 1`; `mul_add` multiplies the 2 into the bracket, so that `2 * ∑ …`, the left side of `ih`, stands on its own; `rw [ih]` replaces it. The card of `mul_add`:
+The zero case is a computation: both sides are 0. In the step, {{name Finset.sum_range_succ}} peels off the last term, `k + 1`; `mul_add` multiplies the 2 into the bracket, so that `2 * ∑ …`, the left side of `ih`, stands on its own; `rw [ih]` replaces it. The card of `mul_add`:
 
 ```lean src=math/chapters/34-combinatorics/demos/BigOperatorCards.lean
 /--

@@ -1,0 +1,3 @@
+def CanonicalTakeStuck.decodeTake: axioms: none (within this file's allow-list)
+theorem CanonicalTakeStuck.decodeTake_canonical: axioms: sorryAx (uses sorry)
+def CanonicalTakeStuck.encodeFrame: axioms: none (within this file's allow-list)

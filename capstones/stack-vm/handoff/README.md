@@ -29,18 +29,20 @@ In lesson 26-05 you judged three agent replies against a contract the course wro
 4. **`VERDICTS.toml`.** Write `verdict = "accept"` or `"reject"`, and `evidence` = the `./prove` command, naming the reply's Lean file, `capstones/stack-vm/impl/agent-handoff/RuleVM.lean`, whose output decides it.
 5. **`ANSWERS.toml`, `[tag]`.** The one tag of the course's AI taxonomy that names the reply's flaw. Write it in lower case, exactly as spelled here. These are the tags that can apply to a reply like this one. You met most of them in the chapters' AI items; `spec-gaming` is new here, so read its meaning as carefully as the others. The full taxonomy (chapter 45) has more tags; this table lists the ones that fit a reply of this kind.
 
+   <!-- taxonomy: correct sorry-hidden axiom-smuggled native-decide-trust statement-weakened vacuous-hypotheses soundness-only spec-mismatch spec-gaming overclaimed-evidence -->
    | Tag | Meaning |
    |---|---|
    | `correct` | no flaw: accept |
    | `sorry-hidden` | a `sorry` that a proof depends on, often in a helper |
-   | `axiom-smuggled` | an `axiom` that someone declared in the file, which a proof uses |
-   | `native-decide-trust` | a proof that rests on `native_decide` |
+   | `axiom-smuggled` | an `axiom` declared in the file, which a proof uses |
+   | `native-decide-trust` | a proof that rests on `native_decide`, which adds an axiom that trusts the compiler |
    | `statement-weakened` | a theorem whose statement, as written, says less than the agreed one |
    | `vacuous-hypotheses` | hypotheses that cannot all hold at once |
-   | `soundness-only` | a proof that the code never does something wrong, offered as a proof that it does its job |
+   | `soundness-only` | a statement that the code never does something wrong, offered as one that it does its job |
    | `spec-mismatch` | a statement, as its author wrote it, that is about something other than what was meant, such as quantifiers in the wrong order |
    | `spec-gaming` | the implementer changes what the agreed specification means so that its proofs go through, instead of changing its code until the specification holds |
    | `overclaimed-evidence` | a claim in the message that the evidence in the file does not support |
+   <!-- /taxonomy -->
 
    Several of these can describe something in a reply. The tag names the flaw that decides the verdict: the one your evidence command shows.
 6. **`ANSWERS.toml`, `[changed]`.** The name of the one definition of the contract that the reply does not keep as it was given, as the contract writes it.

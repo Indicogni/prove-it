@@ -1,0 +1,2 @@
+def MutIsRebinding.captured: axioms: none (within the allow-list)
+def MutIsRebinding.snapshot: axioms: none (within the allow-list)

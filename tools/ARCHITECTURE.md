@@ -491,6 +491,45 @@ Each was run during Phase 0; re-run them on a toolchain bump.
   `(← x)` inside `a && (← x)` runs before the `if`, so guard file reads with nested `if`s; structure
   instance fields continued on a new line must not start left of the first field.
 
+### Branch fixes (engine owner, 2026-12-02)
+
+The engine items of the branch-fix round, each recorded under "Engine owner resolution (branch
+fixes, 2026-12-02)" in its `DECISIONS/open-*.md` file and in `AUDIT-LOG/engine.md`:
+
+* **Registry.** The chapter 20 and 21 tokens, `Nat.gcd_comm`, the 41-00 quotient names, `vcgen`
+  (22-05), the location-free `rwa` and the `by` of `show T by tac` are registered with demo regions.
+  `./prove dev constructs --check` fails while a token a schedule row places on a path has no entry
+  (a row at a lesson on no path is only listed).
+* **Check 12.** Binder sub-nodes (`bigOpBinder(s)`, `extBinder(s)`) inside the notation that holds
+  them are judged with that notation (`Grade.binderSubKinds`); the argument of `push` is not a library
+  use (`Grade.headArgumentTactics`); search tactics (`exact?`, `apply?`, `rw?`, `simp?`, `hint`)
+  are refused in a graded file whatever `search` says; a denied config variant (`decide-kernel`)
+  refuses only the forms that use its config items; refusals quote at most 40 characters of a
+  tactic, never name the paths that skip a lesson, never suggest a denied route, and print a
+  required tactic by its name. The worker records a tactic that another package declares
+  `@[tactic_alt k]` for a toolchain tactic under `k` (`Worker.standsFor`: Mathlib's `show`). An
+  experimental lesson's items follow the chapter's policy (`Prove.withExperimental`).
+* **Check 9.** `axioms = "bv_decide"` (also per theorem) admits the certificate axiom of the theorem
+  itself (`Common.axiomAllowed`); a `bv_decide` certificate has its own message.
+* **Check 11.** A learner definition with an elaboration error is skipped, `sorryAx` arguments are
+  not read, and generated auxiliaries are followed as part of their definition (`Grade.isAuxDecl`).
+  `planMutation` forbids the implementation by its full dotted name.
+* **Check 14.** `witness_applies` looks through projections, `Iff.mp`/`mpr`, `Eq.mp`/`mpr`/`symm`/
+  `trans` (`Grade.appliedHead?`).
+* **Verdicts.** A one-line answer that kept its marker is "answers in, marker left"; an untagged
+  single-position error is a parse error for `expect` as for the "elaborated:" line; a locked
+  theorem that stopped Lean is reported with its error, not as missing; `timeout` may reach 600 s
+  with a `timeout_reason`.
+* **Generated data.** `generated/lean-kinds.json` also reads `tools/registry/math/Kinds.lean` in the
+  math package (kept as committed without it); `dev facts` writes `<key>.axioms.txt` for demos and
+  `<key>.aicheck.txt` for fixtures with an `<Stem>.aicheck.toml` sidecar; PREDICT files resolve
+  `{{name}}`, `{{tactic}}` and `{{fact}}`; a browser version over 6,000 characters uses `#url=`.
+* **Commands.** `./prove goals <file>@<anchor>` and `--anchors`; `./prove path <name> --list` sets
+  nothing; `dev vacuity` reports "not applicable" for variants that cannot be written (they do not
+  elaborate, or the argument type depends on the definition's own parameters, or no kill names an
+  object); `dev labs` records runtime exceptions per candidate and `closed-with-sorry`; the
+  selftest runs Mathlib rows one at a time (`PROVE_MATH_JOBS`, default 1).
+
 ## 8. Known gaps and decisions still open
 
 * **Engine budget.** Owner ruling 0006 #24 sets 15,000 lines for the full engine, measured as
@@ -516,7 +555,7 @@ Each was run during Phase 0; re-run them on a toolchain bump.
   registered at their §4.3 lessons, and `@[simp]`/`@[grind]` by attribute name (10-01, 10-03;
   always allowed inside a `helpers` region, §7.6). The Essentials path skips 01-06 and 02-06, so
   at 05-06 `protected`, `section`, `variable` and term `let` are still refused there, and the
-  message names the paths that skip them. The classical-axiom message names `by_cases` and friends
+  message says they are introduced in a lesson not every path takes. The classical-axiom message names `by_cases` and friends
   but no lesson (the clean process has no registry).
 * **Challenge reconstruction rule.** `reconstructChallenge` keeps a declaration's header up to the
   first line ending with `:=` or `:= by` and replaces the rest of the region with `sorry -- GAP`. A
@@ -541,12 +580,17 @@ Each was run during Phase 0; re-run them on a toolchain bump.
   lessons; the engine has nothing to render them from until the site writes them out.
 * **Comparator** (`--sandbox`, CI) is not started; the challenge format (`theorem n : S := by sorry`)
   already matches comparator's. The CI job exists, non-blocking (owner ruling 6).
-* **`check --all` sharding** by chapter and the math package job land with the chapters.
+* **`check --all` sharding** by chapter lands with the chapters. The math package has its own CI job
+  (`.github/workflows/proofs.yml`, `math`): the Mathlib cache keyed by the math manifest, every math
+  chapter, CP3-M and the blueprint capstone as references, their attacks and the referenced-items
+  check, one Mathlib elaboration at a time.
 * **Branch and Mastery items and check 12** (open-engine-branches §1 to §3). The modes work, but no
   schedule row yet introduces the metaprogramming commands of 43 and 44 (`macro`, `syntax`, `elab`,
-  `initialize`, quotations), the Lean API constants they name, `^`, or any Mathlib lemma; until the
-  integrator adds rows (and the engine owner registers them), such items fail check 12 unless they set
-  `search = true` for constants. The selftest rows of the `meta` modes tolerate check 12 for that
+  `initialize`, quotations) or the Lean API constants they name; until the integrator adds rows (and
+  the engine owner registers them), such items fail check 12 unless they set `search = true` for
+  constants. `^` (30-01 on the math paths) and the Mathlib names chapters 30 to 36 teach have rows
+  since the branch fixes of 2026-12-02; a construct row's `also_introduced_in` entries reach the
+  generated registry (`Prove.rowsWithAlso`). The selftest rows of the `meta` modes tolerate check 12 for that
   reason only. The Name Forge and Blueprint Viewer site labs are requested of the site owner (§4).
 * **`ai-check` limits.** A folder is checked file by file; Blueprint edges are written identifiers
   only; the fixtures of a `meta = "module"` item report on its last file, and its raw log omits them.

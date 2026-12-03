@@ -52,7 +52,7 @@ This software-branch chapter has no Essentials lessons. Each lesson has a Warm-u
 | 21-02 | Subtypes | `{n : Nat // n < 65536}` stores a value with its proof; a parser as the way in ("parse, don't validate"); equal numbers make equal ports (`ext`); `subst` |
 | 21-03 | `Fin` and indices | a number below `n` with its proof, not a machine word; arithmetic that wraps at `n`; ring-buffer slots and shards; the cast `↑` and the tactics that move it |
 | 21-04 | Structures that carry invariants | a proof as a field (a canary split that adds up); smart constructors that return `Option`; every operation proves the invariant again; a list that cannot be empty; proofs are erased from the program |
-| 21-05 | Inside the type or beside it | one connection-pool rule kept in the type or as theorems beside plain functions; what each costs; matching and rewriting when a type mentions a value; milestone 6 of your own theorem |
+| 21-05 | Inside or beside the type | one connection-pool rule kept in the type or as theorems beside plain functions; what each costs; matching and rewriting when a type mentions a value; milestone 6 of your own theorem |
 
 Also here: a Stretch in 21-05 (the two pools agree), a Mixed item (`21-mx`, the largest weight of a pool), the review (`21-review`, a rollout split with a `sorry` in its proof field), two AI items (`21-ai1`, `21-ai2`), and Gate 21, a job queue whose capacity is in its type, with its twin, a percentage type.
 

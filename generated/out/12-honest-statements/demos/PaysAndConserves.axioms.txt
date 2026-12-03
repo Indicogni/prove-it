@@ -1,0 +1,2 @@
+def PaysAndConserves.tryWithdraw: axioms: none (within this file's allow-list)
+theorem PaysAndConserves.tryWithdraw_pays: axioms: propext, Quot.sound (within this file's allow-list)

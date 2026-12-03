@@ -1,0 +1,1 @@
+theorem OmegaProduct.square_le_square: axioms: sorryAx (uses sorry)

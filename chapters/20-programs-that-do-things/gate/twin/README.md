@@ -18,12 +18,15 @@ token into a `Token`, a field and a number; it is tested, not proved. The core i
 `LogLineCheck.lean`, and its definitions are supplied.
 
 `collect` walks the tokens with a `for` loop and a `let mut` and records each one, so a field
-that appears twice keeps the value of its last token. `check` then looks at the result once: a
+that appears twice keeps the value of its last token. One kind of token is skipped: the proxy
+writes `latency_ms=0` for a request it did not time, so the loop's body is an `if` that records a
+token only when it is not a `latency_ms=0` token, and an earlier timing on the same line stands.
+`Draft.record` is that body as a function. `check` then looks at the result once: a
 missing status, a status outside 100 to 599, or a latency above 60000 milliseconds is refused
 with a message, and anything else becomes a `LogLine`. `parse` is `collect` followed by `check`.
 `render` writes a `LogLine` back out as three tokens.
 
-Prove six facts about this core. The loop is a left fold (20-05). A token added at the end is
+Prove six facts about this core. The loop is a left fold of `Draft.record` (20-05). A token added at the end is
 applied last. A valid log line survives the round trip: render it, parse the result, and you get
 the same line back. Whatever `parse` accepts is valid. A rendered line with a bad status is
 refused with the message "status out of range". And the status that `collect` records is the one
@@ -45,20 +48,21 @@ File `chapters/20-programs-that-do-things/gate/twin/LogLineCheck.lean`, namespac
 | structure | `LogLine` | `status bytes latencyMs : Nat` (supplied) | |
 | def | `LogLine.Valid` | `(l : LogLine) : Prop` (supplied) | |
 | structure | `Draft` | `status : Option Nat`, `bytes latencyMs : Nat` (supplied) | |
-| def | `Draft.start`, `Draft.set` | `Draft`, `(d : Draft) (t : Token) : Draft` (supplied) | |
+| def | `Draft.start`, `Draft.set`, `Draft.record` | `Draft`, `(d : Draft) (t : Token) : Draft` (supplied) | |
 | def | `collect` | `(ts : List Token) : Draft` (supplied) | |
 | def | `check` | `(d : Draft) : Except String LogLine` (supplied) | |
 | def | `parse`, `render` | `List Token → Except String LogLine`, `LogLine → List Token` (supplied) | |
 | def | `lastStatus` | `List Token → Option Nat`, the value of the last `status` token (supplied) | |
-| theorem | `collect_fold` | `(ts : List Token) : collect ts = ts.foldl Draft.set Draft.start` | standard |
-| theorem | `collect_append_single` | `(ts : List Token) (t : Token) : collect (ts ++ [t]) = (collect ts).set t` | standard |
+| theorem | `collect_fold` | `(ts : List Token) : collect ts = ts.foldl Draft.record Draft.start` | standard |
+| theorem | `collect_append_single` | `(ts : List Token) (t : Token) : collect (ts ++ [t]) = (collect ts).record t` | standard |
 | theorem | `parse_render` | `(l : LogLine) (h : l.Valid) : parse (render l) = Except.ok l` | standard |
 | theorem | `parse_ok_valid` | `(ts : List Token) (l : LogLine) (h : parse ts = Except.ok l) : l.Valid` | standard |
 | theorem | `parse_render_bad_status` | `(l : LogLine) (h : l.status < 100 ∨ 600 ≤ l.status) : parse (render l) = Except.error "status out of range"` | standard |
 | theorem | `collect_status` | `(ts : List Token) : (collect ts).status = lastStatus ts` | standard |
 
 "Standard" axioms are `propext`, `Quot.sound` and `Classical.choice`. `=` is read "equals",
-`≤` "is at most" (typed `\le`), `∨` "or" (typed `\or`), and `++` "append".
+`≤` "is at most" (typed `\le`), `≠` "is not equal to" (typed `\ne`), `∨` "or" (typed `\or`),
+and `++` "append".
 
 Witnesses: the hidden theorems `parse_render_witness`, `parse_ok_valid_witness` and
 `parse_render_bad_status_witness` apply your theorems to the line `200, 512, 38`, to the one-token
@@ -67,8 +71,8 @@ them.
 
 **Tactic policy.** The same as the primary gate: the tactics and constructs the course has
 introduced by lesson 20-05, on every path through it, except `grind`, which this gate refuses.
-Library facts: as in the primary gate, any real theorem of the library, because the chapter's
-library facts are not yet in the course's list.
+The `forIn` equations of the 20-05 fold "a route that needs no shape" are for reading only and
+refused here. Library facts: as in the primary gate, those the course has introduced by 20-05.
 
 ## What the grader checks
 

@@ -116,6 +116,11 @@ structure WTactic where
   ran : Bool := true
   deriving Repr, BEq, Inhabited, ToJson, FromJson
 
+/-- The kind the worker records for a `match` discriminant that names its equation, `h : e` in
+`match h : e with` (`Lean.Parser.Term.matchDiscr` with a binder): the form of `cases h : e`
+(open-06-cases-with-equation), judged by check 12 with that tactic's entry, never as plumbing. -/
+def matchDiscrEqnKind : String := "Lean.Parser.Term.matchDiscr (h : e)"
+
 /-- One command or term syntax node with an original source position (construct policy). -/
 structure WSyntaxNode where
   kind : String

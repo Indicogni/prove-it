@@ -1,0 +1,3 @@
+def EarlyIntroAttempt.sumLoop: axioms: none (within this file's allow-list)
+theorem EarlyIntroAttempt.sumLoop_eq_all: axioms: propext, sorryAx, Quot.sound (uses sorry)
+def EarlyIntroAttempt.sumTo: axioms: none (within this file's allow-list)

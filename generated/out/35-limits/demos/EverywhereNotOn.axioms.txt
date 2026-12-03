@@ -1,0 +1,1 @@
+theorem EverywhereNotOn.sq_hits_two: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

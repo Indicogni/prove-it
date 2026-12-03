@@ -1,0 +1,6 @@
+def FourFootprints.avgBits4: axioms: propext, Quot.sound (within this file's allow-list)
+theorem FourFootprints.check_p: axioms: propext, Quot.sound, FourFootprints.check_p._native.native_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): FourFootprints.check_p._native.native_decide.ax_1)
+theorem FourFootprints.check_q: axioms: propext, Quot.sound (within this file's allow-list)
+theorem FourFootprints.check_r: axioms: propext, Classical.choice, Quot.sound, FourFootprints.check_r._native.bv_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): FourFootprints.check_r._native.bv_decide.ax_1)
+theorem FourFootprints.check_s: axioms: propext, Quot.sound (within this file's allow-list)
+def FourFootprints.midSafe4: axioms: propext (within this file's allow-list)

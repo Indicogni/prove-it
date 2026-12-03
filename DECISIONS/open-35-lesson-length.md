@@ -16,3 +16,7 @@ The reading-time floor of `site/lib/lint.mjs` (on-clock words at 200 a minute, p
 ## Request
 
 Measure these four lessons in the first pilot. If the median core time exceeds 45 minutes, split them (§3.4): the natural cuts are 35-01 after "The proof, move by move" (the cast and the latency spike as their own lesson), 35-02 before "The squeeze", 35-03 before "Bounded: the tail and the head", and 35-05 before "Monotone convergence, the second tool".
+
+## Integrator resolution (2026-12-02)
+
+Accepted as a pilot item: AUTHORING §16 (Phase 1, step 7, the persona pilot) now says that the first pilot that reaches the Mathematics branch times 35-01, 35-02, 35-03 and 35-05, and that a median core time above 45 minutes splits each at the cut named above (35-01 after "The proof, move by move", 35-02 before "The squeeze", 35-03 before "Bounded: the tail and the head", 35-05 before "Monotone convergence"). No split before a measurement: the stamps stay at the cap.

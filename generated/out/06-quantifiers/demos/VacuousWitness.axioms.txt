@@ -1,0 +1,2 @@
+theorem VacuousWitness.above_ten_below_five: axioms: none (within the allow-list)
+theorem VacuousWitness.not_above_ten_and_below_five: axioms: none (within the allow-list)

@@ -1,0 +1,2 @@
+theorem IffNotSelf.by_split: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem IffNotSelf.no_split: axioms: none (within the allow-list)

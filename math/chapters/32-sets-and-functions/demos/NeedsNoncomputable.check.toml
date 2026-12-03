@@ -2,4 +2,4 @@
 # Read-the-error for 32-04: a definition whose value uses `Classical.choose` has no code, and Lean
 # asks for `noncomputable` (M23). The message has no course kind yet
 # (DECISIONS/open-32-integrator-requests.md §4), so the outcome names its text.
-expect = "error unclassified failed to compile definition"
+expect = "error needs-noncomputable"

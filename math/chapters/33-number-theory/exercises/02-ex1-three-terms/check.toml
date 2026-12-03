@@ -8,6 +8,5 @@ goal            = "pass"
 locked          = ["gcd_dvd_combination", "gcd_dvd_three_terms"]
 witness         = "none reason=no hypotheses: the statement holds for all natural numbers a, b, x, y, z"
 hypotheses      = "all-used"
-search          = true
 tactics_deny    = ["exact?", "apply?", "hint", "aesop"]
 tactics_require = { gcd_dvd_three_terms = ["set"] }

@@ -1,0 +1,3 @@
+theorem DecideNeedsClosed.at_hundred: axioms: none (within this file's allow-list)
+theorem DecideNeedsClosed.for_every_n: axioms: sorryAx (uses sorry)
+def DecideNeedsClosed.sumTo: axioms: none (within this file's allow-list)

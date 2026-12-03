@@ -1,0 +1,2 @@
+def WrapAddMod.wrapAdd: axioms: none (within the allow-list)
+theorem WrapAddMod.wrapAdd_eq_mod: axioms: propext, Quot.sound (within the allow-list)

@@ -1,3 +1,7 @@
+---
+tier: review
+minutes: 20
+---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 This file is task text written by the course, not a fixture. `PR.md` and the teammate's `CardFee.lean` are the fixture.
 

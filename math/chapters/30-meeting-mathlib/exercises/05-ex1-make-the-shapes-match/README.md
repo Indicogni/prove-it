@@ -13,7 +13,7 @@ Three goals. Each is one or two lines away from a Mathlib lemma that says nearly
 2. `in_range` (GAP `g2`): from `h : x < 5`, prove `x ∈ Finset.range 5`. `exact h` is refused; the card of `Finset.mem_range` says which direction of which iff you need.
 3. `prime_divisor` (GAP `g3`): from `hp : p.Prime` and `hm : m ∣ p`, prove `m = 1 ∨ m = p`. Mathlib's `Nat.Prime p` is not written as "2 ≤ p, and every divisor is 1 or p". A bridge lemma connects the two, such as `Nat.prime_def`, whose card is in `demos/HiddenDifferences.lean`; any lemma that goes from `Nat.Prime p` to a statement about the divisors of `p` counts. The one-step shortcut `Nat.Prime.eq_one_or_self_of_dvd` is turned off, so that you read a bridge's card and take the part you need out of it.
 
-The search tactics (`exact?`, `apply?`, `rw?`, `show_term`, `hint`), `simp` in all its forms, `omega`, `decide` and `grind` are turned off. The last three theorems in the file are supplied. Each applies one of yours to numbers whose hypotheses hold; they pass once your proofs do.
+The search tactics (`exact?`, `apply?`, `rw?`, `show_term`, `hint`), `simp` in all its forms (`simpa` too), `omega`, `decide` and `grind` are turned off. The last three theorems in the file are supplied. Each applies one of yours to numbers whose hypotheses hold; they pass once your proofs do.
 
 The file is `math/chapters/30-meeting-mathlib/exercises/05-ex1-make-the-shapes-match/ShapesMatch.lean`.
 

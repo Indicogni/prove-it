@@ -13,18 +13,7 @@ Lesson 33-05 tested the toy key on 2000 messages. Prove it for every natural num
 theorem toy_rsa_correct (m : ℕ) : (m ^ 5) ^ 5893 ≡ m [MOD 30031] := by
 ```
 
-`a ≡ b [MOD n]` is read "`a` is congruent to `b` modulo `n`", and typed `\equiv`. It means the two numbers leave the same remainder on division by `n`, as its definition shows (`demos/ToyKeyCards.lean`):
-
-```lean
-/--
-info: def Nat.ModEq : ℕ → ℕ → ℕ → Prop :=
-fun n a b => a % n = b % n
--/
-#guard_msgs in
-#print Nat.ModEq
-```
-
-So the statement says that decrypting the encryption of `m` gives back `m`, up to multiples of 30031. Two more cards from the same file. The first joins two clocks: when `m` and `n` share no factor, agreeing modulo `m` and modulo `n` is the same as agreeing modulo `m * n` (the uniqueness half of the Chinese remainder theorem). The second moves a congruence into `ZMod c`: equal casts are congruent numbers.
+`a ≡ b [MOD n]` is lesson 33-04's congruence, `Nat.ModEq`: the two numbers leave the same remainder on division by `n`. So the statement says that decrypting the encryption of `m` gives back `m`, up to multiples of 30031. Two cards from `demos/ToyKeyCards.lean`. The first joins two clocks: when `m` and `n` share no factor, agreeing modulo `m` and modulo `n` is the same as agreeing modulo `m * n` (the uniqueness half of the Chinese remainder theorem). The second is lesson 33-04's cast lemma in congruence form, which moves a congruence into `ZMod c`: equal casts are congruent numbers.
 
 ```lean
 /--
@@ -45,7 +34,7 @@ info: Nat.modEq_and_modEq_iff_modEq_mul {a b m n : ℕ} (hmn : m.Coprime n) : a 
 3. Modulo 59, move the statement into `ZMod 59` with `ZMod.natCast_eq_natCast_iff`, read right to left, and let `push_cast` move the cast inside the powers.
 4. Then it is `rsa_mod_prime` with `k = 508`: supply the instance for 59 as the warm-up did, and give `5 * 5893 = 508 * (59 - 1) + 1` (proved by `norm_num`) for `hed`. Modulo 509, the same with `k = 58`.
 
-In this chapter the checker does not yet accept `^` in lines you type; the statements already contain every power you need. Any helper about powers has to write `^` in its statement and is refused for now, so prove Fermat's exponent in place, inside `rsa_mod_prime`. The `helpers` region is there for other lemmas of your own, if you want any. The theorem after `rsa_mod_prime` is supplied: it applies it to the toy key modulo 59, to show that its hypotheses can hold.
+State Fermat's exponent as a helper in the `helpers` region, or prove it in place, inside `rsa_mod_prime`. The theorem after `rsa_mod_prime` is supplied: it applies it to the toy key modulo 59, to show that its hypotheses can hold.
 
 The statement says nothing about how hard the key is to break: lesson 33-05's `:::not-proved` block lists what it leaves out.
 

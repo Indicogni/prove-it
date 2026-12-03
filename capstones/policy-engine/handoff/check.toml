@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Maintainer notes (not learner text). Policy-engine capstone, part 3, the AI hand-off step
+# Maintainer notes (not learner text). Policy-engine capstone, part 4, the AI hand-off step
 # (CURRICULUM §4.12): the learner writes `SliceOk` (AUTHORING §5.1 kind 4), decided on
 # Hidden.inputs against the hand mutants under solutions/…/handoff/mutants (one of them is the
 # agent's slice) and the killable systematic mutants of `slice`; the vocabulary has no list

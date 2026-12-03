@@ -1,0 +1,5 @@
+theorem ReviewDecidePrime.coprime_by_decide: axioms: none (within this file's allow-list)
+theorem ReviewDecidePrime.phi_toy: axioms: propext (within this file's allow-list)
+theorem ReviewDecidePrime.prime_509_by_decide: axioms: propext, sorryAx (uses sorry)
+theorem ReviewDecidePrime.prime_509_by_norm_num: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ReviewDecidePrime.prime_59_by_decide: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

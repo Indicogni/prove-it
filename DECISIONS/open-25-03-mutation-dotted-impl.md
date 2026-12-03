@@ -19,3 +19,7 @@ Status: open (engine owner: `tools/Prove/MutationRun.lean`). Not blocking: 25-03
 ## Request
 
 In `Prove.planMutation`, add `pre ++ m.impl` (the full dotted name) to `forbid`, next to or instead of `pre ++ implShort`. Restore step when it lands: remove `kills = ["spec_ref"]` and its comment from the 25-03-ex2 `check.toml`, rerun `./prove check 25-03-ex2 --reference` and `./prove dev vacuity 25-03-ex2`, and append "Chapter applied" here.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Partly resolved: see open-25-02-mutation-dotted-impl.md (the dotted implementation is forbidden by its full name).

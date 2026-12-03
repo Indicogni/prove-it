@@ -1,0 +1,2 @@
+theorem RemovableSingularity.guarded: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem RemovableSingularity.unguarded_false: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 # 34-02-ex1 warm-up (stage IV: blank proof of a locked statement). Induction on n; the step peels
 # off the last power with Finset.sum_range_succ; omega reads ih and handles the powers of the
-# literal 2 (pow_succ first also works). `search = true` only lets the learner name Mathlib lemmas;
-# the search tactics are denied. Forbid by absence: under these imports Mathlib's closed forms for
+# literal 2 (pow_succ first also works). The Mathlib lemmas it needs have
+# construct rows (34-02), and the search tactics are denied. Forbid by absence: under these imports Mathlib's closed forms for
 # the geometric sum (`Nat.geomSum_eq`, `Nat.geomSum_lt`) do not exist. `names_used` asks that the
 # peel occur in the learner's proof (it checks occurrence, not that the line contributes).
 expect           = "sorry sum_pow_two_add_one"
@@ -10,7 +10,6 @@ goal             = "pass"
 locked           = ["sum_pow_two_add_one"]
 witness          = "none reason=no hypotheses: the statement quantifies over a number only"
 hypotheses       = "all-used"
-search           = true
 tactics_deny     = ["aesop", "exact?", "apply?", "hint"]
 names_used       = { sum_pow_two_add_one = ["Finset.sum_range_succ"] }
 imports          = ["Init", "Mathlib.Algebra.BigOperators.Group.Finset.Basic"]

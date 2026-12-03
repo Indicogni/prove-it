@@ -9,6 +9,8 @@ lesson: 23-04
 
 A message queue numbers the messages of each connection with 64-bit sequence numbers: `nextSeq s` is `s + 1` at type `UInt64`. The numbers wrap on purpose: after the largest `UInt64`, numbering starts again at 0, so a connection that lives for years never runs out of numbers. TCP numbers its bytes the same way, with 32 bits.
 
+**Terms used here.** A *message queue* carries messages from the programs that send them to the programs that read them. A *connection* is one link between a sender and a reader, and *TCP* is the protocol most connections on the internet use. A *replayed* message is an old message sent a second time, by a fault or by an attacker; the reader should drop it.
+
 A teammate is writing the check that drops replayed messages, and wants a lemma for it: the next sequence number is larger than the current one, `s < nextSeq s`. They took the `.toNat` route of lesson 23-01: move the comparison to `Nat`, rewrite the sum, and call `omega`. `omega` refused and printed a possible counterexample.
 
 Read the attempt, `attempt/SeqAttempt.lean`, one step at a time:

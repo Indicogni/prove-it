@@ -10,7 +10,7 @@ answer: y) 1: the function holds the value x had when the function was built.
 - z: Some languages do refuse this; Rust, for one, rejects an assignment while a closure still borrows the variable. Lean refuses an assignment only when the name was not declared with `let mut`, or when the assignment sits outside the `do` block that declared it (`demos/CannotMutate.lean`). Here `x` was declared with `let mut`, and `x := 100` is one of the block's own steps, so it compiles.
 
 **20-01-b.** `firstOver 100 #[3, 250, 7, 400]` returns `some n`. What is `n`?
-answer: {{fact 20-programs-that-do-things/examples/LoopSteps#first eval}}
+answer: 250
 
 
 ## 20-02 · `==` versus `=` in proofs: `BEq`, `LawfulBEq`, `DecidableEq`
@@ -22,7 +22,7 @@ answer: y) It refuses it: nothing promises that the derived `==` agrees with `=`
 - z: A lemma can connect a `Bool` to a statement: the statement `isAllowed allow u = true` says the `Bool` came out `true`, and lemmas like this one turn it into another statement. The refusal is about the second bracket, not about `Bool` versus `Prop`.
 - w: `deriving` writes only the classes you name, and `LawfulBEq` is not among them here. Instance search finds no `LawfulBEq UserId`; the LAB shows Lean's message.
 
-**20-02-b.** A metrics job compares a latency with itself using `==`. What does `#eval nan == nan` print?
+**20-02-b.** A monitoring program compares a latency with itself using `==`. What does `#eval nan == nan` print?
 answer: y) `false`: this `==` is the IEEE 754 comparison, and it can disagree with `=`.
 - x: Every `UserId` you try is `==` to itself, so the habit is natural. `Float`'s `==` follows IEEE 754, which says a NaN compares unequal to everything, itself included.
 - y: Right. `Float`'s `==` follows IEEE 754, where a NaN is not `==` to itself. The reveal shows that `=` disagrees.
@@ -38,7 +38,7 @@ answer: x) Only `keepOld 4`: its pair still needs the old array while the update
 - w: The second update receives the array the first one returned, and nothing else holds that array: `hist` was handed to the inner call and is not used again. An array is not shared because it was updated twice; it is shared when it is held twice.
 
 **20-03-b.** Start from the empty map and count three requests, from client 1, then client 2, then client 1 again: `bump (bump (bump {} ⟨1⟩) ⟨2⟩) ⟨1⟩`. What does `getD ⟨1⟩ 0` return for that map?
-answer: {{fact 20-programs-that-do-things/examples/ClientCounts#count1 eval}}
+answer: 2
 
 
 ## 20-04 · IO and executables
@@ -69,5 +69,5 @@ answer: y) It stops with an unsolved goal that still contains forIn.
 - w: A fold's step may branch too: the claim's own step is `fun n c => if c ≥ 500 then n + 1 else n`. The claim is true; REASON proves it with one more fact for `simp`.
 
 **20-05-b.** A proof that the fold, started from any count `acc`, matches `errorsIn cs` begins with `fun_induction errorsIn cs generalizing acc`. How many goals are open right after that line?
-answer: {{fact 20-programs-that-do-things/examples/CountErrors#fi goals_after}}
+answer: 3
 

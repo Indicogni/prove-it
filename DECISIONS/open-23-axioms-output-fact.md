@@ -14,3 +14,7 @@ Lesson 23-03's LAB asks the learner to run `./prove axioms` on two demos and rea
 ## Request
 
 Write `./prove axioms <file>` output for demos into `generated/out/<key>.axioms.txt` during `./prove dev facts` (normalised like the other outputs), and let a lesson render it with `{{output <key>.axioms}}` or `:::expected <key> axioms`. Restore: replace the LAB's description with the generated line and keep one sentence on each part.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved: `./prove dev facts` writes `generated/out/<key>.axioms.txt` (the `./prove axioms` lines) for every demo, quotable with `:::expected <key>.axioms` or `{{output <key>.axioms}}`. Applied in 23-03's LAB: `:::expected 23-bits/demos/BvDecideFootprint.axioms` replaces the description of the line.

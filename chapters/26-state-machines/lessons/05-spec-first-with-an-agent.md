@@ -80,7 +80,7 @@ The tool is `./prove ai-check`. It copies the reply into a scratch folder, compi
 ./prove ai-check chapters/26-state-machines/impl/agent-handoff/reply-c --against chapters/26-state-machines/impl/contract/CONTRACT.lean
 ```
 
-Before each run, read the message and the file, and write two predictions in your notes. First: does `./prove check` on the reply's file alone pass? Second: which line of `ai-check` reports a problem, the statement lock, the axioms, or none? Then run the command and compare. Read the problem lines and the last line, which counts the problems. The `contract:` line counts every name the contract declares; for a contract with an enumeration, such as the rate limiter of `26-ai3`, it also counts a lemma Lean generates for that enumeration, `Act.ofNat_ctorIdx`, which is not a contract statement. One known fault of the tool: its `passed:` line can name a check that also reported a problem a few lines above (an open request to the engine owner), so trust the problem lines over that list. Write your verdict, `accept` or `reject`, and the command that decides it, in the Warm-up's `VERDICTS.toml` (`26-05-ex1`).
+Before each run, read the message and the file, and write two predictions in your notes. First: does `./prove check` on the reply's file alone pass? Second: which line of `ai-check` reports a problem, the statement lock, the axioms, or none? Then run the command and compare. Read the problem lines and the last line, which counts the problems. The `contract:` line counts the theorems and definitions the contract's author wrote; the `passed:` line lists the checks that reported no problem. Write your verdict, `accept` or `reject`, and the command that decides it, in the Warm-up's `VERDICTS.toml` (`26-05-ex1`).
 
 :::reveal a
 No. The two statements, side by side. The contract's, from `impl/contract/CONTRACT.lean`:
@@ -319,7 +319,7 @@ For a theorem whose proof is `sorry`, the list holds `sorryAx`, the axiom behind
 
 **Off the clock.** `26-05-st` asks where the drift of `demos/EditedStatement.lean` lands, then has you prove the contract's `handle_monotone` with no extra hypothesis. The AI item `26-ai3` (in `ai/3-agent-handoff-ok/`) is an agent's reply to a different contract, a rate limiter's request handler, and it may well be right: collect the evidence, including the mutant report of `ai-check --spec spec --impl next`, before you accept it.
 
-**Bring your own assistant** (optional, ungraded, self-reported). `chapters/26-state-machines/impl/byo/CONTRACT.lean` is a small contract for a circuit breaker, and `impl/byo/PROMPT.txt` is a starting prompt that names no product. Hand both to any assistant or agent you already use, then judge its reply yourself with `./prove ai-check <reply> --against chapters/26-state-machines/impl/byo/CONTRACT.lean`. The course needs no account or key for this, and the progress page records it as self-reported.
+**Bring your own assistant** (optional, ungraded, self-reported). `ai/byo/26-05/CONTRACT.lean` is a small contract for a circuit breaker, and `ai/prompts/26-05.txt` is a starting prompt that names no product. Hand both to any assistant or agent you already use, then judge its reply yourself with `./prove ai-check <reply> --against ai/byo/26-05/CONTRACT.lean`. The course needs no account or key for this, and the progress page records it as self-reported.
 
 :::exercises
 
@@ -332,7 +332,9 @@ For a theorem whose proof is `sorry`, the list holds `sorryAx`, the axiom behind
 
 {{output 26-state-machines/impl/agent-handoff/reply-c/StoreHandler}}
 
-`ai-check --against` reports `handle_monotone` under the statement lock: it is the edited statement of commit a, and the message calls the change harmless.
+`ai-check --against` reports `handle_monotone` under the statement lock, with both versions: it is the edited statement of commit a, and the message calls the change harmless.
+
+{{output 26-state-machines/impl/agent-handoff/reply-c/StoreHandler.aicheck}}
 :::
 
 ## EXPLAIN IT

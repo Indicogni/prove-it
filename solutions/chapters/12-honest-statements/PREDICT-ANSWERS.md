@@ -27,7 +27,7 @@ answer: x) Both build, with no error and no warning.
 - w: `omega` does not look for a reason why the burst is 1000. It assumes the goal is false and looks for a clash among everything it knows. Here the rules clash on their own, so it finds one whatever the goal says.
 
 **12-02-b.** It builds. How many of `payout_small`'s hypotheses does Lean name in a warning?
-answer: {{fact 12-honest-statements/demos/UnusedHypothesisLinter warnings}}
+answer: 1
 
 
 ## 12-03 · Junk values

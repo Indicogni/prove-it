@@ -29,3 +29,7 @@ Construct rows for 20-05 (core), replacing the 20-05 row of `open-20-requests.md
 | `List.mem_cons`, `List.exists_mem_of_ne_nil`, `List.mem_cons_self`, `List.mem_cons_of_mem` | none (found by search) | 20-mx |
 
 Removed from the lead's first list: `Array.foldl` (appears only in Lean's output, never written).
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved with the chapter's rows (see `open-20-requests.md`, integrator section): the names of this file have rows at their lesson, reading-only where this file says so, and the items dropped `search = true` (except 20-03-ex1). Chapter applied.

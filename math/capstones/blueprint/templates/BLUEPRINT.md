@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Blueprint
 
-Option: (a) primes that leave remainder 3.
+Option: (a) primes that leave remainder 3, or (b) a bounded monotone sequence converges. Delete the one you did not take.
 
 A blueprint is the plan of a formalization: one Lean statement per sentence of the paper proof, each with a name, and the arrows that say which statement's proof uses which (lesson 36-05). Write the first two sections **before** you prove anything. The point is to commit to a plan that Lean has checked, then to see whether you kept to it. The `RUBRIC.md` skills this file shows: **abstraction** (the nodes you chose) and **reading-goals** (what `./prove deps` told you at each stage).
 
@@ -14,7 +14,8 @@ A blueprint is the plan of a formalization: one Lean statement per sentence of t
 | 3 | | | |
 | 4 | | | |
 | 5 | | | |
-| 6 | | `exists_prime_mod_four_eq_three_gt` | |
+| 6 | | `exists_prime_mod_four_eq_three_gt` in (a), `tendsTo_sSup` in (b) | |
+| 7 | | (b) only: `tendsTo_iff_tendsto`; the second form `tendsto_sSup` uses it | |
 
 Extra nodes of your own, if any, with the sentence each one serves:
 
@@ -29,7 +30,7 @@ Draw it in text, one arrow per line, from the node whose proof uses another to t
 
 ## The stages, as `./prove deps` printed them
 
-Paste the whole output of `./prove deps math/capstones/blueprint/primes/PrimesThreeModFour.lean` at each moment. Under each, one sentence: what changed, and which node you prove next and why.
+Paste the whole output of `./prove deps` on your option's file (`math/capstones/blueprint/primes/PrimesThreeModFour.lean` or `math/capstones/blueprint/monotone/BoundedMonotone.lean`) at each moment. Under each, one sentence: what changed, and which node you prove next and why.
 
 ### Stage 1: every statement written, every node `sorry`
 
@@ -52,4 +53,4 @@ Which node did you restate, add, split or drop after you started proving, and wh
 
 ## Compare (after you pass)
 
-The course's own blueprint of this option is in `math/solutions/capstones/blueprint/primes/stages/`, at the same three stages: `Plan.lean`, `Leaves.lean` and `Done.lean`. Run `./prove deps` on each and compare the output with yours: the nodes, the arrows and the order. Where yours differs, is either one better, and why?
+The course's own blueprint of option (a) is in `math/solutions/capstones/blueprint/primes/stages/`, at the same three stages: `Plan.lean`, `Leaves.lean` and `Done.lean`. Run `./prove deps` on each and compare the output with yours: the nodes, the arrows and the order. For option (b), run `./prove deps` on the reference, `math/solutions/capstones/blueprint/monotone/BoundedMonotone.lean`, and compare it with your last stage. Where yours differs, is either one better, and why?

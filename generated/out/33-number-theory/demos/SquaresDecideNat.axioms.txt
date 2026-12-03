@@ -1,0 +1,2 @@
+theorem SquaresDecideNat.sq_mod_four_nat: axioms: propext, sorryAx (uses sorry)
+theorem SquaresDecideNat.sq_zmod_four: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

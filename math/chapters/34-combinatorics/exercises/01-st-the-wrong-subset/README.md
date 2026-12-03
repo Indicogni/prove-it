@@ -19,7 +19,7 @@ Before you look, predict each answer from lesson 34-01. Then write in `ANSWERS.t
 2. `missing`: the element of `Finset.range 4` that `{1, 2, 3, 4}` does not contain. Write the number.
 3. `statement_true`: is the teammate's statement true? Write `yes` or `no`, in lower case.
 
-Then open `RangeFourLe.lean` and prove the same statement by a route that compares the two sizes as numbers instead of the two sets.
+Then open `RangeFourLe.lean` and prove the same statement by a route that compares the two sizes as numbers instead of the two sets. The proof must use `rw` to turn a size into a number; `simp`, `norm_num`, `aesop`, `trivial`, `grind` and the search tactics are refused in this item, because they would close the goal without your reading a size.
 
 Files: `math/chapters/34-combinatorics/exercises/01-st-the-wrong-subset/RangeFourLe.lean` and `ANSWERS.toml` beside it.
 

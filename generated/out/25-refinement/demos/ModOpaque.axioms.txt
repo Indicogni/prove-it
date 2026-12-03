@@ -1,0 +1,3 @@
+theorem ModOpaque.mod_slot_lt: axioms: sorryAx (uses sorry)
+def ModOpaque.wrapAdd: axioms: none (within this file's allow-list)
+theorem ModOpaque.wrapAdd_slot_lt: axioms: propext, Quot.sound (within this file's allow-list)

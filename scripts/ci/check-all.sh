@@ -9,6 +9,10 @@
 #   scripts/ci/check-all.sh --quick    skip `./prove check --all` and the generated-data checks
 #                                      (facts, gen, labs)
 #
+# The math package's references, attacks and referenced items run in the `math` CI job; locally,
+# run them one at a time with PROVE_MATH_JOBS=1 (`node scripts/ci/gate-attacks.mjs --math`,
+# `node scripts/ci/referenced-items.mjs --math`).
+#
 # Needs lake and lean on PATH (scripts/get-tools.sh) and Node 20 or newer. Each step prints its
 # own output; a summary at the end lists the steps that failed.
 set -u
@@ -19,7 +23,7 @@ quick=0
 for arg in "$@"; do
   case "$arg" in
     --quick) quick=1 ;;
-    -h|--help) sed -n '5,13p' "$0"; exit 0 ;;
+    -h|--help) sed -n '5,17p' "$0"; exit 0 ;;
     *) echo "check-all: unknown option $arg" >&2; exit 2 ;;
   esac
 done
@@ -65,8 +69,10 @@ step "Quantifier Game cross-check (verdicts by decide)" scripts/ci/quantifier-ga
 step "Evaluation Stepper cross-check (frames by rfl)" node site/tools/evaluation-stepper-lean.mjs --run
 step "protected evidence files elaborate" node scripts/ci/evidence-check.mjs
 if [ "$quick" = 0 ]; then
-  step "every gate, checkpoint and capstone attack is refused" node scripts/ci/gate-attacks.mjs
+  step "every gate, checkpoint, capstone and exercise attack is refused (core)" node scripts/ci/gate-attacks.mjs --core
+  step "every item a lesson names passes its reference on policy and axioms (core)" node scripts/ci/referenced-items.mjs --core
 fi
+step "AI taxonomy and the capstones' tag tables agree" node scripts/ci/taxonomy.mjs --check
 step "./prove dev selftest" ./prove dev selftest
 site_build() {
   node site/build.mjs --times "$log.times" || return 1

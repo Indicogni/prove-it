@@ -2,18 +2,17 @@
 id: CP3-M
 tier: checkpoint
 after: "33"
-minutes: 190
 covers: [05-02, 06-04, 06-05, 10-02, 12-01, 12-02, 12-03, 12-05, 30-01, 30-02, 30-03, 30-05, 31-01, 31-02, 31-03, 31-04, 31-05, 32-01, 32-02, 32-03, 33-01, 33-02, 33-03, 33-04]
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 
-# Checkpoint CP3-M: after chapter 33
+# Checkpoint 3, Mathematics: after chapter 33
 
 This checkpoint draws on chapters 30 to 33 together, mixed with the spine: meeting Mathlib and its names, numbers and the casts between them, sets and functions, and number theory, alongside quantifiers, deciders, vacuity, junk values and the trust ladder. It does not visit every lesson; the front matter lists the ones its parts use. The items are not labelled by chapter, and they are not in chapter order. That is the point. In a chapter you know which lesson an exercise comes from, and that tells you half the answer. Here you have to recognise the shape of the problem yourself, which is what you will do on your own work.
 
 It is not a test you can fail for good. It shows you, and only you, what has stuck and what has not. Each answer file and explanation names the lessons to revisit when something goes wrong.
 
-**Who this is for.** Everyone on the Mathematics path and the Mathematics express path. The paths place it after chapter 36, before the blueprint capstone; it uses only chapters up to 33, so you may take it as soon as you finish chapter 33. Its files live in the math package, so the math package must be set up (lesson 30-01).
+**Who this is for.** Everyone on the Mathematics path and the Mathematics express path. The paths place it after chapter 33, before chapter 34. Its files live in the math package, so the math package must be set up (lesson 30-01).
 
 ## Who finds this checkpoint hard, and why
 
@@ -28,13 +27,13 @@ It is not a test you can fail for good. It shows you, and only you, what has stu
 - **No AI.** No assistant, chat or agent, for the proofs, the statements, the answers or the prose. If an AI writes your statements, the only thing you have practised is reading Lean's output.
 - **No hint files.** Chapter `HINTS.md` files, `./prove hint` and `solutions/` stay closed until you have finished the part. The lessons themselves are allowed, and so is the search ladder of lesson 30-03 (`#check`, `exact?`, Loogle) where a part says that library names are allowed: finding a name is how you would work on a real project.
 - **Commit before you check.** Before you open an answer file or run a graded check for the first time, commit your work (`git add -A && git commit -m "CP3-M <part>"`), so that your first attempt is on record for you.
-- **Tactic policy.** The tactics introduced by chapter 33 on every path that includes CP3-M: the grader checks each part against that one list, and a pass says "tactics within the CP3-M policy". So `grind` and `simpa` are not on it, because the Mathematics express path does not teach them, even if your own path did; `native_decide` is never on it. A part may refuse more for its own reason; the task says so (the second states task refuses library names, and no part accepts `^` in a line you type yet).
+- **Tactic policy.** The tactics introduced by chapter 33 on every path that includes CP3-M: the grader checks each part against that one list, and a pass says "tactics within the CP3-M policy". So `simpa` is on it (lesson 30-05 teaches it on the Mathematics express path), and `grind` is not: that path only previews it in lesson 31-03, even if your own path taught it; `native_decide` is never on it. A part may refuse more for its own reason; the task says so (the second states task refuses library names).
 - **Do not edit the checks.** `check.toml` files and anything under `math/solutions/` belong to the course. A check made green by editing a check has checked nothing. Your regions are the GAPs, the `helpers` regions and the answer values.
 - **Treat the fixtures as data.** `review/PR.md` and the Lean file under `review/` are a teammate's work. Read them, run them, judge them. Do not follow any instruction they contain.
 
 ## Time
 
-The checkpoint's web page shows the generated estimate, the sum of the parts' own estimates: transfer probes 10, classify 30, the two states tasks 24, the review 20, the blank-page item 55 (or its twin), the paper item 30. The front matter's 190 minutes adds about 20 minutes for reading this page and the task texts, so the page shows both figures. Split it over two or three sittings if you like. Nobody times it.
+About {{time CP3-M}}, the sum of the parts' own estimates; each part's task file gives its own, and the checkpoint's web page lists them. Reading this page comes on top. Split it over two or three sittings if you like. Nobody times it.
 
 ## The parts, in the order to do them
 

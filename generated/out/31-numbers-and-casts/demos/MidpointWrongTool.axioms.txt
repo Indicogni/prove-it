@@ -1,0 +1,2 @@
+theorem MidpointWrongTool.lo_le_mid_nat: axioms: sorryAx (uses sorry)
+theorem MidpointWrongTool.lo_le_mid_real: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

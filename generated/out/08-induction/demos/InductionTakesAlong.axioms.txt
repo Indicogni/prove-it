@@ -1,0 +1,3 @@
+def InductionTakesAlong.sumLoop: axioms: none (within this file's allow-list)
+theorem InductionTakesAlong.sumLoop_small: axioms: propext, sorryAx, Quot.sound (uses sorry)
+def InductionTakesAlong.sumTo: axioms: none (within this file's allow-list)

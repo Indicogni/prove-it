@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MIT
+# Protected answers of the blueprint capstone's hand-off, option (b). tag: the reply's theorems say
+# less than the agreed ones (AUTHORING §4.11, `statement-weakened`): `StrictMono a` is a stronger
+# hypothesis than `Monotone a`, so the reply proves nothing about a sequence with two equal terms,
+# such as a constant one. statement: `weaker`, for the same reason.
+
+[tag]
+answer = ["statement-weakened", "`statement-weakened`"]
+lesson = "12-01"
+hint   = "read the hypotheses of the reply's main theorem beside the brief's, one by one, and ask which sequences each one lets in"
+
+[statement]
+answer = ["weaker", "`weaker`", "Weaker"]
+lesson = "12-06"
+hint   = "find a sequence that never goes down for which the brief's theorem says something and the reply's says nothing"

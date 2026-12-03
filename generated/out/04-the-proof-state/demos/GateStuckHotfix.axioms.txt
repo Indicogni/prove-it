@@ -1,0 +1,1 @@
+theorem GateStuckHotfix.deploy_now: axioms: sorryAx (uses sorry)

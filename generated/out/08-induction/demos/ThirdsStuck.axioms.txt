@@ -1,0 +1,2 @@
+theorem ThirdsStuck.le_thirds: axioms: propext, sorryAx, Quot.sound (uses sorry)
+def ThirdsStuck.thirds: axioms: none (within this file's allow-list)

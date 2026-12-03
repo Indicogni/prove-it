@@ -22,7 +22,7 @@ Write your answer and how sure you are before you open the lesson.
 - z) It accepts it, with a warning about termination.
 - w) It accepts it: every recursive function on `ℕ` ends.
 
-**33-02-b.** Suppose `euclid` is written with a measure, the second number `b`, and a proof that it shrinks at every call, so that Lean accepts it, and `#eval euclid 252 198` prints {{fact 33-number-theory/demos/EuclidComputes#euclid252 eval}}. Does `example : euclid 252 198 = 18 := by decide` (default setting) go through?
+**33-02-b.** Suppose `euclid` is written with a measure, the second number `b`, and a proof that it shrinks at every call, so that Lean accepts it, and `#eval euclid 252 198` prints 18. Does `example : euclid 252 198 = 18 := by decide` (default setting) go through?
 - y) Yes: `#eval` computed 18, and `decide` computes the same way.
 - z) Yes: Lean accepted the definition, so `decide` can unfold every call.
 - x) No: at its default setting `decide` does not unfold `euclid`, so it never reaches a number.

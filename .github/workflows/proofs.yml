@@ -8,7 +8,11 @@
 # cross-checks, every recorded gate, checkpoint and capstone attack (scripts/ci/gate-attacks.mjs),
 # the protected evidence files (scripts/ci/evidence-check.mjs) and the capstone hand-off replies
 # against their first drafts (scripts/ci/handoff-replies.mjs).
-# Sharding by chapter lands with the chapters (Phase 1); today one job runs everything.
+# Sharding by chapter lands with the chapters (Phase 1); today one job runs the core package. The
+# `math` job fetches the Mathlib cache (keyed by the math manifest) and runs every math chapter,
+# CP3-M and the blueprint capstone as references, their attacks and the referenced-items check,
+# one Mathlib elaboration at a time; `math-comparator` runs the same references through the
+# comparator, non-blocking like `comparator`.
 # The comparator job is non-blocking (`continue-on-error`) until it has passed on main five times
 # in a row (owner ruling 6, DECISIONS/0000-owner-rulings.md); `--sandbox` is still a stub.
 # Required status check: "proofs".
@@ -93,9 +97,17 @@ jobs:
           scripts/ci/quantifier-game-check.sh
           node site/tools/evaluation-stepper-lean.mjs --run
 
-      - name: Every recorded gate, checkpoint and capstone attack is refused
+      - name: Every recorded gate, checkpoint, capstone and exercise attack is refused (core package)
         if: ${{ !cancelled() }}
-        run: node scripts/ci/gate-attacks.mjs
+        run: node scripts/ci/gate-attacks.mjs --core
+
+      - name: Every item a lesson names passes its reference on policy and axioms (core package)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/referenced-items.mjs --core
+
+      - name: The AI taxonomy and the capstones' generated tag tables agree
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/taxonomy.mjs --check
 
       - name: Protected evidence files elaborate
         if: ${{ !cancelled() }}
@@ -114,6 +126,142 @@ jobs:
             .prove-out/*.log
             .prove-out/selftest/
           if-no-files-found: ignore
+
+  math:
+    name: math package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      # each Mathlib elaboration uses several GB: one at a time
+      PROVE_MATH_JOBS: '1'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore the engine build (keyed by toolchain and engine sources)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: engine-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'tools/**/*.lean') }}
+          restore-keys: |
+            engine-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}-
+
+      - name: Restore the Mathlib build (keyed by the math package's manifest and toolchain)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: math/.lake
+          key: mathlib-${{ runner.os }}-${{ hashFiles('math/lake-manifest.json', 'math/lean-toolchain', 'math/lakefile.toml') }}
+
+      - name: Fetch elan and the pinned Lean toolchain (SHA-256 checked against tools.lock)
+        run: |
+          scripts/get-tools.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib cache (lake exe cache get)
+        run: |
+          cd math
+          lake exe cache get
+
+      - name: Build the engine
+        run: lake build
+
+      - name: ./prove doctor (Mathlib found)
+        run: ./prove doctor
+
+      - name: Math registries are current
+        if: ${{ !cancelled() }}
+        run: |
+          ./prove dev tactics --check
+          ./prove dev constructs --check
+
+      - name: Math chapters, every reference
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0
+          for d in math/chapters/*/; do
+            if [ -d "$d/lessons" ]; then ./prove check "$d" --reference || rc=1; fi
+          done
+          exit $rc
+
+      - name: CP3-M and its twin, every reference
+        if: ${{ !cancelled() }}
+        run: |
+          ./prove check --checkpoint 3M --reference
+          ./prove check --checkpoint 3M --twin --reference
+
+      - name: The blueprint capstone, every reference
+        if: ${{ !cancelled() }}
+        run: ./prove check --capstone blueprint --reference
+
+      - name: Every recorded math gate, checkpoint, capstone and exercise attack is refused
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/gate-attacks.mjs --math
+
+      - name: Every item a lesson names passes its reference on policy and axioms (math package)
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/referenced-items.mjs --math
+
+      - name: Keep the raw logs of a failing run
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prove-logs-math
+          path: |
+            .prove-out/*.log
+          if-no-files-found: ignore
+
+  math-comparator:
+    name: math comparator (non-blocking)
+    needs: math
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    continue-on-error: true
+    env:
+      PROVE_MATH_JOBS: '1'
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore the Mathlib build (keyed by the math package's manifest and toolchain)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: math/.lake
+          key: mathlib-${{ runner.os }}-${{ hashFiles('math/lake-manifest.json', 'math/lean-toolchain', 'math/lakefile.toml') }}
+
+      - name: Fetch elan and the pinned Lean toolchain (SHA-256 checked against tools.lock)
+        run: |
+          scripts/get-tools.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib cache (lake exe cache get)
+        run: |
+          cd math
+          lake exe cache get
+
+      - name: Allow unprivileged user namespaces for bwrap (GitHub-hosted runner VM only, owner ruling 6)
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          bwrap --ro-bind / / --dev /dev --unshare-user --unshare-net true
+          echo "sandbox probe: bwrap works on this runner"
+
+      - name: Build the engine
+        run: lake build
+
+      - name: The math references through lake comparator (--sandbox)
+        run: |
+          rc=0
+          for d in math/chapters/*/; do
+            if [ -d "$d/lessons" ]; then ./prove check "$d" --reference --sandbox || rc=1; fi
+          done
+          ./prove check --checkpoint 3M --reference --sandbox || rc=1
+          ./prove check --capstone blueprint --reference --sandbox || rc=1
+          exit $rc
 
   comparator:
     name: comparator (non-blocking)

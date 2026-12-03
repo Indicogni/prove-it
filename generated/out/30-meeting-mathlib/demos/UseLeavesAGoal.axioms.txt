@@ -1,0 +1,3 @@
+theorem UseLeavesAGoal.exists_above_three: axioms: none (within this file's allow-list)
+theorem UseLeavesAGoal.exists_above_three_by_contra: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem UseLeavesAGoal.exists_between: axioms: none (within this file's allow-list)

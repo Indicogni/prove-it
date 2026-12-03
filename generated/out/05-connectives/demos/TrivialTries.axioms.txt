@@ -1,0 +1,2 @@
+theorem TrivialTries.clash_closes: axioms: none (within this file's allow-list)
+theorem TrivialTries.rule_not_applied: axioms: sorryAx (uses sorry)

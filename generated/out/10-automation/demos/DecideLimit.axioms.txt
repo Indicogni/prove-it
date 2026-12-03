@@ -1,0 +1,3 @@
+def DecideLimit.Prime: axioms: none (within the allow-list)
+theorem DecideLimit.not_prime_91: axioms: propext (within the allow-list)
+theorem DecideLimit.prime_151: axioms: propext (within the allow-list)

@@ -8,4 +8,4 @@ a✝ : (lo + hi) / 2 < lo
 failed
 math/chapters/31-numbers-and-casts/demos/MidpointWrongTool.lean:27:2: error: omega could not prove the goal:
 No usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.
-as expected: error unclassified linarith failed
+as expected: error linarith-failed

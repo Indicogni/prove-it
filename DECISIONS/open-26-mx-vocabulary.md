@@ -20,3 +20,7 @@ The README says to compare the two `Fin 256` fields directly with `≤` and that
 ## Request
 
 Register `Fin.val` as introduced with `Fin` (21-03) on every path, and let check 11 treat the auxiliary `_proof_<n>` declarations of a learner definition as part of it.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved: `Fin.val` is registered with `Fin n` at 21-03, and check 11 follows `_proof_<n>` auxiliaries as part of the learner definition. Verified on a scratch copy: `s.fence.val ≤ s.issued.val` passes 26-mx. Applied: the README no longer says the grader refuses `.val`.

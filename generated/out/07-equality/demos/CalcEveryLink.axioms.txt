@@ -1,0 +1,1 @@
+theorem CalcEveryLink.every_link: axioms: none (within this file's allow-list)

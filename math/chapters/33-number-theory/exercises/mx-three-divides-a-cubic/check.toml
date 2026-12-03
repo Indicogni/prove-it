@@ -7,5 +7,4 @@ goal         = "pass"
 locked       = ["three_dvd_cube_add_two_mul"]
 witness      = "none reason=no hypotheses beyond a natural number"
 hypotheses   = "all-used"
-search       = true
 tactics_deny = ["exact?", "apply?", "hint", "aesop"]

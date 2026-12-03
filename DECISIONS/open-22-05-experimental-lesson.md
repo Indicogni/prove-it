@@ -59,3 +59,12 @@ Spike on a scratch copy with 22-05 put on the software path (scratch only: `expe
 | `chapters/22-hoare-triples/exercises/05-st-the-conditions-vcgen-wrote/check.toml` | `goal = "policy lesson 22-05 is on no path"` and its comment | `goal = "pass"` |
 | `chapters/22-hoare-triples/exercises/05-ex3-peak-with-vcgen/check.toml` | the same | `goal = "pass"` |
 | the two READMEs | the paragraph on the policy and the policy "Done when" line | `Done when: ./prove check <ID> prints "goal met: pass".` |
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+Site half of §2 and §3 landed: the site build and its lint read `lessons/experimental/*.md` for `chapter.json` entries with `experimental: true` (a file there without the flag, or a flagged lesson outside the folder, is an error); every experimental page gets a banner from facts ("Experimental, off every path", the pinned Lean version, the build date), lesson lists label it, and it is left out of core times and the course map's dots. The lesson's own blockquote is removed, and the chapter README's 22-05 sentence now says the lesson is experimental and on no path. Still open: §1 (engine policy) and the `dev gen` half of §2 (`tools/Prove/Dev/Gen.lean`, engine owner).
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: resolved. An item of an experimental lesson is graded with the chapter's policy: the lesson is placed after the chapter's last non-experimental lesson on every path that takes it, so it sees what is available there plus what it introduces itself (`Prove.withExperimental`, selftest row 275). `vcgen` is registered at 22-05 (kind `Lean.Parser.Tactic.vcgenMacro`, version-scoped). Applied: 22-05-st and 22-05-ex3 have `goal = "pass"` again, and both pass `--reference`.
+- §5: the 22-02 `decide_eq_true_eq` row is the integrator's (the registry entry exists).

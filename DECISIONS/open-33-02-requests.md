@@ -40,3 +40,7 @@ Status: open (integrator: §2 (§1 and §4 applied 2026-12-02); site owner: §3)
 - **§1 applied** with open-33-requests §2 (M41 and M93 at 33-02, note "revisit", in `site/misconceptions/` and `chapter.json`); the two lint errors are gone.
 - **§4 settled.** `./prove dev gen --check` reports no stale chapter 33 file (`PREDICT.md`, `PREDICT-ANSWERS.md`, `drills/CARDS.md` current).
 - §2 waits with open-33-requests §1; §3 is the site owner's.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§3 landed: number commits judge by distance (`bandOf` in `site/lib/md.mjs`, copied in `course.js`): low is below the answer by more than half its size, high above it by more than its size; for answers of 0 or more this is the old rule. Below zero the band labels read "Below it by more than half its size" and "Above it by more than its size". A negative number commit now works.

@@ -1,0 +1,1 @@
+theorem WrongConstructionAttempt.prime_not_dvd_of_ne_zero: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

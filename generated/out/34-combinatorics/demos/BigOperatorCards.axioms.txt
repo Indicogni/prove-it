@@ -1,0 +1,3 @@
+theorem BigOperatorCards.omega_reads_powers: axioms: propext, Quot.sound (within the allow-list)
+theorem BigOperatorCards.same_sum: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem BigOperatorCards.split_by_search: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

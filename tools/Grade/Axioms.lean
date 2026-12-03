@@ -36,15 +36,28 @@ def gradedTheorems (c : GradeCtx) : Array Name :=
   named ++ ((c.gradedOut.learnerDecls.filter (·.kind == "theorem")).map (·.name.toName)).filter
     fun n => c.graded.contains n && !named.contains n
 
+/-- An allow-list as the learner reads it (the `bv_decide` entry named in words). -/
+def allowedList (allowed : Array String) : String :=
+  let names := allowed.filter (· != bvDecideCertificate)
+  let base := if names.isEmpty then "none" else ", ".intercalate names.toList
+  if allowed.contains bvDecideCertificate then s!"{base} and the theorem's own `bv_decide` certificate" else base
+
 def axiomMessage (a : Name) (allowed : Array String) : String :=
   if a == ``sorryAx then "the proof still contains `sorry`"
+  else if (a.toString.splitOn "._native.bv_decide.").length > 1 then
+    -- a `bv_decide` certificate: the item asks for a kernel-only proof, or the certificate is
+    -- another theorem's (open-23-engine-requests §3: it was named as `native_decide`)
+    if allowed.contains bvDecideCertificate then
+      s!"the proof uses a `bv_decide` certificate that belongs to another theorem (axiom `{a}`); only the certificate of the theorem itself is allowed here"
+    else
+      s!"the proof uses `bv_decide`, whose certificate check runs as compiled code (axiom `{a}`); this item asks for a proof the kernel checks alone"
   else if isNativeAxiom a then
     s!"the proof uses native code evaluation (`native_decide` or `decide +native`, axiom `{a}`), which trusts the compiler instead of the kernel; it is never allowed in graded work"
   else if a matches .str _ "<missing>" then
     -- `Common.missingConstName`; `Name.toString` writes it as `A.b.«<missing>»` (red-team round 2)
     s!"the proof depends on `{a.getPrefix}`, which cannot be found, so its axioms cannot be checked"
   else
-    let list := if allowed.isEmpty then "none" else ", ".intercalate allowed.toList
+    let list := allowedList allowed
     if a == ``Classical.choice then
       s!"the proof uses classical reasoning (axiom `Classical.choice`), which this exercise does not allow (allowed: {list}): `by_cases` on a proposition with no decision procedure, `Classical.em`, `Classical.byContradiction` and `by_contra` bring it in. Prove it constructively, by cases on the hypotheses you have"
     else
@@ -92,7 +105,7 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
   if !c.graded.contains n then #[] else
   let line := lineOf c.gradedOut n
   let allowed := allowedFor c n
-  let bad := (axiomsOf c.graded n).filter (!allowed.contains ·.toString)
+  let bad := (axiomsOf c.graded n).filter fun a => !axiomAllowed allowed n.toString a.toString
   if bad.isEmpty then
     #[Finding.mk' check .pass s!"{passWhat}axioms within the allow-list" (decl := n.toString) (line := line)]
   else

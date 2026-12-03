@@ -60,3 +60,21 @@ Added by the master fixer, 2026-12-02. Reproduced on a scratch copy of `EvenFix.
 ## 9. The README's time estimate is typed (site owner)
 
 Added by the master fixer, 2026-12-02. CURRICULUM §4.8 asks for a checkpoint README's time estimate to be generated. Every part now has `minutes` front matter, so the page's generated figure covers the whole checkpoint (10 + 30 + 12 + 12 + 20 + 55 + 30 = 169 minutes); the README's front matter (`minutes: 190`) and its Time section are typed, and add the reading of the README and the task texts. CP2 and CP3-S do the same. Request: a `{{time}}`-style macro for a set's generated sum (the chapter macro is `{{time NN lens}}`, `site/build.mjs` line 1427), so the README can quote the generated figure.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§2 landed: a part without a front-matter `id` takes its set folder's scope (`CP3M-after-33` gives `CP3M`), as `Common.setScope?` spells it. `review/REVIEW.md` lost its `id:` line; its `tier`, `minutes` and `lesson` stay, because the page's generated time reads the review's minutes (CP3-S's review has the same front matter). The README title now reads "Checkpoint 3, Mathematics: after chapter 33", as CP3-S's does.
+
+## Integrator, branch fixes (2026-12-02)
+
+§3 (`^`) resolved: `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). The CP3-M README and the spec and twin READMEs no longer say that `^` is refused. §1: the CI `math` job runs `./prove check --checkpoint 3M --reference` (and `--twin`) and the CP3-M attacks (`gate-attacks.mjs` now reads `math/solutions/checkpoints/CP3M-*/spec[/twin]`). §7: ruled in `DECISIONS/0007-owner-rulings-branches.md` #3 (a states task may set `search = false` when the result exists under every usable import, and its text says so). Chapter applied.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Engine owner, branch fixes: §4 (kinds) resolved: the CP3-M attempt sidecar is `expect = "error linarith-failed"` and passes.
+
+## CP3-M fixer, branch fixes (2026-12-02): §6 and §9 resolved
+
+§6: `site/paths.json` now splits the branch chapter steps at the checkpoint: on `software`, chapters 20 to 23 (with 23-00, without 22-05), then CP3-S, then 24 to 26 (with 26-00); on `math` and `math-express`, chapters 30 to 33, then CP3-M, then 34 to 36 (with 35-00 and 36-00). The expanded lists are unchanged (the engine and `site/lib/paths.mjs` already placed a checkpoint after the last lesson of its `after` chapter): every path's step list, before and after, compared equal. CURRICULUM §4.8 and the AUTHORING diagram already said after 23 and after 33, so no ruling was needed; AUTHORING §4.2's paths paragraph now says that a checkpoint step follows the chapter step ending at its `after` chapter. The CP3-M README says "The paths place it after chapter 33, before chapter 34."
+
+§9: `{{time CPn}}` (`site/lib/md.mjs`, `checkpointTime` in `site/build.mjs`) renders a checkpoint's generated time, the sum of its parts' `minutes` as its page shows it; a part without `minutes` fails the build where the macro is used. A checkpoint README with `minutes` in its front matter now fails the build, so the page shows one time. The CP1, CP2, CP3-S and CP3-M READMEs lost their typed totals (130, 170, 185, 190) and quote `{{time CPn}}`; the CP1 review and the CP2 transfer, classify, review and paper parts gained `minutes` front matter with the figures their READMEs already gave (15; 10, 25, 20, 30). Pages: CP1 2 h 10 min, CP2 2 h 30 min, CP3-S 3 h 5 min, CP3-M 2 h 49 min. AUTHORING §3.2 and `site/README.md` document the form.

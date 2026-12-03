@@ -1,0 +1,1 @@
+theorem EvenProductStuck.even_product: axioms: propext, sorryAx (uses sorry)

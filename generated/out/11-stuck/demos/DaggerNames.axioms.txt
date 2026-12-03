@@ -1,0 +1,3 @@
+def DaggerNames.ticket: axioms: none (within the allow-list)
+theorem DaggerNames.ticket_even: axioms: propext, Quot.sound (within the allow-list)
+theorem DaggerNames.ticket_even': axioms: propext, Quot.sound (within the allow-list)

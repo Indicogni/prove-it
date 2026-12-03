@@ -113,7 +113,7 @@ theorem decodeFast_canonical (bytes payload rest : List UInt8)
 In the frame service you can see the swap: two names, `decodeFrame` and `decodeFast`. Lean also has a way to put two functions under one name.
 
 :::preview one name, two functions
-From `demos/ImplementedBySwap.lean`, a faster whole-buffer decoder built on `List.take`, and a model decoder in the style of {{lesson 24-01}}:
+From `demos/ImplementedBySwap.lean`, a faster whole-buffer decoder built on {{name List.take}}, and a model decoder in the style of {{lesson 24-01}}:
 
 ```lean src=chapters/24-round-trips/demos/ImplementedBySwap.lean
 /-- A faster whole-buffer decoder, built on `List.take`. -/
@@ -220,7 +220,7 @@ The goal's buffer is `acc ++ encodeFrame p`, and `ih` holds for every buffer, so
 :::
 
 :::two-handed math name="the tenths"
-A theorem about a model is a theorem about a structure; applying it to the world is a separate claim, that the structure is a faithful picture. A pricing rule proved over exact fractions says nothing about a shop that computes with `Float`, the binary floating-point numbers most programs use: one tenth has no finite expansion in base 2, so the program works with a nearby number. The fold below runs the sum.
+A theorem about a model is a theorem about a structure; applying it to the world is a separate claim, that the structure is a faithful picture. A pricing rule proved over exact fractions says nothing about a shop that computes with {{name Float}}, the binary floating-point numbers most programs use: one tenth has no finite expansion in base 2, so the program works with a nearby number. The fold below runs the sum.
 :::
 
 :::fold Write something before opening: a pricing rule is proved correct over exact fractions, and the shop computes it with Float. What would you check before you trust the shop's totals?

@@ -10,7 +10,7 @@ lesson: 35-04
 In `math/chapters/35-limits/demos/TendstoUnfolds.lean`, `intro ε hε` on the goal `Tendsto a atTop (nhds L)` introduced a set and a membership, as the lesson showed. `math/chapters/35-limits/examples/Bridge.lean` writes `intro h ε hε` in its first direction (anchor `b3`), with Mathlib's definition on the right of the goal. Read the state that line leaves. Open the file in your editor and put the cursor at the end of the line with `-- @at b3`, or print the state before and after that line in the terminal:
 
 ```sh
-./prove goals math/chapters/35-limits/examples/Bridge.lean:28
+./prove goals math/chapters/35-limits/examples/Bridge.lean@b3
 ```
 
 Then answer three questions in `ANSWERS.toml`, next to this README, between the quotes. Copy from the state as Lean prints it.

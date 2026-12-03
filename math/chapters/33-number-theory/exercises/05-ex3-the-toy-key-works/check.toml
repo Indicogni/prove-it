@@ -8,4 +8,3 @@ locked          = ["rsa_mod_prime", "rsa_mod_prime_witness", "toy_rsa_correct"]
 witness         = ["rsa_mod_prime_witness"]
 witness_applies = { rsa_mod_prime_witness = "rsa_mod_prime" }
 hypotheses      = "all-used"
-search          = true

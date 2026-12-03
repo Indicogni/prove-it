@@ -1,0 +1,3 @@
+theorem Vacuous.false_implies: axioms: none (within the allow-list)
+theorem Vacuous.parity_clash: axioms: none (within the allow-list)
+theorem Vacuous.suspended_can_delete: axioms: none (within the allow-list)

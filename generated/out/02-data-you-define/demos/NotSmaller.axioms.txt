@@ -1,0 +1,1 @@
+opaque NotSmaller.badLength: axioms: sorryAx (uses sorry)

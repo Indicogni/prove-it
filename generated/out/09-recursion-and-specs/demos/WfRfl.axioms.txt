@@ -1,0 +1,2 @@
+def WfRfl.gcdSub: axioms: propext, Quot.sound (within this file's allow-list)
+theorem WfRfl.gcdSub_12_18: axioms: propext, sorryAx, Quot.sound (uses sorry)

@@ -1,0 +1,2 @@
+theorem ParensNotBrackets.pair_with_parens: axioms: sorryAx (uses sorry)
+theorem ParensNotBrackets.take_apart_with_parens: axioms: sorryAx (uses sorry)

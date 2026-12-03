@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [Nat.minFac_prime, Nat.minFac_dvd, Nat.minFac_le, Nat.Prime.ne_one, List.prod, List.dvd_prod, List.prod_ne_zero, Nat.not_prime_zero]
 requires: []
 lens: both
 lab: proof-theater
@@ -144,7 +144,7 @@ Euclid needs a prime that a given collection leaves out. He builds a number and 
 #check Nat.minFac_prime
 ```
 
-`Nat.minFac` is prime when its input is not 1. Every use of it in this lesson pays for that hypothesis. Two more cards from the same file: the smallest factor divides the number, and it is at most the number when the number is positive.
+{{name Nat.minFac}} is prime when its input is not 1. Every use of it in this lesson pays for that hypothesis. Two more cards from the same file: the smallest factor divides the number, and it is at most the number when the number is positive.
 
 ```lean
 /-- info: Nat.minFac_dvd (n : ℕ) : n.minFac ∣ n -/
@@ -201,7 +201,7 @@ A function that takes a list and returns a new prime. `examples/NewPrime.lean` d
 def newPrime (ps : List ℕ) : ℕ := Nat.minFac (ps.prod + 1)
 ```
 
-`ps.prod` is the product of the list (`List.prod`; the empty list has product 1). On the first six primes it returns {{fact 33-number-theory/examples/NewPrime#firstSix eval}}, on `[3, 5]` it returns {{fact 33-number-theory/examples/NewPrime#threeFive eval}}, and on `[0, 5]` it returns {{fact 33-number-theory/examples/NewPrime#withZero eval}}. The last is the edge case: the product is 0, plus one is 1, and `Nat.minFac 1` is 1. So the function's promise needs a precondition. The weakest one is "0 is not on the list"; the file asks that every listed number be prime, which rules 0 out and is what Euclid's collections are. It states the promise as a definition of a `Prop`:
+`ps.prod` is the product of the list ({{name List.prod}}; the empty list has product 1). On the first six primes it returns {{fact 33-number-theory/examples/NewPrime#firstSix eval}}, on `[3, 5]` it returns {{fact 33-number-theory/examples/NewPrime#threeFive eval}}, and on `[0, 5]` it returns {{fact 33-number-theory/examples/NewPrime#withZero eval}}. The last is the edge case: the product is 0, plus one is 1, and `Nat.minFac 1` is 1. So the function's promise needs a precondition. The weakest one is "0 is not on the list"; the file asks that every listed number be prime, which rules 0 out and is what Euclid's collections are. It states the promise as a definition of a `Prop`:
 
 ```lean
 def NewPrimeSpec : Prop :=
@@ -240,7 +240,7 @@ theorem exists_prime_not_dvd (m : ℕ) (hm : m ≠ 0) : ∃ p, Nat.Prime p ∧ �
   exact hp.ne_one (Nat.dvd_one.mp h1) -- @at s5 -- @safe
 ```
 
-The first line pays `Nat.minFac_prime`'s hypothesis: `omega` proves `m + 1 ≠ 1` from `hm`. The `refine` line is the CHOICE: it fixes the witness and leaves {{goals 33-number-theory/examples/PrimeNotDividing@s2}}. A negation is an arrow into `False` ({{lesson 05-03}}), so `intro hdvd` assumes the new prime divides `m`. `Nat.dvd_add_right hdvd` turns "divides `m + 1`" into "divides 1", and `Nat.minFac_dvd` supplies "divides `m + 1`". Last, `hp.ne_one`, short for `Nat.Prime.ne_one hp`, says a prime is not 1. This is a form of Euclid's theorem: if the primes were finite in number, their product would be a nonzero number divisible by every prime.
+The first line pays {{name Nat.minFac_prime}}'s hypothesis: `omega` proves `m + 1 ≠ 1` from `hm`. The `refine` line is the CHOICE: it fixes the witness and leaves {{goals 33-number-theory/examples/PrimeNotDividing@s2}}. A negation is an arrow into `False` ({{lesson 05-03}}), so `intro hdvd` assumes the new prime divides `m`. `Nat.dvd_add_right hdvd` turns "divides `m + 1`" into "divides 1", and {{name Nat.minFac_dvd}} supplies "divides `m + 1`". Last, `hp.ne_one`, short for `Nat.Prime.ne_one hp`, says a prime is not 1. This is a form of Euclid's theorem: if the primes were finite in number, their product would be a nonzero number divisible by every prime.
 :::
 
 :::fold Write something before opening: the have line already names Nat.minFac (m + 1). Why is it SAFE, while the refine line is a CHOICE?

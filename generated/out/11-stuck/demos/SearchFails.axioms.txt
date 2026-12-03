@@ -1,0 +1,3 @@
+theorem SearchFails.even_product_of_left: axioms: propext (within this file's allow-list)
+theorem SearchFails.even_product_of_right: axioms: propext (within this file's allow-list)
+def SearchFails.nextSlot: axioms: none (within this file's allow-list)

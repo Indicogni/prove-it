@@ -16,7 +16,7 @@ The file supplies two models. `add_both` adds `c` to both sides of `a ≤ b` wit
 
 If `linear_combination` fails, read the goal in its message: it is what is left after your combination, and it tells you how far off the coefficients are.
 
-Each GAP must use its model's tactic, because this item practises them: the checker asks for `gcongr` in `g1` and `g2` and for `linear_combination` in `g3` and `g4`. Squares in the statements use `^`; your own proof lines cannot write `^` yet (statements may use it), so write a square as `x * x` or pass `sq_nonneg (…)` as a term if you need one.
+Each GAP must use its model's tactic, because this item practises them: the checker asks for `gcongr` in `g1` and `g2` and for `linear_combination` in `g3` and `g4`.
 
 The file is `math/chapters/31-numbers-and-casts/exercises/05-ex1-same-thing-to-both-sides/BothSides.lean`.
 

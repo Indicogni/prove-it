@@ -262,6 +262,2436 @@
       "reading": "eventually",
       "meaning": "`∀ᶠ x in F, p x`: p holds for all x in some set of the filter F",
       "counts": true
+    },
+    {
+      "key": "^",
+      "id": "pow-math",
+      "kind": "«term_^_»",
+      "constant": null,
+      "reading": "to the power",
+      "meaning": "`a ^ n` is `a` multiplied by itself `n` times",
+      "counts": true
+    },
+    {
+      "key": "mul_comm",
+      "id": "mul_comm",
+      "kind": null,
+      "constant": "mul_comm",
+      "reading": null,
+      "meaning": "`a * b = b * a`",
+      "counts": false
+    },
+    {
+      "key": "mul_pos",
+      "id": "mul_pos",
+      "kind": null,
+      "constant": "mul_pos",
+      "reading": null,
+      "meaning": "a product of positives is positive",
+      "counts": false
+    },
+    {
+      "key": "sq_nonneg",
+      "id": "sq_nonneg",
+      "kind": null,
+      "constant": "sq_nonneg",
+      "reading": null,
+      "meaning": "a square is at least 0",
+      "counts": false
+    },
+    {
+      "key": "lt_of_le_of_lt",
+      "id": "lt_of_le_of_lt",
+      "kind": null,
+      "constant": "lt_of_le_of_lt",
+      "reading": null,
+      "meaning": "`a ≤ b` and `b < c` give `a < c`",
+      "counts": false
+    },
+    {
+      "key": "le_of_lt",
+      "id": "le_of_lt",
+      "kind": null,
+      "constant": "le_of_lt",
+      "reading": null,
+      "meaning": "`a < b` gives `a ≤ b`",
+      "counts": false
+    },
+    {
+      "key": "sub_nonneg",
+      "id": "sub_nonneg",
+      "kind": null,
+      "constant": "sub_nonneg",
+      "reading": null,
+      "meaning": "`0 ≤ a - b` exactly when `b ≤ a`",
+      "counts": false
+    },
+    {
+      "key": "max_le",
+      "id": "max_le",
+      "kind": null,
+      "constant": "max_le",
+      "reading": null,
+      "meaning": "both below `c` gives `max a b ≤ c`",
+      "counts": false
+    },
+    {
+      "key": "max_le_iff",
+      "id": "max_le_iff",
+      "kind": null,
+      "constant": "max_le_iff",
+      "reading": null,
+      "meaning": "`max a b ≤ c` exactly when both are",
+      "counts": false
+    },
+    {
+      "key": "add_le_add_left",
+      "id": "add_le_add_left",
+      "kind": null,
+      "constant": "add_le_add_left",
+      "reading": null,
+      "meaning": "add the same thing on the left of `≤`",
+      "counts": false
+    },
+    {
+      "key": "add_le_add_right",
+      "id": "add_le_add_right",
+      "kind": null,
+      "constant": "add_le_add_right",
+      "reading": null,
+      "meaning": "add the same thing on the right of `≤`",
+      "counts": false
+    },
+    {
+      "key": "le_refl",
+      "id": "le_refl",
+      "kind": null,
+      "constant": "le_refl",
+      "reading": null,
+      "meaning": "`a ≤ a`",
+      "counts": false
+    },
+    {
+      "key": "le_trans",
+      "id": "le_trans",
+      "kind": null,
+      "constant": "le_trans",
+      "reading": null,
+      "meaning": "`a ≤ b` and `b ≤ c` give `a ≤ c`",
+      "counts": false
+    },
+    {
+      "key": "Nat.cast_add",
+      "id": "Nat.cast_add",
+      "kind": null,
+      "constant": "Nat.cast_add",
+      "reading": null,
+      "meaning": "the cast of a sum is the sum of the casts",
+      "counts": false
+    },
+    {
+      "key": "Nat.cast_mul",
+      "id": "Nat.cast_mul",
+      "kind": null,
+      "constant": "Nat.cast_mul",
+      "reading": null,
+      "meaning": "the cast of a product is the product of the casts",
+      "counts": false
+    },
+    {
+      "key": "Nat.cast_sub",
+      "id": "Nat.cast_sub",
+      "kind": null,
+      "constant": "Nat.cast_sub",
+      "reading": null,
+      "meaning": "the cast of `m - n` is the difference, when `n ≤ m`",
+      "counts": false
+    },
+    {
+      "key": "Nat.cast_div",
+      "id": "Nat.cast_div",
+      "kind": null,
+      "constant": "Nat.cast_div",
+      "reading": null,
+      "meaning": "the cast of `m / n` is the quotient, when `n` divides `m` and the cast of `n` is not 0",
+      "counts": false
+    },
+    {
+      "key": "Nat.cast_inj",
+      "id": "Nat.cast_inj",
+      "kind": null,
+      "constant": "Nat.cast_inj",
+      "reading": null,
+      "meaning": "casts are equal exactly when the numbers are",
+      "counts": false
+    },
+    {
+      "key": "Nat.cast_le",
+      "id": "Nat.cast_le-math",
+      "kind": null,
+      "constant": "Nat.cast_le",
+      "reading": null,
+      "meaning": "casts compare as the numbers do (`≤`)",
+      "counts": false
+    },
+    {
+      "key": "Nat.cast_lt",
+      "id": "Nat.cast_lt",
+      "kind": null,
+      "constant": "Nat.cast_lt",
+      "reading": null,
+      "meaning": "casts compare as the numbers do (`<`)",
+      "counts": false
+    },
+    {
+      "key": "Int.cast_natCast",
+      "id": "Int.cast_natCast",
+      "kind": null,
+      "constant": "Int.cast_natCast",
+      "reading": null,
+      "meaning": "casting a natural number to `ℤ` and then on is the direct cast",
+      "counts": false
+    },
+    {
+      "key": "div_zero",
+      "id": "div_zero",
+      "kind": null,
+      "constant": "div_zero",
+      "reading": null,
+      "meaning": "`a / 0 = 0` (the junk value)",
+      "counts": false
+    },
+    {
+      "key": "div_self",
+      "id": "div_self",
+      "kind": null,
+      "constant": "div_self",
+      "reading": null,
+      "meaning": "`a / a = 1` when `a ≠ 0`",
+      "counts": false
+    },
+    {
+      "key": "div_mul_cancel₀",
+      "id": "div_mul_cancel₀",
+      "kind": null,
+      "constant": "div_mul_cancel₀",
+      "reading": null,
+      "meaning": "`a / b * b = a` when `b ≠ 0`",
+      "counts": false
+    },
+    {
+      "key": "add_div",
+      "id": "add_div",
+      "kind": null,
+      "constant": "add_div",
+      "reading": null,
+      "meaning": "`(a + b) / c = a / c + b / c`",
+      "counts": false
+    },
+    {
+      "key": "sub_ne_zero",
+      "id": "sub_ne_zero",
+      "kind": null,
+      "constant": "sub_ne_zero",
+      "reading": null,
+      "meaning": "`a - b ≠ 0` exactly when `a ≠ b`",
+      "counts": false
+    },
+    {
+      "key": "mul_le_mul_of_nonneg_right",
+      "id": "mul_le_mul_of_nonneg_right",
+      "kind": null,
+      "constant": "mul_le_mul_of_nonneg_right",
+      "reading": null,
+      "meaning": "multiply both sides of `≤` by a nonnegative number on the right",
+      "counts": false
+    },
+    {
+      "key": "pow_le_pow_left₀",
+      "id": "pow_le_pow_left₀",
+      "kind": null,
+      "constant": "pow_le_pow_left₀",
+      "reading": null,
+      "meaning": "powers of nonnegatives keep `≤`",
+      "counts": false
+    },
+    {
+      "key": "div_le_div_iff₀",
+      "id": "div_le_div_iff₀",
+      "kind": null,
+      "constant": "div_le_div_iff₀",
+      "reading": null,
+      "meaning": "compare fractions with positive denominators by cross-multiplying",
+      "counts": false
+    },
+    {
+      "key": "∉",
+      "id": "not-mem-math",
+      "kind": "«term_∉_»",
+      "constant": null,
+      "reading": "is not in",
+      "meaning": "`a ∉ s` is `¬ (a ∈ s)`",
+      "counts": false
+    },
+    {
+      "key": "{x | p x}",
+      "id": "set-builder-binder",
+      "kind": "Batteries.ExtendedBinder.extBinder",
+      "constant": null,
+      "reading": null,
+      "meaning": "the bound variable of set-builder notation, with an optional type or bound",
+      "counts": false
+    },
+    {
+      "key": "Set.ext",
+      "id": "Set.ext",
+      "kind": null,
+      "constant": "Set.ext",
+      "reading": null,
+      "meaning": "sets with the same members are equal",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_ofPred_eq",
+      "id": "Set.mem_ofPred_eq",
+      "kind": null,
+      "constant": "Set.mem_ofPred_eq",
+      "reading": null,
+      "meaning": "membership in the set of a predicate is the predicate",
+      "counts": false
+    },
+    {
+      "key": "Even",
+      "id": "Even",
+      "kind": null,
+      "constant": "Even",
+      "reading": null,
+      "meaning": "`Even n`: `n = r + r` for some `r`",
+      "counts": false
+    },
+    {
+      "key": "Odd",
+      "id": "Odd",
+      "kind": null,
+      "constant": "Odd",
+      "reading": null,
+      "meaning": "`Odd n`: `n = 2 * k + 1` for some `k`",
+      "counts": false
+    },
+    {
+      "key": "Nat.even_iff",
+      "id": "Nat.even_iff",
+      "kind": null,
+      "constant": "Nat.even_iff",
+      "reading": null,
+      "meaning": "`Even n` exactly when `n % 2 = 0`",
+      "counts": false
+    },
+    {
+      "key": "Nat.odd_iff",
+      "id": "Nat.odd_iff",
+      "kind": null,
+      "constant": "Nat.odd_iff",
+      "reading": null,
+      "meaning": "`Odd n` exactly when `n % 2 = 1`",
+      "counts": false
+    },
+    {
+      "key": "Iff.symm",
+      "id": "Iff.symm",
+      "kind": null,
+      "constant": "Iff.symm",
+      "reading": null,
+      "meaning": "turns `a ↔ b` around",
+      "counts": false
+    },
+    {
+      "key": "∩",
+      "id": "inter",
+      "kind": "Mathlib.Meta.SetNotationForOrder.interStx'",
+      "constant": null,
+      "reading": "intersect",
+      "meaning": "intersection: the elements in both",
+      "counts": true
+    },
+    {
+      "key": "∪",
+      "id": "union",
+      "kind": "Mathlib.Meta.SetNotationForOrder.unionStx'",
+      "constant": null,
+      "reading": "union",
+      "meaning": "union: the elements in either",
+      "counts": true
+    },
+    {
+      "key": "\\",
+      "id": "sdiff",
+      "kind": "«term_\\_»",
+      "constant": null,
+      "reading": "minus",
+      "meaning": "difference: the elements of the left set not in the right one",
+      "counts": true
+    },
+    {
+      "key": "ᶜ",
+      "id": "compl",
+      "kind": "«term_ᶜ»",
+      "constant": null,
+      "reading": "complement",
+      "meaning": "complement: the elements not in the set",
+      "counts": true
+    },
+    {
+      "key": "∅",
+      "id": "empty",
+      "kind": "«term∅»",
+      "constant": null,
+      "reading": "the empty set",
+      "meaning": "the empty set",
+      "counts": true
+    },
+    {
+      "key": "Set.univ",
+      "id": "Set.univ",
+      "kind": null,
+      "constant": "Set.univ",
+      "reading": null,
+      "meaning": "the set of every element of the type",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_inter_iff",
+      "id": "Set.mem_inter_iff",
+      "kind": null,
+      "constant": "Set.mem_inter_iff",
+      "reading": null,
+      "meaning": "`x ∈ s ∩ t` exactly when `x ∈ s` and `x ∈ t`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_union",
+      "id": "Set.mem_union",
+      "kind": null,
+      "constant": "Set.mem_union",
+      "reading": null,
+      "meaning": "`x ∈ s ∪ t` exactly when `x ∈ s` or `x ∈ t`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_compl_iff",
+      "id": "Set.mem_compl_iff",
+      "kind": null,
+      "constant": "Set.mem_compl_iff",
+      "reading": null,
+      "meaning": "`x ∈ sᶜ` exactly when `x ∉ s`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_sdiff",
+      "id": "Set.mem_sdiff",
+      "kind": null,
+      "constant": "Set.mem_sdiff",
+      "reading": null,
+      "meaning": "`x ∈ s \\ t` exactly when `x ∈ s` and `x ∉ t`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_univ",
+      "id": "Set.mem_univ",
+      "kind": null,
+      "constant": "Set.mem_univ",
+      "reading": null,
+      "meaning": "every element is in `Set.univ`",
+      "counts": false
+    },
+    {
+      "key": "Set.notMem_empty",
+      "id": "Set.notMem_empty",
+      "kind": null,
+      "constant": "Set.notMem_empty",
+      "reading": null,
+      "meaning": "nothing is in `∅`",
+      "counts": false
+    },
+    {
+      "key": "''",
+      "id": "image",
+      "kind": "Set.term_''_",
+      "constant": null,
+      "reading": "image",
+      "meaning": "the image `f '' s`: the values of `f` on `s`",
+      "counts": true
+    },
+    {
+      "key": "⁻¹'",
+      "id": "preimage",
+      "kind": "Set.«term_⁻¹'_»",
+      "constant": null,
+      "reading": "preimage",
+      "meaning": "the preimage `f ⁻¹' t`: the inputs `f` sends into `t`",
+      "counts": true
+    },
+    {
+      "key": "Set.image",
+      "id": "Set.image",
+      "kind": null,
+      "constant": "Set.image",
+      "reading": null,
+      "meaning": "the set of values of a function on a set",
+      "counts": false
+    },
+    {
+      "key": "Set.preimage",
+      "id": "Set.preimage",
+      "kind": null,
+      "constant": "Set.preimage",
+      "reading": null,
+      "meaning": "the set of inputs a function sends into a set",
+      "counts": false
+    },
+    {
+      "key": "Set.range",
+      "id": "Set.range",
+      "kind": null,
+      "constant": "Set.range",
+      "reading": null,
+      "meaning": "the set of all values of a function",
+      "counts": false
+    },
+    {
+      "key": "Function.Injective",
+      "id": "Function.Injective",
+      "kind": null,
+      "constant": "Function.Injective",
+      "reading": null,
+      "meaning": "different inputs give different outputs",
+      "counts": false
+    },
+    {
+      "key": "Function.Surjective",
+      "id": "Function.Surjective",
+      "kind": null,
+      "constant": "Function.Surjective",
+      "reading": null,
+      "meaning": "every output is reached",
+      "counts": false
+    },
+    {
+      "key": "Function.Bijective",
+      "id": "Function.Bijective",
+      "kind": null,
+      "constant": "Function.Bijective",
+      "reading": null,
+      "meaning": "injective and surjective",
+      "counts": false
+    },
+    {
+      "key": "Function.LeftInverse",
+      "id": "Function.LeftInverse",
+      "kind": null,
+      "constant": "Function.LeftInverse",
+      "reading": null,
+      "meaning": "`g (f x) = x` for every `x`",
+      "counts": false
+    },
+    {
+      "key": "Function.RightInverse",
+      "id": "Function.RightInverse",
+      "kind": null,
+      "constant": "Function.RightInverse",
+      "reading": null,
+      "meaning": "`f (g y) = y` for every `y`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_image",
+      "id": "Set.mem_image",
+      "kind": null,
+      "constant": "Set.mem_image",
+      "reading": null,
+      "meaning": "`y ∈ f '' s` exactly when `y = f x` for some `x ∈ s`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_preimage",
+      "id": "Set.mem_preimage",
+      "kind": null,
+      "constant": "Set.mem_preimage",
+      "reading": null,
+      "meaning": "`x ∈ f ⁻¹' t` exactly when `f x ∈ t`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_image_of_mem",
+      "id": "Set.mem_image_of_mem",
+      "kind": null,
+      "constant": "Set.mem_image_of_mem",
+      "reading": null,
+      "meaning": "`x ∈ s` gives `f x ∈ f '' s`",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_range",
+      "id": "Set.mem_range",
+      "kind": null,
+      "constant": "Set.mem_range",
+      "reading": null,
+      "meaning": "`y ∈ Set.range f` exactly when `f x = y` for some `x`",
+      "counts": false
+    },
+    {
+      "key": "Set.inter_comm",
+      "id": "Set.inter_comm",
+      "kind": null,
+      "constant": "Set.inter_comm",
+      "reading": null,
+      "meaning": "`s ∩ t = t ∩ s`",
+      "counts": false
+    },
+    {
+      "key": "Function.comp_apply",
+      "id": "Function.comp_apply",
+      "kind": null,
+      "constant": "Function.comp_apply",
+      "reading": null,
+      "meaning": "`(g ∘ f) x = g (f x)`",
+      "counts": false
+    },
+    {
+      "key": "mul_eq_zero",
+      "id": "mul_eq_zero",
+      "kind": null,
+      "constant": "mul_eq_zero",
+      "reading": null,
+      "meaning": "a product is 0 exactly when a factor is",
+      "counts": false
+    },
+    {
+      "key": "Classical.choose_spec",
+      "id": "Classical.choose_spec",
+      "kind": null,
+      "constant": "Classical.choose_spec",
+      "reading": null,
+      "meaning": "the chosen witness has the property",
+      "counts": false
+    },
+    {
+      "key": "Quotient.mk",
+      "id": "Quotient.mk-math",
+      "kind": null,
+      "constant": "Quotient.mk",
+      "reading": null,
+      "meaning": "the class of an element",
+      "counts": false
+    },
+    {
+      "key": "Quotient.sound",
+      "id": "Quotient.sound-math",
+      "kind": null,
+      "constant": "Quotient.sound",
+      "reading": null,
+      "meaning": "related elements have equal classes",
+      "counts": false
+    },
+    {
+      "key": "Quotient.exact",
+      "id": "Quotient.exact",
+      "kind": null,
+      "constant": "Quotient.exact",
+      "reading": null,
+      "meaning": "equal classes come from related elements",
+      "counts": false
+    },
+    {
+      "key": "Quotient.lift",
+      "id": "Quotient.lift-math",
+      "kind": null,
+      "constant": "Quotient.lift",
+      "reading": null,
+      "meaning": "a function on classes from one that respects the relation",
+      "counts": false
+    },
+    {
+      "key": "Quotient.ind",
+      "id": "Quotient.ind",
+      "kind": null,
+      "constant": "Quotient.ind",
+      "reading": null,
+      "meaning": "to prove a property of every class, prove it for each `Quotient.mk s a`",
+      "counts": false
+    },
+    {
+      "key": "Equivalence",
+      "id": "Equivalence",
+      "kind": null,
+      "constant": "Equivalence",
+      "reading": null,
+      "meaning": "a relation that is reflexive, symmetric and transitive",
+      "counts": false
+    },
+    {
+      "key": "Equivalence.refl",
+      "id": "Equivalence.refl",
+      "kind": null,
+      "constant": "Equivalence.refl",
+      "reading": null,
+      "meaning": "every element is related to itself",
+      "counts": false
+    },
+    {
+      "key": "Equivalence.symm",
+      "id": "Equivalence.symm",
+      "kind": null,
+      "constant": "Equivalence.symm",
+      "reading": null,
+      "meaning": "relations turn around",
+      "counts": false
+    },
+    {
+      "key": "Equivalence.trans",
+      "id": "Equivalence.trans",
+      "kind": null,
+      "constant": "Equivalence.trans",
+      "reading": null,
+      "meaning": "relations chain",
+      "counts": false
+    },
+    {
+      "key": "≈",
+      "id": "equiv-rel",
+      "kind": "«term_≈_»",
+      "constant": null,
+      "reading": "is equivalent to",
+      "meaning": "`a ≈ b`: `a` and `b` are related by the setoid",
+      "counts": true
+    },
+    {
+      "key": "⟦a⟧",
+      "id": "quot-mk-notation",
+      "kind": "Quotient.«term⟦_⟧»",
+      "constant": null,
+      "reading": "the class of a",
+      "meaning": "the class of `a` for the setoid instance of its type",
+      "counts": false
+    },
+    {
+      "key": "Nat.Prime",
+      "id": "Nat.Prime",
+      "kind": null,
+      "constant": "Nat.Prime",
+      "reading": null,
+      "meaning": "`p` is prime: at least 2, divisible only by 1 and itself",
+      "counts": false
+    },
+    {
+      "key": "Nat.minFac",
+      "id": "Nat.minFac",
+      "kind": null,
+      "constant": "Nat.minFac",
+      "reading": null,
+      "meaning": "the smallest factor of `n` above 1",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_of_mod_eq_zero",
+      "id": "Nat.dvd_of_mod_eq_zero",
+      "kind": null,
+      "constant": "Nat.dvd_of_mod_eq_zero",
+      "reading": null,
+      "meaning": "remainder 0 gives divisibility",
+      "counts": false
+    },
+    {
+      "key": "Nat.mul_div_cancel'",
+      "id": "Nat.mul_div_cancel'",
+      "kind": null,
+      "constant": "Nat.mul_div_cancel'",
+      "reading": null,
+      "meaning": "`a * (b / a) = b` when `a ∣ b`",
+      "counts": false
+    },
+    {
+      "key": "Nat.div_add_mod",
+      "id": "Nat.div_add_mod",
+      "kind": null,
+      "constant": "Nat.div_add_mod",
+      "reading": null,
+      "meaning": "`b * (a / b) + a % b = a`",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcdA",
+      "id": "Nat.gcdA",
+      "kind": null,
+      "constant": "Nat.gcdA",
+      "reading": null,
+      "meaning": "the Bézout coefficient of the first number",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcdB",
+      "id": "Nat.gcdB",
+      "kind": null,
+      "constant": "Nat.gcdB",
+      "reading": null,
+      "meaning": "the Bézout coefficient of the second number",
+      "counts": false
+    },
+    {
+      "key": "Nat.gcd_eq_gcd_ab",
+      "id": "Nat.gcd_eq_gcd_ab",
+      "kind": null,
+      "constant": "Nat.gcd_eq_gcd_ab",
+      "reading": null,
+      "meaning": "`gcd a b = a * gcdA a b + b * gcdB a b` in `ℤ`",
+      "counts": false
+    },
+    {
+      "key": "Nat.Coprime",
+      "id": "Nat.Coprime",
+      "kind": null,
+      "constant": "Nat.Coprime",
+      "reading": null,
+      "meaning": "`gcd a b = 1`",
+      "counts": false
+    },
+    {
+      "key": "Nat.minFac_prime",
+      "id": "Nat.minFac_prime",
+      "kind": null,
+      "constant": "Nat.minFac_prime",
+      "reading": null,
+      "meaning": "the smallest factor of `n ≠ 1` is prime",
+      "counts": false
+    },
+    {
+      "key": "Nat.minFac_dvd",
+      "id": "Nat.minFac_dvd",
+      "kind": null,
+      "constant": "Nat.minFac_dvd",
+      "reading": null,
+      "meaning": "the smallest factor divides `n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.minFac_le",
+      "id": "Nat.minFac_le",
+      "kind": null,
+      "constant": "Nat.minFac_le",
+      "reading": null,
+      "meaning": "the smallest factor of a positive `n` is at most `n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.dvd_one",
+      "id": "Nat.dvd_one",
+      "kind": null,
+      "constant": "Nat.dvd_one",
+      "reading": null,
+      "meaning": "`n ∣ 1` exactly when `n = 1`",
+      "counts": false
+    },
+    {
+      "key": "Nat.Prime.ne_one",
+      "id": "Nat.Prime.ne_one",
+      "kind": null,
+      "constant": "Nat.Prime.ne_one",
+      "reading": null,
+      "meaning": "a prime is not 1",
+      "counts": false
+    },
+    {
+      "key": "List.prod",
+      "id": "List.prod",
+      "kind": null,
+      "constant": "List.prod",
+      "reading": null,
+      "meaning": "the product of a list",
+      "counts": false
+    },
+    {
+      "key": "List.dvd_prod",
+      "id": "List.dvd_prod",
+      "kind": null,
+      "constant": "List.dvd_prod",
+      "reading": null,
+      "meaning": "a member divides the product",
+      "counts": false
+    },
+    {
+      "key": "List.prod_ne_zero",
+      "id": "List.prod_ne_zero",
+      "kind": null,
+      "constant": "List.prod_ne_zero",
+      "reading": null,
+      "meaning": "a product of nonzero numbers is not 0",
+      "counts": false
+    },
+    {
+      "key": "Nat.not_prime_zero",
+      "id": "Nat.not_prime_zero",
+      "kind": null,
+      "constant": "Nat.not_prime_zero",
+      "reading": null,
+      "meaning": "0 is not prime",
+      "counts": false
+    },
+    {
+      "key": "Nat.pow_mod",
+      "id": "Nat.pow_mod",
+      "kind": null,
+      "constant": "Nat.pow_mod",
+      "reading": null,
+      "meaning": "`a ^ b % n = (a % n) ^ b % n`",
+      "counts": false
+    },
+    {
+      "key": "ZMod.natCast_eq_natCast_iff'",
+      "id": "ZMod.natCast_eq_natCast_iff'",
+      "kind": null,
+      "constant": "ZMod.natCast_eq_natCast_iff'",
+      "reading": null,
+      "meaning": "casts into `ZMod c` are equal exactly when the remainders mod `c` are",
+      "counts": false
+    },
+    {
+      "key": "≡ [MOD n]",
+      "id": "nat-modeq-notation",
+      "kind": "«term_≡_[MOD_]»",
+      "constant": null,
+      "reading": "is congruent to … modulo",
+      "meaning": "`a ≡ b [MOD n]`: `a` and `b` leave the same remainder on division by `n` (`Nat.ModEq n a b`)",
+      "counts": true
+    },
+    {
+      "key": "Nat.ModEq.add",
+      "id": "Nat.ModEq.add",
+      "kind": null,
+      "constant": "Nat.ModEq.add",
+      "reading": null,
+      "meaning": "add two congruences with the same modulus",
+      "counts": false
+    },
+    {
+      "key": "Nat.ModEq.mul",
+      "id": "Nat.ModEq.mul",
+      "kind": null,
+      "constant": "Nat.ModEq.mul",
+      "reading": null,
+      "meaning": "multiply two congruences with the same modulus",
+      "counts": false
+    },
+    {
+      "key": "Nat.ModEq.pow",
+      "id": "Nat.ModEq.pow",
+      "kind": null,
+      "constant": "Nat.ModEq.pow",
+      "reading": null,
+      "meaning": "raise both sides of a congruence to the same power",
+      "counts": false
+    },
+    {
+      "key": "≡ [ZMOD n]",
+      "id": "int-modeq-notation",
+      "kind": "«term_≡_[ZMOD_]»",
+      "constant": null,
+      "reading": "is congruent to … modulo",
+      "meaning": "`a ≡ b [ZMOD n]`: congruence over `ℤ` (`Int.ModEq n a b`)",
+      "counts": false
+    },
+    {
+      "key": "Int.ModEq",
+      "id": "Int.ModEq",
+      "kind": null,
+      "constant": "Int.ModEq",
+      "reading": null,
+      "meaning": "`a ≡ b [ZMOD n]`: equal remainders mod `n` over `ℤ`",
+      "counts": false
+    },
+    {
+      "key": "ZMod.intCast_zmod_eq_zero_iff_dvd",
+      "id": "ZMod.intCast_zmod_eq_zero_iff_dvd",
+      "kind": null,
+      "constant": "ZMod.intCast_zmod_eq_zero_iff_dvd",
+      "reading": null,
+      "meaning": "an integer's cast into `ZMod b` is 0 exactly when `b` divides it",
+      "counts": false
+    },
+    {
+      "key": "Fact",
+      "id": "Fact",
+      "kind": null,
+      "constant": "Fact",
+      "reading": null,
+      "meaning": "a proposition passed as an instance argument, such as `Fact (Nat.Prime p)`",
+      "counts": false
+    },
+    {
+      "key": "ZMod.pow_card_sub_one_eq_one",
+      "id": "ZMod.pow_card_sub_one_eq_one",
+      "kind": null,
+      "constant": "ZMod.pow_card_sub_one_eq_one",
+      "reading": null,
+      "meaning": "Fermat: `a ^ (p - 1) = 1` in `ZMod p` when `a ≠ 0`",
+      "counts": false
+    },
+    {
+      "key": "ZMod.pow_card",
+      "id": "ZMod.pow_card",
+      "kind": null,
+      "constant": "ZMod.pow_card",
+      "reading": null,
+      "meaning": "`a ^ p = a` in `ZMod p`",
+      "counts": false
+    },
+    {
+      "key": "Nat.ModEq",
+      "id": "Nat.ModEq",
+      "kind": null,
+      "constant": "Nat.ModEq",
+      "reading": null,
+      "meaning": "`a ≡ b [MOD n]`: equal remainders mod `n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.modEq_and_modEq_iff_modEq_mul",
+      "id": "Nat.modEq_and_modEq_iff_modEq_mul",
+      "kind": null,
+      "constant": "Nat.modEq_and_modEq_iff_modEq_mul",
+      "reading": null,
+      "meaning": "congruent mod `m` and mod `n` (coprime) exactly when congruent mod `m * n`",
+      "counts": false
+    },
+    {
+      "key": "pow_succ",
+      "id": "pow_succ",
+      "kind": null,
+      "constant": "pow_succ",
+      "reading": null,
+      "meaning": "`a ^ (n + 1) = a ^ n * a`",
+      "counts": false
+    },
+    {
+      "key": "pow_mul",
+      "id": "pow_mul",
+      "kind": null,
+      "constant": "pow_mul",
+      "reading": null,
+      "meaning": "`a ^ (m * n) = (a ^ m) ^ n`",
+      "counts": false
+    },
+    {
+      "key": "pow_mul'",
+      "id": "pow_mul'",
+      "kind": null,
+      "constant": "pow_mul'",
+      "reading": null,
+      "meaning": "`a ^ (m * n) = (a ^ n) ^ m`",
+      "counts": false
+    },
+    {
+      "key": "zero_pow",
+      "id": "zero_pow",
+      "kind": null,
+      "constant": "zero_pow",
+      "reading": null,
+      "meaning": "`0 ^ n = 0` when `n ≠ 0`",
+      "counts": false
+    },
+    {
+      "key": "one_pow",
+      "id": "one_pow",
+      "kind": null,
+      "constant": "one_pow",
+      "reading": null,
+      "meaning": "`1 ^ n = 1`",
+      "counts": false
+    },
+    {
+      "key": "one_mul",
+      "id": "one_mul",
+      "kind": null,
+      "constant": "one_mul",
+      "reading": null,
+      "meaning": "`1 * a = a`",
+      "counts": false
+    },
+    {
+      "key": "ZMod.natCast_eq_natCast_iff",
+      "id": "ZMod.natCast_eq_natCast_iff",
+      "kind": null,
+      "constant": "ZMod.natCast_eq_natCast_iff",
+      "reading": null,
+      "meaning": "casts into `ZMod c` are equal exactly when the numbers are congruent mod `c`",
+      "counts": false
+    },
+    {
+      "key": "ZMod.pow_totient",
+      "id": "ZMod.pow_totient",
+      "kind": null,
+      "constant": "ZMod.pow_totient",
+      "reading": null,
+      "meaning": "Euler: `a ^ φ(n) = 1` for a unit of `ZMod n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.totient",
+      "id": "Nat.totient",
+      "kind": null,
+      "constant": "Nat.totient",
+      "reading": null,
+      "meaning": "φ(n): how many numbers below `n` are coprime to it",
+      "counts": false
+    },
+    {
+      "key": "{a, b, c}",
+      "id": "insert-literal",
+      "kind": "«term{_}»",
+      "constant": null,
+      "reading": "the set of a, b and c",
+      "meaning": "a finite set (or `Set`) written by listing its elements",
+      "counts": true
+    },
+    {
+      "key": "#s",
+      "id": "finset-card-notation",
+      "kind": "Finset.«term#_»",
+      "constant": null,
+      "reading": "the size of s",
+      "meaning": "`#s` is `s.card`, after `open Finset`",
+      "counts": false
+    },
+    {
+      "key": "Finset.range",
+      "id": "Finset.range",
+      "kind": null,
+      "constant": "Finset.range",
+      "reading": null,
+      "meaning": "`{0, 1, …, n - 1}` as a finite set",
+      "counts": false
+    },
+    {
+      "key": "Finset.powerset",
+      "id": "Finset.powerset",
+      "kind": null,
+      "constant": "Finset.powerset",
+      "reading": null,
+      "meaning": "the finite set of all subsets",
+      "counts": false
+    },
+    {
+      "key": "Finset.mem_range",
+      "id": "Finset.mem_range",
+      "kind": null,
+      "constant": "Finset.mem_range",
+      "reading": null,
+      "meaning": "`m ∈ range n` exactly when `m < n`",
+      "counts": false
+    },
+    {
+      "key": "Finset.card_range",
+      "id": "Finset.card_range",
+      "kind": null,
+      "constant": "Finset.card_range",
+      "reading": null,
+      "meaning": "`(range n).card = n`",
+      "counts": false
+    },
+    {
+      "key": "Finset.card_le_card",
+      "id": "Finset.card_le_card",
+      "kind": null,
+      "constant": "Finset.card_le_card",
+      "reading": null,
+      "meaning": "a subset is no bigger",
+      "counts": false
+    },
+    {
+      "key": "Finset.card_powerset",
+      "id": "Finset.card_powerset",
+      "kind": null,
+      "constant": "Finset.card_powerset",
+      "reading": null,
+      "meaning": "`s.powerset.card = 2 ^ s.card`",
+      "counts": false
+    },
+    {
+      "key": "Set.ncard",
+      "id": "Set.ncard",
+      "kind": null,
+      "constant": "Set.ncard",
+      "reading": null,
+      "meaning": "the size of a set (0 when infinite)",
+      "counts": false
+    },
+    {
+      "key": "Finset.sum",
+      "id": "Finset.sum",
+      "kind": null,
+      "constant": "Finset.sum",
+      "reading": null,
+      "meaning": "the sum of a function over a finite set",
+      "counts": false
+    },
+    {
+      "key": "Finset.prod",
+      "id": "Finset.prod",
+      "kind": null,
+      "constant": "Finset.prod",
+      "reading": null,
+      "meaning": "the product of a function over a finite set",
+      "counts": false
+    },
+    {
+      "key": "Finset.sum_range_succ",
+      "id": "Finset.sum_range_succ",
+      "kind": null,
+      "constant": "Finset.sum_range_succ",
+      "reading": null,
+      "meaning": "peel off the last term of a sum over `range (n + 1)`",
+      "counts": false
+    },
+    {
+      "key": "Finset.prod_range_succ",
+      "id": "Finset.prod_range_succ",
+      "kind": null,
+      "constant": "Finset.prod_range_succ",
+      "reading": null,
+      "meaning": "peel off the last factor of a product over `range (n + 1)`",
+      "counts": false
+    },
+    {
+      "key": "Finset.sum_range_zero",
+      "id": "Finset.sum_range_zero",
+      "kind": null,
+      "constant": "Finset.sum_range_zero",
+      "reading": null,
+      "meaning": "a sum over `range 0` is 0",
+      "counts": false
+    },
+    {
+      "key": "Finset.sum_range_reflect",
+      "id": "Finset.sum_range_reflect",
+      "kind": null,
+      "constant": "Finset.sum_range_reflect",
+      "reading": null,
+      "meaning": "sum over `range n` read backwards",
+      "counts": false
+    },
+    {
+      "key": "Finset.sum_range_sub",
+      "id": "Finset.sum_range_sub",
+      "kind": null,
+      "constant": "Finset.sum_range_sub",
+      "reading": null,
+      "meaning": "a telescoping sum",
+      "counts": false
+    },
+    {
+      "key": "Finset.prod_range_add_one_eq_factorial",
+      "id": "Finset.prod_range_add_one_eq_factorial",
+      "kind": null,
+      "constant": "Finset.prod_range_add_one_eq_factorial",
+      "reading": null,
+      "meaning": "`∏ x ∈ range n, (x + 1) = n !`",
+      "counts": false
+    },
+    {
+      "key": "Nat.factorial",
+      "id": "Nat.factorial",
+      "kind": null,
+      "constant": "Nat.factorial",
+      "reading": null,
+      "meaning": "`n !`, the product `1 * 2 * … * n`",
+      "counts": false
+    },
+    {
+      "key": "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+      "id": "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+      "kind": null,
+      "constant": "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+      "reading": null,
+      "meaning": "pigeonhole: more pigeons than holes gives two pigeons in one hole",
+      "counts": false
+    },
+    {
+      "key": "Finset.card_le_card_of_injOn",
+      "id": "Finset.card_le_card_of_injOn",
+      "kind": null,
+      "constant": "Finset.card_le_card_of_injOn",
+      "reading": null,
+      "meaning": "an injective map into `t` needs `t` at least as big",
+      "counts": false
+    },
+    {
+      "key": "Set.MapsTo",
+      "id": "Set.MapsTo",
+      "kind": null,
+      "constant": "Set.MapsTo",
+      "reading": null,
+      "meaning": "`f` sends every element of `s` into `t`",
+      "counts": false
+    },
+    {
+      "key": "Set.InjOn",
+      "id": "Set.InjOn",
+      "kind": null,
+      "constant": "Set.InjOn",
+      "reading": null,
+      "meaning": "`f` is injective on `s`",
+      "counts": false
+    },
+    {
+      "key": "Finset.mem_coe",
+      "id": "Finset.mem_coe",
+      "kind": null,
+      "constant": "Finset.mem_coe",
+      "reading": null,
+      "meaning": "membership in a finite set seen as a set",
+      "counts": false
+    },
+    {
+      "key": "Finset.coe_range",
+      "id": "Finset.coe_range",
+      "kind": null,
+      "constant": "Finset.coe_range",
+      "reading": null,
+      "meaning": "`range n` seen as a set is `Set.Iio n`",
+      "counts": false
+    },
+    {
+      "key": "Finset.sum_comm",
+      "id": "Finset.sum_comm",
+      "kind": null,
+      "constant": "Finset.sum_comm",
+      "reading": null,
+      "meaning": "swap the order of a double sum",
+      "counts": false
+    },
+    {
+      "key": "Finset.card_eq_sum_ones",
+      "id": "Finset.card_eq_sum_ones",
+      "kind": null,
+      "constant": "Finset.card_eq_sum_ones",
+      "reading": null,
+      "meaning": "a size is a sum of ones",
+      "counts": false
+    },
+    {
+      "key": "Finset.sum_const",
+      "id": "Finset.sum_const",
+      "kind": null,
+      "constant": "Finset.sum_const",
+      "reading": null,
+      "meaning": "a sum of a constant is the size times it",
+      "counts": false
+    },
+    {
+      "key": "smul_eq_mul",
+      "id": "smul_eq_mul",
+      "kind": null,
+      "constant": "smul_eq_mul",
+      "reading": null,
+      "meaning": "`n • a = n * a` in a ring",
+      "counts": false
+    },
+    {
+      "key": "Finset.univ",
+      "id": "Finset.univ",
+      "kind": null,
+      "constant": "Finset.univ",
+      "reading": null,
+      "meaning": "every element of a finite type, as a finite set",
+      "counts": false
+    },
+    {
+      "key": "Finset.card_univ",
+      "id": "Finset.card_univ",
+      "kind": null,
+      "constant": "Finset.card_univ",
+      "reading": null,
+      "meaning": "the size of `univ` is `Fintype.card`",
+      "counts": false
+    },
+    {
+      "key": "Fintype.card",
+      "id": "Fintype.card",
+      "kind": null,
+      "constant": "Fintype.card",
+      "reading": null,
+      "meaning": "the number of elements of a finite type",
+      "counts": false
+    },
+    {
+      "key": "SimpleGraph",
+      "id": "SimpleGraph",
+      "kind": null,
+      "constant": "SimpleGraph",
+      "reading": null,
+      "meaning": "a graph with no loops and no repeated edges",
+      "counts": false
+    },
+    {
+      "key": "SimpleGraph.degree",
+      "id": "SimpleGraph.degree",
+      "kind": null,
+      "constant": "SimpleGraph.degree",
+      "reading": null,
+      "meaning": "the number of neighbours of a vertex",
+      "counts": false
+    },
+    {
+      "key": "SimpleGraph.edgeFinset",
+      "id": "SimpleGraph.edgeFinset",
+      "kind": null,
+      "constant": "SimpleGraph.edgeFinset",
+      "reading": null,
+      "meaning": "the edges of a finite graph, as a finite set",
+      "counts": false
+    },
+    {
+      "key": "SimpleGraph.sum_degrees_eq_twice_card_edges",
+      "id": "SimpleGraph.sum_degrees_eq_twice_card_edges",
+      "kind": null,
+      "constant": "SimpleGraph.sum_degrees_eq_twice_card_edges",
+      "reading": null,
+      "meaning": "handshake: the degrees add up to twice the number of edges",
+      "counts": false
+    },
+    {
+      "key": "Nat.choose",
+      "id": "Nat.choose",
+      "kind": null,
+      "constant": "Nat.choose",
+      "reading": null,
+      "meaning": "`n choose k`, the number of `k`-element subsets",
+      "counts": false
+    },
+    {
+      "key": "Nat.choose_succ_succ'",
+      "id": "Nat.choose_succ_succ'",
+      "kind": null,
+      "constant": "Nat.choose_succ_succ'",
+      "reading": null,
+      "meaning": "Pascal's rule",
+      "counts": false
+    },
+    {
+      "key": "Nat.choose_zero_right",
+      "id": "Nat.choose_zero_right",
+      "kind": null,
+      "constant": "Nat.choose_zero_right",
+      "reading": null,
+      "meaning": "`n choose 0 = 1`",
+      "counts": false
+    },
+    {
+      "key": "Nat.choose_self",
+      "id": "Nat.choose_self",
+      "kind": null,
+      "constant": "Nat.choose_self",
+      "reading": null,
+      "meaning": "`n choose n = 1`",
+      "counts": false
+    },
+    {
+      "key": "Nat.choose_one_right",
+      "id": "Nat.choose_one_right",
+      "kind": null,
+      "constant": "Nat.choose_one_right",
+      "reading": null,
+      "meaning": "`n choose 1 = n`",
+      "counts": false
+    },
+    {
+      "key": "Nat.choose_symm",
+      "id": "Nat.choose_symm",
+      "kind": null,
+      "constant": "Nat.choose_symm",
+      "reading": null,
+      "meaning": "`n choose (n - k) = n choose k`",
+      "counts": false
+    },
+    {
+      "key": "Nat.sum_Icc_choose",
+      "id": "Nat.sum_Icc_choose",
+      "kind": null,
+      "constant": "Nat.sum_Icc_choose",
+      "reading": null,
+      "meaning": "the hockey-stick identity",
+      "counts": false
+    },
+    {
+      "key": "|x|",
+      "id": "abs-notation",
+      "kind": "«term|___|»",
+      "constant": null,
+      "reading": "the absolute value of x",
+      "meaning": "the absolute value `abs x`; Lean prints `abs x` back as `|x|`",
+      "counts": true
+    },
+    {
+      "key": "abs",
+      "id": "abs",
+      "kind": null,
+      "constant": "abs",
+      "reading": null,
+      "meaning": "the absolute value: `a` when `0 ≤ a`, `-a` otherwise",
+      "counts": false
+    },
+    {
+      "key": "exists_nat_gt",
+      "id": "exists_nat_gt",
+      "kind": null,
+      "constant": "exists_nat_gt",
+      "reading": null,
+      "meaning": "for every real `x` some natural number is bigger",
+      "counts": false
+    },
+    {
+      "key": "abs_of_pos",
+      "id": "abs_of_pos",
+      "kind": null,
+      "constant": "abs_of_pos",
+      "reading": null,
+      "meaning": "`|a| = a` when `0 < a`",
+      "counts": false
+    },
+    {
+      "key": "sub_zero",
+      "id": "sub_zero",
+      "kind": null,
+      "constant": "sub_zero",
+      "reading": null,
+      "meaning": "`a - 0 = a`",
+      "counts": false
+    },
+    {
+      "key": "one_div_lt",
+      "id": "one_div_lt",
+      "kind": null,
+      "constant": "one_div_lt",
+      "reading": null,
+      "meaning": "compare `1 / a` with `b` by cross-multiplying (positives)",
+      "counts": false
+    },
+    {
+      "key": "div_lt_iff₀",
+      "id": "div_lt_iff₀",
+      "kind": null,
+      "constant": "div_lt_iff₀",
+      "reading": null,
+      "meaning": "`a / c < b` exactly when `a < b * c` (positive `c`)",
+      "counts": false
+    },
+    {
+      "key": "abs_sub_lt_iff",
+      "id": "abs_sub_lt_iff",
+      "kind": null,
+      "constant": "abs_sub_lt_iff",
+      "reading": null,
+      "meaning": "`|a - b| < c` exactly when `a - b < c` and `b - a < c`",
+      "counts": false
+    },
+    {
+      "key": "lt_irrefl",
+      "id": "lt_irrefl",
+      "kind": null,
+      "constant": "lt_irrefl",
+      "reading": null,
+      "meaning": "`a < a` is false",
+      "counts": false
+    },
+    {
+      "key": "max",
+      "id": "max-math",
+      "kind": null,
+      "constant": "Max.max",
+      "reading": null,
+      "meaning": "the larger of two values",
+      "counts": false
+    },
+    {
+      "key": "le_max_left",
+      "id": "le_max_left",
+      "kind": null,
+      "constant": "le_max_left",
+      "reading": null,
+      "meaning": "`a ≤ max a b`",
+      "counts": false
+    },
+    {
+      "key": "le_max_right",
+      "id": "le_max_right",
+      "kind": null,
+      "constant": "le_max_right",
+      "reading": null,
+      "meaning": "`b ≤ max a b`",
+      "counts": false
+    },
+    {
+      "key": "half_pos",
+      "id": "half_pos",
+      "kind": null,
+      "constant": "half_pos",
+      "reading": null,
+      "meaning": "`0 < a / 2` when `0 < a`",
+      "counts": false
+    },
+    {
+      "key": "add_halves",
+      "id": "add_halves",
+      "kind": null,
+      "constant": "add_halves",
+      "reading": null,
+      "meaning": "`a / 2 + a / 2 = a`",
+      "counts": false
+    },
+    {
+      "key": "abs_add_le",
+      "id": "abs_add_le",
+      "kind": null,
+      "constant": "abs_add_le",
+      "reading": null,
+      "meaning": "the triangle inequality `|a + b| ≤ |a| + |b|`",
+      "counts": false
+    },
+    {
+      "key": "abs_le",
+      "id": "abs_le",
+      "kind": null,
+      "constant": "abs_le",
+      "reading": null,
+      "meaning": "`|a| ≤ b` exactly when `-b ≤ a ≤ b`",
+      "counts": false
+    },
+    {
+      "key": "sub_self",
+      "id": "sub_self",
+      "kind": null,
+      "constant": "sub_self",
+      "reading": null,
+      "meaning": "`a - a = 0`",
+      "counts": false
+    },
+    {
+      "key": "abs_zero",
+      "id": "abs_zero",
+      "kind": null,
+      "constant": "abs_zero",
+      "reading": null,
+      "meaning": "`|0| = 0`",
+      "counts": false
+    },
+    {
+      "key": "abs_mul",
+      "id": "abs_mul",
+      "kind": null,
+      "constant": "abs_mul",
+      "reading": null,
+      "meaning": "`|a * b| = |a| * |b|`",
+      "counts": false
+    },
+    {
+      "key": "div_pos",
+      "id": "div_pos",
+      "kind": null,
+      "constant": "div_pos",
+      "reading": null,
+      "meaning": "a quotient of positives is positive",
+      "counts": false
+    },
+    {
+      "key": "abs_pos",
+      "id": "abs_pos",
+      "kind": null,
+      "constant": "abs_pos",
+      "reading": null,
+      "meaning": "`0 < |a|` exactly when `a ≠ 0`",
+      "counts": false
+    },
+    {
+      "key": "abs_sub_le",
+      "id": "abs_sub_le",
+      "kind": null,
+      "constant": "abs_sub_le",
+      "reading": null,
+      "meaning": "`|a - c| ≤ |a - b| + |b - c|`",
+      "counts": false
+    },
+    {
+      "key": "abs_sub_comm",
+      "id": "abs_sub_comm",
+      "kind": null,
+      "constant": "abs_sub_comm",
+      "reading": null,
+      "meaning": "`|a - b| = |b - a|`",
+      "counts": false
+    },
+    {
+      "key": "abs_sub_abs_le_abs_sub",
+      "id": "abs_sub_abs_le_abs_sub",
+      "kind": null,
+      "constant": "abs_sub_abs_le_abs_sub",
+      "reading": null,
+      "meaning": "`|a| - |b| ≤ |a - b|`",
+      "counts": false
+    },
+    {
+      "key": "abs_nonneg",
+      "id": "abs_nonneg",
+      "kind": null,
+      "constant": "abs_nonneg",
+      "reading": null,
+      "meaning": "`0 ≤ |a|`",
+      "counts": false
+    },
+    {
+      "key": "Metric.tendsto_atTop",
+      "id": "Metric.tendsto_atTop",
+      "kind": null,
+      "constant": "Metric.tendsto_atTop",
+      "reading": null,
+      "meaning": "a sequence tends to `a` exactly when the ε-N statement holds",
+      "counts": false
+    },
+    {
+      "key": "Real.dist_eq",
+      "id": "Real.dist_eq",
+      "kind": null,
+      "constant": "Real.dist_eq",
+      "reading": null,
+      "meaning": "the distance of reals is `|x - y|`",
+      "counts": false
+    },
+    {
+      "key": "Metric.tendsto_nhds",
+      "id": "Metric.tendsto_nhds",
+      "kind": null,
+      "constant": "Metric.tendsto_nhds",
+      "reading": null,
+      "meaning": "tending to `a`: eventually within every ε",
+      "counts": false
+    },
+    {
+      "key": "Filter.eventually_atTop",
+      "id": "Filter.eventually_atTop",
+      "kind": null,
+      "constant": "Filter.eventually_atTop",
+      "reading": null,
+      "meaning": "\"eventually along `atTop`\" is \"from some `N` on\"",
+      "counts": false
+    },
+    {
+      "key": "tendsto_nhds_unique",
+      "id": "tendsto_nhds_unique",
+      "kind": null,
+      "constant": "tendsto_nhds_unique",
+      "reading": null,
+      "meaning": "a limit is unique",
+      "counts": false
+    },
+    {
+      "key": "Filter.Tendsto.add",
+      "id": "Filter.Tendsto.add",
+      "kind": null,
+      "constant": "Filter.Tendsto.add",
+      "reading": null,
+      "meaning": "the limit of a sum is the sum of the limits",
+      "counts": false
+    },
+    {
+      "key": "tendsto_one_div_add_atTop_nhds_zero_nat",
+      "id": "tendsto_one_div_add_atTop_nhds_zero_nat",
+      "kind": null,
+      "constant": "tendsto_one_div_add_atTop_nhds_zero_nat",
+      "reading": null,
+      "meaning": "`1 / (n + 1)` tends to 0",
+      "counts": false
+    },
+    {
+      "key": "tendsto_const_nhds",
+      "id": "tendsto_const_nhds",
+      "kind": null,
+      "constant": "tendsto_const_nhds",
+      "reading": null,
+      "meaning": "a constant sequence tends to its value",
+      "counts": false
+    },
+    {
+      "key": "abs_sub",
+      "id": "abs_sub",
+      "kind": null,
+      "constant": "abs_sub",
+      "reading": null,
+      "meaning": "the triangle inequality for a difference",
+      "counts": false
+    },
+    {
+      "key": "Filter.Tendsto.div",
+      "id": "Filter.Tendsto.div",
+      "kind": null,
+      "constant": "Filter.Tendsto.div",
+      "reading": null,
+      "meaning": "the quotient law: `f n / g n` tends to `a / b` when `f` tends to `a`, `g` tends to `b` and `b ≠ 0`",
+      "counts": false
+    },
+    {
+      "key": "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+      "id": "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+      "kind": null,
+      "constant": "tendsto_of_tendsto_of_tendsto_of_le_of_le",
+      "reading": null,
+      "meaning": "the squeeze: a sequence between two that tend to `a` tends to `a`",
+      "counts": false
+    },
+    {
+      "key": "Filter.Tendsto.neg",
+      "id": "Filter.Tendsto.neg",
+      "kind": null,
+      "constant": "Filter.Tendsto.neg",
+      "reading": null,
+      "meaning": "the negation law: `-f n` tends to `-a` when `f` tends to `a`",
+      "counts": false
+    },
+    {
+      "key": "add_zero",
+      "id": "add_zero",
+      "kind": null,
+      "constant": "add_zero",
+      "reading": null,
+      "meaning": "`a + 0 = a`",
+      "counts": false
+    },
+    {
+      "key": "neg_zero",
+      "id": "neg_zero",
+      "kind": null,
+      "constant": "neg_zero",
+      "reading": null,
+      "meaning": "`-0 = 0`",
+      "counts": false
+    },
+    {
+      "key": "neg_div",
+      "id": "neg_div",
+      "kind": null,
+      "constant": "neg_div",
+      "reading": null,
+      "meaning": "`-b / a = -(b / a)`",
+      "counts": false
+    },
+    {
+      "key": "funext",
+      "id": "funext",
+      "kind": null,
+      "constant": "funext",
+      "reading": null,
+      "meaning": "two functions that agree at every input are equal",
+      "counts": false
+    },
+    {
+      "key": "min",
+      "id": "min-math",
+      "kind": null,
+      "constant": "Min.min",
+      "reading": null,
+      "meaning": "the smaller of two values",
+      "counts": false
+    },
+    {
+      "key": "div_le_one",
+      "id": "div_le_one",
+      "kind": null,
+      "constant": "div_le_one",
+      "reading": null,
+      "meaning": "`a / b ≤ 1` exactly when `a ≤ b` (positive `b`)",
+      "counts": false
+    },
+    {
+      "key": "irrational_sqrt_two",
+      "id": "irrational_sqrt_two",
+      "kind": null,
+      "constant": "irrational_sqrt_two",
+      "reading": null,
+      "meaning": "√2 is irrational",
+      "counts": false
+    },
+    {
+      "key": "Continuous",
+      "id": "Continuous",
+      "kind": null,
+      "constant": "Continuous",
+      "reading": null,
+      "meaning": "continuous everywhere",
+      "counts": false
+    },
+    {
+      "key": "ContinuousOn",
+      "id": "ContinuousOn",
+      "kind": null,
+      "constant": "ContinuousOn",
+      "reading": null,
+      "meaning": "continuous on a set",
+      "counts": false
+    },
+    {
+      "key": "ContinuousAt",
+      "id": "ContinuousAt",
+      "kind": null,
+      "constant": "ContinuousAt",
+      "reading": null,
+      "meaning": "continuous at a point",
+      "counts": false
+    },
+    {
+      "key": "UniformContinuous",
+      "id": "UniformContinuous",
+      "kind": null,
+      "constant": "UniformContinuous",
+      "reading": null,
+      "meaning": "one δ for each ε works at every point",
+      "counts": false
+    },
+    {
+      "key": "Set.Icc",
+      "id": "Set.Icc",
+      "kind": null,
+      "constant": "Set.Icc",
+      "reading": null,
+      "meaning": "the closed interval `[a, b]`",
+      "counts": false
+    },
+    {
+      "key": "Monotone",
+      "id": "Monotone",
+      "kind": null,
+      "constant": "Monotone",
+      "reading": null,
+      "meaning": "order-preserving",
+      "counts": false
+    },
+    {
+      "key": "BddAbove",
+      "id": "BddAbove",
+      "kind": null,
+      "constant": "BddAbove",
+      "reading": null,
+      "meaning": "has an upper bound",
+      "counts": false
+    },
+    {
+      "key": "intermediate_value_Icc",
+      "id": "intermediate_value_Icc",
+      "kind": null,
+      "constant": "intermediate_value_Icc",
+      "reading": null,
+      "meaning": "the intermediate value theorem on `[a, b]`",
+      "counts": false
+    },
+    {
+      "key": "tendsto_atTop_ciSup",
+      "id": "tendsto_atTop_ciSup",
+      "kind": null,
+      "constant": "tendsto_atTop_ciSup",
+      "reading": null,
+      "meaning": "a monotone bounded sequence tends to its supremum",
+      "counts": false
+    },
+    {
+      "key": "Continuous.continuousOn",
+      "id": "Continuous.continuousOn",
+      "kind": null,
+      "constant": "Continuous.continuousOn",
+      "reading": null,
+      "meaning": "continuous gives continuous on any set",
+      "counts": false
+    },
+    {
+      "key": "continuous_id",
+      "id": "continuous_id",
+      "kind": null,
+      "constant": "continuous_id",
+      "reading": null,
+      "meaning": "the identity is continuous",
+      "counts": false
+    },
+    {
+      "key": "Continuous.mul",
+      "id": "Continuous.mul",
+      "kind": null,
+      "constant": "Continuous.mul",
+      "reading": null,
+      "meaning": "a product of continuous functions is continuous",
+      "counts": false
+    },
+    {
+      "key": "Metric.continuousAt_iff",
+      "id": "Metric.continuousAt_iff",
+      "kind": null,
+      "constant": "Metric.continuousAt_iff",
+      "reading": null,
+      "meaning": "continuity at a point as ε-δ",
+      "counts": false
+    },
+    {
+      "key": "Metric.uniformContinuous_iff",
+      "id": "Metric.uniformContinuous_iff",
+      "kind": null,
+      "constant": "Metric.uniformContinuous_iff",
+      "reading": null,
+      "meaning": "uniform continuity as ε-δ",
+      "counts": false
+    },
+    {
+      "key": "le_ciSup",
+      "id": "le_ciSup",
+      "kind": null,
+      "constant": "le_ciSup",
+      "reading": null,
+      "meaning": "each value is at most the supremum (bounded above)",
+      "counts": false
+    },
+    {
+      "key": "ciSup_le",
+      "id": "ciSup_le",
+      "kind": null,
+      "constant": "ciSup_le",
+      "reading": null,
+      "meaning": "a bound on every value bounds the supremum",
+      "counts": false
+    },
+    {
+      "key": "lt_of_lt_of_le",
+      "id": "lt_of_lt_of_le",
+      "kind": null,
+      "constant": "lt_of_lt_of_le",
+      "reading": null,
+      "meaning": "`a < b` and `b ≤ c` give `a < c`",
+      "counts": false
+    },
+    {
+      "key": "min_le_left",
+      "id": "min_le_left",
+      "kind": null,
+      "constant": "min_le_left",
+      "reading": null,
+      "meaning": "`min a b ≤ a`",
+      "counts": false
+    },
+    {
+      "key": "min_le_right",
+      "id": "min_le_right",
+      "kind": null,
+      "constant": "min_le_right",
+      "reading": null,
+      "meaning": "`min a b ≤ b`",
+      "counts": false
+    },
+    {
+      "key": "abs_lt",
+      "id": "abs_lt",
+      "kind": null,
+      "constant": "abs_lt",
+      "reading": null,
+      "meaning": "`|a| < b` exactly when `-b < a < b`",
+      "counts": false
+    },
+    {
+      "key": "one_pos",
+      "id": "one_pos",
+      "kind": null,
+      "constant": "one_pos",
+      "reading": null,
+      "meaning": "`0 < 1`",
+      "counts": false
+    },
+    {
+      "key": "add_sub_cancel_left",
+      "id": "add_sub_cancel_left",
+      "kind": null,
+      "constant": "add_sub_cancel_left",
+      "reading": null,
+      "meaning": "`a + b - a = b`",
+      "counts": false
+    },
+    {
+      "key": "sub_sub_cancel_left",
+      "id": "sub_sub_cancel_left",
+      "kind": null,
+      "constant": "sub_sub_cancel_left",
+      "reading": null,
+      "meaning": "`a - b - a = -b`",
+      "counts": false
+    },
+    {
+      "key": "abs_neg",
+      "id": "abs_neg",
+      "kind": null,
+      "constant": "abs_neg",
+      "reading": null,
+      "meaning": "`|-a| = |a|`",
+      "counts": false
+    },
+    {
+      "key": "continuous_const",
+      "id": "continuous_const",
+      "kind": null,
+      "constant": "continuous_const",
+      "reading": null,
+      "meaning": "a constant function is continuous",
+      "counts": false
+    },
+    {
+      "key": "Continuous.sub",
+      "id": "Continuous.sub",
+      "kind": null,
+      "constant": "Continuous.sub",
+      "reading": null,
+      "meaning": "a difference of continuous functions is continuous",
+      "counts": false
+    },
+    {
+      "key": "Set.mem_Icc",
+      "id": "Set.mem_Icc",
+      "kind": null,
+      "constant": "Set.mem_Icc",
+      "reading": null,
+      "meaning": "`x ∈ Set.Icc a b` exactly when `a ≤ x ∧ x ≤ b`",
+      "counts": false
+    },
+    {
+      "key": "upperBounds",
+      "id": "upperBounds",
+      "kind": null,
+      "constant": "upperBounds",
+      "reading": null,
+      "meaning": "the set of upper bounds of a set",
+      "counts": false
+    },
+    {
+      "key": "IsLUB",
+      "id": "IsLUB",
+      "kind": null,
+      "constant": "IsLUB",
+      "reading": null,
+      "meaning": "`IsLUB s a`: `a` is the least upper bound of the set `s`",
+      "counts": false
+    },
+    {
+      "key": "isLUB_ciSup",
+      "id": "isLUB_ciSup",
+      "kind": null,
+      "constant": "isLUB_ciSup",
+      "reading": null,
+      "meaning": "the supremum `⨆ i, f i` of a bounded-above family is the least upper bound of its values",
+      "counts": false
+    },
+    {
+      "key": "⁻¹",
+      "id": "inv",
+      "kind": "«term_⁻¹»",
+      "constant": null,
+      "reading": "inverse",
+      "meaning": "the inverse of an element",
+      "counts": true
+    },
+    {
+      "key": "extends",
+      "id": "extends",
+      "kind": "Lean.Parser.Command.structParent",
+      "constant": null,
+      "reading": "extends",
+      "meaning": "a class or structure that includes the fields of another",
+      "counts": true
+    },
+    {
+      "key": "Group",
+      "id": "Group",
+      "kind": null,
+      "constant": "Group",
+      "reading": null,
+      "meaning": "a type with an associative multiplication, a unit and inverses",
+      "counts": false
+    },
+    {
+      "key": "CommGroup",
+      "id": "CommGroup",
+      "kind": null,
+      "constant": "CommGroup",
+      "reading": null,
+      "meaning": "a group whose multiplication commutes",
+      "counts": false
+    },
+    {
+      "key": "Monoid",
+      "id": "Monoid",
+      "kind": null,
+      "constant": "Monoid",
+      "reading": null,
+      "meaning": "an associative multiplication with a unit",
+      "counts": false
+    },
+    {
+      "key": "mul_inv_rev",
+      "id": "mul_inv_rev",
+      "kind": null,
+      "constant": "mul_inv_rev",
+      "reading": null,
+      "meaning": "`(a * b)⁻¹ = b⁻¹ * a⁻¹`",
+      "counts": false
+    },
+    {
+      "key": "inv_inv",
+      "id": "inv_inv",
+      "kind": null,
+      "constant": "inv_inv",
+      "reading": null,
+      "meaning": "`a⁻¹⁻¹ = a`",
+      "counts": false
+    },
+    {
+      "key": "→*",
+      "id": "monoid-hom",
+      "kind": "«term_→*_»",
+      "constant": null,
+      "reading": "monoid homomorphism to",
+      "meaning": "the type of monoid homomorphisms",
+      "counts": true
+    },
+    {
+      "key": "MonoidHom",
+      "id": "MonoidHom",
+      "kind": null,
+      "constant": "MonoidHom",
+      "reading": null,
+      "meaning": "a map that respects `*` and `1`",
+      "counts": false
+    },
+    {
+      "key": "MonoidHom.map_mul",
+      "id": "MonoidHom.map_mul",
+      "kind": null,
+      "constant": "MonoidHom.map_mul",
+      "reading": null,
+      "meaning": "a homomorphism sends a product to the product",
+      "counts": false
+    },
+    {
+      "key": "MonoidHom.mem_ker",
+      "id": "MonoidHom.mem_ker",
+      "kind": null,
+      "constant": "MonoidHom.mem_ker",
+      "reading": null,
+      "meaning": "`x` is in the kernel exactly when it goes to 1",
+      "counts": false
+    },
+    {
+      "key": "MonoidHom.ker_eq_bot_iff",
+      "id": "MonoidHom.ker_eq_bot_iff",
+      "kind": null,
+      "constant": "MonoidHom.ker_eq_bot_iff",
+      "reading": null,
+      "meaning": "the kernel is trivial exactly when the map is injective",
+      "counts": false
+    },
+    {
+      "key": "injective_iff_map_eq_one",
+      "id": "injective_iff_map_eq_one",
+      "kind": null,
+      "constant": "injective_iff_map_eq_one",
+      "reading": null,
+      "meaning": "injective exactly when only 1 goes to 1",
+      "counts": false
+    },
+    {
+      "key": "ˣ",
+      "id": "units",
+      "kind": "«term_ˣ»",
+      "constant": null,
+      "reading": "units of",
+      "meaning": "the units (invertible elements) of a monoid",
+      "counts": true
+    },
+    {
+      "key": "Subgroup",
+      "id": "Subgroup",
+      "kind": null,
+      "constant": "Subgroup",
+      "reading": null,
+      "meaning": "a subset closed under `*`, `1` and `⁻¹`",
+      "counts": false
+    },
+    {
+      "key": "Nat.card",
+      "id": "Nat.card",
+      "kind": null,
+      "constant": "Nat.card",
+      "reading": null,
+      "meaning": "the number of elements of a type (0 when infinite)",
+      "counts": false
+    },
+    {
+      "key": "Subgroup.card_subgroup_dvd_card",
+      "id": "Subgroup.card_subgroup_dvd_card",
+      "kind": null,
+      "constant": "Subgroup.card_subgroup_dvd_card",
+      "reading": null,
+      "meaning": "Lagrange: a subgroup's size divides the group's",
+      "counts": false
+    },
+    {
+      "key": "Subgroup.card_mul_index",
+      "id": "Subgroup.card_mul_index",
+      "kind": null,
+      "constant": "Subgroup.card_mul_index",
+      "reading": null,
+      "meaning": "size of a subgroup times its index is the size of the group",
+      "counts": false
+    },
+    {
+      "key": "pow_card_eq_one",
+      "id": "pow_card_eq_one",
+      "kind": null,
+      "constant": "pow_card_eq_one",
+      "reading": null,
+      "meaning": "`a ^ |G| = 1` in a finite group",
+      "counts": false
+    },
+    {
+      "key": "ZMod.card_units",
+      "id": "ZMod.card_units",
+      "kind": null,
+      "constant": "ZMod.card_units",
+      "reading": null,
+      "meaning": "the number of units of `ZMod p` is `p - 1`",
+      "counts": false
+    },
+    {
+      "key": "⊤",
+      "id": "top",
+      "kind": "«term⊤»",
+      "constant": null,
+      "reading": "top",
+      "meaning": "the largest element: for subgroups, the whole group",
+      "counts": true
+    },
+    {
+      "key": "⊥",
+      "id": "bot",
+      "kind": "«term⊥»",
+      "constant": null,
+      "reading": "bottom",
+      "meaning": "the smallest element: for subgroups, the trivial subgroup",
+      "counts": true
+    },
+    {
+      "key": "IsCyclic",
+      "id": "IsCyclic",
+      "kind": null,
+      "constant": "IsCyclic",
+      "reading": null,
+      "meaning": "a group generated by one element",
+      "counts": false
+    },
+    {
+      "key": "Subgroup.zpowers",
+      "id": "Subgroup.zpowers",
+      "kind": null,
+      "constant": "Subgroup.zpowers",
+      "reading": null,
+      "meaning": "the subgroup of all integer powers of an element",
+      "counts": false
+    },
+    {
+      "key": "Subgroup.eq_top_of_card_eq",
+      "id": "Subgroup.eq_top_of_card_eq",
+      "kind": null,
+      "constant": "Subgroup.eq_top_of_card_eq",
+      "reading": null,
+      "meaning": "a subgroup as big as the group is the whole group",
+      "counts": false
+    },
+    {
+      "key": "Subgroup.eq_bot_of_card_eq",
+      "id": "Subgroup.eq_bot_of_card_eq",
+      "kind": null,
+      "constant": "Subgroup.eq_bot_of_card_eq",
+      "reading": null,
+      "meaning": "a subgroup of size 1 is trivial",
+      "counts": false
+    },
+    {
+      "key": "Subgroup.zpowers_eq_bot",
+      "id": "Subgroup.zpowers_eq_bot",
+      "kind": null,
+      "constant": "Subgroup.zpowers_eq_bot",
+      "reading": null,
+      "meaning": "the powers of `g` are trivial exactly when `g = 1`",
+      "counts": false
+    },
+    {
+      "key": "Subgroup.mem_zpowers_iff",
+      "id": "Subgroup.mem_zpowers_iff",
+      "kind": null,
+      "constant": "Subgroup.mem_zpowers_iff",
+      "reading": null,
+      "meaning": "membership in the powers of `g`",
+      "counts": false
+    },
+    {
+      "key": "Nat.Prime.eq_one_or_self_of_dvd",
+      "id": "Nat.Prime.eq_one_or_self_of_dvd",
+      "kind": null,
+      "constant": "Nat.Prime.eq_one_or_self_of_dvd",
+      "reading": null,
+      "meaning": "a divisor of a prime is 1 or the prime",
+      "counts": false
+    },
+    {
+      "key": "Nat.finite_of_card_ne_zero",
+      "id": "Nat.finite_of_card_ne_zero",
+      "kind": null,
+      "constant": "Nat.finite_of_card_ne_zero",
+      "reading": null,
+      "meaning": "a type with a nonzero `Nat.card` is finite",
+      "counts": false
+    },
+    {
+      "key": "abs_of_nonneg",
+      "id": "abs_of_nonneg",
+      "kind": null,
+      "constant": "abs_of_nonneg",
+      "reading": null,
+      "meaning": "`|a| = a` when `0 ≤ a`",
+      "counts": false
+    },
+    {
+      "key": "div_le_iff₀",
+      "id": "div_le_iff₀",
+      "kind": null,
+      "constant": "div_le_iff₀",
+      "reading": null,
+      "meaning": "`a / c ≤ b` exactly when `a ≤ b * c` (positive `c`)",
+      "counts": false
+    },
+    {
+      "key": "Nat.mod_eq_zero_of_dvd",
+      "id": "Nat.mod_eq_zero_of_dvd",
+      "kind": null,
+      "constant": "Nat.mod_eq_zero_of_dvd",
+      "reading": null,
+      "meaning": "divisibility gives remainder 0",
+      "counts": false
+    },
+    {
+      "key": "dist",
+      "id": "dist",
+      "kind": null,
+      "constant": "Dist.dist",
+      "reading": null,
+      "meaning": "the distance between two points; on ℝ it is `|x - y|`",
+      "counts": false
     }
   ]
 }

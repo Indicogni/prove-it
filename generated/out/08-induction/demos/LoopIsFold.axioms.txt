@@ -1,0 +1,4 @@
+def LoopIsFold.revAcc: axioms: none (within the allow-list)
+theorem LoopIsFold.revAcc_foldl: axioms: none (within the allow-list)
+def LoopIsFold.sumAcc: axioms: none (within the allow-list)
+theorem LoopIsFold.sumAcc_foldl: axioms: none (within the allow-list)

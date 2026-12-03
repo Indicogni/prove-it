@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [Finset.sum_comm, Finset.card_eq_sum_ones, Finset.sum_const, smul_eq_mul, Finset.univ, Finset.card_univ, Fintype.card, SimpleGraph, SimpleGraph.degree, SimpleGraph.edgeFinset, SimpleGraph.sum_degrees_eq_twice_card_edges]
 requires: []
 lens: both
 lab: proof-theater
@@ -57,7 +57,7 @@ feedback: z | Every handshake involves two guests, but one guest can take part i
 
 ## LAB
 
-The lab proves, for every `n`, that the two ways of counting commit a's pairs agree. "The subsets of `Finset.range n` that contain `x`" is written `(Finset.range n).powerset.filter (fun A => x ∈ A)`: read `s.filter p` as "the elements of `s` for which `p` holds". Lean prints it `{A ∈ (Finset.range n).powerset | x ∈ A}`. Three library facts do most of the work, one sentence each. `Finset.card_filter` writes the size of a filtered set as a sum of ones and zeros over the whole set: 1 for each element that passes, 0 for each that does not. `Finset.sum_comm` swaps the order of a double sum. `Finset.card_eq_sum_ones` writes a size as a sum of ones. REASON shows their cards.
+The lab proves, for every `n`, that the two ways of counting commit a's pairs agree. "The subsets of `Finset.range n` that contain `x`" is written `(Finset.range n).powerset.filter (fun A => x ∈ A)`: read `s.filter p` as "the elements of `s` for which `p` holds". Lean prints it `{A ∈ (Finset.range n).powerset | x ∈ A}`. Three library facts do most of the work, one sentence each. `Finset.card_filter` writes the size of a filtered set as a sum of ones and zeros over the whole set: 1 for each element that passes, 0 for each that does not. {{name Finset.sum_comm}} swaps the order of a double sum. {{name Finset.card_eq_sum_ones}} writes a size as a sum of ones. REASON shows their cards.
 
 :::lab proof-theater model=34-combinatorics/examples/PairsTwoWays caption="What you're looking at: commit a's pairs counted by subsets and by elements, for every n, with Lean's goal after each step. Step with Next and Previous, or the arrow keys."
 Before `simp only [Finset.card_filter]`, say which side changes and what one of its terms becomes. Before `rw [Finset.sum_comm]`, say which sum will end up outside. After `intro A hA`, the goal is about one subset `A`: what does its right side count, and why is that `A`'s size? After `rw [Finset.sum_ite_mem]`, what set does the sum run over now?
@@ -325,7 +325,7 @@ Here is `hs` before and after the second line:
 
 :::state 34-combinatorics/examples/RegularEdges@r2 both
 
-The `simp only` line rewrites `hs` with four facts, in whatever order they apply. `h` replaces each `G.degree v` by `d`. `Finset.sum_const` turns a sum of a constant `b` over `s` into `s.card • b`, where `•` (typed `\smul`) is scalar multiplication, Mathlib's `smul`: `b` added `n` times, which `smul_eq_mul` makes `n * b` on ℕ. `Finset.card_univ` replaces the size of `Finset.univ` by `Fintype.card V`. (Cards: `demos/CountingLemmas.lean`, `demos/DoubleCountingCards.lean`.) What is left is linear in two atoms, `G.edgeFinset.card` and the product `Fintype.card V * d`, one unknown number each to `omega` ({{lesson 07-05}}).
+The `simp only` line rewrites `hs` with four facts, in whatever order they apply. `h` replaces each `G.degree v` by `d`. {{name Finset.sum_const}} turns a sum of a constant `b` over `s` into `s.card • b`, where `•` (typed `\smul`) is scalar multiplication, Mathlib's `smul`: `b` added `n` times, which {{name smul_eq_mul}} makes `n * b` on ℕ. {{name Finset.card_univ}} replaces the size of {{name Finset.univ}} by `Fintype.card V`. (Cards: `demos/CountingLemmas.lean`, `demos/DoubleCountingCards.lean`.) What is left is linear in two atoms, `G.edgeFinset.card` and the product `Fintype.card V * d`, one unknown number each to `omega` ({{lesson 07-05}}).
 
 ### Parity of a count
 
@@ -357,7 +357,7 @@ theorem odd_count_parity (s : Finset ℕ) :
   omega -- @at o10
 ```
 
-`Finset.card_filter` writes the count as a sum of marks. The helper `hv` is the per-term bridge, by cases ({{lesson 05-06}}): `simp only [h, ite_true]` picks the branch that `h` decides; for an odd `i`, `Nat.odd_iff` gives `i % 2 = 1`, and otherwise `Nat.not_odd_iff_even` gives `Even i`, which `Nat.even_iff` makes `i % 2 = 0`:
+`Finset.card_filter` writes the count as a sum of marks. The helper `hv` is the per-term bridge, by cases ({{lesson 05-06}}): `simp only [h, ite_true]` picks the branch that `h` decides; for an odd `i`, {{name Nat.odd_iff}} gives `i % 2 = 1`, and otherwise `Nat.not_odd_iff_even` gives `Even i`, which {{name Nat.even_iff}} makes `i % 2 = 0`:
 
 ```lean src=math/chapters/34-combinatorics/demos/CountingLemmas.lean
 /-- info: @Nat.odd_iff : ∀ {n : ℕ}, Odd n ↔ n % 2 = 1 -/
@@ -380,7 +380,7 @@ Let G be a finite simple graph with vertex set V and edge set E. Count the pairs
 :::
 
 :::not-proved
-The graph theorems are about finite simple graphs only: finitely many vertices, no loops, no repeated edges; a loop in a multigraph would count twice at one vertex. Nothing here is about a graph stored in a program, such as the adjacency list, until someone proves its lists describe a `SimpleGraph`. The graph proofs trust Mathlib's handshake lemma; `pairs_counted_two_ways` and `odd_count_parity` are proved from their cards, and the second says only that the count and the sum have the same parity. Axioms of the double count: {{fact 34-combinatorics/examples/PairsTwoWays axioms}}.
+The graph theorems are about finite simple graphs only: finitely many vertices, no loops, no repeated edges; a loop in a multigraph would count twice at one vertex. Nothing here is about a graph stored in a program, such as the adjacency list, until someone proves its lists describe a {{name SimpleGraph}}. The graph proofs trust Mathlib's handshake lemma; `pairs_counted_two_ways` and `odd_count_parity` are proved from their cards, and the second says only that the count and the sum have the same parity. Axioms of the double count: {{fact 34-combinatorics/examples/PairsTwoWays axioms}}.
 :::
 
 :::from-code

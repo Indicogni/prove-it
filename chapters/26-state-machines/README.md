@@ -36,7 +36,7 @@ Read the hypotheses as a state of the service. Which state is the proof stuck on
 
 ## Before you start
 
-**Assumed knowledge:** rule induction (08-06), fuel and results that say why they stopped (09-04), strengthening a statement (11-05), witnesses and mutants (12), and `decide +kernel` (23-05). Leases and fencing tokens are taught from zero in 26-00, on the Math and Both lenses; skip it if the words are familiar.
+**Assumed knowledge:** rule induction (08-06), fuel and results that say why they stopped (09-04), strengthening a statement (11-05), witnesses and mutants (12), and `decide +kernel` (23-05). Nodes, messages, crashes, timeouts, leases and fencing tokens, and the words of the gate and of 26-ai1 (replica, coordinator, two-phase commit with its prepare and decide phases, config service, version, resync, rolling back), are taught from zero in 26-00, on the Math and Both lenses; skip it if the words are familiar.
 
 **Time:** about {{time 26 code}} on the Code lens, {{time 26 math}} on the Math lens and {{time 26 both}} on Both.
 

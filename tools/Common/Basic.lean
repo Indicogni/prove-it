@@ -14,6 +14,9 @@ def heartbeatCap : Nat := 200000
 /-- Default and maximum wall-clock timeout per graded item, in seconds (§7.8). -/
 def defaultTimeout : Nat := 60
 def maxTimeout : Nat := 120
+/-- The timeout an item may declare with a `timeout_reason` (kernel evaluations over `2 ^ 16`
+cases on a slow laptop, open-23-engine-requests §4 b). -/
+def maxTimeoutWithReason : Nat := 600
 
 /-- The pretty-printer width the worker fixes for every file (§8.10). -/
 def ppWidth : Nat := 100
@@ -44,6 +47,26 @@ def neverImportedUnlessListed : Array String := #["Archive", "Counterexamples", 
 /-- The axiom allow-lists (§8.5 check 9). -/
 def standardAxioms : Array String := #["propext", "Quot.sound", "Classical.choice"]
 def constructiveAxioms : Array String := #["propext", "Quot.sound"]
+
+/-- The entry of an allow-list (`axioms = "bv_decide"`) that admits the certificate axiom
+`bv_decide` adds for a theorem, `<thm>._native.bv_decide.ax_<n>`, for that theorem only. It is
+not an axiom name, so no declared axiom can match it (open-23-engine-requests §1). -/
+def bvDecideCertificate : String := "@bv_decide-certificate"
+
+/-- Is axiom `a` one `bv_decide` added for the proof of `thm` itself? -/
+def isOwnBvDecideAxiom (thm a : String) : Bool :=
+  match a.splitOn "._native.bv_decide.ax_" with
+  | [pre, n] => pre == thm && !n.isEmpty && n.all fun ch => ch.isDigit || ch == '_'
+  | _ => false
+
+/-- May theorem `thm` depend on axiom `a` under `allowed`? -/
+def axiomAllowed (allowed : Array String) (thm a : String) : Bool :=
+  allowed.contains a || (allowed.contains bvDecideCertificate && isOwnBvDecideAxiom thm a)
+
+#guard isOwnBvDecideAxiom "M.t" "M.t._native.bv_decide.ax_1" && isOwnBvDecideAxiom "M.t" "M.t._native.bv_decide.ax_1_5"
+#guard !isOwnBvDecideAxiom "M.t" "M.u._native.bv_decide.ax_1" && !isOwnBvDecideAxiom "M.t" "M.t._native.native_decide.ax_1"
+#guard axiomAllowed #["propext", bvDecideCertificate] "M.t" "M.t._native.bv_decide.ax_2" &&
+  !axiomAllowed #["propext"] "M.t" "M.t._native.bv_decide.ax_2"
 
 /-- Exit codes of every engine command (§8.2). -/
 def exitPass : UInt32 := 0

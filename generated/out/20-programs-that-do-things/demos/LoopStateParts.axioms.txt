@@ -1,0 +1,2 @@
+def LoopStateParts.indexOver: axioms: propext (within the allow-list)
+def LoopStateParts.summarizeSizes: axioms: propext (within the allow-list)

@@ -1,0 +1,2 @@
+theorem NotAGroupTable.every_value_has_inverse: axioms: propext, sorryAx, Quot.sound (uses sorry)
+theorem NotAGroupTable.one_is_identity: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

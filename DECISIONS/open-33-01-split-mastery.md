@@ -105,3 +105,7 @@ A learner on Core and then Mathematics did lesson 10-05, and is refused by namin
 **What the chapter does now.** Grader messages belong to the engine, and the chapter may not edit `tools/`. The plain sentences of the round-2 section above cover the `split` case in the chapter's text; `simpa` is not on any route the chapter teaches.
 
 **Request.** Phrase the refusal without path names ("`split` is not available in this item yet; …"), or grade against the learner's chosen path (`./prove path`), and never list the lesson being graded as an introducing lesson in a refusal.
+
+## Integrator, branch fixes (2026-12-02)
+
+§1 resolved: the math `split` row names `mastery-math` beside `math-express`, and so do the 33-02 `termination_by`/`decreasing_by` entries (the generated construct registry now honours `also_introduced_in`, which it dropped before). `scripts/ci/split-check.mjs` now fails any `paths` list that names a path another path runs through (`math`, `math-express` inside `mastery-math`) without the outer one. Restore table applied: the solution of 33-01-ex2 uses `split`, the PRACTICE sentence and the 33-01-ex2 README sentence are gone, hints 1 and 3 and EXPLAIN describe `split`. `./prove check 33-01-ex2 --reference`: "goal met: pass … tactics within the 33-01 policy" (and `search = true` dropped). §4 follows from §1 for these two cases. Chapter applied.

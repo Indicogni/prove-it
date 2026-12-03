@@ -34,3 +34,7 @@ and not the marker message. The same answer split over two lines with the marker
 **What the chapter does now.** Nothing: the warm-up's GAP is one line by design, and the verdict is still not a pass. Each README says to delete the `sorry` and its marker.
 
 **Request.** Engine owner: when a starter's outcome differs from `expect` and a region still carries its marker, print the marker message (or add it after the starter line).
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved with the chapter's rows (see `open-20-requests.md`, integrator section): the names of this file have rows at their lesson, reading-only where this file says so, and the items dropped `search = true` (except 20-03-ex1). Chapter applied.

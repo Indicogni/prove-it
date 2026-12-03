@@ -1,0 +1,1 @@
+def MidNaiveTests.midNaive: axioms: propext (within this file's allow-list)

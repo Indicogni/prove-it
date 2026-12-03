@@ -1,0 +1,2 @@
+theorem CapturedName.below_eq: axioms: propext, Quot.sound (within the allow-list)
+theorem CapturedName.not_mem_below: axioms: none (within the allow-list)

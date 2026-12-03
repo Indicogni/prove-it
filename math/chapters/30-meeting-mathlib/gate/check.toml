@@ -16,4 +16,4 @@ hidden          = "Hidden.lean"
 banned          = "gate"
 one_tactic      = ["inverse_positive", "distance_symm", "divide_keeps_lt", "lt_of_positive_gap", "difference_of_squares"]
 tactics_require = { inverse_positive = ["exact"], distance_symm = ["exact"], divide_keeps_lt = ["exact"], lt_of_positive_gap = ["exact"], scale_keeps_le = ["rw", "exact"], prime_not_below_two = ["rw", "exact"], cast_sum_square_le = ["rw", "exact"] }
-tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]

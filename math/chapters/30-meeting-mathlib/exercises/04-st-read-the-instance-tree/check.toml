@@ -10,6 +10,6 @@ locked       = ["two_squares_by_name"]
 witness      = "none reason=no hypotheses: the statement holds for all rational p and q"
 hypotheses   = "all-used"
 search       = true
-tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "omega", "decide", "grind"]
+tactics_deny = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]
 one_tactic   = ["two_squares_by_name"]
 names_used   = { two_squares_by_name = ["two_mul_le_add_sq", "Rat.linearOrder"] }

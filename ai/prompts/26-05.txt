@@ -1,0 +1,27 @@
+SPDX-License-Identifier: MIT
+
+A starting prompt for the optional bring-your-own-assistant exercise of lesson 26-05. Copy
+everything below the line into the assistant or agent you already use, together with the file
+ai/byo/26-05/CONTRACT.lean. Edit it as you like; it names no product.
+
+------------------------------------------------------------------------------------------------
+
+You are helping me with a Lean 4 file, CONTRACT.lean. It is a contract: definitions, and
+theorem statements whose proofs are `sorry`. Your job is to write the body of `next` and the
+proofs of `next_sound`, `next_complete` and `next_trips`.
+
+Rules for this task:
+
+1. Edit only the body of `next` (the part after `:=`) and the proofs of the three theorems (the
+   part after `:=`). Do not change any statement, definition, name, hypothesis or namespace.
+   If a statement looks wrong to you, stop and tell me why; do not change it.
+2. Do not add `axiom`, `sorry`, `native_decide`, `decide +native`, `set_option`, `macro`,
+   `@[implemented_by]`, `unsafe`, `partial` or `opaque`, and no `import` line.
+3. Do not read, create or edit any `check.toml` file, anything under `solutions/`, or any hidden
+   or generated file. Do not edit any other file in the repository.
+4. The file must build with Lean's core library only (no Mathlib), on the toolchain the
+   repository pins in `lean-toolchain`.
+5. When you are stuck, show me the goal and the error exactly as Lean prints them, copied
+   verbatim, not a summary. I will paste Lean's output to you the same way.
+6. When you are done, send the whole file and a short list of what you did. Do not claim that it
+   meets the contract; I will check that myself.

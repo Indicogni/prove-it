@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [Array.replicate, Array.set!, List.range_succ_eq_map, Option.map, Nat.mod_eq_of_lt, Nat.mod_eq_sub_mod, inferInstance]
 requires: []
 lens: both
 lab: proof-theater
@@ -267,7 +267,7 @@ theorem view_push (rb : RingBuf) (x : Nat) (h : rb.Inv) :
   · rfl -- @at vp6
 ```
 
-After the first line, each side has its own `if`: the buffer asks `rb.size < rb.data.size`, the model `rb.view.length < rb.data.size`. `view_length`, proved in the same file, says `rb.view.length = rb.size`, so after the rewrite one `split` decides both `if`s. In the full case both sides are `rb.view`, and `rfl` closes it. In the case with room, `simp` unfolds `view`, and the library lemma `List.range_succ` splits the new offsets into the old ones followed by `size`:
+After the first line, each side has its own `if`: the buffer asks `rb.size < rb.data.size`, the model `rb.view.length < rb.data.size`. `view_length`, proved in the same file, says `rb.view.length = rb.size`, so after the rewrite one `split` decides both `if`s. In the full case both sides are `rb.view`, and `rfl` closes it. In the case with room, `simp` unfolds `view`, and the library lemma {{name List.range_succ}} splits the new offsets into the old ones followed by `size`:
 
 ```lean
 /-- info: List.range_succ {n : Nat} : List.range n.succ = List.range n ++ [n] -/
@@ -324,7 +324,7 @@ theorem agree_all (ops : List QOp) (rb : RingBuf) (h : rb.Inv) :
 `simp only [agree]` runs one step of `agree`: the rest runs from the buffer `rb.push x` and the list `Model.push rb.cap rb.view x`. The `rw` line reads `view_push` and `push_cap` right to left, so the list becomes `(rb.push x).view` and the capacity `(rb.push x).cap`. The goal is now the theorem's own statement for `rb.push x`, which `ih` gives for every buffer that satisfies `Inv`; that is why the induction generalizes `rb`, as `view_run` generalized `s`. `push_inv` supplies the proof that `rb.push x` satisfies `Inv`. Without it the induction stops after one step: the invariant theorems are what let the squares be glued.
 
 :::fold Write something before opening: after a pop, which buffer does the rest run from, and what must `ih` be given?
-It runs from `rb'`, the buffer `pop` returned, so `ih` needs `rb'.Inv`, which `pop_inv` gives. The pop case also needs the square for pop. `pop` returns `none` or `some (item, buffer)`, and the model's pop returns `none` or `some (item, list)`. To compare them, the left side views the buffer inside the `some`: `Option.map` applies a function inside `some` and leaves `none` alone.
+It runs from `rb'`, the buffer `pop` returned, so `ih` needs `rb'.Inv`, which `pop_inv` gives. The pop case also needs the square for pop. `pop` returns `none` or `some (item, buffer)`, and the model's pop returns `none` or `some (item, list)`. To compare them, the left side views the buffer inside the `some`: {{name Option.map}} applies a function inside `some` and leaves `none` alone.
 
 ```lean
 theorem view_pop (rb : RingBuf) (h : rb.Inv) :
@@ -363,7 +363,7 @@ Claim: for every buffer `rb` with `head < cap` and `size ≤ cap`, and every ite
 :::
 
 :::not-proved
-Every square assumes `Inv`. `new_inv`, `push_inv` and `pop_inv` cover the operations, not a caller who builds a `RingBuf` by hand: the fields are public (any code can build a `RingBuf` value directly), and `junk` in the worked file breaks `Inv` (`junk_not_inv`). Indices are `Nat`, which never overflow; 32-bit indices need chapter 23's methods. Nothing about threads, time or memory: `Array.set!` copies an array that another part of the program still holds ({{lesson 20-03}}), so this buffer may allocate a new array on a push. Axioms: {{fact 25-refinement/examples/RingBuffer axioms}}.
+Every square assumes `Inv`. `new_inv`, `push_inv` and `pop_inv` cover the operations, not a caller who builds a `RingBuf` by hand: the fields are public (any code can build a `RingBuf` value directly), and `junk` in the worked file breaks `Inv` (`junk_not_inv`). Indices are `Nat`, which never overflow; 32-bit indices need chapter 23's methods. Nothing about threads, time or memory: {{name Array.set!}} copies an array that another part of the program still holds ({{lesson 20-03}}), so this buffer may allocate a new array on a push. Axioms: {{fact 25-refinement/examples/RingBuffer axioms}}.
 :::
 
 :::from-code

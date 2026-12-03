@@ -1,0 +1,1 @@
+theorem ExactVersusTauto.swap_by_term: axioms: none (within the allow-list)

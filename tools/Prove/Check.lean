@@ -294,7 +294,7 @@ def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (r
     witnessApplies := cfg.witnessApplies, lessons, lessonSpans, exempt,
     mutants := (plan?.map (·.rows)).getD #[], mutationSpec := (plan?.map (·.specFull)).getD "",
     mutationImpl := (plan?.map (·.implShort)).getD "", mutationProblems := (plan?.map (·.problems)).getD #[],
-    forbidVocab := (plan?.map (·.forbid)).getD #[], vocabularyDeny := cfg.vocabularyDeny,
+    forbidVocab := (plan?.map (·.forbid)).getD #[], vocabularyDeny := cfg.vocabularyDeny, vocabularyByName := cfg.vocabularyByName,
     hiddenRefModule := if hiddenRef then hiddenRefModule else "",
     checks := cleanChecks cfg, heartbeats := cfg.heartbeats }
   runGrader c ws f.pkg req cfg.timeout (if libs.isEmpty then #[] else #[ws.dir / libsDirName])
@@ -338,6 +338,26 @@ def itemLesson (k : Course) (id : ItemId) : Option String :=
   id.lessonId?.orElse fun _ =>
     ((k.lessons.filter fun l => l.id.startsWith (pad2 id.chapter ++ "-") && !l.experimental).back?).map (·.id)
 
+/-- An experimental lesson is on no path, so its items had no policy ("lesson 22-05 is on no
+path"; open-22-05-experimental-lesson §1). Its policy is the chapter's: the lesson is placed right
+after the chapter's last non-experimental lesson on every path that takes that lesson, so the
+items see what is available there plus what the experimental lesson itself introduces. Other
+lessons, and an experimental lesson whose chapter has no lesson on a path, are left as they are. -/
+def withExperimental (k : Course) (paths : Array PathList) (lesson : String) : Array PathList :=
+  if !(pathsThrough paths lesson).isEmpty || !(k.lesson? lesson).any (·.experimental) then paths else
+  match (k.lessons.filter fun l => l.id.take 3 == lesson.take 3 && !l.experimental && l.id < lesson).back? with
+  | none => paths
+  | some last => paths.map fun p =>
+    match p.lessons.findIdx? (· == last.id) with
+    | some i => { p with lessons := p.lessons.insertIdxIfInBounds (i + 1) lesson }
+    | none => p
+
+#guard (withExperimental { lessons := #[{ (default : Lesson) with id := "22-04" }, { (default : Lesson) with id := "22-05", experimental := true }], pathsJson := .null }
+  #[{ name := "software", lessons := #["22-03", "22-04", "23-01"] }, { name := "math", lessons := #["30-01"] }] "22-05").map (·.lessons) ==
+  #[#["22-03", "22-04", "22-05", "23-01"], #["30-01"]]
+#guard (withExperimental { lessons := #[{ (default : Lesson) with id := "22-04" }, { (default : Lesson) with id := "22-05" }], pathsJson := .null }
+  #[{ name := "software", lessons := #["22-04"] }] "22-05").map (·.lessons) == #[#["22-04"]]
+
 /-- The policy input for a package's registries (math items see core and math entries). -/
 def policyInput (c : Ctx) (k : Course) (pkg : Package) (lesson : String) (cfg : CheckConfig)
     (ranges : Option (Array (Nat × Nat)) := none) : IO (Except String Grade.PolicyInput) := do
@@ -353,6 +373,7 @@ def policyInput (c : Ctx) (k : Course) (pkg : Package) (lesson : String) (cfg : 
   let .ok structural ← ld StructuralKinds "structural-kinds.json"
     | return .error "generated/structural-kinds.json is missing; run ./prove dev constructs"
   let .ok paths := k.pathLists | return .error "site/paths.json could not be expanded"
+  let paths := withExperimental k paths lesson
   return .ok { lesson, paths, cfg, structural, ranges,
                tactics := { v := 1, toolchain := Lean.githash, package := pkg.toString, entries := ts },
                constructs := { v := 1, toolchain := Lean.githash, package := pkg.toString, entries := cs } }
@@ -735,7 +756,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     let axs := rows.foldl (fun acc r => acc ++ r.axioms.filter (!acc.contains ·)) #[]
     -- each theorem against its own allow-list (`axioms_by_name`)
     let extra := rows.foldl (fun acc r => acc ++ r.axioms.filter fun a =>
-      a != "sorryAx" && !(cfg.allowedAxiomsFor r.decl).contains a && !acc.contains a) #[]
+      a != "sorryAx" && !axiomAllowed (cfg.allowedAxiomsFor r.decl) r.decl a && !acc.contains a) #[]
     -- `sorry` comes from the clean process too, not only from the worker's output (red-team round
     -- 2: a forged worker output said "no sorry" while the clean process found `sorryAx`)
     let graded_ := (cfg.locked ++ cfg.kills)
@@ -950,8 +971,12 @@ def checkPlainFile (c : Ctx) (path : FilePath) (states : Bool := false) (pkg? : 
     let w ← if r.timedOut then pure default else liftExceptStr "worker" (← WorkerOutput.load (ws.dir / "file.worker.json"))
     let axs := (w.learnerDecls.foldl (fun acc d => acc ++ d.axioms.filter (!acc.contains ·)) #[])
     let extra := w.learnerDecls.foldl (fun acc d => acc ++ d.axioms.filter fun a =>
-      a != "sorryAx" && !(cfg.allowedAxiomsFor d.name).contains a && !acc.contains a) #[]
+      a != "sorryAx" && !axiomAllowed (cfg.allowedAxiomsFor d.name) d.name a && !acc.contains a) #[]
     let obs : Observed := if r.timedOut then { timedOut := true } else observe kinds w #[] false extra
+    -- an `example` that holds `sorry` counts toward the verdict, so a file whose only open goals
+    -- are examples can declare `expect = "sorry"` (open-33-01-split-mastery §2)
+    let obs := if r.timedOut then obs else
+      { obs with sorryDecls := obs.sorryDecls ++ ((anonymousSorries w).map (·.2)).filter (!obs.sorryDecls.contains ·) }
     let res : ItemResult := {
       id, file := rel, starter := false, target := cfg.expect, observed := obs,
       met := cfg.expect.satisfiedBy obs, findings := freeFileAdvice (← IO.FS.readFile path) pkg, axioms := axs.filter (· != "sorryAx"),
@@ -1255,6 +1280,13 @@ def cmdCheckAll (c : Ctx) (_args : List String) : IO UInt32 := do
       for j in ← jobsUnder c d do
         if let .file p := j then
           if ← (p.withExtension "check.toml").pathExists then jobs := jobs.push j
+  -- the bring-your-own-assistant contracts of the core package (`ai/byo/<lesson>/CONTRACT.lean`,
+  -- AUTHORING §4.11): a `.lean` file with a `.check.toml` sidecar is checked like a capstone template
+  -- (DECISIONS/open-26-requests.md §2)
+  if ← (c.layout.root / "ai").isDir then
+    for j in ← jobsUnder c (c.layout.root / "ai") do
+      if let .file p := j then
+        if ← (p.withExtension "check.toml").pathExists then jobs := jobs.push j
   let items := jobs.filter (· matches .item _)
   let (a, _) ← runJobs c jobs {}
   IO.println "\nreference solutions"

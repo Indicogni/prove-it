@@ -193,7 +193,12 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "UInt8.ofNat",
+        "UInt8.toNat_ofNat'",
+        "List.take",
+        "List.take_length"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -242,7 +247,10 @@
       "introduces": [
         "injection"
       ],
-      "constructs": [],
+      "constructs": [
+        "List.append_inj",
+        "rfl pattern"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -265,7 +273,13 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "UInt8.ofNat_toNat",
+        "UInt8.toNat_lt",
+        "List.drop",
+        "List.take_append_drop",
+        "List.length_take"
+      ],
       "requires": [],
       "misconceptions": [
         {

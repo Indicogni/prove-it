@@ -1,0 +1,2 @@
+def ContractPure.pickTimeout: axioms: none (within this file's allow-list)
+theorem ContractPure.pickTimeout.spec: axioms: sorryAx (uses sorry)

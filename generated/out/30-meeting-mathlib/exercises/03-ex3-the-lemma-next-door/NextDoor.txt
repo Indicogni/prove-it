@@ -1,0 +1,4 @@
+30-03-ex3  NextDoor.lean  (theorem prod_nonpos_iff)
+elaborated: no errors
+math/chapters/30-meeting-mathlib/exercises/03-ex3-the-lemma-next-door/NextDoor.lean:13:8: warning: declaration uses `sorry`
+starter state: as shipped, as expected (sorry prod_nonpos_iff); fill the GAP regions next

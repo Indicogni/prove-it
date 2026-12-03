@@ -1,0 +1,2 @@
+def CountProved.count: axioms: none (within this file's allow-list)
+theorem CountProved.count_pos_of_le: axioms: propext, Quot.sound (within this file's allow-list)

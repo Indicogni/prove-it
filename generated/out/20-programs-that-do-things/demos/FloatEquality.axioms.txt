@@ -1,0 +1,2 @@
+def FloatEquality.nan: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem FloatEquality.nan_ne: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

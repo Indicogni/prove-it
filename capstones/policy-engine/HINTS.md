@@ -8,7 +8,7 @@ Four hints for each part. Open one at a time, and try again after each.
 - **Hint 3** gives the first lines, the key lemma or the command whose output is the evidence.
 - **Hint 4** says where the full solution is. It never pastes it here.
 
-`./prove hint capstone-policy-engine-engine 2` prints a hint and records the level on your machine (and `-optimizer`, `-handoff`). Opening hint 3 or 4 means the part is "passed with help". The hints are also in plain view in this file, and nothing records what you read here: name the hints you opened in your `MEMO.md`. It is an honour system, as in every part of the course.
+`./prove hint capstone-policy-engine-engine 2` prints a hint and records the level on your machine (and `-optimizer`, `-sessions`, `-handoff`). Opening hint 3 or 4 means the part is "passed with help". The hints are also in plain view in this file, and nothing records what you read here: name the hints you opened in your `MEMO.md`. It is an honour system, as in every part of the course.
 
 ### capstone-policy-engine-engine hint 1
 Prove that the engine denies by default, that a forbid that applies always denies, that a permit nothing forbids allows, and that two packs with the same members decide alike. Then show that three other engines each break one of those rules. Start with `anyMatch_iff`: every other proof in the file goes through it.
@@ -33,6 +33,18 @@ Never induct through the inside of `simplify c`: prove one lemma per helper (`mk
 
 ### capstone-policy-engine-optimizer hint 4
 The reference is `solutions/capstones/policy-engine/optimizer/Optimizer.lean`; the wrong simplifiers are in its `mutants/` folder. Reading either before you pass marks the part "passed with help".
+
+### capstone-policy-engine-sessions hint 1
+Show that "no revoked session is active" is not kept by every step from every safe state, write the stronger statement that is, prove that the gateway starts in it, that every step keeps it and that it gives safety, and conclude that a call on a revoked session is always denied. Then show a run of the older console that ends unsafe.
+
+### capstone-policy-engine-sessions hint 2
+The counterexample to induction is a state where a token is revoked but was never handed out: a login of that token is then allowed, and the session is both active and revoked. No run reaches that state, because `revoke` needs the token to be issued. So the invariant is `Safe g` together with what every reachable state has and that state lacks. In `inv_step`, `cases he` gives the three kinds of step, and the `login` case needs the new half: the fresh token is not on the revoked list. `safety` is an induction on `hg` that carries `Inv`.
+
+### capstone-policy-engine-sessions hint 3
+`Inv g` is `Safe g ∧ ∀ s, s ∈ g.revoked → s ∈ g.issued`. `inv_step` starts `obtain ⟨hsafe, hknown⟩ := hi`, then `cases he with`; in each case, `constructor`, `intro t ht hact`, `simp at ht hact`, then `rcases hact with rfl | hact` (or `ht`). The counterexample uses `{ issued := [], active := [], revoked := ["t"] }` and `Event.login "t"`; the sloppy run is `Event.revoke "t"` from the start, then `Event.login "t"`. `safety` starts `apply inv_safe`, then `induction hg with`.
+
+### capstone-policy-engine-sessions hint 4
+The reference is `solutions/capstones/policy-engine/sessions/Sessions.lean`. Reading it before you pass marks the part "passed with help".
 
 ### capstone-policy-engine-handoff hint 1
 Write what a slice must do so that the engine can use it in place of the whole pack, prove it for the team's slice, and show that the agent's slice, which meets the first draft of the contract, gets a real request wrong. Then decide whether the reply ships, and say why with a command.

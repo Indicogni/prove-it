@@ -1,0 +1,1 @@
+theorem StepExt.same_members: axioms: propext, Quot.sound (within the allow-list)

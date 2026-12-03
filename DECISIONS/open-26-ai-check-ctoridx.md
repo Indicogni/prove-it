@@ -20,3 +20,7 @@ Output (2026-12-02): `contract: 4 theorems to prove, 1 definition to write`, the
 ## Request
 
 Leave auto-generated declarations (those Lean marks as implementation details or auxiliary, such as `ofNat_ctorIdx`, `ctorIdx`, `noConfusion`, `sizeOf_spec` and the `*.eq_*` equation lemmas) out of the contract count and the per-theorem axiom lines of `./prove ai-check --against`, so that `contract:` counts only the declarations the contract's author wrote. When it lands, the chapter drops the sentence from 26-ai3 step 1 and from the 26-05 LAB.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved (see open-26-05-requests.md §3): `contract: 3 theorems to prove, 1 definition to write`; the 26-ai3 README sentence is gone.

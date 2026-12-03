@@ -1,0 +1,1 @@
+def MeasureFound.sumFrom: axioms: propext, Quot.sound (within the allow-list)

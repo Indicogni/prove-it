@@ -202,7 +202,10 @@
       "lane": "none",
       "for_paths": [],
       "experimental": false,
-      "introduces": [],
+      "introduces": [
+        "cases (h : e)",
+        "rcases (h : e)"
+      ],
       "constructs": [
         "xs[i]",
         "if h : … then … else"
@@ -242,7 +245,8 @@
       "constructs": [
         "{x : α // p x}",
         ".val",
-        ".property"
+        ".property",
+        "abbrev"
       ],
       "requires": [],
       "misconceptions": [],
@@ -318,8 +322,8 @@
     },
     {
       "id": "21-05",
-      "title": "Inside the type or beside it",
-      "slug": "inside-the-type-or-beside-it",
+      "title": "Inside or beside the type",
+      "slug": "inside-or-beside-the-type",
       "track": "core",
       "branch": "software",
       "lane": "none",

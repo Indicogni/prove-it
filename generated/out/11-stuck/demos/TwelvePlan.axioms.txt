@@ -1,0 +1,4 @@
+theorem TwelvePlan.four_dvd_prod4: axioms: sorryAx (uses sorry)
+theorem TwelvePlan.three_dvd_prod4: axioms: sorryAx (uses sorry)
+theorem TwelvePlan.twelve_dvd_of_three_four: axioms: sorryAx (uses sorry)
+theorem TwelvePlan.twelve_dvd_prod4: axioms: sorryAx (uses sorry)

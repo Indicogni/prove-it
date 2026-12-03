@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [fin_cases]
-constructs: []
+constructs: [Nat.choose, Nat.choose_succ_succ', Nat.choose_zero_right, Nat.choose_self, Nat.choose_one_right, Nat.choose_symm, Nat.sum_Icc_choose]
 requires: []
 lens: both
 lab: proof-theater
@@ -127,7 +127,7 @@ info: @Finset.card_powersetCard : ∀ {α : Type u_1} (n : ℕ) (s : Finset α),
 
 Read it as: the `n`-subsets of a finite set `s` number `s.card.choose n`. (The lemma's `n` is the subset size, this lesson's `k`.)
 
-`Nat.choose` itself is not defined by counting. It is defined by recursion on both numbers, and Lean prints the definition as a `match` with three rows:
+{{name Nat.choose}} itself is not defined by counting. It is defined by recursion on both numbers, and Lean prints the definition as a `match` with three rows:
 
 ```lean src=math/chapters/34-combinatorics/demos/BinomialCards.lean
 /--
@@ -142,7 +142,7 @@ info: Nat.choose.eq_def (x✝ x✝¹ : ℕ) :
 #check Nat.choose.eq_def
 ```
 
-`x✝` and `x✝¹` are names Lean made up for the two arguments, and `n.succ` is `n + 1`. Read the rows as: choosing nothing can be done one way (`Nat.choose_zero_right`); choosing something from nothing, no way (`Nat.choose_zero_succ`); and the third row is Pascal's rule. `Finset.card_powersetCard` is Mathlib's proof that "count the subsets" and "follow the three rows" agree.
+`x✝` and `x✝¹` are names Lean made up for the two arguments, and `n.succ` is `n + 1`. Read the rows as: choosing nothing can be done one way ({{name Nat.choose_zero_right}}); choosing something from nothing, no way (`Nat.choose_zero_succ`); and the third row is Pascal's rule. `Finset.card_powersetCard` is Mathlib's proof that "count the subsets" and "follow the three rows" agree.
 
 ### Pascal's rule from first principles
 
@@ -172,7 +172,7 @@ The figure has no numbers on purpose. The values come from Lean, rows 0 to 6 com
 | 5 | {{fact 34-combinatorics/demos/PascalRows#r5 eval}} |
 | 6 | {{fact 34-combinatorics/demos/PascalRows#r6 eval}} |
 
-Check Pascal's rule on any inner entry of row 6 against the two entries of row 5 that sit over it. The edges have their own lemmas, `Nat.choose_zero_right` and `Nat.choose_self`, and one step past the right edge the entry is 0:
+Check Pascal's rule on any inner entry of row 6 against the two entries of row 5 that sit over it. The edges have their own lemmas, `Nat.choose_zero_right` and {{name Nat.choose_self}}, and one step past the right edge the entry is 0:
 
 ```lean src=math/chapters/34-combinatorics/demos/ChooseLemmas.lean
 /-- info: Nat.choose_succ_self (n : ℕ) : n.choose n.succ = 0 -/
@@ -212,7 +212,7 @@ The first prints {{fact 34-combinatorics/demos/SubsetsBySize#twoOfFour eval}}, t
 :::
 
 :::two-handed math name="the pairs column"
-Columns of the triangle count from 0, like `Finset.range`: column `k` holds the entries `n.choose k`. Column 2 holds `(n + 1).choose 2`, the number of pairs from `n + 1` things. Pair each number `i` with every smaller number: `i` has `i` partners, so the pairs number `0 + 1 + … + n`. An induction proves it with no picture of pairs at all:
+Columns of the triangle count from 0, like {{name Finset.range}}: column `k` holds the entries `n.choose k`. Column 2 holds `(n + 1).choose 2`, the number of pairs from `n + 1` things. Pair each number `i` with every smaller number: `i` has `i` partners, so the pairs number `0 + 1 + … + n`. An induction proves it with no picture of pairs at all:
 
 ```lean src=math/chapters/34-combinatorics/examples/SecondColumn.lean
 theorem sum_range_eq_choose_two (n : ℕ) :
@@ -238,7 +238,7 @@ In the pairs column, Pascal's rule leaves this goal:
 <!-- lint-allow: number reason=row and column indices of the triangle, not counts -->
 Why name the row and the column, `(k + 1) 1`? The goal has two entries with the shape `(n + 1).choose (k + 1)` of the lemma's left side, one on each side. Without the arguments, `rw` rewrites the first one it finds, the entry on the left: `second_column_step` in `demos/BinomialCards.lean` shows the goal that leaves, {{goals 34-combinatorics/demos/BinomialCards@w1}}. The lemma, used at column 1, writes the next column as `1 + 1`; Lean matched it with the goal's 2, because the two are the same number by definition, and the result keeps the form `1 + 1`. The Core makes the same choice at row `m + 1`, column `k`.
 
-`Nat.choose_one_right` then turns `(k + 1).choose 1` into `k + 1`. `ring` finishes: it treats `(k + 1).choose 2` as an unknown number, an atom, and the two sides hold the same terms in a different order. The masks with two bits set counted one entry of column 2; the pairs column proves a formula for every entry of it.
+{{name Nat.choose_one_right}} then turns `(k + 1).choose 1` into `k + 1`. `ring` finishes: it treats `(k + 1).choose 2` as an unknown number, an atom, and the two sides hold the same terms in a different order. The masks with two bits set counted one entry of column 2; the pairs column proves a formula for every entry of it.
 
 ### Small cases: what decide needs
 
@@ -274,7 +274,7 @@ One goal goes in, one goal per element comes out, and in each `k` is a numeral a
 :::tree 34-combinatorics/examples/BinomialSmall
 :::
 
-After the split, `x` is still free in each goal, so `decide` still has nothing to evaluate. Each goal is now a fixed polynomial identity. In each, `simp only` unfolds the short sum (`Finset.sum_range_succ` peels its terms off, `Finset.sum_range_zero` ends it) and the edge entries of the triangle, and `ring` closes what is left. In the third case the expansion of (x + 1)² appears:
+After the split, `x` is still free in each goal, so `decide` still has nothing to evaluate. Each goal is now a fixed polynomial identity. In each, `simp only` unfolds the short sum ({{name Finset.sum_range_succ}} peels its terms off, {{name Finset.sum_range_zero}} ends it) and the edge entries of the triangle, and `ring` closes what is left. In the third case the expansion of (x + 1)² appears:
 
 :::state 34-combinatorics/examples/BinomialSmall@c7 before
 
@@ -294,7 +294,7 @@ This is proof by exhaustion over a finite index set, what you write on paper as 
 
 ### Rows and columns
 
-`Nat.sum_range_choose` adds a row (the row-sum fold); you prove that one at the gate. `Nat.sum_Icc_choose` adds a column:
+`Nat.sum_range_choose` adds a row (the row-sum fold); you prove that one at the gate. {{name Nat.sum_Icc_choose}} adds a column:
 
 ```lean src=math/chapters/34-combinatorics/demos/ChooseLemmas.lean
 /--

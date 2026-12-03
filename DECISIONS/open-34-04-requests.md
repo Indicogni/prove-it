@@ -20,3 +20,7 @@ No 34-04 learner region needs to write `∑`. The reference of `34-04-ex2` lets 
 
 1. In `math/chapters/34-combinatorics/exercises/04-ex2-bounded-degrees/README.md` step 2, delete the sentence "Write the sum as `(Finset.range n).sum f` if you state one yourself; …" (fixer round 1 replaced the engine-terms sentence by it); HINTS 34-04-ex2 hint 3 may then show `have hle : ∑ v, G.degree v ≤ ∑ _v : V, d := Finset.sum_le_sum (fun v _ => h v)`.
 2. Rerun `./prove check 34-04-ex2 --reference`; append "Chapter applied" here and a line to `AUDIT-LOG/34.md`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: resolved with open-34-02-requests.md §1 (binder sub-nodes).

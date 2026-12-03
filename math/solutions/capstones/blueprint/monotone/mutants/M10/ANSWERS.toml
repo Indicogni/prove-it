@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Blueprint capstone, option (b), the hand-off.
+
+[tag]
+answer = "forbidden-lemma"
+
+[statement]
+answer = "weaker"

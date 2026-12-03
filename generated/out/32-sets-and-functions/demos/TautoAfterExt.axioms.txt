@@ -1,0 +1,1 @@
+theorem TautoAfterExt.active_editors: axioms: propext, sorryAx, Quot.sound (uses sorry)

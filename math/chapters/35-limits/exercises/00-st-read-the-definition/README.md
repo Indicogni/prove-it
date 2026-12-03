@@ -15,7 +15,7 @@ Two files of the chapter, to read and not to change:
 Open both in your editor. In `FixedThreshold.lean`, put the cursor at the end of the `intro n hn` line (anchor `s3`) and watch the Infoview, or print the state before and after that line in the terminal:
 
 ```sh
-./prove goals math/chapters/35-limits/demos/FixedThreshold.lean:21
+./prove goals math/chapters/35-limits/demos/FixedThreshold.lean@s3
 ```
 
 Then answer three questions in `ANSWERS.toml`, next to this README, between the quotes:

@@ -1,0 +1,4 @@
+def SorryInHelper.insertionSort: axioms: none (within this file's allow-list)
+theorem SorryInHelper.insertionSort_length: axioms: propext, sorryAx (uses sorry)
+def SorryInHelper.orderedInsert: axioms: none (within this file's allow-list)
+theorem SorryInHelper.orderedInsert_length: axioms: sorryAx (uses sorry)

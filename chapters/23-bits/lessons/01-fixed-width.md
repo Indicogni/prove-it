@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: ["0x…", "^", UInt8, UInt64, BitVec, "x#w", UInt8.toNat, UInt64.toNat, BitVec.toNat, UInt8.size, UInt64.size, UInt64.toNat_add, UInt64.toNat_sub_of_le, UInt64.le_iff_toNat_le, UInt64.lt_iff_toNat_lt, UInt64.toNat_lt, UInt64.toNat_div, UInt8.toNat_add]
+constructs: ["0x…", "^", UInt8, UInt64, BitVec, "x#w", UInt8.toNat, UInt64.toNat, BitVec.toNat, UInt8.size, UInt64.size, UInt64.toNat_add, UInt64.toNat_sub_of_le, UInt64.le_iff_toNat_le, UInt64.lt_iff_toNat_lt, UInt64.toNat_lt, UInt64.toNat_div, UInt8.toNat_add, UInt64.ofNat, UInt64.toNat_mul, UInt64.toNat_mod, UInt64.toNat_ofNat, UInt64.toNat_inj, UInt64.toNat.inj]
 requires: []
 lens: both
 lab: proof-theater

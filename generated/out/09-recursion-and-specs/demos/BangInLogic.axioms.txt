@@ -1,0 +1,1 @@
+theorem BangInLogic.bang_out_of_range: axioms: none (within the allow-list)

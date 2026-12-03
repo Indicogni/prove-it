@@ -62,6 +62,10 @@ info: List.append_inj.{u_1} {α : Type u_1} {s₁ s₂ t₁ t₂ : List α} :
 #guard_msgs in
 #check UInt8.ofNat_toNat
 
+/-- info: UInt8.toNat_lt (n : UInt8) : n.toNat < 2 ^ 8 -/
+#guard_msgs in
+#check UInt8.toNat_lt
+
 /-- info: List.drop.{u} {α : Type u} (n : Nat) (xs : List α) : List α -/
 #guard_msgs in
 #check List.drop

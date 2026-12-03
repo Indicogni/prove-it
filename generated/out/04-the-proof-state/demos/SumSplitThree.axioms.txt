@@ -1,0 +1,1 @@
+theorem SumSplitThree.three_dvd_sum: axioms: propext, sorryAx (uses sorry)

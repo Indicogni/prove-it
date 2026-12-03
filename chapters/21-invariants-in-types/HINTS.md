@@ -16,10 +16,10 @@ Opening hint 3 or 4 marks the item "passed with help". That is recorded on your 
 `fieldOr fields i fallback` is the field at index `i` when the line has one, and `fallback` otherwise. The read must be the plain `fields[i]`, with no `!` and no `?`, so Lean must find a proof of `i < fields.size` where the read happens.
 
 ### 21-01-ex1 hint 2
-The check and the read have to be connected. A plain `if i < fields.size` decides the bound and forgets it, and the read then fails with "failed to prove index is valid". An `if` that names its proof puts `h : i < fields.size` into the `then` branch, and the read finds it there. The three evaluations are closed statements: once the definition is right, both sides compute to the same string.
+The check and the read have to be connected. A plain `if i < fields.size` decides the bound and forgets it, and the read then fails with "failed to prove index is valid". An `if` that names its proof puts `h : i < fields.size` into the `then` branch, and the read finds it there. The five evaluations are closed statements: once the definition is right, both sides compute to the same string. In `portOf_default_or_field`, `portOf` hides `portField fields` inside its `match`, so plain `cases portField fields` changes nothing that `simp` can use: the split must leave an equation behind, as `if h :` leaves a proof.
 
 ### 21-01-ex1 hint 3
-The body starts `if h : i < fields.size then`. Each evaluation is proved by `rfl`.
+The body starts `if h : i < fields.size then`. Each evaluation is proved by `rfl`. The last theorem is `cases h : portField fields with`, then `| none => simp [portOf, h]` and `| some p => simp [portOf, h]`.
 
 ### 21-01-ex1 hint 4
 The full solution is `solutions/chapters/21-invariants-in-types/exercises/01-ex1-the-field-or-a-default/FieldOr.lean`.
@@ -206,7 +206,7 @@ The protected answers are in `solutions/chapters/21-invariants-in-types/exercise
 
 **Why it is weak:** "never empty" is not proved; it holds by construction, because the type has no empty value, and the theorems are about `append`. "Can never crash" claims something about a running service that no statement here mentions.
 
-## 21-05 · Inside the type or beside it
+## 21-05 · Inside or beside the type
 
 ### 21-05-ex1 hint 1
 `Pool.release` hands back a pool with one connection fewer in use. A pool is a count together with a proof that the count is at most `cap`, so your definition must return both: the new count, and a proof that it fits.

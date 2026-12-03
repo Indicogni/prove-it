@@ -1,0 +1,7 @@
+def NumeralsUnfold.IsEven: axioms: none (within this file's allow-list)
+theorem NumeralsUnfold.even_add_two: axioms: none (within this file's allow-list)
+theorem NumeralsUnfold.even_ten: axioms: none (within this file's allow-list)
+theorem NumeralsUnfold.twelve_by_step: axioms: none (within this file's allow-list)
+theorem NumeralsUnfold.twelve_from_ten: axioms: none (within this file's allow-list)
+theorem NumeralsUnfold.twelve_no_step: axioms: sorryAx (uses sorry)
+theorem NumeralsUnfold.twelve_with_four: axioms: none (within this file's allow-list)

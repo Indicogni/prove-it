@@ -16,6 +16,6 @@ This Stretch proves one direction: a sequence with a limit is Cauchy. The other 
 3. Two terms near `L` are near each other: the distance from `a m` to `a n` is at most the distance from `a m` to `L` plus the distance from `L` to `a n`. Ask `h` for a tolerance small enough that the two pieces add up to less than `ε`.
 4. Replace the `sorry -- GAP` line with your proof and delete the `-- GAP` marker.
 
-In your own proof lines write `abs x` for the absolute value; Lean prints it back as `|x|`. The grader refuses `Filter.Tendsto`, `CauchySeq` and the best-known lemmas of Mathlib's limit library here; do the split by hand.
+The grader refuses `Filter.Tendsto`, `CauchySeq` and the best-known lemmas of Mathlib's limit library here; do the split by hand.
 
 Done when: `./prove check 35-03-ex3` prints "goal met: pass".

@@ -2,7 +2,7 @@
 -- Copyright (c) 2026 Indicogni LLC
 /-!
 # SliceSpec
-Policy-engine capstone, part 3: the hand-off. The engine scans every policy on every call, so the
+Policy-engine capstone, part 4: the hand-off. The engine scans every policy on every call, so the
 team wants a slice: the policies the engine needs for one action. A coding agent implemented the
 first draft of the contract (`templates/CONTRACT.lean`); its `slice` is copied below, unchanged,
 as `agentSlice`. You write the statement a slice must meet, prove it for the team's `slice`, and

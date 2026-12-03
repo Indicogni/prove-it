@@ -1,0 +1,2 @@
+theorem RewriteTargets.left_side_first: axioms: none (within this file's allow-list)
+theorem RewriteTargets.shuffle: axioms: none (within this file's allow-list)

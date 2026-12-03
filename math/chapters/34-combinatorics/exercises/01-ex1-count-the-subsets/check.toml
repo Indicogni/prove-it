@@ -9,6 +9,5 @@ goal       = "pass"
 locked     = ["card_subsets_range_twelve", "evens_le_range"]
 witness    = "none reason=no hypotheses: both statements are closed"
 hypotheses = "all-used"
-search     = true
 names_used = { card_subsets_range_twelve = ["Finset.card_powerset"], evens_le_range = ["Finset.card_le_card"] }
 tactics_deny = ["simp", "simp_all", "simpa", "aesop", "exact?", "apply?", "hint"]

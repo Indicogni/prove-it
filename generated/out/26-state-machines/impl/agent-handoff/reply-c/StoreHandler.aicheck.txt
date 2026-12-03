@@ -1,0 +1,13 @@
+ai-check chapters/26-state-machines/impl/agent-handoff/reply-c/StoreHandler.lean against chapters/26-state-machines/impl/contract/CONTRACT.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `StoreContract` is `StoreHandler` in the file
+contract: 4 theorems to prove, 1 definition to write
+elaborated: no errors
+  axioms of StoreHandler.handle_accepts_newest: propext, Classical.choice, Quot.sound
+  axioms of StoreHandler.handle_complete: propext, Classical.choice, Quot.sound
+  axioms of StoreHandler.handle_monotone: propext, Classical.choice, Quot.sound
+  axioms of StoreHandler.handle_sound: propext, Classical.choice, Quot.sound
+  statement-lock: statement was changed: expected `∀ (s t : StoreHandler.Store) (k : Nat), StoreHandler.handle s k = some t → s.fence ≤ t.fence`, found `∀ (s t : StoreHandler.Store) (k : Nat), s.fence ≤ k → StoreHandler.handle s k = some t → s.fence ≤ t.fence`. The contract fixes this statement: the file must prove it exactly as the contract states it (line 67, StoreHandler.handle_monotone)
+  passed: imports, kernel-replay, definition-bodies, hypotheses-used
+ai-check: 1 problem; the file does not meet the contract
+

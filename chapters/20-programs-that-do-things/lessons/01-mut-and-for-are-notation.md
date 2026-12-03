@@ -1,7 +1,7 @@
 ---
 id: 20-01
 title: "`mut` and `for` are notation"
-minutes: 38
+minutes: 40
 track: core
 branch: software
 lane: none
@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: program
 introduces: []
-constructs: [let mut, for … in … do]
+constructs: ["let mut", "for … in … do", forIn, ForIn, ForInStep, ForInStep.yield, ForInStep.done, List.forM, s!]
 requires: []
 lens: both
 lab: evaluation-stepper
@@ -55,8 +55,8 @@ id: a
 kind: choice
 prompt: `captured` builds a function `readX` that reads `x`, then assigns 100 to `x`, then calls `readX`. What does `#eval captured` print?
 choice: x | 100: the function reads x when it is called, and x is 100 by then. | misc=M58
-choice: y | 1: the function holds the value x had when the function was built. | correct
 choice: z | An error: once a function has read a mutable variable, Lean refuses to assign to it. | misc=closure-blocks-mut
+choice: y | 1: the function holds the value x had when the function was built. | correct
 feedback: x | You pictured `x` as one box: `x := 100` puts a new number in it, and `readX` looks into the box when it is called. Python and JavaScript work that way, because there a function built inside another one shares the variable itself. Lean's `x := 100` makes a new value under the old name; `readX` was built from the value before it.
 feedback: y | Right. `readX` was built from the value 1. The line `x := 100` introduces a new value named `x` for the lines after it, and `readX` does not mention those lines.
 feedback: z | Some languages do refuse this; Rust, for one, rejects an assignment while a closure still borrows the variable. Lean refuses an assignment only when the name was not declared with `let mut`, or when the assignment sits outside the `do` block that declared it (`demos/CannotMutate.lean`). Here `x` was declared with `let mut`, and `x := 100` is one of the block's own steps, so it compiles.
@@ -401,7 +401,7 @@ All three start in starter state: each `sorry` is a placeholder for what you wri
 
 **Warm-up** (`20-01-ex1`, about 5 minutes): write the one line of a loop body that keeps the highest load sample seen so far.
 
-**Core** (`20-01-ex2`, about 8 minutes): read a list of config fields as port numbers, in `Except String`, stopping at the first field that is not a valid port.
+**Core** (`20-01-ex2`, about 10 minutes): read a list of config fields as port numbers, and report every field that is not a valid port, not only the first.
 
 **Read the state** (`20-01-st`, off the clock): read the `#print` of a loop with an early `return`, answer three questions, then write a loop that returns the last client error instead of the first.
 

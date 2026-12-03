@@ -3,8 +3,9 @@
 /-!
 # ConfigCheck
 Gate 20: the pure core of a command-line config validator. The shell reads lines such as
-`port=8080` and turns each one into an `Entry`; the core collects the entries, last line wins,
-then checks the result once and returns a `Config` or an error message. `render` writes a
+`port=8080` and turns each one into an `Entry`; the core collects the entries, skipping
+`retries=0` lines, last line wins, then checks the result once and returns a `Config` or an
+error message. `render` writes a
 `Config` back out as entries. The file leaves out the shell: reading the file, splitting lines
 and turning text into numbers are tested, not proved.
 -/
@@ -53,12 +54,19 @@ def Fields.set (f : Fields) (e : Entry) : Fields :=
   | .retries => { f with retries := e.value }
   | .timeoutMs => { f with timeoutMs := e.value }
 
-/-- Read every entry in order, starting from `Fields.start`. A key that appears twice keeps
-the value of its last line. -/
+/-- One pass of `collect`: a `retries=0` line is skipped, and any other entry is recorded.
+Older versions of the service wrote `retries=0` to mean "use the default", and the validator
+keeps that reading. -/
+def Fields.record (f : Fields) (e : Entry) : Fields :=
+  if e.key ≠ .retries ∨ e.value ≠ 0 then f.set e else f
+
+/-- Read every entry in order, starting from `Fields.start`, and record each one that is not a
+`retries=0` line. A key recorded twice keeps the value of its last line. -/
 def collect (es : List Entry) : Fields := Id.run do
   let mut f := Fields.start
   for e in es do
-    f := f.set e
+    if e.key ≠ .retries ∨ e.value ≠ 0 then
+      f := f.set e
   return f
 
 /-- Check the collected fields once: is there a port, is it in range, are there too many
@@ -90,19 +98,20 @@ def lastPort : List Entry → Option Nat
 -- >>> GAP helpers (gate): optional lemmas of your own; you may leave this region empty.
 -- <<< GAP helpers
 
--- >>> GAP g1 (gate): prove that the loop in collect is a left fold of Fields.set.
-theorem collect_fold (es : List Entry) : collect es = es.foldl Fields.set Fields.start := by
+-- >>> GAP g1 (gate): prove that the loop in collect is a left fold of Fields.record.
+theorem collect_fold (es : List Entry) : collect es = es.foldl Fields.record Fields.start := by
   sorry -- GAP
 -- <<< GAP g1
 
 -- >>> GAP g2 (gate): prove that one more line at the end is applied last.
 theorem collect_append_single (es : List Entry) (e : Entry) :
-    collect (es ++ [e]) = (collect es).set e := by
+    collect (es ++ [e]) = (collect es).record e := by
   sorry -- GAP
 -- <<< GAP g2
 
--- >>> GAP g3 (gate): prove that rendering a valid config and parsing it gives it back.
-theorem parse_render (c : Config) (h : c.Valid) : parse (render c) = Except.ok c := by
+-- >>> GAP g3 (gate): prove that a valid config with a retry, rendered then parsed, comes back.
+theorem parse_render (c : Config) (h : c.Valid) (h0 : 0 < c.retries) :
+    parse (render c) = Except.ok c := by
   sorry -- GAP
 -- <<< GAP g3
 

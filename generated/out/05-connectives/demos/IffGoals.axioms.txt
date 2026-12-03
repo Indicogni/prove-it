@@ -1,0 +1,4 @@
+theorem IffGoals.every_goal: axioms: none (within this file's allow-list)
+theorem IffGoals.first_goal_only: axioms: none (within this file's allow-list)
+theorem IffGoals.named_goals: axioms: none (within this file's allow-list)
+theorem IffGoals.same_step_both: axioms: sorryAx (uses sorry)

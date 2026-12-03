@@ -1,0 +1,1 @@
+theorem TautoNeedsUnfolding.inter_union_distrib: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

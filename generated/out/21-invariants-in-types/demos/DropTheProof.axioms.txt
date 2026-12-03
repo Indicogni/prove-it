@@ -1,0 +1,4 @@
+def DropTheProof.pickNoName: axioms: sorryAx (uses sorry)
+def DropTheProof.statusEdited: axioms: sorryAx (uses sorry)
+def DropTheProof.statusOr: axioms: none (within this file's allow-list)
+theorem DropTheProof.statusOr_full_noHyp: axioms: sorryAx (uses sorry)

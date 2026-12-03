@@ -21,3 +21,9 @@ Have check 12 (`Grade.checkPolicy`) recognise the equation-binding forms `cases 
 Each engine request of this file, as answered by the engine owner. Deferred items carry the line estimate that owner ruling 0006 #24 requires; the engine measures 13,611 lines after this round (`AUDIT-LOG/engine.md`).
 
 - **Request:** **Resolved.** The worker reads `cases h : e` as its own form (the shape item `(h : e)`), and the registry entry `cases-eq` (key `cases (h : e)`, 40-02) is the only one that admits it; before 40-02 the line reads "this option is not available yet: `(h : e)` in `cases h : …`" (selftest row 228). `rcases h : e` and the term `match h : e` are not covered yet (about 10 lines).
+
+## Round 3 (2026-12-02, chapter 21 fixer, ruling 0007 #5)
+
+- The two forms the engine owner left open are covered. `rcases h : e` needed no worker change: its targets are `elimTarget` nodes, so the worker already read the `h :` as the config item `(h : e)`; the new registry entry `rcases-eq` (key `rcases (h : e)`) admits it. The term `match h : e with` is recorded by the worker as the kind `Lean.Parser.Term.matchDiscr (h : e)` (a discriminant with a binder; the plain discriminant stays structural), and check 12 judges it with the `cases-eq` entry (`Grade.termFormTactic`); before its lesson the line reads "`h :` in `match h : e` is not available yet …". Selftest rows 284 and 285.
+- Both forms, and `cases h : e`, are now introduced in 21-01 on the software paths and stay at 40-02 on `mastery-math` (ruling 0007 #5).
+

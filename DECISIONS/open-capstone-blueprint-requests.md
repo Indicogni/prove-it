@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-blueprint Requests from the blueprint capstone, option (a)
 
-Status: open question (CI owner: §1; site owner: §2; engine owner: §3, §4, §6; integrator and owner: §5, §7). §1 and §7 block Release 2 (AUTHORING §16.1 step 14, §16.3); the others do not block: `./prove check --capstone blueprint` grades the capstone today, and every attack below was run by hand. Recorded 2026-12-02 by the capstone builder; updated the same day by the capstone's master fixer.
+Status: open question (engine owner: §3, §6(c)); the rest is resolved, see the sections at the end: §1 by the integrator's CI `math` job, §2 by the site owner, §4 needs nothing now, §5 by ruling 0007 #2, §6(a) and (b) by the engine owner, §7 by ruling 0008 #1. Recorded 2026-12-02 by the capstone builder; updated the same day by the capstone's master fixer and its menu fixer.
 
 ## 1. CI owner: no CI job checks the math capstone
 
@@ -69,3 +69,19 @@ AUTHORING §16.1 step 14 builds `blueprint` "(option (a) first)" inside Release 
 - **What is cut.** Options (b) (a bounded monotone sequence converges, through `sSup`, with the bridge to `Filter.Tendsto`), (c) (Erdős–Szekeres) and (d) (AM–GM for `n` terms): their part folders, references, hidden checks, mutants and hand-off fixtures. The menu in `BRIEF.md` lists them as "planned", the README says they come in a later release, and `capstone.toml` is `one_of = [["primes"]]`.
 - **Why.** Option (a) carries the capstone's whole shape (blueprint, statements, proofs, statement tests, hand-off); each further option is a full build with its own forbid-by-absence import set to find and verify, and (c) needs a redesign check first, because the result exists only in Mathlib's `Archive`.
 - **Owner.** Sign-off requested: accept the cut for Release 2 (the options then land by Release 3), or name the options that must ship in Release 2. Once signed off, record it in a numbered ruling file so that `DECISIONS.md`, which indexes numbered files only, lists it.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§2(b) landed: the capstone page shows `generated/deps/capstone-blueprint-primes.json` in a Blueprint Viewer, folded under "The course's blueprint" with "open it after you pass, to compare with yours (opening it before counts as hint 4)". README.md's sentence "The capstone's page does not show it yet" now says where the page shows it. `HINTS.md` and `templates/BLUEPRINT.md` still point to the stage files and `./prove deps`, which stays true.
+
+## Integrator, branch fixes (2026-12-02)
+
+§1: the new CI `math` job runs `./prove check --capstone blueprint --reference` and the math attacks (`math/solutions/capstones/blueprint/primes/`, as `capstone-blueprint-primes`). §5: ruled in `DECISIONS/0007-owner-rulings-branches.md` #2 (the learner writes nodes 1, 2 and 4; nodes 3 and 5 are fixed; this meets "kills and witnesses"); CURRICULUM §4.12 amended.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §6 (a): an evidence command with a shell operator (`&&`, `||`, `;`, `|`, `>`, `<`, a backtick, `$(`) or more than one positional path is refused, and the target must be the subcommand's positional argument, never a flag's value (selftest rows 280, 281; `#guard`s in `Prove.Audit`). (b): the refusal names the target from the item: "this pull request's files" for a target under `audit/`, else the target path. (c) remains open.
+
+## Capstone fixer, menu and statement fixes (2026-12-02)
+
+§7: ruled in `DECISIONS/0008-owner-rulings-blueprint-menu.md` #1. Option (b) is built and ships in Release 2 (`math/capstones/blueprint/monotone/`, `capstone.toml` `one_of = [["primes", "monotone"]]`); (c) waits for its `Archive` redesign check and (d) for the `^` row of `open-30-requests.md` §16.1, both due by Release 3. §3 (the known survivor `cheats/C1`) applies to option (b) too: a dead `have` naming node 1 or node 4 would meet `names_used` the same way; no attack is recorded for it, since the engine request is the same.

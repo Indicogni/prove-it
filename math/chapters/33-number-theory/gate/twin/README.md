@@ -62,11 +62,10 @@ library's infinitude results do not exist, and the grader asserts it.
 
 Tactic policy: what the course has introduced by lesson 33-05 on every math path, including
 `by_contra`, `push Not`, `obtain`, `refine`, `omega`, `decide`, `interval_cases`, `norm_num`,
-`unfold` and the search tactics. `grind`, `simpa`, `native_decide` and `decide +kernel` are not on
-it. In this chapter the checker does not yet accept `^` in lines you type; the statements already
-contain every power you need, and the square steps of part B are stated for you (`sq_mod_eight`).
-When you need a power fact, let Lean state it: `have h := Nat.pow_mod a 2 8` with no type, then
-read it in the Infoview.
+`unfold` and the search tactics. `grind`, `native_decide` and `decide +kernel` are not on
+it. The square steps of part B are stated for you (`sq_mod_eight`); lemmas of your own about
+powers go in the `helpers` region, and a power fact can be stated in a `have`, as in
+`have h : a ^ 2 % 8 = (a % 8) ^ 2 % 8 := Nat.pow_mod a 2 8`.
 
 ## What the grader checks
 

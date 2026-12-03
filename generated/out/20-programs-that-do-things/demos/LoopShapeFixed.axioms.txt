@@ -1,0 +1,2 @@
+def LoopShapeFixed.countErrors: axioms: propext (within the allow-list)
+theorem LoopShapeFixed.countErrors_eq_foldl: axioms: propext, Quot.sound (within the allow-list)

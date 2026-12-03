@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2026 Indicogni LLC
 -- @readonly
+import Std.Tactic.BVDecide
 /-!
 # Kinds
 Probe file for `generated/lean-kinds.json` (AUTHORING §9.3), read by `./prove dev facts`. Each
@@ -113,7 +114,7 @@ def redundantAlternative : Bool → Nat
 -- @kind invalid-field | Invalid field
 #eval (3 : Nat).triple
 
--- @kind no-printer | could not synthesize a `Repr` or `ToString` instance
+-- @kind no-printer | could not synthesize a `
 #eval [fun (n : Nat) => n]
 
 -- @kind guard-failed | Expression
@@ -236,7 +237,48 @@ example (n : Nat) : n + 0 = n := by
 -- @kind grind-failed | `grind` failed
 example (p q : Prop) (hp : p) : q := by grind
 
+-- @kind cannot-mutate | Variable `
+def notMut : Nat := Id.run do
+  let x := 0
+  x := 1
+  return x
+
+-- @kind do-not-monad | invalid `do` notation
+def notMonad : Nat := do
+  return 1
+
+structure TwoFields where
+  x : Nat
+  y : Nat
+
+-- @kind fields-missing | Fields missing
+def missingField : TwoFields := { x := 1 }
+
+-- @kind alternative-too-many-names | Too many variable names provided at alternative
+theorem tooManyNames (p q : Prop) (h : p ∨ q) : q ∨ p := by
+  cases h with
+  | inl a b => exact Or.inr a
+  | inr b => exact Or.inl b
+
+noncomputable def chosen : Nat := Classical.choice ⟨0⟩
+
+-- @kind needs-noncomputable | failed to compile definition, consider marking it as 'noncomputable'
+def usesChosen : Nat := chosen + 1
+
+-- @kind bv-counterexample | The prover found a counterexample, consider the following assignment:
+theorem bvCounterexample (x y : BitVec 8) : x + y = x := by bv_decide
+
+-- @kind bv-spurious | The prover found a potentially spurious counterexample:
+theorem bvSpurious (f : BitVec 8 → BitVec 8) (x : BitVec 8) : f x = x := by bv_decide
+
+-- @kind bv-unsupported | None of the hypotheses are in the supported BitVec fragment
+theorem bvUnsupported (n : Nat) (h : n > 0) : n ≥ 1 := by bv_decide
+
 end Kinds
+
+-- @kind unknown-tactic | unknown tactic
+theorem unknownTactic : True := by
+  frobnicate
 
 -- @kind parse-error | unexpected
 theorem parseError : True := by

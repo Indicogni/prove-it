@@ -1,7 +1,6 @@
 ---
 id: CP1
 tier: checkpoint
-minutes: 130
 after: "07"
 covers: [00-02, 01-05, 02-01, 03-01, 04-02, 04-03, 04-04, 05-01, 05-02, 05-03, 05-04, 05-05, 05-06, 06-01, 06-03, 06-04, 06-05, 06-06, 07-01, 07-02, 07-05]
 ---
@@ -32,9 +31,8 @@ and every graded part uses only lessons that path includes (see "What it covers"
 
 ## Order and time
 
-Work through the parts in this order. The times are estimates, not limits: each part's
-`minutes` in its front matter, except the review's, which has no front matter and is an
-estimate of its own.
+Work through the parts in this order. The times are estimates, not limits: each is the
+`minutes` in that part's front matter.
 
 | Part | Folder | What you do | Minutes | Graded by |
 |---|---|---|---|---|
@@ -46,7 +44,7 @@ estimate of its own.
 | 6 | `spec/` | blank page: prove or refute four claims, write one definition from prose | 50 | `./prove`, like a gate |
 | 7 | `paper/` | two proofs in prose, one in each direction | 20 | you, against the rubric |
 
-About two hours in all. You may split it over two sittings, between parts.
+About {{time CP1}} in all. You may split it over two sittings, between parts.
 
 ## Commands
 

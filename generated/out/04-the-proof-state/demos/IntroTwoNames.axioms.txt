@@ -1,0 +1,1 @@
+theorem IntroTwoNames.comment_of_member: axioms: none (within this file's allow-list)

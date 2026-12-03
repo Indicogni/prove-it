@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "`vocabulary_by_name = { spec = [...] }` replaces the item's vocabulary for `spec` alone: `Nat.succ`, allowed by `vocabulary`, is refused in `spec` (open-CP3S-requests §4)"
+item    = "05-04-ex1"
+file    = "Cap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "vocabulary"
+message = '`spec` uses `Nat.succ`, not in this exercise(.)s vocabulary \(allowed: `Nat.min`'
+owner   = "GRADE"

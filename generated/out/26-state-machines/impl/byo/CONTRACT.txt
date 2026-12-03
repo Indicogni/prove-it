@@ -1,7 +1,0 @@
-26-state-machines/impl/byo/CONTRACT  CONTRACT.lean
-elaborated: no errors
-chapters/26-state-machines/impl/byo/CONTRACT.lean:61:4: warning: declaration uses `sorry`
-chapters/26-state-machines/impl/byo/CONTRACT.lean:64:8: warning: declaration uses `sorry`
-chapters/26-state-machines/impl/byo/CONTRACT.lean:67:8: warning: declaration uses `sorry`
-chapters/26-state-machines/impl/byo/CONTRACT.lean:70:8: warning: declaration uses `sorry`
-as expected: sorry next next_sound next_complete next_trips

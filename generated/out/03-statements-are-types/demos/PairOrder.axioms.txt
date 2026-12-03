@@ -1,0 +1,1 @@
+theorem PairOrder.both: axioms: sorryAx (uses sorry)

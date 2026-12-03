@@ -1,0 +1,7 @@
+def KindsToName.half: axioms: none (within this file's allow-list)
+theorem KindsToName.half_add_half: axioms: sorryAx (uses sorry)
+theorem KindsToName.length_le_append: axioms: sorryAx (uses sorry)
+def KindsToName.reading: axioms: none (within this file's allow-list)
+theorem KindsToName.reading_ne_one: axioms: sorryAx (uses sorry)
+def KindsToName.tiles: axioms: none (within this file's allow-list)
+theorem KindsToName.tiles_double_depth: axioms: sorryAx (uses sorry)

@@ -32,9 +32,8 @@ closely.
    because each cast of a natural number is: the notes already prove it as
    `two_mul_counts_nonneg`, above the region.
    The first two moves are one `rw [...]` with two lemmas, the last is one `exact`; find the
-   three lemma names with the ladder of lesson 30-03. The checker does not yet accept `^` in a
-   term you write inside a proof, so do not restate the goal with `have`; rewrite it. Delete the
-   `-- GAP` marker when you are done.
+   three lemma names with the ladder of lesson 30-03. Delete the `-- GAP` marker when you are
+   done.
 
 4. Write a review comment of three sentences for the teammate: what the green build hid, which
    tool showed it, and what to check before calling a statement finished. `./prove notes 30`

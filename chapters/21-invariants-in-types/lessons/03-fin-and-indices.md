@@ -253,17 +253,17 @@ Two values of `Fin` are equal when their numbers are, and the library says so tw
 #check Fin.val_inj
 ```
 
-`Fin.ext` turns a proof that the numbers are equal into a proof that the slots are. `Fin.val_inj` states both directions as an "if and only if" ({{lesson 05-04}}), so `Fin.val_inj.mp h` works too (`demos/ModCastFin.lean`). The tactic `ext` ({{lesson 21-02}}) applies `Fin.ext` for you. The proofs inside the two slots cannot tell them apart: any two proofs of the same proposition are equal ({{lesson 21-02}}), so a `Fin` value is fixed by its number.
+{{name Fin.ext}} turns a proof that the numbers are equal into a proof that the slots are. {{name Fin.val_inj}} states both directions as an "if and only if" ({{lesson 05-04}}), so `Fin.val_inj.mp h` works too (`demos/ModCastFin.lean`). The tactic `ext` ({{lesson 21-02}}) applies `Fin.ext` for you. The proofs inside the two slots cannot tell them apart: any two proofs of the same proposition are equal ({{lesson 21-02}}), so a `Fin` value is fixed by its number.
 
 :::lab tactic-predictor model=21-invariants-in-types/examples/SameSlot caption="What you're looking at: the goal a = b about two slots, with h saying their numbers are equal, and five first moves; Lean ran each one on this goal."
 Before you reveal each move, say whether it closes the goal, leaves a goal, or fails. Two of them are the ports of {{lesson 21-02}} again, with slots in place of ports.
 :::
 
-`rw [h]` fails for the reason it failed on ports: the goal `a = b` contains no `↑a` to replace. `exact h` fails because `h` is about numbers and the goal about slots. `ext` leaves the goal `↑a = ↑b`, which `h` closes, and `exact Fin.ext h` and `omega` close the goal outright. `omega` can, because it treats a `Fin` value as its number together with that number's bound: to `omega`, `a = b` on slots is `↑a = ↑b`, which `h` states. {{lesson 21-04}} says exactly which bounds `omega` reads by itself.
+`rw [h]` fails for the reason it failed on ports: the goal `a = b` contains no `↑a` to replace. `exact h` fails because `h` is about numbers and the goal about slots. `ext` leaves `↑a = ↑b`, which `h` closes; `exact Fin.ext h` and `omega` close the goal outright. `omega` can: it treats a `Fin` value as its number with that number's bound, so `a = b` is `↑a = ↑b`, which `h` states. {{lesson 21-04}} says which bounds `omega` reads by itself.
 
 ### Casts between `Nat` and `Int`
 
-Why a second number type? Some numbers the edge service reports are changes: a queue held 5 requests and now holds 3. On `Nat`, `3 - 5` is {{fact 21-invariants-in-types/examples/ReportedMetrics#natDelta eval}}, the subtraction that stops at 0 of {{lesson 12-03}}; on `Int`, the signed integers, it is {{fact 21-invariants-in-types/examples/ReportedMetrics#intDelta eval}}. A monitoring API uses one type for counts and for changes, so that a dashboard can subtract any two of them; so it reports every count as an `Int`. Writing `(len : Int)` for `len : Nat` inserts a cast, printed `↑len`, the same arrow as for `Fin`: one number type included in a larger one. Statements about reported numbers then differ from statements about counts only by casts.
+Why a second number type? Some numbers the edge service reports are changes: a queue held 5 requests and now holds 3. On `Nat`, `3 - 5` is {{fact 21-invariants-in-types/examples/ReportedMetrics#natDelta eval}}, the subtraction that stops at 0 of {{lesson 12-03}}; on `Int`, the signed integers, it is {{fact 21-invariants-in-types/examples/ReportedMetrics#intDelta eval}}. The service's monitoring API (an API is the set of requests a program accepts from other programs) reports counts and changes in one type, so a dashboard, a page of charts, can subtract any two; so every count arrives as an `Int`. Writing `(len : Int)` for `len : Nat` inserts a cast, printed `↑len`, the same arrow as for `Fin`: one number type included in a larger one. Statements about reported numbers then differ from statements about counts only by casts.
 
 :::figure I2103 caption="What you're looking at: Fin n, Nat and Int joined by cast arrows; push_cast moves the arrows inward onto the variables, while norm_cast gathers them outward and compares the two sides." misread="a cast changes the number"
 
@@ -306,12 +306,11 @@ theorem batch_bytes' (count size : Nat) :
 
 :::state 21-invariants-in-types/examples/ReportedMetrics@m3 both
 
-After `push_cast` every cast sits on a variable, and the goal is arithmetic that {{tactic omega}} finishes (`batch_header`). `omega` would also have moved these casts itself (`batch_header'` in the same file); `push_cast` shows you the goal it works on, and it is the move when the next step is not `omega`.>>>END
-
+After `push_cast` every cast sits on a variable, and the goal is arithmetic that {{tactic omega}} finishes (`batch_header`). `omega` would also have moved these casts itself (`batch_header'` in the same file); `push_cast` shows you the goal it works on, and it is the move when the next step is not `omega`.
 
 ### Where the arrow comes from
 
-When a term has the wrong type for its place, Lean looks for a *coercion*: a function it may insert to repair the mismatch. An instance of the class `Coe α β` says which function turns an `α` into a `β`:
+When a term has the wrong type for its place, Lean looks for a *coercion*: a function it may insert to repair the mismatch. An instance of the class {{name Coe}}, written `Coe α β`, says which function turns an `α` into a `β`:
 
 ```lean
 /-- info: Coe.{u, v} (α : semiOutParam (Sort u)) (β : Sort v) : Sort (max (max 1 u) v) -/

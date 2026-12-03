@@ -28,3 +28,7 @@ Check that the caption still matches the drawing (≤ 40 words, prefix "What you
 ## Fixer round 2 note (2026-12-02)
 
 `node scripts/ci/split-check.mjs` reports "figure placement 25-05|I86 is in figures.json but missing from the lesson's chapter.json". Lesson 25-05 places I86b (its own variant, registered in `chapters/25-refinement/figures/figures.json`), not I86, since fixer round 1. The stale row is the `25-05` placement of I86 in `chapters/24-round-trips/figures/figures.json`, which chapter 25 does not own. **Request** (chapter 24 owner or integrator): drop that placement, or note it as a borrowed placement replaced by I86b.
+
+## Integrator, branch fixes (2026-12-02)
+
+I86's stale placement at 25-05 is removed from chapter 24's register; `split-check` reports no figure inconsistency.

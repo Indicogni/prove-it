@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [specialize]
-constructs: [∀, ∀ n ≥ N, ∀ x ∈ xs, intro, Nat.lt_add_one, Nat.zero_le, Nat.le_refl, Nat.le_trans, ∈]
+constructs: ["∀", "∀ n ≥ N", "∀ x ∈ xs", intro, Nat.lt_add_one, Nat.zero_le, Nat.le_refl, Nat.le_trans, "∈", "∉"]
 requires: []
 lens: both
 lab: proof-theater
@@ -35,6 +35,7 @@ The symbols in this lesson, with the way to read them aloud and to type them:
 |---|---|---|
 | `∀` | "for all" | `\forall` |
 | `∈` | "is in" | `\in` |
+| `∉` | "is not in": `x ∉ xs` is `¬ (x ∈ xs)` | `\notin` |
 | `≥`, `≤` | "at least", "at most" | `\ge`, `\le` |
 | `%` | "mod": the remainder after division | `%` |
 

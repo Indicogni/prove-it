@@ -3,4 +3,4 @@ elaborated: 3 errors (line 43: failed to prove positivity/nonnegativity/nonzeron
 math/chapters/31-numbers-and-casts/demos/PositivityReadsShape.lean:43:2: error: failed to prove positivity/nonnegativity/nonzeroness
 math/chapters/31-numbers-and-casts/demos/PositivityReadsShape.lean:46:2: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
 math/chapters/31-numbers-and-casts/demos/PositivityReadsShape.lean:49:2: error: failed to prove positivity/nonnegativity/nonzeroness
-as expected: error unclassified failed to prove positivity
+as expected: error positivity-failed

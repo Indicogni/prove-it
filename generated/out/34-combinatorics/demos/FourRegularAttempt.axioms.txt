@@ -1,0 +1,1 @@
+theorem FourRegularAttempt.card_edges_of_four_regular: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

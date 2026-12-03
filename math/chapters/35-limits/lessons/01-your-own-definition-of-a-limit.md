@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: ["|x|", abs, exists_nat_gt, abs_of_pos, sub_zero, one_div_lt, div_lt_iff₀, abs_sub_lt_iff, lt_irrefl, abs_of_nonneg, div_le_iff₀]
 requires: []
 lens: both
 lab: proof-theater
@@ -155,7 +155,7 @@ def TendsTo (a : ℕ → ℝ) (L : ℝ) : Prop := ∀ ε > 0, ∃ N, ∀ n ≥ N
 - `∀ ε > 0, …` is read "for every ε greater than 0". It is short for `∀ ε, ε > 0 → …`, so `intro ε hε` gives you two names: the tolerance and the fact that it is positive.
 - `∃ N, …` is read "there is an `N`": a sealed box holding a threshold and a proof about it ({{lesson 06-03}}). Lean infers that `N` is a natural number, since it is compared with an index.
 - `∀ n ≥ N, …` is read "for every `n` greater than or equal to `N`": every index from `N` on.
-- `|a n - L| < ε`: the distance between `a n` and `L` is below the tolerance. `|x|` is read "the absolute value of x" and is Mathlib's notation for `abs x`. Lean prints it with bars; in your own proof lines you write `abs x`, the function the bars stand for (see PRACTICE). The reason is plain: the course reads `abs` as an ordinary function, so the grader can check which functions your proof uses.
+- `|a n - L| < ε`: the distance between `a n` and `L` is below the tolerance. `|x|` is read "the absolute value of x" and is Mathlib's notation for `abs x`. You type the bars with the `|` key, and `abs x` is the same value written as a function.
 
 :::familiar math
 On paper: for every ε > 0 there is an N ∈ ℕ such that |aₙ − L| < ε for all n ≥ N. The Lean line is that sentence in the same order, with the index written as an argument, `a n`, instead of a subscript.
@@ -232,9 +232,9 @@ info: exists_nat_gt.{u_1} {R : Type u_1} [Semiring R] [PartialOrder R] [IsStrict
 
 :::state 35-limits/examples/RecipLimit@s4 after
 
-**Move the comparison into ℝ.** `hn : n ≥ N` compares natural numbers, while `hN` speaks about `↑N`, a real number. To Lean they are about different objects, and the arithmetic tactics will not combine them. The cast preserves order (`Nat.cast_le`, in "Cards for this lesson"), and `have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn` applies facts of this kind for you ({{lesson 31-02}}): `hn'` says the same thing as `hn`, about `↑N` and `↑n`.
+**Move the comparison into ℝ.** `hn : n ≥ N` compares natural numbers, while `hN` speaks about `↑N`, a real number. To Lean they are about different objects, and the arithmetic tactics will not combine them. The cast preserves order ({{name Nat.cast_le}}, in "Cards for this lesson"), and `have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn` applies facts of this kind for you ({{lesson 31-02}}): `hn'` says the same thing as `hn`, about `↑N` and `↑n`.
 
-**Unfold and simplify.** `rw [recip, sub_zero, abs_of_pos (by positivity)]` makes three rewrites. `recip` unfolds the definition. `sub_zero` removes the `- 0`. `abs_of_pos` drops the bars once `positivity` ({{lesson 31-03}}) proves that `1 / (↑n + 1)` is positive. At ℝ it reads: the absolute value of a positive number is the number itself:
+**Unfold and simplify.** `rw [recip, sub_zero, abs_of_pos (by positivity)]` makes three rewrites. `recip` unfolds the definition. {{name sub_zero}} removes the `- 0`. {{name abs_of_pos}} drops the bars once `positivity` ({{lesson 31-03}}) proves that `1 / (↑n + 1)` is positive. At ℝ it reads: the absolute value of a positive number is the number itself:
 
 ```lean
 /--
@@ -275,7 +275,7 @@ Then for each index `n` you could choose `N = n + 1`. The condition "`n ≥ N` i
 :::
 
 :::deeper Why no threshold works
-`hN` proves a `∀ ε > 0, …`, so it is a function: `hN (1 / ((N : ℝ) + 1)) (by positivity) N (le_refl N)` hands it a tolerance, the proof that the tolerance is positive, an index, and the proof that the index is at least `N` (`le_refl N`: every number is at least itself), and gets back the promise at that index. Read it as a test of a promise. Someone hands over a threshold `N` and claims it serves every tolerance. Test it with the tolerance 1/(N + 1), at the index `N` itself. The term there is 1/(N + 1): equal to the tolerance, not below it. After the rewrite, `h` says that a number is below itself, and `lt_irrefl` says that no number is (its card is in the note "Cards for this lesson"). Since `N` was anybody's threshold, no threshold works.
+`hN` proves a `∀ ε > 0, …`, so it is a function: `hN (1 / ((N : ℝ) + 1)) (by positivity) N (le_refl N)` hands it a tolerance, the proof that the tolerance is positive, an index, and the proof that the index is at least `N` (`le_refl N`: every number is at least itself), and gets back the promise at that index. Read it as a test of a promise. Someone hands over a threshold `N` and claims it serves every tolerance. Test it with the tolerance 1/(N + 1), at the index `N` itself. The term there is 1/(N + 1): equal to the tolerance, not below it. After the rewrite, `h` says that a number is below itself, and {{name lt_irrefl}} says that no number is (its card is in the note "Cards for this lesson"). Since `N` was anybody's threshold, no threshold works.
 :::
 
 ### Two limits of one shape
@@ -302,7 +302,7 @@ The limit proof `spikeMean_tendsTo` then makes the same moves with a threshold a
 :::
 
 :::deeper The latency spike's limit proof
-It clears the fraction with `div_lt_iff₀`, once in the goal and once in `hN`. At ℝ this card reads: when `c` is positive, `b / c < a` exactly when `b < a * c`:
+It clears the fraction with {{name div_lt_iff₀}}, once in the goal and once in `hN`. At ℝ this card reads: when `c` is positive, `b / c < a` exactly when `b < a * c`:
 
 ```lean
 /--
@@ -337,7 +337,7 @@ In the latency spike, after both rewrites, what is left multiplies two unknowns,
 `linarith` reads `ε * (↑n + 1)` as an atom and cannot use `hn'` inside it. `nlinarith` ({{lesson 31-04}}) also multiplies pairs of hypotheses, here `hε` and `hn'`, and finds the chain.
 
 :::deeper Cards for this lesson. Which facts did the two proofs use without a card above?
-`sub_zero` removes `- 0`; `Nat.cast_le` says the cast keeps `≤` (what `exact_mod_cast` used); `le_refl` and `lt_irrefl` close the swapped proof in reveal a. At ℝ: `a - 0 = a`; `↑m ≤ ↑n` exactly when `m ≤ n`; every number is at most itself; no number is below itself.
+`sub_zero` removes `- 0`; `Nat.cast_le` says the cast keeps `≤` (what `exact_mod_cast` used); {{name le_refl}} and `lt_irrefl` close the swapped proof in reveal a. At ℝ: `a - 0 = a`; `↑m ≤ ↑n` exactly when `m ≤ n`; every number is at most itself; no number is below itself.
 
 ```lean
 /--
@@ -386,7 +386,7 @@ Read `TendsTo` as a contract with an order of moves. For every tolerance a clien
 :::
 
 :::from-math
-Mathlib does not define limits this way: `Filter.Tendsto` is stated with filters, and {{lesson 35-04}} proves your definition equivalent to it. The card for `exists_nat_gt` shows a general `R` with an `[Archimedean R]` bracket. Mathlib proves the instance for ℝ from its construction of the reals, and the proof here relies on that instance. Your `TendsTo` fixes the indices to ℕ and the values to ℝ, which is all this chapter needs.
+Mathlib does not define limits this way: `Filter.Tendsto` is stated with filters, and {{lesson 35-04}} proves your definition equivalent to it. The card for {{name exists_nat_gt}} shows a general `R` with an `[Archimedean R]` bracket. Mathlib proves the instance for ℝ from its construction of the reals, and the proof here relies on that instance. Your `TendsTo` fixes the indices to ℕ and the values to ℝ, which is all this chapter needs.
 :::
 
 ## IN YOUR EDITOR
@@ -412,8 +412,6 @@ To check the worked file on its own, run `./prove check math/chapters/35-limits/
 **Core** (`35-01-ex2`): from a blank proof, show that `(2n + 1)/(n + 3)` tends to 2. Choosing the threshold is your job.
 
 **Read the proof state** (`35-01-st`, off the clock): a teammate changed one number in the worked proof and could not finish. Find the line, and an index where the last goal fails.
-
-In your own proof lines write `abs x`, the function the bars stand for; the supplied statements write the bars, and the grader refuses them in your lines.
 
 :::exercises
 

@@ -1,0 +1,2 @@
+def TestAsTheorem.double: axioms: none (within this file's allow-list)
+theorem TestAsTheorem.double_three: axioms: none (within this file's allow-list)

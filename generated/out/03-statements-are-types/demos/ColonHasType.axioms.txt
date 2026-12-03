@@ -1,0 +1,4 @@
+theorem ColonHasType.again: axioms: none (within the allow-list)
+def ColonHasType.double: axioms: none (within the allow-list)
+theorem ColonHasType.double_three: axioms: none (within the allow-list)
+theorem ColonHasType.keep: axioms: none (within the allow-list)

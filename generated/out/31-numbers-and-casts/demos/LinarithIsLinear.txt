@@ -5,4 +5,4 @@ x : ℝ
 a✝ : x ^ 2 < 0
 ⊢ False
 failed
-as expected: error unclassified linarith failed
+as expected: error linarith-failed

@@ -1,0 +1,1 @@
+theorem ModSlotLemma.mod_slot_lt: axioms: propext, Quot.sound (within the allow-list)

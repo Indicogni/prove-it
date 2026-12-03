@@ -1,0 +1,1 @@
+theorem ExfalsoOnNotForall.some_lacks: axioms: sorryAx (uses sorry)

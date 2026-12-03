@@ -24,18 +24,18 @@ answer: y) No: `omega` cannot look inside `% cap` when `cap` is a variable.
 - z: A remainder is always below a positive divisor, and `i < cap` makes `cap` positive, so the bound holds for every value the hypotheses allow. The real reason `omega` fails is that it cannot see into `% cap`; it does print values that seem to break the bound, and REASON shows why they are not a counterexample.
 
 **25-02-b.** `wrapAdd 8 6 13`: one comparison, no division. It is meant for `i < cap` and `n ≤ cap`; here `n` is outside that range. What does it return?
-answer: {{fact 25-refinement/demos/WrapAddMod#fastOutside eval}}
+answer: 11
 
 
 ## 25-03 · Stuttering steps
 
-**25-03-a.** The log of `demo` has {{fact 25-refinement/demos/CompactEffects#before eval}} entries, one per operation. How many entries does `demo.compact.log` have?
-answer: {{fact 25-refinement/demos/CompactEffects#after eval}}
+**25-03-a.** The log of `demo` has 4 entries, one per operation. How many entries does `demo.compact.log` have?
+answer: 2
 
 
 **25-03-b.** "`compact` changes the log and changes no read." Which statement should a team prove before shipping it?
 answer: y) `s.compact.view = s.view` for every log `s`.
-- x: Internal steps are where bugs hide, because no client watches them happen. A teammate's compaction in the same file walks the log oldest first and keeps the first entry it meets; afterwards key `"a"` reads differently, as the pair {{fact 25-refinement/demos/CompactEffects#oldest eval}} shows (before, after). "Changes no read" is a claim, and a claim can be false.
+- x: Internal steps are where bugs hide, because no client watches them happen. A teammate's compaction in the same file walks the log oldest first and keeps the first entry it meets; afterwards key `"a"` reads differently, as the pair (some "3", some "1") shows (before, after). "Changes no read" is a claim, and a claim can be false.
 - y: Right. It is a square whose model side does nothing: compact, then view; or view, and stay. REASON proves it.
 - z: That statement is false whenever compaction does its job: the whole point is a shorter log. What must not change is what the log stands for, the view. Two different logs may stand for one model state, as in 25-01 Abstraction functions and the commuting square.
 
@@ -64,5 +64,5 @@ answer: y) Agreement on the sequences it tried; it says nothing about any other 
 - w: Matching the spec is only as good as the spec. Whether the spec says what users need is a separate question, which no run against it can answer.
 
 **25-05-b.** Cross out the requests of that 8-request sequence that the difference does not need: a request whose removal leaves the replies still differing. When no single request can go, how many are left?
-answer: {{fact 25-refinement/demos/OracleRun#shrunkLen eval}}
+answer: 4
 

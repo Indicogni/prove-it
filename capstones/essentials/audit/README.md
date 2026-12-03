@@ -28,17 +28,19 @@ Both options end here. In lesson 12-06 you audited pull requests from teammates.
 3. **`VERDICTS.toml`.** Write `verdict = "accept"` or `"reject"`, and `evidence` = the `./prove` command, naming the package's Lean file, `capstones/essentials/impl/agent-handoff/Clock.lean`, whose output decides it.
 4. **`ANSWERS.toml`, `[tag]`.** The one tag of the course's AI taxonomy that names the package's flaw (a gap in the contract is not the package's flaw: step 2). Write it in lower case, exactly as spelled here. These are the tags that can apply to a package like this one; lesson 12-06's lab offered some of them, and earlier AI items others:
 
+   <!-- taxonomy: correct sorry-hidden axiom-smuggled native-decide-trust hallucinated-lemma statement-weakened vacuous-hypotheses spec-incomplete tests-not-proof -->
    | Tag | Meaning |
    |---|---|
    | `correct` | no flaw: accept |
    | `sorry-hidden` | a `sorry` that a proof depends on, often in a helper |
-   | `axiom-smuggled` | an `axiom` that someone declared in the file, which a proof uses |
-   | `native-decide-trust` | a proof that rests on `native_decide`, which adds the axiom that records trust in the compiler (lesson 12-05, "Axioms") |
-   | `hallucinated-lemma` | a proof that cites a lemma that does not exist |
-   | `statement-weakened` | a theorem that says less than the agreed one |
+   | `axiom-smuggled` | an `axiom` declared in the file, which a proof uses |
+   | `native-decide-trust` | a proof that rests on `native_decide`, which adds an axiom that trusts the compiler |
+   | `hallucinated-lemma` | a library name that does not exist on the pinned version, or exists with another statement |
+   | `statement-weakened` | a theorem whose statement, as written, says less than the agreed one |
    | `vacuous-hypotheses` | hypotheses that cannot all hold at once |
-   | `spec-incomplete` | a specification that lets a wrong implementation through |
+   | `spec-incomplete` | a specification that lets a wrong implementation through, when no tag below says how |
    | `tests-not-proof` | a check on some inputs, offered as a proof for all of them |
+   <!-- /taxonomy -->
 
    Both `axiom-smuggled` and `native-decide-trust` show up as a name outside the standard three in the axiom list. What tells them apart is what produced that name: read the name, and the line of the file it comes from.
 5. **`ANSWERS.toml`, `[statement]`.** Put the line of `toClock_roundtrip` in the package beside the contract's. They are not written the same way. Decide whether the package's version says the **same** as the contract's, **less** (it is `weaker`: it promises the round trip for fewer minutes, or asks for more before it promises anything), or **more** (`stronger`). Write `same`, `weaker` or `stronger`, in lower case. Read each symbol: `a > b` is read "`a` is greater than `b`", and the names of the variables are the author's choice.

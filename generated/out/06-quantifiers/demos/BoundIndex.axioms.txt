@@ -1,0 +1,2 @@
+theorem BoundIndex.dvd_trans_renamed: axioms: none (within the allow-list)
+theorem BoundIndex.swapped_letters: axioms: propext (within the allow-list)

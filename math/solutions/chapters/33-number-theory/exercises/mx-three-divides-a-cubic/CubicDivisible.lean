@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2026 Indicogni LLC
+import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
@@ -12,15 +13,17 @@ Mixed item 33-mx. Try a few values of `n ^ 3 + 2 * n`: 0, 3, 12, 33, 72. Every o
 namespace CubicDivisible
 
 -- >>> GAP helpers (mixed): lemmas of your own, if you want any, go here.
+/-- In `ZMod 3`, every cube plus twice the number is 0. -/
+theorem cube_zmod_three : ∀ x : ZMod 3, x ^ 3 + 2 * x = 0 := by
+  decide
 -- <<< GAP helpers
 
 /-- For every natural number `n`, 3 divides `n ^ 3 + 2 * n`, computed in `ℤ`. -/
 theorem three_dvd_cube_add_two_mul (n : ℕ) : (3 : ℤ) ∣ (n : ℤ) ^ 3 + 2 * n := by
   -- >>> GAP g1 (mixed): prove it for every n.
-  norm_cast
-  have h : n % 3 < 3 := Nat.mod_lt n (by norm_num)
-  have hp := Nat.pow_mod n 3 3
-  interval_cases hr : n % 3 <;> omega
+  apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 3).mp
+  push_cast
+  exact cube_zmod_three n
   -- <<< GAP g1
 
 end CubicDivisible

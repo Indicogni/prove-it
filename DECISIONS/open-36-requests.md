@@ -211,3 +211,15 @@ Status: open, **blocking** (AUTHORING §16.2). No `⁻¹` or `^` row exists yet 
 **What the chapter does now.** 36-03-ex2 and 36-04-ex2 set `tactics_deny = ["decide"]` for the whole item (the reference helpers no longer use it: `r 1 ≠ 1` by `intro h; cases h`, `Nat.totient 10 = 4` by `rfl`); 36-02-ex2 refuses `cases`, `induction`, `rcases`, `obtain`, `fin_cases`, `match`, `grind`, `decide` and `rfl` by name in the main proof, and the terms `Eq.refl`, `rfl`, `Rot.rec`, `Rot.casesOn` through `constructs_deny_by_name`. All three bypasses are now refused (AUDIT-LOG/36.md, fixer round 2). A bypass by another allowed route remains possible: this is honour-system level.
 
 **Request.** Make `names_used` require each cited constant on the proof-term path that closes the goal, after dead `have`/`let` elimination (the analysis `hypotheses = "all-used"` already does), so that an unused `have` naming a constant no longer counts. This extends §11.
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§4: restored as written there (36-05 `lab: blueprint-viewer`); the finished main theorem's Goal Tree stays in LAB as `:::tree …PrimeCyclic#isCyclic_of_card_prime`. §12.1: on a phone the Goal Tree wraps step names and end marks onto more lines instead of cutting them; the "open Text view" sentence is gone from 36-05. §12.2: `:::deps 36-structures-and-blueprints-PrimeCyclic stage=N` shows one stage, if the chapter wants a stage in REASON as well.
+
+## Integrator, branch fixes (2026-12-02)
+
+§2, §10.1 and "§2 again" resolved: rows `⁻¹` and `extends` (reading only) at 36-01, `extends` at 36-02, `→*` at 36-03, `ˣ` at 36-04, `⊤` and `⊥` at 36-05, with registry entries and demos, plus the optional constant rows of §2; `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). The "Known course bug" notes are gone from 36-01-ex1, ex2, ex3, the 36-01 lesson and the gate and twin READMEs; the `Units` advice from 36-04-ex2 and the `⊤`/`⊥` advice from 36-ai1 and 36-05-ex2. Learner walk: a 36-04-ex2 helper stating `Fintype.card (ZMod 10)ˣ = 4` passes. §6: I18 is not placed in 36-01 (optional; not done this round). §8: the 36-05 contract stays at `math/chapters/36-structures-and-blueprints/ai/byo/CONTRACT.lean` (the math-package home `ai/README.md` names); its prompt moved to `ai/prompts/36-05.txt`. §10.6: the CI `math` job runs the Gate 36 attacks. Chapter applied.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Engine owner, branch fixes: §3 (kinds) resolved (`fields-missing` and the math kinds; `group` made no progress still has none); §10.3 (vacuity) resolved with the "not applicable" cases; §10.5 (`show`) resolved; §9, §11, §14 open.

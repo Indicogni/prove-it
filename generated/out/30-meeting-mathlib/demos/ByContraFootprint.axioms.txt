@@ -1,0 +1,4 @@
+theorem ByContraFootprint.exists_ge_of_not_all_lt: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem ByContraFootprint.forall_not_of_not_exists: axioms: propext (within this file's allow-list)
+theorem ByContraFootprint.le_of_not_lt_nat: axioms: propext, Quot.sound (within this file's allow-list)
+theorem ByContraFootprint.of_not_not_prop: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

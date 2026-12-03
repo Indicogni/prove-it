@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# 30-03 stretch: find a sibling lemma by reading beside a name (the "read beside a name you have"
+# rung). The statement is the lemma next to `mul_neg_iff` in Mathlib's source, with its two cases
+# in the other order, so a search on the goal as written finds nothing, and the check asks for the
+# neighbour by name. search = true: the lemmas have no construct rows (open-30-requests §1).
+expect          = "sorry prod_nonpos_iff"
+goal            = "pass"
+locked          = ["prod_nonpos_iff"]
+witness         = "none reason=no hypotheses: the statement holds for every pair of real numbers"
+hypotheses      = "all-used"
+search          = true
+tactics_deny    = ["exact?", "apply?", "rw?", "show_term", "hint", "simp", "simp-only", "simp?", "simp_all", "simpa", "omega", "decide", "grind", "try?"]
+names_used      = { prod_nonpos_iff = ["mul_nonpos_iff"] }

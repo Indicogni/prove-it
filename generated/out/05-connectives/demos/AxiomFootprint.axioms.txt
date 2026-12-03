@@ -1,0 +1,6 @@
+theorem AxiomFootprint.dvd_of_contrapositive: axioms: propext (within the allow-list)
+theorem AxiomFootprint.excluded_middle: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem AxiomFootprint.not_and_not_self: axioms: none (within the allow-list)
+theorem AxiomFootprint.not_not_em: axioms: none (within the allow-list)
+theorem AxiomFootprint.not_not_of_contrapositive: axioms: none (within the allow-list)
+theorem AxiomFootprint.of_contrapositive_by_cases: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

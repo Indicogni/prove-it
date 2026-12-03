@@ -113,6 +113,4 @@ still being brought up, and until they land no sandboxed verdict is in force (le
 The paper item for the twin is `PAPER.md` in this folder; its rubric is "36-gate-twin paper
 rubric" in `math/chapters/36-structures-and-blueprints/HINTS.md`.
 
-Known course bug: the grader does not yet accept `⁻¹` in the lines you write, and Part A's proofs usually contain it. Until it is fixed, `./prove check --gate 36 --twin` cannot print the line below: your gate is passed when the only failures it prints are `policy:` lines about `⁻¹`.
-
 Done when: `./prove check --gate 36 --twin` prints "goal met: pass".

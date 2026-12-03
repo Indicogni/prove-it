@@ -1,0 +1,1 @@
+theorem BareIntro.view_of_invite: axioms: none (within this file's allow-list)

@@ -1,0 +1,7 @@
+inductive FracMissing.Frac: axioms: none (within this file's allow-list)
+def FracMissing.alsoHalf: axioms: none (within this file's allow-list)
+def FracMissing.half: axioms: none (within this file's allow-list)
+def FracMissing.Frac.den: axioms: none (within this file's allow-list)
+constructor FracMissing.Frac.mk: axioms: none (within this file's allow-list)
+def FracMissing.Frac.num: axioms: none (within this file's allow-list)
+recursor FracMissing.Frac.rec: axioms: none (within this file's allow-list)

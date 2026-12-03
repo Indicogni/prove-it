@@ -83,7 +83,8 @@ test('dist: every URL shape ./prove url prints resolves (lesson, chapter, exerci
 async function withChrome(fn) {
   const chrome = process.env.CHROME || '/usr/bin/google-chrome';
   const prof = mkdtempSync(join(tmpdir(), 'prove-it-chrome-'));
-  const proc = spawn(chrome, ['--headless=new', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+  // Its own process group, so the cleanup ends Chrome's helper processes too.
+  const proc = spawn(chrome, ['--headless=new', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore', detached: true });
   try {
     let port = null;
     for (let k = 0; k < 100 && !port; k++) {
@@ -102,7 +103,13 @@ async function withChrome(fn) {
     await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
     await fn(send);
     ws.close();
-  } finally { proc.kill(); rmSync(prof, { recursive: true, force: true }); }
+  } finally {
+    // Chrome may still write to its profile while it exits: wait for it, then retry the removal.
+    const gone = new Promise((r) => { if (proc.exitCode !== null) r(); else proc.once('exit', r); });
+    try { process.kill(-proc.pid, 'SIGTERM'); } catch { proc.kill(); }
+    await Promise.race([gone, new Promise((r) => setTimeout(r, 5000))]);
+    try { rmSync(prof, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* a helper still writing: the temp directory is the OS's to clear */ }
+  }
 }
 
 test('dist: /x/ deep links land with their target in view (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
@@ -128,4 +135,193 @@ test('dist: /x/ deep links land with their target in view (headless Chrome; PROV
     });
     assert.deepEqual(bad, [], bad.join('\n'));
   } finally { srv.kill(); }
+});
+
+/** Serve a built tree on a free port for the browser tests. */
+async function serving(out, fn) {
+  const port = 8900 + Math.floor(Math.random() * 90);
+  const srv = spawn(process.execPath, [join(REPO, 'site', 'serve.mjs'), '--dir', out, '--port', String(port)], { stdio: 'ignore' });
+  try { await new Promise((r) => setTimeout(r, 600)); return await fn(`http://127.0.0.1:${port}`); } finally { srv.kill(); }
+}
+
+test('dist: the lens switch opens the matching folds on every switch and on a fresh load (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+  const { out, status, log } = build();
+  assert.equal(status, 0, log);
+  await serving(out, async (origin) => withChrome(async (send) => {
+    const ev = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result?.result?.value;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const page = `${origin}${BASE}00-the-claim-that-held/04-who-checks-the-checker/`;
+    // Which folds are open, by lens: { code: [true, true], math: [false, false] }.
+    const folds = () => ev(`(() => { const o = { code: [], math: [] }; for (const d of document.querySelectorAll('details.fold.side[data-lens]')) o[d.dataset.lens]?.push(d.open); return o; })()`);
+    const lens = async (l) => { await ev(`document.querySelector('[data-lens-set="${l}"]').click()`); await wait(150); };
+    const only = (o, l) => o[l].length > 0 && o[l].every(Boolean) && o[l === 'code' ? 'math' : 'code'].every((x) => !x);
+    await send('Page.navigate', { url: page });
+    await wait(1500);
+    await ev('localStorage.clear()');
+    for (const l of ['code', 'math', 'code']) {
+      await lens(l);
+      const o = await folds();
+      assert.ok(only(o, l), `after switching to ${l}: ${JSON.stringify(o)}`);
+    }
+    // A fresh load with the saved lens opens its folds.
+    await send('Page.reload', {});
+    await wait(1500);
+    assert.ok(only(await folds(), 'code'), `fresh load with the Code lens saved: ${JSON.stringify(await folds())}`);
+    await lens('math');
+    assert.ok(only(await folds(), 'math'), `math after a fresh load: ${JSON.stringify(await folds())}`);
+    // A fold the reader opened by hand keeps its state across switches.
+    await ev(`document.querySelector('details.fold.side[data-lens="code"] > summary').click()`);
+    await wait(150);
+    await lens('both');
+    const o = await folds();
+    assert.equal(o.code[0], true, `the reader's fold stays open: ${JSON.stringify(o)}`);
+    assert.ok(o.math.every((x) => !x), `the Both lens closes the other folds: ${JSON.stringify(o)}`);
+  }));
+});
+
+test('dist: Proof Theater opens on the named declaration, keeps Lean names in their case, and its source lines sit flush (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+  const { out, status, log } = build();
+  assert.equal(status, 0, log);
+  const course = JSON.parse(readFileSync(join(out, 'learn/prove-it/assets/data/course.json'), 'utf8'));
+  const href = (id) => course.lessons.find((l) => l.id === id).href;
+  await serving(out, async (origin) => withChrome(async (send) => {
+    const ev = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result?.result?.value;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const open = async (id) => {
+      await send('Page.navigate', { url: `${origin}${href(id)}` });
+      await wait(1200);
+      await ev(`document.querySelector('figure[data-lab="proof-theater"]').scrollIntoView()`);
+      for (let k = 0; k < 30 && !(await ev(`!!document.querySelector('.pt-live')`)); k++) await wait(200);
+    };
+    await open('22-02');
+    const r = await ev(`(() => {
+      const sel = document.querySelector('select.pt-decl');
+      const lines = [...document.querySelectorAll('.pt-live .pt-src .ln')].slice(0, 6).map((l) => l.getBoundingClientRect());
+      const gaps = lines.slice(1).map((b, k) => Math.round(b.top - lines[k].bottom));
+      return { decl: sel.options[sel.selectedIndex].text, transform: getComputedStyle(sel).textTransform, count: document.querySelector('.pt-count code')?.textContent, gaps, scrolled: document.querySelector('.pt-live .pt-src').scrollTop };
+    })()`);
+    assert.equal(r.decl, 'ChargeCapped.charge_capped', JSON.stringify(r));
+    assert.equal(r.transform, 'none');
+    assert.equal(r.count, 'charge_capped');
+    assert.ok(r.gaps.length > 2 && r.gaps.every((g) => g === 0), `gaps between source lines: ${r.gaps}`);
+    assert.ok(r.scrolled > 0, 'the source pane shows the declaration, further down the file');
+    // An induction block shows its cases, and the whole-theorem line never says fewer goals than it shows.
+    await open('24-03');
+    const t = await ev(`(async () => {
+      const sel = document.querySelector('select.pt-decl');
+      sel.value = String([...sel.options].findIndex((o) => o.text.endsWith('takeExact_sound')));
+      sel.dispatchEvent(new Event('change'));
+      const next = [...document.querySelectorAll('.pt-live .lab-ctl .btn')].find((b) => /Next/.test(b.textContent));
+      const seen = [];
+      while (!next.disabled) {
+        next.click();
+        const iv = document.querySelector('.pt-iv');
+        const shown = iv.querySelectorAll('.iv-goal').length;
+        const m = /The whole theorem: (?:\\d+ cases? failed, )?(\\d+) goals? open/.exec(iv.textContent);
+        seen.push({ shown, open: m ? Number(m[1]) : shown, text: iv.textContent.slice(0, 40), delta: document.querySelector('.pt-delta').textContent });
+      }
+      return seen;
+    })()`);
+    assert.ok(t.length > 5, JSON.stringify(t));
+    assert.match(t[0].text, /Cases this block opens/);
+    assert.match(t[0].delta, /its cases follow/);
+    assert.equal(t[0].shown, 2);
+    const bad = t.filter((x) => x.open < x.shown);
+    assert.deepEqual(bad, [], JSON.stringify(bad));
+  }));
+});
+
+test('dist: branch fixes in the built site (experimental lessons, labs, sets, pager data, generated strings)', () => {
+  const { out, status, log } = build();
+  assert.equal(status, 0, log);
+  const page = (p) => readFileSync(join(out, 'learn/prove-it', p, 'index.html'), 'utf8');
+  const find = (dir, prefix) => readdirSync(join(out, 'learn/prove-it', dir)).find((d) => d.startsWith(prefix));
+  // 22-05 is read from lessons/experimental/, carries the generated banner, and is off the map's dots.
+  const exp = page(`22-hoare-triples/${find('22-hoare-triples', '05-')}`);
+  assert.match(exp, /class="callout exp-banner"/);
+  assert.match(exp, /Experimental, off every path/);
+  const home = readFileSync(join(out, 'learn/prove-it/index.html'), 'utf8');
+  assert.doesNotMatch(home, /data-lesson="22-05"[^>]*><span class="row">/, '22-05 is not in a "still planned" list');
+  // Name Forge in 30-03, Blueprint Viewer in 36-05, each with its data; the labs page names them.
+  assert.match(page(`30-meeting-mathlib/${find('30-meeting-mathlib', '03-')}`), /data-lab="name-forge"/);
+  assert.match(page(`36-structures-and-blueprints/${find('36-structures-and-blueprints', '05-')}`), /data-lab="blueprint-viewer"[\s\S]*class="bp-node st-blocked"/);
+  assert.ok(existsSync(join(out, 'learn/prove-it/assets/data/name-forge/30-03.json')));
+  assert.ok(existsSync(join(out, 'learn/prove-it/assets/labs/blueprint.js')) && existsSync(join(out, 'learn/prove-it/assets/labs/epsn.js')));
+  const labs = page('labs');
+  assert.doesNotMatch(labs.slice(labs.indexOf('id="name-forge"'), labs.indexOf('id="blueprint-viewer"') + 2000), /Not used by a built lesson yet/);
+  // The blueprint capstone shows the course's blueprint, folded as hint 4.
+  assert.match(page('capstones/blueprint'), /hint 4\)[\s\S]*data-lab="blueprint-viewer"/);
+  // Proof Theater data names the declaration it opens on.
+  assert.equal(JSON.parse(readFileSync(join(out, 'learn/prove-it/assets/data/proof-theater/22-hoare-triples/examples/ChargeCapped.charge_capped.json'), 'utf8')).decl, 'ChargeCapped.charge_capped');
+  // Generated strings: no zero-minute term, no doubled "after chapter", no bare drills row.
+  for (const c of ['stack-vm', 'policy-engine']) assert.doesNotMatch(page(`capstones/${c}`), /0 min for the option/);
+  assert.doesNotMatch(page('checkpoints'), /after chapter (\d+)<\/a> <span class="muted small">· after chapter \1/);
+  assert.match(page('checkpoints'), /Checkpoint 3, Mathematics: after chapter 33/);
+  assert.match(page('paths/mastery-math'), /Drills<\/span> <span class="prep">in preparation/);
+  // CP3-M parts carry the engine's spelling, CP3M-…, from the folder's scope.
+  assert.match(page('checkpoints/CP3-M'), /id="CP3M-review"/);
+  // A lens-skipped lesson tells the pager which lenses take it (23-00 on the Code lens of Software).
+  const pn = /data-pn="([^"]*)"/.exec(page(`23-bits/${find('23-bits', '00-')}`))[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  assert.ok(Object.values(JSON.parse(pn)).some((v) => v.off && (v.lenses || []).length), pn);
+  // The course map draws unwritten lessons as planned dots.
+  assert.match(home, /fig-map-dot plan/);
+});
+
+test('dist: Name Forge answers a guess, Blueprint Viewer steps its stages, inline code keeps its spaces at phone width (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+  const { out, status, log } = build();
+  assert.equal(status, 0, log);
+  const course = JSON.parse(readFileSync(join(out, 'learn/prove-it/assets/data/course.json'), 'utf8'));
+  const href = (id) => course.lessons.find((l) => l.id === id).href;
+  await serving(out, async (origin) => withChrome(async (send) => {
+    const ev = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result?.result?.value;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const open = async (id, lab, live) => {
+      await send('Page.navigate', { url: `${origin}${href(id)}` });
+      await wait(1200);
+      if (!lab) return;
+      await ev(`document.querySelector('figure[data-lab="${lab}"]').scrollIntoView()`);
+      for (let k = 0; k < 30 && !(await ev(`!!document.querySelector('${live}')`)); k++) await wait(200);
+    };
+    await open('30-03', 'name-forge', '.nf-live');
+    const nf = await ev(`(() => {
+      const sel = document.querySelector('.nf-live select.nf-sel');
+      const input = document.querySelector('.nf-guess');
+      const form = document.querySelector('.nf-form');
+      const say = (v) => { input.value = v; form.requestSubmit(); return document.querySelector('.nf-msg').textContent; };
+      const out = {};
+      for (const o of sel.options) {
+        sel.value = o.value; sel.dispatchEvent(new Event('change'));
+        const r = say('two_mul_le_add_sq');
+        if (/^Right/.test(r)) out.right = r;
+      }
+      out.nope = say('two_mul_le_add_sqq');
+      out.other = say('abs_nonneg');
+      out.unknown = say('foo_bar');
+      return out;
+    })()`);
+    assert.match(nf.right || '', /two_mul_le_add_sq is this statement/);
+    assert.match(nf.nope, /No such name/);
+    assert.match(nf.unknown, /cannot tell[\s\S]*#check foo_bar/);
+    await open('36-05', 'blueprint-viewer', '.bp-live');
+    const bp = await ev(`(() => {
+      const btn = (t) => [...document.querySelectorAll('.bp-live .lab-ctl .btn')].find((b) => b.textContent.includes(t));
+      const seen = [document.querySelector('.bp-count').textContent, document.querySelector('.bp-trend').textContent];
+      btn('Later').click();
+      const stage = [...document.querySelectorAll('.bp-live .bp-stage')].find((s) => !s.hidden);
+      stage.querySelector('.bp-node.st-blocked').click();
+      seen.push(document.querySelector('.bp-count').textContent, document.querySelector('.bp-panel').textContent);
+      return seen;
+    })()`);
+    assert.equal(bp[0], 'Stage 1 of 3');
+    assert.match(bp[1], /sorry by stage: 6 → 2 → 0/);
+    assert.equal(bp[2], 'Stage 2 of 3');
+    assert.match(bp[3], /waits for the sorry in zpowers_eq_top/);
+    // Phone width: inline code in prose keeps runs of spaces (a log line whose double space is the
+    // point, open-20-requests §6), and the page does not scroll sideways.
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 2, mobile: true });
+    await open('20-04');
+    const ph = await ev(`(() => { const c = document.querySelector('main p > code'); return { ws: c ? getComputedStyle(c).whiteSpace : null, over: document.documentElement.scrollWidth - window.innerWidth }; })()`);
+    assert.equal(ph.ws, 'pre-wrap');
+    assert.ok(ph.over <= 0, `page overflows by ${ph.over}px`);
+  }));
 });

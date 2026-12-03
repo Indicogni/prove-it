@@ -1,7 +1,7 @@
 ---
 id: 26-gate
 tier: gate
-minutes: 45
+minutes: 75
 lesson: 26-05
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
@@ -9,6 +9,9 @@ lesson: 26-05
 # Gate 26: a config change across N replicas
 
 ## Requirement
+
+The words in this paragraph (replica, config service, two-phase commit, prepare, coordinator,
+commit, abort) are taught in lesson 26-00, "Two-phase commit, in one timeline".
 
 A config service rolls a change out to `n` replicas with two-phase commit. Each replica either
 prepares the change or refuses it. A coordinator then decides: commit, once every replica has

@@ -1,0 +1,7 @@
+def StateCounter.countThree: axioms: none (within this file's allow-list)
+def StateCounter.countThreeByHand: axioms: none (within this file's allow-list)
+def StateCounter.four: axioms: none (within this file's allow-list)
+def StateCounter.step: axioms: none (within this file's allow-list)
+def StateCounter.three: axioms: none (within this file's allow-list)
+def StateCounter.tick: axioms: none (within this file's allow-list)
+def StateCounter.tickByHand: axioms: none (within this file's allow-list)

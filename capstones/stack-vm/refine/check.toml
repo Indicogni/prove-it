@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Maintainer notes (not learner text). Stack-VM capstone, part `refine` (finding "the branch's payoff
+# never arrives in a capstone", engineer-software-branch review): the array machine `run` of part
+# `diff` refines the list machine `exec` (chapter 25). The learner writes the abstraction function
+# `abs` (learner_defs; pinned by the hidden #guards and by the kill `swapped_breaks_square`), proves
+# the per-instruction square (25-01, 25-02), the program square, `run_refines` and `run_correct`,
+# and pastes part `vm`'s two compiler proofs (the files do not import each other). The loop-to-
+# recursion bridge `runFrom_eq` is supplied with its proof (lesson 20-05). `search = true`: the
+# array facts (`Array.toList_pop`, `Array.getLast?_toList`, …) are the search part. Policy: the
+# capstone's step of the software path. Attacks: solutions/…/refine/mutants.
+expect             = "sorry abs compile_exec compile_correct step_square exec_square run_refines run_correct swapped_breaks_square"
+goal               = "pass"
+locked             = ["compile_exec", "compile_correct", "step_square", "exec_square", "run_refines", "run_correct", "swapped_breaks_square"]
+learner_defs       = ["abs"]
+kills              = ["step_square", "exec_square", "swapped_breaks_square"]
+vocabulary         = ["Array", "Array.toList", "Array.size", "Array.foldl", "Array.foldr", "List", "List.reverse", "List.foldl", "List.foldr", "List.append", "HAppend.hAppend", "Int", "Nat", "Stack", "match", "constructors"]
+witness            = "none reason=no locked theorem has a hypothesis; the hidden fragment applies the squares and the refinement at concrete programs and stacks"
+hypotheses         = "all-used"
+axioms             = "standard"
+hidden             = "Hidden.lean"
+banned             = "gate"
+search             = true

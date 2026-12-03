@@ -1,0 +1,4 @@
+theorem InjectionMoves.cases_on_some: axioms: none (within this file's allow-list)
+theorem InjectionMoves.parts_of_some_pair: axioms: none (within this file's allow-list)
+theorem InjectionMoves.some_ne_none: axioms: none (within this file's allow-list)
+theorem InjectionMoves.tail_of_cons: axioms: none (within this file's allow-list)

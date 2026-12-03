@@ -33,6 +33,10 @@ const ALLOW = [
   /"undefined"|\(undefined\)/, /\/\s*0\s+\d+\s+undefined\b/, /\/0, undefined\b/, /none looks like null\b/, /\bnull from a lookup\b/, /\bNaN from a floating-point\b/,
   // The AI taxonomy tag null-default.
   /\bnull-default\b/,
+  // NaN, the floating-point value (20-02, 31-04, the glossary): a sentence about Float, IEEE 754 or equality.
+  /\bNaN\b[\s\S]*\b(Float|IEEE|floating-point|f64|not a number|BEq|nan_ne)\b|\b(Float|IEEE|floating-point|f64|not a number|BEq|nan_ne)\b[\s\S]*\bNaN\b/i,
+  // A wrong choice quoted in a reveal ("If you picked "undefined, like division by zero"").
+  /"undefined, like/,
 ];
 export function badWords(html) {
   const text = visibleText(html).replace(/\s+/g, ' ');

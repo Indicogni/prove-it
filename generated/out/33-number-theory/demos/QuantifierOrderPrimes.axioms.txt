@@ -1,0 +1,1 @@
+theorem QuantifierOrderPrimes.no_prime_beats_every_n: axioms: propext, Quot.sound (within the allow-list)

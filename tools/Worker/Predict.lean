@@ -13,8 +13,9 @@ goals after it or Lean's error. The candidate runs in the step's own context (th
 and `mctxBefore` of its InfoTree node), with error recovery off, so an error is the exception Lean
 throws (the same text the file would show) and nothing the candidate does reaches the file.
 
-`result` is `closed` (no goal left), `error` (an exception or a logged error), `no-change` (the
-goals, as text, are the ones before) or `progress`. A candidate that does not parse is an
+`result` is `closed` (no goal left), `closed-with-sorry` (the goals were closed with `sorry`, which
+is no proof), `error` (an exception or a logged error, a runtime one such as the recursion limit
+included), `no-change` (the goals, as text, are the ones before) or `progress`. A candidate that does not parse is an
 `error` whose message starts `<parse>`; `dev labs` reports it as a model problem.
 Owner: engine owner.
 -/
@@ -56,22 +57,27 @@ def runCandidate (ids : GoalIds) (norm : Normalize.Context) (ctx : ContextInfo) 
     ctx'.runMetaM {} do
       let before ← ti.goalsBefore.toArray.mapM (goalOf ids norm)
       let r ← Term.TermElabM.run' (ctx := { declName? := ctx.parentDecl? }) do
-        try
+        -- a runtime exception (maximum recursion, heartbeats) is this candidate's error, never the
+        -- end of the run (open-23-05-lab-max-recursion)
+        tryCatchRuntimeEx (do
           let run : Tactic.TacticM (List MVarId) := do Tactic.evalTactic stx; Tactic.getUnsolvedGoals
           let gs ← (run { elaborator := .anonymous, recover := false }).run' { goals := ti.goalsBefore }
           Term.synthesizeSyntheticMVarsNoPostponing
-          pure (Except.ok gs)
-        catch e => pure (Except.error (← e.toMessageData.toString))
+          -- a goal closed with `sorry` (a `hint` that found nothing) is not a proof
+          -- (open-30-requests §10)
+          let sorried ← ti.goalsBefore.anyM fun g => return (← instantiateMVars (Expr.mvar g)).hasSorry
+          pure (Except.ok (gs, sorried)))
+          (fun e => do pure (Except.error (← e.toMessageData.toString)))
       let logged ← ((← getThe Core.State).messages.toList.filter (!·.isSilent)).toArray.mapM fun m => do
         return msg (severityString m.severity) (← m.data.toString)
       let errors := logged.filter (·.severity == "error")
       match r with
       | .error e =>
         return { tactic := src, result := "error", after := #[], messages := logged.push (msg "error" e) }
-      | .ok gs =>
+      | .ok (gs, sorried) =>
         if !errors.isEmpty then return { tactic := src, result := "error", after := #[], messages := logged }
         let after ← gs.toArray.mapM (goalOf ids norm)
-        let result := if gs.isEmpty then "closed"
+        let result := if sorried then "closed-with-sorry" else if gs.isEmpty then "closed"
           else if after.map (·.text) == before.map (·.text) then "no-change" else "progress"
         return { tactic := src, result, after, messages := logged }
 

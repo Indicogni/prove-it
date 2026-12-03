@@ -8,7 +8,6 @@ goal            = "pass"
 locked          = ["fracSeq_tendsTo_two"]
 witness         = "none reason=the statement has no hypotheses"
 hypotheses      = "all-used"
-search          = true # until DECISIONS/open-35-construct-rows.md lands
 # The deny list refuses the named library routes only (fixer round 2): the grader reads the names a
 # learner writes, so an unlisted lemma whose statement mentions `Filter.Tendsto` still passes. Request
 # for a check on the statements of the constants used: DECISIONS/open-35-type-based-deny.md.

@@ -33,7 +33,7 @@ You will write programs as data in a tiny language and run them with a Lean func
 
 ## Before you start
 
-**Assumed knowledge:** the spine (00 to 12), in particular `{ s with x := … }` (02-01), soundness and completeness (09-02), fuel (09-04), `fun_induction` (08-05) and `split` (09-01). 22-04 uses `xs[i]` and `Fin n` (chapter 21); 22-05 uses `for` in `do` blocks (20-01). No program semantics is assumed: 22-01 starts from zero.
+**Assumed knowledge:** the spine (00 to 12), in particular `{ s with x := … }` (02-01), soundness and completeness (09-02), fuel (09-04), `fun_induction` (08-05) and `split` (09-01). 22-04 uses `xs[i]` and `Fin n` (chapter 21). The experimental lesson 22-05, which no path includes, also uses `for` in `do` blocks (20-01). No program semantics is assumed: 22-01 starts from zero.
 
 **Time:** about {{time 22 code}} on the Code lens, {{time 22 math}} on the Math lens and {{time 22 both}} on Both.
 

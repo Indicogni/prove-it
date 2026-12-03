@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34 Gate 34 Part 4: the odd-degree law is stated with the handshake identity as a hypothesis
 
-Status: open, **needs an owner ruling**. Recorded 2026-12-02 by the chapter 34 fixer (round 1). Not blocking the definition of done item by item (the gate and the twin pass with their references, and every mutant is refused), but Gate 34 does not assess lesson 34-04 until it is settled.
+Status: resolved 2026-12-02: option (b) accepted in the branch review triage and recorded as ruling `0007-owner-rulings-branches.md` #4; applied by the chapter 34 fixer (round 2, below). Before: open, needs an owner ruling. Recorded 2026-12-02 by the chapter 34 fixer (round 1).
 
 ## Evidence
 
@@ -28,3 +28,7 @@ The fixer's recommendation is (b), which keeps §7.8 and tests the lesson's move
 ## Request
 
 An owner ruling among (a), (b) and (c), or another option. Until then the gate keeps `hs`, and AUDIT-LOG/34.md records Part 4 as the parity half.
+
+## Resolution (2026-12-02)
+
+Option (b), ruling 0007 #4. Part 4a, `ends_counted_two_ways` (gate) and `places_counted_two_ways` (twin): a learner-proved double count on edges (teams) given as a finite set with two (three) members each, proved like `examples/PairsTwoWays.lean`. Part 4b: `odd_degree_even` and `all_odd_even_card`, unchanged, with `hs`. New hidden witnesses `ends_witness` and `places_witness` (`witness_applies`), and hidden checks `ends_sum_ne_seven` and `places_ne_ten`. The six mutants of each file carry the new reference proof and still differ from the reference by their one change. READMEs, `PAPER.md` question 3, gate hints and the paper rubric item 5 follow.

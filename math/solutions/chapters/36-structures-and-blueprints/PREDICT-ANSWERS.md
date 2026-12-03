@@ -4,7 +4,7 @@
 ## 36-00 · Groups on paper, from zero
 
 **36-00-a.** Lift the paper square out of its hole and put it back so that it fits again. Count the different moves that do this, leaving it alone included. Two moves are the same when every corner ends in the same place.
-answer: {{fact 36-structures-and-blueprints/demos/SquareMoves#moves eval}}
+answer: 8
 
 
 **36-00-b.** Multiply remainders modulo 4: 2 * 3 = 6, which leaves 2. On 0, 1, 2, 3 this multiplication is associative, and 1 is an identity: 1 * a = a. Is it a group?
@@ -69,7 +69,7 @@ answer: x) No subgroup has exactly three elements.
 - x: Right. A subgroup with three elements would need 3 to divide 8, and it does not. Lagrange's theorem says this about every subgroup at once, without listing any of them.
 - y: The square does have such subgroups, the four rotations for one. But that comes from finding them, not from Lagrange's theorem. The theorem runs one way only: from a subgroup to a divisor, never from a divisor to a subgroup.
 - z: Containing the identity is one of three requirements. The set {r0, r1, r2, s0} has four moves and contains r0, yet r1 * r2 = r3 lies outside it, so it is not closed under products.
-- w: Lagrange's theorem gives g ^ 8 = 1 for every move, but often a smaller power already gives 1: r2 * r2 = r0, and every flip done twice is r0. The first such n is the order of g; it divides 8 and need not equal it.
+- w: Lagrange's theorem is about sizes of subgroups. REASON turns it into a fact about powers: g ^ 8 = 1 for every move. Often a smaller power already gives 1 (r2 * r2 = r0; every flip done twice is r0). The first such power, the order of g, is defined below.
 
 **36-04-b.** Mathlib states Lagrange's theorem with `Nat.card`. A teammate states it with `Fintype.card` for a subgroup `H` of a finite group, and cites Mathlib's `Subgroup.card_subgroup_dvd_card` as the proof. What happens?
 answer: y) Lean stops: instance search finds no `Fintype` instance for the subgroup.

@@ -13,7 +13,7 @@ witness_applies  = { triple_witness = "scaled_triple_rat", gap_witness = "gap_sq
 hypotheses       = "all-used"
 axioms           = "standard"
 search           = true
-# One theorem has tactics denied by name; the reason is in the gate notes under solutions/.
-tactics_deny_by_name = { stock_vacuous = ["simp", "simp_all", "norm_num"] }
+# Two theorems have tactics denied by name; the reason is in the gate notes under solutions/.
+tactics_deny_by_name = { stock_vacuous = ["simp", "simp_all", "simpa", "norm_num", "grind", "try?"], gap_sq_rat = ["grind", "try?"] }
 hidden           = "Hidden.lean"
 banned           = "gate"

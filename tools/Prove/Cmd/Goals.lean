@@ -4,6 +4,7 @@ import Common
 import Prove.Ctx
 import Prove.Course
 import Prove.Check
+import Grade.Axioms
 /-!
 # Prove.Cmd.Goals
 Inspection commands (AUTHORING §8.2, §10.4): `goals` runs the worker with states on a file and
@@ -64,9 +65,20 @@ def goalsText (gs : Array WGoal) : String :=
   if gs.isEmpty then "    no goals" else
     "\n\n".intercalate (gs.toList.map fun g => "\n".intercalate ((g.text.splitOn "\n").map ("    " ++ ·)))
 
-/-- `./prove goals <file>[:line] [--json]`. -/
+/-- One step's states as `goals` prints them. -/
+def stepText (s : WStep) : String :=
+  s!"line {s.range.line}: {s.tactic}  ({s.decl})\n  before:\n{goalsText s.before}\n" ++
+    (if s.failed then "  after: this step failed" else s!"  after:\n{goalsText s.after}")
+
+/-- `./prove goals <file>[:line | @anchor] [--anchors] [--json]`: one step's states, at a line or
+at a `-- @at <anchor>` step; with `--anchors`, every anchored step's (open-25-goals-anchor,
+open-35-goals-at-anchor: a README needed a grep for the anchor's line first). -/
 def cmdGoals (c : Ctx) (args : List String) : IO UInt32 := do
-  let [arg] := args.filter (· != "--json") | throw <| IO.userError "usage: ./prove goals <file>[:line] [--json]"
+  let usage := "usage: ./prove goals <file>[:line | @anchor] [--anchors] [--json]"
+  let [arg] := args.filter (fun a => a != "--json" && a != "--anchors") | throw <| IO.userError usage
+  let (arg, anchor?) := match arg.splitOn "@" with
+    | [f, a] => if a.isEmpty then (arg, none) else (f, some a)
+    | _ => (arg, none)
   let parts := arg.splitOn ":"
   let (file, line?) := match parts.getLast?.bind String.toNat? with
     | some n => (":".intercalate parts.dropLast, some n)
@@ -80,6 +92,16 @@ def cmdGoals (c : Ctx) (args : List String) : IO UInt32 := do
     let doc := statesDoc r.id w
     writeJson out doc
     IO.println s!"wrote {relOf c out} ({(doc.getObjValAs? (Array Json) "steps").toOption.getD #[] |>.size} steps); open it in Proof Theater"
+  if let some a := anchor? then
+    let some s := w.steps.find? (·.anchor == some a)
+      | IO.println s!"no step marked `-- @at {a}` in {file}"; return exitFail
+    IO.println (stepText s)
+    return exitPass
+  if args.contains "--anchors" then
+    let anchored := w.steps.filter (·.anchor.isSome)
+    if anchored.isEmpty then IO.println s!"no step marked `-- @at …` in {file}"
+    for s in anchored do IO.println s!"@{s.anchor.getD ""}  {stepText s}"
+    return exitPass
   match line? with
   | some ln =>
     let here := w.steps.filter fun s => s.range.line ≤ ln && ln ≤ s.range.endLine
@@ -108,6 +130,25 @@ def allowListFor (p : FilePath) : IO ((String → Array String) × String) := do
       if let .ok cfg ← CheckConfig.load h then return (cfg.allowedAxiomsFor, what)
   return (fun _ => standardAxioms, "the allow-list")
 
+/-- The lines `./prove axioms` prints for these declarations, and whether every one is within its
+allow-list. `./prove dev facts` writes them for demos (`generated/out/<key>.axioms.txt`,
+open-23-axioms-output-fact). -/
+def axiomsLines (decls : Array WDecl) (allowedFor : String → Array String) (listName : String)
+    (probe : Bool := false) : Array String × Bool := Id.run do
+  let mut ok := true
+  let mut out := #[]
+  for d in decls do
+    -- a theorem named in `axioms_by_name` is held to its own list
+    let allowed := allowedFor d.name
+    let bad := d.axioms.filter fun a => !axiomAllowed allowed d.name a
+    let shown := if d.axioms.isEmpty then "none" else ", ".intercalate d.axioms.toList
+    let list := Grade.allowedList allowed
+    let verdict := if bad.isEmpty then s!"within {listName}" else
+      if bad.contains "sorryAx" then "uses sorry" else s!"outside {listName} ({list}): {", ".intercalate bad.toList}"
+    unless bad.isEmpty do ok := false
+    out := out.push s!"{if probe then "" else d.kind ++ " "}{d.name}: axioms: {shown} ({verdict})"
+  return (out, ok)
+
 /-- `./prove axioms <file|Name>`: each declaration's axiom closure against the allow-list. -/
 def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
   let [arg] := args | throw <| IO.userError "usage: ./prove axioms <file|Name>"
@@ -123,17 +164,8 @@ def cmdAxioms (c : Ctx) (args : List String) : IO UInt32 := do
       let (r, w) ← checkPlainFile c f
       unless r.errors.all (·.severity != "error") do throw <| IO.userError s!"usage: no constant {arg} in Init or Std"
       pure (w.learnerDecls.map ({ · with name := arg }), true)
-  let mut code := exitPass
-  for d in decls do
-    -- a theorem named in `axioms_by_name` is held to its own list
-    let allowed := allowedFor d.name
-    let bad := d.axioms.filter fun a => !allowed.contains a
-    let shown := if d.axioms.isEmpty then "none" else ", ".intercalate d.axioms.toList
-    let list := if allowed.isEmpty then "none" else ", ".intercalate allowed.toList
-    let verdict := if bad.isEmpty then s!"within {listName}" else
-      if bad.contains "sorryAx" then "uses sorry" else s!"outside {listName} ({list}): {", ".intercalate bad.toList}"
-    unless bad.isEmpty do code := exitFail
-    IO.println s!"{if probe then "" else d.kind ++ " "}{d.name}: axioms: {shown} ({verdict})"
-  return code
+  let (lines, ok) := axiomsLines decls allowedFor listName probe
+  for l in lines do IO.println l
+  return if ok then exitPass else exitFail
 
 end Prove

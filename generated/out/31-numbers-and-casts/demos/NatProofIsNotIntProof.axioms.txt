@@ -1,0 +1,2 @@
+theorem NatProofIsNotIntProof.zero_lt_one_int: axioms: sorryAx (uses sorry)
+theorem NatProofIsNotIntProof.zero_lt_one_nat: axioms: none (within this file's allow-list)

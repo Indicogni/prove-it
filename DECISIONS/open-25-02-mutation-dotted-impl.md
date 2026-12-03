@@ -43,3 +43,7 @@ Applied the 25-03-ex2 workaround to `25-02-ex2`: its `check.toml` now also sets 
 - The cheat statement above, proved by `intro p _` and `rfl`, on a scratch copy: "goal not met: expected pass, got 1 failed check", "vocabulary: `spec` uses `PushContract.RingBuf.push`, one of the objects the locked theorems name …".
 
 Restore step when the engine fix lands: remove `kills = ["spec_ref"]` and its comment from the 25-02-ex2 `check.toml`, rerun the two commands above, and append "Chapter applied" here.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Partly resolved: `planMutation` forbids the full dotted name (`pre ++ m.impl`), so `Meter.record` written in a learner statement fails check 11. The other parts of the mutation requests (polymorphic implementations, match arms on the next line, curried probes) remain open.

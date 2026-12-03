@@ -119,7 +119,7 @@ fun {α} s₁ s₂ => {a | a ∈ s₁ ∧ a ∈ s₂}
 #print Set.inter
 ```
 
-Intersection is a set-builder `{a | …}` ({{lesson 32-01}}) whose predicate is a connective applied to memberships, and so is every other operation. The membership lemmas say the same thing as equivalences you can rewrite with, one per operation, and the dictionary collects them. `Set.univ` holds every element of the type, and `∅`, read "the empty set" and typed `\empty`, holds none.
+Intersection is a set-builder `{a | …}` ({{lesson 32-01}}) whose predicate is a connective applied to memberships, and so is every other operation. The membership lemmas say the same thing as equivalences you can rewrite with, one per operation, and the dictionary collects them. {{name Set.univ}} holds every element of the type, and `∅`, read "the empty set" and typed `\empty`, holds none.
 
 | Lean | Read | Typed | `x ∈ …` is | Lemma |
 |---|---|---|---|---|

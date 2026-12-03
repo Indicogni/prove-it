@@ -26,3 +26,8 @@ Status: open (engine owner: §1, §2, §3). None is blocking: each section names
 **What the chapter does now.** The README sends the learner to the editor's Infoview, as 08-04-st sends them to `./prove goals`.
 
 **Request.** A way to print a file's `#eval` results from the terminal, for example `./prove goals <file>` listing `#eval` lines with their output, or `./prove check <file> --evals`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: `getObjTagNat` (the constructor-tag read of compiled enum matches) no longer counts as I/O in the `#eval` guard; `./prove check 26-02-ex1` runs the starter's `#eval`. Applied: the README sentence about the warning is gone.
+- §2: resolved with open-25-ai1-match-aux (the matcher entry left the vocabulary).

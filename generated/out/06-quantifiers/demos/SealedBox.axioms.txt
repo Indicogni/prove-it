@@ -1,0 +1,1 @@
+theorem SealedBox.two_boxes_one_proof: axioms: none (within the allow-list)

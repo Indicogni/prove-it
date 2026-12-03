@@ -60,3 +60,11 @@ The brief put the assistant's bounded theorem inside a `-- @shipped` region at t
 **What the chapter does now.** Nothing in the item depends on it; the README's last line asks the learner to delete the marker in each region.
 
 **Request.** Classify a review file as "answers in, markers left" when any region differs from the starter, as for exercises, and name the regions that still carry a marker.
+
+## Integrator, branch fixes (2026-12-02)
+
+§1 resolved: `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). Restore applied as this file proposes: the square steps stay supplied; the gate and twin READMEs and 33-ai2 step 5 no longer say that `^` is refused, and say that power facts may be stated in a `have` or a helper. §4: the CI `math` job runs Gate 33 attacks. Chapter applied.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §2: resolved: reference objects of a binder typed `ℕ`/`ℤ` are found as for `Nat`/`Int`.

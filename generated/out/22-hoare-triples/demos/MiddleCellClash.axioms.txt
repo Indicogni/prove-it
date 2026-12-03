@@ -1,0 +1,5 @@
+def MiddleCellClash.SortedArr: axioms: none (within this file's allow-list)
+def MiddleCellClash.bsearch: axioms: propext, Quot.sound (within this file's allow-list)
+theorem MiddleCellClash.bsearch_complete: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+def MiddleCellClash.stamps: axioms: none (within this file's allow-list)
+theorem MiddleCellClash.bsearch.induct_unfolding: axioms: propext, Quot.sound (within this file's allow-list)

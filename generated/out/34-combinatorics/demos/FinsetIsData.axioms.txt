@@ -1,0 +1,1 @@
+theorem FinsetIsData.order_forgotten: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

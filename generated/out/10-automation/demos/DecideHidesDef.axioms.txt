@@ -1,0 +1,2 @@
+def DecideHidesDef.Prime: axioms: none (within this file's allow-list)
+theorem DecideHidesDef.not_prime_91: axioms: sorryAx (uses sorry)

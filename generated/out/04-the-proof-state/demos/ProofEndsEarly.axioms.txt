@@ -1,0 +1,1 @@
+theorem ProofEndsEarly.may_comment: axioms: sorryAx (uses sorry)

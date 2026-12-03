@@ -1,0 +1,7 @@
+def AutomationAxioms.clampBackoffMs: axioms: none (within the allow-list)
+theorem AutomationAxioms.in_bounds_by_cases: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem AutomationAxioms.in_bounds_by_grind: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem AutomationAxioms.length_by_simp: axioms: propext (within the allow-list)
+theorem AutomationAxioms.mod_two_by_omega: axioms: propext, Quot.sound (within the allow-list)
+theorem AutomationAxioms.small_by_decide: axioms: propext (within the allow-list)
+theorem AutomationAxioms.clampBackoffMs.fun_cases_unfolding: axioms: none (within the allow-list)

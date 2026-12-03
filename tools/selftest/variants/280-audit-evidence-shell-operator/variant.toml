@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "audit verdicts: an evidence command with a shell operator after it (`&& …`) is not the evidence (open-capstone-blueprint-requests §6 a)"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`pr1`: .* is not the evidence: write one `./prove` command, with no shell operator'
+owner   = "CLI"

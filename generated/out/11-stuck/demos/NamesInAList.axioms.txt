@@ -1,0 +1,2 @@
+def NamesInAList.sumList: axioms: none (within this file's allow-list)
+theorem NamesInAList.sumList_append: axioms: propext, Quot.sound (within this file's allow-list)

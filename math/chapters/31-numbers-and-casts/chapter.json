@@ -236,7 +236,17 @@
         "exact_mod_cast",
         "zify"
       ],
-      "constructs": [],
+      "constructs": [
+        "↑",
+        "Nat.cast_add",
+        "Nat.cast_mul",
+        "Nat.cast_sub",
+        "Nat.cast_div",
+        "Nat.cast_inj",
+        "Nat.cast_le",
+        "Nat.cast_lt",
+        "Int.cast_natCast"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -306,7 +316,13 @@
         "qify",
         "lift"
       ],
-      "constructs": [],
+      "constructs": [
+        "div_zero",
+        "div_self",
+        "div_mul_cancel₀",
+        "add_div",
+        "sub_ne_zero"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -342,7 +358,11 @@
         "ring_nf",
         "nth_rw"
       ],
-      "constructs": [],
+      "constructs": [
+        "mul_le_mul_of_nonneg_right",
+        "pow_le_pow_left₀",
+        "div_le_div_iff₀"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [

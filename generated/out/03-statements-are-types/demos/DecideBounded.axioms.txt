@@ -1,0 +1,1 @@
+theorem DecideBounded.small_squares: axioms: none (within the allow-list)

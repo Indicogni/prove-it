@@ -1,0 +1,4 @@
+theorem WitnessFails.parity_clash: axioms: none (within this file's allow-list)
+theorem WitnessFails.parity_witness: axioms: propext, sorryAx (uses sorry)
+theorem WitnessFails.policy_witness: axioms: sorryAx (uses sorry)
+theorem WitnessFails.suspended_can_delete: axioms: none (within this file's allow-list)

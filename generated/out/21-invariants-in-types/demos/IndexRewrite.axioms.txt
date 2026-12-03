@@ -1,0 +1,3 @@
+theorem IndexRewrite.next_round: axioms: propext (within this file's allow-list)
+theorem IndexRewrite.next_round_rw: axioms: sorryAx (uses sorry)
+def IndexRewrite.pick: axioms: none (within this file's allow-list)

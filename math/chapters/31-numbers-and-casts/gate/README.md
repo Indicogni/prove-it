@@ -81,9 +81,7 @@ against the locked statements, and in detail:
   and `unfold`. Library names are allowed, since finding the Mathlib lemmas you need is part of the
   task (`exact?` helps while you work). `grind` is not on the policy: lesson 10-03 is not on every
   math path. In `shipped_vacuous`, `simp`, `simp_all` and `norm_num` are refused: they close it
-  without the cast or nonnegativity step it asks for. Today's check also refuses `^` in a line you
-  write, although the statements use it; you can prove every statement without typing `^`, and
-  helpers you add must avoid it too.
+  without the cast or nonnegativity step it asks for.
 - In a gate, `axiom`, `set_option`, `native_decide` and the other constructs of AUTHORING §7.9 are
   refused in your regions.
 

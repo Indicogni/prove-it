@@ -9,4 +9,4 @@ goal         = "pass"
 locked       = ["sameHour_equiv", "sameHour_example"]
 witness      = "none reason=no hypotheses: both statements are closed"
 hypotheses   = "all-used"
-tactics_deny = ["aesop", "simp", "simp_all", "norm_num", "exact?", "apply?", "hint"]
+tactics_deny = ["aesop", "simp", "simp_all", "simpa", "grind", "try?", "norm_num", "exact?", "apply?", "hint"]

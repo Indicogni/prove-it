@@ -1,0 +1,1 @@
+theorem BulletLeftOpen.all_three: axioms: sorryAx (uses sorry)

@@ -1,0 +1,2 @@
+def ShortFrameDecide.decodeLoose: axioms: none (within this file's allow-list)
+theorem ShortFrameDecide.decodeLoose_rejects_short: axioms: sorryAx (uses sorry)

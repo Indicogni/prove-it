@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [wlog]
-constructs: []
+constructs: [Finset.exists_ne_map_eq_of_card_lt_of_maps_to, Finset.card_le_card_of_injOn, Set.MapsTo, Set.InjOn, Finset.mem_coe, Finset.coe_range]
 requires: []
 lens: both
 lab: proof-theater
@@ -40,7 +40,7 @@ info: @Finset.exists_ne_map_eq_of_card_lt_of_maps_to : ∀ {α : Type u_1} {β :
 
 On paper: if there are more pigeons than holes, and every pigeon flies into a hole, then some hole holds two pigeons. REASON reads the type part by part. First, two predictions about the proof in the LAB, which shows a fact about five natural numbers `a 0`, `a 1`, `a 2`, `a 3` and `a 4`: two of them have the same remainder when divided by 4. The remainder of `n` mod 4 is written `n % 4`, and it is one of 0, 1, 2 or 3.
 
-One of the goals the lemma leaves asks that a number lands in a hole. After `intro i hi`, it is {{goals 34-combinatorics/examples/FiveNumbers@a4}}. `↑(Finset.range 4)` is the arrow of {{lesson 34-01}}, and `Finset.mem_range` says `m ∈ Finset.range n ↔ m < n`.
+One of the goals the lemma leaves asks that a number lands in a hole. After `intro i hi`, it is {{goals 34-combinatorics/examples/FiveNumbers@a4}}. `↑(Finset.range 4)` is the arrow of {{lesson 34-01}}, and {{name Finset.mem_range}} says `m ∈ Finset.range n ↔ m < n`.
 
 ```commit
 id: a
@@ -48,7 +48,7 @@ kind: choice
 prompt: After `intro i hi`, the goal is `(fun x => a x % 4) i ∈ ↑(Finset.range 4)`: a membership in `↑(Finset.range 4)`. On this goal, what does `rw [Finset.mem_range]` do?
 choice: z | An error: `rw` finds nothing to rewrite. | correct
 choice: x | It turns the goal into `(fun x => a x % 4) i < 4`. | misc=finset-coe-invisible
-choice: y | It turns the goal into `a i % 4 < 4`. | misc=finset-coe-invisible
+choice: y | It turns the goal into `a i % 4 < 4`. | misc=M37
 feedback: z | Right. The goal's membership is in `↑(Finset.range 4)`, a `Set`, and `Finset.mem_range` is about membership in the `Finset` `Finset.range 4`. `rw` looks for the shape of the lemma's left side, and the coerced membership has a different shape.
 feedback: x | That is what the rewrite would give if `↑(Finset.range 4)` were the `Finset` again. It is not: `↑` made it a `Set`, and a `Set` membership is a different shape from the `Finset` membership `Finset.mem_range` talks about, so `rw` finds nothing to rewrite.
 feedback: y | The lemma and the goal look alike, but looking alike is not enough: `rw` needs the lemma's left side, a `Finset` membership, and the goal holds a membership in the `Set` `↑(Finset.range 4)`. Nothing is rewritten, and nothing simplifies the function application either.
@@ -74,7 +74,11 @@ Step to the `apply` line. Before you press Next, say how many goals it leaves an
 :::
 
 :::reveal a
-An error. `rw` looks for the shape of `Finset.mem_range`'s left side, a membership in some `Finset.range`, and the goal's membership is in `↑(Finset.range 4)`, a `Set`. The `↑` is not decoration: it changes which lemmas fit. REASON reads Lean's message and shows the fix, `Finset.mem_coe` first.
+An error. `rw` looks for the shape of `Finset.mem_range`'s left side, a membership in some {{name Finset.range}}, and the goal's membership is in `↑(Finset.range 4)`, a `Set`. The `↑` is not decoration: it changes which lemmas fit. REASON reads Lean's message and shows the fix, {{name Finset.mem_coe}} first.
+:::
+
+:::misconception M37 src=math/chapters/34-combinatorics/demos/MapsToCoercion.lean
+A lemma that looks like your goal applies only when its types are your goal's types. `↑(Finset.range 4)` is a `Set`, so `Finset.mem_range` fits only after `Finset.mem_coe` turns the membership back into a `Finset` one.
 :::
 
 :::reveal b
@@ -101,7 +105,7 @@ Curly braces mark implicit arguments, which Lean fills in ({{lesson 01-04}}, or 
 
 :::figure I107 caption="What you're looking at: pigeons in s on the left, holes in t on the right, and arrows f from each pigeon to a hole; with fewer holes than pigeons, two arrows end in the same hole." misread="the lemma names which two pigeons share a hole"
 
-`↑s` is read "`s` as a set", the coercion of {{lesson 34-01}}: Mathlib defines `Set.MapsTo` for sets, so the finite sets are converted to fit. `#print` shows the definition:
+`↑s` is read "`s` as a set", the coercion of {{lesson 34-01}}: Mathlib defines {{name Set.MapsTo}} for sets, so the finite sets are converted to fit. `#print` shows the definition:
 
 ```lean src=math/chapters/34-combinatorics/demos/PigeonholeVariants.lean
 /--
@@ -126,7 +130,7 @@ The long name reads the same way, in pieces. Mathlib names a lemma after its con
 | `of_card_lt` | the hypothesis `t.card < s.card` |
 | `of_maps_to` | the hypothesis `Set.MapsTo f ↑s ↑t` |
 
-When you need a lemma, guess its name from what you want and what you have, then check the guess with `#check` ({{lesson 30-02}}). The namespace is part of the guess. By analogy with `Finset.card_range`, the size of the interval `Finset.Icc a b`, the numbers from `a` to `b`, would be `Finset.card_Icc`. Lean does not know that name: a lemma about intervals of one number type lives in that type's namespace, here `Nat.` (`demos/PigeonholeLemmas.lean`):
+When you need a lemma, guess its name from what you want and what you have, then check the guess with `#check` ({{lesson 30-02}}). The namespace is part of the guess. By analogy with {{name Finset.card_range}}, the size of the interval `Finset.Icc a b`, the numbers from `a` to `b`, would be `Finset.card_Icc`. Lean does not know that name: a lemma about intervals of one number type lives in that type's namespace, here `Nat.` (`demos/PigeonholeLemmas.lean`):
 
 ```lean src=math/chapters/34-combinatorics/demos/PigeonholeLemmas.lean
 /-- info: Nat.card_Icc (a b : ℕ) : (Finset.Icc a b).card = b + 1 - a -/

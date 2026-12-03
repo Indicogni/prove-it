@@ -114,12 +114,6 @@
       "truth": "A guard is checked by the node that takes the step, so it reads only what that node can observe; a guard that reads another node's state is a modelling bug that no real node can run, and it can hide the protocol's real problem."
     },
     {
-      "tag": "decide-searches-states",
-      "lesson": "26-01",
-      "belief": "`decide` proves that a state is reachable by searching the states, since there are finitely many.",
-      "truth": "`decide` runs only a procedure that the definitions supply, and rules that build proofs supply none. Reachability here is decidable in principle, but the search is a program someone writes and proves correct."
-    },
-    {
       "tag": "complete-is-a-proof",
       "lesson": "26-02",
       "belief": "When the checker reports `complete`, the protocol is proved safe.",
@@ -260,7 +254,16 @@
       "introduces": [],
       "constructs": [],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M94",
+          "note": "revisit"
+        },
+        {
+          "id": "M45",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I91"

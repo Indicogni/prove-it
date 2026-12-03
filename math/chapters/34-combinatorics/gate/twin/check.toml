@@ -4,12 +4,12 @@
 # forbidden names as the gate.
 expect           = "sorry"
 goal             = "pass"
-locked           = ["sum_sq", "row_sum_double", "holds_ref", "holds_zero", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family", "all_odd_even_card"]
+locked           = ["sum_sq", "row_sum_double", "holds_ref", "holds_zero", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family", "places_counted_two_ways", "all_odd_even_card"]
 learner_defs     = ["SharesRemainder"]
 kills            = ["holds_ref", "holds_zero", "kills_m1", "kills_single", "kills_m2", "kills_m3", "holds_family", "kills_family"]
 vocabulary       = ["Membership.mem"]
-witness          = ["remainder_witness", "all_odd_witness"]
-witness_applies  = { remainder_witness = "holds_family", all_odd_witness = "all_odd_even_card" }
+witness          = ["remainder_witness", "places_witness", "all_odd_witness"]
+witness_applies  = { remainder_witness = "holds_family", places_witness = "places_counted_two_ways", all_odd_witness = "all_odd_even_card" }
 hypotheses       = "all-used"
 axioms           = "standard"
 search           = true

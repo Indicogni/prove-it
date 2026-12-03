@@ -1,0 +1,1 @@
+theorem AbelTerritory.cancel_first: axioms: propext (within the allow-list)

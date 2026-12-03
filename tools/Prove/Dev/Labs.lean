@@ -101,6 +101,9 @@ def predictorData (c : Ctx) (key : String) : IO (Array String × Option Json) :=
     for cand in p.candidates do
       if cand.messages.any (·.text.startsWith "<parse>") then
         ps := ps.push s!"{rel}: candidate `{cand.tactic}` at {anchor} does not parse: {((cand.messages[0]?.map (·.text)).getD "").drop 8}"
+      -- a message no learner meets in the editor (open-20-requests §7)
+      if cand.messages.any fun m => (m.text.splitOn "internal exception").length > 1 then
+        ps := ps.push s!"{rel}: candidate `{cand.tactic}` at {anchor} recorded an internal exception, which the editor never shows; choose another candidate"
     let cands := p.candidates.map fun cand => Json.mkObj [("tactic", cand.tactic), ("result", cand.result),
       ("after", toJson cand.after), ("messages", Json.arr (cand.messages.map msgJson))]
     out := out.push (Json.mkObj [("anchor", anchor), ("prompt", (a.getObjValAs? String "prompt").toOption.getD ""),

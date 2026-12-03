@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 # 20-01-ex2 (core): the learner writes the body of parsePorts, a loop over the fields in
-# `Except String`. The hidden fragment turns each result into a line of text and compares it, on
-# seven lists (order, both bounds, the empty list). Until DECISIONS/open-20-requests.md §2 lands,
-# the real tree refuses `for` and `x := e` in the learner region; see AUDIT-LOG/20.md.
+# `Except (Array String)` that collects every bad field instead of stopping at the first. The
+# hidden fragment turns each result into a line of text and compares it, on eight lists (order,
+# a good field after a bad one, both bounds, the empty list).
 expect  = "sorry ParsePorts.parsePorts"
 goal    = "pass"
 hidden  = "Hidden.lean"

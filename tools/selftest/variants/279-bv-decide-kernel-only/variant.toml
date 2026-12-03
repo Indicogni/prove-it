@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "without `axioms = bv_decide` a `bv_decide` certificate fails check 9 with a message about `bv_decide`, never `native_decide` (open-23-engine-requests §3)"
+item    = "05-07-ex1"
+command = "check"
+role    = "reference"
+verdict = "fail"
+exit    = 1
+check   = "axioms"
+message = 'the proof uses `bv_decide`, whose certificate check runs as compiled code \(axiom `MidBv.midSafe_in_range._native.bv_decide.ax_1`\); this item asks for a proof the kernel checks alone'
+absent  = 'native_decide'
+owner   = "GRADE"

@@ -3,15 +3,16 @@
 
 ## 23-00 · Bits, bytes and SAT from zero
 
-**23-00-a.** What number is the binary numeral `0b1011`?
-answer: {{fact 23-bits/examples/BinaryByHand#bin eval}}
+**23-00-a.** A file stores a length as two bytes, `0xBB` then `0x01`, in little-endian order. What number is the length?
+answer: 443
 
 
-**23-00-b.** An 8-bit register holds 200. The program adds 100, and the register keeps 8 bits. What does it hold now?
-answer: x) 44: the register keeps the lowest eight bits of the sum.
-- x: Right. The true sum needs a ninth bit, the register has eight, and the ninth bit is dropped. What is left is the remainder of the sum divided by 256.
-- y: Stopping at the top is a real operation, called saturation, but code must ask for it by name. Plain addition on a register does not check whether the sum fits; it keeps the low eight bits and drops the rest.
-- z: The width is fixed when the register is built, or when the program declares the field. The ninth bit of the sum has nowhere to go, so it is lost.
+**23-00-b.** A formula has 128 switches. The solver answers "unsatisfiable" within a second and attaches a certificate, and the checker accepts it. What do you now know?
+answer: y) No setting of the switches makes the formula true, and you know it without trusting the solver.
+- y: Right. "Unsatisfiable" says no setting works, and the checker, not the solver, is what makes you believe it: it checks each step of the certificate on its own.
+- w: `2 ^ 128` settings are far too many to try one at a time, in a second or in a lifetime. A solver searches instead, rules out whole families of settings at once, and records why; the certificate is that record, not a list of tries.
+- z: A setting that makes the formula true is the other answer, "satisfiable", and the solver then hands you that setting. "Unsatisfiable" says the search came back empty: no such setting exists. A tool that hunts bugs asks for an input that breaks a claim, so for it "unsatisfiable" means no bug.
+- x: A list of every setting would be `2 ^ 128` lines long, and nobody could check it. The certificate lists derived facts instead, each following from earlier ones and ending in one that no setting can make true; the checker checks each step on its own.
 
 ## 23-01 · Fixed width
 
@@ -23,7 +24,7 @@ answer: y) `decide` reports that the proposition is false.
 - w: Lean accepts the sum and the numerals as written. Every operation on `UInt8` returns a `UInt8`, so the sum never has to "fit": the operation picks a value that does.
 
 **23-01-b.** What does `#eval (3 : UInt8) - 5` print? (Compare `(3 : Nat) - 5` from 01-02 Every value has a type.)
-answer: {{fact 23-bits/examples/WrapOrTruncate#u8 eval}}
+answer: 254
 
 
 ## 23-02 · Find the overflow

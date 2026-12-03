@@ -1,0 +1,4 @@
+def PortParse.Port: axioms: none (within this file's allow-list)
+def PortParse.https: axioms: none (within this file's allow-list)
+def PortParse.tooBig: axioms: sorryAx (uses sorry)
+def PortParse.Port.parse?: axioms: none (within this file's allow-list)

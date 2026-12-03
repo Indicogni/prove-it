@@ -1,0 +1,5 @@
+def HalvingGuard.average: axioms: none (within this file's allow-list)
+theorem HalvingGuard.double_average: axioms: propext, Quot.sound (within this file's allow-list)
+theorem HalvingGuard.double_average_fails: axioms: none (within this file's allow-list)
+theorem HalvingGuard.quotient_at_zero: axioms: propext, Quot.sound (within this file's allow-list)
+theorem HalvingGuard.zero_dvd_forces_zero: axioms: propext, Quot.sound (within this file's allow-list)

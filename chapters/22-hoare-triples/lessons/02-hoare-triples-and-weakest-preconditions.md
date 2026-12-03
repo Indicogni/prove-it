@@ -13,7 +13,7 @@ constructs: []
 requires: []
 lens: both
 lab: proof-theater
-lab_model: 22-hoare-triples/examples/ChargeCapped
+lab_model: 22-hoare-triples/examples/ChargeCapped#charge_capped
 figures: [I35, I77, I2204]
 recall: [22-01-a, 05-05-a, 09-02-a]
 skills: [intent, evidence]
@@ -68,8 +68,8 @@ feedback: w | The old `total` is about to be overwritten, so a condition on it s
 
 ## LAB
 
-:::lab proof-theater model=22-hoare-triples/examples/ChargeCapped caption="What you're looking at: ChargeCapped.lean stepped by Lean. The chapter's own definitions come first, with their proofs; this lesson's proof, charge_capped, is the last one in the declaration menu."
-Watch Lean prove a triple that does say something: no customer pays more than the amount plus 500 cents. Pick `ChargeCapped.charge_capped` in the declaration menu, the last entry. Its first line, `apply triple_of_wp`, turns the triple into one condition on the start state, `wp charge Q s`, where `wp` is the "what must hold before" of commit b, computed for the whole program. Step through, and before each step predict which part of the goal changes. At `simp only [charge, wp]`, find the place where `total` used to be.
+:::lab proof-theater model=22-hoare-triples/examples/ChargeCapped#charge_capped caption="What you're looking at: ChargeCapped.lean stepped by Lean, open on this lesson's proof, charge_capped. The declaration menu also holds the proofs about the chapter's own definitions."
+Watch Lean prove a triple that does say something: no customer pays more than the amount plus 500 cents. The lab opens on `ChargeCapped.charge_capped`. Its first line, `apply triple_of_wp`, turns the triple into one condition on the start state, `wp charge Q s`, where `wp` is the "what must hold before" of commit b, computed for the whole program. Step through, and before each step predict which part of the goal changes. At `simp only [charge, wp]`, find the place where `total` used to be.
 :::
 
 Commit a first. `demos/EmptyPrecondition.lean` holds `charge_million` with its proof.

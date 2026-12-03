@@ -1,0 +1,8 @@
+inductive SimpThroughIf.Pool: axioms: none (within this file's allow-list)
+theorem SimpThroughIf.acquire_none_of_zero: axioms: propext (within this file's allow-list)
+theorem SimpThroughIf.inUse_le_three: axioms: sorryAx (uses sorry)
+def SimpThroughIf.Pool.acquire: axioms: none (within this file's allow-list)
+theorem SimpThroughIf.Pool.fits: axioms: none (within this file's allow-list)
+def SimpThroughIf.Pool.inUse: axioms: none (within this file's allow-list)
+constructor SimpThroughIf.Pool.mk: axioms: none (within this file's allow-list)
+recursor SimpThroughIf.Pool.rec: axioms: none (within this file's allow-list)

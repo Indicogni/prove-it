@@ -1,0 +1,3 @@
+def OmegaSeesIfAsAtom.countIf: axioms: none (within this file's allow-list)
+def OmegaSeesIfAsAtom.countLoop: axioms: none (within this file's allow-list)
+theorem OmegaSeesIfAsAtom.countLoop_eq: axioms: sorryAx (uses sorry)

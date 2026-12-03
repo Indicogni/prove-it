@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [filter_upwards]
-constructs: [Filter.Tendsto, Filter.atTop, nhds, ∀ᶠ]
+constructs: [Filter.Tendsto, Filter.atTop, nhds, "∀ᶠ", Metric.tendsto_atTop, Real.dist_eq, Metric.tendsto_nhds, Filter.eventually_atTop, tendsto_nhds_unique, Filter.Tendsto.add, tendsto_one_div_add_atTop_nhds_zero_nat, tendsto_const_nhds, abs_sub, dist, Filter.Tendsto.div, tendsto_of_tendsto_of_tendsto_of_le_of_le, Filter.Tendsto.neg, add_zero, neg_zero, neg_div, funext]
 requires: []
 lens: both
 lab: proof-theater
@@ -41,7 +41,7 @@ feedback: y | Right. Two definitions, one meaning for sequences of reals, and a 
 feedback: z | If it were the same definition, Lean would accept a proof of one as a proof of the other. It does not: `Tendsto` unfolds to a statement about collections of sets, not to ε and N. The meaning agrees for sequences of reals, but that takes a proof.
 ```
 
-Mathlib also has a word for "from some index on": `∀ᶠ n in atTop, P n`. The symbol `∀ᶠ` is read "for all, eventually". You will mostly read it; when you need to type it, copy it from `examples/EventuallyBoth.lean`.
+Mathlib also has a word for "from some index on": `∀ᶠ n in atTop, P n`. The symbol `∀ᶠ` is read "for all, eventually". You will mostly read it; to type it, write `\forall` and then `\^f`.
 
 ```commit
 id: b
@@ -58,7 +58,7 @@ feedback: z | Infinitely many is weaker. The alternating sequence equals 1 at in
 ## LAB
 
 :::lab proof-theater model=35-limits/examples/SumByFilters caption="What you're looking at: the sum law of 35-02 stated with Mathlib's Tendsto, one tactic at a time, with the goal and hypotheses Lean shows after each step. Step with Next and Previous, or the arrow keys."
-Before you step, recall how {{lesson 35-02}} proved the sum law: two thresholds, `max N₁ N₂`, then `max_le_iff` to split `n ≥ max N₁ N₂`. Look for those steps here. Before the `filter_upwards` step, predict what the context will hold after it.
+Before you step, recall how {{lesson 35-02}} proved the sum law: two thresholds, `max N₁ N₂`, then {{name max_le_iff}} to split `n ≥ max N₁ N₂`. Look for those steps here. Before the `filter_upwards` step, predict what the context will hold after it.
 :::
 
 :::reveal a
@@ -164,10 +164,10 @@ A proof that treats Mathlib's limit as `TendsTo` fails in a readable way. `demos
 - Lean reports line {{fact 35-limits/demos/FilterNotEpsilon first_error_line}}, at the argument `ε` inside `h ε hε`.
 - "The argument ε has type ℝ … but is expected to have type ?m.1 ∈ nhds L": `h` can be applied, as every "for every" can, but its first argument must be a proof that some set (the placeholder `?m.1`) is a neighbourhood of L. A real number is not such a proof. The second error, about `rcases`, follows from the first: the pattern had nothing to take apart.
 - The cause: `h` is stated with Mathlib's definition, which talks about sets, and the proof uses it with the chapter's, which talks about tolerances.
-- The fix: restate `h` first with `rw [Metric.tendsto_atTop] at h`, after which `h ε hε` works and gives distances, which `Real.dist_eq` turns into absolute values; or cross the bridge below.
+- The fix: restate `h` first with `rw [Metric.tendsto_atTop] at h`, after which `h ε hε` works and gives distances, which {{name Real.dist_eq}} turns into absolute values; or cross the bridge below.
 :::
 
-Three cards from `demos/LimitCards.lean` do the restating, and the note below prints them: `Metric.tendsto_atTop` states Mathlib's limit with ε and N, and a distance `dist x y`, read "the distance from x to y", in place of the bars; `Real.dist_eq` says that on ℝ the distance is `|x - y|`; `Metric.tendsto_nhds` keeps "eventually" in place of N.
+Three cards from `demos/LimitCards.lean` do the restating, and the note below prints them: {{name Metric.tendsto_atTop}} states Mathlib's limit with ε and N, and a distance `dist x y`, read "the distance from x to y", in place of the bars; `Real.dist_eq` says that on ℝ the distance is `|x - y|`; {{name Metric.tendsto_nhds}} keeps "eventually" in place of N.
 
 :::deeper The three cards, read at a sequence of reals
 Read them as {{lesson 35-01}} taught. The first is the bridge from Mathlib's side. At a sequence of reals it reads: `u` tends to `a` exactly when, for every ε > 0, there is an N such that every term from N on has distance less than ε from `a`; `dist x y` is read "the distance from x to y":
@@ -267,7 +267,7 @@ The LAB proof, `examples/SumByFilters.lean`. `rw [Metric.tendsto_nhds] at *` res
   filter_upwards [ha (ε / 2) (half_pos hε), hb (ε / 2) (half_pos hε)] with n h₁ h₂ -- @at f3
 ```
 
-`ha (ε / 2) (half_pos hε)` is "eventually the distance from `a n` to `A` is below ε / 2", and likewise for `b`. After the line, one index `n` carries both facts, and the rest is 35-02's arithmetic: rewrite distances as absolute values, split the error into the two errors, and finish with the triangle inequality `abs_add_le`. The `max N₁ N₂` of 35-02 does not appear: rule 3 of the filter did that work.
+`ha (ε / 2) (half_pos hε)` is "eventually the distance from `a n` to `A` is below ε / 2", and likewise for `b`. After the line, one index `n` carries both facts, and the rest is 35-02's arithmetic: rewrite distances as absolute values, split the error into the two errors, and finish with the triangle inequality {{name abs_add_le}}. The `max N₁ N₂` of 35-02 does not appear: rule 3 of the filter did that work.
 :::
 
 :::deeper Where the alerts' hypotheses come from
@@ -326,6 +326,106 @@ theorem tendsTo_unique {a : ℕ → ℝ} {L M : ℝ} (hL : TendsTo a L) (hM : Te
 ```
 
 `.mp` crosses the bridge from your side to Mathlib's, twice; Mathlib's theorem does the rest.
+:::
+
+### Limits by composition
+
+A new limit need not go back to ε and N. {{lesson 35-02}} built limits from smaller ones by hand, one budget and one threshold per law; Mathlib has the same laws proved for `Tendsto`, and they fit together. Take the term (n + 1)/(2n + 3). Divide its top and bottom by n + 1: it is 1/(2 + 1/(n + 1)), a constant over a constant plus the reciprocal sequence (`ratio_eq` in `examples/ByComposition.lean` checks the algebra). Each piece has a law: a constant sequence tends to its value ({{name tendsto_const_nhds}}, card above); a sum tends to the sum of the limits ({{name Filter.Tendsto.add}}); a quotient tends to the quotient of the limits when the limit below is not 0. At a sequence of reals the last card reads: if `f` tends to `a`, `g` tends to `b` and `b ≠ 0`, then `f n / g n` tends to `a / b`:
+
+```lean
+/--
+info: Filter.Tendsto.div.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [GroupWithZero G₀]
+  [TopologicalSpace G₀] [ContinuousInv₀ G₀] [ContinuousMul G₀] {f g : α → G₀} {l : Filter α}
+  {a b : G₀} (hf : Filter.Tendsto f l (nhds a)) (hg : Filter.Tendsto g l (nhds b)) (hy : b ≠ 0)
+  : Filter.Tendsto (f / g) l (nhds (a / b))
+-/
+#guard_msgs (whitespace := lax) in
+#check Filter.Tendsto.div
+```
+
+The proof assembles the three laws:
+
+```lean
+theorem ratio_tendsto : Tendsto ratio atTop (nhds (1 / 2)) := by
+  have hden : Tendsto (fun n : ℕ => 2 + 1 / ((n : ℝ) + 1)) atTop (nhds (2 + 0)) := -- @at q1
+    tendsto_const_nhds.add tendsto_one_div_add_atTop_nhds_zero_nat
+  rw [add_zero] at hden -- @at q2
+  have h : Tendsto (fun n : ℕ => 1 / (2 + 1 / ((n : ℝ) + 1))) atTop (nhds (1 / 2)) := -- @at q3
+    tendsto_const_nhds.div hden (by norm_num)
+  rw [funext ratio_eq] -- @at q4
+  exact h -- @at q5
+```
+
+`hden` is the sum law applied to two cards, and it names its limit `2 + 0`; `rw [add_zero] at hden` writes that as 2. `h` is the quotient law, with `norm_num` checking the side condition `2 ≠ 0`. {{name funext}} turns `ratio_eq`, an equation at every index, into an equation between sequences, so the rewrite replaces `ratio` by its assembled form, and `h` closes the goal. No ε and no N appear: each law carries its own inside. The bridge then gives `TendsTo ratio (1 / 2)` in one line (`ratio_tendsTo`).
+
+The squeeze of {{lesson 35-02}} is a law too. At sequences of reals its card reads: if `g` and `h` tend to the same `a` and `g n ≤ f n ≤ h n` at every index, then `f` tends to `a`:
+
+```lean
+/--
+info: tendsto_of_tendsto_of_tendsto_of_le_of_le.{u, v} {α : Type u} {β : Type v}
+  [ts : TopologicalSpace α] [Preorder α] [OrderTopology α] {f g h : β → α} {b : Filter β} {a : α}
+  (hg : Filter.Tendsto g b (nhds a)) (hh : Filter.Tendsto h b (nhds a)) (hgf : g ≤ f)
+  (hfh : f ≤ h) : Filter.Tendsto f b (nhds a)
+-/
+#guard_msgs (whitespace := lax) in
+#check tendsto_of_tendsto_of_tendsto_of_le_of_le
+```
+
+The damped alternating sequence 1, −1/2, 1/3, … of 35-02 lies between `-recip n` and `recip n` (`damped_between`, in the same file), and both bounds tend to 0:
+
+```lean
+theorem damped_tendsto : Tendsto damped atTop (nhds 0) := by
+  have hup : Tendsto recip atTop (nhds 0) := tendsto_one_div_add_atTop_nhds_zero_nat -- @at z1
+  have hlow : Tendsto (fun n => -recip n) atTop (nhds (-0)) := hup.neg -- @at z2
+  rw [neg_zero] at hlow -- @at z3
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le hlow hup
+    (fun n => (damped_between n).1) (fun n => (damped_between n).2) -- @at z4
+```
+
+`hup.neg` is the negation law {{name Filter.Tendsto.neg}}, which names the limit `-0`; `neg_zero` rewrites it to 0. The cards of the remaining names are in the note below.
+
+:::deeper Cards for limits by composition
+At ℝ: {{name Filter.Tendsto.neg}}: if `f` tends to `y`, then `-f n` tends to `-y`. {{name add_zero}}: `a + 0 = a`. {{name neg_zero}}: `-0 = 0`. {{name neg_div}}: `-b / a = -(b / a)`, used in `damped_between` on the odd indices. {{name funext}}: two functions that agree at every input are equal.
+
+```lean
+/--
+info: Filter.Tendsto.neg.{u_1, u_2} {G : Type u_1} {α : Type u_2} [TopologicalSpace G] [Neg G]
+  [ContinuousNeg G] {f : α → G} {l : Filter α} {y : G} (h : Filter.Tendsto f l (nhds y))
+  : Filter.Tendsto (fun x => -f x) l (nhds (-y))
+-/
+#guard_msgs (whitespace := lax) in
+#check Filter.Tendsto.neg
+```
+
+```lean
+/--
+info: funext.{u, v} {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x}
+  (h : ∀ (x : α), f x = g x) : f = g
+-/
+#guard_msgs (whitespace := lax) in
+#check funext
+```
+
+```lean
+/-- info: add_zero.{u_2} {M : Type u_2} [AddZeroClass M] (a : M) : a + 0 = a -/
+#guard_msgs (whitespace := lax) in
+#check add_zero
+```
+
+```lean
+/-- info: neg_zero.{u_1} {G : Type u_1} [NegZeroClass G] : -0 = 0 -/
+#guard_msgs (whitespace := lax) in
+#check neg_zero
+```
+
+```lean
+/--
+info: neg_div.{u_1} {R : Type u_1} [DivisionMonoid R] [HasDistribNeg R] (a b : R) :
+  -b / a = -(b / a)
+-/
+#guard_msgs (whitespace := lax) in
+#check neg_div
+```
 :::
 
 :::paper

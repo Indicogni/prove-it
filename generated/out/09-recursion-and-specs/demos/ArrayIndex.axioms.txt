@@ -1,0 +1,2 @@
+def ArrayIndex.third: axioms: sorryAx (uses sorry)
+def ArrayIndex.thirdOf: axioms: none (within this file's allow-list)

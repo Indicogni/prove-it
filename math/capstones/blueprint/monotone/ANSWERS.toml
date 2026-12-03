@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Blueprint capstone, option (b), the hand-off.
+# tag: the one tag of the course's AI taxonomy that names the reply's flaw (monotone/README.md, "The
+#      hand-off", lists the tags with their meanings), in lower case and spelled as there, for
+#      example "sorry-hidden".
+# statement: put the theorem line of `tendsTo_sSup` in the agent's file beside the one in
+#      BRIEF.md. Does the agent's version say the same, less, or more? Write "same", "weaker" or
+#      "stronger", in lower case.
+
+[tag]
+answer = ""
+
+[statement]
+answer = ""

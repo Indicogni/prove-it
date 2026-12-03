@@ -16,6 +16,7 @@ locked             = ["spec_ref", "alerts_quiet"]
 learner_defs       = ["alerts"]
 learner_statements = ["spec"]
 vocabulary         = ["match", "constructors", "if", "Nat.decLt", "Nat.decLe", "Nat.decEq", "LT.lt", "LE.le", "Membership.mem", "peak.match_1"]
+vocabulary_by_name = { spec = ["LT.lt", "Membership.mem"] }
 mutation           = { spec = "spec", impl = "alerts", inputs = "Hidden.inputs", max = 12 }
 hidden             = "Hidden.lean"
 witness            = ["alerts_quiet_witness"]

@@ -1,0 +1,2 @@
+theorem TrivialOrder.one_eq_one: axioms: none (within this file's allow-list)
+theorem TrivialOrder.true_and_true: axioms: none (within this file's allow-list)

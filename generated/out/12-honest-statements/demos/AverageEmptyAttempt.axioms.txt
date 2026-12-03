@@ -1,0 +1,2 @@
+def AverageEmptyAttempt.averageOf: axioms: none (within this file's allow-list)
+theorem AverageEmptyAttempt.floor_at_empty: axioms: sorryAx (uses sorry)

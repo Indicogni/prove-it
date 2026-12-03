@@ -11,7 +11,7 @@ Compute `n ^ 3 + 2 * n` for `n` from 0 to 4: 0, 3, 12, 33, 72. Each is a multipl
 
 1. Prove `three_dvd_cube_add_two_mul`: for every natural number `n`, 3 divides `n ^ 3 + 2 * n`. The statement casts `n` into ℤ and reads the divisibility there, `(3 : ℤ) ∣ (n : ℤ) ^ 3 + 2 * n`, as an algebra fact would be stated.
 
-Decide first where you want to work: in ℤ, or back in ℕ, where chapter 33's tools for remainders apply. Lemmas of your own, if you want any, go in the `helpers` region. In this chapter the checker does not yet accept `^` in lines you type; the statement already contains every power you need. When you need a power fact, let Lean state it: `have hp := Nat.pow_mod …` with no type, then read it in the Infoview.
+Decide first where you want to work: in ℤ, in `ZMod 3`, where three residues stand for every number, or back in ℕ, where the remainder tools of lesson 33-04 apply. Lemmas of your own, if you want any, go in the `helpers` region. When you need a power fact, state it in a `have`, or let Lean state it: `have hp := Nat.pow_mod …` with no type, then read it in the Infoview.
 
 `exact?`, `apply?`, `hint` and `aesop` are turned off for this item.
 

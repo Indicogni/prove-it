@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: ["attr-implemented_by", "attr-csimp", List.dropLast, List.length_eq_lengthTR, List.map_eq_mapTR, List.head?]
 requires: []
 lens: both
 lab: proof-theater
@@ -301,7 +301,7 @@ The accumulator lemma, as you would write it. Claim: for every list of bytes `bs
 :::
 
 :::not-proved
-`checksum_eq_checksumTR` proves two Lean functions equal, from their definitions, using the axioms {{fact 25-refinement/examples/ChecksumCsimp axioms}}. It does not prove that the compiler translates either one faithfully, nor anything about `@[extern]` code (`Float` arithmetic is such code, opaque to the kernel), memory or running time. `checksum_123` says nothing about a program that runs a different implementation: in `demos/ImplementedByGap.lean` that program printed another number. And an additive checksum misses errors by design: two swapped bytes have the same sum.
+`checksum_eq_checksumTR` proves two Lean functions equal, from their definitions, using the axioms {{fact 25-refinement/examples/ChecksumCsimp axioms}}. It does not prove that the compiler translates either one faithfully, nor anything about `@[extern]` code ({{name Float}} arithmetic is such code, opaque to the kernel), memory or running time. `checksum_123` says nothing about a program that runs a different implementation: in `demos/ImplementedByGap.lean` that program printed another number. And an additive checksum misses errors by design: two swapped bytes have the same sum.
 :::
 
 :::deeper

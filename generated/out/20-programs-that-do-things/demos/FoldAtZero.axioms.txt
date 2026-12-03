@@ -1,0 +1,6 @@
+def FoldAtZero.errorsIn: axioms: none (within this file's allow-list)
+theorem FoldAtZero.foldl_errors_zero: axioms: propext, sorryAx (uses sorry)
+theorem FoldAtZero.errorsIn.induct_unfolding: axioms: none (within this file's allow-list)
+theorem FoldAtZero.errorsIn.match_1.congr_eq_1: axioms: none (within this file's allow-list)
+theorem FoldAtZero.errorsIn.match_1.congr_eq_2: axioms: none (within this file's allow-list)
+def FoldAtZero.errorsIn.match_1.splitter: axioms: none (within this file's allow-list)

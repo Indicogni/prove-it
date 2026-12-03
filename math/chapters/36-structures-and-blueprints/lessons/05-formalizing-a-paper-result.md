@@ -9,11 +9,11 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: ["⊤", "⊥", IsCyclic, Subgroup.zpowers, Subgroup.eq_top_of_card_eq, Subgroup.eq_bot_of_card_eq, Subgroup.zpowers_eq_bot, Subgroup.mem_zpowers_iff, Nat.Prime.eq_one_or_self_of_dvd, Nat.finite_of_card_ne_zero]
 requires: []
 lens: both
-lab: goal-tree
-lab_model: 36-structures-and-blueprints/examples/PrimeCyclic#isCyclic_of_card_prime
+lab: blueprint-viewer
+lab_model: 36-structures-and-blueprints-PrimeCyclic
 figures: [I94, I113]
 recall: [36-04-a, 33-03-b, 12-05-a]
 skills: [abstraction, acceptance, search]
@@ -79,8 +79,12 @@ feedback: w | The warning marks where `sorry` is written, so you know which proo
 
 ## LAB
 
-:::lab goal-tree model=36-structures-and-blueprints/examples/PrimeCyclic#isCyclic_of_card_prime caption="What you're looking at: the finished main theorem as a tree of goals, one step at a time. It cites two sentences of the blueprint by name, exists_ne_one and zpowers_eq_top; each was a separate statement first."
-Step through the tree. At each step, ask which sentence of the paper proof it is. Which steps cite a theorem of the same file, and which close a goal by a library fact? On a narrow screen, open Text view to read the full step names.
+:::lab blueprint-viewer model=36-structures-and-blueprints-PrimeCyclic caption="What you're looking at: the declarations of one formalization as a graph, one stage at a time; a node is proved, sorry, or blocked by a sorry it uses."
+Step from the plan to the finished file. Before each step, predict which cards will still say sorry at the next stage, and which blocked card turns proved. Choose a blocked card to see the sorry it waits for.
+:::
+
+:::tree 36-structures-and-blueprints/examples/PrimeCyclic#isCyclic_of_card_prime
+The finished main theorem as a tree of goals. It cites two sentences of the blueprint by name, `exists_ne_one` and `zpowers_eq_top`; each was a separate statement first. At each step, ask which sentence of the paper proof it is. Which steps cite a theorem of the same file, and which close a goal by a library fact?
 :::
 
 The finished file, `examples/PrimeCyclic.lean`, is the last of three stages of the same development. `./prove deps` prints each declaration with its status and, once its proof cites other declarations of the file, the names it uses: those are the arrows of the graph. At the plan stage it shows no arrows, because a `sorry` cites nothing; arrows appear as proofs cite nodes. Run it from the repository root on each stage, in order:
@@ -185,7 +189,7 @@ Sentences 2 to 4 say how many elements ⟨g⟩ has. A subgroup `H` is a set with
 
 ### Sorry-driven development
 
-With every statement written, prove in any order the graph allows. The second stage, `examples/PrimeCyclicLeaves.lean`, has the three leaves proved. It also has a proof of the main theorem. Once the first and the fifth sentence exist as statements, that proof is a citation of both, plus the unfolding of `IsCyclic`. Run its check:
+With every statement written, prove in any order the graph allows. The second stage, `examples/PrimeCyclicLeaves.lean`, has the three leaves proved. It also has a proof of the main theorem. Once the first and the fifth sentence exist as statements, that proof is a citation of both, plus the unfolding of {{name IsCyclic}}. Run its check:
 
 :::expected 36-structures-and-blueprints/examples/PrimeCyclicLeaves
 
@@ -224,7 +228,7 @@ info: @Subgroup.eq_top_of_card_eq : ∀ {G : Type u_1} [inst : Group G] (H : Sub
 #check @Subgroup.eq_top_of_card_eq
 ```
 
-The second asks for `[Finite ↥H]`: with `Nat.card`, an infinite subgroup of an infinite group has "size" 0 like the group, and is not the whole group in general. The finished `zpowers_eq_top` first records that `G` is finite with `Nat.finite_of_card_ne_zero`, from `Nat.card G = p` and `p ≠ 0`. The divisors of a prime:
+The second asks for `[Finite ↥H]`: with {{name Nat.card}}, an infinite subgroup of an infinite group has "size" 0 like the group, and is not the whole group in general. The finished `zpowers_eq_top` first records that `G` is finite with {{name Nat.finite_of_card_ne_zero}}, from `Nat.card G = p` and `p ≠ 0`. The divisors of a prime:
 
 ```lean
 /--
@@ -234,7 +238,7 @@ info: @Nat.Prime.eq_one_or_self_of_dvd : ∀ {p : ℕ}, Nat.Prime p → ∀ (m :
 #check @Nat.Prime.eq_one_or_self_of_dvd
 ```
 
-`∣` is read "divides" (typed `\mid`). Lagrange's theorem is `Subgroup.card_subgroup_dvd_card`, the card of {{lesson 36-04}}. Sentence 3 uses `Subgroup.zpowers_eq_bot`: ⟨g⟩ is `⊥` exactly when `g = 1`.
+`∣` is read "divides" (typed `\mid`). Lagrange's theorem is {{name Subgroup.card_subgroup_dvd_card}}, the card of {{lesson 36-04}}. Sentence 3 uses {{name Subgroup.zpowers_eq_bot}}: ⟨g⟩ is `⊥` exactly when `g = 1`.
 :::
 
 ### Proving, not citing
@@ -302,11 +306,11 @@ It lists the declarations in file order, each with its line, its status, and, fo
 
 **Core** (`36-05-ex2`, 10 minutes): a group of prime size has only two subgroups, `⊥` and `⊤`. The main statement is locked. You state and prove the middle node, `card_one_or_p`, then cite it. The imports leave out Mathlib's version.
 
-The Core's witness applies the main statement to `Multiplicative (ZMod 3)`. That is Mathlib's way to use an additive group where a `Group` is asked for: `Multiplicative A` is a copy of `A` whose `+` is written `*`, a separate type with its own instance, and `demos/AdditiveHomCards.lean` checks that `Multiplicative (ZMod 3)` is a `Group`. The Warm-up's witnesses use `Multiplicative (ZMod 2)` the same way.
+The Core's witness applies the main statement to `Multiplicative (ZMod 3)`. That is Mathlib's way to use an additive group where a {{name Group}} is asked for: `Multiplicative A` is a copy of `A` whose `+` is written `*`, a separate type with its own instance, and `demos/AdditiveHomCards.lean` checks that `Multiplicative (ZMod 3)` is a `Group`. The Warm-up's witnesses use `Multiplicative (ZMod 2)` the same way.
 
 **Read the proof state** (`36-05-st`, off the clock): read the second stage with `./prove deps` and name a `sorry` node, a blocked node, and the node to prove next.
 
-**Bring your own assistant** (optional, ungraded, self-reported). `math/chapters/36-structures-and-blueprints/ai/byo/CONTRACT.lean` is this lesson's blueprint, every proof `sorry`, and `ai/byo/PROMPT.txt` is a starting prompt that names no product. Hand both to any assistant you already use, then judge its reply yourself:
+**Bring your own assistant** (optional, ungraded, self-reported). `math/chapters/36-structures-and-blueprints/ai/byo/CONTRACT.lean` is this lesson's blueprint, every proof `sorry`, and `ai/prompts/36-05.txt` is a starting prompt that names no product. Hand both to any assistant you already use, then judge its reply yourself:
 
 ```sh
 ./prove ai-check <reply> --against math/chapters/36-structures-and-blueprints/ai/byo/CONTRACT.lean

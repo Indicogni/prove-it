@@ -1,0 +1,2 @@
+theorem RingNeedsCommutativity.square_of_sum: axioms: propext (within the allow-list)
+theorem RingNeedsCommutativity.square_of_sum_comm: axioms: propext (within the allow-list)

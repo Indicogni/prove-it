@@ -1,0 +1,2 @@
+theorem MemberAxioms.four_member: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem MemberAxioms.nine_above_five: axioms: none (within the allow-list)

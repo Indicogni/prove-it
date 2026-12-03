@@ -1,0 +1,1 @@
+theorem EarlyExfalso.editor_of_revoked: axioms: sorryAx (uses sorry)

@@ -1,0 +1,2 @@
+def MidFourBv.midSafe4: axioms: propext (within this file's allow-list)
+theorem MidFourBv.midSafe4_in_range: axioms: propext, Classical.choice, Quot.sound, MidFourBv.midSafe4_in_range._native.bv_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): MidFourBv.midSafe4_in_range._native.bv_decide.ax_1)

@@ -366,6 +366,16 @@
       "version_scoped": false
     },
     {
+      "key": "rwa",
+      "id": "rwa-goal",
+      "kind": "Lean.Parser.Tactic.rwa",
+      "predicate": {},
+      "meaning": "rewrites the goal, then closes it with `assumption`; with `at h`, closes the goal with the rewritten `h` (up to computation)",
+      "territory": "a rewrite that leaves a hypothesis",
+      "fails": "without `at`: fails when no hypothesis matches the rewritten goal; with `at h`: \"Type mismatch: The rewritten hypothesis …\" when the rewritten `h` is not the goal",
+      "version_scoped": false
+    },
+    {
       "key": "funext",
       "id": "funext",
       "kind": "tacticFunext___",
@@ -830,6 +840,20 @@
       "version_scoped": false
     },
     {
+      "key": "rcases (h : e)",
+      "id": "rcases-eq",
+      "kind": "Lean.Parser.Tactic.rcases",
+      "predicate": {
+        "config": [
+          "(h : e)"
+        ]
+      },
+      "meaning": "splits the value of an expression by a pattern and names the equation `h : e = …` in each case",
+      "territory": "the `cases h : e` split written with an `rcases` pattern",
+      "fails": "fails when the pattern does not fit the expression's type",
+      "version_scoped": false
+    },
+    {
       "key": "generalize",
       "id": "induction-expr",
       "kind": "Lean.Parser.Tactic.induction",
@@ -868,6 +892,16 @@
       "territory": "whatever its expansion or elaborator does",
       "fails": "what the tactics it expands to report",
       "version_scoped": false
+    },
+    {
+      "key": "vcgen",
+      "id": "vcgen",
+      "kind": "Lean.Parser.Tactic.vcgenMacro",
+      "predicate": {},
+      "meaning": "writes the verification conditions of a Std.WP triple; with `invariants`, you name each loop invariant",
+      "territory": "Hoare triples over `Id` programs with loops (experimental lesson 22-05)",
+      "fails": "leaves the conditions it cannot discharge as goals; warns that it is experimental until `set_option experimental.vcgen true`",
+      "version_scoped": true
     }
   ]
 }

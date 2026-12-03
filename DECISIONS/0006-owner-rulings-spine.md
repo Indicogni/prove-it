@@ -189,6 +189,8 @@ Why: no exercise may need an API key, an account or a network call (§4.11, §5.
 
 Changed: CURRICULUM §4.12, "AI handoff step".
 
+**Amended 2026-12-02 by ruling 0007 #1:** in a branch capstone the canned reply answers a course-written first draft; the learner tightens it into their own `CONTRACT.lean`, judges the reply with `./prove ai-check --against` both, and the graded verdict rests on the run against their own.
+
 ### 19. One name for capstone audit logs
 
 Source: `open-capstone-essentials-integrator.md` §2 and §5. **Ruled: one file per capstone, `AUDIT-LOG/<name>-capstone.md`.**

@@ -20,8 +20,6 @@ theorem units_mod_ten (a : (ZMod 10)ˣ) : a ^ 4 = 1 := by
 
 The grader checks that your proof of `units_mod_ten` names `totient_ten` and `pow_card_eq_one`. `decide` is refused everywhere in this exercise, your helpers included: the exercise is the route through Lagrange, not a computation over the four units. A hidden check reads your helper's statement back, so it must be the claim of step 1.
 
-If you state the number of units yourself, write `Units (ZMod 10)`: the grader does not yet accept `ˣ` in your lines.
-
 The file is `math/chapters/36-structures-and-blueprints/exercises/04-ex2-units-mod-ten/UnitsModTen.lean`.
 
 Done when: `./prove check 36-04-ex2` prints "goal met: pass".

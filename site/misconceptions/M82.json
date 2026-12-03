@@ -2,7 +2,7 @@
   "v": 1,
   "id": "M82",
   "belief": "`use`, `by_contra` and `ring` are part of Lean.",
-  "truth": "They come from Mathlib; core Lean says \"unknown tactic\" [V].",
+  "truth": "They come with Mathlib (`by_contra` from Batteries, a library Mathlib builds on); core Lean says \"unknown tactic\" (`math/chapters/30-meeting-mathlib/demos/NoMathlibNoUse.lean`) [V].",
   "placements": [
     {
       "lesson": "30-01"

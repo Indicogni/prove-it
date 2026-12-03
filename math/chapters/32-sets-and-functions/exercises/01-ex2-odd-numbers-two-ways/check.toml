@@ -8,4 +8,4 @@ goal         = "pass"
 locked       = ["odds_two_ways", "evens_shift"]
 witness      = "none reason=no hypotheses: both statements are closed"
 hypotheses   = "all-used"
-tactics_deny = ["aesop", "exact?", "apply?", "hint", "decide", "simp", "simp_all", "trivial"]
+tactics_deny = ["aesop", "exact?", "apply?", "hint", "decide", "simp", "simp_all", "simpa", "grind", "try?", "trivial"]

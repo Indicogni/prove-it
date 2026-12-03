@@ -1,0 +1,4 @@
+def CastArrow.diff: axioms: none (within this file's allow-list)
+def CastArrow.refundCast: axioms: none (within this file's allow-list)
+def CastArrow.refundDirect: axioms: none (within this file's allow-list)
+def CastArrow.refundNamed: axioms: none (within this file's allow-list)

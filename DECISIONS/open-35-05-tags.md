@@ -18,3 +18,7 @@ The choice carries `misc=continuous-means-uniform` (a 35-05 local tag whose beli
 ## Request
 
 Add `{ "lesson": "35-05", "note": "revisit" }` to `site/misconceptions/M18.json` and `{ "id": "M18" }` to the 35-05 `misconceptions` list in `chapter.json`. When it lands, the 35-05 builder (or the integrator) changes the tag back to `misc=M18` and turns the `:::lean` DeltaBeforeX callout into `:::misconception M18 src=math/chapters/35-limits/demos/DeltaBeforeX.lean` (it already sits after the COMMIT reveal that tests it), and appends "Chapter applied" here.
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved: M18 has `{ "lesson": "35-05", "note": "revisit" }` and 35-05's `chapter.json` lists it; commit a's choice uses `misc=M18`, the DeltaBeforeX block is now `:::misconception M18 src=…`, and the local tag `continuous-means-uniform` is gone. Chapter applied.

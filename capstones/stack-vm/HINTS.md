@@ -36,6 +36,18 @@ The statement is `∀ p : Env × Expr, eval p.1 (opt p.2) = eval p.1 p.2 ∧ …
 ### capstone-stack-vm-fold hint 4
 The reference is `solutions/capstones/stack-vm/fold/FoldSpec.lean`, and the wrong optimizers your statement is graded against are in `solutions/capstones/stack-vm/fold/mutants/`. Reading either before you pass marks the part "passed with help".
 
+### capstone-stack-vm-refine hint 1
+Write the function that turns the production machine's array stack into the list machine's stack, prove that one pass of the loop and one step of the list machine agree through it, then that a whole program does, and conclude that `run` gives every rule's value. Then show that a pass with the operand-order bug breaks the square.
+
+### capstone-stack-vm-refine hint 2
+The array's top is its last element and the list's top is its first, so `abs` turns the array's list around. In `step_square`, `push` and `load` need one fact, what `abs` does after `push`; `bin` and `select` need a helper that says what `back?` and `pop` give when `abs a` starts with a value, and one for when `abs a` is empty. Split on `abs a` with `rcases h : abs a with …` (lesson 21-01) and use the helpers with `h`. `exec_square` is the same induction as `compile_exec`: generalize the stack. `run_refines` needs one more helper: what `answer a` is, given what `abs a` is.
+
+### capstone-stack-vm-refine hint 3
+`abs a` is `a.toList.reverse`. The library facts behind the helpers are `Array.toList_push`, `Array.toList_pop`, `Array.getLast?_toList`, `List.reverse_eq_cons_iff` and `List.reverse_eq_nil_iff`; `#check` each. The `bin` case starts `rcases h : abs a with _ | ⟨b, _ | ⟨x, rest⟩⟩`, and its last case uses the "starts with a value" helper twice, once for `a` and once for `a.pop`. `exec_square`'s step is `have hsq := step_square env i a`, `simp only [execA, exec]`, then `split`, and `rw [h] at hsq` in each case. The kill uses `Instr.bin Op.sub` on `#[5, 3]` and the empty request, closed by `decide`.
+
+### capstone-stack-vm-refine hint 4
+The reference is `solutions/capstones/stack-vm/refine/RefineVM.lean`. Reading it before you pass marks the part "passed with help".
+
 ### capstone-stack-vm-diff hint 1
 Write a generator of test cases that makes the differential test fail on every buggy machine and pass on the production one, find a case where the release candidate disagrees with `eval`, shrink it to at most three nodes, and prove both facts about it.
 

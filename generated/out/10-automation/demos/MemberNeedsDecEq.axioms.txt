@@ -1,0 +1,6 @@
+inductive MemberNeedsDecEq.Status: axioms: none (within this file's allow-list)
+def MemberNeedsDecEq.retryable: axioms: none (within this file's allow-list)
+def MemberNeedsDecEq.shouldRetry: axioms: sorryAx (uses sorry)
+def MemberNeedsDecEq.Status.code: axioms: none (within this file's allow-list)
+constructor MemberNeedsDecEq.Status.mk: axioms: none (within this file's allow-list)
+recursor MemberNeedsDecEq.Status.rec: axioms: none (within this file's allow-list)

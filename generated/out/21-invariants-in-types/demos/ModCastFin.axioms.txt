@@ -1,0 +1,3 @@
+theorem ModCastFin.same_slot_cast: axioms: sorryAx (uses sorry)
+theorem ModCastFin.same_slot_ext: axioms: none (within this file's allow-list)
+theorem ModCastFin.same_slot_inj: axioms: none (within this file's allow-list)

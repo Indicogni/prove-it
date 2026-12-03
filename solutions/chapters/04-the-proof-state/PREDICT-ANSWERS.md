@@ -24,7 +24,7 @@ answer: y) An error: `exact hq` is tried on p, the first goal.
 - z: `exact hq` proves one statement, q, and no tactic in this chapter acts on every open goal at once. Here it meets p alone, and does not fit it.
 
 **04-02-b.** The goal is signedIn ∧ verified ∧ member. The context holds a proof of each part. You type `constructor`. How many goals are open right after it?
-answer: {{fact 04-the-proof-state/examples/ShareBoth#t1 goals_after}}
+answer: 2
 
 
 ## 04-03 · Working backward: intro and apply
@@ -36,7 +36,7 @@ answer: y) A type mismatch: `commentRule` is a function still waiting for two pr
 - z: `exact commentRule` does fail, but not for that reason. A proof may start from the goal and ask what would prove it; this lesson is about the move that does exactly that.
 
 **04-03-b.** The goal is canPublish. The context holds `publishRule : canView → verified → signedIn → canPublish` and a proof of each of its conditions. You type `apply publishRule`. How many goals are open right after it?
-answer: {{fact 04-the-proof-state/examples/CommentRule#p1 goals_after}}
+answer: 3
 
 
 ## 04-04 · Working forward: have, show and suffices

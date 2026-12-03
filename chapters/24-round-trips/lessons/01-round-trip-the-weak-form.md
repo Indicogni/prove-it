@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: []
+constructs: [UInt8.ofNat, UInt8.toNat_ofNat', List.take, List.take_length]
 requires: []
 lens: both
 lab: proof-theater
@@ -49,7 +49,7 @@ def decodeExact : List UInt8 → Option (List UInt8)
   | len :: bytes => if bytes.length = len.toNat then some bytes else none
 ```
 
-A **buffer** here is the whole byte string handed to a decoder at once. The proofs about both decoders read the length byte back with one bridge fact: `UInt8.ofNat` keeps `n` modulo 256, and `toNat` reads it back, so a number below 256 survives the trip (`demos/ByteBasics.lean`):
+A **buffer** here is the whole byte string handed to a decoder at once. The proofs about both decoders read the length byte back with one bridge fact: {{name UInt8.ofNat}} keeps `n` modulo 256, and `toNat` reads it back, so a number below 256 survives the trip (`demos/ByteBasics.lean`):
 
 ```lean src=chapters/24-round-trips/demos/ByteBasics.lean
 theorem toNat_lenByte (n : Nat) (h : n < 256) : (UInt8.ofNat n).toNat = n := by
@@ -130,7 +130,7 @@ A **byte** is a whole number from 0 to 255: eight bits, eight binary digits, giv
 `UInt8.ofNat n` keeps the remainder of `n` divided by 256 (`%` is "mod", from chapter 01). Reading the byte back: `UInt8.ofNat 255` gives {{fact 24-round-trips/demos/ByteBasics#ofNat255 eval}}, `UInt8.ofNat 256` gives {{fact 24-round-trips/demos/ByteBasics#ofNat256 eval}}, and `UInt8.ofNat 300` gives {{fact 24-round-trips/demos/ByteBasics#ofNat300 eval}}. Arithmetic on bytes wraps the same way: `(255 : UInt8) + 1` is {{fact 24-round-trips/demos/ByteBasics#wrapAdd eval}}. Nothing fails and nothing warns.
 :::
 
-The library names the decoders and the proofs use, with the types Lean prints for them (`demos/CheckCards.lean`). Read past the parts that look odd: `.{u}` and `{α : Type u}` say that a function works for lists of any type, and the prime in `UInt8.toNat_ofNat'` is part of the name.
+The library names the decoders and the proofs use, with the types Lean prints for them (`demos/CheckCards.lean`). Read past the parts that look odd: `.{u}` and `{α : Type u}` say that a function works for lists of any type, and the prime in {{name UInt8.toNat_ofNat'}} is part of the name.
 
 ```lean src=chapters/24-round-trips/demos/CheckCards.lean
 /-- info: UInt8.ofNat (n : Nat) : UInt8 -/
@@ -161,7 +161,7 @@ info: ite_eq_left.{u} {c : Prop} {h : Decidable c} (hc : c) {α : Sort u} {t e :
 #check ite_eq_left
 ```
 
-`List.take n xs` is the first `n` items of `xs`, and its result is a plain `List`, not an `Option`: when `xs` holds fewer than `n` items, it returns all of them. It has no way to say "not enough". `UInt8.toNat_ofNat'` is the remainder rule as a theorem (`2 ^ 8` is read "two to the power eight"). `List.take_length` says that taking as many items as a list has gives the list back. `ite_eq_left` says that an `if` whose condition holds equals its first branch; give it a proof of the condition.
+`List.take n xs` is the first `n` items of `xs`, and its result is a plain `List`, not an `Option`: when `xs` holds fewer than `n` items, it returns all of them. It has no way to say "not enough". `UInt8.toNat_ofNat'` is the remainder rule as a theorem (`2 ^ 8` is read "two to the power eight"). {{name List.take_length}} says that taking as many items as a list has gives the list back. `ite_eq_left` says that an `if` whose condition holds equals its first branch; give it a proof of the condition.
 
 `toNat_lenByte` takes two explicit arguments, a number `n` and a proof `h` that it is below 256, and gives back that the byte read back is `n`. Its proof applies the remainder rule, then `omega`:
 

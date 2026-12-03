@@ -1,0 +1,3 @@
+def PartialRfl.collatzNext: axioms: none (within this file's allow-list)
+opaque PartialRfl.collatzSteps: axioms: none (within this file's allow-list)
+theorem PartialRfl.collatzSteps_one: axioms: sorryAx (uses sorry)

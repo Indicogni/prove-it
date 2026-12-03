@@ -1,0 +1,8 @@
+inductive EvInductOnNumber.Ev: axioms: none (within this file's allow-list)
+theorem EvInductOnNumber.ev_double_on_n: axioms: sorryAx (uses sorry)
+constructor EvInductOnNumber.Ev.add_two: axioms: none (within this file's allow-list)
+recursor EvInductOnNumber.Ev.rec: axioms: none (within this file's allow-list)
+constructor EvInductOnNumber.Ev.zero: axioms: none (within this file's allow-list)
+constructor EvInductOnNumber.Ev.below.add_two: axioms: none (within this file's allow-list)
+recursor EvInductOnNumber.Ev.below.rec: axioms: none (within this file's allow-list)
+constructor EvInductOnNumber.Ev.below.zero: axioms: none (within this file's allow-list)

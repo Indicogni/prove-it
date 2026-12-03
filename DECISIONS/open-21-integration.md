@@ -56,3 +56,12 @@ All commands from the repository root on 2026-12-02, real tree unless a scratch 
 - §1 is escalated again, with the five blocking rows and the 10 item ids in one table (`open-21-registry.md`, "Round 2: the rows that block, exactly").
 - §2: review round 2 asked for author refutations of the `default` variants of `21-03-ex1` and `21-04-ex2`. No honest one exists, and one that does not mention the definition would game the guard; the reasons are in the round 2 addendum of `open-21-03-vacuity-fin-result.md`. The request stands.
 - §5 applied by the chapter (schedule row of 21-03), for the integrator to confirm.
+
+## Integrator, branch fixes (2026-12-02)
+
+§3, §4: 21-05 is now "Inside or beside the type", slug `inside-or-beside-the-type` (chapter.json, front matter, file name, the chapter's PREDICT/README/HINTS/CONCEPTS headings, CURRICULUM); the old slug is in `site/redirects.old.json`; `generated/short-urls.json` regenerated. §5: the 21-03 row edit is confirmed (`CoeFun`, `CoeSort` stay out of the row; the row now also carries `↑` again at 31-02 on the math paths). `abbrev` has a reading-only row at 21-02. §6: chapter 05's choice commits now put the correct answer at A, B, C and D (2, 3, 4, 1 of 10), and `site/lib/lint.mjs` `lintAnswerPositions` warns when one letter holds most of a chapter's correct answers (it currently warns for chapters 00, 03, 04, 06, 07, 09, 10, 11, 20, 22, 25, 26, 32 and 36).
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: landed (open-21-registry.md resolution).
+- §2: `./prove dev vacuity` reports "not applicable" (exit 0) when a variant does not elaborate (`default` at `Fin cap`, `NonEmptyList α`; an ill-typed identity) and when the argument type depends on the definition's own parameters. `./prove dev vacuity 21-03-ex1 21-04-ex2 21-gate` exits 0.

@@ -5,4 +5,4 @@
 # Both claims are true; both tools fail. The sidecar expects the first failure; the output shows
 # both.
 # linarith failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
-expect = "error unclassified linarith failed"
+expect = "error linarith-failed"

@@ -1,0 +1,5 @@
+theorem DecideLimits.dvd_by_decide: axioms: propext (within this file's allow-list)
+theorem DecideLimits.dvd_by_norm_num: axioms: propext (within this file's allow-list)
+theorem DecideLimits.dvd_refl_by_decide: axioms: sorryAx (uses sorry)
+theorem DecideLimits.not_prime_by_decide: axioms: propext, sorryAx (uses sorry)
+theorem DecideLimits.not_prime_by_norm_num: axioms: propext (within this file's allow-list)

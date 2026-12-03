@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "_comment": "Selftest row 282: an item that only an also_introduced_in entry names reaches dev constructs (rowsWithAlso); unregistered, it is reported at that entry's lesson.",
+  "rows": [
+    {"lesson": "05-01", "package": "core", "items": ["∧"], "text": "planted",
+     "also_introduced_in": [{"lesson": "05-02", "paths": ["essentials"], "items": ["zz-also"]}]}
+  ]
+}

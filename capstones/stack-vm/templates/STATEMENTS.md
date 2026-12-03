@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Statements
 
-One block per locked theorem of part `vm`, and one per clause of your `spec` in part `fold`. Fill in all four lines. The English comes first: write it as you would explain the claim to a colleague who does not read Lean, then check that the Lean says the same, word for word. The last line is the reason the statement says something: the wrong version it rejects, and the theorem or the grader run that shows it.
+One block per locked theorem of parts `vm` and `refine`, and one per clause of your `spec` in part `fold`. Fill in all four lines. The English comes first: write it as you would explain the claim to a colleague who does not read Lean, then check that the Lean says the same, word for word. The last line is the reason the statement says something: the wrong version it rejects, and the theorem or the grader run that shows it.
 
 The `RUBRIC.md` skills this file shows: **intent** (the English matches the Lean) and **acceptance** (every statement rejects something plausible).
 
@@ -28,6 +28,21 @@ The `RUBRIC.md` skills this file shows: **intent** (the English matches the Lean
 ### `optimize_sound`, `pipeline_correct`, and the two kills
 
 One block each, as above. For a kill, the "wrong version" line says which statement it shows to be strong, and against what.
+
+---
+
+### `step_square`
+
+- **In English:** for every request, every instruction, every array stack and the list stack it stands for, …
+- **In Lean:** `theorem step_square (env : Env) (i : Instr) (a : Array Int) (stk : Stack) (h : abs a = stk) : …`
+- **Wrong version it rejects:** the pass it is false for (by name), and the kill in `refine/RefineVM.lean` that proves it; the witness that shows its hypothesis can hold.
+- **Why that wrong version is plausible:**
+
+---
+
+### `exec_square`, `run_refines`, `run_correct`
+
+One block each, as above. For `run_refines`, say in English what `single` adds: when does the list machine leave a value and `run` still answer `none`?
 
 ---
 

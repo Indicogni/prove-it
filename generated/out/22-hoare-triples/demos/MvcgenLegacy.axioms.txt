@@ -1,0 +1,3 @@
+def MvcgenLegacy.totalLatency: axioms: propext (within this file's allow-list)
+theorem MvcgenLegacy.totalLatency_spec: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem MvcgenLegacy.totalLatency_spec_vcgen: axioms: propext, sorryAx, Quot.sound (uses sorry)

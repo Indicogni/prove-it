@@ -1,0 +1,8 @@
+inductive ReprMissing.Session: axioms: none (within this file's allow-list)
+def ReprMissing.current: axioms: none (within this file's allow-list)
+def ReprMissing.revokedOne: axioms: none (within this file's allow-list)
+def ReprMissing.Session.expired: axioms: none (within this file's allow-list)
+def ReprMissing.Session.loggedIn: axioms: none (within this file's allow-list)
+constructor ReprMissing.Session.mk: axioms: none (within this file's allow-list)
+recursor ReprMissing.Session.rec: axioms: none (within this file's allow-list)
+def ReprMissing.Session.revoked: axioms: none (within this file's allow-list)

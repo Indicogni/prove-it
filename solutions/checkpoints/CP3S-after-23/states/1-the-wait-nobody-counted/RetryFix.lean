@@ -5,7 +5,8 @@
 Checkpoint CP3-S, states task 1. `attempt/RetryAttempt.lean` tries this statement with an
 invariant that Lean refuses at one obligation. Here you prove the same statement, with an invariant
 of your own. It says nothing about the request itself, about whether the loop stops, or about a
-backoff that grows from one attempt to the next.
+backoff that grows from one attempt to the next. `backoffWait_total`, at the end, is about the
+release that doubles the backoff, shipped as a Lean `for` loop.
 -/
 namespace RetryFix
 
@@ -135,6 +136,33 @@ def retryAll : Cmd Retry :=
   Cmd.loop (fun s => s.tries < s.limit)
     (Cmd.assign fun s => { s with tries := s.tries + 1, waited := s.waited + 250 })
 
+/-- The library's next release doubles the backoff: 250 ms before the first attempt, 500 ms before
+the second, 1000 ms before the third, and so on. This version ships as Lean code, not as a model in
+the tiny language: a `for` loop over the attempt numbers `0, 1, …, limit - 1`, for a request that
+fails every time, that returns the milliseconds slept. -/
+def backoffWait (limit : Nat) : Nat := Id.run do
+  let mut waited := 0
+  for i in List.range limit do
+    waited := waited + 250 * 2 ^ i
+  return waited
+
+-- >>> GAP helpers (read-state): state and prove the lemmas your proof of `backoffWait_total` uses.
+/-- Step one: the loop is a fold over the attempt numbers. -/
+theorem backoffWait_eq_foldl (limit : Nat) :
+    backoffWait limit = (List.range limit).foldl (fun w i => w + 250 * 2 ^ i) 0 := by
+  simp [backoffWait]
+
+/-- Step two: the fold from 0 over the first `n` attempt numbers. The new attempt joins at the end
+of `List.range`, so the claim from 0 is enough and nothing needs generalizing. -/
+theorem foldl_backoff (n : Nat) :
+    (List.range n).foldl (fun w i => w + 250 * 2 ^ i) 0 + 250 = 250 * 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    rw [List.range_succ, List.foldl_append, List.foldl_cons, List.foldl_nil]
+    omega
+-- <<< GAP helpers
+
 /-- Started with no attempt made and nothing slept, a call that gives up has made every attempt
 allowed and has slept 250 ms for each. -/
 theorem retryAll_waits :
@@ -160,5 +188,12 @@ theorem retryAll_waits_witness :
         = 250 * ({ tries := 3, limit := 3, waited := 750 } : Retry).limit :=
   retryAll_waits.holds 10 { tries := 0, limit := 3, waited := 0 } { tries := 3, limit := 3, waited := 750 }
     ⟨rfl, rfl⟩ (by decide)
+
+/-- With the doubling backoff, a call that gives up after `limit` attempts has slept 250 ms less
+than `250 * 2 ^ limit`: 250 + 500 + 1000 = 1750 for 3 attempts, against 2000. -/
+theorem backoffWait_total (limit : Nat) : backoffWait limit + 250 = 250 * 2 ^ limit := by
+  -- >>> GAP g2 (read-state): prove the total wait of the shipped loop
+  rw [backoffWait_eq_foldl, foldl_backoff]
+  -- <<< GAP g2
 
 end RetryFix

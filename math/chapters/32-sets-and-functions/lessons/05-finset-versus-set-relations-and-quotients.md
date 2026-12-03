@@ -246,7 +246,7 @@ Why build a new type at all? For remainders you could pick one number per class,
 #check class_eq_iff
 ```
 
-Three names connect elements and classes. `Quotient.mk` sends an element to its class; `Quotient.sound` turns "related" into "same class", and `Quotient.exact` goes back:
+Three names connect elements and classes. `Quotient.mk` sends an element to its class; `Quotient.sound` turns "related" into "same class", and {{name Quotient.exact}} goes back:
 
 ```lean
 /-- info: @Quotient.mk : {α : Sort u_1} → (s : Setoid α) → α → Quotient s -/
@@ -335,7 +335,7 @@ def rem5 : Quotient (modSetoid 5) → ℕ :=
 #eval rem5 (Quotient.mk (modSetoid 5) 12)
 ```
 
-To prove something about **every** class, `Quotient.ind` says it is enough to prove it for the class of every element: `Quotient.mk` is onto.
+To prove something about **every** class, {{name Quotient.ind}} says it is enough to prove it for the class of every element: `Quotient.mk` is onto.
 
 ```lean
 /-- info: Quotient.ind : (∀ (a : α), p (Quotient.mk s a)) → ∀ (q : Quotient s), p q -/
@@ -351,7 +351,7 @@ Sources for this section: `demos/QuotientParts.lean`, `demos/ClassAsSet.lean`, `
 
 ### Which axiom each step used
 
-The equation of classes rests on one axiom, `Quot.sound`, an axiom of Lean's quotient types: related elements have equal classes. `Quot.sound` appeared first inside `Set.ext` ({{lesson 32-01}}); quotients bring no new axiom, only the place where it lives. Here is one small theorem per kind of step the chapter took, each of which only applies the library result named beside it:
+The equation of classes rests on one axiom, `Quot.sound`, an axiom of Lean's quotient types: related elements have equal classes. `Quot.sound` appeared first inside {{name Set.ext}} ({{lesson 32-01}}); quotients bring no new axiom, only the place where it lives. Here is one small theorem per kind of step the chapter took, each of which only applies the library result named beside it:
 
 | Step | Where | Library result | Axioms |
 |---|---|---|---|

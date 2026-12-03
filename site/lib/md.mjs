@@ -24,7 +24,7 @@
 //   figure(id, kv, o)              -> html       (:::figure)
 //   misconception(id, o)           -> { belief, truth } | null
 //   tactic(name, o) / name(c, o)   -> { href, title } | null  ({{tactic}}, {{name}})
-//   time(chapter, lens, o)         -> string     ({{time NN code|math|both}})
+//   time(chapter, lens, o)         -> string     ({{time NN code|math|both}}; {{time CPn}} passes lens null)
 //   live(key, decl, o)             -> html       ({{live}})
 //   version(what, o)               -> string     ({{version}}, {{date build}})
 //   lesson(id)                     -> { href, title } | null
@@ -35,7 +35,7 @@
 //   base                           the site base path, default /learn/prove-it/
 //   collect                        object that receives commits, cards, fences, directives, allows, subs
 
-import { escapeHtml, glyphs, codeGlyphs, glyphAt, highlightLabelled } from './lean-highlight.mjs';
+import { escapeHtml, glyphs, codeGlyphs, glyphAt, highlightLabelled, emojiWords } from './lean-highlight.mjs';
 
 export { escapeHtml };
 
@@ -262,6 +262,8 @@ export function renderInline(s, ctx = {}, line) {
         i = e + 3;
         continue;
       }
+      // the bounds of a table generated from ai/TAXONOMY.md (scripts/ci/taxonomy.mjs): invisible
+      if (e > 0 && /^\/?taxonomy\b/.test(body)) { i = e + 3; continue; }
     }
     if (c === '<' && /^<\/?[A-Za-z!][^>]*>/.test(s.slice(i))) err('raw HTML is not allowed in lesson markdown', line);
     out += escapeHtml(c);
@@ -320,8 +322,9 @@ function substitute(expr, ctx, line, block) {
       // {{output <key> lean}} shows only Lean's own messages, without the checker's lines (open-04-output-wrapper).
       const lean = kind === 'output' && parts.length === 3 && field === 'lean';
       const bad = lean ? null : need(2, kind === 'output' ? 'one key, optionally followed by lean' : 'one key'); if (bad) return bad;
-      // Inside a sentence (a card's q or a), {{output <key> lean}} quotes Lean's first message (open-11-integrator-requests §5).
-      if (!block && lean && ctx.outputInline) return ctx.outputInline(key, { line }) ?? '';
+      // Inside a sentence (a card's q or a), {{output <key>}} and {{output <key> lean}} quote Lean's first
+      // message (open-11-integrator-requests §5, open-24-engine-messages §5).
+      if (!block && kind === 'output' && ctx.outputInline) return ctx.outputInline(key, { line }) ?? '';
       if (!block) return fail(`{{${kind}}} must stand on its own line${kind === 'output' ? ' (inside a card, write {{output <key> lean}})' : ''}`);
       const f = ctx[kind];
       if (!f) return fail(`${kind} is not available here`);
@@ -348,7 +351,15 @@ function substitute(expr, ctx, line, block) {
     }
     case 'time': {
       // {{time NN code|math|both}}: the generated core time of a chapter for one lens (§3.4).
-      const bad = need(3, 'a chapter number and a lens (code, math or both)'); if (bad) return bad;
+      // {{time CPn}}: the generated time of a checkpoint, the sum of its parts' own estimates
+      // (DECISIONS/open-CP3M-requests §9), so a set's README quotes the figure its page shows.
+      if (parts.length === 2) {
+        if (!/^CP\d+(-[SM])?$/.test(key)) return fail(`{{time}} with one argument takes a checkpoint ID (CP1, CP2, CP3-S, …): {{${expr}}}`);
+        const v = ctx.time ? ctx.time(key, null, { line }) : null;
+        if (v === null || v === undefined) return fail(`no generated time for checkpoint ${key}`);
+        return `<span class="fact" data-time="${escapeHtml(key)}">${escapeHtml(v)}</span>`;
+      }
+      const bad = need(3, 'a chapter number and a lens (code, math or both), or one checkpoint ID'); if (bad) return bad;
       if (!/^\d\d$/.test(key) || !['code', 'math', 'both'].includes(field)) return fail(`{{time}} takes a chapter number and code, math or both: {{${expr}}}`);
       const v = ctx.time ? ctx.time(key, field, { line }) : null;
       if (v === null || v === undefined) return fail(`no generated time for chapter ${key}`);
@@ -461,6 +472,24 @@ export function parseCard(text, line0, err = NOOP) {
 }
 
 const BAND_LABEL = { exact: 'Exactly right', close: 'Within 10 %', low: 'Under by more than half', high: 'More than double', other: 'Anything else' };
+// Below zero "half" and "double" read the wrong way; the bands are distances there (open-33-02-requests §3).
+const BAND_LABEL_NEG = { low: 'Below it by more than half its size', high: 'Above it by more than its size' };
+
+/**
+ * The band of a whole-number guess, by distance so that it reads the same way for a negative answer:
+ * exact; close (within 10 % of the answer's size); low (below it by more than half its size); high
+ * (above it by more than its size); other. For an answer of 0 or more this is the old rule (low under
+ * half, high over double). course.js bandFor is a copy of it.
+ */
+export function bandOf(guess, answer) {
+  const g = Number(guess), a = Number(answer);
+  if (g === a) return 'exact';
+  const d = Math.abs(g - a), m = Math.abs(a);
+  if (d <= m * 0.1) return 'close';
+  if (g < a && d > m / 2) return 'low';
+  if (g > a && d > m) return 'high';
+  return 'other';
+}
 
 /**
  * Can some whole-number guess land in this band (course.js bandFor: exact, then within 10 %, then
@@ -475,8 +504,8 @@ export function bandReachable(band, answer) {
   if (band === 'exact' || band === 'low' || band === 'high') return true;
   if (band === 'close') return Math.floor(Math.abs(a) * 0.1) >= 1;
   if (band === 'other') {
-    const lo = Math.min(a / 2, a * 2), hi = Math.max(a / 2, a * 2);
-    for (let g = Math.ceil(lo); g <= Math.floor(hi); g++) if (g !== a && !close(g) && !(g < a / 2) && !(g > a * 2)) return true;
+    const m = Math.abs(a);
+    for (let g = Math.ceil(a - m / 2); g <= Math.floor(a + m); g++) if (bandOf(g, a) === 'other') return true;
     return false;
   }
   return true;
@@ -505,7 +534,7 @@ function renderCommit(c, ctx) {
     attrs.push(`data-answer="${escapeHtml(c.answer ?? '')}"`);
     if (c.exact) attrs.push('data-exact=""');
     body = `<p class="numhint">Your answer is a whole number.</p>`;
-    const label = (b) => (b === 'close' && c.exact ? 'Within 10 %, but not exact' : BAND_LABEL[b]);
+    const label = (b) => (b === 'close' && c.exact ? 'Within 10 %, but not exact' : Number(c.answer) < 0 && BAND_LABEL_NEG[b] ? BAND_LABEL_NEG[b] : BAND_LABEL[b]);
     // The exact explanation shows; the band the learner hit is copied beside it (course.js); every
     // other band waits behind "Other answers". A band no whole number can reach is left out.
     const reach = (b) => bandReachable(b, c.answer);
@@ -529,9 +558,9 @@ function renderCommit(c, ctx) {
 /* ------------------------------------------------------------------ */
 
 export const DIRECTIVES = ['reveal', 'fold', 'math', 'lean', 'misconception', 'paper', 'read-the-error', 'not-proved', 'built-but',
-  'familiar', 'from-code', 'from-math', 'deeper', 'preview', 'two-handed', 'lab', 'state', 'steps', 'tree', 'figure', 'exercises', 'expected', 'workbench', 'instances'];
+  'familiar', 'from-code', 'from-math', 'deeper', 'preview', 'two-handed', 'lab', 'state', 'steps', 'tree', 'figure', 'exercises', 'expected', 'workbench', 'instances', 'deps'];
 /** §3.2: these have no body and no closing :::. `:::workbench` embeds the reference page's editor card. */
-export const SELF_CLOSING = new Set(['exercises', 'expected', 'state', 'figure', 'workbench', 'instances']);
+export const SELF_CLOSING = new Set(['exercises', 'expected', 'state', 'figure', 'workbench', 'instances', 'deps']);
 /** Retired names from the draft and the TLA+ course, with the directive that replaced them. */
 const RETIRED = { 'did-not-show': 'not-proved', 'doesnt-buy': 'not-proved scope=system', 'first-time': 'a first-time lesson NN-00 (§2.7)', tlc: 'lean', lying: 'built-but' };
 
@@ -663,6 +692,12 @@ function renderDirective(name, argStr, bodyLines, line, ctx) {
       if (!ctx.instances) { err('instance-search trees are not available here', line); return ''; }
       return ctx.instances(pos[0], kv, o) || '';
     }
+    case 'deps': {
+      // :::deps <key> [stage=N]: one stage of generated/deps/<key>.json (Blueprint Viewer data), default the last.
+      if (!pos[0]) { err(':::deps needs a blueprint key (generated/deps/<key>.json)', line); return ''; }
+      if (!ctx.deps) { err('blueprint data is not available here', line); return ''; }
+      return ctx.deps(pos[0], { ...o, kv }) || '';
+    }
     case 'workbench':
       // The editor workbench card, from one source (site/pages/workbench.md) shared with the reference page.
       if (!ctx.workbench) { err('the workbench card is not available here', line); return ''; }
@@ -740,7 +775,7 @@ function renderBlocks(lines, ctx) {
       while (!text.includes('-->') && j + 1 < lines.length) text += '\n' + lines[++j];
       const body = text.replace(/^<!--/, '').replace(/-->[\s\S]*$/, '').trim();
       if (/^lint-allow:/.test(body)) { if (col) (col.allows ||= []).push({ line: L(i), text: body }); }
-      else if (!/^SPDX-License-Identifier:/.test(body)) err('HTML comments other than SPDX and lint-allow markers are not allowed', L(i));
+      else if (!/^SPDX-License-Identifier:/.test(body) && !/^\/?taxonomy\b/.test(body)) err('HTML comments other than SPDX, lint-allow and taxonomy markers are not allowed', L(i));
       i = j + 1;
       continue;
     }
@@ -772,10 +807,22 @@ function renderBlocks(lines, ctx) {
         if (lang && !FENCES.includes(lang)) err(`code fence language "${lang}" is not one of ${FENCES.join(', ')}, commit, card`, L(start));
         if (!lang) err(`code fence needs a language (${FENCES.join(', ')})`, L(start));
         const isLean = lang === 'lean';
+        // lines=A-B with no body: an excerpt of the src file, read by the build, so it stays verbatim
+        // (open-30-requests §16.2: a shorter part of a long pinned trace).
+        let src0 = code;
+        if (isLean && info.kv.lines !== undefined) {
+          const lm = /^(\d+)-(\d+)$/.exec(info.kv.lines);
+          if (!info.kv.src) err('lines= needs src=<path>', L(start));
+          else if (code.trim()) err('a lean fence with lines= takes its text from src=; leave its body empty', L(start));
+          else if (!lm || Number(lm[1]) < 1 || Number(lm[2]) < Number(lm[1])) err(`lines=${info.kv.lines}: write lines=<first>-<last>`, L(start));
+          else if (!ctx.excerpt) err('excerpts are not available here', L(start));
+          else src0 = ctx.excerpt(info.kv.src, Number(lm[1]), Number(lm[2]), L(start)) ?? '';
+        }
         // Lean: course labels (-- @at s1 -- @safe) become SAFE/CHOICE badges and never reach the copy text.
-        const hl = isLean ? highlightLabelled(code) : null;
+        const hl = isLean ? highlightLabelled(src0) : null;
         const text = isLean ? hl.text : lang === 'toml' ? code : substituteData(code, ctx, L(start));
-        const html = isLean ? hl.html : escapeHtml(text);
+        // Emoji in Lean's pinned output show as words; the copy text keeps them (open-30-requests §16.2).
+        const html = emojiWords(isLean ? hl.html : escapeHtml(text));
         const label = { lean: 'Lean', toml: 'toml', sh: 'shell', text: 'text' }[lang] || lang;
         const src = info.kv.src ? `<span class="code-src">${escapeHtml(info.kv.src)}</span>` : '';
         out += `<div class="code" data-lang="${escapeHtml(lang)}"><div class="codebar"><span class="code-lang">${label}</span>${src}` +

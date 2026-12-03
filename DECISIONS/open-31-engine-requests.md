@@ -61,3 +61,12 @@ Status: open (integrator for `generated/lean-kinds.json`; engine owner for the k
 **What the chapter does now.** Nothing in chapter 31 tells learners to run `--list`.
 
 **Request.** Make `--list` read-only, or document that it sets the path.
+
+## Integrator, branch fixes (2026-12-02)
+
+§5 (`^`) resolved: `^` (`«term_^_»`) now has a math-package row at 30-01 on `math`, `math-express` and `mastery-math` (`generated/schedule.constructs.json`, registry entry `pow-math` with its demo in `tools/registry/math/Constructs.lean`), so check 12 accepts it in learner lines from 30-01 on every math path; the core paths keep 23-00/23-01. Learner walk: `30-03-ex2` with `rw [add_comm (b ^ 2) (a ^ 2)]` passes ("tactics within the 30-03 policy"). §4(b): the CI `math` job now elaborates every math reference and runs the math attacks. Chapter applied.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: math kinds `linarith-failed`, `positivity-failed`, `ring-failed`, `tauto-failed`, `interval-cases-failed` are generated from `tools/registry/math/Kinds.lean`, and `needs-noncomputable` from core; the eleven demos and the CP3-M attempt that pinned `error unclassified …` now name their kinds and pass.
+- §4 (a): resolved (`ℕ`/`ℤ` in the vacuity guard). §6: `./prove path <name> --list` only lists; it never sets the path.

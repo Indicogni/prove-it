@@ -1,0 +1,8 @@
+inductive ExprTree.Expr: axioms: none (within this file's allow-list)
+constructor ExprTree.Expr.add: axioms: none (within this file's allow-list)
+def ExprTree.Expr.ctorElimType: axioms: none (within this file's allow-list)
+constructor ExprTree.Expr.mul: axioms: none (within this file's allow-list)
+constructor ExprTree.Expr.num: axioms: none (within this file's allow-list)
+recursor ExprTree.Expr.rec: axioms: none (within this file's allow-list)
+theorem ExprTree.Expr.brecOn.eq: axioms: none (within this file's allow-list)
+def ExprTree.Expr.brecOn.go: axioms: none (within this file's allow-list)

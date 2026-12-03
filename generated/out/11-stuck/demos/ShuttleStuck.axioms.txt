@@ -1,0 +1,2 @@
+def ShuttleStuck.departure: axioms: none (within this file's allow-list)
+theorem ShuttleStuck.departure_ne_ten: axioms: sorryAx (uses sorry)

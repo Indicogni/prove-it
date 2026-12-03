@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Gate 20, statements supplied (CURRICULUM.md: "statements supplied"). Graded at lesson 20-05.
-# Library constants wait for DECISIONS/open-20-requests.md §3, so search is on.
+# Library constants: the chapter's construct rows (DECISIONS/open-20-requests.md §3); search is off.
 expect     = "sorry collect_fold collect_append_single parse_render parse_ok_valid parse_render_bad_port collect_port"
 goal       = "pass"
 locked     = ["collect_fold", "collect_append_single", "parse_render", "parse_ok_valid", "parse_render_bad_port", "collect_port"]
@@ -10,5 +10,4 @@ hypotheses = "all-used"
 axioms     = "standard"
 hidden     = "Hidden.lean"
 banned     = "gate"
-search     = true # constants wait for DECISIONS/open-20-requests.md §3
 tactics_deny = ["grind"]

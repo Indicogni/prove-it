@@ -28,3 +28,11 @@ Status: open (site owner: §1 and §2; engine owner: §3). Not blocking: the cha
 **What the chapter does now.** Every `:::read-the-error` in 35 uses a core kind (`unsolved-goals`, `type-mismatch`, `app-type-mismatch`, `unknown-identifier`). The `linarith` failure is not quoted.
 
 **Request.** A math-package kind `linarith-failed` (text prefix "linarith failed to find a contradiction"), with a probe in the math registry's kind demos, so a math chapter can declare it. Optional: `positivity-failed` ("failed to prove positivity").
+
+## Site owner, 2026-12-02 (branch round): resolution
+
+§1 landed: the Quantifier Game has an ε–N mode (`site/lib/epsn.mjs`, exact rationals; `mountEps` in `quantifier-game.js`). The learner answers each tolerance with N, and the lab searches every n from N to N + 2000 and the powers of 2 and 10 beyond for one that breaks it. A model `labs/models/quantifier-game/35-limits/eps-n.json` holds `recip`, `spike-mean` and `alt`, each naming its theorem (`RecipLimit.lean#recip_tendsTo_zero`, `SpikeSettles.lean#spikeMean_tendsTo`, `NeverSettles.lean#alt_not_tendsTo`); the build checks the theorem exists and is a `¬` statement exactly when the claim is false. Chapter restore: `:::lab quantifier-game model=35-limits/eps-n …` at the insertion point named above (35-00) and in 35-01. §2 landed: rows for `ε` `\epsilon`, `δ` `\delta`, `∀ᶠ` and `ᶠ` `\^f`, `⨆` `\supr`, `₁` `\1`, `₂` `\2` (all confirmed in the editor table), and `|` read "the absolute value of" only directly before a term (never a `match`, `rcases` or `||` bar); its input hint is the ASCII bar.
+
+## Chapter applied (fixer round 3, 2026-12-02)
+
+§1: 35-00 places `:::lab quantifier-game model=35-limits/eps-n` right after figure I3506 in "The order of the moves", with I3506 kept as the static fallback; front matter `lab: quantifier-game`, `lab_model: 35-limits/eps-n`; the `chapter.json` `labs` line no longer records a tier-2 cut. 35-01 does not take the lab: it is stamped at the 45-minute cap, and a trial placement in "Who chooses what" raised its reading floor to 49 ("minutes: 45 is below the reading-time floor of 49 … 2 labs x 3"); its Proof Theater stays its only lab, and 35-00 is where the game is played. §2: 35-04 now says "to type it, write `\forall` and then `\^f`" in place of "copy it from `examples/EventuallyBoth.lean`". §3 stays open.

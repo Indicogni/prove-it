@@ -24,4 +24,7 @@ banned                  = "gate"
 # library routes are refused file-wide; the reference needs none of them. The list refuses only the
 # names on it; the request asks for a check on the elaborated proof term (blocking the certificate claim).
 constructs_deny         = ["Filter.Tendsto.add", "Filter.Tendsto.mul", "Filter.Tendsto.sub", "Filter.Tendsto.const_mul", "Filter.Tendsto.mul_const", "Filter.Tendsto.add_const", "Filter.Tendsto.const_add", "tendsto_add", "tendsto_mul", "continuous_add", "continuous_mul", "Continuous.tendsto", "Continuous.add", "Continuous.mul", "Filter.Tendsto.prodMk_nhds", "Filter.Tendsto.comp", "Filter.Tendsto.neg", "Filter.Tendsto.add_add", "tendsto_finsetSum", "tendsto_finsetProd", "tendsto_multiset_sum", "tendsto_multiset_prod", "tendsto_list_sum", "tendsto_list_prod", "Fintype.sum_bool", "Fintype.prod_bool"]
+# `fun_prop` (35-05, fixer round 3) proves the continuity of addition or multiplication without the
+# denied `Continuous.add`/`Continuous.mul` names, so it is refused here.
+tactics_deny            = ["fun_prop"]
 constructs_deny_reason  = "prove the law from your definition by hand; the library's limit algebra skips the budget"

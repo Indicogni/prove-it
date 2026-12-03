@@ -21,3 +21,7 @@ Commit choices and feedback keep `{{fact …}}` and `{{name …}}`, because a Le
 ## Request
 
 Resolve `{{fact <key> <field>}}` and `{{name <Const>}}` (as plain code) in `PREDICT.md` and `PREDICT-ANSWERS.md`, the way the site build resolves them, or strip the directive to its rendered text. A `dev gen --check` finding for any `{{` left in a generated PREDICT file would keep it from coming back.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved in `./prove dev gen`: PREDICT and PREDICT-ANSWERS resolve `{{name X}}` and `{{tactic X}}` as the code `X` and `{{fact <key> <field>}}` as the site shows it; any `{{` left is a `dev gen --check` problem; a `feedback:` line splits on its first ` | ` and a `choice:` on its first and last.

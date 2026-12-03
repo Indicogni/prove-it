@@ -49,7 +49,9 @@ export function glyphs(text) {
     const i = at;
     at += part.length;
     if (!g) { f.append(document.createTextNode(part)); continue; }
-    const say = readingAt(s, i, true) ?? g.say;
+    // A glyph read by context may be read as nothing (the bar of a match arm, a name like h''): plain text.
+    const say = readingAt(s, i, true);
+    if (say === null) { f.append(document.createTextNode(part)); continue; }
     f.append(h('span', { class: part === '∣' ? 'u u-mid' : 'u' }, h('span', { 'aria-hidden': 'true', text: part }), h('span', { class: 'vh', text: ` ${say} ` }), h('span', { class: 'ih', 'aria-hidden': 'true', text: g.ab })));
   }
   return f;
@@ -93,9 +95,10 @@ function marked(text) {
 }
 
 /** A goal list: count badge, then cards; empty means "No goals · closed". */
+// `label` is text, or a list of text and nodes (a Lean name in <code> keeps its case under .lbl).
 export function goalList(goals, label = 'Goals') {
   if (!goals.length) return h('div', { class: 'iv iv-empty' }, h('p', { class: 'iv-none' }, h('span', { class: 'g', 'aria-hidden': 'true', text: '✓' }), ' No goals ', h('span', { class: 'muted', text: '· closed' })));
-  return h('div', { class: 'iv' }, h('p', { class: 'iv-count' }, h('span', { class: 'lbl', text: label }), ' ', h('span', { class: 'badge count', text: goals.length === 1 ? '1 goal' : `${goals.length} goals` })),
+  return h('div', { class: 'iv' }, h('p', { class: 'iv-count' }, h('span', { class: 'lbl' }, label), ' ', h('span', { class: 'badge count', text: goals.length === 1 ? '1 goal' : `${goals.length} goals` })),
     h('ol', { class: 'iv-goals' }, goals.map((g, k) => goalCard(g, k === 0))));
 }
 
@@ -109,8 +112,11 @@ export function messages(msgs) {
   if (!msgs || !msgs.length) return null;
   return h('div', { class: 'msgs' }, msgs.map((m) => h('div', { class: `msg sev-${m.severity}` },
     h('p', { class: 'lbl' }, h('span', { class: 'g', 'aria-hidden': 'true', text: m.severity === 'error' ? '✗' : m.severity === 'warning' ? '!' : 'i' }), ` ${m.severity}`),
-    h('pre', { tabindex: '0' }, glyphs(m.text)))));
+    h('pre', { tabindex: '0' }, glyphs(noEmoji(m.text))))));
 }
+
+// Emoji Lean prints (hint's report, synthInstance traces) read as words, as in lean-highlight emojiWords.
+const noEmoji = (t) => String(t).replace(/\u{1F389}\u{FE0F}?/gu, '[closed]').replace(/\u{2705}\u{FE0F}?/gu, '[ok]').replace(/\u{274C}\u{FE0F}?/gu, '[failed]');
 
 /** True when a key press on `t` types text, so "/" and arrows must reach the field. */
 export function typing(t) {

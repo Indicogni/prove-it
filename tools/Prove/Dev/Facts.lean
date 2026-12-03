@@ -8,6 +8,7 @@ import Prove.Syntax
 import Prove.Dev.Registry
 import Prove.Cmd.Goals
 import Prove.Cmd.MyProofs
+import Prove.Spawn
 /-!
 # Prove.Dev.Facts
 Generated facts (AUTHORING §9). `dev facts` first writes `generated/lean-kinds.json` from the probe
@@ -28,24 +29,33 @@ open Common System Lean
 /-- `generated/lean-kinds.json` from the probe file. Tags shared by two kinds become prefix rules,
 which come first so that `classify` tries them before any tag rule. -/
 def genLeanKinds (c : Ctx) (check : Bool) : IO Bool := do
-  let probe := registryDir c / "core" / "Kinds.lean"
-  let w ← elaborateDemo c probe
-  let regions := entryRegions (← IO.FS.readFile probe) "-- @kind "
+  -- the core probes, then the math package's (`linarith failed`, …) when it is set up: their
+  -- demos pinned messages as `error unclassified …` (open-30-requests §2, open-31-engine-requests §1)
+  let mathProbe := registryDir c / "math" / "Kinds.lean"
+  let probes := #[(registryDir c / "core" / "Kinds.lean", Package.core, "core")] ++
+    (if (← mathReady c) && (← mathProbe.pathExists) then #[(mathProbe, Package.math, "math")] else #[])
   let mut rows : Array KindRule := #[]
   let mut ok := true
-  for (spec, lo, hi) in regions do
-    let (kind, pre) := match spec.splitOn " | " with
-      | [k, p] => (Text.trim k, Text.trim p)
-      | _ => (Text.trim spec, "")
-    -- the first message of the region with the prefix (a probe may warn before it errs: `simp`
-    -- names a looping lemma before it hits the recursion limit)
-    let inRegion := fun (m : WMessage) => lo ≤ m.range.line && m.range.line < hi
-    let some m := (w.messages.find? fun m => inRegion m && !pre.isEmpty && m.text.startsWith pre).orElse
-        fun _ => w.messages.find? inRegion
-      | IO.eprintln s!"problem: {kind}: its probe produced no message"; ok := false; continue
-    unless m.text.startsWith pre do
-      IO.eprintln s!"problem: {kind}: the message starts {(m.text.splitOn "\n").headD ""}, not {pre}"; ok := false
-    rows := rows.push { kind, tag := m.tag, textPrefix := pre, demo := s!"tools/registry/core/Kinds.lean#{kind}" }
+  for (probe, pkg, dirName) in probes do
+    let w ← elaborateDemo c probe pkg
+    let regions := entryRegions (← IO.FS.readFile probe) "-- @kind "
+    for (spec, lo, hi) in regions do
+      let (kind, pre) := match spec.splitOn " | " with
+        | [k, p] => (Text.trim k, Text.trim p)
+        | _ => (Text.trim spec, "")
+      -- the first message of the region with the prefix (a probe may warn before it errs: `simp`
+      -- names a looping lemma before it hits the recursion limit)
+      let inRegion := fun (m : WMessage) => lo ≤ m.range.line && m.range.line < hi
+      let some m := (w.messages.find? fun m => inRegion m && !pre.isEmpty && m.text.startsWith pre).orElse
+          fun _ => w.messages.find? inRegion
+        | IO.eprintln s!"problem: {kind}: its probe produced no message"; ok := false; continue
+      unless m.text.startsWith pre do
+        IO.eprintln s!"problem: {kind}: the message starts {(m.text.splitOn "\n").headD ""}, not {pre}"; ok := false
+      rows := rows.push { kind, tag := m.tag, textPrefix := pre, demo := s!"tools/registry/{dirName}/Kinds.lean#{kind}" }
+  -- without the math package, its kinds stay as committed (as `dev constructs` keeps its registry)
+  if probes.size == 1 then
+    if let .ok old ← LeanKinds.load ({ root := c.engineRoot } : Layout).leanKindsFile then
+      rows := rows ++ old.kinds.filter (·.demo.startsWith "tools/registry/math/")
   let shared := fun (r : KindRule) => r.tag.isEmpty || (rows.filter (·.tag == r.tag)).size > 1
   for r in rows do
     if shared r && r.textPrefix.isEmpty then
@@ -229,6 +239,60 @@ def gateLeaks (c : Ctx) (dir : FilePath) (plain : Array (FilePath × WorkerOutpu
         out := out.push s!"{relOf c p}:{ln}: `{dcl.name}` proves the statement of gate theorem `{g}` ({gf}), up to names and the order of hypotheses; a lesson must not give a gate law away. Change the example, or mark a deliberate exception `-- @gate-leak-ok reason=…`"
   return out
 
+/-- `key = "value"` lines of a small sidecar (`#` comments). -/
+def sidecarValues (text : String) : Array (String × String) :=
+  (Text.splitLines text).filterMap fun l => do
+    let l := Text.trim ((l.splitOn "#").headD l)
+    let k :: rest@(_ :: _) := l.splitOn "=" | none
+    let v := Text.trim ("=".intercalate rest)
+    guard (v.length ≥ 2 && v.startsWith "\"" && v.endsWith "\"")
+    return (Text.trim k, String.ofList ((v.toList.drop 1).dropLast))
+
+#guard sidecarValues "# c\nagainst = \"chapters/x/CONTRACT.lean\"  # n\nspec = \"spec\"\n" ==
+  #[("against", "chapters/x/CONTRACT.lean"), ("spec", "spec")]
+
+/-- A run's own workspace folder (`.prove-out/ws/<id>-<pid>-<n>-<nanos>/`) left out of an output. -/
+def dropWorkspaces (s : String) : String :=
+  let parts := s.splitOn ".prove-out/ws/"
+  parts.headD "" ++ String.join (parts.drop 1 |>.map fun p => String.ofList ((p.toList.dropWhile (· != '/')).drop 1))
+
+#guard dropWorkspaces "x .prove-out/ws/ai-check-mutate-1-2-3/Limiter.lean: y" == "x Limiter.lean: y"
+
+/-- `./prove ai-check` on each fixture of `dir` that declares it with a sidecar
+`<Stem>.aicheck.toml` (`against`, and optionally `spec` with `impl`: course paths and names), run
+as a learner runs it; the normalised output is `generated/out/<key>.aicheck.txt`, quoted with
+`:::expected <key>.aicheck` (open-26-requests §1). The fixture is `<Stem>.lean` or
+`<Stem>.lean.txt` beside the sidecar. Returns the problems. -/
+def aiCheckFacts (c : Ctx) (dir : FilePath) (write : Bool) : IO (Array String) := do
+  let mut problems := #[]
+  for rel in (← filesUnder dir).filter (·.endsWith ".aicheck.toml") do
+    let side := dir / rel
+    let stem := (rel.dropSuffix ".aicheck.toml").toString
+    let mut ext? : Option String := none
+    for e in [".lean", ".lean.txt"] do
+      if ext?.isNone && (← (dir / (stem ++ e)).pathExists) then ext? := some e
+    let some ext := ext? | problems := problems.push s!"{relOf c side}: no {stem}.lean or {stem}.lean.txt beside it"; continue
+    let kv := sidecarValues (← IO.FS.readFile side)
+    let get := fun (k : String) => (kv.find? (·.1 == k)).map (·.2)
+    let some against := get "against" | problems := problems.push s!"{relOf c side}: no `against = \"<contract>\"`"; continue
+    let some key := factKeyOf? (relOf c (dir / (stem ++ ".lean")))
+      | problems := problems.push s!"{relOf c side}: not under a chapter folder"; continue
+    -- `--check` compares facts, never `generated/out/` texts: the run is only needed to write
+    unless write do continue
+    let extra := match get "spec", get "impl" with
+      | some sp, some im => #["--spec", sp, "--impl", im]
+      | _, _ => #[]
+    let app := c.binDir / (if System.Platform.isWindows then "prove.exe" else "prove")
+    let r ← runWithTimeout app.toString (#["--root", c.layout.root.toString, "--no-color", "ai-check",
+        relOf c (dir / (stem ++ ext)), "--against", against] ++ extra) (some c.layout.root) #[("NO_COLOR", some "1")] 900
+    if r.exitCode.isNone then problems := problems.push s!"{relOf c side}: ai-check did not finish"; continue
+    let text := Normalize.normalize { root := some c.layout.root.toString } (dropWorkspaces r.stdout)
+    if write then
+      let p := c.layout.outFile (key ++ ".aicheck")
+      if let some d := p.parent then IO.FS.createDirAll d
+      IO.FS.writeFile p text
+  return problems
+
 /-- The facts of one chapter folder of the course `c`; with `writeAux`, also its
 `generated/out/` and `generated/states/` files. Also returns the gate-leak problems. -/
 def chapterFacts (c : Ctx) (dir : FilePath) (writeAux : Bool) : IO (Array (String × Json) × Array String) := do
@@ -255,8 +319,14 @@ def chapterFacts (c : Ctx) (dir : FilePath) (writeAux : Bool) : IO (Array (Strin
       if writeAux then
         writeFileIn (c.layout.outFile r.id) (outText c r)
         unless w.steps.isEmpty do writeJson (c.layout.statesFile r.id) (statesDoc r.id w)
+        -- a demo's `./prove axioms` lines, quotable as `{{output <key>.axioms}}`
+        -- (open-23-axioms-output-fact)
+        if (relOf c p).splitOn "/" |>.contains "demos" then
+          let (allowedFor, listName) ← allowListFor p
+          writeFileIn (c.layout.outFile (r.id ++ ".axioms"))
+            ("\n".intercalate (axiomsLines w.learnerDecls allowedFor listName).1.toList ++ "\n")
     | .skipped _ => pure ()
-  return (out, ← gateLeaks c dir plain)
+  return (out, (← gateLeaks c dir plain) ++ (← aiCheckFacts c dir writeAux))
 where
   writeFileIn (p : FilePath) (t : String) : IO Unit := do
     if let some d := p.parent then IO.FS.createDirAll d
@@ -301,7 +371,11 @@ def cmdDevFacts (c : Ctx) (args : List String) : IO UInt32 := do
       for (base, ext) in [(cc.layout.generatedDir / "out" / ch, ".txt"), (cc.layout.generatedDir / "states" / ch, ".json")] do
         for r in (← filesUnder base).filter (·.endsWith ext) do
           let rel := s!"{ch}/{r}"
-          let srcs := ["chapters/", "math/chapters/"].map fun pre => cc.layout.root / (pre ++ (rel.dropSuffix ext).toString ++ ".lean")
+          -- `<key>.axioms.txt` comes from `<key>.lean`, `<key>.aicheck.txt` from its sidecar
+          let base' := (rel.dropSuffix ext).toString
+          let srcFiles := if base'.endsWith ".aicheck" then [base' ++ ".toml"]
+            else [(base'.dropSuffix ".axioms").toString ++ ".lean"]
+          let srcs := ["chapters/", "math/chapters/"].flatMap fun pre => srcFiles.map fun f => cc.layout.root / (pre ++ f)
           let src := srcs.headD (cc.layout.root / rel)
           unless ← srcs.anyM (·.pathExists) do
             let f := base / r

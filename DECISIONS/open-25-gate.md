@@ -56,3 +56,8 @@ where `checksumFixed` is in `learner_defs`: `./prove check 25-ai1 --reference` p
 **What the item does now.** The theorem ships without the attribute; its doc comment and the README say it is the statement `@[csimp]` accepts, and the learner says in NOTES why that attachment would be safe.
 
 **Request.** Find why the grading process crashes on a `@[csimp]` theorem whose right side is a learner definition (a `sorry` body in the challenge is the likely difference). When it is fixed, put `@[csimp]` back on `checksum_eq_fixed` and rerun `./prove check 25-ai1 --reference`.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §3 (a): a `Prop` learner definition of a mutation item that is not its statement takes the kills-style probes (a refuted locked theorem or a failed hidden check). (b): `othersToSorry` puts the `helpers` region back to its placeholder too, and a variant that does not elaborate is "not applicable". (c): `defRegion?` matches the full name first, then the short name as written, then any `X.short`.
+- Found while testing: `planMutation` forbade `QuoteCache.quote` for the impl `Memo.quote`, so check 11 never refused the dotted implementation in `spec`; it now forbids the full dotted name. `./prove dev vacuity 25-gate` exits 0 with "mentions the implementation: caught".

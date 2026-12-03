@@ -33,8 +33,8 @@ The chapter opened with two theorems of the same shape. In {{lesson 05-01}} you 
 id: a
 kind: choice
 prompt: Someone proves the or-swap, `p ∨ q → q ∨ p`, by reusing the idea of `and_swap`: `intro h`, then `exact ⟨h.2, h.1⟩`. What does Lean do?
-choice: x | Accepts it: an "or" also holds two parts, one per side. | misc=or-holds-both
 choice: y | Refuses it: an "or" is not a pair, so `⟨…⟩` cannot build one. | correct
+choice: x | Accepts it: an "or" also holds two parts, one per side. | misc=or-holds-both
 choice: z | Accepts it with a warning, since the idea is half right. | misc=lean-warns-half-right
 feedback: x | An "and" holds two proofs, one per side. An "or" promises less: it holds one proof, of one side, built in one of two ways. There is nothing for `h.2` to take out, and nothing for a pair to fill.
 feedback: y | Right. `⟨…⟩` builds a value with the only way there is to build it. `q ∨ p` can be built in two ways, so Lean asks you to say which.
@@ -46,8 +46,8 @@ id: b
 kind: choice
 prompt: The proof of `or_swap` in the lab has six steps: `intro h`, `rcases h with hp | hq`, then `right` and `exact hp` in one case, `left` and `exact hq` in the other. Which of them are CHOICE moves, able to lose a provable goal in some state?
 choice: x | All six: any tactic can send a proof the wrong way. | misc=M22
-choice: y | Only `right` and `left`: they pick a side of the goal. | correct
 choice: z | `rcases` too: splitting `h` forgets which side was true. | misc=split-loses-info
+choice: y | Only `right` and `left`: they pick a side of the goal. | correct
 feedback: x | Most moves cannot go wrong in any state. `intro` moves a premise into the context and `exact` either closes the goal or fails on the spot. Only a few moves commit you to something.
 feedback: y | Right. The lab marks them with diamonds. The other four are SAFE, circles.
 feedback: z | The split forgets nothing you could have used. You cannot look inside `h` to see which side built it, so a proof that uses `h` has to handle both sides anyway; `rcases` hands you exactly those two cases.

@@ -1,0 +1,2 @@
+def ClampNoGuard.clamp: axioms: none (within this file's allow-list)
+theorem ClampNoGuard.clamp_le_hi: axioms: propext, sorryAx, Quot.sound (uses sorry)

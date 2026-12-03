@@ -7,4 +7,3 @@ goal            = "pass"
 locked          = ["euclid_30_12"]
 witness         = "none reason=no hypotheses: a closed equation about one input"
 hypotheses      = "all-used"
-search          = true

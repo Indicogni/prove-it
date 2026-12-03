@@ -13,7 +13,7 @@ Nothing here is recorded. The probes measure whether an idea moved with you from
 
 ## Probe 1
 
-A DNS resolver keeps a cache of answers: a list of entries, each a key and a value, newest first. A teammate wrote `get cache k`, which returns `some v` or `none`, and proved it **sound**:
+A DNS resolver, the service that turns a name such as `example.com` into a network address, keeps a cache of answers: a list of entries, each a key and a value, newest first. A *cache* keeps recent answers so that the resolver need not look them up again. A teammate wrote `get cache k`, which returns `some v` or `none`, and proved it **sound**:
 
 ```lean
 theorem get_sound (c : Cache) (k v : Nat) (h : get c k = some v) : (k, v) ∈ c
@@ -28,7 +28,7 @@ theorem get_sound (c : Cache) (k v : Nat) (h : get c k = some v) : (k, v) ∈ c
 
 ## Probe 2
 
-A rate limiter keeps per-tenant limits in a structure whose last field is a proof: a tenant may send a burst of at most one minute's worth of its rate.
+A rate limiter caps how many requests each tenant may send per second; a *tenant* is one customer of a service that many customers share, and a *burst* is a number of requests sent at once. The limiter keeps per-tenant limits in a structure whose last field is a proof: a tenant may send a burst of at most one minute's worth of its rate.
 
 ```lean
 structure Limits where

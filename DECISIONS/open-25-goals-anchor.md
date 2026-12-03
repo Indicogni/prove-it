@@ -14,3 +14,7 @@ Each st README tells the learner to find the line with `grep -n '@at <anchor>' <
 ## Request
 
 Accept `./prove goals <file>@<anchor>` (the anchor written as `-- @at <anchor>` in the file), printing the same before/after block as `:<line>`. Restore step: replace the two-command recipe in the st READMEs of chapter 25 by the one command.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved: `./prove goals <file>@<anchor>` prints the before and after states of the step marked `-- @at <anchor>`, and `./prove goals <file> --anchors` prints every anchored step's.

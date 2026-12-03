@@ -1,0 +1,3 @@
+def TrySuggestions.clampBackoffMs: axioms: none (within the allow-list)
+theorem TrySuggestions.clampBackoffMs_le_max: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem TrySuggestions.length_append_comm: axioms: propext, Quot.sound (within the allow-list)

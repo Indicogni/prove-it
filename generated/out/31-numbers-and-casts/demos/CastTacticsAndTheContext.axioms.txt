@@ -1,0 +1,4 @@
+theorem CastTacticsAndTheContext.gap_exact: axioms: propext (within this file's allow-list)
+theorem CastTacticsAndTheContext.gap_norm: axioms: propext (within this file's allow-list)
+theorem CastTacticsAndTheContext.gap_push: axioms: sorryAx (uses sorry)
+theorem CastTacticsAndTheContext.gap_zify: axioms: propext, sorryAx (uses sorry)

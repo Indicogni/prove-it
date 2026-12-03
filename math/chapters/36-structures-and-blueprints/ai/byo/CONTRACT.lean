@@ -12,7 +12,7 @@ The contract for the optional bring-your-own-assistant exercise of lesson 36-05:
 The imports leave out Mathlib's own theorem (`isCyclic_of_prime_card`), so a reply must prove the
 result, not cite it.
 
-You own this file. Hand it to an assistant with `PROMPT.txt`; the assistant writes the proofs,
+You own this file. Hand it to an assistant with `ai/prompts/36-05.txt`; the assistant writes the proofs,
 and may not change a statement, a name, a hypothesis or an import. Then judge its reply with
 `./prove ai-check <reply> --against math/chapters/36-structures-and-blueprints/ai/byo/CONTRACT.lean`.
 -/

@@ -1,0 +1,2 @@
+def TicketStuck.ticket: axioms: none (within this file's allow-list)
+theorem TicketStuck.ticket_ne_seven: axioms: sorryAx (uses sorry)

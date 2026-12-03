@@ -1,0 +1,2 @@
+theorem RefundWrongWallet.not_refund_le_cap: axioms: sorryAx (uses sorry)
+def RefundWrongWallet.refund: axioms: none (within this file's allow-list)

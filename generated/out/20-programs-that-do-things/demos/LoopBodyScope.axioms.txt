@@ -1,0 +1,1 @@
+def LoopBodyScope.lastTotal: axioms: propext, sorryAx (uses sorry)

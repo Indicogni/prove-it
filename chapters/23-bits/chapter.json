@@ -55,10 +55,22 @@
   ],
   "local_tags": [
     {
-      "tag": "endian-changes-value",
+      "tag": "place-value-ignored",
       "lesson": "23-00",
-      "belief": "Little-endian and big-endian order store different numbers.",
-      "truth": "They store the same number with its bytes in opposite orders; only reading the bytes in the wrong order gives a different number (`demos/ByteArithmetic.lean`: port 443 is the bytes 1, 187 in network order and 187, 1 in little-endian order)."
+      "belief": "Each hexadecimal digit, or each byte of a number stored in several bytes, counts at its face value, whatever its position.",
+      "truth": "Each position counts a fixed multiple: a hex digit sixteen times the one to its right, a byte 256 times the one below it; in little-endian order the bytes `0xBB`, `0x01` are 187 + 1 ⋅ 256 (`examples/BinaryByHand.lean`)."
+    },
+    {
+      "tag": "little-endian-read-big",
+      "lesson": "23-00",
+      "belief": "The first byte of a stored number is always its most significant one.",
+      "truth": "That holds only in big-endian (network) order. Little-endian order, used by x86 memory and many file formats, stores the least significant byte first; reading it the other way turns 443 into 47873 (`examples/BinaryByHand.lean`, figure I162)."
+    },
+    {
+      "tag": "solver-tried-every-row",
+      "lesson": "23-00",
+      "belief": "A SAT solver that answers \"unsatisfiable\" has tried every assignment and seen each one fail.",
+      "truth": "With 128 variables there are `2 ^ 128` assignments, far too many to try. A solver searches, rules out whole families of assignments by derived clauses, and its certificate is that chain of clauses, which a checker confirms step by step (figure I2301)."
     },
     {
       "tag": "unsat-means-bug",
@@ -71,36 +83,6 @@
       "lesson": "23-00",
       "belief": "A certificate that a formula has no solution lists every assignment and shows that each one fails.",
       "truth": "It is a chain of derived clauses that ends in the empty clause; each step is derived from earlier clauses (in the simplest system, two at a time by resolution) and can be checked on its own (figure I2301)."
-    },
-    {
-      "tag": "wrap-saturates",
-      "lesson": "23-00",
-      "belief": "Adding to a full byte stops at the largest value, 255.",
-      "truth": "An 8-bit register keeps the remainder modulo 256, so 200 + 100 leaves 44, not 255; stopping at the top is a different operation, saturation, that code must ask for (`demos/ByteArithmetic.lean`)."
-    },
-    {
-      "tag": "binary-read-as-decimal",
-      "lesson": "23-00",
-      "belief": "`0b1011` is the decimal number one thousand and eleven, written with a prefix.",
-      "truth": "The prefix `0b` says the digits are binary: each position is worth twice the one to its right, so `0b1011` is 8 + 2 + 1 (`demos/ByteArithmetic.lean`)."
-    },
-    {
-      "tag": "bits-read-backwards",
-      "lesson": "23-00",
-      "belief": "In a binary numeral the leftmost digit is worth 1.",
-      "truth": "As in decimal, the rightmost digit is worth 1 and values grow to the left: 1, 2, 4, 8, …"
-    },
-    {
-      "tag": "register-widens",
-      "lesson": "23-00",
-      "belief": "A register makes room when a sum does not fit, so 200 + 100 in an 8-bit register is 300.",
-      "truth": "The width is fixed: the ninth bit of the sum has nowhere to go and is dropped, which leaves the remainder modulo 256, 44 (figure I162)."
-    },
-    {
-      "tag": "binary-digits-counted",
-      "lesson": "23-00",
-      "belief": "A binary numeral's value is how many digits it has, or how many of them are 1.",
-      "truth": "Each digit is worth its place, 1, 2, 4, 8, … from the right, and the value is the sum of the places that hold a 1: `0b1011` is 8 + 2 + 1 (`examples/BinaryByHand.lean`)."
     },
     {
       "tag": "wrap-raises-error",
@@ -327,7 +309,13 @@
         "UInt64.lt_iff_toNat_lt",
         "UInt64.toNat_lt",
         "UInt64.toNat_div",
-        "UInt8.toNat_add"
+        "UInt8.toNat_add",
+        "UInt64.ofNat",
+        "UInt64.toNat_mul",
+        "UInt64.toNat_mod",
+        "UInt64.toNat_ofNat",
+        "UInt64.toNat_inj",
+        "UInt64.toNat.inj"
       ],
       "requires": [],
       "misconceptions": [
@@ -359,7 +347,12 @@
       ],
       "constructs": [],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M97",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I2305"

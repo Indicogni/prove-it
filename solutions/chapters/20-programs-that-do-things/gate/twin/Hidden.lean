@@ -29,15 +29,15 @@ theorem parse_render_bad_status_witness :
 -- @lesson 20-05
 theorem last_token_wins :
     collect ([⟨.status, 200⟩, ⟨.bytes, 64⟩] ++ [⟨.status, 503⟩]) =
-      (collect [⟨.status, 200⟩, ⟨.bytes, 64⟩]).set ⟨.status, 503⟩ :=
+      (collect [⟨.status, 200⟩, ⟨.bytes, 64⟩]).record ⟨.status, 503⟩ :=
   collect_append_single [⟨.status, 200⟩, ⟨.bytes, 64⟩] ⟨.status, 503⟩
 
-/-- The loop and the fold agree on a three-token line. -/
+/-- The loop and the fold agree on a three-token line whose last token is skipped. -/
 -- @lesson 20-05
 theorem fold_at_line :
-    collect [⟨.latencyMs, 12⟩, ⟨.status, 301⟩, ⟨.bytes, 0⟩] =
-      [⟨.latencyMs, 12⟩, ⟨.status, 301⟩, ⟨.bytes, 0⟩].foldl Draft.set Draft.start :=
-  collect_fold [⟨.latencyMs, 12⟩, ⟨.status, 301⟩, ⟨.bytes, 0⟩]
+    collect [⟨.latencyMs, 12⟩, ⟨.status, 301⟩, ⟨.latencyMs, 0⟩] =
+      [⟨.latencyMs, 12⟩, ⟨.status, 301⟩, ⟨.latencyMs, 0⟩].foldl Draft.record Draft.start :=
+  collect_fold [⟨.latencyMs, 12⟩, ⟨.status, 301⟩, ⟨.latencyMs, 0⟩]
 
 /-- The status that `collect` records is the last status token's, at a line with two. -/
 -- @lesson 20-05
@@ -80,8 +80,14 @@ theorem repeated_field_valid : LogLine.Valid ⟨500, 0, 0⟩ :=
   && describe (parse [⟨.status, 99⟩]) == "error status out of range"
   && describe (parse [⟨.status, 600⟩]) == "error status out of range"
 
--- Rendering, then parsing, gives the line back.
+-- A `latency_ms=0` token is skipped: the timing before it stands.
+-- @lesson 20-01
+#guard describe (parse [⟨.status, 200⟩, ⟨.latencyMs, 38⟩, ⟨.latencyMs, 0⟩]) == "ok 200 0 38"
+  && describe (parse [⟨.latencyMs, 0⟩, ⟨.status, 204⟩]) == "ok 204 0 0"
+
+-- Rendering, then parsing, gives the line back, also with latency 0 (the default is 0 too).
 -- @lesson 20-04
 #guard describe (parse (render ⟨503, 128, 2500⟩)) == "ok 503 128 2500"
+  && describe (parse (render ⟨200, 64, 0⟩)) == "ok 200 64 0"
 
 end LogLineCheck.Hidden

@@ -1,0 +1,2 @@
+theorem LinearCombinationResidue.x_eq_three: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem LinearCombinationResidue.x_eq_three': axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

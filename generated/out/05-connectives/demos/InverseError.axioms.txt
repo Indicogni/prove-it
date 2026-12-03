@@ -1,0 +1,1 @@
+theorem InverseError.not_edit_of_not_editor: axioms: sorryAx (uses sorry)

@@ -1,0 +1,1 @@
+theorem HiddenClash.suspended_user_can_delete: axioms: none (within the allow-list)

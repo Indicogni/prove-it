@@ -149,6 +149,9 @@ structure GradeRequest where
   /-- Check 11: logical-core names this item removes (`vocabulary_deny`, open-12-04-vocabulary §1,
   open-12-gate-requests §1). -/
   vocabularyDeny : Array String := #[]
+  /-- Check 11: the vocabulary of one learner definition or statement (`vocabulary_by_name`), in
+  place of `vocabulary` for it. -/
+  vocabularyByName : Array (String × Array String) := #[]
   /-- Modules compiled into the workspace's `libs/` folder that the graded module may import: the
   library variant of check 19 (`libs`), the learner's modules of `meta = "module"`. -/
   libModules : Array String := #[]

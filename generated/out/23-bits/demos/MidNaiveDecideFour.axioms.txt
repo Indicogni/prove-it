@@ -1,0 +1,2 @@
+def MidNaiveDecideFour.midNaive4: axioms: propext (within this file's allow-list)
+theorem MidNaiveDecideFour.midNaive4_in_range: axioms: propext, sorryAx (uses sorry)

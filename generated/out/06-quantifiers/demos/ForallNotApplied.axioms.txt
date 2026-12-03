@@ -1,0 +1,1 @@
+theorem ForallNotApplied.alice_can_view: axioms: sorryAx (uses sorry)

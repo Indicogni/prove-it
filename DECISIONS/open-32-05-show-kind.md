@@ -26,3 +26,7 @@ Register the syntax kind `Mathlib.Linter.Style.show` in `tools/registry/tactics.
 The refusal reaches items that import only `Mathlib.Data.Set.Image` and `Mathlib.Algebra.Group.Nat.Even`. On a scratch copy, `32-01-ex1` with `show ∃ r, 14 = r + r` in GAP `g2` (then `exact ⟨7, rfl⟩`) printed: "policy: `show ∃ r, 14 = r + r` is unknown to the course registry (it is not a tactic this course teaches), so it cannot be used here (line 28, MultiplesInside.fourteen_mem)". So every chapter 32 item is affected, not only those that import `Mathlib.Tactic.Common` or `Mathlib.Tactic.Ring`.
 
 **What the chapter does now.** The lessons, `CONCEPTS.md` and `HINTS.md` teach `change` (registered at 07-01) as the restating move: 32-05's read-the-error fix is `change 2 % 5 = 7 % 5`, and the worked recap in `CONCEPTS.md` uses `change 1 % 3 = 4 % 3` (`demos/RecapExamples.lean`). `demos/QuotientParts.lean` and `demos/QuotientInd.lean` were switched to `change` too, so the lab and the prose show the same move. `open-32-show-kind.md` and this file describe the same engine gap; when it is fixed, nothing in chapter 32 needs restoring.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+Resolved: see open-32-show-kind.md.

@@ -25,3 +25,7 @@ The lead's §3 row for 20-03 covers most of what the lesson uses. Changes for 20
 | `Std.HashMap.getD_insert` | keep | the Core's reference (`20-03-ex2`, `bump_other`) names it |
 
 When the rows land, the lesson can turn the code spans into `{{name …}}` and the items can drop `search = true`, except `20-03-ex1`, where finding the lemma is the exercise.
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved with the chapter's rows (see `open-20-requests.md`, integrator section): the names of this file have rows at their lesson, reading-only where this file says so, and the items dropped `search = true` (except 20-03-ex1). Chapter applied.

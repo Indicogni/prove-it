@@ -11,4 +11,3 @@ kills        = ["detector_rotation", "detector_flip"]
 vocabulary   = ["MonoidHom", "OneHom", "DihedralGroup", "ZMod", "Units", "CommRing", "NonUnitalCommRing", "NonUnitalNonAssocCommRing", "NonUnitalNonAssocRing", "match", "if"]
 witness      = "none reason=neither locked theorem has hypotheses: each is a statement about named moves of the triangle"
 hypotheses   = "all-used"
-search       = true

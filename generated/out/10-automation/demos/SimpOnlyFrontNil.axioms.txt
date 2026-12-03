@@ -1,0 +1,1 @@
+theorem SimpOnlyFrontNil.front_length: axioms: propext, sorryAx (uses sorry)

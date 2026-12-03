@@ -1,7 +1,7 @@
 ---
 id: 22-gate-twin
 tier: twin
-minutes: 45
+minutes: 75
 lesson: 22-04
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->

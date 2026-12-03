@@ -1,0 +1,4 @@
+def QuotientDecide.modSetoid: axioms: none (within this file's allow-list)
+def QuotientDecide.sameRem: axioms: none (within this file's allow-list)
+theorem QuotientDecide.sameRem_equiv: axioms: none (within this file's allow-list)
+theorem QuotientDecide.two_eq_seven: axioms: sorryAx, Quot.sound (uses sorry)

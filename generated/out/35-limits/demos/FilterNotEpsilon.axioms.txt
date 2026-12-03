@@ -1,0 +1,2 @@
+def FilterNotEpsilon.TendsTo: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem FilterNotEpsilon.tendsTo_of_tendsto: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

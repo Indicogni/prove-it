@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "_comment": "Selftest row 273: one token at a lesson on every path, one at a lesson on no path.",
+  "rows": [
+    {"lesson": "05-01", "package": "core", "items": ["∧", "zz-unregistered"], "text": "planted"},
+    {"lesson": "99-99", "package": "core", "items": ["zz-orphan"], "text": "planted, on no path"}
+  ]
+}

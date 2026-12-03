@@ -13,7 +13,7 @@ Three statements over ℝ, with blank proofs.
 2. `three_squares` (`g2`): `a * b + b * c + c * a ≤ a ^ 2 + b ^ 2 + c ^ 2`. On paper, twice the difference of the two sides is a sum of three squares. Which three?
 3. `budget_scale` (`g3`): the latency budget, with 1 ms of overhead added on both sides. `n` is a count, a natural number cast into `ℝ`: from `t ≤ b`, conclude `n * t + 1 ≤ n * b + 1`.
 
-The squares you need may have to be handed to the tactic (this item allows library names). Statements may use `^`, but your own proof lines cannot write it yet (the checker refuses it): write a square as `x * x`, or pass `sq_nonneg (…)` as a term.
+The squares you need may have to be handed to the tactic (this item allows library names).
 
 The file is `math/chapters/31-numbers-and-casts/exercises/05-ex2-mean-and-squares/MeanSquares.lean`.
 

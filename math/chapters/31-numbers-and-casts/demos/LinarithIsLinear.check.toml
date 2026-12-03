@@ -4,4 +4,4 @@
 # power of variables as one opaque unknown, so `0 ≤ x ^ 2` is out of its reach although it is
 # true. The sidecar expects the failure; the message shows the negated goal `linarith` started
 # from.
-expect = "error unclassified linarith failed"
+expect = "error linarith-failed"

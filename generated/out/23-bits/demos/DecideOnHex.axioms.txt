@@ -1,0 +1,2 @@
+def DecideOnHex.canAfford: axioms: none (within this file's allow-list)
+theorem DecideOnHex.hook_passes: axioms: none (within this file's allow-list)

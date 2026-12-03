@@ -187,7 +187,15 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Array.replicate",
+        "Array.set!",
+        "List.range_succ_eq_map",
+        "Option.map",
+        "Nat.mod_eq_of_lt",
+        "Nat.mod_eq_sub_mod",
+        "inferInstance"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -233,7 +241,14 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "attr-implemented_by",
+        "attr-csimp",
+        "List.dropLast",
+        "List.length_eq_lengthTR",
+        "List.map_eq_mapTR",
+        "List.head?"
+      ],
       "requires": [],
       "misconceptions": [
         {
@@ -257,7 +272,10 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "List.filter",
+        "s!"
+      ],
       "requires": [],
       "misconceptions": [
         {

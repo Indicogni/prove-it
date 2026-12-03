@@ -1,0 +1,2 @@
+theorem ProgressionAtoms.three_steps: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem ProgressionAtoms.three_steps_simp: axioms: propext, Quot.sound (within the allow-list)

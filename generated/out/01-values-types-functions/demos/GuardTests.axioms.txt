@@ -1,0 +1,1 @@
+def GuardTests.double: axioms: none (within this file's allow-list)

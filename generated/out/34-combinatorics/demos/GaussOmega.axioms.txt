@@ -1,0 +1,1 @@
+theorem GaussOmega.two_mul_sum_range: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

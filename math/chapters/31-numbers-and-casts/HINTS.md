@@ -214,7 +214,7 @@ The answers are in `math/solutions/chapters/31-numbers-and-casts/exercises/04-st
 `mul_both`: multiplying both sides of `a ≤ b` by `c`, which is not negative, keeps the order. `square_both`: squaring both sides of `x ≤ y`, when `x` is not negative, keeps it too. `y_eq_two`: from `x + y = 5` and `x - y = 1`, the value of `y`. `sq_sub_sq_of_sub_eq_one`: when `a` is one more than `b`, `a ^ 2 - b ^ 2` equals `a + b`. All numbers are real.
 
 ### 31-05-ex1 hint 2
-The first two are "the same thing to both sides", the move of `add_both`: `gcongr` pairs the two sides and needs a side condition, which this time is among the hypotheses (`hc`, `hx`). The last two are equations that follow from equations: `linear_combination`, as in `x_eq_three`. For `y_eq_two`, which combination of the two equations removes `x`? For the last one, `a ^ 2 - b ^ 2` factors as `(a + b) * (a - b)`. Statements may use `^`, but your own proof lines cannot write it yet (the checker refuses it): write a square as `x * x`, or pass `sq_nonneg (…)` as a term.
+The first two are "the same thing to both sides", the move of `add_both`: `gcongr` pairs the two sides and needs a side condition, which this time is among the hypotheses (`hc`, `hx`). The last two are equations that follow from equations: `linear_combination`, as in `x_eq_three`. For `y_eq_two`, which combination of the two equations removes `x`? For the last one, `a ^ 2 - b ^ 2` factors as `(a + b) * (a - b)`.
 
 ### 31-05-ex1 hint 3
 `mul_both` and `square_both`: `gcongr`. `y_eq_two`: subtract `h2` from `h1`, then halve: `linear_combination (h1 - h2) / 2`. `sq_sub_sq_of_sub_eq_one`: multiply `h` by `a + b`. If `linear_combination` fails, read the residue it prints: the goal minus your combination.
@@ -226,7 +226,7 @@ The full solution is `math/solutions/chapters/31-numbers-and-casts/exercises/05-
 `mean_sq`: the product `a * b` is at most the square of the mean `(a + b) / 2`. `three_squares`: the three products of pairs add up to at most the three squares. `budget_scale`: `n` requests of `t` ms, plus 1 ms, against `n` budgets of `b` ms, plus 1 ms. `n` is a natural number, a count, cast into `ℝ`; the times are real, and `t` is within the budget.
 
 ### 31-05-ex2 hint 2
-The first two are inequalities between products of variables, outside `linarith`'s territory as stated. Each holds because some square is not negative: `((a + b) / 2) ^ 2 - a * b` is a quarter of one square, and twice the difference in `three_squares` is a sum of three squares. Hand those squares to `nlinarith` (or `linarith`) in brackets. `budget_scale` is "the same thing to both sides", twice: `+ 1` on both, and `n *` on both. Statements may use `^`, but your own proof lines cannot write it yet (the checker refuses it): write a square as `x * x`, or pass `sq_nonneg (…)` as a term.
+The first two are inequalities between products of variables, outside `linarith`'s territory as stated. Each holds because some square is not negative: `((a + b) / 2) ^ 2 - a * b` is a quarter of one square, and twice the difference in `three_squares` is a sum of three squares. Hand those squares to `nlinarith` (or `linarith`) in brackets. `budget_scale` is "the same thing to both sides", twice: `+ 1` on both, and `n *` on both.
 
 ### 31-05-ex2 hint 3
 `mean_sq`: `nlinarith [sq_nonneg (a - b)]`. `three_squares`: the squares of `a - b`, `b - c` and `c - a`, all three in the brackets. `budget_scale`: `gcongr`; its side condition is `0 ≤ ↑n`, and the cast of a natural number is never negative.
@@ -238,7 +238,7 @@ The full solution is `math/solutions/chapters/31-numbers-and-casts/exercises/05-
 `cauchy_two`: the square of `a * c + b * d` is at most the product of `a ^ 2 + b ^ 2` and `c ^ 2 + d ^ 2`. `hm_le_am`: for positive `x` and `y`, two divided by the sum of the reciprocals is at most the mean.
 
 ### 31-05-ex3 hint 2
-`cauchy_two`: expand both sides on paper. The difference is a single square of a difference of two products (Lagrange's identity); hand it to `nlinarith`. `hm_le_am`: a comparison of two fractions with positive denominators is a comparison of cross products. Search for a lemma about `a / b ≤ c / d ↔ …` with `0 < b` and `0 < d`; rewrite with it, clear the denominators `x` and `y` with `field_simp`, and finish with a square. Statements may use `^`, but your own proof lines cannot write it yet (the checker refuses it): write a square as `x * x`, or pass `sq_nonneg (…)` as a term.
+`cauchy_two`: expand both sides on paper. The difference is a single square of a difference of two products (Lagrange's identity); hand it to `nlinarith`. `hm_le_am`: a comparison of two fractions with positive denominators is a comparison of cross products. Search for a lemma about `a / b ≤ c / d ↔ …` with `0 < b` and `0 < d`; rewrite with it, clear the denominators `x` and `y` with `field_simp`, and finish with a square.
 
 ### 31-05-ex3 hint 3
 `cauchy_two`: `nlinarith [sq_nonneg (a * d - b * c)]`. `hm_le_am`: `rw [div_le_div_iff₀ (by positivity) (by norm_num)]`, then `field_simp`, then `nlinarith` with the square of `x - y`.

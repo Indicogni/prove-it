@@ -229,6 +229,8 @@ You have reached the end of the spine. After it, the course splits into two bran
 | At the end you can | specify a program, prove it meets the specification, and run it: invariants in types, loop contracts, bit-level arithmetic, parsers that round-trip, state machines | read and write Mathlib proofs: numbers and casts, sets and functions, number theory, finite sums, limits, algebraic structures |
 | Capstone | `stack-vm`: an expression language, a compiler to a stack machine, a proof that the compiler is correct, and an executable tested against the evaluator; or `policy-engine`, a small authorization language with proved rules | `blueprint`: formalize a known result from a menu (infinitely many primes of the form 4k + 3; bounded monotone sequences converge; Erdős–Szekeres; AM–GM): a blueprint (a paper outline linked to Lean statements) first, then statements, then proofs |
 
+The Mathematics branch has a scope: after chapter 36 you can formalize elementary number theory, finite combinatorics and sequence limits. For linear algebra and calculus, see chapter 46 or *Mathematics in Lean*.
+
 :::deeper
 A **blueprint** is a paper outline of a proof in which each lemma is linked to its Lean statement, so you can see which steps are stated, which are proved, and what is left.
 
@@ -237,7 +239,7 @@ A **blueprint** is a paper outline of a proof in which each lemma is linked to i
 | Chapter | Assumes | Where the course teaches it |
 |---|---|---|
 | 23 · Bits, overflow and `bv_decide` | binary numbers, bytes, what a SAT solver does | {{lesson 23-00}}, from zero |
-| 24 · Parsers, encoders and round trips | the TLV and LEB128 encodings | in its own trunk, 24-01 and 24-03 |
+| 24 · Parsers, encoders and round trips | the TLV and LEB128 encodings | in its own trunk, 24-01 and 24-04 |
 | 26 · State machines and inductive invariants | nodes, messages, leases and fencing tokens | {{lesson 26-00}}, from zero |
 | 35 · Limits and continuity | ε–N limits, continuity, a supremum | {{lesson 35-00}}, from zero |
 | 36 · Algebraic structures and formalizing a result | groups, subgroups, homomorphisms, cosets | {{lesson 36-00}}, from zero |

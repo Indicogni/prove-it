@@ -1,0 +1,1 @@
+theorem TacticsBuildTerms.and_swap: axioms: none (within the allow-list)

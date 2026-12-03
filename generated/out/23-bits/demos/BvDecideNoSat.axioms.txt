@@ -1,0 +1,2 @@
+theorem BvDecideNoSat.add_swap: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem BvDecideNoSat.max_plus_two: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

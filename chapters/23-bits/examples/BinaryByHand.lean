@@ -70,6 +70,9 @@ namespace BinaryByHand
 #eval 187 + 1 * 256 -- @at rightOrder
 #eval 187 * 256 + 1 -- @at wrongOrder
 
+-- The bytes 0xBB, 0x01 of a little-endian field: the first counts its value, the second 256 times its value.
+#eval 0xBB + 0x01 * 256 -- @at leHexBytes
+
 -- Rows of a truth table: three yes-or-no variables, then the 128 bits of two 64-bit words.
 #eval 2 ^ 3 -- @at rows3
 #eval 2 ^ 128 -- @at rows128

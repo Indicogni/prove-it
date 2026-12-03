@@ -29,7 +29,11 @@ def collectSyntaxNodes (env : Environment) (cmds : Array CmdIndex) (fileMap : Fi
     out := foldSource kinds idx (fun role stx sp acc =>
       if role != .construct then acc else
         let range := sp.range fileMap
-        acc.push { kind := stx.getKind.toString, range, decl := idx.declAt sp,
+        -- `match h : e with` binds an equation, the form of `cases h : e`: a kind of its own,
+        -- so check 12 never takes it for the plain discriminant (open-06-cases-with-equation)
+        let kind := if stx.getKind == ``Lean.Parser.Term.matchDiscr && stx[0].getNumArgs > 0
+          then matchDiscrEqnKind else stx.getKind.toString
+        acc.push { kind, range, decl := idx.declAt sp,
                    part := Part.ofLine learnerEnd range.line }) false idx.stx out
   return out
 

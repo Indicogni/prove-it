@@ -11,4 +11,3 @@ locked          = ["pow_mul_sub_one_add_one", "rsa_mod_prime", "rsa_mod_prime_wi
 witness         = ["rsa_mod_prime_witness"]
 witness_applies = { rsa_mod_prime_witness = "rsa_mod_prime" }
 hypotheses      = "all-used"
-search          = true

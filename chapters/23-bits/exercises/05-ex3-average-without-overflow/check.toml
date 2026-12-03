@@ -2,7 +2,7 @@
 # 23-05-ex3 (the chapter's Stretch, round-2 re-pose). Stage III: the learner states `avgBits8_toNat`
 # in region helpers; the hidden fragment pins its statement. g2 is a locked existential proved by a
 # concrete pair. Standard axioms only; bv_decide is denied. The kernel's evaluation of a claim over
-# every pair of bytes takes about half a minute on a laptop, hence the raised timeout (120 s is the engine maximum; open-23-engine-requests §4).
+# every pair of bytes takes about half a minute on a laptop, hence the raised timeout, with its reason (open-23-engine-requests §4, resolved).
 # DECISIONS/open-23-engine-requests.md §1 and §3 stay open to restore a graded 64-bit Stretch.
 expect       = "sorry midSafe8_needs_order"
 goal         = "pass"
@@ -13,4 +13,5 @@ hidden       = "Hidden.lean"
 helpers_checked = ["avgBits8_toNat"]
 witness      = "none reason=midSafe8_needs_order is itself an existential, proved by a concrete pair; the learner's avgBits8_toNat has no hypotheses"
 hypotheses   = "all-used"
-timeout      = 120
+timeout      = 240
+timeout_reason = "the kernel evaluates the claim over all 65536 pairs of bytes: about 30 s on a laptop, so 120 s leaves too little room on a slow machine"

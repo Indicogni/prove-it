@@ -1,0 +1,1 @@
+theorem SimpOnlyMissing.log_length: axioms: propext, sorryAx (uses sorry)

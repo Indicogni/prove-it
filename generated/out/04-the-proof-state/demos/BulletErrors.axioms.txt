@@ -1,0 +1,1 @@
+theorem BulletErrors.both: axioms: sorryAx (uses sorry)

@@ -1,0 +1,4 @@
+def VcgenLoop.totalLatency: axioms: propext (within this file's allow-list)
+theorem VcgenLoop.totalLatency_spec: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem VcgenLoop.totalLatency_spec_first: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)
+theorem VcgenLoop.totalLatency_weak: axioms: propext, Classical.choice, Quot.sound (within this file's allow-list)

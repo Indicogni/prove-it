@@ -1,0 +1,1 @@
+theorem SwapPredict.swap_product: axioms: none (within this file's allow-list)

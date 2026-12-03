@@ -8,6 +8,5 @@ locked          = ["rotation_in_ker", "double_add", "double_add_witness"]
 witness         = ["double_add_witness"]
 witness_applies = { double_add_witness = "double_add" }
 hypotheses      = "all-used"
-search          = true
 names_used      = { rotation_in_ker = ["MonoidHom.mem_ker"] }
 tactics_require = { double_add = ["abel"] }

@@ -1,0 +1,2 @@
+theorem ContraposeCost.by_contrapose: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem ContraposeCost.by_intro: axioms: none (within the allow-list)

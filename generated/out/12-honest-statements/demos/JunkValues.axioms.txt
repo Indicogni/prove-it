@@ -1,0 +1,2 @@
+theorem JunkValues.seven_div_zero: axioms: none (within this file's allow-list)
+theorem JunkValues.zero_sub_one: axioms: none (within this file's allow-list)

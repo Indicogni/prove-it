@@ -7,7 +7,6 @@ goal       = "pass"
 locked     = ["recip_tendsTo_zero'"]
 witness    = "none reason=the statement has no hypotheses"
 hypotheses = "all-used"
-search     = true # until DECISIONS/open-35-construct-rows.md lands
 # The proof is one term (no `by`, fixer round 2): a hand threshold needs tactics, and a term-level
 # `have` that only mentions the bridge does not choose a threshold. The Archimedean and rounding
 # lemmas of the threshold-by-hand route are refused as well, and the bridge must be cited

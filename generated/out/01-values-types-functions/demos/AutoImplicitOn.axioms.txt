@@ -1,0 +1,2 @@
+def AutoImplicitOn.countItems: axioms: sorryAx (uses sorry)
+def AutoImplicitOn.firstOf: axioms: none (within this file's allow-list)

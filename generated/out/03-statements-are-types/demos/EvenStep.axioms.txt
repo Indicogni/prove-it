@@ -1,0 +1,3 @@
+def EvenStep.IsEven: axioms: none (within this file's allow-list)
+theorem EvenStep.even_add_two: axioms: none (within this file's allow-list)
+theorem EvenStep.even_two_add: axioms: sorryAx (uses sorry)

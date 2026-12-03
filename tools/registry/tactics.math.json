@@ -43,6 +43,18 @@
       "version_scoped": false
     },
     {
+      "key": "simpa",
+      "id": "simpa-math",
+      "kind": "Lean.Parser.Tactic.simpa",
+      "predicate": {
+        "config": []
+      },
+      "meaning": "simplifies, then closes the goal with a term or assumption",
+      "territory": "finishing after a simplification",
+      "fails": "fails when the simplified forms do not match",
+      "version_scoped": false
+    },
+    {
       "key": "push_cast",
       "id": "push_cast",
       "kind": "Lean.Parser.Tactic.pushCast",
@@ -350,6 +362,16 @@
       "meaning": "combines eventually statements and reduces to a pointwise goal",
       "territory": "goals of the form ∀ᶠ x in F, p x",
       "fails": "the hypotheses are about another filter",
+      "version_scoped": false
+    },
+    {
+      "key": "fun_prop",
+      "id": "fun_prop",
+      "kind": "Mathlib.Meta.FunProp.funPropTacStx",
+      "predicate": {},
+      "meaning": "proves that a function built from continuous pieces is continuous, by the composition laws",
+      "territory": "goals such as `Continuous f`, `ContinuousOn f s` and `ContinuousAt f x` for functions built from sums, products, constants and the identity",
+      "fails": "\"No progress\" or a failure message when some piece has no continuity fact the tactic knows, such as division by a value that may be 0",
       "version_scoped": false
     },
     {

@@ -71,9 +71,17 @@ allow-list (`sorryAx` excluded: it is reported as `sorry`). Text, CLI and clean 
 def observe (kinds : LeanKinds) (w : WorkerOutput) (findings : Array Finding) (timedOut : Bool)
     (extraAxioms : Array String) : Observed := Id.run do
   let errs := w.errors .learner
+  -- the test of `Prove.primaryError`: the `parse-error` kind, or an untagged message at a single
+  -- position ("unknown tactic", "expected token"), so `expect = "parse-error"` holds for what the
+  -- "elaborated:" line calls a parse error (open-30-requests §2)
+  -- (only the first error of its line: "expected token" right after "Unknown identifier `x`" on
+  -- the same line is that error's consequence, chapter 04's dagger demos)
+  let isParse := fun (m : WMessage) => kindOf kinds m == "parse-error" ||
+    (m.tag.isEmpty && m.range.line == m.range.endLine && m.range.col == m.range.endCol &&
+      !errs.any fun o => o.range.line == m.range.line && o.range.col < m.range.col)
   let parse? := if !w.headerOk then (errs[0]?.map (·.text)).orElse fun _ => some "the file header did not parse"
-    else (errs.find? (kindOf kinds · == "parse-error")).map (·.text)
-  let first? := (errs.find? (kindOf kinds · != "parse-error")).map fun m => (kindOf kinds m, m.text)
+    else (errs.find? isParse).map (·.text)
+  let first? := (errs.find? (!isParse ·)).map fun m => (kindOf kinds m, m.text)
   let fails := findings.filter (·.status == .fail)
   let isPolicy := fun (f : Finding) => f.check == .policy || f.check == .syntaxLints
   let mut failed := (fails.filter fun f => !isPolicy f && f.check != .axioms).map

@@ -5,11 +5,11 @@ minutes: 120
 lesson: 26-05
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
-# Part `diff`: a differential test of the production machine
+# Part `diff`: a differential test of the next release
 
-Production does not run `exec`, the list machine you proved things about. It runs `run`: the same instructions, held in an array, with the stack in an array that grows at its end and one loop over the code (lessons 20-01 and 20-03). Arrays are faster than lists on a real computer, and the loop is how a machine is usually written. Nobody has proved `run` correct, and the next release, `runV2`, is ready to ship.
+Production runs `run`, the array machine that part `refine` proved does what `exec` does; this file has its loop as `machineWith`. The next release, `runV2`, changes the machine again and is ready to ship. Its proof is not done: `runV2` keeps its stack in 64-bit integers, so its square would need facts about fixed-width arithmetic (lessons 23-00 to 23-02), and a proof is redone for every release that changes the machine.
 
-Proving `run` equal to `exec` is possible: it is a refinement, the kind of statement of chapter 25. The team has not done it, and in practice many teams never do. What they do instead is a **differential test** (lesson 25-05): run two programs that should agree on many generated inputs, and report the first input where they do not. Here one side is a machine and the other is `eval`, the meaning of a rule. A differential test cannot show that a machine is right; it can show, quickly and cheaply, that it is wrong. How often it does depends on the generator, and the generator is what you write.
+What a team runs on a release before, or instead of, a proof is a **differential test** (lesson 25-05): run two programs that should agree on many generated inputs, and report the first input where they do not. Here one side is a machine and the other is `eval`, the meaning of a rule. A differential test cannot show that a machine is right; it can show, quickly and cheaply, that it is wrong. How often it does depends on the generator, and the generator is what you write.
 
 File: `capstones/stack-vm/diff/DiffTest.lean`
 
@@ -50,6 +50,6 @@ They also run your `genExpr` on its own, at depth 3, from 300 seeds spread over 
 
 `bugCase` must have at most 3 nodes, and the two theorems must be proved with the standard axioms, without `native_decide`. A failed check about a bug the file does not list names it only as an unlisted bug, with the lesson to revisit.
 
-Not checked: whether `run` is correct. Your test passing on 300 or 1000 cases says nothing about case 1001. `DECISIONS.md` asks what a proof of `run` would take.
+Not checked: whether `runV2` would be correct once fixed. Your test passing on 300 or 1000 cases says nothing about case 1001; `run_refines` in part `refine` says something about every case, and only about `run`. `DECISIONS.md` asks what a proof of `runV2` would take.
 
 Done when: `./prove check capstones/stack-vm/diff` prints "goal met: pass" for `DiffTest.lean`.

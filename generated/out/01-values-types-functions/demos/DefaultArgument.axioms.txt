@@ -1,0 +1,1 @@
+def DefaultArgument.withTip: axioms: none (within this file's allow-list)

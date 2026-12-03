@@ -1,0 +1,1 @@
+theorem ForAllInNat.add_zero_all: axioms: sorryAx (uses sorry)

@@ -1,0 +1,3 @@
+def FinNext.nextAny: axioms: sorryAx (uses sorry)
+def FinNext.nextNZ: axioms: none (within this file's allow-list)
+def FinNext.nextSucc: axioms: propext (within this file's allow-list)

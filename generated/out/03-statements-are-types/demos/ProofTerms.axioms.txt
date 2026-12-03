@@ -1,0 +1,5 @@
+def ProofTerms.IsEven: axioms: none (within the allow-list)
+theorem ProofTerms.even_four: axioms: none (within the allow-list)
+theorem ProofTerms.even_pair: axioms: none (within the allow-list)
+theorem ProofTerms.even_pair_mixed: axioms: none (within the allow-list)
+theorem ProofTerms.same: axioms: none (within the allow-list)

@@ -36,8 +36,8 @@ id: a
 kind: choice
 prompt: Can Lean prove `p ∨ ¬p` (read "p or not p") for a proposition `p` it knows nothing about?
 choice: x | No: Lean is constructive, so excluded middle is not allowed in it. | misc=M23
-choice: y | Yes, with `Classical.em`; the axiom list then shows a classical axiom. | correct
 choice: z | Yes, by `decide`, because every proposition is true or false. | misc=M3
+choice: y | Yes, with `Classical.em`; the axiom list then shows a classical axiom. | correct
 feedback: x | Lean's core rules are constructive, but its library adds excluded middle as a theorem that rests on an axiom. Proof by contradiction is allowed. What you get in return is a record: the axiom shows up in the theorem's axiom list.
 feedback: y | Right. The proof is one line, and `#print axioms` shows what it cost.
 feedback: z | `decide` ({{lesson 01-05}}) needs a decision procedure for the proposition, a program that computes whether it holds ({{lesson 03-01}}). For a `p` Lean knows nothing about, there is no such program. "Every proposition is true or false" is the principle in question, not a computation.

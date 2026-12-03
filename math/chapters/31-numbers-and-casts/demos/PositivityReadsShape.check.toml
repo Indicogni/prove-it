@@ -10,4 +10,4 @@
 # `h : 2 < x`, is true and fails too: positivity does not derive `1 < x` from `2 < x` (`linarith`
 # proves it). The sidecar expects the first failure.
 # positivity failures have no message kind yet (DECISIONS/open-31-engine-requests.md §1).
-expect = "error unclassified failed to prove positivity"
+expect = "error positivity-failed"

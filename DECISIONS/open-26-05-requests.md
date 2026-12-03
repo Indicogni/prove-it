@@ -39,3 +39,8 @@ Status: open question (engine owner: §1, §2, §3; integrator: §4, §5). §2 i
 
 - The reply folders are renamed to neutral names, in shuffled order: `reply-a` (native code, reject), `reply-b` (meets the contract, accept), `reply-c` (edits a statement, reject). The LAB no longer says that a folder name tells what the reply does; the per-reply verdicts moved after the Warm-up in PRACTICE; `VERDICTS.toml` keys are `reply_a` to `reply_c`, and its example evidence uses a `<folder>` placeholder.
 - CURRICULUM §4.5 says `CONTRACT.lean` "carries mutants and banned constructs". The worked contract now lists what a reply may not use in its header and in `CONTRACT.check.toml` (`axioms = "standard"`, `banned = "gate"`, which `ai-check` does not read); its wrong handlers and their kills live beside it in `demos/ContractKills.lean`, and YOUR THEOREM asks for a `CONTRACT_KILLS.lean` beside the learner's contract. Please align the CURRICULUM line: "the contract lists banned constructs; its mutants and kills sit beside it".
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §1: `scripts/ci/lib.mjs` `UNTRUSTED` covers `chapters/*/impl/agent-handoff/`; `node scripts/ci/fixture-lint.mjs` reads the three replies ("0 errors").
+- §2 and §3: `ai-check` leaves a check with a failed line out of `passed:`, and counts only declarations the contract's author wrote (selftest row 277). Applied: the warning sentences are gone from 26-05's LAB and 26-ai3's README.

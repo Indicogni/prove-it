@@ -39,3 +39,12 @@ The two `EXPLAIN.md` files describe goals and `omega` reports read with `./prove
 - **No figure.** As in CP1 and CP2, the checkpoint draws no figure of its own.
 - **Vocabulary decision.** `∀ b, f q.1 q.2 = some b → …` is decidable on a concrete input (Lean reads it as membership in an `Option`, instance `Option.decidableForallMem`); the spec README now says so in its "Hidden inputs" paragraph, and names `∃ b : Nat, (q.1, b) ∈ q.2` as the undecidable form (cheat C4). The twin is list-bounded since round 1; its cheat C4 writes the membership second, `∃ p, ¬ p ∈ q.1 ∧ p ∈ q.2`, which is not the bounded form `decide` evaluates.
 - **Part-order on the set page.** `site/build.mjs` (`readmeOrder`) now lists a set's parts in the order of its README's table of parts, so the transfer probes come first, as the README asks; this applies to every checkpoint page.
+
+## Integrator, branch fixes (2026-12-02)
+
+Lemma family (engineer review): `UInt64.ofNat`, `UInt64.toNat_mul`, `UInt64.toNat_mod`, `UInt64.toNat_ofNat`, `UInt64.toNat_inj` and `UInt64.toNat.inj` registered at 23-01 (the pin has no `UInt64.ext`; `UInt64.toNat.inj` is its injectivity). A `%`-based `pages` with its proof is pinned as an accepted variant, `solutions/checkpoints/CP3S-after-23/spec/accepts/A1/` (`gate-attacks.mjs` now runs `accepts/` folders and requires "goal met: pass"): `gate-attacks.mjs --only CP3S-spec` "25 attacks run, 1 accepted variants run, 0 failed". `search` stays off on the checkpoint.
+
+## Engine owner resolution (branch fixes, 2026-12-02)
+
+- §4: two of the keys landed: `vocabulary_by_name = { spec = [...] }` gives one learner definition or statement its own vocabulary in place of `vocabulary` (selftest row 283), and `max_tactics = { thm = N }` refuses more than N tactics in the learner's part of `thm` (row 282). The `must_use` check for learner statements, the "unguarded ∀" form check, a structure admitted without its projections and an explicit-application requirement remain open.
+- §2: the two CP3-S starter lines have no selftest rows yet.

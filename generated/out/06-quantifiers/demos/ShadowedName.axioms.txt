@@ -1,0 +1,1 @@
+theorem ShadowedName.all_above_five: axioms: sorryAx (uses sorry)

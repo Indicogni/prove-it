@@ -16,7 +16,7 @@ A sequence with a limit is bounded. You write what "bounded" means, then prove i
 
 The two theorems at the end of the file, `bounded_of_tendsTo_witness` and `bounds_every_term_witness`, are supplied. Each applies one of your theorems to a constant sequence, which shows that its hypothesis can hold. The grader calls this the *witness check*; it is a different use of the word from the witness of an `∃`.
 
-In your own proof lines write `abs x` for the absolute value; Lean prints it back as `|x|`. The grader refuses `Filter.Tendsto`, `BddAbove` and the best-known lemmas of Mathlib's limit and boundedness library here; bound the terms by hand. A theorem can cite only what is above it in the file, so a lemma you want early goes in the `helpers` region.
+The grader refuses `Filter.Tendsto`, `BddAbove` and the best-known lemmas of Mathlib's limit and boundedness library here; bound the terms by hand. A theorem can cite only what is above it in the file, so a lemma you want early goes in the `helpers` region.
 
 The file is `math/chapters/35-limits/exercises/03-ex2-bound-the-head-too/BoundTheHead.lean`.
 

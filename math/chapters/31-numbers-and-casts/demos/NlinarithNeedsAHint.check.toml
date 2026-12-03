@@ -4,4 +4,4 @@
 # products it can form from this goal alone are not enough, and `2 * a * b ≤ a ^ 2 + b ^ 2` fails.
 # Given the square `(a - b) ^ 2 ≥ 0` as a hint, it succeeds. The sidecar expects the first
 # failure.
-expect = "error unclassified linarith failed"
+expect = "error linarith-failed"

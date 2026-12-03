@@ -9,5 +9,5 @@ command = "check"
 verdict = "fail"
 exit    = 1
 check   = "policy"
-message = 'paths through lesson 12-01 do not include, so it cannot be used here; split the `if` yourself with `by_cases h : c`'
+message = 'a lesson that not every path through lesson 12-01 takes, so it cannot be used here; split the `if` yourself with `by_cases h : c`'
 owner   = "GRADE"

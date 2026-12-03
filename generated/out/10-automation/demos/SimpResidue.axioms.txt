@@ -1,0 +1,4 @@
+def SimpResidue.double: axioms: none (within the allow-list)
+theorem SimpResidue.double_add: axioms: propext, Quot.sound (within the allow-list)
+theorem SimpResidue.length_append_swap: axioms: propext, Quot.sound (within the allow-list)
+theorem SimpResidue.length_snoc_le: axioms: propext, Quot.sound (within the allow-list)

@@ -1,0 +1,4 @@
+theorem DecideLimits.choose_two_upto_30: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem DecideLimits.finset_subset: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem DecideLimits.powerset_ten: axioms: propext, Classical.choice, Quot.sound (within the allow-list)
+theorem DecideLimits.powerset_ten_raised: axioms: propext, Classical.choice, Quot.sound (within the allow-list)

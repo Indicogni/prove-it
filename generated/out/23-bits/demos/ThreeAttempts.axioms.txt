@@ -1,0 +1,5 @@
+theorem ThreeAttempts.attempt_a: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem ThreeAttempts.attempt_b: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)
+theorem ThreeAttempts.attempt_c: axioms: propext, Classical.choice, Quot.sound, ThreeAttempts.attempt_c._native.bv_decide.ax_1 (outside this file's allow-list (propext, Quot.sound, Classical.choice): ThreeAttempts.attempt_c._native.bv_decide.ax_1)
+def ThreeAttempts.midNaive: axioms: propext (within this file's allow-list)
+def ThreeAttempts.midSafe: axioms: propext (within this file's allow-list)

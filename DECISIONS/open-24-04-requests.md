@@ -22,3 +22,7 @@ Status: open, not blocking. Recorded 2026-12-01 by the 24-04 lesson builder. Own
 ## Integrator note · 2026-12-02
 
 §2 reviewed by the chapter 24 integrator: the three demos pass (`./prove check chapters/24-round-trips` "0 not met") and are quoted only by 24-04; nothing to move. §1 still waits on `DECISIONS/open-24-construct-rows.md`. 24-04 now reads `r ∈ o` as a recall of 24-03 (open-24-03-requests §3), with the reading and input given at first use in 24-03.
+
+## Integrator, branch fixes (2026-12-02)
+
+§1: the `UInt8.toNat_lt` row landed at 24-04; the card in `demos/CheckCards.lean` is the chapter lead's to add.

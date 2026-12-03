@@ -64,6 +64,38 @@ partial def proofHead? (e : Expr) : Option Name :=
       else some n
     | _ => none
 
+/-- `proofHead?` with the head's arguments. -/
+partial def proofHeadApp? (e : Expr) : Option (Name × Array Expr) :=
+  let e := e.consumeMData
+  match e with
+  | .lam _ _ b _ => proofHeadApp? b
+  | .letE _ _ v b _ => proofHeadApp? (b.instantiate1 v)
+  | _ =>
+    let f := e.getAppFn.consumeMData
+    let args := e.getAppArgs
+    match f with
+    | .lam .. => proofHeadApp? (f.beta args)
+    | .const n _ =>
+      if n == ``id && args.size ≥ 2 then proofHeadApp? args[1]!
+      else if n == ``letFun && args.size ≥ 4 then proofHeadApp? (args[3]!.beta #[args[2]!])
+      else some (n, args)
+    | _ => none
+
+/-- The theorem a witness applies, looking through the steps that only take a theorem's
+statement apart: a structure projection whose major argument is the theorem (`(thm …).holds`,
+`(thm …).1`), `Iff.mp`/`Iff.mpr`, `Eq.mp`/`Eq.mpr`, `Eq.symm` and `Eq.trans` to their first
+explicit argument (open-22-witness-applies-projection, open-23-gate-requests §3). -/
+partial def appliedHead? (env : Environment) (e : Expr) : Option Name := do
+  let (n, args) ← proofHeadApp? e
+  let major : Option Nat :=
+    if [``Iff.mp, ``Iff.mpr, ``Eq.mp, ``Eq.mpr].contains n then some 2
+    else if n == ``Eq.symm then some 3
+    else if n == ``Eq.trans then some 4
+    else (env.getProjectionFnInfo? n).map (·.numParams)
+  match major.bind (args[·]?) with
+  | some a => (appliedHead? env a).orElse fun _ => some n
+  | none => some n
+
 /-- `witness_applies`: the witness's proof term applies the named locked theorem, so the witness
 says something about that theorem's hypotheses rather than about a closed truth that `decide`
 proves alone (chapter 05 round 2). -/
@@ -75,7 +107,7 @@ def appliesFindings (c : GradeCtx) (w : String) (n : Name) : Array Finding :=
     | none => #[Finding.mk' .witnesses .fail s!"course problem: `witness_applies` names `{t}`, which the challenge does not declare" (decl := w)]
     | some tn =>
     let head := match c.graded.find? n with
-      | some (.thmInfo i) => proofHead? i.value
+      | some (.thmInfo i) => appliedHead? c.graded i.value
       | _ => none
     if head.map privateToUserName == some (privateToUserName tn) then
       #[Finding.mk' .witnesses .pass s!"the witness `{w}` applies `{t}`" (decl := w)]
@@ -297,6 +329,11 @@ def checkHidden : Check := fun c => do
       failed := failed.push d.name
     let about := (d?.map fun d => s!" (`{d.name}`)").getD ""
     let fl := fragmentLine c m.range.line
+    -- a hidden theorem about a statement the learner wrote: the statement is what falls short,
+    -- said with the check's own `fail` message and no proof state (open-24-engine-messages §6)
+    let stmtNames := c.req.learnerStatements.filterMap c.resolveInChallenge
+    let aboutStatement := d?.bind fun d => (c.graded.find? d.name.toName).bind fun ci =>
+      stmtNames.find? (ci.type.getUsedConstants.contains ·)
     -- a `#guard_msgs` pin: what Lean printed against what the course expects; the advice about
     -- statements and binders does not apply to it (chapter 05 gate)
     let text := match guardMsgsDiff? m.text, guardExpr? m.text with
@@ -311,10 +348,13 @@ def checkHidden : Check := fun c => do
       | none, none =>
         -- an `example : f x = v := rfl` in an item with no locked theorem (a function the
         -- learner writes): say what was compared, not the advice about statements (open-02 §2)
-        match rflExpected? m.text with
-        | some stmt => if c.req.locked.isEmpty then s!"`{stmt}` failed: Lean computed a different value"
+        match rflExpected? m.text, aboutStatement with
+        | _, some st =>
+          let first := Text.trim ((m.text.splitOn "\n").headD m.text)
+          s!"your statement `{shortName st}` does not yet say what the exercise requires: {first}"
+        | some stmt, none => if c.req.locked.isEmpty then s!"`{stmt}` failed: Lean computed a different value"
                        else s!"{oneLine m.text 400}. {why}"
-        | none => s!"{oneLine m.text 400}. {why}"
+        | none, none => s!"{oneLine m.text 400}. {why}"
     fs := fs.push (Finding.mk' .hiddenChecks .fail
       -- the fragment's line number means nothing to a learner, who cannot open it (open-01 §3)
       s!"a hidden check failed{about}: {text}"

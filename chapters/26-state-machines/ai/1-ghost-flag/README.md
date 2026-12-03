@@ -14,7 +14,7 @@ This README is task text, not a fixture. The files under `output/` are canned AI
 
 **Tier:** AI item, off the clock. **Time:** about 20 minutes. **Lesson:** 26-04. **Provenance:** curated: the course wrote it to show one realistic mistake.
 
-A config service keeps one version number per published configuration, and each replica applies versions as they arrive. The team's contract says: a replica never rolls back to an older config version. You asked an agent to add a resync path to the replica model and to prove the contract. It came back with `output/MESSAGE.md` (its claim) and `output/ConfigReplica.lean.txt` (its model and theorem).
+A config service keeps one version number per published configuration, and each replica applies versions as they arrive (config service, version, resync and roll back: lesson 26-00, "Two-phase commit, in one timeline"). The team's contract says: a replica never rolls back to an older config version. You asked an agent to add a resync path to the replica model and to prove the contract. It came back with `output/MESSAGE.md` (its claim) and `output/ConfigReplica.lean.txt` (its model and theorem).
 
 The agent's model and theorem are copied unchanged into `ConfigReplica.lean`, outside your regions, so you cannot edit them. Below them the file supplies a correct replica (`StepC`, where both paths refuse an older version) and leaves you a statement and six theorems to write. Judge the claim before you change anything.
 

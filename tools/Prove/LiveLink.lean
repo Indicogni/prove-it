@@ -116,6 +116,13 @@ def link (code : String) (proj : String := project) : String :=
   let args := (if proj.isEmpty then [] else [("project", proj)]) ++ [("codez", compressToBase64 code)]
   liveBase ++ "#" ++ "&".intercalate (args.map fun (k, v) => s!"{k}={encodeComponent v}")
 
+/-- The link that loads a raw file by its URL (`#url=`, §10.6), for a source too long to carry. -/
+def urlLink (rawUrl : String) (proj : String := project) : String :=
+  let args := (if proj.isEmpty then [] else [("project", proj)]) ++ [("url", rawUrl)]
+  liveBase ++ "#" ++ "&".intercalate (args.map fun (k, v) => s!"{k}={encodeComponent v}")
+
+#guard urlLink "https://r.example/a/B.lean" "" == "https://live.lean-lang.org/#url=https%3A%2F%2Fr.example%2Fa%2FB.lean"
+
 #guard link "theorem and_swap (p q : Prop) : p ∧ q → q ∧ p := by\n  intro ⟨hp, hq⟩\n  exact ⟨hq, hp⟩\n\n#eval Lean.versionString\n" "Stable" ==
   "https://live.lean-lang.org/#project=Stable&codez=C4Cwpg9gTmC2AEBDAdgEwPoGcDuiAO8AFAQI7wBc8AClBHgJQXwGDkRPGYEmE78bB5AvPABGATwBQ8eAEtkwWvEAX5CDwAaeCBKBL8gnwwAD0QBjYIo1rl2sQGIwAN0QAbeABkwKAHS2wUTFIjIAZTkZAHMxIA"
 #guard encodeComponent "a+b/(c) é" == "a%2Bb%2F%28c%29%20%C3%A9"

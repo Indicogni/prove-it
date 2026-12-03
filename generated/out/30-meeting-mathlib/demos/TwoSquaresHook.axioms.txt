@@ -1,0 +1,1 @@
+theorem TwoSquaresHook.two_squares: axioms: propext, sorryAx, Classical.choice, Quot.sound (uses sorry)

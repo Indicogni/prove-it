@@ -7,5 +7,4 @@ goal         = "pass"
 locked       = ["pow_four_zmod_five", "pow_four_mod_five"]
 witness      = "none reason=no hypotheses beyond a natural number"
 hypotheses   = "all-used"
-search       = true
 tactics_deny = ["exact?", "apply?", "hint", "aesop"]

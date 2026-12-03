@@ -23,18 +23,21 @@ import { join, dirname, relative, resolve, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { parseFrontMatter, render, splitBeats, escapeHtml, slugify, stripInline, renderInline, BEATS, titleHtml, titleText } from './lib/md.mjs';
-import { highlightLean, highlightLabelled, splitHtmlLines, UNICODE, glyphs, codeGlyphs, stripLabels } from './lib/lean-highlight.mjs';
+import { highlightLean, highlightLabelled, splitHtmlLines, UNICODE, glyphs, codeGlyphs, stripLabels, emojiWords, readingAt } from './lib/lean-highlight.mjs';
 import { parseStates, stepAt } from './lib/state-parse.mjs';
 import { goalsHtml, goalHtml, stateHtml, stepsHtml, inlineGoalsHtml, sourceHtml, messagesHtml, parseLabels } from './lib/goal.mjs';
-import { validateFigure, figureWarnings, inlineFigure, goalTreeSvg, deltaText, courseMapSvg, spineSvg } from './lib/figgen.mjs';
+import { validateFigure, figureWarnings, inlineFigure, goalTreeSvg, deltaText, courseMapSvg, spineSvg, tallClass } from './lib/figgen.mjs';
 import { liveLink, liveUrlLink, decodeLiveLink, liveSource, MAX_CODE, CAVEAT, PRACTICE_CAVEAT } from './lib/livelink.mjs';
 import { toLean, show as showProp } from './lib/prop.mjs';
 import { checkQuantModel, showStatement, toLean as quantLean } from './lib/quant.mjs';
+import { checkEpsModel, evalSeq, show as showRat } from './lib/epsn.mjs';
 import * as lint from './lib/lint.mjs';
-import { checkPredictor, checkTruthModel, checkStepperModel, checkPlausible, checkArena, defBlock } from './lib/labdata.mjs';
-import { tacticIndex, constructIndex, introducedBy } from './lib/registry.mjs';
+import { checkPredictor, checkTruthModel, checkStepperModel, checkPlausible, checkArena, checkNamesData, checkDepsData, defBlock } from './lib/labdata.mjs';
+import { layers as bpLayers, links as bpLinks, blockedBy as bpBlockedBy, shortName as bpShort, STATUS as BP_STATUS } from './lib/blueprint.mjs';
+import { tacticIndex, constructIndex, introducedBy, pinnedCheckCards } from './lib/registry.mjs';
 import { pinnedTraces, parseTrace, instanceTreeSvg } from './lib/instances.mjs';
 import { expandPath, onLens, lensRoute } from './lib/paths.mjs';
+import { parseTaxonomy, taxonomyProblems } from './lib/taxonomy.mjs';
 
 const SITE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(SITE, '..');
@@ -128,7 +131,7 @@ function outBlock(text, key, label) {
   const span = leanSpan(lines);
   const split = span && (span[0] > 0 || span[1] < lines.length - 1);
   return `<figure class="out${split ? ' split' : ''}"><figcaption><span class="lbl">${label}</span> <code class="path">${escapeHtml(key)}</code>` +
-    `<button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0" data-src="${escapeHtml(text)}"><code>${markOutput(text, span)}</code></pre>` +
+    `<button type="button" class="copy" hidden>Copy</button></figcaption><pre tabindex="0" data-src="${escapeHtml(text)}"><code>${emojiWords(markOutput(text, span))}</code></pre>` +
     `${split ? '<p class="out-key muted small"><span class="ol-ck-k" aria-hidden="true"></span>The marked lines are Lean’s messages; the others are the course checker’s.</p>' : ''}</figure>`;
 }
 
@@ -257,10 +260,36 @@ for (const [f, nameKey] of [['generated/constructs.core.json', 'name'], ['genera
   }
 }
 // `exact?` and `exact` need different anchors: `?` becomes `-q` (open-site-fixer §14).
-const anchorOf = (prefix, s) => `${prefix}-${String(s).replace(/\?/g, '-q').replace(/[^\p{L}\p{N}_.-]+/gu, '-').replace(/-+/g, '-').replace(/^-|-$/g, '')}`;
+// `?`, `!` and `'` keep a mark of their own, so `pow_mul` and `pow_mul'`, `Array.set` and `Array.set!` get distinct anchors.
+const anchorOf = (prefix, s) => `${prefix}-${String(s).replace(/\?/g, '-q').replace(/!/g, '-bang').replace(/'/g, '-prime').replace(/[^\p{L}\p{N}_.-]+/gu, '-').replace(/-+/g, '-').replace(/^-|-$/g, '')}`;
 /** {{tactic …}} and {{name …}}: the link, plus a warning when the lesson comes before every introducing lesson. */
+/**
+ * The `#check` cards a chapter pins under `#guard_msgs` in its demos and examples:
+ * Map(name -> { file, line, info }) (AUTHORING §3.7 rule 6). Cached per chapter folder.
+ */
+const pinnedChecksCache = new Map();
+function pinnedChecks(folder) {
+  if (pinnedChecksCache.has(folder)) return pinnedChecksCache.get(folder);
+  const out = new Map();
+  for (const sub of ['demos', 'examples']) {
+    for (const f of ls(join(ROOT, folder, sub)).filter((x) => x.endsWith('.lean'))) {
+      const file = `${folder}/${sub}/${f}`;
+      for (const [name, pin] of pinnedCheckCards(readRepo(file))) if (!out.has(name)) out.set(name, { file, ...pin });
+    }
+  }
+  pinnedChecksCache.set(folder, out);
+  return out;
+}
+
 function registryLink(kind, name, where, lessonId) {
   const e = kind === 'tactic' ? TACTICS.resolve(name) : CONSTRUCTS.resolve(name);
+  if (!e && kind === 'name' && lessonId) {
+    // A Mathlib-branch lesson may cite a constant whose #check card a demo of its chapter pins (§3.7 rule 6;
+    // open-30-requests §4, open-31-construct-rows §3): the name links to that pinned card.
+    const L0 = lessonById.get(lessonId);
+    const pin = L0 && (L0.fm.branch === 'math' || L0.ch.folder.startsWith('math/')) ? pinnedChecks(L0.ch.folder).get(name) : null;
+    if (pin) return { href: `${cfg.repo}/blob/main/${pin.file}#L${pin.line}`, title: pin.info || `#check ${name}` };
+  }
   if (!e) return null;
   if (lessonId && !introducedBy(e, lessonId)) report.warn(where.file, where.line, `{{${kind} ${name}}} is first introduced in ${e.firsts.map((f) => f.lesson).join(', ')}, after ${lessonId} (§3.7)`);
   return { href: `${url('reference')}#${anchorOf(kind === 'tactic' ? 'tactic' : 'name', kind === 'tactic' ? e.id : name)}`, title: e.meaning || '' };
@@ -271,10 +300,15 @@ const chapterJsonFiles = [
   ...ls(join(ROOT, 'chapters')).map((d) => join('chapters', d)),
   ...ls(join(ROOT, 'math', 'chapters')).map((d) => join('math', 'chapters', d)),
 ].filter((d) => existsSync(join(ROOT, d, 'chapter.json')));
-for (const d of chapterJsonFiles) {
+// Capstones register their own figures under <capstone folder>/figures/figures.json (open-capstone-stack-vm-requests §5).
+const capstoneFolders = Object.values(PATHS.capstones || {}).filter((d) => existsSync(join(ROOT, d)));
+for (const d of [...chapterJsonFiles, ...capstoneFolders]) {
   const p = join(ROOT, d, 'figures', 'figures.json');
   if (!existsSync(p)) continue;
-  for (const row of readJson(p).figures || []) FIGURES.set(row.id, { row, folder: d.split('\\').join('/') });
+  for (const row of readJson(p).figures || []) {
+    if (FIGURES.has(row.id)) report.error(`${d.split('\\').join('/')}/figures/figures.json`, 0, `figure ${row.id} is also registered in ${FIGURES.get(row.id).folder}/figures/figures.json`);
+    else FIGURES.set(row.id, { row, folder: d.split('\\').join('/') });
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -331,13 +365,20 @@ for (const ch of chapters.filter((c) => c.built)) {
       if (cur) cur.lines.push(l);
     });
   }
-  for (const f of ls(join(ROOT, ch.folder, 'lessons')).filter((x) => /^\d\d-[a-z0-9-]+\.md$/.test(x))) {
-    const file = `${ch.folder}/lessons/${f}`;
+  // Experimental lessons live in lessons/experimental/ (§12.10) and are read with the others when
+  // their chapter.json entry sets experimental: true (DECISIONS/open-22-05-experimental-lesson §2).
+  const lessonFiles = [
+    ...ls(join(ROOT, ch.folder, 'lessons')).filter((x) => /^\d\d-[a-z0-9-]+\.md$/.test(x)).map((f) => ({ f, file: `${ch.folder}/lessons/${f}`, exp: false })),
+    ...ls(join(ROOT, ch.folder, 'lessons', 'experimental')).filter((x) => /^\d\d-[a-z0-9-]+\.md$/.test(x)).map((f) => ({ f, file: `${ch.folder}/lessons/experimental/${f}`, exp: true })),
+  ];
+  for (const { f, file, exp } of lessonFiles) {
     const fm = parseFrontMatter(readFileSync(join(ROOT, file), 'utf8'));
     fm.errors.forEach((e) => report.error(file, e.line, e.msg));
     if (!fm.data) { report.error(file, 1, 'lesson needs front matter'); continue; }
     const id = `${ch.n}-${f.slice(0, 2)}`;
     const entry = ch.entries.get(id) || null;
+    if (exp && entry && entry.experimental !== true) { report.error(file, 1, `${id} sits in lessons/experimental/, but its chapter.json entry does not set experimental: true (§12.10)`); continue; }
+    if (!exp && entry && entry.experimental === true) report.error(file, 1, `${id} is experimental in chapter.json; move it to lessons/experimental/ (§12.10)`);
     const fast = PATHS.math_fast_lane || {};
     const replaced = (fast.with || []).includes(id) ? (fast.replaces || []).filter((r) => r.slice(0, 2) === id.slice(0, 2)).map((r) => ch.entries.get(r)).filter(Boolean) : [];
     lint.lintLessonFrontMatter(fm.data, file, id, cfg, entry, report, { counts: CONSTRUCT_COUNTS, replaced });
@@ -495,10 +536,11 @@ function labFrame(id, n, srcPath, cap, capHtml, stat, text, opts = {}) {
     `<p class="lab-note">${LAB_NOTE}</p>${text}</figure>`;
 }
 
-function theaterData(key, where) {
-  const st = loadStates(key, where);
-  if (!st) return null;
-  const d = decl0(st);
+function theaterData(spec, where) {
+  // model=<key>#<decl> opens the lab on one declaration of the file (open-22-02-requests §4).
+  const sd = statesDecl(spec, where);
+  if (!sd) return null;
+  const { st, decl: d, key } = sd;
   const srcPath = leanSourcePath(key);
   if (!srcPath) report.error(where.file, where.line, `no Lean source for states key ${key} (chapters/${key}.lean)`);
   const source = srcPath ? readRepo(srcPath).replace(/\r\n?/g, '\n') : '';
@@ -599,6 +641,78 @@ function treeFigure(key, deadSpec, where, id) {
   return { art: `<div class="fig-art tree-art" tabindex="0" role="group" aria-label="Goal tree; scrolls sideways if it is wider than the screen"><div class="tree-wide">${wide.svg}</div><div class="tree-narrow">${narrow.svg}</div></div>`, text: wide.text, dead: dead.length > 0, hasDelta, model: wide };
 }
 
+/** generated/deps/<key>.json, checked (Blueprint Viewer and :::deps). */
+function loadDeps(key, where) {
+  const p = join(ROOT, 'generated', 'deps', `${key}.json`);
+  if (!existsSync(p)) { report.error(where.file, where.line, `no blueprint data generated/deps/${key}.json (./prove dev labs writes it from labs/models/blueprint-viewer/${key}.json)`); return null; }
+  let d;
+  try { d = readJson(p); } catch { report.error(rel(p), 0, 'not valid JSON'); return null; }
+  const probs = checkDepsData(d);
+  probs.forEach((x) => report.error(rel(p), 0, x));
+  return probs.length ? null : d;
+}
+
+/**
+ * One stage of a blueprint as layers of node cards, the main theorem on top and the leaves at the
+ * bottom: each card has its status as a word and a glyph, what it uses, what a blocked node waits
+ * for, and its statement in a fold (the `:::deps` directive and the Blueprint Viewer's static view).
+ */
+function depsStageHtml(d, k) {
+  const st = d.stages[k];
+  const { uses } = bpLinks(st);
+  const names = (xs) => xs.map((x) => `<code>${escapeHtml(bpShort(x))}</code>`).join(', ');
+  const node = (n) => {
+    const s = BP_STATUS[n.status];
+    const u = [...uses.get(n.name)];
+    const waits = n.status === 'blocked' ? bpBlockedBy(st, n.name) : [];
+    return `<li class="bp-node st-${n.status}" data-name="${escapeHtml(n.name)}"><p class="bp-n"><span class="bp-st"><span class="g" aria-hidden="true">${s.glyph}</span> ${s.word}</span> <code class="bp-name" title="${escapeHtml(n.name)}">${escapeHtml(bpShort(n.name))}</code></p>` +
+      (u.length ? `<p class="bp-uses">uses ${names(u)}</p>` : '') +
+      (waits.length ? `<p class="bp-waits">waits for the sorry in ${names(waits)}</p>` : '') +
+      `<details class="bp-stmt"><summary>Statement</summary><pre tabindex="0"><code>${codeGlyphs(n.statement)}</code></pre></details></li>`;
+  };
+  const rows = bpLayers(st).map((row) => `<li class="bp-layer"><ul class="bp-row">${row.map(node).join('')}</ul></li>`).join('');
+  return `<div class="bp-stage" data-stage="${k}"><p class="bp-h"><span class="lbl">Stage ${k + 1} of ${d.stages.length}</span> <code class="path">${escapeHtml(st.file)}</code> ` +
+    `<span class="badge">${st.sorry} sorry</span> <span class="badge">${st.blocked} blocked</span></p><ol class="bp-layers" aria-label="Declarations, the ones that use others first">${rows}</ol></div>`;
+}
+
+/** A Name Forge record as a table row: the name, its kind and its type as Lean prints it. */
+function nameRow(r) {
+  const dep = r.deprecated ? ` <span class="muted small">deprecated${r.deprecated !== 'yes' ? `; the library points to <code>${escapeHtml(r.deprecated)}</code>` : ''}</span>` : '';
+  return `<tr><td><code>${escapeHtml(r.name)}</code>${dep}</td><td>${escapeHtml(r.kind)}</td><td><code class="nf-type">${codeGlyphs(r.type)}</code></td></tr>`;
+}
+const nameTable = (rs) => `<div class="table-wrap"><table class="nf-table"><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Type</th></tr></thead><tbody>${rs.map(nameRow).join('')}</tbody></table></div>`;
+
+/**
+ * The Quantifier Game's ε–N mode (DECISIONS/open-35-engine-and-site §1): each fixture's claim is a
+ * theorem of a committed course file, checked here by name and by the sign of the statement (a false
+ * claim is a ¬ theorem); the engine elaborates the file. The static view lists the first terms and
+ * keeps the verdict behind a fold.
+ */
+function epsLab(data, p, model, o) {
+  const { problems, fixtures } = checkEpsModel(data);
+  problems.forEach((x) => report.error(rel(p), 0, x));
+  for (const { f } of fixtures) {
+    lint.lintProse(rel(p), [f.note, f.feedback].filter(Boolean).join('\n\n'), 1, report);
+    const [file, thm] = String(f.proof).split('#');
+    if (!exists(file)) { report.error(rel(p), 0, `fixture ${f.id}: proof file ${file} is not in the repository`); continue; }
+    const src = readRepo(file);
+    const short = thm.split('.').pop();
+    const at = new RegExp(`^(?:private\\s+)?theorem\\s+${short.replace(/[.']/g, (c) => `\\${c}`)}\\b([\\s\\S]*?):=`, 'm').exec(src);
+    if (!at) { report.error(rel(p), 0, `fixture ${f.id}: ${file} has no theorem ${short}`); continue; }
+    const negated = /:\s*¬/.test(at[1]);
+    if (negated !== (String(f.claim) === 'false')) report.error(rel(p), 0, `fixture ${f.id}: claim is ${f.claim}, but theorem ${short} ${negated ? 'is a ¬ statement' : 'is not a ¬ statement'}`);
+  }
+  if (problems.length) return '';
+  const target = `assets/data/quantifier-game/${model}.json`;
+  dataFiles.set(target, JSON.stringify(data));
+  const stat = fixtures.map(({ f, ast }) => `<div class="qg-static"><p class="qg-stmt"><span class="lbl">Claim</span> <code>${codeGlyphs(`a(n) = ${f.seq} tends to ${f.limit}`)}</code></p>` +
+    `<p class="muted small">${[0, 1, 2, 3].map((k) => `a(${k}) = ${escapeHtml(showRat(evalSeq(ast, k)))}`).join(', ')}.${f.note ? ` ${renderInline(f.note, { file: rel(p) })}` : ''}</p>` +
+    `<details class="lab-text"><summary>Is it true? (open after you predict)</summary><p><span class="lbl">The claim</span> is ${String(f.claim) === 'true' ? 'true: every ε has an N that works' : 'false: some ε defeats every N'}.</p>` +
+    `${f.feedback ? `<p class="qg-fb">${renderInline(f.feedback, { file: rel(p) })}</p>` : ''}<p class="muted small">Lean proves it: <code>${escapeHtml(String(f.proof).split('#')[1])}</code> in <code class="path">${escapeHtml(String(f.proof).split('#')[0])}</code>.</p></details></div>`).join('');
+  const text = '<p class="muted small lab-nojs">The course names a tolerance ε, you answer with N, and the course looks for an n ≥ N that is ε or more away from the limit. With JavaScript you play the N side against the course.</p>';
+  return labFrame(o.id, o.n, target, o.cap, o.capHtml, stat, text, { intro: o.intro });
+}
+
 function renderLab(L, id, kv, line, bodyHtml, labN) {
   const where = { file: L.file, line };
   const lab = LABS.get(id);
@@ -613,21 +727,49 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
   if (id === 'proof-theater') {
     const t = theaterData(model, where);
     if (!t) return '';
-    const glosses = theaterGlosses(model, t.st, where);
+    const key = model.split('#')[0];
+    const glosses = theaterGlosses(key, t.st, where);
     // An inner step on the same line as the step that holds it (`case mp => exact h`) folds into
     // it, so the theater never shows an effect before its cause (open-site-fixer §20).
     const keep = (steps) => steps.filter((s) => !foldedInner(s, steps));
-    const data = { v: 1, key: model, file: t.st.raw.file || model, decl: t.d.decl, toolchain: t.st.raw.toolchain || null, source: stripLabels(t.source).text, steps: keep(t.st.raw.steps), glosses };
-    for (const s of t.st.decls.flatMap((d) => d.steps)) for (const g of [...s.before, ...s.after]) if (g.text.split('\n').length > 12) report.warn(L.file, line, `step ${s.n} of ${model} shows a goal longer than 12 lines; choose a more readable anchor (§10.4)`);
-    const target = `assets/data/proof-theater/${model}.json`;
+    const data = { v: 1, key, file: t.st.raw.file || key, decl: t.d.decl, toolchain: t.st.raw.toolchain || null, source: stripLabels(t.source).text, steps: keep(t.st.raw.steps), glosses };
+    for (const s of t.st.decls.flatMap((d) => d.steps)) for (const g of [...s.before, ...s.after]) if (g.text.split('\n').length > 12) report.warn(L.file, line, `step ${s.n} of ${key} shows a goal longer than 12 lines; choose a more readable anchor (§10.4)`);
+    const target = `assets/data/proof-theater/${model.replace('#', '.')}.json`;
     dataFiles.set(target, JSON.stringify(data));
     const note = t.hide.size ? '<p class="muted small">Lines that pin Lean’s messages with <code>#guard_msgs</code> are left out here; they are in the file.</p>' : '';
     // Every declaration's steps, each list headed by its name (DECISIONS/open-11-engine-requests §2).
     const many = t.st.decls.length > 1;
-    const stat = `<div class="pt-static"><div class="pt-srcwrap"><p class="lbl">Source <code class="path">${escapeHtml(t.srcPath || model)}</code></p>${sourceHtml(t.source, 1, { hide: t.hide, drop: t.drop, hideNote: '-- a #guard_msgs check, left out here' })}${note}</div>` +
+    const stat = `<div class="pt-static"><div class="pt-srcwrap"><p class="lbl">Source <code class="path">${escapeHtml(t.srcPath || key)}</code></p>${sourceHtml(t.source, 1, { hide: t.hide, drop: t.drop, hideNote: '-- a #guard_msgs check, left out here' })}${note}</div>` +
       `<div class="pt-decls">${t.st.decls.map((d) => stepsHtml({ ...d, steps: keep(d.steps) }, { glosses, theorem: true, heading: many })).join('')}</div></div>`;
     const text = '<details class="lab-text pt-open"><summary>Open your own proof</summary><p>Run <code>./prove goals &lt;file&gt; --json</code>, then choose <code>.prove-out/proof-states.json</code> here. The file is read in your browser and never uploaded. This needs JavaScript.</p></details>';
     return labFrame(id, n, target, cap, capHtml, stat, text, { intro });
+  }
+  if (id === 'name-forge') {
+    // Tier A: names and types read from the pinned library by `./prove dev names` (tools/ARCHITECTURE.md).
+    const p = join(ROOT, 'generated', 'names', `${model}.json`);
+    if (!existsSync(p)) { report.error(L.file, line, `no lab data generated/names/${model}.json (./prove dev names ${model} writes it from labs/models/name-forge/${model}.json)`); return ''; }
+    const data = readJson(p);
+    const probs = checkNamesData(data);
+    probs.forEach((x) => report.error(rel(p), 0, x));
+    if (probs.length) return '';
+    const target = `assets/data/name-forge/${model}.json`;
+    dataFiles.set(target, JSON.stringify(data));
+    // One statement per distinct type: two names for one statement (add_sq, add_pow_two) are one puzzle.
+    const types = [...new Set(data.names.map((r) => r.type))];
+    const stat = `<div class="nf-static"><p class="lbl">Statements to name</p><ol class="nf-targets">${types.map((t) => `<li><pre tabindex="0"><code>${codeGlyphs(t)}</code></pre></li>`).join('')}</ol>` +
+      `<details class="lab-text"><summary>Their names in the pinned Mathlib (open after you guess)</summary>${nameTable(data.names)}</details>` +
+      data.prefixes.map((f) => `<details class="lab-text"><summary>Every name that starts with <code>${escapeHtml(f.prefix)}</code> (${f.names.length})</summary>${nameTable(f.names)}</details>`).join('') + '</div>';
+    const text = `<p class="muted small lab-nojs">Read from Mathlib ${escapeHtml(String(data.mathlib || '').slice(0, 10))} by <code>./prove dev names</code>. In your editor, <code>#check</code> answers for any name.</p>`;
+    return labFrame(id, n, target, cap, capHtml, stat, text, { intro });
+  }
+  if (id === 'blueprint-viewer') {
+    // Tier A: each stage's declarations, statuses and uses, from `./prove dev labs` (generated/deps).
+    const data = loadDeps(model, where);
+    if (!data) return '';
+    const target = `assets/data/blueprint-viewer/${model}.json`;
+    dataFiles.set(target, JSON.stringify(data));
+    const stat = `<div class="bp-static"><p class="bp-title">${glyphs(data.title)}</p>${data.stages.map((_, k) => depsStageHtml(data, k)).join('')}</div>`;
+    return labFrame(id, n, target, cap, capHtml, stat, '', { intro });
   }
   if (id === 'tactic-predictor') {
     const p = join(ROOT, 'generated', 'labs', 'tactic-predictor', `${model}.json`);
@@ -652,7 +794,7 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
     if (problems.length) return '';
     const target = `assets/data/truth-table/${model}.json`;
     dataFiles.set(target, JSON.stringify(data));
-    const stat = tables.map(({ f, t, parsed }) => `<div class="tt-static"><p class="tt-f"><code>${codeGlyphs(showProp(parsed.ast))}</code></p>` +
+    const stat = tables.map(({ f, t, parsed }) => `<div class="tt-static"><p class="tt-f">${f.label ? `<span class="lbl">${glyphs(f.label)}</span> ` : ''}<code>${codeGlyphs(showProp(parsed.ast))}</code></p>` +
       `<details class="lab-text"><summary>The truth table (open after you predict)</summary>${truthTableHtml(t, parsed, data.skin)}<p class="muted small">Lean checks the verdict with <code>${codeGlyphs(toLean(parsed, t.verdict))}</code>.</p></details></div>`).join('');
     return labFrame(id, n, target, cap, capHtml, stat, '', { intro });
   }
@@ -661,6 +803,7 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
     const p = join(ROOT, 'labs', 'models', 'quantifier-game', `${model}.json`);
     if (!existsSync(p)) { report.error(L.file, line, `no lab model labs/models/quantifier-game/${model}.json`); return ''; }
     const data = readJson(p);
+    if (data.mode === 'eps-n') return epsLab(data, p, model, { id, n, cap, capHtml, intro });
     const { problems, statements } = checkQuantModel(data);
     problems.forEach((x) => report.error(rel(p), 0, x));
     for (const st of data.statements || []) lint.lintProse(rel(p), [st.note, st.feedback].filter(Boolean).join('\n\n'), 1, report);
@@ -798,7 +941,7 @@ function verdictsHtml(data, suspect) {
   void suspect;
 }
 
-const RESULT_WORD = { progress: ['→', 'progress'], closed: ['✓', 'closes the goal'], error: ['✗', 'error'], 'no-change': ['=', 'no change'] };
+const RESULT_WORD = { progress: ['→', 'progress'], closed: ['✓', 'closes the goal'], error: ['✗', 'error'], 'no-change': ['=', 'no change'], 'closed-with-sorry': ['!', 'closed with sorry: not a proof'] };
 function outcomeHtml(c) {
   const [g, w] = RESULT_WORD[c.result];
   return `<p class="tp-res r-${c.result}"><span class="g" aria-hidden="true">${g}</span> ${w}</p>${c.result === 'error' ? '' : goalsHtml(c.after, { label: 'Goals after' })}${messagesHtml(c.messages || [])}`;
@@ -826,7 +969,8 @@ function courseMapModel() {
     const label = hasPart(c) ? `Part ${c.part} · ${c.part_title || ''}` : groupLabel(c);
     let g = groups.find((x) => x.label === label);
     if (!g) groups.push((g = { label, chapters: [] }));
-    g.chapters.push({ n: c.n, title: String(c.title), built: c.built, lessons: [...c.entries.values()].map((l) => ({ id: l.id, title: titleText(l.title), essentials: ESSENTIALS.has(l.id), paths: pathsOf(l.id) })) });
+    // Experimental lessons are off every path and off the map's dot rows (§12.10, open-22-05 §2).
+    g.chapters.push({ n: c.n, title: String(c.title), built: c.built, lessons: [...c.entries.values()].filter((l) => l.experimental !== true).map((l) => ({ id: l.id, title: titleText(l.title), essentials: ESSENTIALS.has(l.id), paths: pathsOf(l.id), written: lessonById.has(l.id) })) });
   }
   return { groups, paths: pathData().map((p) => p.name) };
 }
@@ -874,7 +1018,7 @@ function renderFigure(L, fid, kv, where, figUses) {
   const body = frames.length > 1
     ? `<ol class="fig-frames" data-frames="${frames.length}">${frames.map((s, k) => `<li class="fig-frame"><p class="lbl">Frame ${k + 1} of ${frames.length}</p>${s}</li>`).join('')}</ol>`
     : frames[0];
-  return figureShell(fid, body, kv, reg, where, { file: L.file });
+  return figureShell(fid, body, kv, reg, where, { file: L ? L.file : where.file }, tallClass(frames[0]));
 }
 
 function figureShell(fid, body, kv, reg, where, ctx, cls = '') {
@@ -887,17 +1031,28 @@ function figureShell(fid, body, kv, reg, where, ctx, cls = '') {
     `<span class="misread"><span class="lbl">Do not read this as</span> ${renderInline(kv.misread || reg.row.misread || '', fctx, where.line)}</span></figcaption></figure>`;
 }
 
+/** Lines a to b of a committed file, for a ```lean src=… lines=a-b``` excerpt (open-30-requests §16.2). */
+function excerptLines(src, a, b, where) {
+  if (!exists(src)) { report.error(where.file, where.line, `lean fence src= file not found: ${src}`); return null; }
+  const lines = readRepo(src).replace(/\r\n?/g, '\n').split('\n');
+  if (b > lines.length) { report.error(where.file, where.line, `lines=${a}-${b}: ${src} has ${lines.length} lines`); return null; }
+  return lines.slice(a - 1, b).join('\n');
+}
+
 function renderDoc(md, file, line0, opts = {}) {
   let src = md.replace(/\r\n?/g, '\n');
   if (opts.dropTitle !== false) src = src.replace(/^((?:\s*<!--[\s\S]*?-->)*)\s*#\s+.*\n/, '$1\n');
   src = src.replace(/^#\s+/gm, '## ').replace(/!\[([^\]]*)\]\(([^)]*)\)/g, '$1');
   return render(src, {
     file, line0, link: resolveLink, highlight: highlightLean, base: BASE,
+    excerpt: (src, a, b, line) => excerptLines(src, a, b, { file, line }),
+    // A capstone document may show its own registered figures (open-capstone-stack-vm-requests §5).
+    figure: opts.figures ? (fid, kv, o) => renderFigure(null, fid, kv, { file, line: o?.line }, opts.figures) : undefined,
     error: (m, l) => report.warn(file, l, m), warn: (m, l) => report.warn(file, l, m),
     lesson: (id) => (opts.lessonRef || lessonRef)(id),
     tactic: (name, o) => registryLink('tactic', name, { file, line: o?.line }, opts.lessonId),
     name: (c, o) => registryLink('name', c, { file, line: o?.line }, opts.lessonId),
-    time: (n, lens, o) => chapterTime(n, lens, { file, line: o?.line }),
+    time: (n, lens, o) => (lens ? chapterTime(n, lens, { file, line: o?.line }) : checkpointTime(n, { file, line: o?.line })),
     fact: (k, f, o) => factValue(k, f, { file, line: o?.line }, o),
     output: (k, o) => renderOutput(k, { file, line: o?.line }, o?.expected, o?.lean),
     live: (k, decl, o) => liveHtml(k, decl, o, file),
@@ -1100,9 +1255,15 @@ function tacticsByPath(L) {
  */
 const GLYPHS_SO_FAR = new Map();
 {
+  // A glyph read only by context (|x|, f '' s) counts when some code of the lesson reads it; a table's
+  // bars and a name like h'' do not.
+  const CONTEXT = new Set(['|', "''"]);
+  const codeOf = (body) => [...body.matchAll(/^```lean[^\n]*\n([\s\S]*?)^```/gm), ...body.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]);
+  const readIn = (g, texts) => texts.some((t) => { for (let i = t.indexOf(g); i >= 0; i = t.indexOf(g, i + 1)) if (readingAt(t, i, true) !== null) return true; return false; });
   const seen = new Set();
   for (const L of lessons) {
-    for (const [g] of UNICODE) if (L.body.includes(g)) seen.add(g);
+    const code = codeOf(L.body);
+    for (const [g] of UNICODE) if (CONTEXT.has(g) ? readIn(g, code) : L.body.includes(g)) seen.add(g);
     GLYPHS_SO_FAR.set(L.id, new Set(seen));
   }
 }
@@ -1170,7 +1331,13 @@ function pathSequences() {
   }
   return pathSeqCache;
 }
-function pathNav(L, prev, next) {
+/**
+ * Previous and Next per "path lens". `staticNext` is the page's own Next item when no lesson follows
+ * in course order ([href, id, title, kind]: a checkpoint or capstone); off the route it is on the path
+ * only when the path's sequence has it. A lesson that another lens of the same path takes lists
+ * those lenses (`lenses`), so the pager says the reader's lens skips it, not that it is off the path.
+ */
+function pathNav(L, prev, next, staticNext = null) {
   const out = {};
   for (const p of pathData()) {
     let both = null;
@@ -1178,8 +1345,13 @@ function pathNav(L, prev, next) {
       const { route, seq } = pathSequences()[`${p.name} ${lens}`];
       let v;
       const k = seq.findIndex((x) => x[3] === 'lesson' && x[1] === L.id);
+      const nextOn = next ? route.has(next.id) : staticNext ? (staticNext[3] === 'lesson' ? route.has(staticNext[1]) : seq.some((x) => x[0] === staticNext[0])) : false;
       if (k >= 0) v = { p: seq[k - 1] || null, n: seq[k + 1] || null };
-      else v = { off: [prev ? route.has(prev.id) : true, next ? route.has(next.id) : true] };
+      else {
+        v = { off: [prev ? route.has(prev.id) : true, nextOn] };
+        const takes = LENSES.filter((l2) => l2 !== lens && pathSequences()[`${p.name} ${l2}`].route.has(L.id));
+        if (takes.length) v.lenses = takes;
+      }
       const j = JSON.stringify(v);
       if (lens === 'both') both = j;
       else if (j === both) continue;
@@ -1211,11 +1383,12 @@ function buildLesson(L, k) {
   // Pre-scan the labs so :::steps can link to a Proof Theater on the same page, whatever the order.
   const labScan = [...L.body.matchAll(/^:::lab\s+(\S+)(.*)$/gm)].map((m, i) => ({ id: m[1], model: (/model=(\S+)/.exec(m[2]) || [])[1], n: `lab-${i + 1}` }));
   let labIdx = 0;
-  const theaterFor = (key) => labScan.find((x) => x.id === 'proof-theater' && x.model === key);
+  const theaterFor = (key) => labScan.find((x) => x.id === 'proof-theater' && String(x.model).split('#')[0] === key.split('#')[0]);
   const where = (o) => ({ file: L.file, line: o?.line });
   let treeN = 0;
   const ctxBase = {
     file: L.file, lessonId: L.id, link: resolveLink, highlight: highlightLean, base: BASE,
+    excerpt: (src, a, b, line) => excerptLines(src, a, b, { file: L.file, line }),
     error: (m, l) => report.error(L.file, l, m), warn: (m, l) => report.warn(L.file, l, m),
     fact: (key, field, o) => { used.add(key.split('#')[0]); return factValue(key, field, where(o), o); },
     output: (key, o) => { used.add(key); return renderOutput(key, where(o), o?.expected, o?.lean); },
@@ -1242,6 +1415,14 @@ function buildLesson(L, k) {
       const t = theaterFor(key);
       if (!t) report.warn(L.file, o.line, `:::steps ${key} has no Proof Theater lab with the same model on this page to link to`);
       return stepsHtml(decl0(st), { theaterHref: t ? `#${t.n}` : null });
+    },
+    // :::deps <key> stage=N: one stage of a blueprint, generated (open-36-requests §12.2).
+    deps: (key, o) => {
+      const d = loadDeps(key, where(o));
+      if (!d) return '';
+      const k = Number(o?.kv?.stage ?? d.stages.length);
+      if (!Number.isInteger(k) || k < 1 || k > d.stages.length) { report.error(L.file, o.line, `:::deps ${key} stage=${o?.kv?.stage}: the blueprint has stages 1 to ${d.stages.length}`); return ''; }
+      return `<figure class="figure deps">${depsStageHtml(d, k - 1)}<figcaption><span class="lbl">Blueprint</span> ${glyphs(d.title)}: the declarations of <code class="path">${escapeHtml(d.stages[k - 1].file)}</code>, generated by <code>./prove deps</code>. A card is proved, sorry, or blocked by a sorry it uses.</figcaption></figure>`;
     },
     tree: (key, o) => {
       const t = treeFigure(key, o?.kv?.dead, where(o), `tree-${++treeN}`);
@@ -1356,6 +1537,7 @@ function buildLesson(L, k) {
   lint.lintRouteRefs(L.file, L.body, L.bodyLine, L.id, ROUTES, report);
   lint.lintPlainLessonRefs(L.file, L.body, L.bodyLine, report, allows);
   L.directives = directives;
+  L.commits = allCommits;
 
   // Per-lens time (§2.7): minutes minus the reading time of passages marked familiar for that lens.
   const famWords = (lens) => directives.filter((d) => d.name === 'familiar' && d.args.pos[0] === lens).reduce((s, d) => s + lint.wordCount(d.body), 0);
@@ -1387,18 +1569,18 @@ function buildLesson(L, k) {
     `<p class="kicker"><a href="${L.ch.href}">Chapter ${L.ch.n} · ${titleHtml(L.ch.title)}</a></p>` +
     `<h1>${titleHtml(L.title)}</h1><ul class="meta"><li>${L.fm.minutes} min core</li>` +
     `<li class="lens-time" data-code="${L.lensMinutes.code}" data-math="${L.lensMinutes.math}" data-both="${L.lensMinutes.both}">Code lens ${L.lensMinutes.code} min · Math lens ${L.lensMinutes.math} min</li>` +
-    `<li>${ess ? '<span class="trk"><span aria-hidden="true">◆</span> Essentials</span>' : L.fm.track === 'mastery' ? 'Mastery' : 'Core'}</li>` +
+    `<li>${ess ? '<span class="trk"><span aria-hidden="true">◆</span> Essentials</span>' : isExperimental(L) ? EXPERIMENTAL_LABEL : L.fm.track === 'mastery' ? 'Mastery' : 'Core'}</li>` +
     `${L.fm.lab && L.fm.lab !== 'none' ? `<li>Lab: ${escapeHtml(labName(L.fm.lab))}</li>` : ''}` +
     `${Number(L.fm.milestone) > 0 ? `<li>Milestone ${L.fm.milestone}</li>` : ''}` +
     `<li>Skills: ${(L.fm.skills || []).map(escapeHtml).join(', ')}</li></ul>` +
-    `<nav class="toc" aria-label="Lesson beats">${toc}</nav></div></header>`;
+    `<nav class="toc" aria-label="Lesson beats">${toc}</nav></div></header>` + experimentalBanner(L);
   // Without a saved path the links follow course order; the last written lesson lists each path's next step.
   const lastSteps = next ? [] : [...new Map(pathData().map((p) => { const nv = pathNav(L, prev, next)[`${p.name} both`]; return nv && nv.n ? [nv.n[0], { item: nv.n, paths: [] }] : null; }).filter(Boolean)).values()];
   for (const x of lastSteps) x.paths = pathData().filter((p) => pathNav(L, prev, next)[`${p.name} both`]?.n?.[0] === x.item[0]).map((p) => p.title);
   const firstStep = lastSteps.find((x) => x.item[3] !== 'lesson') || lastSteps[0];
   const end = `<section class="sec end" aria-label="Next steps"><p class="label">Done?</p><div class="body">` +
     `<p class="done-row"><button type="button" class="btn primary mark-done" data-lesson="${L.id}" hidden>Mark lesson done</button><span class="done-state muted" aria-live="polite"></span></p>` +
-    `<nav class="pn" aria-label="Previous and next" data-pn="${escapeHtml(JSON.stringify(pathNav(L, prev, next)))}">` +
+    `<nav class="pn" aria-label="Previous and next" data-pn="${escapeHtml(JSON.stringify(pathNav(L, prev, next, next ? null : firstStep?.item || null)))}">` +
     `${prev ? `<a class="prev" href="${prev.href}"><span class="lbl">Previous</span><span class="lid">${prev.id}</span> ${titleHtml(prev.title)}</a>` : '<span></span>'}` +
     `${next ? `<a class="next" href="${next.href}"><span class="lbl">Next</span><span class="lid">${next.id}</span> ${titleHtml(next.title)}</a>`
       : firstStep ? `<a class="next" href="${firstStep.item[0]}"><span class="lbl">Next</span>${escapeHtml(firstStep.item[2])}</a>` : `<a class="next" href="${BASE}"><span class="lbl">Next</span>Back to the course map</a>`}` +
@@ -1420,15 +1602,24 @@ function buildLesson(L, k) {
 /* Course-level pages                                                  */
 /* ------------------------------------------------------------------ */
 
-const minutesOf = (ls2) => ls2.reduce((n, l) => n + (Number.isInteger(l.fm.minutes) ? l.fm.minutes : 0), 0);
+const minutesOf = (ls2) => ls2.filter((l) => !isExperimental(l)).reduce((n, l) => n + (Number.isInteger(l.fm.minutes) ? l.fm.minutes : 0), 0);
 const lensOf = (l) => ({ lane: l.fm.lane, branch: l.fm.branch });
 /** Generated minutes of some built lessons for one lens (§2.7: minutes minus familiar passages). */
-const lensMinutesOf = (ls2, lens) => ls2.filter((l) => onLens(lensOf(l), lens)).reduce((n, l) => n + (l.lensMinutes ? l.lensMinutes[lens] : Number(l.fm.minutes) || 0), 0);
+// Core times leave out experimental lessons: they are on no path (§12.10).
+const lensMinutesOf = (ls2, lens) => ls2.filter((l) => onLens(lensOf(l), lens) && !isExperimental(l)).reduce((n, l) => n + (l.lensMinutes ? l.lensMinutes[lens] : Number(l.fm.minutes) || 0), 0);
 /** {{time NN lens}} in a chapter README, exercise README or HINTS (DECISIONS/open-05-readme-times). */
 function chapterTime(n, lens, where) {
   const c = chapters.find((x) => x.n === n);
   if (!c || !c.built || !c.lessons.length) { report.warn(where.file, where.line, `{{time ${n} ${lens}}}: chapter ${n} has no built lessons`); return null; }
   return fmtMinutes(lensMinutesOf(c.lessons, lens));
+}
+/** {{time CPn}} in any document: a checkpoint's generated time, the sum of its parts' own estimates (open-CP3M-requests §9). */
+function checkpointTime(id, where) {
+  const def = PATHS.checkpoints?.[id];
+  if (!def || !def.folder || !existsSync(join(ROOT, def.folder, 'README.md'))) { report.error(where.file, where.line, `{{time ${id}}}: no written checkpoint ${id} in site/paths.json`); return null; }
+  const { minutes, untimed } = partsMinutes(setParts(def.folder));
+  if (untimed.length) report.error(where.file, where.line, `{{time ${id}}}: ${untimed.map((d) => d.file).join(', ')} has no minutes in its front matter`);
+  return fmtMinutes(minutes);
 }
 /** "Time: 3 h on every lens", or the three lens times when they differ (DECISIONS/open-00-requests §20). */
 function lensTimeLine(ls2) {
@@ -1438,10 +1629,24 @@ function lensTimeLine(ls2) {
 }
 const sec = (label, html, id) => `<section class="sec"${id ? ` id="${id}"` : ''}><h2 class="label">${escapeHtml(label)}</h2><div class="body">${html}</div></section>`;
 
+/** An experimental lesson (§12.10): off every path, never a prerequisite. */
+const isExperimental = (l) => String(l.fm?.experimental ?? l.experimental) === 'true';
+const EXPERIMENTAL_LABEL = 'Experimental, off every path';
+
+/** The banner on every experimental lesson, from facts, so the wording is the same on each (open-22-05 §3). */
+function experimentalBanner(L) {
+  if (!isExperimental(L)) return '';
+  const v = versionOf('lean');
+  const d = versionOf('date');
+  return `<aside class="callout exp-banner" aria-label="Experimental lesson"><p class="callout-h"><span class="g" aria-hidden="true">!</span>${EXPERIMENTAL_LABEL}</p>` +
+    `<p>Everything in this lesson is experimental in Lean ${escapeHtml(v || 'the pinned version')}, the version this course pins${d ? `, as of ${escapeHtml(d)}` : ''}. No path includes the lesson, and no gate, required lesson, checkpoint or capstone depends on it. ` +
+    'The tools it shows may change their names, their output and the goals they print in a later release, so read it as a report on this pin, not as a reference.</p></aside>';
+}
+
 function lessonRow(l) {
   const ess = ESSENTIALS.has(l.id);
   return `<li data-lesson="${l.id}"${ess ? ' data-essentials=""' : ''}><a href="${l.href}"><span class="lid">${l.id}</span><span class="lt">${titleHtml(l.title)}</span>` +
-    `<span class="lm">${ess ? '<span class="trk" title="Essentials"><span aria-hidden="true">◆</span><span class="vh">Essentials</span></span> ' : ''}${l.fm.minutes} min</span>` +
+    `<span class="lm">${ess ? '<span class="trk" title="Essentials"><span aria-hidden="true">◆</span><span class="vh">Essentials</span></span> ' : ''}${isExperimental(l) ? `<span class="prep">${EXPERIMENTAL_LABEL}</span> ` : ''}${l.fm.minutes} min</span>` +
     `<span class="ld" data-done-for="${l.id}"></span></a></li>`;
 }
 
@@ -1500,6 +1705,7 @@ function buildChapter(c) {
   if (isDir(join(ROOT, c.folder, 'gate'))) extra.push(`<li id="${c.n}-gate"><span class="lid">${c.n}-gate</span> Gate · <code>./prove check ${c.n}-gate</code>${hintsBlock(hintLadder(c, `${c.n}-gate`))}</li>`);
   if (isDir(join(ROOT, c.folder, 'gate', 'twin'))) extra.push(`<li id="${c.n}-gate-twin"><span class="lid">${c.n}-gate-twin</span> Gate twin, another domain · <code>./prove check ${c.n}-gate-twin</code>${hintsBlock(hintLadder(c, `${c.n}-gate-twin`))}</li>`);
   lint.lintChapterLessons(c, c.lessons.map((l) => l.directives || []), report);
+  lint.lintAnswerPositions(`${c.folder}/README.md`, c.lessons.flatMap((l) => l.commits || []), report);
   const main = `<header class="sec hero-c"><p class="label">Chapter</p><div><p class="bignum">${c.n}</p><h1>${titleHtml(c.title)}</h1>` +
     `<p class="kicker">${escapeHtml(groupLabel(c))}${hasPart(c) && c.part_title ? ` · ${escapeHtml(c.part_title)}` : ''}</p><ul class="meta"><li>${c.lessons.length} lesson${c.lessons.length === 1 ? '' : 's'}</li><li>${lensTimeLine(c.lessons)}</li>` +
     `<li>Skills: ${(c.fm.skills || []).map(escapeHtml).join(', ')}</li></ul></div></header>` +
@@ -1723,6 +1929,12 @@ function buildIndex() {
 }
 
 /** /paths/ and /paths/<name>/: one path, its lessons in order, other branches hidden (§10.1). */
+/** The drills row of a Mastery path: the drills page with its time once it is built; until then "in preparation", never a bare label. */
+function drillsLink() {
+  const d = pages.find((pg) => pg.path === url('drills'));
+  return d ? `<a href="${url('drills')}">The drills</a>` : '<span class="prep">in preparation</span>';
+}
+
 function buildPaths() {
   for (const p of pathData()) {
     const only = new Set(p.all);
@@ -1734,7 +1946,7 @@ function buildPaths() {
       const pending = (cfg.graders_pending || []).includes(gid) ? ' <span class="prep">grader not available yet</span>' : '';
       return x && x.built ? `<a href="${x.href}">${escapeHtml(id)}</a> <span class="muted small">· about ${fmtMinutes(x.minutes)}</span>${pending}` : `${escapeHtml(id)} <span class="prep">in preparation</span>`;
     };
-    const steps = p.ex.steps.filter((s) => s.kind !== 'lesson').map((s) => `<li><span class="lbl">${s.kind === 'checkpoint' ? 'Checkpoint' : s.kind === 'capstone' ? (s.choice ? 'Capstone, one of' : 'Capstone') : 'Drills'}</span> ${s.kind === 'drills' ? escapeHtml(s.id || 'drills') : (s.choice || [s.id]).map((c) => setLink(s.kind, c)).join(' or ')}${s.kind === 'checkpoint' && PATHS.checkpoints?.[s.id]?.after ? ` <span class="muted">after chapter ${escapeHtml(PATHS.checkpoints[s.id].after)}</span>` : ''}</li>`).join('');
+    const steps = p.ex.steps.filter((s) => s.kind !== 'lesson').map((s) => `<li><span class="lbl">${s.kind === 'checkpoint' ? 'Checkpoint' : s.kind === 'capstone' ? (s.choice ? 'Capstone, one of' : 'Capstone') : 'Drills'}</span> ${s.kind === 'drills' ? drillsLink() : (s.choice || [s.id]).map((c) => setLink(s.kind, c)).join(' or ')}${s.kind === 'checkpoint' && PATHS.checkpoints?.[s.id]?.after ? ` <span class="muted">after chapter ${escapeHtml(PATHS.checkpoints[s.id].after)}</span>` : ''}</li>`).join('');
     const setMinutes = p.ex.steps.filter((s) => s.kind === 'checkpoint' || s.kind === 'capstone').reduce((n, s) => {
       const xs = (s.choice || [s.id]).map((c) => (s.kind === 'checkpoint' ? SETS.checkpoints.find((x) => x.id === c) : SETS.capstones.find((x) => x.name === c))).filter((x) => x && x.built);
       return n + (xs.length ? Math.max(...xs.map((x) => x.minutes)) : 0);
@@ -1744,7 +1956,9 @@ function buildPaths() {
     const fast = p.ex.fast ? `<aside class="callout"><p class="callout-h"><span class="g" aria-hidden="true">»</span>Math fast lane</p><p>On the Math lens, lessons ${PATHS.math_fast_lane.with.map((id) => `<span class="lid">${id}</span>`).join(' and ')} replace ${PATHS.math_fast_lane.replaces.map((id) => `<span class="lid">${id}</span>`).join(', ')}. Their predictions double as a placement check.</p></aside>` : '';
     const lensOnly = [...p.all].filter((id) => !LENSES.every((k) => p.lens[k].route.includes(id)));
     const lensNote = lensOnly.length ? `<p class="muted small">Not on every lens: ${lensOnly.map((id) => `<span class="lid">${id}</span> (${LENSES.filter((k) => p.lens[k].route.includes(id)).map((k) => LENS_NAME[k]).join(', ')})`).join('; ')}.</p>` : '';
-    const head = `<p class="lede">${escapeHtml(p.info.line || '')}</p>${p.info.for ? `<p>${escapeHtml(p.info.for)}</p>` : ''}` +
+    // paths_info.<name>.scope: what the path does not cover (mathematician review: the Mathematics
+    // branch stops at sequence limits; linear algebra and calculus are elsewhere)
+    const head = `<p class="lede">${escapeHtml(p.info.line || '')}</p>${p.info.for ? `<p>${escapeHtml(p.info.for)}</p>` : ''}${p.info.scope ? `<p class="scope"><strong>Scope.</strong> ${renderInline(p.info.scope, {})}</p>` : ''}` +
       `<p class="cta"><button type="button" class="btn primary" data-use-path="${escapeHtml(p.name)}" hidden>Make this my path</button> <span class="use-state muted" aria-live="polite"></span></p>`;
     // What each spine chapter buys on this path (site.json paths_info.<name>.payoffs: [chapter, line]);
     // lesson 00-05's :::from-code table carries the same lines (AUDIT-LOG/00.md).
@@ -1900,11 +2114,34 @@ function buildReference() {
   const local = chapters.flatMap((c) => (c.local_tags || []).filter((t) => t && typeof t === 'object').map((t) => ({ ...t, ch: c })));
   const localHtml = local.length ? `<h3 id="local-tags">Chapter tags</h3><p class="muted small">Narrower beliefs a single chapter tests in its predictions.</p><ul class="plain">${local.map((t) =>
     `<li id="tag-${escapeHtml(t.tag)}"><code>${escapeHtml(t.tag)}</code> ${renderInline(t.belief || '', { file: `${t.ch.folder}/chapter.json` })} <span class="taught">${renderInline(t.truth || '', { file: `${t.ch.folder}/chapter.json` })}${t.lesson ? ` · ${lessonLinks([String(t.lesson)])}` : ''}</span></li>`).join('')}</ul>` : '';
-  const tax = `<ul class="tags">${cfg.ai_tags.map((t) => `<li><code>${t}</code></li>`).join('')}</ul>`;
+  // ai/TAXONOMY.md is the one source of the tags' meanings (AUTHORING §4.11); site.json lists the same tags
+  const taxSrc = existsSync(join(ROOT, 'ai', 'TAXONOMY.md')) ? parseTaxonomy(readFileSync(join(ROOT, 'ai', 'TAXONOMY.md'), 'utf8')) : [];
+  for (const pr of taxSrc.length ? taxonomyProblems(taxSrc, cfg.ai_tags) : []) report.error('ai/TAXONOMY.md', 0, pr);
+  const taxBy = new Map(taxSrc.map((e) => [e.tag, e]));
+  const tax = taxSrc.length
+    ? `<p>Each tag names what is wrong with an assistant's output, or that nothing is. The source is <code class="path">ai/TAXONOMY.md</code>.</p><dl class="tags">${cfg.ai_tags.map((t) => { const e = taxBy.get(t); return `<dt id="tag-${t}"><code>${t}</code> <span class="muted small">${escapeHtml(e?.group || '')}</span></dt><dd>${renderInline(e?.meaning || '', {})}${e?.example ? `<br><span class="muted small">${renderInline(e.example, {})}</span>` : ''}</dd>`; }).join('')}</dl>`
+    : `<ul class="tags">${cfg.ai_tags.map((t) => `<li><code>${t}</code></li>`).join('')}</ul>`;
   const toc = `<nav class="toc" aria-label="On this page"><a href="#glossary">Glossary</a><a href="#unicode">Unicode</a><a href="#workbench">Workbench</a><a href="#ask-for-help">Asking for help</a><a href="#tactics">Tactics</a><a href="#constructs">Constructs</a><a href="#misconceptions">Misconceptions</a><a href="#taxonomy">AI taxonomy</a></nav>`;
   simplePage(url('reference'), 'Reference', 'Reference', sec('Contents', toc) + sec('Glossary', glossaryHtml(), 'glossary') + sec('Unicode', uni, 'unicode') + sec('Workbench', workbenchCard(null), 'workbench') + sec('Asking for help', helpCard(), 'ask-for-help') + sec('Tactics', tacHtml, 'tactics') + sec('Constructs', conHtml, 'constructs') +
     sec('Misconceptions', mis + localHtml, 'misconceptions') + sec('AI taxonomy', tax, 'taxonomy'),
   { description: 'Glossary, Unicode input and readings, tactics, constructs, misconceptions and the AI taxonomy.', lede: escapeHtml(cfg.sentence) });
+}
+
+/**
+ * A lab no built lesson uses yet: name the lessons that will (site.json `planned`, lesson IDs), else
+ * the chapters whose chapter.json lists it, instead of a bare "not used" (open-engine-branches §4).
+ */
+function plannedHtml(l) {
+  const lessonsFor = (l.planned || []).map((id) => {
+    const w = lessons.find((x) => x.id === id);
+    const e = ENTRY.get(id);
+    if (w) return `<a href="${w.href}"><span class="lid">${w.id}</span> ${titleHtml(w.title)}</a>`;
+    return e ? `<span class="lid">${id}</span> ${titleHtml(e.title)} <span class="muted">(in preparation)</span>` : null;
+  }).filter(Boolean);
+  if (lessonsFor.length) return `<p class="muted">Not in a built lesson yet. It is planned for ${lessonsFor.join(', ')}.</p>`;
+  const chs = chapters.filter((c) => (c.labs || []).includes(l.name));
+  if (chs.length) return `<p class="muted">Not in a built lesson yet. ${chs.map((c) => `<a href="${c.href}">Chapter ${c.n}</a>`).join(', ')} plan${chs.length === 1 ? 's' : ''} it.</p>`;
+  return '<p class="muted">Not used by a built lesson yet.</p>';
 }
 
 function buildLabsPage() {
@@ -1920,7 +2157,7 @@ function buildLabsPage() {
     const link = (x) => `<li><a href="${x.href}"><span class="lid">${x.id}</span> ${titleHtml(x.title)}</a></li>`;
     return `<li class="lab-card" id="${l.id}"><h3>${escapeHtml(l.name)}</h3>${l.line ? `<p>${glyphs(l.line)}</p>` : ''}<p class="muted small">${escapeHtml(said.join('; ').replace(/^./, (c) => c.toUpperCase()))}.${l.phase > 0 ? ' In preparation.' : ''}</p>${preview}` +
       (used.length ? `<p class="lbl">Try it in</p><ul class="plain lab-feat">${featured.map(link).join('')}</ul>${used.length > featured.length ? `<details class="fold"><summary><span class="fold-q">All ${used.length} lessons that use it</span></summary><div class="fold-body"><ul class="plain">${used.map(link).join('')}</ul></div></details>` : ''}`
-        : '<p class="muted">Not used by a built lesson yet.</p>') + '</li>';
+        : plannedHtml(l)) + '</li>';
   }).join('');
   simplePage(url('labs'), 'Labs', 'Labs', sec('All labs', `<p>Every lab shows data that Lean produced at build time, or computes something small that CI checks against Lean. ${LAB_NOTE}</p><ul class="labs-list">${rows}</ul>`),
     { description: 'The in-browser labs and the lessons that use them.' });
@@ -1988,13 +2225,21 @@ const graderLine = (id, cmd) => ((cfg.graders_pending || []).includes(id)
  * A part's anchor: its front-matter id, else the set's id and the part's folder below the set
  * (CP1-review), the shape `./prove url` prints for it (open-site-fixer §12).
  */
-const partId = (d, setId, folder) => String(d.fm.id || (setId && folder && d.dir.startsWith(`${folder}/`) ? `${setId}-${d.dir.slice(folder.length + 1)}` : d.dir)).replace(/[^\w-]+/g, '-');
+const partId = (d, setId, folder) => String(d.fm.id || (setId && folder && d.dir.startsWith(`${folder}/`) ? `${setScope(setId, folder)}-${d.dir.slice(folder.length + 1)}` : d.dir)).replace(/[^\w-]+/g, '-');
+/**
+ * The scope the engine writes in a set's item IDs: the set folder's prefix (`CP3M-after-33` gives
+ * `CP3M`, as Common.setScope? reads it), not the paths key `CP3-M` (DECISIONS/open-CP3M-requests §2).
+ */
+function setScope(setId, folder) {
+  const head = String(folder).split('/').pop().split('-')[0];
+  return /^(CP\d+[SM]?|D\d+)$/.test(head) ? head : setId;
+}
 
 function partsHtml(parts, opts = {}) {
   return `<ul class="plain set-parts">${parts.map((d) => {
     const mins = Number.isInteger(d.fm.minutes) ? `${d.fm.minutes} min` : 'no time in its front matter';
     const pid = partId(d, opts.setId, opts.folder);
-    const html = renderDoc(d.body, d.file, d.bodyLine, { doc: true, idPrefix: `${pid}-` });
+    const html = renderDoc(d.body, d.file, d.bodyLine, { doc: true, idPrefix: `${pid}-`, figures: opts.figures });
     const hints = opts.hints && d.fm.id && opts.hints.hints.has(`${d.fm.id} hint 1`) ? hintsBlock(hintLadder(opts.hints, d.fm.id)) : '';
     return `<li class="set-part" id="${escapeHtml(pid)}"><p><span class="lid">${escapeHtml(String(d.fm.id || ''))}</span> ${titleHtml(d.title)} <span class="muted small">· ${mins} · <code class="path">${escapeHtml(d.file)}</code></span></p>` +
       `<details class="fold"><summary><span class="fold-q">Read the task</span></summary><div class="fold-body">${html}</div></details>${hints}</li>`;
@@ -2022,6 +2267,12 @@ function readmeOrder(parts, folder, body) {
 
 const SETS = { checkpoints: [], capstones: [] };
 
+/** "after chapter 12 · ", unless the checkpoint's title already says it ("Checkpoint 2: after chapter 12"). */
+const afterNote = (c) => {
+  const after = String(c.def.after || '');
+  return !after || new RegExp(`after chapter ${after}\\b`, 'i').test(String(c.title)) ? '' : `after chapter ${escapeHtml(after)} · `;
+};
+
 function buildCheckpoints() {
   for (const [id, def] of Object.entries(PATHS.checkpoints || {})) {
     const readme = def.folder ? readDoc(`${def.folder}/README.md`) : null;
@@ -2030,8 +2281,9 @@ function buildCheckpoints() {
     const { minutes, untimed } = partsMinutes(parts);
     const href = url('checkpoints', id);
     SETS.checkpoints.push({ id, def, built: true, href, title: readme.title, minutes, parts: parts.map((d) => partId(d, id, def.folder)) });
-    const said = Number.isInteger(readme.fm.minutes) ? readme.fm.minutes : null;
-    const timeLine = `${fmtMinutes(minutes)}, the sum of the parts’ own estimates${untimed.length ? ` (${untimed.map((d) => `<code class="path">${escapeHtml(d.file)}</code>`).join(', ')} has none)` : ''}${said !== null && said !== minutes ? `; the README estimates ${fmtMinutes(said)} in all` : ''}`;
+    // A checkpoint's time is generated only: its README quotes it with {{time CPn}}, never a typed total (open-CP3M-requests §9).
+    if (readme.fm.minutes !== undefined) report.error(readme.file, 1, `a checkpoint README has no minutes in its front matter: the page's time is the sum of the parts' own estimates, and the README quotes it with {{time ${id}}}`);
+    const timeLine = `${fmtMinutes(minutes)}, the sum of the parts’ own estimates${untimed.length ? ` (${untimed.map((d) => `<code class="path">${escapeHtml(d.file)}</code>`).join(', ')} has none)` : ''}`;
     const body = renderDoc(readme.body, readme.file, readme.bodyLine, { doc: true });
     const head = `<ul class="meta"><li>After chapter ${escapeHtml(String(def.after || readme.fm.after || ''))}</li><li>Time: ${timeLine}</li><li>${graderLine(id, `./prove check --checkpoint ${id.replace(/^CP/, '')}`)}</li></ul>` +
       `<p class="muted small">Every part is checked on your machine by <code>./prove</code>. This page shows the task text only; the answer keys stay in <code class="path">solutions/</code>, which you open only after a part is finished.</p>`;
@@ -2039,7 +2291,7 @@ function buildCheckpoints() {
       { description: `${id}: ${readme.title}. The task text of every part, with a generated time.` });
   }
   simplePage(url('checkpoints'), 'Checkpoints', 'Checkpoints', sec('All checkpoints', `<p>A checkpoint mixes questions from several chapters, so it tests what you can do when nothing tells you which chapter a question comes from.</p><ul class="plain">${SETS.checkpoints.map((c) =>
-    `<li><span class="lid">${escapeHtml(c.id)}</span> ${c.built ? `<a href="${c.href}">${titleHtml(c.title)}</a> <span class="muted small">· after chapter ${escapeHtml(String(c.def.after || ''))} · ${fmtMinutes(c.minutes)}</span>` : `after chapter ${escapeHtml(String(c.def.after || ''))} <span class="prep">in preparation</span>`}</li>`).join('')}</ul>`),
+    `<li><span class="lid">${escapeHtml(c.id)}</span> ${c.built ? `<a href="${c.href}">${titleHtml(c.title)}</a> <span class="muted small">· ${afterNote(c)}${fmtMinutes(c.minutes)}</span>` : `after chapter ${escapeHtml(String(c.def.after || ''))} <span class="prep">in preparation</span>`}</li>`).join('')}</ul>`),
   { description: 'The checkpoints of the course and where each sits on the paths.' });
 }
 
@@ -2063,8 +2315,9 @@ function capstoneMinutes(folder, readme, parts) {
  * The prose lint over every document of a capstone (README, BRIEF, RUBRIC, HINTS, the parts'
  * READMEs, templates/, worked/), outside the untrusted `impl/` fixtures: banned words (§2.8) and
  * overclaims (§12.7) are errors, as in lessons (policy-engine capstone review). The hand-typed
- * number check is left out here: a capstone's step numbers and task parameters trip it, and
- * whether they need `lint-allow: number` is open (DECISIONS/open-capstone-stack-vm-requests.md §6).
+ * number check is left out here: a capstone's step numbers and task parameters (300 cases, at
+ * most 3 nodes) have no generated fact to cite, so they need no `lint-allow: number` (site owner's
+ * ruling on DECISIONS/open-capstone-stack-vm-requests.md §6, 2026-12-02).
  */
 function lintCapstoneProse(folder) {
   const walk = (rel0) => ls(join(ROOT, rel0)).flatMap((e) => {
@@ -2077,6 +2330,32 @@ function lintCapstoneProse(folder) {
     const fm = parseFrontMatter(readFileSync(join(ROOT, f), 'utf8'));
     lint.lintProse(f, fm.body, fm.bodyLine, r);
   }
+}
+
+/** "5 h for the option, 2 h 30 min for the documents": the capstone's time terms, zero-minute terms left out. */
+function capstoneTimeParts(t) {
+  const terms = [[t.option, 'for the option'], [t.hasRequired ? t.required : 0, 'for the required part'], [t.docs, 'for the documents']].filter(([m]) => m > 0);
+  return terms.length ? terms.map(([m, w]) => `${fmtMinutes(m)} ${w}`).join(', ') : 'no part states its minutes';
+}
+
+/**
+ * The course's own blueprint of a capstone (generated/deps/capstone-<name>-*.json, from
+ * labs/models/blueprint-viewer/): a Blueprint Viewer in a fold that says it is hint-4 level, because
+ * it shows the course's node statements (DECISIONS/open-capstone-blueprint-requests.md §2(b)).
+ */
+function capstoneBlueprints(name) {
+  const dir = join(ROOT, 'generated', 'deps');
+  const keys = ls(dir).filter((f) => f.startsWith(`capstone-${name}-`) && f.endsWith('.json')).map((f) => f.replace(/\.json$/, ''));
+  return keys.map((key, i) => {
+    const data = loadDeps(key, { file: `generated/deps/${key}.json`, line: 0 });
+    if (!data) return '';
+    const target = `assets/data/blueprint-viewer/${key}.json`;
+    dataFiles.set(target, JSON.stringify(data));
+    const cap = "What you're looking at: the course's blueprint of this option, one stage at a time; a node is proved, sorry, or blocked by a sorry it uses.";
+    const stat = `<div class="bp-static"><p class="bp-title">${glyphs(data.title)}</p>${data.stages.map((_, k) => depsStageHtml(data, k)).join('')}</div>`;
+    return `<details class="fold"><summary><span class="fold-q">The course’s blueprint of ${glyphs(data.title)}: open it after you pass, to compare with yours (opening it before counts as hint 4)</span></summary><div class="fold-body">` +
+      labFrame('blueprint-viewer', `lab-bp-${i + 1}`, target, cap, escapeHtml(cap.replace(/^What you're looking at:\s*/, '')), stat, '') + '</div></details>';
+  }).join('');
 }
 
 function buildCapstones() {
@@ -2100,13 +2379,16 @@ function buildCapstones() {
     }
     const t = capstoneMinutes(folder, readme, parts);
     SETS.capstones.push({ name, built: true, href, title: readme.title, minutes: t.total, parts: parts.map((d) => partId(d, id, folder)) });
-    const doc = (f, label, sid) => { const d = readDoc(`${folder}/${f}`); return d ? sec(label, renderDoc(d.body, d.file, d.bodyLine, { doc: true, idPrefix: `${sid}-` }), sid) : ''; };
+    const figUses = { count: 0 };
+    const doc = (f, label, sid) => { const d = readDoc(`${folder}/${f}`); return d ? sec(label, renderDoc(d.body, d.file, d.bodyLine, { doc: true, idPrefix: `${sid}-`, figures: figUses }), sid) : ''; };
     const worked = readDoc(`${folder}/worked/README.md`);
-    const head = `<ul class="meta"><li>Time: about ${fmtMinutes(t.total)}: ${fmtMinutes(t.option)} for the option${t.hasRequired ? `, ${fmtMinutes(t.required)} for the required part` : ''}${t.docs ? `, ${fmtMinutes(t.docs)} for the documents` : ''}</li><li>${graderLine(id, `./prove check --capstone ${name}`)}</li></ul>`;
+    const head = `<ul class="meta"><li>Time: about ${fmtMinutes(t.total)}: ${capstoneTimeParts(t)}</li><li>${graderLine(id, `./prove check --capstone ${name}`)}</li></ul>`;
+    const bp = capstoneBlueprints(name);
     simplePage(href, 'Capstone', readme.title,
-      sec('About', head + renderDoc(readme.body, readme.file, readme.bodyLine, { doc: true }), 'about') + doc('BRIEF.md', 'Brief', 'brief') + doc('RUBRIC.md', 'Rubric', 'rubric') +
-      sec('The parts', partsHtml(parts, { hints, setId: id, folder }) + (worked ? `<p>Worked examples of both options: <code class="path">${escapeHtml(worked.file)}</code>. Reading the one for your own option is the same as opening hint 4.</p>` : ''), 'parts'),
-      { description: `${readme.title}: the brief, the rubric, the parts and their hints.` });
+      sec('About', head + renderDoc(readme.body, readme.file, readme.bodyLine, { doc: true, figures: figUses }), 'about') + doc('BRIEF.md', 'Brief', 'brief') + doc('RUBRIC.md', 'Rubric', 'rubric') +
+      sec('The parts', partsHtml(parts, { hints, setId: id, folder, figures: figUses }) + (worked ? `<p>Worked examples of both options: <code class="path">${escapeHtml(worked.file)}</code>. Reading the one for your own option is the same as opening hint 4.</p>` : ''), 'parts') +
+      (bp ? sec('The course’s blueprint', bp, 'course-blueprint') : ''),
+      { description: `${readme.title}: the brief, the rubric, the parts and their hints.`, head: `<link rel="stylesheet" href="${BASE}assets/figures.css">\n${bp ? `<link rel="stylesheet" href="${BASE}assets/labs/labs.css">\n` : ''}` });
   }
   simplePage(url('capstones'), 'Capstones', 'Capstones', sec('All capstones', `<p>A capstone ends a path with one piece of work done end to end: statements, proofs, the documents that say what is proved, and an audit.</p><ul class="plain">${SETS.capstones.map((c) =>
     `<li><code>${escapeHtml(c.name)}</code> ${c.built ? `<a href="${c.href}">${titleHtml(c.title)}</a> <span class="muted small">· about ${fmtMinutes(c.minutes)}</span>` : '<span class="prep">in preparation</span>'}</li>`).join('')}</ul>`),
@@ -2159,6 +2441,8 @@ copyTree(join(SITE, 'assets'), join(DIST, 'assets'));
 copyFileSync(join(SITE, 'lib', 'state-parse.mjs'), join(DIST, 'assets', 'labs', 'state-parse.js'));
 copyFileSync(join(SITE, 'lib', 'prop.mjs'), join(DIST, 'assets', 'labs', 'prop.js'));
 copyFileSync(join(SITE, 'lib', 'quant.mjs'), join(DIST, 'assets', 'labs', 'quant.js'));
+copyFileSync(join(SITE, 'lib', 'epsn.mjs'), join(DIST, 'assets', 'labs', 'epsn.js'));
+copyFileSync(join(SITE, 'lib', 'blueprint.mjs'), join(DIST, 'assets', 'labs', 'blueprint.js'));
 copyFileSync(join(SITE, 'lib', 'lean-highlight.mjs'), join(DIST, 'assets', 'labs', 'lean-highlight.js'));
 // Stylesheets ship minified: comments and whitespace only, nothing semantic.
 const STYLESHEETS = ['course.css', 'pages.css', 'figures.css', 'labs/labs.css'];

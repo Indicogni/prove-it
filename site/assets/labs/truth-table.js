@@ -21,7 +21,8 @@ export function mount(fig, data, api) {
   let current = null; // { parsed, shipped, note }
 
   const sel = h('select', { class: 'btn tt-sel', 'aria-label': 'Choose a formula' },
-    data.formulas.map((f, k) => h('option', { value: String(k), text: show(parse(f.text).ast) })), h('option', { value: 'own', text: 'Type your own…' }));
+    // A short label stands in for a long formula in the menu; the formula shows in full beside the table.
+    data.formulas.map((f, k) => h('option', { value: String(k), text: f.label || show(parse(f.text).ast) })), h('option', { value: 'own', text: 'Type your own…' }));
   const own = h('input', { type: 'text', class: 'num-in tt-own', spellcheck: 'false', autocomplete: 'off', placeholder: '(p → q) ∧ p → q', 'aria-label': 'Your formula: atoms p q r s, ¬ ∧ ∨ → ↔ or ~ /\\ \\/ -> <->', hidden: true });
   const shownF = h('p', { class: 'tt-f' });
   const note = h('p', { class: 'muted small tt-note' });

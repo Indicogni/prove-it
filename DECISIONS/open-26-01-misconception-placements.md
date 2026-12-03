@@ -28,3 +28,7 @@ Add `{ "lesson": "26-01", "note": "revisit" }` to the placements of M94 and M45 
 |---|---|---|
 | 26-01 COMMIT b, choice x | `misc=step-is-a-function` | `misc=M94` |
 | 26-01 COMMIT b, choice z | `misc=decide-searches-states` | `misc=M45`, and remove the local tag `decide-searches-states` from `chapter.json` |
+
+## Integrator, branch fixes (2026-12-02)
+
+Resolved: M94 and M45 have `{ "lesson": "26-01", "note": "revisit" }` and 26-01's `chapter.json` lists both; commit b uses `misc=M94` (choice x) and `misc=M45` (choice z); the local tag `decide-searches-states` is gone. Chapter applied.

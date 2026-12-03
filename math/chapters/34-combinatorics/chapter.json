@@ -168,7 +168,16 @@
       "introduces": [],
       "constructs": [
         "Finset",
-        "Finset.card"
+        "Finset.card",
+        "{a, b, c}",
+        "#s",
+        "Finset.range",
+        "Finset.powerset",
+        "Finset.mem_range",
+        "Finset.card_range",
+        "Finset.card_le_card",
+        "Finset.card_powerset",
+        "Set.ncard"
       ],
       "requires": [],
       "misconceptions": [
@@ -204,7 +213,16 @@
       "introduces": [],
       "constructs": [
         "∑ x ∈ s, f x",
-        "∏ x ∈ s, f x"
+        "∏ x ∈ s, f x",
+        "Finset.sum",
+        "Finset.prod",
+        "Finset.sum_range_succ",
+        "Finset.prod_range_succ",
+        "Finset.sum_range_zero",
+        "Finset.sum_range_reflect",
+        "Finset.sum_range_sub",
+        "Finset.prod_range_add_one_eq_factorial",
+        "Nat.factorial"
       ],
       "requires": [],
       "misconceptions": [
@@ -238,15 +256,28 @@
       "introduces": [
         "wlog"
       ],
-      "constructs": [],
+      "constructs": [
+        "Finset.exists_ne_map_eq_of_card_lt_of_maps_to",
+        "Finset.card_le_card_of_injOn",
+        "Set.MapsTo",
+        "Set.InjOn",
+        "Finset.mem_coe",
+        "Finset.coe_range"
+      ],
       "requires": [],
-      "misconceptions": [],
+      "misconceptions": [
+        {
+          "id": "M37",
+          "note": "revisit"
+        }
+      ],
       "figures": [
         {
           "id": "I107"
         },
         {
-          "id": "I107b"
+          "id": "I107b",
+          "note": "the other face of pigeonhole, beside I107: an injective map into t needs t at least as big as s"
         },
         {
           "id": "I3402"
@@ -264,7 +295,19 @@
       "for_paths": [],
       "experimental": false,
       "introduces": [],
-      "constructs": [],
+      "constructs": [
+        "Finset.sum_comm",
+        "Finset.card_eq_sum_ones",
+        "Finset.sum_const",
+        "smul_eq_mul",
+        "Finset.univ",
+        "Finset.card_univ",
+        "Fintype.card",
+        "SimpleGraph",
+        "SimpleGraph.degree",
+        "SimpleGraph.edgeFinset",
+        "SimpleGraph.sum_degrees_eq_twice_card_edges"
+      ],
       "requires": [],
       "misconceptions": [],
       "figures": [
@@ -289,7 +332,15 @@
       "introduces": [
         "fin_cases"
       ],
-      "constructs": [],
+      "constructs": [
+        "Nat.choose",
+        "Nat.choose_succ_succ'",
+        "Nat.choose_zero_right",
+        "Nat.choose_self",
+        "Nat.choose_one_right",
+        "Nat.choose_symm",
+        "Nat.sum_Icc_choose"
+      ],
       "requires": [],
       "misconceptions": [
         {

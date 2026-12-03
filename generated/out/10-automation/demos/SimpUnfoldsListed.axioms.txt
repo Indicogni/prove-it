@@ -1,0 +1,2 @@
+def SimpUnfoldsListed.totalWait: axioms: none (within the allow-list)
+theorem SimpUnfoldsListed.totalWait_single: axioms: propext (within the allow-list)

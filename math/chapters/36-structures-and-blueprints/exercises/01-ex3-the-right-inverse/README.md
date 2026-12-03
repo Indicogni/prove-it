@@ -16,6 +16,4 @@ Both statements are locked.
 
 The file is `math/chapters/36-structures-and-blueprints/exercises/01-ex3-the-right-inverse/TheRightInverse.lean`.
 
-Known course bug: the grader does not yet accept `⁻¹` in the lines you write. Until it is fixed, `./prove check 36-01-ex3` cannot print the line below: treat the exercise as done when the only failures it prints are `policy:` lines about `⁻¹`.
-
 Done when: `./prove check 36-01-ex3` prints "goal met: pass".
