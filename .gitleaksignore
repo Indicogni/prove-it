@@ -1,0 +1,12 @@
+# Verified false positives (2026-12-10): JSON "key" fields holding Lean declaration names
+# (tools/registry/constructs.core.json, generated/deps/*.json) and the site's localStorage key name.
+# One fingerprint per finding, so any new match still fails the integrity job.
+9fcb916656020276dead0ca0b61b5cd52d839563:generated/deps/42-05-tri-bound.json:generic-api-key:130
+c1a100b4e60145d6421891be444b2ae8c7fe9d92:tools/registry/constructs.core.json:generic-api-key:3813
+c1a100b4e60145d6421891be444b2ae8c7fe9d92:tools/registry/constructs.core.json:generic-api-key:3822
+c1a100b4e60145d6421891be444b2ae8c7fe9d92:tools/registry/constructs.core.json:generic-api-key:3840
+050a89880e052caf610abe2dfcd98429d000ba21:tools/registry/constructs.core.json:generic-api-key:2859
+050a89880e052caf610abe2dfcd98429d000ba21:tools/registry/constructs.core.json:generic-api-key:2868
+050a89880e052caf610abe2dfcd98429d000ba21:tools/registry/constructs.core.json:generic-api-key:2877
+050a89880e052caf610abe2dfcd98429d000ba21:tools/registry/constructs.core.json:generic-api-key:2895
+83c69262e694502a79bfe5f19e3ef8c5ee8f4239:site/assets/app.js:generic-api-key:6
