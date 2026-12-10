@@ -12,17 +12,18 @@
 // prose cannot fix. An item under an open blocking request may carry a dated exception in
 // scripts/ci/referenced-items.exceptions.json (reviewed like code); a lapsed exception fails.
 //
-//   node scripts/ci/referenced-items.mjs [--core | --math] [--chapters 20,21] [--jobs N] [--list]
+//   node scripts/ci/referenced-items.mjs [--core | --math] [--chapters 20,21] [--jobs N] [--shard K/N] [--list]
 //
 // --core / --math: one package only (the math package needs `cd math && lake exe cache get`;
 // without it, math items are skipped with a note). Math items run one at a time
-// (PROVE_MATH_JOBS=1: each uses several GB). Exit 1 on any unexcused refusal.
+// (PROVE_MATH_JOBS=1: each uses several GB). --shard K/N (CI): the items in list order whose
+// position is K modulo N, counted from 1. Exit 1 on any unexcused refusal.
 
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { cpus } from 'node:os';
-import { ROOT, Findings, args } from './lib.mjs';
+import { ROOT, Findings, args, shardOpt } from './lib.mjs';
 import { parseFrontMatter } from '../../site/lib/md.mjs';
 
 const a = args();
@@ -75,7 +76,8 @@ for (const e of exceptions) {
 const excused = (id, check) => exceptions.some((e) => e.id === id && e.check === check && e.until >= today);
 
 const mathReady = existsSync(join(ROOT, 'math', '.lake', 'packages', 'mathlib'));
-const list = items();
+const shard = shardOpt(a);
+const list = items().filter((_, i) => shard.inShard(i));
 if (a.flag('list')) { for (const x of list) console.log(`${x.lesson}  ${x.id}  ${x.dir}`); process.exit(0); }
 const runnable = list.filter((x) => x.pkg === 'core' || mathReady);
 if (list.length !== runnable.length) console.log(`referenced-items: ${list.length - runnable.length} math items skipped (the math package is not set up: cd math && lake exe cache get)`);
@@ -116,5 +118,5 @@ async function pool(q, n) {
 }
 await pool(queue, jobs);
 await pool(mathQueue, 1);
-console.log(`referenced-items: ${done} items of ${new Set(runnable.map((x) => x.lesson)).size} lessons checked, ${bad} refused on policy or axioms`);
+console.log(`referenced-items${shard.label}: ${done} items of ${new Set(runnable.map((x) => x.lesson)).size} lessons checked, ${bad} refused on policy or axioms`);
 process.exit(f.finish());

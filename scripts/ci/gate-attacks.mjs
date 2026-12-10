@@ -30,7 +30,10 @@
 // request; it is reported as a warning while it passes. Each run has its own scratch copy,
 // .prove-out/scratch/gate-attacks/<pid>/, so two runs at once never share files.
 //
-//   node scripts/ci/gate-attacks.mjs [--only <ID prefix>] [--core | --math] [--keep]
+//   node scripts/ci/gate-attacks.mjs [--only <ID prefix>] [--core | --math] [--shard K/N] [--keep]
+//
+// --shard K/N (CI): the parts (IDs) in list order whose position is K modulo N, counted from 1, with
+// all of each part's attacks, so a part's reference is checked in one shard only.
 //
 // Needs the engine built (`lake build`) and rsync; math attacks need the math package
 // (`cd math && lake exe cache get`) and run one at a time (PROVE_MATH_JOBS=1). Without it, math
@@ -39,10 +42,11 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync, readFileSync, copyFileSync, rmSync, mkdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { ROOT, Findings, args } from './lib.mjs';
+import { ROOT, Findings, args, shardOpt } from './lib.mjs';
 
 const a = args();
 const only = a.opt('only');
+const shard = shardOpt(a);
 const f = new Findings('gate-attacks');
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
 const ls = (p) => (isDir(p) ? readdirSync(p).sort() : []);
@@ -116,7 +120,9 @@ function attacks() {
       if (isDir(join(ROOT, `${pre}drills/reps`, r))) add(`${pre}solutions/drills/reps/${r}`, `${pre}drills/reps/${r}`, `rep-${r.slice(0, 2)}`, pkg, ['cheats', 'accepts']);
     }
   }
-  return out.filter((x) => !only || x.id.startsWith(only));
+  const picked = out.filter((x) => !only || x.id.startsWith(only));
+  const ids = [...new Set(picked.map((x) => x.id))];
+  return picked.filter((x) => shard.inShard(ids.indexOf(x.id)));
 }
 
 const all = attacks();
@@ -194,5 +200,5 @@ for (const x of list) {
 }
 cleanup();
 const nAccept = list.filter((x) => x.accept).length;
-console.log(`gate-attacks: ${list.length - nAccept} attacks run, ${nAccept} accepted variants run, ${failed} failed${skipped ? `, ${skipped} not evaluated` : ''}`);
+console.log(`gate-attacks${shard.label}: ${list.length - nAccept} attacks run, ${nAccept} accepted variants run, ${failed} failed${skipped ? `, ${skipped} not evaluated` : ''}`);
 process.exit(f.finish());

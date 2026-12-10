@@ -46,8 +46,10 @@ structure Command where
 /-- `check` with a mode flag goes to the mode's handler; a checkpoint, drill or capstone (by flag,
 ID or folder) to `cmdCheckSet`. -/
 def cmdCheckDispatch (c : Ctx) (args : List String) : IO UInt32 := do
-  if args.contains "--all" then return ← cmdCheckAll c (args.filter (· != "--all"))
+  -- `--sandbox` first: `check --all --sandbox` (the comparator CI job) went to `cmdCheckAll`,
+  -- which ignored the flag, so comparator never ran there
   if args.contains "--sandbox" then return ← cmdSandbox c args
+  if args.contains "--all" then return ← cmdCheckAll c (args.filter (· != "--all"))
   match ← setTarget? c args with
   | some d => cmdCheckSet c d args
   | none => cmdCheck c args
@@ -109,8 +111,9 @@ def commands : List Command := [
     help := ["short URL"] },
   { words := ["help"], usage := "./prove help", dev := false, run := fun _ _ => pure 0, help := [""] },
   -- maintainer and CI commands
-  { words := [], usage := "./prove check --all", dev := true, run := cmdCheckDispatch,
-    help := ["what CI runs"] },
+  { words := [], usage := "./prove check --all [--core | --math] [--shard K/N]", dev := true, run := cmdCheckDispatch,
+    help := ["what CI runs: every item as shipped, then every reference; --core or --math keeps one",
+             "package, --shard K/N every N-th of its jobs from the K-th (CI runs the shards side by side)"] },
   { words := [], usage := "./prove check <ID> --reference", dev := true, run := cmdCheckDispatch,
     help := ["grade the protected solution as `check --all` does (check 13 is a gate there)"] },
   { words := ["dev", "tactics"], usage := "./prove dev tactics [--check]", dev := true, run := cmdDevTactics,
@@ -121,7 +124,8 @@ def commands : List Command := [
     help := ["write generated/names/<lesson>.json for Name Forge from labs/models/name-forge/<lesson>.json;",
              "with prefixes (`Nat.Prime`, `Nat.add_`), print the names they cover"] },
   { words := ["dev", "facts"], usage := "./prove dev facts [--check] [--only P] [--env]", dev := true, run := cmdDevFacts,
-    help := ["facts/<NN>.json, out/, states/, lean-kinds.json; --only engine: the selftest course; --env: the environment facts"] },
+    help := ["facts/<NN>.json, out/, states/, lean-kinds.json; --only P,Q: chapters starting with P or Q;",
+             "--only engine: the selftest course; --env: the environment facts"] },
   { words := ["dev", "gen"], usage := "./prove dev gen [--check]", dev := true, run := cmdDevGen,
     help := ["PREDICT.md, PREDICT-ANSWERS.md, drills/CARDS.md, short-urls.json, live.json (browser",
              "versions of Essentials practice); starter, solution, check.toml and CONCEPTS/HINTS output lints"] },

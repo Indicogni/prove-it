@@ -54,8 +54,10 @@ def genLeanKinds (c : Ctx) (check : Bool) : IO Bool := do
       unless m.text.startsWith pre do
         IO.eprintln s!"problem: {kind}: the message starts {(m.text.splitOn "\n").headD ""}, not {pre}"; ok := false
       rows := rows.push { kind, tag := m.tag, textPrefix := pre, demo := s!"tools/registry/{dirName}/{stem}.lean#{kind}" }
-  -- without the math package, its kinds stay as committed (as `dev constructs` keeps its registry)
-  if probes.size == 1 then
+  -- without the math package, its kinds stay as committed (as `dev constructs` keeps its registry);
+  -- tested by package, not by the number of probes (a second core probe, `KindsMeta.lean`, made a
+  -- count test drop them, so `dev facts --check` said STALE on every host without Mathlib)
+  unless probes.any (·.2.1 == Package.math) do
     if let .ok old ← LeanKinds.load ({ root := c.engineRoot } : Layout).leanKindsFile then
       rows := rows ++ old.kinds.filter (·.demo.startsWith "tools/registry/math/")
   let shared := fun (r : KindRule) => r.tag.isEmpty || (rows.filter (·.tag == r.tag)).size > 1
@@ -338,7 +340,7 @@ where
     if let some d := p.parent then IO.FS.createDirAll d
     IO.FS.writeFile p t
 
-/-- `./prove dev facts [--check] [--only NN|engine] [--env]`. -/
+/-- `./prove dev facts [--check] [--only NN[,NN…]|engine] [--env]`. -/
 def cmdDevFacts (c : Ctx) (args : List String) : IO UInt32 := do
   if args.contains "--env" then notImplementedIO "Prove.cmdDevFacts --env (lands with the CI workflows, §9.6)"
   let check := args.contains "--check"
@@ -362,7 +364,8 @@ def cmdDevFacts (c : Ctx) (args : List String) : IO UInt32 := do
     -- §2.7 live links) share one shard, so neither overwrites the other's facts file
     for p in [Package.core, .math] do
       for n in ← listDir (c.layout.chaptersDir p) do
-        if only.all (n.startsWith ·) then
+        -- `--only 30,31`: chapters starting with any of the prefixes (CI splits the run this way)
+        if only.all fun o => (o.splitOn ",").any (n.startsWith ·) then
           let name := String.ofList (n.toList.take 2)
           match shards.findIdx? (·.1 == name) with
           | some i => shards := shards.modify i fun (s, cc, ds, a) => (s, cc, ds.push (c.layout.chaptersDir p / n), a)

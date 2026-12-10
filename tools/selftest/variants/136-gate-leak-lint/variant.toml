@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 row     = "`dev facts`: an example that proves a gate law, renamed and with its binders swapped, is a problem (open-05-gate-leak-lint)"
 item    = "05-01-ex1"
-command = "dev facts --check"
+command = "dev facts --check --only 05"
 target  = "none"
 dest    = "chapters/05-selftest/examples"
 exit    = 1

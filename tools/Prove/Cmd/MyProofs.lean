@@ -38,6 +38,15 @@ partial def filesUnder (dir : FilePath) (pre : String := "") : IO (Array String)
     else out := out.push s!"{pre}{n}"
   return out
 
+/-- The absolute path made of `parts`, the components of an absolute path: `/a/b`, or `D:\a\b` on
+Windows, where the components start with the drive and `D:` alone would name the drive's current
+folder rather than its root (CI smoke on windows-2025: a leading `/` made `/D:`, "invalid
+argument"). -/
+def joinAbsolute (parts : Array String) : FilePath :=
+  if System.Platform.isWindows then
+    if parts.size == 1 then s!"{parts[0]!}\\" else "\\".intercalate parts.toList
+  else "/" ++ "/".intercalate parts.toList
+
 /-- `p` made absolute, with `.` and `..` resolved by text, then every symbolic link in its longest
 existing prefix resolved: where a write to `p` really lands. -/
 def landingPath (p : FilePath) : IO FilePath := do
@@ -50,12 +59,12 @@ def landingPath (p : FilePath) : IO FilePath := do
   -- the longest prefix that exists, resolved; the rest appended as written
   let mut k := parts.size
   while k > 0 do
-    let pre : FilePath := "/" ++ "/".intercalate (parts.extract 0 k).toList
+    let pre := joinAbsolute (parts.extract 0 k)
     if ← pre.pathExists then
       let real ← IO.FS.realPath pre
       return (parts.extract k parts.size).foldl (fun (acc : FilePath) (s : String) => acc / s) real
     k := k - 1
-  return "/" ++ "/".intercalate parts.toList
+  return joinAbsolute parts
 
 /-- `./prove my-proofs init [--math]`. -/
 def cmdMyProofsInit (c : Ctx) (math : Bool) : IO UInt32 := do

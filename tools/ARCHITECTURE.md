@@ -757,10 +757,13 @@ fixes, 2026-12-09)" in its `DECISIONS/open-*.md` file and in `AUDIT-LOG/engine.m
 * **Comparator** (`--sandbox`) runs core items only. Math-package items need a sandbox project with
   Mathlib as a dependency (its manifest and oleans readable inside `bwrap`): not built yet, so the
   `math-comparator` CI job reports them as setup problems; it is non-blocking (owner ruling 6).
-* **`check --all` sharding** by chapter lands with the chapters. The math package has its own CI job
-  (`.github/workflows/proofs.yml`, `math`): the Mathlib cache keyed by the math manifest, every math
-  chapter, CP3-M and the blueprint capstone as references, their attacks and the referenced-items
-  check, one Mathlib elaboration at a time.
+* **`check --all` sharding.** `./prove check --all [--core | --math] [--shard K/N]` keeps one
+  package (`Job.isMath`) and the jobs whose position in that package's list is K modulo N, so the N
+  shards together are the whole run and an item's shipped and reference checks share a shard
+  (`AllScope`). `.github/workflows/proofs.yml` runs the core package in two shards and the math
+  package in its own shards (the Mathlib cache keyed by the math manifest, one Mathlib elaboration
+  at a time); `gate-attacks.mjs` and `referenced-items.mjs` take the same `--shard K/N` (by part ID
+  and by item). `parMap` is a pool: each of its threads takes the next job when it is free.
 * **Branch and Mastery items and check 12** (open-engine-branches §1 to §3). The modes work; the
   metaprogramming commands of 43 and 44 and the Lean API constants their lessons teach have rows
   since 2026-12-09 (43-01 to 44-05; `initialize` at the step `capstone-audit-tool`). Syntax a graded

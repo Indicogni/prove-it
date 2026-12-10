@@ -72,6 +72,21 @@ export function args(argv = process.argv.slice(2)) {
   };
 }
 
+/**
+ * `--shard K/N` (CI runs N shards side by side): `{ k, n }`, or `{ k: 1, n: 1 }` without the
+ * option; exits 2 on a malformed value. `inShard(i)` keeps the i-th unit (0-based) when
+ * i mod N is K-1, so the N shards together cover every unit exactly once.
+ */
+export function shardOpt(a) {
+  const v = a.opt('shard');
+  if (v === null) return { k: 1, n: 1, inShard: () => true, label: '' };
+  const m = /^(\d+)\/(\d+)$/.exec(v);
+  const k = m ? Number(m[1]) : 0;
+  const n = m ? Number(m[2]) : 0;
+  if (!m || k < 1 || k > n) { console.error(`--shard wants K/N with 1 <= K <= N, not ${v}`); process.exit(2); }
+  return { k, n, inShard: (i) => i % n === k - 1, label: ` (shard ${k}/${n})` };
+}
+
 /** Files changed between a base ref and HEAD (three-dot: since the merge base). Null if git cannot tell. */
 export function changedFiles(base) {
   if (!base) return null;

@@ -1504,16 +1504,22 @@ def resolveJobs (c : Ctx) (target : String) : IO (Array Job) := do
       return ← item id
     return #[.file p]
 
-/-- Run `f` over `xs` with at most `jobs` at a time, keeping order. -/
+/-- Run `f` over `xs` with at most `jobs` at a time, keeping order. Each of `jobs` threads takes
+the next element as soon as it is free (the earlier fixed batches of `jobs` waited for the slowest
+of each batch, which left most of a 4-core CI runner idle behind one long item). -/
 def parMap {α β : Type} (jobs : Nat) (xs : Array α) (f : α → IO β) : IO (Array (Except IO.Error β)) := do
-  let n := max jobs 1
-  let mut out := #[]
-  let mut i := 0
-  while i < xs.size do
-    let ts ← (xs.extract i (i + n)).mapM fun x => IO.asTask (f x) .dedicated
-    for t in ts do out := out.push (← IO.wait t)
-    i := i + n
-  return out
+  let next ← IO.mkRef 0
+  let slots ← IO.mkRef (Array.replicate xs.size (none : Option (Except IO.Error β)))
+  let lane : IO Unit := do
+    repeat
+      let i ← next.modifyGet fun i => (i, i + 1)
+      let some x := xs[i]? | break
+      let r ← (f x).toBaseIO
+      slots.modify (·.set! i (some r))
+  let ts ← (List.range (min (max jobs 1) xs.size)).mapM fun _ => IO.asTask lane .dedicated
+  for t in ts do
+    if let .error e ← IO.wait t then throw e
+  return (← slots.get).map (·.getD (.error (IO.userError "parMap: an element was not run")))
 
 /-- The item a single `.lean` file outside every item folder is a copy of: a learner file of an item
 folder with the same file name, or else with the same first `namespace`. `some none` when the file
@@ -1592,6 +1598,12 @@ def itemSummary (id : String) (rs : Array ItemResult) : String :=
   { id := "07-05-ex3", file := "a/ANSWERS.toml", starter := true, target := .pass, observed := {}, met := true, findings := #[], log := "", decls := #["x", "y"] }] ==
   "07-05-ex3: not done (ANSWERS.toml: 2 questions unanswered)"
 
+/-- A job of the math package (its item's package, or a file under `math/`). -/
+def Job.isMath (c : Ctx) : Job → Bool
+  | .item f => f.pkg == .math
+  | .file p => (relOf c p).startsWith "math/"
+  | .skipped _ => false
+
 /-- Run jobs, print each result, and return the combined exit code and the results. The same item
 reached twice (a chapter check that walks a copy) is checked once. -/
 def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO (UInt32 × Array ItemResult) := do
@@ -1605,8 +1617,7 @@ def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO (UInt32 × Arra
   if jobs.isEmpty then IO.println "nothing to check"; return (if skipped.isEmpty then exitPass else exitSetup, #[])
   -- math items hold Mathlib in memory (about 2 GB resident with narrow imports, 7 GB with
   -- `import Mathlib`, measured on the pin): fewer at a time (`PROVE_MATH_JOBS`, default 2)
-  let isMath := fun | Job.item f => f.pkg == .math | .file p => (relOf c p).startsWith "math/" | _ => false
-  let pool ← if jobs.any isMath then pure (((← IO.getEnv "PROVE_MATH_JOBS").bind (·.toNat?)).getD 2) else pure 4
+  let pool ← if jobs.any (Job.isMath c) then pure (((← IO.getEnv "PROVE_MATH_JOBS").bind (·.toNat?)).getD 2) else pure 4
   let rs ← parMap pool jobs fun
     | .item f => checkItem c f opts
     | .file p => return #[← markCopy c p (← checkPlainFile c p).1]
@@ -1688,15 +1699,61 @@ def allJobs (c : Ctx) : IO (Array Job) := do
         if ← (p.withExtension "check.toml").pathExists then jobs := jobs.push j
   return jobs
 
+/-- Which part of `./prove check --all` to run (CI, AUTHORING §11): one package (`--core`, `--math`;
+both when neither is given) and one shard of it (`--shard K/N`: the jobs whose position in the
+package's job list is K modulo N, counted from 1, so the N shards together are exactly the
+package's jobs and each item's shipped and reference checks land in the same shard). -/
+structure AllScope where
+  pkg : Option Package := none
+  shard : Nat := 1
+  shards : Nat := 1
+  deriving BEq, Repr
+
+def AllScope.parse (args : List String) : Except String AllScope := do
+  let usage := "usage: ./prove check --all [--core | --math] [--shard K/N] [--sandbox]"
+  let pkg ← match args.contains "--core", args.contains "--math" with
+    | true, true => throw usage
+    | true, false => pure (some Package.core)
+    | false, true => pure (some Package.math)
+    | false, false => pure none
+  let (shard, shards) ← match args.dropWhile (· != "--shard") with
+    | [] => pure (1, 1)
+    | _ :: v :: _ =>
+      match (v.splitOn "/").map String.toNat? with
+      | [some k, some n] => if 1 ≤ k && k ≤ n then pure (k, n) else throw usage
+      | _ => throw usage
+    | _ => throw usage
+  let known := ["--core", "--math", "--shard", "--sandbox", s!"{shard}/{shards}"]
+  if args.any (!known.contains ·) then throw usage
+  return { pkg, shard, shards }
+
+#guard AllScope.parse [] == .ok {}
+#guard AllScope.parse ["--core", "--shard", "2/4"] == .ok { pkg := some .core, shard := 2, shards := 4 }
+#guard (AllScope.parse ["--core", "--math"]).toOption.isNone
+#guard (AllScope.parse ["--shard", "5/4"]).toOption.isNone
+#guard (AllScope.parse ["--shard"]).toOption.isNone
+#guard (AllScope.parse ["--keep"]).toOption.isNone
+
+/-- The jobs of a scope, in `allJobs` order. -/
+def AllScope.select (c : Ctx) (s : AllScope) (jobs : Array Job) : Array Job :=
+  let inPkg := match s.pkg with
+    | some .math => jobs.filter (Job.isMath c)
+    | some .core => jobs.filter (!Job.isMath c ·)
+    | none => jobs
+  (inPkg.zipIdx.filter fun (_, i) => i % s.shards + 1 == s.shard).map (·.1)
+
 /-- `./prove check --all`: the shipped items, then the reference solutions; returns the exit code
 and the reference results (`--sandbox` runs comparator on them). -/
-def checkAllRefs (c : Ctx) : IO (UInt32 × Array ItemResult) := do
-  let jobs ← allJobs c
+def checkAllRefs (c : Ctx) (scope : AllScope := {}) : IO (UInt32 × Array ItemResult) := do
+  let jobs := scope.select c (← allJobs c)
   let (a, _) ← runJobs c jobs {}
   IO.println "\nreference solutions"
   let (b, rs) ← runJobs c (jobs.filter (· matches .item _)) { reference := true }
   return (max a b, rs)
 
-def cmdCheckAll (c : Ctx) (_args : List String) : IO UInt32 := return (← checkAllRefs c).1
+def cmdCheckAll (c : Ctx) (args : List String) : IO UInt32 := do
+  match AllScope.parse args with
+  | .ok scope => return (← checkAllRefs c scope).1
+  | .error e => throw <| IO.userError e
 
 end Prove

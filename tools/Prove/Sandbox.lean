@@ -113,7 +113,11 @@ def cmdSandbox (c : Ctx) (args : List String) : IO UInt32 := do
   let args := args.filter (· != "--sandbox")
   let reference := args.contains "--reference" || args.contains "--all"
   -- CI (`--all`): the reference solutions that `check --all` grades
-  let (code, results) ← if args.contains "--all" then checkAllRefs c else
+  let (code, results) ← if args.contains "--all" then
+      match AllScope.parse (args.filter (· != "--all")) with
+      | .ok scope => checkAllRefs c scope
+      | .error e => throw <| IO.userError e
+    else
     -- a checkpoint, drill or capstone: its parts (`--capstone stack-vm`, CURRICULUM §4.12)
     match ← setTarget? c args with
     | some d => runJobs c (← setJobs c d (some (args.contains "--twin"))) { reference }
@@ -126,10 +130,17 @@ def cmdSandbox (c : Ctx) (args : List String) : IO UInt32 := do
       runJobs c (← resolveJobs c target) { reference }
   let mut worst := code
   IO.println "\nthrough lake comparator (sandbox)"
-  for r in results do
-    -- Lean files only: an answer or verdict file has nothing for comparator
-    unless r.met && r.target == .pass && !r.starter && r.file.endsWith ".lean" do continue
-    let (rc, line) ← sandboxItem c r reference
+  -- Lean files only: an answer or verdict file has nothing for comparator. Each item has its own
+  -- project folder, so four run at a time (one at a time took hours over every core reference)
+  -- A demo or example (no item ID) has no locked statement for comparator either: a folder run
+  -- (`check chapters/03-… --sandbox`) passed it to `sandboxItem`, which called it a setup problem
+  let todo := results.filter fun r => r.met && r.target == .pass && !r.starter && r.file.endsWith ".lean" &&
+    (ItemId.parse? r.id).isSome
+  let outs ← parMap 4 todo fun r => sandboxItem c r reference
+  for (r, o) in todo.zip outs do
+    let (rc, line) ← match o with
+      | .ok v => pure v
+      | .error e => pure (exitSetup, s!"sandbox: not run: {e}")
     IO.println s!"{r.id}  {r.file}\n  {line}"
     worst := max worst rc
   return worst
