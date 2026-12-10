@@ -24,3 +24,9 @@ The engine measures 13,611 lines against the 15,000 ceiling set in 0006 #24, and
 ## Addendum 2026-12-09: the "inlines a copy" probe when the reference statement is the implementation
 
 Source: `open-45-05-ex2-vacuity-copy.md`. Ruling 0006 #14 is extended: `./prove dev vacuity` also reports the "inlines a copy of the implementation" probe as not applicable when the copy uses no constant beyond those the item's reference statement uses (check 11, run with an empty vocabulary, refuses no constant in the copy that it does not also refuse in the reference statement), because then no vocabulary that admits the reference statement can refuse the copy. The message names this reason apart from the logical-core case. As for the logical core, the item README must say what the claim is and that a statement which recomputes the function passes and inherits its bugs. A copy that uses any further constant is still judged by check 11 alone.
+
+## Addendum 2026-12-10: second engine ceiling raise, and publishing after Phase 4
+
+Source: `open-engine-ceiling-phase5.md`. Option 1: the ceiling is raised to 17,500 lines for Release 3 (the engine measures 17,193 after the Phase 5 and CI fixes). The consolidation pass after Release 3 is now required before any further engine feature, and it must bring the engine back under 17,000; the head-symbol suggestions for check 12 are built in that pass.
+
+Branch ruling amended: the owner asked to publish once Phase 4 passed its final gate, so `main` was fast-forwarded to `v2` and deployed on 2026-12-09, before Phase 5. Phase 5 then validated the published course and its fixes were deployed on 2026-12-10. From 2026-12-10 `main` is the working branch; `v2` is kept as history and no longer pushed.

@@ -21,7 +21,7 @@ The complete design the rules were split from is kept as [`DECISIONS/AUTHORING.f
 
 ## Open-question files
 
-Builders and owners file questions as `DECISIONS/open-*.md` and answer them in later sections of the same file. The first clause of each Status line says where the file stands: 138 resolved, 38 backlog (not release blockers), 12 open, and 132 in another state (a record, a ruling, or a list of parts). `--check` fails when a Status line says open and the file does not back it.
+Builders and owners file questions as `DECISIONS/open-*.md` and answer them in later sections of the same file. The first clause of each Status line says where the file stands: 139 resolved, 38 backlog (not release blockers), 11 open, and 132 in another state (a record, a ruling, or a list of parts). `--check` fails when a Status line says open and the file does not back it.
 
 | File | Title | Status |
 |---|---|---|
@@ -334,7 +334,7 @@ Builders and owners file questions as `DECISIONS/open-*.md` and answer them in l
 | [open-engine-06-12](DECISIONS/open-engine-06-12.md) | open-engine Engine and site features for chapters 06 to 12, and the spec changes they need | resolved 2026-12-01 ("Engine owner, owner rulings 0006 (2026-12-01)") |
 | [open-engine-ai-check-hypotheses](DECISIONS/open-engine-ai-check-hypotheses.md) | open-engine `ai-check` names unused hypotheses without a contract: spec wording and one chapter 12 follow-up | open: "1.", owner (§1), chapter 12 (§2), no answer recorded yet |
 | [open-engine-branches](DECISIONS/open-engine-branches.md) | open-engine Engine features for the branches and Mastery, and the requests they leave | engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below) |
-| [open-engine-ceiling-phase5](DECISIONS/open-engine-ceiling-phase5.md) | open-engine-ceiling-phase5 The engine passes 17,000 lines with the Phase 5 fixes | open: "Options", owner, a second raise of the ceiling needs the owner's ruling |
+| [open-engine-ceiling-phase5](DECISIONS/open-engine-ceiling-phase5.md) | open-engine-ceiling-phase5 The engine passes 17,000 lines with the Phase 5 fixes | resolved 2026-12-10 by owner ruling (0000, addendum 2026-12-10): option 1, ceiling 17,500 for Release 3, consolidation pass required before further engine features |
 | [open-engine-lens-primary](DECISIONS/open-engine-lens-primary.md) | open-engine Which variant of a gate or checkpoint item a learner takes first, by lens | resolved 2026-12-08 ("Engine owner triage (Mastery pre-flight, 2026-12-08)") |
 | [open-math-branch-scope](DECISIONS/open-math-branch-scope.md) | open-math-branch-scope What the Mathematics branch covers, and a backlog item for the owner | backlog, not a release blocker: the owner's backlog decision on the Mathematics branch's scope ("Request (owner, backlog)") |
 | [open-site-fixer-requests](DECISIONS/open-site-fixer-requests.md) | open-site-fixer: the spine review's site findings, and what is left for others | engine side triaged 2026-12-08, engine requests resolved 2026-12-08 (Mastery pre-flight) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below) |

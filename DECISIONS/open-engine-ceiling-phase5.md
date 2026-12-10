@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-engine-ceiling-phase5 The engine passes 17,000 lines with the Phase 5 fixes
 
-Status: open: "Options", owner, a second raise of the ceiling needs the owner's ruling. Recorded 2026-12-09 by the engine owner (Phase 5 fixes round); the round is in `AUDIT-LOG/engine.md`.
+Status: resolved 2026-12-10 by owner ruling (0000, addendum 2026-12-10): option 1, ceiling 17,500 for Release 3, consolidation pass required before further engine features.
 
 ## Evidence
 

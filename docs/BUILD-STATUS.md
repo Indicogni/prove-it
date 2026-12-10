@@ -134,4 +134,5 @@ Each item waits for a timed human pilot. When the measured median is over the li
 - Commits are authored `Indicogni LLC <noreply@indicogni.com>`.
 - The math package needs `cd math && lake exe cache get` once (about 7 GB).
 - Scratch work goes under `.prove-out/scratch/`, never `/tmp`, which ran short of inodes during the build.
-- Engine size ceiling is 17,000 lines (`DECISIONS/0000-owner-rulings.md`, addendum).
+- Engine size ceiling is 17,500 lines for Release 3 (`DECISIONS/0000-owner-rulings.md`, addendum 2026-12-10); a consolidation pass back under 17,000 comes before any further engine feature.
+- `main` is the working branch from 2026-12-10; `v2` is kept as history. CI (`proofs.yml`) is sharded by package; required checks are `proofs` and `math package`.
