@@ -4,7 +4,7 @@
 # SimpCards
 The `#check` card of every library lemma lesson 10-01 names (AUTHORING §3.7 rule 6), pinned with
 `#guard_msgs`. These are lemmas in the default simp set, or lemmas `simp?` printed, or the one
-lemma `simp` does not use on its own (`Nat.dvd_mul_right`).
+lemma `simp` does not use on its own (`Nat.dvd_mul_right`, with its mirror `Nat.dvd_mul_left`).
 -/
 namespace SimpCards
 
@@ -47,5 +47,9 @@ namespace SimpCards
 /-- info: Nat.dvd_mul_right (a b : Nat) : a ∣ a * b -/
 #guard_msgs in
 #check Nat.dvd_mul_right
+
+/-- info: Nat.dvd_mul_left (a b : Nat) : a ∣ b * a -/
+#guard_msgs in
+#check Nat.dvd_mul_left
 
 end SimpCards

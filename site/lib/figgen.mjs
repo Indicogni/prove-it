@@ -21,7 +21,11 @@ export function validateFigure(svg) {
   if (size > FIGURE_MAX_BYTES) p.push(`figure is ${(size / 1024).toFixed(1)} KB (budget 30 KB)`);
   const root = /<svg\b[^>]*>/i.exec(s);
   if (!root) { p.push('not an SVG document'); return p; }
-  if (!/\srole="img"/.test(root[0])) p.push('the <svg> element needs role="img"');
+  // A figure whose parts are links (the home page's course map) is a group of links, not one image:
+  // role="img" would hide focusable links inside an image (axe nested-interactive, Phase 5).
+  const linked = /<a\b[^>]*\shref=/.test(s);
+  if (!/\srole="img"/.test(root[0]) && !(linked && /\srole="group"/.test(root[0]))) p.push(linked ? 'the <svg> element needs role="img", or role="group" when its parts are links' : 'the <svg> element needs role="img"');
+  if (linked && /\srole="img"/.test(root[0])) p.push('an <svg> with links inside needs role="group", not role="img" (the links would be hidden inside an image)');
   if (!/\sviewBox="/.test(root[0])) p.push('the <svg> element needs a viewBox (it must scale to 360 px wide)');
   if (!/<title\b[^>]*>[^<]+<\/title>/.test(s)) p.push('a <title> stating the claim is required');
   if (!/<desc\b[^>]*>[^<]+<\/desc>/.test(s)) p.push('a <desc> is required');
@@ -273,6 +277,10 @@ export function wrapGoal(text, per, max = 6) {
   return lines;
 }
 const WRAP_LINE = 14;
+/** The hypotheses a step added or removed, wrapped in the card (11 px text) rather than cut with "…" (Phase 5: 08-03 hid ihl and ihr). */
+const DELTA_MAX = 5;
+const deltaLines = (n, w) => { const d = deltaText(n.delta); return d ? wrapGoal(d, Math.floor((w - 16) / CH), DELTA_MAX) : []; };
+const extraDelta = (n, w) => Math.max(0, deltaLines(n, w).length - 1) * WRAP_LINE;
 const goalLines = (n, w, wrap, max = 6) => (wrap ? wrapGoal(`⊢ ${n.goal.target}`, Math.floor((w - 16) / CH_T), max) : [clip(`⊢ ${n.goal.target}`, Math.floor((w - 16) / CH_T))]);
 
 function cardSvg(n, x, y, w, h, { hasDelta, wrap = false, max = 6 }) {
@@ -290,7 +298,10 @@ function cardSvg(n, x, y, w, h, { hasDelta, wrap = false, max = 6 }) {
   const mid = (t) => escapeHtml(t).replace(/∣/g, '<tspan class="fig-mid">∣</tspan>');
   rows.push(`<text class="fig-goal" x="${x + 8}" y="${ty}">${mid(tgt)}${tl.slice(1).map((l) => `<tspan x="${x + 8}" dy="${WRAP_LINE}">${mid(l)}</tspan>`).join('')}</text>`);
   ty += (tl.length - 1) * WRAP_LINE;
-  if (hasDelta && delta) rows.push(`<text class="fig-delta" x="${x + 8}" y="${ty + 16}">${escapeHtml(clip(delta, per))}</text>`);
+  if (hasDelta && delta) {
+    const dl = wrap ? deltaLines(n, w) : [clip(delta, Math.floor((w - 16) / CH))];
+    rows.push(`<text class="fig-delta" x="${x + 8}" y="${ty + 16}">${escapeHtml(dl[0])}${dl.slice(1).map((l) => `<tspan x="${x + 8}" dy="${WRAP_LINE}">${escapeHtml(l)}</tspan>`).join('')}</text>`);
+  }
   const born = ` data-node="${escapeHtml(n.id)}" data-born="${n.born}"`;
   return `<g class="fig-card${cls}"${born}><title>${escapeHtml(n.goal.text)}${delta ? `\n(${escapeHtml(delta)})` : ''}${n.dead ? '\n(dead end: a wrong choice)' : ''}</title><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${rows.join('')}</g>`;
 }
@@ -341,7 +352,7 @@ export function goalTreeSvg(decl, { id = 'tree', title, dead = [], layout = 'lay
     let y = PAD;
     let maxD = 0;
     // On a phone a long goal wraps inside its card, which grows to hold it.
-    const hOf = (n) => H + (goalLines(n, WI, true).length - 1) * WRAP_LINE;
+    const hOf = (n) => H + (goalLines(n, WI, true).length - 1) * WRAP_LINE + extraDelta(n, WI);
     const place = (n, d, viaShown) => {
       maxD = Math.max(maxD, d);
       n.d = d;
@@ -381,7 +392,7 @@ export function goalTreeSvg(decl, { id = 'tree', title, dead = [], layout = 'lay
     const longest = Math.max(...all.map((n) => `⊢ ${n.goal.target}`.length));
     const W = Math.min(W_MAX, Math.max(190, Math.ceil(longest * CH_T) + 16));
     const lines = Math.max(...all.map((n) => goalLines(n, W, true, TREE_LINES).length));
-    const HL = H + (lines - 1) * WRAP_LINE;
+    const HL = H + (lines - 1) * WRAP_LINE + Math.max(0, ...all.map((n) => extraDelta(n, W)));
     width = PAD * 2 + leaves * W + (leaves - 1) * GX;
     height = PAD * 2 + (depth + 1) * HL + depth * GY + 22;
     const px = (n) => PAD + n.x * (W + GX);
@@ -441,9 +452,12 @@ export function courseMapSvg(model, { id = 'map', links = false } = {}) {
   let y = 8;
   // Three dot styles: filled for Essentials, hollow for any other written lesson, dashed and faint for a
   // lesson that is planned but not written yet (site-qa-branches, "course map draws written and unwritten lessons alike").
+  // Once every lesson is written, the third style and its legend entry go (Phase 5: a finished course
+  // must not read as unfinished), and a written lesson is simply "other lesson".
+  const unwritten = model.groups.some((g) => g.chapters.some((c) => c.lessons.some((l) => l.written === false)));
   parts.push(`<circle class="fig-map-dot ess" cx="14" cy="${y + 8}" r="${R}"/><text class="fig-muted" x="22" y="${y + 12}">Essentials lesson</text>` +
-    `<circle class="fig-map-dot" cx="140" cy="${y + 8}" r="${R}"/><text class="fig-muted" x="148" y="${y + 12}">written lesson</text>` +
-    `<circle class="fig-map-dot plan" cx="252" cy="${y + 8}" r="${R}"/><text class="fig-muted" x="260" y="${y + 12}">planned lesson</text>`);
+    `<circle class="fig-map-dot" cx="140" cy="${y + 8}" r="${R}"/><text class="fig-muted" x="148" y="${y + 12}">${unwritten ? 'written lesson' : 'other lesson'}</text>` +
+    (unwritten ? `<circle class="fig-map-dot plan" cx="252" cy="${y + 8}" r="${R}"/><text class="fig-muted" x="260" y="${y + 12}">planned lesson</text>` : ''));
   y += 22;
   let lessons = 0;
   for (const [gi, g] of model.groups.entries()) {
@@ -464,15 +478,15 @@ export function courseMapSvg(model, { id = 'map', links = false } = {}) {
       const more = tl.slice(1).map((l) => `<tspan x="30" dy="${ROW - 3}">${escapeHtml(l)}</tspan>`).join('');
       const row = `<g class="fig-map-ch" data-ch="${escapeHtml(c.n)}"><title>${escapeHtml(`Chapter ${c.n}: ${c.title}${c.built ? '' : ' (in preparation)'}`)}</title>` +
         `<text class="fig-accent" x="8" y="${y}">${escapeHtml(c.n)}</text><text class="${c.built ? 'fig-ink' : 'fig-muted'}" x="30" y="${y}">${escapeHtml(tl[0])}${more}</text>${dots}</g>`;
-      parts.push(links ? `<a href="#ch-${escapeHtml(c.n)}">${row}</a>` : row);
+      parts.push(links ? `<a href="#ch-${escapeHtml(c.n)}" aria-label="${escapeHtml(`Chapter ${c.n}: ${c.title}${c.built ? '' : ' (in preparation)'}`)}">${row}</a>` : row);
       y += (tl.length - 1) * (ROW - 3);
     }
   }
   const height = y + 12;
   const chapters = model.groups.reduce((n, g) => n + g.chapters.length, 0);
-  const svg = `<svg class="fig fig-map" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
-    `<title id="${id}-t">The course map: every chapter and its planned lessons</title>` +
-    `<desc id="${id}-d">${escapeHtml(`${chapters} chapters and ${lessons} planned lessons, grouped by part and branch. One dot per lesson; a filled dot is an Essentials lesson, a dashed faint dot a lesson not written yet. Generated from the course data.`)}</desc>${parts.join('')}</svg>`;
+  const svg = `<svg class="fig fig-map" viewBox="0 0 ${WIDTH} ${height}" role="${links ? 'group' : 'img'}" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+    `<title id="${id}-t">The course map: every chapter and its ${unwritten ? 'planned ' : ''}lessons</title>` +
+    `<desc id="${id}-d">${escapeHtml(`${chapters} chapters and ${lessons} ${unwritten ? 'planned ' : ''}lessons, grouped by part and branch. One dot per lesson; a filled dot is an Essentials lesson${unwritten ? ', a dashed faint dot a lesson not written yet' : ''}. Generated from the course data.`)}</desc>${parts.join('')}</svg>`;
   return { svg, chapters, lessons };
 }
 
@@ -519,4 +533,26 @@ export function spineSvg(model, { id = 'spine' } = {}) {
 export function tallClass(svg) {
   const m = /viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/.exec(String(svg));
   return m && Number(m[2]) > 1.6 * Number(m[1]) ? ' fig-tall' : '';
+}
+
+/**
+ * A terminal window, for the "Your computer" page (Phase 5: a beginner meets the terminal there
+ * before lesson 00-05). A title bar names the program; each line is a prompt, in muted text, and
+ * what the reader types. Nothing Lean prints is drawn, so no figure here carries course output.
+ * spec: { title, desc, lines: [{ prompt, text }] }
+ */
+export function terminalSvg({ title, desc, lines }, { id = 'term' } = {}) {
+  const WIDTH = 360, BAR = 26, LH = 18, PADX = 12;
+  const cols = Math.floor((WIDTH - 2 * PADX) / CH);
+  const height = BAR + 12 + lines.length * LH + 8;
+  const rows = lines.map((l, k) => {
+    const y = BAR + 22 + k * LH;
+    const prompt = clip(String(l.prompt || ''), cols);
+    const rest = clip(String(l.text || ''), Math.max(4, cols - prompt.length));
+    return `<text class="fig-goal" x="${PADX}" y="${y}"><tspan class="fig-muted">${escapeHtml(prompt)}</tspan>${escapeHtml(rest)}</text>`;
+  }).join('');
+  return `<svg class="fig fig-term" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+    `<title id="${id}-t">${escapeHtml(title)}</title><desc id="${id}-d">${escapeHtml(desc)}</desc>` +
+    `<g class="fig-card"><rect x="1" y="1" width="${WIDTH - 2}" height="${height - 2}" rx="8"/><rect x="1" y="1" width="${WIDTH - 2}" height="${BAR}" rx="8"/></g>` +
+    `<text class="fig-label" x="${PADX}" y="${BAR - 8}">${escapeHtml(clip(title, cols))}</text>${rows}</svg>`;
 }

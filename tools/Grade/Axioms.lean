@@ -96,6 +96,22 @@ def hasError (w : WorkerOutput) (n : Name) : Bool :=
   | some r => w.messages.any fun m => m.severity == "error" && r.line ≤ m.range.line && m.range.line ≤ r.endLine
   | none => false
 
+/-- The declaration of `Graded.lean` that brings `Classical.choice` into `n` when `n`'s own proof
+does not: one `n` uses directly whose closure holds it, and whose own proof uses no other such
+declaration of the file. `none` when `n`'s own steps (or a library lemma it names) bring it in. -/
+partial def classicalVia (c : GradeCtx) (n : Name) (fuel : Nat := 20) : Option Name := do
+  let body ← match c.graded.find? n with
+    | some (.thmInfo t) => some t.value
+    | some (.defnInfo d) => some d.value
+    | _ => none
+  let used := body.getUsedConstants
+  let classical := fun (k : Name) => (axiomsOf c.graded k).contains ``Classical.choice
+  -- a library constant that brings it in: `n`'s own step, not a helper's
+  if used.any fun k => !c.inGraded k && classical k then none
+  let h ← used.find? fun k => c.inGraded k && userDecl k != userDecl n && classical k
+  if fuel == 0 then return userDecl h
+  return (classicalVia c (userDecl h) (fuel - 1)).getD (userDecl h)
+
 /-- Check 9's rule for one theorem, reported under `check`. `what` names the theorem's role in a
 failure (`""` for a locked theorem); `passWhat` in a pass. A theorem that does not exist is left to
 the check that looks it up (statement lock, witnesses, kills). A `sorry` that sits in another
@@ -116,6 +132,16 @@ def axiomFindings (c : GradeCtx) (check : CheckId) (n : Name) (what : String := 
     then s!"`{shortName n}` has an error (see above); Lean put a `sorry` in place of the proof that fails, so there is no `sorry` of yours to look for"
     else axiomMessage a allowed
   bad.map fun a =>
+    -- `Classical.choice` that only reaches `n` through a declaration of the file (a helper or a
+    -- locked theorem whose proof brings it in): name that declaration and its line, and no
+    -- remediation lesson, which would blame tactics `n` does not use (Phase 5: the witness line of
+    -- CP1 blamed `by_cases` for an `omega` in the theorem it uses)
+    if let some h := (if a == ``Classical.choice then classicalVia c n else none) then
+      let hl := lineOf c.gradedOut h
+      Finding.mk' check .fail
+        s!"{what}`{shortName n}` uses `{shortName h}`{(hl.map (s!" (line {·})")).getD ""}, whose proof brings in classical reasoning (axiom `Classical.choice`), which this exercise does not allow (allowed: {allowedList allowed}); prove `{shortName h}` constructively"
+        (decl := n.toString) (line := line)
+    else
     let srcs := if a == ``sorryAx then sorrySources c n else #[]
     let other := srcs.filter (· != userDecl n)
     match other[0]? with

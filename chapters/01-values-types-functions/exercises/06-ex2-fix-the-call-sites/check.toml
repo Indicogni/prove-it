@@ -7,8 +7,6 @@
 # each function. Round 2: the section function is a discount (it never raises a price) and the
 # library adds a handling charge of 2, so no `withDiscount r` reproduces the shop's or the
 # library's rule at the hidden inputs (round 1's `applyRate 0` and `applyRate 20` did).
-# Reference answers (solution file): `Library.withTax`, `Shop.withTax`, `Wallet.add`,
-# `withDiscount 10`.
 # Learner walk (AUDIT-LOG/01.md, 01-06-ex2, fixer round 1): see the entry for the verdict lines.
 expect  = "sorry CallSites.bookPrice CallSites.shopPrice CallSites.walletAdd CallSites.salePrice"
 goal    = "pass"

@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: MIT
 # 04-03-st: the teammate's attempt is demos/SumSplitThree.lean; the goal became unprovable after
-# `apply Nat.dvd_add`, which left `3 ∣ 1` and `3 ∣ 2`. Reference: g1 `exact Nat.dvd_refl 3` (1 + 2
-# computes to 3; `decide` also works),
-# g2 `apply Nat.dvd_add`, then `exact Nat.dvd_refl a` in each bullet (`Nat.dvd_add` is registered
-# at 04-03, DECISIONS/open-04-integrator-requests.md section 1).
+# `apply Nat.dvd_add`, which left `3 ∣ 1` and `3 ∣ 2`.
 expect     = "sorry dvd_double three_dvd_sum"
 goal       = "pass"
 locked     = ["three_dvd_sum", "dvd_double"]

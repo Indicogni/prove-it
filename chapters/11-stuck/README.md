@@ -48,7 +48,7 @@ theorem refund_le_cap (balance amount cap : Nat) (h : balance ≤ cap) :
 | 11-05 | Strengthen the statement | bad states, invariants |
 | 11-06 | Shrink the problem | names, `show`, limits, MWE |
 
-Also here: the review (`11-review`), a Mixed item (`11-mx`), the AI item `11-ai1`, and Gate 11 with its twin: three stuck proofs to triage and repair.
+Also here: the review (`11-review`), a Mixed item (`11-mx`), the AI item `11-ai1`, and Gate 11 with its twin: three stuck proofs to triage and repair. On the math lens you may take the twin first; the primary is then your retake.
 
 ## Run it
 

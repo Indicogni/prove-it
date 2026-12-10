@@ -2,3 +2,4 @@
 elaborated: no errors
 chapters/45-proofs-in-an-ai-world/examples/FlaggedSteps.lean:38:5: warning: Variable name `hcap` is not explicitly referenced.
 as expected: linter unusedVariables
+  advice: hypothesis `hcap` of `above_cap_eq_zero` is never used: check that the hypotheses can all hold together (12-02) (line 38)

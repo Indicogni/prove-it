@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a library name the course has not introduced gets a route forward where the table has one (`Iff.trans` → `rw [h1, h2]`)"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`Iff\.trans` is a real library name, but it is not introduced in the course yet, so it cannot be used here; rewrite with both equivalences instead: `rw \[h1, h2\]`'
+owner   = "GRADE"

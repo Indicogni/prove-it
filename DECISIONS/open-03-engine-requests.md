@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 Engine requests from the chapter 03 lead
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §1 to §3 resolved 2026-12-01 by the engine owner (below); §4 and §5 open (fixer round 2), not blocking. Recorded 2026-11-30 by the chapter 03 lead. None blocks the chapter's definition of done; each has a workaround in place. Item 2 blocks one lab placement (the curriculum's "Spot the Plausible Proof, first use").
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-11-30 by the chapter 03 lead.
 
 ## 1. Four message kinds for `generated/lean-kinds.json`
 

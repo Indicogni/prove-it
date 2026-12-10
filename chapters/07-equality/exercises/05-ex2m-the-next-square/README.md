@@ -20,8 +20,8 @@ Read the goal Lean shows at each GAP before you write: it is that link alone. Th
 
 The second theorem, `add_le_add_int`, is about integers: from `a ≤ b` and `c ≤ d`, the sums satisfy `a + c ≤ b + d`. A `calc` chain may use `≤` as well as `=`: its two `≤` links give one `≤`, as on paper. This is the shape of most inequality proofs in Mathlib, which lesson 31-05 returns to.
 
-5. `g5`: the link `a + c ≤ b + c` raises only the first term. Which hypothesis does it need? Read the goal, then close it with the arithmetic tactic.
-6. `g6`: the link `b + c ≤ b + d` raises the second term, with the other hypothesis.
+5. `g5`: the link `a + c ≤ b + c` raises only the first term. It is not `hab` itself (`hab` says `a ≤ b`), so `exact hab` does not fit; but the link is linear and `hab` is in the context, so the arithmetic tactic of this lesson closes it. Lesson 07-05, "Chains of inequalities", shows a link of this kind.
+6. `g6`: the link `b + c ≤ b + d` raises the second term; it is linear again, with `hcd` in the context.
 
 A code variant of the same skill is `07-05-ex2`; do either.
 

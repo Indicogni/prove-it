@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41 Figure placements owned by other chapters
 
-Status: open (chapter 02, 12 and 32 owners, or the integrator). Not blocking for chapter 41's content; §1 makes `split-check` pass again. Recorded 2026-12-08 by the chapter 41 fixer (round 1).
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 41 fixer (round 1).
 
 ## 1. I18 and I60 are replaced in chapter 41 by I18b and I60b
 

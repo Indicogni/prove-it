@@ -345,7 +345,7 @@ Open `chapters/23-bits/examples/SafeCanAfford.lean` and put the cursor at the st
 
 :::state 23-bits/examples/SafeCanAfford@s6 before
 
-To change anything, work on a copy, not on the course file. Run `./prove my-proofs init` once if you have no `my-proofs/` folder, and copy the example to `my-proofs/SafeCanAfford.lean`. In the copy, comment out the `have hsub` line, remove `hsub` from the `simp only` list, and watch `omega` fail with the message from REASON: that is `demos/ForgotSubLemma.lean`. Then check this lesson's exercises from the repository root:
+To change anything, work on a copy, not on the course file. Run `./prove my-proofs init` once if you have no `my-proofs/` folder, and copy the example to `my-proofs/SafeCanAfford.lean`. In the copy, comment out the `have hsub` line, remove `hsub` from the `simp only` list, and watch `omega` fail with the message from REASON: that is `demos/ForgotSubLemma.lean`. Undo the two edits, or delete the copy: a file in `my-proofs/` that does not build breaks every later export ({{lesson 23-02}}). Then check this lesson's exercises from the repository root:
 
 ```sh
 ./prove check 23-04

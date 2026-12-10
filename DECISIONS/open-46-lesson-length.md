@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-46: the length of 46-01 (owner, pilot; not blocking)
 
-Status: open. Recorded 2026-12-09 by the chapter 46 fixer, round 2.
+Status: backlog, not a release blocker: the pilot times 46-01; over 45 minutes, the owner rules between the named split and moving the Core off the clock ("Request"). Recorded 2026-12-09 by the chapter 46 fixer, round 2.
 
 ## Evidence
 

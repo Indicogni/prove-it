@@ -72,11 +72,14 @@ your `bounded_flat`, and `outgrows_witness` applies `not_bounded_of_outgrows` to
 neither consequence is true only because its hypotheses can never hold. You do not write them.
 The Part A statements have no hypotheses.
 
-Tactic policy: what the course has introduced by lesson 07-05 on every path, for example
-`intro`, `rintro`, `obtain`, `exists`, `refine`, `constructor`, `exact`, `apply`, `unfold`,
-`rw`, `rfl`, `decide`, `calc` and `omega`, and terms such as `exact absurd h h'` (05-03; there
-is no `absurd` tactic) and `▸` (07-02). Not `rw … at`, `rwa` or `funext` (07-03 and 07-04 are
-not on every path), not `simp`, and no library fact the course has not introduced. A witness
+Tactic policy: what the course has introduced by lesson 07-05 on every path that includes this
+checkpoint (Software, Mathematics and Mathematics express), for example `intro`, `rintro`,
+`obtain`, `exists`, `refine`, `constructor`, `exact`, `apply`, `unfold`, `rw`, `rfl`, `decide`,
+`calc` and `omega`, and terms such as `exact absurd h h'` (05-03; there is no `absurd` tactic).
+Those paths take the whole of chapter 07, so the grader also accepts `rw … at`, `rwa` and `▸`
+(07-03, not on Essentials) and `funext` (07-04, not on Essentials). No proof here needs them, so
+a learner on the Essentials path, where this checkpoint is optional, can finish it without them.
+Not `simp`, and no library fact the course has not introduced. A witness
 may be any expression, `t + 1` as well as `t`, and a `have` may state a comparison of its own;
 the arithmetic is still `omega`'s, after `unfold`. Inside `Bounded` you may write `∀`, `∃`, `∧`, `∨`, `¬`, `→`, `=`, `∣`,
 numerals and `Covers`; the grader refuses the schedules of Part B there.
@@ -107,5 +110,6 @@ are not a sandbox: elaborating a Lean file runs code. The sandboxed rung, `lake 
 If the check fails, read which check and which theorem the report names; for most checks it
 also names a lesson to revisit. Retake on the twin (`./prove check --checkpoint 1 --twin`) after
 at least a day.
+On the math lens you may take the twin first; the primary is then your retake.
 
 Done when: `./prove check --checkpoint 1` prints "goal met: pass" for `spec`.

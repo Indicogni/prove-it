@@ -20,6 +20,7 @@ export function mount(fig, data, api) {
   let side = null;      // 'forall' | 'exists': the learner's side
   let env = {};
   let step = 0;
+  let last = null;      // the previous play's values on this statement, so a replay varies ∀'s pick
 
   const sel = h('select', { class: 'btn qg-sel', 'aria-label': 'Choose a statement' },
     items.map((it, k) => h('option', { value: String(k), text: it.st.title || showStatement(it.st, it.ast) })));
@@ -62,8 +63,21 @@ export function mount(fig, data, api) {
       row.querySelector('button')?.focus();
       announce(fig, `Your move: pick ${q.var}, from 0 to ${q.k - 1}.`);
     } else {
-      play(bestMove(cur.st, cur.ast, step, env), false);
+      play(courseMove(), false);
     }
+  }
+
+  // The course's move: its best one. When ∀ has no winning pick (the statement is true), a replay
+  // picks the value that breaks the reader's previous answers, so ∃ must find a new one (Phase 5:
+  // ∀ always picked 0).
+  function courseMove() {
+    const q = cur.st.quantifiers[step];
+    const best = bestMove(cur.st, cur.ast, step, env);
+    if (q.q !== 'forall' || !last || value(cur.st, cur.ast, step + 1, { ...env, [q.var]: best }) === false) return best;
+    const vals = [...Array(q.k).keys()];
+    const rest = Object.fromEntries(Object.entries(last).filter(([k]) => !(k in env) && k !== q.var));
+    const breaks = vals.find((v) => v !== last[q.var] && !evalBody(cur.ast, { ...env, ...rest, [q.var]: v }));
+    return breaks ?? vals.find((v) => v !== last[q.var]) ?? best;
   }
 
   function play(v, mine) {
@@ -84,13 +98,14 @@ export function mount(fig, data, api) {
     end.replaceChildren(...[
       h('p', { class: `result ${won ? 'right' : 'wrong'}` }, h('span', { class: 'g', 'aria-hidden': 'true', text: won ? '✓' : '✗' }),
         h('span', { text: ` With ${vals}, the body ${holds ? 'holds' : 'fails'}: ${holds ? '∃' : '∀'} wins this game.` })),
-      h('p', {}, h('span', { class: 'lbl', text: 'The statement' }), ` is ${truth ? 'true' : 'false'}: ${truth ? '∃ has an answer to every pick ∀ can make' : '∀ has a pick that ∃ cannot answer'}.`),
+      h('p', {}, h('span', { class: 'lbl', text: 'Lean’s verdict for the statement' }), ` ${truth ? 'true' : 'false'} (decide): ${truth ? '∃ has an answer to every pick ∀ can make' : '∀ has a pick that ∃ cannot answer'}. One play shows one line of the game; the verdict covers every line.`),
       cur.st.feedback ? h('p', { class: 'qg-fb' }, glyphs(cur.st.feedback.replace(/`([^`]+)`/g, '$1'))) : null,
       h('p', { class: 'muted small' }, 'CI checks this in Lean with ', h('code', {}, glyphs(toLean(cur.st, cur.ast).example)), '.'),
       h('p', { class: 'muted small', text: closingAdvice(side, truth, won) }),
     ].filter(Boolean));
     again.hidden = false;
-    announce(fig, `${won ? 'You won.' : 'You lost.'} The statement is ${truth ? 'true' : 'false'}.`);
+    last = env;
+    announce(fig, `${won ? 'You won this play.' : 'You lost this play.'} Lean’s verdict for the statement: ${truth ? 'true' : 'false'} (decide).`);
   }
 
   form.addEventListener('submit', (e) => {
@@ -109,7 +124,7 @@ export function mount(fig, data, api) {
   // "Play again" appears once a game has ended (open-site-fixer §17).
   const again = h('button', { type: 'button', class: 'again', text: 'Play again', hidden: true });
   again.addEventListener('click', () => { choose(); sel.focus(); });
-  sel.addEventListener('change', choose);
+  sel.addEventListener('change', () => { last = null; choose(); });
   const rules = h('p', { class: 'muted small', text: '∀ picks, ∃ answers, in the order the statement names them. ∃ wins when the body holds for the values picked.' });
   const live = h('div', { class: 'lab-live qg-live' }, h('div', { class: 'lab-ctl' }, sel), shown, domain, rules, form, board, again);
   stat.replaceWith(live);

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 Learner `NOTES.md` files are not gitignored
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (integrator; `.gitignore` is a global file). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking. Re-escalated in round 2 (below).
+Status: resolved 2026-12-01 ("Integrator resolution (2026-12-01)"). Recorded 2026-12-01 by the chapter 03 fixer (round 1).
 
 ## Evidence
 

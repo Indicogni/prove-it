@@ -40,7 +40,7 @@
   "repo": "https://github.com/Indicogni/prove-it",
   "repo_raw": "https://raw.githubusercontent.com/Indicogni/prove-it/main/",
   "paths_info": {
-    "essentials": { "line": "The shortest complete route through the spine: statements as types, proof states, connectives, quantifiers, equality, induction, automation, and auditing a proof someone else wrote, with a capstone at the end.", "for": "Anyone who wants the whole idea in the fewest hours." },
+    "essentials": { "line": "The shortest complete route through the spine: statements as types, proof states, connectives, quantifiers, equality, induction, automation, and auditing a proof someone else wrote, with a capstone at the end.", "for": "Anyone who wants the whole idea in the fewest hours.", "optional_checkpoints": ["CP1"] },
     "software": { "line": "The whole spine, then verified functions, invariants in types, Hoare triples, bits, round trips, refinement and state machines, ending in a software capstone.", "for": "Programmers who want to prove things about code they could ship.",
       "payoffs_note": "What each spine chapter lets you do with code. Lesson 00-05 shows the same lines.", "payoffs_lesson": "00-05",
       "payoffs": [
@@ -58,7 +58,7 @@
         ["12", "audit a teammate's or an assistant's pull request: statement, vacuity, junk values, mutants, axioms"]
       ] },
     "math": { "line": "The whole spine, then Mathlib: numbers and casts, sets and functions, number theory, combinatorics, limits, and algebraic structures with a blueprint, ending in a formalization you plan.", "for": "Mathematicians and students who want to formalize mathematics.", "scope": "After chapter 36 you can formalize elementary number theory, finite combinatorics and sequence limits. Linear algebra, polynomials, derivatives, integrals, series and metric spaces are not covered: for linear algebra and calculus, see chapter 46 or *Mathematics in Lean*." },
-    "math-express": { "line": "A shorter road to Mathlib for people who already write proofs: two fast-lane lessons in place of the programming chapters, the proof chapters of the spine, then the Mathematics branch.", "for": "People who write proofs and want Mathlib soon.", "scope": "After chapter 36 you can formalize elementary number theory, finite combinatorics and sequence limits. Linear algebra, polynomials, derivatives, integrals, series and metric spaces are not covered: for linear algebra and calculus, see chapter 46 or *Mathematics in Lean*." },
+    "math-express": { "line": "A shorter road to Mathlib for people who already write proofs: the fast lane (01-00, 02-00) plus 01-06 and 02-05, the proof chapters 03 to 08, selected lessons of chapters 10 to 12 (no chapter 09, no CP2), then the Mathematics branch.", "list_skipped": true, "for": "People who write proofs and want Mathlib soon.", "scope": "After chapter 36 you can formalize elementary number theory, finite combinatorics and sequence limits. Linear algebra, polynomials, derivatives, integrals, series and metric spaces are not covered: for linear algebra and calculus, see chapter 46 or *Mathematics in Lean*." },
     "mastery-software": { "line": "The Software path, then dependent types, the kernel and its axioms, proof engineering, macros, writing tactics, and proofs in an AI world.", "for": "Engineers who want to own the tool, not only use it." },
     "mastery-math": { "line": "A Mathematics path, then the same Mastery chapters plus Mathlib in depth.", "for": "Mathematicians who want to own the tool, not only use it." }
   },

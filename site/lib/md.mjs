@@ -161,6 +161,14 @@ export function titleHtml(t) {
 }
 export const titleText = (t) => String(t).replace(/`([^`]+)`/g, '$1');
 
+/**
+ * Inline text for a <summary>: a link there navigates instead of toggling the fold, and axe reports
+ * it as nested-interactive (Phase 5, 12-06), so {{lesson}} references and links become plain text.
+ */
+export function summaryInline(s, ctx, line) {
+  return renderInline(s, ctx, line).replace(/<a\b([^>]*)>/g, (all, attrs) => `<span class="${/class="lesson-ref"/.test(attrs) ? 'lesson-ref' : 'sum-ref'}">`).replace(/<\/a>/g, '</span>');
+}
+
 /** Parse directive arguments: positional words and key=value / key="quoted value". */
 export function parseArgs(s) {
   const pos = [];
@@ -214,7 +222,9 @@ export function renderInline(s, ctx = {}, line) {
       if (e > 0) {
         let code = s.slice(k, e);
         if (/^ .* $/.test(code) && code.trim()) code = code.slice(1, -1);
-        out += `<code>${codeGlyphs(code)}</code>`;
+        // "turns `\forall` into `∀`" already says what to type: no input-hint gloss repeats it (Phase 5, /start/).
+        const said = /\\[A-Za-z_]+`?\s+(?:into|to|becomes)\s+$/.test(s.slice(Math.max(0, i - 40), i));
+        out += `<code>${said ? codeGlyphs(code).replace(/<span class="ih"[^>]*>[^<]*<\/span>/g, '') : codeGlyphs(code)}</code>`;
         i = e + run.length;
         continue;
       }
@@ -524,7 +534,7 @@ function renderCommit(c, ctx) {
       `<li data-choice="${escapeHtml(ch.key)}"${ch.correct ? ' data-correct=""' : ''}${ch.misc ? ` data-misc="${escapeHtml(ch.misc)}"` : ''}>` +
       `<span class="ck" aria-hidden="true">${letters[k] || k + 1}</span><span class="ct">${inl(ch.label)}</span></li>`).join('') + `</ol>`;
     const right = c.choices.findIndex((ch) => ch.correct);
-    answers = `<p class="answer-line"><span class="lbl">Answer</span> ${right >= 0 ? `<span class="ck" aria-hidden="true">${letters[right]}</span> ${inl(c.choices[right].label)}` : ''}</p>` +
+    answers = `<p class="answer-line"><span class="lbl">Answer</span> ${right >= 0 ? `<span class="ck" aria-hidden="true">${letters[right]}</span> <span class="answer-text">${inl(c.choices[right].label)}</span>` : ''}</p>` +
       `<dl class="feedback">` + c.choices.map((ch, k) => {
         const fb = ch.correct ? (c.feedback[ch.key] || '') : c.feedback[ch.key];
         if (!fb) return '';
@@ -542,7 +552,7 @@ function renderCommit(c, ctx) {
       `<div data-for="${b}"><dt>${label(b)}</dt><dd>${inl(c.bands[b].text)}</dd></div>`).join('') +
       c.values.map((v) => `<div data-for="=${v.value}"><dt>If you said ${v.value}</dt><dd>${inl(v.text)}</dd></div>`).join('') +
       (c.bands.other && reach('other') ? `<div data-for="other"><dt>${BAND_LABEL.other}</dt><dd>${inl(c.bands.other.text)}</dd></div>` : '');
-    answers = `<p class="answer-line"><span class="lbl">Answer</span> <span class="fact">${escapeHtml(c.answer ?? '')}</span></p>` +
+    answers = `<p class="answer-line"><span class="lbl">Answer</span> <span class="answer-text fact">${escapeHtml(c.answer ?? '')}</span></p>` +
       `<dl class="feedback">${c.bands.exact ? `<div data-for="exact"><dt>${label('exact')}</dt><dd>${inl(c.bands.exact.text)}</dd></div>` : ''}</dl>` +
       `<dl class="feedback band-hit"></dl>` +
       (rest ? `<details class="fold other-bands"><summary><span class="fold-q">Other answers</span></summary><div class="fold-body"><dl class="feedback">${rest}</dl></div></details>` : '');
@@ -609,8 +619,8 @@ function renderDirective(name, argStr, bodyLines, line, ctx) {
       const title = (argStr || '').trim();
       if (!title) err(':::fold needs a title', line);
       const m = /^(Write something before opening)\s*:?\s*(.*)$/.exec(title);
-      const sum = m ? `<span class="fold-k">${m[1]}</span><span class="fold-q">${renderInline(m[2], ctx, line)}</span>`
-        : `<span class="fold-q">${renderInline(title, ctx, line)}</span>`;
+      const sum = m ? `<span class="fold-k">${m[1]}</span><span class="fold-q">${summaryInline(m[2], ctx, line)}</span>`
+        : `<span class="fold-q">${summaryInline(title, ctx, line)}</span>`;
       return `<details class="fold"><summary>${sum}</summary><div class="fold-body">${inner()}</div></details>`;
     }
     case 'math': case 'lean': case 'paper': case 'not-proved': {
@@ -652,7 +662,7 @@ function renderDirective(name, argStr, bodyLines, line, ctx) {
       const k = PERSONA[name];
       const title = (argStr || '').trim();
       return `<details class="fold side ${name}"${k.lens ? ` data-lens="${k.lens}"` : ''}><summary><span class="fold-k">${k.k}</span>` +
-        `${title ? `<span class="fold-q">${renderInline(title, ctx, line)}</span>` : ''}</summary><div class="fold-body">${inner()}</div></details>`;
+        `${title ? `<span class="fold-q">${summaryInline(title, ctx, line)}</span>` : ''}</summary><div class="fold-body">${inner()}</div></details>`;
     }
     case 'two-handed': {
       const lens = pos[0];
@@ -911,7 +921,11 @@ function renderBlocks(lines, ctx) {
         const html = renderInline(c, ctx, L(start));
         return `<${tag}${cls ? ` class="${cls}"` : ''}>${evalOnly.test(c.trim()) ? `<code>${html}</code>` : html}</${tag}>`;
       };
-      out += `<div class="table-wrap"><table><thead><tr>${head.map((c, k) => cell('th', c, k)).join('')}</tr></thead><tbody>` +
+      // The wrapper scrolls at phone width, so keyboards must reach it: focusable, a region named by
+      // the first header (Phase 5, axe scrollable-region-focusable). An empty header cell is a <td>
+      // (axe empty-table-header).
+      const name = head.map((c) => stripInline(c).replace(/\{\{[^}]*\}\}/g, '').trim()).find(Boolean);
+      out += `<div class="table-wrap" tabindex="0" role="region" aria-label="${escapeHtml(name ? `Table: ${name}` : 'Table')}"><table><thead><tr>${head.map((c, k) => cell(c.trim() ? 'th' : 'td', c, k)).join('')}</tr></thead><tbody>` +
         rows.map((r) => `<tr>${r.map((c, k) => cell('td', c, k)).join('')}</tr>`).join('') + `</tbody></table></div>`;
       continue;
     }

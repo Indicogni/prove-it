@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 Four placement commits in a first-time lesson
 
-Status: open (owner: confirm or narrow the rule; integrator: nothing else to do). Not blocking: the lint, AUTHORING §3.1 and the chapter already follow the proposal below. Recorded 2026-12-02 by the chapter 35 fixer (round 3).
+Status: open: "Request", owner, confirm or narrow the rule of up to four commits in a first-time lesson. Recorded 2026-12-02 by the chapter 35 fixer (round 3).
 
 ## Evidence
 

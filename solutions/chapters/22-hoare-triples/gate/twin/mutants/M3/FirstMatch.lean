@@ -245,27 +245,27 @@ theorem kills_family : ∀ n, ¬ IsFirstMatch [n] n 1 := by
   exact hbefore 0 (by omega) rfl
 -- <<< GAP g8
 
--- >>> GAP g10 (gate): for every log, no cell before an index IsFirstMatch accepts holds key.
+-- >>> GAP g9 (gate): for every log, no cell before an index IsFirstMatch accepts holds key.
 theorem before_of : ∀ a key i, IsFirstMatch a key i → ∀ j, j < i → readAt a j ≠ key := by
   intro a key i h
   exact h.2.2
--- <<< GAP g10
+-- <<< GAP g9
 
--- >>> GAP g11 (gate): for every log, the cell at an index IsFirstMatch accepts holds key.
+-- >>> GAP g10 (gate): for every log, the cell at an index IsFirstMatch accepts holds key.
 theorem found_of : ∀ a key i, IsFirstMatch a key i → i < a.length → readAt a i = key := by
   intro a key i h
   exact h.2.1
--- <<< GAP g11
+-- <<< GAP g10
 
--- >>> GAP g12 (gate): for every log, an index IsFirstMatch accepts is at most its length.
+-- >>> GAP g11 (gate): for every log, an index IsFirstMatch accepts is at most its length.
 theorem bound_of : ∀ a key i, IsFirstMatch a key i → i ≤ a.length := by
   intro a key i h
   exact h.1
--- <<< GAP g12
+-- <<< GAP g11
 
 /-! ## The loop meets its contract -/
 
--- >>> GAP g9 (gate): from any state, findIdx ends with i at the first match of key.
+-- >>> GAP g12 (gate): from any state, findIdx ends with i at the first match of key.
 theorem findIdx_correct :
     Triple (fun _ => True) findIdx (fun s => IsFirstMatch s.arr s.key s.i) := by
   unfold findIdx
@@ -288,6 +288,6 @@ theorem findIdx_correct :
       refine ⟨hle, ?_, hbefore⟩
       intro hlt
       exact Classical.byContradiction (fun hne => ht ⟨hlt, hne⟩)
--- <<< GAP g9
+-- <<< GAP g12
 
 end FirstMatch

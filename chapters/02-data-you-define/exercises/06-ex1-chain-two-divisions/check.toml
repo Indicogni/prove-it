@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # 02-06-ex1: the learner writes the body of ratioOfRatios with do and two ←; the hidden fragment
-# evaluates it. Reference: do; let x ← safeDiv a b; let y ← safeDiv c d; safeDiv x y.
+# evaluates it.
 # Learner walk: `some 0` on failure (a hand-written match) fails the zero-divisor checks;
 # safeDiv y x (the wrong order) fails the first check (5 / 20 is 0).
 expect  = "sorry RatioChain.ratioOfRatios"

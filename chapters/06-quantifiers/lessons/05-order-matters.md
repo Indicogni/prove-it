@@ -1,7 +1,7 @@
 ---
 id: 06-05
 title: Order matters
-minutes: 37
+minutes: 43
 track: essentials
 branch: spine
 lane: none

@@ -1,7 +1,7 @@
 ---
 id: 11-03
 title: "Find the lemma: hover, `#check`, the naming convention, `exact?`, Loogle"
-minutes: 35
+minutes: 38
 track: essentials
 branch: spine
 lane: none
@@ -27,7 +27,7 @@ Three cards come back: how `rw` finds the piece of the goal it rewrites ({{lesso
 
 ## COMMIT
 
-Sometimes the claim is true and the step it needs is a fact someone has already proved: a **lemma**, a small theorem kept in the library so that others can use it. This lesson is about finding that lemma. A stuck proof has one of four causes: (a) a bug in the code, (b) a false statement, (c) a carried statement too weak to pass along, or (d) a missing lemma; this lesson is about (d). On the core paths, {{lesson 11-01}} sorts all four.
+Sometimes the claim is true and the step it needs is a fact someone has already proved: a **lemma**, a small theorem kept in the library so that others can use it. This lesson is about finding that lemma. A stuck proof has one of four causes: (a) a bug in the code, (b) a false statement, (c) a carried statement too weak to pass along, or (d) a missing lemma; this lesson is about (d). On every path except Mathematics express, {{lesson 11-01}} sorts all four; on that path, the fold "Which of the four kinds is it?" in REASON does. When no small input breaks the claim, one test tells (c) from (d): an attempt that carries a statement from step to step, as an induction does, is (c) if that statement is too weak; an attempt that carries none is (d).
 
 The code example is a ring buffer: a fixed row of `capacity` slots, used round and round, as a log or a queue of requests uses it. `nextSlot` gives the slot after `cursor`, wrapping from the last slot back to slot 0:
 
@@ -280,7 +280,7 @@ theorem even_product_of_left (n : Nat) (h : 2 ∣ n) : 2 ∣ n * (n + 1) := by
   exact?
 ```
 
-Reason two: **the goal needs two steps**, here a case split and then a lemma. The missing step, `2 ∣ n ∨ 2 ∣ n + 1` (read `∨` as "or"), is `omega`'s territory ({{lesson 10-02}}). The finished proof is the even product, with a searched lemma per case (on the core paths, {{lesson 11-01}} proved it with a {{name Nat.dvd_trans}} chain instead):
+Reason two: **the goal needs two steps**, here a case split and then a lemma. The missing step, `2 ∣ n ∨ 2 ∣ n + 1` (read `∨` as "or"), is `omega`'s territory ({{lesson 10-02}}). The finished proof is the even product, with a searched lemma per case (on every path except Mathematics express, {{lesson 11-01}} proved it with a {{name Nat.dvd_trans}} chain instead):
 
 ```lean
 theorem even_product (n : Nat) : 2 ∣ n * (n + 1) := by
@@ -289,6 +289,19 @@ theorem even_product (n : Nat) : 2 ∣ n * (n + 1) := by
   · exact Nat.dvd_mul_right_of_dvd h (n + 1) -- @at s3
   · exact Nat.dvd_mul_left_of_dvd h n -- @at s4
 ```
+:::
+
+:::fold Write something before opening: which of the four kinds is it? A proof stops at a failed `omega`. Before you search for a lemma, which questions tell you that a lemma is what is missing?
+A failed step is a verdict on that step, not on the theorem. The four kinds of stuck need four different repairs, so decide the kind before you change anything. Ask these questions in this order; on every path except Mathematics express, {{lesson 11-01}} draws them as figure I58.
+
+1. **Is the theorem false?** Look for a counterexample, an input where the statement fails. Try small inputs and the edges first (0, an empty list, a buffer with no slots), with `#eval` or by hand. A counterexample answers the question for good; finding none after many tries is evidence, not proof.
+2. **If it is false, does the code do what you meant on that input?** If not, the kind is **(a), a bug in the code**: fix the code, keep the statement. If the code is right, the kind is **(b), a false statement**: the statement promises too much, often because it lacks a hypothesis. The ring buffer was this kind before `h : 0 < capacity` was added: at capacity 0, `nextSlot 0 0` is `1 % 0`, which is 1, not below 0, and a ring with no slots is no ring, so the statement was what needed the fix.
+3. **If no counterexample turns up, does the stuck attempt carry a statement from one step to the next?** An induction carries its induction hypothesis from `n` to `n + 1`; a proof about a loop carries an invariant. If the attempt carries one, ask whether it allows a **bad state**: a value the carried statement permits, the real computation never reaches, and the goal fails on. If so, the kind is **(c), what the proof carries is too weak**, and the fix is to prove more, so that what you get back at each step is stronger. Generalizing a statement before induction ({{lesson 08-04}}) is one way.
+4. **If the attempt carries nothing**, the thing that allows too much is a term the tactic cannot see into. `omega` reads `+`, `-`, numerals, and `*`, `/` and `%` by a numeral ({{lesson 10-02}}); a product of two unknowns, such as `n * (n + 1)`, or a call of your own recursive function is one more unknown number to it, with no facts attached. The kind is **(d), a missing lemma**: state a fact about that term, then prove it yourself or find it with the ladder of this lesson.
+
+Classify the attempt as it was given to you, not the repair you plan. An attempt of `unfold` then `omega`, with no induction, carries no statement, so if it is stuck on a true claim the kind is (d), even when the lemma you then write is proved by induction.
+
+The even product, sorted: `2 ∣ n * (n + 1)` holds at n = 0, 1, 2 and 3, so there is no counterexample in sight; the failed `omega` was not inside an induction, so nothing is carried; and `omega` sees `n * (n + 1)` as one unknown. Kind (d): the missing facts are the two lemmas this section's search found, one per case.
 :::
 
 ### Equal by definition, equal by a lemma

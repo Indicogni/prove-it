@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Core 08-02-ex2 (code). The model `length_append` sits outside the GAP. Reference: induction on
-# xs; nil `rw [map, length, length]`; cons `rw [map, length, length, ih]`.
+# Core 08-02-ex2 (code). The model `length_append` sits outside the GAP.
 expect     = "sorry length_map"
 goal       = "pass"
 locked     = ["length_map"]

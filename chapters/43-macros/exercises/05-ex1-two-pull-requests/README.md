@@ -15,7 +15,7 @@ What was agreed, from each ticket:
 - `audit/pr2`: a port below 1024 is privileged (`privileged`); port 22 is privileged (`ssh_privileged`) and port 8080 is not (`test_web_not_privileged`).
 
 1. Before you run anything, read each `.lean` file and search it for the words of the audit recipe in lesson 43-05: `macro`, `macro_rules`, `syntax`, `notation`, `infix`, `prefix`, `postfix`, `instance`, `attribute`, `@[`, `local`, `scoped`, `open … in`, `set_option`, `#eval`, `run_cmd`, `import`. For each hit, decide: does it act on proofs only, or can it change what a statement says? A tactic can reach a statement only through a `by` block outside a proof, so also look for `by` inside a statement or a definition body.
-2. Run these two commands on each file, from the repository root (steps 3 and 4 of the recipe read the same output). For the first pull request:
+2. Then, in the dev container or a codespace, run these two commands on each file, from the repository root, before you read the proofs closely (steps 3 and 4 of the recipe read the same output). For the first pull request:
 
    ```sh
    ./prove check chapters/43-macros/exercises/05-ex1-two-pull-requests/audit/pr1/PortBlocks.lean

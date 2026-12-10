@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a linter warning prints through its first non-empty continuation line, so `This simp argument is unused:` names the argument; its Hint and Note stay in the raw log"
+item    = "05-01-ex1"
+command = "check"
+target  = "chapters/05-selftest/demos/SimpArgs.lean"
+dest    = "chapters/05-selftest/demos"
+exit    = 0
+message = 'warning: This simp argument is unused:\n  Nat\.add_comm\n'
+absent  = 'Hint:|Note: This linter'
+owner   = "CLI"

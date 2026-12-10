@@ -2,7 +2,7 @@
 id: CP1
 tier: checkpoint
 after: "07"
-covers: [00-02, 01-05, 02-01, 03-01, 04-02, 04-03, 04-04, 05-01, 05-02, 05-03, 05-04, 05-05, 05-06, 06-01, 06-03, 06-04, 06-05, 06-06, 07-01, 07-02, 07-05]
+covers: [00-02, 01-00, 01-05, 02-00, 02-01, 03-01, 04-02, 04-03, 04-04, 05-01, 05-02, 05-03, 05-04, 05-05, 05-06, 06-01, 06-03, 06-04, 06-05, 06-06, 07-01, 07-02, 07-05]
 ---
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 
@@ -65,11 +65,14 @@ state" and ends "CP1: not passed yet". The graded parts are the two states tasks
 ## What it covers
 
 Chapters 00 to 07: reading the input a failed proof names (00-02), what a definition computes
-(01-05) and the fields of a structure (02-01), `Prop` against `Bool` (03-01), the proof state and
-the first goal (04-02), backward and forward moves (04-03, 04-04), every connective (05-01 to
-05-06), `∀` and `∃` and their order (06-01, 06-03 to 06-06), and equality, `rw`, `calc` and
-`omega` (07-01, 07-02, 07-05). The tactic policy of every graded part is that of lesson 07-05 on
-every path, so lessons 06-02, 07-03 and 07-04, which the Essentials path skips, are not needed.
+(01-05) and the fields of a structure (02-01) (01-00 and 02-00 on the fast lane), `Prop` against
+`Bool` (03-01), the proof state and the first goal (04-02), backward and forward moves (04-03,
+04-04), every connective (05-01 to 05-06), `∀` and `∃` and their order (06-01, 06-03 to 06-06),
+and equality, `rw`, `calc` and `omega` (07-01, 07-02, 07-05). The tactic policy of every graded
+part is that of lesson 07-05 on the paths that include this checkpoint (Software, Mathematics and
+Mathematics express). Those paths take all of chapters 06 and 07, so the grader also accepts what
+lessons 06-02, 07-03 and 07-04 introduce, such as `rw … at`. No graded part needs those three
+lessons, which the Essentials path skips, so an Essentials learner can take the checkpoint too.
 The front matter lists these lessons; a wrong answer in a states task names the one to revisit.
 
 ## Pass criteria
@@ -86,6 +89,7 @@ The front matter lists these lessons; a wrong answer in a states task names the 
 The tool-graded parts are checked by the kernel against locked statements; the rest is an honour
 system, and only you know whether you peeked. If you miss a part, its answer key names the lesson
 to reread, and for the states tasks and the blank page so does the check report. Retake the blank page on the twin after at least a day.
+On the math lens you may take the twin first; the primary is then your retake.
 
 ## Who finds this checkpoint hard, and why
 

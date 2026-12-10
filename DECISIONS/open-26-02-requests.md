@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26-02 Requests from the 26-02 builder
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1, §2, §3). None is blocking: each section names the workaround the lesson ships with. Recorded 2026-12-01 by the 26-02 builder.
+Status: backlog, not a release blocker: §3 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the 26-02 builder.
 
 ## 1. `#eval` guard flags a `match` on an enum as I/O (engine)
 

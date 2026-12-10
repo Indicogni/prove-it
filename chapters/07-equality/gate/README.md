@@ -52,5 +52,6 @@ tactic rules are not, because you own the files.
 The paper item is `PAPER.md`; its rubric is "07-gate paper rubric" in
 `chapters/07-equality/HINTS.md`. If the gate fails, read which check and which theorem the report
 names. A wrong answer names the question and a lesson to revisit, never the answer. Retake on the twin (`./prove check --gate 07 --twin`) after at least a day.
+On the math lens you may take the twin first; the primary is then your retake.
 
 Done when: `./prove check --gate 07` prints "goal met: pass".

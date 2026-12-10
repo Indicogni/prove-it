@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-46: a construct refusal that names an empty lesson (engine owner; not blocking)
 
-Status: open. Recorded 2026-12-08 by the chapter 46 fixer (round 1).
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 46 fixer (round 1).
 
 ## Evidence
 

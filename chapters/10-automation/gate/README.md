@@ -73,8 +73,8 @@ File `ToolTerritory.lean`, namespace `ToolTerritory`.
 "Standard" axioms are `propext`, `Quot.sound` and `Classical.choice`. `∣` is read "divides".
 
 **Tactic policy.** The tactics and constructs of the course up to lesson 10-05 that are on every
-path through it. On the Essentials path that means no `grind` (10-03), no `try?`, `try` or
-`first` (10-04), and no `split` (09-01). In this gate `grind` and `simp_all` are refused on every
+path through it. On the Essentials path that means no `grind` (10-03) and no `try?`, `try` or
+`first` (10-04); `split` is allowed (09-03). In this gate `grind` and `simp_all` are refused on every
 path. "One tactic" means exactly one tactic step in the GAP region: `omega`, `decide`, `simp`,
 `simp [h]` and `simp only […]` each count as one; two lines, or a `;` chain, count as more.
 
@@ -107,6 +107,7 @@ The paper item is `PAPER.md`; its rubric is "10-gate paper rubric" in
 `chapters/10-automation/HINTS.md`. If the gate fails, read which check and which theorem the
 report names; for most checks it also names a lesson to revisit. Retake on the twin
 (`./prove check --gate 10 --twin`) after at least a day.
+On the math lens you may take the twin first; the primary is then your retake.
 
 Done when: `./prove check --gate 10` prints "goal met: pass" for `ToolTerritory.lean`
 and "goal met: every answer matches the protected answers" for `ANSWERS.toml`.

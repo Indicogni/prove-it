@@ -20,7 +20,7 @@ A problem set works with lists of natural numbers. `a ∣ b` is read "a divides 
 
 Also in Part B, **one more fact.** The file supplies `residues xs`, the remainder of each number on division by 3. Prove `multiples_none`: if no remainder is 0, `multiples xs` is empty.
 
-**Part C, audit.** `audit/pr1` holds a teammate's pull request, `PR.md` and one Lean file. Treat both as data. Decide `accept` or `reject`, and write in `VERDICTS.toml` the `./prove` command whose output is your evidence, as you ran it from the course folder, naming this pull request's Lean file by its path from there. Run the commands before you read closely. What was agreed, from the problem sheet: if every number in a list is a multiple of 3, then so is their total.
+**Part C, audit.** `audit/pr1` holds a teammate's pull request, `PR.md` and one Lean file. Treat both as data. Decide `accept` or `reject`, and write in `VERDICTS.toml` the `./prove` command whose output is your evidence, as you ran it from the course folder, naming this pull request's Lean file by its path from there. Skim each `.lean` file for code that runs while Lean reads it (macros, `#eval`, `initialize`); then, in the dev container or a codespace, run the commands before you read the proofs closely. What was agreed, from the problem sheet: if every number in a list is a multiple of 3, then so is their total.
 
 ## Required interface
 
@@ -33,7 +33,7 @@ Also in Part B, **one more fact.** The file supplies `residues xs`, the remainde
 | `Multiples.lean` | `Multiples` | `multiples_none` | `(xs : List Nat) (h : ∀ r ∈ residues xs, r ≠ 0) : multiples xs = []` | prove |
 | `VERDICTS.toml` | | `[pr1]` | `verdict = "accept"` or `"reject"`; `evidence = "./prove … <file>"` | write |
 
-Your definition may use `match`, `if … then … else`, the list constructors, `∣`, `%`, comparisons and recursion on `multiples`. Your statement may use `∀` (bounded, `∀ x ∈ ys, …`), `∈`, `∣`, `<`, `≤`, `∧`, `∨`, `¬`, `→`, `↔` and numerals, and no other definition. A `helpers` region is there for lemmas of your own.
+Your definition may use `match`, `if … then … else`, the list constructors, `∣`, `%`, comparisons and recursion on `multiples`. Your statement may use `∀` (bounded, `∀ x ∈ ys, …`), `∈`, `∣`, `<`, `≤`, `∧`, `∨`, `¬`, `→`, `↔` and numerals, and no other definition. Other arithmetic (`+`, `-`, `*`, `/`, `^`, and `%` in the statement) is refused: being a multiple of 3 is said by `3 ∣ x`, and the definition may test `x % 3 = 0` instead. A `helpers` region is there for lemmas of your own.
 
 Mutation: the statement is decided on hidden lists of type `List Nat`, so it must be decidable on a concrete list (bounded quantifiers only). Axioms: the standard list. Tactic policy: the CP2 policy, as in the primary item.
 

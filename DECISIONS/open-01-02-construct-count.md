@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01-02 Lesson 01-02 schedules nine constructs, with `Nat` twice
 
-Status: open. Blocking for 01-02's "lint: 0 errors" (§16.2). Owner: the integrator (the 01-02 row of `generated/schedule.constructs.json` and the matching list in `chapters/01-values-types-functions/chapter.json`, in one change), or the site (`isLibraryConstant` in `site/lib/lint.mjs`). Same family as `DECISIONS/open-01-03-front-matter-constructs.md` and `open-02-02-front-matter-constructs.md`. Recorded 2026-12-01 by the 01-02 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
+Status: resolved 2026-12-01 ("Integrator resolution"; in `open-01-construct-schedule-round2.md`, item 6: 01-02 counts six constructs; the build reports no 01-02 error). Recorded 2026-12-01 by the 01-02 lesson builder.
 
 ## Evidence
 

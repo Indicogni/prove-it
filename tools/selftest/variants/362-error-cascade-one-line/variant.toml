@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a helper with an error: the theorems that use it are one line that waits for the fix, with no `revisit` pointer"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'builds: `swap_helper` has an error \(line 10\); 1 theorem that uses it is judged once it is fixed'
+absent  = 'revisit|not checked: `swap_helper`'
+owner   = "CLI"

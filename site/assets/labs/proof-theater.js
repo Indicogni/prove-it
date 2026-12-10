@@ -104,6 +104,9 @@ export function mount(fig, data, api) {
 
   function paintIv() {
     const s = pos ? steps()[pos - 1] : null;
+    // A question needs a step to ask about: at the start state there is none (Phase 5: switching
+    // declaration after Next in Predict mode read s.tactic with s = null and blanked the Infoview).
+    if (pending && !s) pending = false;
     const gs = goalsAt(pos);
     const t = t0();
     ivBox.replaceChildren();
@@ -203,7 +206,7 @@ export function mount(fig, data, api) {
   allCb.addEventListener('change', () => { showAll = allCb.checked; paintIv(); });
   caseSel.addEventListener('change', () => { caseFilter = caseSel.value; paintIv(); });
   search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); paintIv(); });
-  declSel.addEventListener('change', () => { setDecl(decls[Number(declSel.value)]); pos = 0; paintCases(); paintRail(); paint(true); scrollTo(declLine()); });
+  declSel.addEventListener('change', () => { setDecl(decls[Number(declSel.value)]); pos = 0; pending = false; paintCases(); paintRail(); paint(true); scrollTo(declLine()); });
   live.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === '/' && !typing(e.target)) { e.preventDefault(); search.focus(); return; }
@@ -224,6 +227,7 @@ export function mount(fig, data, api) {
     setDecl((pick && decls.find((d) => d.decl === pick || d.decl.endsWith('.' + pick))) ?? decls[0]);
     glosses = gl || {};
     pos = 0;
+    pending = false;
     left.replaceChildren();
     if (source && srcWrap) {
       srcFold.open = !window.matchMedia('(max-width: 600px)').matches;

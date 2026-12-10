@@ -51,7 +51,6 @@ kind: number
 prompt: Every user is an owner, an editor or a viewer: `h : owner ∨ editor ∨ viewer`. You type `rcases h with hOwner | hEditor | hViewer`. How many goals are open after that line?
 answer: {{fact 05-connectives/examples/RoleSplit#s1 goals_after}}
 band: exact | Right: one goal per role. `a ∨ b ∨ c` is `a ∨ (b ∨ c)`, and the pattern splits both "or"s at once.
-band: close | Close, but goal counts are exact. Count the roles: one goal for each.
 band: low | Too few. Each role is a case the proof must handle, and no case is dropped. | misc=or-holds-both
 band: high | Too many. A split gives one goal per way the hypothesis could have been built, not one per hypothesis or per later step. | misc=M22
 band: other | If you said two, you split only the outer "or", `owner` against `editor ∨ viewer`; the pattern has three names, so `rcases` splits the inner "or" too. If you said four or more, you counted one per name plus one: the split makes exactly one goal per role. | misc=or-holds-both

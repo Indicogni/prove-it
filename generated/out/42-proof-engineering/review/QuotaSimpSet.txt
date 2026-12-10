@@ -10,4 +10,5 @@ n : Nat
 h : n ≤ q.limit
 ⊢ { used := q.reset.used + n, limit := q.reset.limit }.remaining + n = q.limit
 chapters/42-proof-engineering/review/QuotaSimpSet.lean:68:8: warning: This simp argument is unused:
+  h
 starter state: as shipped, as expected (unsolved); fill the GAP regions next

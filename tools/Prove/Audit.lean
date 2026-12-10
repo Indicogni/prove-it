@@ -340,7 +340,11 @@ def gradeAudit (c : Ctx) (f : ItemFiles) (lesson : Option String) (learnerPath s
       let subOk := a.evidence.any fun e => e == sub || e.startsWith s!"{sub} "
       let why := if (proveWords ev).isNone then "it is not a `./prove` command"
         else if hasShellOperator ev then "write one `./prove` command, with no shell operator (`&&`, `;`, `|`, a redirect)"
-        else if !subOk then s!"the output of `./prove {sub}` does not show what decides this verdict for {what}; run the other tools of the task on it and read what they say"
+        -- the command is not on the item's accepted list; its output may well show the fact, so
+        -- the message names the list, not the output (Phase 5)
+        else if !subOk then
+          let acc := a.evidence.toList.map (s!"`./prove {·}`")
+          s!"`./prove {sub}` is not one of this task's evidence commands (accepted: {", ".intercalate acc}); judge {what} with {acc.headD "one of them"}, which prints the fact that decides it"
         else s!"it does not name {what}, as its one path argument (name it from the course root, as `./prove` runs there)"
       fs := fs.push (Finding.mk' .hiddenChecks .fail s!"`{a.id}`: `{Text.trim ev}` is not the evidence: {why}" (lesson := a.lesson))
     else if !againstAgreed c.layout.root a ev then

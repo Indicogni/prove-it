@@ -219,6 +219,26 @@ def guardExpr? (text : String) : Option String := do
       | none => e)
   | _ => none
 
+/-- The two sides of a failed hidden `#guard a == b` and their values, from the lines the worker
+adds (`Worker.guardSides`): `(a, va, b, vb)`. -/
+def guardSides? (text : String) : Option (String × String × String × String) := do
+  let side := fun (w : String) => (Text.splitLines text).findSome? fun l => do
+    let r ← Text.dropPrefix? l s!"{w} side `"
+    match r.splitOn "` evaluated to `" with
+    | [x, v] => some (x, if v.endsWith "`" then String.ofList v.toList.dropLast else v)
+    | _ => none
+  let (a, va) ← side "left"
+  let (b, vb) ← side "right"
+  return (a, va, b, vb)
+
+/-- "`triangle 4` evaluated to 16; expected 10" (the right side a literal), else both values. -/
+def sidesText (a va b vb : String) : String :=
+  if b == vb then s!"`{a}` evaluated to {va}; expected {vb}"
+  else s!"`{a}` evaluated to {va} and `{b}` to {vb}; the check needs them equal"
+
+#guard (guardSides? "Expression\n  triangle 4 == 10\ndid not evaluate to `true`\nleft side `triangle 4` evaluated to `16`\nright side `10` evaluated to `10`").map
+  (fun (a, va, b, vb) => sidesText a va b vb) == some "`triangle 4` evaluated to 16; expected 10"
+
 #guard guardExpr? "Expression\n  isPrime (poly firstFailure) == false\ndid not evaluate to `true`" ==
   some "isPrime (poly firstFailure) == false"
 #guard guardExpr? "Type mismatch" == none
@@ -257,6 +277,19 @@ def rflExpected? (msg : String) : Option String :=
   some "countActive [] = 2"
 #guard rflExpected? "unknown identifier `x`" == none
 
+/-- Does the learner's file declare notation of its own (a parser the challenge does not have)? -/
+def declaresNotation (c : GradeCtx) : Bool :=
+  let isParser := fun (t : Expr) => t.isConstOf ``Lean.ParserDescr || t.isConstOf ``Lean.TrailingParserDescr
+  c.gradedConstants.any fun k => isParser k.type && !c.challenge.contains k.name
+
+def notationAdvice : String :=
+  "Your notation is read differently from the course's: check its precedence and associativity (`infixl` groups to the left, `infixr` to the right) and what it expands to"
+
+/-- A type with every parenthesis and no notation, so its grouping shows. -/
+def ppGrouped (env : Environment) (ty : Expr) : IO String := do
+  let x : MetaM Format := withOptions (fun o => (o.setBool `pp.parens true).setBool `pp.notation false) (Meta.ppExpr ty)
+  try return toString (← runMeta env x) catch _ => return toString ty
+
 /-- Each hidden declaration must state what the course's fragment states (regression red team): a
 learner `macro_rules` for `∧`, a notation, an instance, an `open` or a `variable` that is still in
 effect where the fragment is appended can make a hidden theorem read `True`, or a hidden list
@@ -280,8 +313,17 @@ def hiddenDrift (c : GradeCtx) : IO (Array Finding) := do
       | a, b => pure (a.type == b.type)
     unless same do
       let what := if ci matches .defnInfo _ then "defines" else "states"
+      -- two strings that print alike say nothing: print the terms with every parenthesis and no
+      -- notation, so the grouping shows (Phase 5, 43-02-ex2 with `infixl ==>`)
+      let (mine, course) := (GradeCtx.ppType c.gradedOut n, GradeCtx.ppType refOut n)
+      let (mine, course) ← if mine == course then
+          pure (← ppGrouped c.graded g.type, ← ppGrouped ref ci.type) else pure (mine, course)
+      -- a file whose task is to declare the notation the hidden checks read: the advice is about
+      -- that notation, not "end it with your section"
+      let advice := if declaresNotation c then notationAdvice
+        else "Something in your file that stays in effect after it (a `macro_rules`, `notation`, `syntax`, instance, `attribute`, `open`, `variable` or `set_option`) changed how the course's checks are read; keep such code to new names of your own or end it with your section"
       fs := fs.push (Finding.mk' .hiddenChecks .fail
-        s!"the hidden check `{n}` no longer {what} what the course wrote: after your file it reads `{GradeCtx.ppType c.gradedOut n}`, where the course has `{GradeCtx.ppType refOut n}`. Something in your file that stays in effect after it (a `macro_rules`, `notation`, `syntax`, instance, `attribute`, `open`, `variable` or `set_option`) changed how the course's checks are read; keep such code to new names of your own or end it with your section"
+        s!"the hidden check `{n}` no longer {what} what the course wrote: after your file it reads `{mine}`, where the course has `{course}`. {advice}"
         (decl := some n.toString) (lesson := c.lessonOf? n))
   return fs
 
@@ -330,6 +372,7 @@ def checkHidden : Check := fun c => do
   let mut failed : Array String := #[]
   let causes := defCauses c
   let why := if let some cause := causes[0]? then s!"The cause: {cause}"
+    else if declaresNotation c then notationAdvice
     else if c.req.learnerDefs.isEmpty && c.req.learnerStatements.isEmpty then
       "The hidden checks use your theorems exactly as the file states them; keep each statement and its binders as given"
     else "Your definitions do not yet behave as the exercise requires"
@@ -369,6 +412,10 @@ def checkHidden : Check := fun c => do
       stmtNames.find? (ci.type.getUsedConstants.contains ·)
     -- a `#guard_msgs` pin: what Lean printed against what the course expects; the advice about
     -- statements and binders does not apply to it (chapter 05 gate)
+    -- the course's own words for this check (`-- @msg` in the fragment), and for a `#guard a == b`
+    -- what each side evaluated to (Phase 5)
+    let msg? := (c.req.msgSpans.find? fun ((a, b), _) => a ≤ fl && fl ≤ b).map (·.2)
+    let sides? := (guardSides? m.text).map fun (a, va, b, vb) => sidesText a va b vb
     let text := match guardMsgsDiff? m.text, guardExpr? m.text with
       | some (want, got), _ => s!"Lean printed `{got}` where the course expects `{want}`"
       | none, some e =>
@@ -377,7 +424,11 @@ def checkHidden : Check := fun c => do
         let names := learnerNamesOn c m.range.line m.range.endLine
         let reads := if names.isEmpty then "" else
           s!" (it evaluates your {", ".intercalate (names.toList.map (s!"`{·}`"))})"
-        s!"`{e}` is false for your answer{reads}"
+        match msg?, sides? with
+        | some msg, some sd => s!"{msg} ({sd})"
+        | some msg, none => msg
+        | none, some sd => s!"{sd}{reads}"
+        | none, none => s!"`{e}` is false for your answer{reads}"
       | none, none =>
         -- an `example : f x = v := rfl` in an item with no locked theorem (a function the
         -- learner writes): say what was compared, not the advice about statements (open-02 §2)
@@ -388,6 +439,10 @@ def checkHidden : Check := fun c => do
         | some stmt, none => if c.req.locked.isEmpty then s!"`{stmt}` failed: Lean computed a different value"
                        else s!"{oneLine m.text 400}. {why}"
         | none, none => s!"{oneLine m.text 400}. {why}"
+    -- any other hidden check (a theorem, a `#guard_msgs` pin) with `-- @msg`: the course's words
+    let text := match msg?, guardExpr? m.text with
+      | some msg, none => msg
+      | _, _ => text
     fs := fs.push (Finding.mk' .hiddenChecks .fail
       -- the fragment's line number means nothing to a learner, who cannot open it (open-01 §3)
       s!"a hidden check failed{about}: {text}"

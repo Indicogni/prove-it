@@ -1,7 +1,7 @@
 ---
 id: 06-04
 title: Building witnesses
-minutes: 36
+minutes: 39
 track: essentials
 branch: spine
 lane: none

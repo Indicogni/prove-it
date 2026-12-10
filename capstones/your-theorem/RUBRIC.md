@@ -12,13 +12,13 @@ Run each command from the repository root, on every Lean file of your folder (`m
 | C1 | `./prove check my-proofs/Claim.lean` | "goal met: pass"; for a partial result (`BRIEF.md`, the rules), "goal not met: expected pass, got a proof that still has `sorry` (…)", with exactly the nodes your "Not proved" section names and the theorems that use them in the brackets |
 | C2 | `./prove axioms my-proofs/Claim.lean` | only `propext`, `Quot.sound` and `Classical.choice` (or none) for every theorem you present as proved; `sorryAx` only for nodes your "Not proved" section names |
 | C3 | `./prove deps my-proofs/Claim.lean` | no theorem you present as proved is `sorry` or `blocked` |
-| C4 | `./prove axioms my-proofs/CONTRACT.lean` | `sorryAx` and nothing else outside the standard axioms, for each statement left to the implementer (D3) |
-| C5 | `./prove check my-proofs/CONTRACT_KILLS.lean`, then `./prove ai-check my-proofs/CONTRACT_KILLS.lean --against my-proofs/CONTRACT.lean` | the check: "goal met: pass". The `ai-check` run fails, since the kills file implements nothing, but no `definition-bodies` line names a definition other than the ones you leave to the implementer: the copied definitions match the contract's (D3) |
-| C6 | `./prove ai-check my-proofs/Implementation.lean --against my-proofs/CONTRACT.lean` | its last line reports no problem (D3) |
-| C7 | `./prove mutate my-proofs/Claim.lean --spec S --impl I`, where it applies | every survivor is explained in `STATEMENTS.md`; for a function defined with `termination_by`, run it on the structurally recursive copy `BRIEF.md` D1 describes |
+| C4 | `./prove axioms my-proofs/CONTRACT.lean` | `sorryAx` and nothing else outside the standard axioms, for each statement left to the implementer (Y3) |
+| C5 | `./prove check my-proofs/CONTRACT_KILLS.lean`, then `./prove ai-check my-proofs/CONTRACT_KILLS.lean --against my-proofs/CONTRACT.lean` | the check: "goal met: pass". The `ai-check` run fails, since the kills file implements nothing, but no `definition-bodies` line names a definition other than the ones you leave to the implementer: the copied definitions match the contract's (Y3) |
+| C6 | `./prove ai-check my-proofs/Implementation.lean --against my-proofs/CONTRACT.lean` | its last line reports no problem (Y3) |
+| C7 | `./prove mutate my-proofs/Claim.lean --spec S --impl I`, where it applies | every survivor is explained in `STATEMENTS.md`; for a function defined with `termination_by`, run it on the structurally recursive copy the section Y1 of `BRIEF.md` describes |
 | C8 | `lake build` in the exported project, then `./prove doctor --project <dir>` | the build ends without an error; the doctor ends with `Ready.` |
 
-Rows C4 to C6 apply when you wrote D3 (`BRIEF.md` says on which path it is required); C7 applies when your claim is about a function on data Lean can list. Copy `templates/CONTRACT.check.toml` next to your contract and `./prove check my-proofs/CONTRACT.lean` reports "as expected: sorry"; that is not a row, since C4 says more.
+Rows C4 to C6 apply when you wrote Y3 (`BRIEF.md` says on which path it is required); C7 applies when your claim is about a function on data Lean can list. Copy `templates/CONTRACT.check.toml` next to your contract and `./prove check my-proofs/CONTRACT.lean` reports "as expected: sorry"; that is not a row, since C4 says more.
 
 ## The caps come first
 

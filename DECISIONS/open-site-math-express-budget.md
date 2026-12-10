@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site: the math-express time budget misses the MA pilot targets (owner question)
 
-Status: open, for the owner. Recorded 2026-12-01 by the site fixer (spine review, finding "MA pilot targets"). Not blocking any build.
+Status: open: "Question for the owner", owner, no ruling recorded yet. Recorded 2026-12-01 by the site fixer (spine review, finding "MA pilot targets").
 
 ## Evidence
 

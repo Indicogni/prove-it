@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5 memory: on an `import Mathlib` item the clean grading process reads the imports once and stays under 8 GB (it held four Mathlib environments, 22 GB)"
+item    = "31-03-ex1"
+command = "check"
+role    = "reference"
+verdict = "pass"
+exit    = 0
+max_grade_mb = 8000
+owner   = "GRADE"
+needs   = "math"

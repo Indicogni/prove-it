@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: MIT
 # 02-ai1 (practice for 02-01; the fix arrives in 02-04). The assistant's `Session4` and `mayAct` sit
 # outside the GAP regions, so the overlay rule locks their text. The learner answers with two values:
-# a revoked session that `mayAct` accepts (reference: loggedIn, not expired, revoked, active), and the
-# number of values of `Session4` that are revoked and active (reference 4, the value of
-# demos/FourFlags.lean#revokedActive; the hidden fragment computes it again from `allSessions4`).
+# a revoked session that `mayAct` accepts, and the number of values of `Session4` that are revoked
+# and active (the hidden fragment computes it again from `allSessions4`).
 # Learner walk: a revoked but inactive value fails the `mayAct` check; 8 (every revoked value) and 16
 # (every value) fail the count; a left `-- GAP` marker is reported. The item is graded under the policy of
 # its lesson, 02-01 (the grader prints "within the 02-01 policy"); the learner writes a structure

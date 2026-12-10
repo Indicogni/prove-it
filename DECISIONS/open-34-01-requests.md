@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34-01 Requests from lesson 34-01
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, not blocking (integrator: §1, §3; chapter 34 lead or integrator: §2, §4). Recorded 2026-12-02 by the lesson builder for 34-01. The lesson ships with the workaround named in each section.
+Status: resolved 2026-12-08 ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-02 by the lesson builder for 34-01.
 
 ## 1. RECALL ids from chapters 30–33
 

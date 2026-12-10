@@ -198,6 +198,37 @@ The five tools side by side:
 `linarith` reads every fact multiplied out, as `ring` would, so it also proves the square of a sum: once both sides are multiplied out, the products of unknowns cancel before it needs to understand them. `ring` and `linarith` both compute with numerals, so `(0.1 + 0.2 : ℝ) = 0.3` is in three territories. `ToolsOverlap.lean` proves each of these. `norm_num` reads no hypothesis: given `h : 0 < x`, it leaves the goal `0 < x` open (`TerritoryBorders.lean`). And the two-square inequality `2 * a * b ≤ a ^ 2 + b ^ 2`, the algebraic core of AM–GM, is outside all five (`TerritoryBorders.lean`); {{lesson 31-04}} and {{lesson 31-05}} take it up.
 :::
 
+### Names for the small steps
+
+A tactic is the right size for a whole goal. Sometimes a proof needs one small step: turning `x + 0` into `x` inside a larger term, or handing `linarith` a fact it cannot find. On paper such a step has no name ("adding zero changes nothing"); in Mathlib it has one, stated once for ℕ, ℤ, ℚ and ℝ alike.
+
+| Name | Says | Read it as |
+|---|---|---|
+| `add_zero a`, `zero_add a` | `a + 0 = a`, `0 + a = a` | adding zero changes nothing |
+| `mul_zero a` | `a * 0 = 0` | multiplying by zero gives zero |
+| `mul_one a`, `one_mul a` | `a * 1 = a`, `1 * a = a` | multiplying by one changes nothing |
+| `zero_lt_one`, `one_pos` | `0 < 1` | two names for one fact |
+| `sub_nonneg` | `0 ≤ a - b ↔ b ≤ a` | a difference is at least zero exactly when the first number is the larger |
+| `abs_lt` | `\|a\| < b ↔ -b < a ∧ a < b` | a distance below `b` is a pair of inequalities |
+| `le_abs_self a` | `a ≤ \|a\|` | a number is at most its absolute value |
+
+:::deeper Using the names, and their `#check` cards
+The naming convention of {{lesson 30-02}} reads them off: the name says the conclusion, `add_zero` for "add zero", `pos` for `0 < …`, `nonneg` for `0 ≤ …`. A law that is an `↔` (read "if and only if") is used in one direction with `.mp`, left to right, or `.mpr`, right to left. In `demos/AlgebraVocabulary.lean`, `abs_lt.mp h` turns `|x| < 1` into `-1 < x ∧ x < 1`, `.2` takes the right half, and `linarith` finishes:
+
+```lean
+example (x : ℝ) (h : |x| < 1) : x < 2 := by
+  have h1 := (abs_lt.mp h).2
+  linarith
+```
+
+`linarith` alone fails on this goal (the demo pins its message), because `|x|` is one more unknown to it, unrelated to `x`; the name supplies the fact that relates them.
+
+Each card below is Lean's own statement of a law. The square brackets list what the type must support, as {{lesson 30-04}} reads them; the absolute value needs subtraction, so `abs_lt` and `le_abs_self` are for ℤ, ℚ and ℝ. On this version of Mathlib `mul_zero` is a field of the structure `MulZeroClass`, so its card prints the longer name; you still write `mul_zero`.
+
+```lean src=math/chapters/31-numbers-and-casts/demos/AlgebraVocabulary.lean lines=19-66
+```
+:::
+
 :::preview One more tool: `grind`
 On the core paths, {{lesson 10-03}} teaches `grind`, a tactic of Lean itself that covers several of these territories at once: it multiplies out as `ring` does, and it adds up linear facts from the hypotheses as `linarith` does. Here it is to read only. `demos/GrindPreview.lean` runs it on three goals of this lesson:
 

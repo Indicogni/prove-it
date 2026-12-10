@@ -73,7 +73,6 @@ kind: number
 prompt: It builds. How many of `payout_small`'s hypotheses does Lean name in a warning?
 answer: {{fact 12-honest-statements/demos/UnusedHypothesisLinter warnings}}
 band: exact | Right: Lean names `hPaid` and no other. The proof never needed the payment. REASON explains what that tells you, and what it does not.
-band: close | Count again: Lean names exactly the hypotheses the finished proof never mentions.
 band: low | Lean is silent about the clash, as in the first file. But a different check, the unused-variable linter, looks at each hypothesis and asks whether the proof used it. | misc=hypotheses-never-checked
 band: high | Lean does not flag the whole theorem. It names only hypotheses the proof never used, and an unused hypothesis is not a wrong one. | misc=unused-means-false
 band: other | If you said two, you expected `hLow` and `hHigh`, the pair that clashes. Lean has no check for a clash; the linter names the hypothesis the proof did not use, and the clash is the reason `omega` never needed it. | misc=linter-checks-clash

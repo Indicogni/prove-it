@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: [Lean.ToExpr, Lean.Expr.sort, Lean.Meta.mkEqRefl, Lean.Meta.mkListLit, Lean.Expr.hasLooseBVars, Array.findIdxM?, StateT.run, Lean.Level.zero, Lean.mkApp3, List.getD, Lean.Meta.check, Lean.MVarId.intro, Lean.MVarId.withContext, Lean.ToExpr.toExpr]
+constructs: [Lean.ToExpr, Lean.Expr.sort, Lean.Meta.mkEqRefl, Lean.Meta.mkListLit, Lean.Expr.hasLooseBVars, Array.findIdxM?, StateT.run, Lean.Level.zero, Lean.mkApp3, List.getD, Lean.Meta.check, Lean.MVarId.intro, Lean.MVarId.withContext, Lean.ToExpr.toExpr, Array.size, Array.toList]
 requires: []
 lens: both
 lab: none
@@ -277,6 +277,8 @@ elab "decide_prop" : tactic => withMainContext do
 | Name | Plain reading | Type, shortened |
 |---|---|---|
 | `atoms.findIdxM? t` | the index of the first entry that passes the test `t` | `(α → m Bool) → Array α → m (Option Nat)` |
+| `atoms.size` | the number of entries of the array | `Array α → Nat` |
+| `atoms.toList` | the same entries, in the same order, as a list | `Array α → List α` |
 | `b.hasLooseBVars` | does `b` hold a `bvar` that points outside it? | `Expr → Bool` |
 | `x.run s` | run a `StateT` program from the state `s`; get its value and the final state | `StateT σ m α → σ → m (α × σ)` |
 | `l.getD i d` | the `i`-th entry of `l`, or `d` past the end | `List α → Nat → α → α` |
@@ -478,7 +480,7 @@ Each reports "starter state" until you fill its GAPs; the Core, for example:
 
 **Warm-up** (`44-04-ex1`, about 5 minutes): reflection by hand, with `sound`, an atom list, a formula you write, and `rfl`.
 
-**Core, code** (`44-04-ex2`, about 18 minutes): your own `decide_prop` over the supplied development, checking before it assigns.
+**Core, code** (`44-04-ex2`, about 18 minutes): your own `decide_prop` over the supplied development, checking before it assigns, and going one step past the version above: it refuses a goal or an atom that is not a proposition with its own message, naming the term.
 
 **Core, math** (`44-04-ex2m`, about 18 minutes): `mul_ac`, which proves an equation between two products by comparing normal forms.
 

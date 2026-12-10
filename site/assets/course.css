@@ -122,13 +122,15 @@ code, pre { font-family: var(--mono); font-size: .9em; }
 .course { font: italic 1.05rem var(--serif); text-decoration: none; }
 .course:hover, .brand:hover, .nav a:hover, .kicker a:hover { color: var(--accent); }
 .nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-left: auto; }
-.nav a { font-weight: 400; text-decoration: none; padding: .7rem 0; }
+.nav a { font-weight: 400; text-decoration: none; padding: .7rem 0; min-width: 1.5rem; text-align: center; }
 .nav a[aria-current] { color: var(--ink); text-decoration: underline 2px var(--accent); }
 .prefs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; width: 100%; justify-content: flex-end; }
 .prefs-in { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: flex-end; }
 .prefs-d > summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font: 600 .72rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
 @media (min-width: 761px) { .prefs-d > summary { display: none; } }
-@media (max-width: 760px) { .top { padding: .75rem 0; gap: .25rem 1rem; } .prefs-in { justify-content: flex-start; padding-bottom: .5rem; } }
+@media (max-width: 760px) { .top { padding: .75rem 0; gap: .25rem 1rem; } .prefs-in { justify-content: flex-start; padding-bottom: .5rem; }
+  /* Two rows on a phone: brand and Settings, then the nav on one line (Phase 5: it took three) */
+  .top > .prefs { order: 2; width: auto; margin-left: auto; } .nav { order: 3; width: 100%; margin-left: 0; gap: 0 .5rem; justify-content: space-between; } .nav a { letter-spacing: .02em; } }
 [hidden] { display: none !important; }
 .seg { display: inline-flex; border-radius: 999px; padding: 2px; }
 .seg button, .sym { font-weight: 400; background: none; border-radius: 999px; padding: 0 .7rem; cursor: pointer; color: var(--muted); }
@@ -245,6 +247,8 @@ pre .w { color: var(--warn); font-weight: 700; text-decoration: underline wavy; 
 .ck { flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; font: 600 .75rem var(--mono); color: var(--muted); }
 .commit-answers { border-top: 1px dashed var(--rule); padding-top: .9rem; }
 .answer-line, .result, .done-row, .ex-run, .lab-ctl { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.answer-text { flex: 1 1 12rem; min-width: 0; }
+.gate-next { margin: 1.25rem 0; }
 .feedback { margin: 0; }
 .feedback div { padding: .5rem 0; }
 .feedback dd { margin: .2rem 0 0; }
@@ -347,6 +351,7 @@ textarea { width: 100%; font: .85rem var(--mono); padding: .6rem; background: va
 /* Footer */
 .foot { border-top: 1px solid var(--ink); padding: 1.25rem 0 2.5rem; margin-top: 2rem; }
 .foot-grid { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: 0 var(--gap); }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
 .foot-text { font-size: .8rem; line-height: 1.6; }
 .foot-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; font: .75rem var(--mono); border-top: 1px solid var(--rule); padding-top: 1rem; margin: 1rem 0 0; }
 .pn-off { display: block; margin-top: .2rem; font-family: var(--mono); }

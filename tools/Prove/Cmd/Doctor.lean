@@ -48,6 +48,40 @@ def doctorElab (c : Ctx) (name text : String) (pkg : Package) : IO (Option Strin
     return if r.met then none else some s!"expected pass, got {r.observed.describe}"
   catch e => return some (toString e)
 
+/-- The Mathlib item `./prove doctor` grades end to end (`import Mathlib`, a two-line solution). -/
+def doctorMathId : String := "30-01-ex1"
+
+/-- What the editor's Lean server and the editor need beside a check, in MB (the server maps the same
+`.olean` files, so it adds its own working memory, not a second copy of Mathlib). -/
+def editorMb : Nat := 4096
+
+/-- Total memory in MB (`MemTotal` of `/proc/meminfo`); `none` where it is not reported. -/
+def memTotalMb? : IO (Option Nat) := do
+  try
+    for l in (← IO.FS.readFile "/proc/meminfo").splitOn "\n" do
+      if l.startsWith "MemTotal:" then
+        return (String.ofList (l.toList.filter Char.isDigit)).toNat?.map (· / 1024)
+    return none
+  catch _ => return none
+
+/-- Grade `doctorMathId`'s reference solution through the real worker and grading process, as
+`./prove check` does (Phase 5: a grader that held four Mathlib environments reached 22 GB, and
+doctor said "Ready." without running this path). `ok (some (grader, worker))` peak kB on a pass,
+`ok none` when the course has no such item (a fixture course); the item's raw log is kept. -/
+def doctorMathItem (c : Ctx) : IO (Except String (Option (Nat × Nat))) := do
+  let some id := ItemId.parse? doctorMathId | return .ok none
+  let .ok f ← resolveItem c.layout id | return .ok none
+  let log := c.layout.logFile doctorMathId
+  let saved ← if ← log.pathExists then some <$> IO.FS.readFile log else pure none
+  try
+    let rs ← checkItem c f { reference := true }
+    let some r := rs[0]? | return .error s!"grading {doctorMathId} gave no result"
+    unless r.met do return .error s!"grading {doctorMathId}'s reference solution did not pass ({r.observed.describe}); see {r.log}"
+    return .ok (some r.peakKb)
+  catch e => return .error s!"grading {doctorMathId} through the worker and the grader failed: {e}"
+  finally
+    if let some t := saved then IO.FS.writeFile log t
+
 /-- The `rev` a lakefile requires Mathlib at: `none` when it does not require Mathlib, `some none`
 when the requirement names no revision. `lakefile.toml` is read with Lake's TOML parser;
 `lakefile.lean` by its `require mathlib … @ "rev"` line. -/
@@ -147,9 +181,19 @@ def cmdDoctor (c : Ctx) (args : List String) : IO UInt32 := do
   | none => IO.println "elaboration (core): ok"
   | some e => problems := problems.push s!"a one-line core file did not elaborate: {e}"
   if mathReady then
-    match ← doctorElab c "DoctorMath" "import Mathlib.Tactic.Ring\ntheorem doctor_math (a b : Nat) : a + b = b + a := by ring\n" .math with
-    | none => IO.println "elaboration (Mathlib): ok"
-    | some e => problems := problems.push s!"a one-line Mathlib file did not elaborate: {e}"
+    match ← doctorMathItem c with
+    | .error e => problems := problems.push e
+    | .ok none =>
+      match ← doctorElab c "DoctorMath" "import Mathlib.Tactic.Ring\ntheorem doctor_math (a b : Nat) : a + b = b + a := by ring\n" .math with
+      | none => IO.println "elaboration (Mathlib): ok"
+      | some e => problems := problems.push s!"a one-line Mathlib file did not elaborate: {e}"
+    | .ok (some (g, w)) =>
+      let needMb := (max g w) / 1024 + editorMb
+      IO.println s!"grading (Mathlib): ok; {doctorMathId} graded through the worker and the clean grader; peak memory {w / 1024} MB (worker), {g / 1024} MB (grader)"
+      if let some totalMb ← memTotalMb? then
+        IO.println s!"memory: {totalMb / 1024} GB; a Mathlib check needs about {needMb / 1024} GB with the editor's Lean server open"
+        if totalMb < needMb then
+          IO.println s!"warning: this machine has {totalMb / 1024} GB of memory, less than the {needMb / 1024} GB a Mathlib check needs with the editor open; close the editor (or other programs) while ./prove checks a Mathlib item, or use the Codespace"
   -- the trust ladder of 41-05: `--sandbox` (comparator) and `lake check` both need `bwrap`
   match ← sandboxProblem? with
   | none => IO.println "sandbox available: yes (`./prove check <ID> --sandbox` runs lake comparator here, and `lake check` can check an exported project)"

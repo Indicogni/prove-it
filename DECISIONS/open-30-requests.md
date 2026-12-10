@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-30 What chapter 30 needs from the integrator, the engine owner and the site owner
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1's `^` row is **blocking** for chapter 30 since fixer round 2 (§16.1): the workaround passes `./prove check`, but it tells learners not to write the natural answer. Every other item has a workaround that passes `./prove check`. §1 becomes the restore table once the rows land. Recorded 2026-12-01 by the chapter 30 lead.
+Status: resolved 2026-12-08 ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 30 lead.
 
 ## 1. Mathlib constants and the `Not` of `push Not` (integrator: rows; engine owner: registry demos)
 

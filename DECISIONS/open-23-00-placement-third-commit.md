@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23-00 A third placement commit in a first-time lesson
 
-Status: open, not blocking (23-00 ships a two-item placement check that tests what its skip rule names). Recorded 2026-12-02 by the chapter 23 fixer (round 3). Owner: site owner (`site/lib/lint.mjs`, the COMMIT count) and the integrator or owner (AUTHORING §3.1, the COMMIT row; a line beside `DECISIONS/0006-owner-rulings-spine.md` #5).
+Status: resolved 2026-12-08 ("Site owner, 2026-12-08 (Mastery pre-flight): site half resolved"; the rule's confirmation is tracked in `open-35-00-placement-commits.md`). Recorded 2026-12-02 by the chapter 23 fixer (round 3).
 
 ## Evidence
 

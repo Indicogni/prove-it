@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25 Gate 25, its twin, the review, the Mixed item and the AI items: design record and engine requests
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §2, §3, §4; nothing blocking). Recorded 2026-12-01 by the chapter 25 gate builder. Every item ships and passes; the requests below would let three items say what the brief wanted in the simplest form, or make two messages clearer.
+Status: backlog, not a release blocker: §4 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 25 gate builder.
 
 ## 1. Deviations from the gate brief (recorded; no request)
 

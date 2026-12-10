@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site Back-references on the routes of Mastery (mathematics)
 
-Status: open (chapter owners of 09, 11, 41, 42, 43 and 45; the integrator for the closure). Not blocking: the build warns, it does not fail. Recorded 2026-12-09 by the site owner, while applying the Mastery review's site items.
+Status: resolved 2026-12-09 ("Integrator resolution (Phase 5 fixes, 2026-12-09)"). Recorded 2026-12-09 by the site owner, while applying the Mastery review's site items.
 
 ## Evidence
 
@@ -32,3 +32,10 @@ These routes are `soft` in the lint: a back-reference missing only on them is a 
 Added 2026-12-09 (chapter 42 fixer): the RECALL check ("recall item on every route") now reads `ROUTES` too, with the same `soft` rule. On the math-express route it warns on 09-06 (recall 09-02-a, 09-05-a) and 11-06 (recall 11-05-a), the same closure lessons as above; request 2 covers them.
 
 Added 2026-12-09 (Phase 4 final gate): the same closure broke two references in `./prove check --all`. `09-06-ex2m` was refused "`Nat.dvd_gcd` is introduced in 09-01, a lesson that not every path through lesson 09-06 takes … one route of Mastery (mathematics) does not take it", and `11-review` the same for `ite_eq_left` and `ite_eq_right` (11-01). Fixes: `Nat.dvd_gcd` is also introduced at 09-06 on `mastery-math` (`also_introduced_in` on the 09-01 row of `generated/schedule.constructs.json`, 09-06's `constructs`, and a `#check` card in 09-06's math block, which already glossed it); `11-review` sets `search = true` (allowed from 11-03 on core paths, and every route through 11-06 takes 11-03 first). Request 2 above still decides whether the closure should bring 09-01 and 11-01 instead; if it does, both fixes can be reverted.
+
+## Integrator resolution (Phase 5 fixes, 2026-12-09)
+
+1. Request 2 decided: closure-lesson prose must stand alone; the closure is not widened (`DECISIONS/0009-integrator-rulings-phase5.md`, ruling 2). 44-02 no longer requires 09-06 (it glosses `#[a, b]` and `xs[i]!`; `#[…]` is introduced again at 44-02, `Array.size` and `Array.toList` at 44-04, on `mastery-math`), so 09-06 is off the math-express route of Mastery (mathematics). 11-06 stays in the closure for 42-01.
+2. Request 1 applied by the integrator for the remaining rows: 11-06 (RECALL card `11-05-a|08-04-a`, RECALL sentence with 08-04 as the alternative, the 11-04 lemma described as proved in the file), 41-02 (09-03 qualified and glossed), 42-04 (09-06 qualified, elan glossed; a new row once 09-06 left the route), 43-01 (01-00 as the fast-lane alternative to 01-04), 45-03 (09-04 and 26-03 qualified "on the core paths", each tag defined in place). `Nat.dvd_mul_left` is introduced again at 10-01 on `math-express` and `mastery-math` (#check card), so 45-02-ex2m's reference passes on that route.
+3. Request 3 applied: `ROUTES` in `site/build.mjs` marks no route `soft`. `node site/build.mjs` reports no back-reference or RECALL warning; a regression on any route is now an error.
+

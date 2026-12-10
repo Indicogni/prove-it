@@ -8,3 +8,4 @@ locked     = ["retryAll_waits", "backoffWait_total"]
 witness    = ["retryAll_waits_witness"]
 hypotheses = "all-used"
 banned     = "gate"
+search     = true

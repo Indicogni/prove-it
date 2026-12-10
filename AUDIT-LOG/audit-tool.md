@@ -105,3 +105,8 @@ Verdict lines:
 - `node scripts/ci/gate-attacks.mjs --only capstone-audit-tool` → "31 attacks run, 0 accepted variants run, 0 failed", "0 errors, 0 warnings".
 - `./prove dev selftest` → "386 rows; 0 failing" (348 new; 261, 262 still pass with `initialize_in` on the selftest item). `./prove dev facts --check --only engine`, `./prove dev constructs --check`, `./prove dev gen --check`: up to date. `split-check`: "all data files agree"; `decisions-index`, `answer-leak-lint`, `fixture-lint`: 0 errors. `node site/build.mjs` → "lint: 0 errors, 78 warnings", none on this capstone.
 - Open: §3 and §5 (engine owner); the log's rename and the BUILD-STATUS Phase 4 row stay with the phase's end.
+
+### Audit-tool capstone, Phase 5 content fixer: where `my-proofs/` comes from · 2026-12-09 · not yet committed
+
+- [x] "Working in your editor" step 1 asked for `my-proofs/AuditBench.lean` without saying the folder exists only after `./prove my-proofs init`. It now says so, and that the command copies the template without overwriting a file you have. The sentence before the steps lacked a verb ("its first lines `import Audit.Attr`"); it now reads "its imports include `import Audit.Attr`".
+- [x] `./prove check --capstone audit-tool --reference` → "0 in starter state, 5 passed, 0 not met", "capstone-audit-tool: passed (handoff, tool; …)". `node site/build.mjs` → "built 249 pages", no lint line on this capstone; the capstone page shows the new text.

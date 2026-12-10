@@ -3,7 +3,7 @@
 
 This is a complete your-theorem capstone on the software path, from milestone 1 to the export, written the way a learner would write it. The learner works on an app that splits a restaurant bill among friends. The amounts are whole cents, and the app must never lose a cent or invent one. That is the claim.
 
-The files are in `capstones/your-theorem/worked/software/`: `Split.lean` (the claim, finished), `stages/FirstPlan.lean`, `stages/Plan.lean` and `stages/Leaves.lean` (the blueprint's stage 1 as first written, stage 1 as restated, and stage 2), `stages/Attempts.lean` (the two proof attempts whose goals this page shows), `CONTRACT.lean`, `CONTRACT_KILLS.lean` and `Settle.lean` (milestone 7 and D3). Every Lean block below is copied from them, every goal is what `./prove goals` prints on `Attempts.lean`, and the course checks each file. In a learner's copy they would sit in `my-proofs/`, each in its own namespace (`Split`, `SplitPlan`, `SplitLeaves`, …), so that the export builds them side by side.
+The files are in `capstones/your-theorem/worked/software/`: `Split.lean` (the claim, finished), `stages/FirstPlan.lean`, `stages/Plan.lean` and `stages/Leaves.lean` (the blueprint's stage 1 as first written, stage 1 as restated, and stage 2), `stages/Attempts.lean` (the two proof attempts whose goals this page shows), `CONTRACT.lean`, `CONTRACT_KILLS.lean` and `Settle.lean` (milestone 7 and Y3). Every Lean block below is copied from them, every goal is what `./prove goals` prints on `Attempts.lean`, and the course checks each file. In a learner's copy they would sit in `my-proofs/`, each in its own namespace (`Split`, `SplitPlan`, `SplitLeaves`, …), so that the export builds them side by side.
 
 ## Milestone 1 (lesson 01-05): a test
 
@@ -78,7 +78,7 @@ ih : (deal k q extra).sum = k * q + extra
 ⊢ (if 0 < extra then q + 1 else q) + (deal k q (extra - 1)).sum = (k + 1) * q + extra
 ```
 
-The hypothesis `ih` talks about `deal k q extra`; the goal needs `deal k q (extra - 1)`. That gap names the fix: `induction n generalizing extra`, which gives a hypothesis for every `extra`. The milestone asks for the induction the claim needs, not the proof, so the learner stopped there: the lemma about `deal`, generalized, is a node of the blueprint. The `zero` case was not looked at yet; D2 tells what it held.
+The hypothesis `ih` talks about `deal k q extra`; the goal needs `deal k q (extra - 1)`. That gap names the fix: `induction n generalizing extra`, which gives a hypothesis for every `extra`. The milestone asks for the induction the claim needs, not the proof, so the learner stopped there: the lemma about `deal`, generalized, is a node of the blueprint. The `zero` case was not looked at yet; Y2 tells what it held.
 
 ## Milestone 5 (lesson 12-06): the audit
 
@@ -180,7 +180,7 @@ theorem nothing_killed : ¬ ∀ (l l' : Ledger) (e : Event), Step l e l' → ste
 
 ## Milestone 8: the capstone
 
-### D1: the claim, proved, and what each statement rejects
+### Y1: the claim, proved, and what each statement rejects
 
 `Split.lean` holds the claim, its tests, the fairness property, the invariant of milestone 6, two wrong implementations and the kills. `./prove check` on it:
 
@@ -231,7 +231,7 @@ capstones/your-theorem/worked/software/Split.lean: systematic mutants of `deal` 
 
 Every one-line wrong version of `deal` is rejected. A clean report covers one-line slips only, never a different algorithm, which is why the hand-written wrong implementations are there too. `deal_meets_spec` proves `dealSpec deal` for every input, not only the listed ones, so the statement used for mutation is true of the real function.
 
-### D2: the blueprint
+### Y2: the blueprint
 
 The paper argument, one claim per sentence, is the module comment of each stage file. Stage 1 as the learner first wrote it, `stages/FirstPlan.lean`, with the lemma about `deal` as milestone 4 left it, every node `sorry`, and both results written from the nodes they cite:
 
@@ -284,7 +284,7 @@ capstones/your-theorem/worked/software/stages/Leaves.lean: 7 declarations, 1 wit
 
 `deal_length` is still `sorry`, and nothing waits for it, so it waited for stage 3. Stage 3 is `Split.lean`, where `./prove deps` reports every declaration `proved` or `defined`.
 
-### D3: the contract, accepted once
+### Y3: the contract, accepted once
 
 `Settle.lean` is an implementation of the contract, written by the learner to show that the contract can be met. `./prove ai-check capstones/your-theorem/worked/software/Settle.lean --against capstones/your-theorem/worked/software/CONTRACT.lean`:
 
@@ -306,7 +306,7 @@ The `passed:` line includes `hypotheses-used`: every proof needed every hypothes
 
 **What the contract cannot catch.** The rubric's acceptance row asks what an implementer could hand back that meets every statement and is still wrong. The learner found one: a `noncomputable` `step` that returns `Classical.choose` of "some ledger the rules allow", with a short lemma that the rules allow at most one next ledger. It meets all four statements, and it never computes a ledger: no program can run it. No statement can reject it, because a statement says what `step` returns, never whether it runs. So the contract's rules paragraph says it (`step` must run: no `noncomputable`, no `Classical.choose`), and `./prove ai-check` backs the rule: for a `noncomputable` definition the contract asks for, it prints an advice line and ends "nothing failed, but a definition the contract asks for does not run" instead of "no problems found". `MEMO.md` records the implementation and that line.
 
-### D4: the documents, in excerpts
+### Y4: the documents, in excerpts
 
 From `STATEMENTS.md`:
 
@@ -333,7 +333,7 @@ From `MEMO.md`, the evidence table's first rows:
 > | a kernel-checked theorem | every total and every positive `n`, for `deal` as written in Lean | the app's own code, and the compiler that runs it |
 > | mutation / kills | nine one-line slips of `deal`, and two hand-written wrong splits | algorithms that differ by more than one line |
 
-### D5: the export
+### Y5: the export
 
 ```sh
 ./prove my-proofs export ../bill-split

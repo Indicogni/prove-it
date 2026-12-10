@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: MIT
-# 08-03-ex2m (core, math): modify the worked leaves_eq for an inequality. Reference: induction t,
-# leaf case by decide, node case rw [depth, size]; omega (both hypotheses sit in the context, and
-# omega reads them; it also handles max). Wrong answers: omega before the rewrite (the atoms
-# depth (Tree.node v l r) and size (Tree.node v l r) are unrelated); rewriting only depth.
+# 08-03-ex2m (core, math): modify the worked leaves_eq for an inequality. Wrong answers: omega
+# before the rewrite (the atoms depth (Tree.node v l r) and size (Tree.node v l r) are unrelated);
+# rewriting only depth.
 expect     = "sorry depth_le_size"
 goal       = "pass"
 locked     = ["leaves_eq", "depth_le_size"]

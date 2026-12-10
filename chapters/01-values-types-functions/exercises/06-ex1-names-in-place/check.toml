@@ -8,9 +8,8 @@
 # 40 and 25 per visit differ.
 # constructs_deny: no lambda, no arithmetic and no application, so no answer can stand in for the
 # name; the reference is a bare name.
-# Reference answers (solution file): inside Clinic `Billing.fee`; after `open Clinic.Billing in`,
-# `fee`; inside Vet `NamesInPlace.Clinic.Billing.fee`. Longer names that reach the clinic's fee
-# also pass: the README asks for the shortest name, and the check does not enforce it.
+# Longer names that reach the clinic's fee also pass: the README asks for the shortest name, and the
+# check does not enforce it.
 # Learner walk (AUDIT-LOG/01.md, fixer round 2): see the entry for the verdict lines.
 expect  = "sorry NamesInPlace.Clinic.billInside NamesInPlace.billOpened NamesInPlace.Vet.billFromVet"
 goal    = "pass"

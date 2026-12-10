@@ -17,7 +17,7 @@ Each worked example ends with the learner's own score against `RUBRIC.md`, with 
 | `software/Split.lean` | the software claim, finished: tests, statements, proofs, witnesses, kills, the invariant, the decidable statement for `./prove mutate` |
 | `software/stages/FirstPlan.lean`, `software/stages/Plan.lean`, `software/stages/Leaves.lean` | its blueprint: stage 1 as first written, stage 1 as restated, stage 2 |
 | `software/stages/Attempts.lean` | the two proof attempts whose goals `software.md` shows (`./prove goals` on its `@m4` and `@zero` anchors) |
-| `software/CONTRACT.lean` | the contract of the settlement ledger (milestone 7, D3) |
+| `software/CONTRACT.lean` | the contract of the settlement ledger (milestone 7, Y3) |
 | `software/CONTRACT_KILLS.lean` | three wrong implementations the contract rejects |
 | `software/Settle.lean` | one implementation the contract accepts |
 | `math/AmGmCore.lean` | the mathematics claim at milestone 5, in core Lean, its main proof still `sorry` |

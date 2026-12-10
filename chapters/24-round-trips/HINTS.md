@@ -127,7 +127,7 @@ Write `Sound take`: for every count and every byte string, whenever `take` answe
 The statement quantifies over one pair `c`, then over every answer `r ∈ take c.1 c.2`, and ends in a conjunction: one part about `r.1.length`, one about `r.1 ++ r.2`. With only the length part, the check names take functions that reverse the chunk or lose the rest; with only the other part, it names one that hands back a short chunk. Do not cap the count or the input: the check asks your statement about every pair. For the proof, open `takePayload` in the answer hypothesis and split on its guard.
 
 ### 24-03-ex2 hint 3
-The statement is `∀ c : Nat × List _, ∀ r ∈ take c.1 c.2, r.1.length = c.1 ∧ r.1 ++ r.2 = c.2`. The proof is `intro c r hr`, `unfold takePayload at hr`, `split at hr`; in the first case `exact takeExact_sound c.1 c.2 r.1 r.2 hr`, and in the second, where `hr` says `r ∈ none`, `contradiction`.
+The statement is `∀ c : Nat × List UInt8, ∀ r ∈ take c.1 c.2, r.1.length = c.1 ∧ r.1 ++ r.2 = c.2`. The proof is `intro c r hr`, `unfold takePayload at hr`, `split at hr`; in the first case `exact takeExact_sound c.1 c.2 r.1 r.2 hr`, and in the second, where `hr` says `r ∈ none`, `contradiction`.
 
 ### 24-03-ex2 hint 4
 The full solution is `solutions/chapters/24-round-trips/exercises/03-ex2-state-what-take-exact-returns/TakeSound.lean`.

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: `./prove url` on an ID the course does not have is a usage error (exit 2) naming the closest lesson, never a 404 URL"
+item    = "05-01-ex1"
+command = "url"
+target  = "05-01-ex9"
+exit    = 2
+message = 'usage: no lesson or exercise 05-01-ex9 in this course; the closest lesson is 05-01'
+absent  = 'https://'
+owner   = "CLI"

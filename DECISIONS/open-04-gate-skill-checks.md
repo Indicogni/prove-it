@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 Skill checks the grader cannot make yet
 
-Status: resolved 2026-12-01 by the engine owner (below). Recorded 2026-11-30 by the chapter 04 fixer (round 1); round 2 note below. Every item has a workaround, and the READMEs say what is honour-system. Merges `DECISIONS/open-04-integrator-requests.md` §4 (graded read-the-state picks).
+Status: resolved 2026-12-01 ("Resolution (engine owner, 2026-12-01)"). Recorded 2026-11-30 by the chapter 04 fixer (round 1); round 2 note below.
 
 ## Evidence
 

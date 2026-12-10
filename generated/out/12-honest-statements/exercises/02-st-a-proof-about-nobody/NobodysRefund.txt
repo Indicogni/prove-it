@@ -1,5 +1,6 @@
 12-02-st  NobodysRefund.lean  (theorem small_review_refund, theorem small_review_clash)
 elaborated: no errors
 chapters/12-honest-statements/exercises/02-st-a-proof-about-nobody/NobodysRefund.lean:14:5: warning: Variable name `hRefund` is not explicitly referenced.
+  (expected: this exercise keeps `hRefund` unused on purpose)
 chapters/12-honest-statements/exercises/02-st-a-proof-about-nobody/NobodysRefund.lean:20:8: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry small_review_clash); fill the GAP regions next

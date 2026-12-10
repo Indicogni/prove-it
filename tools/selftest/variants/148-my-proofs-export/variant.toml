@@ -7,4 +7,5 @@ cwd     = "."
 target  = ".prove-out/exp"
 exit    = 0
 message = 'exported 1 Lean file from my-proofs/ to .prove-out/exp: MyProofs.Mine\ntoolchain: leanprover/lean4:v4.36.0 \(the course pin\)'
+also    = 'wrote \.prove-out/exp/\.gitignore: Lake.s build folder `\.lake/` stays out of git'
 owner   = "CLI"

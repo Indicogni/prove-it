@@ -39,16 +39,25 @@ private def regionOf? (scan : Gap.GapScan) (line : Nat) : Option Gap.GapRegion :
 /-- The progress line for a file with some gaps done and some still marked; `none` when no gap
 is done yet. A gap holding a line in `changed` (its locked statement was edited) is not done
 (red-team round 3: "g1 done" stood next to a statement-lock failure for g1). -/
-def progressLine (scan : Gap.GapScan) (changed : Array Nat := #[]) (exempt : Array String := #[]) :
-    Option String := Id.run do
+def progressLine (scan : Gap.GapScan) (changed : Array Nat := #[]) (exempt : Array String := #[])
+    (refused : Array (Nat × String) := #[]) : Option String := Id.run do
   let gaps := scan.regions.filter fun r => r.kind != .helpers && !exempt.contains r.id
   let left := gaps.filter scan.hasMarker
   let edited := fun (r : Gap.GapRegion) => changed.any fun l => r.openLine < l && l < r.closeLine
+  -- a gap that holds a line the policy refuses is not done either (Phase 5: "g1 done" stood above
+  -- "policy: exact? is not allowed"); a search tactic says what to put in its place
+  let refusal := fun (r : Gap.GapRegion) => refused.find? fun (l, _) => r.openLine < l && l < r.closeLine
   let bad := gaps.filter fun r => !scan.hasMarker r && edited r
-  let done := gaps.filter fun r => !scan.hasMarker r && !edited r
-  if (done.isEmpty && bad.isEmpty) || left.isEmpty then return none
+  let held := gaps.filter fun r => !scan.hasMarker r && !edited r && (refusal r).isSome
+  let done := gaps.filter fun r => !scan.hasMarker r && !edited r && (refusal r).isNone
+  if (done.isEmpty && bad.isEmpty && held.isEmpty) || left.isEmpty then return none
   let ids := fun (rs : Array Gap.GapRegion) => ", ".intercalate (rs.map (·.id)).toList
-  let parts := (if done.isEmpty then [] else [s!"{ids done} done"]) ++
+  let heldText := fun (r : Gap.GapRegion) =>
+    let m := ((refusal r).map (·.2)).getD ""
+    let word := (((m.drop 1).toString.splitOn "`").headD "").splitOn " " |>.headD ""
+    if (m.splitOn "searches and prints a suggestion").length > 1 then s!"{r.id}: replace `{word}` with the line it prints"
+    else s!"{r.id}: not done, `{word}` is refused here (see below)"
+  let parts := (if done.isEmpty then [] else [s!"{ids done} done"]) ++ (held.map heldText).toList ++
     (if bad.isEmpty then [] else [s!"{ids bad} not done: {if bad.size == 1 then "its statement was" else "their statements were"} changed (see below)"])
   return some s!"{"; ".intercalate parts}; {ids left} still {if left.size == 1 then "has its" else "have their"} GAP marker{if left.size == 1 then "" else "s"} (fill {if left.size == 1 then "it" else "them"} next)"
 
@@ -197,6 +206,7 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
             fs := fs.push (Finding.mk' .markers .fail (Gap.markerLeftMessage r.id) (line := some r.openLine))
       else
         progress := progressLine scan ((fs.filter fun f => f.check == .statementLock && f.status == .fail).filterMap (·.line)) exempt
+          ((fs.filter fun f => f.check == .policy && f.status == .fail).filterMap fun f => f.line.map (·, f.message))
         -- the `sorry` of a gap that still has its marker is the starter's, not a finding
         -- (a `-- @shipped` region holds the teammate's statement as submitted: it is judged as it
         -- is, so a review's `survives` starter keeps its mutation verdict)
@@ -236,6 +246,34 @@ def refineFindings (scan? : Option Gap.GapScan) (w : WorkerOutput) (learnerLines
     let keep := fs.filter (!derived ·)
     -- while gaps are left the progress line says it all; otherwise say once why they wait
     fs := if progress.isSome || starter then keep else keep.push (Finding.mk' .hiddenChecks .fail waitingHiddenLine)
+  -- while the file has errors, the checks that only wait for an erroneous declaration (its users'
+  -- axioms, witnesses, kills) are one line, and no "revisit" pointer is printed (Phase 5: gate 36
+  -- printed about ten lines for one unknown name)
+  if !errLines.isEmpty && !errorGoal then
+    let dep := fun (f : Finding) => f.status == .fail && (f.message.splitOn "has an error (see above), and `").length > 1
+    let deps := fs.filter dep
+    unless deps.isEmpty do
+      let user := fun (f : Finding) => (((f.message.splitOn "has an error (see above), and `").getD 1 "").splitOn "`").headD ""
+      let roots := deps.foldl (fun (acc : Array (String × Option Nat)) f => match f.decl with
+        | some d => if acc.any (·.1 == d) then acc else acc.push (d, f.line)
+        | none => acc) #[]
+      let count := fun (pick : Finding → Bool) =>
+        ((deps.filter pick).map user).toList.eraseDups.length
+      let n1 := count fun f => f.check != .witnesses && f.check != .kills
+      let n2 := count (·.check == .witnesses)
+      let n3 := count (·.check == .kills)
+      let plural := fun (n : Nat) (w : String) => s!"{n} {w}{if n == 1 then "" else "s"}"
+      let parts := (if n1 > 0 then [plural n1 "theorem"] else []) ++ (if n2 > 0 then [plural n2 "witness"].map (·.replace "witnesss" "witnesses") else []) ++
+        (if n3 > 0 then [plural n3 "wrong version"] else [])
+      let names := roots.toList.map fun (d, l) => s!"`{(d.splitOn ".").getLastD d}`{(l.map (s!" (line {·})")).getD ""}"
+      let one := roots.size == 1
+      let single := n1 + n2 + n3 == 1
+      let head := match roots.toList with
+        | [(d, l)] => s!"`{(d.splitOn ".").getLastD d}` has an error{(l.map (s!" (line {·})")).getD ""}"
+        | _ => s!"{" and ".intercalate names} have errors"
+      fs := (fs.filter (!dep ·)).push (Finding.mk' .builds .fail
+        s!"{head}; {" and ".intercalate parts} that {if single then "uses" else "use"} {if one then "it" else "them"} {if single then "is" else "are"} judged once {if one then "it is" else "they are"} fixed")
+    fs := fs.map fun f => { f with lesson := none }
   -- `admit` is `sorry` under another name: one line that says so, on the `admit` line, instead of
   -- "contains `sorry`" on the theorem line and "unknown to the course registry" (red-team round 3)
   let admits := fs.filter fun f => f.check == .policy && f.message.startsWith "`admit`"

@@ -406,7 +406,7 @@ A tactic macro proves nothing by itself. It is a name for a proof move, and each
 :::
 
 :::from-code
-C's `#define` pastes text before parsing. `#define SWAP(a, b) { int tmp = a; a = b; b = tmp; }` breaks on `SWAP(tmp, x)`, because the macro's `tmp` captures the caller's; that is the 2 answer. Rust's `macro_rules!` is hygienic for local variables, as Lean's macros are; the idea, and the word hygiene, come from Scheme. A Lean quotation is also parsed in its category when you declare the macro: `demos/TacticQuotationTerm.lean` declares `macro "two" : tactic => `(tactic| 1 + 1)`, never uses it, and still gets a parse error on line {{fact 43-macros/demos/TacticQuotationTerm first_error_line}}, at the `1`.
+C's `#define` pastes text before parsing. `#define SWAP(a, b) { int tmp = a; a = b; b = tmp; }` breaks on `SWAP(tmp, x)`, because the macro's `tmp` captures the caller's. Text pasting of that kind is why 2, the answer pasting would give in commit a, is wrong for Lean: its macros do not paste text. Rust's `macro_rules!` is hygienic for local variables, as Lean's macros are; the idea, and the word hygiene, come from Scheme. A Lean quotation is also parsed in its category when you declare the macro: `demos/TacticQuotationTerm.lean` declares `` macro "two" : tactic => `(tactic| 1 + 1) ``, never uses it, and still gets a parse error on line {{fact 43-macros/demos/TacticQuotationTerm first_error_line}}, at the `1`.
 :::
 
 :::from-math

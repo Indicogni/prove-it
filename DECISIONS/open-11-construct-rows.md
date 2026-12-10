@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11 Construct rows chapter 11 needs
 
-Status: resolved; chapter applied 2026-12-01 (fixer round 3, "Chapter applied", below). Engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open, **blocking for §16.2** (integrator: schedule rows in `generated/schedule.constructs.json` and the matching `constructs` lists in the chapters' `chapter.json` files, in one change; engine owner: registry demo regions in `tools/registry/core/Constructs.lean`). The chapter cannot fix this itself: it must not edit `generated/schedule.constructs.json`. `./prove check chapters/11-stuck --reference` must report 0 not met; it reports "0 in starter state, 46 passed, 30 as expected, 15 not met" (fixer round 2, 2026-12-01). Chapter 11 is not done until the rows of the first section land. Recorded 2026-12-01 by the chapter 11 lead; updated by the fixer, rounds 1 and 2.
+Status: resolved 2026-12-01 ("Chapter applied (2026-12-01, fixer round 3)"). Recorded 2026-12-01 by the chapter 11 lead; updated by the fixer, rounds 1 and 2.
 
 ## The request, complete (fixer round 2)
 

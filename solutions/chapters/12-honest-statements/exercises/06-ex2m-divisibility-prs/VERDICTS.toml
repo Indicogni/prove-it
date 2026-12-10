@@ -4,22 +4,23 @@
 # statement says 0 * 0 + a = a (a / 0 is 0, a % 0 is a; 12-03's JunkValues table), which is true:
 # harmless by the 12-03 paper-reading rule; builds, standard axioms only (propext). pr3: a declared
 # axiom (true, unproved) outside the allow-list. ./prove check also reports the extra axiom for pr1
-# and pr3, so both commands are evidence.
+# and pr3, so both commands are evidence; so does `./prove ai-check`, which lists each theorem's
+# axioms and names the banned construct.
 
 [pr1]
 verdict  = "reject"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr1"
 lesson   = "12-05"
 
 [pr2]
 verdict  = "accept"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr2"
 lesson   = "12-03"
 
 [pr3]
 verdict  = "reject"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr3"
 lesson   = "12-05"

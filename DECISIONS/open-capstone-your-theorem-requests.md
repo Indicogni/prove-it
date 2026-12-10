@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-your-theorem Requests from the your-theorem capstone
 
-Status: open (owner: §3, §4; CI owner: §6). §1, §2 and §5 were applied by the capstone's master fixer on 2026-12-09 (resolutions below each). None of the open sections blocks the capstone's definition of done. Recorded 2026-12-09 by the capstone builder.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-09 by the capstone builder.
 
 ## 1. Engine owner: `./prove check --capstone your-theorem` on a capstone with no parts
 

@@ -16,7 +16,13 @@ The file supplies two functions whose type argument `α` (read "alpha") sits in 
 
 In each GAP, replace `sorry` with your expression and delete the `-- GAP` marker at the end of that line. Leave the lines that start with `-- >>>` and `-- <<<` as they are. Only the GAP regions are yours; `./prove check` refuses an edit anywhere else.
 
-The check refuses `fun` and a type written after a colon, since either would skip `always` and `twice`. It also checks who fills `α` in each definition. In `fiveForText` and `fiveForBool` the declared type would let Lean fill `α` on its own, so a plain `always 5` computes the same function there; the check refuses it, because filling `α` yourself is the skill. `fiveForText` must name `String` and may not use `@`, `fiveForBool` must name `Bool` and may not use `(α := …)`, and `shout` and `quadrupleInt` may use neither, since Lean fills `α` there. `NOTES.md` asks you who filled it in each definition.
+The check refuses `fun` and a type written after a colon, since either would skip `always` and `twice`. It also looks at who fills `α`, and here it helps to know what Lean does with each form. In `fiveForText` and `fiveForBool` the declared type already says what the input is, so a plain `always 5` would also work: Lean reads `String → Nat`, sees that `α → Nat` has to match it, and fills `α` with `String` on its own. Whichever way you write it, Lean ends up with the same definition, `@always String 5`; the three spellings differ only in who wrote `String`. So the hidden checks, which only run the definitions, cannot tell them apart, and the check reads what you wrote instead:
+
+- `fiveForText` must contain `α`, as in `(α := …)`, and may not use `@`. A plain `always 5` is refused here.
+- `fiveForBool` may not use `(α := …)`. The check has no way to require `@`, so a plain `always 5` passes it; writing `@always Bool 5` is up to you, and it is the point of the step.
+- `shout` and `quadrupleInt` may use neither `@` nor `(α := …)`, since Lean fills `α` there.
+
+`NOTES.md` asks you who filled it in each definition.
 
 What the hidden checks evaluate: each definition at two inputs (`fiveForText` on two texts, `fiveForBool` on both Booleans, `shout` on two texts, `quadrupleInt` on a positive and a negative integer), compared with the value it should have.
 

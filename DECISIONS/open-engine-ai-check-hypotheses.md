@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-engine `ai-check` names unused hypotheses without a contract: spec wording and one chapter 12 follow-up
 
-Status: open question (owner: §1; chapter 12: §2). Not blocking. Recorded 2026-12-01 by the spine fixer for the engine (accepted finding of the spine audit: `./prove ai-check chapters/12-honest-statements/gate/audit/pr3/CacheShard.lean` printed Lean's unused-variable warning for `hEntries` and then "ai-check: no problems found").
+Status: open: "1.", owner (§1), chapter 12 (§2), no answer recorded yet. Recorded 2026-12-01 by the spine fixer for the engine (accepted finding of the spine audit: `.
 
 ## What changed in the engine
 

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a `match` inside `by` names `cases … with` (08-03) and never says `course registry`"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = 'a `match` inside `by` is not a tactic this course teaches; write `cases e with \| … => …` \(08-03\) instead'
+absent  = 'course registry'
+owner   = "GRADE"

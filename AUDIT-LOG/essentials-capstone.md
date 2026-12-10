@@ -63,3 +63,10 @@ One entry per part, newest last (AUTHORING §12.13). Reviewers are named by role
   - **Finding 3 (minor), sort step 7.** Each kill is spelled out: `intro h`, `have h1 := h [0]`, `simp [emptySort] at h1`; `intro h`, `have h1 := h [2, 1]`, `cases h1`, `omega`.
   - **Runs.** `./prove check capstones/essentials`: 5 in starter state, 0 not met. `./prove dev gen --check`: nothing stale under `capstones/`. `lake build`: no warnings. `npm test`: the new test passes; the one failing test is the repository build, whose errors are all in `chapters/` (route back-references and lean fragments from concurrent chapter work), none from this lint or the capstone. `node site/build.mjs`: the same chapter errors, none in `capstones/`, `site.json` or from `lintCommandClaims`. `./prove dev selftest`: 319 rows, 2 failing, neither about this change: `136-gate-leak-lint` (`dev facts` gate-leak lint) and `270-split-refused-names-by-cases` ("item 12-03-ex2 is not in the planted course", a row another fixer is adding); the capstone rows 211 to 214 pass. A first run alongside another agent's selftest failed 28 rows with "failed to create file" in the shared `.prove-out/selftest/` workspace; the rerun alone gives the 2.
   - **Still open:** the DECISIONS records (`open-capstone-essentials-engine.md` §1 "blocking", `open-capstone-essentials-integrator.md` §3 "while `graders_pending` lists …") still describe the grader as pending; their owners close them. The earlier entries' "Still open before done" rerun on the repository is now possible: the `--reference` run above passes all five parts.
+
+### Phase 5 docs owner: the container in the audit part · 2026-12-09 · not yet committed
+
+- Reviewer role: docs owner (subagent), Phase 5 arbitration, first pass.
+- Scope: `capstones/essentials/audit/README.md`, step 1.
+- Details and checks: finding 6 of `AUDIT-LOG/docs.md` (2026-12-09).
+- [x] `node site/build.mjs` → "lint: 0 errors", nothing reported for these files; privacy, banned words, emojis: none in the added text.

@@ -401,6 +401,8 @@ Each reports "starter state" until you fill its GAPs; the Warm-up, for example:
 
 The Warm-up and the Stretch ask for a tactic by name: write its declaration in a command GAP, in full, then use it in the proofs below. An `elab` whose body is `sorry` registers no program, so a proof that calls it fails with "has not been implemented" (`demos/SorryInElab.lean`). The Cores supply the tactic's skeleton, read only: the three steps of a tactic's life, `withMainContext` around them, and the check before `assign`. You write the one function the skeleton calls, the part that reads the goal or the hypotheses; until it is written, the supplied tactic is the one that "has not been implemented". Hidden checks use the tactic on goals the file does not state, and your code runs while Lean checks the file.
 
+**Code you can write**, here and in Gate 44: `let x ← e`, `if … then … else`, `match`, `return` or `pure` inside `do`, recursion, and `throwError m!"…"`. Not every Mastery path has met `for`, `let mut` or `xs[i]`: recurse on a `List` and use `match` instead. Gate 44's README lists the other forms the grader refuses.
+
 **Warm-up** (`44-03-ex1`, about 5 minutes): `split_iff`, the twin of `split_and` for `↔`: two new goals named `mp` and `mpr`, built with `mkArrow`.
 
 **Core, code** (`44-03-ex2`, about 12 minutes): `fromHyp`, the search inside the supplied `hyp_and`, a `hyp` that also tries both halves of each conjunction among the hypotheses. With it you prove the chapter's opening statement.

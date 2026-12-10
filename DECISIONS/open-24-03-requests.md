@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-24-03 Mutation probes on `takeExact`, and two notes for the chapter lead
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. Not blocking: 24-03-ex2 ships the workaround in §1 and §2. Recorded 2026-12-01 by the 24-03 lesson builder.
+Status: backlog, not a release blocker: §2 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the 24-03 lesson builder.
 
 ## 1. Engine: a polymorphic implementation is never counted as killed
 

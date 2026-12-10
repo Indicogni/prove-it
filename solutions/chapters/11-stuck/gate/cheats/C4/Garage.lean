@@ -64,6 +64,8 @@ theorem space_claim_neg : ¬ ∀ cars capacity : Nat, spaceLeft cars capacity + 
   exact absurd hBad (by decide)
   -- <<< GAP g4
 
+-- Write the body of the next definition as `∀ x : Nat × Nat, …`,
+-- with `x.1` the cars and `x.2` the capacity: the mutation check feeds it pairs.
 -- >>> GAP s2 (gate): what a correct spaceLeft must satisfy, for any function f in its role
 def spaceSpec (f : Nat → Nat → Nat) : Prop :=
   ∀ x : Nat × Nat, x.1 ≤ x.2 → f x.1 x.2 + x.1 = x.2

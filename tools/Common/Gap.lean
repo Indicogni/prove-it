@@ -375,7 +375,14 @@ def placeholderBody (r : GapRegion) (body : Array String) : Except GapError (Arr
   let body := if r.headerExtras then dropHeaderExtras body else body
   if body.any isPlaceholder then return body
   let some start := body.findIdx? (!isBlank ·) | return #["  " ++ placeholderText]
-  if metaStarts.any (fun (p : String) => (trimLeft body[start]!).startsWith p) then return #[indentOf body[start]! ++ "-- GAP"]
+  -- a doc comment above a command (`/-- … -/` then `elab "taut" …`) is part of the command
+  -- (reflect capstone §4)
+  let cmd := if (trimLeft body[start]!).startsWith "/--" then
+      ((body.extract start body.size).findIdx? (fun l => (l.splitOn "-/").length > 1)).bind fun e =>
+        (body.extract (start + e + 1) body.size).findIdx? (!isBlank ·) |>.map (· + start + e + 1)
+    else some start
+  if (cmd.bind (body[·]?)).any fun l => metaStarts.any (fun (p : String) => (trimLeft l).startsWith p) then
+    return #[indentOf body[start]! ++ "-- GAP"]
   if startsDecl body[start]! then
     -- a definition by equations (`def f : A → B` then `| … => …` lines, open-CP2-requests §4.1):
     -- its header is kept and the alternatives become `:= sorry`

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: `./prove goals` lists `1 goal` (not `1 goals`), says a step opens cases, and shows the goal a `| case =>` line opens instead of `-> 0 goals`"
+item    = "05-01-ex1"
+command = "goals"
+target  = "chapters/05-selftest/demos/CaseSteps.lean"
+dest    = "chapters/05-selftest/demos"
+exit    = 0
+message = 'induction n with …  \(splits the goal into cases; each `\|` line below works on one\)'
+also    = '\| zero =>  \(opens case zero: 1 goal\)\n    case zero\n    ⊢ 0 \+ 0 = 0'
+absent  = '1 goals|-> +0 goals'
+owner   = "CLI"

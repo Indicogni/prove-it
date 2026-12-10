@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41-05 Requests from lesson 41-05
 
-Status: open. §1 is for the engine owner (not blocking: the workaround is in place). §2 is for the engine owner and the integrator (not blocking for 41-05; the item ships in the core folder). §3 is for the site owner (not blocking). Recorded 2026-12-08 by the 41-05 lesson builder.
+Status: backlog, not a release blocker: §1 deferred by the engine owner, with an estimate ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the 41-05 lesson builder.
 
 ## 1. Comparator and `lake check` output for 41-05
 

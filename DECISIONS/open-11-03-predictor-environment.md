@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-03 Tactic Predictor runs search candidates in the whole file's environment
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (engine owner). Not blocking: worked around in the demo. Recorded 2026-12-01 by the 11-03 lesson builder.
+Status: backlog, not a release blocker: the remaining engine request deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the 11-03 lesson builder.
 
 ## Evidence
 

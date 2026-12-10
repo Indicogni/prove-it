@@ -23,6 +23,6 @@ def prevSlot (cursor capacity : Nat) : Nat :=
 
 The file is `chapters/11-stuck/exercises/03-ex2-the-ring-buffer-back/RingBack.lean`. A math variant of the same skill is `11-03-ex2m`; do either.
 
-Where to read what the search printed: in the editor, the Infoview shows the `Try this:` line when the cursor is on the search call. `./prove check 11-03-ex2` does not echo it on screen; open the raw log it names on its last line (`.prove-out/11-03-ex2.log`) and read the `Try this:` line under "learner messages".
+Where to read what the search printed: in the editor, the Infoview shows the `Try this:` line when the cursor is on the search call. `./prove check 11-03-ex2` also prints the `Try this:` line, above "goal not met", and the raw log it names on its last line (`.prove-out/11-03-ex2.log`) has it under "learner messages".
 
 Done when: `./prove check 11-03-ex2` prints "goal met: pass".

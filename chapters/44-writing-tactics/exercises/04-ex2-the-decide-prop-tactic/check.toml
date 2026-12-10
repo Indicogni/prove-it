@@ -2,7 +2,10 @@
 # 44-04-ex2 (core, code lens; stage IV). The learner writes the elaborator `decide_prop` in a command
 # GAP (and helpers, if wanted); the supplied reflection development (formula type, decider,
 # soundness theorem, reader) stays fixed. The locked theorems use the tactic, and the hidden suite
-# applies it to unseen goals, including three it must refuse on its own line.
+# applies it to unseen goals, including three it must refuse on its own line, two of them with the
+# item's own "not a proposition" message (the part that goes past lesson 44-04's printed tactic).
+# `search = true`, as in Gate 44 and the reflect capstone: finding the API names a tactic needs
+# (here `Lean.Meta.isProp`) is part of writing one.
 expect       = "sorry and_swap chain"
 goal         = "pass"
 locked       = ["and_swap", "chain"]
@@ -12,6 +15,7 @@ meta         = "same-file"
 imports      = ["Init", "Lean"]
 banned       = "default"
 axioms       = "standard"
+search       = true
 hidden       = "Hidden.lean"
 names_used   = { and_swap = ["DecidePropTactic.sound"], chain = ["DecidePropTactic.sound"] }
 constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic", "Lean.Elab.Tactic.evalTacticAt", "Lean.Elab.Tactic.evalTacticAtRaw"]

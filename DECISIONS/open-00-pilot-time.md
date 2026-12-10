@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-00 The authored path to the first proof state exceeds the 15-minute pilot target
 
-Status: resolved 2026-12-01 by the owner (DECISIONS/0006 #1); the measurement waits for the first human pilot. Not blocking. Recorded 2026-11-30 by the chapter 00 fixer, round 2.
+Status: backlog, not a release blocker: the first human pilot times 00-01's LAB and 00-02's Proof Theater against 15 minutes (owner ruling 0006 #1) ("Request"). Recorded 2026-11-30 by the chapter 00 fixer, round 2.
 
 ## Evidence
 

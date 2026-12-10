@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 The constructive-axioms message names `by_cases` without its condition
 
-Status: resolved 2026-11-30 by the engine owner (below). Recorded 2026-11-30 by the chapter 05 fixer, round 2. First noted in `open-05-06-engine-and-site.md` §3.
+Status: resolved 2026-11-30 ("Chapter applied (chapter 05, 2026-11-30)"). Recorded 2026-11-30 by the chapter 05 fixer, round 2.
 
 ## Evidence
 

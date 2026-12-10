@@ -38,6 +38,8 @@ structure ItemResult where
   primary : Option WMessage := none
   /-- Raw log, relative to the course root. -/
   log : String
+  /-- Peak memory in kB of the clean grading process and of the graded worker (`./prove doctor`). -/
+  peakKb : Nat × Nat := (0, 0)
   /-- The file was not elaborated to its end (crash, timeout, unreadable or missing file): why,
   printed in place of the "elaborated:" line. -/
   stopped : Option String := none
@@ -179,8 +181,23 @@ def messageLines (r : ItemResult) : Array String :=
   (r.errors.filter fun m => r.showInfo || (ItemId.parse? r.id).isSome || m.severity != "information").map fun m =>
     -- a linter warning on one line: its `Hint:` and `Note:` paragraphs stay in the raw log, so
     -- they do not bury the verdict (open-04-engine-messages §3)
-    let text := if m.severity == "warning" && (linterName? m.text).isSome then (m.text.splitOn "\n").headD m.text else m.text
-    s!"{r.file}:{m.range.line}:{m.range.col}: {m.severity}: {text}"
+    -- (through its first non-empty continuation line, which names what it is about: "This simp
+    -- argument is unused:" alone named nothing, Phase 5)
+    let text := if m.severity == "warning" && (linterName? m.text).isSome then
+        let ls := m.text.splitOn "\n"
+        let cont := match ((ls.drop 1).dropWhile fun l => Text.isBlank l).head? with
+          | some l => if ["Hint:", "Note:"].any fun (p : String) => (Text.trim l).startsWith p then [] else [l]
+          | none => []
+        "\n".intercalate (ls.take 1 ++ cont)
+      else m.text
+    -- a hypothesis the exercise keeps unused on purpose: the note under its warning, not only at
+    -- the end of the pass line (Phase 5, gate 04's `hotfixRule`)
+    let kept := ((r.findings.find? fun f => f.check == .hypothesesUsed && f.status == .pass).map fun f =>
+      ((f.message.splitOn "(except in ").getD 1 "").splitOn "kept unused on purpose" |>.headD "").getD ""
+    let x := (((m.text.splitOn "`").getD 1 "").splitOn "`").headD ""
+    let note := if m.severity == "warning" && (linterName? m.text) == some "unusedVariables" && !x.isEmpty &&
+        (kept.splitOn s!"`{x}`").length > 1 then s!"\n  (expected: this exercise keeps `{x}` unused on purpose)" else ""
+    s!"{r.file}:{m.range.line}:{m.range.col}: {m.severity}: {text}{note}"
 
 /-- Is this the result of a plain course file (a demo or an example), not of an item? -/
 def ItemResult.plain (r : ItemResult) : Bool := (ItemId.parse? r.id).isNone

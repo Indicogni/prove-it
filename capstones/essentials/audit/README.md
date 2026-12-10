@@ -15,7 +15,7 @@ Both options end here. In lesson 12-06 you audited pull requests from teammates.
 
 ## What to do
 
-1. **Read once, then run.** Elaborating a Lean file runs code, so read the package once before you check it (`BRIEF.md`, "What a pass means"): both files, looking only for something that runs code while Lean elaborates it, such as `#eval`, `initialize`, `run_cmd`, `macro` or `import Lean`. Then, before you study the proofs, run both commands on the package's Lean file from the repository root, and read the whole output of each, warnings included:
+1. **Read once, then run.** Elaborating a Lean file runs code, so read the package once before you check it (`BRIEF.md`, "What a pass means"): both files, looking only for something that runs code while Lean elaborates it, such as `#eval`, `initialize`, `run_cmd`, `macro` or `import Lean`. Then, in the dev container or a codespace, before you read the proofs closely, run both commands on the package's Lean file from the repository root, and read the whole output of each, warnings included:
 
    ```sh
    ./prove check capstones/essentials/impl/agent-handoff/Clock.lean

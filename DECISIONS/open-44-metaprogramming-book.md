@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-44 Citing "Metaprogramming in Lean 4" in Read-more lines
 
-Status: open (owner, to confirm). Filed 2026-12-08 by the chapter 44 fixer, round 1. Not blocking.
+Status: open: "Request", owner, confirm the reference. Filed 2026-12-08 by the chapter 44 fixer, round 1.
 
 ## Evidence
 

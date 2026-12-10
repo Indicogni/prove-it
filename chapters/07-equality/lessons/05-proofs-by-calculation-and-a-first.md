@@ -135,7 +135,7 @@ theorem square_of_sum (a b : Nat) :
 - Every link after the first starts with `_`, "the right side of the previous link", so you never write a term twice; the `_`s line up under each other.
 - A reason is a proof of that link alone. Written `by`, it is a tactic block, here on its own line and indented further than the `_`.
 
-`calc` also works as a whole proof term, with no `by` in front, and each reason can be a term. `demos/CalcLayout.lean` has a complete one, with three links on three lines:
+`calc` also works as a whole proof term, with no `by` in front, and a reason can be a term (`demos/CalcLayout.lean`):
 
 ```lean
 theorem term_chain (a b c : Nat) (h : b + a = c) : a + b + 0 = c :=
@@ -144,7 +144,7 @@ theorem term_chain (a b c : Nat) (h : b + a = c) : a + b + 0 = c :=
     _ = c := h
 ```
 
-The reasons in `square_of_sum` are library equations of the kind {{lesson 07-02}} taught you to read by name. {{name Nat.mul_comm}} swaps the two factors of a product, and {{name Nat.mul_add}} (from 07-02) spreads a product over the sum on its right. Its partner spreads a product over the sum on its left, and this lesson introduces it; its card, pinned in `demos/PrintEquality.lean`:
+The reasons in `square_of_sum` are library equations, read by name as in {{lesson 07-02}}. {{name Nat.mul_comm}} swaps the two factors of a product, and {{name Nat.mul_add}} spreads a product over the sum on its right. Its partner, new here, spreads a product over the sum on its left (`demos/PrintEquality.lean`):
 
 ```lean
 /-- info: Nat.add_mul (n m k : Nat) : (n + m) * k = n * k + m * k -/
@@ -164,7 +164,7 @@ This is the calculational style you already use: a chain of equalities, each wit
 
 ### Every link is checked
 
-Lean treats each link as a separate goal. Step through the lab to the second reason: the goal is not the theorem, it is that link alone.
+Each link is a separate goal. Step through the lab to the second reason: the goal is that link alone.
 
 :::state 07-equality/examples/SquareOfSum@q2 before
 
@@ -187,7 +187,7 @@ example (a b c : Nat) : a + b + c = c + b + a := by
     _ = c + b + a := by rw [Nat.add_assoc]
 ```
 
-The target in the message is the middle link, `c + (a + b) = c + (b + a)`, not the theorem. When every link is proved, Lean joins them and compares the result with the goal: the first term must be the goal's left side and the last term its right side, up to computation, as with `change`. A chain that stops one link short leaves the rest as a goal tagged `calc.step`, as reveal b showed. Both chains on one goal, as a tree: solid, the chain with every link (`demos/CalcChainTree.lean`), which closes the goal; dashed, the chain one link short, which leaves `c + (b + a) = c + b + a` open.
+The target in the message is the middle link, `c + (a + b) = c + (b + a)`, not the theorem. When every link is proved, Lean joins them and compares the result with the goal: the first term must be the goal's left side and the last term its right side, up to computation, as with `change`. A chain that stops one link short leaves the rest as a goal tagged `calc.step`, as reveal b showed. The tree shows both chains on one goal: the solid one, with every link (`demos/CalcChainTree.lean`), closes it; the dashed one, a link short, leaves `c + (b + a) = c + b + a` open.
 
 :::tree 07-equality/demos/CalcChainTree dead=07-equality/demos/CalcEveryLink@k1
 :::
@@ -232,10 +232,8 @@ theorem three_lengths (xs ys zs : List Nat) :
 
 At the second link, the pattern `(?as ++ ?bs).length` first matches the length of the whole join, so the inner `(ys ++ zs).length` waits for the third link.
 
-In the card of {{name List.length_append}} the lists sit in braces, `{as bs : List α}`: Lean fills them itself, from the match. To choose them, name them: `List.length_append (as := ys)`.
-
 :::deeper
-Handed over in order, the way {{lesson 07-02}} gave `Nat.add_comm a b` its numbers, braced arguments are refused (`demos/JoinLengths.lean`):
+In the card of {{name List.length_append}} the lists sit in braces, `{as bs : List α}`: Lean fills them itself, from the match. To choose them, name them: `List.length_append (as := ys)`. Handed over in order, the way {{lesson 07-02}} gave `Nat.add_comm a b` its numbers, braced arguments are refused (`demos/JoinLengths.lean`):
 
 ```lean src=chapters/07-equality/demos/JoinLengths.lean
 /--
@@ -261,7 +259,7 @@ example (xs ys : List Nat) : (xs ++ ys).length = xs.length + ys.length := by
 
 ### `omega`: a closer for linear arithmetic
 
-The last link of `square_of_sum` has no product left to multiply out: it only regroups and counts the two copies of `a * b`. A tactic that does such bookkeeping is {{tactic omega}}. In this course it is a **declared black box**: you learn what it proves and what it refuses now, and {{lesson 10-02}} shows how it works inside.
+The last link of `square_of_sum` has no product left to multiply out: it only regroups and counts the two copies of `a * b`. A tactic that does such bookkeeping is {{tactic omega}}. For now it is a **declared black box**: you learn what it proves and refuses; {{lesson 10-02}} opens it.
 
 `omega` proves goals in **linear arithmetic** over `Nat` and `Int`: unknowns are only added, subtracted (with `Nat`'s truncated subtraction of {{lesson 01-02}} or {{lesson 01-00}}, where `2 - 5` is `0`), compared, and multiplied, divided (`/`, flooring) or taken modulo (`%`, read "mod") by fixed numbers, never multiplied by each other. Facts of that kind may be joined by "and", "or", "not" and "implies", and `omega` uses every such hypothesis in the context. All of these close, in `demos/OmegaTerritory.lean`:
 
@@ -275,7 +273,7 @@ example (n : Nat) : n % 2 = 0 ∨ n % 2 = 1 := by omega
 example (x : Nat) (h : 0 < x) : x - 1 + 1 = x := by omega
 ```
 
-Remove the hypothesis `h` from the last one and `omega` refuses: the claim is false at `x = 0`, where `0 - 1` is `0`. The same file pins that refusal.
+Remove the hypothesis `h` from the last one and `omega` refuses: the claim is false at `x = 0`, where `0 - 1` is `0`. The same file pins it.
 
 What about a product of two unknowns? `omega` treats it as an **atom**: a single unknown number about which it knows nothing, not even that it is a product. An atom that is only added and compared is fine:
 
@@ -289,7 +287,7 @@ Both copies of `x * y` are the same atom, so this is "an unknown above 5, plus o
 :::figure I47 caption="What you're looking at: omega treats each product of unknowns as one atom, an unknown it never looks inside. It adds and compares atoms, so x * y and y * x are two atoms with nothing linking them." misread="`omega` knows multiplication"
 
 :::read-the-error 07-equality/demos/OmegaProducts
-- Lean underlines `omega` itself, line {{fact 07-equality/demos/OmegaProducts first_error_line}} of the file. The goal statement above it is fine; the tactic failed.
+- Lean underlines `omega` itself, line {{fact 07-equality/demos/OmegaProducts first_error_line}}: the tactic failed, not the statement above it.
 - "omega could not prove the goal" says that `omega` failed, not that the goal is false. "A possible counterexample may satisfy the constraints": it could not rule out numbers that make the goal false. The indented lines are what such numbers would satisfy.
 - The lines under "where" say what each of `omega`'s letters stands for: here, one product each. The letters name atoms, not your variables. `↑` is read "cast": `omega` works in `Int`, and `↑x` is the natural number `x` seen as an integer. Nothing links the two atoms.
 - The real cause: the goal is true, but not linear; the same product is written in two orders. The fix is to write both in one order first. `demos/OmegaProductsFixed.lean` does it with `rw [Nat.mul_comm]`, which closes this goal outright, and inside a longer linear goal leaves one atom for `omega` to finish with.
@@ -297,10 +295,30 @@ Both copies of `x * y` are the same atom, so this is "an unknown above 5, plus o
 
 ### Rewrite first, then `omega`
 
-Now the two tools meet. Give `omega` the whole square of a sum, and it refuses (`demos/OmegaTerritory.lean` pins the message): its list of atoms has one entry for each product, and the last is the whole square, `(a + b) * (a + b)`. The `calc` chain of `square_of_sum` does the part `omega` cannot: its first three links multiply out the products with `rw`, and put `b * a` into the same order as `a * b`. What reaches the last link mentions three atoms, `a * a`, `a * b` and `b * b`, and is linear in them, so `omega` closes it. That is the working pattern of this lesson: **rewrite until the products are spread out and written the same way, then let `omega` finish the linear part.**
+Now the two tools meet. Given the whole square of a sum, `omega` refuses (`demos/OmegaTerritory.lean` pins the message): to it, the square `(a + b) * (a + b)` is one more atom. The `calc` chain of `square_of_sum` does the part `omega` cannot: its first three links multiply out the products with `rw`, and put `b * a` into the same order as `a * b`. What reaches the last link mentions three atoms, `a * a`, `a * b` and `b * b`, and is linear in them, so `omega` closes it. That is the working pattern of this lesson: **rewrite until the products are spread out and written the same way, then let `omega` finish the linear part.**
+
+### Chains of inequalities
+
+A link may use `≤` ("at most") or `<` ("less than") as well as `=`. Lean joins the links two at a time: an `=` link keeps the other link's relation, two `≤` links give `≤`, and one `<` link makes the whole chain `<`, since a strict gap survives the other steps. In `demos/CalcMixedRelations.lean` each hypothesis is exactly its link:
+
+```lean
+example (a b c d : Nat) (h1 : a = b) (h2 : b < c) (h3 : c ≤ d) : a < d := by
+  calc a = b := h1
+    _ < c := h2
+    _ ≤ d := h3
+```
+
+A link is rarely a hypothesis as it stands. Below, the `≤` link is `2 * x ≤ 2 * y` and `h` is `x ≤ y`, so `exact h` does not fit: a reason proves its own link. The link is linear, and `omega` uses the hypotheses in the context:
+
+```lean
+example (x y : Nat) (h : x ≤ y) : x + x ≤ 2 * y := by
+  calc x + x
+      = 2 * x := by omega
+    _ ≤ 2 * y := by omega
+```
 
 :::two-handed math name="the square of a sum"
-For natural numbers `a` and `b`, `(a + b)² = a² + 2ab + b²`. `examples/SquareOfSum.lean` proves it with the four-link chain shown in this lesson: {{name Nat.add_mul}}, then {{name Nat.mul_add}} twice, then `Nat.mul_comm b a` to put the product `b * a` into the order of `a * b`, and `omega` for the regrouping. Remove the {{name Nat.mul_comm}} link and `omega` sees `a * b` and `b * a` as two atoms, and refuses: `demos/SquareWithoutSwap.lean` pins its message.
+For natural numbers `a` and `b`, `(a + b)² = a² + 2ab + b²`. `examples/SquareOfSum.lean` proves it with the four-link chain of the lab: three links of rewrites, then `omega` for the regrouping. Remove the {{name Nat.mul_comm}} link and `omega` sees `a * b` and `b * a` as two atoms, and refuses: `demos/SquareWithoutSwap.lean` pins its message.
 :::
 
 :::two-handed code name="the record address"

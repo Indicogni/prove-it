@@ -2,3 +2,4 @@
 elaborated: no errors
 chapters/45-proofs-in-an-ai-world/exercises/03-ex2-audit-and-repair/audit/Clip.lean:59:50: warning: Variable name `h` is not explicitly referenced.
 as expected: linter unusedVariables
+  advice: hypothesis `h` of `above_clip` is never used: check that the hypotheses can all hold together (12-02) (line 59)

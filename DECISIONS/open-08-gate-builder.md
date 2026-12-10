@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08 Gate builder: what Gate 08, its twin, the review, the Mixed item and 08-ai1 wait on
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (integrator). Not blocking beyond `DECISIONS/open-08-integrator-requests.md` §1 and §2, which already hold the rows. Recorded 2026-12-01 by the chapter 08 gate builder.
+Status: resolved 2026-12-01 ("Integrator resolution (2026-12-01)"). Recorded 2026-12-01 by the chapter 08 gate builder.
 
 ## 1. `--reference` refusals, item by item
 

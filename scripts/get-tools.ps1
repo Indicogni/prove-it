@@ -11,6 +11,8 @@
 param([switch]$Math)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+# Windows PowerShell 5.1 offers TLS 1.0 by default, which GitHub refuses
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $root = Split-Path -Parent $PSScriptRoot
 $tools = Join-Path $root '.tools'
@@ -48,7 +50,9 @@ if (Test-Path $elan) {
     Get-Verified (Get-Lock 'elan.windows-x64.sha256') $zip (Get-Lock 'elan.windows-x64.url')
     $unpack = Join-Path $tools 'elan.unpack'
     if (Test-Path $unpack) { Remove-Item -Recurse -Force $unpack }
-    Expand-Archive -Path $zip -DestinationPath $unpack
+    New-Item -ItemType Directory -Force -Path $unpack | Out-Null
+    tar.exe -xf $zip -C $unpack
+    if ($LASTEXITCODE -ne 0) { throw "tar could not unpack $zip" }
     $env:ELAN_HOME = $elanHome
     & (Join-Path $unpack 'elan-init.exe') -y --no-modify-path --default-toolchain none
     if ($LASTEXITCODE -ne 0) { throw 'elan-init failed' }
@@ -69,7 +73,10 @@ if (Test-Path $lean) {
     Get-Verified (Get-Lock 'lean.windows-x64.zip.sha256') $zip (Get-Lock 'lean.windows-x64.zip.url')
     $unpack = Join-Path $elanHome "toolchains\.unpack-$PID"
     if (Test-Path $unpack) { Remove-Item -Recurse -Force $unpack }
-    Expand-Archive -Path $zip -DestinationPath $unpack
+    New-Item -ItemType Directory -Force -Path $unpack | Out-Null
+    # tar.exe (bsdtar, in Windows 10 and later) unpacks the toolchain in seconds; Expand-Archive takes minutes
+    tar.exe -xf $zip -C $unpack
+    if ($LASTEXITCODE -ne 0) { throw "tar could not unpack $zip" }
     $top = Get-ChildItem -Directory $unpack | Select-Object -First 1
     if (-not (Test-Path (Join-Path $top.FullName 'bin\lean.exe'))) { throw 'the archive did not contain bin\lean.exe' }
     Move-Item $top.FullName $tc
@@ -89,5 +96,11 @@ if ($Math) {
     try { & (Join-Path $elanHome 'bin\lake.exe') exe cache get; if ($LASTEXITCODE -ne 0) { throw 'lake exe cache get failed' } } finally { Pop-Location }
 }
 
-Write-Host "get-tools: make sure $elanHome\bin is on your PATH."
-Write-Host 'get-tools: done. Next: .\prove.ps1 doctor'
+# put elan's bin folder on the user PATH, so that every new terminal finds lean and lake
+$elanBin = Join-Path $elanHome 'bin'
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+if (-not (($userPath -split ';') -contains $elanBin)) {
+    [Environment]::SetEnvironmentVariable('Path', $(if ($userPath) { "$elanBin;$userPath" } else { $elanBin }), 'User')
+    Write-Host "get-tools: added $elanBin to your user PATH"
+}
+Write-Host 'get-tools: done. Close and reopen the terminal, then run: .\prove.cmd doctor'

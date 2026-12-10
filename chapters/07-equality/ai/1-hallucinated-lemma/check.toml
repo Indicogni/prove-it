@@ -5,7 +5,6 @@
 # error is "Did not find an occurrence of the pattern ?n + 0" (kind rewrite-no-occurrence). Round-2
 # rework: the item used to cite the nonexistent `Nat.zero_add'`; until the kind landed
 # (DECISIONS/open-07-engine-requests.md §6) the assistant wrote `exact Nat.add_zero e.eval`.
-# Reference: `rw [Nat.zero_add]`; `exact Nat.zero_add e.eval` is an equally honest repair.
 # Policy lesson 07-02 (README front matter), so `omega` (07-05) is refused here.
 expect     = "error rewrite-no-occurrence"
 goal       = "pass"

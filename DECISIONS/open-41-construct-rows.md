@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41 Schedule rows and registry entries chapter 41 needs
 
-Status: open (integrator: schedule rows and `chapter.json`; engine owner: registry entries where a name has none). §1 is **blocking** for Gate 41, its twin and every 41-00 and 41-03 item on the `mastery-math` path; §2 to §4 are blocking for the items of 41-02 to 41-04 that write the names. Recorded 2026-12-08 by the chapter 41 lead.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 41 lead.
 
 ## Evidence
 

@@ -33,6 +33,10 @@ structure CheckOpts where
   reference : Bool := false
   deriving Repr, Inhabited
 
+/-- What to do instead of checking a copy of an item (Phase 5). -/
+def copyWayForward (id : String) : String :=
+  s!"Edit the item in place (`git restore` undoes it), or copy the whole course and run ./prove check {id} --root <copy>"
+
 /-- Step 1: the protected header, decoded strictly. -/
 def loadHeader (p : FilePath) : IO CheckConfig := do
   match ← CheckConfig.load p with
@@ -110,6 +114,42 @@ def fragmentLessonSpans (text : String) : Array ((Nat × Nat) × String) := Id.r
 
 #guard fragmentLessonSpans "x\n-- @lesson 05-06\n/-- info: a -/\n#guard_msgs in\n#print axioms t\n\n-- @lesson 05-03\ntheorem u : True := trivial\n" ==
   #[((3, 5), "05-06")]
+
+/-- One lesson of `a|b|c` (a remediation tag with alternatives): the first on `onPath`, else the
+first written. -/
+def pickLesson (onPath : Array String) (l : String) : String :=
+  let alts := (l.splitOn "|").map Text.trim
+  (alts.find? onPath.contains).getD (alts.headD l)
+
+#guard pickLesson #["10-01", "10-02"] "10-05|10-01" == "10-01" && pickLesson #[] "10-05|10-01" == "10-05" &&
+  pickLesson #["10-05"] "10-05" == "10-05"
+
+/-- Every step of the learner's recorded path (all its ways through), for `pickLesson`. -/
+def pathSteps (c : Ctx) (k : Course) : IO (Array String) := do
+  let (name, _) ← loadPathChoice c
+  return match k.expand name with
+    | .ok vs => vs.flatMap id
+    | .error _ => #[]
+
+/-- `((first, last), message)` for each `-- @msg <text>` line of a hidden fragment: the lines from
+the one after the tag to the last before the next blank line or `-- @msg` (1-based, in the fragment).
+Check 16 prints the message in place of the failing check's source (Phase 5: a learner read
+"`isPrime (secondPoly firstFailure) == false` is false" before `==` was taught). Put the tag above
+the check's `-- @lesson` line. -/
+def fragmentMsgSpans (text : String) : Array ((Nat × Nat) × String) := Id.run do
+  let lines := Text.splitLines text
+  let mut out := #[]
+  for h : i in [0:lines.size] do
+    let some m := Text.dropPrefix? (Text.trim lines[i]) "-- @msg " | continue
+    let mut last := i + 1
+    while last + 1 < lines.size && !Text.isBlank lines[last + 1]! &&
+        !(Text.trim lines[last + 1]!).startsWith "-- @msg " do
+      last := last + 1
+    out := out.push ((i + 2, last + 1), Text.trim m)
+  return out
+
+#guard fragmentMsgSpans "x\n-- @msg at your n the value is prime\n-- @lesson 00-01\n#guard f n == false\n\ny\n" ==
+  #[((3, 4), "at your n the value is prime")]
 
 /-- The lines the learner wrote (check 12 polices only these): each GAP body of the learner file
 minus the header lines the challenge keeps. `none` (police every learner line) when a scan fails;
@@ -280,7 +320,7 @@ output. `lessons` were read from the hidden fragment before any learner code ran
 def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (role : String)
     (lessons : Array (String × String)) (lessonSpans : Array ((Nat × Nat) × String))
     (exempt : Array String := #[]) (plan? : Option MutationPlan := none) (libs : Array String := #[])
-    (hiddenRef : Bool := false) :
+    (hiddenRef : Bool := false) (msgSpans : Array ((Nat × Nat) × String) := #[]) :
     IO (ProcResult × Option GradeReport) := do
   let req : GradeRequest := {
     v := gradeSchemaVersion, itemId := toString f.id, role, wsDir := ws.dir.toString,
@@ -293,7 +333,7 @@ def gradeClean (c : Ctx) (ws : Workspace) (cfg : CheckConfig) (f : ItemFiles) (r
     allowedImports := cfg.importRoots f.pkg ++ libs, libModules := libs, allowedAxioms := cfg.allowedAxioms,
     axiomsByName := cfg.axiomsByName.map fun (n, a) => (n, a.allowed),
     hypothesesAllUsed := cfg.hypothesesChecked, hypothesesOff := cfg.hypothesesOff,
-    witnessApplies := cfg.witnessApplies, lessons, lessonSpans, exempt,
+    witnessApplies := cfg.witnessApplies, lessons, lessonSpans, msgSpans, exempt,
     mutants := (plan?.map (·.rows)).getD #[], mutationSpec := (plan?.map (·.specFull)).getD "",
     mutationImpl := (plan?.map (·.implShort)).getD "", mutationProblems := (plan?.map (·.problems)).getD #[],
     forbidVocab := (plan?.map (·.forbid)).getD #[], vocabularyDeny := cfg.vocabularyDeny, vocabularyByName := cfg.vocabularyByName,
@@ -425,6 +465,60 @@ def cliChecks (pol : Option (Except String Grade.PolicyInput)) (graded : WorkerO
   | none => #[]
   | some (.ok inp) => Grade.checkPolicy inp graded
   | some (.error e) => #[Finding.mk' .policy .fail e]
+
+/-- The Mathlib module that defines a course tactic, for the narrow-imports advice. -/
+def tacticModule : String → Option String
+  | "ring" | "ring_nf" => some "Mathlib.Tactic.Ring"
+  | "linarith" | "nlinarith" => some "Mathlib.Tactic.Linarith"
+  | "norm_num" => some "Mathlib.Tactic.NormNum"
+  | "positivity" => some "Mathlib.Tactic.Positivity"
+  | "field_simp" => some "Mathlib.Tactic.FieldSimp"
+  | "gcongr" => some "Mathlib.Tactic.GCongr"
+  | "interval_cases" => some "Mathlib.Tactic.IntervalCases"
+  | "use" => some "Mathlib.Tactic.Use"
+  | _ => none
+
+/-- A core Lean name that does the job of a Mathlib name a narrow import leaves out. -/
+def coreAlternative : String → Option String
+  | "dvd_add" => some "Nat.dvd_add" | "mul_pow" => some "Nat.mul_pow" | "pow_succ" => some "Nat.pow_succ"
+  | "add_comm" => some "Nat.add_comm" | "mul_comm" => some "Nat.mul_comm" | "add_mul" => some "Nat.add_mul"
+  | "mul_add" => some "Nat.mul_add" | "pow_two" => some "Nat.pow_two"
+  | _ => none
+
+/-- A name or tactic Lean does not know in this file but the course introduces: say that the file's
+imports leave it out, name them, and a core alternative where there is one (Phase 5: gate 33's
+`ring`, gate 36's `mul_pow`, CP3-M's `dvd_add` read as bare "unknown" errors). -/
+def importAdvice (pol : Option (Except String Grade.PolicyInput)) (w : WorkerOutput) : Array Finding :=
+  match pol with
+  | some (.ok inp) =>
+    -- a math-package file only: a core file cannot add imports
+    if !w.imports.any (·.startsWith "Mathlib") then #[] else
+    let imports := ", ".intercalate ((w.imports.filter (· != "Init")).toList.map (s!"`{·}`"))
+    let lessonOf := fun (is : Array Intro) => ((is.map (·.lesson)).toList.headD "")
+    (w.errors .learner).filterMap fun m => do
+      if let some x := unknownIdent? m.text then
+        let short := (x.splitOn ".").getLastD x
+        let es := inp.constructs.entries.filter fun e => e.constant.any fun k => k == x || k.endsWith ("." ++ x)
+        let alt := (coreAlternative short).map (s!"; core Lean has `{·}`, which needs no import") |>.getD ""
+        guard (!es.isEmpty || !alt.isEmpty)
+        let what := if es.isEmpty then s!"`{x}` comes from Mathlib" else
+          s!"`{x}` is a course name ({lessonOf (es.flatMap (·.introducedBy))})"
+        return Finding.mk' .builds .fail s!"{what}, but this file's imports do not provide it; its imports are {imports}{alt}"
+          (line := some m.range.line)
+      guard (m.text == "unknown tactic")
+      let line := inp.source[m.range.line - 1]?.getD ""
+      -- the word at the error's column (the column can sit inside it or on the spaces before it)
+      let isW := fun (ch : Char) => ch.isAlphanum || ch == '_'
+      let cs := line.toList
+      let start := (cs.take m.range.col).reverse.takeWhile isW |>.length
+      let word := String.ofList (((cs.drop (m.range.col - start)).dropWhile (· == ' ')).takeWhile isW)
+      let es := inp.tactics.entries.filter (·.id == word)
+      guard !es.isEmpty
+      let mod := (tacticModule word).map (s!"`{·}`") |>.getD "the Mathlib module that defines it"
+      return Finding.mk' .builds .fail
+        s!"`{word}` is a course tactic ({lessonOf (es.flatMap (·.introducedBy))}), but this file does not import {mod}; its imports are {imports}"
+        (line := some m.range.line)
+  | _ => #[]
 
 def headerDecls (cfg : CheckConfig) : Array String :=
   cfg.locked.map ("theorem " ++ ·) ++ cfg.learnerDefs.map ("def " ++ ·) ++ cfg.learnerStatements.map ("statement " ++ ·)
@@ -768,8 +862,12 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
   let ranges := policedRanges learner solution
   let pol ← policyFor c k cfg f lesson learner ranges
   let frags ← appendedFragments cfg f
-  let lessons := frags.flatMap fragmentLessons
-  let lessonSpans := frags.flatMap fragmentLessonSpans
+  -- `-- @lesson 10-05|10-01`: the first of the alternatives on the learner's path (Phase 5: gate
+  -- 10 pointed math-express learners to 10-05, which that path skips)
+  let onPath ← pathSteps c k
+  let lessons := (frags.flatMap fragmentLessons).map fun (d, l) => (d, pickLesson onPath l)
+  let lessonSpans := (frags.flatMap fragmentLessonSpans).map fun (r, l) => (r, pickLesson onPath l)
+  let msgSpans := frags.flatMap fragmentMsgSpans
   -- mutation (check 17): the reference run and the probes, from course text, before learner code
   let plan? ← match cfg.mutation with
     | some m => some <$> planMutation c cfg f m solution frags
@@ -842,7 +940,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     -- a file whose header did not parse has no `.olean` to grade; the parse error says why
     let (rr, report) ← if graded.headerOk && !graderChanged then
         gradeClean c ws cfg f (if opts.reference then "reference" else "learner") lessons lessonSpans exemptSlots plan?
-          (mods.map (·.1)) (!refPinned.isEmpty)
+          (mods.map (·.1)) (!refPinned.isEmpty) msgSpans
       else pure ({ exitCode := some 0, stdout := "", stderr := "", elapsedMs := 0 }, none)
     let changedAfter ← restorePinned pinned
     let cleanFs := match report with
@@ -870,7 +968,7 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
         Finding.mk' .policy .fail s!"this exercise asks for current names, with no deprecation warning: {(m.text.splitOn "\n").headD ""}" (line := some m.range.line)
     -- `names_used` and `constructs_deny_types` read the live constants the clean process reported
     let pol := pol.map (·.map fun inp => { inp with uses := (report.map (·.uses)).getD #[] })
-    let cliFs := nodeFs ++ cliChecks pol graded ++ simpFs
+    let cliFs := nodeFs ++ cliChecks pol graded ++ simpFs ++ importAdvice pol graded
     let rows := (report.map (·.axioms)).getD #[]
     -- in starter state the hidden suite's theorems are not the learner's: their axioms never enter
     -- the shipped `expect`, which would show hidden names (open-44-gate-requests §5)
@@ -922,7 +1020,23 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
       -- a learner `Classical.choose`/`Classical.epsilon` is named as the cause (open-41-engine-requests §7)
       let chooser := graded.constants.find? fun k => k.part == .learner && nameMatches d k.decl &&
         ["Classical.choose", "Classical.epsilon", "Classical.indefiniteDescription", "Classical.choice"].contains k.name
-      if classical && usesOmega && !other then
+      -- reached through a declaration of the file (the grader names it): the step in that
+      -- declaration that brings it in, with its line (Phase 5)
+      let via := ((f.message.splitOn "` uses `").getD 1 "").splitOn "`" |>.headD ""
+      let viaTs := graded.tactics.filter fun t => t.part == .learner && !via.isEmpty &&
+        (t.decl == via || t.decl.endsWith ("." ++ via))
+      let viaStep := viaTs.find? fun t => t.kind == "Lean.Parser.Tactic.omega" ||
+        ["by_cases", "by_contra", "Classical"].any fun w => (t.text.splitOn w).length > 1
+      if classical && (f.message.splitOn "whose proof brings in classical reasoning").length > 1 then
+        match viaStep with
+        | some t =>
+          let word := ((t.text.splitOn " ").headD t.text)
+          let why := if t.kind == "Lean.Parser.Tactic.omega" then
+              "`omega` uses it when the goal is not plain arithmetic: split the goal first, or write `exfalso` before `omega`"
+            else s!"`{word}` on a proposition with no decision procedure uses it: case on the hypotheses you have instead"
+          { f with message := s!"{f.message}; in `{via}` it comes from `{word}` (line {t.range.line}): {why}" }
+        | none => f
+      else if classical && usesOmega && !other then
         { f with message := s!"{(f.message.splitOn "the proof uses classical").headD ""}the proof uses classical reasoning (axiom `Classical.choice`), which this exercise does not allow, and here it comes from `omega`, which uses it when the goal is not plain arithmetic (an `∧`, or a goal that is no comparison of numbers): split the goal first (`constructor`, or `⟨by omega, by omega⟩`), or write `exfalso` before `omega` when the hypotheses contradict each other" }
       else if classical && chooser.isSome then
         { f with message := s!"{(f.message.splitOn "the proof uses classical").headD ""}the proof uses classical reasoning (axiom `Classical.choice`), which this exercise does not allow, and here it comes from `{(chooser.map (·.name)).getD ""}`, which picks a value without building it: define the value from the data instead" }
@@ -962,11 +1076,10 @@ def checkFile (c : Ctx) (k : Course) (f : ItemFiles) (cfg : CheckConfig) (opts :
     -- lines: a supplied `#eval` may print the item's answer (open-00-requests §29)
     let inGap := fun (l : Nat) => (scan?.map fun sc => sc.regions.any fun r => r.openLine < l && l < r.closeLine).getD true
     let shown := shown.filter fun m => m.severity != "information" || inGap m.range.line
-    let valueItem := cfg.locked.isEmpty && cfg.kills.isEmpty && cfg.learnerStatements.isEmpty
     finish { base with findings, axioms := axs.filter (· != "sorryAx"), errors := shown,
-                       hideLog := starter && valueItem,
-                       primary := primaryError kinds (graded.errors .learner), progress, observed := obs }
-      #["== grader", rr.stderr]
+                       primary := primaryError kinds (graded.errors .learner), progress, observed := obs,
+                       peakKb := ((report.map (·.peakKb)).getD 0, graded.peakKb) }
+      #["== grader", rr.stderr, s!"peak memory: grader {((report.map (·.peakKb)).getD 0) / 1024} MB, graded worker {graded.peakKb / 1024} MB"]
   finally
     unless opts.keep do ws.remove
 
@@ -1057,7 +1170,7 @@ def checkItem (c : Ctx) (f : ItemFiles) (opts : CheckOpts) : IO (Array ItemResul
   let notes := extra.map (fun n =>
     Finding.mk' .overlay .advice s!"{n} is not part of {f.id}, so it was not checked; move it out of {f.relDir} if it is a scratch file") ++
     f.copies.map fun d =>
-      Finding.mk' .overlay .advice s!"{d} looks like a copy of {f.id}'s folder; it was not checked (the course's folder {f.relDir} was)"
+      Finding.mk' .overlay .advice s!"{d} looks like a copy of {f.id}'s folder; it was not checked (the course's folder {f.relDir} was). {copyWayForward f.id.toString}"
   if let some r0 := rs[0]? then rs := rs.set! 0 { r0 with findings := r0.findings ++ notes }
   -- `meta = "module"`: once no file is in its starter state, the fixtures run on the modules
   if cfg.metaMode == .module && !rs.isEmpty && !rs.any (·.starter) then
@@ -1105,6 +1218,24 @@ theorem t : True := by native_decide
 -- native_decide in a comment
 ").size == 3
 
+/-- Advice for each theorem hypothesis Lean's linter reports unused in a file outside an item (Phase
+5: the evidence command of an audit ended "goal met: pass" with the only signal two lines up). A
+warning counts when it sits on a theorem's statement, before its `:=`. -/
+def unusedHypAdvice (w : WorkerOutput) (text : String) : Array Finding :=
+  let ls := Text.splitLines text
+  let headerOf := fun (d : WDecl) => d.range.map fun r =>
+    let stop := ((List.range (ls.size + 1)).find? fun i => i ≥ r.line && (ls[i - 1]?.getD "").contains ':' &&
+      ((ls[i - 1]?.getD "").splitOn ":=").length > 1).getD r.line
+    (r.line, stop)
+  let heads := (w.learnerDecls.filter (·.kind == "theorem")).filterMap fun d => (headerOf d).map (d.name, ·)
+  (w.learnerMessages.filter fun m => m.severity == "warning" && linterName? m.text == some "unusedVariables").filterMap fun m => do
+    let (d, _) ← heads.find? fun (_, a, b) => a ≤ m.range.line && m.range.line ≤ b
+    let x := (((m.text.splitOn "`").getD 1 "").splitOn "`").headD ""
+    guard !x.isEmpty
+    return Finding.mk' .hypothesesUsed .advice
+      s!"hypothesis `{x}` of `{(d.splitOn ".").getLastD d}` is never used: check that the hypotheses can all hold together (12-02)"
+      (line := some m.range.line)
+
 /-- Elaborate a file that is not part of an item and compare it with its sidecar
 `<Stem>.check.toml` (`expect`), or with `pass` when there is none. -/
 def checkPlainFile (c : Ctx) (path : FilePath) (states : Bool := false) (pkg? : Option Package := none)
@@ -1132,9 +1263,11 @@ def checkPlainFile (c : Ctx) (path : FilePath) (states : Bool := false) (pkg? : 
     -- are examples can declare `expect = "sorry"` (open-33-01-split-mastery §2)
     let obs := if r.timedOut then obs else
       { obs with sorryDecls := obs.sorryDecls ++ ((anonymousSorries w).map (·.2)).filter (!obs.sorryDecls.contains ·) }
+    let text ← IO.FS.readFile path
     let res : ItemResult := {
       id, file := rel, starter := false, target := cfg.expect, observed := obs,
-      met := cfg.expect.satisfiedBy obs, findings := freeFileAdvice (← IO.FS.readFile path) pkg cfg.imports, axioms := axs.filter (· != "sorryAx"),
+      met := cfg.expect.satisfiedBy obs, findings := freeFileAdvice text pkg cfg.imports ++ unusedHypAdvice w text,
+      axioms := axs.filter (· != "sorryAx"),
       errors := w.learnerMessages, log := "", noTheorem := !w.learnerDecls.any (·.kind == "theorem"),
       showInfo := rel.startsWith "my-proofs/" || rel.startsWith "math/my-proofs/" }
     return (res, w)
@@ -1228,10 +1361,10 @@ partial def jobsUnder (c : Ctx) (dir : FilePath) (fixtures : Bool := false) : IO
         let cs := if cs.headD "" == "math" then cs.drop 1 else cs
         let ch := (String.ofList ((cs.getD 1 "").toList.take 2)).toNat?
         let like := (copyOf? ch ((rel.splitOn "/").getLastD "")).map (s!" of {·}") |>.getD " of an item folder"
-        return #[.skipped s!"{rel} looks like a copy{like}; it was not checked"]
+        return #[.skipped s!"{rel} looks like a copy{like}; it was not checked. {copyWayForward ((copyOf? ch ((rel.splitOn "/").getLastD "")).getD "<ID>")}"]
     let item ← match ← resolveItem c.layout id with
       | .ok f => pure (if f.dir.normalize == dir.normalize then #[Job.item f]
-          else #[.skipped s!"{rel} looks like a copy of {id}; it was not checked (the course's folder {f.relDir} was)"])
+          else #[.skipped s!"{rel} looks like a copy of {id}; it was not checked (the course's folder {f.relDir} was). {copyWayForward id.toString}"])
       | .error _ => pure #[]
     let twin ← if ← (dir / "twin").isDir then jobsUnder c (dir / "twin") fixtures else pure #[]
     -- `check --all` and `dev facts` also run the fixtures inside an item folder (an AI item's
@@ -1382,6 +1515,83 @@ def parMap {α β : Type} (jobs : Nat) (xs : Array α) (f : α → IO β) : IO (
     i := i + n
   return out
 
+/-- The item a single `.lean` file outside every item folder is a copy of: a learner file of an item
+folder with the same file name, or else with the same first `namespace`. `some none` when the file
+has GAP regions but no item matches; `none` when it has no GAP region (or a sidecar, or is a
+solution). -/
+partial def copiedItem? (c : Ctx) (p : FilePath) : IO (Option (Option String)) := do
+  let rel := relOf c p
+  if (rel.splitOn "/").contains "solutions" || (← (p.withExtension "check.toml").pathExists) then return none
+  let text ← IO.FS.readFile p
+  let some sc := (Gap.scan text).toOption | return none
+  if sc.regions.isEmpty then return none
+  let nsOf := fun (t : String) => (Text.splitLines t).findSome? fun l =>
+    match Grade.codeTokens l |>.toList with
+    | "namespace" :: n :: _ => some n
+    | _ => none
+  let ns := nsOf text
+  let name := p.fileName.getD ""
+  let mut byName : Array String := #[]
+  let mut byNs : Array String := #[]
+  let rec walk (d : FilePath) (acc : Array FilePath) : IO (Array FilePath) := do
+    let mut acc := acc
+    for n in ← listDir d do
+      if n.startsWith "." || n == "solutions" then continue
+      let q := d / n
+      if ← q.isDir then acc ← walk q acc
+      else if n.endsWith ".lean" && (← (d / "check.toml").pathExists) then acc := acc.push q
+    return acc
+  let mut files := #[]
+  for top in ["chapters", "checkpoints", "capstones", "drills", "math/chapters", "math/checkpoints", "math/drills"] do
+    if ← (c.layout.root / top).isDir then files ← walk (c.layout.root / top) files
+  for q in files do
+    if q.normalize == p.normalize then continue
+    let some id := (q.parent.map (relOf c ·)) >>= itemIdOfRel? | continue
+    let sameNs := ns.isSome && nsOf (← IO.FS.readFile q) == ns
+    if q.fileName == some name && (ns.isNone || sameNs) then byName := byName.push id
+    else if sameNs then byNs := byNs.push id
+  return some ((byName ++ byNs)[0]?)
+
+/-- A single file with GAP regions outside its item folder is never "goal met": the item's hidden
+checks, statement lock and policy did not run on it (Phase 5: a copy of 00-01-ex1 with a wrong
+answer printed "goal met: pass"). -/
+def markCopy (c : Ctx) (p : FilePath) (r : ItemResult) : IO ItemResult := do
+  -- a module file below its own item folder (`capstones/audit-tool/tool/Audit/Attr.lean`) is
+  -- part of that item, not a copy
+  if (← (p.withExtension "check.toml").pathExists) || ((relOf c p).splitOn "/").contains "solutions" then return r
+  let rec owner (d : FilePath) : Nat → IO (Option String)
+    | 0 => return none
+    | n + 1 => do
+      if d.normalize == c.layout.root.normalize then return none
+      if ← (d / "check.toml").pathExists then return itemIdOfRel? (relOf c d)
+      match d.parent with
+      | some q => owner q n
+      | none => return none
+  if (← copiedItem? c p).isSome then
+    if let some id ← owner ((p.parent.getD ".").parent.getD ".") 8 then
+      return { r with met := false, note := some s!"not graded on its own: this file is part of {id}; run ./prove check {id}" }
+  let some id? ← copiedItem? c p | return r
+  let note := match id? with
+    | some id => s!"not graded: this is a copy of {id}; its hidden checks, statement lock and policy were not run. Run ./prove check {id} (the copy is for `#eval` experiments only)"
+    | none => "not graded: this file has GAP regions, so it is a copy of an exercise; its hidden checks, statement lock and policy run only on the exercise itself: run ./prove check <ID>"
+  return { r with met := false, note := some note }
+
+/-- The last line of a check of an item with several files: `<ID>: done`, or `<ID>: not done (…)`
+naming each file that is not done. -/
+def itemSummary (id : String) (rs : Array ItemResult) : String :=
+  let left := rs.filterMap fun r =>
+    let name := (r.file.splitOn "/").getLastD r.file
+    if r.met && !r.starter then none
+    else if r.file.endsWith ".toml" then
+      let n := if r.starter then r.decls.size else (r.findings.filter fun x => x.message.endsWith "has no answer yet").size
+      some (if n > 0 then s!"{name}: {n} question{if n == 1 then "" else "s"} unanswered" else s!"{name}: an answer does not match yet")
+    else some s!"{name}: {if r.starter then "GAP regions not filled yet" else "goal not met"}"
+  if left.isEmpty then s!"{id}: done" else s!"{id}: not done ({"; ".intercalate left.toList})"
+
+#guard itemSummary "07-05-ex3" #[{ id := "07-05-ex3", file := "a/T.lean", starter := false, target := .pass, observed := {}, met := true, findings := #[], log := "" },
+  { id := "07-05-ex3", file := "a/ANSWERS.toml", starter := true, target := .pass, observed := {}, met := true, findings := #[], log := "", decls := #["x", "y"] }] ==
+  "07-05-ex3: not done (ANSWERS.toml: 2 questions unanswered)"
+
 /-- Run jobs, print each result, and return the combined exit code and the results. The same item
 reached twice (a chapter check that walks a copy) is checked once. -/
 def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO (UInt32 × Array ItemResult) := do
@@ -1399,7 +1609,7 @@ def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO (UInt32 × Arra
   let pool ← if jobs.any isMath then pure (((← IO.getEnv "PROVE_MATH_JOBS").bind (·.toNat?)).getD 2) else pure 4
   let rs ← parMap pool jobs fun
     | .item f => checkItem c f opts
-    | .file p => return #[(← checkPlainFile c p).1]
+    | .file p => return #[← markCopy c p (← checkPlainFile c p).1]
     | .skipped _ => return #[]
   let mut code := exitPass
   let mut all : Array ItemResult := #[]
@@ -1428,6 +1638,10 @@ def runJobs (c : Ctx) (jobs : Array Job) (opts : CheckOpts) : IO (UInt32 × Arra
           -- progress is the learner's convenience: a problem with its file never changes the verdict
           try recordProgress c x.id (some (if !x.met then "fail" else if x.starter then "starter" else "pass"))
           catch e => IO.eprintln s!"note: your progress was not recorded ({e})"
+      -- an item of several files (a `.lean` file and `ANSWERS.toml`) ends with one line for the
+      -- whole item, so a pass on one file is not read as the item's (Phase 5, 07-05-ex3)
+      if results.size > 1 then
+        if let .item f := j then IO.println (bold c (itemSummary f.id.toString results))
       if results.size > 0 && jobs.size > 1 then IO.println ""
   -- a starter in its starter state and a demo that shows its error are not passes (chapter 05
   -- round 1: "4 met, 0 not met" on untouched starters read as four passes)

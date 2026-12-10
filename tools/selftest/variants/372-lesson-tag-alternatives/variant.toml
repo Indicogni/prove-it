@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a remediation tag with alternatives (`-- @lesson 05-07|05-02`) points to the first lesson on the learner's path"
+item    = "05-02-ex5"
+file    = "Sides.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'evaluated to 16; expected 10.*\n    revisit 05-02: '
+absent  = '05-07'
+owner   = "CLI"

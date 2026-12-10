@@ -26,7 +26,7 @@ import { parseFrontMatter, render, splitBeats, escapeHtml, slugify, stripInline,
 import { highlightLean, highlightLabelled, splitHtmlLines, UNICODE, glyphs, codeGlyphs, stripLabels, emojiWords, hasEmoji, readingAt } from './lib/lean-highlight.mjs';
 import { parseStates, stepAt } from './lib/state-parse.mjs';
 import { goalsHtml, goalHtml, stateHtml, stepsHtml, inlineGoalsHtml, sourceHtml, messagesHtml, parseLabels } from './lib/goal.mjs';
-import { validateFigure, figureWarnings, inlineFigure, goalTreeSvg, deltaText, courseMapSvg, spineSvg, tallClass } from './lib/figgen.mjs';
+import { validateFigure, figureWarnings, inlineFigure, goalTreeSvg, deltaText, courseMapSvg, spineSvg, tallClass, terminalSvg } from './lib/figgen.mjs';
 import { liveLink, liveUrlLink, decodeLiveLink, liveSource, MAX_CODE, CAVEAT, PRACTICE_CAVEAT } from './lib/livelink.mjs';
 import { toLean, show as showProp } from './lib/prop.mjs';
 import { checkQuantModel, showStatement, toLean as quantLean } from './lib/quant.mjs';
@@ -48,7 +48,16 @@ const REPO = resolve(SITE, '..');
 /* ------------------------------------------------------------------ */
 
 const args = process.argv.slice(2);
-const arg = (name, dflt) => { const k = args.indexOf(`--${name}`); return k >= 0 ? args[k + 1] : dflt; };
+// A flag's value is the next word; a missing value or another flag in its place (`--times --out d`
+// once wrote a file named "--out") stops the build with a usage line and exit code 2.
+const USAGE = 'usage: node site/build.mjs [--root <dir>] [--out <dir>] [--times <file>] [--quiet]';
+const arg = (name, dflt) => {
+  const k = args.indexOf(`--${name}`);
+  if (k < 0) return dflt;
+  const v = args[k + 1];
+  if (v === undefined || v.startsWith('--')) { console.error(`--${name} needs a value, not ${v === undefined ? 'nothing' : `"${v}"`}\n${USAGE}`); process.exit(2); }
+  return v;
+};
 const ROOT = resolve(arg('root', REPO));
 const OUT = resolve(arg('out', join(REPO, 'dist')));
 const QUIET = args.includes('--quiet');
@@ -204,13 +213,15 @@ const decl0 = (st) => st.decls[0];
  * `<!-- lint-allow: long-goal reason=… -->` within the 8 lines above a `:::state` or `:::lab` waives
  * its long-goal warning (§10.4), for a lesson that shows a long goal on purpose (11-06's LongGoal).
  */
-function longGoalAllowed(L, line) {
+function lintAllowed(L, line, kind) {
   if (!line || !L.body) return false;
   const lines = L.body.split('\n');
   const i = line - (L.bodyLine || 1);
-  for (let k = Math.max(0, i - 9); k <= Math.min(lines.length - 1, i); k++) if (/<!--\s*lint-allow:\s*long-goal\s+reason=\S/.test(lines[k])) return true;
+  const rx = new RegExp(`<!--\\s*lint-allow:\\s*${kind}\\s+reason=\\S`);
+  for (let k = Math.max(0, i - 9); k <= Math.min(lines.length - 1, i); k++) if (rx.test(lines[k])) return true;
   return false;
 }
+const longGoalAllowed = (L, line) => lintAllowed(L, line, 'long-goal');
 
 function statesDecl(spec, where) {
   const [key, name] = String(spec).split('#');
@@ -427,9 +438,10 @@ for (const ch of chapters.filter((c) => c.built)) {
     fm.errors.forEach((e) => report.error(file, e.line, e.msg));
     if (!fm.data) { report.error(file, 1, 'exercise README needs front matter'); continue; }
     lint.lintExerciseFrontMatter(fm.data, file, id, report);
-    // a math-package item of a core chapter was never linted before it rendered here: its content
-    // gaps warn until the chapter answers (DECISIONS/open-site-math-half-items.md)
-    const say = base.startsWith('math/') && !ch.folder.startsWith('math/') ? report.warn.bind(report) : report.error.bind(report);
+    lint.lintExerciseReadmePlain(file, fm.body, fm.bodyLine || 1, report);
+    // A math-package item of a core chapter is linted like any other: both content gaps are closed,
+    // so the rule is an error again (DECISIONS/open-site-math-half-items.md, resolved in Phase 5).
+    const say = report.error.bind(report);
     if (!/(^|\n)Done when: `\.\/prove check [^`]+` prints "[^"]+"\.?\s*$/.test(fm.body.trimEnd())) say(file, 0, 'exercise README must end with: Done when: `./prove check <id>` prints "<goal line>".');
     if (ch.exercises.some((e) => e.id === id)) { report.error(file, 0, `exercise ${id} is also in ${ch.exercises.find((e) => e.id === id).path}`); continue; }
     ch.exercises.push({ id, dir: d, path, file, fm: fm.data, body: fm.body, bodyLine: fm.bodyLine });
@@ -445,15 +457,16 @@ const ROUTES = (() => {
   const out = [];
   for (const name of Object.keys(PATHS.paths || {})) {
     // every variant of a path with a `path_choice` is a route a learner takes (mastery-math through
-    // math-express, and the fast lane its base path offers): those the lint did not check before
-    // the variants were expanded are `soft`, warnings until their chapters answer (open-site-variant-routes)
+    // math-express, and the fast lane its base path offers). They were `soft` (warnings) until their
+    // chapters answered; since Phase 5 every route is hard, so a regression is an error
+    // (open-site-variant-routes: closure-lesson prose stands alone, the closure is not widened).
+    // The `soft` field stays for a future variant that needs a grace period.
     const top = expandPath(PATHS, PATH_CHAPTERS, name);
-    const ownFast = (PATHS.paths[name].steps || []).some((st) => st.alternative === 'math_fast_lane');
     (top.variants || [top]).forEach((ex, vi) => { for (const k of LENSES) {
       const ids = lensRoute(ex, k, ENTRY);
       const key = ids.join(' ');
       const label = `${name}${vi ? ` through ${ex.via}` : ''} (${k} lens${ex.fast && k === 'math' ? ', fast lane' : ''})`;
-      const soft = vi > 0 || (k === 'math' && !!ex.fast && !ownFast);
+      const soft = false;
       const same = out.find((r) => r.key === key);
       if (same) { same.names.push(label); same.soft = same.soft && soft; continue; }
       out.push({ key, ids, names: [label], soft });
@@ -516,12 +529,13 @@ const LAYOUT = readFileSync(join(SITE, 'templates', 'layout.html'), 'utf8');
 const pageCss = `<link rel="stylesheet" href="${BASE}assets/pages.css">\n`;
 const pages = []; // { path, html }
 
-function page({ path, title, description, main, bodyClass = '', strip = '', head = '' }) {
+function page({ path, title, description, main, bodyClass = '', strip = '', head = '', noindex = false }) {
   const canonical = ORIGIN + path;
-  const html = LAYOUT
+  let html = LAYOUT
     .replace(/\{\{(\w+)\}\}/g, (all, k) => ({
-      title: escapeHtml(title),
-      description: escapeHtml(description || cfg.blurb),
+      // <title>, og:title and the description are plain text: a code span loses its backticks (Phase 5: audit-tool).
+      title: escapeHtml(titleText(title)),
+      description: escapeHtml(titleText(description || cfg.blurb)),
       canonical: escapeHtml(canonical),
       bodyClass: escapeHtml(bodyClass),
       base: BASE,
@@ -533,8 +547,11 @@ function page({ path, title, description, main, bodyClass = '', strip = '', head
       contact: escapeHtml(cfg.contact),
       courseTitle: escapeHtml(cfg.title),
       short: escapeHtml(cfg.short),
+      repo: escapeHtml(cfg.repo || ''),
     }[k] ?? all))
     .replace(/(<nav class="nav"[^>]*>)([\s\S]*?)(<\/nav>)/, (all, open, links, close) => open + links.replace(`<a href="${path}">`, `<a href="${path}" aria-current="page">`) + close);
+  // A page served for every unknown URL (404) has no canonical address and is not indexed (Phase 5: a soft 404).
+  if (noindex) html = html.replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n').replace(/<meta property="og:url"[^>]*>\n/, '');
   pages.push({ path, html });
 }
 
@@ -558,7 +575,7 @@ function labFrame(id, n, srcPath, cap, capHtml, stat, text, opts = {}) {
   const mod = existsSync(join(SITE, 'assets', 'labs', `${id}.js`)) ? ` data-module="${BASE}assets/labs/${id}.js"` : '';
   return `<figure class="lab lab-h-${lab.height}" id="${n}" data-lab="${escapeHtml(id)}" data-tier="${escapeHtml(lab.tier)}" data-src="${escapeHtml(BASE + srcPath)}"${mod} aria-labelledby="${n}-cap">` +
     `<figcaption id="${n}-cap"><span class="lbl">Lab · ${escapeHtml(labName(id))}</span><span class="cap"><strong>What you’re looking at:</strong> ${capHtml}</span></figcaption>` +
-    `${opts.intro || ''}<div class="lab-stage"><div class="lab-static">${stat}</div></div>` +
+    `${opts.intro || ''}<div class="lab-stage"><div class="lab-static" tabindex="0" role="region" aria-label="${escapeHtml(labName(id))}, static view">${stat}</div></div>` +
     `<p class="lab-status" role="status" aria-live="polite"></p>` +
     `<p class="lab-note">${LAB_NOTE}</p>${text}</figure>`;
 }
@@ -707,7 +724,7 @@ function nameRow(r) {
   const dep = r.deprecated ? ` <span class="muted small">deprecated${r.deprecated !== 'yes' ? `; the library points to <code>${escapeHtml(r.deprecated)}</code>` : ''}</span>` : '';
   return `<tr><td><code>${escapeHtml(r.name)}</code>${dep}</td><td>${escapeHtml(r.kind)}</td><td><code class="nf-type">${codeGlyphs(r.type)}</code></td></tr>`;
 }
-const nameTable = (rs) => `<div class="table-wrap"><table class="nf-table"><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Type</th></tr></thead><tbody>${rs.map(nameRow).join('')}</tbody></table></div>`;
+const nameTable = (rs) => `<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Mathlib names"><table class="nf-table"><thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Type</th></tr></thead><tbody>${rs.map(nameRow).join('')}</tbody></table></div>`;
 
 /**
  * The Quantifier Game's ε–N mode (DECISIONS/open-35-engine-and-site §1): each fixture's claim is a
@@ -813,7 +830,7 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
     const target = `assets/data/tactic-predictor/${model}.json`;
     dataFiles.set(target, JSON.stringify(data));
     const stat = data.anchors.map((a) => `<div class="tp-static"><p class="tp-at"><span class="lbl">At ${escapeHtml(a.anchor)}</span> ${a.prompt ? glyphs(a.prompt) : ''}</p>${goalsHtml(a.before, { label: 'Goal' })}` +
-      `<details class="lab-text"><summary>Every recorded outcome (open after you predict)</summary><div class="table-wrap"><table class="tp-table"><thead><tr><th scope="col">Tactic</th><th scope="col">What Lean did</th></tr></thead><tbody>` +
+      `<details class="lab-text"><summary>Every recorded outcome (open after you predict)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Table: Every recorded outcome"><table class="tp-table"><thead><tr><th scope="col">Tactic</th><th scope="col">What Lean did</th></tr></thead><tbody>` +
       a.candidates.map((c) => `<tr><td><code>${highlightLean(c.tactic)}</code></td><td>${outcomeHtml(c)}</td></tr>`).join('') + `</tbody></table></div></details></div>`).join('');
     return labFrame(id, n, target, cap, capHtml, stat, '', { intro });
   }
@@ -858,12 +875,17 @@ function renderLab(L, id, kv, line, bodyHtml, labN) {
     const first = (x) => String(x || '').split('\n')[0];
     const data = {
       v: 1, key: model, decl: d.decl, dead: kv.dead || null,
-      steps: d.steps.map((s, k) => ({ n: k + 1, tactic: s.tactic, label: s.label, line: s.range ? s.range[0] : null, on: s.before[0]?.mvar || null, failed: s.failed, messages: s.messages })),
+      // predict=on starts the lab in Predict mode, for a lesson that asks for a prediction (08-03).
+      ...(kv.predict === 'on' ? { predict: true } : {}),
+      // fold: an inner step on the line of the step that holds it (`case leaf => rfl`, the rewrites of
+      // one `rw [...]`); the lab steps over it with its outer step, as Proof Theater does (Phase 5).
+      steps: d.steps.map((s, k) => ({ n: k + 1, tactic: s.tactic, label: s.label, line: s.range ? s.range[0] : null, on: s.before[0]?.mvar || null, failed: s.failed, messages: s.messages, ...(foldedInner(s, d.steps) ? { fold: true } : {}) })),
       nodes: t.model.nodes.map((x) => ({
         id: x.id, text: x.goal.text, born: x.born, closedAt: x.closedAt, closedBy: x.closedBy ? first(x.closedBy.tactic) : null, failedBy: x.failedBy ? first(x.failedBy) : null,
         sorry: x.sorry, dead: x.dead, failsHere: !!x.failsHere, delta: deltaText(x.delta), via: x.via ? { tactic: first(x.via.tactic), label: x.via.label } : null,
       })),
     };
+    if (kv.predict && kv.predict !== 'on') report.error(L.file, line, `:::lab goal-tree takes predict=on or no predict (got "${kv.predict}")`);
     const target = `assets/data/goal-tree/${model.replace('#', '.')}${kv.dead ? `.${kv.dead.replace(/[^\w.-]+/g, '_')}` : ''}.json`;
     dataFiles.set(target, JSON.stringify(data));
     const stat = `<div class="gt-static">${t.art}<details class="lab-text"><summary>Text view of the tree</summary>${t.text}</details></div>`;
@@ -961,7 +983,7 @@ function arenaMutantHtml(m) {
 }
 function arenaTableHtml(data) {
   const cell = (k) => `<td class="${k ? 'ma-k' : 'ma-s'}"><span class="g" aria-hidden="true">${k ? '✗' : '·'}</span> ${k ? 'rejects' : 'accepts'}</td>`;
-  return `<div class="table-wrap"><table class="ma-table"><thead><tr><th scope="col">Mutant</th>${data.statements.map((st) => `<th scope="col"><code>${escapeHtml(st.name)}</code></th>`).join('')}</tr></thead><tbody>` +
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Mutants and statements"><table class="ma-table"><thead><tr><th scope="col">Mutant</th>${data.statements.map((st) => `<th scope="col"><code>${escapeHtml(st.name)}</code></th>`).join('')}</tr></thead><tbody>` +
     data.mutants.map((m) => `<tr><th scope="row">${m.id}</th>${data.statements.map((st) => cell(m.killedBy.includes(st.name))).join('')}</tr>`).join('') + '</tbody></table></div>';
 }
 
@@ -1007,7 +1029,7 @@ function deadEnds(data, model) {
 function truthTableHtml(t, parsed, skin) {
   const head = (a) => (skin === 'sets' ? `x ∈ ${a}` : a);
   const cell = (v) => `<td class="tv-${v ? 't' : 'f'}"><span aria-hidden="true">${v ? 'T' : 'F'}</span><span class="vh">${v ? 'true' : 'false'}</span></td>`;
-  return `<div class="table-wrap"><table class="tt-table"><thead><tr>${t.atoms.map((a) => `<th scope="col">${escapeHtml(head(a))}</th>`).join('')}<th scope="col">${glyphs(showProp(parsed.ast))}</th></tr></thead><tbody>` +
+  return `<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Truth table"><table class="tt-table"><thead><tr>${t.atoms.map((a) => `<th scope="col">${escapeHtml(head(a))}</th>`).join('')}<th scope="col">${glyphs(showProp(parsed.ast))}</th></tr></thead><tbody>` +
     t.rows.map((r) => `<tr>${t.atoms.map((a) => cell(r.env[a])).join('')}${cell(r.value)}</tr>`).join('') + `</tbody></table></div>` +
     `<p class="tt-verdict"><span class="lbl">Verdict</span> ${t.verdict === 'tautology' ? 'true in every row' : t.verdict === 'contradiction' ? 'false in every row' : 'true in some rows, false in others'}</p>`;
 }
@@ -1017,7 +1039,7 @@ function truthTableHtml(t, parsed, skin) {
 /* ------------------------------------------------------------------ */
 
 /* Figures the build generates from the course data (§3.6 rule 5: never drawn by hand). */
-const coreLessons = (ns) => ns.flatMap((n) => [...(chapters.find((c) => c.n === n)?.entries.values() || [])]).filter((l) => !l.lane || l.lane === 'none');
+const coreLessons = (ns) => ns.flatMap((n) => [...(chapters.find((c) => c.n === n)?.entries.values() || [])]).filter((l) => (!l.lane || l.lane === 'none') && l.experimental !== true);
 const stepChapters = (path, k) => (PATHS.paths?.[path]?.steps || []).filter((x) => x.chapters)[k]?.chapters || [];
 const capstonesOf = (path) => (PATHS.paths?.[path]?.steps || []).flatMap((x) => x.capstone ? [x.capstone] : x.capstone_choice || []);
 function courseMapModel() {
@@ -1027,18 +1049,22 @@ function courseMapModel() {
     let g = groups.find((x) => x.label === label);
     if (!g) groups.push((g = { label, chapters: [] }));
     // Experimental lessons are off every path and off the map's dot rows (§12.10, open-22-05 §2).
-    g.chapters.push({ n: c.n, title: String(c.title), built: c.built, lessons: [...c.entries.values()].filter((l) => l.experimental !== true).map((l) => ({ id: l.id, title: titleText(l.title), essentials: ESSENTIALS.has(l.id), paths: pathsOf(l.id), written: lessonById.has(l.id) })) });
+    g.chapters.push({ n: c.n, title: titleText(c.title), built: c.built, lessons: [...c.entries.values()].filter((l) => l.experimental !== true).map((l) => ({ id: l.id, title: titleText(l.title), essentials: ESSENTIALS.has(l.id), paths: pathsOf(l.id), written: lessonById.has(l.id) })) });
   }
   return { groups, paths: pathData().map((p) => p.name) };
 }
+/** Every chapter of a path's chapter steps from step k on (a branch is split by its checkpoint: 20-23, CP3-S, 24-26). */
+const chaptersFrom = (path, k) => [...new Set((PATHS.paths?.[path]?.steps || []).filter((x) => x.chapters).slice(k).flatMap((x) => x.chapters))].sort();
 function spineModel() {
   const range = (ns) => ({ first: ns[0], last: ns[ns.length - 1], chapters: ns.length, lessons: coreLessons(ns).length });
   const spine = stepChapters('software', 0);
-  const mastery = [...new Set([...stepChapters('mastery-software', 0), ...stepChapters('mastery-math', 0)])].sort();
+  // Mastery: the union of both Mastery paths' chapter steps (40-45 and 40-46).
+  const mastery = [...new Set([...chaptersFrom('mastery-software', 0), ...chaptersFrom('mastery-math', 0)])].sort();
   return {
     spine: range(spine),
     essentials: { lessons: ESSENTIALS.size, capstone: capstonesOf('essentials')[0] || 'Essentials' },
-    branches: ['software', 'math'].map((p) => ({ title: String(PATHS.paths?.[p]?.title || p).replace(/^Core:\s*/, ''), ...range(stepChapters(p, 1)), capstones: capstonesOf(p) })),
+    // A branch is every chapter step after the spine, not only the one before its checkpoint (Phase 5: I39 said 20 to 23).
+    branches: ['software', 'math'].map((p) => ({ title: String(PATHS.paths?.[p]?.title || p).replace(/^Core:\s*/, ''), ...range(chaptersFrom(p, 1)), capstones: capstonesOf(p) })),
     mastery: { ...range(mastery), capstones: [...new Set([...capstonesOf('mastery-software'), ...capstonesOf('mastery-math')])] },
   };
 }
@@ -1172,10 +1198,10 @@ function hintBody(ch, title) {
 /** A hint ladder under its label, or nothing when the ladder is empty (DECISIONS/open-00-requests §20). */
 const hintsBlock = (ladderHtml) => (ladderHtml.trim() ? `<div class="hints"><p class="lbl">Hints</p>${ladderHtml}</div>` : '');
 
-function hintLadder(ch, id, gate = false, soft = false) {
+function hintLadder(ch, id, gate = false) {
   return [1, 2, 3, 4].map((k) => {
     const hb = hintBody(ch, `${id} hint ${k}`);
-    if (!hb) { (soft ? report.warn : report.error).call(report, `${ch.folder}/HINTS.md`, 0, `missing "### ${id} hint ${k}" (four levels, §5.7)${soft ? '; a math-package item of this chapter (DECISIONS/open-site-math-half-items.md)' : ''}`); return ''; }
+    if (!hb) { report.error(`${ch.folder}/HINTS.md`, 0, `missing "### ${id} hint ${k}" (four levels, §5.7)`); return ''; }
     const help = k >= 3 ? ` <span class="muted">(${k === 3 ? 'the first line or the key lemma' : 'where the full solution is'}; opening it marks a pass "passed with help")</span>` : '';
     return `<details class="hint" data-ex="${id}" data-level="${k}"><summary>Hint ${k}${help}</summary><div class="hint-body">${hb}</div></details>`;
   }).join('') + (gate ? '' : '');
@@ -1199,8 +1225,8 @@ function renderExercises(L, line) {
       `<p class="ex-k"><span class="lid">${e.id}</span><span class="tier t-${escapeHtml(e.fm.tier)}">${escapeHtml(TIER_NAME[e.fm.tier] || e.fm.tier)}</span>${lens ? `<span class="tier">${lens === 'math' ? 'Math variant' : 'Code variant'}</span>` : ''}<span>${e.fm.minutes} min${OFF_CLOCK.includes(e.fm.tier) ? ' · mastery path' : ''}</span></p>` +
       `<h3 class="ex-h">${renderInline(title, { file: e.file })}</h3><div class="ex-body">${html}</div>` +
       `<p class="ex-run"><code>./prove check ${e.id}</code><button type="button" class="copy" data-copy="./prove check ${e.id}" hidden>Copy</button></p>` + browserVersion(L, e) +
-      `<p class="ex-path"><span class="lbl">Repo</span> <code class="path">${escapeHtml(e.path)}/</code></p>` +
-      hintsBlock(hintLadder(L.ch, e.id, false, e.path.startsWith('math/') && !L.ch.folder.startsWith('math/'))) +
+      `<p class="ex-path"><span class="lbl">Repo</span> ${cfg.repo ? `<a href="${escapeHtml(`${cfg.repo}/tree/main/${e.path}`)}">` : ''}<code class="path">${escapeHtml(e.path)}/</code>${cfg.repo ? '</a>' : ''}</p>` +
+      hintsBlock(hintLadder(L.ch, e.id)) +
       `<p class="ex-status" data-status-for="${e.id}"></p></article>`;
   };
   const sorted = exs.sort((a, b) => order.indexOf(a.fm.tier) - order.indexOf(b.fm.tier) || a.id.localeCompare(b.id));
@@ -1211,7 +1237,32 @@ function renderExercises(L, line) {
     const twin = sorted.find((x) => x.id === `${e.id}m`);
     out.push(twin ? `<div class="lens-pair">${card(e)}${card(twin)}</div>` : card(e));
   }
-  return `<div class="exercises">${out.join('')}</div>`;
+  // Every command here is written ./prove; cmd.exe and PowerShell need .\prove.cmd (Phase 5). The
+  // Settings choice "Windows" rewrites the commands and their Copy text (course.js applyOs).
+  return `<p class="win-note muted small"><span class="lbl">Windows</span> On a local install, type <code>.\\prove.cmd</code> wherever this course writes <code>./prove</code>, or choose Windows under Settings.</p><div class="exercises">${out.join('')}</div>`;
+}
+
+/** Lesson id → the gate that follows it on some path's pager sequence, or as the chapter's last lesson in course order. */
+let gateAfterCache = null;
+function gateAfter(L) {
+  if (!gateAfterCache) {
+    gateAfterCache = new Map();
+    for (const { steps } of Object.values(pathSequences(true))) steps.forEach((s, i) => { if (s.kind === 'gate' && steps[i - 1]?.kind === 'lesson') gateAfterCache.set(steps[i - 1].id, s.id); });
+  }
+  const k = lessons.indexOf(L);
+  const last = !isExperimental(L) && (k + 1 >= lessons.length || lessons[k + 1].ch !== L.ch);
+  const n = gateAfterCache.get(L.id) || (last ? L.ch.n : null);
+  return n ? gateOf(n) : null;
+}
+/** The PRACTICE card that names the chapter's gate on the lessons it follows (Phase 5). */
+function gateCard(g) {
+  const c = chapters.find((x) => x.n === g.n);
+  const m = c ? gateMinutes(c) : null;
+  return `<aside class="ex gate-next" aria-labelledby="gate-next-h"><p class="ex-k"><span class="lid">${g.n}-gate</span><span class="tier t-gate">Gate</span>${m ? `<span>${m} min</span>` : ''}</p>` +
+    `<h3 class="ex-h" id="gate-next-h">${escapeHtml(g.label)}</h3>` +
+    `<p>Chapter ${g.n} ends with its gate: one graded task that uses the whole chapter. Take it after the chapter’s last lesson on your path, before you move on${g.twin ? '; its twin asks the same in another domain' : ''}.</p>` +
+    `<p class="ex-run"><code>./prove check ${g.n}-gate</code><button type="button" class="copy" data-copy="./prove check ${g.n}-gate" hidden>Copy</button></p>` +
+    `<p><a href="${g.href}">Gate ${g.n} on the chapter page, with its hints</a></p></aside>`;
 }
 
 /**
@@ -1367,14 +1418,41 @@ function stepItem(s) {
     return t ? [url('capstones', s.id), 'Capstone', titleText(t), 'capstone'] : [url('capstones'), 'Capstone', `Capstone ${s.id} (in preparation)`, 'capstone'];
   }
   if (s.kind === 'drills') return drillsOnDisk() ? [url('drills'), 'Drills', 'The drills: reps and mastery drills D1 and D2', 'drills'] : null;
+  if (s.kind === 'gate') { const g = gateOf(s.id); return g ? [g.href, `${s.id}-gate`, g.label, 'gate'] : null; }
   return null;
+}
+/**
+ * A chapter's gate, for the pagers and the PRACTICE card (Phase 5: a reader following Next never met
+ * Gates 07 to 11): its anchor on the chapter page and "Gate NN: <requirement>" from its README title.
+ */
+const gateCache = new Map();
+function gateOf(n) {
+  if (gateCache.has(n)) return gateCache.get(n);
+  const c = chapters.find((x) => x.n === n);
+  const p = c && join(ROOT, c.folder, 'gate', 'README.md');
+  let g = null;
+  if (c && c.built && existsSync(p)) {
+    const h1 = (/^#\s+(.+?)\s*$/m.exec(readFileSync(p, 'utf8')) || [])[1] || '';
+    const what = titleText(h1.replace(/^Gate\s+\d\d\s*:\s*/i, ''));
+    g = { n, href: `${c.href}#${n}-gate`, label: `Gate ${n}${what ? `: ${what}` : ''}`, what, twin: isDir(join(ROOT, c.folder, 'gate', 'twin')) };
+  }
+  gateCache.set(n, g);
+  return g;
 }
 /** The key of a step in course.json's step lists: a lesson id, a checkpoint id, `capstone-<a>|<b>`, or `drills`. */
 const stepKey = (s) => (s.kind === 'lesson' || s.kind === 'checkpoint' ? s.id : s.kind === 'capstone' ? `capstone-${(s.choice || [s.id]).join('|')}` : s.kind);
-/** One lens route with the variant's sets in place: the steps, and their pager items. */
-function sequenceOf(ex, route) {
+/**
+ * One lens route with the variant's sets in place: the steps, and their pager items. With `gates`
+ * (the pagers' sequences), each chapter's gate follows the route's last lesson of that chapter,
+ * before any checkpoint that follows the same lesson.
+ */
+function sequenceOf(ex, route, gates = false) {
   const on = new Set(route);
-  const seq = route.map((id) => ({ kind: 'lesson', id }));
+  const seq = route.flatMap((id, k) => {
+    const n = id.slice(0, 2);
+    const last = route[k + 1]?.slice(0, 2) !== n;
+    return gates && last && gateOf(n) ? [{ kind: 'lesson', id }, { kind: 'gate', id: n }] : [{ kind: 'lesson', id }];
+  });
   let lastLesson = null;
   for (const s of ex.steps) {
     if (s.kind === 'lesson') { if (on.has(s.id)) lastLesson = s.id; continue; }
@@ -1387,16 +1465,21 @@ function sequenceOf(ex, route) {
   const kept = seq.map((x) => [x, stepItem(x)]).filter(([, it]) => it);
   return { route: on, steps: kept.map(([x]) => x), seq: kept.map(([, it]) => it) };
 }
-let pathSeqCache = null;
-/** Every "path lens" key (and "path~via lens" for a variant) with its sequence. */
-function pathSequences() {
-  if (pathSeqCache) return pathSeqCache;
-  pathSeqCache = {};
+const pathSeqCache = {};
+/**
+ * Every "path lens" key (and "path~via lens" for a variant) with its sequence. `gates`: the pagers'
+ * sequences, with each chapter's gate in place; course.json's step lists (resume, progress) leave
+ * gates out, since a gate is completed by an imported ./prove progress line, not by a visit.
+ */
+function pathSequences(gates = false) {
+  const g = gates ? 'nav' : 'steps';
+  if (pathSeqCache[g]) return pathSeqCache[g];
+  const out = (pathSeqCache[g] = {});
   for (const p of pathData()) {
-    for (const lens of LENSES) pathSeqCache[`${p.name} ${lens}`] = sequenceOf(p.ex, p.lens[lens].route);
-    for (const v of p.variants.slice(1)) for (const lens of LENSES) pathSeqCache[`${p.name}~${v.via} ${lens}`] = sequenceOf(v.ex, v.lens[lens].route);
+    for (const lens of LENSES) out[`${p.name} ${lens}`] = sequenceOf(p.ex, p.lens[lens].route, gates);
+    for (const v of p.variants.slice(1)) for (const lens of LENSES) out[`${p.name}~${v.via} ${lens}`] = sequenceOf(v.ex, v.lens[lens].route, gates);
   }
-  return pathSeqCache;
+  return out;
 }
 /** The variants of each path that has them, for a pager's `data-vias` (course.js pickVia). */
 const viasAttr = () => { const m = Object.fromEntries(pathData().filter((p) => p.variants.length).map((p) => [p.name, p.variants.map((v) => v.via)])); return Object.keys(m).length ? ` data-vias="${escapeHtml(JSON.stringify(m))}"` : ''; };
@@ -1410,13 +1493,13 @@ const pathKeys = (p) => [p.name, ...p.variants.slice(1).map((v) => `${p.name}~${
  */
 function pathNav(L, prev, next, staticNext = null) {
   return navMap((key) => {
-    const { route, seq } = pathSequences()[key];
+    const { route, seq } = pathSequences(true)[key];
     const k = seq.findIndex((x) => x[3] === 'lesson' && x[1] === L.id);
     const nextOn = next ? route.has(next.id) : staticNext ? (staticNext[3] === 'lesson' ? route.has(staticNext[1]) : seq.some((x) => x[0] === staticNext[0])) : false;
     if (k >= 0) return { p: seq[k - 1] || null, n: seq[k + 1] || null };
     const v = { off: [prev ? route.has(prev.id) : true, nextOn] };
     const [pk, lens] = key.split(' ');
-    const takes = LENSES.filter((l2) => l2 !== lens && pathSequences()[`${pk} ${l2}`].route.has(L.id));
+    const takes = LENSES.filter((l2) => l2 !== lens && pathSequences(true)[`${pk} ${l2}`].route.has(L.id));
     if (takes.length) v.lenses = takes;
     return v;
   });
@@ -1448,10 +1531,10 @@ function navMap(at) {
  * static links say whether they are on it. Without a saved path the page shows the neighbours on
  * the first path that takes it, and when the paths disagree about what comes next, lists each.
  */
-function setPager(kind, id) {
+function setPager(kind, id, label = 'On your path') {
   const is = (s) => s.kind === kind && (kind === 'drills' || s.id === id || (s.choice || []).includes(id));
   const at = (key) => {
-    const { steps, seq } = pathSequences()[key];
+    const { steps, seq } = pathSequences(true)[key];
     const k = steps.findIndex(is);
     return k >= 0 ? { k, seq } : null;
   };
@@ -1462,14 +1545,14 @@ function setPager(kind, id) {
   const map = navMap((key) => {
     const hit = at(key);
     if (hit) return { p: hit.seq[hit.k - 1] || null, n: hit.seq[hit.k + 1] || null };
-    const { seq: s2 } = pathSequences()[key];
+    const { seq: s2 } = pathSequences(true)[key];
     return { off: [prev ? s2.some((x) => x[0] === prev[0]) : true, next ? s2.some((x) => x[0] === next[0]) : true] };
   });
   const link = (cls, word, it) => `<a class="${cls}" href="${it[0]}"><span class="lbl">${word}</span>${it[3] === 'lesson' ? `<span class="lid">${it[1]}</span> ` : ''}${escapeHtml(it[2])}</a>`;
   const nexts = [...new Map(firsts.map(({ p, hit }) => { const n = hit.seq[hit.k + 1] || null; return [n ? n[0] : '', { n, paths: [] }]; })).values()];
   for (const x of nexts) x.paths = firsts.filter(({ hit }) => (hit.seq[hit.k + 1]?.[0] || '') === (x.n ? x.n[0] : '')).map(({ p }) => p.title);
   const more = nexts.length > 1 ? `<ul class="plain pn-more">${nexts.map((x) => `<li><span class="muted small">${escapeHtml(x.paths.join(', '))}:</span> ${x.n ? `<a href="${x.n[0]}">${escapeHtml(x.n[2])}</a>` : `the end of the path; <a href="${BASE}">back to the course map</a>`}</li>`).join('')}</ul>` : '';
-  return `<section class="sec end" aria-label="Next steps"><p class="label">On your path</p><div class="body">` +
+  return `<section class="sec end" aria-label="Next steps"><p class="label">${escapeHtml(label)}</p><div class="body">` +
     `<nav class="pn" aria-label="Previous and next" data-what="${kind}"${viasAttr()} data-pn="${escapeHtml(JSON.stringify(map))}">` +
     `${prev ? link('prev', 'Previous', prev) : '<span></span>'}${next ? link('next', 'Next', next) : `<a class="next" href="${BASE}"><span class="lbl">Next</span>Back to the course map</a>`}</nav>${more}</div></section>`;
 }
@@ -1526,7 +1609,8 @@ function buildLesson(L, k) {
       const st = loadStates(key, where(o));
       if (!st) return '';
       const t = theaterFor(key);
-      if (!t) report.warn(L.file, o.line, `:::steps ${key} has no Proof Theater lab with the same model on this page to link to`);
+      // `<!-- lint-allow: steps-no-theater reason=… -->` above the directive marks a deliberate one (05-01's ArrowIsNotHence).
+      if (!t && !lintAllowed(L, o.line, 'steps-no-theater')) report.warn(L.file, o.line, `:::steps ${key} has no Proof Theater lab with the same model on this page to link to; mark a deliberate one with lint-allow: steps-no-theater`);
       return stepsHtml(decl0(st), { theaterHref: t ? `#${t.n}` : null });
     },
     // :::deps <key> stage=N: one stage of a blueprint, generated (open-36-requests §12.2).
@@ -1626,6 +1710,8 @@ function buildLesson(L, k) {
     // the reps that drill this lesson's skill, from their READMEs' `lesson:` (open-drills-integrator-requests §1)
     if (b.name === 'PRACTICE') {
       const reps = repsByLesson().get(L.id) || [];
+      const g = gateAfter(L);
+      if (g) body += gateCard(g);
       if (reps.length) body += `<p class="drill-this"><span class="lbl">Drill this later</span> ${reps.map((r) => `<a href="${url('drills')}#${escapeHtml(r.id)}"><code>./prove check ${escapeHtml(r.id)}</code></a>${Number.isInteger(r.minutes) ? ` <span class="muted small">(${r.minutes} min)</span>` : ''}`).join(', ')}: a rep on the same skill, for when it feels rusty.</p>`;
     }
     if (b.name === 'EXPLAIN IT') {
@@ -1686,7 +1772,12 @@ function buildLesson(L, k) {
     `${glyphCard || tacticsCard ? `<details class="sofar"${sofar.length ? ` data-by-path="${escapeHtml(JSON.stringify(tacticsByPath(L)))}"` : ''}><summary>So far</summary><div class="sofar-pop">${tacticsCard}${glyphCard}</div></details>` : ''}` +
     `</div><button type="button" class="strip-toggle" aria-expanded="true" hidden>Hide</button></div></aside>`;
 
-  const prev = lessons[k - 1], next = lessons[k + 1];
+  const prev = lessons[k - 1];
+  // The chapter's gate sits between its last lesson and the next chapter (Phase 5): in course order
+  // the last lesson's Next is the gate; on a path, the pager's own sequence places it.
+  const gate = (k + 1 >= lessons.length || lessons[k + 1].ch !== L.ch) && !isExperimental(L) ? gateOf(L.ch.n) : null;
+  const gateItem = gate ? [gate.href, `${gate.n}-gate`, gate.label, 'gate'] : null;
+  const next = gateItem ? null : lessons[k + 1];
   const ess = ESSENTIALS.has(L.id);
   const toc = sections.map((s) => `<a href="#${s.id}">${BEAT_TITLE[s.name]}</a>`).join('');
   const head = `<header class="sec hero-l"><p class="label"><span class="lid">${L.id}</span></p><div>` +
@@ -1699,9 +1790,9 @@ function buildLesson(L, k) {
     `<li>Skills: ${(L.fm.skills || []).map(escapeHtml).join(', ')}</li></ul>` +
     `<nav class="toc" aria-label="Lesson beats">${toc}</nav></div></header>` + experimentalBanner(L);
   // Without a saved path the links follow course order; the last written lesson lists each path's next step.
-  const lastSteps = next ? [] : [...new Map(pathData().map((p) => { const nv = pathNav(L, prev, next)[`${p.name} both`]; return nv && nv.n ? [nv.n[0], { item: nv.n, paths: [] }] : null; }).filter(Boolean)).values()];
+  const lastSteps = next || gateItem ? [] : [...new Map(pathData().map((p) => { const nv = pathNav(L, prev, next)[`${p.name} both`]; return nv && nv.n ? [nv.n[0], { item: nv.n, paths: [] }] : null; }).filter(Boolean)).values()];
   for (const x of lastSteps) x.paths = pathData().filter((p) => pathNav(L, prev, next)[`${p.name} both`]?.n?.[0] === x.item[0]).map((p) => p.title);
-  const firstStep = lastSteps.find((x) => x.item[3] !== 'lesson') || lastSteps[0];
+  const firstStep = gateItem ? { item: gateItem } : lastSteps.find((x) => x.item[3] !== 'lesson') || lastSteps[0];
   const end = `<section class="sec end" aria-label="Next steps"><p class="label">Done?</p><div class="body">` +
     `<p class="done-row"><button type="button" class="btn primary mark-done" data-lesson="${L.id}" hidden>Mark lesson done</button><span class="done-state muted" aria-live="polite"></span></p>` +
     `<nav class="pn" aria-label="Previous and next"${viasAttr()} data-pn="${escapeHtml(JSON.stringify(pathNav(L, prev, next, next ? null : firstStep?.item || null)))}">` +
@@ -1845,13 +1936,14 @@ function buildChapter(c) {
   const main = `<header class="sec hero-c"><p class="label">Chapter</p><div><p class="bignum">${c.n}</p><h1>${titleHtml(c.title)}</h1>` +
     `<p class="kicker">${escapeHtml(groupLabel(c))}${hasPart(c) && c.part_title ? ` · ${escapeHtml(c.part_title)}` : ''}</p><ul class="meta"><li>${c.lessons.length} lesson${c.lessons.length === 1 ? '' : 's'}</li><li>${lensTimeLine(c.lessons)}</li>` +
     `<li>Skills: ${(c.fm.skills || []).map(escapeHtml).join(', ')}</li></ul></div></header>` +
-    sec('Lessons', lessonsHtml) + sec('About', readme) + (extra.length ? sec('Beyond the lessons', `<ul class="plain">${extra.join('')}</ul>`) : '');
+    sec('Lessons', lessonsHtml) + sec('About', readme) + (extra.length ? sec('Beyond the lessons', `<ul class="plain">${extra.join('')}</ul>`) : '') +
+    (gateOf(c.n) ? setPager('gate', c.n, 'After the gate') : '');
   page({ path: c.href, title: `${c.n} · ${titleText(c.title)} · ${cfg.short}`, description: `Chapter ${c.n} of ${cfg.title}: ${titleText(c.title)}.`, bodyClass: 'is-chapter', main, head: `<link rel="stylesheet" href="${BASE}assets/figures.css">\n` });
 }
 
 function simplePage(path, label, title, bodyHtml, opts = {}) {
-  const main = `<header class="sec hero-c"><p class="label">${escapeHtml(label)}</p><div><h1>${escapeHtml(title)}</h1>${opts.lede ? `<p class="lede">${opts.lede}</p>` : ''}</div></header>${bodyHtml}`;
-  page({ path, title: `${title} · ${cfg.short}`, description: opts.description, bodyClass: opts.bodyClass || 'is-page', main, head: pageCss + (opts.head || '') });
+  const main = `<header class="sec hero-c"><p class="label">${escapeHtml(label)}</p><div><h1>${titleHtml(title)}</h1>${opts.lede ? `<p class="lede">${opts.lede}</p>` : ''}</div></header>${bodyHtml}`;
+  page({ path, title: `${title} · ${cfg.short}`, description: opts.description, bodyClass: opts.bodyClass || 'is-page', main, head: pageCss + (opts.head || ''), noindex: !!opts.noindex });
 }
 
 /* ------------------------------------------------------------------ */
@@ -1898,8 +1990,9 @@ const pathsOf = (id) => pathData().filter((p) => p.all.has(id)).map((p) => p.nam
 
 /** Three small figures: the generated minutes of the written lessons, per lens. */
 function lensTimes(p) {
-  return `<table class="lt3"><caption class="vh">Lessons written so far on ${escapeHtml(p.title)}, and their generated core time, per lens</caption><thead class="vh"><tr><th scope="col">Lens</th><th scope="col">Core time written</th><th scope="col">Lessons written</th></tr></thead><tbody>` +
-    LENSES.map((k) => `<tr class="l-${k}"><th scope="row">${LENS_NAME[k]} lens</th><td class="lt-t">${p.lens[k].built.length ? fmtMinutes(p.lens[k].minutes) : '—'}</td><td class="lt-n">${p.lens[k].built.length} of ${p.lens[k].route.length}</td></tr>`).join('') + '</tbody></table>';
+  const done = pathDone(p);
+  return `<table class="lt3"><caption class="vh">${done ? `Lessons on ${escapeHtml(p.title)}` : `Lessons written so far on ${escapeHtml(p.title)}`}, and their generated core time, per lens</caption><thead class="vh"><tr><th scope="col">Lens</th><th scope="col">${done ? 'Core time' : 'Core time written'}</th><th scope="col">${done ? 'Lessons' : 'Lessons written'}</th></tr></thead><tbody>` +
+    LENSES.map((k) => `<tr class="l-${k}"><th scope="row">${LENS_NAME[k]} lens</th><td class="lt-t">${p.lens[k].built.length ? fmtMinutes(p.lens[k].minutes) : '—'}</td><td class="lt-n">${done ? `${p.lens[k].route.length} lessons` : `${p.lens[k].built.length} of ${p.lens[k].route.length}`}</td></tr>`).join('') + '</tbody></table>';
 }
 
 function pathCard(p) {
@@ -1910,7 +2003,7 @@ function pathCard(p) {
     `<p>${escapeHtml(p.info.line || '')}</p>${p.info.for ? `<p class="muted small">${escapeHtml(p.info.for)}</p>` : ''}` +
     `<ul class="facts"><li>${p.variants.length ? p.variants.map((v) => `${v.lens.both.route.length} lessons through ${escapeHtml(v.title)}`).join(', or ') : `${n} lessons`}</li>${cps ? `<li>checkpoints ${escapeHtml(cps)}</li>` : ''}${caps ? `<li>capstone ${caps}</li>` : ''}` +
     `${p.ex.steps.some((s) => s.kind === 'drills') ? `<li>drills ${masteryDrillIds().join(', ')}</li>` : ''}</ul>` +
-    `<p class="lbl">Written so far</p>${lensTimes(p)}<p class="path-go"><a href="${p.href}">See the whole path</a></p></li>`;
+    `<p class="lbl">${pathDone(p) ? 'Core time per lens' : 'Written so far'}</p>${lensTimes(p)}<p class="path-go"><a href="${p.href}">See the whole path</a></p></li>`;
 }
 
 /**
@@ -1943,11 +2036,13 @@ function timeBudget(p) {
     return { k, lessonsMin, gates, gatesN: gated.length, gatesAll: chs.filter((c) => c.gate || isDir(join(ROOT, c.folder, 'gate'))).length, sets, setsWritten, setsAll, total: lessonsMin + gates + sets };
   });
   const cell = (m) => (m ? fmtMinutes(m) : '—');
+  // Once the path and its sets are all written, the table drops "written" (Phase 5).
+  const done = pathDone(p) && rows.every((r) => r.setsWritten === r.setsAll);
   const setsHead = p.ex.steps.some((x) => x.kind === 'drills') ? 'Checkpoints, capstone and drills' : 'Checkpoints and capstone';
-  return `<p class="lbl">Time budget, per lens</p><div class="table-wrap"><table class="budget"><caption class="vh">Generated time of everything written on ${escapeHtml(p.title)}: lessons, chapter gates, checkpoints and capstone, per lens</caption>` +
-    `<thead><tr><th scope="col">Lens</th><th scope="col">Lessons</th><th scope="col">Gates</th><th scope="col">${setsHead}</th><th scope="col">Total written</th></tr></thead><tbody>` +
-    rows.map((r) => `<tr class="l-${r.k}"><th scope="row">${LENS_NAME[r.k]}</th><td>${cell(r.lessonsMin)}</td><td>${cell(r.gates)} <span class="muted small">(${r.gatesN})</span></td><td>${cell(r.sets)} <span class="muted small">(${r.setsWritten} of ${r.setsAll} written)</span></td><td><strong>${cell(r.total)}</strong></td></tr>`).join('') +
-    `</tbody></table></div><p class="muted small">Every figure is a sum of the written parts’ own estimates; a gate counts once per chapter on the route, and its twin is an alternative. Pilots replace the estimates with measured times.</p>`;
+  return `<p class="lbl">Time budget, per lens</p><div class="table-wrap" tabindex="0" role="region" aria-label="Table: Time budget, per lens"><table class="budget"><caption class="vh">Generated time of everything ${pathDone(p) ? '' : 'written '}on ${escapeHtml(p.title)}: lessons, chapter gates, checkpoints and capstone, per lens</caption>` +
+    `<thead><tr><th scope="col">Lens</th><th scope="col">Lessons</th><th scope="col">Gates</th><th scope="col">${setsHead}</th><th scope="col">${done ? 'Total' : 'Total written'}</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr class="l-${r.k}"><th scope="row">${LENS_NAME[r.k]}</th><td>${cell(r.lessonsMin)}</td><td>${cell(r.gates)} <span class="muted small">(${r.gatesN})</span></td><td>${cell(r.sets)} <span class="muted small">(${done ? r.setsAll : `${r.setsWritten} of ${r.setsAll} written`})</span></td><td><strong>${cell(r.total)}</strong></td></tr>`).join('') +
+    `</tbody></table></div><p class="muted small">Every figure is a sum of the ${done ? '' : 'written '}parts’ own estimates; a gate counts once per chapter on the route, and its twin is an alternative. Pilots replace the estimates with measured times.</p>`;
 }
 
 /** "Start in your browser": chapter 00 when it is written, else the first written lesson. */
@@ -1974,7 +2069,7 @@ function wayIn() {
     ['You want the idea, or you are new to both', 'essentials', 'Both'],
     ['You want to master Lean itself', 'mastery-software', 'your core path first'],
   ];
-  const table = `<div class="table-wrap"><table class="way-table"><thead><tr><th scope="col">If</th><th scope="col">Take</th><th scope="col">Lens</th></tr></thead><tbody>` +
+  const table = `<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Which way in"><table class="way-table"><thead><tr><th scope="col">If</th><th scope="col">Take</th><th scope="col">Lens</th></tr></thead><tbody>` +
     rows.map(([a, p, l]) => { const d = pathData().find((x) => x.name === p); return `<tr><td>${escapeHtml(a)}</td><td>${d ? `<a href="${d.href}">${escapeHtml(d.title)}</a>` : escapeHtml(p)}</td><td>${escapeHtml(l)}</td></tr>`; }).join('') + '</tbody></table></div>';
   return `<p>Answer four questions and the page suggests a path and a lens. Nothing you answer leaves this page; only a path and lens you choose to keep are saved, in this browser. The switch at the top of every page changes the lens at any time.</p>${form}` +
     `<details class="fold way-short"><summary><span class="fold-q">The short version, as a table</span></summary><div class="fold-body">${table}</div></details>` +
@@ -2059,28 +2154,49 @@ function heroExample() {
 /** A generated course figure placed on a course page (the register's "page: home" placements). */
 const homeFigure = (fid, caption) => (FIGURES.has(fid) ? renderFigure(null, fid, { caption }, { file: 'site/build.mjs', line: 0 }, { count: 0 }) : '');
 
+/**
+ * The lessons on the paths, planned and written. Experimental lessons are on no path (§12.10), so
+ * they are counted apart: the stats, the course map (I38) and the path cards then agree (Phase 5:
+ * the stats said 183 of 183 while the map said 182).
+ */
+function lessonCounts() {
+  const onPaths = [...ENTRY.values()].filter((l) => l.experimental !== true);
+  const written = onPaths.filter((l) => lessonById.has(l.id)).length;
+  const experimental = ENTRY.size - onPaths.length;
+  return { planned: onPaths.length, written, experimental, done: written === onPaths.length };
+}
+/** True when every lesson of every lens route of the path is written: its pages drop "written so far". */
+const pathDone = (p) => LENSES.every((k) => p.lens[k].built.length === p.lens[k].route.length) && (p.variants || []).every((v) => LENSES.every((k) => v.lens[k].built.length === v.lens[k].route.length));
+
+// Every generated time assumes the §3.2 reading speed; the home page and each path page say so
+// (Phase 5: four walkers ran well over the stated times and judged themselves slow).
+const TIME_NOTE = 'Times assume a reading speed of 200 words a minute. If this is your first programming or proof course, allow up to half as long again.';
+
 function buildIndex() {
+  const lc = lessonCounts();
   const written = lessons.length;
-  const planned = ENTRY.size;
   const labsBuilt = cfg.labs.filter((l) => l.phase === 0).length;
-  const stats = `<dl class="stats"><div><dt>Chapters</dt><dd>${chapters.length}</dd></div><div><dt>Lessons written</dt><dd>${written}<span class="of"> of ${planned}</span></dd></div>` +
-    `<div><dt>Core time written</dt><dd>${written ? about(minutesOf(lessons)) : '—'}</dd></div><div><dt>Labs in your browser</dt><dd>${labsBuilt}</dd></div></dl>`;
+  const expNote = lc.experimental ? `<span class="of"> + ${lc.experimental} experimental</span>` : '';
+  const stats = `<dl class="stats"><div><dt>Chapters</dt><dd>${chapters.length}</dd></div>` +
+    (lc.done ? `<div><dt>Lessons</dt><dd>${lc.planned}${expNote}</dd></div>` : `<div><dt>Lessons written</dt><dd>${lc.written}<span class="of"> of ${lc.planned}</span></dd></div>`) +
+    `<div><dt>${lc.done ? 'Core time' : 'Core time written'}</dt><dd>${written ? about(minutesOf(lessons)) : '—'}</dd></div><div><dt>Labs in your browser</dt><dd>${labsBuilt}</dd></div></dl>`;
   const start = browserStart();
   const first = lessons[0];
   const resume = `<div class="resume" data-resume><p class="lbl">Where you are</p><p class="resume-line">${first ? `Start with <a href="${first.href}"><span class="lid">${first.id}</span> ${titleHtml(first.title)}</a>.` : 'The first lessons are being written.'}</p>` +
     `<p class="muted small">Progress stays in this browser. Nothing is sent anywhere. <a href="${url('progress')}">Your progress</a>.</p></div>`;
   const cta = `<p class="cta">${start ? `<a class="btn primary big" href="${start.href}">${start.label}</a>` : ''}<a class="btn big" href="#way-in">Choose your way in</a><a class="btn big" href="${url('start')}">Set up Lean</a></p>` +
-    `<p class="cta-note muted small">${start ? `${escapeHtml(start.note)} ` : ''}Free, with no account. Lean runs on your machine or in Codespaces from chapter 01 on.</p>`;
+    `<p class="cta-note muted small">${start ? `${escapeHtml(start.note)} ` : ''}Free, with no account. Lean runs on your machine or in Codespaces from chapter 01 on.${cfg.repo ? ` The exercises, the grader and every proof are in the <a href="${escapeHtml(cfg.repo)}">course repository on GitHub</a>.` : ''}</p>`;
   const opts = `<option value="">Every lesson</option>${pathData().map((p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.title)}</option>`).join('')}`;
   const mapFig = homeFigure('I38', 'What you’re looking at: every lesson of the course, one dot each, grouped by part and branch, with the Essentials lessons filled in; the control below it shows one path at a time.');
-  const mapIntro = `<p>Every chapter is listed. Chapters still being written say so and list their planned lessons. <span class="trk"><span aria-hidden="true">◆</span> Essentials</span> marks the lessons of the shortest path. Every time shown is a sum of the written lessons’ own estimates; no lesson’s core is planned for more than ${LESSON_CAP} minutes.</p>${stats}` +
+  const mapIntro = `<p>Every chapter is listed${lc.done ? ', with its lessons' : '. Chapters still being written say so and list their planned lessons'}. <span class="trk"><span aria-hidden="true">◆</span> Essentials</span> marks the lessons of the shortest path. Every time shown is a sum of the ${lc.done ? '' : 'written '}lessons’ own estimates; no lesson’s core is planned for more than ${LESSON_CAP} minutes.</p>${stats}` +
     `${mapFig}<p class="map-filter" hidden><label class="mf-l" for="map-path">Show one path</label> <select id="map-path" class="btn tt-sel" data-filter="path">${opts}</select></p>`;
   const main = `<section class="hero"><div class="hero-t"><p class="kicker">A free course by ${escapeHtml(cfg.publisher)}</p><h1>Prove <em>It</em></h1><p class="subtitle">Hands-On Mastery of Theorem Proving in Lean 4</p>` +
     `<p class="tagline">${escapeHtml(cfg.tagline)}</p><p class="lede">${escapeHtml(cfg.sentence)}</p>${cta}${resume}</div>${heroExample()}</section>` +
     sec('How a lesson works', `<p>Every lesson follows the same loop, and none asks for more than ${LESSON_CAP} minutes of core work.</p>${loopHtml()}`, 'how') +
-    sec('Who it is for', `<p>You need some programming in any language, or some proof-based mathematics. Not both: everything else is taught from zero, and every lesson explains its ideas for both backgrounds.</p>${personas()}`, 'who') +
+    sec('Who it is for', `<p>You need some programming in any language, or some proof-based mathematics. Not both: everything else is taught from zero, and every lesson explains its ideas for both backgrounds.</p>` +
+      `<p>New to both? Take Essentials on the Both lens: chapters 01 and 02 teach programming from zero. If files, folders and the terminal are new to you too, read <a href="${url('computer')}">Your computer</a> first, with pictures for Windows and macOS.</p>${personas()}`, 'who') +
     sec('Choose your way in', wayIn(), 'way-in') +
-    sec('Paths', `<p>Every learner takes the spine, chapters 00 to 12. Then one branch, then Mastery if you want it. Lesson counts are generated from the course data, and no lesson’s core is planned for more than ${LESSON_CAP} minutes; times count only the lessons written so far.</p>${homeFigure('I39', 'What you’re looking at: the spine every learner takes, the two branches after it, each ending in its capstone, and Mastery after a branch.')}<ol class="path-grid">${pathData().map(pathCard).join('')}</ol>`, 'paths') +
+    sec('Paths', `<p>Every learner takes the spine, chapters 00 to 12. Then one branch, then Mastery if you want it. Lesson counts are generated from the course data, and no lesson’s core is planned for more than ${LESSON_CAP} minutes${lc.done ? '' : '; times count only the lessons written so far'}.</p><p class="time-note muted small">${TIME_NOTE}</p>${homeFigure('I39', 'What you’re looking at: the spine every learner takes, the two branches after it, each ending in its capstone, and Mastery after a branch.')}<ol class="path-grid">${pathData().map(pathCard).join('')}</ol>`, 'paths') +
     sec('Course map', mapIntro, 'map') + mapParts();
   page({ path: BASE, title: cfg.title, description: cfg.blurb, bodyClass: 'is-index', main, head: pageCss + `<link rel="stylesheet" href="${BASE}assets/figures.css">\n` });
 }
@@ -2120,6 +2236,42 @@ function variantsHtml(p) {
     `the course map at the bottom lists the lessons of every route.</p><ul class="plain">${rows}</ul>${viaPick(p)}</aside>`;
 }
 
+/** Lesson IDs as short runs: 09-01, 09-02, 09-03 becomes "09-01 to 09-03" (one chapter per run). */
+function idRuns(ids) {
+  const out = [];
+  for (const id of ids) {
+    const last = out[out.length - 1];
+    const [c, n] = id.split('-');
+    if (last && last.c === c && Number(n) === last.n + 1) { last.to = id; last.n++; } else out.push({ c, n: Number(n), from: id, to: id });
+  }
+  const lid = (id) => `<span class="lid">${id}</span>`;
+  return out.map((r) => (r.from === r.to ? lid(r.from) : r.n - Number(r.from.split('-')[1]) === 1 ? `${lid(r.from)}, ${lid(r.to)}` : `${lid(r.from)} to ${lid(r.to)}`));
+}
+/**
+ * What a path leaves out of the spine (chapters 00 to 12), for a path whose site.json entry sets
+ * `list_skipped` (Phase 5: Mathematics express said "two fast-lane lessons in place of the
+ * programming chapters" and did not say it also skips chapter 09, parts of 10 to 12 and CP2, to
+ * which gates 10 and 11 point). Every list is computed from paths.json and the chapters.
+ */
+function spineSkipped(p) {
+  if (!p.info.list_skipped) return '';
+  const spine = chapters.filter((c) => Number(c.n) <= 12);
+  const planned = spine.flatMap((c) => [...c.entries.values()]).filter((l) => l.experimental !== true && (l.lane || 'none') === 'none').map((l) => l.id);
+  const off = planned.filter((id) => !p.all.has(id));
+  const fastOn = (PATHS.math_fast_lane?.with || []).some((id) => p.all.has(id));
+  const replaced = fastOn ? off.filter((id) => PATHS.math_fast_lane.replaces.includes(id)) : [];
+  const skipped = off.filter((id) => !replaced.includes(id));
+  const cps = Object.entries(PATHS.checkpoints || {}).filter(([, c]) => Number(c.after) <= 12).map(([id]) => id);
+  const cpOff = cps.filter((id) => !p.ex.steps.some((s) => s.kind === 'checkpoint' && s.id === id));
+  const gateOff = spine.filter((c) => c.gate && !p.gates.some((g) => g.n === c.n)).map((c) => c.n);
+  if (!skipped.length && !replaced.length && !cpOff.length && !gateOff.length) return '';
+  const items = [];
+  if (replaced.length) items.push(`<li>Replaced by the fast lane (${PATHS.math_fast_lane.with.map((id) => `<span class="lid">${id}</span>`).join(', ')}): ${idRuns(replaced).join(', ')}.</li>`);
+  if (skipped.length) items.push(`<li>Lessons not on this path: ${idRuns(skipped).join(', ')}.</li>`);
+  if (gateOff.length || cpOff.length) items.push(`<li>Not on this path: ${[...gateOff.map((n) => `gate ${n}`), ...cpOff].join(', ')}. A gate's README that points to one of these is pointing past your path.</li>`);
+  return `<p class="lbl">What this path leaves out of the spine</p><ul class="plain skipped">${items.join('')}</ul>`;
+}
+
 function buildPaths() {
   for (const p of pathData()) {
     const only = new Set(p.all);
@@ -2131,12 +2283,19 @@ function buildPaths() {
       const pending = (cfg.graders_pending || []).includes(gid) ? ' <span class="prep">grader not available yet</span>' : '';
       return x && x.built ? `<a href="${x.href}">${escapeHtml(id)}</a> <span class="muted small">· about ${fmtMinutes(x.minutes)}</span>${pending}` : `${escapeHtml(id)} <span class="prep">in preparation</span>`;
     };
-    const steps = p.ex.steps.filter((s) => s.kind !== 'lesson').map((s) => `<li><span class="lbl">${s.kind === 'checkpoint' ? 'Checkpoint' : s.kind === 'capstone' ? (s.choice ? 'Capstone, one of' : 'Capstone') : 'Drills'}</span> ${s.kind === 'drills' ? drillsLink() : (s.choice || [s.id]).map((c) => setLink(s.kind, c)).join(' or ')}${s.kind === 'checkpoint' && PATHS.checkpoints?.[s.id]?.after ? ` <span class="muted">after chapter ${escapeHtml(PATHS.checkpoints[s.id].after)}</span>` : ''}</li>`).join('');
+    // A checkpoint a path offers but does not require (paths_info.<name>.optional_checkpoints: CP1 on
+    // Essentials, as chapter 07's README says), listed before the path's own steps (Phase 5).
+    const optional = (p.info.optional_checkpoints || []).filter((id) => !p.ex.steps.some((s) => s.kind === 'checkpoint' && s.id === id)).map((id) => {
+      // a course without that checkpoint (the test fixture) leaves the row out
+      if (!PATHS.checkpoints?.[id]) { report.warn('site/site.json', 0, `paths_info.${p.name}.optional_checkpoints names ${id}, which site/paths.json does not define`); return ''; }
+      return `<li><span class="lbl">Checkpoint, optional</span> ${setLink('checkpoint', id)}${PATHS.checkpoints?.[id]?.after ? ` <span class="muted">after chapter ${escapeHtml(PATHS.checkpoints[id].after)}; not required on this path</span>` : ''}</li>`;
+    }).join('');
+    const steps = optional + p.ex.steps.filter((s) => s.kind !== 'lesson').map((s) => `<li><span class="lbl">${s.kind === 'checkpoint' ? 'Checkpoint' : s.kind === 'capstone' ? (s.choice ? 'Capstone, one of' : 'Capstone') : 'Drills'}</span> ${s.kind === 'drills' ? drillsLink() : (s.choice || [s.id]).map((c) => setLink(s.kind, c)).join(' or ')}${s.kind === 'checkpoint' && PATHS.checkpoints?.[s.id]?.after ? ` <span class="muted">after chapter ${escapeHtml(PATHS.checkpoints[s.id].after)}</span>` : ''}</li>`).join('');
     const setMinutes = p.ex.steps.filter((s) => s.kind === 'checkpoint' || s.kind === 'capstone').reduce((n, s) => {
       const xs = (s.choice || [s.id]).map((c) => (s.kind === 'checkpoint' ? SETS.checkpoints.find((x) => x.id === c) : SETS.capstones.find((x) => x.name === c))).filter((x) => x && x.built);
       return n + (xs.length ? Math.max(...xs.map((x) => x.minutes)) : 0);
     }, 0) + (SETS.drills.built && p.ex.steps.some((x) => x.kind === 'drills') ? SETS.drills.minutes : 0);
-    const setNote = setMinutes ? `<p class="muted small">The checkpoints and capstone${p.ex.steps.some((x) => x.kind === 'drills') ? ' and the drills' : ''} written so far add about ${fmtMinutes(setMinutes)} to the lessons, the capstone’s documents included.</p>` : '';
+    const setNote = setMinutes ? `<p class="muted small">The checkpoints and capstone${p.ex.steps.some((x) => x.kind === 'drills') ? ' and the drills' : ''}${pathDone(p) ? '' : ' written so far'} add about ${fmtMinutes(setMinutes)} to the lessons, the capstone’s documents included.</p>` : '';
     const budget = timeBudget(p);
     const fast = p.ex.fast ? `<aside class="callout"><p class="callout-h"><span class="g" aria-hidden="true">»</span>Math fast lane</p><p>On the Math lens, lessons ${PATHS.math_fast_lane.with.map((id) => `<span class="lid">${id}</span>`).join(' and ')} replace ${PATHS.math_fast_lane.replaces.map((id) => `<span class="lid">${id}</span>`).join(', ')}. Their predictions double as a placement check.</p></aside>` : '';
     const variantNote = p.variants.length ? variantsHtml(p) : '';
@@ -2157,8 +2316,8 @@ function buildPaths() {
     const echo = p.info.payoffs_lesson && lessonById.get(p.info.payoffs_lesson);
     if (p.info.payoffs_lesson && !echo) report.error('site/site.json', 0, `paths_info.${p.name}.payoffs_lesson names a missing lesson ${p.info.payoffs_lesson}`);
     if (echo) for (const [n, line] of p.info.payoffs || []) if (!echo.body.includes(`| ${n} | ${line} |`)) report.error(echo.file, 0, `the payoff row for chapter ${n} differs from site/site.json paths_info.${p.name}.payoffs; keep the two the same`);
-    const payoffSec = payoffs ? sec('What each chapter buys you', `${p.info.payoffs_note ? `<p>${renderInline(p.info.payoffs_note, {})}</p>` : ''}<div class="table-wrap"><table><thead><tr><th scope="col">Chapter</th><th scope="col">What you can do after it</th></tr></thead><tbody>${payoffs}</tbody></table></div>`, 'payoffs') : '';
-    const body = sec('This path', `${head}${variantNote}<p class="lbl">Lessons on the path, written so far, per lens${p.variants.length ? `, through ${escapeHtml(p.variants[0].title)}` : ''}</p>${lensTimes(p)}${lensNote}${fast}${budget}` +
+    const payoffSec = payoffs ? sec('What each chapter buys you', `${p.info.payoffs_note ? `<p>${renderInline(p.info.payoffs_note, {})}</p>` : ''}<div class="table-wrap" tabindex="0" role="region" aria-label="Table: What each chapter buys you"><table><thead><tr><th scope="col">Chapter</th><th scope="col">What you can do after it</th></tr></thead><tbody>${payoffs}</tbody></table></div>`, 'payoffs') : '';
+    const body = sec('This path', `${head}${variantNote}<p class="lbl">Lessons on the path, ${pathDone(p) ? '' : 'written so far, '}per lens${p.variants.length ? `, through ${escapeHtml(p.variants[0].title)}` : ''}</p>${lensTimes(p)}<p class="time-note muted small">${TIME_NOTE}</p>${lensNote}${fast}${spineSkipped(p)}${budget}` +
       (steps ? `<p class="lbl">Beyond the lessons</p><ul class="plain">${steps}</ul>${setNote}` : '') +
       // the reps whose lesson this path takes, optional practice (open-drills-integrator-requests §1)
       (() => {
@@ -2177,6 +2336,8 @@ function buildStart() {
   const p = join(ROOT, 'START.md');
   const src = existsSync(p) ? readFileSync(p, 'utf8') : readFileSync(join(SITE, 'pages', 'start.md'), 'utf8');
   const fm = parseFrontMatter(src);
+  // GitHub renders README.md and START.md raw: once released, neither may say the course is being built.
+  for (const doc of ['README.md', 'START.md']) if (existsSync(join(ROOT, doc))) lint.lintReleasedDoc(doc, readFileSync(join(ROOT, doc), 'utf8'), cfg.release_state, report);
   // Passages between <!-- build-phase --> markers describe the branch while it is built; the site
   // shows them only while site.json says release_state "build" (open-site-fixer §13).
   const phase = cfg.release_state === 'build';
@@ -2188,7 +2349,8 @@ function buildStart() {
   const cards = options.length ? `<ol class="path-grid ways">${options.map((o, k) => `<li class="path-card"><p class="lbl">Way ${k + 1}</p><h3><a href="#${escapeHtml(o.id)}">${renderInline(o.title, {})}</a></h3></li>`).join('')}</ol>` : '';
   const start = browserStart();
   const before = `<p>${start ? `${escapeHtml(start.note)} <a href="${start.href}">Open it</a>.` : ''} Every Essentials practice item also has an ungraded browser version in the Lean playground, so you can install Lean only when a gate asks for <code>./prove</code>.</p>` +
-    `<p>From chapter 01 on, pick one way in. Each ends with <code>./prove doctor</code> printing “Ready.”</p>${cards}`;
+    `<p>From chapter 01 on, pick one way in. Each ends with <code>./prove doctor</code> (on Windows, <code>.\\prove.cmd doctor</code>) printing “Ready.”</p>${cards}` +
+    `<p class="muted small">New to files, folders and the terminal? <a href="${url('computer')}">Your computer</a> explains them first, for Windows and macOS.</p>`;
   simplePage(url('start'), 'Start', 'Set up Lean', sec('Before you install', before, 'before') + sec('The guide', html, 'guide'),
     { description: 'Codespaces, the dev container, or a local install, then ./prove doctor.', lede: 'Chapter 00 needs nothing installed. From chapter 01 on, Lean runs on your machine or in Codespaces, pinned to one exact version.' });
 }
@@ -2273,7 +2435,7 @@ function glossaryHtml() {
 
 function buildReference() {
   lintRegistryProse();
-  const uni = `<div class="table-wrap"><table class="ops"><caption>Glyph, what to type in the editor, and how to read it aloud</caption><thead><tr><th scope="col">Glyph</th><th scope="col">Type</th><th scope="col">Read aloud as</th></tr></thead><tbody>` +
+  const uni = `<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Glyphs and their input"><table class="ops"><caption>Glyph, what to type in the editor, and how to read it aloud</caption><thead><tr><th scope="col">Glyph</th><th scope="col">Type</th><th scope="col">Read aloud as</th></tr></thead><tbody>` +
     UNICODE.map(([g, ab, say, note]) => `<tr><td class="glyph" aria-hidden="true">${escapeHtml(g)}</td><td><code>${escapeHtml(ab)}</code></td><td>${escapeHtml(say)}${note ? `<span class="taught">${escapeHtml(note)}</span>` : ''}</td></tr>`).join('') + '</tbody></table></div>';
   const tacs = [...TACTICS.entries.values()];
   const sources = (xs) => [...new Set(xs.map((e) => e.source))].map((f) => `<code class="path">${escapeHtml(f)}</code>`).join(' and ');
@@ -2770,8 +2932,40 @@ function buildCoverage() {
     { lede: 'What the course teaches, and where to go for what it does not.', description: 'What the course covers, and the primary sources for the areas it leaves out.' });
 }
 
+/**
+ * "Your computer" (`/computer/`, Phase 5): files, folders, paths, the terminal, commands and the
+ * editor, for a reader who has used none of them, before lesson 00-05 sets up the workbench. The
+ * prose is `site/pages/computer.md`; the course folder's tree comes from the repository itself and
+ * the terminal windows from figgen, placed at the page's `FIGURE: tree` and `FIGURE: terminals` lines.
+ */
+function buildComputer() {
+  const p = join(SITE, 'pages', 'computer.md');
+  if (!existsSync(p)) return;
+  const fm = parseFrontMatter(readFileSync(p, 'utf8'));
+  const file = 'site/pages/computer.md';
+  lint.lintProse(file, fm.body, fm.bodyLine, report);
+  const title = (/^#\s+(.+?)\s*$/m.exec(fm.body) || [])[1] || 'Your computer';
+  let html = renderDoc(fm.body.replace(/^#\s+.+$/m, ''), file, fm.bodyLine, { doc: true, lessonRef: (id) => lessonRef(id) || { href: null, title: '' } });
+  // The top of the course folder, as it is on disk: what a reader sees after `cd prove-it` and `ls`.
+  const top = ['START.md', 'README.md', 'prove', 'prove.cmd', 'chapters', 'math'].filter((f) => existsSync(join(ROOT, f)));
+  const ch = chapters.filter((c) => c.folder.startsWith('chapters/')).slice(0, 2);
+  const say = { 'START.md': 'the setup guide; the folder that holds it is the repository root', 'README.md': 'what the course is', prove: 'the course’s checker, for Linux and macOS', 'prove.cmd': 'the same checker, for Windows', chapters: 'one folder per chapter', math: 'the chapters that use Mathlib' };
+  const sub = (f) => (f === 'chapters' && ch.length ? `<ul>${ch.map((c) => `<li><code class="path">${escapeHtml(c.folder.slice('chapters/'.length))}/</code> <span class="muted">lessons, exercises and the gate of chapter ${c.n}</span></li>`).join('')}<li class="muted">and the rest, one per chapter</li></ul>` : '');
+  const tree = `<figure class="fig-tree"><ul class="tree-text"><li><code class="path">prove-it/</code> <span class="muted">the course folder</span><ul>${top.map((f) => `<li><code class="path">${escapeHtml(f)}${isDir(join(ROOT, f)) ? '/' : ''}</code> <span class="muted">${escapeHtml(say[f] || '')}</span>${sub(f)}</li>`).join('')}</ul></li></ul>` +
+    `<figcaption class="muted small">What you’re looking at: the top of the course folder, read from the repository when this page was built. A name ending in / is a folder.</figcaption></figure>`;
+  const win = terminalSvg({ title: 'Windows PowerShell', desc: 'A PowerShell window. The prompt names the current folder, C:\\Users\\you. The reader types cd prove-it, and the prompt then ends in prove-it; then the reader types .\\prove.cmd doctor.', lines: [{ prompt: 'PS C:\\Users\\you> ', text: 'cd prove-it' }, { prompt: 'PS C:\\Users\\you\\prove-it> ', text: '.\\prove.cmd doctor' }] }, { id: 'term-win' });
+  const mac = terminalSvg({ title: 'Terminal on macOS', desc: 'A macOS Terminal window. The prompt names the current folder; ~ is the home folder. The reader types cd prove-it, and the prompt then names prove-it; then the reader types ./prove doctor.', lines: [{ prompt: 'you@mac ~ % ', text: 'cd prove-it' }, { prompt: 'you@mac prove-it % ', text: './prove doctor' }] }, { id: 'term-mac' });
+  const terms = `<figure class="fig-pair">${win}${mac}<figcaption class="muted small">What you’re looking at: the same two commands in PowerShell on Windows and in Terminal on macOS. The part before each command is the prompt, which the terminal prints; you type only what follows it.</figcaption></figure>`;
+  for (const [mark, fig] of [['tree', tree], ['terminals', terms]]) {
+    if (!html.includes(`<p>FIGURE: ${mark}</p>`)) report.error(file, 0, `the page needs a line "FIGURE: ${mark}" where the figure goes`);
+    html = html.replace(`<p>FIGURE: ${mark}</p>`, fig);
+  }
+  simplePage(url('computer'), 'Before you start', titleText(title), sec('Your computer', html, 'computer'),
+    { lede: 'Files, folders, the terminal and the editor, from the beginning, for Windows and macOS.', description: 'Files, folders, paths, the terminal, commands and the editor, explained from the beginning before the course sets up Lean.', head: `<link rel="stylesheet" href="${BASE}assets/figures.css">\n` });
+}
+
 function build404() {
-  simplePage(`${BASE}404.html`, '404', 'No such page', sec('Try', `<p>That page is not part of the course. The <a href="${BASE}">course map</a> lists every chapter and lesson.</p>`), { bodyClass: 'is-page is-404' });
+  simplePage(`${BASE}404.html`, '404', 'No such page', sec('Try', `<p>That page is not part of the course. The <a href="${BASE}">course map</a> lists every chapter and lesson.</p>`), { bodyClass: 'is-page is-404', noindex: true });
 }
 
 /* ------------------------------------------------------------------ */
@@ -2792,6 +2986,7 @@ buildReview();
 buildProgress();
 buildMastery();
 buildCoverage();
+buildComputer();
 build404();
 // A document may say a `./prove` command is missing only while the engine lacks it (essentials capstone round 1).
 lint.lintCommandClaimsTree(ROOT, cfg.graders_pending || [], report);
@@ -2950,6 +3145,10 @@ for (const [id, to] of [...shortMap].sort()) {
 // map's anchor for that chapter, which lists it as "in preparation".
 const oldMap = existsSync(join(ROOT, 'site', 'redirects.old.json')) ? readJson(join(ROOT, 'site', 'redirects.old.json')) : {};
 const built = new Set(pages.map((p) => p.path));
+// Each old URL also answers in its other spelling, with or without the trailing slash (Phase 5:
+// /chapters/05/ and a renamed lesson without its slash were 404s), unless the map lists that
+// spelling itself, the build writes it, or a row already starts there.
+const fromSeen = new Set(redirects.map(([a]) => a));
 for (const [from, to] of Object.entries(oldMap)) {
   if (to === null || from === to || from.startsWith('_')) continue;
   const [p, frag] = to.split('#');
@@ -2958,13 +3157,22 @@ for (const [from, to] of Object.entries(oldMap)) {
     const ch = chapters.find((c) => p.startsWith(url(c.slug)));
     target = ch ? `${BASE}#ch-${ch.n}` : BASE;
   } else if (frag && !pages.find((x) => x.path === p).html.includes(` id="${frag}"`)) target = p;
-  redirects.push([from, target]);
+  for (const src of [from, oldTwin(from)]) {
+    if (!src || fromSeen.has(src) || (src !== from && (src in oldMap || built.has(src) || src === target.split('#')[0]))) continue;
+    fromSeen.add(src);
+    redirects.push([src, target]);
+  }
+}
+/** The other spelling of an old URL path (trailing slash added or dropped); none for a file name. */
+function oldTwin(from) {
+  if (from === BASE || /\.[a-z0-9]+$/i.test(from)) return null;
+  return from.endsWith('/') ? from.slice(0, -1) : from + '/';
 }
 write(join(OUT, '_redirects'), redirects.map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n');
 if (redirects.length > 2000) report.error('_redirects', 0, `${redirects.length} rules; Cloudflare allows 2,000 static redirects`);
 const attr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 for (const [from, to] of shortPages) {
-  write(join(OUT, from, 'index.html'), `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${attr(to)}"><title>Prove It</title></head><body><p><a href="${attr(to)}">Continue to the page</a></p></body></html>\n`);
+  write(join(OUT, from, 'index.html'), `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${attr(to)}"><link rel="icon" href="${BASE}assets/favicon.svg" type="image/svg+xml"><title>Prove It</title></head><body><p><a href="${attr(to)}">Continue to the page</a></p></body></html>\n`);
 }
 for (const [id, to] of shortMap) {
   const [p, frag] = to.split('#');
@@ -3000,7 +3208,8 @@ const css = readFileSync(join(DIST, 'assets', 'course.css'), 'utf8');
 const tokens = lint.checkTokens(css, cfg, report);
 const budgets = lint.checkBudgets(join(DIST, 'assets'), report);
 lint.checkLinks(OUT, new Set(redirects.map(([a]) => a.replace(/\/$/, ''))), report);
-for (const pg of pages) if (/\/home\/[a-z]|\/Users\/[A-Za-z]|\/tmp\/|[A-Z]:\\Users\\/.test(pg.html)) report.error(`dist${pg.path}`, 0, 'absolute local path in output');
+// "you" is the placeholder user of the Your computer page's PowerShell prompt (C:\Users\you), not a builder's path.
+for (const pg of pages) if (/\/home\/[a-z]|\/Users\/(?!you\b)[A-Za-z]|\/tmp\/|[A-Z]:\\Users\\(?!you\b)/.test(pg.html)) report.error(`dist${pg.path}`, 0, 'absolute local path in output');
 const digest = createHash('sha256').update(pages.map((p) => p.html).join('\n')).digest('hex').slice(0, 12);
 
 if (!QUIET) {

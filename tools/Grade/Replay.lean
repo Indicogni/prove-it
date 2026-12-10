@@ -54,7 +54,7 @@ partial def dropUsers (consts : Std.HashMap Name ConstantInfo) (bad : Name) :
 def checkReplay : Check := fun c => do
   let some mdata := c.graded.header.moduleData[c.gradedIdx.toNat]?
     | return #[Finding.mk' .kernelReplay .fail "the graded module has no data"]
-  let env0 ← importModules mdata.imports {} (loadExts := false)
+  let env0 ← finalizeOn c.importBase mdata.imports
   let mut consts : Std.HashMap Name ConstantInfo := {}
   for ci in mdata.constants do
     consts := consts.insert ci.name ci

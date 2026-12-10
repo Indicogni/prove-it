@@ -39,6 +39,8 @@ Nobody grades the definition by reading it. The theorems were chosen so that eac
 
 Readings: `|x|` is the absolute value of `x` (typed with the bar key, `|`); `ε` and `δ` are read "epsilon" and "delta" (typed `\epsilon` and `\delta`).
 
+Nested absolute values need parentheses. In `lip_abs`, once your definition is unfolded, one absolute value sits inside another, and the Infoview prints it as `||x| - |y||`. That text does not parse back. Lean reads two bars in a row, `||`, as one symbol (the "or" of two `Bool` values), so `show ||x| - |y|| ≤ …` stops with "unexpected token '||'". Spacing the bars apart does not help either: the bar of `|x|` must touch what it encloses, so `show | |x| - |y| | ≤ …` stops with "expected no space before", followed by errors that seem unrelated to the bars. Write the inner part in parentheses, `|(|x| - |y|)|`, for example `show |(|x| - |y|)| ≤ 1 * |x - y|`. It means the same thing, and Lean still prints it as `||x| - |y||`.
+
 **Vocabulary.** Inside `Lip` you may write `|·|`, `+`, `-`, `*`, `≤`, `<`, `≠`, `=`, numerals and the logic of chapters 03 to 06 (the vocabulary entry `Real` also lets in the names under `Real.`). `line` and `square` are refused there, and so is Mathlib's own `LipschitzWith`.
 
 **Imports.** The file imports `Mathlib.Basic.Real.Basic` and the tactics `linarith` (with `nlinarith`), `norm_num`, `positivity` and `ring`, and no other module. Library lemmas about absolute values are allowed by name: `abs_mul`, `abs_add_le` (the triangle inequality), `abs_nonneg`, `abs_sub_comm`, and the search tactics find the rest (replace each by the line it prints).

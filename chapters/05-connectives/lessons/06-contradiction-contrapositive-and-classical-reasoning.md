@@ -1,7 +1,7 @@
 ---
 id: 05-06
 title: Contradiction, contrapositive and classical reasoning
-minutes: 38
+minutes: 40
 track: essentials
 branch: spine
 lane: none

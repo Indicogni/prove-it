@@ -273,6 +273,7 @@ but is expected to have type
 - Applying the iff as if it were a function, `hPolicy (Or.inl hOwner)`. Lean's message for `demos/IffApplied.lean` starts "Function expected at". Take the arrow out first.
 - Taking the wrong arrow, `hPolicy.mp hRole` with `hRole : owner ∨ editor` (`demos/WrongDirection.lean`): Lean underlines `hRole`, because `hPolicy.mp` starts from `canEdit`.
 - Expecting `intro` after `constructor` to act on both goals. It acts on `case mp` only (`demos/IffGoals.lean`, the theorem `first_goal_only`); `constructor <;> intro h` acts on both. And `constructor <;> exact needRule` fails on the `mpr` goal, because `<;>` runs the same step on both (`same_step_both` in the same file).
+- `exact nomatch h` on an equation that still mentions an unknown value, `h : canPublish r = true` (`demos/NomatchUnknownRole.lean`). Lean reports "Missing cases:" followed by a lone `_`: `canPublish r` cannot compute while `r` is a variable, so Lean cannot see that the two sides differ. Split on `r` first, `cases r <;> exact nomatch h`; on `h : false = true` alone, `nomatch` works at once.
 
 **Read more.** "Propositions and Proofs" (logical equivalence) and "Tactics" (`case`, `next`, `all_goals`, `<;>`) in [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/Tactics/); `Iff` in the [Lean reference manual](https://lean-lang.org/doc/reference/4.36.0/Basic-Propositions/Logical-Connectives/).
 

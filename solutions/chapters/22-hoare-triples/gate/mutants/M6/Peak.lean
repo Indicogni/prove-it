@@ -254,27 +254,27 @@ theorem kills_family : ∀ n, ¬ IsMaxOf [n] (n + 1) := by
   omega
 -- <<< GAP g8
 
--- >>> GAP g10 (gate): the last cell of [3, 4, 9] is the peak, so 4 is not.
+-- >>> GAP g9 (gate): the last cell of [3, 4, 9] is the peak, so 4 is not.
 theorem kills_late : ¬ IsMaxOf [3, 4, 9] 4 := by
   unfold IsMaxOf
   decide
--- <<< GAP g10
+-- <<< GAP g9
 
--- >>> GAP g11 (gate): for every list, no cell is above a value IsMaxOf accepts.
+-- >>> GAP g10 (gate): for every list, no cell is above a value IsMaxOf accepts.
 theorem upper_of : ∀ a m, IsMaxOf a m → ∀ j, j < a.length → readAt a j ≤ m := by
   intro a m h j hj
   exact h.1 j hj
--- <<< GAP g11
+-- <<< GAP g10
 
--- >>> GAP g12 (gate): for every list, some cell equals a value IsMaxOf accepts.
+-- >>> GAP g11 (gate): for every list, some cell equals a value IsMaxOf accepts.
 theorem attained_of : ∀ a m, IsMaxOf a m → ∃ j, j < a.length ∧ readAt a j = m := by
   intro a m h
   exact h.2
--- <<< GAP g12
+-- <<< GAP g11
 
 /-! ## The loop meets its contract -/
 
--- >>> GAP g9 (gate): on a non-empty batch, peak ends with the largest cell in m.
+-- >>> GAP g12 (gate): on a non-empty batch, peak ends with the largest cell in m.
 theorem peak_correct :
     Triple (fun s => 1 < s.arr.length) peak (fun s => IsMaxOf s.arr s.m) := by
   unfold peak
@@ -327,6 +327,6 @@ theorem peak_correct :
       unfold IsMaxOf
       rw [← hend]
       exact ⟨hup, hmem⟩
--- <<< GAP g9
+-- <<< GAP g12
 
 end Peak

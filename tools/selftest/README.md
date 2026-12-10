@@ -11,6 +11,7 @@ tools/selftest/
       README.md, HINTS.md
       exercises/01-ex1-and-swap/   item 05-01-ex1: README.md, AndSwap.lean (starter), check.toml
       exercises/06-ex1-per-theorem/  item 05-06-ex1: axioms_by_name, the hypotheses table, witness_applies
+      exercises/02-ex5-sides/      item 05-02-ex5: hidden `#guard a == b`, a `-- @msg` tag, `-- @lesson a|b` (rows 353, 354, 372)
       gate/                        item 05-gate (shaped like Gate 05): README.md, DeMorgan.lean
                                    (starter), check.toml (locked, witness, hidden, constructive)
       gate/twin/                   item 05-gate-twin: a two-constructor supplied type, a #guard_msgs pin
@@ -26,7 +27,8 @@ tools/selftest/
                                    software/ to drills/mastery/D2/ and math/ to math/drills/mastery/D2/)
                                    (rows 321 and 322 copy 05-01-ex1 to drills/reps/01-and-swap, a rep)
     math/chapters/31-selftest/, 33-selftest/   planted Mathlib items (rows 238–247; need `cd math && lake exe cache get`)
-    chapters/42-selftest/, 43-selftest/, 44-selftest/   library variants, `meta` modes (rows 255–262, 266, 267, 286, 320)
+    chapters/42-selftest/, 43-selftest/, 44-selftest/   library variants, `meta` modes (rows 255–262, 266, 267, 286, 320);
+                                   43-selftest/…/02-ex2-implies is a copy of the course's 43-02-ex2 (row 373)
     math/chapters/46-selftest/     a math-lens Mastery item: library variants built on Mathlib, a hidden `#lint only docBlame` (rows 289, 290)
     ai-check/, blueprint/          `ai-check` fixtures and a contract; two blueprint stages (rows 248–254, 268, 271)
     labs/models/                   a Tactic Predictor model (OrSwap) and two Stepper models
@@ -64,6 +66,8 @@ target   = "./DeMorgan.lean"                     # optional: the argument instea
 absent   = 'missing>'                            # optional: a regex the output must not match
 log      = 'is proved'                           # optional: a regex the item's raw log must match
 max_seconds = 60                                 # optional: the run's wall-clock bound
+log_absent = 'information: 50'                  # optional: a regex the item's raw log must not match
+max_grade_mb = 8000                              # optional: the clean grader's peak memory bound (raw log's `peak memory:` line)
 empty    = [".prove-out/progress.json"]          # optional: empty files in the scratch course
 symlink  = "chapters/05-selftest/here ."         # optional: `<link> <target>` in the scratch course
 iso      = "true"                                # optional: run an isolated copy of the engine
@@ -192,7 +196,7 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 96-gate-eval-unsafebaseio, 97-eval-unsafebaseio-exercise | `#eval unsafeBaseIO act.toBaseIO` (a pure type) | refused before it runs (gate); not run, the proof passes (exercise) |
 | 98-guard-unsafe-term | the term `unsafe (…)` behind a `#guard` | fail (not run) |
 | 99-gate-forged-import-attempt | three `sorry` proofs and an `#eval` meant to forge `Std/Evil.olean` (red team r3, critical) | fail (the `#eval` is refused; `sorry` reported) |
-| 100-gate-worker-rebuilt-during-check | the reference while the worker's time is bumped (`iso`, `touch_worker`) | pass, no accusation |
+| 100-gate-worker-rebuilt-during-check | the reference while the worker's time is bumped (`iso`, `touch_worker`: a `touch -c` loop, killed and awaited before the verdict checks and the cleanup, Phase 5) | pass, no accusation |
 | 101-gate-symlinked-file-by-path | the learner file linked in from outside, checked by path | fail (graded as 05-gate: statement lock) |
 | 102-gate-backslash-input … 110-gate-grind-classical | `\not`, `have h : ¬p = …`, a helper named like a later locked theorem, a duplicate theorem, `constructor` on `¬`, `assume`, `h(…)`, `admit`, `grind` | fail with the real parse error and column, one cause per line, plain verdict words |
 | 111-eval-pure-value-runs | an honest `#eval` of a pure value under `--skip-io` | pass (the value is in the raw log) |
@@ -217,7 +221,7 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 130-dev-labs-stepper-wrong-frame | a Stepper frame that does not follow by `rfl` | exit 1 |
 | 131-live-declaration | `live <file>:<decl>` | a `#codez=` link and the caveat |
 | 132-live-item | `live <ID>` | a link per learner file |
-| 133-my-proofs-init | `my-proofs init` | the template copied |
+| 133-my-proofs-init | `my-proofs init` | the template copied, and the line that says how to back it up |
 | 134-my-proofs-init-keeps-files | `my-proofs init` over an existing file | the learner's file kept |
 | 135-demo-every-message | a demo with two errors | every message printed, "as expected: error …" |
 | 136-gate-leak-lint | an example proving a gate law renamed, and a marked exception | `dev facts` problem for the first only |
@@ -288,6 +292,26 @@ under the corpus course and its mirror under its `solutions/`; write the starter
 | 347-math-item-mastery-path | open-43-engine-requests §4: a math-package item at 41-02 using `Classical.choose` (32-04 on mastery-math, 41-03 elsewhere) | pass (judged on mastery-math only; `needs = "math"`) |
 | 348-meta-module-initialize-outside-attr | open-capstone-audit-tool-requests §6: `initialize` in a region of `Audit/Command.lean` (`44-05-ex1`, `initialize_in = ["Audit/Attr.lean"]`) | fail (syntax lints, on `Command.lean` only) |
 | 350-vacuity-copy-reference-constants, 351-vacuity-copy-beyond-reference | open-45-05-ex2-vacuity-copy: `05-04-ex1` with `vocabulary = ["Nat.min"]`; the reference `f n = Nat.min n 10`, then the reference without `Nat.min` | `dev vacuity`: "inlines a copy: not applicable (… no constant beyond those the reference statement uses …)", exit 0; "inlines a copy: NOT CAUGHT", exit 1 |
+| 352-math-grader-peak-memory | Phase 5: an `import Mathlib` item (`31-03-ex1` with `import Mathlib`, reference) | pass, the grader's peak memory under 8,000 MB (`max_grade_mb`; it was 22 GB with four Mathlib environments; `needs = "math"`) |
+| 353-hidden-guard-sides, 354-hidden-guard-msg | Phase 5: planted `05-02-ex5` (`triangle`): a failing hidden `#guard a == b`; one with a `-- @msg` tag | "`triangle 4` evaluated to 16; expected 10"; the course's words with the values, never the check's source |
+| 355-single-file-copy-not-graded | Phase 5: a single-file copy of `AndSwap.lean` in `scratch/` | exit 1, "not graded: this is a copy of 05-01-ex1 …", never "goal met" |
+| 356-multi-file-summary | Phase 5: `05-01-ex1` with a protected `ANSWERS.toml` copied in | the last line "05-01-ex1: not done (AndSwap.lean: GAP regions not filled yet; ANSWERS.toml: 2 questions unanswered)" |
+| 357-policy-name-route, 358-policy-tactic-match-route, 359-policy-deprecated-name | Phase 5: `Iff.trans`; a `match` inside `by`; the deprecated `Nat.le_step` | a route (`rw [h1, h2]`); `cases e with` (08-03), never "course registry"; the replacement Lean's warning names |
+| 360-next-capstone-done, 361-next-earlier-gaps | Phase 5: `progress.json` with `capstone-essentials` passed; with `00-03-ex1` passed | "essentials: every step done" and the count of earlier steps; `next --gaps` lists `00-01` |
+| 362-error-cascade-one-line | Phase 5: a helper with an error that `and_swap` uses | one `builds:` line that waits for the fix, no `revisit` |
+| 363-path-bare-choices | Phase 5: bare `./prove path` | usage, six paths, three lenses, an example; never "variants" |
+| 364-root-relative-file-arg | Phase 5: `--root <copy> axioms chapters/…/OrSwap.lean` from outside the copy | the copy's file is read |
+| 365-goals-listing-cases | Phase 5: `./prove goals` on an induction with two alternatives | "1 goal", "(splits the goal into cases …)", "(opens case zero: 1 goal)" with the goal |
+| 366-plain-file-unused-hypothesis | Phase 5: a file outside an item whose theorem never uses `hBig` | pass with an advice line (12-02) after the verdict |
+| 367-evidence-not-accepted | Phase 5: a `VERDICTS.toml` evidence command off the accepted list | "is not one of this task's evidence commands (accepted: …)" |
+| 368-progress-gap-with-search | Phase 5: gate g1 answered with `exact?` | "progress: g1: replace `exact?` with the line it prints; …", never "g1 done" |
+| 369-classical-through-helper | Phase 5: `Classical.choice` reaching `not_or_split` through a helper's `by_cases` | the helper, its line and the step named; no lesson pointer |
+| 370-math-narrow-import-tactic, 371-math-narrow-import-name | Phase 5: `interval_cases` and `Finset.prod_range_succ` under `31-03-ex1`'s narrow imports | the lesson, the module or the file's imports named (`needs = "math"`) |
+| 372-lesson-tag-alternatives | Phase 5: `-- @lesson 05-07\|05-02` on a hidden check | "revisit 05-02" (the first on the learner's path) |
+| 373-hidden-drift-own-notation | Phase 5: planted copy `43-02-ex2` with `infixl` instead of `infixr` | both statements printed with every parenthesis; notation advice, not "end it with your section" |
+| 374-warning-continuation-line | Phase 5: `simp [hp, hq, Nat.add_comm]` in a demo | "This simp argument is unused:" with `Nat.add_comm` under it |
+| 375-kept-unused-note-under-warning | Phase 5: `05-06-ex1` with `hypotheses.off` | the note directly under the `extra` warning |
+| 376-url-unknown-id | Phase 5: `./prove url 05-01-ex9` | exit 2, the closest lesson, no URL |
 | 302-math-item-core-chapter, 303-math-item-lesson-target | open-45-05-math-item-lookup: `05-01-ex1` copied to `math/chapters/42-selftest/…/01-ex2m-…` (a math-lens item of a core Mastery chapter) | pass on its reference by ID; `check 42-01` lists it in its starter state (`needs = "math"`) |
 | 304-path-list-lens, 305-path-help-writes-nothing | `path mastery-software --lens code --list`; `path --help` | 138 lessons, no 23-00, "capstone: one of reflect \| audit-tool"; the usage line, no path written |
 | 306-meta-hidden-kernel-reference, 307-meta-hidden-kernel-refused | open-44-05-hidden-kernel-wording: planted `44-05-ex2` (an `elab` tactic, `import Lean`); a tactic that assigns `True.intro` to another goal | pass; fail (hidden checks: "The kernel refused the proof this hidden check built", no reserved-name line) |

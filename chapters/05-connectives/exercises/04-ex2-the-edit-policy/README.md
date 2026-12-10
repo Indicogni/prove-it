@@ -11,7 +11,7 @@ Until now the share policy was a list of rules about bare propositions. Here it 
 
 1. `suspended_cannot_edit`: whatever the role, a suspended account cannot edit. Lean computes `canEdit` only once the role is a known constructor, so split on the role first; each of the goals then holds by computation. One line with `<;>` does it.
 2. `can_edit_iff`: a user can edit exactly when the account is active and the role may edit while active. `constructor` and the two `case` blocks are supplied, each with its `intro`. In each GAP, split on the status `s`. In the active case, build the goal from `h` (`rfl` proves `Status.active = Status.active`).
-3. In each suspended case the hypothesis is impossible. In `case mp`, once the role is known too, `h` computes to `false = true`; in `case mpr`, `h.1` says `Status.suspended = Status.active`. An equation between two different constructors has no proof, so `exact nomatch` on it closes the goal, as for a proof of `False` (05-03).
+3. In each suspended case the hypothesis is impossible. In `case mp`, once the role is known too, `h` computes to `false = true`; in `case mpr`, `h.1` says `Status.suspended = Status.active`. An equation between two different constructors has no proof, so `exact nomatch` on it closes the goal, as for a proof of `False` (05-03). If Lean answers "Missing cases" with a lone `_`, the equation still mentions the unknown role `r`, so `canEdit` cannot compute yet: split on `r` first, as the lesson's section "An impossible equation, and when Lean can see it" shows.
 
 Neither theorem has hypotheses about the world: they hold for the function as written, so there is no witness to supply.
 

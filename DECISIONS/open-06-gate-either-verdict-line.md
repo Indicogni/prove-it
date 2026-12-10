@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06 The verdict line of an `either` item names an unrelated refuted slot
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (owner: engine, `Common.Outcome` `Observed.describe`). Not blocking. Recorded 2026-12-01 by the chapter 06 gate builder.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-12-01 by the chapter 06 gate builder.
 
 ## Evidence
 

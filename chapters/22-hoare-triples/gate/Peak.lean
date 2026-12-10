@@ -234,27 +234,27 @@ theorem kills_family : ∀ n, ¬ IsMaxOf [n] (n + 1) := by
   sorry -- GAP
 -- <<< GAP g8
 
--- >>> GAP g10 (gate): the last cell of [3, 4, 9] is the peak, so 4 is not.
+-- >>> GAP g9 (gate): the last cell of [3, 4, 9] is the peak, so 4 is not.
 theorem kills_late : ¬ IsMaxOf [3, 4, 9] 4 := by
+  sorry -- GAP
+-- <<< GAP g9
+
+-- >>> GAP g10 (gate): for every list, no cell is above a value IsMaxOf accepts.
+theorem upper_of : ∀ a m, IsMaxOf a m → ∀ j, j < a.length → readAt a j ≤ m := by
   sorry -- GAP
 -- <<< GAP g10
 
--- >>> GAP g11 (gate): for every list, no cell is above a value IsMaxOf accepts.
-theorem upper_of : ∀ a m, IsMaxOf a m → ∀ j, j < a.length → readAt a j ≤ m := by
+-- >>> GAP g11 (gate): for every list, some cell equals a value IsMaxOf accepts.
+theorem attained_of : ∀ a m, IsMaxOf a m → ∃ j, j < a.length ∧ readAt a j = m := by
   sorry -- GAP
 -- <<< GAP g11
 
--- >>> GAP g12 (gate): for every list, some cell equals a value IsMaxOf accepts.
-theorem attained_of : ∀ a m, IsMaxOf a m → ∃ j, j < a.length ∧ readAt a j = m := by
-  sorry -- GAP
--- <<< GAP g12
-
 /-! ## The loop meets its contract -/
 
--- >>> GAP g9 (gate): on a non-empty batch, peak ends with the largest cell in m.
+-- >>> GAP g12 (gate): on a non-empty batch, peak ends with the largest cell in m.
 theorem peak_correct :
     Triple (fun s => 0 < s.arr.length) peak (fun s => IsMaxOf s.arr s.m) := by
   sorry -- GAP
--- <<< GAP g9
+-- <<< GAP g12
 
 end Peak

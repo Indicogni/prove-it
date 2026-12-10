@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # A second Stretch in chapter 08 (08-03-ex3, the sound optimiser pass)
 
-Status: open (owner). Not blocking.
+Status: open: "Request", owner, choose between two Stretches in chapter 08 and one Stretch with a `:::deeper` worked example.
 
 ## Evidence
 

@@ -6,5 +6,5 @@ command = "check"
 copy    = "chapters/05-selftest/exercises/01-ex1-and-swap chapters/05-selftest/exercises/01-ex1-AndSwap-old"
 verdict = "pass"
 exit    = 0
-message = '01-ex1-AndSwap-old looks like a copy of 05-01-ex1'
+message = '01-ex1-AndSwap-old looks like a copy of 05-01-ex1.*Edit the item in place \(`git restore` undoes it\), or copy the whole course and run \./prove check 05-01-ex1 --root <copy>'
 owner   = "CLI"

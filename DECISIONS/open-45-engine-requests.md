@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-45 Requests from the chapter 45 lead to the engine owner
 
-Status: engine requests resolved or ruled 2026-12-09 (Mastery fixes; §1, §2, §4, §7, §8, §11 deferred; see the last section). Before: open question (engine owner). Not blocking: each section names the workaround the chapter ships with. Recorded 2026-12-08 by the chapter 45 lead.
+Status: backlog, not a release blocker: §1, §2, §4, §7, §8, §11 deferred by the engine owner, with an estimate ("Engine owner resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 45 lead.
 
 ## 1. The overlay refusal as generated output
 

@@ -1,7 +1,7 @@
 ---
 id: 08-06
 title: Inductive predicates: rules that build proofs
-minutes: 36
+minutes: 38
 track: essentials
 branch: spine
 lane: none

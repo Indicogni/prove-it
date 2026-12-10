@@ -3,9 +3,10 @@
 /-!
 # PairsTight
 Core exercise (code lens) for lesson 08-05. `pairs_le` says the pairs never use more elements
-than the list has; it is proved for you with `fun_induction`. `pairs_tight` says the other half:
-at most one element is left over. Prove it the same way. Together the two pin `pairs xs` down
-to half the length, rounded down; they say nothing about which elements end up paired.
+than the list has; it is proved for you with `fun_induction` and one `case` block per case.
+`pairs_tight` says the other half: at most one element is left over. Prove it the same way,
+written in the `with` form. Together the two pin `pairs xs` down to half the length, rounded
+down; they say nothing about which elements end up paired.
 -/
 namespace PairsTight
 
@@ -21,16 +22,17 @@ def pairs {α : Type} : List α → Nat
   | _ :: _ :: rest => pairs rest + 1
 
 /-- Each pair uses two elements, so twice the number of pairs is at most the length. Worked for
-you: one case per equation of `pairs`, and the last case has a hypothesis about `rest`. -/
+you, as in the lesson: one `case` block per equation of `pairs`, and the last case has a
+hypothesis about `rest`. -/
 theorem pairs_le {α : Type} (xs : List α) : 2 * pairs xs ≤ length xs := by
-  fun_induction pairs xs with
-  | case1 =>
+  fun_induction pairs xs
+  case case1 =>
     rw [length]
     omega
-  | case2 x =>
+  case case2 x =>
     rw [length, length]
     omega
-  | case3 x y rest ih =>
+  case case3 x y rest ih =>
     rw [length, length]
     omega
 

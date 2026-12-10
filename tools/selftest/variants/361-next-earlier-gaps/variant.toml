@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: `./prove next --gaps` lists the earlier steps of the path with no pass, each with its command"
+item    = "05-01-ex1"
+command = "next --gaps"
+target  = "none"
+dest    = ".prove-out"
+exit    = 0
+message = '  00-01  \./prove check 00-01'
+absent  = '00-03'
+owner   = "CLI"

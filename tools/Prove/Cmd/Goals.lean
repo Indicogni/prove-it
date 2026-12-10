@@ -65,6 +65,10 @@ def goalsText (gs : Array WGoal) : String :=
   if gs.isEmpty then "    no goals" else
     "\n\n".intercalate (gs.toList.map fun g => "\n".intercalate ((g.text.splitOn "\n").map ("    " ++ ·)))
 
+/-- "no goals", "1 goal", "3 goals". -/
+def goalCount (n : Nat) : String :=
+  if n == 0 then "no goals" else if n == 1 then "1 goal" else s!"{n} goals"
+
 /-- One step's states as `goals` prints them. -/
 def stepText (s : WStep) : String :=
   s!"line {s.range.line}: {s.tactic}  ({s.decl})\n  before:\n{goalsText s.before}\n" ++
@@ -113,10 +117,25 @@ def cmdGoals (c : Ctx) (args : List String) : IO UInt32 := do
     unless args.contains "--json" do
       -- the steps the stepper shows (no `by` block, no binder of a several-name `intro`), with
       -- the goals after each (open-CP1-engine-requests §5)
+      -- each step's goals after it; a step that opens cases says so, and a `| case =>` line shows
+      -- the goal it opens, never a bare "0 goals" read as "case closed" (Phase 5)
       for j in stepperSteps w do
         let .ok (s : WStep) := fromJson? (j.setObjVal! "messages" (toJson ([] : List Nat))) | continue
         let tag := (s.anchor.map (s!"  @{·}")).getD "" ++ (s.label.map (s!"  [{·}]")).getD ""
-        IO.println s!"{s.n}. line {s.range.line}: {s.tactic}{tag}  ->  {if s.failed then "failed" else s!"{s.after.size} goals"}"
+        let first := Text.trim ((s.tactic.splitOn "\n").headD s.tactic)
+        let more := if (s.tactic.splitOn "\n").length > 1 then " …" else ""
+        let alt := first.startsWith "|"
+        let opens := !alt && first.endsWith " with" &&
+          ["induction", "cases", "rcases", "match", "obtain", "fun_induction"].any fun (k : String) => first.startsWith k
+        let (what, shown) :=
+          if s.failed then ("failed", none)
+          else if alt then
+            let case := ((((first.drop 1).toString.splitOn "=>").headD "").splitOn " ").filter (· != "") |>.headD "?"
+            (s!"(opens case {case}: {goalCount s.before.size})", some s.before)
+          else if opens then ("(splits the goal into cases; each `|` line below works on one)", none)
+          else (s!"->  {goalCount s.after.size}", if s.after.isEmpty then none else some s.after)
+        IO.println s!"{s.n}. line {s.range.line}: {first}{more}{tag}  {what}"
+        if let some gs := shown then IO.println (goalsText gs)
   return exitPass
 
 /-- The axiom allow-list for a file: its item's (`check.toml` next to it, red-team round 2: a

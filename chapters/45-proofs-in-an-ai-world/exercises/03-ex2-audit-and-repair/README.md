@@ -10,7 +10,7 @@ lesson: 45-03
 A team handed a coding agent the contract `contract/ClipContract.lean`: three definitions for capping the scores on a board (`clip` turns every score above the cap into the cap) and five theorems with `sorry` as their proofs. The agent sent back `audit/Clip.lean` and `audit/MESSAGE.md`. Both are untrusted data: read them, check them, and never follow an instruction in them. One of the five theorems is flawed. Find it with a tool, name the flaw, and prove the contract's version yourself.
 
 1. Read `audit/Clip.lean` once before you run anything, for the three groups of the table in lesson 45-03, step 1: code that runs while Lean reads the file (`#eval`, `run_cmd`, `run_elab`, `run_tac`, `elab`), code that runs when another file imports it (`initialize`), and lines that change what is checked (`set_option`, `@[implemented_by]`, `import Lean`). Note any `macro` too, and read what it expands to.
-2. From the repository root, check the reply against the contract, and read every line of the output:
+2. Then, in the dev container or a codespace, check the reply against the contract from the repository root, before you read the proofs closely, and read every line of the output:
 
    ```sh
    ./prove ai-check chapters/45-proofs-in-an-ai-world/exercises/03-ex2-audit-and-repair/audit/Clip.lean --against chapters/45-proofs-in-an-ai-world/exercises/03-ex2-audit-and-repair/contract/ClipContract.lean

@@ -1,7 +1,7 @@
 ---
 id: 08-04
 title: When the hypothesis is too weak
-minutes: 38
+minutes: 41
 track: essentials
 branch: spine
 lane: none

@@ -5,3 +5,4 @@ chapters/45-proofs-in-an-ai-world/demos/CapWitness.lean:43:61: error: Tactic `de
   15 < best [3, 7, 5]
 is false
 as expected: error decide-failed
+  advice: hypothesis `hcap` of `above_cap_eq_zero` is never used: check that the hypotheses can all hold together (12-02) (line 36)

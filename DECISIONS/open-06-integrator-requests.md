@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-06 What chapter 06 needs from the integrator: construct rows and the rows it depends on
 
-Status: resolved 2026-12-01. The item 9 confirmation run is clean in the real repository (chapter fixer, "Chapter fixer resolution", below). Engine requests resolved by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved by the integrator ("Integrator resolution", below); site requests resolved by the site owner (#C, Fixer round 1; a note under each). Recorded 2026-12-01 by the chapter 06 lead. It was blocking for the chapter's reference solutions (§16.2, "every reference solution passes its policy") until items 1, 2, 5 and 6 landed and the item 9 run was clean; both now hold.
+Status: resolved 2026-12-01 ("Chapter fixer resolution (2026-12-01): item 9, the confirmation run"). Recorded 2026-12-01 by the chapter 06 lead.
 
 ## Evidence
 

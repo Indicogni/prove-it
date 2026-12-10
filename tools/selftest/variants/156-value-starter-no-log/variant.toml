@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
-row     = "a value item in its starter state does not advertise the raw log, and the log leaves out the supplied `#eval` value (open-00-requests §29)"
+row     = "a value item in its starter state prints the raw log line like every verdict (Phase 5), and the log leaves out the supplied `#eval` value (open-00-requests §29)"
 item    = "05-02-ex2"
 file    = "FirstGap.lean"
 command = "check"
 verdict = "starter"
 exit    = 0
-absent  = 'raw log:'
+also    = 'raw log: \.prove-out/05-02-ex2\.log'
+log_absent = 'information: 50'
 owner   = "CLI"

@@ -130,7 +130,7 @@ Lean and Mathlib keep changing. Each Lean release has release notes ([Lean relea
 
 | File | What it pins | Who reads it |
 |---|---|---|
-| `lean-toolchain` | the exact Lean release, on one line | elan, the toolchain manager ({{lesson 09-06}}): every `lean` and `lake` command run in the folder uses that Lean |
+| `lean-toolchain` | the exact Lean release, on one line | elan, the toolchain manager, which installs Lean releases and picks the one a folder names (on the core paths, {{lesson 09-06}}): every `lean` and `lake` command run in the folder uses that Lean |
 | `lake-manifest.json` | the exact revision, a commit, of every dependency, including dependencies of dependencies | Lake, on every build; Lake writes this file, you do not edit it by hand |
 | `lakefile.toml`, the `rev` of each `require` | what an update may choose: a tag, a branch or a commit | `lake update` |
 

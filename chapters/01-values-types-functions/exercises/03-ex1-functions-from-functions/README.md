@@ -7,7 +7,7 @@ lesson: 01-03
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Functions from functions
 
-The file supplies four functions from lesson 01-03: `double`, `square`, `average` and `twice`. Below them are three new functions, `quadruple`, `fourthPower` and `halfwayFrom10`. Each has its type written for you, `Nat → Nat`, and no parameter: so the body after `:=` must itself be a function of type `Nat → Nat`. You build each one from the supplied functions, with no `+`, `*` or `/` of your own.
+The file supplies four functions from lesson 01-03: `double`, `square`, `average` and `twice`. Below them are three new functions, `quadruple`, `fourthPower` and `halfwayFrom10`. Each has its type written for you, `Nat → Nat`, and no parameter: so the body after `:=` must itself be a function of type `Nat → Nat`. You build each one from the supplied functions, with no `+`, `*` or `/` of your own: the check refuses `+`, `*`, `/` and `^` in your answers, so `fun n => n * n * n * n` does not count as building `fourthPower`. A `fun` whose body only applies the supplied functions is fine.
 
 1. Read the doc comment above each GAP: it says what the new function computes.
 2. For each one, ask: which supplied function does most of the work, and what do I give it? Giving a function some of its arguments leaves a function that waits for the rest.

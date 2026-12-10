@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07 Engine requests from the chapter 07 lead
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: §6 and the chapter half of §2 resolved 2026-12-01 by the chapter 07 fixer ("Chapter 07 fixer resolution", below); engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Recorded 2026-12-01 by the chapter 07 lead. Not blocking: every item has a workaround in the chapter files. The chapter does not edit `tools/`.
+Status: backlog, not a release blocker: §3 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 07 lead.
 
 ## 1. Message kinds for rewriting, `change` and `calc`
 

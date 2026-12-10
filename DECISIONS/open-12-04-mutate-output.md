@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12-04 No generated output for `./prove mutate`
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner). Not blocking. It repeats `open-12-requests.md` §4 for the one command 12-04 needs. Recorded 2026-12-01 by the chapter 12 fixer (round 1).
+Status: backlog, not a release blocker: the remaining engine request deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 12 fixer (round 1).
 
 **Evidence.** Lesson 12-04 must show what `./prove mutate <file> --spec S --impl I` reports. `generated/out/` has no mutate transcript, and a demo cannot carry a mutation check: a statement that a mutant survives makes the demo's outcome "not as expected", and the outcome grammar has no "survives" outcome (`open-12-gate-requests.md` §3). Only 12-review's starter output shows survivor lines, and it is not a generated file a lesson may quote.
 

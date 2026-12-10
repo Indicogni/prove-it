@@ -26,6 +26,9 @@ structure GradeCtx where
   /-- Check 16's reference: the protected solution with the hidden fragment appended, compiled
   before learner code ran (`GradeRequest.hiddenRefModule`), with its worker output. -/
   hiddenRef : Option (Environment × ModuleIdx × WorkerOutput) := none
+  /-- The graded module's imports as read once (`Grade.importBase`): every environment above and
+  check 6's import environment are finalized from it, so each `.olean` is read once. -/
+  importBase : ImportState := default
 
 /-- A check that runs in the clean process. -/
 abbrev Check := GradeCtx → IO (Array Finding)
@@ -143,9 +146,13 @@ def learnerHiddenNames (c : GradeCtx) : Array Name :=
   let appended := c.gradedOut.appendedDecls.map (·.name.toName)
   c.gradedConstants.filterMap fun ci =>
     let u := (privateToUserName ci.name).eraseMacroScopes
+    -- a hidden declaration the kernel refused is in no worker list; its name (or a companion's)
+    -- is the course's when the fragment tags it or `HiddenRef` has it (reflect capstone §3)
+    let course := c.req.lessons.any (fun (d, _) => d.toName.isPrefixOf u) ||
+      c.hiddenRef.any fun (env, _, _) => env.contains u
     let mine := match c.partOf? ci.name with
       | some p => p == .learner
-      | none => !appended.any (·.isPrefixOf u)
+      | none => !appended.any (·.isPrefixOf u) && !course
     if mine && u.components.contains `Hidden then some u else none
 
 /-- Is `n` declared by `Graded.lean` itself (not by an import)? -/

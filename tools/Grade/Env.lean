@@ -24,9 +24,21 @@ def setSearchPath (req : GradeRequest) : IO Unit := do
   let extra : List System.FilePath := ([req.wsDir] ++ req.searchPath.toList).map System.FilePath.mk
   searchPathRef.set (sys ++ env ++ extra)
 
-/-- Load one module without its environment extensions. -/
-def loadModule (m : Name) : IO Environment :=
-  importModules #[{ module := m }] {} (loadExts := false)
+/-- Read the `.olean` files of `imports` and their closure once. A second `importModules` of
+`import Mathlib` in the same process cannot map the files again at their base address and copies
+them into memory (about 5 GB each: Phase 5 measured a 22 GB peak for four environments). -/
+def importBase (imports : Array Import) : IO ImportState := withImporting do
+  return (← (importModulesCore imports).run).2
+
+/-- The environment of `imports` on top of `base`, without environment extensions; modules
+`base` already holds are shared, not read again. -/
+def finalizeOn (base : ImportState) (imports : Array Import) : IO Environment := withImporting do
+  let (_, s) ← (importModulesCore imports).run base
+  finalizeImport s imports {} (leakEnv := false) (loadExts := false)
+
+/-- Load one module without its environment extensions, on top of `base`. -/
+def loadModule (base : ImportState) (m : Name) : IO Environment :=
+  finalizeOn base #[{ module := m }]
 
 /-- Why the graded module cannot be loaded as the course's: `Challenge` or `Graded` would be read
 from outside the workspace, or an import of the graded module is not a module of the toolchain
@@ -57,8 +69,12 @@ def loadCtx (req : GradeRequest) : IO GradeCtx := do
   setSearchPath req
   let cm := req.challengeModule.toName
   let gm := req.gradedModule.toName
-  let challenge ← loadModule cm
-  let graded ← loadModule gm
+  -- the graded module's imports are read once; the challenge, the graded module, `HiddenRef` and
+  -- check 6's import environment are each finalized on top of them
+  let (md, _) ← readModuleData (System.FilePath.mk req.wsDir / s!"{req.gradedModule}.olean")
+  let importBase ← importBase md.imports
+  let challenge ← loadModule importBase cm
+  let graded ← loadModule importBase gm
   let some challengeIdx := challenge.getModuleIdx? cm
     | throw <| IO.userError s!"module {cm} not found in {req.wsDir}"
   let some gradedIdx := graded.getModuleIdx? gm
@@ -67,11 +83,11 @@ def loadCtx (req : GradeRequest) : IO GradeCtx := do
   let gradedOut ← liftExceptStr "graded worker output" (← WorkerOutput.load req.gradedOut)
   let hiddenRef ← if req.hiddenRefModule.isEmpty then pure none else do
     let rm := req.hiddenRefModule.toName
-    let env ← loadModule rm
+    let env ← loadModule importBase rm
     let some idx := env.getModuleIdx? rm | throw <| IO.userError s!"module {rm} not found in {req.wsDir}"
     let out ← liftExceptStr "hidden reference worker output"
       (← WorkerOutput.load (System.FilePath.mk req.wsDir / s!"{req.hiddenRefModule}.worker.json"))
     pure (some (env, idx, out))
-  return { req, challenge, graded, challengeIdx, gradedIdx, challengeOut, gradedOut, hiddenRef }
+  return { req, challenge, graded, challengeIdx, gradedIdx, challengeOut, gradedOut, hiddenRef, importBase }
 
 end Grade

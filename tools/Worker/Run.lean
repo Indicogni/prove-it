@@ -59,7 +59,7 @@ unsafe def run (a : WorkerArgs) : IO UInt32 := do
     imports := r.imports.map toString, headerOk := r.headerOk, messages, decls, tactics,
     syntaxNodes, constants, steps, evals, predictions,
     olean := if r.headerOk then a.olean else none,
-    heartbeats := a.heartbeats, elapsedMs := r.elapsedMs, incomplete := #[] }
+    heartbeats := a.heartbeats, elapsedMs := r.elapsedMs, peakKb := ← peakRssKb, incomplete := #[] }
   out.write a.out
   return 0
 

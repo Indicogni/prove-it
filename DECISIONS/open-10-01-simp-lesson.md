@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-01 Lesson 10-01 (`simp` is `rw` in a loop): requests and workarounds
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); chapter requests §2 and §5 resolved 2026-12-01 by the chapter 10 fixer (round 3, below); no open request. Not blocking: §1 is resolved and the build reports no 10-01 error. Recorded 2026-12-01 by the 10-01 lesson builder.
+Status: resolved 2026-12-01 ("Chapter fixer round 3 (2026-12-01): resolved"). Recorded 2026-12-01 by the 10-01 lesson builder.
 
 ## 1. `@[simp]` cannot be written in lesson front matter
 

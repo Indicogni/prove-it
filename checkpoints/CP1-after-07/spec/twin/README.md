@@ -59,7 +59,7 @@ yours, with no skeleton.
 Axioms, witness and tactic policy are those of the primary item (`../README.md`): the
 constructive list for every statement (and the same trap: split an `∧` before `omega`); the
 hidden `first_three_witness` applies `bounded_first_three` to `seven`, and `exceeds_witness`
-applies `not_bounded_of_exceeds` to `a`; what the course has introduced by lesson 07-05 on every path;
+applies `not_bounded_of_exceeds` to `a`; what the course has introduced by lesson 07-05 on every path that includes the checkpoint;
 witnesses that may be any expression, with the arithmetic left to `omega`; `Bounds` and the logical
 symbols inside `Bounded`, never the sequences of Part B.
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-33-02 Requests from lesson 33-02 (gcd and Bézout)
 
-Status: open (integrator: §2 (§1 and §4 applied 2026-12-02); site owner: §3). Recorded 2026-12-02 by the 33-02 lesson builder. §1 and §2 block the definition of done (§16.2) only through `open-33-requests.md` §1 and §2, which they extend; nothing here blocks the lesson's build.
+Status: resolved 2026-12-02 ("Site owner, 2026-12-02 (branch round): resolution"). Recorded 2026-12-02 by the 33-02 lesson builder.
 
 ## 1. Integrator: misconception placements M41 and M93 (extends open-33-requests §2)
 

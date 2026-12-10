@@ -1,7 +1,7 @@
 ---
 id: 01-03
 title: Functions and arrows
-minutes: 36
+minutes: 38
 track: essentials
 branch: spine
 lane: none

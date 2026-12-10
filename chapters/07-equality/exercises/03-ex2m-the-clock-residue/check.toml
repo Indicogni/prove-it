@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
-# 07-03-ex2m: references `rw [← h]; exact r.lt` and `rw [hr, h]`. `rw [h] at r` in g1 leaves the old
-# residue as `r✝`, which the goal still mentions; `rw [h] at hr` in g2 is refused ("motive is not
-# type correct"), because `n` hides in `r.val`. `exact h ▸ r.lt` also closes g1 (lesson 07-02).
+# 07-03-ex2m: `rw [h] at r` in g1 leaves the old residue as `r✝`, which the goal still mentions;
+# `rw [h] at hr` in g2 is refused ("motive is not type correct"), because `n` hides in `r.val`.
+# A `▸` term also closes g1 (lesson 07-02).
 expect     = "sorry residue_lt residue_last residue_lt_witness residue_last_witness"
 goal       = "pass"
 locked     = ["residue_lt", "residue_last"]

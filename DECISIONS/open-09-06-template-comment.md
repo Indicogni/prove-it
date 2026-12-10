@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-09-06 The `my-proofs` template's executable comment names the wrong module
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (owner: the `my-proofs` template, `my-proofs-template/`). Not blocking. Recorded 2026-12-01 by the chapter 09 fixer, round 2. It restates `open-09-integrator-requests.md` §5 for the template's own owner, since the template is not chapter-owned.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-12-01 by the chapter 09 fixer, round 2.
 
 ## Evidence
 

@@ -2,3 +2,4 @@
 elaborated: no errors
 chapters/04-the-proof-state/examples/ShareCheck.lean:14:50: warning: Variable name `hSigned` is not explicitly referenced.
 goal met: pass  (no sorry; axioms: none)
+  advice: hypothesis `hSigned` of `verified_user` is never used: check that the hypotheses can all hold together (12-02) (line 14)

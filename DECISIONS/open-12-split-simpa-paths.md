@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-12 `split` and `simpa` across paths, CP1 on Essentials, and constructs in cited files
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (owner), §1; integrator note, §2; engine request, §3. Not blocking. Recorded 2026-12-01 by the chapter 12 fixer (round 4), from the merged Essentials and math-express review of chapter 12.
+Status: backlog, not a release blocker: §3 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 12 fixer (round 4), from the merged Essentials and math-express review of chapter 12.
 
 ## 1. A path-aware tactic policy (owner ruling)
 

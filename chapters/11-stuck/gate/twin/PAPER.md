@@ -26,7 +26,8 @@ Before you had that bound, `unfold room` followed by `omega` failed on `loadsIn_
 more and read the message. In two or three sentences: which term did `omega` treat as an atom,
 what values of that atom does `omega`'s message allow, and why does no real bin reach them?
 
-Then name the kind of stuck, and defend it with the criterion of lesson 11-01 that separates
+Then name the kind of stuck, and defend it with the criterion of lesson 11-01 (on
+Mathematics express, the fold "Which of the four kinds is it?" in lesson 11-03) that separates
 "what the proof carries is too weak" from "a missing lemma": was the statement that allowed those
 values one the proof carries from step to step, so that the repair changes what you prove? Or was
 it a term the tactic knows nothing about, so that the repair supplies a fact about that term?

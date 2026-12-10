@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a failing hidden `#guard a == b` says what the left side evaluated to and what was expected, not the check's source alone"
+item    = "05-02-ex5"
+file    = "Sides.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'a hidden check failed: `triangle 4` evaluated to 16; expected 10 \(it evaluates your `triangle`\)'
+absent  = 'is false for your answer'
+owner   = "GRADE"

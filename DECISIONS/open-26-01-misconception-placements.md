@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26-01 Registry misconceptions tested in 26-01
 
-Status: open request (integrator). Not blocking: the lesson ships with chapter-local tags. Recorded 2026-12-01 by the 26-01 builder.
+Status: resolved 2026-12-02 ("Integrator, branch fixes (2026-12-02)"). Recorded 2026-12-01 by the 26-01 builder.
 
 ## Evidence
 

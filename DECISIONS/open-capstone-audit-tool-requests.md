@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-audit-tool Requests from the audit-tool capstone
 
-Status: open. §1 was **blocking** for part `tool` (applied 2026-12-09, "Capstone applied" below; §6 applied too) (and so for `./prove check --capstone audit-tool --reference` on the real tree); it is the block of `open-44-requests.md` §1 and §1a plus one row for `initialize`, and lands with them. §2 and §4 are applied (master fixer, 2026-12-09). §3, §5 and §6 are not blocking; §7 records an engine change the master fixer made. Recorded 2026-12-09 by the audit-tool capstone builder; the verdict lines are in `AUDIT-LOG/audit-tool.md`.
+Status: resolved 2026-12-09 ("Capstone applied (capstone fixer, reflect and audit-tool, 2026-12-09)"). Recorded 2026-12-09 by the audit-tool capstone builder; the verdict lines are in `AUDIT-LOG/audit-tool.
 
 ## 1. Integrator and engine owner: the metaprogramming rows, `initialize`, and name literals (blocking for part `tool`)
 
@@ -72,3 +72,9 @@ Status: open. §1 was **blocking** for part `tool` (applied 2026-12-09, "Capston
 §1: with the chapter 44 rows, `./prove check --capstone audit-tool --reference` prints "0 in starter state, 5 passed, 0 not met", "capstone-audit-tool: passed (handoff, tool; …)"; starters "5 in starter state". The row of the step `capstone-audit-tool` now also lists `elab` (its command form) and `` `n `` (`` `audited ``), the constructs the capstone writes for the first time in a graded file, beside `initialize`. Workaround dropped: the reference (and every tool attack copied from it) writes `throwError (…)`, the course style of 44-02, instead of `Lean.throwError (…)`; `HINTS.md` part `tool` hint for `audit` likewise.
 
 §6 applied (first option, as a key): `check.toml` key `initialize_in = ["Audit/Attr.lean"]` (`meta = "module"` only, `Common.CheckToml`); check 3 relaxes `initialize` only in the files it names (`Grade.Lint.judgeLine` `initOk`, set by `Prove.checkFile`). AUTHORING §7.8 key table and §7.9 name the key; `BRIEF.md` says the grader refuses `initialize` in `Audit/Command.lean`. Cheat `tool/cheats/C8` (a second `initialize` in region `s9` of `Command.lean`) is refused: "syntax-lints: graded files may not use `initialize` … (line 206)", on `Command.lean` only; selftest row 348 plants the same on the selftest item `44-05-ex1`, which now names `initialize_in` too.
+
+## Engine owner triage (Phase 5 fixes, 2026-12-09)
+
+- §3 (an optional argument in a signature): **already covered** by `Grade.metaSubKind` since the Mastery integrator round (`stx_?`, `stx_*`, `stx_+`, `«stx…»` and every `Lean.Parser.Syntax.*` node, which holds `ppSpace`, are judged with the command that holds them). The capstone's `BRIEF.md` may offer `(ppSpace ident)?` again once its builder confirms it on the scratch copy; not re-run here.
+- §5 (the `native_decide` axiom name): **no engine action**; recorded. CI's `--reference` run fails at once if the worker's name changes.
+- §6: applied earlier (`initialize_in`).

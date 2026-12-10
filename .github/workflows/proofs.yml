@@ -17,6 +17,8 @@
 # The comparator job is non-blocking (`continue-on-error`) until it has passed on main five times
 # in a row (owner ruling 6, DECISIONS/0000-owner-rulings.md). `--sandbox` runs core items through
 # comparator; math-package items are not supported by the engine yet (reported as setup problems).
+# The `smoke` job (windows-2025, macos-14) runs the installers, the launchers, one starter and one
+# reference check and `my-proofs init`/`export` on the platforms the core job does not cover.
 # Required status check: "proofs".
 name: proofs
 
@@ -131,6 +133,78 @@ jobs:
           path: |
             .prove-out/*.log
             .prove-out/selftest/
+          if-no-files-found: ignore
+
+  # Smoke test of a learner's first hour on Windows and macOS (Phase 5): the installers
+  # (get-tools.ps1 on Windows, get-tools.sh on macOS), the launchers (prove.cmd, ./prove), the
+  # engine's platform branches and Lake linking there, one starter and one reference check, and the
+  # own-work thread. Runners are pinned images (workflow-lint), not -latest.
+  smoke:
+    name: smoke (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-14]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The launchers have the line endings .gitattributes asks for
+        shell: bash
+        run: |
+          if head -c 200 prove | grep -q $'\r'; then echo "prove was checked out with CRLF" >&2; exit 1; fi
+          if head -c 200 scripts/get-tools.sh | grep -q $'\r'; then echo "get-tools.sh was checked out with CRLF" >&2; exit 1; fi
+
+      - name: Fetch elan and the pinned Lean toolchain (Windows, SHA-256 checked against tools.lock)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts\get-tools.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $elan = if ($env:ELAN_HOME) { $env:ELAN_HOME } else { Join-Path $HOME '.elan' }
+          Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $elan 'bin')
+
+      - name: Fetch elan and the pinned Lean toolchain (macOS, SHA-256 checked against tools.lock)
+        if: runner.os == 'macOS'
+        run: |
+          scripts/get-tools.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build the engine
+        run: lake build
+
+      - name: First hour through the launcher (Windows, prove.cmd)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call prove.cmd doctor || exit /b 1
+          call prove.cmd check 00-01-ex1 || exit /b 1
+          call prove.cmd check 00-01-ex1 --reference || exit /b 1
+          call prove.cmd my-proofs init || exit /b 1
+          call prove.cmd my-proofs export .prove-out\smoke-export || exit /b 1
+          if not exist .prove-out\smoke-export\lakefile.toml exit /b 1
+
+      - name: First hour through the launcher (macOS, ./prove)
+        if: runner.os == 'macOS'
+        run: |
+          ./prove doctor
+          ./prove check 00-01-ex1
+          ./prove check 00-01-ex1 --reference
+          ./prove my-proofs init
+          ./prove my-proofs export .prove-out/smoke-export
+          test -f .prove-out/smoke-export/lakefile.toml
+
+      - name: Keep the raw logs of a failing run
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prove-logs-smoke-${{ matrix.os }}
+          path: |
+            .prove-out/*.log
           if-no-files-found: ignore
 
   math:

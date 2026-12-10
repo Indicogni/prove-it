@@ -278,7 +278,7 @@ Open `chapters/23-bits/demos/MidNaiveSearch.lean`. The `bv_decide` call is on li
 
 :::state 23-bits/demos/MidNaiveSearch@b1 before
 
-To see the message itself, work on a copy, not on the course file. Run `./prove my-proofs init` once if you have no `my-proofs/` folder, copy the demo to `my-proofs/MidNaiveSearch.lean`, and in the copy delete the line `#guard_msgs in` (the comment above it then becomes the theorem's doc comment). Put the cursor on the copy's `bv_decide` line: under "Messages" is the counterexample. Check the pair against the hypothesis `h`: is `lo ≤ hi`? Then check this lesson's exercises from the repository root:
+To see the message itself, work on a copy, not on the course file. Run `./prove my-proofs init` once if you have no `my-proofs/` folder, copy the demo to `my-proofs/MidNaiveSearch.lean`, and in the copy delete the line `#guard_msgs in` (the comment above it then becomes the theorem's doc comment). Put the cursor on the copy's `bv_decide` line: under "Messages" is the counterexample. Check the pair against the hypothesis `h`: is `lo ≤ hi`? Then delete the copy, or rename it to `my-proofs/MidNaiveSearch.lean.off`. Without `#guard_msgs` its error is real, and a file in `my-proofs/` that does not build breaks every later export: `./prove my-proofs export` copies each file whose name ends in `.lean` into the project it makes, and `lake build` there builds them all, so one error fails the whole build. A name ending in `.lean.off` is left out. The search files of this lesson's exercises end in an error too, and get the same treatment. Then check this lesson's exercises from the repository root:
 
 ```sh
 ./prove check 23-02

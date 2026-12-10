@@ -9,6 +9,11 @@
 .lab-h-md .lab-stage { min-height: 16rem; }
 .lab-h-lg .lab-stage { min-height: 24rem; }
 .lab-static, .lab-live { width: 100%; min-width: 0; }
+/* Without JavaScript the static view is capped and scrolls; with it, the static view waits hidden
+   behind the stage's reserved height until the lab mounts, and comes back if loading fails
+   (Phase 5: a fallback of every step's state shrank by up to 50,000 px on mount and moved anchors). */
+html:not(.js) .lab-static, .lab-failed .lab-static { max-height: 40rem; overflow: auto; }
+html.js .lab[data-module]:not(.mounted):not(.lab-failed) .lab-static { display: none; }
 .lab-note { font-size: .82rem; margin: .75rem 0 0; }
 /* The live status line is for screen readers; a load failure shows (open-site-fixer §17). */
 .lab-status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -196,3 +201,16 @@ svg.bp-edges { position: absolute; inset: 0; z-index: 0; pointer-events: none; o
 .nf-msg pre, .nf-fam pre { margin: .2rem 0 .6rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
 .nf-fam { max-height: 22rem; overflow-y: auto; }
 .nf-n { font-weight: 600; }
+/* Truth Table: the rows the learner marks as false, then the rows where it breaks (Phase 5) */
+.tt-pick { min-width: 3.25rem; font-family: var(--mono); }
+.tt-pick[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.tt-table .tv-q { color: var(--muted); }
+.tt-table tr.row-break td { background: var(--mark); }
+/* Phone width (Phase 5): the step strip keeps a margin when it scrolls a chip into view and fades at
+   its edges, so a chip cut by the edge reads as "more this way"; the Mutation Arena's file label
+   wraps above its path instead of one word per line. */
+.pt-rail { scroll-padding-inline: 1.5rem; scroll-snap-type: x proximity; }
+.pt-rail > li { scroll-snap-align: start; }
+@media (max-width: 600px) { .pt-rail { padding-inline: .75rem 1.5rem; mask-image: linear-gradient(to right, transparent, currentColor .75rem, currentColor calc(100% - 1.5rem), transparent); } }
+.ma-impl > summary { flex-wrap: wrap; gap: .15rem .5rem; }
+.ma-impl > summary code { overflow-wrap: anywhere; }

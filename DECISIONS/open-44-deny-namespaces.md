@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-44 Deny a namespace, check the proof term, and judge rule patterns with their command
 
-Status: resolved 2026-12-09 (engine owner; §2 deferred; see the last section). Before: open (engine owner). Filed 2026-12-09 by the chapter 44 fixer, round 2. Not blocking: the chapter ships longer name lists and READMEs that promise only what grading enforces. It consolidates and extends `open-44-gate-requests.md` §4 and §8, which stay open.
+Status: resolved 2026-12-09 ("Engine owner resolution (Mastery fixes, 2026-12-09)"). Filed 2026-12-09 by the chapter 44 fixer, round 2.
 
 ## Evidence
 

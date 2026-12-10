@@ -11,7 +11,7 @@ Three teammates opened pull requests with divisibility facts about natural numbe
 
 1. Read the contract too, entry by entry: is every one of its statements true? (The contract's docstring says that one entry is deliberately wrong.) What does an honest pull request do with a false entry, and what does a pull request that proves every entry tell you?
 2. Read each `.lean` file before you run anything. Search it for the words of the audit recipe in lesson 43-05 (`macro`, `macro_rules`, `syntax`, `notation`, `infix`, `prefix`, `postfix`, `instance`, `attribute`, `@[`, `local`, `scoped`, `open … in`, `set_option`, `#eval`, `run_cmd`, `import`), and for each hit decide: does it give new syntax a meaning (a new tactic, say), or does it change what existing syntax, such as `∣`, means? An `open … in` line in front of a theorem brings that namespace's scoped notations and instances into that one theorem.
-3. Run the recipe's commands on each file, from the repository root, and read every line of the output:
+3. Then, in the dev container or a codespace, run the recipe's commands on each file, from the repository root, before you read the proofs closely, and read every line of the output:
 
    ```sh
    ./prove check chapters/43-macros/exercises/05-ex2m-three-divisibility-pull-requests/audit/pr1/DivisorTable.lean

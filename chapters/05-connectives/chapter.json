@@ -176,7 +176,7 @@
     {
       "id": "05-02",
       "title": "Disjunction is an inductive with two constructors",
-      "slug": "disjunction-is-an-inductive-with-two",
+      "slug": "disjunction-is-an-inductive",
       "track": "essentials",
       "branch": "spine",
       "lane": "none",

@@ -113,3 +113,19 @@ Every claim in prose about what Lean does was elaborated in a scratch file under
 Update, spine fixer 2026-12-01: §1, §9 and `open-12-gate-requests.md` §2 are resolved on the main tree (`./prove check --checkpoint 2 --reference` and `--twin --reference` print "CP2: passed"), and the task files now say so. What stays open: requests §12(a), (b) (known survivors C11, twin C9), §5 (states facts), and an independent reader round. The paragraph below is the builder's record.
 
 **Not met**, for upstream reasons, all recorded in `DECISIONS/open-CP2-requests.md`: §1 (no checkpoint IDs: no part can be graded by `./prove check --checkpoint 2` on the main tree), §9 (construct rows: on the real registry each reference fails check 12 only), and `open-12-gate-requests.md` §2 (`--reference` on verdict files). The scratch verification above is the interim evidence: every starter is in its declared state, every reference passes with the rows simulated, every cheat and wrong answer fails for its stated reason, and every honest alternative tried passes. Not done by this builder: the site page (requests §8), the reconciliation with CP1 (requests §10), an independent reader round.
+
+### Phase 5 docs owner: read, then run in the container, in Part C · 2026-12-09 · not yet committed
+
+- Reviewer role: docs owner (subagent), Phase 5 arbitration, first pass.
+- Scope: `spec/README.md`, `spec/twin/README.md`.
+- Details and checks: finding 6 of `AUDIT-LOG/docs.md` (2026-12-09).
+- [x] `node site/build.mjs` → "lint: 0 errors", nothing reported for these files; privacy, banned words, emojis: none in the added text.
+
+### CP2 content fixer: arithmetic out of `spec` (requests §12) · 2026-12-09 · not yet committed (base 627a1576)
+
+- Finding (minor, accepted): the known survivors C11 and twin C9 pair a wrong implementation with a `spec` capped at a large number; the logical core let a learner statement use arithmetic.
+- Change: `spec/check.toml` and `spec/twin/check.toml` gain `vocabulary_deny = ["HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HDiv.hDiv", "HMod.hMod", "HPow.hPow"]` (a strengthening); the twin's shared `vocabulary` names `HMod.hMod`, so `multiples` may still test `x % 3 = 0` as its README allows. Both READMEs say arithmetic is refused and why it is not needed. New cheats C12 and twin C10 (cap `1000 * 1000`), new accepted variants A1 (primary: `101 ≤ x` and `↔` in a bounded `∀`; twin: `x % 3 = 0`). C11 and twin C9 `WHAT.md` say why a cap of one numeral still survives. `DECISIONS/open-CP2-requests.md`: closure note for §12.
+- [x] `./prove check CP2-spec --reference`, `./prove check CP2-spec-twin --reference`: "goal met: pass … vocabulary respected; every wrong version rejected" and the verdict "goal met".
+- [x] On a scratch copy with the previous `check.toml`, C12 and twin C10 printed "goal met: pass"; with the new one each fails on vocabulary only ("`spec` uses `HMul.hMul`, not in this exercise's vocabulary"). Without `HMod.hMod` in the twin's vocabulary, A1 failed ("`multiples` uses `HMod.hMod`"); with it, A1 passes.
+- [x] `node scripts/ci/gate-attacks.mjs --only CP2`: every cheat refused except the documented survivors C11 and twin C9 (warnings); both accepted variants pass.
+- Still open: §12(b) (decide `spec` on the reference implementation), and a numeral key (deferred engine change). A vocabulary finding still ends "logic and arithmetic" in these items (engine message, reported in §12's note).

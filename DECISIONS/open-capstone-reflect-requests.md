@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-capstone-reflect Requests from the reflect capstone
 
-Status: open. §1 was **blocking** for part `tactic` (applied 2026-12-09, "Capstone applied" below) (fixer round 2026-12-09: confirmed on the real tree, unchanged; until it lands, reflect is not "verified" in `docs/BUILD-STATUS.md` and must not be published on the Mastery paths) (and so for `./prove check --capstone reflect --reference` on the real tree); it is the same block as `open-43-construct-rows.md`, `open-44-requests.md` §1 and §1a and `open-44-04-reflection-requests.md` §1, and lands with them. §2 to §6 are not blocking. Recorded 2026-12-09 by the reflect capstone builder; the verdict lines are in `AUDIT-LOG/reflect-capstone.md`.
+Status: resolved 2026-12-09 ("Capstone applied (capstone fixer, reflect and audit-tool, 2026-12-09)"). Recorded 2026-12-09 by the reflect capstone builder; the verdict lines are in `AUDIT-LOG/reflect-capstone.
 
 ## 1. Integrator and engine owner: the metaprogramming rows, and `throwError` (blocking for part `tactic`)
 
@@ -72,3 +72,9 @@ The task brief for this build named `AUDIT-LOG/reflect.md`. Ruling 0006 #19 bind
 ## Capstone applied (capstone fixer, reflect and audit-tool, 2026-12-09)
 
 §1: with the chapter 44 rows (`(← e)`, ``` ``n ```, `m!`, `elab`, `termThrowError__` at 44-01/44-02), `./prove check --capstone reflect --reference` prints "0 in starter state, 5 passed, 0 not met", "capstone-reflect: passed (decider, handoff, tactic; …)"; part `tactic` "goal met: pass … hidden checks pass; tactics within the capstone-reflect policy". `node scripts/ci/gate-attacks.mjs --only capstone-reflect`: "28 attacks run, 3 accepted variants run, 0 failed", one warning (`handoff/cheats/C10`, the known survivor of §7). The reference kept the course style throughout (`throwError m!"…"`), so no workaround was left to drop. §1 is no longer blocking.
+
+## Engine owner triage (Phase 5 fixes, 2026-12-09)
+
+- §3 (kernel failure reported as a learner name): **done now** (about 6 lines). `Grade.learnerHiddenNames` leaves out a name that the hidden fragment tags (`-- @lesson`) or that `HiddenRef` declares, so a hidden theorem the kernel refused is reported once, by the "a hidden check failed: (kernel) …" line with its lesson. Attack rows 48 and 49 (a learner's own `Hidden` name) still fail as before.
+- §4 (doc comment on a command gap): **done now** (about 7 lines). `Common.Gap.placeholderBody` skips a leading `/-- … -/` before it tests `metaStarts`, so a course solution may document its `elab`.
+- §7: unchanged (the known survivor C10, recorded in the gate-attacks warnings).

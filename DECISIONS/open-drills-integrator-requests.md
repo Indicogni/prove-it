@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-drills Integrator and chapter-owner requests for the drills
 
-Status: open, not blocking a learner's verdict. Recorded 2026-12-09 by the drills master fixer, from the drills review round (`AUDIT-LOG/drills.md`). Companions: `open-drills-engine-requests.md` (§1 to §4 and §7 applied), `open-drills-site-requests.md`.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-09 by the drills master fixer, from the drills review round (`AUDIT-LOG/drills.
 
 ## §1 Nothing on a learner's path leads to a rep (integrator, chapter owners, site owner)
 

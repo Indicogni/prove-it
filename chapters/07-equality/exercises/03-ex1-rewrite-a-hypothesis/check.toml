@@ -1,8 +1,7 @@
 # SPDX-License-Identifier: MIT
-# 07-03-ex1: references `rw [hm] at hn; exact hn`, `rwa [hm] at hn`,
-# `rw [Nat.add_zero, h, h2] at h1; exact h1`. `tactics_require` keeps the rewrite in the learner's
-# hands (`exact hm ▸ hn` also closes g1). In g3, `exact h1` also accepts `b + 0 = 5` for the goal
-# `b = 5` (exact checks up to computation), so `Nat.add_zero` is optional there.
+# 07-03-ex1: `tactics_require` keeps the rewrite in the learner's hands (`exact hm ▸ hn` also closes
+# g1). In g3, `exact h1` also accepts `b + 0 = 5` for the goal `b = 5` (exact checks up to
+# computation), so `Nat.add_zero` is optional there.
 expect     = "sorry forward_once forward_once_rwa three_at_once forward_once_witness forward_once_rwa_witness three_at_once_witness"
 goal       = "pass"
 locked     = ["worked", "forward_once", "forward_once_rwa", "three_at_once"]

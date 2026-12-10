@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-07 Browser links for Core-track exercises
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (CLI owner). Recorded 2026-12-01 by the chapter 07 round-2 fixer. Not blocking.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-12-01 by the chapter 07 round-2 fixer.
 
 ## Evidence
 

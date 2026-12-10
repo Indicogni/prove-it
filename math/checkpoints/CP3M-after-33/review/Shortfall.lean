@@ -32,7 +32,7 @@ included, does not, whatever the balance. The course adds this under the pull re
 `Overdrawn` alone. -/
 theorem overdrawn_examples :
     (∀ b k : ℕ, Overdrawn b (b + k + 1)) ∧ (∀ b k : ℕ, ¬ Overdrawn (b + k) b) := by
-  -- >>> GAP g2 (review): prove the three facts about your `Overdrawn`
+  -- >>> GAP g2 (review): prove the two facts about your `Overdrawn`
   sorry -- GAP
   -- <<< GAP g2
 

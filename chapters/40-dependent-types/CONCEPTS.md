@@ -172,7 +172,7 @@ error: Dependent elimination failed: Failed to solve equation
 
 Rewriting the value instead of the goal, `rw [h] at xs` (M29). It succeeds, and changes nothing useful: Lean adds a new `xs` whose type says length 2 and keeps the old one, renamed `xs✝`, because the goal still talks about it (`demos/RwAtKeepsOld.lean`). Nothing connects the two. `cases h` changes the old `xs` itself.
 
-Writing `generalize n + m = k at xs` without a name for the equation: the empty case loses the fact it needs, and `omega` fails (`demos/GeneralizeForgets.lean`). Inducting on a vector whose length is `n + 1` (`demos/InductionNeedsVariable.lean`):
+Writing `generalize n + m = k at xs` without a name for the equation: the empty case loses the fact it needs, and `omega` fails (`demos/GeneralizeForgets.lean`). Writing `generalize hk : n + m = k at xs` when the goal also uses a proof `h : 0 < n + m`: `h` keeps `n + m` while `xs` gets `k`, and `generalize` fails with "result is not type correct"; `at xs h` is the fix (`demos/GeneralizeOnePlace.lean`). Inducting on a vector whose length is `n + 1` (`demos/InductionNeedsVariable.lean`):
 
 ```text
 error: Invalid target: Index in target's type is not a variable (consider using the `cases` tactic instead)

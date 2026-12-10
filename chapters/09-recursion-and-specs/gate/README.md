@@ -31,6 +31,20 @@ This is a stage II gate: the definitions and the statements are supplied, nothin
 what to induct on, which variable to keep general, and how to take each `if` apart. You may add
 lemmas of your own in the `helpers` region.
 
+**How the moves fit together.** The two halves about `maxList` use four moves that the lessons
+show one at a time: induction on a list (08-01), keeping a variable general (08-04), opening a
+definition with `rw` and taking its `if` apart with `split` (09-03), and splitting a membership
+with `List.mem_cons` (09-02). Lesson 09-05 combines them in one proof, about `insert`; the
+Essentials path skips that lesson, so here is what ties them together. In the step of the
+induction, the list is `y :: ys`, and `rw [maxList]` turns `maxList x (y :: ys)` into an `if` on
+`x ≤ y` whose two branches call `maxList` with different first arguments: `maxList y ys` in one,
+`maxList x ys` in the other. An induction hypothesis about the one `x` you started with fits at
+most one of those calls, so the hypothesis has to hold for every first argument, which is what
+`generalizing x` gives. For the upper bound, an element `z` of `x :: y :: ys` can sit in three
+places: it is `x`, or it is `y`, or it is in `ys`. `List.mem_cons` peels one element off at a
+time, so peel twice to name the three cases, and then, in each branch of the `if`, use the
+hypothesis at the first argument of the call that branch makes.
+
 ## Required interface
 
 File `chapters/09-recursion-and-specs/gate/MaxAndLog.lean`, namespace `MaxAndLog`.

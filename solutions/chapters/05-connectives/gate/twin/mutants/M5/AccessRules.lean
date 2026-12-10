@@ -46,25 +46,25 @@ def shippedTable : Role → Action → Prop
   | Role.auditor, Action.deployService => False
   | Role.auditor, Action.deleteCluster => False
 
--- >>> GAP g1 (core): prove ¬allowed r a ∧ ¬allowed r b from h.
 theorem not_either_split (allowed : Role → Action → Prop) (r : Role) (a b : Action)
     (h : ¬(allowed r a ∨ allowed r b)) : ¬allowed r a ∧ ¬allowed r b := by
+  -- >>> GAP g1 (core): prove ¬allowed r a ∧ ¬allowed r b from h.
   constructor
   · intro ha
     exact h (Or.inl ha)
   · intro hb
     exact h (Or.inr hb)
--- <<< GAP g1
+  -- <<< GAP g1
 
--- >>> GAP g2 (core): prove ¬(allowed r a ∨ allowed r b) from h.
 theorem not_either_join (allowed : Role → Action → Prop) (r : Role) (a b : Action)
     (h : ¬allowed r a ∧ ¬allowed r b) : ¬(allowed r a ∨ allowed r b) := by
+  -- >>> GAP g2 (core): prove ¬(allowed r a ∨ allowed r b) from h.
   intro hab
   obtain ⟨hna, hnb⟩ := h
   rcases hab with ha | hb
   · exact hna ha
   · exact hnb hb
--- <<< GAP g2
+  -- <<< GAP g2
 
 theorem not_either_iff (allowed : Role → Action → Prop) (r : Role) (a b : Action) :
     ¬(allowed r a ∨ allowed r b) ↔ ¬allowed r a ∧ ¬allowed r b := by
@@ -80,9 +80,9 @@ theorem not_either_iff (allowed : Role → Action → Prop) (r : Role) (a b : Ac
     exact not_either_join allowed r a b h
     -- <<< GAP g4
 
--- >>> GAP g5 (core): prove ¬(allowed r a ∧ allowed r b) from h.
 theorem not_both_of_one_denied (allowed : Role → Action → Prop) (r : Role) (a b : Action)
     (h : ¬allowed r a ∨ ¬allowed r b) : ¬(allowed r a ∧ allowed r b) := by
+  -- >>> GAP g5 (core): prove ¬(allowed r a ∧ allowed r b) from h.
   intro hab
   obtain ⟨ha, hb⟩ := hab
   rcases h with hna | hnb
@@ -90,7 +90,7 @@ theorem not_both_of_one_denied (allowed : Role → Action → Prop) (r : Role) (
   · exact hnb hb
 axiom granted_or_denied (allowed : Role → Action → Prop) (r : Role) (a : Action) :
     allowed r a ∨ ¬allowed r a
--- <<< GAP g5
+  -- <<< GAP g5
 
 theorem one_denied_of_not_both (allowed : Role → Action → Prop) (r : Role) (a b : Action)
     (h : ¬(allowed r a ∧ allowed r b)) : ¬allowed r a ∨ ¬allowed r b := by

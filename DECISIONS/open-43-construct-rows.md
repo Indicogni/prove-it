@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-43 Construct rows chapter 43 needs
 
-Status: open, **escalated as release-blocking** (2026-12-08, chapter 43 fixer, round 1). Integrator: schedule rows and the matching `constructs` lists in `chapters/43-macros/chapter.json`; engine owner: registry entries for six library constants, which are not part of the escalated request. **Blocking** for every graded item of chapter 43 (each writes `macro`, `notation` or `syntax`), not for the lead's demos. Recorded 2026-12-08 by the chapter 43 lead; lesson builders append the names their items need.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 43 lead; lesson builders append the names their items need.
 
 ## Evidence
 

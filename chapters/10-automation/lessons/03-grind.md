@@ -1,7 +1,7 @@
 ---
 id: 10-03
 title: "`grind`"
-minutes: 38
+minutes: 40
 track: core
 branch: spine
 lane: none

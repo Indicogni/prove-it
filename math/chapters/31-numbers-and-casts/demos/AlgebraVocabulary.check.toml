@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Maintainer note (answers the header): Lesson 31-03's vocabulary card (content fixer, 2026-12-09):
+# the `#check` cards of `add_zero`, `zero_add`, `mul_zero`, `mul_one`, `one_mul`, `zero_lt_one`,
+# `one_pos`, `sub_nonneg`, `abs_lt` and `le_abs_self`, the facts a mathematician writes first and
+# chapter 35 refused because they were introduced later (35-04, 35-05) or never. `mul_zero`
+# resolves to `MulZeroClass.mul_zero` on this pin (an exported structure field), as its card shows.
+# The schedule row that makes these names usable from 31-03 is requested in
+# DECISIONS/open-31-construct-rows.md §5; until it lands, chapter 35 still refuses the names that
+# its own rows introduce later (35-04, 35-05) and the five that no row introduces.
+expect = "pass"

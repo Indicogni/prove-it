@@ -12,6 +12,15 @@
 # chapter item 22-03-st; what it lacks is the other side of the second field, `250 * s.tries ≤
 # s.waited`, so the exit fails for a different cause than in the chapter (round 1 redesign). The
 # claim is true (the fix proves it), so the reason is (c), as against states task 2's (b).
+#
+# `search = true` (content fixer, 2026-12-09): the natural induction step for `backoffWait_total`
+# rewrites `2 ^ (k + 1)` with `Nat.pow_succ`, which no schedule row introduces, so the default
+# policy refused it ("not introduced in the course yet") while the reference's `omega` route,
+# which reads `2 ^ (k + 1)` as `2 * 2 ^ k`, is taught nowhere. Search is allowed from 11-03 on
+# the core paths, and CP3-S comes after 23, so the task may name any library fact the learner
+# finds; the README says so. No library name decides either locked statement: `retryAll` and
+# `backoffWait` are the file's own definitions. Verified on a scratch copy: the reference with
+# `Nat.pow_succ` added to the step passes `./prove check CP3S-st1`.
 
 # attempt/RetryAttempt.lean, line 144: `apply loop_rule _ (fun s => …) _`.
 [false_after]

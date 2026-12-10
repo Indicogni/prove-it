@@ -3,13 +3,15 @@
 # Single strings and no `lesson` key (DECISIONS/open-10-gate-answers-reference.md).
 # `hint` on part2 (spine fixer, 2026-12-01): a wrong letter prints the 11-01 criterion for telling (c)
 # from (d), because a learner classified their own induction repair instead of the shipped attempt.
+# Content fixer, 2026-12-09: the hint also names 11-03's fold "Which of the four kinds is it?",
+# because Mathematics express takes the gate without 11-01.
 
 [part1]
 answer = "b"
 
 [part2]
 answer = "d"
-hint   = "classify the attempt as shipped (`unfold room` then `omega`, no induction), not your repair. If no counterexample turns up, ask where the thing that allows too much lives (lesson 11-01): in a statement the proof carries, or in a term the tactic does not know? The shipped attempt carries no statement."
+hint   = "classify the attempt as shipped (`unfold room` then `omega`, no induction), not your repair. If no counterexample turns up, ask where the thing that allows too much lives (lesson 11-01, or the fold in 11-03 on Mathematics express): in a statement the proof carries, or in a term the tactic does not know? The shipped attempt carries no statement."
 
 [part3]
 answer = "a"

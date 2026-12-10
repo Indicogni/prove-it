@@ -37,6 +37,11 @@ def splitGlobalFlags : List String → Option String × Bool × List String
 #guard splitGlobalFlags ["check", "--root", "t/c", "05-01-ex1", "--no-color"] ==
   (some "t/c", true, ["check", "05-01-ex1"])
 
+/-- The course root given with `--root`, set by `Ctx.make`: relative file arguments resolve against
+it when the current folder is outside it (Phase 5: `--root <dir> axioms <rel>` read the
+original tree). -/
+initialize rootFlagRef : IO.Ref (Option FilePath) ← IO.mkRef none
+
 /-- Build the context from the raw command line. -/
 def Ctx.make (argv : List String) : IO Ctx := do
   let (root?, noColor, rest) := splitGlobalFlags argv
@@ -54,6 +59,7 @@ def Ctx.make (argv : List String) : IO Ctx := do
   let root ← if ← root.pathExists then IO.FS.realPath root else pure root
   let envNoColor := (← IO.getEnv "NO_COLOR").isSome
   let tty ← (← IO.getStdout).isTty
+  if root?.isSome then rootFlagRef.set (some root.normalize)
   return { layout := { root := root.normalize }, engineRoot, binDir,
            color := !noColor && !envNoColor && tty, args := rest, counter := ← IO.mkRef 0 }
 
@@ -64,7 +70,10 @@ folder: the item is the folder the link sits in, not the folder it points to (re
 learner's file kept outside the course and linked in was graded as a plain file). -/
 def absPath (s : String) : IO FilePath := do
   let cwd ← IO.currentDir
-  let p : FilePath := if FilePath.isAbsolute s then s else cwd / s
+  let base ← match ← rootFlagRef.get with
+    | some r => pure (if (cwd.normalize.toString ++ "/").startsWith (r.normalize.toString ++ "/") then cwd else r)
+    | none => pure cwd
+  let p : FilePath := if FilePath.isAbsolute s then s else base / s
   unless ← p.pathExists do return p
   let isLink ← try pure ((← p.symlinkMetadata).type == .symlink) catch _ => pure false
   match isLink, p.parent, p.fileName with

@@ -1,0 +1,2 @@
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+C11's cap built from arithmetic: a wrong `alerts` that drops readings of `1000 * 1000` and more, with a `spec` capped there in both halves. No hidden log reaches the cap, so before the fixer round of 2026-12-09 it passed like C11. Refused by the vocabulary: `alerts` and `spec` use `HMul.hMul`, which `vocabulary_deny` takes out of the logical core for this item (DECISIONS/open-CP2-requests.md §12).

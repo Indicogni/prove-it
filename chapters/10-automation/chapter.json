@@ -196,7 +196,8 @@
         "Nat.gcd_zero_left",
         "Nat.gcd_zero_right",
         "Nat.gcd_mul_right_right",
-        "Nat.dvd_mul_right"
+        "Nat.dvd_mul_right",
+        "Nat.dvd_mul_left"
       ],
       "requires": [],
       "misconceptions": [

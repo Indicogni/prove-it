@@ -16,7 +16,8 @@ is, `spaceLeft` counts the free spaces, and `admitMany capacity n` is the count 
 ask to enter an empty garage, one at a time.
 
 Each part below is stuck. Before you change anything, ask the questions of figure I58 (lesson
-11-01) and decide which of the four kinds it is: (a) a bug in the code, (b) a false statement,
+11-01, or on Mathematics express, which skips 11-01, the fold "Which of the four kinds is
+it?" in lesson 11-03) and decide which of the four kinds it is: (a) a bug in the code, (b) a false statement,
 (c) what the proof carries is too weak, (d) a missing lemma. Write one letter per part in
 `ANSWERS.toml`; the grader compares your letters with the protected answers. Then make the file
 pass with the locked statements. In each part you may change the code in region `s1`, write the
@@ -97,6 +98,7 @@ The paper item for this gate is `PAPER.md`; its rubric is "11-gate paper rubric"
 `chapters/11-stuck/HINTS.md`. If the gate fails, read which check and which theorem the report
 names; for most checks it also names a lesson to revisit. Retake on the twin
 (`./prove check --gate 11 --twin`) after at least a day.
+On the math lens you may take the twin first; the primary is then your retake.
 
 Done when: `./prove check --gate 11` prints "goal met: pass" for `Garage.lean` and "goal met" for
 `ANSWERS.toml`.

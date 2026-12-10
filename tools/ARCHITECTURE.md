@@ -127,7 +127,9 @@ prove (orchestrator, never elaborates learner code)
   mathlib/.lake/build/lib/lean/Mathlib.olean`) a math item stops with "setup problem: the math package
   is not set up; run `cd math && lake exe cache get` once". Measured on the pin: a worker with narrow
   Mathlib imports holds about 1.9 GB resident, with `import Mathlib` about 7.4 GB (mostly mapped
-  `.olean` files), and starts in under 3 s; so a run with math items checks at most
+  `.olean` files), and starts in under 3 s; a whole check of such an item peaks at about 7.4 GB in
+  one process (`/usr/bin/time -v ./prove check 30-01-ex1`, 2026-12-09; the figure `START.md` and
+  lesson 00-05 publish); so a run with math items checks at most
   `PROVE_MATH_JOBS` (default 2) items at a time instead of 4. Check 12 reads `tactics.math.json` and
   `constructs.math.json` beside the core registries; an entry of one form in both (`ext`, `split`) is
   available on a path when either entry introduces it there. `GradeRequest.searchPath` is still empty.
@@ -645,6 +647,64 @@ fixes, 2026-12-09)" in its `DECISIONS/open-*.md` file and in `AUDIT-LOG/engine.m
   a `def`'s reducibility hint records a height computed from the constants of its value, and an
   `abbrev` has none, so a supplied `def` whose value names a learner definition differs between the
   challenge and the learner's file in its hint (comparator compares it; Layer A does not).
+
+### Phase 5 fixes (engine owner, 2026-12-09)
+
+* **One import state in the grading process.** `Grade.loadCtx` reads the graded module's imports
+  once (`Grade.importBase`, `importModulesCore`) and finalizes the challenge, the graded module,
+  `HiddenRef` and check 6's import environment on top of it (`Grade.finalizeOn`). A second
+  `importModules` of `import Mathlib` in one process cannot map the `.olean` files again at their
+  base address and copies them into memory: four environments peaked at 22.4 GB (30-01-ex1,
+  starter); one import state peaks at 7.0 GB, most of it the mapped files the worker maps too.
+  `GradeReport.peakKb` and `WorkerOutput.peakKb` (`Common.peakRssKb`, `VmHWM`) go to the raw log's
+  `peak memory:` line; selftest row 352 (`max_grade_mb = 8000`) fails above 8,000 MB.
+  `./prove doctor` grades 30-01-ex1's reference through the worker and the grader when Mathlib's
+  build is downloaded, prints both peaks, and warns when `MemTotal` is below the larger plus 4 GB
+  for the editor (`Prove.doctorMathItem`; the item's raw log is kept). `.devcontainer/math`
+  stays at 16 GB, with the new figures in its comment.
+* **Hidden checks.** `-- @msg <text>` (`Prove.fragmentMsgSpans`, `GradeRequest.msgSpans`) replaces a
+  failing check's source in the report; `-- @lesson a|b` resolves to the first lesson on the
+  learner's path (`Prove.pickLesson`). In the graded worker an appended `#guard a == b` that fails
+  adds `left side … evaluated to …` and `right side …` lines (`Worker.guardSides`, evaluation with
+  `#eval` in the appended part only); check 16 prints "`a` evaluated to 16; expected 10"
+  (`Grade.guardSides?`). Drift of a hidden statement prints both sides with `pp.parens` and no
+  notation when they print alike, with notation advice when the learner's file declares a parser
+  (`Grade.declaresNotation`). A name the fragment tags or `HiddenRef` declares is never reported as
+  the learner's `Hidden` name (reflect capstone §3).
+* **Reports.** A single `.lean` file with GAP regions outside its item folder is "not graded"
+  (`Prove.markCopy`, exit 1); copied folders name the way forward (`Prove.copyWayForward`); an item
+  of several files ends with `<ID>: done` or `<ID>: not done (…)` (`Prove.itemSummary`); every
+  verdict prints its raw log line (the log already leaves out supplied `#eval` values); while a file
+  has errors, the checks that wait for an erroneous declaration are one `builds:` line and no
+  `revisit` is printed (`Prove.refineFindings`); a GAP holding a refused line is not "done"
+  (`Prove.progressLine`); a non-item file advises on each unused theorem hypothesis
+  (`Prove.unusedHypAdvice`); `Classical.choice` that reaches a theorem through a file declaration
+  names it and the step in it (`Grade.classicalVia`); an unknown name or tactic that a math file's
+  narrow imports leave out names its lesson, the module and the imports (`Prove.importAdvice`);
+  a linter warning prints through its first continuation line, and a hypothesis kept unused on
+  purpose has its note under its warning.
+* **Check 12 wording.** Names are echoed as written; a deprecated alias says what to write
+  (`Grade.deprecatedFor?`, read from Lean's warning); `Grade.nameRoute` and `Grade.constructRoute`
+  give a route for the names and kinds the Phase 5 walks met; a `match` inside `by` names
+  `cases … with` (08-03); "course registry" is gone; in `macro_rules` and `elab` bodies the advice is
+  "write it with what the course has introduced". Not done: listing introduced names with the same
+  head symbol (needs heads from the worker and the registry, about 70 lines; deferred with the
+  ceiling, `DECISIONS/open-engine-ceiling-phase5.md`).
+* **Commands.** `next` counts checkpoint, capstone and drill steps by their own IDs, puts each
+  chapter's gate after its last lesson, counts earlier steps without a pass and lists them with
+  `--gaps`; bare `path` prints the usage, the paths and lenses and an example; `url` refuses an ID
+  the course does not have (exit 2, closest lesson); `goals` prints "1 goal", each step's goals
+  after it, and the case a `| … =>` line opens; `my-proofs export` writes `.gitignore` (`/.lake/`);
+  with `--root`, a relative file argument resolves against the given course when the current
+  folder is outside it (`Prove.rootFlagRef`); learner help has no AUTHORING section numbers.
+* **Shims and installers.** `prove`, `prove.cmd`, `prove.ps1` fall back to `$ELAN_HOME/bin` (or
+  `~/.elan/bin`) when `lake` is not on `PATH`; `get-tools.sh` prints the profile line for the
+  detected shell; `get-tools.ps1` forces TLS 1.2, unpacks with `tar.exe`, adds elan's folder to the
+  user `PATH` and ends "close and reopen the terminal".
+* **CI.** `scripts/ci/checkpoint-lines.mjs` (integrity workflow, `check-all.sh`): a checkpoint
+  states answer that is a line number needs a `# attempt/<File>.lean, line N: `…`` pin whose text
+  is on that line of the shipped attempt. The selftest's `touch_worker` loop uses `touch -c` and is
+  killed and awaited before the verdict checks.
 
 ## 8. Known gaps and decisions still open
 

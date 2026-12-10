@@ -1,1 +1,2 @@
+def GcdSubStuck.euclid: axioms: propext, Quot.sound (within this file's allow-list)
 def GcdSubStuck.gcdSub: axioms: propext, Quot.sound (within this file's allow-list)

@@ -165,8 +165,14 @@ For question 3 the evidence line is `./prove check`, whose unused-variable warni
 
 A PR that answers all six with "yes" is accepted, with `./prove check` and `./prove axioms` on its file as evidence. Lean's output is evidence; a description, a summary or a green badge is a claim about it.
 
+The audit items and gate 12 also accept `./prove ai-check` on the PR's file, explained in the next fold.
+
+:::deeper
+**One report for the build, question 3 and question 5: `./prove ai-check`.** It was made for output you did not write (an assistant's proof, chapter 45, or a stranger's PR): it copies the file into a scratch folder, so nothing of yours is edited, builds it there with any code that reads or writes files refused, and prints three things in one place. The first is every error and warning, as `./prove check` would. The second is each theorem's axiom list, as `./prove axioms` would. The third is a line of advice for every hypothesis that no proof uses: it names the hypothesis, says the others may contradict each other, and points to {{lesson 12-02}}. That third part is the clue of question 3 written out in words, where `./prove check` shows only Lean's terse unused-variable warning above its pass line. Its output is evidence for a build error, a `sorryAx` or a declared axiom, an unused hypothesis whose clash you then confirm with a failed witness, or, for an accept, a clean run with the standard axioms only. It does not replace reading: questions 1, 2 and 4 still come from the ticket and from trying wrong answers by hand.
+:::
+
 :::fold Write something before opening: a PR has a `sorry` in a helper lemma and also a hypothesis the linter calls unused. Which evidence do you give?
-The linter warning is advice, as {{lesson 12-02}} said, and for question 3 it is a clue: it sends you to try a witness. If no witness exists because the hypotheses clash, question 3 is a "no", and its evidence line is `./prove check`, whose output carries that warning; the failed witness goes in your notes. If a witness exists, the answer is "yes", and the unused hypothesis becomes a note in your review: "the theorem holds without it". Then the `sorry` decides this PR. `./prove axioms` lists `sorryAx` for the theorem the PR is about, so question 5 is a "no". Reject, with `./prove axioms` as the evidence, and add the note about the hypothesis.
+The linter warning is advice, as {{lesson 12-02}} said, and for question 3 it is a clue: it sends you to try a witness. If no witness exists because the hypotheses clash, question 3 is a "no", and its evidence line is `./prove check`, whose output carries that warning (or `./prove ai-check`, whose advice names the hypothesis); the failed witness goes in your notes. If a witness exists, the answer is "yes", and the unused hypothesis becomes a note in your review: "the theorem holds without it". Then the `sorry` decides this PR. `./prove axioms` lists `sorryAx` for the theorem the PR is about, so question 5 is a "no". Reject, with `./prove axioms` as the evidence, and add the note about the hypothesis.
 :::
 
 ### Two audits
@@ -281,6 +287,8 @@ Before you write any verdict, each item reports its starter state. The example f
 ## PRACTICE
 
 Each audit exercise has a file `VERDICTS.toml` with one entry per PR, `verdict = "accept"` or `"reject"` and `evidence = "./prove … <the PR's file>"`, and `./prove check` compares it with a protected copy. It accepts any command whose output shows the deciding fact, and names only the PR to look at again.
+
+A PR's file is code you did not write, and elaborating it runs code. Skim each `.lean` file for code that runs while Lean reads it (macros, `#eval`, `initialize`); then, in the dev container or a codespace, run the commands before you read the proofs closely.
 
 **Warm-up** (`12-06-ex1`, 5 minutes): two PRs whose descriptions both say the build is fine. Write a verdict and its evidence for each in `VERDICTS.toml`.
 

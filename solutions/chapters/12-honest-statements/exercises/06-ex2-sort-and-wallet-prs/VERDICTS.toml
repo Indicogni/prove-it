@@ -6,25 +6,27 @@
 # always-empty sort survives, and the ordering rule sends the auditor to question 3: hShort and
 # hFull cannot both hold. Its evidence line is ./prove check, because its output carries the
 # unused-variable warning (it names hOut, the only hypothesis about the sort) that points at the
-# clash; the failed witness is the reasoning, written in the review. ./prove axioms shows the
+# clash; `./prove ai-check` names hOut as an unused hypothesis with lesson 12-02, so it is
+# accepted too (and for pr1 and pr3, whose error and axioms it prints); the failed witness is the
+# reasoning, written in the review. ./prove axioms shows the
 # standard axioms only. pr3: both halves (refuses when bal < amt, pays some (bal - amt) when
 # amt ≤ bal); the stonewall mutant (always none) fails the paying half and "always some (bal - amt)"
 # fails the refusing half; builds, standard axioms.
 
 [pr1]
 verdict  = "reject"
-evidence = ["check"]
+evidence = ["check", "ai-check"]
 target   = "audit/pr1"
 lesson   = "12-06"
 
 [pr2]
 verdict  = "reject"
-evidence = ["check"]
+evidence = ["check", "ai-check"]
 target   = "audit/pr2"
 lesson   = "12-02"
 
 [pr3]
 verdict  = "accept"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr3"
 lesson   = "12-06"

@@ -52,6 +52,8 @@ theorem mid_claim_neg : ¬ ∀ lo hi : Nat, lo ≤ mid lo hi := by
   exact absurd hBad (by decide)
   -- <<< GAP g2
 
+-- Write the body of the next definition as `∀ x : Nat × Nat, …`,
+-- with `x.1` the start and `x.2` the end: the mutation check feeds it pairs.
 -- >>> GAP s2 (gate): what a correct mid must satisfy, for any function f in its role
 def midSpec (f : Nat → Nat → Nat) : Prop :=
   ∀ x : Nat × Nat, x.1 ≤ x.2 → x.1 ≤ f x.1 x.2 ∧ f x.1 x.2 ≤ x.2

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site Mastery pre-flight: what the site has for chapters 40 to 46, and what it asks of others
 
-Status: engine side triaged 2026-12-08 (§4.3 resolved, last section); site work resolved 2026-12-08 by the site owner (§1 to §3); open requests for the integrator (§4.1), the engine owner (§4.3) and the owner (§4.4). Not blocking for any chapter. Recorded 2026-12-08 by the site owner, before Phase 4 starts.
+Status: resolved 2026-12-08 ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-08 by the site owner, before Phase 4 starts.
 
 ## 1. Site requests triaged
 

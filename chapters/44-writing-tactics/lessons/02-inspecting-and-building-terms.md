@@ -9,8 +9,8 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: []
-constructs: [elab, Lean.Meta.whnf, Lean.Meta.inferType, Lean.Meta.isDefEq, Lean.Meta.mkAppM, Lean.Elab.Term.elabTerm, Lean.throwError, Lean.indentExpr, Lean.Syntax, Lean.mkNatLit, Lean.mkApp, Lean.Expr.getArg!, And.left, And.right, True.intro, throwError]
-requires: [09-06]
+constructs: [elab, Lean.Meta.whnf, Lean.Meta.inferType, Lean.Meta.isDefEq, Lean.Meta.mkAppM, Lean.Elab.Term.elabTerm, Lean.throwError, Lean.indentExpr, Lean.Syntax, Lean.mkNatLit, Lean.mkApp, Lean.Expr.getArg!, And.left, And.right, True.intro, throwError, "#[…]"]
+requires: []
 lens: both
 lab: none
 figures: [I127, I4402, I4407]
@@ -40,7 +40,7 @@ feedback: x | Right. `+` on `Nat` computes by looking at its second number; with
 feedback: y | `isDefEq` works on terms with variables in them, open terms. `n + 0` computes to `n` although `n` has no value, because `+` looks only at the second number, `0`. With `0 + n` the computation stops at `n`, and the answer is a plain no, not an error.
 ```
 
-The second question is about building. `mkAppM` (read "make application, monadic") takes the name of a constant and an array of arguments and builds the application, the term `f a b` for `f` applied to `a` and `b`.
+The second question is about building. `mkAppM` (read "make application, monadic") takes the name of a constant and an array of arguments and builds the application, the term `f a b` for `f` applied to `a` and `b`. The arguments come as one array: `#[a, b]` is an array literal, a list of values written between `#[` and `]`, and `mkAppM` takes its arguments as that one array.
 
 ```commit
 id: b
@@ -320,7 +320,7 @@ The fifth program of `demos/InspectTerms.lean` builds the hook's proof from its 
     mkLambdaFVars xs (← mkAppM ``And.intro #[hq, hp])
 ```
 
-A proof of a `∀` is a function: a proof of `∀ (p q : Prop) (h : p ∧ q), q ∧ p` is `fun p q h => …`. To build that function, the program first opens the statement's binders. A **telescope** is a row of binders, each of which may mention the ones before it, and `forallTelescope stmt k` opens all of them at once: it puts a local variable for each into the context, an `fvar` (the node for a variable of the local context, {{lesson 44-01}}'s last deeper fold), and runs `k` on two arguments, `xs`, the array of those variables, and `_body`, the conclusion `q ∧ p` written with them (the underscore says this program does not use it). Inside, `h` is `xs[2]!`, the third variable ({{lesson 09-06}}). `mkLambdaFVars xs e` closes the binders again: it turns the variables back into the `fun p q h =>` of a function whose body is `e`. The program prints `fun p q h => ⟨h.right, h.left⟩`, the proof you wrote by hand in chapter 05.
+A proof of a `∀` is a function: a proof of `∀ (p q : Prop) (h : p ∧ q), q ∧ p` is `fun p q h => …`. To build that function, the program first opens the statement's binders. A **telescope** is a row of binders, each of which may mention the ones before it, and `forallTelescope stmt k` opens all of them at once: it puts a local variable for each into the context, an `fvar` (the node for a variable of the local context, {{lesson 44-01}}'s last deeper fold), and runs `k` on two arguments, `xs`, the array of those variables, and `_body`, the conclusion `q ∧ p` written with them (the underscore says this program does not use it). Inside, `h` is `xs[2]!`, the third variable: `xs[i]!` reads the entry at position `i` of an array, counting from 0, and stops the program with an error if there is none. `mkLambdaFVars xs e` closes the binders again: it turns the variables back into the `fun p q h =>` of a function whose body is `e`. The program prints `fun p q h => ⟨h.right, h.left⟩`, the proof you wrote by hand in chapter 05.
 :::
 
 :::deeper The full cards

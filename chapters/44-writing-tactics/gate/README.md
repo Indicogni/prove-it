@@ -36,6 +36,17 @@ Imports: `Init` and `Lean`. Axioms: the standard list (`propext`, `Quot.sound`, 
 
 Tactic and construct policy: what the course has introduced by lesson 44-05 on both Mastery paths, and any Lean API name you find, since finding the functions a tactic needs is part of writing one from a blank page. Inside your own proofs (the helpers' theorems) the course tactics are yours to use, `omega` and `simp` included; the ban above is on what `sum_norm` runs. `partial` is refused: recurse on constructors, or give a function a `fuel` argument. `split` and `simpa` are on every Mastery path.
 
+Code you can write. The policy has two halves, and they differ. **Names** (functions, lemmas, types such as `isDefEq`, `List.mergeSort` or `Nat.add_comm`) are free: any Lean API name you find is allowed. **Syntax** (the shapes of code: loops, indexing, the forms of `do`) follows the course: a form is allowed only if every Mastery path has met it by lesson 44-05, whichever path you took. On every Mastery path you may write `let x ← e`, `if … then … else` (also without `else` inside `do`), `match`, `return` or `pure` inside a `do` block, recursion on constructors, and `throwError m!"…"`. These are refused on every Mastery path, each with its replacement:
+
+- `for x in xs do` and `let mut` (met only on the software branch, 20-01): recurse on a `List` (`| [] => … | x :: rest => …`), or give the function a `fuel` argument.
+- `xs[i]` and `xs[i]!` (not met on every route, 09-06 and 21-01): use a `List` and `match`, or `xs.getD i d`.
+- `unless c do …` (not part of the course): write `if !(c) then …`.
+- `let some y := e | alt` (not part of the course): write `match e with | some y => … | none => alt`.
+- `return x` outside a `do` block (not part of the course): write `pure x`.
+- `throwError "plain text"` (a plain string is not a message here): write `throwError m!"plain text"`.
+
+The grader names the form it refused and the line, so a refusal costs one edit.
+
 ## What the grader checks
 
 `./prove check --gate 44` grades `SumNorm.lean`. A pass means your proofs were checked by the kernel against the locked statement, and in detail:

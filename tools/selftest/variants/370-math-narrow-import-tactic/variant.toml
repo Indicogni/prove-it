@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a course tactic the file's narrow imports leave out names its lesson, the module to import and the file's imports, not a bare `unknown tactic`"
+item    = "31-03-ex1"
+file    = "TwoMulLe.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'builds: `interval_cases` is a course tactic \(33-04\), but this file does not import `Mathlib\.Tactic\.IntervalCases`; its imports are `Mathlib\.Tactic\.Linarith`'
+owner   = "CLI"
+needs   = "math"

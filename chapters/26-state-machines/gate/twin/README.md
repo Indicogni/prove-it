@@ -16,7 +16,8 @@ writer's code in which it appends; *mutual exclusion* means at most one writer i
 A *token ring* passes one token from writer to writer in a fixed cycle, and only the holder may
 enter the critical section. An *epoch* is a counter put on each newly made token, used as lesson
 26-04 uses fencing tokens. The monitor below is the ring's *failure detector*: its `timeout` rule
-is the timeout of lesson 26-00, "Crashes, pauses and timeouts", applied to the token.
+is a *timeout*, a decision to act as if the token were lost after waiting without news (lesson
+26-00, "Crashes, pauses and timeouts", tells the story if your path took it).
 
 `n + 1` writers share one append-only audit log, and only the writer that holds the token may
 append. A holder passes the token on by a message and becomes idle; an idle writer receives it.

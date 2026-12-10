@@ -1,6 +1,6 @@
 41-under-the-hood/demos/GcdSubStuck  GcdSubStuck.lean
-elaborated: 1 error (line 21: Type mismatch)
-chapters/41-under-the-hood/demos/GcdSubStuck.lean:21:30: error: Type mismatch
+elaborated: 1 error (line 22: Type mismatch)
+chapters/41-under-the-hood/demos/GcdSubStuck.lean:22:30: error: Type mismatch
   rfl
 has type
   ?m.1 = ?m.1

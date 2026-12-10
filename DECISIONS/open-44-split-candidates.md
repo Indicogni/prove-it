@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-44 Lessons 44-03 and 44-04 are split candidates after the stage IV Core redesign
 
-Status: reopened for a timed pilot (fixer round 3, 2026-12-09), with the persona finding below as evidence; no split until the pilot and an owner exception to the five-lesson cap of AUTHORING §4.1. Resolved without a split in round 2. Filed 2026-12-08 by the chapter 44 fixer, round 1.
+Status: backlog, not a release blocker: a timed pilot of 44-01, 44-03 and 44-04 decides the split, which also needs an owner exception to the five-lesson cap ("Request"). Filed 2026-12-08 by the chapter 44 fixer, round 1.
 
 ## Evidence
 

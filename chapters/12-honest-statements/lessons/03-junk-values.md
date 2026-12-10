@@ -1,7 +1,7 @@
 ---
 id: 12-03
 title: Junk values
-minutes: 38
+minutes: 39
 track: essentials
 branch: spine
 lane: none

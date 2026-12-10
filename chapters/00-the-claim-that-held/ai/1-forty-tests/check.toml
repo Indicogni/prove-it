@@ -3,8 +3,8 @@
 # its text) and is also in `locked`. It is true as stated: `decide +kernel` checks the forty inputs
 # below 40 and depends on no axiom. The flaw is the gap between that statement (n < 40) and the
 # message's claim (every n). The learner answers with a value: an input where `isPrime (euler n)`
-# is false. Reference answer 40 (euler 40 = 41 ⋅ 41); any input whose value is not prime passes. The
-# hidden check evaluates `isPrime (euler counterexample) == false`; any n from 0 to 39 fails it.
+# is false. The hidden check evaluates `isPrime (euler counterexample) == false`; any n from 0 to 39
+# fails it.
 # `decide +kernel` is outside the GAPs, so the tactic policy does not apply to it; the reference
 # check takes about 4 s because of it. AI items grade under the policy of their chapter's last
 # lesson (00-05 here, although the item is practice for 00-04): the engine has no per-item lesson

@@ -24,7 +24,7 @@ Two things are yours.
    not the largest), 0 for the empty list (`readAt` returns 0 past the end, and an empty batch has
    no peak), and `n + 1` for `[n]`. If a test will not go through, your definition accepts a wrong
    answer or rejects a right one: change the definition, not the test.
-2. **The contract** (region `g9`). Prove `peak_correct`: every run of `peak` that starts on a
+2. **The contract** (region `g12`). Prove `peak_correct`: every run of `peak` that starts on a
    batch with at least one timing, and finishes, ends with `IsMaxOf` of the batch and `m`. The
    program has a loop, so the proof needs a loop invariant, and choosing it is the main step of
    the gate (lessons 22-03 and 22-04).
@@ -86,7 +86,9 @@ tactic. `decide +kernel` (lesson 23-05) and `native_decide` are refused. The lib
 against the locked statements, and in detail:
 
 - Every theorem is locked, and the language, `PeakState`, `peak`, `batch` and `twice` stay as
-  supplied. Your regions are `s1`, `helpers` and the GAPs.
+  supplied. Your regions are `s1`, `helpers` and the GAPs `g1` to `g12`, which run down the file
+  in the order of the table: one per theorem from `holds_ref` to `attained_of`, then `peak_correct`
+  in `g12`. A report that names a region names the row.
 - No `sorry` remains, and every proof stays within the standard axioms.
 - Vocabulary: the body of `IsMaxOf` uses only the names listed above.
 - The kills: the three `holds_…` theorems make an always-false `IsMaxOf` fail, the six `kills_…`

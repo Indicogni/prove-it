@@ -4,7 +4,7 @@ import Mathlib.Data.Int.Notation
 import Mathlib.Tactic.Common
 /-!
 # SumsOfClasses
-Core 41-03-ex4m (math lens). The integers modulo 3, as a quotient: two integers are related when
+Stretch 41-03-ex4m (math lens). The integers modulo 3, as a quotient: two integers are related when
 they leave the same remainder on division by 3. You write addition of classes, a function of two
 classes at once, and prove that it computes and that it is associative. No representative of a
 class is ever chosen.
@@ -22,7 +22,7 @@ def rem3Setoid : Setoid ℤ :=
 def Mod3 : Type := Quotient rem3Setoid
 
 /-- The sum of two classes: add one member of each, and take the class of the sum. -/
--- >>> GAP s1 (core): addition of two classes, with `Quotient.lift₂`.
+-- >>> GAP s1 (stretch): addition of two classes, with `Quotient.lift₂`.
 def add3 : Mod3 → Mod3 → Mod3 :=
   Quotient.lift₂ (fun a b => Quotient.mk rem3Setoid (a + b)) (by
     intro a₁ b₁ a₂ b₂ ha hb
@@ -33,13 +33,13 @@ def add3 : Mod3 → Mod3 → Mod3 :=
     omega)
 -- <<< GAP s1
 
--- >>> GAP helpers (core): lemmas of your own, if you want any, go here.
+-- >>> GAP helpers (stretch): lemmas of your own, if you want any, go here.
 -- <<< GAP helpers
 
 /-- On the classes of `a` and `b`, `add3` gives the class of `a + b`. -/
 theorem add3_mk (a b : ℤ) :
     add3 (Quotient.mk rem3Setoid a) (Quotient.mk rem3Setoid b) = Quotient.mk rem3Setoid (a + b) := by
-  -- >>> GAP g1 (core): `add3` on the classes of two integers.
+  -- >>> GAP g1 (stretch): `add3` on the classes of two integers.
   rfl
   -- <<< GAP g1
 
@@ -47,7 +47,7 @@ theorem add3_mk (a b : ℤ) :
 theorem two_add_two :
     add3 (Quotient.mk rem3Setoid 2) (Quotient.mk rem3Setoid 2) = Quotient.mk rem3Setoid 1 ∧
       add3 (Quotient.mk rem3Setoid (-1)) (Quotient.mk rem3Setoid 1) = Quotient.mk rem3Setoid 0 := by
-  -- >>> GAP g2 (core): two sums, one that wraps past 3 and one through a negative member.
+  -- >>> GAP g2 (stretch): two sums, one that wraps past 3 and one through a negative member.
   constructor
   · rw [add3_mk]
     apply Quotient.sound
@@ -61,7 +61,7 @@ theorem two_add_two :
 
 /-- Addition of classes is associative: no class is the class of a named integer yet. -/
 theorem add3_assoc (x y z : Mod3) : add3 (add3 x y) z = add3 x (add3 y z) := by
-  -- >>> GAP g3 (core): associativity, for every three classes.
+  -- >>> GAP g3 (stretch): associativity, for every three classes.
   induction x using Quotient.ind with
   | _ a =>
     induction y using Quotient.ind with

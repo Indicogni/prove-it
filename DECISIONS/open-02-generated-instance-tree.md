@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 A generated, abridged instance-search tree for 02-05 (engine and site)
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved 2026-12-01 by the site owner (`:::instances`, read from the pinned trace); the engine half is no longer needed. Before: open, not blocking. Owner: engine (trace extraction) and site (a `:::tree`-like renderer). Recorded 2026-12-01 by the chapter 02 fixer, round 1.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-12-01 by the chapter 02 fixer, round 1.
 
 ## Evidence
 

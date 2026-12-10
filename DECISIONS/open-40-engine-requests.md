@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-40 Engine and registry requests from chapter 40
 
-Status: engine requests resolved 2026-12-09 (Mastery fixes; §5 instance constants deferred; §6 equations done at the Phase 4 final gate; see the last two sections). Before: open (engine owner). §1 and §2 affect 40-03's exercises; §3 affects every core Mastery chapter on the `mastery-math` path; §4 affects the math-lens extras of chapters 40 to 45. None blocks chapter 40's definition of done: each has a workaround below. Recorded 2026-12-08 by the chapter 40 lead.
+Status: backlog, not a release blocker: §5 deferred by the engine owner, with an estimate ("§6 equations, done at the Phase 4 final gate (2026-12-09)"). Recorded 2026-12-08 by the chapter 40 lead.
 
 ## §1 A message kind for "Dependent elimination failed"
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-32 For the chapter 30 owner: "`Type*` is let G be a set"
 
-Status: open (chapter 30 owner). Not blocking for chapter 32. Recorded 2026-12-02 by the chapter 32 fixer (round 1).
+Status: resolved 2026-12-02 ("Request"; chapter 30 applied the wording, chapter 30 fixer, round 1). Recorded 2026-12-02 by the chapter 32 fixer (round 1).
 
 ## Evidence
 

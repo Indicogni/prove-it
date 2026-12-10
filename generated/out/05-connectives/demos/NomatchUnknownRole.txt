@@ -1,0 +1,5 @@
+05-connectives/demos/NomatchUnknownRole  NomatchUnknownRole.lean
+elaborated: 1 error (line 31: Missing cases:)
+chapters/05-connectives/demos/NomatchUnknownRole.lean:31:8: error: Missing cases:
+_
+as expected: error missing-cases

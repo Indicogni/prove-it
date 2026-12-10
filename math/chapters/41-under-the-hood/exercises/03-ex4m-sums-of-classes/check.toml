@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# 41-03 core, math lens (Mathlib, stage IV: blank definition and blank proofs). The learner writes
+# 41-03 stretch, math lens (Mathlib, stage IV: blank definition and blank proofs). The learner writes
 # `add3` with `Quotient.lift₂`, the one function of two classes the math path practises before
 # Gate 41, and proves the locked theorems. The kill refuses an `add3` that ignores an argument or
 # is constant. The vocabulary names `rem3Setoid`, which the kill names too, so `add3` may use it

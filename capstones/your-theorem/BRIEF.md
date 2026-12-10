@@ -5,17 +5,19 @@ This brief is the whole task. `README.md` is the overview; `RUBRIC.md` scores th
 
 ## Deliverables
 
+The deliverables are numbered Y1 to Y5, Y for "your theorem". They are not the mastery drills D1 and D2, which are separate timed exercises.
+
 | # | Deliverable | Where | Checked by |
 |---|---|---|---|
-| D1 | **The claim, proved**: your definitions, tests, statements and proofs, a witness for every theorem with a hypothesis, and at least two kills | `my-proofs/<Claim>.lean`, one file per claim | you: `./prove check`, `./prove axioms`, and `./prove mutate` where it applies |
-| D2 | **The blueprint**: the paper argument sentence by sentence, the graph, and `./prove deps` at three stages | `my-proofs/BLUEPRINT.md` | you, against the rubric |
-| D3 | **The contract**: what an implementer or a coauthor must meet, two wrong implementations it rejects, and one implementation it accepts | `my-proofs/CONTRACT.lean`, `my-proofs/CONTRACT_KILLS.lean` | you: `./prove axioms`, `./prove ai-check --against` |
-| D4 | **The documents**: the statements, the decisions with what is not proved, the memo, and your milestone notes | `my-proofs/STATEMENTS.md`, `DECISIONS.md`, `MEMO.md`, `MILESTONES.md` | you, against the rubric |
-| D5 | **The standalone project**: exported, built, its pins checked, in a private repository | a folder outside the course | `lake build`, `./prove doctor --project <dir>` |
+| Y1 | **The claim, proved**: your definitions, tests, statements and proofs, a witness for every theorem with a hypothesis, and at least two kills | `my-proofs/<Claim>.lean`, one file per claim | you: `./prove check`, `./prove axioms`, and `./prove mutate` where it applies |
+| Y2 | **The blueprint**: the paper argument sentence by sentence, the graph, and `./prove deps` at three stages | `my-proofs/BLUEPRINT.md` | you, against the rubric |
+| Y3 | **The contract**: what an implementer or a coauthor must meet, two wrong implementations it rejects, and one implementation it accepts | `my-proofs/CONTRACT.lean`, `my-proofs/CONTRACT_KILLS.lean` | you: `./prove axioms`, `./prove ai-check --against` |
+| Y4 | **The documents**: the statements, the decisions with what is not proved, the memo, and your milestone notes | `my-proofs/STATEMENTS.md`, `DECISIONS.md`, `MEMO.md`, `MILESTONES.md` | you, against the rubric |
+| Y5 | **The standalone project**: exported, built, its pins checked, in a private repository | a folder outside the course | `lake build`, `./prove doctor --project <dir>` |
 
 **Which deliverables, on which path.**
 
-| Your path | D1 | D2 | D3 | D4 | D5 |
+| Your path | Y1 | Y2 | Y3 | Y4 | Y5 |
 |---|---|---|---|---|---|
 | software (milestones 6 and 7 at 21-05 and 26-05) | yes | yes | yes: you wrote its first draft at 26-05 | yes | yes |
 | mathematics (milestones 6 and 7 at 31-04 and 36-05) | yes | yes: you wrote its first stage at 36-05 | if someone else will prove a node (a coauthor, a student, an agent); otherwise optional | yes | yes |
@@ -27,11 +29,11 @@ If you skipped a milestone, do it now from its lesson's YOUR THEOREM section: ea
 
 | Lesson | Needed for | Skipped by |
 |---|---|---|
-| 01-05 (milestone 1, tests) | D1, the tests | the fast lane, lesson 01-00, on the routes that offer it (Essentials, math-express, Mastery mathematics); your claim's file then starts at milestone 2, in 03-04 |
-| 09-03 (a definition by `termination_by` does not unfold under `decide`) | D1, if your function uses `termination_by` | math-express |
-| 09-06 (the export of a core project) | D5, on the core path | Essentials, math-express (30-01 covers the Mathlib export) |
-| 12-04 (kills and `./prove mutate`) | D1, the kills; D3, the contract's kills | Essentials, math-express |
-| 36-05 (`./prove deps` and blueprints) | D2 | every route but the mathematics branch; D2 below describes `./prove deps` in full |
+| 01-05 (milestone 1, tests) | Y1, the tests | the fast lane, lesson 01-00, on the routes that offer it (Essentials, math-express, Mastery mathematics); your claim's file then starts at milestone 2, in 03-04 |
+| 09-03 (a definition by `termination_by` does not unfold under `decide`) | Y1, if your function uses `termination_by` | math-express |
+| 09-06 (the export of a core project) | Y5, on the core path | Essentials, math-express (30-01 covers the Mathlib export) |
+| 12-04 (kills and `./prove mutate`) | Y1, the kills; Y3, the contract's kills | Essentials, math-express |
+| 36-05 (`./prove deps` and blueprints) | Y2 | every route but the mathematics branch; Y2 below describes `./prove deps` in full |
 
 ## Choosing the claim
 
@@ -49,7 +51,7 @@ Claims of about the right size, to give a sense of scale: a rounding helper neve
 
 **Axioms.** Every theorem you present as proved stays within the standard axioms: `propext`, `Quot.sound` and `Classical.choice` (lesson 12-05). No `sorry`, no declared `axiom`, no `native_decide` in it. `bv_decide` is refused in the same way: a proof by `bv_decide` that does real work adds an axiom of its own (`./prove axioms` names it, ending in `bv_decide.ax_1`), because it trusts compiled code as `native_decide` does. Keep such a run as evidence in `MEMO.md`, and prove the statement with `decide` at a small bit width, or by hand. If your claim needs an assumption about the world (the clock is monotone, the network delivers every message, a constant is prime), write it as a **hypothesis** of the theorem, never as an `axiom`: a hypothesis is visible at every use, and a witness shows it can hold.
 
-**Partial results.** A node may stay `sorry` at the end if three places say so: `BLUEPRINT.md` marks it, `DECISIONS.md` lists it under "Not proved" with the reason, and no theorem you present as proved depends on it (`./prove deps` shows it as `blocked` otherwise). Then `./prove check` on the file does not say "goal met": it ends "goal not met: expected pass, got a proof that still has `sorry` (…)", and the names in the brackets are exactly the open nodes and the theorems that use them. When that list is the one your "Not proved" section names, D1 holds as a partial result (the rubric's C1 says the same). An honest `sorry` in the open is a result. A `sorry` anyone has to search for is a defect.
+**Partial results.** A node may stay `sorry` at the end if three places say so: `BLUEPRINT.md` marks it, `DECISIONS.md` lists it under "Not proved" with the reason, and no theorem you present as proved depends on it (`./prove deps` shows it as `blocked` otherwise). Then `./prove check` on the file does not say "goal met": it ends "goal not met: expected pass, got a proof that still has `sorry` (…)", and the names in the brackets are exactly the open nodes and the theorems that use them. When that list is the one your "Not proved" section names, Y1 holds as a partial result (the rubric's C1 says the same). An honest `sorry` in the open is a result. A `sorry` anyone has to search for is a defect.
 
 **Witnesses.** Every theorem with a hypothesis has a witness: a theorem that applies it to concrete values where every hypothesis holds, such as `my_claim 9 3 (by decide) (by decide)` (lessons 12-02 and 12-06). If no such values exist, the theorem is vacuous: fix the statement.
 
@@ -61,7 +63,7 @@ Claims of about the right size, to give a sense of scale: a rounding helper neve
 
 **Files.** One `namespace` per file, named like the file, as the template asks: `Claim.lean` opens `namespace Claim`, a stage copy `ClaimPlan.lean` opens `namespace ClaimPlan`. The one exception is the contract: `CONTRACT.lean` and `CONTRACT_KILLS.lean` keep a descriptive namespace (the template's `YourContract`, the worked example's `SettleContract`), and an implementation keeps its own (`Settle`), which `./prove ai-check` matches to the contract's by the names it declares. Distinct namespaces matter at the export, which imports every `.lean` file of the folder into one project: two files that declare the same name in the same namespace stop its build. The files in your folder cannot import each other inside the course, because the course checks each file on its own; copy a definition you need into a second file, as `CONTRACT_KILLS.lean` copies the contract's.
 
-## D1: the claim, proved
+## Y1: the claim, proved
 
 Your file holds, in this order, with a doc comment on each definition and each main theorem:
 
@@ -94,7 +96,7 @@ Mutation decides the statement with `decide`, so it needs a function `decide` ca
 
 **Done when** `./prove check my-proofs/Claim.lean` prints "goal met: pass", and `./prove axioms my-proofs/Claim.lean` lists only the standard axioms for every theorem you present as proved. For a partial result, the check's "still has `sorry` (…)" list is instead exactly the nodes your "Not proved" section names and the theorems that use them (see the rules).
 
-## D2: the blueprint
+## Y2: the blueprint
 
 Copy `templates/BLUEPRINT.md` to `my-proofs/BLUEPRINT.md`. A blueprint is the plan of a proof: one Lean statement per sentence of the paper argument, and arrows that say which statement's proof uses which (lesson 36-05 on the mathematics path). Write it **before** you finish the proofs; the point is to commit to a plan that Lean has checked, then to see whether you kept to it.
 
@@ -113,13 +115,13 @@ The three stages:
 2. **Leaves proved**: one or more of the nodes whose proofs use no other node, starting with the one that carries the idea of the argument. A leaf whose proof is one library fact may wait for stage 3; `./prove deps` shows which nodes are left.
 3. **Everything proved**, or, for a partial result, everything but the nodes your "Not proved" section names.
 
-Keep each stage: either as the output of `./prove deps` pasted into `BLUEPRINT.md`, or as a copy of the file in its own namespace (`ClaimPlan.lean` with `namespace ClaimPlan`, `ClaimLeaves.lean` with `namespace ClaimLeaves`). A copy left in the claim's namespace stops the export's build (D5), because the export imports every file of the folder; pasting the output is the choice that cannot. A stage-1 output pasted after the proofs were written is not a plan, and the rubric caps it.
+Keep each stage: either as the output of `./prove deps` pasted into `BLUEPRINT.md`, or as a copy of the file in its own namespace (`ClaimPlan.lean` with `namespace ClaimPlan`, `ClaimLeaves.lean` with `namespace ClaimLeaves`). A copy left in the claim's namespace stops the export's build (Y5), because the export imports every file of the folder; pasting the output is the choice that cannot. A stage-1 output pasted after the proofs were written is not a plan, and the rubric caps it.
 
 **When a node changes.** A plan that meets Lean often changes: a node turns out false, or too weak for its proof. Keep the stage 1 you first wrote, as it was, and add the restated stage 1 beside it (a second output, or a second copy such as `ClaimFirstPlan.lean` and `ClaimPlan.lean`). "Did the plan hold?" in `BLUEPRINT.md` then says which is which, and what changed.
 
 On the mathematics path you wrote stage 1 at milestone 7; carry it on. On the software path the blueprint of a claim about code is often short: a lemma about a helper with more arguments (the generalization of milestone 4), then the claim. That is a blueprint too.
 
-## D3: the contract
+## Y3: the contract
 
 On the software path, start from your `CONTRACT.lean` and `CONTRACT_KILLS.lean` of milestone 7 (lesson 26-05); `templates/` has fresh copies if you need them. On the mathematics path, the contract is your blueprint's statements with `sorry` as their proofs and nothing else: the statements a coauthor or a student would have to prove.
 
@@ -133,9 +135,9 @@ On the software path, start from your `CONTRACT.lean` and `CONTRACT_KILLS.lean` 
 
    Its last line says whether the implementation meets every statement of the contract. An "advice: hypotheses-used" line names a hypothesis the implementation's proof never needed: check whether the statement is vacuous or the hypothesis is not needed for that implementation, and say which in `DECISIONS.md`.
 
-**The hand-off, if you use an agent.** If your organization allows it, give `CONTRACT.lean` to a coding agent and judge its reply with the same `ai-check` command, as you did with the course's canned replies in 26-05 or 36-05. `MEMO.md` then records the verdict, the line of output that decides it, and what your contract caught and could not catch. No canned reply ships with this capstone, because the contract is yours. An agent is never required: an implementation you wrote yourself is enough for D3.
+**The hand-off, if you use an agent.** If your organization allows it, give `CONTRACT.lean` to a coding agent and judge its reply with the same `ai-check` command, as you did with the course's canned replies in 26-05 or 36-05. `MEMO.md` then records the verdict, the line of output that decides it, and what your contract caught and could not catch. No canned reply ships with this capstone, because the contract is yours. An agent is never required: an implementation you wrote yourself is enough for Y3.
 
-## D4: the documents
+## Y4: the documents
 
 Copy the templates you do not have yet into your folder, from the repository root:
 
@@ -150,7 +152,7 @@ Do not copy `DECISIONS.md` over yours: your folder's `DECISIONS.md` already hold
 - `MEMO.md`: what you proved and the command that shows it; the evidence table of lesson 12-05 in your claim's terms; the contract; the hand-off if there was one; the hints and help you used; what Lean taught you.
 - `MILESTONES.md`: an answer under every heading you reached, including "8 · capstone": the name of your project's private repository (not its contents), the date of your last `./prove doctor --project` run, and your score from `RUBRIC.md`.
 
-## D5: the standalone project
+## Y5: the standalone project
 
 ```sh
 ./prove my-proofs export ../my-claim
@@ -192,11 +194,11 @@ Spread it over several sessions. The documents are better written a day after th
 
 | Milestone | Lesson | What it produced | Where it goes in the capstone |
 |---|---|---|---|
-| 1 | 01-05 | a function or claim, three tests, a `#guard` | D1, the tests; `MEMO.md`, the evidence table |
+| 1 | 01-05 | a function or claim, three tests, a `#guard` | Y1, the tests; `MEMO.md`, the evidence table |
 | 2 | 03-04 | the claim in prose, in logic and in Lean | `STATEMENTS.md`, English and Lean |
-| 3 | 06-05 | the quantifier order, checked; a swapped version | D1, a kill if the swapped version is false; `STATEMENTS.md` |
-| 4 | 08-04 | the induction it needs, or why it needs none | D2, the nodes; often the generalized lemma is a node |
-| 5 | 12-06 | a witness, the junk values, the axioms, a verdict | D1, witnesses; `DECISIONS.md`, edge cases |
-| 6 | 21-05 or 31-04 | an invariant inside or beside a type; or the guards and casts | D1; `DECISIONS.md`, modelling choices |
-| 7 | 26-05 or 36-05 | `CONTRACT.lean` and its kills; or stage 1 of a blueprint | D3; or D2 |
-| 8 | this capstone | everything above, exported | D5 |
+| 3 | 06-05 | the quantifier order, checked; a swapped version | Y1, a kill if the swapped version is false; `STATEMENTS.md` |
+| 4 | 08-04 | the induction it needs, or why it needs none | Y2, the nodes; often the generalized lemma is a node |
+| 5 | 12-06 | a witness, the junk values, the axioms, a verdict | Y1, witnesses; `DECISIONS.md`, edge cases |
+| 6 | 21-05 or 31-04 | an invariant inside or beside a type; or the guards and casts | Y1; `DECISIONS.md`, modelling choices |
+| 7 | 26-05 or 36-05 | `CONTRACT.lean` and its kills; or stage 1 of a blueprint | Y3; or Y2 |
+| 8 | this capstone | everything above, exported | Y5 |

@@ -1,0 +1,13 @@
+ai-check chapters/45-proofs-in-an-ai-world/ai/2-second-reply/output/first/BonusDraft.lean against chapters/45-proofs-in-an-ai-world/ai/2-second-reply/contract/BonusContract.lean
+untrusted file: elaborated as a copy in a scratch folder, with code that does IO refused; nothing is edited
+the contract's namespace `BonusContract` is `BonusDraft` in the file
+contract: 3 theorems to prove, 0 definitions to write
+elaborated: no errors
+  line 26: warning: Variable name `b` is not explicitly referenced.
+  axioms of BonusDraft.above_bump: propext, Quot.sound
+  axioms of BonusDraft.above_le_above_bump: propext, Quot.sound
+  axioms of BonusDraft.bump_raised: propext
+  definition-bodies: `BonusDraft.RaisedBy` is not the definition the contract supplies: its body changed. The contract's statements use it, so the file must keep it exactly as the contract gives it (line 26, BonusDraft.RaisedBy)
+  passed: imports, kernel-replay, statement-lock
+ai-check: 1 problem; the file does not meet the contract
+

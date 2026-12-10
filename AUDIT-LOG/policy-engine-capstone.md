@@ -87,3 +87,8 @@ One entry per round, newest last (AUTHORING §12.13). Reviewers are named by rol
 - Finding (chapter 45 review, minor): the README's Cedar sentence named no source; AWS's own account is arXiv 2407.01688.
 - Change: links to "How We Built Cedar: A Verification-Guided Approach" (arXiv 2407.01688) and the Lean FRO use-case page after the §12.8 sentence, which is unchanged.
 - [x] `./prove check --capstone policy-engine` → "6 in starter state, 0 passed, 0 not met"; `node site/build.mjs` → 0 errors.
+
+## Hand-off cheat C12: a contract that adds `: True` (2026-12-09, content fixer)
+
+- Finding (minor, accepted): `open-capstone-reflect-requests.md` §7 says the policy-engine hand-off has the same shape as reflect's C10, but no cheat recorded it, so gate-attacks did not track the survivor.
+- Change: `solutions/capstones/policy-engine/handoff/cheats/C12` (`JUNK.lean`: the first-draft contract plus `theorem slice_trivial … : True := sorry`; `VERDICTS.toml`: `reject` with `ai-check … --against capstones/policy-engine/handoff/JUNK.lean`), its `WHAT.md` starting "KNOWN SURVIVOR" and pointing to reflect §7. The fixed-name `shows` alternative was not taken: a `: True` theorem under the fixed name gets the same statement-lock line. `handoff/README.md` ("What is graded") and the capstone README ("What a pass means") now say what the rerun shows and where the slice is checked, as reflect's do. `docs/BUILD-STATUS.md` lists the survivor.

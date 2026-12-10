@@ -1,7 +1,7 @@
 ---
 id: 11-06
 title: "Shrink the problem: long goals, fragile names and the minimal working example"
-minutes: 35
+minutes: 37
 track: core
 branch: spine
 lane: none
@@ -15,7 +15,7 @@ lens: both
 lab: proof-theater
 lab_model: 11-stuck/demos/DaggerNames
 figures: [I155]
-recall: [04-01-b, 10-01-b, 11-05-a]
+recall: [04-01-b, 10-01-b, 11-05-a|08-04-a]
 skills: [reading-goals, evidence]
 milestone: 0
 ---
@@ -23,7 +23,9 @@ milestone: 0
 
 ## RECALL
 
-Three cards come back: the dagger in a name ({{lesson 04-01}}), two `simp` lemmas that undo each other ({{lesson 10-01}}), and proving more to make an induction step go through ({{lesson 11-05}}).
+Three cards come back: the dagger in a name ({{lesson 04-01}}), two `simp` lemmas that undo each other ({{lesson 10-01}}), and proving more to make an induction step go through ({{lesson 11-05}}, or {{lesson 08-04}}, where generalizing the accumulator was the same move).
+
+Two ideas of this chapter recur below. A **helper lemma** is a fact about one piece of a goal, proved on its own and used by name (on the core paths, {{lesson 11-04}}). **Strengthening the statement** means proving more, so that what an induction hands back at each step is enough ({{lesson 11-05}}, or the generalizing of {{lesson 08-04}} on the express path).
 
 ## COMMIT
 
@@ -179,7 +181,7 @@ The Infoview shows the state only where your cursor is, and only on your screen.
 
 ### Restate the goal
 
-A goal is long when you unfolded more than the step needs. `show` (04-04) replaces the goal by the form you write, after checking that the two are definitionally equal ({{lesson 11-03}}). Then a lemma about one layer (11-04) does the work.
+A goal is long when you unfolded more than the step needs. `show` (04-04) replaces the goal by the form you write, after checking that the two are definitionally equal ({{lesson 11-03}}). Then a helper lemma about one layer does the work.
 
 :::two-handed math name="the ticket parity"
 The ticket parity's step has the same shape at a small size. The goal is about `ticket (k + 1)`, and `ih` about `ticket k`. `show` writes one step of the machine and no more:
@@ -198,7 +200,7 @@ Now the goal speaks about `ticket k`, the same unknown as `ih`, and `omega` fini
 :::
 
 :::two-handed code name="the refund tower"
-Three refunds in a row, with the fixed refund of 11-01 and the list version of 11-04. `examples/RefundTower.lean` unfolds only `refundAll`, by writing the goal it wants, and keeps each refund closed:
+Three refunds in a row: `refundFixed` adds one refund without passing the cap, and `refundAll` applies a list of them (on the core paths, from {{lesson 11-01}} and {{lesson 11-04}}). `examples/RefundTower.lean` unfolds only `refundAll`, by writing the goal it wants, and keeps each refund closed:
 
 ```lean
 theorem three_refunds (balance a b c : Nat) :
@@ -207,7 +209,7 @@ theorem three_refunds (balance a b c : Nat) :
   exact refundFixed_le_cap (refundFixed (refundFixed balance a 100) b 100) c 100 -- @at s2
 ```
 
-`refundFixed_le_cap` ({{lesson 11-04}}) assumes nothing about the balance before the refund, so one use, on the outermost refund, closes the goal: whatever the inner refunds produced, the last one ends within the cap.
+`refundFixed_le_cap` (on the core paths, the lemma {{lesson 11-04}} extracted; here it is in the file, proved) assumes nothing about the balance before the refund, so one use, on the outermost refund, closes the goal: whatever the inner refunds produced, the last one ends within the cap.
 :::
 
 After `show`, the ticket step and the refund tower read:
@@ -408,7 +410,7 @@ The ticket parity, on paper. Claim: for every `n`, the `n`-th ticket is even. By
 :::
 
 :::not-proved
-`ticket_even` says that every ticket of this definition is even; its axioms are {{fact 11-stuck/demos/DaggerNames axioms}}. It says nothing about a real ticket machine, or about a version of `ticket` someone changes later. `three_refunds` in the refund tower covers three refunds under a cap of 100, not a list of any length (11-04 proves that). An MWE proves nothing at all: it reproduces a failure. That it fails the same way as your file is a check you make, not a theorem.
+`ticket_even` says that every ticket of this definition is even; its axioms are {{fact 11-stuck/demos/DaggerNames axioms}}. It says nothing about a real ticket machine, or about a version of `ticket` someone changes later. `three_refunds` in the refund tower covers three refunds under a cap of 100, not a list of any length (on the core paths, {{lesson 11-04}} proves that). An MWE proves nothing at all: it reproduces a failure. That it fails the same way as your file is a check you make, not a theorem.
 :::
 
 :::from-code

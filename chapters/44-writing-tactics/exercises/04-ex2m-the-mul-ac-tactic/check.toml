@@ -3,6 +3,7 @@
 # supplied products-as-data development (MulTerm, denote, atomsOf, sound, reifyMul) stays fixed.
 # The locked theorem uses the tactic, and the hidden suite applies it to unseen products: two to six
 # factors, repeated factors, factors that are applications, factors introduced immediately before the tactic.
+# `search = true`, as in 44-04-ex2, Gate 44 and the reflect capstone: any Lean API name the learner finds.
 expect     = "sorry rotate"
 goal       = "pass"
 locked     = ["rotate"]
@@ -12,6 +13,7 @@ meta       = "same-file"
 imports    = ["Init", "Lean"]
 banned     = "default"
 axioms     = "standard"
+search     = true
 hidden     = "Hidden.lean"
 constructs_deny = ["cmd-macro", "cmd-macro-rules", "quot-tactic", "Lean.Elab.Tactic.evalTactic"]
 constructs_deny_reason = "write the tactic as a program that reads the goal and fills it; a macro or a call to another tactic skips the skill this exercise practises"

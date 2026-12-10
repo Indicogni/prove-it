@@ -132,7 +132,7 @@ async function load(fig) {
   fig.dataset.loaded = '1';
   const src = fig.dataset.src || '';
   const mod = fig.dataset.module || '';
-  if (!src.startsWith(BASE) || !mod.startsWith(BASE)) return;
+  if (!src.startsWith(BASE) || !mod.startsWith(BASE)) { fig.classList.add('lab-failed'); return; }
   try {
     const r = await fetch(src, { credentials: 'same-origin' });
     if (!r.ok) throw new Error(String(r.status));
@@ -142,10 +142,14 @@ async function load(fig) {
     // Browsers with scroll anchoring do this themselves; elsewhere, scroll by the difference.
     const before = fig.getBoundingClientRect();
     m.mount(fig, data, api);
+    // Some labs grow their live view inside the static one: it is no longer a scrolling region.
+    const st = fig.querySelector('.lab-static[aria-label$="static view"]');
+    if (st) for (const a of ['role', 'aria-label', 'tabindex']) st.removeAttribute(a);
     fig.classList.add('mounted');
     const anchored = window.CSS && CSS.supports && CSS.supports('overflow-anchor', 'auto');
     if (!anchored && before.bottom <= 0) window.scrollBy(0, fig.getBoundingClientRect().height - before.height);
   } catch {
+    fig.classList.add('lab-failed');
     announce(fig, 'The interactive view could not load. The static view is still here.');
     fig.querySelector('.lab-status')?.classList.add('shown');
   }

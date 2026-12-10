@@ -61,7 +61,7 @@ band: other | If you said two, you counted the two halves of "q and p" as two go
 ## LAB
 
 :::lab proof-theater model=00-the-claim-that-held/examples/FirstProof caption="What you're looking at: a three-line proof with the state Lean shows after each line; the source pane holds the proof, and Lean's state pane its own display."
-Switch on **Predict mode**, then press **Next**. Before each step the theater asks how many goals Lean will show after it. Answer, and only then compare with Lean's real state. Three symbols appear in Lean's state pane: `⊢` is read "the goal is", `∧` is read "and", and `→` is read "implies". You do not need to follow every word in the source pane yet; REASON reads each state aloud, line by line.
+Lean shows its state in a panel of its own, the state pane; the editor calls that panel the **Infoview**, and the theater uses the same name. Switch on **Predict mode**, then press **Next**. Before each step the theater asks how many goals the Infoview will show after it. Answer, and only then compare with Lean's real state. Three symbols appear in the Infoview: `⊢` is read "the goal is", `∧` is read "and", and `→` is read "implies". You do not need to follow every word in the source pane yet; REASON reads each state aloud, line by line.
 :::
 
 :::reveal a

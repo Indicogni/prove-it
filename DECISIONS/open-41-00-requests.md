@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41-00 Requests from lesson 41-00 (equivalence relations and quotients, bridge)
 
-Status: open (integrator: §1 to §3; chapter 41 lead: §4). §1 is **blocking** for `41-00-ex2m` only. Recorded 2026-12-08 by the 41-00 lesson builder.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the 41-00 lesson builder.
 
 ## §1 `Quotient.lift₂` and the other pending quotient rows (BLOCKING for 41-00-ex2m)
 

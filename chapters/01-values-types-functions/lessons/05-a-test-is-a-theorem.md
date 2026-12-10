@@ -1,7 +1,7 @@
 ---
 id: 01-05
 title: A test is a theorem about one input
-minutes: 39
+minutes: 43
 track: essentials
 branch: spine
 lane: none

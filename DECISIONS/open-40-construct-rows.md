@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-40 Schedule rows chapter 40 needs on the mathematics Mastery path
 
-Status: open (integrator: schedule rows and `chapter.json`; engine owner: registry entries where a name has none). §1 and §2 are **blocking** for chapter 40's definition of done on the `mastery-math` path; §3 is blocking for 40-04's exercises. Recorded 2026-12-08 by the chapter 40 lead.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 40 lead.
 
 The software paths meet subtypes, `Fin` and `subst` in chapter 21. The mathematics paths do not take chapter 21, and lesson 40-00 is their bridge (`for_paths: [mastery-math]`, CURRICULUM §4.7, AUTHORING §3.7 rule 10). Today the bridge introduces only `Fin n`.
 

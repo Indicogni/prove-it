@@ -63,7 +63,9 @@ test('figures: the SAFE circle needs the word SAFE; a neutral dot or a check mar
 test('course map: long titles wrap instead of being cut; rows link to the list on the home page (§23)', () => {
   const model = { paths: [], groups: [{ label: 'Part I', chapters: [{ n: '09', title: 'Recursion, termination and specifications that say what you mean', built: true, lessons: [{ id: '09-01', essentials: false, paths: [] }] }] }] };
   const { svg } = courseMapSvg(model, { links: true });
-  assert.match(svg, /<a href="#ch-09">/);
+  // Phase 5 (axe nested-interactive): a map of links is a labelled group, each link named.
+  assert.match(svg, /<a href="#ch-09" aria-label="Chapter 09: Recursion, termination and specifications that say what you mean">/);
+  assert.match(svg, /^<svg[^>]* role="group"/);
   assert.match(svg, /<tspan x="30" dy="\d+">/);
   assert.doesNotMatch(svg, /…/);
   assert.deepEqual(validateFigure(svg), []);

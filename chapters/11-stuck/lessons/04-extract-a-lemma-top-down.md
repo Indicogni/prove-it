@@ -1,7 +1,7 @@
 ---
 id: 11-04
 title: "Extract a lemma: top-down with `sorry`"
-minutes: 36
+minutes: 39
 track: core
 branch: spine
 lane: none
@@ -57,7 +57,6 @@ kind: number
 prompt: A plan for "6 divides n(n+1)(n+2)" has three lemmas proved by `sorry` and a main theorem assembled from them, with no `sorry` of its own. How many "declaration uses sorry" warnings does Lean print?
 answer: {{fact 11-stuck/demos/SixDvdPlan warnings}}
 band: exact | Right: one warning per lemma, and none for the main theorem, whose text holds no `sorry`.
-band: close | Close, but warnings are counted exactly. Count the declarations whose own text contains `sorry`.
 band: low | Too few. Lean does not warn once per file: every declaration whose text contains `sorry` gets its own warning, and each lemma has one. | misc=sorry-warning-count
 band: high | Too many. Lean warns once per declaration whose text contains `sorry`, not once per use of a lemma. | misc=sorry-warns-users
 band: other | If you said 4, you expected the main theorem to be warned too. Its text has no `sorry`, so it gets no warning; `#print axioms` is what shows its dependence. If you said 2, count again: each lemma is its own declaration. | misc=sorry-warns-users

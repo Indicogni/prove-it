@@ -12,7 +12,7 @@ A storage service admits an upload of `req` bytes when `withinQuota used req quo
 1. Search first, in a file of your own. This item's file is locked outside its GAP, so do the search elsewhere: run `./prove my-proofs init` once, create `my-proofs/QuotaSearch.lean`, and copy `withinQuota` into it. Put `import Std.Tactic.BVDecide` on its first line. Below the definition, state the property you expect: `theorem admitted_fits (used req quota : UInt64) (h : withinQuota used req quota = true) : req ≤ quota`. Prove it with `unfold withinQuota at h` and then `bv_decide`.
 2. Put the cursor on the `bv_decide` line and read the assignment in the Infoview. Check it on paper: does `used + req` wrap?
 3. In GAP g1 of `QuotaBug.lean`, replace `sorry` with `⟨used-value, req-value, quota-value, by decide⟩`, each value a decimal or hexadecimal numeral (hex with underscores shows the bits of large ones); a power such as `2 ^ 63` makes `decide` stop (lesson 23-05).
-4. Delete the `-- GAP` marker. You can delete `my-proofs/QuotaSearch.lean` too; it was a search, not an answer.
+4. Delete the `-- GAP` marker. Then delete `my-proofs/QuotaSearch.lean` now, or rename it to `my-proofs/QuotaSearch.lean.off` to keep it. It was a search, not an answer, and it does not build: `admitted_fits` is false, so `bv_decide` ends in an error by design. A file that does not build breaks every later export: `./prove my-proofs export` copies every file in `my-proofs/` whose name ends in `.lean` into the project it makes, and `lake build` there builds them all, so one file with an error makes the whole build fail. A name ending in `.lean.off` is left out.
 
 A math variant of the same skill is `23-02-ex2m`; do either.
 

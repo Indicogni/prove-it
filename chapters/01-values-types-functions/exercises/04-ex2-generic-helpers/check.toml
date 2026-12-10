@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# 01-04-ex2: two generic helper bodies. Reference: g1 `if b then x else y`, g2 `fun b a => f a b`.
+# 01-04-ex2: two generic helper bodies.
 # The hidden fragment calls each at two types (Nat and String; flipArgs also at three different
 # types). Learner walk (AUDIT-LOG/01.md, 01-04-ex2): g1 `if b then y else x` fails the first hidden
 # check; g2 `fun a b => f a b` is refused with a type mismatch, because α and β may differ.

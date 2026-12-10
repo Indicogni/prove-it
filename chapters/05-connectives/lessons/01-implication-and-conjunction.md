@@ -70,6 +70,7 @@ feedback: z | `h` is a proof of `p ∧ q`, a pair. The goal asks for a proof of 
 
 ## LAB
 
+<!-- lint-allow: steps-no-theater reason=the demo fails on purpose to show the message; the page's Proof Theater steps through AndSwap, a different proof -->
 :::steps 05-connectives/demos/ArrowIsNotHence
 Commit a, as Lean ran it (`demos/ArrowIsNotHence.lean`): the goal before `exact rule`, and the message Lean attaches to that step. Which part of the message names what you gave, and which names what the goal wanted?
 :::

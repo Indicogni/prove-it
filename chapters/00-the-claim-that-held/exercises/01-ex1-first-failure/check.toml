@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: MIT
 # 00-01-ex1: the learner writes one value, never a proof. The hidden fragment evaluates it.
-# Reference answer 29: 2·29² + 29 = 29·(2·29 + 1) = 29·59, and 2n² + 29 is prime for n = 0 to 28.
-# Learner walk: 28 fails the first hidden check (the value at 28 is prime); 30 fails the second
-# (an earlier input already fails).
+# Learner walk: AUDIT-LOG/00.md.
 expect  = "sorry FirstFailure.firstFailure"
 goal    = "pass"
 hidden  = "Hidden.lean"

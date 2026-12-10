@@ -21,9 +21,9 @@ Reread 05-03 (M24).
 **3.** (a), (c), (d) and (e). `*` and `+` on `Nat` compute by recursion on their second argument,
 so `n * 0` and `n + 1` compute with `n` unknown; `++` computes by recursion on its first list, so
 `[] ++ xs` computes. (e) computes too: `{ r with wait := 5 }` is a new `Retry` whose `attempt` is
-copied from `r` (02-01), so reading that field back gives `r.attempt`, with `r` unknown.
+copied from `r` (02-01, or 02-00 on the fast lane), so reading that field back gives `r.attempt`, with `r` unknown.
 (b) needs a proof (07-01): `0 * n` cannot compute until `n` is known. Reread 07-01 (M32, M33),
-and 02-01 for (e) (M57).
+and 02-01 (02-00 on the fast lane) for (e) (M57).
 
 **4.** B. "Possibly a different one for each request" means the server may depend on the request:
 the request comes first, then its server. A says one server serves every request, a stronger claim. C says every server serves

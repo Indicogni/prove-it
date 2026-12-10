@@ -164,6 +164,9 @@ structure GradeRequest where
   /-- `((first, last), lesson)`: hidden-fragment lines (1-based, in the fragment) that a
   `-- @lesson NN-LL` tag covers, for checks that are not declarations (`#guard_msgs`, `#guard`). -/
   lessonSpans : Array ((Nat × Nat) × String) := #[]
+  /-- `((first, last), message)`: hidden-fragment lines a `-- @msg <text>` tag covers; check 16
+  prints the message in place of the failing check's source (`Prove.fragmentMsgSpans`). -/
+  msgSpans : Array ((Nat × Nat) × String) := #[]
   /-- Report each learner declaration's live constants (`GradeReport.uses`): `names_used` and the
 type-based deny read the elaborated proof, not the written words (open-23-names-used-dot-notation,
 open-35-type-based-deny). -/
@@ -198,6 +201,8 @@ structure GradeReport where
   axioms : Array AxiomRow
   elapsedMs : Nat
   uses : Array UseRow := #[]
+  /-- The grading process's peak resident memory in kB (`Common.peakRssKb`); advisory. -/
+  peakKb : Nat := 0
   deriving Repr, Inhabited, ToJson, FromJson
 
 namespace GradeReport

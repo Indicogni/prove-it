@@ -189,7 +189,7 @@ td.cc code, th.cc code { white-space: pre; overflow-wrap: normal; }
 .st-sorry .bp-st { color: var(--muted); }
 .st-blocked .bp-st { color: var(--accent); }
 .bp-uses, .bp-waits { margin: .2rem 0 0; font-size: .8rem; color: var(--muted); overflow-wrap: anywhere; }
-.bp-stmt summary { cursor: pointer; font-size: .78rem; color: var(--muted); }
+.bp-stmt summary { cursor: pointer; font-size: .78rem; color: var(--muted); min-height: 1.5rem; line-height: 1.5rem; }
 .bp-stmt pre { margin: .3rem 0 0; font-size: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* Name Forge's static view: the statements, then the names behind folds. */
 .nf-targets { padding-left: 1.4rem; }

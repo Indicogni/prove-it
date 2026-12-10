@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # The editor workbench card
 
-The course uses VS Code with the official Lean 4 extension. The command palette opens with Ctrl+Shift+P, or Cmd+Shift+P on a Mac. Whatever the editor shows, verdicts come from `./prove`.
+New to files, folders and the terminal? [Your computer](/learn/prove-it/computer/) explains them from the beginning, for Windows and macOS. The course uses VS Code with the official Lean 4 extension. The command palette opens with Ctrl+Shift+P, or Cmd+Shift+P on a Mac. Whatever the editor shows, verdicts come from `./prove`.
 
 | What | How | When you need it |
 |---|---|---|

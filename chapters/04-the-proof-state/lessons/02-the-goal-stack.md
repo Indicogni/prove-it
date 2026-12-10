@@ -67,7 +67,6 @@ kind: number
 prompt: The goal is signedIn ∧ verified ∧ member. The context holds a proof of each part. You type `constructor`. How many goals are open right after it?
 answer: {{fact 04-the-proof-state/examples/ShareBoth#t1 goals_after}}
 band: exact | Right: one goal for signedIn, and one for verified ∧ member, which is still a conjunction. `∧` groups to the right, so the statement is signedIn ∧ (verified ∧ member), and one `constructor` splits the outer `∧` only.
-band: close | Goal counts are exact. Count the parts of the outer `∧` only.
 band: low   | Zero would mean `constructor` proved the conjunction. It proves nothing by itself: it replaces the goal by one goal per part, and each part still needs its own proof. | misc=constructor-closes
 band: high  | Far too many. Five or more would mean that `constructor` made goals for more than the parts of the statement. It makes one goal per part of the outer `∧`, and nothing else. | misc=constructor-splits-all
 band: other | If you said three, you split both `∧` signs at once: `constructor` splits the outer one, and the inner pair, verified ∧ member, stays a single goal. If you said one, you counted the pair that is left and forgot signedIn. If you said four, you counted the conjunction itself as well as its parts. | misc=constructor-splits-all

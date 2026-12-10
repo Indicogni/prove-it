@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: `./prove next` after the path's capstone passed says every step is done (a capstone ID counted, not its first five characters), and counts earlier steps without a pass"
+item    = "05-01-ex1"
+command = "next"
+target  = "none"
+dest    = ".prove-out"
+exit    = 0
+message = 'essentials: every step done'
+also    = '\(\d+ earlier items on your path have no pass yet; \./prove next --gaps lists them\)'
+owner   = "CLI"

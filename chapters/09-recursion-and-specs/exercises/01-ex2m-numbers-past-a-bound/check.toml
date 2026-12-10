@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: MIT
-# 09-01 core (math). Reference: induction on `n`; unlike the model, the base case is not `rfl`
-# (`atLeastUpTo m 0` is an `if` on the unknown `m`), so it needs `rw [atLeastUpTo]`, `split` and
-# `omega` too; the step is `rw [atLeastUpTo, ih]`, `split`, `omega` twice. The model renamed
-# fails at `rfl` in the base case. Without `split`, `omega` sees the `if` as an unknown.
+# 09-01 core (math). The model renamed fails at `rfl` in the base case. Without `split`, `omega`
+# sees the `if` as an unknown.
 expect     = "sorry atLeastUpTo_eq"
 goal       = "pass"
 locked     = ["evensUpTo_eq", "atLeastUpTo_eq"]

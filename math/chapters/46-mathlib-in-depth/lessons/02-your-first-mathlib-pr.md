@@ -304,9 +304,11 @@ Each item reports "starter state" until you fill its GAPs. The Warm-up, for exam
 
 ## PRACTICE
 
-**Warm-up** (`46-02-ex1`, code lens, about 5 minutes): a library renamed the parity check of {{lesson 46-01}} from `parity` to `parityCheck` after the old name shipped. Keep the old name working for downstream files, to Mathlib's standard.
+This chapter is on one path, Mastery (mathematics), so every item below is for every lens: Code, Math and Both take the same Warm-up and the same Core.
 
-**Core** (`46-02-ex2`, math lens, about 10 minutes): a small contribution about the differences `(x, y, z) ↦ (x − y, y − z)`, to bring to the point where a reviewer can start.
+**Warm-up** (`46-02-ex1`, about 5 minutes): a library renamed the parity check of {{lesson 46-01}} from `parity` to `parityCheck` after the old name shipped. Keep the old name working for downstream files, to Mathlib's standard.
+
+**Core** (`46-02-ex2`, about 10 minutes): a small contribution about the differences `(x, y, z) ↦ (x − y, y − z)`, to bring to the point where a reviewer can start.
 
 **Read the output** (`46-02-st`, off the clock): questions on the lint report, the wrong-target warning, the title check, and one name to choose.
 

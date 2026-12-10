@@ -1,7 +1,7 @@
 ---
 id: 11-02
 title: Find the counterexample first
-minutes: 34
+minutes: 35
 track: essentials
 branch: spine
 lane: none
@@ -35,7 +35,6 @@ kind: number
 prompt: What does `#eval nextSlot 6 0` print, where `nextSlot cursor capacity` is `(cursor + 1) % capacity`?
 answer: {{fact 11-stuck/demos/StuckInputs#slotSixEmpty eval}}
 band: exact | Right: `% 0` returns the number, so the slot after 6 in a ring of 0 slots is `6 + 1`, which is not below 0.
-band: close | Close, but this is an exact computation: `6 + 1` first, then `% 0`.
 band: low | If you said 0, you used the rule for `/`, where dividing by zero gives 0; `%` follows another rule. If you said 1, you reused 11-01's answer: that was for cursor 0. | misc=mod-zero-zero
 band: high | Too high. `%` never makes a number larger than it was: compute `6 + 1`, then apply `% 0`. | misc=mod-zero-zero
 band: other | If you expected an error, Lean's `%` on `Nat` is total: it returns a number for every input. | misc=mod-zero-zero

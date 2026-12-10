@@ -2,7 +2,6 @@
 # Lesson 02-05 core (math). Fixer round 1: the item was the lesson's own OfNat and Mul instances,
 # copied; it is now a transfer. OfNat and Add are supplied in `where` form; the learner writes the
 # bodies of `instance : Neg Mod5` and `instance : Sub Mod5`, with the GAPs after `where`.
-# Reference: neg a := ⟨(5 - a.val) % 5⟩; sub a b := a + -b.
 # Learner walk: neg without `% 5` (⟨5 - a.val⟩) fails the check on -0 (it stores 5); sub as
 # ⟨a.val - b.val⟩ (Nat subtraction stops at 0) fails 1 - 3 and 0 - 1; neg as the identity fails -2.
 expect  = "sorry Mod5Neg.instNegMod5 Mod5Neg.instSubMod5"

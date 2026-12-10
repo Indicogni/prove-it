@@ -1,7 +1,7 @@
 ---
 id: 05-04
 title: If and only if
-minutes: 36
+minutes: 41
 track: essentials
 branch: spine
 lane: none
@@ -35,7 +35,6 @@ kind: number
 prompt: The goal is `p ↔ q`. You type `constructor`. How many goals are open after it?
 answer: {{fact 05-connectives/demos/IffGoals#a1 goals_after}}
 band: exact | Right: one goal for each direction, and each goal has a name you will use in this lesson.
-band: close | Close. Count the promises an "if and only if" makes, one goal for each.
 band: low   | Zero means `constructor` would finish the proof, or turn the iff into something you can apply straight away. Neither direction has been proved yet, and an iff is not a function to apply. | misc=iff-is-function
 band: high  | Far too many. `constructor` makes its goals in one step; the tactics you type after it act on those goals one at a time, and do not add a goal each. | misc=M25
 band: other | If you said one, you read `p ↔ q` as a single fact, like an equation or a function: it is two promises, one goal each. If you said three or four, you counted more parts than the iff has; `constructor` makes one goal per part, and an iff has one part per direction. | misc=iff-is-function
@@ -261,6 +260,24 @@ theorem dvd_iff_dvd_add' (d a b : Nat) (hda : d ∣ a) : d ∣ b ↔ d ∣ a + b
 :::lean src=chapters/05-connectives/examples/DivisorOfSumIff.lean
 `all_goals intro h` introduces `h` in both goals; each `next` then takes the first open goal.
 :::
+
+### An impossible equation, and when Lean can see it
+
+The Core exercise is about code: a function `canEdit` that returns `true` or `false`. Some cases have a hypothesis that can never hold, such as `h : canEdit Role.viewer Status.suspended = true`: the left side computes to `false`, so `h` says `false = true`. Close such a case with `exact nomatch h`, as {{lesson 05-03}} did for `h : False`.
+
+:::fold Write something before opening: why does nomatch close any goal from h : false = true?
+A proof of an equation `a = b` has one way to be built, `rfl`, and `rfl` only ever builds `a = a`: the same thing on both sides. To take `h` apart, Lean would need a case in which `false` and `true` are the same thing. They are two different constructors of `Bool`, so there is no such case, and a `match` with no arms covers every case there is, exactly as for `h : False`.
+:::
+
+Now leave an argument unknown. In `demos/NomatchUnknownRole.lean`, `canPublish` returns `false` for every role, and the true theorem `nobody_publishes` takes any role `r` with `h : canPublish r = true`. The same line fails there:
+
+:::read-the-error 05-connectives/demos/NomatchUnknownRole
+- Lean underlines `nomatch`, line {{fact 05-connectives/demos/NomatchUnknownRole first_error_line}}; the same line on `h : false = true`, earlier in the file, is accepted. The message is "Missing cases" followed by a lone `_`: a value Lean could not rule out, and could not name.
+- The real cause: `h` still mentions the unknown `r`. Lean computes `canPublish` by picking the row that matches the role. While `r` is a variable there is no row to pick, so `canPublish r` stays as it is, and Lean cannot see that the two sides differ.
+- The fix: split on `r` first. In `cases r <;> exact nomatch h`, each `h` computes to `false = true` after `cases r`, and `<;>` runs `exact nomatch h` on every goal that `cases r` made.
+:::
+
+Read "Missing cases" with a lone `_` after `nomatch` as "impossible, but not visible yet": split on the variable that stops `h` from computing.
 
 :::math src=https://doi.org/10.1007/BF01201353
 Natural deduction treats `p ↔ q` as `(p → q) ∧ (q → p)`, introduced by giving both implications and eliminated by taking one out. Sources: "Propositions and Proofs" in [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/); Gentzen (1935); and D. van Dalen, *Logic and Structure*, section 2.4.

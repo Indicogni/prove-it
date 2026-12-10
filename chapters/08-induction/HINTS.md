@@ -95,7 +95,7 @@ The full solution is `solutions/chapters/08-induction/exercises/02-ex1-mirror-ke
 `map f xs` has one element for each element of `xs`. Show that its length equals the length of `xs`, for every list `xs`.
 
 ### 08-02-ex2 hint 2
-`map` takes apart its list argument, so induct on `xs`: one case for `[]`, one for `x :: rest` with a hypothesis about `rest`. In each case, open `map` and then `length` with `rw`, as the model opens `append` and `length`, until the goal mentions `length (map f rest)`, which `ih` is about.
+`map` takes apart its list argument, so induct on `xs`: one case for `[]`, one for `x :: rest` with a hypothesis about `rest`. In each case, open `map` and then `length` with `rw`, as the model opens `append` and `length`, until the goal mentions `length (map f rest)`, which `ih` is about. In the `nil` case open `length` on both sides too (`rw [map, length, length]`): the two `[]` are lists of different types, a `List β` and a `List α`, so a goal printed `length [] = length []` is not one term twice, and `rw` does not close it until both sides are `0`.
 
 ### 08-02-ex2 hint 3
 The first line is `induction xs with`. In the `cons` case, the rewrite list starts with `map`, then `length` twice, then `ih`.
@@ -323,7 +323,7 @@ Take the pairs off a list and count what is left: nothing, or one element. So th
 Plain induction on `xs` gives a hypothesis about the list one element shorter, but `pairs` calls itself on the list two elements shorter. Follow the function instead, as `pairs_le` does: one case per equation of `pairs`, and in the third a hypothesis about `rest`. In each case open `length` with `rw`, then finish the arithmetic.
 
 ### 08-05-ex2 hint 3
-The first line is `fun_induction pairs xs with`. The cases are `| case1 =>`, `| case2 x =>` and `| case3 x y rest ih =>`, as in `pairs_le`.
+The first line is `fun_induction pairs xs with`. The alternatives are `| case1 =>`, `| case2 x =>` and `| case3 x y rest ih =>`, the names of the `case` blocks of `pairs_le` with `case` replaced by `|`. Each body is the body of the matching block.
 
 ### 08-05-ex2 hint 4
 The full solution is `solutions/chapters/08-induction/exercises/05-ex2-at-most-one-left-over/PairsTight.lean`.
@@ -491,7 +491,7 @@ The solved file is `solutions/chapters/08-induction/ai/1-decide-not-induction/Re
 ## 08-gate · Gate 08 and its twin
 
 ### 08-gate hint 1
-Three proofs. `totalAcc_eq`: the fast total, started from any running sum `acc`, is the plain total plus `acc`. `totalFast_eq`: the fast total started at zero is the plain total. `stock_restock`: after a restock round, the stock is the old stock plus one unit for each bin. Prove them in that order; the second one is a consequence of the first.
+Three proofs. `totalAcc_eq`: the fast total, started from any running sum `acc`, is the plain total plus `acc`. `totalFast_eq`: the fast total started at zero is the plain total. `stock_restock`: after a restock round, the stock is the old stock plus one unit for each bin. Prove them in that order; the second one is a consequence of the first. If `omega` fails in the step of `totalAcc_eq` and lists a letter for a term `totalAcc rest (…)`, your proof has met the stuck step of lesson 08-04: compare it with `demos/LoopStuck.lean` there.
 
 ### 08-gate hint 2
 - `totalAcc_eq`: induction on the list `xs`, with one case for `[]` and one for `x :: rest`. In the step, `totalAcc (x :: rest) acc` opens to `totalAcc rest (acc + x)`: the running sum has changed. The induction hypothesis must therefore hold for every running sum, not for the one `acc` you started with, so keep `acc` general (lesson 08-04): `generalizing acc`, or `revert acc` before the induction.

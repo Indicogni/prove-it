@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP1 Engine requests from the checkpoint 1 builder
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); §8 resolved 2026-12-01 at the final gate (the first option of its request, below); open question (engine owner). §1 is **blocking** for checkpoint 1's definition of done ("`./prove check --checkpoint 1` works"); §2 and §3 are not. Recorded 2026-12-01 by the CP1 builder. The builder does not edit `tools/`; every graded part was verified with the real grader on a scratch copy where it stands in for chapter 07's gate, twin and review (AUDIT-LOG/CP1.md).
+Status: backlog, not a release blocker: §3 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the CP1 builder.
 
 ## 1. `./prove check --checkpoint N [--twin]` and checkpoint folders (blocking)
 

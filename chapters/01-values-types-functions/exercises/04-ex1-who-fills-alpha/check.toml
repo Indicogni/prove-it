@@ -1,14 +1,16 @@
 # SPDX-License-Identifier: MIT
-# 01-04-ex1: four definition bodies built from always and twice. Reference: g1
-# `always (α := String) 5`, g2 `@always Bool 5`, g3 `twice exclaim`, g4 `twice doubleInt`.
+# 01-04-ex1: four definition bodies built from always and twice.
 # constructs_deny refuses `fun` (`fun s => 5`, or a hand-written `fun n => doubleInt (doubleInt n)`,
 # would skip always and twice) and type ascriptions. The hidden fragment evaluates each definition
 # at two inputs and pins the types of the first two.
-# Which form fills α (fixer round 3, DECISIONS/open-01-engine-messages.md §5, now resolved): the
-# declared types would let plain `always 5` pass in g1 and g2, so each definition is graded by
-# name. fiveForText must name `String` (only `(α := String)` does) and may not use `@`;
-# fiveForBool must name `Bool` (only `@always Bool` does) and may not use a named argument; shout
-# and quadrupleInt must let Lean fill α, so neither `@` nor a named argument.
+# Which form fills α: the declared types let plain `always 5` elaborate in g1 and g2, and Lean
+# then builds the same term as the hand-filled forms, so the hidden checks cannot tell them apart.
+# The form is graded by the written words. fiveForText must write `α`, which only `(α := …)` does
+# (`String` is a constant the elaborated term holds either way, so `names_used = ["String"]` read
+# it from the term and plain `always 5` met it), and may not use `@`; `(α := _)` is refused because
+# `_` comes at 02-00. fiveForBool may not use a named argument; no key requires `@`, so its README
+# says the check cannot see that form (AUDIT-LOG/01.md, content fix 2026-12-09). shout and
+# quadrupleInt must let Lean fill α, so neither `@` nor a named argument.
 # Learner walk (AUDIT-LOG/01.md, fixer round 3): see the entry for the verdict lines.
 expect  = "sorry FillAlpha.fiveForText FillAlpha.fiveForBool FillAlpha.shout FillAlpha.quadrupleInt"
 goal    = "pass"
@@ -16,5 +18,5 @@ hidden  = "Hidden.lean"
 witness = "none reason=no theorem: the item checks functions by evaluation"
 constructs_deny = ["fun", "type-ascription"]
 constructs_deny_by_name = { fiveForText = ["explicit"], fiveForBool = ["named-arg"], shout = ["explicit", "named-arg"], quadrupleInt = ["explicit", "named-arg"] }
-names_used = { fiveForText = ["String"], fiveForBool = ["Bool"] }
+names_used = { fiveForText = ["α"] }
 constructs_deny_reason = "fill α by name in fiveForText and with @ in fiveForBool, and let Lean fill it in shout and quadrupleInt"

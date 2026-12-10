@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41 Fixer round 1: deviations, cuts and plans
 
-Status: record (chapter 41). §3 and §4 are open plans waiting on engine requests. Recorded 2026-12-08 by the chapter 41 fixer (round 1).
+Status: resolved 2026-12-09 (chapter 41 content fixer): §3 is superseded by the `41-03-ex4m` that shipped (sums of classes, now a stretch item), and §6 is dropped (see §6). Before: open: "6. Items that write the 41-04 constructs", chapter 41, the plans of §3, §4 and §6 waited on construct rows (`open-41-construct-rows.md` §4). Recorded 2026-12-08 by the chapter 41 fixer (round 1).
 
 ## 1. Stage IV (AUTHORING §3.3) in the Core items and the gate
 
@@ -37,3 +37,9 @@ The brief's second AI item is cut (cut #2, recorded here; one AI item, `41-ai1`,
 ## 6. Items that write the 41-04 constructs (plan, waiting on `open-41-construct-rows.md` §4)
 
 Once `@[irreducible]` and `with_reducible` have rows, `41-04-ex2` gains a learner region that seals a second storage helper with `@[irreducible]` and states its characterising lemma, graded by the same kind of hidden check as the stage IV items above.
+
+**Dropped (chapter 41 content fixer, 2026-12-09).** The plan is not applied. `41-04-ex2` already practises the skill 41-04 asks of a caller: proving facts about a definition sealed with `@[irreducible]` through its published equation, with `unfold` and `decide` turned off. Writing the seal and choosing the characterising lemma is the author's side of the same API, which lesson 42-02 ("Designing a lemma API") teaches: seal a definition, publish its equations, and prove callers' facts through them. A second learner region with its own hidden check would add a Core step to a lesson already at its time stamp, for a skill the next chapter teaches. Reopen if a reader walk shows learners reaching Gate 42 unable to write `@[irreducible]` with an equation lemma.
+
+## 3, superseded
+
+The `41-03-ex4m` that shipped is "sums of classes" (`Quotient.lift₂` on the integers modulo 3), not "the classical footprint of ℝ": the two-argument lift is what the mathematics path needs before Gate 41. It is a stretch item, as its siblings `40-05-ex4m` and `42-04-ex4m` are. `math/chapters/41-under-the-hood/demos/RealFootprint.lean` stays as a demo.

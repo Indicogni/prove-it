@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-drills Site requests for the drills (site owner)
 
-Status: open, not blocking. Recorded 2026-12-09 by the drills builder (CURRICULUM §4.13). Companion of `open-drills-engine-requests.md`.
+Status: resolved 2026-12-09 ("§2 The grader line for reps"; the reps grade today (`./prove check rep-01`) and `site/site.json` lists no pending grader). Recorded 2026-12-09 by the drills builder (CURRICULUM §4.
 
 **2026-12-09, drills master fixer:** §1 applied in `site/build.mjs` (`buildDrills` reads `math/drills/reps/` and `math/drills/mastery/D<n>/` too; `readmeOrder` finds a part written with its full path) and `site/lib/sets.mjs` (`partsMinutes` treats `math/drills/mastery/D1/math` as an alternative to `drills/mastery/D1/software`, with a test in `site/test/mastery.test.mjs`). §2 is moot: the engine grades `rep-NN` (engine requests §1). The short URLs of §1 (`/x/D1-math`, `/x/rep-13`) stay open: `./prove dev gen` writes `x/<ID>` for chapter items only.
 

@@ -1,7 +1,7 @@
 ---
 id: 02-03
 title: Pattern matching and structural recursion
-minutes: 35
+minutes: 37
 track: essentials
 branch: spine
 lane: none

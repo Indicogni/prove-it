@@ -1,7 +1,7 @@
 ---
 id: 03-01
 title: Prop is not Bool
-minutes: 38
+minutes: 41
 track: essentials
 branch: spine
 lane: none

@@ -7,7 +7,8 @@ Core exercise (code lens) for lesson 44-04. The file supplies the reflection dev
 lesson: the formula type, its two readings, the decider `Formula.taut`, the soundness theorem
 `sound`, and the reader `reify` with its atom table. What is missing is the tactic that joins
 them. Can you write a `decide_prop` that reads the goal, runs the decider, and builds a proof
-that the kernel accepts, and that refuses a goal the decider says is false?
+that the kernel accepts, that refuses a goal the decider says is false, and that, unlike the
+lesson's version, names the term that is not a proposition when a goal or an atom is not one?
 -/
 namespace DecidePropTactic
 open Lean Meta Elab Tactic

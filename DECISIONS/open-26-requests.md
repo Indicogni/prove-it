@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26 Requests from the chapter 26 lead
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open question (engine owner: §1, §3, §5, §6; integrator: §2, §4). §1 is blocking for lesson 26-05 (round-1 review, 2026-12-02): the lesson cannot show `ai-check` output from a generated source. The others are not blocking: each section names the workaround the chapter ships with. Recorded 2026-12-01 by the chapter 26 lead.
+Status: backlog, not a release blocker: §5 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 26 lead.
 
 ## 1. `./prove ai-check` output as generated data (engine)
 

@@ -1,5 +1,5 @@
 44-04-ex2  DecidePropTactic.lean  (theorem and_swap, theorem chain)
 elaborated: no errors
-chapters/44-writing-tactics/exercises/04-ex2-the-decide-prop-tactic/DecidePropTactic.lean:122:8: warning: declaration uses `sorry`
-chapters/44-writing-tactics/exercises/04-ex2-the-decide-prop-tactic/DecidePropTactic.lean:128:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/04-ex2-the-decide-prop-tactic/DecidePropTactic.lean:123:8: warning: declaration uses `sorry`
+chapters/44-writing-tactics/exercises/04-ex2-the-decide-prop-tactic/DecidePropTactic.lean:129:8: warning: declaration uses `sorry`
 starter state: as shipped, as expected (sorry and_swap chain); fill the GAP regions next

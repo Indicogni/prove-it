@@ -1,0 +1,33 @@
+{"v": 1,
+ "toolchain": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+ "steps":
+ [{"tactic": "generalize hk : n + m = k at xs",
+   "range": [29, 2, 29, 33],
+   "part": "learner",
+   "new": [],
+   "n": 1,
+   "messages":
+   [{"text":
+     "Tactic `generalize` failed: result is not type correct\n  ∀ (k : Nat) (xs : Vec Nat k), xs.first h ∈ xs.toList\n\nn m : Nat\nh : 0 < n + m\n⊢ ∀ (xs : Vec Nat (n + m)), xs.first h ∈ xs.toList",
+     "severity": "error",
+     "range": [29, 2, 29, 33]}],
+   "label": null,
+   "kind": "generalize",
+   "failed": true,
+   "decl": "GeneralizeOnePlace.first_mem",
+   "closed": [],
+   "before":
+   [{"text":
+     "n m : Nat\nxs : Vec Nat (n + m)\nh : 0 < n + m\n⊢ xs.first h ∈ xs.toList",
+     "target": "xs.first h ∈ xs.toList",
+     "mvar": "g1",
+     "hyps":
+     [{"value": null, "type": "Nat", "names": ["n", "m"]},
+      {"value": null, "type": "Vec Nat (n + m)", "names": ["xs"]},
+      {"value": null, "type": "0 < n + m", "names": ["h"]}],
+     "case": null}],
+   "anchor": null,
+   "after": []}],
+ "mathlib": null,
+ "file": "40-dependent-types/demos/GeneralizeOnePlace",
+ "decl": "GeneralizeOnePlace.first_mem"}

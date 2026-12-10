@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41 Engine requests from chapter 41
 
-Status: engine requests resolved or ruled 2026-12-09 (Mastery fixes; §2 and §6 (b) deferred; see the last section). Before: open (engine owner). Not blocking: each section names the workaround the chapter uses. §2 decides how much of 41-05 can quote tool output instead of describing it. Recorded 2026-12-08 by the chapter 41 lead.
+Status: backlog, not a release blocker: §2, §6 deferred by the engine owner, with an estimate ("Engine owner resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 41 lead.
 
 ## 1. Three message kinds
 

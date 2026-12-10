@@ -1,10 +1,8 @@
 # SPDX-License-Identifier: MIT
-# 09-01 core (code). Reference: `induction xs generalizing acc`, `next => rfl`, `next x xs ih =>`,
-# `rw [overLoop, totalOver]`, `split`, then `rw [ih]` and `omega` in each case. Unlike the model,
-# `overLoop` tests before it calls itself, so the goal holds two different recursive calls
-# (`acc + x` and `acc`): `rw [ih]` before `split` rewrites only the first, and the renamed model
-# fails at the second `omega` with `overLoop t xs acc` as an unknown. Without `generalizing acc`,
-# `ih` is about the wrong accumulator (08-04).
+# 09-01 core (code). Unlike the model, `overLoop` tests before it calls itself, so the goal holds
+# two different recursive calls (`acc + x` and `acc`): `rw [ih]` before `split` rewrites only the
+# first, and the renamed model fails at the second `omega` with `overLoop t xs acc` as an unknown.
+# Without `generalizing acc`, `ih` is about the wrong accumulator (08-04).
 expect     = "sorry overLoop_eq"
 goal       = "pass"
 locked     = ["countLoop_eq", "overLoop_eq"]

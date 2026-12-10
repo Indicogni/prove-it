@@ -244,6 +244,8 @@ structure WorkerOutput where
   heartbeats : Nat
   /-- Wall time of the elaboration; advisory, never diffed or quoted (§8.10). -/
   elapsedMs : Nat
+  /-- The worker's peak resident memory in kB (`Common.peakRssKb`); advisory. -/
+  peakKb : Nat := 0
   /-- Collectors that did not run because they are still engine stubs (their arrays are empty).
   Any non-empty value makes every verdict fail closed: "engine incomplete". -/
   incomplete : Array String

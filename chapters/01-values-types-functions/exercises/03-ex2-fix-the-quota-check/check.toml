@@ -5,8 +5,6 @@
 # cost of 500, and at small costs on either side of the balance (3 against 2, 2 against 3, 4 from
 # 10, 10 from 4), so a body that compares with the constant 500, compares with <, or asks
 # remaining ≤ cost, fails.
-# Reference answers: canCharge = cost ≤ remaining; charge = if canCharge remaining cost then
-# remaining - cost else remaining (if cost ≤ remaining then … also passes).
 # Fixer round 3: the 01-02 schedule row now holds ≤ (DECISIONS/open-01-construct-rows.md,
 # integrator resolution), so round 2's supplied atMost is gone.
 # Learner walk (AUDIT-LOG/01.md, fixer round 3): see the entry for the verdict lines.

@@ -66,7 +66,8 @@ def runGrade (a : GradeArgs) : IO UInt32 := do
       pure #[Finding.mk' c .fail s!"engine error in check {c.slug}: {oneLine (toString e)}"])
   let uses ← if req.liveConstants then (try liveUses ctx catch _ => pure #[]) else pure #[]
   let report : GradeReport := { v := gradeSchemaVersion, itemId := req.itemId, findings, uses,
-                                axioms := axiomRows ctx, elapsedMs := (← IO.monoMsNow) - t0 }
+                                axioms := axiomRows ctx, elapsedMs := (← IO.monoMsNow) - t0,
+                                peakKb := ← peakRssKb }
   emit report
   return 0
 

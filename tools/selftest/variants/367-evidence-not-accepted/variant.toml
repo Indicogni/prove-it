@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: evidence from a command that is not on the item's accepted list says so and names the accepted command, never that its output does not show the fact"
+item    = "05-06-ex2"
+file    = "VERDICTS.toml"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = '`\./prove ai-check` is not one of this task.s evidence commands \(accepted: `\./prove axioms`\); judge'
+absent  = 'does not show what decides'
+owner   = "CLI"

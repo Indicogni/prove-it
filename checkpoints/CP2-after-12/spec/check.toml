@@ -10,6 +10,9 @@
 # VERDICTS.toml against solutions/…/spec/VERDICTS.toml. Policy: the CP2 policy, decided at the
 # checkpoint's step after chapter 12 on every path that includes it, not at the README's `lesson:`
 # (`./prove check --checkpoint 2`; DECISIONS/open-CP2-requests.md §1-2, resolved).
+# `vocabulary_deny` takes arithmetic out of the logical core for this item (§12, fixer round
+# 2026-12-09): neither `alerts` nor `spec` needs it, and a cap built from it (`x < 1000 * 1000`) is
+# refused (cheat C12). A cap written as one numeral (`x < 100000`, C11) still passes: §12.
 expect             = "sorry"
 goal               = "pass"
 locked             = ["spec_ref", "alerts_quiet"]
@@ -17,6 +20,7 @@ learner_defs       = ["alerts"]
 learner_statements = ["spec"]
 vocabulary         = ["match", "constructors", "if", "Nat.decLt", "Nat.decLe", "Nat.decEq", "LT.lt", "LE.le", "Membership.mem", "peak.match_1"]
 vocabulary_by_name = { spec = ["LT.lt", "Membership.mem"] }
+vocabulary_deny    = ["HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HDiv.hDiv", "HMod.hMod", "HPow.hPow"]
 mutation           = { spec = "spec", impl = "alerts", inputs = "Hidden.inputs", max = 12 }
 hidden             = "Hidden.lean"
 witness            = ["alerts_quiet_witness"]

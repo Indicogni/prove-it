@@ -7,7 +7,8 @@ Core exercise (code lens) for lesson 44-04. The file supplies the reflection dev
 lesson: the formula type, its two readings, the decider `Formula.taut`, the soundness theorem
 `sound`, and the reader `reify` with its atom table. What is missing is the tactic that joins
 them. Can you write a `decide_prop` that reads the goal, runs the decider, and builds a proof
-that the kernel accepts, and that refuses a goal the decider says is false?
+that the kernel accepts, that refuses a goal the decider says is false, and that, unlike the
+lesson's version, names the term that is not a proposition when a goal or an atom is not one?
 -/
 namespace DecidePropTactic
 open Lean Meta Elab Tactic
@@ -110,24 +111,39 @@ def reify : Expr → StateT (Array Expr) MetaM Formula
 /-! ## The tactic -/
 
 -- >>> GAP helpers (core): definitions of your own, if you want them.
+/-- The first entry of the list that is not a proposition, if there is one. -/
+def firstNonProp : List Expr → MetaM (Option Expr)
+  | [] => pure none
+  | a :: rest => do
+    let ok ← isProp a
+    if ok then
+      firstNonProp rest
+    else
+      pure (some a)
 -- <<< GAP helpers
 
 -- >>> GAP s1 (core): the tactic `decide_prop`.
 elab "decide_prop" : tactic => withMainContext do
   let goal ← getMainGoal
   let target ← goal.getType
+  let isGoalProp ← isProp target
+  if !isGoalProp then
+    throwError m!"decide_prop: not a proposition:{indentExpr target}"
   let (f, atoms) ← (reify target).run #[]
-  if f.taut atoms.size then
-    let env ← mkListLit (Expr.sort Level.zero) atoms.toList
-    let proof := mkApp3 (mkConst ``sound) env (toExpr f) (← mkEqRefl (toExpr true))
-    check proof
-    if ← isDefEq (← inferType proof) target then
-      goal.assign proof
-      replaceMainGoal []
+  match ← firstNonProp atoms.toList with
+  | some a => throwError m!"decide_prop: not a proposition:{indentExpr a}"
+  | none =>
+    if f.taut atoms.size then
+      let env ← mkListLit (Expr.sort Level.zero) atoms.toList
+      let proof := mkApp3 (mkConst ``sound) env (toExpr f) (← mkEqRefl (toExpr true))
+      check proof
+      if ← isDefEq (← inferType proof) target then
+        goal.assign proof
+        replaceMainGoal []
+      else
+        throwError m!"decide_prop: the formula read does not match the goal:{indentExpr target}"
     else
-      throwError m!"decide_prop: the formula read does not match the goal:{indentExpr target}"
-  else
-    throwError m!"decide_prop: the formula read is false for some truth values of its atoms:{indentExpr target}"
+      throwError m!"decide_prop: the formula read is false for some truth values of its atoms:{indentExpr target}"
 -- <<< GAP s1
 
 /-! ## Your tactic at work -/

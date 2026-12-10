@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: an item graded on a .lean file and ANSWERS.toml ends with one line for the whole item, naming the unanswered questions"
+item    = "05-01-ex1"
+command = "check"
+copy    = "solutions/chapters/05-selftest/exercises/06-ex3-answers solutions/chapters/05-selftest/exercises/01-ex1-and-swap"
+exit    = 0
+message = '05-01-ex1: not done \(AndSwap\.lean: GAP regions not filled yet; ANSWERS\.toml: 2 questions unanswered\)'
+owner   = "CLI"

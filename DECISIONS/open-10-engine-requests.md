@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 Engine requests from the chapter 10 lead: message kinds for automation failures
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open question (engine owner: §7, new in fixer round 3). Not blocking: the chapter pins each message with `#guard_msgs` today and reads errors with existing kinds; §3 is the restore table. Recorded 2026-12-01 by the chapter 10 lead. The chapter does not edit `tools/`.
+Status: backlog, not a release blocker: §5.3, §5.4, §5.6, §6.2 and §6.5 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 10 lead.
 
 ## 1. Five message kinds that chapter 10 reads
 

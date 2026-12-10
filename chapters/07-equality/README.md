@@ -46,7 +46,7 @@ The chapter separates two questions that look like one. Do the two sides compute
 | 07-04 | The binder fence | why `rw` cannot reach under `fun x =>` or `∀ x,`; `funext`, `intro`; rewriting inside `List.map` |
 | 07-05 [E] | Proofs by calculation, and a first arithmetic closer | `calc` with one reason per link; `omega` for linear arithmetic, and where it stops |
 
-Also here: the review (`07-review`), two AI items (`07-ai1`, a lemma that says something else, and `07-ai2`, a repair to accept with evidence), and Gate 07 with its twin (list identities), each with a paper proof. Checkpoint CP1 follows on the core paths and on Mathematics express; on the Essentials path it is optional.
+Also here: the review (`07-review`), two AI items (`07-ai1`, a lemma that says something else, and `07-ai2`, a repair to accept with evidence), and Gate 07 with its twin (list identities), each with a paper proof. On the math lens you may take the twin first; the primary is then your retake. Checkpoint CP1 follows on the core paths and on Mathematics express; on the Essentials path it is optional.
 
 ## Run it
 

@@ -147,3 +147,7 @@ The curriculum asks for "killing two mutants"; AUTHORING §5.1 kind 5 asks for a
 | `./prove check --checkpoint 3M` | "6 in starter state, 0 passed, 0 not met" |
 | `./prove check --checkpoint 3M --reference`, `--twin --reference` (`PROVE_MATH_JOBS=1`) | "0 in starter state, 6 passed, 0 not met"; "CP3-M: passed (review, spec, st1, st2; …)" |
 | `./prove check --checkpoint 1`, `2`, `3S` with `--reference` (front matter added to CP1 and CP2 parts) | "CP1: passed", "CP2: passed", "CP3-S: passed" |
+
+## Content fix (2026-12-09)
+
+- [x] Finding (minor): the `g2` GAP comment of `review/Shortfall.lean` said "prove the three facts", but `overdrawn_examples` is a conjunction of two. Now "prove the two facts", in the starter and the solution mirror.

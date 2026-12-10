@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-24-04 Requests from lesson 24-04
 
-Status: open, not blocking. Recorded 2026-12-01 by the 24-04 lesson builder. Owner: the chapter 24 lead.
+Status: resolved 2026-12-02 ("Integrator, branch fixes (2026-12-02)"). Recorded 2026-12-01 by the 24-04 lesson builder.
 
 ## 1. `UInt8.toNat_lt` card
 

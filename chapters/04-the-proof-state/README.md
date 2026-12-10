@@ -49,7 +49,7 @@ In chapter 03 you wrote each proof in one piece. From here on most proofs are bu
 | 04-05 [E] | Tactics build terms | a script fills holes in a term, and `#print` shows it; mixing modes; who checks |
 | 04-06 [E] | Reading errors | the four parts of a message; the underline marks where Lean noticed, and the cause is often earlier |
 
-Also here: the review (`04-review`), an AI item (`04-ai1`), and Gate 04 (a release pipeline) with its twin (divisibility), each with a paper proof.
+Also here: the review (`04-review`), an AI item (`04-ai1`), and Gate 04 (a release pipeline) with its twin (divisibility), each with a paper proof. On the math lens you may take the twin first; the primary is then your retake.
 
 ## Run it
 

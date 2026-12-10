@@ -3,8 +3,6 @@
 # Fixer round 1: `add` is supplied (it is the lesson's worked example, so writing it was transcription);
 # the first GAP is now `MyNat.pred : MyNat → Option MyNat`, which practises `Option` (none at zero),
 # and the second stays `mul`, recursion on the second argument using the supplied `add`.
-# Reference: pred = match n (zero => none, succ k => some k); mul recurses on n
-# (zero => zero, succ k => add (mul m k) m).
 # Learner walk: pred returning `some MyNat.zero` at zero fails the first check; pred returning
 # `some n` (the number itself) fails the second and third; mul with `MyNat.zero => m` fails the 4 ⋅ 0
 # check; mul with `succ k => mul m k` (dropping `+ m`) fails 3 ⋅ 4 and 2 ⋅ 1. A recursive call on n itself

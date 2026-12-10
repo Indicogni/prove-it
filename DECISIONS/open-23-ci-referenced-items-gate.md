@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23 A CI gate for lessons whose exercises fail their own references on policy
 
-Status: open, not blocking. Recorded 2026-12-02 by the chapter 23 fixer (round 1). Owner: CI owner (`scripts/ci/`, `.github/workflows/`).
+Status: resolved 2026-12-02 ("Integrator, branch fixes (2026-12-02)"). Recorded 2026-12-02 by the chapter 23 fixer (round 1).
 
 ## Evidence
 

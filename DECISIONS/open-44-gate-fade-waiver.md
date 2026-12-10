@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-44 Gate 44 keeps its statements locked: a fade waiver
 
-Status: open (owner, to confirm). Filed 2026-12-08 by the chapter 44 fixer, round 1. Not blocking. Extends `DECISIONS/open-43-gate-fade-waiver.md`, which asked for the same waiver for Gate 43 and named chapter 44.
+Status: open: "Request", owner, confirm the waiver. Filed 2026-12-08 by the chapter 44 fixer, round 1.
 
 ## Evidence
 

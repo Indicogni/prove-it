@@ -7,3 +7,9 @@ math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:14:5: warning: Vari
 math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:14:19: warning: Variable name `h5` is not explicitly referenced.
 math/chapters/32-sets-and-functions/demos/PushNotShapes.lean:14:33: warning: Variable name `h6` is not explicitly referenced.
 as expected: linter unusedVariables
+  advice: hypothesis `h1` of `six_shapes` is never used: check that the hypotheses can all hold together (12-02) (line 13)
+  advice: hypothesis `h2` of `six_shapes` is never used: check that the hypotheses can all hold together (12-02) (line 13)
+  advice: hypothesis `h3` of `six_shapes` is never used: check that the hypotheses can all hold together (12-02) (line 13)
+  advice: hypothesis `h4` of `six_shapes` is never used: check that the hypotheses can all hold together (12-02) (line 14)
+  advice: hypothesis `h5` of `six_shapes` is never used: check that the hypotheses can all hold together (12-02) (line 14)
+  advice: hypothesis `h6` of `six_shapes` is never used: check that the hypotheses can all hold together (12-02) (line 14)

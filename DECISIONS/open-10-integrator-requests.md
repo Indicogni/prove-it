@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 Integrator requests from the chapter 10 lead
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); chapter requests §4 and §9 (rerun) resolved 2026-12-01 by the chapter 10 fixer (round 3, below); no open chapter or integrator request; one engine request filed in `open-10-engine-requests.md` §7. §1 blocks the chapter's graded items until the rows land (definition of done, §16.2: every reference solution passes its policy); the rest is not blocking. Recorded 2026-12-01 by the chapter 10 lead. Evidence: a policy spike on a scratch copy, one throwaway item per lesson graded with `./prove --root <scratch> check 10-0L-ex1 --reference` against the current registries and `site/paths.json`. Site requests resolved 2026-12-01 by the site owner (7; a note under each).
+Status: resolved 2026-12-01 ("Chapter fixer round 3 (2026-12-01): §4 and §9 rerun resolved"). Recorded 2026-12-01 by the chapter 10 lead.
 
 ## 1. Library constants chapter 10 introduces (rows for `generated/schedule.constructs.json`)
 

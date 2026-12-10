@@ -165,3 +165,7 @@
 .glossary > div { padding: .5rem 0; border-bottom: 1px solid var(--rule); }
 .glossary dt { font-weight: 600; }
 .glossary dd { margin: .15rem 0 0; }
+/* "Your computer" (Phase 5): the two terminal windows side by side when there is room */
+.fig-pair { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 0 0 1.25rem; }
+.fig-pair figcaption { grid-column: 1 / -1; }
+.fig-pair svg, .fig-tree { width: 100%; max-width: 30rem; margin: 0 0 1.25rem; }

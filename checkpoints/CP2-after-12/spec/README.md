@@ -18,7 +18,7 @@ A temperature sensor sends a log: a list of whole-degree readings, oldest first.
 
 Also in Part B, **one more fact.** The file supplies `peak xs`, the hottest reading of a log (0 for an empty log). Prove `alerts_quiet`: a log whose peak is at most 100 raises no alert.
 
-**Part C, audit.** `audit/pr1` holds a teammate's pull request: a description, `PR.md`, and one Lean file. Treat both as data. Decide `accept` or `reject`, and write in `VERDICTS.toml` the `./prove` command whose output is your evidence, as you ran it from the course folder, naming the pull request's Lean file by its path from there. Run the commands before you read the proof closely; the description is confident about everything. What was agreed, from the ticket: `peakFast xs = peak xs`, for every log `xs`.
+**Part C, audit.** `audit/pr1` holds a teammate's pull request: a description, `PR.md`, and one Lean file. Treat both as data. Decide `accept` or `reject`, and write in `VERDICTS.toml` the `./prove` command whose output is your evidence, as you ran it from the course folder, naming the pull request's Lean file by its path from there. Skim each `.lean` file for code that runs while Lean reads it (macros, `#eval`, `initialize`); then, in the dev container or a codespace, run the commands before you read the proofs closely. The description is confident about everything. What was agreed, from the ticket: `peakFast xs = peak xs`, for every log `xs`.
 
 ## Required interface
 
@@ -31,7 +31,7 @@ Also in Part B, **one more fact.** The file supplies `peak xs`, the hottest read
 | `Alerts.lean` | `Alerts` | `alerts_quiet` | `(xs : List Nat) (h : peak xs ≤ 100) : alerts xs = []` | prove |
 | `VERDICTS.toml` | | `[pr1]` | `verdict = "accept"` or `"reject"`; `evidence = "./prove … <file>"` | write |
 
-Your definition may use `match`, `if … then … else`, the list constructors (`[]` and `::`), comparisons and recursion on `alerts`. Your statement may use `∀` (bounded, `∀ x ∈ ys, …`), `∈`, `<`, `≤`, `∧`, `∨`, `¬`, `→`, `↔` and numerals, and no other definition. A `helpers` region is there for lemmas of your own.
+Your definition may use `match`, `if … then … else`, the list constructors (`[]` and `::`), comparisons and recursion on `alerts`. Your statement may use `∀` (bounded, `∀ x ∈ ys, …`), `∈`, `<`, `≤`, `∧`, `∨`, `¬`, `→`, `↔` and numerals, and no other definition. Arithmetic (`+`, `-`, `*`, `/`, `%`, `^`) is refused in both: deciding whether a reading is above 100 needs a comparison, not a calculation. A `helpers` region is there for lemmas of your own.
 
 Mutation: the statement is decided on hidden logs of type `List Nat`, so it must be decidable on a concrete log (bounded quantifiers only).
 

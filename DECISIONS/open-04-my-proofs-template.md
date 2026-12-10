@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-04 `./prove my-proofs init` has nothing to copy
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved 2026-12-01 by the engine owner (below). Recorded 2026-11-30 by the chapter 04 fixer (round 2).
+Status: resolved 2026-12-01 ("Chapter 01 restore (2026-12-01, chapter 01 fixer, round 3)"). Recorded 2026-11-30 by the chapter 04 fixer (round 2).
 
 ## Evidence
 

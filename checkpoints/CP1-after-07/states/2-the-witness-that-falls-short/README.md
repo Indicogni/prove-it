@@ -40,7 +40,8 @@ No hints for this part: the lessons are open, `HINTS.md` is not.
 `./prove check checkpoints/CP1-after-07/states/2-the-witness-that-falls-short` (or
 `./prove check CP1-st2`). It grades `QuotaFix.lean` (no `sorry`, the standard axioms, the
 statement and `quota` unchanged and the tactics within the CP1 policy) and compares
-`ANSWERS.toml` with the protected answers; a wrong answer names the lesson to revisit. After a
+`ANSWERS.toml` with the protected answers; a wrong answer names the lesson to revisit. If you
+took the fast lane of the Mathematics paths, read 01-00 where it names 01-05. After a
 pass, `solutions/checkpoints/CP1-after-07/states/2-the-witness-that-falls-short/EXPLAIN.md`
 explains each answer.
 

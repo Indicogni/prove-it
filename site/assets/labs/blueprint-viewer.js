@@ -76,6 +76,8 @@ export function mount(fig, data, api) {
     if (!chosen) { panel.replaceChildren(h('p', { class: 'muted small', text: 'Choose a card to see what it uses and what uses it.' })); return; }
     const list = (xs) => (xs.length ? xs.flatMap((x, k) => [k ? ', ' : '', h('code', { text: shortName(x) })]) : ['nothing in this file']);
     const node = st.nodes.find((n) => n.name === chosen);
+    // A name this stage does not hold (a card of a hidden stage, picked by script): nothing is chosen.
+    if (!node) { chosen = null; mark(); return; }
     panel.replaceChildren(h('p', {}, h('code', { text: chosen }), `: ${node.status}.`),
       h('p', {}, 'Uses ', ...list([...uses.get(chosen)]), '. Used by ', ...list([...usedBy.get(chosen)]), '.'),
       waits.length ? h('p', {}, 'Blocked: it waits for the sorry in ', ...list(waits), '. Prove those, and this card turns proved without a change of its own.') : '');
@@ -98,7 +100,8 @@ export function mount(fig, data, api) {
     for (const n of box.querySelectorAll('.bp-node')) {
       n.setAttribute('tabindex', '0');
       n.setAttribute('role', 'button');
-      const pick = (e) => { if (e.target.closest('details')) return; chosen = chosen === n.dataset.name ? null : n.dataset.name; mark(); arrows(); };
+      // A card of a hidden stage does nothing (Phase 5: a scripted click on one threw in mark()).
+      const pick = (e) => { if (e.target.closest('details') || box.hidden) return; chosen = chosen === n.dataset.name ? null : n.dataset.name; mark(); arrows(); };
       n.addEventListener('click', pick);
       n.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target === n) { e.preventDefault(); pick(e); } });
     }

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: the warning for a hypothesis the exercise keeps unused on purpose has the note directly under it"
+item    = "05-06-ex1"
+file    = "PerTheorem.lean"
+command = "check"
+verdict = "pass"
+exit    = 0
+message = 'warning: Variable name `extra` is not explicitly referenced\.\n  \(expected: this exercise keeps `extra` unused on purpose\)'
+owner   = "CLI"

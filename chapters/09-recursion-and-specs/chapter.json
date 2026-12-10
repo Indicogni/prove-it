@@ -393,7 +393,7 @@
     {
       "id": "09-06",
       "title": "Run it: a verified function in a real program, in your own project",
-      "slug": "run-it-a-verified-function-in",
+      "slug": "run-a-verified-function",
       "track": "core",
       "branch": "spine",
       "lane": "none",

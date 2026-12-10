@@ -191,6 +191,8 @@ def Vec.toList {α : Type} {n : Nat} : Vec α n → List α
   | cons a xs => a :: xs.toList
 ```
 
+The patterns say `nil` and `cons`, not `Vec.nil` and `Vec.cons`, because inside a definition named `Vec.toList` Lean looks a name up in the namespace `Vec` first. Outside such a definition, in a theorem or in another namespace, write the full names `Vec.nil` and `Vec.cons a xs`. Lean also accepts a third spelling, `.cons a xs`, with a leading dot, when it already knows the type; the course does not use that form, and its checks refuse it in your lines.
+
 The other direction is where the type pays. The list `toList` returns has exactly the length the type promised, and the proof is a short induction (`VecFamily.lean`):
 
 ```lean

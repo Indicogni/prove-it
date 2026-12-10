@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: `./prove path` with no argument prints the usage line, the six paths and three lenses one line each, and an example; it never says `variants`"
+item    = "05-01-ex1"
+command = "path"
+target  = "none"
+exit    = 0
+message = 'usage: \./prove path \[.*\npaths:\n  essentials +Anyone who wants the whole idea'
+also    = 'example: \./prove path math-express --lens math'
+absent  = 'variant'
+owner   = "CLI"

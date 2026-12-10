@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-45 Lesson length after fixer round 1 (split candidates)
 
-Status: open question (integrator, with pilot data). Not blocking. Recorded 2026-12-08 by the chapter 45 fixer.
+Status: backlog, not a release blocker: a pilot that measures 45-03 over 45 minutes splits it first, then 45-02 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 45 fixer.
 
 ## Evidence
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 Generated per-lens times in the chapter README
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); resolved on the site side 2026-11-30 (below); the engine half, a generated TIMES.md, can now read the file the site writes. Recorded 2026-11-29 by the chapter 05 fixer, round 1.
+Status: backlog, not a release blocker: the remaining engine request deferred by the engine owner, with an estimate ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-11-29 by the chapter 05 fixer, round 1.
 
 ## Evidence
 

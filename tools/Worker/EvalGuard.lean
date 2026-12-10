@@ -264,6 +264,32 @@ def learnerErrorLinter (learnerEnd : Nat) (seen : IO.Ref Bool) : Linter where
     unless ← liftCoreM (inLearner learnerEnd stx) do return
     if (← get).messages.hasErrors then seen.set true
 
+/-- What `#eval e` prints, at most 200 characters, with the command's messages kept out of the log
+(the value of a side of a failed hidden `#guard a == b`). -/
+def evalText (e : Term) : CommandElabM String := do
+  let saved := (← get).messages
+  modify fun s => { s with messages := {} }
+  try
+    elabCommand (← `(command| #eval $e))
+    let msgs := (← get).messages.toList
+    let t ← match msgs.find? (·.severity == .information) with
+      | some m => pure (← m.data.toString).trimAscii.toString
+      | none => pure "?"
+    return if t.length ≤ 200 then t else (t.take 200).toString ++ " …"
+  catch _ => return "?"
+  finally modify fun s => { s with messages := saved }
+
+/-- An appended `#guard a == b` (a hidden check): Lean's own `#guard`, and when it fails, its error
+with what each side evaluated to, as two lines `left side `a` evaluated to `v``, `right side …`
+(Phase 5: "triangle 4 evaluated to 16; expected 10" in place of the check's source alone). Any
+other `#guard` falls through to Lean's. -/
+def guardSides : CommandElab := fun stx => do
+  let `(command| #guard $a:term == $b:term) := stx | throwUnsupportedSyntax
+  try Tactic.GuardExpr.evalGuardCmd stx
+  catch e =>
+    let (va, vb) := (← evalText a, ← evalText b)
+    throwErrorAt stx m!"{e.toMessageData}\nleft side `{a}` evaluated to `{va}`\nright side `{b}` evaluated to `{vb}`"
+
 /-- `#guard`, `#eval`, `#eval!` and `#reduce` of the appended part (hidden checks, mutation
 probes) are not run once a learner command had an error: Lean may still compile a declaration it
 rejected (a definition whose termination failed is added with its unchecked recursive code), and
@@ -271,7 +297,7 @@ evaluating it can loop or overflow the stack (open-00-self-ref-def-crash). The v
 fails on the learner's error; the skipped check logs one error that the CLI folds. -/
 def appendedGuard (learnerEnd : Nat) (seen : IO.Ref Bool) : CommandElab := fun stx => do
   if ← liftCoreM (inLearner learnerEnd stx) then throwUnsupportedSyntax
-  unless ← seen.get do throwUnsupportedSyntax
+  unless ← seen.get do return ← guardSides stx
   logError appendedSkipMessage
 
 /-- Install the appended-part guard (graded files only: `learnerEnd > 0`). -/

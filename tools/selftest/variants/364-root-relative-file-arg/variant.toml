@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: with --root, a relative file argument (`axioms chapters/…/OrSwap.lean`) resolves against the given course when the current folder is outside it"
+item    = "05-01-ex1"
+command = "axioms"
+target  = "chapters/05-selftest/examples/OrSwap.lean"
+exit    = 0
+message = 'theorem OrSwap\.or_swap: axioms: none'
+owner   = "CLI"

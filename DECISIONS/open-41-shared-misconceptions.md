@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41 Quotient misconceptions shared by 32-05 and 41-00
 
-Status: open (integrator: `site/misconceptions/`). Not blocking. Recorded 2026-12-08 by the chapter 41 lead.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 41 lead.
 
 ## Evidence
 

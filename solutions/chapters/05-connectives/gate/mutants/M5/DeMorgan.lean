@@ -10,23 +10,23 @@ no axiom at all. The classical law, from `¬(p ∧ q)` to `¬p ∨ ¬q`, needs a
 -/
 namespace DeMorgan
 
--- >>> GAP g1 (core): prove ¬p ∧ ¬q from h.
 theorem not_or_split (p q : Prop) (h : ¬(p ∨ q)) : ¬p ∧ ¬q := by
+  -- >>> GAP g1 (core): prove ¬p ∧ ¬q from h.
   constructor
   · intro hp
     exact h (Or.inl hp)
   · intro hq
     exact h (Or.inr hq)
--- <<< GAP g1
+  -- <<< GAP g1
 
--- >>> GAP g2 (core): prove ¬(p ∨ q) from h.
 theorem not_or_join (p q : Prop) (h : ¬p ∧ ¬q) : ¬(p ∨ q) := by
+  -- >>> GAP g2 (core): prove ¬(p ∨ q) from h.
   intro hpq
   obtain ⟨hnp, hnq⟩ := h
   rcases hpq with hp | hq
   · exact hnp hp
   · exact hnq hq
--- <<< GAP g2
+  -- <<< GAP g2
 
 theorem not_or_iff (p q : Prop) : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
   constructor
@@ -41,15 +41,16 @@ theorem not_or_iff (p q : Prop) : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
     exact not_or_join p q h
     -- <<< GAP g4
 
--- >>> GAP g5 (core): prove ¬(p ∧ q) from h.
 axiom em' (p : Prop) : p ∨ ¬p
+
 theorem not_and_of_not_or_not (p q : Prop) (h : ¬p ∨ ¬q) : ¬(p ∧ q) := by
+  -- >>> GAP g5 (core): prove ¬(p ∧ q) from h.
   intro hpq
   obtain ⟨hp, hq⟩ := hpq
   rcases h with hnp | hnq
   · exact hnp hp
   · exact hnq hq
--- <<< GAP g5
+  -- <<< GAP g5
 
 theorem not_or_not_of_not_and (p q : Prop) (h : ¬(p ∧ q)) : ¬p ∨ ¬q := by
   by_cases hp : p

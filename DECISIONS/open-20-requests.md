@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-20 Requests from the chapter 20 lead
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner: §1, §2, §7; integrator: §2, §3, §4; site owner: §6). §2 is **ship-blocking for §16.2** (escalated in review round 1, 2026-12-02): until it lands, 20-01-ex1, 20-01-ex2 and 20-01-st fail `--reference` on the real tree, so lesson 20-01 is BLOCKED in AUDIT-LOG/20.md. §3 is escalated to **needed before ship** in the same round: until it lands, the library-constant half of the construct budget is unverified for every item with `search = true`. §1, §4, §5 and §6 are not blocking. Recorded 2026-12-01 by the chapter 20 lead.
+Status: backlog, not a release blocker: §5 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 20 lead.
 
 Lesson builders add their own construct requests in `DECISIONS/open-20-LL-constructs.md` (one file per lesson, so parallel builders never edit the same file) and refer to §3 here for the lead's first list.
 

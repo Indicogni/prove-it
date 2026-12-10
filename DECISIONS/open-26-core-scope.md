@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26 Core exercises and the eight-minute Core (integrator, owner)
 
-Status: open question (integrator; owner ruling needed). Not blocking. Recorded 2026-12-02 by the chapter 26 fixer, round 1.
+Status: open: "Round 4 (Phase 3 content fixer, 2026-12-08): still the owner's", owner, 26-01 is stamped 45 minutes, below its reading-time floor of 57 (`node site/build.mjs`, 2026-12-09). Recorded 2026-12-02 by the chapter 26 fixer, round 1.
 
 ## Evidence
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-22 Gate time, lesson time from the pilot, and the goal-length warning under `#decl`
 
-Status: open. Not blocking. Recorded 2026-12-02 by the chapter 22 fixer, from two accepted findings of the branch review ("Gate 22 is a difficulty spike", engineer-software-branch; "goals longer than 12 lines", site-qa-branches).
+Status: backlog, not a release blocker: the first pilot times Gate 22, Gate 26 and their twins ("1. Gate minutes (done; the pilot confirms them)"). Recorded 2026-12-02 by the chapter 22 fixer, from two accepted findings of the branch review ("Gate 22 is a difficulty spike", engineer-software-branch; "goals longer than 12 lines", site-qa-branches).
 
 ## 1. Gate minutes (done; the pilot confirms them)
 

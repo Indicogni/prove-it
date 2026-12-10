@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# 40-03. `generalize hk : n + m = k at xs` replaces `n + m` in the type of `xs` and in the goal,
+# but not in `h : 0 < n + m`. The goal `xs.first h ∈ …` then passes a proof of `0 < n + m` where
+# `Vec.first` on a `Vec Nat k` needs one of `0 < k`, so the new goal does not typecheck and
+# `generalize` fails ("result is not type correct"; no course kind yet). Listing `h` as well,
+# `at xs h`, is the fix (`GeneralizeEveryPlace.lean`).
+expect = "error unclassified result is not type correct"

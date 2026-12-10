@@ -2,11 +2,21 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Indicogni LLC
 //
-// Writes DECISIONS.md, the generated index of DECISIONS/NNNN-slug.md (AUTHORING §6).
-// Each entry shows the file's title (its first `# ` heading) and its "Status:" line.
+// Writes DECISIONS.md, the generated index of DECISIONS/NNNN-slug.md (AUTHORING §6) and of the
+// open-question files DECISIONS/open-*.md. Each entry shows the file's title (its first `# `
+// heading) and the first clause of its "Status:" line.
+//
+// The Status line of an open-question file says its true state in one of three forms (Phase 5
+// docs triage):
+//   resolved <date> ("<section>")                 the section that settles the last part
+//   open: "<section>", <owner>, <reason>          the section that holds what is still open
+//   backlog, not a release blocker: <what> (…)    deferred work or a pilot measurement
+// --check fails when a Status line says open but the file does not back it: the named section is
+// missing, or the file's last section resolves every part (its heading says resolved, applied or
+// done, and its text names nothing open, deferred or waiting).
 //
 //   node scripts/ci/decisions-index.mjs           write DECISIONS.md
-//   node scripts/ci/decisions-index.mjs --check   exit 1 if DECISIONS.md is stale
+//   node scripts/ci/decisions-index.mjs --check   exit 1 if DECISIONS.md is stale or a Status line is wrong
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +24,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const dir = join(root, 'DECISIONS');
 const files = readdirSync(dir).filter((f) => /^\d{4}-[a-z0-9-]+\.md$/.test(f)).sort();
+const openFiles = readdirSync(dir).filter((f) => /^open-[A-Za-z0-9-]+\.md$/.test(f)).sort();
+const cell = (s) => s.replace(/\|/g, '\\|');
 
 const rows = files.map((f) => {
   const text = readFileSync(join(dir, f), 'utf8');
@@ -22,6 +34,50 @@ const rows = files.map((f) => {
   const status = statusLine.split(/;|\.(?:\s|$)/)[0].trim();
   return `| [${f.slice(0, 4)}](DECISIONS/${f}) | ${title.replace(/\|/g, '\\|')} | ${status.replace(/\|/g, '\\|')} |`;
 });
+
+/** The first clause of a Status line: up to the first "; " or sentence end outside quotes. */
+export function firstClause(status) {
+  let q = false;
+  for (let i = 0; i < status.length; i++) {
+    const ch = status[i];
+    if (ch === '"') q = !q;
+    if (q) continue;
+    if (ch === ';' || (ch === '.' && (i === status.length - 1 || status[i + 1] === ' ') && !/\b(e\.g|i\.e|cf|no)$/i.test(status.slice(Math.max(0, i - 4), i)))) return status.slice(0, i).trim();
+  }
+  return status.trim();
+}
+
+/** Problems with an open-question file's Status line (see the header). */
+export function statusProblems(text) {
+  const status = (text.match(/^Status: (.+)$/m) || [, ''])[1];
+  if (!status) return ['no "Status:" line'];
+  if (!/^(\*\*)?(open|blocking|waits?)\b/i.test(status)) return []; // OPEN_RE
+  const heads = [...text.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+  const named = /^open: "([^"]+)"/.exec(status);
+  const out = [];
+  if (!named) out.push('says open without naming its section: write open: "<section>", <owner>, <reason>');
+  else if (!heads.some((h) => h.startsWith(named[1].replace(/\.$/, '')))) out.push(`names the section "${named[1]}", which the file does not have`);
+  const lastHead = heads[heads.length - 1] || '';
+  const lastBody = text.slice(text.lastIndexOf(`## ${lastHead}`) + lastHead.length + 3);
+  if (/\b(resolved|resolution|applied|done)\b/i.test(lastHead) && !/\b(open|deferred|waits?|waiting|still|not yet|pilot|owner rules|to confirm)\b/i.test(lastBody)) {
+    out.push(`says open, but its last section, "${lastHead}", resolves every part: write resolved <date> ("${lastHead}")`);
+  }
+  return out;
+}
+
+const openRows = [];
+const problems = [];
+for (const f of openFiles) {
+  const text = readFileSync(join(dir, f), 'utf8');
+  const title = (text.match(/^# (.+)$/m) || [, f])[1];
+  const status = (text.match(/^Status: (.+)$/m) || [, '—'])[1];
+  openRows.push(`| [${f.replace(/\.md$/, '')}](DECISIONS/${f}) | ${cell(title)} | ${cell(firstClause(status))} |`);
+  for (const p of statusProblems(text)) problems.push(`DECISIONS/${f}: Status ${p}`);
+}
+const OPEN_RE = /^(\*\*)?(open|blocking|waits?)\b/i;
+const tally = (re) => openFiles.filter((f) => re.test(firstClause((readFileSync(join(dir, f), 'utf8').match(/^Status: (.+)$/m) || [, ''])[1]))).length;
+
+const nRes = tally(/^resolved\b/i), nBack = tally(/^backlog\b/i), nOpen = tally(OPEN_RE);
 
 const out = [
   '<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->',
@@ -36,17 +92,25 @@ const out = [
   '|---|---|---|',
   ...rows,
   '',
+  '## Open-question files',
+  '',
+  `Builders and owners file questions as \`DECISIONS/open-*.md\` and answer them in later sections of the same file. The first clause of each Status line says where the file stands: ${nRes} resolved, ${nBack} backlog (not release blockers), ${nOpen} open, and ${openFiles.length - nRes - nBack - nOpen} in another state (a record, a ruling, or a list of parts). \`--check\` fails when a Status line says open and the file does not back it.`,
+  '',
+  '| File | Title | Status |',
+  '|---|---|---|',
+  ...openRows,
+  '',
 ].join('\n');
 
 const target = join(root, 'DECISIONS.md');
 if (process.argv.includes('--check')) {
   const cur = existsSync(target) ? readFileSync(target, 'utf8') : '';
-  if (cur !== out) {
-    console.error('decisions-index: DECISIONS.md is stale; run node scripts/ci/decisions-index.mjs');
-    process.exit(1);
-  }
-  console.log(`decisions-index: DECISIONS.md is current (${files.length} entries)`);
+  for (const p of problems) console.error(`decisions-index: ${p}`);
+  if (cur !== out) console.error('decisions-index: DECISIONS.md is stale; run node scripts/ci/decisions-index.mjs');
+  if (cur !== out || problems.length) process.exit(1);
+  console.log(`decisions-index: DECISIONS.md is current (${files.length} entries, ${openFiles.length} open-question files)`);
 } else {
   writeFileSync(target, out);
-  console.log(`decisions-index: wrote DECISIONS.md (${files.length} entries)`);
+  for (const p of problems) console.error(`decisions-index: ${p}`);
+  console.log(`decisions-index: wrote DECISIONS.md (${files.length} entries, ${openFiles.length} open-question files)`);
 }

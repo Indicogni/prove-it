@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-23 Engine requests for chapter 23 (bits, overflow and `bv_decide`)
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open. §1 and §3 are no longer blocking (round 1, 2026-12-02: the two items that needed them were re-posed to pass under the standard axioms, below), but stay open so that the 64-bit graded versions can be restored. §2 is not blocking (the chapter pins the messages by `#guard_msgs`). §4 and §5 (round 2) are not blocking. Recorded 2026-12-01 by the chapter 23 lead. Owner: engine owner (§1–§3).
+Status: backlog, not a release blocker: §2 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 23 lead.
 
 ## 1. A `bv_decide` proof cannot pass any graded item (blocking)
 

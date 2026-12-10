@@ -2,3 +2,4 @@
 elaborated: no errors
 chapters/12-honest-statements/demos/UnusedHypothesisLinter.lean:12:5: warning: Variable name `hPaid` is not explicitly referenced.
 as expected: linter unusedVariables
+  advice: hypothesis `hPaid` of `payout_small` is never used: check that the hypotheses can all hold together (12-02) (line 12)

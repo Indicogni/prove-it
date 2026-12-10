@@ -113,5 +113,6 @@ runs code; lesson 00-05 and `START.md` say when to use the sandboxed check.
 The paper item is `PAPER.md` (rubric: "04-gate paper rubric" in `HINTS.md`). If the gate fails,
 the report names the check, the theorem and usually a lesson to revisit. Retake on the twin
 (`./prove check --gate 04 --twin`) after at least a day.
+On the math lens you may take the twin first; the primary is then your retake.
 
 Done when: `./prove check --gate 04` prints "goal met: pass".

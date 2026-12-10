@@ -10,7 +10,7 @@ lesson: 43-05
 The contract is `contract/BoundsContract.lean`, next to this README: chapter 00's clamp and its upper bound, `clamp_le_hi`, stated with the library's own `≤` on `Int`. Three teammates each opened a pull request that claims to prove it. Each folder under `audit/` holds the description (`PR.md`) and the file (`.lean`). You audit them; you do not fix them. At least one is fine.
 
 1. Read each `.lean` file before you run anything. Search it for the words of the audit recipe in lesson 43-05 (`macro`, `macro_rules`, `syntax`, `notation`, `infix`, `prefix`, `postfix`, `instance`, `attribute`, `@[`, `local`, `scoped`, `open … in`, `set_option`, `#eval`, `run_cmd`, `import`), and for each hit decide: can it change what a statement says, or does it act on proofs only? A hit need not be spelled the way lesson 43-05 spelled it: an instance can be declared by `attribute [instance]` on a definition as well as by `instance`.
-2. Run the recipe's commands on each file, from the repository root, and read every line of the output. For the first pull request:
+2. Then, in the dev container or a codespace, run the recipe's commands on each file, from the repository root, before you read the proofs closely, and read every line of the output. For the first pull request:
 
    ```sh
    ./prove axioms chapters/43-macros/exercises/05-ex2-three-bounds-pull-requests/audit/pr1/ClampOrder.lean

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
-# 08-05-ex2: the reference follows pairs_le (fun_induction, three cases, rw [length] then omega).
+# 08-05-ex2: the worked pairs_le uses `case` blocks; the reference writes the same three cases in
+# the `with` form the README asks for (fun_induction, rw [length], then omega).
 # Plain `induction xs` stops like demos/JumpBackStuck.lean: its hypothesis is about `pairs rest`.
 expect     = "sorry pairs_tight"
 goal       = "pass"

@@ -11,7 +11,27 @@ lesson: 26-05
 ## Requirement
 
 The words in this paragraph (replica, config service, two-phase commit, prepare, coordinator,
-commit, abort) are taught in lesson 26-00, "Two-phase commit, in one timeline".
+commit, abort) are glossed below; lesson 26-00, "Two-phase commit, in one timeline", tells the
+story if your path took it.
+
+**Terms used here.** A *replica* is one of several copies of the same data, each on its own
+machine, so that the data survives a failed machine. A *config service* holds a program's settings
+and sends each change to every replica. The *coordinator* is the one node that decides for all
+the replicas. To *prepare* is a replica's yes: it has stored the change and can apply it; to
+*refuse* is its no. To *commit* is the coordinator's decision that every replica switches to the
+change; to *abort* is its decision that every replica drops it. *Two-phase commit* is the protocol
+in two rounds: first every replica prepares or refuses, then the coordinator commits only if every
+replica said yes, and aborts otherwise, or earlier, after a timeout, since a silent replica may
+have crashed. One run with two replicas, one line per moment:
+
+1. The coordinator asks both replicas to prepare.
+2. Replica 1 prepares and answers yes.
+3. Replica 2 refuses, answers no, and drops the change.
+4. The coordinator decides abort, because one replica refused.
+5. Replica 1 drops the change too: both replicas agree.
+
+Deciding commit at moment 2, on one yes, would leave replica 1 switched and replica 2 dropped:
+that is the disagreement this gate rules out.
 
 A config service rolls a change out to `n` replicas with two-phase commit. Each replica either
 prepares the change or refuses it. A coordinator then decides: commit, once every replica has

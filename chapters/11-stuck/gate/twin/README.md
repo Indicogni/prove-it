@@ -11,7 +11,8 @@ lesson: 11-03
 ## Requirement
 
 Each part below is stuck. Before you change anything, ask the questions of figure I58 (lesson
-11-01) and decide which of the four kinds it is: (a) a bug in the code, (b) a false statement,
+11-01, or on Mathematics express, which skips 11-01, the fold "Which of the four kinds is
+it?" in lesson 11-03) and decide which of the four kinds it is: (a) a bug in the code, (b) a false statement,
 (c) what the proof carries is too weak, (d) a missing lemma. Write one letter per part in
 `ANSWERS.toml`; the grader compares your letters with the protected answers. Then make the file
 pass with the locked statements. You may change the code in region `s1`, write the statement in

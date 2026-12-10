@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-33-gate Requests from the Gate 33, twin, review and AI-item builder
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: §1; engine owner: §2, §3, §6; integrator, CI: §4, **blocking** for the gate's definition of done, fixer round 1, 2026-12-02). Recorded 2026-12-02 by the chapter 33 gate builder. Not blocking: each section says what the items do meanwhile, and every item meets its outcome today.
+Status: backlog, not a release blocker: §6 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-02 by the chapter 33 gate builder.
 
 ## 1. Integrator: `^` in learner lines (adds to open-33-requests.md §1)
 

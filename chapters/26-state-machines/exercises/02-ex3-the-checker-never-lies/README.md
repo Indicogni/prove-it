@@ -15,7 +15,7 @@ The lesson trusted none of the checker's code: each trace it reported was replay
 4. GAP `g4`, `check_sound`: `bfs_sound` with the starting queue `[(start, [])]`.
 5. The witness `check_sound_witness` is supplied: it applies `check_sound` to the expiry run of the lesson.
 
-None of this says that the checker finds every bad state, or that `complete` means safe; the lesson's `:::not-proved` block lists what that would take.
+None of this says that the checker finds every bad state, or that `complete` means safe; the lesson's "What this proof does not establish" box lists what that would take.
 
 File: `chapters/26-state-machines/exercises/02-ex3-the-checker-never-lies/BfsSound.lean`
 

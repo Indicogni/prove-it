@@ -53,6 +53,7 @@ step "DECISIONS.md index" node scripts/ci/decisions-index.mjs --check
 step "workflow lint" node scripts/ci/workflow-lint.mjs
 step "untrusted fixtures (banner, inert)" node scripts/ci/fixture-lint.mjs
 step "no answers in checkpoint check.toml comments" node scripts/ci/answer-leak-lint.mjs
+step "checkpoint states line-number answers still point at their line" node scripts/ci/checkpoint-lines.mjs
 step "lake build (no warnings)" lake_build
 if [ "$quick" = 0 ]; then
   step "./prove check --all" ./prove check --all

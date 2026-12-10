@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-08-03 Goal Tree: the goals inside `induction … with` and `case … =>` are not drawn
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved 2026-12-01 by the site owner, in `grow`; the engine half is no longer needed. Before: open (engine and site owner). Not blocking. Recorded 2026-12-01 by the 08-03 builder.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-12-01 by the 08-03 builder.
 
 ## Evidence
 

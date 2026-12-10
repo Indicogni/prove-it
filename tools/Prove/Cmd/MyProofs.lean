@@ -80,7 +80,8 @@ def cmdMyProofsInit (c : Ctx) (math : Bool) : IO UInt32 := do
     IO.println s!"copied {copied.size} file{if copied.size == 1 then "" else "s"} from {relOf c tmpl}/ to {rel}/: {", ".intercalate copied.toList}"
     unless kept.isEmpty do
       IO.println s!"kept your own {", ".intercalate kept.toList} (not overwritten)"
-  IO.println s!"{rel}/ is gitignored: it stays on your machine. Check a file there with ./prove check {rel}/<File>.lean"
+  IO.println s!"{rel}/ is gitignored: git never commits it, so it exists only on this machine until you back it up. Check a file there with ./prove check {rel}/<File>.lean"
+  IO.println s!"back it up: ./prove my-proofs export{if math then " --math" else ""} <a new folder outside the course>, then git init there and push to a new private repository (START.md, \"Where your work is saved\")"
   return exitPass
 
 /-- The course's toolchain line (`lean-toolchain` of the course, else of the engine checkout). -/
@@ -137,6 +138,7 @@ def cmdMyProofsExport (c : Ctx) (math : Bool) (target : String) : IO UInt32 := d
   IO.FS.writeFile (dst / "lean-toolchain") ((← courseToolchain c) ++ "\n")
   IO.FS.writeBinFile (dst / "lakefile.toml") (← IO.FS.readBinFile lakefile)
   IO.FS.writeFile (dst / ".gitignore") "/.lake/\n"
+  IO.println s!"wrote {target}/.gitignore: Lake's build folder `.lake/` stays out of git"
   -- a core project has no dependency, so its manifest is known: `lake check` (41-05) needs one and
   -- builds nothing outside its sandbox to write it
   unless math || (← (dst / "lake-manifest.json").pathExists) do
@@ -155,6 +157,8 @@ def cmdMyProofsExport (c : Ctx) (math : Bool) (target : String) : IO UInt32 := d
   let root := "-- The root module, written by `./prove my-proofs export`: it imports every file.\n" ++
     String.join (modules.toList.map fun (_, m) => s!"import MyProofs.{m}\n")
   IO.FS.writeFile (dst / "MyProofs.lean") root
+  -- `lake build` writes `.lake/` (gigabytes with Mathlib): a `git add .` after it must not commit it
+  IO.FS.writeFile (dst / ".gitignore") "/.lake/\n"
   IO.println s!"exported {modules.size} Lean file{if modules.size == 1 then "" else "s"} from {rel}/ to {target}: {", ".intercalate (modules.toList.map fun (_, m) => s!"MyProofs.{m}")}"
   unless skipped.isEmpty do
     IO.println s!"not exported (a module name cannot be built from the file name; rename them with letters, digits and `_`): {", ".intercalate skipped.toList}"

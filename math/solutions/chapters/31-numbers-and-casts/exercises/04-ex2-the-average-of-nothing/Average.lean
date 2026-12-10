@@ -50,6 +50,7 @@ theorem average_mul_needs_guard : ¬ ∀ total count : ℕ, average total count 
 
 /-- Half of an even natural number, computed in `ℕ`, is the exact half in `ℚ`. -/
 theorem half_even (n : ℕ) (h : 2 ∣ n) : ((n / 2 : ℕ) : ℚ) = n / 2 := by
+  -- Use `qify` with the evenness fact `h`, as 31-04's `mid_eq_mean` does; the check requires it.
   -- >>> GAP g4 (core): show the half is exact when n is even.
   qify [h]
   -- <<< GAP g4

@@ -63,7 +63,6 @@ kind: number
 prompt: The goal is canPublish. The context holds `publishRule : canView → verified → signedIn → canPublish` and a proof of each of its conditions. You type `apply publishRule`. How many goals are open right after it?
 answer: {{fact 04-the-proof-state/examples/CommentRule#p1 goals_after}}
 band: exact | Right: one goal per condition of the rule, in the order the rule takes them. `apply` replaced the goal by what the rule still needs.
-band: close | Goal counts are exact. Count the conditions of the rule, the parts before the last arrow.
 band: low   | One goal would mean the conditions became one block, "canView and verified and signedIn"; zero would mean `apply` closed the goal. It does neither: it makes one goal per condition, and each is proved on its own. | misc=apply-one-goal
 band: high  | Far too many. `apply` adds no goal for the hypotheses you already hold; it asks only for the rule's conditions. | misc=M28
 band: other | If you said four, you kept the goal canPublish open beside the conditions; `apply` replaces it. If you said two, count the arrows again: the rule takes three conditions before it gives canPublish. | misc=apply-keeps-goal

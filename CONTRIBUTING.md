@@ -3,7 +3,7 @@
 
 Thank you for helping. Corrections to prose, proofs and the engine are welcome as pull requests, or by email to feedback@indicogni.com. Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
-Version 2 of the course is being built on the `v2` branch. Until it is released, pull requests against chapter content may wait until that chapter's builder has finished.
+Version 2 of the course is released, and `main` holds it. Open pull requests against `main`. CI runs the same checks on every pull request, and changes to protected paths need a maintainer's review (below).
 
 [`AUTHORING.md`](AUTHORING.md) is the binding specification for everything in this repository; [`CURRICULUM.md`](CURRICULUM.md) describes each chapter. If a rule looks wrong, do not work around it: add a file under [`DECISIONS/`](DECISIONS/) marked "open question", with the evidence (a Lean message from a committed demo file, a timing, a failing `./prove` run), run `node scripts/ci/decisions-index.mjs` to update [`DECISIONS.md`](DECISIONS.md), and carry on with the rest.
 
@@ -18,13 +18,13 @@ Version 2 of the course is being built on the `v2` branch. Until it is released,
 - **Licences by path** are in [NOTICE.md](NOTICE.md). Every new file whose format allows a comment starts with its SPDX header.
 - **Protected paths.** Changes to `**/check.toml`, `solutions/**`, `math/solutions/**`, `**/Hidden.lean`, gate skeleton statements, `tools/**`, `scripts/**`, `.github/**`, the shims (`prove`, `prove.ps1`, `prove.cmd`), `AGENTS.md`, `site/**`, `labs/**`, `generated/lean-kinds.json`, `generated/tactics.*.json`, `tools.lock`, `lean-toolchain`, `lakefile.toml`, `math/lakefile.toml`, `lake-manifest.json` and `.devcontainer/**` need a maintainer's review (`.github/CODEOWNERS`). CI re-runs witnesses, kills and hidden checks on them.
 
-## Who edits what during the build
+## Who edits what
 
 - A **chapter builder** edits only its chapter folder, its `solutions/` mirror, its `chapter.json` and `figures/figures.json`, its fact shard `generated/facts/<NN>.json` and its states, its `AUDIT-LOG/<NN>.md`, and new files it creates under `DECISIONS/`. New construct rows, misconception rows and path changes go into its `chapter.json` as proposals.
 - The **integrator** owns the global files: `site/paths.json`, `site/misconceptions/`, the registry schedules in `generated/schedule.*.json`, `generated/lean-kinds.json`, `DECISIONS.md` and `CURRICULUM.md`. It promotes proposals and regenerates global artefacts.
 - The **engine owner** owns `tools/`, the root `lakefile.toml` and the selftest. Builders never edit the engine, the site generator or another chapter's files.
 
-## Commands builders use most
+## Commands contributors use most
 
 ```sh
 ./prove check 05-02-ex1            # an exercise as a learner sees it
@@ -53,3 +53,4 @@ Exit codes: 0 passed or expected outcome met, 1 the file does not do what its he
 - [ ] Dependabot version updates for GitHub Actions.
 - [ ] Environment `name-denylist` created, with deployment branches limited to `main`, holding the secret `NAME_DENYLIST` for the weekly scan. No repository secret of that name (any branch could read it). The list is never committed.
 - [ ] Tag protection and immutable releases on.
+- [ ] "Template repository" on (Settings > General), so that the repository page offers **Use this template**, which `START.md` tells learners to use for their private copy. Until then, `START.md` gives the clone-and-push fallback.

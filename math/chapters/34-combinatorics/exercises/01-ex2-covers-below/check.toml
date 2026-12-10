@@ -1,13 +1,11 @@
 # SPDX-License-Identifier: MIT
 # 34-01-ex2 core, a kills item (§5.1 kind 5): the learner writes `CoversBelow s n` ("s contains every
-# natural number below n") and proves the locked theorems about it. Reference objects: `{0, 1, 2, 5}`
-# at 3, every `Finset.range n` at n, and every `Finset.range (n + k)` at n (`holds_super`: sets that
-# hold n itself and numbers above it). Mutants: `{1, 2, 3}` at 3 (`kills_m1`, the from-one reading),
-# `{0, 1}` at 3 (`kills_m2`), and every `Finset.range n` at n + 1 (`kills_family`: a definition that
-# stops one short of n accepts it). The inclusive reading ("up to and including n") is caught by
-# `holds_ref` and `holds_family`; a definition that also forbids n, or the numbers above n, is caught
-# by `holds_super`. `necessary` is a sandwich theorem on the size side; `necessary_witness` applies
-# it to `holds_ref`.
+# natural number below n") and proves the locked theorems about it. Mutants: `{1, 2, 3}` at 3
+# (`kills_m1`, the from-one reading), `{0, 1}` at 3 (`kills_m2`), and every `Finset.range n` at
+# n + 1 (`kills_family`: a definition that stops one short of n accepts it). The inclusive reading
+# ("up to and including n") is caught by `holds_ref` and `holds_family`; a definition that also
+# forbids n, or the numbers above n, is caught by `holds_super`. `necessary` is a sandwich theorem
+# on the size side; `necessary_witness` applies it to `holds_ref`.
 expect          = "sorry"
 goal            = "pass"
 learner_defs    = ["CoversBelow"]

@@ -21,7 +21,9 @@ The two commands of an audit, here on the first pull request's file:
 ./prove axioms chapters/12-honest-statements/exercises/06-ex1-two-pull-requests/audit/pr1/InsertSorted.lean
 ```
 
-1. Read `audit/pr1/PR.md`, then run both commands. Find the line about `insertionSort_sorted`, the theorem the description is about. Does it agree with the description?
+`./prove ai-check` on the same file (lesson 12-06) prints what both commands print in one report, with a line of advice for every hypothesis no proof uses; it is accepted as evidence too.
+
+1. Read `audit/pr1/PR.md`. Skim each `.lean` file for code that runs while Lean reads it (macros, `#eval`, `initialize`); then, in the dev container or a codespace, run the commands before you read the proofs closely. Find the line about `insertionSort_sorted`, the theorem the description is about. Does it agree with the description?
 2. Do the same for `audit/pr2/PR.md` and `audit/pr2/Deposit.lean`. For question 2, try a wrong answer by hand: copy the file to a scratch folder, replace the body of `deposit` with `0`, then with `bal`, and see whether the theorem still proves.
 3. In `VERDICTS.toml`, write a verdict for each pull request, `accept` or `reject`, and the evidence: the `./prove` command whose output decides the verdict, with the path of that pull request's file.
 

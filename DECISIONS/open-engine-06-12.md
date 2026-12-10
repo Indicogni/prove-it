@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-engine Engine and site features for chapters 06 to 12, and the spec changes they need
 
-Status: spec changes 1 to 6 resolved 2026-12-01 by the owner (DECISIONS/0006 #20 to #24); otherwise open question (integrator: schedule rows). Not blocking: every feature below works today and has selftest rows. Recorded 2026-12-01 by the engine owner.
+Status: resolved 2026-12-01 ("Engine owner, owner rulings 0006 (2026-12-01)"). Recorded 2026-12-01 by the engine owner.
 
 ## What landed (AUTHORING §16.1 feature table, rows "06" to "12")
 

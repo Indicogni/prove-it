@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a declared operator that groups the other way: the drift line prints both statements with every parenthesis (no two identical strings) and advice about the notation, not about statements or sections"
+item    = "43-02-ex2"
+file    = "Implies.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'no longer states what the course wrote: after your file it reads `.*\(Implies\.implies \(Implies\.implies a b\) c\).*`, where the course has `.*\(Implies\.implies a \(Implies\.implies b c\)\).*`\. Your notation is read differently'
+absent  = 'keep each statement and its binders|end it with your section'
+owner   = "GRADE"

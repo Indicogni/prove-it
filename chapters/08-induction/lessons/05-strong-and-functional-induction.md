@@ -1,7 +1,7 @@
 ---
 id: 08-05
 title: Strong and functional induction
-minutes: 36
+minutes: 38
 track: core
 branch: spine
 lane: none

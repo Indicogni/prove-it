@@ -22,7 +22,9 @@ The two commands of an audit take the pull request's file, for example:
 ./prove axioms chapters/12-honest-statements/exercises/06-ex2-sort-and-wallet-prs/audit/pr1/WithdrawAdd.lean
 ```
 
-1. For each pull request, read `PR.md`, then run both commands on its `.lean` file.
+`./prove ai-check` on the same file (lesson 12-06) prints what both commands print in one report, with a line of advice for every hypothesis no proof uses; it is accepted as evidence too.
+
+1. For each pull request, read `PR.md`. Skim each `.lean` file for code that runs while Lean reads it (macros, `#eval`, `initialize`); then, in the dev container or a codespace, run the commands before you read the proofs closely.
 2. First ask whether the file builds. Then go down the six audit questions of lesson 12-06 (statement, strength, hypotheses, junk, axioms, banned constructs). For question 2, try a wrong answer by hand on a scratch copy: replace the function's body with a constant, or with a version that refuses everything, and see whether the theorem still proves. If one survives, check question 3 before you decide. The first "no" makes a `reject`; a pull request that passes all six is an `accept`.
 3. In `VERDICTS.toml`, write each verdict and its evidence: the one `./prove` command, with that pull request's file, whose output shows what decided it. Of the two commands, only one shows the problem for some pull requests; pick that one.
 

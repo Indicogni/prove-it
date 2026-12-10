@@ -883,22 +883,17 @@
  "/learn/prove-it/11-stuck/05-strengthen-the-statement/#11-05-ex2",
  "x/11-05-ex1":
  "/learn/prove-it/11-stuck/05-strengthen-the-statement/#11-05-ex1",
- "x/11-04-st":
- "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-st",
+ "x/11-04-st": "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down/#11-04-st",
  "x/11-04-ex2m":
- "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-ex2m",
+ "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down/#11-04-ex2m",
  "x/11-04-ex2":
- "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-ex2",
+ "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down/#11-04-ex2",
  "x/11-04-ex1":
- "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/#11-04-ex1",
- "x/11-03-st":
- "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-st",
- "x/11-03-ex2m":
- "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-ex2m",
- "x/11-03-ex2":
- "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-ex2",
- "x/11-03-ex1":
- "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/#11-03-ex1",
+ "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down/#11-04-ex1",
+ "x/11-03-st": "/learn/prove-it/11-stuck/03-find-the-lemma/#11-03-st",
+ "x/11-03-ex2m": "/learn/prove-it/11-stuck/03-find-the-lemma/#11-03-ex2m",
+ "x/11-03-ex2": "/learn/prove-it/11-stuck/03-find-the-lemma/#11-03-ex2",
+ "x/11-03-ex1": "/learn/prove-it/11-stuck/03-find-the-lemma/#11-03-ex1",
  "x/11-02-st":
  "/learn/prove-it/11-stuck/02-find-the-counterexample-first/#11-02-st",
  "x/11-02-ex2m":
@@ -965,13 +960,13 @@
  "x/09-gate": "/learn/prove-it/09-recursion-and-specs/#09-gate",
  "x/09-ai1": "/learn/prove-it/09-recursion-and-specs/#09-ai1",
  "x/09-06-st":
- "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-st",
+ "/learn/prove-it/09-recursion-and-specs/06-run-a-verified-function/#09-06-st",
  "x/09-06-ex2m":
- "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-ex2m",
+ "/learn/prove-it/09-recursion-and-specs/06-run-a-verified-function/#09-06-ex2m",
  "x/09-06-ex2":
- "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-ex2",
+ "/learn/prove-it/09-recursion-and-specs/06-run-a-verified-function/#09-06-ex2",
  "x/09-06-ex1":
- "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/#09-06-ex1",
+ "/learn/prove-it/09-recursion-and-specs/06-run-a-verified-function/#09-06-ex1",
  "x/09-05-st":
  "/learn/prove-it/09-recursion-and-specs/05-verifying-insert/#09-05-st",
  "x/09-05-ex2m":
@@ -1090,22 +1085,21 @@
  "x/07-04-ex2m": "/learn/prove-it/07-equality/04-the-binder-fence/#07-04-ex2m",
  "x/07-04-ex2": "/learn/prove-it/07-equality/04-the-binder-fence/#07-04-ex2",
  "x/07-04-ex1": "/learn/prove-it/07-equality/04-the-binder-fence/#07-04-ex1",
- "x/07-03-st":
- "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-st",
+ "x/07-03-st": "/learn/prove-it/07-equality/03-rw-at-and-the-dagger/#07-03-st",
  "x/07-03-ex2m":
- "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-ex2m",
+ "/learn/prove-it/07-equality/03-rw-at-and-the-dagger/#07-03-ex2m",
  "x/07-03-ex2":
- "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-ex2",
+ "/learn/prove-it/07-equality/03-rw-at-and-the-dagger/#07-03-ex2",
  "x/07-03-ex1":
- "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/#07-03-ex1",
+ "/learn/prove-it/07-equality/03-rw-at-and-the-dagger/#07-03-ex1",
  "x/07-02-st":
- "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-st",
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace/#07-02-st",
  "x/07-02-ex2m":
- "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-ex2m",
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace/#07-02-ex2m",
  "x/07-02-ex2":
- "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-ex2",
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace/#07-02-ex2",
  "x/07-02-ex1":
- "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/#07-02-ex1",
+ "/learn/prove-it/07-equality/02-rw-is-find-and-replace/#07-02-ex1",
  "x/07-01-st": "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/#07-01-st",
  "x/07-01-ex2m":
  "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/#07-01-ex2m",
@@ -1192,13 +1186,13 @@
  "x/05-03-ex1":
  "/learn/prove-it/05-connectives/03-false-has-no-constructors-not-p/#05-03-ex1",
  "x/05-02-st":
- "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-st",
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive/#05-02-st",
  "x/05-02-ex2m":
- "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-ex2m",
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive/#05-02-ex2m",
  "x/05-02-ex2":
- "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-ex2",
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive/#05-02-ex2",
  "x/05-02-ex1":
- "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/#05-02-ex1",
+ "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive/#05-02-ex1",
  "x/05-01-st":
  "/learn/prove-it/05-connectives/01-implication-and-conjunction/#05-01-st",
  "x/05-01-ex2m":
@@ -1264,11 +1258,11 @@
  "x/03-gate": "/learn/prove-it/03-statements-are-types/#03-gate",
  "x/03-ai1": "/learn/prove-it/03-statements-are-types/#03-ai1",
  "x/03-04-ex2m":
- "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/#03-04-ex2m",
+ "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof/#03-04-ex2m",
  "x/03-04-ex2":
- "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/#03-04-ex2",
+ "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof/#03-04-ex2",
  "x/03-04-ex1":
- "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/#03-04-ex1",
+ "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof/#03-04-ex1",
  "x/03-03-ex2m":
  "/learn/prove-it/03-statements-are-types/03-holes-and-what-they-cost/#03-03-ex2m",
  "x/03-03-ex2":
@@ -1337,13 +1331,13 @@
  "x/01-06-ex1":
  "/learn/prove-it/01-values-types-functions/06-names-and-where-they-live/#01-06-ex1",
  "x/01-05-ex3":
- "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex3",
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem/#01-05-ex3",
  "x/01-05-ex2m":
- "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex2m",
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem/#01-05-ex2m",
  "x/01-05-ex2":
- "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex2",
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem/#01-05-ex2",
  "x/01-05-ex1":
- "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/#01-05-ex1",
+ "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem/#01-05-ex1",
  "x/01-04-ex2m":
  "/learn/prove-it/01-values-types-functions/04-implicit-arguments/#01-04-ex2m",
  "x/01-04-ex2":
@@ -1525,8 +1519,8 @@
  "12-01": "/learn/prove-it/12-honest-statements/01-a-proof-is-only-as-good/",
  "11-06": "/learn/prove-it/11-stuck/06-shrink-the-problem-long-goals-fragile/",
  "11-05": "/learn/prove-it/11-stuck/05-strengthen-the-statement/",
- "11-04": "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down-with/",
- "11-03": "/learn/prove-it/11-stuck/03-find-the-lemma-hover-check-the/",
+ "11-04": "/learn/prove-it/11-stuck/04-extract-a-lemma-top-down/",
+ "11-03": "/learn/prove-it/11-stuck/03-find-the-lemma/",
  "11-02": "/learn/prove-it/11-stuck/02-find-the-counterexample-first/",
  "11-01": "/learn/prove-it/11-stuck/01-four-reasons-a-proof-is-stuck/",
  "10-05": "/learn/prove-it/10-automation/05-when-automation-hides-the-idea/",
@@ -1534,8 +1528,7 @@
  "10-03": "/learn/prove-it/10-automation/03-grind/",
  "10-02": "/learn/prove-it/10-automation/02-deciders-decide-decidable-omega/",
  "10-01": "/learn/prove-it/10-automation/01-simp-is-rw-in-a-loop/",
- "09-06":
- "/learn/prove-it/09-recursion-and-specs/06-run-it-a-verified-function-in/",
+ "09-06": "/learn/prove-it/09-recursion-and-specs/06-run-a-verified-function/",
  "09-05": "/learn/prove-it/09-recursion-and-specs/05-verifying-insert/",
  "09-04":
  "/learn/prove-it/09-recursion-and-specs/04-partial-fuel-and-partial-fixpoint/",
@@ -1551,8 +1544,8 @@
  "08-01": "/learn/prove-it/08-induction/01-dominoes-and-the-recursion-mirror/",
  "07-05": "/learn/prove-it/07-equality/05-proofs-by-calculation-and-a-first/",
  "07-04": "/learn/prove-it/07-equality/04-the-binder-fence/",
- "07-03": "/learn/prove-it/07-equality/03-rw-at-and-the-dagger-it/",
- "07-02": "/learn/prove-it/07-equality/02-rw-is-find-and-replace-with/",
+ "07-03": "/learn/prove-it/07-equality/03-rw-at-and-the-dagger/",
+ "07-02": "/learn/prove-it/07-equality/02-rw-is-find-and-replace/",
  "07-01": "/learn/prove-it/07-equality/01-why-n-plus-0-reduces/",
  "06-06": "/learn/prove-it/06-quantifiers/06-negating-quantified-statements/",
  "06-05": "/learn/prove-it/06-quantifiers/05-order-matters/",
@@ -1565,8 +1558,7 @@
  "05-05": "/learn/prove-it/05-connectives/05-vacuous-truth/",
  "05-04": "/learn/prove-it/05-connectives/04-if-and-only-if/",
  "05-03": "/learn/prove-it/05-connectives/03-false-has-no-constructors-not-p/",
- "05-02":
- "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive-with-two/",
+ "05-02": "/learn/prove-it/05-connectives/02-disjunction-is-an-inductive/",
  "05-01": "/learn/prove-it/05-connectives/01-implication-and-conjunction/",
  "04-06": "/learn/prove-it/04-the-proof-state/06-reading-errors/",
  "04-05": "/learn/prove-it/04-the-proof-state/05-tactics-build-terms/",
@@ -1576,8 +1568,7 @@
  "/learn/prove-it/04-the-proof-state/03-working-backward-intro-and-apply/",
  "04-02": "/learn/prove-it/04-the-proof-state/02-the-goal-stack/",
  "04-01": "/learn/prove-it/04-the-proof-state/01-anatomy-of-a-proof-state/",
- "03-04":
- "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof-three/",
+ "03-04": "/learn/prove-it/03-statements-are-types/04-what-counts-as-a-proof/",
  "03-03":
  "/learn/prove-it/03-statements-are-types/03-holes-and-what-they-cost/",
  "03-02": "/learn/prove-it/03-statements-are-types/02-a-proof-is-a-value/",
@@ -1596,8 +1587,7 @@
  "/learn/prove-it/02-data-you-define/00-lean-for-people-who-write-proofs/",
  "01-06":
  "/learn/prove-it/01-values-types-functions/06-names-and-where-they-live/",
- "01-05":
- "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem-about/",
+ "01-05": "/learn/prove-it/01-values-types-functions/05-a-test-is-a-theorem/",
  "01-04": "/learn/prove-it/01-values-types-functions/04-implicit-arguments/",
  "01-03": "/learn/prove-it/01-values-types-functions/03-functions-and-arrows/",
  "01-02":

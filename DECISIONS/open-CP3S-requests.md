@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP3S Requests from checkpoint CP3-S (construct rows, path placement, engine wording)
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open, nothing release-blocking. §1 and §2 were resolved on 2026-12-02 by the CP3-S fixer (round 1); §3 and §4 are open and not blocking. Recorded 2026-12-02 by the CP3-S checkpoint builder, updated by the CP3-S fixer. Owners: integrator (§1), engine owner (§2–§4).
+Status: backlog, not a release blocker: §4 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-02 by the CP3-S checkpoint builder, updated by the CP3-S fixer.
 
 ## 1. The 23-01 construct rows (resolved, 2026-12-02)
 

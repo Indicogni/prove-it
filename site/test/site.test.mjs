@@ -179,7 +179,8 @@ test('build: the course repository builds; old URLs go to built chapters, or to 
     for (const l of red.split('\n').filter(Boolean)) { const [a, b] = l.split(' '); assert.notEqual(a, b.split('#')[0], l); }
     assert.ok(existsSync(join(out, 'learn/prove-it/drills/index.html')));
     assert.doesNotMatch(red, /^\/learn\/prove-it\/drills\/ /m);
-    assert.match(red, /^\/learn\/prove-it\/chapters\/05 \/learn\/prove-it\/05-connectives\/ 301$/m);
+    // old chapter 5 (proofs as programs, goals as stack traces) now lands on the proof-state chapter (Phase 5)
+    assert.match(red, /^\/learn\/prove-it\/chapters\/05 \/learn\/prove-it\/04-the-proof-state\/ 301$/m);
     const index = readFileSync(join(out, 'learn/prove-it/index.html'), 'utf8');
     for (const d of readdirSync(join(REPO, 'chapters'))) assert.match(index, new RegExp(`id="ch-${d.slice(0, 2)}"`), d);
     assert.match(index, /Lean checks the proof\. You own the statement\./);

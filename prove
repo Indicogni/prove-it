@@ -1,3 +1,5 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
+# a new terminal after scripts/get-tools.sh may not have elan on PATH yet
+command -v lake >/dev/null 2>&1 || PATH="${ELAN_HOME:-$HOME/.elan}/bin:$PATH"
 exec lake --dir "$(dirname "$0")" exe prove "$@"

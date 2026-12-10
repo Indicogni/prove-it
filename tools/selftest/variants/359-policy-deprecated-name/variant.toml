@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a deprecated library name is refused with the replacement Lean names, read from Lean's deprecation warning"
+item    = "05-01-ex1"
+file    = "AndSwap.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "policy"
+message = '`Nat\.le_step` is deprecated; Lean names `Nat\.le_succ_of_le` in its place, and `Nat\.le_succ_of_le` is not introduced in the course yet'
+owner   = "GRADE"

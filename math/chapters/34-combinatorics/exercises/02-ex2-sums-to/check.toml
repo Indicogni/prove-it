@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 # 34-02-ex2 core, a kills item (§5.1 kind 5, stage IV): the learner writes the statement `SumsTo f g`
-# and proves the locked theorems about it. Reference objects: `doubled` with `pairsTotal`, and the
-# constant family. Mutants: `oneTooFar`, the shifted constant family, and any statement that fails
-# the two necessary theorems `at_zero` and `step`. Vacuity guard: `./prove dev vacuity 34-02-ex2`.
+# and proves the locked theorems about it. Mutants: `oneTooFar`, the shifted constant family, and
+# any statement that fails the two necessary theorems `at_zero` and `step`. Vacuity guard:
+# `./prove dev vacuity 34-02-ex2`.
 expect       = "sorry"
 goal         = "pass"
 learner_defs = ["SumsTo"]

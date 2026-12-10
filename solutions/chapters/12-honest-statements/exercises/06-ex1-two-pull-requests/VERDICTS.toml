@@ -6,16 +6,17 @@
 # question 5 gives the evidence line. pr2: `deposit_exact` is the agreed statement; the constant
 # mutant (`0`) and the stonewall mutant (`bal`) are both killed: with either body the statement is
 # false at bal = 1, amt = 1 (on a scratch copy the PR's `omega` fails); no hypothesis; the `-` never stops at 0 for the real deposit (junk
-# harmless); standard axioms only.
+# harmless); standard axioms only. `./prove ai-check` prints the sorry of pr1 and the axioms of
+# both, so it is accepted beside check and axioms.
 
 [pr1]
 verdict  = "reject"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr1"
 lesson   = "12-05"
 
 [pr2]
 verdict  = "accept"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr2"
 lesson   = "12-06"

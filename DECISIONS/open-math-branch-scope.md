@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-math-branch-scope What the Mathematics branch covers, and a backlog item for the owner
 
-Status: open (owner: backlog decision). Not blocking. Recorded 2026-12-02 by the integrator for the branch fixes, from the mathematician's review of the Mathematics branch ("branch outcome verdict", accepted for the scope statement).
+Status: backlog, not a release blocker: the owner's backlog decision on the Mathematics branch's scope ("Request (owner, backlog)"). Recorded 2026-12-02 by the integrator for the branch fixes, from the mathematician's review of the Mathematics branch ("branch outcome verdict", accepted for the scope statement).
 
 ## Evidence
 

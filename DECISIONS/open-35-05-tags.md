@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35-05 A misconception placement for 35-05's first COMMIT
 
-Status: open (integrator: `site/misconceptions/M18.json` and the `misconceptions` list of 35-05 in `math/chapters/35-limits/chapter.json`, in one change). Not blocking. Recorded 2026-12-02 by the 35-05 builder.
+Status: resolved 2026-12-02 ("Integrator, branch fixes (2026-12-02)"). Recorded 2026-12-02 by the 35-05 builder.
 
 ## Evidence
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05 A lint against gate statements proved in lessons
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); resolved for examples and demos 2026-11-30 by the engine owner (below); theorems that live only in a lesson fence are not covered. Recorded 2026-11-29 by the chapter 05 fixer, round 1.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-11-29 by the chapter 05 fixer, round 1.
 
 ## Evidence
 

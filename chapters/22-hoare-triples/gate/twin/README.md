@@ -22,7 +22,7 @@ Two things are yours.
    for 3 in `quietLog`, and 0 for `n` in `[n]`. It must reject the second 3 of `requestLog`,
    "absent" for 3 in `[7, 3]`, index 0 of `[7, 3]` (its cell is 7), an index past the end, and
    "absent" for `n` in `[n]`. If a test will not go through, change the definition, not the test.
-2. **The contract** (region `g9`). Prove `findIdx_correct`: every run of `findIdx` that finishes
+2. **The contract** (region `g12`). Prove `findIdx_correct`: every run of `findIdx` that finishes
    ends with `IsFirstMatch` of the log, the ID and `i`. The loop invariant is the main step
    (lessons 22-03 and 22-04).
 
@@ -80,7 +80,9 @@ refused, and `decide_eq_true_eq` has no course entry yet (use `simpa using h` or
 kernel against the locked statements, and in detail:
 
 - Every theorem is locked, and the language, `FindState`, `findIdx`, `requestLog` and `quietLog`
-  stay as supplied. Your regions are `s1`, `helpers` and the GAPs.
+  stay as supplied. Your regions are `s1`, `helpers` and the GAPs `g1` to `g12`, which run down
+  the file in the order of the table: one per theorem from `holds_ref` to `bound_of`, then
+  `findIdx_correct` in `g12`. A report that names a region names the row.
 - No `sorry` remains, and every proof stays within the standard axioms.
 - Vocabulary: the body of `IsFirstMatch` uses only the names listed above.
 - The kills: the `holds_…` theorems make an always-false definition fail, the `kills_…` theorems

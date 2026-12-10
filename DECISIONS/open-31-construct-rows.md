@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-31 Construct rows the chapter needs: `^`, `↑`, and the cast and field lemmas
 
-Status: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: schedule rows; engine owner: registry demos). **§1 is BLOCKING for chapter 31's definition of done** (fixer round 1, 2026-12-02): without a `^` row the lessons cannot show learner-copyable proofs in the notation the statements use. Recorded 2026-12-01 by the chapter 31 lead.
+Status: §5 open (integrator: a 31-03 schedule row; engine owner: five registry entries), recorded 2026-12-09 by the content fixer; §1-§4: engine side triaged 2026-12-08, nothing engine-side open (verified) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (integrator: schedule rows; engine owner: registry demos). **§1 is BLOCKING for chapter 31's definition of done** (fixer round 1, 2026-12-02): without a `^` row the lessons cannot show learner-copyable proofs in the notation the statements use. Recorded 2026-12-01 by the chapter 31 lead.
 
 ## §1 `^` on the math paths (BLOCKING)
 
@@ -72,3 +72,15 @@ Site request of §3 landed: `{{name X}}` resolves in a Mathlib-branch lesson whe
 ## Engine owner triage (Mastery pre-flight, 2026-12-08)
 
 - Engine part done: `^` has its math registry entry `pow-math` and a row at 30-01 on every math path. No engine item open.
+
+## §5 The algebra and order vocabulary at 31-03 (content fixer, 2026-12-09; open: integrator, engine owner)
+
+**Evidence.** Phase 5 walkers on the math paths (accepted finding, owner 31): at chapter 35 the grader refuses the facts a mathematician writes first, `add_zero` ("introduced in 35-04"), `one_pos` and `abs_lt` ("in 35-05") and `le_abs_self` (not introduced), in 35-02-ex1 and 35-03-ex1; the intended route is findable only through hints.
+
+**What the chapter did.** Lesson 31-03 now teaches the ten names in a section "Names for the small steps": a table of what each says, a worked `abs_lt.mp` step for `linarith`, the pinned failure of `linarith` without it, and a `:::deeper` fold with the ten `#check` cards from `math/chapters/31-numbers-and-casts/demos/AlgebraVocabulary.lean` (passes `./prove check`). The front matter keeps `constructs: []`, because `scripts/ci/split-check.mjs` requires it to match `generated/schedule.constructs.json`, which a chapter fixer does not edit.
+
+**Request 1 (integrator): a schedule row at 31-03**, package `math`, items `add_zero`, `zero_add`, `mul_zero`, `mul_one`, `one_mul`, `zero_lt_one`, `one_pos`, `sub_nonneg`, `abs_lt`, `le_abs_self`, text "the algebra and order vocabulary, each with a `#check` card in `demos/AlgebraVocabulary.lean`". `sub_nonneg` (30-02) is already on every math path before 31-03, and `one_mul` (33-05), `add_zero` (35-04), `one_pos` and `abs_lt` (35-05) have rows of their own; for those, either an `also_introduced_in` entry at 31-03 on `math`, `math-express` and `mastery-math`, or a move of the item to the new row (35-04 and 35-05 then drop it from their front matter, chapter 35's change).
+
+**Request 2 (engine owner): registry entries** in `tools/registry/constructs.math.json` with demos in `tools/registry/math/Constructs.lean` for the five names that have none: `zero_add`, `mul_zero`, `mul_one`, `zero_lt_one`, `le_abs_self`. Note: on this pin `#check mul_zero` prints `MulZeroClass.mul_zero` (an exported structure field), so the entry's `constant` is `MulZeroClass.mul_zero` while learners write `mul_zero`.
+
+**Restore when both land:** 31-03's front matter `constructs` and its `chapter.json` entry list the ten names; the table's code spans become `{{name …}}`; `AlgebraVocabulary.check.toml` drops its last two comment lines. Then rerun `./prove dev gen`, `node scripts/ci/split-check.mjs` and `./prove check 35-02-ex1 --reference` and `35-03-ex1 --reference`, one at a time.

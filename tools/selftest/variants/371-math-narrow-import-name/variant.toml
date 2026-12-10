@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a course name the file's narrow imports leave out names its lesson and the file's imports, not a bare `Unknown identifier`"
+item    = "31-03-ex1"
+file    = "TwoMulLe.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+message = 'builds: `Finset\.prod_range_succ` is a course name \(34-02\), but this file.s imports do not provide it; its imports are `Mathlib\.Tactic\.Linarith`'
+owner   = "CLI"
+needs   = "math"

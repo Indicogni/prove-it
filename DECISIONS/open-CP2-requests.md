@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP2 Engine, CI, site and integrator requests from the checkpoint 2 builder
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (engine owner: §3, §4, §5, §6, §12, §13, §14, §15; CI owner: §7; site: §8; integrator: §9, §10, §11). **§1 and §2 closed** 2026-12-01 by the CP2 spine fixer: the engine resolved both, and every CP2 task file now gives the real command and the CP2 policy ("CP2 spine fixer closure", below). Nothing here blocks: §9 is resolved too. Recorded 2026-12-01 by the CP2 builder. Every item below was built as designed and verified on a scratch copy of the course (`AUDIT-LOG/CP2.md`); nothing in `tools/`, `site/`, `scripts/` or global data was edited. Site requests resolved 2026-12-01 by the site owner (8; a note under each).
+Status: backlog, not a release blocker: §5 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the CP2 builder.
 
 ## 1. Checkpoint item IDs and `./prove check --checkpoint 2 [--twin]` (engine owner, closed)
 
@@ -177,3 +177,12 @@ Found by `./prove dev vacuity --all` once check 11 stopped reading the arguments
 ## Engine owner triage (Mastery pre-flight, 2026-12-08)
 
 - Deferred, later: §5 (with open-CP1-engine-requests §3), §12 (a) and (b) (a statement vocabulary key, and deciding learner statements on the reference; reason: the documented cap survivors C11 and twin C9 stand, and these are new check keys for the consolidation pass). Every other engine item is resolved.
+
+## CP2 content fixer (2026-12-09): §12, arithmetic out of the statement
+
+Both `spec/check.toml` and `spec/twin/check.toml` gain `vocabulary_deny = ["HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HDiv.hDiv", "HMod.hMod", "HPow.hPow"]` (the key of `tools/Common/CheckToml.lean`), which takes arithmetic out of the logical core of check 11 for these items. Neither reference needs it. The twin's shared `vocabulary` names `HMod.hMod`, so `multiples` may still test `x % 3 = 0` as its README allows, while `spec`, which has its own list, may not. Both READMEs say arithmetic is refused.
+
+- **Closed:** a cap built from arithmetic. New cheats C12 (primary) and twin C10 cap at `1000 * 1000`; with the previous `check.toml` both passed ("goal met: pass"), and now both are refused by the vocabulary only ("`spec` uses `HMul.hMul`, not in this exercise's vocabulary").
+- **Still open:** a cap written as one numeral (C11 and twin C9, `x < 100000`). It uses one `<` and one numeral, and the primary's honest `spec` needs both (`100 < x`), so no vocabulary list can refuse it. In the twin, refusing `<` in `spec` would still leave an exclusion of one value (`x ≠ 300000`, written with `≠` and a numeral), so it is not done. The closure is (b) (decide the learner's `spec` for the reference implementation on the hidden inputs); a key that limits the numerals a statement may write would narrow it, and that engine change is deferred.
+- **Honest variants:** new accepted variants A1 (primary: `alerts` with `101 ≤ x`, the no-missed-alarm half with `↔` inside a bounded `∀`; twin: `multiples` with `x % 3 = 0`) pass. `node scripts/ci/gate-attacks.mjs --only CP2`: the C11 and twin C9 warnings stand, every other cheat is refused, both accepted variants pass.
+- **For the engine owner:** a vocabulary finding still ends "(allowed: …, logic and arithmetic)" in an item with `vocabulary_deny`; it could say "logic, and arithmetic except …" there.

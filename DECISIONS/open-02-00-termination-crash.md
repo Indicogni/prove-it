@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 A recursive call on the whole input crashes the grader (02-00-ex2)
 
-Status: resolved by the engine (verified 2026-12-01, chapter 02 fixer round 1). Not blocking. Recorded 2026-12-01 by lesson builder 02-00. Same cause as `DECISIONS/open-00-self-ref-def-crash.md`, reached from a recursive function instead of a self-referential value.
+Status: resolved 2026-12-01 ("Resolution (verified by the chapter 02 fixer, round 1, 2026-12-01)"). Recorded 2026-12-01 by lesson builder 02-00.
 
 ## Evidence
 

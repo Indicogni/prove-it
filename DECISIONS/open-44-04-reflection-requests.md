@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-44-04 Requests from lesson 44-04 (proof by reflection)
 
-Status: open. §1 and §2 add to `DECISIONS/open-44-requests.md` §1 (blocking for the graded Core items `44-04-ex2` and `44-04-ex2m`, as every meta item of chapter 44 is until §1 there lands). §3 records a figure registration. Recorded 2026-12-08 by the 44-04 lesson builder.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the 44-04 lesson builder.
 
 ## 1. Engine owner and integrator: `throwError` is a syntax kind with no registry entry (blocking)
 

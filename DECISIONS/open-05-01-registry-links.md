@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05-01 `{{name …}}` and `{{tactic …}}` in lesson 05-01 wait for the registry-key fix
 
-Status: resolved 2026-11-30: registry data by the engine owner, lookups and reference anchors by the site owner (below); the restore table waits for the integrator or the 05-01 owner. Recorded 2026-11-29 by the lesson builder for 05-01. Same cause as `DECISIONS/open-05-04-site-registry-keys.md`; this file records only what 05-01 does about it.
+Status: resolved 2026-11-30 ("Chapter applied (chapter 05, 2026-11-30)"). Recorded 2026-11-29 by the lesson builder for 05-01.
 
 ## Evidence
 

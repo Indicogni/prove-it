@@ -489,6 +489,37 @@ export function lintPlainLessonRefs(file, body, line0, report, extra = []) {
   });
 }
 
+/**
+ * An exercise README is read as plain Markdown, on GitHub and in the editor, as well as on its
+ * lesson page; a site placeholder (`{{lesson 43-02}}`, `{{name Nat.dvd_add}}`) shows there as raw
+ * braces. Write plain text ("lesson 43-02", `Nat.dvd_add`). Code spans and fences are left alone.
+ */
+export function lintExerciseReadmePlain(file, body, line0, report) {
+  let fence = null;
+  String(body).replace(/\r\n?/g, '\n').split('\n').forEach((raw, k) => {
+    const f = /^\s*(`{3,}|~{3,})/.exec(raw);
+    if (fence) { if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null; return; }
+    if (f) { fence = f[1]; return; }
+    const m = /\{\{[^}]*\}?\}?/.exec(raw.replace(/`+[^`]*`+/g, ' '));
+    if (m) report.error(file, line0 + k, `site placeholder "${m[0]}" in an exercise README, which learners read as plain Markdown; write plain text ("lesson 43-02", \`Nat.dvd_add\`)`);
+  });
+}
+
+/** Words that say the course is still being written; README.md and START.md never carry them once it is released. */
+const BUILD_PHASE_WORDS = /build-phase|being rebuilt|being built/i;
+/**
+ * README.md and START.md are the first pages a learner opens on GitHub, which renders the raw file,
+ * so a build-phase note there says the released course is unfinished (Phase 5 docs triage). Applies
+ * whenever `site.json` says a release state other than "build".
+ */
+export function lintReleasedDoc(file, text, releaseState, report) {
+  if (releaseState === 'build') return;
+  String(text).replace(/\r\n?/g, '\n').split('\n').forEach((raw, k) => {
+    const m = BUILD_PHASE_WORDS.exec(raw);
+    if (m) report.error(file, k + 1, `"${m[0]}" in ${file}: the course is released (site.json release_state "${releaseState}"); remove the build-phase note`);
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Lessons                                                             */
 /* ------------------------------------------------------------------ */

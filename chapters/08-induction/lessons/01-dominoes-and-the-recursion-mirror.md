@@ -1,7 +1,7 @@
 ---
 id: 08-01
 title: Dominoes and the recursion mirror
-minutes: 37
+minutes: 39
 track: essentials
 branch: spine
 lane: none

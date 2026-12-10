@@ -138,6 +138,19 @@
         }
       ],
       "misread": "the proof needs to know what p and q say"
+    },
+    {
+      "id": "I0001",
+      "title": "A terminal at the repository root (wrong folder, cd prove-it, ls or dir START.md finds the file)",
+      "form": [
+        "S"
+      ],
+      "placements": [
+        {
+          "lesson": "00-05"
+        }
+      ],
+      "misread": "the course's commands work from any folder"
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 id: 08-03
 title: Trees: one hypothesis per child
-minutes: 35
+minutes: 36
 track: core
 branch: spine
 lane: none
@@ -74,7 +74,7 @@ feedback: z | A bracket is not built by adding one player. A match joins two who
 
 ## LAB
 
-:::lab goal-tree model=08-induction/examples/TreeMirror caption="What you're looking at: the proof size_mirror_case as a tree of goals. Plain induction t splits the first goal, and each card lists the hypotheses its goal gained. Step with Next and Previous."
+:::lab goal-tree model=08-induction/examples/TreeMirror predict=on caption="What you're looking at: the proof size_mirror_case as a tree of goals. Plain induction t splits the first goal, and each card lists the hypotheses its goal gained. Step with Next and Previous."
 The theorem says that mirroring a tree keeps its number of nodes. Before you press Next, say how many goals `induction t` will leave, and what the `node` card will list under its goal. Then select each card to read it as Lean prints it.
 :::
 

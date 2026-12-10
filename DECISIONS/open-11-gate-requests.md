@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-gate Gate 11, twin, review, AI item and Mixed item: what waits on others
 
-Status: resolved; §1 and §3 chapter applied 2026-12-01 (fixer round 3, below). Engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open question (integrator: §1; engine owner: §2, §3, §4; record only: §5, §6, §7, §8).
+Status: resolved 2026-12-01 ("Chapter applied (2026-12-01, fixer round 3)").
 §1 is **blocking** for §16.2: the gate, twin, review, AI and Mixed references fail check 12 until
 the rows land, so chapter 11 is not done. §3 is **blocking** for the item as designed (`banned =
 "gate"`); fixer round 1 works around it (§3, "Chapter applied"). §4 makes `./prove dev vacuity

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-03 `+` (and `*`) written in a learner's answer is refused as "not part of the course yet"
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open (integrator, construct registry). Recorded 2026-12-01 by the chapter 03 fixer (round 1). Not blocking.
+Status: resolved 2026-12-01 ("Integrator resolution (2026-12-01)"). Recorded 2026-12-01 by the chapter 03 fixer (round 1).
 
 ## Evidence
 

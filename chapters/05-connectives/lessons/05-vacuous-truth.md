@@ -1,7 +1,7 @@
 ---
 id: 05-05
 title: Vacuous truth
-minutes: 37
+minutes: 39
 track: essentials
 branch: spine
 lane: none

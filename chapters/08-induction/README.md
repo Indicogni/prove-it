@@ -51,7 +51,7 @@ With a proof that works the way `sumTo` works: it handles 0, and it handles `n +
 | 08-05 | Strong and functional induction | recursion that jumps back; `fun_induction`, `fun_cases`, `Nat.strongRecOn` |
 | 08-06 [E] | Inductive predicates: rules that build proofs | `Ev` by rules; `apply`, `cases`, rule induction |
 
-Also here: the Mixed item `08-mx`, the review `08-review`, the AI item `08-ai1`, and Gate 08 with its twin.
+Also here: the Mixed item `08-mx`, the review `08-review`, the AI item `08-ai1`, and Gate 08 with its twin. On the math lens you may take the twin first; the primary is then your retake.
 
 ## Run it
 

@@ -218,7 +218,7 @@ You should see:
 
 :::expected 00-the-claim-that-held/examples/Euler
 
-"goal met: pass" means Lean read the whole file with no error and nothing left unfinished. In the brackets, "no sorry" means no step was skipped with a placeholder ({{lesson 00-04}} shows one), and the rest lists the basic principles a proof could rely on; this file has no proof, and {{lesson 00-04}} says more. Until your workbench is ready, the playground link in the LAB does the same job.
+"goal met: pass" means Lean read the whole file with no error and nothing left unfinished. In the brackets, "no sorry" means no step was skipped with a placeholder ({{lesson 00-04}} shows one). For a file that holds a proof, the brackets also list the basic principles the proof relied on. This file has no proof, so no such list appears; {{lesson 00-02}} shows one, and {{lesson 00-04}} says more. Until your workbench is ready, the playground link in the LAB does the same job.
 
 ## PRACTICE
 
@@ -231,6 +231,33 @@ The card below opens the exercise in your browser, with nothing to install. The 
 ## EXPLAIN IT
 
 Writing an idea in your own words is how you find out whether you have it. Answer the three EXPLAIN IT prompts about `isPrime` and `secondPoly` from the warm-up, under 00-01 in your notes, in the order of the prompts. Until your workbench is set up ({{lesson 00-05}}), a text file of your own works as well.
+
+The first prompt asks what the code computes, so here is the code, from the warm-up's file `FirstFailure.lean`, with a plain reading of each piece. The same `isPrime` is in this lesson's `examples/Euler.lean`.
+
+:::preview the code of isPrime and secondPoly, piece by piece
+```lean
+def isPrime (n : Nat) : Bool :=
+  2 ≤ n && ((List.range n).drop 2).all (fun d => n % d != 0)
+```
+
+```lean
+def secondPoly (n : Nat) : Nat := 2 * n * n + 29
+```
+
+Read it a piece at a time:
+
+| Piece | Read it as |
+|---|---|
+| `def isPrime (n : Nat) : Bool :=` | "`isPrime` is a function. It takes a natural number `n` (0, 1, 2, …) and answers `true` or `false` (a `Bool`). Its answer is:" |
+| `2 ≤ n && …` | "`n` is at least 2, and …". `&&` is read "and": the answer is `true` only when both sides are. |
+| `List.range n` | the list of the numbers 0, 1, …, up to `n − 1` |
+| `.drop 2` | the same list with its first two numbers, 0 and 1, dropped: 2, 3, …, `n − 1`. These are the candidate divisors. |
+| `.all (fun d => …)` | "for every number `d` in that list, …": `true` when the condition holds for each one |
+| `n % d != 0` | "the remainder of `n` divided by `d` is not 0", that is, "`d` does not divide `n`". `%` is the remainder, `!=` is read "is not equal to". |
+| `def secondPoly (n : Nat) : Nat := 2 * n * n + 29` | "`secondPoly n` is 2 · n · n + 29", the polynomial 2n² + 29. `*` is multiplication. |
+
+All together: `isPrime n` is `true` exactly when `n` is at least 2 and no number from 2 up to `n − 1` divides it, which is the school definition of a prime. It finds out by trying every candidate in turn, which is why its comment warns that it is slow for large `n`. For `n` = 0 or 1 the first test, `2 ≤ n`, already fails, so the answer is `false`. You do not write code like this yet; chapter 01 teaches each piece.
+:::
 
 Then open "Check your explanation" below; it is also "00-01 check your explanation" in `chapters/00-the-claim-that-held/HINTS.md`.
 

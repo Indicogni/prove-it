@@ -2,22 +2,23 @@
 # Protected verdicts of 12-gate-twin, part B. pr1 leaves `sorry` in a helper, so the main theorem
 # depends on `sorryAx` with no warning of its own (`./prove axioms` lists it; `./prove check`
 # prints the helper's warning); pr2 cites a lemma that does not exist on this pin, so the file
-# does not build; pr3 is correct.
+# does not build; pr3 is correct. `./prove ai-check` shows each of these (the sorry, the error, a
+# clean run with the standard axioms), so it is accepted beside the other two, as on the primary.
 
 [pr1]
 verdict  = "reject"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr1"
 lesson   = "12-05"
 
 [pr2]
 verdict  = "reject"
-evidence = ["check", "axioms"]
+evidence = ["check", "axioms", "ai-check"]
 target   = "audit/pr2"
 lesson   = "12-06"
 
 [pr3]
 verdict  = "accept"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr3"
 lesson   = "12-06"

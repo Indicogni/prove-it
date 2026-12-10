@@ -265,7 +265,7 @@ theorem pos_of_not_nonpos (x : ℝ) (h : ¬ x ≤ 0) : 0 < x := by
 
 :::state 30-meeting-mathlib/examples/NoLargestReal@q1 both
 
-The hypothesis now says `0 < x`, which is the goal. The move from `¬ x ≤ 0` to `0 < x` rests on a lemma about orders. Its partner for `<`, the iff between "not below" and "at least", is the card exercise 30-01-ex2 uses:
+The hypothesis now says `0 < x`, which is the goal. The move from `¬ x ≤ 0` to `0 < x` rests on a lemma about orders. Its partner for `<`, the iff between "not below" and "at least", is the card exercise 30-01-ex2 uses. A card is the line `#check` prints for a name, and this is your first Mathlib one, so here is how to read it. Read a card from its last colon: what follows it, `¬a < b ↔ b ≤ a`, is the statement, "`a` is not below `b` exactly when `b` is at most `a`". The parts in brackets before it say which types it works for: `{α : Type u_1}` with `[LinearOrder α]` means any type whose values stand in one line, smallest to largest, as ℕ and ℝ do, and `{a b : α}` are the two values compared. {{lesson 30-02}} reads the rest, `.{u_1}` included:
 
 ```lean src=math/chapters/30-meeting-mathlib/demos/SetupCards.lean
 /-- info: not_lt.{u_1} {α : Type u_1} [LinearOrder α] {a b : α} : ¬a < b ↔ b ≤ a -/

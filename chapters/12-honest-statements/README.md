@@ -63,7 +63,7 @@ The kernel checked both. Is `mySort` a verified sort? Is `1 = 2` a theorem? Less
 | 12-05 [E] | The trust ladder | the checks from build to comparator |
 | 12-06 [E] | Audit someone else's proof, then choose your branch | six audit questions; a verdict with evidence; the branches |
 
-Also: `12-review`, three AI items, `12-mx`, and Gate 12 with its twin. Checkpoint CP2 follows.
+Also: `12-review`, three AI items, `12-mx`, and Gate 12 with its twin. On the math lens you may take the twin first; the primary is then your retake. Checkpoint CP2 follows.
 
 ## Run it
 

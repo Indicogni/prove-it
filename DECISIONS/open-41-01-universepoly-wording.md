@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41-01 `demos/UniversePoly.lean`: the `Prop` use is not at `Sort 0`
 
-Status: open (chapter 41 lead, owner of `demos/UniversePoly.lean`). Not blocking: lesson 41-01 works around it. Recorded 2026-12-08 by the 41-01 lesson builder.
+Status: resolved 2026-12-09 (chapter 41 content fixer; see the last section). Before: open: "Request", chapter 41 lead, reword `demos/UniversePoly.lean`. Recorded 2026-12-08 by the 41-01 lesson builder.
 
 ## Evidence
 
@@ -22,3 +22,7 @@ Lesson 41-01 quotes from `UniversePoly.lean` only the `#check twice`, `#check Li
 ## Request
 
 In `demos/UniversePoly.lean` (lead's file; no other lesson quotes these lines today): change the docstring of `twice_not_true` to say that the use is at `α := Prop`, a type on the floor `Type`, and either change the header question or add a use at a proposition (for example `twice (fun h : 2 + 2 = 4 => h) rfl`), then rerun `./prove dev facts --only 41`. Lesson 41-01 needs no change either way.
+
+## Resolution (chapter 41 content fixer, 2026-12-09)
+
+Applied as requested. The docstring of `twice_not_true` now says the use is at `α := Prop`, a type on the floor `Type` (since `Prop : Type`), and that `twiceT` accepts it too. A new use at a proposition, `twice_on_proof : twice (fun h : 2 + 2 = 4 => h) rfl = rfl`, has `α := 2 + 2 = 4` on the floor `Prop` (`Sort 0`), the use `{α : Type}` refuses. The header question now asks which floor each `α` lives on and which use would fail under `{α : Type}`; its answer is the proof use. `lake env lean chapters/41-under-the-hood/demos/UniversePoly.lean` exits 0 with no messages, and `./prove dev facts --only 41` was rerun. Lesson 41-01 needed no change.

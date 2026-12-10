@@ -3,3 +3,5 @@ elaborated: no errors
 chapters/04-the-proof-state/examples/FixedErrors.lean:24:5: warning: Variable name `inviteRule` is not explicitly referenced.
 chapters/04-the-proof-state/examples/FixedErrors.lean:24:37: warning: Variable name `memberRule` is not explicitly referenced.
 goal met: pass  (no sorry; axioms: propext)
+  advice: hypothesis `inviteRule` of `may_view` is never used: check that the hypotheses can all hold together (12-02) (line 24)
+  advice: hypothesis `memberRule` of `may_view` is never used: check that the hypotheses can all hold together (12-02) (line 24)

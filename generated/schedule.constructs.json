@@ -720,7 +720,28 @@
         "Array.push",
         "Array.size"
       ],
-      "text": "`def main : IO Unit`, `IO.println`, standard input (`IO.getStdin`, `IO.FS.Stream.lines`, `String.toNat?`, `List.filterMap`), `Array`, `#[…]`, `a[i]?`, `a[i]!`, `Array.toList`, `List.toArray`, `Array.push`, `Array.size`; `lake new`, `lake build`, `lake exe` (reading only: the registry does not count them)"
+      "text": "`def main : IO Unit`, `IO.println`, standard input (`IO.getStdin`, `IO.FS.Stream.lines`, `String.toNat?`, `List.filterMap`), `Array`, `#[…]`, `a[i]?`, `a[i]!`, `Array.toList`, `List.toArray`, `Array.push`, `Array.size`; `lake new`, `lake build`, `lake exe` (reading only: the registry does not count them); `#[…]` again at 44-02 and `Array.size`, `Array.toList` again at 44-04 (rows of its API table) on mastery-math, whose math-express route no longer takes 09-06 through the closure (44-02 glosses the array literal; Phase 5, open-site-variant-routes)",
+      "also_introduced_in": [
+        {
+          "lesson": "44-02",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "#[…]"
+          ]
+        },
+        {
+          "lesson": "44-04",
+          "paths": [
+            "mastery-math"
+          ],
+          "items": [
+            "Array.size",
+            "Array.toList"
+          ]
+        }
+      ]
     },
     {
       "lesson": "10-01",
@@ -775,7 +796,19 @@
         "ite_eq_right",
         "Nat.dvd_mul_left"
       ],
-      "text": "`ite_eq_left` and `ite_eq_right` (an `if` equals its first branch when the condition holds, its second when it fails), `Nat.dvd_mul_left`, each with a `#check` card"
+      "text": "`ite_eq_left` and `ite_eq_right` (an `if` equals its first branch when the condition holds, its second when it fails), `Nat.dvd_mul_left`, each with a `#check` card; `Nat.dvd_mul_left` again at 10-01 (a `#check` card beside `Nat.dvd_mul_right`) on math-express and mastery-math, whose math-express route skips 11-01 (Phase 5, open-site-variant-routes)",
+      "also_introduced_in": [
+        {
+          "lesson": "10-01",
+          "paths": [
+            "math-express",
+            "mastery-math"
+          ],
+          "items": [
+            "Nat.dvd_mul_left"
+          ]
+        }
+      ]
     },
     {
       "lesson": "11-03",

@@ -174,3 +174,13 @@ Files here changed by the chapter 12 round 4 fixes; details, commands and verdic
 | `node site/build.mjs`; `npm test` | "lint: 0 errors"; the CP1 page has anchors `CP1-st1`, `CP1-st2` and `/x/CP1-st1` redirects to them; 57 pass, 0 fail |
 
 **Still open.** Engine `open-CP1-engine-requests.md` §3 (step lists for checkpoint files in `generated/states/`), so the `EXPLAIN.md` line numbers are read by hand from `./prove goals`, as in CP2.
+
+### Tactic policy text, `▸` and fast-lane lessons (content fixer) · 2026-12-09 · not yet committed
+
+- Reviewer role: content fixer (accepted finding, minor).
+- Finding: `spec/README.md` listed `▸` at 07-02 (it is introduced at 07-03) and said "Not `rw … at`, `rwa` or `funext`", but the grader computes the CP1 policy over the paths that include CP1 (Software, Mathematics, Mathematics express; `Prove.setStep`), which take all of chapters 06 and 07, so it accepts `rw … at`. The covers list and the answer keys cited 01-05 and 02-01 with no fast-lane alternative for Mathematics express.
+- Decision: state what the grader enforces rather than change it (the policy computation is engine code, `tools/**`, not this owner's). Refusing 07-03 and 07-04 on the core paths that teach them would also be artificial; no reference proof uses them, so the Essentials claim ("every graded part uses only lessons that path includes") stays true.
+- Change: `spec/README.md` policy paragraph: the 07-05 policy "on every path that includes this checkpoint"; `rw … at`, `rwa` and `▸` (07-03, not on Essentials) and `funext` (07-04, not on Essentials) are accepted, no proof needs them, so an Essentials learner can finish without them. `spec/twin/README.md` says "on every path that includes the checkpoint". `README.md`: front matter `covers` adds 01-00 and 02-00; "What it covers" adds "(01-00 and 02-00 on the fast lane)" and states the policy as above. `states/2-…/README.md`: on the fast lane, read 01-00 where a wrong answer names 01-05 (the `lesson` field of `ANSWERS.toml` takes one lesson, and the engine prints it as a link). `solutions/…/classify/ANSWERS.md` and `solutions/…/states/2-…/EXPLAIN.md` cite 02-00 and 01-00 beside 02-01 and 01-05.
+- [x] `./prove check --checkpoint 1 --reference` and `--twin` → "0 in starter state, 6 passed, 0 not met", "CP1: passed".
+- [x] `node site/build.mjs` → no error or warning for CP1; the CP1 page shows the new text.
+- Still open: a per-path "revisit" pointer in states tasks (01-00 for fast-lane learners) would need the engine to read the path; not requested here.

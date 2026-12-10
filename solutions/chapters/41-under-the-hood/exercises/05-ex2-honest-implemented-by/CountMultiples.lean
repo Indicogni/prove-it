@@ -10,8 +10,8 @@ The file says nothing about how fast either version is.
 -/
 namespace CountMultiples
 
-/-- The fast version: the number of multiples of 3 below `n`, by a closed formula. Its body may
-use numerals, `+` and `/` only. -/
+/-- The fast version: the number of multiples of 3 below `n`, by a closed formula. Its body is
+arithmetic only: no `if`, no `match`, no recursion. -/
 def countBelowFast (n : Nat) : Nat :=
   -- >>> GAP s1 (definition): the fast count, as a closed formula.
   (n + 2) / 3

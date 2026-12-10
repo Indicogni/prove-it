@@ -1,7 +1,7 @@
 ---
 id: 12-01
 title: A proof is only as good as its statement
-minutes: 37
+minutes: 39
 track: essentials
 branch: spine
 lane: none

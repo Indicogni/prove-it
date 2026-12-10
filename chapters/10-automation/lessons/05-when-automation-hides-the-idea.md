@@ -1,7 +1,7 @@
 ---
 id: 10-05
 title: When automation hides the idea
-minutes: 34
+minutes: 36
 track: essentials
 branch: spine
 lane: none

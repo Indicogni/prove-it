@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-42 Engine requests from the chapter 42 lead
 
-Status: engine requests resolved or ruled 2026-12-09 (Mastery fixes; deferred items listed with estimates in the last section). Before: **open**. Recorded 2026-12-08 by the chapter 42 lead. None is blocking: each has a workaround that the chapter ships now. §1 limits what 42-03's exercises can grade.
+Status: backlog, not a release blocker: §1, §2, §3, §5, §10, §11, §13 deferred by the engine owner, with an estimate ("Engine owner resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 42 lead.
 
 ## 1. Learner files that start with `module`
 

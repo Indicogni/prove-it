@@ -59,7 +59,6 @@ kind: number
 prompt: The proof of `insert_sorted` starts with `induction h`, where `h : Sorted xs` is the hypothesis. How many goals are open after that line?
 answer: {{fact 09-recursion-and-specs/examples/InsertSorted#i1 goals_after}}
 band: exact | Right: one goal per rule of `Sorted`. Induction on a proof asks "which rule built it?", and each rule is a case.
-band: close | Close, but goal counts are exact. Count again, one goal per thing that can have built `h`.
 band: low | Too few. Induction never merges rules: a proof of `Sorted xs` could have come from any of them, so each one is a case of its own. | misc=induct-like-list
 band: high | Too many. Induction on `h` gives one goal per rule, not one per element of the list or per hypothesis. | misc=induct-like-list
 band: other | If you said two, you counted the cases of induction on a list, `[]` and `x :: xs`. If you said four or more, you counted something else again: the elements of a list, or the hypotheses of the rules. This induction is on the proof `h`, and its cases are the rules that can build `h`. | misc=induct-like-list

@@ -12,7 +12,7 @@ A service reports its average latency: the times of `count` requests add up to `
 1. `average_mul` (GAP `g1`): with at least one request, the average times the count is the total. The guard `h` is about the natural number `count`; the denominator is its cast `↑count`, a rational number.
 2. `average_zero` (GAP `g2`): with no requests, the average is `0`.
 3. `average_mul_needs_guard` (GAP `g3`): the law of step 1 without its guard is false. Find an input where it fails, and let Lean evaluate both sides there.
-4. `half_even` (GAP `g4`): when `n` is even, half of `n` computed in `ℕ` and then cast to `ℚ` is the exact half `n / 2`.
+4. `half_even` (GAP `g4`): when `n` is even, half of `n` computed in `ℕ` and then cast to `ℚ` is the exact half `n / 2`. Use `qify` with the evenness fact `h`, as 31-04's `mid_eq_mean` does: a cast of a division in `ℕ` is the division in `ℚ` only when the divisor divides, and `qify [h]` is told that it does. The check requires `qify` in this proof, so a proof without it is refused even if it closes the goal.
 
 `aesop`, `exact?`, `apply?` and `hint` are turned off.
 

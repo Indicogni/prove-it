@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-42 Integrator requests from the chapter 42 lead
 
-Status: **open**. Recorded 2026-12-08 by the chapter 42 lead. Construct rows are proposals (AUTHORING §16.1); lesson builders put the same lists in front matter once the rows exist.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 42 lead.
 
 ## 1. Construct rows
 

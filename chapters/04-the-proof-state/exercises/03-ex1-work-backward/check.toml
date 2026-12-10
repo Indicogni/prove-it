@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: MIT
-# 04-03-ex1: reference `intro hView`, `apply commentRule`, then `· exact hView` and `· exact hVerified`
-# (or `assumption` in each bullet). `trivial` is denied: it would try `assumption` and hide the move.
+# 04-03-ex1: `trivial` is denied: it would try `assumption` and hide the move.
 # Wrong answers the learner walk tried: `exact commentRule` (type mismatch), `apply commentRule`
 # before `intro` (apply-failed: the goal is still an arrow).
 expect     = "sorry comment_of_view comment_of_view_witness"

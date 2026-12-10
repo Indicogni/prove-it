@@ -5,7 +5,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linter.Lint
 /-!
 # DiffsApi
-Core item (math lens) for lesson 46-02: a contributor's small file about the differences of a
+Core item for lesson 46-02: a contributor's small file about the differences of a
 vector in `ℚ³`, `(x, y, z) ↦ (x - y, y - z)`. The kernel of that map is still to be proved, and a
 reviewer will run Mathlib's declaration linters on everything here. What does the file still owe?
 -/

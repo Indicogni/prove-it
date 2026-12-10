@@ -1,7 +1,7 @@
 ---
 id: 06-06
 title: Negating quantified statements
-minutes: 34
+minutes: 38
 track: essentials
 branch: spine
 lane: none

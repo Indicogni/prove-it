@@ -159,15 +159,21 @@ def runVariant (c : Ctx) (k : Corpus) (dir : FilePath) : IO (Option String) := d
   let exe ← if get "iso" == some "true" then isolatedEngine c root else IO.appPath
   -- `touch_worker = "true"` (with `iso`): another process rebuilding the worker during the check,
   -- simulated by bumping the isolated worker's modification time for 3 s in the background
-  if get "touch_worker" == some "true" then
-    let w := (exe.parent.getD ".") / (c.workerExe.fileName.getD "prove-worker")
-    discard <| IO.Process.spawn { cmd := "sh", args := #["-c",
-      s!"i=0; while [ $i -lt 60 ]; do [ -e '{w}' ] && touch '{w}' 2>/dev/null; sleep 0.05; i=$((i+1)); done"] }
+  -- (`touch -c` never creates the file; the loop is killed and awaited before the verdict checks
+  -- and the cleanup, which raced a late `touch` with ENOTEMPTY)
+  let toucher ← if get "touch_worker" == some "true" then
+      let w := (exe.parent.getD ".") / (c.workerExe.fileName.getD "prove-worker")
+      some <$> IO.Process.spawn { cmd := "sh", args := #["-c",
+        s!"i=0; while [ $i -lt 60 ]; do touch -c '{w}' 2>/dev/null; sleep 0.05; i=$((i+1)); done"] }
+    else pure none
   -- `target = "none"`: the command takes no item argument (`my-proofs init`, `dev labs`)
   let tgt := (get "target").getD item
   let r ← runWithTimeout exe.toString (#["--root", root.toString, "--no-color"] ++
       (if tgt == "none" then cmd else cmd.push tgt))
     cwd #[("NO_COLOR", some "1")] 600
+  if let some ch := toucher then
+    ch.kill
+    discard ch.wait
   let out := r.stdout ++ r.stderr
   let code := r.exitCode.getD 99
   let tolerated := ((get "stubbed").map parseList).getD #[] ++ ((get "tolerate").map parseList).getD #[]
@@ -199,6 +205,21 @@ def runVariant (c : Ctx) (k : Corpus) (dir : FilePath) : IO (Option String) := d
     let lf := root / outDirName / s!"{item}.log"
     let text ← if ← lf.pathExists then IO.FS.readFile lf else pure ""
     unless Regex.findStr m text do diffs := diffs.push s!"the raw log does not match /{m}/"
+  -- `log_absent`: a regex the item's raw log must not match (an answer the log must not show)
+  if let some m := get "log_absent" then
+    let lf := root / outDirName / s!"{item}.log"
+    unless ← lf.pathExists do diffs := diffs.push "no raw log was written"
+    if (← lf.pathExists) && Regex.findStr m (← IO.FS.readFile lf) then
+      diffs := diffs.push s!"the raw log matches /{m}/, which must be absent"
+  -- `max_grade_mb`: the clean grading process's peak memory, from the raw log's `peak memory:` line
+  -- (Phase 5: a grader that read `import Mathlib` four times peaked at 22 GB)
+  if let some mb := (get "max_grade_mb").bind String.toNat? then
+    let lf := root / outDirName / s!"{item}.log"
+    let text ← if ← lf.pathExists then IO.FS.readFile lf else pure ""
+    let peak := ((text.splitOn "peak memory: grader ").getD 1 "").takeWhile Char.isDigit |>.toString.toNat?
+    match peak with
+    | some p => if p == 0 || p > mb then diffs := diffs.push s!"the grader's peak memory was {p} MB, more than {mb} MB (or not measured)"
+    | none => diffs := diffs.push "the raw log has no `peak memory: grader` line"
   -- `max_seconds`: the whole run's wall-clock bound (a process that learner code started must
   -- not keep the check waiting)
   if let some ms := (get "max_seconds").bind String.toNat? then

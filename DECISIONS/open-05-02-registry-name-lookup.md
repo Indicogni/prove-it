@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05-02 `{{tactic …}}` and `{{name …}}` resolve nothing against the generated registries
 
-Status: resolved 2026-11-30: registry data by the engine owner, lookups and reference anchors by the site owner (below); the table waits for the integrator or the 05-02 owner. Recorded 2026-11-29 by the lesson builder for 05-02. Same cause as `DECISIONS/open-05-04-site-registry-keys.md`; this file records the evidence found independently and, in the table below, what 05-02 does about it.
+Status: resolved 2026-11-30 ("Chapter applied (chapter 05, 2026-11-30)"). Recorded 2026-11-29 by the lesson builder for 05-02.
 
 ## Evidence
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02-01 A construct token with braces cannot be written in lesson front matter
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); chapter restore confirmed 2026-12-01 by the chapter 02 fixer, round 3 ("Chapter applied", below): **resolved**. Was blocking for 02-01's "lint: 0 errors" (§16.2). Owner: site (`site/lib/md.mjs` `parseFrontMatter`) and engine (the front-matter reader behind `./prove dev gen`), or the integrator (the token's spelling in `chapter.json`). Recorded 2026-12-01 by the 02-01 lesson builder. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
+Status: resolved 2026-12-01 ("Chapter applied (2026-12-01, chapter 02 fixer, round 3)"). Recorded 2026-12-01 by the 02-01 lesson builder.
 
 ## Evidence
 

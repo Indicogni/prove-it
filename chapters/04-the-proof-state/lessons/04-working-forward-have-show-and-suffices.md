@@ -1,7 +1,7 @@
 ---
 id: 04-04
 title: Working forward: have, show and suffices
-minutes: 37
+minutes: 38
 track: essentials
 branch: spine
 lane: none

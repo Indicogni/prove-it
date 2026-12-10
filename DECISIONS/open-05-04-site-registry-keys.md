@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-05-04 The site build cannot resolve `{{name …}}` or `{{tactic …}}` against the generated registries
 
-Status: resolved 2026-11-30: registry data by the engine owner, lookups and reference anchors by the site owner (below); the restore table in `open-05-integration.md` §1 is now a chapter change. Recorded 2026-11-29 by the lesson builder for 05-04. It blocks a clean `node site/build.mjs` for every lesson that uses `{{name …}}` or `{{tactic …}}` (05-03 and 05-04 today), not only this one.
+Status: resolved 2026-11-30 ("Chapter applied (chapter 05, 2026-11-30)"). Recorded 2026-11-29 by the lesson builder for 05-04.
 
 ## Evidence
 

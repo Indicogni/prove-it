@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: MIT
-# 09-01 Stretch (the chapter's only one). Reference: `fun_induction euclid a b with` (08-05);
-# case1 (b = 0, substituted): ⟨Nat.dvd_refl a, Nat.dvd_zero a, fun e ha _ => ha⟩; case2: take
-# ih apart, then Nat.dvd_mod_iff in both directions. `euclid` is by well-founded recursion with
-# an explicit `decreasing_by` through the supplied lemma `rem_lt` (AUTHORING §7.5), so `rfl`
-# cannot unfold it.
+# 09-01 Stretch (the chapter's only one). `euclid` is by well-founded recursion with an explicit
+# `decreasing_by` through the supplied lemma `rem_lt` (AUTHORING §7.5), so `rfl` cannot unfold it.
 expect     = "sorry euclid_isGcd"
 goal       = "pass"
 locked     = ["rem_lt", "euclid_isGcd"]

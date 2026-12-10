@@ -2,10 +2,12 @@
 # 01-03-ex1: the learner writes three function bodies, each a function of type Nat → Nat built
 # from the supplied double, square, average and twice by partial application; no arithmetic.
 # The hidden fragment evaluates each new function at two or three inputs.
-# Reference answers: quadruple = twice double, fourthPower = twice square, halfwayFrom10 =
-# average 10. `fun n => double (double n)` is also accepted.
+# A `fun` that applies the supplied functions is also accepted; `+`, `*`, `/` and `^` are refused,
+# so `fun n => n * n * n * n` cannot stand in for building fourthPower from square and twice.
 # Learner walk (AUDIT-LOG/01.md, 01-03-ex1): see the entry for the verdict lines.
 expect  = "sorry BuildFunctions.quadruple BuildFunctions.fourthPower BuildFunctions.halfwayFrom10"
 goal    = "pass"
 hidden  = "Hidden.lean"
 witness = "none reason=no theorem: the item checks functions by evaluation"
+constructs_deny = ["plus", "times", "div", "pow"]
+constructs_deny_reason = "build each function from double, square, average and twice, with no arithmetic of your own"

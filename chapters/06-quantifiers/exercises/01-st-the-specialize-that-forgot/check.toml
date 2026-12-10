@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # 06-01-st: the step after which no tactic could finish `demos/SpecializeForgets.lean` is
 # `specialize h alice` (anchor s1): it replaces the general `h`, so the goal `canEdit bob` has
-# only `h : canEdit alice`. Reference: `constructor`, `exact h alice`, `exact h bob`.
+# only `h : canEdit alice`.
 # `specialize` is refused so that the learner keeps `h` general.
 expect     = "sorry both_can_edit both_can_edit_witness"
 goal       = "pass"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-11-04-ex2 Require a helper lemma from the `helpers` region
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open request to the engine owner, not blocking. Recorded 2026-12-01 by the chapter 11 fixer, round 2.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-12-01 by the chapter 11 fixer, round 2.
 
 ## Evidence
 

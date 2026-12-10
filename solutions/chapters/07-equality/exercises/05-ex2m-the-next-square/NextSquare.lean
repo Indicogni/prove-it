@@ -33,11 +33,11 @@ theorem next_square (n : Nat) : (n + 1) * (n + 1) = n * n + 2 * n + 1 := by
 theorem add_le_add_int (a b c d : Int) (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
   calc a + c
       ≤ b + c := by
-        -- >>> GAP g5 (core): raise the first term; this link needs one of the two hypotheses.
+        -- >>> GAP g5 (core): linear, with a hypothesis in the context: the arithmetic tactic.
         omega
         -- <<< GAP g5
     _ ≤ b + d := by
-        -- >>> GAP g6 (core): raise the second term with the other hypothesis.
+        -- >>> GAP g6 (core): linear again, with the other hypothesis in the context.
         omega
         -- <<< GAP g6
 

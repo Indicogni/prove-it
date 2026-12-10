@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-45 Requests from the chapter 45 lead to the integrator
 
-Status: open question (integrator). None is blocking: each section names what the chapter ships with now. Recorded 2026-12-08 by the chapter 45 lead.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 45 lead.
 
 ## 1. Two `requires` entries that change the `mastery-math` path through math-express
 

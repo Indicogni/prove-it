@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP4 engine, CI, site and integrator requests from the CP4 builder
 
-Status: engine sections resolved or deferred 2026-12-09 (see the last section). Before: open (§3 resolved by the site owner 2026-12-09; engine owner and site owner: §5; checkpoint owner or curriculum owner: §6 and §7; engine owner: §8; chapter 43 and 45 owners: §9). §1 and §2 are resolved by the CP4 master fixer (2026-12-09), with the engine owner to review the engine half (`AUDIT-LOG/engine.md`); §4 is a check with nothing to do. Nothing open blocks a learner's checkpoint verdict. Recorded 2026-12-09 by the CP4 builder; §6 to §9 added by the CP4 master fixer.
+Status: backlog, not a release blocker: §5 (facts for checkpoint attempts, engine, about 25 lines) deferred; the parts' times wait for a timed pilot ("Engine owner resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-09 by the CP4 builder; §6 to §9 added by the CP4 master fixer.
 
 ## 1. A checkpoint's `software/` and `math/` parts are alternatives (engine owner)
 

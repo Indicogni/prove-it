@@ -280,7 +280,7 @@ No. The argument never counts anything, so it works for every type. With one ele
 
 The proof is a negation, built as in {{lesson 05-03}}: assume, derive `False`. That is why commit b's answer was none.
 
-**Other diagonals.** The same argument works for Boolean tests `α → Bool` in place of sets, and it needs two small facts. An equation between two functions gives an equation at each point: apply both sides to the point, with `congrArg` ({{lesson 07-02}}). And a Boolean is never its own negation; `!b`, read "not b", flips it ({{lesson 01-02}}, or {{lesson 01-00}} on the fast lane).
+**Other diagonals.** The same argument works for Boolean tests `α → Bool` in place of sets, and it needs two small facts. An equation between two functions gives an equation at each point: apply both sides to the point, with `congrArg` ({{lesson 07-02}}). And a Boolean is never its own negation; `!b`, read "not b", flips it ({{lesson 01-02}}, or {{lesson 02-00}} on the fast lane).
 
 ```lean
 /-- Two tests that are equal as functions give the same answer at 3. If `p 3 = true`, what is

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-40 M43 states as false a behaviour lesson 40-02 shows to be true
 
-Status: open (integrator: `site/misconceptions/M43.json`, global data). Recorded 2026-12-08 by the chapter 40 fixer. Not blocking.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the chapter 40 fixer.
 
 ## Evidence
 

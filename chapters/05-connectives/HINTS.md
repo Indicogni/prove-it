@@ -231,7 +231,7 @@ The full solution is `solutions/chapters/05-connectives/exercises/04-ex1-two-dir
 `suspended_cannot_edit` asks about every role at once, and `canEdit r Status.suspended` does not compute while `r` is unknown. In `can_edit_iff`, `case mp` knows the user can edit and must show the account is active and the role may edit while active; `case mpr` knows that and must show the user can edit.
 
 ### 05-04-ex2 hint 2
-Split on what is unknown with `cases` (05-02): the role in the first theorem, the status in each GAP of the second. After a split every goal is about known constructors, so `canEdit` computes. When the same move fits every goal a split made, `<;>` runs it on all of them. A suspended case has an impossible hypothesis: an equation between two different constructors, which `nomatch` closes like a proof of `False`.
+Split on what is unknown with `cases` (05-02): the role in the first theorem, the status in each GAP of the second. After a split every goal is about known constructors, so `canEdit` computes. When the same move fits every goal a split made, `<;>` runs it on all of them. A suspended case has an impossible hypothesis: an equation between two different constructors, which `nomatch` closes like a proof of `False`. In `case mp` the hypothesis is `h : canEdit r Status.suspended = true`, and `r` is still unknown; "Missing cases" with a lone `_` means `nomatch` cannot see the clash until you split on `r` too (05-04, "An impossible equation").
 
 ### 05-04-ex2 hint 3
 The first GAP is one line that starts `cases r <;>`. In `case mp` the active case is `exact ⟨rfl, h⟩`, and the suspended case first splits on `r`. In `case mpr` the active case is `exact h.2`, and the suspended case is one line that starts `exact nomatch`.

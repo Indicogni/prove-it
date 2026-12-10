@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-02 Lesson 10-02 (deciders): constant links, lesson links and deviations from the brief
 
-Status: resolved 2026-12-01 by the chapter 10 fixer (round 3, below): §1 and the open rows of §4 are applied; no open request. Not blocking: every item passes today, and the lesson builds with no 10-02 error. Recorded 2026-12-01 by the 10-02 lesson builder. The lesson does not edit `chapter.json`, `figures/figures.json`, the README or the lead's demos. Site requests resolved 2026-12-01 by the site owner (5; a note under each).
+Status: resolved 2026-12-01 ("Chapter fixer round 3 (2026-12-01): resolved"). Recorded 2026-12-01 by the 10-02 lesson builder.
 
 ## 1. `{{name}}` for the 10-02 constants
 

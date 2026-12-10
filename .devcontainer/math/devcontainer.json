@@ -3,10 +3,13 @@
 //
 // The math dev container (AUTHORING §13.10): the core container plus the Mathlib build cache for
 // math/ (scripts/get-tools.sh --math runs `lake exe cache get` there). Use it for chapters 30-36 and 46.
-// Machine size: the design-time measurements are about 7.3 GB for math/.lake after the cache download
-// and up to about 6.9 GB peak memory for one `import Mathlib` file (AUTHORING §2.5). These
-// hostRequirements are set from those figures and must be re-set from generated/env.json once
-// `./prove dev facts --env` has measured them on a clean runner (AUTHORING §9.6).
+// Machine size: about 7.3 GB for math/.lake after the cache download. Peak memory of one check of an
+// `import Mathlib` item (Phase 5 re-measure, 2026-12-09, `./prove doctor` on 30-01-ex1): worker
+// 7.2 GB, clean grader 7.0 GB (it was 22 GB before the grader read the imports once), most of it
+// the same mapped .olean files; with the editor's Lean server (about 4 GB of its own) that is about
+// 11 GB, so 16 GB is enough. `./prove doctor` measures this on the machine and warns below it.
+// Re-set these from generated/env.json once `./prove dev facts --env` has measured them on a clean
+// runner (AUTHORING §9.6).
 // No added capabilities, no seccomp changes, no forwarded ports, no `curl | bash`.
 {
   "name": "Prove It (Lean 4 + Mathlib)",

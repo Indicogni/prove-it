@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site The Mastery review's site items: what changed, and three questions
 
-Status: open (owner: §2.1; checkpoint and curriculum owners: §2.2; integrator: §2.3). The site items are applied (§1). Recorded 2026-12-09 by the site owner.
+Status: open: "2. Questions", owner, CP2 on the Mathematics express route of Mastery. Recorded 2026-12-09 by the site owner.
 
 ## 1. Applied
 

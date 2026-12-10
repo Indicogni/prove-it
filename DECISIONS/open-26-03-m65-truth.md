@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-26-03 The truth text of M65 (owner of `site/misconceptions/`)
 
-Status: open request (misconception owner). Not blocking. Recorded 2026-12-02 by the chapter 26 fixer, round 1; requested truth revised by the fixer, round 2 (the round-1 wording, "can use only the claim", was itself imprecise: the context also holds `hs`).
+Status: resolved 2026-12-02 ("Integrator, branch fixes (2026-12-02)"). Recorded 2026-12-02 by the chapter 26 fixer, round 1; requested truth revised by the fixer, round 2 (the round-1 wording, "can use only the claim", was itself imprecise: the context also holds `hs`).
 
 ## Evidence
 

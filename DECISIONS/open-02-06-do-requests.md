@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02-06 Lesson 02-06 (`do`, `Option`, `Except`, `StateM`): registry, schedule and site requests
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); open. Section 1 extends the **blocking** registry request in `open-02-registry.md`; sections 2 to 5 are not blocking. Recorded 2026-12-01 by the 02-06 lesson builder. Site requests resolved 2026-12-01 by the site owner (4, 5; a note under each).
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-12-01 by the 02-06 lesson builder.
 
 ## 1. One more construct row: `doIfProp` (engine and integrator; blocking with `open-02-registry.md`)
 

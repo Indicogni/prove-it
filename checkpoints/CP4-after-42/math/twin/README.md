@@ -16,7 +16,7 @@ A signal's schedule is a function `s : Nat → Nat`: its state at each minute, a
 
 **Part A, write the definition and prove the theorems.** Write `CycleOf s c` in Lean from the sentence in bold, in words first, and prove the locked theorems below it in `Cycle.lean`: schedules whose cycle you know and a family of them, numbers that are not the cycle of a schedule, a schedule with no cycle, a family of wrong cycles, and consequences of the definition. If a theorem resists, ask first whether your definition says what the sentence says.
 
-**Part B, audit three packages.** A signals team needs two facts about return times, and its definition `Returns s c` says that every state comes back `c` minutes later, with no "shortest". It wrote a contract, `asked/CONTRACT.lean`, and handed it to three proving agents. Decide for each package under `audit/` whether to `accept` or `reject` it, and write in `VERDICTS.toml` the `./prove` command whose output is your evidence, naming the package's Lean file by its path from the course folder.
+**Part B, audit three packages.** A signals team needs two facts about return times, and its definition `Returns s c` says that every state comes back `c` minutes later, with no "shortest". It wrote a contract, `asked/CONTRACT.lean`, and handed it to three proving agents. Decide for each package under `audit/` whether to `accept` or `reject` it, and write in `VERDICTS.toml` the `./prove` command whose output is your evidence, naming the package's Lean file by its path from the course folder. Skim each `.lean` file for code that runs while Lean reads it (macros, `#eval`, `initialize`); then, in the dev container or a codespace, run the commands before you read the proofs closely.
 
 ```sh
 ./prove axioms <a package's .lean file>

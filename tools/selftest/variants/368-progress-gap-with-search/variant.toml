@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a GAP whose answer holds a refused search tactic is not counted done; the progress line says what to put in its place"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+exit    = 1
+message = 'progress: g1: replace `exact\?` with the line it prints; g2, g3 still have their GAP markers'
+absent  = 'g1 done'
+owner   = "CLI"

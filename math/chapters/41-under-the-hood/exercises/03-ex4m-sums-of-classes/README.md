@@ -1,6 +1,6 @@
 ---
 id: 41-03-ex4m
-tier: core
+tier: stretch
 minutes: 12
 lesson: 41-03
 ---
@@ -14,6 +14,8 @@ lesson: 41-03
 1. Write the body of `add3` (region `s1`) with `Quotient.lift₂`, the two-argument lift lesson 41-03 showed for `add5`.
 2. Prove `add3_mk` (what `add3` gives on two classes of integers) and `two_add_two` (one sum that wraps past 3, and one through a negative member).
 3. Prove `add3_assoc`: adding classes is associative. Its `x`, `y` and `z` are classes, not yet classes of named integers.
+
+Each equation of classes becomes, after `apply Quotient.sound` and a `show`, an equation of remainders such as `(a + b) % 3 = (a' + b') % 3`. `omega` finishes every remainder equation here; `norm_num` is not imported, and a lemma such as `Int.add_assoc` is refused as not introduced.
 
 Every proof must stay within `propext` and `Quot.sound`. `aesop`, `exact?`, `apply?`, `hint` and `decide` are turned off for this item. If a locked theorem will not go through, change the definition, not the theorem.
 

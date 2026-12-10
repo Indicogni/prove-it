@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-45 The careful-claims page and its lint (site owner, integrator)
 
-Status: open question (site owner, integrator). Not blocking for the chapter build; blocking for chapter 45's release review if nothing replaces it. Recorded 2026-12-08 by the chapter 45 lead.
+Status: open: "Fixer round 3 (2026-12-09, chapter 45 fixer): §12.8 rows to amend (owner)", owner, amend four §12.8 rows to the wording the lessons now use; chapter 45 release review waits on it. Recorded 2026-12-08 by the chapter 45 lead.
 
 **Evidence.** AUTHORING §12.8: "`site/pages/claims.md` holds the approved wording, and the lint checks that any mention of these topics uses it". `site/pages/` holds `coverage.md`, `start.md` and `workbench.md`; there is no `claims.md`. `site/lib/lint.mjs` has the overclaim lint of §12.7 (`OVERCLAIM`, which refuses "AI proved"), but no check on the topics of §12.8 (Fermat's Last Theorem, AlphaProof, Aristotle, benchmark scores, PFR, the Equational Theories Project). Lessons 45-01 and 45-05 are built on exactly these topics, and 42-05 and 36-05 mention some of them.
 

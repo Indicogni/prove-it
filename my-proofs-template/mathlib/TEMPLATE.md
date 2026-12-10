@@ -3,9 +3,20 @@
 
 This folder holds your own theorems: a claim from your code, your coursework or your research, stated and proved in Lean. The course asks for one at each milestone (`MILESTONES.md`).
 
-## It is private
+## It is private, and how to back it up
 
-`math/my-proofs/` is gitignored, so `git` never commits it. Keep it that way. If you want a history of it, create a **private** repository from an export (below), never a public fork: a fork of a public repository is public. Do not paste its contents, customer data or unpublished research into third-party services.
+`math/my-proofs/` is gitignored, so `git` never commits it to your copy of the course, and it cannot land in a public repository by accident. Keep it that way. Do not paste its contents, customer data or unpublished research into third-party services.
+
+Where each part of your work is saved (the same table as `START.md`, "Where your work is saved"):
+
+| What | Where it lives | How it is saved |
+|---|---|---|
+| Exercise, gate and checkpoint files you edit | the course folder | commit and push them to your private copy of the course |
+| Your own theorems | this folder | gitignored; back it up with `./prove my-proofs export --math <dir>` into its own private repository (below) |
+| Your EXPLAIN IT notes | `NOTES.md` in each chapter folder | gitignored; copy them into `math/my-proofs/notes/` before you export |
+| Your progress and logs | `.prove-out/` and your browser | not saved anywhere else |
+
+To back this folder up: copy each chapter's `NOTES.md` into `math/my-proofs/notes/` (for example `math/my-proofs/notes/05.md`); run `./prove my-proofs export --math ../my-proofs-backup`, which writes your `.lean` and `.md` files to a new folder outside the course; create a new, empty, **private** repository on GitHub; then, in the new folder, `git init`, `git add -A`, `git commit -m "My proofs"`, `git remote add origin <your private repository's URL>` and `git push -u origin main`. For a later backup, export into a new, empty folder, copy its files over the backup's folder, then commit and push there. Never use a public fork: a fork of a public repository is public.
 
 ## Working here
 
@@ -21,7 +32,7 @@ If your milestones 1 to 5 are in `my-proofs/` (the core folder), copy your claim
 
 ## Taking it with you
 
-`./prove my-proofs export --math <dir>` writes a standalone Lake project to `<dir>` (outside the course): the course's `lean-toolchain`, the `lakefile.toml` from `export/` (it requires Mathlib at the course's tag), and your `.lean` files under `MyProofs/`. Then:
+`./prove my-proofs export --math <dir>` writes a standalone Lake project to `<dir>` (outside the course): the course's `lean-toolchain`, the `lakefile.toml` from `export/` (it requires Mathlib at the course's tag), your `.lean` files under `MyProofs/`, and a `.gitignore` that keeps Lake's build folder `.lake/` (several GB with Mathlib) out of git, so `git add .` after `lake build` commits only your files. Then:
 
 ```sh
 cd <dir>

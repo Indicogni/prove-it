@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: `Classical.choice` that reaches a locked theorem through a helper names the helper, its line and the step in it that brings it in, with no generic `by_cases` list and no lesson pointer"
+item    = "05-gate"
+file    = "DeMorgan.lean"
+command = "check"
+exit    = 1
+message = 'axioms: `not_or_split` uses `split_helper` \(line 11\), whose proof brings in classical reasoning .*; in `split_helper` it comes from `by_cases` \(line 12\)'
+absent  = 'revisit|Classical\.em'
+owner   = "GRADE"

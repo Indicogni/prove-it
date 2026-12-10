@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01 Construct schedule and cap: what chapter 01 needs from the integrator (round 2)
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); item 5 resolved 2026-12-01 by the owner (DECISIONS/0006 #3); otherwise open question (integrator; the site owner for the lint items 2 and 3). **Blocking** for chapter 01's "lint: 0 errors" (§16.2). Recorded 2026-12-01 by the chapter 01 fixer (round 2). Builds on `open-01-02-construct-count.md`, `open-01-03-front-matter-constructs.md`, `open-01-04-front-matter-constructs.md`, `open-01-06-construct-count.md`, `open-01-integrator-requests.md` §7 and `open-01-construct-rows.md`; one file so that one change can settle them together. Site requests resolved 2026-12-01 by the site owner (Request; a note under each).
+Status: resolved 2026-12-01 ("Integrator resolution (2026-12-01)"). Recorded 2026-12-01 by the chapter 01 fixer (round 2).
 
 ## Evidence
 

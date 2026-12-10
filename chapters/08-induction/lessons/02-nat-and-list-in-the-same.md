@@ -1,7 +1,7 @@
 ---
 id: 08-02
 title: Nat and List in the same lesson
-minutes: 38
+minutes: 39
 track: essentials
 branch: spine
 lane: none

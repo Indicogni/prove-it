@@ -184,7 +184,7 @@ Each symbol names a function or a predicate. `∣` (read "divides", typed `\mid`
 #check ite
 ```
 
-`Dvd.dvd a b` is "a divides b", for any type with a `Dvd` instance; `ite c t e` is "if `c` then `t` else `e`", for a condition with a `Decidable` instance ({{lesson 03-01}}), and in a file that opens `Classical` (or inside the `classical` tactic), every proposition has one; `HAdd.hAdd` (its card is in the same file) adds two values whose types may differ. The braces and square brackets are the implicit arguments of {{lesson 01-04}} and the instance arguments of {{lesson 02-05}}, which the elaborator fills in. `.{u}`, `.{u_1}` and `Sort u` name universe levels ({{lesson 41-01}}), and `@[reducible]` and `@[implicit_reducible]` below are transparency settings ({{lesson 41-04}}); you can read past both here. Three of the constants are short definitions (`demos/BehindTheSymbols.lean`):
+`Dvd.dvd a b` is "a divides b", for any type with a `Dvd` instance; `ite c t e` is "if `c` then `t` else `e`", for a condition with a `Decidable` instance ({{lesson 03-01}}), and in a file that opens `Classical` (or inside the `classical` tactic), every proposition has one; `HAdd.hAdd` (its card is in the same file) adds two values whose types may differ. The braces and square brackets are the implicit arguments of {{lesson 01-04}} (or {{lesson 01-00}} on the fast lane) and the instance arguments of {{lesson 02-05}}, which the elaborator fills in. `.{u}`, `.{u_1}` and `Sort u` name universe levels ({{lesson 41-01}}), and `@[reducible]` and `@[implicit_reducible]` below are transparency settings ({{lesson 41-04}}); you can read past both here. Three of the constants are short definitions (`demos/BehindTheSymbols.lean`):
 
 ```lean
 /--

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-25-01 Mutation probes: dotted implementation names and several binders
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (engine owner). Not blocking: 25-01-ex2 ships the workaround below. Recorded 2026-12-01 by the 25-01 lesson builder.
+Status: backlog, not a release blocker: §3 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the 25-01 lesson builder.
 
 ## 1. A dotted `impl` name is not forbidden in the learner's statement
 

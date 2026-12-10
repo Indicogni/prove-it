@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-43-05: `ai-check` cannot judge an honest file that declares its own tactic
 
-Status: ruled 2026-12-09 (engine owner): deferred (see the last section). Before: not blocking (engine owner). Filed by the 43-05 lesson builder, 2026-12-08.
+Status: resolved 2026-12-09 ("Engine owner resolution (Mastery fixes, 2026-12-09)"). Filed by the 43-05 lesson builder, 2026-12-08.
 
 ## Evidence
 

@@ -1,7 +1,7 @@
 ---
 id: 10-01
 title: "`simp` is `rw` in a loop with a stopping rule"
-minutes: 37
+minutes: 39
 track: essentials
 branch: spine
 lane: none
@@ -9,7 +9,7 @@ for_paths: []
 experimental: false
 explain: proof
 introduces: [simp, simp (only), simp?, simp_all]
-constructs: [attr-simp, List.length_cons, List.length_nil, List.length_singleton, Nat.gcd, Nat.gcd_zero_left, Nat.gcd_zero_right, Nat.gcd_mul_right_right, Nat.dvd_mul_right]
+constructs: [attr-simp, List.length_cons, List.length_nil, List.length_singleton, Nat.gcd, Nat.gcd_zero_left, Nat.gcd_zero_right, Nat.gcd_mul_right_right, Nat.dvd_mul_right, Nat.dvd_mul_left]
 requires: []
 lens: both
 lab: proof-theater
@@ -216,9 +216,13 @@ And the gcd lemmas, with one more you meet later in this lesson:
 /-- info: Nat.dvd_mul_right (a b : Nat) : a ∣ a * b -/
 #guard_msgs in
 #check Nat.dvd_mul_right
+
+/-- info: Nat.dvd_mul_left (a b : Nat) : a ∣ b * a -/
+#guard_msgs in
+#check Nat.dvd_mul_left
 ```
 
-Read `.{u} {α : Type u}` as "for a list of any element type": the braces are implicit arguments ({{lesson 01-04}}, or {{lesson 01-00}} on the fast lane), and `.{u}` is a universe level, which {{lesson 41-01}} explains. `∣` is read "divides".
+`Nat.dvd_mul_left` is the mirror of `Nat.dvd_mul_right`, with the factor on the other side; {{lesson 11-01}} uses it, and on paths that skip 11-01 this is where you meet it. Read `.{u} {α : Type u}` as "for a list of any element type": the braces are implicit arguments ({{lesson 01-04}}, or {{lesson 01-00}} on the fast lane), and `.{u}` is a universe level, which {{lesson 41-01}} explains. `∣` is read "divides".
 :::
 
 A suggestion is a starting point, not the answer. Paste the retry log suggestion back as a line of your proof, and Lean itself names a lemma the pasted call did not use (`demos/SimpShrink.lean`):

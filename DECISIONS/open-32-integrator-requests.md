@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-32 What chapter 32 needs from the integrator, the engine owner and the site owner
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open; ask also that `Function.cantor_surjective` and `Function.cantor_injective` stay **unregistered**: 32-03-ex2 asks the learner to prove Cantor's theorem, and check 12 refuses the library name only while no row introduces it (the hook shows it through a `#check` demo, not `{{name …}}`). §2 and §3 are **blocking** for §16.2 (every reference solution must pass check 12); §1 is a wording fix in global files the chapter may not edit, and **blocking for §12 accuracy** (the M54 callout renders a false global truth until it lands); §4 is not blocking (the demos use `error unclassified <text>`); §5 to §7 are records; §8 is a site request, not blocking. §9 to §11 (gate builder) are engine and CI requests, not blocking. §12 to §16 (fixer round 1, 2026-12-02) and §17 (fixer round 2) are engine, generator and integrator requests, not blocking. Recorded 2026-12-01 by the chapter 32 lead.
+Status: resolved 2026-12-08 ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-01 by the chapter 32 lead.
 
 ## 1. On this pin, `Set α` is a one-field structure, not `α → Prop` (integrator, owner wording) — blocking for §12 accuracy
 

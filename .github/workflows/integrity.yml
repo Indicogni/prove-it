@@ -87,3 +87,7 @@ jobs:
       - name: No answers in shipped checkpoint check.toml comments
         if: ${{ !cancelled() }}
         run: node scripts/ci/answer-leak-lint.mjs
+
+      - name: Checkpoint states line-number answers still point at their line
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/checkpoint-lines.mjs

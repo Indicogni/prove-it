@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a hidden check with a `-- @msg` tag prints the course's words in place of its source, with the evaluated sides"
+item    = "05-02-ex5"
+file    = "Sides.lean"
+command = "check"
+verdict = "fail"
+exit    = 1
+check   = "hidden-checks"
+message = 'a hidden check failed: triangle 0 must be 0: the sum of no numbers \(`triangle 0` evaluated to 1; expected 0\)'
+absent  = 'is false for your answer|triangle 0 == 0'
+owner   = "GRADE"

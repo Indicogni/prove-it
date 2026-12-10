@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: MIT
 # 02-00-ex1: the learner writes one function body, never a proof. The hidden fragment evaluates it.
-# Reference: ⟨z.re * w.re - z.im * w.im, z.re * w.im + z.im * w.re⟩.
 # Learner walk: `+ z.im * w.im` in the real part fails the first hidden check (i ⋅ i would be 1);
 # the imaginary part written z.re * w.im - z.im * w.re fails the fourth ((1 + 2i)(3 + 4i)).
 expect  = "sorry GaussMul.GaussInt.mul"

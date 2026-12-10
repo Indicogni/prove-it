@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a file outside an item whose theorem never uses a hypothesis passes with an advice line after the verdict (12-02)"
+item    = "05-01-ex1"
+command = "check"
+target  = "chapters/05-selftest/demos/UnusedHyp.lean"
+dest    = "chapters/05-selftest/demos"
+exit    = 0
+message = 'goal met: pass.*\n  advice: hypothesis `hBig` of `small` is never used: check that the hypotheses can all hold together \(12-02\)'
+owner   = "CLI"

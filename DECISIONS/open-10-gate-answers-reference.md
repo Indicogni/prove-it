@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10 `--reference` grades a protected `ANSWERS.toml` as if it were the learner's
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); restore table applied 2026-12-01 by the chapter 10 fixer (round 3, below); no open request. Not blocking: Gate 10 and its twin ship their protected
+Status: resolved 2026-12-01 ("Chapter fixer round 3 (2026-12-01): restore table applied").
 answers without the `lesson` field and with a single string, and `--reference` passes. Recorded
 2026-12-01 by the chapter 10 gate builder. The chapter does not edit `tools/`.
 

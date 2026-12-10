@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-10-05 Lesson 10-05: rows it waits on, deviations from the brief, restore table
 
-Status: integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §4 resolved 2026-12-01 by the chapter 10 fixer (round 3, below); no open request. Not blocking: the rows of §1 landed and the four Lean items of 10-05 pass `--reference`. Recorded 2026-12-01 by the 10-05 lesson builder. The lesson does not edit `chapter.json`, `figures.json`, the lead's demos, `tools/` or `site/`.
+Status: resolved 2026-12-01 ("Chapter fixer round 3 (2026-12-01): resolved"). Recorded 2026-12-01 by the 10-05 lesson builder.
 
 ## 1. Rows the reference solutions wait on
 

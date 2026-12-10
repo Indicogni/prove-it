@@ -5,3 +5,7 @@ chapters/43-macros/examples/OverrideState.lean:26:19: warning: Variable name `a`
 chapters/43-macros/examples/OverrideState.lean:26:21: warning: Variable name `b` is not explicitly referenced.
 chapters/43-macros/examples/OverrideState.lean:26:44: warning: Variable name `hb` is not explicitly referenced.
 goal met: pass  (no sorry; axioms: propext, Quot.sound)
+  advice: hypothesis `n` of `after` is never used: check that the hypotheses can all hold together (12-02) (line 21)
+  advice: hypothesis `a` of `after_sum` is never used: check that the hypotheses can all hold together (12-02) (line 26)
+  advice: hypothesis `b` of `after_sum` is never used: check that the hypotheses can all hold together (12-02) (line 26)
+  advice: hypothesis `hb` of `after_sum` is never used: check that the hypotheses can all hold together (12-02) (line 26)

@@ -138,8 +138,16 @@ if [ "$want_gitleaks" = 1 ]; then
   echo "get-tools: gitleaks $(lock gitleaks.version) in .tools/bin/"
 fi
 
+# ./prove finds elan by itself; the line below puts `lake` and `lean` on PATH in every new terminal
+case "$(basename "${SHELL:-sh}")" in
+  zsh) profile="~/.zprofile" ;;
+  bash) if [ "$(uname -s)" = Darwin ]; then profile="~/.bash_profile"; else profile="~/.bashrc"; fi ;;
+  *) profile="~/.profile" ;;
+esac
 case ":$PATH:" in
   *":$elan_home/bin:"*) ;;
-  *) echo "get-tools: add elan to your PATH: export PATH=\"$elan_home/bin:\$PATH\"" ;;
+  *) echo "get-tools: to have lean and lake in every new terminal, add this line to $profile:"
+     echo "  export PATH=\"$elan_home/bin:\$PATH\""
+     echo "get-tools: (for this terminal only, run the same line now)" ;;
 esac
 echo "get-tools: done. Next: ./prove doctor"

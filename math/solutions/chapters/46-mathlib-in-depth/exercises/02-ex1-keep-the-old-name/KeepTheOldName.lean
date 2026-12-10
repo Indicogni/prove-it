@@ -5,7 +5,7 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.Linter.Lint
 /-!
 # KeepTheOldName
-Warm-up item (code lens) for lesson 46-02. A pull request renames the parity check of four-bit
+Warm-up item for lesson 46-02. A pull request renames the parity check of four-bit
 words from `parity` to `parityCheck`, a name that says what the map is for. Files written before
 the rename still say `parity`. Keep that name working for them, to Mathlib's standard: what must
 the old name carry so that their authors learn the new one?

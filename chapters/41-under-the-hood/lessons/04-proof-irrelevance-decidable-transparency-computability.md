@@ -325,7 +325,20 @@ theorem dvd_mul (k : Nat) : Divides 3 (3 * k) := ⟨k, rfl⟩
 
 ### Why `rfl` fails on `gcdSub`
 
-{{lesson 09-03}} or {{lesson 33-02}}, whichever your path took, defined a gcd by subtraction and proved that it stops. A definition by well-founded recursion recurses on that proof of stopping, not on a constructor. Reducing it means taking the proof apart, which can get stuck at an axiom ({{lesson 41-03}}'s well-founded footprint) or cost a great deal of computation, so Lean marks it irreducible and publishes equation lemmas instead. A `#guard` test, which runs the compiled program, passes.
+Here is `gcdSub` ({{lesson 09-03}}, if your path took it); `euclid` of {{lesson 33-02}} has the same shape; each demo carries both:
+
+```lean
+/-- Subtract the smaller number from the larger until one of them is 0. -/
+def gcdSub (a b : Nat) : Nat :=
+  if a = 0 then b
+  else if b = 0 then a
+  else if a < b then gcdSub a (b - a)
+  else gcdSub (a - b) b
+termination_by a + b
+decreasing_by all_goals omega
+```
+
+Lean accepted it only with a measure, `a + b`, proved to shrink at each call: **well-founded recursion**, which recurses on that proof, not on a constructor. Reducing it means taking the proof apart, which can get stuck at an axiom ({{lesson 41-03}}'s well-founded footprint) or cost a great deal of computation, so Lean marks it irreducible and publishes equation lemmas instead.
 
 :::fold Write something before opening: `#guard gcdSub 12 18 == 6` passes. Does `rfl` prove `gcdSub 12 18 = 6`?
 No (`demos/GcdSubStuck.lean`): the seal stops it, not the arithmetic.
@@ -340,7 +353,7 @@ example : gcdSub 12 18 = 6 := rfl
 :::read-the-error 41-under-the-hood/demos/GcdSubStuck
 - Lean underlines `rfl`, on line {{fact 41-under-the-hood/demos/GcdSubStuck first_error_line}}.
 - "`rfl` has type `?m.1 = ?m.1`": `rfl` proves "something equals itself", and `?m.1` is a placeholder for that something, to be filled from the goal.
-- "but is expected to have type `gcdSub 12 18 = 6`": to fill `?m.1`, the sides must be the same term up to unfolding. The message reports only a mismatch, not that the sides differ; here `gcdSub` was not allowed to unfold.
+- "but is expected to have type `gcdSub 12 18 = 6`": to fill `?m.1`, the sides must be the same term up to unfolding. It reports a mismatch, not that the sides differ: `gcdSub` was not allowed to unfold.
 - The fix is the published equation, as the fold below shows.
 :::
 
@@ -364,7 +377,7 @@ example : gcdSub 0 6 = 6 := by
   rfl -- @at e2
 ```
 
-After the rewrite the goal is {{goals 41-under-the-hood/demos/GcdSubByEquation@e1}}, and `rfl` evaluates the `if` on a closed condition. Without the rewrite, `rfl` failed on the same goal (`demos/GcdSubZeroStuck.lean`): the rewrite opened the one step `rfl` was not allowed to open.
+After the rewrite the goal is {{goals 41-under-the-hood/demos/GcdSubByEquation@e1}}, and `rfl` evaluates the `if` on a closed condition. Without the rewrite, `rfl` failed on the same goal (`demos/GcdSubZeroStuck.lean`): the rewrite opened the one step `rfl` was not allowed to open. The same file does it for `euclid`: `euclid.eq_1` states `euclid a b = if b = 0 then a else euclid b (a % b)`, and `rw [euclid.eq_1]` then `rfl` proves `euclid 6 0 = 6`, where `rfl` alone fails, as it does on `euclid 12 18 = 6` in `demos/GcdSubStuck.lean`.
 :::
 
 :::misconception M93 src=chapters/41-under-the-hood/demos/GcdSubStuck.lean

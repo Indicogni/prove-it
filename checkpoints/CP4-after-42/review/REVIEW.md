@@ -15,7 +15,7 @@ A pressure gauge keeps its readings in a ring of `n + 1` slots. A write goes int
 
 A teammate opened a pull request that adds `latest`. Read `PR.md` for their description. Then review it: run the tools before you read closely, and judge the claim by what the types and the proofs cover, not by whether the file builds.
 
-The teammate's `latest` sits in a GAP region marked `-- @shipped`: it is the teammate's text, and the GAP marker says that you have not judged it yet. Under it is the ticket's acceptance check, `latest_write`, whose proof is a GAP for you. The ring library above it, with `succ`, `pred` and `pred_succ`, is the team's and is not part of the pull request.
+The teammate's `latest` sits in a GAP region marked `-- @shipped`: it is the teammate's text, and the `-- GAP` comment at the end of its line says that you have not judged it yet (while a region still has a line ending in `-- GAP`, the check counts it as unfinished). Under it is the ticket's acceptance check, `latest_write`, whose proof is a GAP for you. The ring library above it, with `succ`, `pred` and `pred_succ`, is the team's and is not part of the pull request.
 
 1. Run the check and read every message:
 
@@ -27,7 +27,7 @@ The teammate's `latest` sits in a GAP region marked `-- @shipped`: it is the tea
 
 2. Find the flaw. Work one example by hand before you read the definition closely: a ring of 3 slots, empty, then write 1, 2 and 3. Which slot does each write go to, where is `next` at the end, and which slot does the teammate's `latest` read? Then decide what the type of the index proves, and what it does not. <!-- lint-allow: number reason=example values, lesson IDs and version names, not counts -->
 
-3. Fix `latest` inside the `@shipped` region, prove `latest_write`, and delete every `-- GAP` marker. Leave the `-- @shipped` text on the region line as it is. `latest_write` is locked; `latest` and the proof are yours. The library's lemmas are there to be used.
+3. Fix `latest` inside the `@shipped` region, prove `latest_write`, and delete the trailing `-- GAP` comment at the end of the shipped line (`r.slots (succ r.next) -- GAP`) and of the `sorry -- GAP` line. Keep the `-- >>> GAP` and `-- <<< GAP` lines: they mark the regions the grader lets you edit, and it compares everything outside them with the protected copy. Keep the `-- @shipped` tag on the region line as it is. `latest_write` is locked; `latest` and the proof are yours. The library's lemmas are there to be used.
 
 4. Write a review comment of three sentences for the teammate: what was wrong, why the type did not catch it, and how the bench test missed it. Keep it in your own notes; there is no file for it.
 

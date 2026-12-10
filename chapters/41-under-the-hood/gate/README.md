@@ -19,7 +19,7 @@ lesson: 41-05
 
 No proof may use `Classical.choice`.
 
-**Part B, audit a project.** `audit/Meter.lean` and `audit/Tariff.lean` are a small project the course wrote. Run `./prove axioms` on each file before you read any proof. For each theorem named in `ANSWERS.toml`, write its footprint category: the most serious row of this table that its axiom list matches, read from top to bottom.
+**Part B, audit a project.** `audit/Meter.lean` and `audit/Tariff.lean` are a small project the course wrote. Skim each `.lean` file for code that runs while Lean reads it (macros, `#eval`, `initialize`); then, in the dev container or a codespace, run the commands before you read the proofs closely. Start with `./prove axioms` on each file. For each theorem named in `ANSWERS.toml`, write its footprint category: the most serious row of this table that its axiom list matches, read from top to bottom.
 
 | Category | The axiom list contains |
 |---|---|

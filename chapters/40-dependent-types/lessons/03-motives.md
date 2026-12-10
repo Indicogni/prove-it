@@ -1,7 +1,7 @@
 ---
 id: 40-03
 title: Motives
-minutes: 41
+minutes: 42
 track: mastery
 branch: mastery
 lane: none
@@ -235,13 +235,19 @@ The goal on its own is false: the empty vector's list is `[]`. The case is close
 Let the merged batch have length n + m > 0, and let k = n + m, remembering the equation. A vector of length k is empty, and then n + m = k = 0, contradicting n + m > 0; or it is a value in front of a shorter vector, and then its list starts with that value, so it is not empty.
 :::
 
+**List every place the expression occurs.** `generalize hk : n + m = k at xs` changes the type of `xs`, and the goal with it, because the goal mentions `xs`. It leaves alone every hypothesis you did not name after `at`. In `merged_nonempty` that is harmless: `h : 0 < n + m` stays as it was, the goal does not use it, and `omega` reads it next to `hk`. It breaks when the goal uses such a hypothesis. In `demos/GeneralizeOnePlace.lean`, `xs.first h` is the first reading of a batch, and it takes the proof `h : 0 < n + m` that the batch is not empty, so the goal `xs.first h ∈ xs.toList` uses both `xs` and `h`:
+
+{{output 40-dependent-types/demos/GeneralizeOnePlace}}
+
+The first line under the error is the goal `generalize` tried to build. In it `xs` has length `k`, but `h` still says `0 < n + m`, and `first` on a batch of length `k` needs a proof of `0 < k`. A proof about one number is handed over where a proof about another is needed, so the result is not type correct, and Lean refuses the step. The fix is to name every hypothesis that mentions the expression, so that all of them change together: `generalize hk : n + m = k at xs h` (`demos/GeneralizeEveryPlace.lean`), after which `cases xs` goes through as before. Before you write a `generalize`, read the context and list after `at` each hypothesis whose type contains the expression.
+
 ### Which tool for which dependency
 
 | What mentions the term | Example in `demos/` | Tools that work |
 |---|---|---|
 | a proof (`hi : i < n`) | `ProofMentionsIndex` | `simp only [h]`, `cases h` |
 | a value's type (`xs : Vec Nat n`), `n` a variable | `HiddenIndex` | `cases h` (or `subst h` if you met it in 21-05), `rw [← h]`, a lemma first; `conv` on the safe part (read only for now) |
-| a value's type, the index an expression (`Vec α (n + m)`) | `CasesNeedsVariable` | `generalize hk : n + m = k at xs`, then `cases` |
+| a value's type, the index an expression (`Vec α (n + m)`) | `CasesNeedsVariable` | `generalize hk : n + m = k at xs`, then `cases`; add after `at` every other hypothesis that mentions `n + m` (`at xs h`) |
 | nothing | any goal of chapter 07 | `rw [h]` |
 
 :::not-proved

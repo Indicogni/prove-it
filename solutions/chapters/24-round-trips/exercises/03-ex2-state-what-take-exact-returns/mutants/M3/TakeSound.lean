@@ -60,7 +60,7 @@ theorem takeExact_sound {α : Type} (n : Nat) (xs chunk rest : List α)
 
 -- >>> GAP s1 (core): every answer of take, for every count and every byte string you give it.
 def Sound (take : Nat → List UInt8 → Option (List UInt8 × List UInt8)) : Prop :=
-  ∀ c : Nat × List _, ∀ r ∈ take c.1 c.2, r.1.length = c.1 ∧ r.1 ++ r.2 = c.2
+  ∀ c : Nat × List UInt8, ∀ r ∈ take c.1 c.2, r.1.length = c.1 ∧ r.1 ++ r.2 = c.2
 -- <<< GAP s1
 
 /-- `takePayload` meets your statement. -/

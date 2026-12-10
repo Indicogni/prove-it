@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-41-05 Figure I60 still draws the comparator rung as "planned, not in force"
 
-Status: open (chapter 12 owner or integrator). Not blocking for 41-05. Recorded 2026-12-08 by the 41-05 lesson builder.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the 41-05 lesson builder.
 
 ## Evidence
 

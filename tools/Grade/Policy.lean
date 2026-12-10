@@ -9,7 +9,7 @@ graded worker output (learner part only), against the generated registries and p
 
 * every `WTactic` matches a registry entry (kind plus `TacticPredicate.admits`, every config item
   listed) that is `availableOnEveryPath` at the item's lesson, after `tactics_deny`; structural
-  kinds are always allowed; an unknown kind fails "unknown to the course registry"; an unlisted
+  kinds are always allowed; an unknown kind fails "not a tactic this course teaches"; an unlisted
   config item fails "this option is not available yet";
 * every `WSyntaxNode` kind and every library constant (`WConstant` the file does not declare) has
   a construct entry introduced on every path through the lesson, unless `search = true` (library
@@ -243,6 +243,37 @@ def termAlternative : String → Option String
   | "let-term" => some "a term `have h : T := v; e` (introduced in 04-04) does the same job here"
   | _ => none
 
+/-- A way forward for a library name the course has not introduced, keyed by the name as written
+or as Lean resolved it (Phase 5 walks: `Iff.trans`, `List.mem_append`, `if_pos`, `HEq.rfl`). -/
+def nameRoute (n : String) : Option String :=
+  let short := (n.splitOn ".").getLastD n
+  if n == "Iff.trans" then some "rewrite with both equivalences instead: `rw [h1, h2]`"
+  else if ["mem_append", "mem_singleton", "mem_cons", "mem_nil_iff", "mem_cons_self"].contains short && n.startsWith "List." then
+    some "`simp` proves list-membership facts of this shape"
+  else if ["if_pos", "if_neg", "ite_true", "ite_false", "if_true", "if_false"].contains short then
+    some "`simp [h]` (with `h` the condition) or `split` takes the `if` apart"
+  else if n == "HEq.rfl" then some "write `HEq.refl _`"
+  else none
+
+#guard nameRoute "List.mem_append" == some "`simp` proves list-membership facts of this shape" && nameRoute "foo" == none
+
+/-- A way forward for a construct a lesson cannot use, by syntax kind (Phase 5 walks). -/
+def constructRoute : String → Option String
+  | "Lean.Parser.Term.termReturn" => some "outside a `do` block, write `pure x` instead of `return x`"
+  | "interpolatedStrKind" => some "for an error message with values in it, write `throwError m!\"…\"` (44-02)"
+  | _ => none
+
+/-- `X` from Lean's deprecation warning "`A` has been deprecated: use `X` instead". -/
+def deprecatedFor? (text : String) : Option String := do
+  guard ((text.splitOn "deprecated").length > 1)
+  let r ← (text.splitOn "use `")[1]? <|> (text.splitOn "Use `")[1]?
+  let x := (r.splitOn "`").headD ""
+  guard !x.isEmpty
+  return x
+
+#guard deprecatedFor? "`Set.mem_diff` has been deprecated: use `Set.mem_sdiff` instead" == some "Set.mem_sdiff" &&
+  deprecatedFor? "`Nat.le_step` has been deprecated: Use `Nat.le_succ_of_le` instead" == some "Nat.le_succ_of_le"
+
 /-- What to write instead of a tactic the item's lesson cannot use, when tactics available there do
 the same job: the ids those tactics need, and the advice (open-12-split-simpa-paths: `split` and
 `simpa` are refused from 11-03 on because math-express skips 09 and 10-05). -/
@@ -308,7 +339,10 @@ def tacticProblem (inp : PolicyInput) (t : WTactic) (own : Array String := #[]) 
     if t.text.startsWith "push_neg" then
       some s!"`{t.text}` is deprecated on this version of Mathlib; write `push Not` (the same move, 30-01)"
     else
-    some s!"`{t.text}` is unknown to the course registry (it is not a tactic this course teaches), so it cannot be used here"
+    if t.kind == "Lean.Parser.Tactic.match" then
+      some s!"`{t.text}`: a `match` inside `by` is not a tactic this course teaches; write `cases e with | … => …` (08-03) instead"
+    else
+    some s!"`{t.text}` is not a tactic this course teaches, so it cannot be used here"
   else if entries.isEmpty then some s!"`{t.text}` is not allowed in this exercise"
   else if open_.any (·.predicate.admits t.shape) then none
   -- the same form in both registries (`ext` in core at 21-02, in math at 32-01 on the math paths):
@@ -585,6 +619,7 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
           | some k => s!"; write the full name `{k.name}` instead of {what}"
           | none => s!"; write the full name instead of {what} (for example `Or.inl` for `.inl`)"
         else ""
+      let alt := alt ++ ((constructRoute n.kind).map (s!"; {·}")).getD ""
       raw := raw.push (n.decl, n.range.line, s!"{what} is not part of the course yet, so it cannot be used here (construct `{prettyKind n.kind}`){alt}")
     | es =>
       -- the registry's key and reading, never the parser's kind name (open-01-engine-messages §1)
@@ -596,6 +631,7 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
       let alt := match termAlternative es[0]!.id with
         | some a => if haveOk then s!"; {a}" else ""
         | none => ""
+      let alt := alt ++ ((constructRoute n.kind).map (s!"; {·}")).getD ""
       raw := raw.push (n.decl, n.range.line, s!"{named} {notYet inp (es.flatMap (·.introducedBy))}{alt}")
   -- a case tag (`| zero =>`, `| inl h =>`) names a constructor the learner did not write as a
   -- constant (open-CP1-engine-requests §6): the pattern part of an alternative line, unqualified
@@ -611,6 +647,26 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
   -- (`Lean.Parser.Category.tactic`, `Lean.Parser.ident`) are part of the command
   let metaPart := fun (k : WConstant) => k.name.startsWith "Lean.Parser." && w.syntaxNodes.any fun n =>
     metaHolderKinds.contains n.kind && rangeWithin k.range n.range
+  -- the name as the learner wrote it, when it is one identifier
+  -- (a field after a dot, `xs.filter`, is named in full: `List.filter`)
+  let written := fun (k : WConstant) =>
+    let afterDot := k.range.col > 0 && ((inp.source[k.range.line - 1]?.getD "").toList.getD (k.range.col - 1) ' ') == '.'
+    match quoteAt inp.source k.range with
+    | some q => if !afterDot && !q.isEmpty && q.all (fun ch => ch.isAlphanum || ch == '.' || ch == '_' || ch == '\'') then q else k.name
+    | none => k.name
+  let inMeta := fun (k : WConstant) => w.syntaxNodes.any fun n =>
+    metaHolderKinds.contains n.kind && rangeWithin k.range n.range
+  -- Lean's deprecation warning on the name's line: the replacement it names, and the lesson that
+  -- introduced it when it is available here (`Set.mem_diff` → `Set.mem_sdiff`, 32-01)
+  let deprecatedRoute := fun (k : WConstant) (typed : String) => do
+    let x ← w.messages.findSome? fun m =>
+      if m.range.line == k.range.line && (m.text.splitOn s!"`{typed}`").length > 1 then deprecatedFor? m.text else none
+    let es := inp.constructs.entries.filter (·.constant == some x)
+    let is := es.flatMap (·.introducedBy)
+    if !es.isEmpty && avail is then
+      let at_ := ((is.filter (·.readingOnly != some true)).map (·.lesson)).toList.eraseDups
+      return s!"`{typed}` is a deprecated alias of `{x}`, which {if at_.isEmpty then "the course" else ", ".intercalate at_} introduced; write `{x}`"
+    return s!"`{typed}` is deprecated; Lean names `{x}` in its place, and `{x}` {if es.isEmpty then "is not introduced in the course yet" else notYet inp is}"
   unless inp.cfg.search do
     for k in w.constants.filter (fun k => mine k.part k.range && !caseTag k && !headArg k && !metaPart k) do
       -- the constant behind a numbered projection `(e).1` / `x.2` is the projection construct,
@@ -628,8 +684,17 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
         -- a library lemma the course has not introduced (chapter 05: `not_or`, `and_or_left`
         -- proved gate laws in one line, open-05-library-constants)
         let isDef := (w.decls.find? (·.name == k.decl)).any (·.kind == "def")
-        -- the name exists (Lean resolved it): an honest guess, not a mistake (open-07 §5)
-        raw := raw.push (k.decl, k.range.line, s!"`{k.name}` is a real library name, but it is not introduced in the course yet, so it cannot be used here; {if isDef then "write it" else "prove the step"} from what the course has introduced")
+        -- the name exists (Lean resolved it): an honest guess, not a mistake (open-07 §5); it is
+        -- echoed as written (`mul_zero`, not `MulZeroClass.mul_zero`), and a deprecated alias of
+        -- an introduced name, or a name with a route, says what to write (Phase 5)
+        let typed := written k
+        if let some m := deprecatedRoute k typed then
+          raw := raw.push (k.decl, k.range.line, m)
+          continue
+        let how := if inMeta k then "write it with what the course has introduced"
+          else s!"{if isDef then "write it" else "prove the step"} from what the course has introduced"
+        let how := ((nameRoute typed).orElse (fun _ => nameRoute k.name)).getD how
+        raw := raw.push (k.decl, k.range.line, s!"`{typed}` is a real library name, but it is not introduced in the course yet, so it cannot be used here; {how}")
       else unless avail (es.flatMap (·.introducedBy)) do
         -- the term `rfl` or `trivial` where the tactic of that name is taught (open-09-term-rfl,
         -- open-03-integrator-requests §1)
@@ -637,7 +702,12 @@ def checkPolicy (inp : PolicyInput) (w : WorkerOutput) : Array Finding := Id.run
             inp.tactics.entries.any (fun e => e.id == k.name && avail e.introducedBy) then s!"; write `by {k.name}`, the tactic" else ""
         -- where and on which path it is introduced, never "introduced later" on a path that
         -- has it (mastery-software review, open-41-construct-rows §1)
-        raw := raw.push (k.decl, k.range.line, s!"`{k.name}` {notYet inp (es.flatMap (·.introducedBy))}{tac}")
+        let typed := written k
+        if let some m := deprecatedRoute k typed then
+          raw := raw.push (k.decl, k.range.line, m)
+          continue
+        let tac := tac ++ (((nameRoute typed).orElse (fun _ => nameRoute k.name)).map (s!"; {·}")).getD ""
+        raw := raw.push (k.decl, k.range.line, s!"`{typed}` {notYet inp (es.flatMap (·.introducedBy))}{tac}")
   raw := raw ++ skillProblems inp w mine
   let mut fs := #[]
   for (d, l, m) in raw do

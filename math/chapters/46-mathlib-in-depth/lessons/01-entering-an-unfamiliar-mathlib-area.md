@@ -573,9 +573,11 @@ Each exercise reports starter state until you fill its gaps. To check the worked
 
 ## PRACTICE
 
-**Warm-up, code lens** (`46-01-ex1`): show that the word `1010` passes the parity check.
+This chapter is on one path, Mastery (mathematics), so every item below is for every lens: Code, Math and Both take the same Warm-up and the same Core.
 
-**Core, math lens** (`46-01-ex2`): no linear map from pairs of rationals reaches every triple, in spaces written as products; one lemma you need is not in this lesson.
+**Warm-up** (`46-01-ex1`, about 5 minutes): show that the word `1010` passes the parity check.
+
+**Core** (`46-01-ex2`, about 10 minutes): no linear map from pairs of rationals reaches every triple, in spaces written as products; one lemma you need is not in this lesson.
 
 **Stretch** (`46-01-ex3`, off the clock): the four questions in a second area, derivatives over ℝ.
 

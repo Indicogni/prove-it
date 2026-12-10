@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-35 Lesson length against the 45-minute cap
 
-Status: open (chapter owner and pilot coordinator). Not blocking the build; it bears on §3.4 (measured time decides). Recorded 2026-12-02 by the chapter 35 fixer (round 2).
+Status: backlog, not a release blocker: the first pilot that reaches the Mathematics branch times 35-01, 35-02, 35-03 and 35-05; the cuts are named ("Request"). Recorded 2026-12-02 by the chapter 35 fixer (round 2).
 
 ## Evidence
 

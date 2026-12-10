@@ -18,14 +18,19 @@ export function mount(fig, data, api) {
   const main = data.nodes.filter((n) => !n.dead);
   let pos = 0; // tactics applied so far
   let sel = null;
-  let predict = false;
+  let predict = !!data.predict;
   let asking = false;
+  // Where Next and Previous stop: before each step that is not folded into the step that holds it
+  // (`case leaf => rfl` is one step, not two; Phase 5), and at the end.
+  const stops = [...Array(steps.length + 1).keys()].filter((p) => p === steps.length || !steps[p].fold);
+  const stopAfter = (p) => stops.find((x) => x > p) ?? steps.length;
+  const stopBefore = (p) => [...stops].reverse().find((x) => x < p) ?? 0;
 
   const counter = h('span', { class: 'lbl', 'aria-live': 'off' });
   const prevB = h('button', { type: 'button', class: 'btn', text: '← Previous' });
   const nextB = h('button', { type: 'button', class: 'btn', text: 'Next →' });
   const allB = h('button', { type: 'button', class: 'btn', text: 'Whole tree' });
-  const predictCb = h('input', { type: 'checkbox' });
+  const predictCb = h('input', { type: 'checkbox', checked: predict });
   const tac = h('p', { class: 'gt-tac' });
   const panel = h('div', { class: 'gt-panel' });
   const live = h('div', { class: 'lab-live gt-live', tabindex: '0', role: 'group', 'aria-label': 'Goal Tree. Left and right arrows grow or shrink the tree by one tactic; Tab reaches each goal and Enter shows it.' },
@@ -48,8 +53,9 @@ export function mount(fig, data, api) {
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n.id, true); } });
   }
 
-  const childrenAt = (k) => main.filter((n) => n.born === k);
-  const acted = (k) => (k >= 1 ? steps[k - 1] : null);
+  // The goals a move from the stop before k up to k left in place of the one it acted on.
+  const childrenAt = (k) => { const a = stopBefore(k); return main.filter((n) => n.born > a && n.born <= k && !(n.closedAt && n.closedAt <= k)); };
+  const acted = (k) => (k >= 1 ? steps[stopBefore(k)] : null);
 
   function select(id, speak) {
     sel = id;
@@ -73,12 +79,12 @@ export function mount(fig, data, api) {
     art.querySelectorAll('[data-born]').forEach((el) => {
       const b = Number(el.dataset.born);
       el.classList.toggle('gt-later', b > pos);
-      el.classList.toggle('gt-now', pos > 0 && b === pos);
+      el.classList.toggle('gt-now', pos > 0 && b > stopBefore(pos) && b <= pos);
     });
     const next = steps[pos];
     art.querySelectorAll('.gt-on').forEach((g) => g.classList.remove('gt-on'));
     if (next && next.on) art.querySelectorAll(`g.fig-card[data-node="${CSS.escape(next.on)}"]`).forEach((g) => g.classList.add('gt-on'));
-    counter.textContent = pos === 0 ? `Start · ${steps.length} tactics` : `Tactic ${pos} of ${steps.length}`;
+    counter.textContent = pos === 0 ? `Start · ${stops.length - 1} tactics` : `Tactic ${stops.indexOf(pos)} of ${stops.length - 1}`;
     prevB.disabled = pos === 0;
     nextB.disabled = pos === steps.length;
     allB.disabled = pos === steps.length;
@@ -89,6 +95,7 @@ export function mount(fig, data, api) {
     if (m) tac.append(m);
     const born = childrenAt(pos);
     if (!asking) select(pos === 0 ? main[0].id : born[0]?.id || (s && s.on) || sel || main[0].id, false);
+    predictCb.checked = predict;
     if (speak) {
       const word = !s ? 'Start: one goal.' : born.length ? `${s.tactic.split('\n')[0]} leaves ${born.length} goal${born.length === 1 ? '' : 's'} in place of the one it acted on.` : `${s.tactic.split('\n')[0]} ${s.failed ? 'failed' : 'closes its goal'}.`;
       announce(fig, word);
@@ -105,7 +112,7 @@ export function mount(fig, data, api) {
   }
   function answer(k) {
     asking = false;
-    pos += 1;
+    pos = stopAfter(pos);
     const real = childrenAt(pos).length;
     paint(false);
     const said = k === 3 ? '3 or more' : String(k);
@@ -117,14 +124,14 @@ export function mount(fig, data, api) {
     paint(speak);
   }
 
-  prevB.addEventListener('click', () => go(pos - 1, true));
-  nextB.addEventListener('click', () => { if (predict && pos < steps.length) ask(); else go(pos + 1, true); });
+  prevB.addEventListener('click', () => go(stopBefore(pos), true));
+  nextB.addEventListener('click', () => { if (predict && pos < steps.length) ask(); else go(stopAfter(pos), true); });
   allB.addEventListener('click', () => go(steps.length, true));
   predictCb.addEventListener('change', () => { predict = predictCb.checked; announce(fig, predict ? 'Predict mode: each Next asks how many goals the tactic leaves.' : 'Predict mode off.'); });
   live.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || typing(e.target)) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); nextB.click(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(pos - 1, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(stopBefore(pos), true); }
     if (e.key === 'Home') { e.preventDefault(); go(0, true); }
     if (e.key === 'End') { e.preventDefault(); go(steps.length, true); }
   });

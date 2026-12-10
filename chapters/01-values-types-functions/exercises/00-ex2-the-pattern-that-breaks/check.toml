@@ -1,9 +1,7 @@
 # SPDX-License-Identifier: MIT
 # 01-00-ex2: a locked one-input test proved by decide (g1), and one value (g2) checked by the hidden
-# fragment. Reference: g1 `decide`; g2 = 6 (regions and guess agree at 0 to 5; at 6 they are 31
-# and 32). guess 0 is 2 ^ (0 - 1) = 2 ^ 0 = 1 because Nat subtraction stops at zero.
-# Learner walk: firstFailure := 5 fails the first hidden check (they agree at 5); 7 fails the
-# second (they already differ at 6).
+# fragment. guess 0 is 2 ^ (0 - 1) = 2 ^ 0 = 1 because Nat subtraction stops at zero.
+# Learner walk: AUDIT-LOG/01.md.
 expect     = "sorry CircleRegions.regions_five CircleRegions.firstFailure"
 goal       = "pass"
 locked     = ["regions_five"]

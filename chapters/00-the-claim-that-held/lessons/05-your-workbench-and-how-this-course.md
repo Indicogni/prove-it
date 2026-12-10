@@ -14,7 +14,7 @@ requires: []
 lens: both
 lab: proof-theater
 lab_model: 00-the-claim-that-held/demos/ClampGuarded
-figures: [I38, I39, I169]
+figures: [I0001, I38, I39, I169]
 recall: [00-04-a, 00-03-b, 00-02-a]
 skills: [evidence]
 milestone: 0
@@ -101,25 +101,38 @@ From chapter 01 on you write Lean, so you need a workbench: Lean, pinned to one 
 | Way | What you need | Choose it when | The wait |
 |---|---|---|---|
 | GitHub Codespaces | a GitHub account and a browser | you want nothing installed | minutes, while the container builds; the engine comes built |
-| The dev container | Docker, and VS Code with its Dev Containers extension | you want the same setup on your own machine | minutes, while the container builds; the engine comes built |
-| A local install | a terminal | you also want Lean for your own projects | the downloads, then minutes while the first `./prove` command builds the engine |
+| The dev container | Git, Docker, and VS Code with its Dev Containers extension | you want the same setup on your own machine | minutes, while the container builds; the engine comes built |
+| A local install | Git or a ZIP of the course, and a terminal | you also want Lean for your own projects | the downloads, then minutes while the first `./prove` command builds the engine |
 
-Codespaces runs the dev container on a GitHub machine, with VS Code in your browser. These waits are outside the lesson's minutes. [START.md](../../../START.md) has the steps, and these design-time measurements:
+Codespaces runs the dev container on a GitHub machine, in your browser; the waits are outside the lesson's minutes. [START.md](../../../START.md) has the steps. Locally, first get the course and open a terminal at its root ([Your computer](/learn/prove-it/computer/) explains terminals, files and folders):
 
+:::figure I0001 caption="What you're looking at: a new terminal in the home folder, where START.md is not found; after cd prove-it the same command finds it, on macOS and in Windows PowerShell." misread="the course's commands work from any folder"
+
+:::deeper Get the course and open a terminal, one move at a time
+1. **Open a terminal.** Windows: press Start, type PowerShell, and open **Windows PowerShell**. macOS: open **Terminal**. A new terminal starts in your home folder.
+2. **Get the course.** With Git: install it first if you need to (Windows: Git for Windows, from git-scm.com; macOS: run `xcode-select --install` and accept the prompt; Linux: your package manager), then run `git clone https://github.com/Indicogni/prove-it.git`, which makes the folder `prove-it`. Without Git: on the course's GitHub page choose **Code > Download ZIP**, unzip it, rename the folder to `prove-it`, and move it into your home folder (`%USERPROFILE%\prove-it` on Windows, `~/prove-it` on macOS and Linux).
+3. **Go into the course folder:** `cd prove-it`.
+4. **Check where you are:** `dir START.md` on Windows, `ls START.md` on macOS and Linux. When it prints the file's name, you are at the repository root. In each new terminal, `cd prove-it` first.
+
+On Windows, PowerShell refuses to run a downloaded script by default ("running scripts is disabled on this system"), so START.md runs the installer as `powershell -ExecutionPolicy Bypass -File scripts\get-tools.ps1`, and you type `.\prove.cmd` wherever this course writes `./prove`. START.md also says how to put Lean on your `PATH`, the list of folders a terminal searches for commands, and what to do when a step fails.
+:::
+
+:::deeper Disk and memory, measured on the course's pinned versions
 | Part | Disk | Memory | When |
 |---|---|---|---|
-| Core: the Lean toolchain, the engine and the chapters | about 3.5 GB | a few GB | from chapter 01 |
-| Mathlib, the mathematics library | about 7.3 GB more | up to several GB for one file | from chapter 30 |
+| Core: the Lean toolchain, the engine and the chapters | about 4 GB | under 1 GB for one check | from chapter 01 |
+| Mathlib, the mathematics library | about 7.4 GB more, from a download of about 0.5 GB | about 7.4 GB at the peak of one check | from chapter 30 |
+:::
 
 ### Check the workbench
 
-Every way ends at the same command, at the repository root:
+Every way ends at the same command, at the repository root (Windows, local install: type `.\prove.cmd` wherever this course writes `./prove`):
 
 ```sh
 ./prove doctor
 ```
 
-It prints one line per check (the Lean build, Mathlib, disk space, a tiny Lean file, the sandboxed check, your editor) and a last line that says the workbench is ready. If a line names a problem, fix it first; `START.md` ends with the usual ones. Two lines are expected before chapter 30: Mathlib's cache is not downloaded, and, in Codespaces and the dev container, the sandboxed check is unavailable (a sandbox is defined at the end of REASON).
+It prints one line per check (the Lean build, Mathlib, disk space, a tiny Lean file, the sandboxed check, your editor) and a last line that says the workbench is ready. Fix any problem first; `START.md` lists the usual ones. Two lines are expected before chapter 30: Mathlib's cache is not downloaded, and "sandbox available: no", which is normal on macOS, Windows, Codespaces and the dev container; CI gives the sandboxed verdict. A sandbox is defined at the end of REASON.
 
 Then run your first check:
 
@@ -135,11 +148,13 @@ Most exercises also lock the statement you must prove. `./prove check` compares 
 
 The course uses VS Code with the official Lean 4 extension. Three moves cover chapter 01; the [reference page](/learn/prove-it/reference/#workbench) has the full card.
 
+:::deeper The three moves
 | What | How | When you need it |
 |---|---|---|
 | The Infoview | the panel beside every `.lean` file; from the command palette (Ctrl+Shift+P, or Cmd+Shift+P on a Mac), **Lean 4: InfoView: Toggle InfoView** | always: the state, messages and `#eval` results at the cursor |
 | Hover | rest the mouse on a name | what a name is, and the statement Lean built |
 | **Lean 4: Server: Restart File** | from the command palette | a note at the top of a file says its imports are out of date |
+:::
 
 Whatever the editor shows, verdicts come from `./prove`.
 
@@ -154,15 +169,13 @@ Whatever the editor shows, verdicts come from `./prove`.
 | Paths | `./prove path` shows or switches your path; `./prove next` names your next lesson |
 | Lenses | Code, Math or Both: which examples come first, and which side notes open |
 
-A *path* is the list of lessons you take. Every path starts with the same spine, and **Essentials** is its shortest complete route; the paths branch after it.
+A *path* is the list of lessons you take. Every path starts in the same spine, chapters 00 to 12, and the paths branch after it. The Core paths take the whole spine. **Essentials**, the shortest complete route, and **Mathematics express** take a selection of its lessons. On the Math lens, two lessons for people who already write proofs, 01-00 and 02-00, can replace the first lessons of chapters 01 and 02: the *math fast lane*.
 
 :::figure I38 caption="What you're looking at: every lesson of the course, grouped by part, with the Essentials lessons marked; the filter shows one path at a time." misread="the order is fixed for everyone"
 
-:::figure I39 caption="What you're looking at: the spine every learner takes, the two branches after it, and Mastery after a branch." misread="the branches are separate courses"
+:::figure I39 caption="What you're looking at: the spine, which every path starts in, whole or as a selection of its lessons; the two branches after it; and Mastery after a branch." misread="the branches are separate courses"
 
 `CONCEPTS.md` explains each part, and the [path pages](/learn/prove-it/paths/) list every lesson.
-
-<!-- lint-allow: lens reason=a map of what each spine chapter buys a programmer; the math side is the Mathematics path page -->
 
 :::from-code What each spine chapter buys a programmer
 The same lines are on the [Software path page](/learn/prove-it/paths/software/).
@@ -182,6 +195,26 @@ The same lines are on the [Software path page](/learn/prove-it/paths/software/).
 | 10 | read what `simp`, `decide`, `omega` and `grind` closed, and what their reports mean |
 | 11 | triage a stuck proof, often the first sign that the code or the claim is wrong |
 | 12 | audit a teammate's or an assistant's pull request: statement, vacuity, junk values, mutants, axioms |
+:::
+
+:::from-math What each spine chapter buys a mathematician
+The spine teaches the language before the mathematics library of chapter 30, so its examples are small. What each chapter lets you do with a proof:
+
+<!-- lint-allow: number reason=chapter numbers in the table, not counts -->
+| Chapter | What you can do after it |
+|---|---|
+| 01 | compute with definitions and check one instance by evaluation, as with the closed form for 1 + 2 + … + n |
+| 02 | define your own objects, such as fractions, Gaussian integers and Peano's naturals, and see why a structure is a product and an inductive type is freely generated |
+| 03 | tell a statement from a yes-or-no check that computes it, `Prop` from `Bool`, and read a proof as a certificate that the kernel re-checks |
+| 04 | read a proof state, what you know and what remains to show, as the running margin of a paper proof |
+| 05 | use the rules of natural deduction for "and", "or", "not", "implies" and "if and only if", vacuous truth, and proof by contradiction |
+| 06 | state ε-δ claims with the quantifiers in the right order (continuity and uniform continuity differ only in that order), and negate them correctly |
+| 07 | rewrite with proved equations and write a chain of equalities as a calculation |
+| 08 | prove by induction on numbers, lists and trees, strengthen a hypothesis that is too weak, and use strong induction |
+| 09 | separate a definition from a fast way to compute it, and prove that recursion terminates |
+| 10 | know what an automatic step such as `simp` or `omega` decided, and which part of the argument it hid |
+| 11 | get unstuck: look for a counterexample first, find the lemma you need, and strengthen the statement |
+| 12 | check that a statement says what you meant: hypotheses that can never hold (vacuity), and junk values such as division by zero giving 0 |
 :::
 
 ### Versions matter
@@ -221,7 +254,18 @@ The checklist:
 
 ### Your own work, and what the container does not isolate
 
-From {{lesson 01-05}} on, milestones ask you to prove something from your own work or coursework. Keep it in a private repository: on GitHub, create your copy with **Use this template** and make it private (`START.md`). Never use a public fork: a fork of a public repository is public. `./prove my-proofs init` gives your work a folder that git ignores, `my-proofs/`.
+From {{lesson 01-05}} on, milestones ask you to prove something from your own work or coursework. Keep all of it private, never in a public fork (a fork of a public repository is public); the table below says where each part is saved.
+
+:::deeper Where each part of your work is saved
+| What | Where it lives | How it is saved |
+|---|---|---|
+| Exercise, gate and checkpoint files you edit | the course folder | commit and push them to your private copy of the course, made on GitHub with **Use this template** (or, without that button, by pushing a clone to a new empty private repository) |
+| Your own theorems | `my-proofs/`, made by `./prove my-proofs init` | gitignored, so never committed to the course copy; back them up with `./prove my-proofs export` into a private repository of their own |
+| Your EXPLAIN IT notes | `NOTES.md` in each chapter folder | gitignored; copy them into `my-proofs/notes/` before you export |
+| Your progress and logs | `.prove-out/` and your browser | not saved anywhere else |
+
+A codespace keeps your edits only until you push them, and one left unused is deleted after a while.
+:::
 
 A **sandbox** is a walled-off place where code you do not trust cannot reach your files, your network or your passwords. `./prove check --sandbox` runs a check in one, but only on a local install on Linux (`START.md`). The dev container is not a sandbox. Open code you did not write there or in a codespace, after reading it, away from your other files, and know what the container does not isolate:
 

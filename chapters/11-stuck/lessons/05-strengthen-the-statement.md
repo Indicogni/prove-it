@@ -1,7 +1,7 @@
 ---
 id: 11-05
 title: Strengthen the statement
-minutes: 35
+minutes: 36
 track: core
 branch: spine
 lane: none

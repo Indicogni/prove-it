@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site Math-package items of core Mastery chapters
 
-Status: open (chapter 40 and 41 owners). Not blocking: the build warns, it does not fail. Recorded 2026-12-09 by the site owner.
+Status: resolved 2026-12-09 ("Resolution (Phase 5)"). Recorded 2026-12-09 by the site owner.
 
 ## Evidence
 
@@ -19,3 +19,7 @@ Chapters 40 to 43 and 45 keep their Mathlib items in the math package at the sam
 1. Chapter 40: add the four hint levels for `40-05-ex4m`.
 2. Chapter 41: add the `Done when` line once `open-41-03-ex4m-reference.md` is resolved.
 3. Site owner, after both: make these two checks errors for math-package items too (`say` and `hintLadder(…, soft)` in `site/build.mjs`).
+
+## Resolution (Phase 5)
+
+Requests 1 and 2 landed. `site/build.mjs` no longer has a soft path: the `Done when` rule (`say`) and `hintLadder` report an error for a math-package item of a core chapter, as for any other item, and the build stays at 0 errors. `site/test/fixes.test.mjs` checks that the soft branch is gone.

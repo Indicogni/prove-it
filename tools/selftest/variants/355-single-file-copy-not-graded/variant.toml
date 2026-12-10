@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+row     = "Phase 5: a single-file copy of an item's file outside its folder is never `goal met`; it names the item and the command"
+item    = "05-01-ex1"
+command = "check"
+cwd     = "."
+dest    = "scratch"
+target  = "scratch/AndSwap.lean"
+exit    = 1
+message = 'not graded: this is a copy of 05-01-ex1; its hidden checks, statement lock and policy were not run\. Run \./prove check 05-01-ex1'
+absent  = 'goal met'
+owner   = "CLI"

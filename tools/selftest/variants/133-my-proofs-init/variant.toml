@@ -6,3 +6,4 @@ target  = "none"
 exit    = 0
 message = 'copied 3 files from my-proofs-template/core/ to my-proofs/: Mine.lean, TEMPLATE.md, export/lakefile.toml'
 owner   = "CLI"
+also    = 'back it up: \./prove my-proofs export <a new folder outside the course>, then git init there and push to a new private repository'

@@ -1,7 +1,7 @@
 ---
 id: 10-02
 title: Deciders: `decide`, `Decidable`, `omega`
-minutes: 37
+minutes: 39
 track: essentials
 branch: spine
 lane: none

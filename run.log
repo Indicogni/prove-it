@@ -1,0 +1,5 @@
+30-01-ex1  FirstMathlibFile.lean  (theorem exists_square_between, theorem exists_negative_root)
+elaborated: no errors
+goal met: pass, checked by the kernel against the locked statement  (no sorry; axioms: none; statement matches; definitions unchanged; tactics within the 30-01 policy)
+hints: https://indicogni.com/learn/prove-it/x/30-01-ex1
+raw log: .prove-out/30-01-ex1.log

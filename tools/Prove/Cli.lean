@@ -65,7 +65,7 @@ def commands : List Command := [
   { words := ["next"], usage := "./prove next", dev := false, run := cmdNext,
     help := ["next lesson on your path: repo path and short URL"] },
   { words := ["check"], usage := "./prove check <ID|file|dir> [--keep]", dev := false, run := cmdCheckDispatch,
-    help := ["an exercise, a lesson (all its items), a file or a folder; Layer A grader (§8.5);",
+    help := ["an exercise, a lesson (all its items), a file or a folder, through the course's grader;",
              "--keep keeps the scratch workspace under .prove-out/ws/"] },
   { words := [], usage := "./prove check --gate NN [--twin]", dev := false, run := cmdCheckDispatch,
     help := ["gate grading"] },
@@ -84,7 +84,7 @@ def commands : List Command := [
   { words := ["axioms"], usage := "./prove axioms <file|Name>", dev := false, run := cmdAxioms,
     help := ["each theorem's axiom closure (term walk, never the olean table) against the allow-list"] },
   { words := ["mutate"], usage := "./prove mutate <file> --spec S --impl I [--inputs N]", dev := false, run := cmdMutate,
-    help := ["systematic mutants of I and a kill report for S (§8.8), S decided over the list N",
+    help := ["systematic mutants of I and a kill report for S, S decided over the list N",
              "(default: the file's `inputs`, else S's whole domain)"] },
   { words := ["ai-check"], usage := "./prove ai-check <file|folder> [--against CONTRACT.lean] [--spec S --impl I]", dev := false, run := cmdAiCheck,
     help := ["elaborate in scratch: errors, sorries, axioms, banned constructs, unused hypotheses (a sign",
@@ -96,7 +96,7 @@ def commands : List Command := [
   { words := ["hint"], usage := "./prove hint <ID> [1|2|3|4]", dev := false, run := cmdHint,
     help := ["print a hint from HINTS.md and record the level locally"] },
   { words := ["live"], usage := "./prove live <file>[:decl] | <ID>", dev := false, run := cmdLive,
-    help := ["print a live.lean-lang.org link with the version caveat (§10.6)"] },
+    help := ["print a live.lean-lang.org link with the version caveat"] },
   { words := ["progress"], usage := "./prove progress", dev := false, run := cmdProgress,
     help := ["one JSON line to paste into /progress/ ({v:1, toolchain, path, results:[{id, verdict, at, hint}]})"] },
   { words := ["notes"], usage := "./prove notes NN", dev := false, run := cmdNotes,
@@ -110,7 +110,7 @@ def commands : List Command := [
   { words := ["help"], usage := "./prove help", dev := false, run := fun _ _ => pure 0, help := [""] },
   -- maintainer and CI commands
   { words := [], usage := "./prove check --all", dev := true, run := cmdCheckDispatch,
-    help := ["what CI runs (§11)"] },
+    help := ["what CI runs"] },
   { words := [], usage := "./prove check <ID> --reference", dev := true, run := cmdCheckDispatch,
     help := ["grade the protected solution as `check --all` does (check 13 is a gate there)"] },
   { words := ["dev", "tactics"], usage := "./prove dev tactics [--check]", dev := true, run := cmdDevTactics,
@@ -121,7 +121,7 @@ def commands : List Command := [
     help := ["write generated/names/<lesson>.json for Name Forge from labs/models/name-forge/<lesson>.json;",
              "with prefixes (`Nat.Prime`, `Nat.add_`), print the names they cover"] },
   { words := ["dev", "facts"], usage := "./prove dev facts [--check] [--only P] [--env]", dev := true, run := cmdDevFacts,
-    help := ["facts/<NN>.json, out/, states/, lean-kinds.json; --only engine: the selftest course; --env: §9.6"] },
+    help := ["facts/<NN>.json, out/, states/, lean-kinds.json; --only engine: the selftest course; --env: the environment facts"] },
   { words := ["dev", "gen"], usage := "./prove dev gen [--check]", dev := true, run := cmdDevGen,
     help := ["PREDICT.md, PREDICT-ANSWERS.md, drills/CARDS.md, short-urls.json, live.json (browser",
              "versions of Essentials practice); starter, solution, check.toml and CONCEPTS/HINTS output lints"] },
@@ -132,7 +132,7 @@ def commands : List Command := [
              "always-false and object-listing definitions (kills items), or True, False, a statement",
              "that mentions the implementation and one that inlines it (mutation items), each caught"] },
   { words := ["dev", "selftest"], usage := "./prove dev selftest", dev := true, run := cmdDevSelftest,
-    help := ["every command against tools/selftest/ (§8.7)"] }]
+    help := ["every command against tools/selftest/"] }]
 
 /-- The help screen for learner (`dev = false`) or maintainer commands. -/
 def helpText (dev : Bool) : String := Id.run do

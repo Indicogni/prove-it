@@ -50,6 +50,8 @@ theorem mid_claim_neg : ¬ ∀ lo hi : Nat, lo ≤ mid lo hi := by
   sorry -- GAP
   -- <<< GAP g2
 
+-- Write the body of the next definition as `∀ x : Nat × Nat, …`,
+-- with `x.1` the start and `x.2` the end: the mutation check feeds it pairs.
 -- >>> GAP s2 (gate): what a correct mid must satisfy, for any function f in its role
 def midSpec (f : Nat → Nat → Nat) : Prop :=
   sorry -- GAP

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-34-05 Requests from lesson 34-05 (binomial coefficients)
 
-Status: open, not blocking (chapter 34 lead or integrator: `chapter.json` and `figures/figures.json` of chapter 34, in one change). Recorded 2026-12-02 by the 34-05 lesson builder.
+Status: resolved 2026-12-02 ("3. The Core 34-05-ex2 supplies the hockey-stick statement (deviation from §3.3 Stage IV; fixer round 1, 2026-12-02)"). Recorded 2026-12-02 by the 34-05 lesson builder.
 
 ## 1. Figure I3405b, the masks grouped by bits on
 

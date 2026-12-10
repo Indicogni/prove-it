@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-02 Chapter 02: engine, site and integrator requests
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); engine items §1, §2 and §7 resolved 2026-12-01 by the engine owner (below); §2 chapter applied 2026-12-01. §8 to §11 added by the chapter 02 fixer, round 1 (2026-12-01); §12 added and §9 amended by the fixer, round 2 (2026-12-01). Otherwise open, not blocking (the blocking registry rows are in `open-02-registry.md`). Recorded 2026-11-30 by the chapter 02 lead. Each section names its owner, the evidence, what the chapter does now, and the request. Site requests resolved 2026-12-01 by the site owner (11; a note under each). §7 chapter applied 2026-12-01 by the chapter 02 fixer, round 3 (note under §7).
+Status: backlog, not a release blocker: §12 deferred by the engine owner, with an estimate ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-11-30 by the chapter 02 lead.
 
 ## 1. Message kinds for chapter 02's errors (engine)
 

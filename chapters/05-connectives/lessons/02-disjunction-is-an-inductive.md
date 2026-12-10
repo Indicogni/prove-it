@@ -1,7 +1,7 @@
 ---
 id: 05-02
 title: Disjunction is an inductive with two constructors
-minutes: 36
+minutes: 38
 track: essentials
 branch: spine
 lane: none

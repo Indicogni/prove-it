@@ -7,7 +7,7 @@ lesson: 42-01
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # Checkpoint 4: transfer probes
 
-Do these two first, after `--start` and before anything else, without running Lean. Each one is a prediction you made in an earlier lesson, asked again about a different piece of code. Write down your choice and how sure you are (50 %, 70 % or 90 %), then open `solutions/checkpoints/CP4-after-42/transfer/ANSWERS.md`.
+Do these two first, before you start the clock with `--start` and before anything else, without running Lean. Each one is a prediction you made in an earlier lesson, asked again about a different piece of code. Write down your choice and how sure you are (50 %, 70 % or 90 %), then open `solutions/checkpoints/CP4-after-42/transfer/ANSWERS.md`.
 
 Nothing here is recorded. The probes measure whether an idea moved with you from the lesson where you met it to a new place, which is the only kind of learning that helps on your own work. If you miss one, the answer file names the lesson to reread.
 

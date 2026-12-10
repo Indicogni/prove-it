@@ -206,7 +206,7 @@ If you picked "yes, the number is stored inside `h`", you treated the box as a c
 So opening the box, with `obtain` or `cases`, cannot produce data. When a program should carry a value together with evidence about it, Lean has types built for that, starting with subtypes (chapter 21 on the software branch, {{lesson 40-00}} on the mathematics mastery path). Here, an `∃` is opened inside proofs only.
 
 :::deeper
-If `obtain` cannot, can anything turn a proof of `∃` into a number? One thing can, at a price. The library's `Classical.choose` takes a proof of `∃ x, p x` and returns *some* `x`, by the axiom of choice. `demos/ChooseWitness.lean` tries it:
+If `obtain` cannot, can anything turn a proof of `∃` into a number? For an arbitrary property, one thing can, at a price. The library's `Classical.choose` takes a proof of `∃ x, p x` and returns *some* `x`, by the axiom of choice. `demos/ChooseWitness.lean` tries it:
 
 ```lean
 /-- info: @Classical.choose : {α : Sort u_1} → {p : α → Prop} → (∃ x, p x) → α -/
@@ -228,7 +228,7 @@ Lean accepts the definition only when it is marked `noncomputable`: a value that
 #print axioms someWitness
 ```
 
-`Classical.choose` does not open the box. It gives *a* witness, the same one for every proof of the statement, and nobody can compute which. This course keeps it out of its proofs; you meet it again where classical mathematics needs it (chapter 30).
+`Classical.choose` does not open the box. It gives *a* witness, the same one for every proof of the statement, and nobody can compute which. This course keeps it out of its proofs; you meet it again where classical mathematics needs it (chapter 30). One case needs no choice: when a program can check the property for each natural number, it can search 0, 1, 2, … for a witness and use the proof of `∃` only to know that the search stops.
 :::
 
 :::deeper
@@ -306,7 +306,7 @@ An `∃` is like a value of an existential type, or an object behind an interfac
 :::
 
 :::from-math
-`obtain` is ∃-elimination in natural deduction: from ∃x P(x), and a derivation of C from P(a) for a fresh a that occurs neither in C, nor in ∃x P(x), nor in any other open assumption, conclude C. The freshness condition is "fixed but unknown": `obtain` adds a new name, and nothing but `hn` is known about it. On paper, existential instantiation is a rule of logic and uses no choice: you name the witness and reason about it, which is what `obtain` does inside a proof. Lean adds one restriction: outside a proof, to compute a value, the witness cannot be extracted, because `∃` lives in `Prop`; `Classical.choose`, which rests on the axiom of choice, is the only way through, and it is noncomputable (a deeper note of REASON). Sources: Gerhard Gentzen, "Untersuchungen über das logische Schließen I", Mathematische Zeitschrift 39, 1935 ([doi:10.1007/BF01201353](https://doi.org/10.1007/BF01201353)); Dag Prawitz, *Natural Deduction*, 1965.
+`obtain` is ∃-elimination in natural deduction: from ∃x P(x), and a derivation of C from P(a) for a fresh a that occurs neither in C, nor in ∃x P(x), nor in any other open assumption, conclude C. The freshness condition is "fixed but unknown": `obtain` adds a new name, and nothing but `hn` is known about it. On paper, existential instantiation is a rule of logic and uses no choice: you name the witness and reason about it, which is what `obtain` does inside a proof. Lean adds one restriction: outside a proof, to compute a value, the witness cannot be extracted, because `∃` lives in `Prop`; in general the only way through is `Classical.choose`, which rests on the axiom of choice and is noncomputable (a deeper note of REASON). When the property is decidable on `Nat`, that is, a program can check it for each number, there is a second way: a program can search 0, 1, 2, … for a witness and use the proof of `∃` only to show that the search stops (Mathlib's `Nat.find`, which uses no axiom at all; Mathlib arrives in chapter 30). Sources: Gerhard Gentzen, "Untersuchungen über das logische Schließen I", Mathematische Zeitschrift 39, 1935 ([doi:10.1007/BF01201353](https://doi.org/10.1007/BF01201353)); Dag Prawitz, *Natural Deduction*, 1965.
 :::
 
 ## IN YOUR EDITOR

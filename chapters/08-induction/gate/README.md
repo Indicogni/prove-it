@@ -69,6 +69,10 @@ CI.
 The paper item is `PAPER.md`; its rubric is "08-gate paper rubric" in
 `chapters/08-induction/HINTS.md`. If the gate fails, read which check and which theorem the
 report names. A failure on the shelf names 08-02, where the Essentials path meets one hypothesis
-per subtree. Retake on the twin (`./prove check --gate 08 --twin`) after at least a day.
+per subtree. If `totalAcc_eq` stops at `omega` with "a possible counterexample", and one of the
+letters it lists stands for a term `totalAcc rest (…)`, that is the stuck step of lesson 08-04
+(`demos/LoopStuck.lean`): reread its read-the-error block before you change anything else. The
+statement is true; the letters are unknowns `omega` could not link, not a ledger where it fails. Retake on the twin (`./prove check --gate 08 --twin`) after at least a day.
+On the math lens you may take the twin first; the primary is then your retake.
 
 Done when: `./prove check --gate 08` prints "goal met: pass".

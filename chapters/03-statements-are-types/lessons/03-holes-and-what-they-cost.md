@@ -47,7 +47,6 @@ kind: number
 prompt: `demos/SorrySpreads.lean` proves `even_ten : IsEven 10` with `sorry`, then `even_twelve : IsEven 12 := even_add_two 10 even_ten`. How many "declaration uses `sorry`" warnings does the file print?
 answer: {{fact 03-statements-are-types/demos/SorrySpreads warnings}}
 band: exact | Right: Lean warns only at the declaration whose text contains the word `sorry`. `even_twelve` gets no warning, although it rests on the same hole.
-band: close | Close, but a count of warnings is exact. Look for the word `sorry` in each theorem.
 band: low | Too few. As {{lesson 00-04}} showed, a `sorry` always leaves a warning: it is how Lean marks a proof that is missing. | misc=M7
 band: high | Too many. `even_add_two` has a full proof, and Lean does not warn at a theorem because of what it uses. | misc=sorry-warns-downstream
 band: other | If you said two, you expected a warning at every theorem that rests on the hole; Lean warns only where the word `sorry` is written. | misc=sorry-warns-downstream

@@ -263,7 +263,7 @@ Before you reveal each move, say whether it closes the goal, leaves a goal, or f
 
 ### Casts between `Nat` and `Int`
 
-Why a second number type? Some numbers the edge service reports are changes: a queue held 5 requests and now holds 3. On `Nat`, `3 - 5` is {{fact 21-invariants-in-types/examples/ReportedMetrics#natDelta eval}}, the subtraction that stops at 0 of {{lesson 12-03}}; on `Int`, the signed integers, it is {{fact 21-invariants-in-types/examples/ReportedMetrics#intDelta eval}}. The service's monitoring API (an API is the set of requests a program accepts from other programs) reports counts and changes in one type, so a dashboard, a page of charts, can subtract any two; so every count arrives as an `Int`. Writing `(len : Int)` for `len : Nat` inserts a cast, printed `↑len`, the same arrow as for `Fin`: one number type included in a larger one. Statements about reported numbers then differ from statements about counts only by casts.
+Why a second number type? Some numbers the edge service reports are changes: a queue held 5 requests and now holds 3. On `Nat`, `3 - 5` is {{fact 21-invariants-in-types/examples/ReportedMetrics#natDelta eval}}, the subtraction that stops at 0 of {{lesson 12-03}}; on `Int`, the signed integers, it is {{fact 21-invariants-in-types/examples/ReportedMetrics#intDelta eval}}. The service's monitoring API (an API is the set of requests a program accepts from other programs) reports counts and changes in one type, so a dashboard, a page of charts, can subtract any two; so every count arrives as an `Int`. Writing `(len : Int)` for `len : Nat` inserts a cast, printed `↑len`, the same arrow as for `Fin`: one number type included in a larger one.
 
 :::figure I2103 caption="What you're looking at: Fin n, Nat and Int joined by cast arrows; push_cast moves the arrows inward onto the variables, while norm_cast gathers them outward and compares the two sides." misread="a cast changes the number"
 
@@ -275,7 +275,7 @@ Why can a tactic move casts at all? The cast from `Nat` to `Int` keeps sums, pro
 #check Int.natCast_add
 ```
 
-The cast tactics work from a list of such lemmas, which their documentation calls `norm_cast` lemmas. {{tactic push_cast}} rewrites with them from left to right, moving casts inward onto the variables. {{tactic norm_cast}} and {{tactic exact_mod_cast}} move them the other way, outward, until each side has as few casts as possible, and then compare. For `Fin`, core has the lemma, `Fin.val_inj`, but does not register it as a `norm_cast` lemma, so `exact_mod_cast` never tries it (`demos/ModCastFin.lean` pins its refusal); `Fin.ext` (or `Fin.val_inj.mp`) does the job.
+The cast tactics work from a list of such lemmas, which their documentation calls `norm_cast` lemmas. {{tactic push_cast}} rewrites with them from left to right, moving casts inward onto the variables. The card above is for reading: the exercises use `push_cast`, never `rw [Int.natCast_add]`. {{tactic norm_cast}} and {{tactic exact_mod_cast}} move them the other way, outward, until each side has as few casts as possible, and then compare. For `Fin`, core has the lemma, `Fin.val_inj`, but does not register it as a `norm_cast` lemma, so `exact_mod_cast` never tries it (`demos/ModCastFin.lean` pins its refusal); `Fin.ext` (or `Fin.val_inj.mp`) does the job.
 
 Four ways to bridge `Nat` and `Int`, in the order to try them (`examples/ReportedMetrics.lean`):
 

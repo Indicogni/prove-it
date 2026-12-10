@@ -1,6 +1,7 @@
 05-ai2  SuspendedNeverWrites.lean  (theorem suspended_never_writes, theorem session_hyps_clash, theorem suspended_never_writes_fixed)
 elaborated: no errors
 chapters/05-connectives/ai/2-vacuous/SuspendedNeverWrites.lean:17:40: warning: Variable name `writeRule` is not explicitly referenced.
+  (expected: this exercise keeps `writeRule` unused on purpose)
 chapters/05-connectives/ai/2-vacuous/SuspendedNeverWrites.lean:22:8: warning: declaration uses `sorry`
 chapters/05-connectives/ai/2-vacuous/SuspendedNeverWrites.lean:29:8: warning: declaration uses `sorry`
 starter state: the AI item as shipped; judge it before you change anything

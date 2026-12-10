@@ -156,3 +156,17 @@ Accept and reject positions vary: the correct package is p2 (software), p1 (soft
 | `npm test` | 82 pass, 2 fail: the same two as at build time (request §3; "Drills … in preparation") |
 
 **Still open.** Requests §3, §5 to §9. The parts' time estimates are the course's own; a timed pilot run of both variants should confirm or correct them. Reader passes by a programmer, a mathematician and a student on the changed parts (the software twin's Part A and Part B are new).
+
+### Phase 5 docs owner: read, then run in the container, in Part B · 2026-12-09 · not yet committed
+
+- Reviewer role: docs owner (subagent), Phase 5 arbitration, first pass.
+- Scope: `software/README.md`, `software/twin/README.md`, `math/README.md`, `math/twin/README.md`.
+- Details and checks: finding 6 of `AUDIT-LOG/docs.md` (2026-12-09).
+- [x] `node site/build.mjs` → "lint: 0 errors", nothing reported for these files; privacy, banned words, emojis: none in the added text.
+
+### Phase 5 content fixer: probe timing and the GAP lines of the review · 2026-12-09 · not yet committed
+
+- Reviewer role: content fixer (subagent) for CP4, capstone-your-theorem and capstone-audit-tool.
+- [x] `transfer/PROBES.md` said "after `--start`" while the README says the probes come before the clock. Now: "before you start the clock with `--start`".
+- [x] `review/REVIEW.md` step 3 said "delete every `-- GAP` marker", which reads as deleting the region lines too. Now it names the two trailing `-- GAP` comments (the shipped `latest` line and the `sorry` line), says to keep the `-- >>> GAP` and `-- <<< GAP` lines because they mark the regions the grader lets you edit and everything outside them is compared with the protected copy, and to keep the `-- @shipped` tag. The intro paragraph now says what the trailing comment means (a region with a line ending in `-- GAP` counts as unfinished).
+- [x] `./prove check --checkpoint 4 --reference` → "0 in starter state, 9 passed, 0 not met", "CP4: passed (math, review, software, st1, st2; …)". `./prove check checkpoints/CP4-after-42/review` → "starter state: as shipped, as expected (sorry latest_write)". `node site/build.mjs` → "built 249 pages", lint errors only outside CP4 (chapters 00, 31, the blueprint capstone); the CP4 page shows both new texts. No fact shard covers checkpoints.

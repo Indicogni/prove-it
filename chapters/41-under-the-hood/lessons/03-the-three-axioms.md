@@ -174,8 +174,7 @@ theorem lift_mk (f : Nat → Nat) (h : ∀ a b : Nat, a % 5 = b % 5 → f a = f 
 
 What the primitives cannot do is make two classes equal; `Quot.sound` adds that step. `Quotient`, which you used, is `Quot` with a `Setoid`, and `Quotient.sound` is proved from `Quot.sound`.
 
-:::familiar code
-A function of two classes needs both arguments respected (one-argument lifts: {{lesson 41-00}} or {{lesson 32-05}}, whichever your path took). `Quotient.lift₂` asks for that (`demos/QuotientCards.lean`; `≈` is read "is related to", typed `\approx`):
+A function of two classes must respect both arguments: `a₁ ≈ a₂` and `b₁ ≈ b₂` give `f a₁ b₁ = f a₂ b₂`. `Quotient.lift₂`, the two-argument lift ({{lesson 41-00}} or {{lesson 32-05}} showed one argument), takes `f` and that proof (`demos/QuotientCards.lean`; `≈` is read "is related to", typed `\approx`):
 
 ```lean
 /--
@@ -191,7 +190,6 @@ info: @Quotient.lift₂ : {α : Sort u_1} →
 #guard_msgs in
 #check @Quotient.lift₂
 ```
-:::
 
 In `examples/BucketProofs.lean`, `add5` adds classes modulo 5: one member of each, then the class of the sum. After `intro`, its obligation reads:
 
@@ -400,7 +398,7 @@ theorem by_declared (n : Nat) : n * 0 = 0 := fastPath n
 :::
 
 :::fold Write something before opening: can a definition, not only a theorem, carry a footprint?
-A definition can carry axioms too. On this toolchain, `gcdSub` from {{lesson 09-03}} or {{lesson 33-02}}, defined by well-founded recursion, has a footprint of its own, and a structurally recursive version with a fuel argument has none (`demos/WellFoundedAxioms.lean`):
+A definition can carry axioms too. A definition by **well-founded recursion** is accepted because a measure, a number computed from the arguments, shrinks at every call, not because each call takes a constructor apart. You wrote one: `gcdSub`, which subtracts the smaller number from the larger until one is 0, if your path took {{lesson 09-03}}, or `euclid`, which replaces `a, b` by `b` and the remainder of `a` on division by `b`, if your path took {{lesson 33-02}}. On this toolchain such a definition has a footprint of its own, and a structurally recursive version with a fuel argument has none (`demos/WellFoundedAxioms.lean` holds all three):
 
 ```lean
 /-- info: 'WellFoundedAxioms.gcdSub' depends on axioms: [propext, Quot.sound] -/
@@ -409,12 +407,18 @@ A definition can carry axioms too. On this toolchain, `gcdSub` from {{lesson 09-
 ```
 
 ```lean
+/-- info: 'WellFoundedAxioms.euclid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms euclid
+```
+
+```lean
 /-- info: 'WellFoundedAxioms.gcdFuel' does not depend on any axioms -/
 #guard_msgs in
 #print axioms gcdFuel
 ```
 
-Every theorem about `gcdSub` inherits that list. This fact is version-scoped: other releases may differ ([Lean release notes](https://lean-lang.org/doc/reference/latest/releases/)).
+Every theorem about `gcdSub` or `euclid` inherits that list. This fact is version-scoped: other releases may differ ([Lean release notes](https://lean-lang.org/doc/reference/latest/releases/)).
 :::
 
 :::not-proved
@@ -500,7 +504,7 @@ To check the worked file on its own, run `./prove check chapters/41-under-the-ho
 
 Do either Core variant; both count.
 
-**Core, math lens, Mathlib** (`41-03-ex4m`, for the mathematics path): addition on the integers modulo 3, a function of two classes written with `Quotient.lift₂` as `add5` was, then associativity for every three classes. On the mathematics path it is the place to practise a two-argument lift before Gate 41. It lives in the math package, `math/chapters/41-under-the-hood/exercises/03-ex4m-sums-of-classes/`.
+**Stretch, math lens, Mathlib** (`41-03-ex4m`, off the clock, for the mathematics path): addition on the integers modulo 3, a function of two classes written with `Quotient.lift₂` as `add5` was, then associativity for every three classes. It is the place to practise a two-argument lift before Gate 41. It lives in the math package, `math/chapters/41-under-the-hood/exercises/03-ex4m-sums-of-classes/`.
 
 **Stretch** (`41-03-ex3`, off the clock): Diaconescu's argument in two pieces, written by you from the paper proof.
 

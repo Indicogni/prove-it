@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-44-03 Requests from lesson 44-03 (a first tactic)
 
-Status: open. §1 is **blocking** for the graded items of 44-03 (and of every chapter-44 item whose solution names a new goal or throws an error); §2 is a correction to the row list of `DECISIONS/open-44-requests.md` §1; §3 records a figure the lesson added. Recorded 2026-12-08 by the 44-03 lesson builder.
+Status: resolved 2026-12-09 ("Integrator resolution (Mastery fixes, 2026-12-09)"). Recorded 2026-12-08 by the 44-03 lesson builder.
 
 ## 1. Engine owner: registry entries for the name literal `` `n `` and for `throwError` (blocking)
 

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Warm-up 08-02-ex1 (fixer round 1: a tree step, so the Essentials path practises one hypothesis
-# per subtree before Gate 08). Reference node case: rw [mirror, total, total, ihl, ihr]; omega.
+# per subtree before Gate 08).
 # The case split is supplied (Stage II completion). `omega` alone fails (atoms `total (mirror l)`
 # and `total (mirror r)` are not linked to anything until the hypotheses rewrite them).
 expect     = "sorry total_mirror"

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-site Site features before chapters 00 to 04: what to ratify, and what other owners need to do
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); integrator requests resolved 2026-12-01 by the integrator ("Integrator resolution", below); §1 and §4 resolved 2026-12-01 by the owner (DECISIONS/0006 #25, #26); otherwise open question (integrator: data shapes; engine owner: the Spot the Plausible Proof generator; workflow owner: the labs job). Recorded 2026-11-30 by the site owner. Everything below builds, and `node --test site/test/*.test.mjs` passes (31 tests); the evidence is in `site/test/` and `site/test-fixtures/`.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)"). Recorded 2026-11-30 by the site owner.
 
 ## 1. New lesson syntax (`site/README.md`, "Syntax this generator settles")
 

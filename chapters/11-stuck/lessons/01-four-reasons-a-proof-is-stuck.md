@@ -1,7 +1,7 @@
 ---
 id: 11-01
 title: Four reasons a proof is stuck
-minutes: 36
+minutes: 39
 track: essentials
 branch: spine
 lane: none

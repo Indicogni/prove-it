@@ -13,7 +13,7 @@ const BOXES = [1, 3, 7, 21];
 /* ---------------- storage ---------------- */
 
 function fresh() {
-  return { lessons: {}, commits: {}, confidence: {}, exercises: {}, hints: {}, review: {}, probes: {}, theme: 'auto', lens: 'both', path: null, via: null, inputHints: false, imports: [] };
+  return { lessons: {}, commits: {}, confidence: {}, exercises: {}, hints: {}, review: {}, probes: {}, theme: 'auto', lens: 'both', path: null, via: null, inputHints: false, os: 'unix', imports: [] };
 }
 function load() {
   const st = fresh();
@@ -26,6 +26,7 @@ function load() {
       if (typeof raw.path === 'string' && raw.path.length < 40) st.path = raw.path;
       if (typeof raw.via === 'string' && raw.via.length < 40) st.via = raw.via;
       if (typeof raw.inputHints === 'boolean') st.inputHints = raw.inputHints;
+      if (raw.os === 'win' || raw.os === 'unix') st.os = raw.os;
       if (Array.isArray(raw.imports)) st.imports = raw.imports;
     }
   } catch { /* blocked or corrupt: start fresh, never throw */ }
@@ -98,6 +99,25 @@ function applyHints(on) {
   if (on) d.setAttribute('data-input-hints', ''); else d.removeAttribute('data-input-hints');
   $$('button[data-input-hints]').forEach((b) => b.setAttribute('aria-pressed', String(on)));
 }
+/**
+ * Commands for the reader's system (Phase 5): the course writes ./prove; on Windows, cmd.exe and
+ * PowerShell need .\prove.cmd. "Windows" rewrites every command in code and its Copy text.
+ */
+const WIN_RX = /(^|[\s(;&|])\.\/prove(?=\s|$)/g;
+const winForm = (t) => String(t).replace(WIN_RX, '$1.\\prove.cmd');
+const osText = new Map();
+function applyOs(os) {
+  if (!osText.size && os !== 'win') { $$('button[data-os-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.osSet === os))); return; }
+  if (!osText.size) {
+    for (const el of $$('main code, .strip code')) {
+      if (el.closest('.win-note')) continue; // the note names both forms
+      const w =document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.includes('./prove')) osText.set(n, n.nodeValue);
+    }
+  }
+  for (const [n, orig] of osText) n.nodeValue = os === 'win' ? winForm(orig) : orig;
+  $$('button[data-os-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.osSet === os)));
+}
 function initPrefs() {
   const prefs = $('.prefs');
   if (!prefs) return;
@@ -105,6 +125,7 @@ function initPrefs() {
   applyTheme(st.theme);
   applyLens(st.lens, true);
   applyHints(st.inputHints);
+  applyOs(st.os);
   // A fold the reader opened or closed keeps its state across lens switches. Only a click on its
   // summary (mouse, Enter or Space) counts: the toggle event also fires, later, for the lens's own
   // changes, which would mark every fold touched after the first switch.
@@ -129,6 +150,12 @@ function initPrefs() {
     update((s) => { s.lens = l; });
     applyLens(l, false);
     announce(l === 'both' ? 'Lens: both. Examples in their written order.' : `Lens: ${l}. ${l === 'code' ? 'Code' : 'Math'} examples first; matching sidebars open.`);
+  }));
+  $$('[data-os-set]').forEach((b) => b.addEventListener('click', () => {
+    const o = b.dataset.osSet;
+    update((s) => { s.os = o; });
+    applyOs(o);
+    announce(o === 'win' ? 'Commands shown for Windows: .\\prove.cmd' : 'Commands shown for Linux, macOS and Codespaces: ./prove');
   }));
   $$('button[data-input-hints]').forEach((b) => b.addEventListener('click', () => {
     const on = !load().inputHints;
@@ -157,7 +184,8 @@ function initCopy() {
     b.hidden = false;
     b.addEventListener('click', async () => {
       const box = b.closest('.code, .out');
-      const text = b.dataset.copy ?? box?.querySelector('pre')?.dataset.src ?? '';
+      const raw = b.dataset.copy ?? box?.querySelector('pre')?.dataset.src ?? '';
+      const text = load().os === 'win' ? winForm(raw) : raw;
       const ok = await copyText(text);
       const was = b.textContent;
       b.textContent = ok ? 'Copied' : 'Press Ctrl+C';
@@ -1064,7 +1092,7 @@ function initPathNav() {
   const pk = via && map[`${st.path}~${via} both`] ? `${st.path}~${via}` : st.path;
   const v = map[`${pk} ${st.lens}`] || map[`${pk} both`];
   if (!v) return;
-  const what = { checkpoint: 'checkpoint', capstone: 'capstone', drills: 'page' }[nav.dataset.what] || 'lesson';
+  const what = { checkpoint: 'checkpoint', capstone: 'capstone', drills: 'page', gate: 'gate' }[nav.dataset.what] || 'lesson';
   const off = () => h('span', { class: 'pn-off muted small', text: 'Not on your path' });
   const link = (cls, word, it) => {
     const kids = [h('span', { class: 'lbl', text: word })];
@@ -1138,6 +1166,7 @@ function boot() {
   initSoFar();
   initPathNav();
   initFrames();
-  if ($('.lab[data-src]')) import('./labs/runtime.js').then((m) => m.init()).catch(() => {});
+  // If the runtime cannot load, every lab shows its static view again (labs.css hides it while JS runs).
+  if ($('.lab[data-src]')) import('./labs/runtime.js').then((m) => m.init()).catch(() => document.querySelectorAll('.lab').forEach((f) => f.classList.add('lab-failed')));
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

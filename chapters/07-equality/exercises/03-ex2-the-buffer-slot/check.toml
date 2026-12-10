@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
-# 07-03-ex2: references `rw [← h]; exact s.inRange` and `rw [hs, h]`. `rw [h] at s` in g1 leaves the
-# old slot as `s✝`, which the goal still mentions (demos/DaggerSlot.lean); `rw [h] at hs` in g2 is
-# refused ("motive is not type correct", demos/HiddenSizeMotive.lean): `size` hides in `s.index`.
+# 07-03-ex2: `rw [h] at s` in g1 leaves the old slot as `s✝`, which the goal still mentions
+# (demos/DaggerSlot.lean); `rw [h] at hs` in g2 is refused ("motive is not type correct",
+# demos/HiddenSizeMotive.lean): `size` hides in `s.index`.
 # `exact h ▸ s.inRange` also closes g1 (lesson 07-02 teaches `▸`), so g1 does not require `rw`.
 expect     = "sorry slot_lt_of_size slot_last slot_lt_of_size_witness slot_last_witness"
 goal       = "pass"

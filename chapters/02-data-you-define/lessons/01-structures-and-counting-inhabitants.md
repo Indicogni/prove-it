@@ -92,7 +92,7 @@ The file `examples/Sessions.lean` defines `Session` and one value for each situa
 def Session.mayAct (s : Session) : Bool := s.loggedIn && !s.expired && !s.revoked
 ```
 
-`&&` is read "and" and `!` is read "not": the session may act when it is logged in, and not expired, and not revoked. The file also defines `label`, the word a status page shows for a session. Predict each answer below before you run the lines: `current.revoked` and `afterRevoke.revoked` (commit b), `mayAct` on each session, and `zombie.label`, which REASON uses.
+`&&` is read "and" and `!` is read "not": the session may act when it is logged in, and not expired, and not revoked. A third operator, `||`, is read "or": `a || b` is `true` when at least one of `a` and `b` is `true`, so `s.expired || s.revoked` is `true` for a session that has timed out, or has been cancelled, or both. This lesson does not use `||`, but exercise 02-01-ex2 does. The file also defines `label`, the word a status page shows for a session. Predict each answer below before you run the lines: `current.revoked` and `afterRevoke.revoked` (commit b), `mayAct` on each session, and `zombie.label`, which REASON uses.
 
 | Value | `loggedIn` | `expired` | `revoked` | Your prediction for `mayAct` |
 |---|---|---|---|---|
@@ -206,9 +206,8 @@ To read a field, write the value, a dot and the field's name: `current.loggedIn`
 
 ### Counting inhabitants
 
-The values of a type are called its **inhabitants**. If you said three, or six, you counted fields. But a value is not one field: it is one choice for every field, made all at once. Two choices for `loggedIn`, and for each of them two for `expired`, and for each of those two for `revoked`: 2 ⋅ 2 ⋅ 2 values. Here they all are, as a plain table. The situation column is the service's meaning, not something Lean knows:
+The values of a type are called its **inhabitants**. If you said three, or six, you counted fields. But a value is not one field: it is one choice for every field, made all at once. Two choices for `loggedIn`, and for each of them two for `expired`, and for each of those two for `revoked`: 2 ⋅ 2 ⋅ 2 values. All eight are below; the situation column is the service's meaning, not Lean's:
 
-:::familiar math
 | `loggedIn` | `expired` | `revoked` | situation |
 |---|---|---|---|
 | false | false | false | signed out |
@@ -220,7 +219,10 @@ The values of a type are called its **inhabitants**. If you said three, or six, 
 | false | true | true | none |
 | true | true | true | none |
 
-The same rule holds for any structure: the number of values is the product of the numbers of values of its fields. Add a field and you multiply, never add.
+For any structure, the number of values is the product of its fields' numbers of values: a fourth `Bool` field would multiply by 2, giving 16, not add 2.
+
+:::familiar math
+The product rule for finite sets: |A × B × C| = |A| ⋅ |B| ⋅ |C|.
 :::
 
 If you said twenty-seven, you gave each flag a third value, "not set yet"; a `Bool` has only `true` and `false`. If you said four, you counted the situations. The type has every value its definition allows, and the definition says nothing about situations. The four rows marked "none" are **zombie sessions**: values the type allows that match no situation. "Revoked, though nobody is signed in" is one of them, and the LAB's `zombie` is that value.

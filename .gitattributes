@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Line endings (Phase 5): Git for Windows defaults to core.autocrlf=true, which checked `prove` and
+# the shell scripts out with CRLF, so a Windows bind mount into the dev container failed with
+# "/bin/sh^M: bad interpreter". Text files are stored and checked out with LF everywhere; the two
+# Windows launchers and the PowerShell installer are checked out with CRLF.
+* text=auto eol=lf
+
+prove text eol=lf
+*.sh text eol=lf
+.devcontainer/** text eol=lf
+.githooks/** text eol=lf
+*.lean text eol=lf
+
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets.
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Files kept byte for byte: the engine's line-ending and encoding fixtures (selftest rows that feed
+# CRLF and UTF-16 files to the grader) and the font licence as its upstream ships it.
+tools/selftest/redteam/r1-honest/19-crlf-line-endings/** -text
+tools/selftest/redteam/r1-honest/38-swap-crlf/** -text
+tools/selftest/redteam/r2-engine/b01-honest-crlf/** -text
+tools/selftest/redteam/r1-engine/a18-utf16-saved-file/** -text
+tools/selftest/variants/40-gate-utf16-file/** -text
+site/assets/fonts/OFL.txt -text

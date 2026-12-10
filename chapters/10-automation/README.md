@@ -56,7 +56,7 @@ Until now, `decide` and `omega` were black boxes. This chapter opens them and ad
 | 10-04 | `try?` and the suggestion workflow | ask, read, shrink, explain; `try` and `first` |
 | 10-05 [E] | When automation hides the idea | the residue; normalise, then decide; the fact behind every automated line |
 
-Also here: review `10-review`, AI items `10-ai1` (a proof that broke) and `10-ai2` (a proof to accept, with evidence), mixed item `10-mx`, and Gate 10 (pick the tool whose territory fits) with its twin.
+Also here: review `10-review`, AI items `10-ai1` (a proof that broke) and `10-ai2` (a proof to accept, with evidence), mixed item `10-mx`, and Gate 10 (pick the tool whose territory fits) with its twin. On the math lens you may take the twin first; the primary is then your retake.
 
 ## Run it
 

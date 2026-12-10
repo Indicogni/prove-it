@@ -68,6 +68,18 @@ def axiomAllowed (allowed : Array String) (thm a : String) : Bool :=
 #guard axiomAllowed #["propext", bvDecideCertificate] "M.t" "M.t._native.bv_decide.ax_2" &&
   !axiomAllowed #["propext"] "M.t" "M.t._native.bv_decide.ax_2"
 
+/-- This process's peak resident memory in kB (`VmHWM` of `/proc/self/status`); 0 where the
+system does not report it. The grader and the worker put it in their reports (Phase 5: a grader
+that held four `import Mathlib` environments peaked at 22 GB). -/
+def peakRssKb : IO Nat := do
+  try
+    let t ← IO.FS.readFile "/proc/self/status"
+    for l in t.splitOn "\n" do
+      if l.startsWith "VmHWM:" then
+        return (String.ofList ((l.toList.drop 6).filter Char.isDigit)).toNat?.getD 0
+    return 0
+  catch _ => return 0
+
 /-- Exit codes of every engine command (§8.2). -/
 def exitPass : UInt32 := 0
 def exitFail : UInt32 := 1

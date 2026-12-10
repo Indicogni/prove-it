@@ -66,15 +66,15 @@ theorem length_append {α : Type} (xs ys : NonEmptyList α) :
 
 /-- A pool always holds at least one backend: the shape, stated as a fact `omega` can use. -/
 theorem toList_length_pos {α : Type} (xs : NonEmptyList α) : 0 < xs.toList.length := by
-  -- >>> GAP g6 (core): open `toList`, then count.
+  -- >>> GAP g5 (core): open `toList`, then count.
   sorry -- GAP
-  -- <<< GAP g6
+  -- <<< GAP g5
 
 /-- Merging another pool always adds at least one backend. Would this hold for plain lists? -/
 theorem length_lt_append {α : Type} (xs ys : NonEmptyList α) :
     xs.toList.length < (xs.append ys).toList.length := by
-  -- >>> GAP g5 (core): the merged pool is longer, because `ys` is never empty.
+  -- >>> GAP g6 (core): the merged pool is longer, because `ys` is never empty.
   sorry -- GAP
-  -- <<< GAP g5
+  -- <<< GAP g6
 
 end PoolNeverEmpty

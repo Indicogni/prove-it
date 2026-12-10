@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-01-review: the `let` policy message suggests `have` where it does not help
 
-Status: engine requests resolved 2026-12-01 by the engine owner ("Engine owner resolution", below; deferred items carry a line estimate); open (not blocking). Owner: engine.
+Status: resolved 2026-12-01 ("Engine owner resolution (2026-12-01, round 2)").
 
 **Evidence.** On a scratch copy, the 01-review region written as `def refund (paid fee : Nat) : Int :=` with the body `let diff := paid - fee` then `diff` gives (`./prove --root <scratch> check 01-review`):
 

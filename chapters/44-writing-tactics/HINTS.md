@@ -222,13 +222,13 @@ Peirce's law starts `sound [p, q] (Formula.imp (Formula.imp (Formula.imp (Formul
 The full solution is `solutions/chapters/44-writing-tactics/exercises/04-ex1-reflection-by-hand/ReflectByHand.lean`.
 
 ### 44-04-ex2 hint 1
-Your tactic does what the lesson's `decide_prop` does, step by step: read the goal with `reify`, run `Formula.taut`, build `sound env f (Eq.refl true)`, check it, compare its type with the goal, assign. When `taut` says `false`, stop with `throwError`.
+Start from the lesson's `decide_prop`: read the goal with `reify`, run `Formula.taut`, build `sound env f (Eq.refl true)`, check it, compare its type with the goal, assign. Then put two tests in front of the decider: one on the goal, one on each atom. A helper in `helpers` that walks `atoms.toList` and returns the first atom that fails the test (an `Option Expr`) keeps the tactic short.
 
 ### 44-04-ex2 hint 2
-The term is `mkApp3 (mkConst ``sound) env (toExpr f) (← mkEqRefl (toExpr true))`, with `env ← mkListLit (Expr.sort Level.zero) atoms.toList`. Two checks before `assign`, because they catch different mistakes: `check proof` refuses a term whose arguments have the wrong types (a goal `Nat → True → True` reads `Nat` as an atom, and `[Nat, True]` is not a list of propositions), and `isDefEq (← inferType proof) target` refuses a term whose type is not the goal. `inferType` alone does not check the arguments.
+The test is `isProp e : MetaM Bool` ("is the type of `e` the sort `Prop`?"): `isProp (Nat → True → True)` is `true`, because a function into a proposition is a proposition, and `isProp Nat` is `false`. The helper is a recursion on the list: `| [] => pure none` and `| a :: rest => do let ok ← isProp a; if ok then … rest else pure (some a)`. In the tactic, `match ← firstNonProp atoms.toList with` gives the two cases. Keep `check proof` and `isDefEq (← inferType proof) target` too: they catch mistakes of your own construction that the atom test cannot see.
 
 ### 44-04-ex2 hint 3
-If a hidden check reports that the tactic did not fail on `Nat → True → True` or on `Nat → Nat`, your tactic assigned an ill-typed term: add `check proof` before the comparison. If a hidden check reports an unknown free variable, the tactic read the goal outside `withMainContext`.
+If a hidden check reports that the message did not match on `Nat → True → True`, your tactic reached `check` before the atom test: test the atoms before you build the proof. If it reports the message on `Nat → Nat` with `Nat` instead of `Nat → Nat`, test the goal before you read it. If a hidden check reports an unknown free variable, the tactic read the goal outside `withMainContext`.
 
 ### 44-04-ex2 hint 4
 The full solution is `solutions/chapters/44-writing-tactics/exercises/04-ex2-the-decide-prop-tactic/DecidePropTactic.lean`.

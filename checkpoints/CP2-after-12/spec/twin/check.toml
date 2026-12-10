@@ -5,14 +5,19 @@
 # killable systematic mutants. `residues` sits above the regions and has the same `match` shape as
 # the reference `multiples`: Lean then gives the course's wrong versions the same match helper in the
 # challenge and in a learner file that writes its own `match` (DECISIONS/open-CP2-requests.md §3),
-# so `residues.match_1` is in the vocabulary. Part C: VERDICTS.toml.
+# so `residues.match_1` is in the vocabulary. Part C: VERDICTS.toml. `vocabulary_deny` takes
+# arithmetic out of the logical core (§12, fixer round 2026-12-09); `HMod.hMod` is named in the
+# shared vocabulary, so `multiples` may still test `x % 3 = 0` as the README allows (accepted
+# variant A1), while `spec`, which has its own list, may not. A cap built from arithmetic is
+# refused (cheat C10); a cap written as one numeral (`x < 100000`, C9) still passes: §12.
 expect             = "sorry"
 goal               = "pass"
 locked             = ["spec_ref", "multiples_none"]
 learner_defs       = ["multiples"]
 learner_statements = ["spec"]
-vocabulary         = ["match", "constructors", "if", "Nat.decLt", "Nat.decLe", "Nat.decEq", "Nat.decidable_dvd", "LT.lt", "LE.le", "Membership.mem", "residues.match_1"]
+vocabulary         = ["match", "constructors", "if", "Nat.decLt", "Nat.decLe", "Nat.decEq", "Nat.decidable_dvd", "HMod.hMod", "LT.lt", "LE.le", "Membership.mem", "residues.match_1"]
 vocabulary_by_name = { spec = ["Dvd.dvd", "Membership.mem"] }
+vocabulary_deny    = ["HAdd.hAdd", "HSub.hSub", "HMul.hMul", "HDiv.hDiv", "HMod.hMod", "HPow.hPow"]
 mutation           = { spec = "spec", impl = "multiples", inputs = "Hidden.inputs", max = 12 }
 hidden             = "Hidden.lean"
 witness            = ["multiples_none_witness"]

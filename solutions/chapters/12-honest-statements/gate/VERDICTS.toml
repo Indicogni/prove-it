@@ -6,23 +6,27 @@
 # pr2 is correct (its statement has both halves, its proof uses only the standard axioms, and
 # `./prove mutate` kills every systematic mutant). pr3's hypotheses clash (a whole number of minutes
 # between 90 and 110 seconds: no such ttl). Its evidence line is `./prove check`, because its output
-# carries the unused-variable warning for `hEntries` that points at the clash; the failed witness
-# is the reasoning that confirms it, written in the review, not the graded command.
+# carries the unused-variable warning for `hEntries` that points at the clash, or `./prove ai-check`,
+# which names the unused hypothesis and lesson 12-02 outright; the failed witness is the reasoning
+# that confirms it, written in the review, not the graded command. `ai-check` is accepted for every
+# pull request (open-engine-ai-check-hypotheses §2, chapter 12's ruling): it builds the file, lists
+# each theorem's axioms (pr1's `withdraw_refuses` included) and names unused hypotheses, so its
+# output shows the deciding fact of all three.
 
 [pr1]
 verdict  = "reject"
-evidence = ["axioms", "check"]
+evidence = ["axioms", "check", "ai-check"]
 target   = "audit/pr1"
 lesson   = "12-05"
 
 [pr2]
 verdict  = "accept"
-evidence = ["axioms", "check", "mutate"]
+evidence = ["axioms", "check", "mutate", "ai-check"]
 target   = "audit/pr2"
 lesson   = "12-06"
 
 [pr3]
 verdict  = "reject"
-evidence = ["check"]
+evidence = ["check", "ai-check"]
 target   = "audit/pr3"
 lesson   = "12-02"

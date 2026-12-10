@@ -1,0 +1,9 @@
+40-dependent-types/demos/GeneralizeOnePlace  GeneralizeOnePlace.lean
+elaborated: 1 error (line 29: Tactic `generalize` failed: result is not type correct)
+chapters/40-dependent-types/demos/GeneralizeOnePlace.lean:29:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (k : Nat) (xs : Vec Nat k), xs.first h ∈ xs.toList
+
+n m : Nat
+h : 0 < n + m
+⊢ ∀ (xs : Vec Nat (n + m)), xs.first h ∈ xs.toList
+as expected: error unclassified result is not type correct

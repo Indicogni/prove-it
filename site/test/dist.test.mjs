@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { spawnSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { badWords, duplicateIds, readRedirects, resolveUrl } from './dist-checks.mjs';
+import { BROWSER, withChrome, serving, track } from './chrome.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..', '..');
@@ -79,44 +80,12 @@ test('dist: every URL shape ./prove url prints resolves (lesson, chapter, exerci
   assert.ok(urls.size > 300, `${urls.size} URLs checked`);
 });
 
-/** A minimal Chrome DevTools Protocol client over Node's built-in WebSocket (Node 22). */
-async function withChrome(fn) {
-  const chrome = process.env.CHROME || '/usr/bin/google-chrome';
-  const prof = mkdtempSync(join(tmpdir(), 'prove-it-chrome-'));
-  // Its own process group, so the cleanup ends Chrome's helper processes too.
-  const proc = spawn(chrome, ['--headless=new', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore', detached: true });
-  try {
-    let port = null;
-    for (let k = 0; k < 100 && !port; k++) {
-      await new Promise((r) => setTimeout(r, 100));
-      const f = join(prof, 'DevToolsActivePort');
-      if (existsSync(f)) port = readFileSync(f, 'utf8').split('\n')[0];
-    }
-    assert.ok(port, 'Chrome started');
-    const tab = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json();
-    const ws = new WebSocket(tab.webSocketDebuggerUrl);
-    await new Promise((r) => ws.addEventListener('open', r, { once: true }));
-    let seq = 0;
-    const waiting = new Map();
-    ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); } });
-    const send = (method, params = {}) => new Promise((r) => { const id = ++seq; waiting.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
-    await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-    await fn(send);
-    ws.close();
-  } finally {
-    // Chrome may still write to its profile while it exits: wait for it, then retry the removal.
-    const gone = new Promise((r) => { if (proc.exitCode !== null) r(); else proc.once('exit', r); });
-    try { process.kill(-proc.pid, 'SIGTERM'); } catch { proc.kill(); }
-    await Promise.race([gone, new Promise((r) => setTimeout(r, 5000))]);
-    try { rmSync(prof, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* a helper still writing: the temp directory is the OS's to clear */ }
-  }
-}
-
-test('dist: /x/ deep links land with their target in view (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+test('dist: /x/ deep links land with their target in view (headless Chrome; PROVE_IT_BROWSER=1)', BROWSER, async () => {
   const { out, status, log } = build();
   assert.equal(status, 0, log);
   const port = 8900 + Math.floor(Math.random() * 90);
   const srv = spawn(process.execPath, [join(REPO, 'site', 'serve.mjs'), '--dir', out, '--port', String(port)], { stdio: 'ignore' });
+  const untrack = track(srv);
   try {
     await new Promise((r) => setTimeout(r, 600));
     const course = JSON.parse(readFileSync(join(out, 'learn/prove-it/assets/data/course.json'), 'utf8'));
@@ -134,17 +103,10 @@ test('dist: /x/ deep links land with their target in view (headless Chrome; PROV
       }
     });
     assert.deepEqual(bad, [], bad.join('\n'));
-  } finally { srv.kill(); }
+  } finally { srv.kill(); untrack(); }
 });
 
-/** Serve a built tree on a free port for the browser tests. */
-async function serving(out, fn) {
-  const port = 8900 + Math.floor(Math.random() * 90);
-  const srv = spawn(process.execPath, [join(REPO, 'site', 'serve.mjs'), '--dir', out, '--port', String(port)], { stdio: 'ignore' });
-  try { await new Promise((r) => setTimeout(r, 600)); return await fn(`http://127.0.0.1:${port}`); } finally { srv.kill(); }
-}
-
-test('dist: the lens switch opens the matching folds on every switch and on a fresh load (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+test('dist: the lens switch opens the matching folds on every switch and on a fresh load (headless Chrome; PROVE_IT_BROWSER=1)', BROWSER, async () => {
   const { out, status, log } = build();
   assert.equal(status, 0, log);
   await serving(out, async (origin) => withChrome(async (send) => {
@@ -179,7 +141,7 @@ test('dist: the lens switch opens the matching folds on every switch and on a fr
   }));
 });
 
-test('dist: Proof Theater opens on the named declaration, keeps Lean names in their case, and its source lines sit flush (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+test('dist: Proof Theater opens on the named declaration, keeps Lean names in their case, and its source lines sit flush (headless Chrome; PROVE_IT_BROWSER=1)', BROWSER, async () => {
   const { out, status, log } = build();
   assert.equal(status, 0, log);
   const course = JSON.parse(readFileSync(join(out, 'learn/prove-it/assets/data/course.json'), 'utf8'));
@@ -264,11 +226,12 @@ test('dist: branch fixes in the built site (experimental lessons, labs, sets, pa
   // A lens-skipped lesson tells the pager which lenses take it (23-00 on the Code lens of Software).
   const pn = /data-pn="([^"]*)"/.exec(page(`23-bits/${find('23-bits', '00-')}`))[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&');
   assert.ok(Object.values(JSON.parse(pn)).some((v) => v.off && (v.lenses || []).length), pn);
-  // The course map draws unwritten lessons as planned dots.
-  assert.match(home, /fig-map-dot plan/);
+  // Every lesson is written: the course map has no planned dots and no "planned lesson" legend, and
+  // the home page drops its "written so far" wording (Phase 5). figgen's own test covers an unwritten lesson.
+  assert.doesNotMatch(home, /fig-map-dot plan|planned lesson|not written yet|still being written|Written so far|written so far/);
 });
 
-test('dist: Name Forge answers a guess, Blueprint Viewer steps its stages, inline code keeps its spaces at phone width (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+test('dist: Name Forge answers a guess, Blueprint Viewer steps its stages, inline code keeps its spaces at phone width (headless Chrome; PROVE_IT_BROWSER=1)', BROWSER, async () => {
   const { out, status, log } = build();
   assert.equal(status, 0, log);
   const course = JSON.parse(readFileSync(join(out, 'learn/prove-it/assets/data/course.json'), 'utf8'));
@@ -330,7 +293,7 @@ test('dist: Name Forge answers a guess, Blueprint Viewer steps its stages, inlin
   }));
 });
 
-test('dist: Mastery paths in the browser: map filter, phone width, imported hints, resume, the mastery page, the CP4 pager (headless Chrome; PROVE_IT_BROWSER=1)', { skip: !process.env.PROVE_IT_BROWSER && 'set PROVE_IT_BROWSER=1 to run' }, async () => {
+test('dist: Mastery paths in the browser: map filter, phone width, imported hints, resume, the mastery page, the CP4 pager (headless Chrome; PROVE_IT_BROWSER=1)', BROWSER, async () => {
   const { out, status, log } = build();
   assert.equal(status, 0, log);
   await serving(out, async (origin) => withChrome(async (send) => {

@@ -219,11 +219,10 @@
         "And.left",
         "And.right",
         "True.intro",
-        "throwError"
+        "throwError",
+        "#[…]"
       ],
-      "requires": [
-        "09-06"
-      ],
+      "requires": [],
       "misconceptions": [],
       "figures": [
         {
@@ -304,7 +303,9 @@
         "Lean.Meta.check",
         "Lean.MVarId.intro",
         "Lean.MVarId.withContext",
-        "Lean.ToExpr.toExpr"
+        "Lean.ToExpr.toExpr",
+        "Array.size",
+        "Array.toList"
       ],
       "requires": [],
       "misconceptions": [],

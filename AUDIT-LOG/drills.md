@@ -165,3 +165,10 @@ Not changed: the variants' `lesson:` keys (42-02 software, 32-02 and 35-02 math)
 | `node site/build.mjs` | "built 248 pages", "lint: 0 errors, 67 warnings" (none in a drills file); `/learn/prove-it/drills/` shows the new paragraphs |
 | `node --test site/test/mastery.test.mjs site/test/mastery-review.test.mjs` | 20 pass, 0 fail |
 | prose lint of the 136 Markdown files of the drills (`.prove-out/scratch/drills-fix/bin/lintdocs.mjs`) | "0 errors, 0 warnings" |
+
+### Drills content fixer: nested absolute values in D2-math · 2026-12-09 · not yet committed (base 627a1576)
+
+- Finding (minor, accepted): nested absolute values do not parse as the Infoview prints them (`||x| - |y||`), because `||` is a token; `show | |x| - |y| | ≤ …` fails with unrelated errors.
+- Change: `math/drills/mastery/D2/math/README.md`, after "Readings": a paragraph that explains, from first principles, why `||` stops the parser (two bars are one symbol, the `Bool` "or"), why spacing the bars fails too (the bar must touch what it encloses), and that `|(|x| - |y|)|` is the form to write.
+- [x] Walked in the math package (`.prove-out/scratch/fix-drills-cp2-pe/Abs.lean`, one elaboration): `|(|x| - |y|)| ≤ 1 * |x - y|` proves with `abs_abs_sub_abs_le_abs_sub`; `show ||x| - |y|| ≤ …` gives "unexpected token '||'; expected term"; `show | |x| - |y| | ≤ …` gives "expected no space before" and then "failed to synthesize … AddGroup Prop". The README quotes those messages.
+- Not done here: the same sentence in 35-02 (where `|x|` is introduced) belongs to the chapter 35 owner.

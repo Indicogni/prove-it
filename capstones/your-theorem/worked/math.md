@@ -95,7 +95,7 @@ The two wrong versions became kills, `am_gm_needs_nonneg` and `cast_after_divisi
 
 ## Milestone 7 (lesson 36-05): a blueprint
 
-The paper proof, one claim per sentence, as the learner first wrote it (the module comment of `stages/FirstPlan.lean`; D2 tells how sentence 1 changed):
+The paper proof, one claim per sentence, as the learner first wrote it (the module comment of `stages/FirstPlan.lean`; Y2 tells how sentence 1 changed):
 
 1. `√(ab) = √a · √b`.
 2. For all reals `x` and `y`, `2xy ≤ x² + y²`, because `(x - y)² ≥ 0`.
@@ -116,7 +116,7 @@ The result's own proof is complete, and it waits for all three nodes: `blocked`.
 
 ## Milestone 8: the capstone
 
-### D1: the claim, proved, and what each statement rejects
+### Y1: the claim, proved, and what each statement rejects
 
 `AmGm.lean` holds the three nodes, the result, three witnesses, the cast-correct version for natural numbers, and three kills. `./prove check` on it:
 
@@ -156,7 +156,7 @@ example (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : √(a * b) ≤ (a + b) / 2 :
 
 `nlinarith` with no facts does not close it; with these three it does. The three facts are an argument of their own: square both sides, `(√(ab))² = ab`, and `(a - b)² ≥ 0`. So the claim meets the brief's size condition as written (a tactic closes it only once you hand it an argument), and the learner kept the paper's blueprint, because the course's question was how the textbook's two lines become checked statements, not the shortest proof. `MEMO.md` says so, and the `example` stays in the file as the record.
 
-### D2: the blueprint, and whether the plan held
+### Y2: the blueprint, and whether the plan held
 
 **Did the plan hold?** Not at first. Stage 1 of milestone 7, `stages/FirstPlan.lean`, states sentence 1 without `0 ≤ a`, as the paper does. It elaborated, because a `sorry` proves anything. When the learner went to prove it, the library fact `Real.sqrt_mul` asked for `0 ≤ a`, and the node turned out to be false without it: at `a = b = -1`, `√1 = 1` while `√(-1) · √(-1) = 0 · 0`. The paper's "so" in sentence 4 had used `0 ≤ a` without saying so. The node was restated with the hypothesis, and the result supplies it. The learner kept the first file as it was and wrote the restated stage 1 beside it, `stages/Plan.lean`:
 
@@ -195,11 +195,11 @@ math/capstones/your-theorem/worked/AmGm.lean: 11 declarations, 0 with `sorry`, 0
   am_gm_nat (theorem, line 87): proved; uses am_gm_two
 ```
 
-### D3: the contract
+### Y3: the contract
 
 On the mathematics path the contract is optional. Nobody else will prove a node of this claim, so the learner skipped it, as `BRIEF.md` allows, and wrote in `DECISIONS.md` that `stages/Plan.lean` without the result's proof is the contract a coauthor would get.
 
-### D4: the documents, in excerpts
+### Y4: the documents, in excerpts
 
 From `STATEMENTS.md`:
 
@@ -230,7 +230,7 @@ From `MEMO.md`, "Where the claim comes from" and "What I learned from Lean", on 
 
 > Mathlib already proves the result: `Real.geom_mean_le_arith_mean2_weighted`, with both weights `1/2`, states it with real powers instead of `√`, and `two_mul_le_add_sq` is node 2 word for word. `BRIEF.md` allows a result the library has if I prove it myself, so I cite them here and call neither. I proved node 2 rather than calling `two_mul_le_add_sq` because it is the idea of the paper proof, the step I wanted to see Lean check; I found the library version afterwards, with `exact?` on node 2's goal. Nodes 1 and 3 are the library's `Real.sqrt_mul` and `Real.sq_sqrt`, restated as nodes so that the blueprint has a sentence for each step; each was found by its name and checked with `#check` before I used it. `nlinarith` also closes the result in one line once handed three facts (the `example` in `AmGm.lean`); I kept the blueprint because it is the textbook's argument.
 
-### D5: the export
+### Y5: the export
 
 ```sh
 ./prove my-proofs export --math ../am-gm

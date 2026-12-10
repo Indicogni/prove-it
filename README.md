@@ -5,13 +5,13 @@
 
 A statement is a type, a proof is a value of that type, and Lean's small kernel checks only that the value fits the type. Whether the statement says what you meant is your job. This free course teaches you to state precisely what you mean as a theorem, to build a proof that a machine checks, and to say exactly what that proof does and does not establish.
 
-> **The course is being rebuilt (version 2).** This branch holds the new course while it is written, chapter by chapter, starting with the reference chapter, 05. Until the first release, most chapter folders hold only their data file (`chapter.json`), and the commands below describe the finished course. The first version of the course is retired; its pages at [indicogni.com/learn/prove-it/](https://indicogni.com/learn/prove-it/) will redirect to the nearest new page when version 2 is released. Progress and decisions are recorded in [`DECISIONS.md`](DECISIONS.md).
+> **Version 2 is released.** The course runs at [indicogni.com/learn/prove-it/](https://indicogni.com/learn/prove-it/); [Getting set up](https://indicogni.com/learn/prove-it/start/) is the first step.
 
 The course lives in this repository: [github.com/Indicogni/prove-it](https://github.com/Indicogni/prove-it). Lean runs on your machine or in GitHub Codespaces, proof states and labs appear in your browser at [indicogni.com/learn/prove-it/](https://indicogni.com/learn/prove-it/), and every solution is included.
 
 ## Who it is for
 
-You need comfort with some programming in any language, **or** comfort with some proof-based mathematics. Not both. No logic, type theory or functional programming is assumed: all of it is taught from zero, and every lesson explains its ideas for both backgrounds.
+You need comfort with some programming in any language, **or** comfort with some proof-based mathematics. Not both. New to both? Take Essentials on the Both lens: chapters 01 and 02 teach programming from zero, and [Your computer](https://indicogni.com/learn/prove-it/computer/) explains files, folders and the terminal. No logic, type theory or functional programming is assumed: all of it is taught from zero, and every lesson explains its ideas for both backgrounds.
 
 - **You write software.** You start from programs you can run, see a test pass beside a proof that covers every input, and learn logic as a type system. The Software branch takes you to verified functions, data structures, codecs and state machines, and to checking what a proof about AI-written code does and does not establish.
 - **You do mathematics.** You are treated as an expert in proof and a beginner in type theory. A fast lane takes you through the programming chapters, graded math-lens exercises start in chapter 03, and the Mathematics branch uses Mathlib for number theory, combinatorics, limits and algebra, ending with a formalization you plan yourself.
@@ -33,16 +33,30 @@ Every learner takes the spine (chapters 00–12), then one branch, then Mastery 
 
 ## Start
 
+Chapter 00 runs in your browser with nothing installed. From chapter 01 on you need Lean, an editor and the course engine `./prove`: [START.md](START.md) (also at [/start/](https://indicogni.com/learn/prove-it/start/)) walks through Codespaces, the dev container or a local install, from getting the course onto your machine (Git, or **Code > Download ZIP**) and opening a terminal, to `./prove doctor` printing "Ready.", with disk and memory needs and editor telemetry.
+
+On Linux or macOS, with Git installed (macOS: `xcode-select --install`), a terminal and about 4 GB of disk:
+
 ```sh
 git clone https://github.com/Indicogni/prove-it.git
-cd prove-it
+cd prove-it                   # every command runs here, at the repository root
 scripts/get-tools.sh          # installs elan and the pinned Lean, checking every SHA-256
 ./prove doctor                # ends with "Ready."
 ./prove path                  # choose your path and lens
 ./prove next                  # the next lesson's folder and link
 ```
 
-On Windows, use `scripts\get-tools.ps1` and `.\prove.cmd` (or `.\prove.ps1`). [START.md](START.md) covers Codespaces, the dev container, a manual install, disk and memory needs, and editor telemetry.
+On Windows, install Git for Windows, open PowerShell, and run:
+
+```powershell
+git clone https://github.com/Indicogni/prove-it.git
+cd prove-it
+powershell -ExecutionPolicy Bypass -File scripts\get-tools.ps1
+```
+
+Then close PowerShell, open it again, `cd prove-it`, and run `.\prove.cmd doctor`. On Windows, `.\prove.cmd` is the course command wherever a page writes `./prove`.
+
+To keep your work, clone your own private copy instead of the course itself: see "Your own work" below.
 
 ## How it works
 
@@ -60,7 +74,18 @@ Each lesson opens with a prediction, settles it with a lab or a real Lean run, a
 
 ## Your own work
 
-Milestones ask you to prove something about your own code or your own mathematics. Keep that work in a **private** repository created with "Use this template", never in a public fork. `./prove my-proofs init` copies a template into the gitignored `my-proofs/`.
+Every exercise you fill in and every theorem you prove about your own code or mathematics is yours. Keep it in a **private** repository, never in a fork of this one: a fork of a public repository is public. [START.md, "Where your work is saved"](START.md#where-your-work-is-saved) has the steps:
+
+| What | Where it lives | How it is saved |
+|---|---|---|
+| Exercise, gate and checkpoint files you edit | the course folder | commit and push them to your private copy, made with **Use this template** or, without that button, by pushing a clone to a new empty private repository |
+| Your own theorems | `my-proofs/` (and `math/my-proofs/`), made by `./prove my-proofs init` | gitignored; back them up with `./prove my-proofs export <dir>`, then `git init` there and push to a new private repository |
+| Your EXPLAIN IT notes | `NOTES.md` in each chapter folder | gitignored; copy them into `my-proofs/notes/` before you export |
+| Your progress and logs | `.prove-out/` and your browser | not saved anywhere else |
+
+## Updating the course
+
+Commit your work on your own branch first. Then, once, `git remote add upstream https://github.com/Indicogni/prove-it.git`; and each time, `git fetch upstream` and `git merge upstream/main`. If `tools.lock` changed, run `get-tools` again and `./prove doctor`. [START.md](START.md#updating-the-course) has the details.
 
 ## Licences
 

@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
 # open-CP3M CI, site, integrator and engine requests from the CP3-M builder
 
-Status: engine side triaged 2026-12-08, engine requests resolved or deferred with a reason (Mastery pre-flight, 2026-12-08) ("Engine owner triage (Mastery pre-flight, 2026-12-08)", below); earlier status: open (CI owner: §1; site owner: §2, §9; integrator and engine owner: §3; engine owner: §4, §5, §8; integrator or owner: §6, §7). Nothing here blocks: every graded part of CP3-M passes `./prove check --checkpoint 3M --reference` and `--twin --reference`, its starters read "in its starter state", and every attack was refused on a scratch copy (`AUDIT-LOG/CP3M.md`). Recorded 2026-12-02 by the CP3-M builder. Nothing in `tools/`, `site/`, `scripts/` or global data was edited.
+Status: backlog, not a release blocker: §8 deferred by the engine owner, with an estimate ("Engine owner triage (Mastery pre-flight, 2026-12-08)"). Recorded 2026-12-02 by the CP3-M builder.
 
 ## 1. `gate-attacks.mjs` does not run attacks under `math/solutions/` (CI owner)
 
