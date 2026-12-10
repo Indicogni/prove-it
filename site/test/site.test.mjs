@@ -78,7 +78,9 @@ test('build: the fixture builds with zero lint errors, and every block renders',
     assert.match(readFileSync(join(d, '_headers'), 'utf8'), /^\/learn\/prove-it\/\*\n {2}Strict-Transport-Security[\s\S]*script-src 'self'; style-src 'self'[\s\S]*frame-ancestors 'none'/);
     const red = readFileSync(join(d, '_redirects'), 'utf8');
     assert.match(red, /^\/learn\/prove-it\/98-01 \/learn\/prove-it\/98-fixture-every-block\/01-every-block\/ 301$/m);
-    assert.match(red, /^\/learn\/prove-it\/x\/98-01-ex2m \/learn\/prove-it\/98-fixture-every-block\/01-every-block\/#98-01-ex2m 301$/m);
+    // Short URLs are forwarding pages, not _redirects rows (Cloudflare's 2,000-rule limit).
+    assert.doesNotMatch(red, /\/x\//);
+    assert.match(readFileSync(join(d, 'learn/prove-it/x/98-01-ex2m/index.html'), 'utf8'), /<meta http-equiv="refresh" content="0; url=\/learn\/prove-it\/98-fixture-every-block\/01-every-block\/#98-01-ex2m">/);
     assert.match(readFileSync(join(d, 'learn/prove-it/sitemap.xml'), 'utf8'), /<loc>https:\/\/indicogni\.com\/learn\/prove-it\/98-fixture-every-block\/01-every-block\/<\/loc>/);
     // No inline styles or scripts anywhere; every page loads the blocking theme script.
     for (const f of ['learn/prove-it/index.html', PAGE]) {

@@ -100,8 +100,9 @@ test('the drills page: reps and mastery drills, one variant each, with short URL
   assert.match(d, /id="D1-math"/);
   assert.match(d, /Time: about 2 h 10 min: 10 min of reps, 2 h for the mastery drill/);
   const red = readFileSync(join(out, '_redirects'), 'utf8');
-  assert.match(red, /^\/learn\/prove-it\/x\/D1 \/learn\/prove-it\/drills\/#D1 301$/m);
-  assert.match(red, /^\/learn\/prove-it\/x\/D1-software \/learn\/prove-it\/drills\/#D1-software 301$/m);
+  const fwd = (id) => readFileSync(join(out, 'learn/prove-it/x', id, 'index.html'), 'utf8');
+  assert.match(fwd('D1'), /content="0; url=\/learn\/prove-it\/drills\/#D1"/);
+  assert.match(fwd('D1-software'), /content="0; url=\/learn\/prove-it\/drills\/#D1-software"/);
   const path = page('paths/mastery-fixture');
   assert.match(path, /<a href="\/learn\/prove-it\/drills\/">The drills<\/a> <span class="muted small">· about 2 h 10 min<\/span>/);
   assert.match(path, /Checkpoints, capstone and drills/);

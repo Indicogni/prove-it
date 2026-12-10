@@ -2937,9 +2937,14 @@ const red = (from, to) => {
   if (from !== to) redirects.push([from, to]);
   if (!from.endsWith('/') && !/\.html$/.test(from) && from + '/' !== to) redirects.push([from + '/', to]);
 };
+// Every /x/<ID> short URL is a tiny forwarding page rather than a _redirects row: Cloudflare allows
+// 2,000 static redirect rules and the course has more IDs than that. The asset server's
+// auto-trailing-slash handling sends /x/<ID> to /x/<ID>/, and the page's meta refresh (allowed by
+// the CSP, no script) lands on the target with its fragment.
+const shortPages = [];
 for (const [id, to] of [...shortMap].sort()) {
   if (/^\d\d-\d\d$/.test(id) || /^\d\d$/.test(id) || topLevel.get(id) === to) red(`${BASE}${id}`, to);
-  red(`${BASE}x/${id}`, to);
+  shortPages.push([`${BASE}x/${id}/`, to]);
 }
 // Old URLs (§10.1, site/redirects.old.json): to the new page once it is built, else to the course
 // map's anchor for that chapter, which lists it as "in preparation".
@@ -2956,6 +2961,11 @@ for (const [from, to] of Object.entries(oldMap)) {
   redirects.push([from, target]);
 }
 write(join(OUT, '_redirects'), redirects.map(([a, b]) => `${a} ${b} 301`).join('\n') + '\n');
+if (redirects.length > 2000) report.error('_redirects', 0, `${redirects.length} rules; Cloudflare allows 2,000 static redirects`);
+const attr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+for (const [from, to] of shortPages) {
+  write(join(OUT, from, 'index.html'), `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${attr(to)}"><title>Prove It</title></head><body><p><a href="${attr(to)}">Continue to the page</a></p></body></html>\n`);
+}
 for (const [id, to] of shortMap) {
   const [p, frag] = to.split('#');
   const pg = pages.find((x) => x.path === p);

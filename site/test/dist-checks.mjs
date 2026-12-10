@@ -67,7 +67,11 @@ export function readRedirects(file) {
 
 /** Where a URL lands: follow one redirect, then the page must exist and hold the fragment's id. */
 export function resolveUrl(out, map, url) {
-  const to = map.get(url) || map.get(url.replace(/\/$/, '')) || url;
+  let to = map.get(url) || map.get(url.replace(/\/$/, '')) || url;
+  // A short-URL forwarding page (/x/<ID>/): follow its meta refresh once.
+  const stub = join(out, to.split('#')[0].replace(/\/?$/, '/'), 'index.html');
+  const fwd = existsSync(stub) && /<meta http-equiv="refresh" content="0; url=([^"]+)">/.exec(readFileSync(stub, 'utf8'));
+  if (fwd) to = fwd[1].replace(/&amp;/g, '&');
   const [path, frag] = to.split('#');
   const file = path.endsWith('.html') ? join(out, path) : join(out, path, 'index.html');
   if (!existsSync(file)) return { ok: false, why: `${url} -> ${to}: no page` };
